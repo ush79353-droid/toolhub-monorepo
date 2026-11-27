@@ -1,3 +1,7 @@
+## 2026-11-28 — Alvarado Score Calculator
+
+Screenshot-first educational MANTRELS Alvarado score (`AlvaradoScoreCalculator`, slug `alvarado-score-calculator`, catalog `6af46f12a27d8d1d4e990315`). Signs/symptoms/labs; unanswered fever/WBC radios ≠ normal; all-positive → 10; **No FX**. Mongo active; **indexable** false. Commits `ab0969fa` / `c423f89a` / integration.
+
 ## 2026-11-28 — Adjusted Age Calculator
 
 Screenshot-first educational preterm corrected age (`AdjustedAgeCalculator`, slug `adjusted-age-calculator`, catalog `6af46f12a27d8d1d4e990325`). GA or due-date method; chronological mos/days; due+18/22 calendar months; fixture 32w/12w → 4w adjusted; **No FX**. Mongo active; **indexable** false. Commits `c9c7d53b` / `3d6f480d` / integration.

@@ -643,6 +643,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'AlbuminCreatinineRatioCalculator',
   'AlbuminGlobulinRatioCalculator',
   'AlcoholUnitCalculator',
+  'AlvaradoScoreCalculator',
   'AleveDosageCalculator',
   'AllowableBloodLossCalculator',
   'AmoxicillinPediatricDosageCalculator',

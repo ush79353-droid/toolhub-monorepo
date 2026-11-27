@@ -925,6 +925,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/albumin-globulin-ratio/detail'),
   AlcoholUnitCalculator: () =>
     import('@/tools/calculators/alcohol-unit/detail'),
+  AlvaradoScoreCalculator: () =>
+    import('@/tools/calculators/alvarado-score/detail'),
   AleveDosageCalculator: () =>
     import('@/tools/calculators/aleve-dosage/detail'),
   AllowableBloodLossCalculator: () =>

@@ -3746,6 +3746,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  AlvaradoScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/alvarado-score/AlvaradoScoreCalculator').then(
+      (mod) => ({
+        default: mod.AlvaradoScoreCalculator,
+      }),
+    ),
+  ),
   AleveDosageCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/aleve-dosage/AleveDosageCalculator'
