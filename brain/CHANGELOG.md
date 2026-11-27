@@ -1,3 +1,7 @@
+## 2026-11-28 — Adjusted Age Calculator
+
+Screenshot-first educational preterm corrected age (`AdjustedAgeCalculator`, slug `adjusted-age-calculator`, catalog `6af46f12a27d8d1d4e990325`). GA or due-date method; chronological mos/days; due+18/22 calendar months; fixture 32w/12w → 4w adjusted; **No FX**. Mongo active; **indexable** false. Commits `c9c7d53b` / `3d6f480d` / integration.
+
 ## 2026-11-28 — 20/20 Vision Calculator for 2020
 
 Screenshot-first educational CONSTANCES lifestyle risk (`Vision2020Calculator`, slug `2020-vision-calculator-for-2020`, catalog `6af46f12a27d8d1d4e990340`). Omni-aligned diet sum / get_sport / get_risk + heavy alcohol; healthy defaults SCORE 0; share URL only; **No FX**. Registry + backend allowlist; Mongo active/developed; **indexable** false. Commits `1da183fc` / `17625987` / (integration).

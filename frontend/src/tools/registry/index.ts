@@ -3697,6 +3697,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AdderallDosageCalculator,
     })),
   ),
+  AdjustedAgeCalculator: lazyTool(() =>
+    import('@/tools/calculators/adjusted-age/AdjustedAgeCalculator').then(
+      (mod) => ({
+        default: mod.AdjustedAgeCalculator,
+      }),
+    ),
+  ),
   AdjustedBodyWeightCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/adjusted-body-weight/AdjustedBodyWeightCalculator'

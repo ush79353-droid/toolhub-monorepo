@@ -636,6 +636,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'AbsoluteReticulocyteCountCalculator',
   'AddedSugarIntakeCalculator',
   'AdderallDosageCalculator',
+  'AdjustedAgeCalculator',
   'AdjustedBodyWeightCalculator',
   'AdrenalWashoutCalculator',
   'AgeAdjustedDDimerCalculator',
