@@ -1,3 +1,7 @@
+## 2026-11-28 — APACHE II Calculator
+
+Screenshot-first educational Knaus APACHE II (`ApacheIiCalculator`, slug `apache-ii-calculator`, catalog `6af46f12a27d8d1d4e990316`). APS+age+chronic health; FiO₂ branch PaO₂/A–a; acute RF doubles Cr; normal age&lt;45 → 0; **No FX**. Mongo active; **indexable** false. Commits `efa662ee` / `5949c1dc` / integration.
+
 ## 2026-11-28 — Alvarado Score Calculator
 
 Screenshot-first educational MANTRELS Alvarado score (`AlvaradoScoreCalculator`, slug `alvarado-score-calculator`, catalog `6af46f12a27d8d1d4e990315`). Signs/symptoms/labs; unanswered fever/WBC radios ≠ normal; all-positive → 10; **No FX**. Mongo active; **indexable** false. Commits `ab0969fa` / `c423f89a` / integration.

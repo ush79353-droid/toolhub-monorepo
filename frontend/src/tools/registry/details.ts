@@ -14,6 +14,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/anorexic-bmi/detail'),
   AorticValveAreaCalculator: () =>
     import('@/tools/calculators/aortic-valve-area/detail'),
+  ApacheIiCalculator: () => import('@/tools/calculators/apache-ii/detail'),
   ArmyBodyFatCalculator: () =>
     import('@/tools/calculators/army-body-fat/detail'),
   ArterialAgeCalculator: () =>

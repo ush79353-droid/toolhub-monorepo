@@ -50,6 +50,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AorticValveAreaCalculator,
     })),
   ),
+  ApacheIiCalculator: lazyTool(() =>
+    import('@/tools/calculators/apache-ii/ApacheIiCalculator').then((mod) => ({
+      default: mod.ApacheIiCalculator,
+    })),
+  ),
   ArmyBodyFatCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/army-body-fat/ArmyBodyFatCalculator'
