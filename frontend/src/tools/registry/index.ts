@@ -5860,6 +5860,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.LungNoduleGrowthRateCalculator,
     })),
   ),
+  Vision2020Calculator: lazyTool(() =>
+    import('@/tools/calculators/vision-2020/Vision2020Calculator').then(
+      (mod) => ({
+        default: mod.Vision2020Calculator,
+      }),
+    ),
+  ),
   VitalCapacityCalculator: lazyTool(() =>
     import('@/tools/calculators/vital-capacity/VitalCapacityCalculator').then(
       (mod) => ({

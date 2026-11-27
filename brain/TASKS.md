@@ -27,6 +27,7 @@
 
 | ID | Description | Owner | Status | Relevant Files | Dependencies |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| `TOOL-VISION-2020` | 20/20 Vision Calculator for 2020 (`Vision2020Calculator`); CONSTANCES/Omni lifestyle SCORE; Mongo `6af46f12a27d8d1d4e990340` active; indexable false | Cursor (omega-20261128-0248) | Completed | `frontend/src/tools/calculators/vision-2020/*` | — |
 | `TOOL-MPC-S9` | Metastatic Prostate Cancer Prognosis — Session 9 clinical validation only; evidence pack complete; keep Issued; no engine until MODEL_APPROVAL | Cursor (composer-mpc-s9) | Blocked (Issued) | `brain/reports/OMEGA-METASTATIC-PROSTATE-CLINICAL-EVIDENCE-PACK-composer-mpc-s9.md`; `Tools/Issued/Metastatic Prostate Cancer Prognosis Calculator/` | Owner MODEL_APPROVAL + coefficient/SSA/fixture pack; Mongo DNS for re-verify |
 | `TOOL-846` | Sodium Correction Calculator (`SodiumCorrectionCalculator`); Hillier 0.024 + Katz 0.016; registry wired; Mongo assign blocked (Atlas DNS); indexable false when assign retries | Cursor (composer-19046c) | Completed (activation pending Mongo) | `frontend/src/tools/calculators/sodium-correction/*` | Mongo Atlas DNS |
 | `TOOL-845` | Parkland Formula Calculator (`ParklandFormulaCalculator`); Rule of Nines + 4×kg×%TBSA; registry wired; Mongo assign blocked/deferred; indexable false when assign retries | Cursor (omega-223250) | Completed (activation pending Mongo) | `frontend/src/tools/calculators/parkland-formula/*` | Mongo Atlas DNS |

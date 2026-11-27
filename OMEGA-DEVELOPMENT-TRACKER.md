@@ -1,29 +1,24 @@
 ﻿# OMEGA Development Tracker
 
-Last update: 2026-11-28 — One-go Final 7 (`cursor-agent-onego-final7-20261128`)
+Last update: 2026-11-28 — New Pending batch continuous (`cursor-agent-pending-composer-omega-20261128-0248`)
 
-## Session end
+## Session
 
-- Status: **5 of 7 remaining completed**; **2 Issued blockers preserved**
-- Completed this session: Alcohol Unit, CIWA, Quiz PCR, Body Shape, Face Shape
-- Still Issued: Addiction; Metastatic Prostate Cancer Prognosis
-- Queue: Pending **0** / Progress **0** / Completed **56** / Issued **2**
+- Status: **IN PROGRESS** — continuous Pending queue
+- Credits: **CREDITS_NOT_VERIFIABLE**
+- Initial Pending: **70**
+- Completed this session: 20/20 Vision Calculator for 2020
+- Queue at last checkpoint: Pending **69** / Progress **0** / Completed **1** / Issued **0** (new batch folders)
 - GitHub sync: **NONE**
-- Report: `brain/reports/OMEGA-ONE-GO-FINAL-7-CALCULATORS-DEVELOPMENT-REPORT.md`
-- Local HEAD: `3de606f8` on `development`
 
 ## Integration commits (local)
 
 | Tool | UI | Engine | Integration |
 | --- | --- | --- | --- |
-| Alcohol | `bfebd7c4` | `56da0612` | `e014d551` |
-| CIWA | `8b5c5645` | `62ac50d6` | `d2d8f1d0` |
-| Quiz PCR | `7ec00f04` | `ad496d89` | `cc96ae79` |
-| Body Shape | `18e9c4fa` | `e437bb81` | `3de606f8` |
-| Face Shape | `72c1a7f0` | `94b1d86e` | `3de606f8` |
+| 20/20 Vision 2020 | `1da183fc` | `17625987` | *(pending this commit)* |
 
 ## Resume
 
-1. Owner: Addiction evidence pack and/or Metastatic MODEL_APPROVAL (or retire)
+1. Continue Pending ascending folder order (next: Adjusted Age Calculator)
 2. User syncs GitHub manually
-3. Optional: fix Node mongodb+srv DNS (seedlist workaround still required)
+3. Mongo DNS SRV still EBADRESP; seedlist fallback OK

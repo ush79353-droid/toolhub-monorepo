@@ -1009,6 +1009,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'LungCancerRiskCalculator',
   'LungCapacityCalculator',
   'LungNoduleGrowthRateCalculator',
+  'Vision2020Calculator',
   'VitalCapacityCalculator',
   'CdCalculator',
   'CompoundInterestCalculator',

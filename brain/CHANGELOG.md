@@ -1,3 +1,7 @@
+## 2026-11-28 — 20/20 Vision Calculator for 2020
+
+Screenshot-first educational CONSTANCES lifestyle risk (`Vision2020Calculator`, slug `2020-vision-calculator-for-2020`, catalog `6af46f12a27d8d1d4e990340`). Omni-aligned diet sum / get_sport / get_risk + heavy alcohol; healthy defaults SCORE 0; share URL only; **No FX**. Registry + backend allowlist; Mongo active/developed; **indexable** false. Commits `1da183fc` / `17625987` / (integration).
+
 ## 2026-11-25 — RSBI Calculator - Rapid Shallow Breathing Index
 
 Screenshot-first educational RSBI (`RsbiCalculator`, slug `rsbi-calculator-rapid-shallow-breathing-index`, catalog `6af46f12a27d8d1d4e9902f0`). RSBI = f / VT(L); fixture 20/400 mL → 50; share URL only; **No FX**. Registry + backend allowlist; Mongo active/developed; **indexable** false.

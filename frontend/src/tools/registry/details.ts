@@ -1580,6 +1580,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/lung-capacity/detail'),
   LungNoduleGrowthRateCalculator: () =>
     import('@/tools/calculators/lung-nodule-growth-rate/detail'),
+  Vision2020Calculator: () =>
+    import('@/tools/calculators/vision-2020/detail'),
   VitalCapacityCalculator: () =>
     import('@/tools/calculators/vital-capacity/detail'),
   CdCalculator: () => import('@/tools/calculators/cd/detail'),
