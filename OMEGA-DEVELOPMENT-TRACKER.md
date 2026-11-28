@@ -1,2 +1,2 @@
-﻿# OMEGA Development Tracker
-Resume: 6 tools done this session; Pending=60; Next=COVID-19 Mortality Risk Calculator; GitHub: NONE
+﻿Resume 7 tools; Pending=59; Next=COVID-19 Vaccine Production Calculator; GitHub NONE
+

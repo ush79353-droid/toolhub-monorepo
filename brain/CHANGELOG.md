@@ -6993,3 +6993,7 @@ px tsx --test …/bladder-volume/calculation.test.ts → 5/5 (5×4×3×0.81=48.6
 ## 2026-11-28 — Coronavirus Swiss Cheese
 - Shipped `coronavirus-protection-swiss-cheese-model` (`CoronavirusSwissCheeseCalculator`, `6af46f12a27d8d1d4e990333`). Qualitative layers only. `cf00a37d`/`0ee83c22`/(integ).
 
+
+## 2026-11-28 — COVID-19 Mortality Risk
+- Shipped `covid-19-mortality-risk-calculator` (`Covid19MortalityRiskCalculator`, `6af46f12a27d8d1d4e990334`). China CDC marginal CFRs only. `190c940f`/`30f60cc8`/(integ).
+

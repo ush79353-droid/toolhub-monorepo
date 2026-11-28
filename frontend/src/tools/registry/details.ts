@@ -48,10 +48,9 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/corrected-magnesium/detail'),
   CorrectedReticulocyteCountCalculator: () =>
     import('@/tools/calculators/corrected-reticulocyte-count/detail'),
-
-
+  Covid19MortalityRiskCalculator: () =>
+    import('@/tools/calculators/covid19-mortality-risk/detail'),
   CreatinineClearanceCalculator: () =>
-
     import('@/tools/calculators/creatinine-clearance/detail'),
   DaptCalculator: () => import('@/tools/calculators/dapt/detail'),
   DebtAvalancheCalculator: () =>

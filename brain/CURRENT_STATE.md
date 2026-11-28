@@ -1,4 +1,6 @@
-﻿> **2026-11-28:** Swiss Cheese coronavirus protection shipped (`CoronavirusSwissCheeseCalculator`, `6af46f12a27d8d1d4e990333`). Continue Pending. GitHub sync: none.
+﻿> **2026-11-28:** COVID-19 Mortality Risk shipped (`Covid19MortalityRiskCalculator`, `6af46f12a27d8d1d4e990334`). Continue Pending. GitHub sync: none.
+
+> **2026-11-28:** Swiss Cheese coronavirus protection shipped (`CoronavirusSwissCheeseCalculator`, `6af46f12a27d8d1d4e990333`). Continue Pending. GitHub sync: none.
 
 > **2026-11-28:** Biden's Vaccine Plan archival widget shipped (`BidensVaccinePlanCalculator`, `6af46f12a27d8d1d4e990305`). Continue Pending. GitHub sync: none.
 
@@ -1130,6 +1132,7 @@
 - **Profitability Index Calculator (`/tools/profitability-index-calculator`):** Live client-side PI calculator (`componentKey: 'ProfitabilityIndexCalculator'`, catalog `6af46f0fa27d8d1d4e9900b2`). Initial investment + PV of future cash flow → PI = PV ÷ investment; compact interpretation (PI >, =, < 1). Optional “PV unknown” tip (no invented cash-flow schedule). Denomination currency (PKR). Omega UI. `isDeveloped`/`isActive`/`indexable` true; embed on.
 
 - **Rule of 72 Calculator (/tools/rule-of-72-calculator):** Live client-side doubling estimator (componentKey: 'RuleOf72Calculator', catalog 6af46f10a27d8d1d4e9901bc). Bidirectional Increase %/period ? Doubling time periods via Rule of 72; exact compound comparison; no FX. Activated; **`indexable` left false**. Example: **8%** ? **9** periods.
+
 
 
 
