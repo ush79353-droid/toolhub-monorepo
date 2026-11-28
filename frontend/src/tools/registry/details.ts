@@ -94,6 +94,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   MewsScoreCalculator: () => import('@/tools/calculators/mews-score/detail'),
   MortalityRateCalculator: () =>
     import('@/tools/calculators/mortality-rate/detail'),
+  NedocsCalculator: () => import('@/tools/calculators/nedocs/detail'),
   DebtToAssetRatioCalculator: () =>
     import('@/tools/calculators/debt-to-asset-ratio/detail'),
   DebtToCapitalRatioCalculator: () =>

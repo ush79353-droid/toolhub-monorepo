@@ -1,3 +1,7 @@
+## 2026-11-28 — NEDOCS Calculator
+
+Screenshot-first Weiss NEDOCS (`NedocsCalculator`, slug `nedocs-calculator`, catalog `6af46f12a27d8d1d4e99031c`). Seven inputs; 0.93 admit boarding / 5.64 WR wait (Weiss binding); zero beds undefined; hrs|min; **No FX**. Mongo active; **indexable** false. Commits `7f74b6a4` / `338f79a6` / integration.
+
 ## 2026-11-28 — Mortality Rate Calculator
 
 Screenshot-first epidemiology rates (`MortalityRateCalculator`, slug `mortality-rate-calculator`, catalog `6af46f12a27d8d1d4e99033c`). Crude/specific ×K; infant ×1k; maternal ×100k; proportionate %; zero denom undefined; **No FX**. Mongo active; **indexable** false. Commits `2d8d87a0` / `de54db83` / integration.

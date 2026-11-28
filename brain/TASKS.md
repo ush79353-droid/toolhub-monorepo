@@ -316,6 +316,7 @@
 
 | ID | Description | Owner | Status | Relevant Files | Dependencies |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| `TOOL-845` | NEDOCS Calculator (`NedocsCalculator`); Weiss 2004; Mongo `6af46f12a27d8d1d4e99031c` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/nedocs/*`, `Tools/Completed/NEDOCS Calculator` | — |
 | `TOOL-844` | Mortality Rate Calculator (`MortalityRateCalculator`); crude/infant/maternal/proportionate; Mongo `6af46f12a27d8d1d4e99033c` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/mortality-rate/*`, `Tools/Completed/Mortality Rate Calculator` | — |
 | `TOOL-843` | MEWS Score Calculator (`MewsScoreCalculator`); Gardner-Thorpe urine MEWS; Mongo `6af46f12a27d8d1d4e99031b` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/mews-score/*`, `Tools/Completed/MEWS Score Calculator` | — |
 | `TOOL-842` | Max Vaccine Immunity Calculator (`MaxVaccineImmunityCalculator`); primary-series +14 d; Mongo `6af46f12a27d8d1d4e99033b` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/max-vaccine-immunity/*`, `Tools/Completed/Max Vaccine Immunity Calculator` | — |

@@ -54,6 +54,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'MaxVaccineImmunityCalculator',
   'MewsScoreCalculator',
   'MortalityRateCalculator',
+  'NedocsCalculator',
   'DebtToAssetRatioCalculator',
   'DebtToCapitalRatioCalculator',
   'DebtToEquityCalculator',
