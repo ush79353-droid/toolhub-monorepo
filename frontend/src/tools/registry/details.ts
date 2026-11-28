@@ -127,6 +127,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   SocialDistancingCoronavirusCalculator: () =>
     import('@/tools/calculators/social-distancing-coronavirus/detail'),
   SofaScoreCalculator: () => import('@/tools/calculators/sofa-score/detail'),
+  StandardDrinkCalculator: () =>
+    import('@/tools/calculators/standard-drink/detail'),
   DebtToAssetRatioCalculator: () =>
     import('@/tools/calculators/debt-to-asset-ratio/detail'),
   DebtToCapitalRatioCalculator: () =>

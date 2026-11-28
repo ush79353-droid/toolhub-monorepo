@@ -492,6 +492,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  StandardDrinkCalculator: lazyTool(() =>
+    import('@/tools/calculators/standard-drink/StandardDrinkCalculator').then(
+      (mod) => ({
+        default: mod.StandardDrinkCalculator,
+      }),
+    ),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'
