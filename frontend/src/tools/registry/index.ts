@@ -473,6 +473,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  SobrietyCalculator: lazyTool(() =>
+    import('@/tools/calculators/sobriety/SobrietyCalculator').then((mod) => ({
+      default: mod.SobrietyCalculator,
+    })),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'

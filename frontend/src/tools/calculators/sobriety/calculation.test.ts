@@ -24,14 +24,24 @@ assert.equal(
   0,
 );
 
+// Leap-day anniversary with month-end clamp: Feb 29 → next Feb 28 = 1 year.
 const leap = calculateSobriety({
   sobrietyDateIso: '2024-02-29',
   currentDateIso: '2025-02-28',
 });
 assert.ok(leap);
-assert.equal(leap.years, 0);
-assert.equal(leap.months, 11);
-assert.equal(leap.days, 30);
+assert.equal(leap.years, 1);
+assert.equal(leap.months, 0);
+assert.equal(leap.days, 0);
+
+const leapPartial = calculateSobriety({
+  sobrietyDateIso: '2024-02-29',
+  currentDateIso: '2025-02-27',
+});
+assert.ok(leapPartial);
+assert.equal(leapPartial.years, 0);
+assert.equal(leapPartial.months, 11);
+assert.ok(leapPartial.days >= 28);
 
 const monthEnd = calculateSobriety({
   sobrietyDateIso: '2024-01-31',

@@ -123,6 +123,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/shock-index/detail'),
   SmokingRecoveryCalculator: () =>
     import('@/tools/calculators/smoking-recovery/detail'),
+  SobrietyCalculator: () => import('@/tools/calculators/sobriety/detail'),
   DebtToAssetRatioCalculator: () =>
     import('@/tools/calculators/debt-to-asset-ratio/detail'),
   DebtToCapitalRatioCalculator: () =>
