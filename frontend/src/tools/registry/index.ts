@@ -423,6 +423,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PediatricGfrCalculator,
     })),
   ),
+  QsofaScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/qsofa-score/QsofaScoreCalculator').then(
+      (mod) => ({
+        default: mod.QsofaScoreCalculator,
+      }),
+    ),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'

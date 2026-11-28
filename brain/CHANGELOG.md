@@ -1,3 +1,7 @@
+## 2026-11-28 — qSOFA Score Calculator
+
+Screenshot-first Sepsis-3 qSOFA (`QsofaScoreCalculator`, slug `qsofa-score-calculator`, catalog `6af46f12a27d8d1d4e99031e`). GCS&lt;15 / RR≥22 / SBP≤100; 0–3; cut-point fixtures; unset until complete; **No FX**. Mongo active; **indexable** false. Commits `e04acb6a` / `2c69407a` / integration.
+
 ## 2026-11-28 — Pediatric GFR Calculator
 
 Screenshot-first legacy pediatric eGFR card (`PediatricGfrCalculator`, slug `pediatric-gfr-calculator-glomerular-filtration-rate`, catalog `6af46f12a27d8d1d4e990332`). Bedside 0.413×ht/SCr (100/1→41.3); CKiD CysC-only; combined Cr+CysC+BUN; partial inputs hide incomplete methods; **not U25**; **No FX**. Mongo active; **indexable** false. Commits `4ddcc25b` / `6f2ae4f9` / integration.

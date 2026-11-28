@@ -110,6 +110,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/pediatric-blood-volume/detail'),
   PediatricGfrCalculator: () =>
     import('@/tools/calculators/pediatric-gfr/detail'),
+  QsofaScoreCalculator: () =>
+    import('@/tools/calculators/qsofa-score/detail'),
   DebtToAssetRatioCalculator: () =>
     import('@/tools/calculators/debt-to-asset-ratio/detail'),
   DebtToCapitalRatioCalculator: () =>
