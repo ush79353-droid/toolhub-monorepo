@@ -55,6 +55,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'mortgage-refinance-calculator',
   'bag-calculator',
   'appliance-depreciation-calculator',
+  'appliance-wattage-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

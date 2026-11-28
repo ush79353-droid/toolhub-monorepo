@@ -1,3 +1,7 @@
+## 2026-11-28 — Appliance Wattage Calculator
+
+Screenshot-first energy tool (`ApplianceWattageCalculator`, slug `appliance-wattage-calculator`, catalog `6af46f19a27d8d1d4e990de3`, pillar null). Up to 10 appliances; W/kW; qty; hours/minutes; duty cycle; optional standby; tariff + fixed charges; denomination CurrencySelect (**No FX**); SVG bar + cost share; results table; 30 FAQs. Fixture: fridge 43.2 + TV 15 + fans 36 = 94.2 kWh @ $0.12 → $11.304. Mongo `isDeveloped: true`; **indexable** false. Tests ok.
+
 ## 2026-11-28 — Appliance Depreciation Calculator
 
 Screenshot-first valuation tool (`ApplianceDepreciationCalculator`, slug `appliance-depreciation-calculator`, catalog `6af46f19a27d8d1d4e990de2`, pillar null). Declining V=C(1−r)^t + straight-line residual floor; appliance rate/life defaults; schedule + SVG chart; denomination currency; 30 FAQs. Fixture: $1000 · 10% · 4 yr → $656.10. Mongo `isDeveloped: true`; **indexable** false. Tests ok.

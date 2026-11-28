@@ -1919,6 +1919,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/weighted-blanket/detail'),
   ApplianceDepreciationCalculator: () =>
     import('@/tools/calculators/appliance-depreciation/detail'),
+  ApplianceWattageCalculator: () =>
+    import('@/tools/calculators/appliance-wattage/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

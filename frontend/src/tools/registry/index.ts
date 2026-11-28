@@ -7115,6 +7115,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ApplianceDepreciationCalculator,
     })),
   ),
+  ApplianceWattageCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/appliance-wattage/ApplianceWattageCalculator'
+    ).then((mod) => ({
+      default: mod.ApplianceWattageCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

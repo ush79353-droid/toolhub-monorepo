@@ -1,5 +1,6 @@
 ﻿# Current Project State (`CURRENT_STATE.md`)
 
+> **2026-11-28 Appliance Wattage Calculator:** Live at `/tools/appliance-wattage-calculator` (`ApplianceWattageCalculator`, catalog `6af46f19a27d8d1d4e990de3`). Up to 10 appliances; W/kW; duty cycle; standby; tariff + denomination currency; SVG bar chart; results table; **indexable false**; pillar null. Fixture fridge/TV/fans → 94.2 kWh / $11.304.
 > **2026-11-28 Appliance Depreciation Calculator:** Live at `/tools/appliance-depreciation-calculator` (`ApplianceDepreciationCalculator`, catalog `6af46f19a27d8d1d4e990de2`). Declining/straight-line; appliance defaults; schedule/chart; denomination currency; SVG; **indexable false**; pillar null.
 > **2026-11-28 Weighted Blanket Calculator:** Live at `/tools/weighted-blanket-calculator` (`WeightedBlanketCalculator`, catalog `6af46f19a27d8d1d4e990e3d`). Single/couple; kg/lb; 7/10/12% prefs; retail size match; safety block; SVG; **indexable false**; pillar null.
 > **2026-11-28 Tie Length Calculator:** Live at `/tools/tie-length-calculator` (`TieLengthCalculator`, catalog `6af46f19a27d8d1d4e990e3c`). Height/collar/knot; tip position; quick + measurement modes; standard vs XL; SVG; **indexable false**; pillar null.
