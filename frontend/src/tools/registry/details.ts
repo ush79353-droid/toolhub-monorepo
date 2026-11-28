@@ -66,6 +66,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   DenverHivRiskScoreCalculator: () =>
     import('@/tools/calculators/denver-hiv-risk-score/detail'),
   DuditCalculator: () => import('@/tools/calculators/dudit/detail'),
+  EtgCalculator: () => import('@/tools/calculators/etg/detail'),
   DebtToAssetRatioCalculator: () =>
     import('@/tools/calculators/debt-to-asset-ratio/detail'),
   DebtToCapitalRatioCalculator: () =>

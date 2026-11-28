@@ -244,6 +244,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DuditCalculator,
     })),
   ),
+  EtgCalculator: lazyTool(() =>
+    import('@/tools/calculators/etg/EtgCalculator').then((mod) => ({
+      default: mod.EtgCalculator,
+    })),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'
