@@ -1,3 +1,7 @@
+## 2026-11-28 — SAPS II Calculator
+
+Screenshot-first Le Gall SAPS II (`SapsIiCalculator`, slug `saps-ii-calculator-simplified-acute-physiology-ii-score-calculator`, catalog `6af46f12a27d8d1d4e990320`). Full point table; conditional PaO₂/FiO₂; BUN/urea; mortality logit; default scheduled surgical; **No FX**. Mongo active; **indexable** false. Commits `207bbf86` / `7859d050` / integration.
+
 ## 2026-11-28 — Revised Trauma Score Calculator
 
 Screenshot-first Champion weighted RTS (`RevisedTraumaScoreCalculator`, slug `revised-trauma-score-calculator`, catalog `6af46f12a27d8d1d4e99031f`). GCS/SBP/RR coded 0–4; weighted 0.9368/0.7326/0.2908; 4/4/4→7.8408; triage sum noted; **No FX**. Mongo active; **indexable** false. Commits `7eaea363` / `0b02b886` / integration.

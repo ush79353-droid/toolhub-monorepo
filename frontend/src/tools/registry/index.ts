@@ -444,6 +444,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.RevisedTraumaScoreCalculator,
     })),
   ),
+  SapsIiCalculator: lazyTool(() =>
+    import('@/tools/calculators/saps-ii/SapsIiCalculator').then((mod) => ({
+      default: mod.SapsIiCalculator,
+    })),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'

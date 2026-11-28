@@ -116,6 +116,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/reopening-coronavirus/detail'),
   RevisedTraumaScoreCalculator: () =>
     import('@/tools/calculators/revised-trauma-score/detail'),
+  SapsIiCalculator: () => import('@/tools/calculators/saps-ii/detail'),
   DebtToAssetRatioCalculator: () =>
     import('@/tools/calculators/debt-to-asset-ratio/detail'),
   DebtToCapitalRatioCalculator: () =>
