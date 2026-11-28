@@ -297,6 +297,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HsiCalculator,
     })),
   ),
+  IchScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/ich-score/IchScoreCalculator').then((mod) => ({
+      default: mod.IchScoreCalculator,
+    })),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'
