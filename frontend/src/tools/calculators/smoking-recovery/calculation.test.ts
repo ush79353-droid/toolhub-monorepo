@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { addDaysToIsoDate } from '../loan/calculation';
 import {
+  addDaysToIsoDate,
   ANXIETY_PEAK_DAYS,
   calculateSmokingRecovery,
   diabetesOffsetYears,

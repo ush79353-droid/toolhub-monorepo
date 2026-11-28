@@ -1,4 +1,3 @@
-import { addDaysToIsoDate } from '../loan/calculation';
 import { findSmokingRecoveryCountry } from './countries';
 import type {
   LifeGainParts,
@@ -6,6 +5,19 @@ import type {
   SmokingRecoveryInput,
   SmokingRecoveryResult,
 } from './types';
+
+/** UTC calendar-day arithmetic (ISO YYYY-MM-DD). */
+export function addDaysToIsoDate(isoDate: string, daysToAdd: number): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate.trim());
+  if (!match) {
+    throw new Error(`Invalid ISO date "${isoDate}"`);
+  }
+  const year = Number(match[1]);
+  const monthIndex = Number(match[2]) - 1;
+  const day = Number(match[3]);
+  const utc = new Date(Date.UTC(year, monthIndex, day + daysToAdd));
+  return `${String(utc.getUTCFullYear()).padStart(4, '0')}-${String(utc.getUTCMonth() + 1).padStart(2, '0')}-${String(utc.getUTCDate()).padStart(2, '0')}`;
+}
 
 /** Screenshot / Omni withdrawal intervals from quit date (calendar days). */
 export const HEART_RATE_DROP_DAYS = 0;

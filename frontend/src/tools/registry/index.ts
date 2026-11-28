@@ -466,6 +466,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  SmokingRecoveryCalculator: lazyTool(() =>
+    import('@/tools/calculators/smoking-recovery/SmokingRecoveryCalculator').then(
+      (mod) => ({
+        default: mod.SmokingRecoveryCalculator,
+      }),
+    ),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'
