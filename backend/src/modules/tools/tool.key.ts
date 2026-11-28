@@ -659,6 +659,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'BicarbonateDeficitCalculator',
   'AcidBaseCalculator',
   'BabyEyeColorCalculator',
+  'BabyFormulaCalculator',
   'BaiCalculator',
   'BriCalculator',
   'WaistToHeightRatioCalculator',

@@ -6975,3 +6975,9 @@ px tsx --test …/bladder-volume/calculation.test.ts → 5/5 (5×4×3×0.81=48.6
 - **Summary:** Shipped Baby Eye Color on `baby-eye-color-calculator` (`BabyEyeColorCalculator`, `6af46f12a27d8d1d4e990327`). 3-allele Mendelian B>G>b; default brown×brown 75/18.75/6.25; blue×blue 100%. **No FX**. `tool:assign --set-active`; indexable false preserved.
 - **Commits:** `b8529f5b` / `023f2477` / (integration)
 
+
+## 2026-11-28 — Baby Formula Calculator (continuous Pending)
+
+- **Summary:** Shipped Baby Formula on `baby-formula-calculator` (`BabyFormulaCalculator`, `6af46f12a27d8d1d4e990328`). NHMRC/Stanford-style mL/kg bands; fixture 2 mo × 5 kg → 750 mL/day. **No FX**. `tool:assign --set-active`; indexable false preserved.
+- **Commits:** `c8c4ca71` / `bf172d4d` / (integration)
+
