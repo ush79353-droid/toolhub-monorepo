@@ -1,0 +1,65 @@
+import assert from 'node:assert/strict';
+import { calculateSobriety, totalDaysBetween } from './calculation';
+import { validateSobrietyInput } from './validation';
+
+assert.equal(
+  calculateSobriety({
+    sobrietyDateIso: '2026-11-25',
+    currentDateIso: '2026-11-25',
+  })?.years,
+  0,
+);
+assert.equal(
+  calculateSobriety({
+    sobrietyDateIso: '2026-11-25',
+    currentDateIso: '2026-11-25',
+  })?.months,
+  0,
+);
+assert.equal(
+  calculateSobriety({
+    sobrietyDateIso: '2026-11-25',
+    currentDateIso: '2026-11-25',
+  })?.days,
+  0,
+);
+
+const leap = calculateSobriety({
+  sobrietyDateIso: '2024-02-29',
+  currentDateIso: '2025-02-28',
+});
+assert.ok(leap);
+assert.equal(leap.years, 0);
+assert.equal(leap.months, 11);
+assert.equal(leap.days, 30);
+
+const monthEnd = calculateSobriety({
+  sobrietyDateIso: '2024-01-31',
+  currentDateIso: '2024-03-01',
+});
+assert.ok(monthEnd);
+assert.equal(monthEnd.years, 0);
+assert.equal(monthEnd.months, 1);
+assert.equal(monthEnd.days, 1);
+
+const year = calculateSobriety({
+  sobrietyDateIso: '2020-11-25',
+  currentDateIso: '2026-11-25',
+});
+assert.ok(year);
+assert.equal(year.years, 6);
+assert.equal(year.months, 0);
+assert.equal(year.days, 0);
+
+assert.equal(
+  validateSobrietyInput({
+    sobrietyDateIso: '2026-11-26',
+    currentDateIso: '2026-11-25',
+  }).result,
+  null,
+);
+
+// DST: UTC date-only totals ignore local clock shifts
+assert.equal(totalDaysBetween('2026-03-07', '2026-03-09'), 2);
+
+console.log('sobriety calculation.test.ts: ok');
