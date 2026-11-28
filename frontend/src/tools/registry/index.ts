@@ -232,6 +232,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DebtSnowballCalculator,
     })),
   ),
+  DenverHivRiskScoreCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/denver-hiv-risk-score/DenverHivRiskScoreCalculator'
+    ).then((mod) => ({
+      default: mod.DenverHivRiskScoreCalculator,
+    })),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'

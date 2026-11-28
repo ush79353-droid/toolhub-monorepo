@@ -1,2 +1,2 @@
-﻿Resume 8 tools; Pending=58; Next=Denver HIV Risk Score Calculator; GitHub NONE
+﻿Resume 9 tools; Pending=57; Next=DUDIT Calculator; GitHub NONE
 
