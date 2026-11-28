@@ -42,6 +42,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'FinneganCalculator',
   'GcsCalculator',
   'GirCalculator',
+  'HandSanitizerCoronavirusCalculator',
   'DebtToAssetRatioCalculator',
   'DebtToCapitalRatioCalculator',
   'DebtToEquityCalculator',

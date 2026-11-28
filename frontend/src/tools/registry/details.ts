@@ -75,6 +75,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   FinneganCalculator: () => import('@/tools/calculators/finnegan/detail'),
   GcsCalculator: () => import('@/tools/calculators/gcs/detail'),
   GirCalculator: () => import('@/tools/calculators/gir/detail'),
+  HandSanitizerCoronavirusCalculator: () =>
+    import('@/tools/calculators/hand-sanitizer-coronavirus/detail'),
   DebtToAssetRatioCalculator: () =>
     import('@/tools/calculators/debt-to-asset-ratio/detail'),
   DebtToCapitalRatioCalculator: () =>
