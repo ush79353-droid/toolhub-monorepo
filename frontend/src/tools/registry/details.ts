@@ -1909,6 +1909,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/silver-melt/detail'),
   SubscriptionWasteCalculator: () =>
     import('@/tools/calculators/subscription-waste/detail'),
+  SunglassesSizeCalculator: () =>
+    import('@/tools/calculators/sunglasses-size/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

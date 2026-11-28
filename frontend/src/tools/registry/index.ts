@@ -7080,6 +7080,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SubscriptionWasteCalculator,
     })),
   ),
+  SunglassesSizeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/sunglasses-size/SunglassesSizeCalculator'
+    ).then((mod) => ({
+      default: mod.SunglassesSizeCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

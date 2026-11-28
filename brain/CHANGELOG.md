@@ -1,3 +1,7 @@
+## 2026-11-28 — Sunglasses Size Calculator
+
+Screenshot-first sizing tool (`SunglassesSizeCalculator`, slug `sunglasses-size-calculator`, catalog `6af46f19a27d8d1d4e990e3a`, pillar null). Face/frame modes; N=2L+B; optional F=N+E; D=F−W; XS–XL chart; face-shape tips; SVG; 30 FAQs. Fixture: 52□18 → N=122; frame 140 → L. Mongo `isDeveloped: true`; **indexable** false. Tests ok.
+
 ## 2026-11-28 — Sock Size Calculator
 
 Screenshot-first sizing tool (`SockSizeCalculator`, slug `sock-size-calculator`, catalog `6af46f19a27d8d1d4e990e39`, pillar null). Adult woman/man + child sock ranges; US/UK/EU shoe sync via shoe chart; foot mm/cm/in; SVG; 30 FAQs. Fixture: women US 8 → sock 8–10 (M). Mongo `isDeveloped: true`; **indexable** false. Tests ok.
