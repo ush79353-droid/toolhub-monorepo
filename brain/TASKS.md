@@ -316,6 +316,7 @@
 
 | ID | Description | Owner | Status | Relevant Files | Dependencies |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| `TOOL-840` | Maintenance Fluids Calculator (`MaintenanceFluidsCalculator`); Holliday–Segar + 4–2–1; Mongo `6af46f12a27d8d1d4e99032c` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/maintenance-fluids/*`, `Tools/Completed/Maintenance Fluids Calculator` | — |
 | `TOOL-827` | Bicarbonate Deficit Calculator (`BicarbonateDeficitCalculator`); 0.5×kg×(desired−actual) mmol; registry wired; Mongo assign blocked (Atlas DNS); indexable false when assign retries | Cursor ($agentId) | Completed (activation pending Mongo) | `frontend/src/tools/calculators/bicarbonate-deficit/*` | Mongo Atlas DNS |
 | `TOOL-826` | Drops Per Minute Calculator (`DropsPerMinuteCalculator`); gtts/min; Mongo blocked | Cursor | Completed (activation pending Mongo) | `frontend/src/tools/calculators/drops-per-minute/*` | Mongo Atlas DNS |
 | `TOOL-825` | Waist to Hip Ratio Calculator (`WaistToHipRatioCalculator`); W÷H; Mongo blocked | Cursor | Completed (activation pending Mongo) | `frontend/src/tools/calculators/waist-to-hip/*` | Mongo Atlas DNS |

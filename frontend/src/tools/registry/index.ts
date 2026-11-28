@@ -326,6 +326,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.LrinecCalculator,
     })),
   ),
+  MaintenanceFluidsCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/maintenance-fluids/MaintenanceFluidsCalculator'
+    ).then((mod) => ({
+      default: mod.MaintenanceFluidsCalculator,
+    })),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'

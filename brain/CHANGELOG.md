@@ -1,3 +1,7 @@
+## 2026-11-28 — Maintenance Fluids Calculator
+
+Screenshot-first educational Holliday–Segar + 4–2–1 (`MaintenanceFluidsCalculator`, slug `maintenance-fluids-calculator`, catalog `6af46f12a27d8d1d4e99032c`). Weight kg|lb; daily mL/24h; hourly 4–2–1 (not daily÷24); educational 20 mL/kg bolus; fixture 20 kg → 1500 / 60; **No FX**. Mongo active; **indexable** false. Commits `35c6ff4e` / `d65323f7` / integration.
+
 ## 2026-11-28 — APACHE II Calculator
 
 Screenshot-first educational Knaus APACHE II (`ApacheIiCalculator`, slug `apache-ii-calculator`, catalog `6af46f12a27d8d1d4e990316`). APS+age+chronic health; FiO₂ branch PaO₂/A–a; acute RF doubles Cr; normal age&lt;45 → 0; **No FX**. Mongo active; **indexable** false. Commits `efa662ee` / `5949c1dc` / integration.

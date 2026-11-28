@@ -1,4 +1,6 @@
-﻿> **2026-11-28:** DUDIT shipped (`6af46f12a27d8d1d4e9902fc`). Continue Pending. GitHub: none.
+﻿> **2026-11-28:** Maintenance Fluids shipped (`MaintenanceFluidsCalculator`, `6af46f12a27d8d1d4e99032c`). Holliday–Segar + 4–2–1; 20 kg → 1500/60. Continue Pending. GitHub: none.
+
+> **2026-11-28:** DUDIT shipped (`6af46f12a27d8d1d4e9902fc`). Continue Pending. GitHub: none.
 
 > **2026-11-28:** Denver HIV Risk Score shipped (`6af46f12a27d8d1d4e990335`). Continue Pending. GitHub: none.
 

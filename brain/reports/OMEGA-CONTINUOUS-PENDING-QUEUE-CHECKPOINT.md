@@ -1,7 +1,6 @@
 ﻿# OMEGA Continuous Pending Queue Checkpoint
 Agent: cursor-agent-pending-composer-omega-20261128-0927 | GitHub: NOT PERFORMED
 
-## Stretch EtG→LRINEC (14 tools this segment after DUDIT)
-LRINEC UI d3ed5d09 Eng 5ea2046c Int pending → 6af46f12…031a
-Next: Lung Nodule Growth Rate Calculator
-Pending after LRINEC ~41 | Completed ~29 | Issued 0
+Maintenance Fluids: Completed — UI `35c6ff4e` / Engine `d65323f7` / Integration (pending this commit). Mongo `6af46f12a27d8d1d4e99032c` assigned MaintenanceFluidsCalculator; indexable false; isActive true.
+Next: Mask vs. No Mask Calculator (first Pending after claim).
+Pending~39 Completed~31 Progress 0 Issued 0

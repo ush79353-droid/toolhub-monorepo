@@ -85,6 +85,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   IssCalculator: () =>
     import('@/tools/calculators/injury-severity-score/detail'),
   LrinecCalculator: () => import('@/tools/calculators/lrinec/detail'),
+  MaintenanceFluidsCalculator: () =>
+    import('@/tools/calculators/maintenance-fluids/detail'),
   DebtToAssetRatioCalculator: () =>
     import('@/tools/calculators/debt-to-asset-ratio/detail'),
   DebtToCapitalRatioCalculator: () =>
