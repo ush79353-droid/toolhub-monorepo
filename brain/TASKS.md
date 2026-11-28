@@ -316,6 +316,7 @@
 
 | ID | Description | Owner | Status | Relevant Files | Dependencies |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| `TOOL-848` | NNT Calculator (`NntCalculator`); ARR/NNT/NNH; Mongo `6af46f12a27d8d1d4e99033d` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/nnt/*`, `Tools/Completed/NNT Calculator` | — |
 | `TOOL-847` | NIH Stroke Scale Calculator (`NihStrokeScaleCalculator`); NIHSS 0–42; Mongo `6af46f12a27d8d1d4e99031d` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/nih-stroke-scale/*`, `Tools/Completed/NIH Stroke Scale Calculator` | — |
 | `TOOL-846` | Newborn Hyperbilirubinemia Assessment (`NewbornHyperbilirubinemiaCalculator`); AAP 2004/Biligram; Mongo `6af46f12a27d8d1d4e99032d` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/newborn-hyperbilirubinemia/*`, `Tools/Completed/Newborn Hyperbilirubinemia Assessment Calculator` | — |
 | `TOOL-845` | NEDOCS Calculator (`NedocsCalculator`); Weiss 2004; Mongo `6af46f12a27d8d1d4e99031c` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/nedocs/*`, `Tools/Completed/NEDOCS Calculator` | — |

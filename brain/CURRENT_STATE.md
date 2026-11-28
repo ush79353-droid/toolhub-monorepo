@@ -1,4 +1,6 @@
-﻿> **2026-11-28:** NIH Stroke Scale shipped (`NihStrokeScaleCalculator`, `6af46f12a27d8d1d4e99031d`). 0–42 NIHSS. Continue Pending. GitHub: none.
+﻿> **2026-11-28:** NNT shipped (`NntCalculator`, `6af46f12a27d8d1d4e99033d`). 20% vs 10% → NNT 10. Continue Pending. GitHub: none.
+
+> **2026-11-28:** NIH Stroke Scale shipped (`NihStrokeScaleCalculator`, `6af46f12a27d8d1d4e99031d`). 0–42 NIHSS. Continue Pending. GitHub: none.
 
 > **2026-11-28:** Newborn Hyperbilirubinemia shipped (`NewbornHyperbilirubinemiaCalculator`, `6af46f12a27d8d1d4e99032d`). Historical AAP 2004/Biligram. Continue Pending. GitHub: none.
 

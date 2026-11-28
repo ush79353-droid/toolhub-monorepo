@@ -1,3 +1,7 @@
+## 2026-11-28 — NNT Calculator
+
+Screenshot-first NNT/NNH (`NntCalculator`, slug `nnt-calculator`, catalog `6af46f12a27d8d1d4e99033d`). Percent or counts; ARR; ceil(1/ARR); equal risks undefined; 20% vs 10% → NNT 10; **No FX**. Mongo active; **indexable** false. Commits `3b690867` / `91df4ae6` / integration.
+
 ## 2026-11-28 — NIH Stroke Scale Calculator
 
 Screenshot-first NIHSS (`NihStrokeScaleCalculator`, slug `nih-stroke-scale-calculator`, catalog `6af46f12a27d8d1d4e99031d`). 15 items; Select defaults; all-normal 0; max 42; UN excluded; bands 0/1–4/5–15/16–20/21–42; **No FX**. Mongo active; **indexable** false. Commits `aed893d9` / `65c6d89e` / integration.

@@ -380,6 +380,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.NihStrokeScaleCalculator,
     })),
   ),
+  NntCalculator: lazyTool(() =>
+    import('@/tools/calculators/nnt/NntCalculator').then((mod) => ({
+      default: mod.NntCalculator,
+    })),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'

@@ -57,6 +57,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'NedocsCalculator',
   'NewbornHyperbilirubinemiaCalculator',
   'NihStrokeScaleCalculator',
+  'NntCalculator',
   'DebtToAssetRatioCalculator',
   'DebtToCapitalRatioCalculator',
   'DebtToEquityCalculator',
