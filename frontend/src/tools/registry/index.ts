@@ -7169,6 +7169,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  DataUsageCalculator: lazyTool(() =>
+    import('@/tools/calculators/data-usage/DataUsageCalculator').then(
+      (mod) => ({
+        default: mod.DataUsageCalculator,
+      }),
+    ),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

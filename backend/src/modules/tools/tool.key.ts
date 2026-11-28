@@ -1201,6 +1201,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'BedSizeCalculator',
   'BlindSizeCalculator',
   'CordOfWoodCalculator',
+  'DataUsageCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

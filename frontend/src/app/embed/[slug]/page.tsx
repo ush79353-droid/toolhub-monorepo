@@ -63,6 +63,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'bed-size-calculator',
   'blind-size-calculator',
   'cord-of-wood-calculator',
+  'data-usage-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

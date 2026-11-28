@@ -1,3 +1,7 @@
+## 2026-11-28 — Data Usage Calculator
+
+Screenshot-first internet usage planner (`DataUsageCalculator`, slug `data-usage-calculator`, catalog `6af46f19a27d8d1d4e990dec`, pillar null). Video/music/gaming/social/calls/email/IoT/browse/downloads/cloud; decimal+binary units; plan utilization/overage/PAYG; doughnut + progress; denomination currency; 30 FAQs. Fixture: 3×2×30=180 video + 6.3 music + 18 gaming + 20 DL → 224.3 GB; 300/250@$2 → $150 bill. Mongo `isDeveloped: true`; **indexable** false. Tests ok.
+
 ## 2026-11-28 — Cord of Wood Calculator
 
 Screenshot-first firewood volume tool (`CordOfWoodCalculator`, slug `cord-of-wood-calculator`, catalog `6af46f19a27d8d1d4e990deb`, pillar null). V=L×H×W; full cords V/128; face cords via reference log depth; multi-stack; denomination cost + fees/tax; optional weight/energy; SVG; 30 FAQs. Fixture: 8×4×4 → 128 ft³ / 1 cord; 16 in face → ≈42.67 ft³ / 1 face; 128 ft³ → 3 face cords; 1.5×$300=$450. Mongo `isDeveloped: true`; **indexable** false. Tests ok.

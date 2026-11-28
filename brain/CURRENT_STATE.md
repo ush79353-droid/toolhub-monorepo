@@ -1,5 +1,6 @@
 ﻿# Current Project State (`CURRENT_STATE.md`)
 
+> **2026-11-28 Data Usage Calculator:** Live at `/tools/data-usage-calculator` (`DataUsageCalculator`, catalog `6af46f19a27d8d1d4e990dec`). Streaming/gaming/social/calls/email/IoT/browse/downloads/cloud; plan utilization + overage; doughnut chart; **No FX**; **indexable false**; pillar null. Fixture video 180 + music 6.3 + gaming 18 + DL 20 → 224.3 GB.
 > **2026-11-28 Cord of Wood Calculator:** Live at `/tools/cord-of-wood-calculator` (`CordOfWoodCalculator`, catalog `6af46f19a27d8d1d4e990deb`). V=LHW; full cords V/128; face cords by log depth; multi-stack; cost (**No FX**); SVG; **indexable false**; pillar null. Fixture 8×4×4 → 1 cord; 16 in face → Vf≈42.67.
 > **2026-11-28 Blind Size Calculator:** Live at `/tools/blind-size-calculator` (`BlindSizeCalculator`, catalog `6af46f19a27d8d1d4e990de9`). Inside/outside mount; 3×W/3×H; fractional in; mfr vs manual deduction; overlaps; SVG; **indexable false**; pillar null. Fixture Wmin 34.875 · Hmax 60.25; outside 39×65.
 > **2026-11-28 Bed Size Calculator:** Live at `/tools/bed-size-calculator` (`BedSizeCalculator`, catalog `6af46f19a27d8d1d4e990de8`). NA/UK/EU/AU charts; Lmin=H+C; width prefs; compare; room-fit; SVG; **indexable false**; pillar null. Fixture 180+15 cm → Lmin 195; Queen 152.4×203.2 cm.
