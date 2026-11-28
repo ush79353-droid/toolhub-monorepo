@@ -263,6 +263,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  FagerstromCalculator: lazyTool(() =>
+    import('@/tools/calculators/fagerstrom/FagerstromCalculator').then(
+      (mod) => ({
+        default: mod.FagerstromCalculator,
+      }),
+    ),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'

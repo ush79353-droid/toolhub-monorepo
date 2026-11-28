@@ -38,6 +38,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'EtgCalculator',
   'EventRiskCoronavirusCalculator',
   'ExclusivePumpingCalculator',
+  'FagerstromCalculator',
   'DebtToAssetRatioCalculator',
   'DebtToCapitalRatioCalculator',
   'DebtToEquityCalculator',

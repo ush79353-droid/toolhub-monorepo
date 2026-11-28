@@ -71,6 +71,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/event-risk-coronavirus/detail'),
   ExclusivePumpingCalculator: () =>
     import('@/tools/calculators/exclusive-pumping/detail'),
+  FagerstromCalculator: () => import('@/tools/calculators/fagerstrom/detail'),
   DebtToAssetRatioCalculator: () =>
     import('@/tools/calculators/debt-to-asset-ratio/detail'),
   DebtToCapitalRatioCalculator: () =>
