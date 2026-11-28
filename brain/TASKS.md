@@ -316,6 +316,7 @@
 
 | ID | Description | Owner | Status | Relevant Files | Dependencies |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| `TOOL-860` | Sepsis Calculator Sepsis-3 (`Sepsis3Calculator`); criteria screen; Mongo `6af46f12a27d8d1d4e990322` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/sepsis-3/*`, `Tools/Completed/Sepsis Calculator (Sepsis-3 Criteria)` | — |
 | `TOOL-859` | SCORAD Calculator (`ScoradCalculator`); A/5+7B/2+C; Mongo `6af46f12a27d8d1d4e990321` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/scorad/*`, `Tools/Completed/SCORAD Calculator - SCORing Atopic Dermatitis` | — |
 | `TOOL-858` | SAPS II Calculator (`SapsIiCalculator`); Le Gall + mortality logit; Mongo `6af46f12a27d8d1d4e990320` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/saps-ii/*`, `Tools/Completed/SAPS II Calculator Simplified Acute Physiology II Score Calculator` | — |
 | `TOOL-857` | Revised Trauma Score Calculator (`RevisedTraumaScoreCalculator`); weighted RTS; Mongo `6af46f12a27d8d1d4e99031f` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/revised-trauma-score/*`, `Tools/Completed/Revised Trauma Score Calculator` | — |

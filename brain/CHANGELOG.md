@@ -1,3 +1,7 @@
+## 2026-11-28 — Sepsis Calculator (Sepsis-3 Criteria)
+
+Screenshot-first Sepsis-3 decision screen (`Sepsis3Calculator`, slug `sepsis-calculator-sepsis-3-criteria`, catalog `6af46f12a27d8d1d4e990322`). qSOFA/SOFA bands, vasopressors, lactate ≤2 vs &gt;2; links to qSOFA+SOFA tools; **No FX**. Mongo active; **indexable** false. Commits `031c12fe` / `1dd37478` / integration.
+
 ## 2026-11-28 — SCORAD Calculator
 
 Screenshot-first SCORAD (`ScoradCalculator`, slug `scorad-calculator-scoring-atopic-dermatitis`, catalog `6af46f12a27d8d1d4e990321`). Rule-of-nines regional %; six intensity 0–3; pruritus/insomnia 0–10; A/5+7B/2+C max 103; mild/moderate/severe; **No FX**. Mongo active; **indexable** false. Commits `4ac48bb9` / `b09120db` / integration.

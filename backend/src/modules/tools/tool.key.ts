@@ -69,6 +69,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'RevisedTraumaScoreCalculator',
   'SapsIiCalculator',
   'ScoradCalculator',
+  'Sepsis3Calculator',
   'DebtToAssetRatioCalculator',
   'DebtToCapitalRatioCalculator',
   'DebtToEquityCalculator',

@@ -118,6 +118,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/revised-trauma-score/detail'),
   SapsIiCalculator: () => import('@/tools/calculators/saps-ii/detail'),
   ScoradCalculator: () => import('@/tools/calculators/scorad/detail'),
+  Sepsis3Calculator: () => import('@/tools/calculators/sepsis-3/detail'),
   DebtToAssetRatioCalculator: () =>
     import('@/tools/calculators/debt-to-asset-ratio/detail'),
   DebtToCapitalRatioCalculator: () =>

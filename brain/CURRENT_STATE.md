@@ -1,4 +1,6 @@
-﻿> **2026-11-28:** SCORAD shipped (`ScoradCalculator`, `6af46f12a27d8d1d4e990321`). A/5+7B/2+C; max 103. Continue Pending. GitHub: none.
+﻿> **2026-11-28:** Sepsis-3 Criteria shipped (`Sepsis3Calculator`, `6af46f12a27d8d1d4e990322`). Decision screen + qSOFA/SOFA links. Continue Pending. GitHub: none.
+
+> **2026-11-28:** SCORAD shipped (`ScoradCalculator`, `6af46f12a27d8d1d4e990321`). A/5+7B/2+C; max 103. Continue Pending. GitHub: none.
 
 > **2026-11-28:** SAPS II shipped (`SapsIiCalculator`, `6af46f12a27d8d1d4e990320`). Le Gall points + logit mortality. Continue Pending. GitHub: none.
 
