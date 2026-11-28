@@ -1,3 +1,7 @@
+## 2026-11-28 — Tie Length Calculator
+
+Screenshot-first sizing tool (`TieLengthCalculator`, slug `tie-length-calculator`, catalog `6af46f19a27d8d1d4e990e3c`, pillar null). Height/collar/knot; tip position; quick retail bands + measurement L≈2·torso+neck+knot; standard vs XL; SVG; 30 FAQs. Fixture: 175 cm average FIH → standard 145–150 cm. Mongo `isDeveloped: true`; **indexable** false. Tests ok.
+
 ## 2026-11-28 — Tablecloth Size Calculator
 
 Screenshot-first sizing tool (`TableclothSizeCalculator`, slug `tablecloth-size-calculator`, catalog `6af46f19a27d8d1d4e990e3b`, pillar null). Rect/square/round/oval; Lc=Lt+2D; floor D=H−C; oval ellipse area with bounding approx disclaimer; optional fabric hem/bolt fit; mm units; SVG; 30 FAQs. Fixture: 180×90+20 → 220×130 cm. Mongo `isDeveloped: true`; **indexable** false. Tests ok.

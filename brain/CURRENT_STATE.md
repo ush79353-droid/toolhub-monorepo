@@ -1,5 +1,6 @@
 ﻿# Current Project State (`CURRENT_STATE.md`)
 
+> **2026-11-28 Tie Length Calculator:** Live at `/tools/tie-length-calculator` (`TieLengthCalculator`, catalog `6af46f19a27d8d1d4e990e3c`). Height/collar/knot; tip position; quick + measurement modes; standard vs XL; SVG; **indexable false**; pillar null.
 > **2026-11-28 Tablecloth Size Calculator:** Live at `/tools/tablecloth-size-calculator` (`TableclothSizeCalculator`, catalog `6af46f19a27d8d1d4e990e3b`). Rect/square/round/oval; drop presets + floor-length; fabric cut/bolt; SVG; **indexable false**; pillar null.
 > **2026-11-28 Sunglasses Size Calculator:** Live at `/tools/sunglasses-size-calculator` (`SunglassesSizeCalculator`, catalog `6af46f19a27d8d1d4e990e3a`). Face/frame modes; N=2L+B; XS–XL; face-shape tips; SVG; **indexable false**; pillar null.
 > **2026-11-28 Sock Size Calculator:** Live at `/tools/sock-size-calculator` (`SockSizeCalculator`, catalog `6af46f19a27d8d1d4e990e39`). Adult woman/man + child sock ranges; shoe/foot inputs; SVG; **indexable false**; pillar null.
