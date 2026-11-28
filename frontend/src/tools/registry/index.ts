@@ -7202,6 +7202,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.EuiCalculator,
     })),
   ),
+  GasVsElectricDryerCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/gas-vs-electric-dryer/GasVsElectricDryerCalculator'
+    ).then((mod) => ({
+      default: mod.GasVsElectricDryerCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

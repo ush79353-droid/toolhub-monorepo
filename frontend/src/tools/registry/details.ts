@@ -1940,6 +1940,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   ElectricityCostSingleUsageCalculator: () =>
     import('@/tools/calculators/electricity-cost-single-usage/detail'),
   EuiCalculator: () => import('@/tools/calculators/eui/detail'),
+  GasVsElectricDryerCalculator: () =>
+    import('@/tools/calculators/gas-vs-electric-dryer/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

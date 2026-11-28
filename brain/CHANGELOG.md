@@ -1,3 +1,7 @@
+## 2026-11-28 — Gas vs Electric Dryer Calculator
+
+Screenshot-first operating-cost comparison (`GasVsElectricDryerCalculator`, slug `gas-vs-electric-dryer-calculator`, catalog `6af46f18a27d8d1d4e990d09`, pillar Gas Calculator `6af451d5a27d8d1d4e98fa01`). Electric E=P×t; gas elec+thermal; cycles/year = loads/week × 365.2425/7; W/kW; Btu/kBtu/therm/MJ/kWh; gas tariffs; long-term 1–10y; purchase payback; denomination (**No FX**); guide/20 FAQs. Fixture: 3 kW×1 h@$0.12 → $0.36/load; gas 0.3+6.448 kWh @$0.03 → $0.22944; ~260.89 loads → ~$93.92 vs ~$59.86 (~$34). Mongo `isDeveloped: true`; **indexable** false. Tests ok.
+
 ## 2026-11-28 — EUI Calculator – Energy Use Intensity
 
 Screenshot-first building intensity tool (`EuiCalculator`, slug `eui-calculator-energy-use-intensity`, catalog `6af46f19a27d8d1d4e990df1`, pillar null). EUI=E/A; reverse energy/area; kWh/MWh/MJ/GJ/Btu/kBtu/MMBtu/therm; m²/ft²; EUI unit conversions; building A/B compare; target EUI savings; building-type context (no fabricated benchmarks); guide/20 FAQs. Fixture: 200,000 kBtu / 10,000 ft² → 20 kBtu/ft²/year; 100 kWh/m² ≈ 31.7 kBtu/ft². Mongo `isDeveloped: true`; **indexable** false. Tests ok.
