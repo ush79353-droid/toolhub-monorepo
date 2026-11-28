@@ -91,6 +91,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/mask-vs-no-mask/detail'),
   MaxVaccineImmunityCalculator: () =>
     import('@/tools/calculators/max-vaccine-immunity/detail'),
+  MewsScoreCalculator: () => import('@/tools/calculators/mews-score/detail'),
   DebtToAssetRatioCalculator: () =>
     import('@/tools/calculators/debt-to-asset-ratio/detail'),
   DebtToCapitalRatioCalculator: () =>

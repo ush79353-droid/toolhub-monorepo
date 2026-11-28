@@ -347,6 +347,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MaxVaccineImmunityCalculator,
     })),
   ),
+  MewsScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/mews-score/MewsScoreCalculator').then(
+      (mod) => ({
+        default: mod.MewsScoreCalculator,
+      }),
+    ),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'

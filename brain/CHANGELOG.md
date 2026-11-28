@@ -1,3 +1,7 @@
+## 2026-11-28 — MEWS Score Calculator
+
+Screenshot-first surgical six-parameter MEWS with urine (`MewsScoreCalculator`, slug `mews-score-calculator`, catalog `6af46f12a27d8d1d4e99031b`). Gardner-Thorpe 2006 Table 1; normal → 0; AVPU voice → +1; **No FX**. Mongo active; **indexable** false. Commits `499044b9` / `aab87279` / integration.
+
 ## 2026-11-28 — Max Vaccine Immunity Calculator
 
 Screenshot-first historical primary-series estimator (`MaxVaccineImmunityCalculator`, slug `max-vaccine-immunity-calculator`, catalog `6af46f12a27d8d1d4e99033b`). Brands + CDC +14 d; Pfizer 21→day 35; Moderna 42; J&J 14; AZ requires dose-2 date; **No FX**. Mongo active; **indexable** false. Commits `1359daf2` / `eae90f80` / integration.
