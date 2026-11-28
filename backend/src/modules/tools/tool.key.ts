@@ -43,6 +43,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'GcsCalculator',
   'GirCalculator',
   'HandSanitizerCoronavirusCalculator',
+  'HsiCalculator',
   'DebtToAssetRatioCalculator',
   'DebtToCapitalRatioCalculator',
   'DebtToEquityCalculator',

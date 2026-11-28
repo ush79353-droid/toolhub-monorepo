@@ -77,6 +77,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   GirCalculator: () => import('@/tools/calculators/gir/detail'),
   HandSanitizerCoronavirusCalculator: () =>
     import('@/tools/calculators/hand-sanitizer-coronavirus/detail'),
+  HsiCalculator: () => import('@/tools/calculators/hsi/detail'),
   DebtToAssetRatioCalculator: () =>
     import('@/tools/calculators/debt-to-asset-ratio/detail'),
   DebtToCapitalRatioCalculator: () =>

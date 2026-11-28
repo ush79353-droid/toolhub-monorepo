@@ -292,6 +292,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HandSanitizerCoronavirusCalculator,
     })),
   ),
+  HsiCalculator: lazyTool(() =>
+    import('@/tools/calculators/hsi/HsiCalculator').then((mod) => ({
+      default: mod.HsiCalculator,
+    })),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'
