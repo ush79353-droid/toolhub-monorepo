@@ -69,6 +69,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   EtgCalculator: () => import('@/tools/calculators/etg/detail'),
   EventRiskCoronavirusCalculator: () =>
     import('@/tools/calculators/event-risk-coronavirus/detail'),
+  ExclusivePumpingCalculator: () =>
+    import('@/tools/calculators/exclusive-pumping/detail'),
   DebtToAssetRatioCalculator: () =>
     import('@/tools/calculators/debt-to-asset-ratio/detail'),
   DebtToCapitalRatioCalculator: () =>

@@ -256,6 +256,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  ExclusivePumpingCalculator: lazyTool(() =>
+    import('@/tools/calculators/exclusive-pumping/ExclusivePumpingCalculator').then(
+      (mod) => ({
+        default: mod.ExclusivePumpingCalculator,
+      }),
+    ),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'

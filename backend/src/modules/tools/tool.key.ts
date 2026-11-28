@@ -37,6 +37,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DuditCalculator',
   'EtgCalculator',
   'EventRiskCoronavirusCalculator',
+  'ExclusivePumpingCalculator',
   'DebtToAssetRatioCalculator',
   'DebtToCapitalRatioCalculator',
   'DebtToEquityCalculator',
