@@ -7122,6 +7122,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ApplianceWattageCalculator,
     })),
   ),
+  BackToSchoolCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/back-to-school/BackToSchoolCalculator'
+    ).then((mod) => ({
+      default: mod.BackToSchoolCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

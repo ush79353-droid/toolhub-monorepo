@@ -1,3 +1,7 @@
+## 2026-11-28 — Back to School Calculator
+
+Screenshot-first shopping budget tool (`BackToSchoolCalculator`, slug `back-to-school-calculator`, catalog `6af46f19a27d8d1d4e990de4`, pillar null). Clothing/electronics/shoes/supplies/misc; qty×price×(1−D) + fixed discount clamp; recurring misc periods; checklist + CSV; denomination CurrencySelect (**No FX**); SVG charts; 30 FAQs. Fixture: PKR 50,000 · 2 students · 45,000 spend → remaining 5,000 · 90% · 22,500/student. Mongo `isDeveloped: true`; **indexable** false. Tests ok.
+
 ## 2026-11-28 — Appliance Wattage Calculator
 
 Screenshot-first energy tool (`ApplianceWattageCalculator`, slug `appliance-wattage-calculator`, catalog `6af46f19a27d8d1d4e990de3`, pillar null). Up to 10 appliances; W/kW; qty; hours/minutes; duty cycle; optional standby; tariff + fixed charges; denomination CurrencySelect (**No FX**); SVG bar + cost share; results table; 30 FAQs. Fixture: fridge 43.2 + TV 15 + fans 36 = 94.2 kWh @ $0.12 → $11.304. Mongo `isDeveloped: true`; **indexable** false. Tests ok.

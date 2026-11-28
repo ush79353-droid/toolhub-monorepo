@@ -1921,6 +1921,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/appliance-depreciation/detail'),
   ApplianceWattageCalculator: () =>
     import('@/tools/calculators/appliance-wattage/detail'),
+  BackToSchoolCalculator: () =>
+    import('@/tools/calculators/back-to-school/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

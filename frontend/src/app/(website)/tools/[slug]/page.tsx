@@ -128,6 +128,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'bag-calculator',
   'appliance-depreciation-calculator',
   'appliance-wattage-calculator',
+  'back-to-school-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',
