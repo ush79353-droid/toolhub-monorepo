@@ -1929,6 +1929,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/bathroom-mirror/detail'),
   BeanBagFillingCalculator: () =>
     import('@/tools/calculators/bean-bag-filling/detail'),
+  BedSizeCalculator: () => import('@/tools/calculators/bed-size/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

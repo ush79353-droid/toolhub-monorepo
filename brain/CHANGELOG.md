@@ -1,3 +1,7 @@
+## 2026-11-28 — Bed Size Calculator
+
+Screenshot-first mattress sizing (`BedSizeCalculator`, slug `bed-size-calculator`, catalog `6af46f19a27d8d1d4e990de8`, pillar null). NA/UK/EU/AU charts; Lmin=H+C; width prefs; width/sleeper; area compare; optional room-fit; SVG; 30 FAQs. Fixture: 180+15→195 cm min; Queen 60×80 in = 152.4×203.2 cm; King−Queen area Δ 1280 in²; 190+20→210 excludes 80 in. Mongo `isDeveloped: true`; **indexable** false. Tests ok.
+
 ## 2026-11-28 — Bean Bag Filling Calculator
 
 Screenshot-first filling tool (`BeanBagFillingCalculator`, slug `bean-bag-filling-calculator`, catalog `6af46f19a27d8d1d4e990de7`, pillar null). Rect/cylinder/sphere/custom V; M=V×F×ρ; ⌈packages⌉; refill ΔF; optional cost; illustrative densities; SVG; 30 FAQs. Fixture: 70×60×50 cm · 20 kg/m³ · 100% · 1 kg packs → 0.21 m³ · 4.2 kg · buy 5; refill 50→85% → 1.47 kg. Mongo `isDeveloped: true`; **indexable** false. Tests ok.

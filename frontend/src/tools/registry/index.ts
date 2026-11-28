@@ -7150,6 +7150,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BeanBagFillingCalculator,
     })),
   ),
+  BedSizeCalculator: lazyTool(() =>
+    import('@/tools/calculators/bed-size/BedSizeCalculator').then((mod) => ({
+      default: mod.BedSizeCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
