@@ -1205,6 +1205,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DilutionRatioCalculator',
   'ElectricityCostCalculator',
   'ElectricityCostSingleUsageCalculator',
+  'EuiCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',
