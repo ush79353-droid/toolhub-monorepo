@@ -106,6 +106,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/pediatric-blood-pressure/detail'),
   PediatricBloodTransfusionVolumeCalculator: () =>
     import('@/tools/calculators/pediatric-blood-transfusion-volume/detail'),
+  PediatricBloodVolumeCalculator: () =>
+    import('@/tools/calculators/pediatric-blood-volume/detail'),
   DebtToAssetRatioCalculator: () =>
     import('@/tools/calculators/debt-to-asset-ratio/detail'),
   DebtToCapitalRatioCalculator: () =>

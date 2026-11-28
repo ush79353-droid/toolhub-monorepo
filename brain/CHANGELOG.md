@@ -1,3 +1,7 @@
+## 2026-11-28 — Pediatric Blood Volume Calculator
+
+Screenshot-first age-factor TBV (`PediatricBloodVolumeCalculator`, slug `pediatric-blood-volume-calculator`, catalog `6af46f12a27d8d1d4e990331`). Weight × 100/85/75/70/65 mL/kg; default child &gt;3 mo; ranges noted; **No FX**. Mongo active; **indexable** false. Commits `ecf9a973` / `90b44d1c` / integration.
+
 ## 2026-11-28 — Pediatric Blood Transfusion Volume Calculator
 
 Screenshot-first Davies factor-of-3 volume (`PediatricBloodTransfusionVolumeCalculator`, slug `pediatric-blood-transfusion-volume-calculator`, catalog `6af46f12a27d8d1d4e990330`). Weight kg/lb, ΔHb g/dL, product Hct % → mL; 10×1×3/0.60=50; reject Hct≤0; **No FX**. Mongo active; **indexable** false. Commits `5d350b4c` / `6553c3ae` / integration.

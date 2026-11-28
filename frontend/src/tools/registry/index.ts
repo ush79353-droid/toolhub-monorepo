@@ -409,6 +409,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PediatricBloodTransfusionVolumeCalculator,
     })),
   ),
+  PediatricBloodVolumeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/pediatric-blood-volume/PediatricBloodVolumeCalculator'
+    ).then((mod) => ({
+      default: mod.PediatricBloodVolumeCalculator,
+    })),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'
