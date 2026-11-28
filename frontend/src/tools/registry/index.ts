@@ -354,6 +354,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  MortalityRateCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/mortality-rate/MortalityRateCalculator'
+    ).then((mod) => ({
+      default: mod.MortalityRateCalculator,
+    })),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'

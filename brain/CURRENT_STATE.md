@@ -1,4 +1,6 @@
-﻿> **2026-11-28:** MEWS Score shipped (`MewsScoreCalculator`, `6af46f12a27d8d1d4e99031b`). Gardner-Thorpe urine MEWS. Continue Pending. GitHub: none.
+﻿> **2026-11-28:** Mortality Rate shipped (`MortalityRateCalculator`, `6af46f12a27d8d1d4e99033c`). Crude/infant/maternal/proportionate. Continue Pending. GitHub: none.
+
+> **2026-11-28:** MEWS Score shipped (`MewsScoreCalculator`, `6af46f12a27d8d1d4e99031b`). Gardner-Thorpe urine MEWS. Continue Pending. GitHub: none.
 
 > **2026-11-28:** Max Vaccine Immunity shipped (`MaxVaccineImmunityCalculator`, `6af46f12a27d8d1d4e99033b`). Pfizer on-schedule → day 35. Continue Pending. GitHub: none.
 

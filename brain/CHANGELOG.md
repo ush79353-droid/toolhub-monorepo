@@ -1,3 +1,7 @@
+## 2026-11-28 — Mortality Rate Calculator
+
+Screenshot-first epidemiology rates (`MortalityRateCalculator`, slug `mortality-rate-calculator`, catalog `6af46f12a27d8d1d4e99033c`). Crude/specific ×K; infant ×1k; maternal ×100k; proportionate %; zero denom undefined; **No FX**. Mongo active; **indexable** false. Commits `2d8d87a0` / `de54db83` / integration.
+
 ## 2026-11-28 — MEWS Score Calculator
 
 Screenshot-first surgical six-parameter MEWS with urine (`MewsScoreCalculator`, slug `mews-score-calculator`, catalog `6af46f12a27d8d1d4e99031b`). Gardner-Thorpe 2006 Table 1; normal → 0; AVPU voice → +1; **No FX**. Mongo active; **indexable** false. Commits `499044b9` / `aab87279` / integration.

@@ -316,6 +316,7 @@
 
 | ID | Description | Owner | Status | Relevant Files | Dependencies |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| `TOOL-844` | Mortality Rate Calculator (`MortalityRateCalculator`); crude/infant/maternal/proportionate; Mongo `6af46f12a27d8d1d4e99033c` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/mortality-rate/*`, `Tools/Completed/Mortality Rate Calculator` | — |
 | `TOOL-843` | MEWS Score Calculator (`MewsScoreCalculator`); Gardner-Thorpe urine MEWS; Mongo `6af46f12a27d8d1d4e99031b` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/mews-score/*`, `Tools/Completed/MEWS Score Calculator` | — |
 | `TOOL-842` | Max Vaccine Immunity Calculator (`MaxVaccineImmunityCalculator`); primary-series +14 d; Mongo `6af46f12a27d8d1d4e99033b` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/max-vaccine-immunity/*`, `Tools/Completed/Max Vaccine Immunity Calculator` | — |
 | `TOOL-841` | Mask vs. No Mask Calculator (`MaskVsNoMaskCalculator`); historical Re model; Mongo `6af46f12a27d8d1d4e99033a` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/mask-vs-no-mask/*`, `Tools/Completed/Mask vs. No Mask Calculator` | — |
