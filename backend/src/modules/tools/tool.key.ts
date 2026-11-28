@@ -58,6 +58,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'NewbornHyperbilirubinemiaCalculator',
   'NihStrokeScaleCalculator',
   'NntCalculator',
+  'PackYearCalculator',
   'DebtToAssetRatioCalculator',
   'DebtToCapitalRatioCalculator',
   'DebtToEquityCalculator',

@@ -385,6 +385,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.NntCalculator,
     })),
   ),
+  PackYearCalculator: lazyTool(() =>
+    import('@/tools/calculators/pack-year/PackYearCalculator').then((mod) => ({
+      default: mod.PackYearCalculator,
+    })),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'
