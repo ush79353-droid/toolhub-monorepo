@@ -7129,6 +7129,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BackToSchoolCalculator,
     })),
   ),
+  BalloonArchCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/balloon-arch/BalloonArchCalculator'
+    ).then((mod) => ({
+      default: mod.BalloonArchCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

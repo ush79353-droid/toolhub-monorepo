@@ -1,3 +1,7 @@
+## 2026-11-28 — Balloon Arch Calculator
+
+Screenshot-first décor tool (`BalloonArchCalculator`, slug `balloon-arch-calculator`, catalog `6af46f19a27d8d1d4e990de5`, pillar null). Half-ellipse (Ramanujan/2) / semicircle / measured length; regular S=kD and clustered S_factor×D; extras %; individual vs pack pricing; color largest-remainder; optional materials; SVG preview; denomination CurrencySelect (**No FX**); 30 FAQs. Fixture: 4×2 m semicircle · Ø20 cm · k=1 · 10% → 32+4=36 · PKR 900. Mongo `isDeveloped: true`; **indexable** false. Tests ok.
+
 ## 2026-11-28 — Back to School Calculator
 
 Screenshot-first shopping budget tool (`BackToSchoolCalculator`, slug `back-to-school-calculator`, catalog `6af46f19a27d8d1d4e990de4`, pillar null). Clothing/electronics/shoes/supplies/misc; qty×price×(1−D) + fixed discount clamp; recurring misc periods; checklist + CSV; denomination CurrencySelect (**No FX**); SVG charts; 30 FAQs. Fixture: PKR 50,000 · 2 students · 45,000 spend → remaining 5,000 · 90% · 22,500/student. Mongo `isDeveloped: true`; **indexable** false. Tests ok.

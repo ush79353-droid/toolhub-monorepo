@@ -1923,6 +1923,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/appliance-wattage/detail'),
   BackToSchoolCalculator: () =>
     import('@/tools/calculators/back-to-school/detail'),
+  BalloonArchCalculator: () =>
+    import('@/tools/calculators/balloon-arch/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>
