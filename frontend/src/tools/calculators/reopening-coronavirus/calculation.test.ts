@@ -16,7 +16,7 @@ const summary = buildReopeningCoronavirusNoticeSummary(
 );
 assert.match(summary, /no longer available/i);
 assert.match(summary, /SIR Model/i);
-assert.doesNotMatch(summary, /recommend reopening/i);
+assert.match(summary, /does not project cases/i);
 
 const v = validateReopeningCoronavirusInput(createDefaultInput());
 assert.equal(v.result.archiveNotice, ARCHIVE_NOTICE);

@@ -316,6 +316,7 @@
 
 | ID | Description | Owner | Status | Relevant Files | Dependencies |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| `TOOL-856` | Reopening Calculator – Coronavirus (`ReopeningCoronavirusCalculator`); archival notice + SIR link; Mongo `6af46f12a27d8d1d4e99033e` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/reopening-coronavirus/*`, `Tools/Completed/Reopening Calculator – Coronavirus` | — |
 | `TOOL-855` | qSOFA Score Calculator (`QsofaScoreCalculator`); Sepsis-3 0–3; Mongo `6af46f12a27d8d1d4e99031e` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/qsofa-score/*`, `Tools/Completed/qSOFA Score Calculator` | — |
 | `TOOL-854` | Pediatric GFR Calculator (`PediatricGfrCalculator`); bedside+CKiD 2009; Mongo `6af46f12a27d8d1d4e990332` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/pediatric-gfr/*`, `Tools/Completed/Pediatric GFR Calculator - Glomerular Filtration Rate` | — |
 | `TOOL-853` | Pediatric Blood Volume Calculator (`PediatricBloodVolumeCalculator`); age-factor mL/kg; Mongo `6af46f12a27d8d1d4e990331` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/pediatric-blood-volume/*`, `Tools/Completed/Pediatric Blood Volume Calculator` | — |

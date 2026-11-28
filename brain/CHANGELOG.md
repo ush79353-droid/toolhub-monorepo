@@ -1,3 +1,7 @@
+## 2026-11-28 — Reopening Calculator – Coronavirus
+
+Archival COVID reopening page (`ReopeningCoronavirusCalculator`, slug `reopening-calculator-coronavirus`, catalog `6af46f12a27d8d1d4e99033e`). Unavailable notice + related SIR link; no inputs/engine; **No FX**. Mongo active; **indexable** false. Commits `e6577289` / `22cef5fc` / integration.
+
 ## 2026-11-28 — qSOFA Score Calculator
 
 Screenshot-first Sepsis-3 qSOFA (`QsofaScoreCalculator`, slug `qsofa-score-calculator`, catalog `6af46f12a27d8d1d4e99031e`). GCS&lt;15 / RR≥22 / SBP≤100; 0–3; cut-point fixtures; unset until complete; **No FX**. Mongo active; **indexable** false. Commits `e04acb6a` / `2c69407a` / integration.

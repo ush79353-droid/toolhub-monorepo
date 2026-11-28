@@ -430,6 +430,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  ReopeningCoronavirusCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/reopening-coronavirus/ReopeningCoronavirusCalculator'
+    ).then((mod) => ({
+      default: mod.ReopeningCoronavirusCalculator,
+    })),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'
