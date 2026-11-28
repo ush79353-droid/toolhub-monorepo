@@ -1,3 +1,7 @@
+## 2026-11-28 — Ring Size Converter
+
+Screenshot-first sizing tool (`RingSizeConverter`, slug `ring-size-converter`, catalog `6af46f18a27d8d1d4e990cfc`, pillar `6af451d5a27d8d1d4e98f9ff`). C=πD; ISO-style chart US 3–13 with UK/EU/FR/DE/JP/CH; bidirectional known-size; nearest match; comparison table; SVG; 35 FAQs. Fixture: US 7 → UK N½. Mongo `isDeveloped: true`; **indexable** false. Tests ok.
+
 ## 2026-11-28 — Quilt Binding Calculator
 
 Screenshot-first quilting tool (`QuiltBindingCalculator`, slug `quilt-binding-calculator`, catalog `6af46f19a27d8d1d4e990e35`, pillar null). Straight-grain strips with join loss J; bias continuous √(Lb·S)×1.15 or individual F·√2; purchase rounding; SVG; 35 FAQs. Fixture: 60×80 · A12 · F42 · J2.5 · S2.5 → N=8 · 20 in ≈0.56 yd. Mongo `isDeveloped: true`; **indexable** false. Tests ok.

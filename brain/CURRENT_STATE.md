@@ -1,5 +1,6 @@
 ﻿# Current Project State (`CURRENT_STATE.md`)
 
+> **2026-11-28 Ring Size Converter:** Live at `/tools/ring-size-converter` (`RingSizeConverter`, catalog `6af46f18a27d8d1d4e990cfc`). Diameter/circ ↔ US/UK/EU/FR/DE/JP/CH chart; SVG; **indexable false**; pillar `6af451d5a27d8d1d4e98f9ff`.
 > **2026-11-28 Quilt Binding Calculator:** Live at `/tools/quilt-binding-calculator` (`QuiltBindingCalculator`, catalog `6af46f19a27d8d1d4e990e35`). Straight/bias; P=2(W+L); Lb=P+A; strips N; SVG; **indexable false**; pillar null.
 > **2026-11-28 Quilt Calculator:** Live at `/tools/quilt-calculator` (`QuiltCalculator`, catalog `6af46f19a27d8d1d4e990e36`). Backing/batting; Wr=Wq+2O; panels N with T=2S; non-directional rotate; SVG; **indexable false**; pillar null.
 > **2026-11-28 Pleated Skirt Calculator:** Live at `/tools/pleated-skirt-calculator` (`PleatedSkirtCalculator`, catalog `6af46f19a27d8d1d4e990e34`). Knife/box W+2ND; N=round(W/P); waistband; SVG; **indexable false**; pillar null.

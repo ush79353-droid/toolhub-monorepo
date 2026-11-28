@@ -1177,6 +1177,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'RetirementCalculator',
   'ReverseDueDateCalculator',
   'RevisedGenevaScoreCalculator',
+  'RingSizeConverter',
   'Rule2836Calculator',
   'RuleOf72Calculator',
   'SabbaticalCalculator',

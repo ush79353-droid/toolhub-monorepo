@@ -7011,6 +7011,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.RetirementCalculator,
     })),
   ),
+  RingSizeConverter: lazyTool(() =>
+    import('@/tools/calculators/ring-size/RingSizeConverter').then((mod) => ({
+      default: mod.RingSizeConverter,
+    })),
+  ),
   Rule2836Calculator: lazyTool(() =>
     import(
       '@/tools/calculators/rule-2836/Rule2836Calculator'
