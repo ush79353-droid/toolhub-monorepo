@@ -416,6 +416,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PediatricBloodVolumeCalculator,
     })),
   ),
+  PediatricGfrCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/pediatric-gfr/PediatricGfrCalculator'
+    ).then((mod) => ({
+      default: mod.PediatricGfrCalculator,
+    })),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'

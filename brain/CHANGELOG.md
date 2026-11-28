@@ -1,3 +1,7 @@
+## 2026-11-28 — Pediatric GFR Calculator
+
+Screenshot-first legacy pediatric eGFR card (`PediatricGfrCalculator`, slug `pediatric-gfr-calculator-glomerular-filtration-rate`, catalog `6af46f12a27d8d1d4e990332`). Bedside 0.413×ht/SCr (100/1→41.3); CKiD CysC-only; combined Cr+CysC+BUN; partial inputs hide incomplete methods; **not U25**; **No FX**. Mongo active; **indexable** false. Commits `4ddcc25b` / `6f2ae4f9` / integration.
+
 ## 2026-11-28 — Pediatric Blood Volume Calculator
 
 Screenshot-first age-factor TBV (`PediatricBloodVolumeCalculator`, slug `pediatric-blood-volume-calculator`, catalog `6af46f12a27d8d1d4e990331`). Weight × 100/85/75/70/65 mL/kg; default child &gt;3 mo; ranges noted; **No FX**. Mongo active; **indexable** false. Commits `ecf9a973` / `90b44d1c` / integration.

@@ -1,4 +1,6 @@
-﻿> **2026-11-28:** Pediatric Blood Volume shipped (`PediatricBloodVolumeCalculator`, `6af46f12a27d8d1d4e990331`). Age-factor mL/kg. Continue Pending. GitHub: none.
+﻿> **2026-11-28:** Pediatric GFR shipped (`PediatricGfrCalculator`, `6af46f12a27d8d1d4e990332`). Bedside 0.413 + CKiD 2009; not U25. Continue Pending. GitHub: none.
+
+> **2026-11-28:** Pediatric Blood Volume shipped (`PediatricBloodVolumeCalculator`, `6af46f12a27d8d1d4e990331`). Age-factor mL/kg. Continue Pending. GitHub: none.
 
 > **2026-11-28:** Pediatric Blood Transfusion Volume shipped (`PediatricBloodTransfusionVolumeCalculator`, `6af46f12a27d8d1d4e990330`). Davies ×3/Hct; 10×1×3/0.6=50 mL. Continue Pending. GitHub: none.
 

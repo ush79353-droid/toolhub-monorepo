@@ -316,6 +316,7 @@
 
 | ID | Description | Owner | Status | Relevant Files | Dependencies |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| `TOOL-854` | Pediatric GFR Calculator (`PediatricGfrCalculator`); bedside+CKiD 2009; Mongo `6af46f12a27d8d1d4e990332` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/pediatric-gfr/*`, `Tools/Completed/Pediatric GFR Calculator - Glomerular Filtration Rate` | — |
 | `TOOL-853` | Pediatric Blood Volume Calculator (`PediatricBloodVolumeCalculator`); age-factor mL/kg; Mongo `6af46f12a27d8d1d4e990331` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/pediatric-blood-volume/*`, `Tools/Completed/Pediatric Blood Volume Calculator` | — |
 | `TOOL-852` | Pediatric Blood Transfusion Volume Calculator (`PediatricBloodTransfusionVolumeCalculator`); Davies ×3/Hct; Mongo `6af46f12a27d8d1d4e990330` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/pediatric-blood-transfusion-volume/*`, `Tools/Completed/Pediatric Blood Transfusion Volume Calculator` | — |
 | `TOOL-851` | Pediatric Blood Pressure Calculator (`PediatricBloodPressureCalculator`); AAP 2017 + CDC height; Mongo `6af46f12a27d8d1d4e99032f` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/pediatric-blood-pressure/*`, `Tools/Completed/Pediatric Blood Pressure Calculator` | — |

@@ -1,7 +1,7 @@
 ﻿# OMEGA Continuous Pending Queue Checkpoint
 Agent: cursor-agent-pending-composer-omega-20261128-0927 | GitHub: NOT PERFORMED
 
-Pediatric Blood Volume — UI`ecf9a973` Eng`90b44d1c` Mongo`6af46f12a27d8d1d4e990331`
-Transfusion Vol — Integ`ee390ede` | BP — Integ`a881fe26` | PECARN — Integ`f15ba1ab`
-Pending~26 Completed~44 Issued 0 after finalize
+Pediatric GFR — UI`4ddcc25b` Eng`6f2ae4f9` Mongo`6af46f12a27d8d1d4e990332`
+PBV Integ`76beff87` | Transfusion`ee390ede` | BP`a881fe26`
+Pending~25 Completed~45 Issued 0 after finalize
 Temporary files cleaned: YES
