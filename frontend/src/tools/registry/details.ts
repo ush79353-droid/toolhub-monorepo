@@ -124,6 +124,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   SmokingRecoveryCalculator: () =>
     import('@/tools/calculators/smoking-recovery/detail'),
   SobrietyCalculator: () => import('@/tools/calculators/sobriety/detail'),
+  SocialDistancingCoronavirusCalculator: () =>
+    import('@/tools/calculators/social-distancing-coronavirus/detail'),
   DebtToAssetRatioCalculator: () =>
     import('@/tools/calculators/debt-to-asset-ratio/detail'),
   DebtToCapitalRatioCalculator: () =>

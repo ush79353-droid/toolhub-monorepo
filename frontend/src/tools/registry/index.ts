@@ -478,6 +478,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SobrietyCalculator,
     })),
   ),
+  SocialDistancingCoronavirusCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/social-distancing-coronavirus/SocialDistancingCoronavirusCalculator'
+    ).then((mod) => ({
+      default: mod.SocialDistancingCoronavirusCalculator,
+    })),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'
