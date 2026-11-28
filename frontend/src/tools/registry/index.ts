@@ -7101,6 +7101,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TieLengthCalculator,
     })),
   ),
+  WeightedBlanketCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/weighted-blanket/WeightedBlanketCalculator'
+    ).then((mod) => ({
+      default: mod.WeightedBlanketCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

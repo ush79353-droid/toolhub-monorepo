@@ -275,8 +275,8 @@ export function WeightedBlanketGuideArticle() {
           </Link>
         </li>
         <li>
-          <Link href="/tools/bmi-for-men" className="text-primary">
-            BMI for Men
+          <Link href="/tools/dress-size-calculator" className="text-primary">
+            Dress Size Calculator
           </Link>
         </li>
       </ul>

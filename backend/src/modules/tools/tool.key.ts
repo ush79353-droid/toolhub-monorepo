@@ -1191,6 +1191,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'SunglassesSizeCalculator',
   'TableclothSizeCalculator',
   'TieLengthCalculator',
+  'WeightedBlanketCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

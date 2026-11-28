@@ -152,6 +152,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'sunglasses-size-calculator',
   'tablecloth-size-calculator',
   'tie-length-calculator',
+  'weighted-blanket-calculator',
   'boat-loan-calculator',
   'boat-speed-calculator',
   'boost-horsepower-calculator',

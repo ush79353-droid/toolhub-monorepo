@@ -1915,6 +1915,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/tablecloth-size/detail'),
   TieLengthCalculator: () =>
     import('@/tools/calculators/tie-length/detail'),
+  WeightedBlanketCalculator: () =>
+    import('@/tools/calculators/weighted-blanket/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

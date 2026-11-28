@@ -1,3 +1,7 @@
+## 2026-11-28 — Weighted Blanket Calculator
+
+Screenshot-first sizing tool (`WeightedBlanketCalculator`, slug `weighted-blanket-calculator`, catalog `6af46f19a27d8d1d4e990e3d`, pillar null). Single/couple; W×P%; kg/lb; 7/10/12% + custom; commercial size match (lighter on tie); pediatric safety block; SVG; 30 FAQs. Fixture: 70 kg × 10% → 7 kg (~15 lb retail). Mongo `isDeveloped: true`; **indexable** false. Tests ok.
+
 ## 2026-11-28 — Tie Length Calculator
 
 Screenshot-first sizing tool (`TieLengthCalculator`, slug `tie-length-calculator`, catalog `6af46f19a27d8d1d4e990e3c`, pillar null). Height/collar/knot; tip position; quick retail bands + measurement L≈2·torso+neck+knot; standard vs XL; SVG; 30 FAQs. Fixture: 175 cm average FIH → standard 145–150 cm. Mongo `isDeveloped: true`; **indexable** false. Tests ok.
