@@ -1,3 +1,7 @@
+## 2026-11-28 — Blind Size Calculator
+
+Screenshot-first window blind sizing (`BlindSizeCalculator`, slug `blind-size-calculator`, catalog `6af46f19a27d8d1d4e990de9`, pillar null). Inside Wmin/Hmax; outside overlaps; mfr vs manual deduction (no universal cut); fractional inches; recess/diagonals; SVG; 30 FAQs. Fixture: 35.25/35/34.875 → Wmin 34.875 · ΔW 0.375; Hmax 60.25; outside 36+1.5+1.5=39 · 60+3+2=65. Mongo `isDeveloped: true`; **indexable** false. Tests ok.
+
 ## 2026-11-28 — Bed Size Calculator
 
 Screenshot-first mattress sizing (`BedSizeCalculator`, slug `bed-size-calculator`, catalog `6af46f19a27d8d1d4e990de8`, pillar null). NA/UK/EU/AU charts; Lmin=H+C; width prefs; width/sleeper; area compare; optional room-fit; SVG; 30 FAQs. Fixture: 180+15→195 cm min; Queen 60×80 in = 152.4×203.2 cm; King−Queen area Δ 1280 in²; 190+20→210 excludes 80 in. Mongo `isDeveloped: true`; **indexable** false. Tests ok.

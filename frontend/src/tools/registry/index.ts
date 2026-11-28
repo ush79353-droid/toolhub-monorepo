@@ -7155,6 +7155,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BedSizeCalculator,
     })),
   ),
+  BlindSizeCalculator: lazyTool(() =>
+    import('@/tools/calculators/blind-size/BlindSizeCalculator').then(
+      (mod) => ({
+        default: mod.BlindSizeCalculator,
+      }),
+    ),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

@@ -133,6 +133,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'bathroom-mirror-size-calculator',
   'bean-bag-filling-calculator',
   'bed-size-calculator',
+  'blind-size-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

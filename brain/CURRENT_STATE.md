@@ -1,5 +1,6 @@
 ﻿# Current Project State (`CURRENT_STATE.md`)
 
+> **2026-11-28 Blind Size Calculator:** Live at `/tools/blind-size-calculator` (`BlindSizeCalculator`, catalog `6af46f19a27d8d1d4e990de9`). Inside/outside mount; 3×W/3×H; fractional in; mfr vs manual deduction; overlaps; SVG; **indexable false**; pillar null. Fixture Wmin 34.875 · Hmax 60.25; outside 39×65.
 > **2026-11-28 Bed Size Calculator:** Live at `/tools/bed-size-calculator` (`BedSizeCalculator`, catalog `6af46f19a27d8d1d4e990de8`). NA/UK/EU/AU charts; Lmin=H+C; width prefs; compare; room-fit; SVG; **indexable false**; pillar null. Fixture 180+15 cm → Lmin 195; Queen 152.4×203.2 cm.
 > **2026-11-28 Bean Bag Filling Calculator:** Live at `/tools/bean-bag-filling-calculator` (`BeanBagFillingCalculator`, catalog `6af46f19a27d8d1d4e990de7`). Rect/cylinder/sphere/custom volume; density; fill %; packages ⌈N⌉; refill; optional cost; SVG; **indexable false**; pillar null. Fixture 70×60×50 cm · 20 kg/m³ → 4.2 kg · buy 5.
 > **2026-11-28 Bathroom Mirror Size Calculator:** Live at `/tools/bathroom-mirror-size-calculator` (`BathroomMirrorCalculator`, catalog `6af46f19a27d8d1d4e990de6`). Circular/rectangular/double; vanity/ceiling guidelines; SVG; **indexable false**; pillar null. Fixture 36×34×96 in → 32×38.4 in · bottom 40 · clearance 17.6.
