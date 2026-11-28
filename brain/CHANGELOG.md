@@ -1,3 +1,7 @@
+## 2026-11-28 — Cord of Wood Calculator
+
+Screenshot-first firewood volume tool (`CordOfWoodCalculator`, slug `cord-of-wood-calculator`, catalog `6af46f19a27d8d1d4e990deb`, pillar null). V=L×H×W; full cords V/128; face cords via reference log depth; multi-stack; denomination cost + fees/tax; optional weight/energy; SVG; 30 FAQs. Fixture: 8×4×4 → 128 ft³ / 1 cord; 16 in face → ≈42.67 ft³ / 1 face; 128 ft³ → 3 face cords; 1.5×$300=$450. Mongo `isDeveloped: true`; **indexable** false. Tests ok.
+
 ## 2026-11-28 — Blind Size Calculator
 
 Screenshot-first window blind sizing (`BlindSizeCalculator`, slug `blind-size-calculator`, catalog `6af46f19a27d8d1d4e990de9`, pillar null). Inside Wmin/Hmax; outside overlaps; mfr vs manual deduction (no universal cut); fractional inches; recess/diagonals; SVG; 30 FAQs. Fixture: 35.25/35/34.875 → Wmin 34.875 · ΔW 0.375; Hmax 60.25; outside 36+1.5+1.5=39 · 60+3+2=65. Mongo `isDeveloped: true`; **indexable** false. Tests ok.

@@ -1931,6 +1931,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/bean-bag-filling/detail'),
   BedSizeCalculator: () => import('@/tools/calculators/bed-size/detail'),
   BlindSizeCalculator: () => import('@/tools/calculators/blind-size/detail'),
+  CordOfWoodCalculator: () => import('@/tools/calculators/cord-of-wood/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

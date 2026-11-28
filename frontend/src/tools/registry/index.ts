@@ -7162,6 +7162,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  CordOfWoodCalculator: lazyTool(() =>
+    import('@/tools/calculators/cord-of-wood/CordOfWoodCalculator').then(
+      (mod) => ({
+        default: mod.CordOfWoodCalculator,
+      }),
+    ),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
