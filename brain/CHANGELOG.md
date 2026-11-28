@@ -1,3 +1,7 @@
+## 2026-11-28 — Tablecloth Size Calculator
+
+Screenshot-first sizing tool (`TableclothSizeCalculator`, slug `tablecloth-size-calculator`, catalog `6af46f19a27d8d1d4e990e3b`, pillar null). Rect/square/round/oval; Lc=Lt+2D; floor D=H−C; oval ellipse area with bounding approx disclaimer; optional fabric hem/bolt fit; mm units; SVG; 30 FAQs. Fixture: 180×90+20 → 220×130 cm. Mongo `isDeveloped: true`; **indexable** false. Tests ok.
+
 ## 2026-11-28 — Sunglasses Size Calculator
 
 Screenshot-first sizing tool (`SunglassesSizeCalculator`, slug `sunglasses-size-calculator`, catalog `6af46f19a27d8d1d4e990e3a`, pillar null). Face/frame modes; N=2L+B; optional F=N+E; D=F−W; XS–XL chart; face-shape tips; SVG; 30 FAQs. Fixture: 52□18 → N=122; frame 140 → L. Mongo `isDeveloped: true`; **indexable** false. Tests ok.

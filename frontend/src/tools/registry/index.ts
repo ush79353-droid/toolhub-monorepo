@@ -7087,6 +7087,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SunglassesSizeCalculator,
     })),
   ),
+  TableclothSizeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/tablecloth-size/TableclothSizeCalculator'
+    ).then((mod) => ({
+      default: mod.TableclothSizeCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
