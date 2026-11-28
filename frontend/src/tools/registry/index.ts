@@ -55,6 +55,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ApacheIiCalculator,
     })),
   ),
+  ApgarScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/apgar-score/ApgarScoreCalculator').then(
+      (mod) => ({
+        default: mod.ApgarScoreCalculator,
+      }),
+    ),
+  ),
   ArmyBodyFatCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/army-body-fat/ArmyBodyFatCalculator'

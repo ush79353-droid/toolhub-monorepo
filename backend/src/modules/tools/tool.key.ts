@@ -7,6 +7,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'AnorexicBmiCalculator',
   'AorticValveAreaCalculator',
   'ApacheIiCalculator',
+  'ApgarScoreCalculator',
   'ArmyBodyFatCalculator',
   'ArterialAgeCalculator',
   'AuditCCalculator',

@@ -1,4 +1,6 @@
-﻿# Current Project State (`CURRENT_STATE.md`)
+﻿> **2026-11-28 Continuous resume:** APGAR Score Calculator shipped (ApgarScoreCalculator, `6af46f12a27d8d1d4e990326`). Pulse ≥100 for 2 pts. Indexable false preserved. Next: Baby Eye Color. GitHub sync: none.
+
+# Current Project State (`CURRENT_STATE.md`)
 
 > **2026-11-28 New Pending batch:** Continuous development (`cursor-agent-pending-composer-omega-20261128-0248`). Initial Pending **70**. Completed so far: Vision 2020 + Adjusted Age. CREDITS_NOT_VERIFIABLE. GitHub sync: none.
 > **2026-11-28 Ultimate final:** Quiz FFMI catalog created+assigned (`6b09e0f92c40547bdc543c2e`); ordinary FFMI `…02a8` preserved. Frontend registry parse/details/ponderal/BSA fixes (`dac877bd`); FE+BE type-check/build **PASS**; HTTP smoke **56/56** Completed routes 200; DNS default SRV still EBADRESP (app fallback OK). Issued still 2 (Addiction + Metastatic). Reports: `OMEGA-ULTIMATE-FINAL-COMPLETION-REPORT.md` + runtime CSV + Mongo readback + git/issued packs. GitHub sync: none.
@@ -1118,6 +1120,7 @@
 - **Profitability Index Calculator (`/tools/profitability-index-calculator`):** Live client-side PI calculator (`componentKey: 'ProfitabilityIndexCalculator'`, catalog `6af46f0fa27d8d1d4e9900b2`). Initial investment + PV of future cash flow → PI = PV ÷ investment; compact interpretation (PI >, =, < 1). Optional “PV unknown” tip (no invented cash-flow schedule). Denomination currency (PKR). Omega UI. `isDeveloped`/`isActive`/`indexable` true; embed on.
 
 - **Rule of 72 Calculator (/tools/rule-of-72-calculator):** Live client-side doubling estimator (componentKey: 'RuleOf72Calculator', catalog 6af46f10a27d8d1d4e9901bc). Bidirectional Increase %/period ? Doubling time periods via Rule of 72; exact compound comparison; no FX. Activated; **`indexable` left false**. Example: **8%** ? **9** periods.
+
 
 
 

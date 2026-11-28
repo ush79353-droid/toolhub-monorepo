@@ -6963,3 +6963,9 @@ px tsx --test …/bladder-volume/calculation.test.ts → 5/5 (5×4×3×0.81=48.6
 
 
 
+
+## 2026-11-28 — APGAR Score Calculator (continuous Pending resume)
+
+- **Summary:** Shipped APGAR Score on catalog slug `apgar-score-calculator` (`ApgarScoreCalculator`, `6af46f12a27d8d1d4e990326`). Screenshot-first five radio groups; sum 0–10; unanswered ≠ zero; pulse 2 pts at ≥100 bpm (primary standard). **No FX**. `tool:assign --set-active`; **indexable preserved false**.
+- **Commits:** `f6a38b7f` / `0e0a0928` / (integration)
+
