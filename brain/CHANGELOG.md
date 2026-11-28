@@ -1,3 +1,7 @@
+## 2026-11-28 — Sock Size Calculator
+
+Screenshot-first sizing tool (`SockSizeCalculator`, slug `sock-size-calculator`, catalog `6af46f19a27d8d1d4e990e39`, pillar null). Adult woman/man + child sock ranges; US/UK/EU shoe sync via shoe chart; foot mm/cm/in; SVG; 30 FAQs. Fixture: women US 8 → sock 8–10 (M). Mongo `isDeveloped: true`; **indexable** false. Tests ok.
+
 ## 2026-11-28 — Shoe Size Conversion
 
 Screenshot-first sizing tool (`ShoeSizeConversionCalculator`, slug `shoe-size-conversion`, catalog `6af46f18a27d8d1d4e990d01`, pillar `6af451d5a27d8d1d4e98fa00`). Adult/child charts; US/UK/EU/JP + foot mm/cm/in; bidirectional source tracking; SVG measure; 30 FAQs. Fixture: US Men 9 → UK 8.5 · EU 42 · JP 27 · 270 mm. Mongo `isDeveloped: true`; **indexable** false. Tests ok.

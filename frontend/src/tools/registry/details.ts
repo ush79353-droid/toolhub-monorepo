@@ -1904,6 +1904,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/shoelace-length/detail'),
   ShoeSizeConversionCalculator: () =>
     import('@/tools/calculators/shoe-size-conversion/detail'),
+  SockSizeCalculator: () => import('@/tools/calculators/sock-size/detail'),
   SilverMeltCalculator: () =>
     import('@/tools/calculators/silver-melt/detail'),
   SubscriptionWasteCalculator: () =>

@@ -1,5 +1,6 @@
 ﻿# Current Project State (`CURRENT_STATE.md`)
 
+> **2026-11-28 Sock Size Calculator:** Live at `/tools/sock-size-calculator` (`SockSizeCalculator`, catalog `6af46f19a27d8d1d4e990e39`). Adult woman/man + child sock ranges; shoe/foot inputs; SVG; **indexable false**; pillar null.
 > **2026-11-28 Shoe Size Conversion:** Live at `/tools/shoe-size-conversion` (`ShoeSizeConversionCalculator`, catalog `6af46f18a27d8d1d4e990d01`). Adult/child US/UK/EU/JP + foot mm/cm/in; SVG; **indexable false**; pillar `6af451d5a27d8d1d4e98fa00`.
 > **2026-11-28 Shoelace Length Calculator:** Live at `/tools/shoelace-length-calculator` (`ShoelaceLengthCalculator`, catalog `6af46f19a27d8d1d4e990e38`). Criss-cross/straight-bar/ladder/over-under paths; H/V; free ends; standard lace ≥ estimate; SVG; **indexable false**; pillar null.
 > **2026-11-28 Ring Size Converter:** Live at `/tools/ring-size-converter` (`RingSizeConverter`, catalog `6af46f18a27d8d1d4e990cfc`). Diameter/circ ↔ US/UK/EU/FR/DE/JP/CH chart; SVG; **indexable false**; pillar `6af451d5a27d8d1d4e98f9ff`.
