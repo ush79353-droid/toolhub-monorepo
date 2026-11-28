@@ -695,6 +695,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'IchVolumeCalculator',
   'BetaStockCalculator',
   'BidensTaxPlanCalculator',
+  'BidensVaccinePlanCalculator',
   'BirthControlCalculator',
   'BirthWeightPercentileCalculator',
   'BlendedRateCalculator',

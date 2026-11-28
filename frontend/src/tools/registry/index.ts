@@ -4024,6 +4024,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BidensTaxPlanCalculator,
     })),
   ),
+  BidensVaccinePlanCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/bidens-vaccine-plan/BidensVaccinePlanCalculator'
+    ).then((mod) => ({
+      default: mod.BidensVaccinePlanCalculator,
+    })),
+  ),
   BirthControlCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/birth-control/BirthControlCalculator'

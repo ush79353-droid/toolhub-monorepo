@@ -1003,6 +1003,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/beta-stock/detail'),
   BidensTaxPlanCalculator: () =>
     import('@/tools/calculators/bidens-tax-plan/detail'),
+  BidensVaccinePlanCalculator: () =>
+    import('@/tools/calculators/bidens-vaccine-plan/detail'),
   BirthControlCalculator: () =>
     import('@/tools/calculators/birth-control/detail'),
   BirthWeightPercentileCalculator: () =>

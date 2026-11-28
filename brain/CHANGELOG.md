@@ -6985,3 +6985,7 @@ px tsx --test …/bladder-volume/calculation.test.ts → 5/5 (5×4×3×0.81=48.6
 ## 2026-11-28 — Baby's Milk Intake Calculator
 - Shipped `babys-milk-intake-calculator` (`BabysMilkIntakeCalculator`, `6af46f12a27d8d1d4e990329`). Table factors win over Omni example conflict. Commits `368210be`/`b1a8a356`/(integ).
 
+
+## 2026-11-28 — Biden's Vaccine Plan Calculator (archival)
+- Shipped `bidens-vaccine-plan-calculator` (`BidensVaccinePlanCalculator`, `6af46f12a27d8d1d4e990305`). Article-only archival notice; no live math. Commits `55de0c04`/`69b0b0ce`/(integ).
+
