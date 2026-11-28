@@ -1871,6 +1871,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/price-per-square-meter/detail'),
   ProductivityCalculator: () =>
     import('@/tools/calculators/productivity/detail'),
+  QuiltCalculator: () => import('@/tools/calculators/quilt/detail'),
   RcriCalculator: () => import('@/tools/calculators/rcri/detail'),
   ReceivablesTurnoverRatioCalculator: () =>
     import('@/tools/calculators/receivables-turnover-ratio/detail'),

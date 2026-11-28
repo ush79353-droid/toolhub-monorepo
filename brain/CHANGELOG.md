@@ -1,3 +1,7 @@
+## 2026-11-28 — Quilt Calculator
+
+Screenshot-first quilting tool (`QuiltCalculator`, slug `quilt-calculator`, catalog `6af46f19a27d8d1d4e990e36`, pillar null). Backing/batting; Wr/Lr with per-side overhang; panel N with T=2S (batting T=0); directional vs non-directional optimize; presets; purchase rounding; SVG; 40 FAQs. Fixture: 150×200 · O10 · B275 → 1×220 cm; 220 span · B110 · T2 → N=3. Mongo `isDeveloped: true`; **indexable** false. Tests ok.
+
 ## 2026-11-28 — Pleated Skirt Calculator
 
 Screenshot-first sewing tool (`PleatedSkirtCalculator`, slug `pleated-skirt-calculator`, catalog `6af46f19a27d8d1d4e990e34`, pillar null). Knife/box pleats; N=round(W/P); flat width W+2ND (full-depth 3:1); skirt L/W + waistband; optional panels; SVG; 40 FAQs. Fixture: 72 cm · P 6 → 12 pleats · 216 cm flat. Mongo `isDeveloped: true`; **indexable** false. Tests ok.

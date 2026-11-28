@@ -6945,6 +6945,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ProductivityCalculator,
     })),
   ),
+  QuiltCalculator: lazyTool(() =>
+    import('@/tools/calculators/quilt/QuiltCalculator').then((mod) => ({
+      default: mod.QuiltCalculator,
+    })),
+  ),
   RcriCalculator: lazyTool(() =>
     import('@/tools/calculators/rcri/RcriCalculator').then((mod) => ({
       default: mod.RcriCalculator,

@@ -1167,6 +1167,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PricePerSquareFootCalculator',
   'PricePerSquareMeterCalculator',
   'ProductivityCalculator',
+  'QuiltCalculator',
   'RcriCalculator',
   'ReceivablesTurnoverRatioCalculator',
   'RepaymentCalculator',
