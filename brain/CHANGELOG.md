@@ -6989,3 +6989,7 @@ px tsx --test …/bladder-volume/calculation.test.ts → 5/5 (5×4×3×0.81=48.6
 ## 2026-11-28 — Biden's Vaccine Plan Calculator (archival)
 - Shipped `bidens-vaccine-plan-calculator` (`BidensVaccinePlanCalculator`, `6af46f12a27d8d1d4e990305`). Article-only archival notice; no live math. Commits `55de0c04`/`69b0b0ce`/(integ).
 
+
+## 2026-11-28 — Coronavirus Swiss Cheese
+- Shipped `coronavirus-protection-swiss-cheese-model` (`CoronavirusSwissCheeseCalculator`, `6af46f12a27d8d1d4e990333`). Qualitative layers only. `cf00a37d`/`0ee83c22`/(integ).
+

@@ -157,6 +157,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CorrectedCalciumCalculator,
     })),
   ),
+  CoronavirusSwissCheeseCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/coronavirus-swiss-cheese/CoronavirusSwissCheeseCalculator'
+    ).then((mod) => ({
+      default: mod.CoronavirusSwissCheeseCalculator,
+    })),
+  ),
   CorrectedMagnesiumCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/corrected-magnesium/CorrectedMagnesiumCalculator'

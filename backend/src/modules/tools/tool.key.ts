@@ -22,6 +22,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'CarboplatinCalculator',
   'CefdinirDoseCalculator',
   'CorrectedCalciumCalculator',
+  'CoronavirusSwissCheeseCalculator',
   'CorrectedMagnesiumCalculator',
   'CorrectedReticulocyteCountCalculator',
   'CreatinineClearanceCalculator',
