@@ -1,3 +1,7 @@
+## 2026-11-28 — PECARN Calculator
+
+Screenshot-first PECARN ciTBI rule (`PecarnCalculator`, slug `pecarn-calculator`, catalog `6af46f12a27d8d1d4e99032e`). Age &lt;2 / ≥2 trees; high then intermediate; observation vs CT for intermediate; incomplete ≠ low risk; **No FX**. Mongo active; **indexable** false. Commits `6f8a2412` / `47544034` / integration.
+
 ## 2026-11-28 — Pack Year Calculator
 
 Screenshot-first pack-years (`PackYearCalculator`, slug `pack-year-calculator`, catalog `6af46f12a27d8d1d4e990301`). cigs/day × years ÷ pack size (default 20); collapsed pack details; 10/20y → 10; **No FX**. Mongo active; **indexable** false. Commits `7968060b` / `271eac96` / integration.

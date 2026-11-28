@@ -390,6 +390,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PackYearCalculator,
     })),
   ),
+  PecarnCalculator: lazyTool(() =>
+    import('@/tools/calculators/pecarn/PecarnCalculator').then((mod) => ({
+      default: mod.PecarnCalculator,
+    })),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'

@@ -1,4 +1,6 @@
-﻿> **2026-11-28:** Pack Year shipped (`PackYearCalculator`, `6af46f12a27d8d1d4e990301`). 10/day×20y→10. Continue Pending. GitHub: none.
+﻿> **2026-11-28:** PECARN shipped (`PecarnCalculator`, `6af46f12a27d8d1d4e99032e`). Kuppermann trees. Continue Pending. GitHub: none.
+
+> **2026-11-28:** Pack Year shipped (`PackYearCalculator`, `6af46f12a27d8d1d4e990301`). 10/day×20y→10. Continue Pending. GitHub: none.
 
 > **2026-11-28:** NNT shipped (`NntCalculator`, `6af46f12a27d8d1d4e99033d`). 20% vs 10% → NNT 10. Continue Pending. GitHub: none.
 

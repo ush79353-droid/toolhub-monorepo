@@ -101,6 +101,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/nih-stroke-scale/detail'),
   NntCalculator: () => import('@/tools/calculators/nnt/detail'),
   PackYearCalculator: () => import('@/tools/calculators/pack-year/detail'),
+  PecarnCalculator: () => import('@/tools/calculators/pecarn/detail'),
   DebtToAssetRatioCalculator: () =>
     import('@/tools/calculators/debt-to-asset-ratio/detail'),
   DebtToCapitalRatioCalculator: () =>
