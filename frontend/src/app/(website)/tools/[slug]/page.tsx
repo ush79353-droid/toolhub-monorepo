@@ -147,6 +147,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'quilt-binding-calculator',
   'ring-size-converter',
   'shoelace-length-calculator',
+  'shoe-size-conversion',
   'boat-loan-calculator',
   'boat-speed-calculator',
   'boost-horsepower-calculator',

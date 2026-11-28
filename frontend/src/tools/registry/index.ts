@@ -7047,6 +7047,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ShoelaceLengthCalculator,
     })),
   ),
+  ShoeSizeConversionCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/shoe-size-conversion/ShoeSizeConversionCalculator'
+    ).then((mod) => ({
+      default: mod.ShoeSizeConversionCalculator,
+    })),
+  ),
   ScrapSilverCalculator: lazyTool(() =>
     import('@/tools/calculators/scrap-silver/ScrapSilverCalculator').then(
       (mod) => ({

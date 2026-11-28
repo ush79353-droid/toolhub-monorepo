@@ -1,5 +1,6 @@
 ﻿# Current Project State (`CURRENT_STATE.md`)
 
+> **2026-11-28 Shoe Size Conversion:** Live at `/tools/shoe-size-conversion` (`ShoeSizeConversionCalculator`, catalog `6af46f18a27d8d1d4e990d01`). Adult/child US/UK/EU/JP + foot mm/cm/in; SVG; **indexable false**; pillar `6af451d5a27d8d1d4e98fa00`.
 > **2026-11-28 Shoelace Length Calculator:** Live at `/tools/shoelace-length-calculator` (`ShoelaceLengthCalculator`, catalog `6af46f19a27d8d1d4e990e38`). Criss-cross/straight-bar/ladder/over-under paths; H/V; free ends; standard lace ≥ estimate; SVG; **indexable false**; pillar null.
 > **2026-11-28 Ring Size Converter:** Live at `/tools/ring-size-converter` (`RingSizeConverter`, catalog `6af46f18a27d8d1d4e990cfc`). Diameter/circ ↔ US/UK/EU/FR/DE/JP/CH chart; SVG; **indexable false**; pillar `6af451d5a27d8d1d4e98f9ff`.
 > **2026-11-28 Quilt Binding Calculator:** Live at `/tools/quilt-binding-calculator` (`QuiltBindingCalculator`, catalog `6af46f19a27d8d1d4e990e35`). Straight/bias; P=2(W+L); Lb=P+A; strips N; SVG; **indexable false**; pillar null.

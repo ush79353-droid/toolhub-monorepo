@@ -1184,6 +1184,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ScrapGoldCalculator',
   'ScrapSilverCalculator',
   'ShoelaceLengthCalculator',
+  'ShoeSizeConversionCalculator',
   'SilverMeltCalculator',
   'SubscriptionWasteCalculator',
   'TotalAssetTurnoverCalculator',

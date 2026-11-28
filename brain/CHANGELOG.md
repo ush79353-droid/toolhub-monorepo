@@ -1,3 +1,7 @@
+## 2026-11-28 — Shoe Size Conversion
+
+Screenshot-first sizing tool (`ShoeSizeConversionCalculator`, slug `shoe-size-conversion`, catalog `6af46f18a27d8d1d4e990d01`, pillar `6af451d5a27d8d1d4e98fa00`). Adult/child charts; US/UK/EU/JP + foot mm/cm/in; bidirectional source tracking; SVG measure; 30 FAQs. Fixture: US Men 9 → UK 8.5 · EU 42 · JP 27 · 270 mm. Mongo `isDeveloped: true`; **indexable** false. Tests ok.
+
 ## 2026-11-28 — Shoelace Length Calculator
 
 Screenshot-first everyday-life tool (`ShoelaceLengthCalculator`, slug `shoelace-length-calculator`, catalog `6af46f19a27d8d1d4e990e38`, pillar null). Path engine: criss-cross H+2(N−1)D; straight-bar N·H+(N−1)·V; ladder N·H+2(N−1)·V; over-under = criss-cross projected; free ends F; standard lace ≥ estimate; SVG; 30 FAQs. Fixture: N6 · H5 · V2 · F30 cm criss-cross ≈ 88.85 → 90 cm. Mongo `isDeveloped: true`; **indexable** false. Tests ok.
