@@ -47,6 +47,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'IchScoreCalculator',
   'IncidenceRateCalculator',
   'SirModelCalculator',
+  'IssCalculator',
   'DebtToAssetRatioCalculator',
   'DebtToCapitalRatioCalculator',
   'DebtToEquityCalculator',

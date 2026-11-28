@@ -314,6 +314,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SirCalculator,
     })),
   ),
+  IssCalculator: lazyTool(() =>
+    import('@/tools/calculators/injury-severity-score/IssCalculator').then(
+      (mod) => ({
+        default: mod.IssCalculator,
+      }),
+    ),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'
