@@ -1,3 +1,7 @@
+## 2026-11-28 — Electricity Cost Calculator
+
+Screenshot-first energy bill tool (`ElectricityCostCalculator`, slug `electricity-cost-calculator`, catalog `6af46f19a27d8d1d4e990def`, pillar null). E=P×t/1000; C=E×R; reverse P/t/R/E; schedule projections; multi-appliance + standby; flat/tiered/TOU tariffs; fixed/tax/surcharge; denomination currency (**No FX**); bar charts; guide/25 FAQs. Fixture: 100 W×10 h×50 → 1 kWh/50; 1500 W×4×40 → 6/240; reverse P=1000 W; tiered 250 kWh → 7000. Mongo `isDeveloped: true`; **indexable** false. Tests ok.
+
 ## 2026-11-28 — Dilution Ratio Calculator
 
 Screenshot-first mixing tool (`DilutionRatioCalculator`, slug `dilution-ratio-calculator`, catalog `6af46f19a27d8d1d4e990dee`, pillar null). Concentrate:solvent vs concentrate:final; modes from final/concentrate/solvent/volumes/DF; presets + custom; multi volume units; %; simplify; chart CSV; mixing instructions + safety; guide/25 FAQs. Fixture: 1:4 c:s @1000 mL → 200/800; 1:5 c:f same; reverse 500 mL @1:4 → 2500/2000; 250:750 → 1:3 / 25%/75%; DF=10; 1 US gal=3.785411784 L. Mongo `isDeveloped: true`; **indexable** false. Tests ok.

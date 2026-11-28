@@ -7183,6 +7183,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  ElectricityCostCalculator: lazyTool(() =>
+    import('@/tools/calculators/electricity-cost/ElectricityCostCalculator').then(
+      (mod) => ({
+        default: mod.ElectricityCostCalculator,
+      }),
+    ),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

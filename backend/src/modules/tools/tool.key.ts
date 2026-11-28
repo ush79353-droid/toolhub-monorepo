@@ -1203,6 +1203,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'CordOfWoodCalculator',
   'DataUsageCalculator',
   'DilutionRatioCalculator',
+  'ElectricityCostCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

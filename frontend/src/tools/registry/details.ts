@@ -1935,6 +1935,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   DataUsageCalculator: () => import('@/tools/calculators/data-usage/detail'),
   DilutionRatioCalculator: () =>
     import('@/tools/calculators/dilution-ratio/detail'),
+  ElectricityCostCalculator: () =>
+    import('@/tools/calculators/electricity-cost/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>
