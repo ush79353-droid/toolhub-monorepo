@@ -74,6 +74,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'SmokingRecoveryCalculator',
   'SobrietyCalculator',
   'SocialDistancingCoronavirusCalculator',
+  'SofaScoreCalculator',
   'DebtToAssetRatioCalculator',
   'DebtToCapitalRatioCalculator',
   'DebtToEquityCalculator',

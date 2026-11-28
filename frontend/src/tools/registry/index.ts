@@ -485,6 +485,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SocialDistancingCoronavirusCalculator,
     })),
   ),
+  SofaScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/sofa-score/SofaScoreCalculator').then(
+      (mod) => ({
+        default: mod.SofaScoreCalculator,
+      }),
+    ),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'

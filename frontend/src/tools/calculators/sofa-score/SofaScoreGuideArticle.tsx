@@ -46,7 +46,7 @@ export function SofaScoreGuideArticle() {
           </Link>{' '}
           and{' '}
           <Link
-            href="/tools/sepsis-calculator-sepsis-3"
+            href="/tools/sepsis-calculator-sepsis-3-criteria"
             className="font-medium text-primary underline-offset-2 hover:underline"
           >
             Sepsis-3
