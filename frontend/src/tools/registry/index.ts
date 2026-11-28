@@ -7108,6 +7108,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.WeightedBlanketCalculator,
     })),
   ),
+  ApplianceDepreciationCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/appliance-depreciation/ApplianceDepreciationCalculator'
+    ).then((mod) => ({
+      default: mod.ApplianceDepreciationCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

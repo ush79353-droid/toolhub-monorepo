@@ -1,3 +1,7 @@
+## 2026-11-28 — Appliance Depreciation Calculator
+
+Screenshot-first valuation tool (`ApplianceDepreciationCalculator`, slug `appliance-depreciation-calculator`, catalog `6af46f19a27d8d1d4e990de2`, pillar null). Declining V=C(1−r)^t + straight-line residual floor; appliance rate/life defaults; schedule + SVG chart; denomination currency; 30 FAQs. Fixture: $1000 · 10% · 4 yr → $656.10. Mongo `isDeveloped: true`; **indexable** false. Tests ok.
+
 ## 2026-11-28 — Weighted Blanket Calculator
 
 Screenshot-first sizing tool (`WeightedBlanketCalculator`, slug `weighted-blanket-calculator`, catalog `6af46f19a27d8d1d4e990e3d`, pillar null). Single/couple; W×P%; kg/lb; 7/10/12% + custom; commercial size match (lighter on tie); pediatric safety block; SVG; 30 FAQs. Fixture: 70 kg × 10% → 7 kg (~15 lb retail). Mongo `isDeveloped: true`; **indexable** false. Tests ok.
