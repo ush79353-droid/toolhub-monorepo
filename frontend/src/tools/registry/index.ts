@@ -373,6 +373,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.NewbornHyperbilirubinemiaCalculator,
     })),
   ),
+  NihStrokeScaleCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/nih-stroke-scale/NihStrokeScaleCalculator'
+    ).then((mod) => ({
+      default: mod.NihStrokeScaleCalculator,
+    })),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'

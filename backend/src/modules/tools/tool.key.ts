@@ -56,6 +56,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'MortalityRateCalculator',
   'NedocsCalculator',
   'NewbornHyperbilirubinemiaCalculator',
+  'NihStrokeScaleCalculator',
   'DebtToAssetRatioCalculator',
   'DebtToCapitalRatioCalculator',
   'DebtToEquityCalculator',

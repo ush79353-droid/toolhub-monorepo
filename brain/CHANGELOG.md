@@ -1,3 +1,7 @@
+## 2026-11-28 — NIH Stroke Scale Calculator
+
+Screenshot-first NIHSS (`NihStrokeScaleCalculator`, slug `nih-stroke-scale-calculator`, catalog `6af46f12a27d8d1d4e99031d`). 15 items; Select defaults; all-normal 0; max 42; UN excluded; bands 0/1–4/5–15/16–20/21–42; **No FX**. Mongo active; **indexable** false. Commits `aed893d9` / `65c6d89e` / integration.
+
 ## 2026-11-28 — Newborn Hyperbilirubinemia Assessment Calculator
 
 Screenshot-first historical AAP 2004 thresholds (`NewbornHyperbilirubinemiaCalculator`, slug `newborn-hyperbilirubinemia-assessment-calculator`, catalog `6af46f12a27d8d1d4e99032d`). Biligram knots; lower/medium/higher tiers; graph toggle; not AAP 2022; 45 h fixture within 0.2 of Omni 14.61/21.66; **No FX**. Mongo active; **indexable** false. Commits `7c8d2251` / `660f60a6` / integration.
