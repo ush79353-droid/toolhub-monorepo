@@ -1,4 +1,6 @@
-﻿> **2026-11-28:** Reopening Coronavirus archival shipped (`ReopeningCoronavirusCalculator`, `6af46f12a27d8d1d4e99033e`). Notice + SIR link. Continue Pending. GitHub: none.
+﻿> **2026-11-28:** Revised Trauma Score shipped (`RevisedTraumaScoreCalculator`, `6af46f12a27d8d1d4e99031f`). Weighted RTS 4/4/4→7.8408. Continue Pending. GitHub: none.
+
+> **2026-11-28:** Reopening Coronavirus archival shipped (`ReopeningCoronavirusCalculator`, `6af46f12a27d8d1d4e99033e`). Notice + SIR link. Continue Pending. GitHub: none.
 
 > **2026-11-28:** qSOFA shipped (`QsofaScoreCalculator`, `6af46f12a27d8d1d4e99031e`). Sepsis-3 0–3 screen. Continue Pending. GitHub: none.
 

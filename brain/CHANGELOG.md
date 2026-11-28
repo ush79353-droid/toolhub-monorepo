@@ -1,3 +1,7 @@
+## 2026-11-28 — Revised Trauma Score Calculator
+
+Screenshot-first Champion weighted RTS (`RevisedTraumaScoreCalculator`, slug `revised-trauma-score-calculator`, catalog `6af46f12a27d8d1d4e99031f`). GCS/SBP/RR coded 0–4; weighted 0.9368/0.7326/0.2908; 4/4/4→7.8408; triage sum noted; **No FX**. Mongo active; **indexable** false. Commits `7eaea363` / `0b02b886` / integration.
+
 ## 2026-11-28 — Reopening Calculator – Coronavirus
 
 Archival COVID reopening page (`ReopeningCoronavirusCalculator`, slug `reopening-calculator-coronavirus`, catalog `6af46f12a27d8d1d4e99033e`). Unavailable notice + related SIR link; no inputs/engine; **No FX**. Mongo active; **indexable** false. Commits `e6577289` / `22cef5fc` / integration.

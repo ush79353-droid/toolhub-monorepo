@@ -66,6 +66,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PediatricGfrCalculator',
   'QsofaScoreCalculator',
   'ReopeningCoronavirusCalculator',
+  'RevisedTraumaScoreCalculator',
   'DebtToAssetRatioCalculator',
   'DebtToCapitalRatioCalculator',
   'DebtToEquityCalculator',
