@@ -333,6 +333,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MaintenanceFluidsCalculator,
     })),
   ),
+  MaskVsNoMaskCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/mask-vs-no-mask/MaskVsNoMaskCalculator'
+    ).then((mod) => ({
+      default: mod.MaskVsNoMaskCalculator,
+    })),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'

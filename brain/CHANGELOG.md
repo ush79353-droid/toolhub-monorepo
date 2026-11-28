@@ -1,3 +1,7 @@
+## 2026-11-28 — Mask vs. No Mask Calculator
+
+Screenshot-first historical educational mask model (`MaskVsNoMaskCalculator`, slug `mask-vs-no-mask-calculator`, catalog `6af46f12a27d8d1d4e99033a`). Re=R0(1−pε)²; cotton ε=80%; fixture R0=2.5 p=100% → Re 0.1, ~20 protected, 1 life @ 5% CFR; zero p/ε identical curves; **No FX**. Mongo active; **indexable** false. Commits `6cebc760` / `75458dd4` / integration.
+
 ## 2026-11-28 — Maintenance Fluids Calculator
 
 Screenshot-first educational Holliday–Segar + 4–2–1 (`MaintenanceFluidsCalculator`, slug `maintenance-fluids-calculator`, catalog `6af46f12a27d8d1d4e99032c`). Weight kg|lb; daily mL/24h; hourly 4–2–1 (not daily÷24); educational 20 mL/kg bolus; fixture 20 kg → 1500 / 60; **No FX**. Mongo active; **indexable** false. Commits `35c6ff4e` / `d65323f7` / integration.

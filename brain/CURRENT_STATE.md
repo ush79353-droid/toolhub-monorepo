@@ -1,4 +1,6 @@
-﻿> **2026-11-28:** Maintenance Fluids shipped (`MaintenanceFluidsCalculator`, `6af46f12a27d8d1d4e99032c`). Holliday–Segar + 4–2–1; 20 kg → 1500/60. Continue Pending. GitHub: none.
+﻿> **2026-11-28:** Mask vs. No Mask shipped (`MaskVsNoMaskCalculator`, `6af46f12a27d8d1d4e99033a`). Re=0.1 cotton/100%; ~20 protected. Continue Pending. GitHub: none.
+
+> **2026-11-28:** Maintenance Fluids shipped (`MaintenanceFluidsCalculator`, `6af46f12a27d8d1d4e99032c`). Holliday–Segar + 4–2–1; 20 kg → 1500/60. Continue Pending. GitHub: none.
 
 > **2026-11-28:** DUDIT shipped (`6af46f12a27d8d1d4e9902fc`). Continue Pending. GitHub: none.
 
