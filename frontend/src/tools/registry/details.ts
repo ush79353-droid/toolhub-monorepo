@@ -1944,6 +1944,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/gas-vs-electric-dryer/detail'),
   GeneratorWattageCalculator: () =>
     import('@/tools/calculators/generator-wattage/detail'),
+  GroceryCalculator: () => import('@/tools/calculators/grocery/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

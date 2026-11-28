@@ -1,3 +1,7 @@
+## 2026-11-28 — Grocery Calculator
+
+Screenshot-first dual-mode grocery tool (`GroceryCalculator`, slug `grocery-calculator`, catalog `6af46f19a27d8d1d4e990df4`, pillar null). Budget planner (household types, income %, daily/weekly/biweekly/monthly/yearly via 365.2425 & 52.1775); shopping list (Q×P, %/fixed discount then tax, categories, remaining budget); price/unit compare; meal allocation; denomination (**No FX**); guide/20 FAQs. Fixture: 100k×15%=15k; 18k vs 15k → +3k / 36k/yr; weekly 1000 → ≈4348.13/mo; item 1000−10%+5%=945. Mongo `isDeveloped: true`; **indexable** false. Tests ok.
+
 ## 2026-11-28 — Generator Wattage Calculator
 
 Screenshot-first generator sizing (`GeneratorWattageCalculator`, slug `generator-wattage-calculator`, catalog `6af46f19a27d8d1d4e990df3`, pillar null). Multi-appliance Σ(P×Q); extra surge max(0,start−run)×Q; staggered peak = run+max(extra); group peak; running/surge margins; W/kW; kVA=kW/PF; compatibility; optional energy; presets; guide/20 FAQs. Fixture: 700+150+80=930 W; 2500×20%=3000 W; 10 kW@0.8 PF=12.5 kVA. Mongo `isDeveloped: true`; **indexable** false. Tests ok.
