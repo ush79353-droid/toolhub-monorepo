@@ -1161,6 +1161,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'NetOperatingIncomeCalculator',
   'NetOperatingWorkingCapitalCalculator',
   'NetWorthCalculator',
+  'PleatedSkirtCalculator',
   'PmiCalculator',
   'PowerballCalculator',
   'PricePerSquareFootCalculator',

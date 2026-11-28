@@ -70,6 +70,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'jacket-size-calculator',
   'jeans-size-calculator',
   'lost-socks-calculator',
+  'pleated-skirt-calculator',
   'boat-loan-calculator',
   'boat-speed-calculator',
   'boost-horsepower-calculator',

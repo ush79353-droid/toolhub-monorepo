@@ -6905,6 +6905,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.NetWorthCalculator,
     })),
   ),
+  PleatedSkirtCalculator: lazyTool(() =>
+    import('@/tools/calculators/pleated-skirt/PleatedSkirtCalculator').then(
+      (mod) => ({
+        default: mod.PleatedSkirtCalculator,
+      }),
+    ),
+  ),
   PmiCalculator: lazyTool(() =>
     import('@/tools/calculators/pmi/PmiCalculator').then((mod) => ({
       default: mod.PmiCalculator,

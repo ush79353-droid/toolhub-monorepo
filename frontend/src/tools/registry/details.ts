@@ -1860,6 +1860,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/net-operating-working-capital/detail'),
   NetWorthCalculator: () =>
     import('@/tools/calculators/net-worth/detail'),
+  PleatedSkirtCalculator: () =>
+    import('@/tools/calculators/pleated-skirt/detail'),
   PmiCalculator: () => import('@/tools/calculators/pmi/detail'),
   PowerballCalculator: () =>
     import('@/tools/calculators/powerball/detail'),
