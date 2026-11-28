@@ -36,6 +36,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DenverHivRiskScoreCalculator',
   'DuditCalculator',
   'EtgCalculator',
+  'EventRiskCoronavirusCalculator',
   'DebtToAssetRatioCalculator',
   'DebtToCapitalRatioCalculator',
   'DebtToEquityCalculator',

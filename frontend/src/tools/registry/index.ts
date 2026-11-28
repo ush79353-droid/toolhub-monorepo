@@ -249,6 +249,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.EtgCalculator,
     })),
   ),
+  EventRiskCoronavirusCalculator: lazyTool(() =>
+    import('@/tools/calculators/event-risk-coronavirus/EventRiskCoronavirusCalculator').then(
+      (mod) => ({
+        default: mod.EventRiskCoronavirusCalculator,
+      }),
+    ),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'
