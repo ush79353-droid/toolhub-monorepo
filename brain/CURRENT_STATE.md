@@ -1,5 +1,6 @@
 ﻿# Current Project State (`CURRENT_STATE.md`)
 
+> **2026-11-28 Quilt Binding Calculator:** Live at `/tools/quilt-binding-calculator` (`QuiltBindingCalculator`, catalog `6af46f19a27d8d1d4e990e35`). Straight/bias; P=2(W+L); Lb=P+A; strips N; SVG; **indexable false**; pillar null.
 > **2026-11-28 Quilt Calculator:** Live at `/tools/quilt-calculator` (`QuiltCalculator`, catalog `6af46f19a27d8d1d4e990e36`). Backing/batting; Wr=Wq+2O; panels N with T=2S; non-directional rotate; SVG; **indexable false**; pillar null.
 > **2026-11-28 Pleated Skirt Calculator:** Live at `/tools/pleated-skirt-calculator` (`PleatedSkirtCalculator`, catalog `6af46f19a27d8d1d4e990e34`). Knife/box W+2ND; N=round(W/P); waistband; SVG; **indexable false**; pillar null.
 > **2026-11-28 Lost Socks Calculator:** Live at `/tools/lost-socks-calculator` (`LostSocksCalculator`, catalog `6af46f19a27d8d1d4e990e33`). Omega heuristic Sock Loss Index (p₀·Fp·Fw·Fa·Fl); expected losses; optional money; **indexable false**; pillar null.

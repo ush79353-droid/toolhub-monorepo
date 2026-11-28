@@ -1872,6 +1872,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   ProductivityCalculator: () =>
     import('@/tools/calculators/productivity/detail'),
   QuiltCalculator: () => import('@/tools/calculators/quilt/detail'),
+  QuiltBindingCalculator: () =>
+    import('@/tools/calculators/quilt-binding/detail'),
   RcriCalculator: () => import('@/tools/calculators/rcri/detail'),
   ReceivablesTurnoverRatioCalculator: () =>
     import('@/tools/calculators/receivables-turnover-ratio/detail'),
