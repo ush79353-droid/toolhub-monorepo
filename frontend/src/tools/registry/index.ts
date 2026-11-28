@@ -309,6 +309,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  SirModelCalculator: lazyTool(() =>
+    import('@/tools/calculators/sir-model/SirCalculator').then((mod) => ({
+      default: mod.SirCalculator,
+    })),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'

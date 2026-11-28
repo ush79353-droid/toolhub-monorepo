@@ -81,6 +81,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   IchScoreCalculator: () => import('@/tools/calculators/ich-score/detail'),
   IncidenceRateCalculator: () =>
     import('@/tools/calculators/incidence-rate/detail'),
+  SirModelCalculator: () => import('@/tools/calculators/sir-model/detail'),
   DebtToAssetRatioCalculator: () =>
     import('@/tools/calculators/debt-to-asset-ratio/detail'),
   DebtToCapitalRatioCalculator: () =>
