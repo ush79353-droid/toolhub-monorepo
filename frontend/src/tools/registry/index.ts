@@ -506,6 +506,74 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  VaccineQueueAustraliaCalculator: lazyTool(() =>
+    import('@/tools/calculators/vaccine-queue-australia/VaccineQueueAustraliaCalculator').then(
+      (mod) => ({ default: mod.VaccineQueueAustraliaCalculator }),
+    ),
+  ),
+  VaccineQueueCanadaCalculator: lazyTool(() =>
+    import('@/tools/calculators/vaccine-queue-canada/VaccineQueueCanadaCalculator').then(
+      (mod) => ({ default: mod.VaccineQueueCanadaCalculator }),
+    ),
+  ),
+  VaccineQueueEnglandCalculator: lazyTool(() =>
+    import('@/tools/calculators/vaccine-queue-england/VaccineQueueEnglandCalculator').then(
+      (mod) => ({ default: mod.VaccineQueueEnglandCalculator }),
+    ),
+  ),
+  VaccineQueueIrelandCalculator: lazyTool(() =>
+    import('@/tools/calculators/vaccine-queue-ireland/VaccineQueueIrelandCalculator').then(
+      (mod) => ({ default: mod.VaccineQueueIrelandCalculator }),
+    ),
+  ),
+  VaccineQueueMalaysiaCalculator: lazyTool(() =>
+    import('@/tools/calculators/vaccine-queue-malaysia/VaccineQueueMalaysiaCalculator').then(
+      (mod) => ({ default: mod.VaccineQueueMalaysiaCalculator }),
+    ),
+  ),
+  VaccineQueueNorthernIrelandCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/vaccine-queue-northern-ireland/VaccineQueueNorthernIrelandCalculator'
+    ).then((mod) => ({
+      default: mod.VaccineQueueNorthernIrelandCalculator,
+    })),
+  ),
+  VaccineQueueScotlandCalculator: lazyTool(() =>
+    import('@/tools/calculators/vaccine-queue-scotland/VaccineQueueScotlandCalculator').then(
+      (mod) => ({ default: mod.VaccineQueueScotlandCalculator }),
+    ),
+  ),
+  VaccineQueueSouthAfricaCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/vaccine-queue-south-africa/VaccineQueueSouthAfricaCalculator'
+    ).then((mod) => ({
+      default: mod.VaccineQueueSouthAfricaCalculator,
+    })),
+  ),
+  VaccineQueueNetherlandsCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/vaccine-queue-netherlands/VaccineQueueNetherlandsCalculator'
+    ).then((mod) => ({
+      default: mod.VaccineQueueNetherlandsCalculator,
+    })),
+  ),
+  VaccineQueuePhilippinesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/vaccine-queue-philippines/VaccineQueuePhilippinesCalculator'
+    ).then((mod) => ({
+      default: mod.VaccineQueuePhilippinesCalculator,
+    })),
+  ),
+  VaccineQueueUkCalculator: lazyTool(() =>
+    import('@/tools/calculators/vaccine-queue-uk/VaccineQueueUkCalculator').then(
+      (mod) => ({ default: mod.VaccineQueueUkCalculator }),
+    ),
+  ),
+  VaccineQueueWalesCalculator: lazyTool(() =>
+    import('@/tools/calculators/vaccine-queue-wales/VaccineQueueWalesCalculator').then(
+      (mod) => ({ default: mod.VaccineQueueWalesCalculator }),
+    ),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'

@@ -131,6 +131,30 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/standard-drink/detail'),
   VaccineEfficacyCalculator: () =>
     import('@/tools/calculators/vaccine-efficacy/detail'),
+  VaccineQueueAustraliaCalculator: () =>
+    import('@/tools/calculators/vaccine-queue-australia/detail'),
+  VaccineQueueCanadaCalculator: () =>
+    import('@/tools/calculators/vaccine-queue-canada/detail'),
+  VaccineQueueEnglandCalculator: () =>
+    import('@/tools/calculators/vaccine-queue-england/detail'),
+  VaccineQueueIrelandCalculator: () =>
+    import('@/tools/calculators/vaccine-queue-ireland/detail'),
+  VaccineQueueMalaysiaCalculator: () =>
+    import('@/tools/calculators/vaccine-queue-malaysia/detail'),
+  VaccineQueueNorthernIrelandCalculator: () =>
+    import('@/tools/calculators/vaccine-queue-northern-ireland/detail'),
+  VaccineQueueScotlandCalculator: () =>
+    import('@/tools/calculators/vaccine-queue-scotland/detail'),
+  VaccineQueueSouthAfricaCalculator: () =>
+    import('@/tools/calculators/vaccine-queue-south-africa/detail'),
+  VaccineQueueNetherlandsCalculator: () =>
+    import('@/tools/calculators/vaccine-queue-netherlands/detail'),
+  VaccineQueuePhilippinesCalculator: () =>
+    import('@/tools/calculators/vaccine-queue-philippines/detail'),
+  VaccineQueueUkCalculator: () =>
+    import('@/tools/calculators/vaccine-queue-uk/detail'),
+  VaccineQueueWalesCalculator: () =>
+    import('@/tools/calculators/vaccine-queue-wales/detail'),
   DebtToAssetRatioCalculator: () =>
     import('@/tools/calculators/debt-to-asset-ratio/detail'),
   DebtToCapitalRatioCalculator: () =>
