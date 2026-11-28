@@ -1,4 +1,4 @@
-# OMEGA Continuous Pending Queue Checkpoint
+﻿# OMEGA Continuous Pending Queue Checkpoint
 
 **Agent:** `cursor-agent-pending-composer-omega-20261128-0927`  
 **Branch:** `development` (local only)  
@@ -8,7 +8,7 @@
 
 | # | Tool | Status | Commits (UI/Engine/Integ) | Mongo `_id` | Folder |
 | --- | --- | --- | --- | --- | --- |
-| 1 | APGAR Score Calculator | COMPLETED | `f6a38b7f` / `0e0a0928` / (pending integ commit) | `6af46f12a27d8d1d4e990326` | Completed |
+| 1 | APGAR Score Calculator | COMPLETED | `f6a38b7f` / `0e0a0928` / `6d834b6d` | `6af46f12a27d8d1d4e990326` | Completed |
 
 ## Queue snapshot (after APGAR finalize)
 
@@ -25,3 +25,4 @@ Baby Eye Color Calculator (first alphabetical Pending after rescan)
 
 - Pulse score 2 uses ≥100 bpm (Apgar/AAP primary standard; Omni screenshot showed “> 100”).
 - `indexable=false` preserved; `isActive=true`.
+

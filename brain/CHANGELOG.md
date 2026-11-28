@@ -6969,3 +6969,9 @@ px tsx --test …/bladder-volume/calculation.test.ts → 5/5 (5×4×3×0.81=48.6
 - **Summary:** Shipped APGAR Score on catalog slug `apgar-score-calculator` (`ApgarScoreCalculator`, `6af46f12a27d8d1d4e990326`). Screenshot-first five radio groups; sum 0–10; unanswered ≠ zero; pulse 2 pts at ≥100 bpm (primary standard). **No FX**. `tool:assign --set-active`; **indexable preserved false**.
 - **Commits:** `f6a38b7f` / `0e0a0928` / (integration)
 
+
+## 2026-11-28 — Baby Eye Color Calculator (continuous Pending)
+
+- **Summary:** Shipped Baby Eye Color on `baby-eye-color-calculator` (`BabyEyeColorCalculator`, `6af46f12a27d8d1d4e990327`). 3-allele Mendelian B>G>b; default brown×brown 75/18.75/6.25; blue×blue 100%. **No FX**. `tool:assign --set-active`; indexable false preserved.
+- **Commits:** `b8529f5b` / `023f2477` / (integration)
+

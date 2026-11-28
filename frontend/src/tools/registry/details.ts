@@ -934,6 +934,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/aleve-dosage/detail'),
   AllowableBloodLossCalculator: () =>
     import('@/tools/calculators/allowable-blood-loss/detail'),
+  BabyEyeColorCalculator: () =>
+    import('@/tools/calculators/baby-eye-color/detail'),
   BaiCalculator: () => import('@/tools/calculators/bai/detail'),
   BriCalculator: () => import('@/tools/calculators/bri-body-roundness/detail'),
   WaistToHipRatioCalculator: () =>

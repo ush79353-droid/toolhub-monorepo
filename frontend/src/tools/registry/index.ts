@@ -3779,6 +3779,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AllowableBloodLossCalculator,
     })),
   ),
+  BabyEyeColorCalculator: lazyTool(() =>
+    import('@/tools/calculators/baby-eye-color/BabyEyeColorCalculator').then(
+      (mod) => ({
+        default: mod.BabyEyeColorCalculator,
+      }),
+    ),
+  ),
   BaiCalculator: lazyTool(() =>
     import('@/tools/calculators/bai/BaiCalculator').then((mod) => ({
       default: mod.BaiCalculator,
