@@ -1,3 +1,7 @@
+## 2026-11-28 — Max Vaccine Immunity Calculator
+
+Screenshot-first historical primary-series estimator (`MaxVaccineImmunityCalculator`, slug `max-vaccine-immunity-calculator`, catalog `6af46f12a27d8d1d4e99033b`). Brands + CDC +14 d; Pfizer 21→day 35; Moderna 42; J&J 14; AZ requires dose-2 date; **No FX**. Mongo active; **indexable** false. Commits `1359daf2` / `eae90f80` / integration.
+
 ## 2026-11-28 — Mask vs. No Mask Calculator
 
 Screenshot-first historical educational mask model (`MaskVsNoMaskCalculator`, slug `mask-vs-no-mask-calculator`, catalog `6af46f12a27d8d1d4e99033a`). Re=R0(1−pε)²; cotton ε=80%; fixture R0=2.5 p=100% → Re 0.1, ~20 protected, 1 life @ 5% CFR; zero p/ε identical curves; **No FX**. Mongo active; **indexable** false. Commits `6cebc760` / `75458dd4` / integration.

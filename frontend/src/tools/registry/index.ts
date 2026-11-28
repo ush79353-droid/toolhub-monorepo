@@ -340,6 +340,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MaskVsNoMaskCalculator,
     })),
   ),
+  MaxVaccineImmunityCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/max-vaccine-immunity/MaxVaccineImmunityCalculator'
+    ).then((mod) => ({
+      default: mod.MaxVaccineImmunityCalculator,
+    })),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'

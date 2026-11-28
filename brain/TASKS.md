@@ -316,6 +316,7 @@
 
 | ID | Description | Owner | Status | Relevant Files | Dependencies |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| `TOOL-842` | Max Vaccine Immunity Calculator (`MaxVaccineImmunityCalculator`); primary-series +14 d; Mongo `6af46f12a27d8d1d4e99033b` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/max-vaccine-immunity/*`, `Tools/Completed/Max Vaccine Immunity Calculator` | — |
 | `TOOL-841` | Mask vs. No Mask Calculator (`MaskVsNoMaskCalculator`); historical Re model; Mongo `6af46f12a27d8d1d4e99033a` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/mask-vs-no-mask/*`, `Tools/Completed/Mask vs. No Mask Calculator` | — |
 | `TOOL-840` | Maintenance Fluids Calculator (`MaintenanceFluidsCalculator`); Holliday–Segar + 4–2–1; Mongo `6af46f12a27d8d1d4e99032c` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/maintenance-fluids/*`, `Tools/Completed/Maintenance Fluids Calculator` | — |
 | `TOOL-827` | Bicarbonate Deficit Calculator (`BicarbonateDeficitCalculator`); 0.5×kg×(desired−actual) mmol; registry wired; Mongo assign blocked (Atlas DNS); indexable false when assign retries | Cursor ($agentId) | Completed (activation pending Mongo) | `frontend/src/tools/calculators/bicarbonate-deficit/*` | Mongo Atlas DNS |

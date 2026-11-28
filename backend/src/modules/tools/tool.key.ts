@@ -51,6 +51,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'LrinecCalculator',
   'MaintenanceFluidsCalculator',
   'MaskVsNoMaskCalculator',
+  'MaxVaccineImmunityCalculator',
   'DebtToAssetRatioCalculator',
   'DebtToCapitalRatioCalculator',
   'DebtToEquityCalculator',
