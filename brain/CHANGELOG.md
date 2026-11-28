@@ -1,3 +1,7 @@
+## 2026-11-28 — Generator Wattage Calculator
+
+Screenshot-first generator sizing (`GeneratorWattageCalculator`, slug `generator-wattage-calculator`, catalog `6af46f19a27d8d1d4e990df3`, pillar null). Multi-appliance Σ(P×Q); extra surge max(0,start−run)×Q; staggered peak = run+max(extra); group peak; running/surge margins; W/kW; kVA=kW/PF; compatibility; optional energy; presets; guide/20 FAQs. Fixture: 700+150+80=930 W; 2500×20%=3000 W; 10 kW@0.8 PF=12.5 kVA. Mongo `isDeveloped: true`; **indexable** false. Tests ok.
+
 ## 2026-11-28 — Gas vs Electric Dryer Calculator
 
 Screenshot-first operating-cost comparison (`GasVsElectricDryerCalculator`, slug `gas-vs-electric-dryer-calculator`, catalog `6af46f18a27d8d1d4e990d09`, pillar Gas Calculator `6af451d5a27d8d1d4e98fa01`). Electric E=P×t; gas elec+thermal; cycles/year = loads/week × 365.2425/7; W/kW; Btu/kBtu/therm/MJ/kWh; gas tariffs; long-term 1–10y; purchase payback; denomination (**No FX**); guide/20 FAQs. Fixture: 3 kW×1 h@$0.12 → $0.36/load; gas 0.3+6.448 kWh @$0.03 → $0.22944; ~260.89 loads → ~$93.92 vs ~$59.86 (~$34). Mongo `isDeveloped: true`; **indexable** false. Tests ok.

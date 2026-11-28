@@ -69,6 +69,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'electricity-cost-single-usage-calculator',
   'eui-calculator-energy-use-intensity',
   'gas-vs-electric-dryer-calculator',
+  'generator-wattage-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',
