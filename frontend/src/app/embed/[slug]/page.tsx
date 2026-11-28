@@ -58,6 +58,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'appliance-wattage-calculator',
   'back-to-school-calculator',
   'balloon-arch-calculator',
+  'bathroom-mirror-size-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

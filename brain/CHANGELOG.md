@@ -1,3 +1,7 @@
+## 2026-11-28 — Bathroom Mirror Size Calculator
+
+Screenshot-first sizing tool (`BathroomMirrorCalculator`, slug `bathroom-mirror-size-calculator`, catalog `6af46f19a27d8d1d4e990de6`, pillar null). Circular/rectangular/double; Wm=Wv−2M; Hm=min(R·Wm,Hmax); diameter min(width budget,Hmax); mounting heights; SVG vanity preview; 30 FAQs. Fixture: 36×34×96 in · M2 · G6 · C8 · R1.2 → 32×38.4 · bottom 40 · top 78.4 · clearance 17.6. Mongo `isDeveloped: true`; **indexable** false. Tests ok.
+
 ## 2026-11-28 — Balloon Arch Calculator
 
 Screenshot-first décor tool (`BalloonArchCalculator`, slug `balloon-arch-calculator`, catalog `6af46f19a27d8d1d4e990de5`, pillar null). Half-ellipse (Ramanujan/2) / semicircle / measured length; regular S=kD and clustered S_factor×D; extras %; individual vs pack pricing; color largest-remainder; optional materials; SVG preview; denomination CurrencySelect (**No FX**); 30 FAQs. Fixture: 4×2 m semicircle · Ø20 cm · k=1 · 10% → 32+4=36 · PKR 900. Mongo `isDeveloped: true`; **indexable** false. Tests ok.

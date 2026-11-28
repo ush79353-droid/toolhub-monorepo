@@ -7136,6 +7136,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BalloonArchCalculator,
     })),
   ),
+  BathroomMirrorCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/bathroom-mirror/BathroomMirrorCalculator'
+    ).then((mod) => ({
+      default: mod.BathroomMirrorCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

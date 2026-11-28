@@ -1196,6 +1196,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ApplianceWattageCalculator',
   'BackToSchoolCalculator',
   'BalloonArchCalculator',
+  'BathroomMirrorCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',
