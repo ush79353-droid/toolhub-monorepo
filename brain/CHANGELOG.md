@@ -6981,3 +6981,7 @@ px tsx --test …/bladder-volume/calculation.test.ts → 5/5 (5×4×3×0.81=48.6
 - **Summary:** Shipped Baby Formula on `baby-formula-calculator` (`BabyFormulaCalculator`, `6af46f12a27d8d1d4e990328`). NHMRC/Stanford-style mL/kg bands; fixture 2 mo × 5 kg → 750 mL/day. **No FX**. `tool:assign --set-active`; indexable false preserved.
 - **Commits:** `c8c4ca71` / `bf172d4d` / (integration)
 
+
+## 2026-11-28 — Baby's Milk Intake Calculator
+- Shipped `babys-milk-intake-calculator` (`BabysMilkIntakeCalculator`, `6af46f12a27d8d1d4e990329`). Table factors win over Omni example conflict. Commits `368210be`/`b1a8a356`/(integ).
+

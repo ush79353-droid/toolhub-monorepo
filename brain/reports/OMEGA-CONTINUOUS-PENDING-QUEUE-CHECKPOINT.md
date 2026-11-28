@@ -4,21 +4,22 @@
 **Branch:** `development` (local only)
 **GitHub sync:** NOT PERFORMED
 
-## Ledger
+## Ledger (this resume)
 
-| # | Tool | Status | Commits (UI/Engine/Integ) | Mongo `_id` | Folder |
-| --- | --- | --- | --- | --- | --- |
-| 1 | APGAR Score Calculator | COMPLETED | `f6a38b7f` / `0e0a0928` / `6d834b6d` | `6af46f12a27d8d1d4e990326` | Completed |
-| 2 | Baby Eye Color Calculator | COMPLETED | `b8529f5b` / `023f2477` / `2c247a6b` | `6af46f12a27d8d1d4e990327` | Completed |
-| 3 | Baby Formula Calculator | COMPLETED | `c8c4ca71` / `bf172d4d` / (this) | `6af46f12a27d8d1d4e990328` | Completed |
+| # | Tool | Status | Commits | Mongo `_id` |
+| --- | --- | --- | --- | --- |
+| 1 | APGAR | COMPLETED | `f6a38b7f`/`0e0a0928`/`6d834b6d` | `6af46f12a27d8d1d4e990326` |
+| 2 | Baby Eye Color | COMPLETED | `b8529f5b`/`023f2477`/`2c247a6b` | `6af46f12a27d8d1d4e990327` |
+| 3 | Baby Formula | COMPLETED | `c8c4ca71`/`bf172d4d`/`e082d994` | `6af46f12a27d8d1d4e990328` |
+| 4 | Baby's Milk Intake | COMPLETED | `368210be`/`b1a8a356`/(integ) | `6af46f12a27d8d1d4e990329` |
 
-## Queue snapshot
+## Queue
 
-- Pending: 63
+- Pending: 62
 - Progress: 0
-- Completed: 8
+- Completed: 9
 - Issued: 0
 
 ## Next
 
-Baby's Milk Intake Calculator
+Biden's Vaccine Plan Calculator
