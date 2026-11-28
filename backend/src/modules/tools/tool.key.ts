@@ -68,6 +68,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ReopeningCoronavirusCalculator',
   'RevisedTraumaScoreCalculator',
   'SapsIiCalculator',
+  'ScoradCalculator',
   'DebtToAssetRatioCalculator',
   'DebtToCapitalRatioCalculator',
   'DebtToEquityCalculator',

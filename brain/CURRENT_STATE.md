@@ -1,4 +1,6 @@
-﻿> **2026-11-28:** SAPS II shipped (`SapsIiCalculator`, `6af46f12a27d8d1d4e990320`). Le Gall points + logit mortality. Continue Pending. GitHub: none.
+﻿> **2026-11-28:** SCORAD shipped (`ScoradCalculator`, `6af46f12a27d8d1d4e990321`). A/5+7B/2+C; max 103. Continue Pending. GitHub: none.
+
+> **2026-11-28:** SAPS II shipped (`SapsIiCalculator`, `6af46f12a27d8d1d4e990320`). Le Gall points + logit mortality. Continue Pending. GitHub: none.
 
 > **2026-11-28:** Revised Trauma Score shipped (`RevisedTraumaScoreCalculator`, `6af46f12a27d8d1d4e99031f`). Weighted RTS 4/4/4→7.8408. Continue Pending. GitHub: none.
 

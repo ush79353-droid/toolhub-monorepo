@@ -1,3 +1,7 @@
+## 2026-11-28 — SCORAD Calculator
+
+Screenshot-first SCORAD (`ScoradCalculator`, slug `scorad-calculator-scoring-atopic-dermatitis`, catalog `6af46f12a27d8d1d4e990321`). Rule-of-nines regional %; six intensity 0–3; pruritus/insomnia 0–10; A/5+7B/2+C max 103; mild/moderate/severe; **No FX**. Mongo active; **indexable** false. Commits `4ac48bb9` / `b09120db` / integration.
+
 ## 2026-11-28 — SAPS II Calculator
 
 Screenshot-first Le Gall SAPS II (`SapsIiCalculator`, slug `saps-ii-calculator-simplified-acute-physiology-ii-score-calculator`, catalog `6af46f12a27d8d1d4e990320`). Full point table; conditional PaO₂/FiO₂; BUN/urea; mortality logit; default scheduled surgical; **No FX**. Mongo active; **indexable** false. Commits `207bbf86` / `7859d050` / integration.

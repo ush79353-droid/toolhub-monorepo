@@ -449,6 +449,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SapsIiCalculator,
     })),
   ),
+  ScoradCalculator: lazyTool(() =>
+    import('@/tools/calculators/scorad/ScoradCalculator').then((mod) => ({
+      default: mod.ScoradCalculator,
+    })),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'
