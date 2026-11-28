@@ -280,6 +280,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GcsCalculator,
     })),
   ),
+  GirCalculator: lazyTool(() =>
+    import('@/tools/calculators/gir/GirCalculator').then((mod) => ({
+      default: mod.GirCalculator,
+    })),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'

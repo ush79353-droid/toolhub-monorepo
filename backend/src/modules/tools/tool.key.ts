@@ -41,6 +41,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'FagerstromCalculator',
   'FinneganCalculator',
   'GcsCalculator',
+  'GirCalculator',
   'DebtToAssetRatioCalculator',
   'DebtToCapitalRatioCalculator',
   'DebtToEquityCalculator',
