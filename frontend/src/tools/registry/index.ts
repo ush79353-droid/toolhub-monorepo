@@ -499,6 +499,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  VaccineEfficacyCalculator: lazyTool(() =>
+    import('@/tools/calculators/vaccine-efficacy/VaccineEfficacyCalculator').then(
+      (mod) => ({
+        default: mod.VaccineEfficacyCalculator,
+      }),
+    ),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'

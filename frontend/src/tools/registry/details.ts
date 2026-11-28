@@ -129,6 +129,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   SofaScoreCalculator: () => import('@/tools/calculators/sofa-score/detail'),
   StandardDrinkCalculator: () =>
     import('@/tools/calculators/standard-drink/detail'),
+  VaccineEfficacyCalculator: () =>
+    import('@/tools/calculators/vaccine-efficacy/detail'),
   DebtToAssetRatioCalculator: () =>
     import('@/tools/calculators/debt-to-asset-ratio/detail'),
   DebtToCapitalRatioCalculator: () =>
