@@ -1,3 +1,7 @@
+## 2026-11-28 — Bean Bag Filling Calculator
+
+Screenshot-first filling tool (`BeanBagFillingCalculator`, slug `bean-bag-filling-calculator`, catalog `6af46f19a27d8d1d4e990de7`, pillar null). Rect/cylinder/sphere/custom V; M=V×F×ρ; ⌈packages⌉; refill ΔF; optional cost; illustrative densities; SVG; 30 FAQs. Fixture: 70×60×50 cm · 20 kg/m³ · 100% · 1 kg packs → 0.21 m³ · 4.2 kg · buy 5; refill 50→85% → 1.47 kg. Mongo `isDeveloped: true`; **indexable** false. Tests ok.
+
 ## 2026-11-28 — Bathroom Mirror Size Calculator
 
 Screenshot-first sizing tool (`BathroomMirrorCalculator`, slug `bathroom-mirror-size-calculator`, catalog `6af46f19a27d8d1d4e990de6`, pillar null). Circular/rectangular/double; Wm=Wv−2M; Hm=min(R·Wm,Hmax); diameter min(width budget,Hmax); mounting heights; SVG vanity preview; 30 FAQs. Fixture: 36×34×96 in · M2 · G6 · C8 · R1.2 → 32×38.4 · bottom 40 · top 78.4 · clearance 17.6. Mongo `isDeveloped: true`; **indexable** false. Tests ok.

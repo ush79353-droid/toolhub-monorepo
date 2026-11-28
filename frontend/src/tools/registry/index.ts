@@ -7143,6 +7143,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BathroomMirrorCalculator,
     })),
   ),
+  BeanBagFillingCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/bean-bag-filling/BeanBagFillingCalculator'
+    ).then((mod) => ({
+      default: mod.BeanBagFillingCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
