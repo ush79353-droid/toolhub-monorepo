@@ -6851,6 +6851,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.LongTermCareCalculator,
     })),
   ),
+  LostSocksCalculator: lazyTool(() =>
+    import('@/tools/calculators/lost-socks/LostSocksCalculator').then(
+      (mod) => ({
+        default: mod.LostSocksCalculator,
+      }),
+    ),
+  ),
   MegaMillionsPayoutCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/mega-millions-payout/MegaMillionsPayoutCalculator'

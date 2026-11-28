@@ -1,3 +1,7 @@
+## 2026-11-28 — Lost Socks Calculator
+
+Screenshot-first everyday-life tool (`LostSocksCalculator`, slug `lost-socks-calculator`, catalog `6af46f19a27d8d1d4e990e33`, pillar null). Original Omega heuristic: p=clamp(p₀·Fp·Fw·Fa·Fl); SLI=100p; weekly/monthly/annual expected losses; optional money + replacement strategy; risk tips; 40 FAQs. Mongo `isDeveloped: true`; **indexable** false. Tests ok (`npx tsx …/calculation.test.ts`).
+
 ## 2026-11-28 — SEO draft paragraph overflow no longer fails generation
 
 OpenAI schema now caps section paragraphs at 16 and bullets at 12. `clipSeoRaw` merges extra paragraphs into the last slot before Zod parse, so over-split drafts (e.g. Mortgage Comparison Calculator) parse instead of failing.

@@ -141,6 +141,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'hexagon-quilt-calculator',
   'jacket-size-calculator',
   'jeans-size-calculator',
+  'lost-socks-calculator',
   'boat-loan-calculator',
   'boat-speed-calculator',
   'boost-horsepower-calculator',

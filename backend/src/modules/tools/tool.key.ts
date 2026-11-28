@@ -1153,6 +1153,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'LifoInventoryCalculator',
   'LightsCriteriaCalculator',
   'LongTermCareCalculator',
+  'LostSocksCalculator',
   'MegaMillionsPayoutCalculator',
   'MillionaireCalculator',
   'NetIncomeCalculator',

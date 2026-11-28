@@ -1845,6 +1845,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/lifo-inventory/detail'),
   LongTermCareCalculator: () =>
     import('@/tools/calculators/long-term-care/detail'),
+  LostSocksCalculator: () => import('@/tools/calculators/lost-socks/detail'),
   MegaMillionsPayoutCalculator: () =>
     import('@/tools/calculators/mega-millions-payout/detail'),
   MillionaireCalculator: () =>
