@@ -73,6 +73,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/exclusive-pumping/detail'),
   FagerstromCalculator: () => import('@/tools/calculators/fagerstrom/detail'),
   FinneganCalculator: () => import('@/tools/calculators/finnegan/detail'),
+  GcsCalculator: () => import('@/tools/calculators/gcs/detail'),
   DebtToAssetRatioCalculator: () =>
     import('@/tools/calculators/debt-to-asset-ratio/detail'),
   DebtToCapitalRatioCalculator: () =>

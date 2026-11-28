@@ -1,6 +1,7 @@
 ﻿# OMEGA Continuous Pending Queue Checkpoint
 Agent: cursor-agent-pending-composer-omega-20261128-0927 | GitHub: NOT PERFORMED
 
-Recent: EtG…Fagerstrom done. Finnegan UI 76c4b3d4 Eng e8868b12 Int pending → 6af46f12…02ff
-Next: GCS Calculator (Glasgow Coma Scale)
-Pending after Finnegan ~50 | Completed will be ~20
+This stretch after DUDIT: EtG, Event Risk, Exclusive Pumping, Fagerstrom, Finnegan, GCS(pending int)
+GCS UI 71097e88 Eng 169cf7c1 Mongo 6af46f12…0317
+Next: GIR calculator (Glucose Infusion Rate)
+Pending after GCS ~49 | Completed ~21

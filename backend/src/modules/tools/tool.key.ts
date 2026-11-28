@@ -40,6 +40,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ExclusivePumpingCalculator',
   'FagerstromCalculator',
   'FinneganCalculator',
+  'GcsCalculator',
   'DebtToAssetRatioCalculator',
   'DebtToCapitalRatioCalculator',
   'DebtToEquityCalculator',

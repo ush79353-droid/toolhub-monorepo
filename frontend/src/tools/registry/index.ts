@@ -275,6 +275,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.FinneganCalculator,
     })),
   ),
+  GcsCalculator: lazyTool(() =>
+    import('@/tools/calculators/gcs/GcsCalculator').then((mod) => ({
+      default: mod.GcsCalculator,
+    })),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'
