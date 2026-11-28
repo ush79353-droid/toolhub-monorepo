@@ -1,3 +1,7 @@
+## 2026-11-28 — Shoelace Length Calculator
+
+Screenshot-first everyday-life tool (`ShoelaceLengthCalculator`, slug `shoelace-length-calculator`, catalog `6af46f19a27d8d1d4e990e38`, pillar null). Path engine: criss-cross H+2(N−1)D; straight-bar N·H+(N−1)·V; ladder N·H+2(N−1)·V; over-under = criss-cross projected; free ends F; standard lace ≥ estimate; SVG; 30 FAQs. Fixture: N6 · H5 · V2 · F30 cm criss-cross ≈ 88.85 → 90 cm. Mongo `isDeveloped: true`; **indexable** false. Tests ok.
+
 ## 2026-11-28 — Ring Size Converter
 
 Screenshot-first sizing tool (`RingSizeConverter`, slug `ring-size-converter`, catalog `6af46f18a27d8d1d4e990cfc`, pillar `6af451d5a27d8d1d4e98f9ff`). C=πD; ISO-style chart US 3–13 with UK/EU/FR/DE/JP/CH; bidirectional known-size; nearest match; comparison table; SVG; 35 FAQs. Fixture: US 7 → UK N½. Mongo `isDeveloped: true`; **indexable** false. Tests ok.

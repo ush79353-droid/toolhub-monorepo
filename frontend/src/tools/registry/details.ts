@@ -1900,6 +1900,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/scrap-gold/detail'),
   ScrapSilverCalculator: () =>
     import('@/tools/calculators/scrap-silver/detail'),
+  ShoelaceLengthCalculator: () =>
+    import('@/tools/calculators/shoelace-length/detail'),
   SilverMeltCalculator: () =>
     import('@/tools/calculators/silver-melt/detail'),
   SubscriptionWasteCalculator: () =>
