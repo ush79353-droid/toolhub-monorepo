@@ -1933,6 +1933,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   BlindSizeCalculator: () => import('@/tools/calculators/blind-size/detail'),
   CordOfWoodCalculator: () => import('@/tools/calculators/cord-of-wood/detail'),
   DataUsageCalculator: () => import('@/tools/calculators/data-usage/detail'),
+  DilutionRatioCalculator: () =>
+    import('@/tools/calculators/dilution-ratio/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

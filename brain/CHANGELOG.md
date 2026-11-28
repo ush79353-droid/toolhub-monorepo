@@ -1,3 +1,7 @@
+## 2026-11-28 — Dilution Ratio Calculator
+
+Screenshot-first mixing tool (`DilutionRatioCalculator`, slug `dilution-ratio-calculator`, catalog `6af46f19a27d8d1d4e990dee`, pillar null). Concentrate:solvent vs concentrate:final; modes from final/concentrate/solvent/volumes/DF; presets + custom; multi volume units; %; simplify; chart CSV; mixing instructions + safety; guide/25 FAQs. Fixture: 1:4 c:s @1000 mL → 200/800; 1:5 c:f same; reverse 500 mL @1:4 → 2500/2000; 250:750 → 1:3 / 25%/75%; DF=10; 1 US gal=3.785411784 L. Mongo `isDeveloped: true`; **indexable** false. Tests ok.
+
 ## 2026-11-28 — Data Usage Calculator
 
 Screenshot-first internet usage planner (`DataUsageCalculator`, slug `data-usage-calculator`, catalog `6af46f19a27d8d1d4e990dec`, pillar null). Video/music/gaming/social/calls/email/IoT/browse/downloads/cloud; decimal+binary units; plan utilization/overage/PAYG; doughnut + progress; denomination currency; 30 FAQs. Fixture: 3×2×30=180 video + 6.3 music + 18 gaming + 20 DL → 224.3 GB; 300/250@$2 → $150 bill. Mongo `isDeveloped: true`; **indexable** false. Tests ok.

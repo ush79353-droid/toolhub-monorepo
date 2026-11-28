@@ -7176,6 +7176,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  DilutionRatioCalculator: lazyTool(() =>
+    import('@/tools/calculators/dilution-ratio/DilutionRatioCalculator').then(
+      (mod) => ({
+        default: mod.DilutionRatioCalculator,
+      }),
+    ),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
