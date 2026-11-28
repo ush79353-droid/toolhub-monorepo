@@ -1,2 +1,2 @@
-﻿Resume 9 tools; Pending=57; Next=DUDIT Calculator; GitHub NONE
+﻿Resume 10 tools; Pending=56; Next=EtG Calculator; GitHub NONE
 

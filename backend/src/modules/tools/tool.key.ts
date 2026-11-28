@@ -34,6 +34,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DebtServiceCoverageRatioCalculator',
   'DebtSnowballCalculator',
   'DenverHivRiskScoreCalculator',
+  'DuditCalculator',
   'DebtToAssetRatioCalculator',
   'DebtToCapitalRatioCalculator',
   'DebtToEquityCalculator',

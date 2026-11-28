@@ -7005,3 +7005,7 @@ px tsx --test …/bladder-volume/calculation.test.ts → 5/5 (5×4×3×0.81=48.6
 ## 2026-11-28 — Denver HIV Risk Score
 - `denver-hiv-risk-score-calculator` / `DenverHivRiskScoreCalculator` / `6af46f12a27d8d1d4e990335`. Fixture 37/moderate/0.99%. `533fd9df`/`9d67263e`/(integ).
 
+
+## 2026-11-28 — DUDIT Calculator
+- `dudit-calculator` / `DuditCalculator` / `6af46f12a27d8d1d4e9902fc`. Berman cuts ≥6 M / ≥2 F; ≥25 dependence. `203347b2`/`8e05f32c`/(integ).
+

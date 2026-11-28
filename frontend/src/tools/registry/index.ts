@@ -239,6 +239,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DenverHivRiskScoreCalculator,
     })),
   ),
+  DuditCalculator: lazyTool(() =>
+    import('@/tools/calculators/dudit/DuditCalculator').then((mod) => ({
+      default: mod.DuditCalculator,
+    })),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'
