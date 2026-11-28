@@ -185,6 +185,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.Covid19MortalityRiskCalculator,
     })),
   ),
+  Covid19VaccineProductionCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/covid19-vaccine-production/Covid19VaccineProductionCalculator'
+    ).then((mod) => ({
+      default: mod.Covid19VaccineProductionCalculator,
+    })),
+  ),
   CreatinineClearanceCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/creatinine-clearance/CreatinineClearanceCalculator'

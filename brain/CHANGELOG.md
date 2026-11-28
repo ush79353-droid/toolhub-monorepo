@@ -6997,3 +6997,7 @@ px tsx --test …/bladder-volume/calculation.test.ts → 5/5 (5×4×3×0.81=48.6
 ## 2026-11-28 — COVID-19 Mortality Risk
 - Shipped `covid-19-mortality-risk-calculator` (`Covid19MortalityRiskCalculator`, `6af46f12a27d8d1d4e990334`). China CDC marginal CFRs only. `190c940f`/`30f60cc8`/(integ).
 
+
+## 2026-11-28 — COVID-19 Vaccine Production (archival)
+- `covid-19-vaccine-production-calculator` / `Covid19VaccineProductionCalculator` / `6af46f12a27d8d1d4e990306`. `028a1268`/`faa540b6`/(integ).
+

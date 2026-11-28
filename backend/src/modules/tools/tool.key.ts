@@ -26,6 +26,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'CorrectedMagnesiumCalculator',
   'CorrectedReticulocyteCountCalculator',
   'Covid19MortalityRiskCalculator',
+  'Covid19VaccineProductionCalculator',
   'CreatinineClearanceCalculator',
   'DaptCalculator',
   'DebtAvalancheCalculator',

@@ -1,2 +1,2 @@
-﻿Resume 7 tools; Pending=59; Next=COVID-19 Vaccine Production Calculator; GitHub NONE
+﻿Resume 8 tools; Pending=58; Next=Denver HIV Risk Score Calculator; GitHub NONE
 
