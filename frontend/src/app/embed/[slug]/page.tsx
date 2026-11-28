@@ -66,6 +66,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'data-usage-calculator',
   'dilution-ratio-calculator',
   'electricity-cost-calculator',
+  'electricity-cost-single-usage-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

@@ -1937,6 +1937,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/dilution-ratio/detail'),
   ElectricityCostCalculator: () =>
     import('@/tools/calculators/electricity-cost/detail'),
+  ElectricityCostSingleUsageCalculator: () =>
+    import('@/tools/calculators/electricity-cost-single-usage/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>
