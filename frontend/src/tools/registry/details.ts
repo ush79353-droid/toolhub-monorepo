@@ -95,6 +95,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   MortalityRateCalculator: () =>
     import('@/tools/calculators/mortality-rate/detail'),
   NedocsCalculator: () => import('@/tools/calculators/nedocs/detail'),
+  NewbornHyperbilirubinemiaCalculator: () =>
+    import('@/tools/calculators/newborn-hyperbilirubinemia/detail'),
   DebtToAssetRatioCalculator: () =>
     import('@/tools/calculators/debt-to-asset-ratio/detail'),
   DebtToCapitalRatioCalculator: () =>

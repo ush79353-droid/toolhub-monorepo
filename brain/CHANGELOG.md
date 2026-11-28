@@ -1,3 +1,7 @@
+## 2026-11-28 — Newborn Hyperbilirubinemia Assessment Calculator
+
+Screenshot-first historical AAP 2004 thresholds (`NewbornHyperbilirubinemiaCalculator`, slug `newborn-hyperbilirubinemia-assessment-calculator`, catalog `6af46f12a27d8d1d4e99032d`). Biligram knots; lower/medium/higher tiers; graph toggle; not AAP 2022; 45 h fixture within 0.2 of Omni 14.61/21.66; **No FX**. Mongo active; **indexable** false. Commits `7c8d2251` / `660f60a6` / integration.
+
 ## 2026-11-28 — NEDOCS Calculator
 
 Screenshot-first Weiss NEDOCS (`NedocsCalculator`, slug `nedocs-calculator`, catalog `6af46f12a27d8d1d4e99031c`). Seven inputs; 0.93 admit boarding / 5.64 WR wait (Weiss binding); zero beds undefined; hrs|min; **No FX**. Mongo active; **indexable** false. Commits `7f74b6a4` / `338f79a6` / integration.

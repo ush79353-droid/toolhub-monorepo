@@ -366,6 +366,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.NedocsCalculator,
     })),
   ),
+  NewbornHyperbilirubinemiaCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/newborn-hyperbilirubinemia/NewbornHyperbilirubinemiaCalculator'
+    ).then((mod) => ({
+      default: mod.NewbornHyperbilirubinemiaCalculator,
+    })),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'
