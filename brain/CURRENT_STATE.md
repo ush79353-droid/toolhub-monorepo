@@ -1,4 +1,6 @@
-﻿> **2026-11-28:** Pediatric Blood Pressure shipped (`PediatricBloodPressureCalculator`, `6af46f12a27d8d1d4e99032f`). AAP 2017 + CDC height. Continue Pending. GitHub: none.
+﻿> **2026-11-28:** Pediatric Blood Transfusion Volume shipped (`PediatricBloodTransfusionVolumeCalculator`, `6af46f12a27d8d1d4e990330`). Davies ×3/Hct; 10×1×3/0.6=50 mL. Continue Pending. GitHub: none.
+
+> **2026-11-28:** Pediatric Blood Pressure shipped (`PediatricBloodPressureCalculator`, `6af46f12a27d8d1d4e99032f`). AAP 2017 + CDC height. Continue Pending. GitHub: none.
 
 > **2026-11-28:** PECARN shipped (`PecarnCalculator`, `6af46f12a27d8d1d4e99032e`). Kuppermann trees. Continue Pending. GitHub: none.
 

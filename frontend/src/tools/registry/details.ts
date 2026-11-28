@@ -104,6 +104,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   PecarnCalculator: () => import('@/tools/calculators/pecarn/detail'),
   PediatricBloodPressureCalculator: () =>
     import('@/tools/calculators/pediatric-blood-pressure/detail'),
+  PediatricBloodTransfusionVolumeCalculator: () =>
+    import('@/tools/calculators/pediatric-blood-transfusion-volume/detail'),
   DebtToAssetRatioCalculator: () =>
     import('@/tools/calculators/debt-to-asset-ratio/detail'),
   DebtToCapitalRatioCalculator: () =>

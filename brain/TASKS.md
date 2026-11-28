@@ -316,6 +316,7 @@
 
 | ID | Description | Owner | Status | Relevant Files | Dependencies |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| `TOOL-852` | Pediatric Blood Transfusion Volume Calculator (`PediatricBloodTransfusionVolumeCalculator`); Davies ×3/Hct; Mongo `6af46f12a27d8d1d4e990330` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/pediatric-blood-transfusion-volume/*`, `Tools/Completed/Pediatric Blood Transfusion Volume Calculator` | — |
 | `TOOL-851` | Pediatric Blood Pressure Calculator (`PediatricBloodPressureCalculator`); AAP 2017 + CDC height; Mongo `6af46f12a27d8d1d4e99032f` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/pediatric-blood-pressure/*`, `Tools/Completed/Pediatric Blood Pressure Calculator` | — |
 | `TOOL-850` | PECARN Calculator (`PecarnCalculator`); Kuppermann ciTBI; Mongo `6af46f12a27d8d1d4e99032e` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/pecarn/*`, `Tools/Completed/PECARN Calculator` | — |
 | `TOOL-849` | Pack Year Calculator (`PackYearCalculator`); pack-years; Mongo `6af46f12a27d8d1d4e990301` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/pack-year/*`, `Tools/Completed/Pack Year Calculator` | — |

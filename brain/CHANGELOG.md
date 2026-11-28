@@ -1,3 +1,7 @@
+## 2026-11-28 — Pediatric Blood Transfusion Volume Calculator
+
+Screenshot-first Davies factor-of-3 volume (`PediatricBloodTransfusionVolumeCalculator`, slug `pediatric-blood-transfusion-volume-calculator`, catalog `6af46f12a27d8d1d4e990330`). Weight kg/lb, ΔHb g/dL, product Hct % → mL; 10×1×3/0.60=50; reject Hct≤0; **No FX**. Mongo active; **indexable** false. Commits `5d350b4c` / `6553c3ae` / integration.
+
 ## 2026-11-28 — Pediatric Blood Pressure Calculator
 
 Screenshot-first pediatric BP percentiles (`PediatricBloodPressureCalculator`, slug `pediatric-blood-pressure-calculator`, catalog `6af46f12a27d8d1d4e99032f`). Age mos/years, sex, height cm/in, SBP/DBP; CDC height → nearest AAP 2017 height column; age-interpolated Gaussian μ/σ; independent SBP/DBP percentiles; ≥13 y absolute adolescent category rules; infant &lt;12 mo rejected; **No FX**. Mongo active; **indexable** false. Commits `d8865a25` / `3a5ba1a4` / integration.
