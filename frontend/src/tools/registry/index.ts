@@ -302,6 +302,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.IchScoreCalculator,
     })),
   ),
+  IncidenceRateCalculator: lazyTool(() =>
+    import('@/tools/calculators/incidence-rate/IncidenceRateCalculator').then(
+      (mod) => ({
+        default: mod.IncidenceRateCalculator,
+      }),
+    ),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'

@@ -79,6 +79,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/hand-sanitizer-coronavirus/detail'),
   HsiCalculator: () => import('@/tools/calculators/hsi/detail'),
   IchScoreCalculator: () => import('@/tools/calculators/ich-score/detail'),
+  IncidenceRateCalculator: () =>
+    import('@/tools/calculators/incidence-rate/detail'),
   DebtToAssetRatioCalculator: () =>
     import('@/tools/calculators/debt-to-asset-ratio/detail'),
   DebtToCapitalRatioCalculator: () =>
