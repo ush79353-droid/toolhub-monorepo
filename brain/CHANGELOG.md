@@ -1,3 +1,7 @@
+## 2026-11-28 — Pediatric Blood Pressure Calculator
+
+Screenshot-first pediatric BP percentiles (`PediatricBloodPressureCalculator`, slug `pediatric-blood-pressure-calculator`, catalog `6af46f12a27d8d1d4e99032f`). Age mos/years, sex, height cm/in, SBP/DBP; CDC height → nearest AAP 2017 height column; age-interpolated Gaussian μ/σ; independent SBP/DBP percentiles; ≥13 y absolute adolescent category rules; infant &lt;12 mo rejected; **No FX**. Mongo active; **indexable** false. Commits `d8865a25` / `3a5ba1a4` / integration.
+
 ## 2026-11-28 — PECARN Calculator
 
 Screenshot-first PECARN ciTBI rule (`PecarnCalculator`, slug `pecarn-calculator`, catalog `6af46f12a27d8d1d4e99032e`). Age &lt;2 / ≥2 trees; high then intermediate; observation vs CT for intermediate; incomplete ≠ low risk; **No FX**. Mongo active; **indexable** false. Commits `6f8a2412` / `47544034` / integration.

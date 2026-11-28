@@ -316,6 +316,7 @@
 
 | ID | Description | Owner | Status | Relevant Files | Dependencies |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| `TOOL-851` | Pediatric Blood Pressure Calculator (`PediatricBloodPressureCalculator`); AAP 2017 + CDC height; Mongo `6af46f12a27d8d1d4e99032f` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/pediatric-blood-pressure/*`, `Tools/Completed/Pediatric Blood Pressure Calculator` | — |
 | `TOOL-850` | PECARN Calculator (`PecarnCalculator`); Kuppermann ciTBI; Mongo `6af46f12a27d8d1d4e99032e` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/pecarn/*`, `Tools/Completed/PECARN Calculator` | — |
 | `TOOL-849` | Pack Year Calculator (`PackYearCalculator`); pack-years; Mongo `6af46f12a27d8d1d4e990301` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/pack-year/*`, `Tools/Completed/Pack Year Calculator` | — |
 | `TOOL-848` | NNT Calculator (`NntCalculator`); ARR/NNT/NNH; Mongo `6af46f12a27d8d1d4e99033d` activated; indexable false | Cursor | Completed | `frontend/src/tools/calculators/nnt/*`, `Tools/Completed/NNT Calculator` | — |

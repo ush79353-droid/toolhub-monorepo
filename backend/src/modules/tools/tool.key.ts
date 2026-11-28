@@ -60,6 +60,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'NntCalculator',
   'PackYearCalculator',
   'PecarnCalculator',
+  'PediatricBloodPressureCalculator',
   'DebtToAssetRatioCalculator',
   'DebtToCapitalRatioCalculator',
   'DebtToEquityCalculator',

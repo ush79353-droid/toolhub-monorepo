@@ -395,6 +395,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PecarnCalculator,
     })),
   ),
+  PediatricBloodPressureCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/pediatric-blood-pressure/PediatricBloodPressureCalculator'
+    ).then((mod) => ({
+      default: mod.PediatricBloodPressureCalculator,
+    })),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'
