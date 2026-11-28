@@ -459,6 +459,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.Sepsis3Calculator,
     })),
   ),
+  ShockIndexCalculator: lazyTool(() =>
+    import('@/tools/calculators/shock-index/ShockIndexCalculator').then(
+      (mod) => ({
+        default: mod.ShockIndexCalculator,
+      }),
+    ),
+  ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/debt-to-asset-ratio/DebtToAssetRatioCalculator'
