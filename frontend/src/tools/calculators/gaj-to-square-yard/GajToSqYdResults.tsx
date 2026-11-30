@@ -47,7 +47,7 @@ export function GajToSqYdResults({
           Results appear here after you enter a land area (or open the length section). Fields start
           empty.
         </p>
-        <FeedbackRow feedback={feedback} setFeedback={setFeedback} />
+        <CalculatorActionsBar mode="feedback-only" />
       </div>
     );
   }
@@ -105,19 +105,8 @@ export function GajToSqYdResults({
         </div>
       )}
 
-      <FeedbackRow feedback={feedback} setFeedback={setFeedback} />
+      <CalculatorActionsBar mode="feedback-only" />
     </div>
   );
 }
 
-function FeedbackRow({
-  feedback,
-  setFeedback,
-}: {
-  feedback: 'yes' | 'no' | null;
-  setFeedback: (value: 'yes' | 'no') => void;
-}) {
-  return (
-        <CalculatorActionsBar mode="feedback-only" />
-  );
-}

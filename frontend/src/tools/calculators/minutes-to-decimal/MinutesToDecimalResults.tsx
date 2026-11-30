@@ -41,7 +41,7 @@ export function MinutesToDecimalResults({
           Results appear after you enter minutes or an equivalent decimal-time value. Fields start
           empty.
         </p>
-        <FeedbackRow feedback={feedback} setFeedback={setFeedback} />
+        <CalculatorActionsBar mode="feedback-only" />
       </div>
     );
   }
@@ -79,19 +79,8 @@ export function MinutesToDecimalResults({
         </Button>
       </div>
 
-      <FeedbackRow feedback={feedback} setFeedback={setFeedback} />
+      <CalculatorActionsBar mode="feedback-only" />
     </div>
   );
 }
 
-function FeedbackRow({
-  feedback,
-  setFeedback,
-}: {
-  feedback: 'yes' | 'no' | null;
-  setFeedback: (value: 'yes' | 'no') => void;
-}) {
-  return (
-        <CalculatorActionsBar mode="feedback-only" />
-  );
-}

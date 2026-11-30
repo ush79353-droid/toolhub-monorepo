@@ -43,7 +43,7 @@ export function SquareFeetConverterResults({
           Results appear here after you enter an area. Fields start empty; destination defaults to
           m².
         </p>
-        <FeedbackRow feedback={feedback} setFeedback={setFeedback} />
+        <CalculatorActionsBar mode="feedback-only" />
       </div>
     );
   }
@@ -82,19 +82,8 @@ export function SquareFeetConverterResults({
         </Button>
       </div>
 
-      <FeedbackRow feedback={feedback} setFeedback={setFeedback} />
+      <CalculatorActionsBar mode="feedback-only" />
     </div>
   );
 }
 
-function FeedbackRow({
-  feedback,
-  setFeedback,
-}: {
-  feedback: 'yes' | 'no' | null;
-  setFeedback: (value: 'yes' | 'no') => void;
-}) {
-  return (
-        <CalculatorActionsBar mode="feedback-only" />
-  );
-}

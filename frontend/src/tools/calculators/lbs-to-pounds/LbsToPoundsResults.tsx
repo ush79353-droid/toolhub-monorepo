@@ -43,7 +43,7 @@ export function LbsToPoundsResults({
           Results appear here after you enter a mass. Reload restores the default of 1 lb = 1
           pound.
         </p>
-        <FeedbackRow feedback={feedback} setFeedback={setFeedback} />
+        <CalculatorActionsBar mode="feedback-only" />
       </div>
     );
   }
@@ -80,19 +80,8 @@ export function LbsToPoundsResults({
         </Button>
       </div>
 
-      <FeedbackRow feedback={feedback} setFeedback={setFeedback} />
+      <CalculatorActionsBar mode="feedback-only" />
     </div>
   );
 }
 
-function FeedbackRow({
-  feedback,
-  setFeedback,
-}: {
-  feedback: 'yes' | 'no' | null;
-  setFeedback: (value: 'yes' | 'no') => void;
-}) {
-  return (
-        <CalculatorActionsBar mode="feedback-only" />
-  );
-}

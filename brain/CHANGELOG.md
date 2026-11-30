@@ -1,3 +1,7 @@
+## 2026-12-01 — OMEGA 70-batch ultimate repair / QA / finalization
+
+Verified the latest 70 Completed calculators end-to-end. Live Mongo already had the historical 29 `isDeveloped=false` rows corrected (`NOOP_ALREADY_CORRECT`); root cause documented as prior `saveDevelopmentAudit` FS false-negative wipes (guard present). SIR Model confirmed present (`SirModelCalculator`). Archival vaccine/COVID warnings accepted; SAPS/Vision title aliases accepted. Executed formula tests (58 PASS / 12 archival N/A), frontend+backend builds, 70 route smokes, and interactive SSR coverage (deep APACHE II + SIR + Australia archival). Repaired CalculatorActionsBar codemod leftovers (`FeedbackRow` stubs, missing `dirty`, `metadata.name`→`title`, Button `asChild` typing, ISS/pediatric BP/prescription-refill TS). Evidence: `brain/reports/OMEGA-70-BATCH-*`. Local commits only — no GitHub sync.
+
 ## 2026-12-01 — Tool sidebar: same-category card + discover card
 
 Tool detail right rail keeps the original same-category “More {group} tools” card, and adds a **separate** card below — “More tools to try” — with up to 6 random active tools from other categories (`discoverTools` via Mongo `$sample`). Discover card shows tool names only (no category labels). Reshuffles each reload.

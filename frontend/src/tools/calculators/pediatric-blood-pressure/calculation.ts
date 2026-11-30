@@ -46,7 +46,7 @@ export function ageToMonths(age: number, unit: 'mos' | 'years'): number {
 }
 
 export function nearestHeightBin(percentile: number): number {
-  let best = HEIGHT_BINS[0];
+  let best: number = HEIGHT_BINS[0]!;
   let bestDist = Math.abs(percentile - best);
   for (let i = 1; i < HEIGHT_BINS.length; i++) {
     const bin = HEIGHT_BINS[i]!;

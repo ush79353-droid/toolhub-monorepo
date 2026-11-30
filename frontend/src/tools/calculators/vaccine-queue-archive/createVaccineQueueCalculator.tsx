@@ -20,11 +20,11 @@ export function createVaccineQueueCalculator(regionId: VaccineQueueRegionId) {
     const isEmbed = presentation === 'embed';
     const notice = validateVaccineQueueArchiveInput(
       createDefaultInput(regionId),
-      metadata.name,
+      metadata.title,
     );
     const summary =
       notice.result.summaryText ||
-      buildVaccineQueueArchiveSummary(regionId, metadata.name);
+      buildVaccineQueueArchiveSummary(regionId, metadata.title);
 
     const pageUrl =
       typeof window !== 'undefined'
@@ -47,7 +47,7 @@ export function createVaccineQueueCalculator(regionId: VaccineQueueRegionId) {
           <CalculatorActionsBar
             toolSlug={metadata.slug}
             shareUrl={pageUrl}
-            shareTitle={metadata.name}
+            shareTitle={metadata.title}
             shareText={summary}
             copyText={summary}
             onReload={handleReload}

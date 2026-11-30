@@ -73,17 +73,18 @@ export function PrescriptionRefillCalculator({
       : '/tools/' + metadata.slug;
 
   // Clinical privacy: share public page URL only — never fill dates or quantities.
+  const summary = [
+    'Prescription Refill Calculator',
+    '',
+    'Educational fixed-schedule refill date worksheet.',
+    'Not dispensing authorization or medical advice.',
+    '',
+    pageUrl,
+    '',
+    'Omega Calculators',
+  ].join('\n');
+
   const handleCopy = async () => {
-    const summary = [
-      'Prescription Refill Calculator',
-      '',
-      'Educational fixed-schedule refill date worksheet.',
-      'Not dispensing authorization or medical advice.',
-      '',
-      pageUrl,
-      '',
-      'Omega Calculators',
-    ].join('\n');
     if (await copyTextToClipboard(summary)) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);

@@ -39,12 +39,12 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     if (asChild && React.isValidElement(children)) {
       const child = children as React.ReactElement<{ className?: string }>;
+      // React 19 cloneElement prop typing rejects mixed button/anchor spreads.
       return React.cloneElement(child, {
         ...props,
         className: cn(classes, child.props.className),
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        ref: ref as any,
-      });
+        ref,
+      } as never);
     }
 
     return (

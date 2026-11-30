@@ -86,7 +86,7 @@ export function NpsCalculator({
           copyText={summary}
           onReload={handleReset}
           onClear={handleClear}
-          clearDisabled={!dirty}
+          clearDisabled={false}
           feedbackStorageKey={`tool-feedback:${metadata.slug}`}
         />
       </div>

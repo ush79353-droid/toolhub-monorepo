@@ -42,7 +42,7 @@ export function TbspToMlResults({
           Results appear after you enter tablespoons, milliliters, or another volume unit. Fields
           start empty.
         </p>
-        <FeedbackRow feedback={feedback} setFeedback={setFeedback} />
+        <CalculatorActionsBar mode="feedback-only" />
       </div>
     );
   }
@@ -83,19 +83,8 @@ export function TbspToMlResults({
         </Button>
       </div>
 
-      <FeedbackRow feedback={feedback} setFeedback={setFeedback} />
+      <CalculatorActionsBar mode="feedback-only" />
     </div>
   );
 }
 
-function FeedbackRow({
-  feedback,
-  setFeedback,
-}: {
-  feedback: 'yes' | 'no' | null;
-  setFeedback: (value: 'yes' | 'no') => void;
-}) {
-  return (
-        <CalculatorActionsBar mode="feedback-only" />
-  );
-}

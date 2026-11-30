@@ -27,6 +27,7 @@
 
 | ID | Description | Owner | Status | Relevant Files | Dependencies |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| `QA-70-FINAL-01` | Ultimate one-go 70-batch Mongo repair, builds, formula/route/interactive QA, git milestone ledger, Brain reports | Cursor | Done | `brain/reports/OMEGA-70-BATCH-*`, ActionsBar TS cleanup, `tool-audit.service` guard (verified) | 70/70 PASS_VERIFIED technical; archival + partial deep-interactive caveats documented |
 | `FE-FEEDBACK-01` | Persist calculator Yes/No feedback to Mongo; admin per-tool view at `/admin/tool-feedback` | Cursor | Done | `backend/src/modules/feedback/*`, `frontend/src/server/feedback/actions.ts`, `CalculatorActionsBar.tsx`, `admin/tool-feedback/page.tsx` | Wired with FE-ACTIONS-01 full catalog |
 | `FE-ACTIONS-01` | Shared CalculatorActionsBar (Copy/Share/Reload/Clear + Yes/No); perfect on BMI Kids first, then roll out to remaining calculators | Cursor | Done | `frontend/src/tools/shared/CalculatorActionsBar.tsx`, all `calculators/**` (1411 modules) | Full rollout complete 2026-11-30; hard feedback strips = 0 |
 | `TOOL-974` | Harry Potter Currency Calculator (`HarryPotterCurrencyCalculator`) on slug `harry-potter-currency-calculator`; Galleons/Sickles/Knuts bigint; mixed+normalize; guide/FAQ; activation on `_id` `6af46f19a27d8d1d4e990da0` (pillar null, **indexable false**) | Cursor | Done | `frontend/src/tools/calculators/harry-potter-currency/*`, registry, tools/embed allowlists, `tool.key.ts`, `brain/*` | Activated `isDeveloped: true`, `indexable: false` |

@@ -111,7 +111,7 @@ export function DebtSnowballCalculator({
           copyText={summary}
           onReload={handleReset}
           onClear={handleReset}
-          clearDisabled={!dirty}
+          clearDisabled={false}
           feedbackStorageKey={`tool-feedback:${metadata.slug}`}
         />
       </div>

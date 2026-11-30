@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-01 OMEGA 70-batch ultimate finalization:** Live Mongo 70/70 matched; historical 29 `isDeveloped` FAILs already true (NOOP). Audit wipe path confirmed + guarded. SIR integrated. 15 warnings → archival/alias dispositions. Formula 58/58 PASS (+12 archival N/A). FE/BE `tsc`+build PASS after ActionsBar codemod cleanup. Routes 70/70. Interactive SSR 70/70; deep APACHE/SIR/Australia archival. Reports under `brain/reports/OMEGA-70-BATCH-*`. Queues 0/0/71/0. GitHub sync not performed.
 > **2026-12-01 Tool sidebar:** Same-category “More {group} tools” card kept; separate “More tools to try” card below from other categories (`discoverTools` `$sample`, names only, reshuffles each reload).
 > **2026-12-01 Scroll to Top:** Public website shell shows a fixed primary FAB (`ScrollToTopButton`) after ~480px scroll; embed routes unchanged.
 > **2026-11-30 CalculatorActionsBar full rollout (`FE-ACTIONS-01` + `FE-FEEDBACK-01`):** Shared `CalculatorActionsBar` on **all 1411** calculator modules (hardcoded Yes/No strips removed). Modes: `full` (Copy/Share/Reload/Clear + feedback) or `feedback-only`. Votes → Mongo via Server Action; admin `/admin/tool-feedback`. Vaccine queues via archive factory; imperial-to-metric via imperial Results. Zero leftover `setFeedback` hard UI.

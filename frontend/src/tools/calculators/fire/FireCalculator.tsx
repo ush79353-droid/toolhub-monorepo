@@ -111,7 +111,7 @@ export function FireCalculator({
           copyText={summary}
           onReload={handleReload}
           onClear={handleClear}
-          clearDisabled={!dirty}
+          clearDisabled={false}
           feedbackStorageKey={`tool-feedback:${metadata.slug}`}
         />
       </div>
