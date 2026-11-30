@@ -1,5 +1,7 @@
 ﻿# Current Project State (`CURRENT_STATE.md`)
 
+> **2026-11-30 Pool Salt Calculator:** `/tools/pool-salt-calculator` (`PoolSaltCalculator`, catalog `6af46f19a27d8d1d4e990dfe`). ppm salt mass; bags; dilution; **No FX** cost optional; **indexable false**; pillar null. Fixture 10k L 1000→3200=22 kg.
+> **2026-11-30 Period Products Cost Calculator:** `/tools/period-products-cost-calculator` (`PeriodProductsCostCalculator`, catalog `6af46f19a27d8d1d4e990dfd`). Disposable/reusable budgeting; compare; **No FX**; **indexable false**; pillar null. Fixture $6/period@28d≈$78.27/yr.
 > **2026-11-30 Microwave Wattage Converter:** `/tools/microwave-wattage-converter` (`MicrowaveWattageConverter`, catalog `6af46f19a27d8d1d4e990dfc`). Wattage time scaling; three modes; comparison; **indexable false**; pillar null. Fixture 180s@1000→800=225s.
 > **2026-11-30 Lumens to Watts Calculator:** `/tools/lumens-to-watts-calculator` (`LumensToWattsCalculator`, catalog `6af46f19a27d8d1d4e990dfb`). lm↔W/efficacy; bulb compare; energy optional; **No FX**; **indexable false**; pillar null. Fixture 1000 lm@100→10 W.
 > **2026-11-30 Lighting Calculator:** `/tools/lighting-calculator` (`LightingCalculator`, catalog `6af46f19a27d8d1d4e990dfa`). Lux/lm bulb sizing; UF/MF; reverse lux; layout grid; energy optional; **No FX**; **indexable false**; pillar null. Fixture 20 m²@300→6000 lm→8@800 lm.

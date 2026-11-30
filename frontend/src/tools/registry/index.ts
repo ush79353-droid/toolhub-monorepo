@@ -7270,6 +7270,20 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MicrowaveWattageConverter,
     })),
   ),
+  PeriodProductsCostCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/period-products-cost/PeriodProductsCostCalculator'
+    ).then((mod) => ({
+      default: mod.PeriodProductsCostCalculator,
+    })),
+  ),
+  PoolSaltCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/pool-salt/PoolSaltCalculator'
+    ).then((mod) => ({
+      default: mod.PoolSaltCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

@@ -1,3 +1,11 @@
+## 2026-11-30 — Pool Salt Calculator
+
+Screenshot-first salinity tool (`PoolSaltCalculator`, slug `pool-salt-calculator`, catalog `6af46f19a27d8d1d4e990dfe`, pillar null). Dilute-water kg = V×Δppm/1e6; bags; purity; high-salt dilution; volume helper; optional cost (**No FX**); guide/20 FAQs. Fixtures: 10k L 1000→3200=22 kg; 10k US gal≈121.13 kg; 4000→3200 @0 fill=20% replace. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
+## 2026-11-30 — Period Products Cost Calculator
+
+Screenshot-first menstrual product budgeting tool (`PeriodProductsCostCalculator`, slug `period-products-cost-calculator`, catalog `6af46f19a27d8d1d4e990dfd`, pillar null). Disposable + reusable; comparison; inflation optional; currency denomination-only (**No FX**); privacy-conscious; guide/20 FAQs. Fixtures: $8/20×15=$6/period; 28-day ≈$78.27/yr; reusable boundary exact multiples. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — Microwave Wattage Converter
 
 Screenshot-first cooking-time scaler (`MicrowaveWattageConverter`, slug `microwave-wattage-converter`, catalog `6af46f19a27d8d1d4e990dfc`, pillar null). t₂=t₁×P₁/P₂; three modes; presets/custom; comparison table/charts; swap; food-safety note; guide/20 FAQs. Fixtures: 180s@1000→800=225s (3:45); 4:30@1000→800≈5:38. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
