@@ -1,3 +1,7 @@
+## 2026-11-30 — Numbers to Words Converter
+
+Screenshot-first Everyday Life tool (`NumbersToWordsConverter`, slug `numbers-to-words-converter`, catalog `6af46f19a27d8d1d4e990e57`, pillar null). Words + check writing; American/British “and”; international/Indian (lakh/crore/arab/kharab); digit/fractional decimals; hyphen toggle; letter cases; multi-currency check lines; BigInt short-scale through vigintillion groups; guide/25 FAQs. Fixtures: 45→forty-five; 125 British→one hundred and twenty-five; Indian 1,23,45,678 words; quintillion; check 125.45→…45/100. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — Money Weight Calculator
 
 Screenshot-first Everyday Life tool (`MoneyWeightCalculator`, slug `money-weight-calculator`, catalog `6af46f19a27d8d1d4e990e56`, pillar null). US Mint coin masses (zinc/copper penny choice) + ~1 g/note banknotes; denomination qty, amount→weight (exact/max/min fit), weight→value estimate; mg/g/kg/oz/lb/t; denomination compare; integer cents; SVG; guide/25 FAQs. Fixtures: 100 zinc pennies=250 g; mixed 704.12 g/$12.50; $1M@$100→10 kg; 500 g pennies→$2. **Activation blocker:** `npm run tool:assign` failed (Atlas IP whitelist / timeout)—re-run assign when Mongo is reachable before treating the public route as activated.

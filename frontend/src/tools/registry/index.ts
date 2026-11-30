@@ -7406,6 +7406,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  NumbersToWordsConverter: lazyTool(() =>
+    import('@/tools/calculators/numbers-to-words/NumbersToWordsConverter').then(
+      (mod) => ({
+        default: mod.NumbersToWordsConverter,
+      }),
+    ),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

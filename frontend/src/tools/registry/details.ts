@@ -1997,6 +1997,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/meeting-cost/detail'),
   MoneyWeightCalculator: () =>
     import('@/tools/calculators/money-weight/detail'),
+  NumbersToWordsConverter: () =>
+    import('@/tools/calculators/numbers-to-words/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

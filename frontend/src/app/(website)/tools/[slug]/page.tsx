@@ -171,6 +171,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'lead-time-calculator',
   'meeting-cost-calculator',
   'money-weight-calculator',
+  'numbers-to-words-converter',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',
