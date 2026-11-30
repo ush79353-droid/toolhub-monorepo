@@ -1,5 +1,6 @@
 ﻿# Current Project State (`CURRENT_STATE.md`)
 
+> **2026-11-30 Time Card Calculator:** `/tools/time-card-calculator` (`TimeCardCalculator`, catalog `6af46f19a27d8d1d4e990e61`). Weekly timesheet; breaks; overnight; multi-shift; OT weekly/daily/combined; **No FX** pay; CSV; **indexable false**; pillar null. Fixture Mon–Fri 9–5/60m→35h; 46h@$20×1.5→$980.
 > **2026-11-30 Standing Desk Height Calculator:** `/tools/standing-desk-height-calculator` (`StandingDeskHeightCalculator`, catalog `6af46f19a27d8d1d4e990e60`). Standing/sitting starts; shoe offset; MET calories 1.5/1.3; schedule; SVG; **indexable false**; pillar null. Fixture 170×0.63→107.1 cm; 70kg×3h→315/42 kcal.
 > **2026-11-30 Speaking Time Calculator:** `/tools/speaking-time-calculator` (`SpeakingTimeCalculator`, catalog `6af46f19a27d8d1d4e990e5f`). Words↔time at WPM; paste text; pauses; planner; tables/chart; **indexable false**; pillar null. Fixture 1,400 @ 140 WPM → 10 min.
 > **2026-11-30 Social Media Ban Impact Calculator:** `/tools/social-media-ban-impact-calculator` (`SocialMediaBanImpactCalculator`, catalog `6af46f19a27d8d1d4e990e5e`). Usage→recoverable hours; platforms; group mode; optional No FX time value; charts; **indexable false**; pillar null. Fixture 3h×7×60% → 657 h/year.

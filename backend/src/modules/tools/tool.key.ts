@@ -1244,6 +1244,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'SocialMediaBanImpactCalculator',
   'SpeakingTimeCalculator',
   'StandingDeskHeightCalculator',
+  'TimeCardCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

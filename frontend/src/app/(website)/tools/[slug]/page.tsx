@@ -179,6 +179,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'social-media-ban-impact-calculator',
   'speaking-time-calculator',
   'standing-desk-height-calculator',
+  'time-card-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

@@ -7460,6 +7460,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.StandingDeskHeightCalculator,
     })),
   ),
+  TimeCardCalculator: lazyTool(() =>
+    import('@/tools/calculators/time-card/TimeCardCalculator').then((mod) => ({
+      default: mod.TimeCardCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

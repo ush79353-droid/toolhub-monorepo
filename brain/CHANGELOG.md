@@ -1,3 +1,7 @@
+## 2026-11-30 — Time Card Calculator
+
+Screenshot-first Everyday Life tool (`TimeCardCalculator`, slug `time-card-calculator`, catalog `6af46f19a27d8d1d4e990e61`, pillar null). Mon–Sun time cards; same/varies unpaid breaks; overnight; multi-shift (no overlap); weekly/daily/combined OT + optional double-time; biweekly = 2× week with per-week OT; denomination pay (**No FX**); decimal helper; CSV export; guide/30 FAQs. Fixtures: 9–5/60m×5 → 35h paid; 46h@$20×1.5 → $980. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — Standing Desk Height Calculator
 
 Screenshot-first Everyday Life tool (`StandingDeskHeightCalculator`, slug `standing-desk-height-calculator`, catalog `6af46f19a27d8d1d4e990e60`, pillar null). Standing measured/estimated elbow (×0.63); shoe offset without double-count; sitting seat+elbow; MET standing 1.5 / sitting 1.3; sit/stand schedule; SVG workstation; comparison table; guide/30 FAQs. Fixtures: 170→107.1 cm; 70kg×3h→315 kcal total / 42 kcal extra. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.

@@ -2011,6 +2011,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/speaking-time/detail'),
   StandingDeskHeightCalculator: () =>
     import('@/tools/calculators/standing-desk-height/detail'),
+  TimeCardCalculator: () => import('@/tools/calculators/time-card/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>
