@@ -7427,6 +7427,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  SatScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/sat-score/SatScoreCalculator').then((mod) => ({
+      default: mod.SatScoreCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

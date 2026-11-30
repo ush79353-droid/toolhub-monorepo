@@ -9,7 +9,11 @@ import {
   computePracticeRaw,
   isValidOfficialSection,
 } from './calculation';
-import { createEmptyInput } from './types';
+import {
+  createEmptyInput,
+  type AdaptiveRoute,
+  type SatScoreInput,
+} from './types';
 import { evaluateSatScore, validateSatScoreInputs } from './validation';
 
 {
@@ -103,15 +107,15 @@ assert.equal(isValidOfficialSection(-10), false);
 }
 
 {
-  const input = {
+  const input: SatScoreInput = {
     ...createEmptyInput(),
-    mode: 'practice' as const,
+    mode: 'practice',
     rwModule1: '24',
     rwModule2: '22',
     mathModule1: '20',
     mathModule2: '18',
-    rwRoute: 'unknown',
-    mathRoute: 'unknown',
+    rwRoute: 'unknown' satisfies AdaptiveRoute,
+    mathRoute: 'unknown' satisfies AdaptiveRoute,
   };
   const { result } = evaluateSatScore(input);
   assert.ok(result);

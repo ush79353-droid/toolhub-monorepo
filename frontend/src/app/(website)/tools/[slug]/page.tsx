@@ -174,6 +174,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'numbers-to-words-converter',
   'paper-thickness-calculator',
   'reverse-text-generator',
+  'sat-score-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

@@ -1,3 +1,7 @@
+## 2026-11-30 — SAT® Score Calculator
+
+Screenshot-first Everyday Life tool (`SatScoreCalculator`, slug `sat-score-calculator`, catalog `6af46f19a27d8d1d4e990e5c`, pillar null). Practice mode: RW modules 0–27, Math 0–22, raw accuracies /54 /44 /98; adaptive route notes (unknown default) without invented routing thresholds; scaled estimates withheld (no verified College Board conversion table). Official mode: section scores 200–800 step 10 → exact total 400–1600. Bars, examples, copy/share; guide/25 FAQs; College Board non-affiliation notice. Fixtures: 24+22/20+18→84/98 (85.71%); 650+700=1350; 800+800=1600; 200+200=400. Meta title trimmed to ≤70. **Activation blocker:** `npm run tool:assign` failed (Atlas timeout)—re-run assign when Mongo is reachable before treating the public route as activated (`isDeveloped` remains false until then).
+
 ## 2026-11-30 — Reverse Text Generator
 
 Screenshot-first Everyday Life tool (`ReverseTextGenerator`, slug `reverse-text-generator`, catalog `6af46f19a27d8d1d4e990e5b`, pillar null). Modes: entire, word order, letters in words, line order, each line, sentence order, digits, limited mirror; Intl.Segmenter graphemes + fallback; palindrome checker; live stats; comparison panel; examples; copy/download/swap/share; client-side only (no text API); guide/25 FAQs. Fixtures: Calculator→rotaluclaC; Hello World→dlroW olleH; word order; letters; digits; lines; racecar/Panama palindromes. Meta title trimmed to ≤70. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.

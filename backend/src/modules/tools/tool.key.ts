@@ -1239,6 +1239,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'NumbersToWordsConverter',
   'PaperThicknessCalculator',
   'ReverseTextGenerator',
+  'SatScoreCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',
