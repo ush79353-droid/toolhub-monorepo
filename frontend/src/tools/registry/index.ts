@@ -7498,6 +7498,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ClayShrinkageCalculator,
     })),
   ),
+  CursiveFontGenerator: lazyTool(() =>
+    import('@/tools/calculators/cursive-font/CursiveFontGenerator').then(
+      (mod) => ({
+        default: mod.CursiveFontGenerator,
+      })
+    ),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

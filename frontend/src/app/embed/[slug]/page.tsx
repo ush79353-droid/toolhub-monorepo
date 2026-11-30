@@ -112,6 +112,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'beach-price-index-calculator',
   'bold-text-generator',
   'clay-shrinkage-calculator',
+  'cursive-font-generator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

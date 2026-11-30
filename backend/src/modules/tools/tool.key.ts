@@ -1250,6 +1250,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'BeachPriceIndexCalculator',
   'BoldTextGenerator',
   'ClayShrinkageCalculator',
+  'CursiveFontGenerator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

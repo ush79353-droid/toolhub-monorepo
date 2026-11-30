@@ -1,3 +1,7 @@
+## 2026-11-30 — Cursive Font Generator
+
+Screenshot-first Everyday Life tool (`CursiveFontGenerator`, slug `cursive-font-generator`, catalog `6af46f19a27d8d1d4e990d96`, pillar null). 20 Unicode styles (bold script/script, italic families, bold/Fraktur/double-struck/mono/sans, fullwidth, circled, parenthesized, small-caps, superscript, underline, strikethrough); sample empty-state previews; copy individual/all/original; search + category/favorites filters; localStorage favorites; 5k code-point limit; guide/25 FAQs. Fixtures: Hello → Script ℋℯ𝓁𝓁ℴ, Bold Script 𝓗𝓮𝓵𝓵𝓸. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — Clay Shrinkage Calculator
 
 Screenshot-first Everyday Life tool (`ClayShrinkageCalculator`, slug `clay-shrinkage-calculator`, catalog `6af46f19a27d8d1d4e990d95`, pillar null). Original→final and final→original; linear + isotropic volumetric; multiplicative drying×firing stages; test-tile measurement with expansion notes; illustrative clay presets; mm/cm/m/in/ft with quantity-preserving unit switch; SVG footprint; guide/25 FAQs. Fixtures: 20 cm@12%→17.6; reverse 15→≈17.05; 20×15×10@10%→18×13.5×9 / 3000→2187 cm³ (27.1% vol); stages 6%×7%→12.58%. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.

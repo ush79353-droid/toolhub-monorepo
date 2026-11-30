@@ -2021,6 +2021,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   BoldTextGenerator: () => import('@/tools/calculators/bold-text/detail'),
   ClayShrinkageCalculator: () =>
     import('@/tools/calculators/clay-shrinkage/detail'),
+  CursiveFontGenerator: () =>
+    import('@/tools/calculators/cursive-font/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>
