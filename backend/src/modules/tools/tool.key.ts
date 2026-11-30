@@ -1234,6 +1234,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'GwamCalculator',
   'KeystrokesPerHourCalculator',
   'LeadTimeCalculator',
+  'MeetingCostCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

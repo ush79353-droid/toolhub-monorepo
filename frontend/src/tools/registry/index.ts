@@ -7392,6 +7392,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.LeadTimeCalculator,
     })),
   ),
+  MeetingCostCalculator: lazyTool(() =>
+    import('@/tools/calculators/meeting-cost/MeetingCostCalculator').then(
+      (mod) => ({
+        default: mod.MeetingCostCalculator,
+      }),
+    ),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

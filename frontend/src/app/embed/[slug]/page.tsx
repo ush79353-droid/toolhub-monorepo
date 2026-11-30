@@ -96,6 +96,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'gwam-calculator',
   'keystrokes-per-hour-calculator',
   'lead-time-calculator',
+  'meeting-cost-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

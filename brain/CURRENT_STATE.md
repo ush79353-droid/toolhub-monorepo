@@ -1,5 +1,6 @@
 ﻿# Current Project State (`CURRENT_STATE.md`)
 
+> **2026-11-30 Meeting Cost Calculator:** `/tools/meeting-cost-calculator` (`MeetingCostCalculator`, catalog `6af46f19a27d8d1d4e990e55`). One-time/recurring; average/individual salary; prep; expenses; live timer; compare/efficiency; **No FX**; **indexable false**; pillar null. Fixture 10×24×0.5h → 120 labor.
 > **2026-11-30 Lead Time Calculator:** `/tools/lead-time-calculator` (`LeadTimeCalculator`, catalog `6af46f19a27d8d1d4e990e54`). Manufacturing/order/supply; business days; completion/reverse; **indexable false**; pillar null. Fixture 3+8+2 days → 13.
 > **2026-11-30 Keystrokes per Hour Calculator:** `/tools/keystrokes-per-hour-calculator` (`KeystrokesPerHourCalculator`, catalog `6af46f19a27d8d1d4e990e53`). WPM↔KPM↔KPH bidirectional; factor C default 5; **indexable false**; pillar null. Fixture 18 WPM → 5,400 KPH.
 > **2026-11-30 GWAM Calculator:** `/tools/gwam-calculator` (`GwamCalculator`, catalog `6af46f19a27d8d1d4e990e52`). Gross WPM; sec/min/hr; Net WPM/accuracy optional; standard5; **indexable false**; pillar null. Fixture 200 words / 90 s → 133.33 GWAM.

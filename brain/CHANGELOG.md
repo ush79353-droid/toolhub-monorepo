@@ -1,3 +1,7 @@
+## 2026-11-30 — Meeting Cost Calculator
+
+Screenshot-first Everyday Life tool (`MeetingCostCalculator`, slug `meeting-cost-calculator`, catalog `6af46f19a27d8d1d4e990e55`, pillar null). One-time/recurring; average/individual salaries with hourly/daily/weekly/monthly/annual conversion (8×5×52=2080); organizer/all/custom prep; total XOR detailed expenses; live labor timer; scenario compare; efficiency overrun; denomination currency (**No FX**); SVG breakdown; guide/25 FAQs. Fixtures: 10×24×0.5=120; 8×35=280; individuals 280; prep 22.50; total 190; recurring 200×3×52=31200; savings 40%. Meta title trimmed to ≤70. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — Lead Time Calculator
 
 Screenshot-first Everyday Life tool (`LeadTimeCalculator`, slug `lead-time-calculator`, catalog `6af46f19a27d8d1d4e990e54`, pillar null). Manufacturing/order/supply modes; unit conversion; business days + custom holidays; completion/reverse; compare; stage SVG; guide/25 FAQs. Fixtures: 3+8+2=13d; mixed 66h; supply 19d; Dec1+10=Dec11; 20→15=25%. Meta title trimmed to ≤70. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.

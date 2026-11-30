@@ -1993,6 +1993,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   KeystrokesPerHourCalculator: () =>
     import('@/tools/calculators/keystrokes-per-hour/detail'),
   LeadTimeCalculator: () => import('@/tools/calculators/lead-time/detail'),
+  MeetingCostCalculator: () =>
+    import('@/tools/calculators/meeting-cost/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>
