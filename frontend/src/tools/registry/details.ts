@@ -1963,6 +1963,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/period-products-cost/detail'),
   PoolSaltCalculator: () =>
     import('@/tools/calculators/pool-salt/detail'),
+  PoolShockCalculator: () =>
+    import('@/tools/calculators/pool-shock/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

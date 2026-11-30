@@ -152,6 +152,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'microwave-wattage-converter',
   'period-products-cost-calculator',
   'pool-salt-calculator',
+  'pool-shock-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',
