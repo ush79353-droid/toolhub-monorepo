@@ -150,6 +150,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'lighting-calculator',
   'lumens-to-watts-calculator',
   'microwave-wattage-converter',
+  'period-products-cost-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

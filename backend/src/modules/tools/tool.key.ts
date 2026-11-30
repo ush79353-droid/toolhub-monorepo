@@ -1216,6 +1216,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'LightingCalculator',
   'LumensToWattsCalculator',
   'MicrowaveWattageConverter',
+  'PeriodProductsCostCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',
