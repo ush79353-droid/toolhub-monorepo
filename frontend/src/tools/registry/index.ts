@@ -7491,6 +7491,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BoldTextGenerator,
     })),
   ),
+  ClayShrinkageCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/clay-shrinkage/ClayShrinkageCalculator'
+    ).then((mod) => ({
+      default: mod.ClayShrinkageCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

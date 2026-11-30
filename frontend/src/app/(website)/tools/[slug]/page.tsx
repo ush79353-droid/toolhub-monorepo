@@ -184,6 +184,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'audiobooks-calculator-reclaim-the-dead-time',
   'beach-price-index-calculator',
   'bold-text-generator',
+  'clay-shrinkage-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

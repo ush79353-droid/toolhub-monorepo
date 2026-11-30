@@ -2019,6 +2019,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   BeachPriceIndexCalculator: () =>
     import('@/tools/calculators/beach-price-index/detail'),
   BoldTextGenerator: () => import('@/tools/calculators/bold-text/detail'),
+  ClayShrinkageCalculator: () =>
+    import('@/tools/calculators/clay-shrinkage/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

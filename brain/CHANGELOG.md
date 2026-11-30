@@ -1,3 +1,7 @@
+## 2026-11-30 — Clay Shrinkage Calculator
+
+Screenshot-first Everyday Life tool (`ClayShrinkageCalculator`, slug `clay-shrinkage-calculator`, catalog `6af46f19a27d8d1d4e990d95`, pillar null). Original→final and final→original; linear + isotropic volumetric; multiplicative drying×firing stages; test-tile measurement with expansion notes; illustrative clay presets; mm/cm/m/in/ft with quantity-preserving unit switch; SVG footprint; guide/25 FAQs. Fixtures: 20 cm@12%→17.6; reverse 15→≈17.05; 20×15×10@10%→18×13.5×9 / 3000→2187 cm³ (27.1% vol); stages 6%×7%→12.58%. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — Bold Text Generator
 
 Screenshot-first Everyday Life tool (`BoldTextGenerator`, slug `bold-text-generator`, catalog `6af46f19a27d8d1d4e990d94`, pillar null). 15 Unicode styles (bold/italic serif & sans, script, Fraktur, double-struck, monospace, circled/squared/negative); code-point-safe transforms; search/filter; per-style copy; localStorage favorites; 10k limit without silent truncate; guide/25 FAQs. Fixture: Hello World 123 → bold serif 𝐇𝐞𝐥𝐥𝐨 𝐖𝐨𝐫𝐥𝐝 𝟏𝟐𝟑. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
