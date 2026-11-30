@@ -7354,6 +7354,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DollarsInWordsConverter,
     })),
   ),
+  TimeSpentOnEmailCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/time-spent-on-email/TimeSpentOnEmailCalculator'
+    ).then((mod) => ({
+      default: mod.TimeSpentOnEmailCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

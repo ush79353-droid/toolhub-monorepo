@@ -1,5 +1,6 @@
 ﻿# Current Project State (`CURRENT_STATE.md`)
 
+> **2026-11-30 Time Spent on Email Calculator:** `/tools/time-spent-on-email-calculator` (`TimeSpentOnEmailCalculator`, catalog `6af46f19a27d8d1d4e990e62`). Read/reply/new/check overhead; weekly/annual/career; savings; **No FX** time value; scenarios/SVG; **indexable false**; pillar null. Fixture 150 min/day → 600 h/yr.
 > **2026-11-30 Dollars in Words Converter:** `/tools/dollars-in-words-converter` (`DollarsInWordsConverter`, catalog `6af46f19a27d8d1d4e990e4f`). Amount→English words; multi-currency unit names (**No FX**); check/fractional; lakh/crore; **indexable false**; pillar null. Fixture 25.48 → twenty-five dollars and forty-eight cents.
 > **2026-11-30 Desk Height Calculator:** `/tools/desk-height-calculator` (`DeskHeightCalculator`, catalog `6af46f19a27d8d1d4e990e4e`). Sitting/standing desk·chair·monitor estimates (Omega v1 ratios); elbow override; desk-fit; SVG; **indexable false**; pillar null. Fixture 170 cm sit desk mid ≈69.4 cm (kb 2).
 > **2026-11-30 Deadline Calculator:** `/tools/deadline-calculator` (`DeadlineCalculator`, catalog `6af46f19a27d8d1d4e990e4d`). Calendar/business days; before/after; weekends/holidays; include/exclude start; month/year clamp; countdown/calendar; **indexable false**; pillar null. Fixture 2026-11-30 + 30d → 2026-12-30.

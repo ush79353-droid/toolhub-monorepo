@@ -1228,6 +1228,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DeadlineCalculator',
   'DeskHeightCalculator',
   'DollarsInWordsConverter',
+  'TimeSpentOnEmailCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

@@ -90,6 +90,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'deadline-calculator',
   'desk-height-calculator',
   'dollars-in-words-converter',
+  'time-spent-on-email-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

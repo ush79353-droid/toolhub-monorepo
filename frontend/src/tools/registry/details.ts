@@ -1983,6 +1983,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/desk-height/detail'),
   DollarsInWordsConverter: () =>
     import('@/tools/calculators/dollars-in-words/detail'),
+  TimeSpentOnEmailCalculator: () =>
+    import('@/tools/calculators/time-spent-on-email/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>
