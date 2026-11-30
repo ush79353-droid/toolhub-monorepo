@@ -1241,6 +1241,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ReverseTextGenerator',
   'SatScoreCalculator',
   'SlackTimeCalculator',
+  'SocialMediaBanImpactCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

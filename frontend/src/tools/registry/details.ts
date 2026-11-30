@@ -2005,6 +2005,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/reverse-text/detail'),
   SatScoreCalculator: () => import('@/tools/calculators/sat-score/detail'),
   SlackTimeCalculator: () => import('@/tools/calculators/slack-time/detail'),
+  SocialMediaBanImpactCalculator: () =>
+    import('@/tools/calculators/social-media-ban-impact/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

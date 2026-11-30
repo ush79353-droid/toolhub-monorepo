@@ -7439,6 +7439,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  SocialMediaBanImpactCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/social-media-ban-impact/SocialMediaBanImpactCalculator'
+    ).then((mod) => ({
+      default: mod.SocialMediaBanImpactCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
