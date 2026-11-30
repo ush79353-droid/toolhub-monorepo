@@ -1,3 +1,7 @@
+## 2026-11-30 — Lighting Calculator
+
+Screenshot-first lumen-method tool (`LightingCalculator`, slug `lighting-calculator`, catalog `6af46f19a27d8d1d4e990dfa`, pillar null). Lux/fc; area L×W or direct; UF/MF; design + reverse illuminance; bulb efficacy; energy cost (**No FX**); layout grid SVG; guide/20 FAQs. Fixture: 5×4 m→20 m²; 300 lux→6000 lm; 800 lm→8 bulbs; UF=MF=0.8→9375; reverse 6×800→240 lux. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — LED Savings Calculator
 
 Screenshot-first LED vs conventional TCO tool (`LedSavingsCalculator`, slug `led-savings-calculator`, catalog `6af46f19a27d8d1d4e990df9`, pillar null). Energy/TCO/replacements; simple + ownership break-even; multi-bulb; optional TOU-weighted rate & CO₂e; charts; denomination (**No FX**); guide/20 FAQs. Fixture: 10 W×5 h=0.05 kWh; 60 W→0.30; save 0.25/day; 10 bulbs→2.5 kWh/day; BE≈266.67 h; 10k h → 1 LED / 10 regular. Mongo `isDeveloped: true`; **indexable** false. Tests ok.
