@@ -219,18 +219,18 @@ export function PoolSaltGuideArticle() {
       <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-accent sm:text-base">
         <li>
           <Link
-            href="/tools/hot-tub-calculator"
+            href="/tools/hot-tub-cost-calculator"
             className="font-medium underline-offset-2 hover:underline"
           >
-            Hot Tub Calculator
+            Hot Tub Cost Calculator
           </Link>
         </li>
         <li>
           <Link
-            href="/tools/dilution-calculator"
+            href="/tools/dilution-ratio-calculator"
             className="font-medium underline-offset-2 hover:underline"
           >
-            Dilution Calculator
+            Dilution Ratio Calculator
           </Link>
         </li>
         <li>
