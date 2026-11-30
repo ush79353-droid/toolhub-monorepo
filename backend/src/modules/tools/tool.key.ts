@@ -1240,6 +1240,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PaperThicknessCalculator',
   'ReverseTextGenerator',
   'SatScoreCalculator',
+  'SlackTimeCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

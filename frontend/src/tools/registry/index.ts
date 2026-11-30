@@ -7432,6 +7432,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SatScoreCalculator,
     })),
   ),
+  SlackTimeCalculator: lazyTool(() =>
+    import('@/tools/calculators/slack-time/SlackTimeCalculator').then(
+      (mod) => ({
+        default: mod.SlackTimeCalculator,
+      }),
+    ),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

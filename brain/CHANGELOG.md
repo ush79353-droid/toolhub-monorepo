@@ -1,3 +1,7 @@
+## 2026-11-30 — Slack Time Calculator
+
+Screenshot-first Everyday Life tool (`SlackTimeCalculator`, slug `slack-time-calculator`, catalog `6af46f19a27d8d1d4e990e5d`, pillar null). Date mode S=LST−EST (UTC calendar days; optional working days + holidays); duration mode minutes/hours/days/weeks; signed negative slack preserved; timeline for +/0/−; guide/25 FAQs. Fixtures: 2027-03-01→03-14=13; zero same-day; −5; cross-month 8; leap 4; cross-year 8; 6h→18h=12h. Meta title trimmed to ≤70. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — SAT® Score Calculator
 
 Screenshot-first Everyday Life tool (`SatScoreCalculator`, slug `sat-score-calculator`, catalog `6af46f19a27d8d1d4e990e5c`, pillar null). Practice mode: RW modules 0–27, Math 0–22, raw accuracies /54 /44 /98; adaptive route notes (unknown default) without invented routing thresholds; scaled estimates withheld (no verified College Board conversion table). Official mode: section scores 200–800 step 10 → exact total 400–1600. Bars, examples, copy/share; guide/25 FAQs; College Board non-affiliation notice. Fixtures: 24+22/20+18→84/98 (85.71%); 650+700=1350; 800+800=1600; 200+200=400. Meta title trimmed to ≤70. **Activation blocker:** `npm run tool:assign` failed (Atlas timeout)—re-run assign when Mongo is reachable before treating the public route as activated (`isDeveloped` remains false until then).

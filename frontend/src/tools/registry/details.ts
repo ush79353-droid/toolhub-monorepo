@@ -2004,6 +2004,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   ReverseTextGenerator: () =>
     import('@/tools/calculators/reverse-text/detail'),
   SatScoreCalculator: () => import('@/tools/calculators/sat-score/detail'),
+  SlackTimeCalculator: () => import('@/tools/calculators/slack-time/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

@@ -102,6 +102,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'paper-thickness-calculator',
   'reverse-text-generator',
   'sat-score-calculator',
+  'slack-time-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

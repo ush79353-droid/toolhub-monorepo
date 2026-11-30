@@ -1,5 +1,6 @@
 ﻿# Current Project State (`CURRENT_STATE.md`)
 
+> **2026-11-30 Slack Time Calculator:** `/tools/slack-time-calculator` (`SlackTimeCalculator`, catalog `6af46f19a27d8d1d4e990e5d`). Date/duration EST−LST slack; calendar/working days; signed negative; timeline; **indexable false**; pillar null. Fixture 2027-03-01→03-14 = 13 days.
 > **2026-11-30 SAT® Score Calculator:** Module + registry ready (`SatScoreCalculator`, slug `sat-score-calculator`, catalog `6af46f19a27d8d1d4e990e5c`). Practice raw RW/Math modules + official section sum; no invented scaled conversion; adaptive notes; **indexable false**; pillar null. Fixture 24+22/20+18 → 84/98 (85.71%); 650+700=1350. **Activation blocker:** `tool:assign` failed (Atlas connection timeout)—re-run when Mongo is reachable.
 > **2026-11-30 Reverse Text Generator:** `/tools/reverse-text-generator` (`ReverseTextGenerator`, catalog `6af46f19a27d8d1d4e990e5b`). Entire/word-order/letters/lines/each-line/sentences/digits/mirror; grapheme-aware; palindrome; stats; client-only; **indexable false**; pillar null. Fixture Calculator → rotaluclaC.
 > **2026-11-30 Paper Thickness Calculator:** `/tools/paper-thickness-calculator` (`PaperThicknessCalculator`, catalog `6af46f19a27d8d1d4e990e58`). Sheet/stack/count/caliper; GSM estimate; ream; SVG; **indexable false**; pillar null. Fixture 5 cm/500 → 0.1 mm.
