@@ -1,6 +1,6 @@
 import type { FAQItem } from '@/components/shared/FAQAccordion';
 import type { TableOfContentsItem } from '@/tools/calculators/auto-loan/TableOfContents';
-import { convertSpeed } from '../speed/calculation';
+import { convertSpeed } from '../speed-conversion/calculation';
 import { KNOTS_TO_MPH } from './types';
 
 export const KNOTS_MPH_TOC_ITEMS: readonly TableOfContentsItem[] = [

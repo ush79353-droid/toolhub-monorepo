@@ -6,6 +6,7 @@ import { useParams } from 'next/navigation';
 import { AdminPageHeader } from '@/components/admin/layout/AdminPageHeader';
 import { StatusBadge } from '@/components/admin/shared/StatusBadge';
 import { RichCopy, inlineNodes } from '@/components/tools/inline-text';
+import { MarkdownPreview } from '@/components/tools/MarkdownPreview';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -183,7 +184,42 @@ export default function SeoDraftReviewPage() {
             Primary keyword
             <Input className="mt-1" value={content.primaryKeyword} onChange={(event) => edit({ ...content, primaryKeyword: event.target.value })} />
           </label>
-          {content.sections.map((section, index) => (
+          <label className="block text-xs font-medium text-accent">
+            H1
+            <Input className="mt-1" value={content.h1 ?? ''} onChange={(event) => edit({ ...content, h1: event.target.value })} />
+          </label>
+          <label className="block text-xs font-medium text-accent">
+            Search intent
+            <Textarea className="mt-1" value={content.searchIntent ?? ''} onChange={(event) => edit({ ...content, searchIntent: event.target.value })} />
+          </label>
+          <label className="block text-xs font-medium text-accent">
+            Keyword map
+            <Textarea className="mt-1" value={content.keywordMap ?? ''} onChange={(event) => edit({ ...content, keywordMap: event.target.value })} />
+          </label>
+          <label className="block text-xs font-medium text-accent">
+            Topical mapping
+            <Textarea className="mt-1" value={content.topicalNote ?? ''} onChange={(event) => edit({ ...content, topicalNote: event.target.value })} />
+          </label>
+          <label className="block text-xs font-medium text-accent">
+            Editorial notes
+            <Textarea className="mt-1" value={content.editorialNote ?? ''} onChange={(event) => edit({ ...content, editorialNote: event.target.value })} />
+          </label>
+          {content.articleMarkdown?.trim() ? (
+            <div className="space-y-2">
+              <label className="block text-xs font-medium text-accent">
+                Page markdown
+                <Textarea
+                  className="mt-1 min-h-64 font-mono text-xs"
+                  value={content.articleMarkdown}
+                  onChange={(event) => edit({ ...content, articleMarkdown: event.target.value })}
+                />
+              </label>
+              <div className="rounded-xl border border-border bg-muted/30 p-4">
+                <MarkdownPreview markdown={content.articleMarkdown} />
+              </div>
+            </div>
+          ) : null}
+          {!content.articleMarkdown?.trim() ? content.sections.map((section, index) => (
             <fieldset key={section.id} className="space-y-2 rounded-xl border border-border p-3">
               <legend className="px-1 text-xs font-semibold text-accent">{section.title || `Section ${index + 1}`}</legend>
               <Input
@@ -227,7 +263,7 @@ export default function SeoDraftReviewPage() {
                 }}
               />
             </fieldset>
-          ))}
+          )) : null}
           {content.faqs.map((faq, index) => (
             <fieldset key={`faq-${index}`} className="space-y-2 rounded-xl border border-border p-3">
               <legend className="px-1 text-xs font-semibold text-accent">FAQ {index + 1}</legend>
@@ -266,6 +302,7 @@ export default function SeoDraftReviewPage() {
                 />
                 <Input
                   value={link.slug}
+                  placeholder={link.proposed ? 'Proposed topic (no slug)' : 'slug'}
                   onChange={(event) => {
                     const links = content.links.slice();
                     links[index] = { ...link, slug: event.target.value };

@@ -3,7 +3,7 @@ import {
   formatSpeed,
   fromMetersPerSecond,
   toMetersPerSecond,
-} from '../speed/calculation';
+} from '../speed-conversion/calculation';
 import type { KnotsKphField } from './types';
 import { EXTRA_FIELDS, FIELD_SYMBOLS, KNOTS_KPH_FIELDS, KNOTS_TO_KPH } from './types';
 

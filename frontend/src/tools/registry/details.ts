@@ -256,8 +256,6 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/katch-mcardle/detail'),
   KtvDaugirdasCalculator: () =>
     import('@/tools/calculators/ktv-daugirdas/detail'),
-  KidneyStonePcnlCalculator: () =>
-    import('@/tools/calculators/kidney-stone-pcnl/detail'),
   KetoCalculator: () => import('@/tools/calculators/keto/detail'),
   KidneyFailureRiskCalculator: () =>
     import('@/tools/calculators/kidney-failure-risk/detail'),
@@ -905,6 +903,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/commercial-lease/detail'),
   CommissionCalculator: () =>
     import('@/tools/calculators/commission/detail'),
+  CommuteCalculator: () => import('@/tools/calculators/commute/detail'),
   SalesCommissionCalculator: () =>
     import('@/tools/calculators/sales-commission/detail'),
   SalesCalculator: () => import('@/tools/calculators/sales/detail'),
@@ -1064,6 +1063,9 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   TotalBodyWaterCalculator: () =>
     import('@/tools/calculators/total-body-water/detail'),
   BeeCalculator: () => import('@/tools/calculators/bee-calculator/detail'),
+  BeltSizeCalculator: () => import('@/tools/calculators/belt-size/detail'),
+  BikiniCalculator: () => import('@/tools/calculators/bikini/detail'),
+  BraSizeCalculator: () => import('@/tools/calculators/bra-size/detail'),
   BenadrylDosageCalculator: () =>
     import('@/tools/calculators/benadryl-dosage/detail'),
   BenzodiazepineConversionCalculator: () =>
@@ -1188,6 +1190,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/lease-mileage/detail'),
   CarLoanEmiCalculator: () =>
     import('@/tools/calculators/car-loan-emi/detail'),
+  CarpoolingCalculator: () =>
+    import('@/tools/calculators/carpooling/detail'),
   CarRefinanceCalculator: () =>
     import('@/tools/calculators/car-refinance/detail'),
   RefinanceCalculator: () =>
@@ -1209,6 +1213,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/child-tax-credit/detail'),
   CigaretteCalculator: () =>
     import('@/tools/calculators/cigarette/detail'),
+  CircleSkirtCalculator: () =>
+    import('@/tools/calculators/circle-skirt/detail'),
   CiwaCalculator: () => import('@/tools/calculators/ciwa/detail'),
   ClomidOvulationCalculator: () =>
     import('@/tools/calculators/clomid-ovulation/detail'),
@@ -1239,6 +1245,10 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/cpm/detail'),
   CtrCalculator: () =>
     import('@/tools/calculators/ctr/detail'),
+  CurtainPanelCalculator: () =>
+    import('@/tools/calculators/curtain-panel/detail'),
+  CurtainSizeCalculator: () =>
+    import('@/tools/calculators/curtain-size/detail'),
   Curb65Calculator: () =>
     import('@/tools/calculators/curb-65/detail'),
   CustomerAcquisitionCostCalculator: () =>
@@ -1256,6 +1266,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   DividendYieldCalculator: () =>
     import('@/tools/calculators/dividend-yield/detail'),
   DosageCalculator: () => import('@/tools/calculators/dosage/detail'),
+  DressSizeCalculator: () =>
+    import('@/tools/calculators/dress-size/detail'),
   DirectMaterialPriceVarianceCalculator: () =>
     import('@/tools/calculators/direct-material-price-variance/detail'),
   DupontAnalysisCalculator: () =>
@@ -1566,6 +1578,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/discretionary-income/detail'),
   FisherEffectCalculator: () =>
     import('@/tools/calculators/fisher-effect/detail'),
+  FabricCalculator: () =>
+    import('@/tools/calculators/fabric/detail'),
   FaceShapeCalculator: () =>
     import('@/tools/calculators/face-shape/detail'),
   FalseNegativePregnancyTestCalculator: () =>
@@ -1652,6 +1666,14 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/blood-pressure/detail'),
   BoatLoanCalculator: () =>
     import('@/tools/calculators/boat-loan/detail'),
+  BagCalculator: () => import('@/tools/calculators/bag/detail'),
+  BoatSpeedCalculator: () =>
+    import('@/tools/calculators/boat-speed/detail'),
+  BoostHorsepowerCalculator: () =>
+    import('@/tools/calculators/boost-horsepower/detail'),
+  HorsepowerCalculator: () =>
+    import('@/tools/calculators/horsepower/detail'),
+  BsfcCalculator: () => import('@/tools/calculators/bsfc/detail'),
   BodyFatCalculator: () =>
     import('@/tools/calculators/body-fat/detail'),
   BondCalculator: () => import('@/tools/calculators/bond/detail'),
@@ -1703,6 +1725,10 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/compound-interest/detail'),
   CompoundInterestRateCalculator: () =>
     import('@/tools/calculators/compound-interest-rate/detail'),
+  CompressionRatioCalculator: () =>
+    import('@/tools/calculators/compression-ratio/detail'),
+  CompressionRatioToPsiCalculator: () =>
+    import('@/tools/calculators/compression-ratio-to-psi/detail'),
   CompoundGrowthCalculator: () =>
     import('@/tools/calculators/compound-growth/detail'),
   ContinuousCompoundInterestCalculator: () =>
@@ -1729,6 +1755,10 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/credit-utilization/detail'),
   CrossExchangeRateCalculator: () =>
     import('@/tools/calculators/cross-exchange-rate/detail'),
+  CrossStitchCalculator: () =>
+    import('@/tools/calculators/cross-stitch/detail'),
+  CrosswindCalculator: () =>
+    import('@/tools/calculators/crosswind/detail'),
   DiscountedCashFlowCalculator: () =>
     import('@/tools/calculators/discounted-cash-flow/detail'),
   DiscountCalculator: () =>
@@ -1737,10 +1767,56 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/discount-rate/detail'),
   DoubleDiscountCalculator: () =>
     import('@/tools/calculators/double-discount/detail'),
+  DriveTimeCalculator: () =>
+    import('@/tools/calculators/drive-time/detail'),
+  EngineHoursToMilesConverter: () =>
+    import('@/tools/calculators/engine-hours-to-miles/detail'),
+  FlightRadiationCalculator: () =>
+    import('@/tools/calculators/flight-radiation/detail'),
+  FuelCostCalculator: () =>
+    import('@/tools/calculators/fuel-cost/detail'),
+  FuelInjectorCalculator: () =>
+    import('@/tools/calculators/fuel-injector/detail'),
+  FuelPumpCalculator: () =>
+    import('@/tools/calculators/fuel-pump/detail'),
+  GasCalculator: () => import('@/tools/calculators/gas/detail'),
+  GasOilRatioCalculator: () =>
+    import('@/tools/calculators/gas-oil-ratio/detail'),
+  GvwrCalculator: () => import('@/tools/calculators/gvwr/detail'),
+  IdlingFuelConsumptionCalculator: () =>
+    import('@/tools/calculators/idling-fuel-consumption/detail'),
+  MilesPerYearCalculator: () =>
+    import('@/tools/calculators/miles-per-year/detail'),
+  MilesToDollarsCalculator: () =>
+    import('@/tools/calculators/miles-to-dollars/detail'),
+  MilesToHoursConverter: () =>
+    import('@/tools/calculators/miles-to-hours/detail'),
+  MpgCalculator: () => import('@/tools/calculators/mpg/detail'),
+  NauticalMileCalculator: () =>
+    import('@/tools/calculators/nautical-mile/detail'),
+  PulsePerMileCalculator: () =>
+    import('@/tools/calculators/pulse-per-mile/detail'),
+  RpmCalculator: () => import('@/tools/calculators/rpm/detail'),
+  SpeedCalculator: () => import('@/tools/calculators/speed/detail'),
+  SpeedometerGearCalculator: () =>
+    import('@/tools/calculators/speedometer-gear/detail'),
+  TeslaChargingCostCalculator: () =>
+    import('@/tools/calculators/tesla-charging-cost/detail'),
+  TicketOptimizerCalculator: () =>
+    import('@/tools/calculators/ticket-optimizer/detail'),
+  TireSizeCalculator: () => import('@/tools/calculators/tire-size/detail'),
+  TrafficDensityCalculator: () =>
+    import('@/tools/calculators/traffic-density/detail'),
   TramadolDosageCalculator: () =>
     import('@/tools/calculators/tramadol-dosage/detail'),
   TripleDiscountCalculator: () =>
     import('@/tools/calculators/triple-discount/detail'),
+  TurboSizeCalculator: () => import('@/tools/calculators/turbo-size/detail'),
+  WheelHorsepowerCalculator: () =>
+    import('@/tools/calculators/wheel-horsepower/detail'),
+  WheelOffsetCalculator: () => import('@/tools/calculators/wheel-offset/detail'),
+  WinchSizeCalculator: () => import('@/tools/calculators/winch-size/detail'),
+  WindsockCalculator: () => import('@/tools/calculators/windsock/detail'),
   EffectiveAnnualYieldCalculator: () =>
     import('@/tools/calculators/effective-annual-yield/detail'),
   EffectiveInterestRateCalculator: () =>
@@ -1861,19 +1937,27 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   GiftOfEquityCalculator: () =>
     import('@/tools/calculators/gift-of-equity/detail'),
   GoldMeltCalculator: () => import('@/tools/calculators/gold-melt/detail'),
+  GloveSizeCalculator: () =>
+    import('@/tools/calculators/glove-size/detail'),
   GoodwillCalculator: () => import('@/tools/calculators/goodwill/detail'),
+  HalfSquareTriangleCalculator: () =>
+    import('@/tools/calculators/half-square-triangle/detail'),
+  HatSizeCalculator: () => import('@/tools/calculators/hat-size/detail'),
+  HexagonQuiltCalculator: () =>
+    import('@/tools/calculators/hexagon-quilt/detail'),
   IncomeElasticityOfDemandCalculator: () =>
     import('@/tools/calculators/income-elasticity-of-demand/detail'),
   InventoryTurnoverCalculator: () =>
     import('@/tools/calculators/inventory-turnover/detail'),
+  JacketSizeCalculator: () => import('@/tools/calculators/jacket-size/detail'),
+  JeansSizeCalculator: () => import('@/tools/calculators/jeans-size/detail'),
   LifetimeEarningsCalculator: () =>
     import('@/tools/calculators/lifetime-earnings/detail'),
   LifoInventoryCalculator: () =>
     import('@/tools/calculators/lifo-inventory/detail'),
-  LightsCriteriaCalculator: () =>
-    import('@/tools/calculators/lights-criteria/detail'),
   LongTermCareCalculator: () =>
     import('@/tools/calculators/long-term-care/detail'),
+  LostSocksCalculator: () => import('@/tools/calculators/lost-socks/detail'),
   MegaMillionsPayoutCalculator: () =>
     import('@/tools/calculators/mega-millions-payout/detail'),
   MillionaireCalculator: () =>
@@ -1888,6 +1972,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/net-operating-working-capital/detail'),
   NetWorthCalculator: () =>
     import('@/tools/calculators/net-worth/detail'),
+  PleatedSkirtCalculator: () =>
+    import('@/tools/calculators/pleated-skirt/detail'),
   PmiCalculator: () => import('@/tools/calculators/pmi/detail'),
   PowerballCalculator: () =>
     import('@/tools/calculators/powerball/detail'),
@@ -1897,6 +1983,9 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/price-per-square-meter/detail'),
   ProductivityCalculator: () =>
     import('@/tools/calculators/productivity/detail'),
+  QuiltCalculator: () => import('@/tools/calculators/quilt/detail'),
+  QuiltBindingCalculator: () =>
+    import('@/tools/calculators/quilt-binding/detail'),
   RcriCalculator: () => import('@/tools/calculators/rcri/detail'),
   ReceivablesTurnoverRatioCalculator: () =>
     import('@/tools/calculators/receivables-turnover-ratio/detail'),
@@ -1912,6 +2001,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/revised-geneva-score/detail'),
   RetirementCalculator: () =>
     import('@/tools/calculators/retirement/detail'),
+  RingSizeConverter: () => import('@/tools/calculators/ring-size/detail'),
   Rule2836Calculator: () =>
     import('@/tools/calculators/rule-2836/detail'),
   RuleOf72Calculator: () =>
@@ -1922,10 +2012,136 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/scrap-gold/detail'),
   ScrapSilverCalculator: () =>
     import('@/tools/calculators/scrap-silver/detail'),
+  ShoelaceLengthCalculator: () =>
+    import('@/tools/calculators/shoelace-length/detail'),
+  ShoeSizeConversionCalculator: () =>
+    import('@/tools/calculators/shoe-size-conversion/detail'),
+  SockSizeCalculator: () => import('@/tools/calculators/sock-size/detail'),
   SilverMeltCalculator: () =>
     import('@/tools/calculators/silver-melt/detail'),
   SubscriptionWasteCalculator: () =>
     import('@/tools/calculators/subscription-waste/detail'),
+  SunglassesSizeCalculator: () =>
+    import('@/tools/calculators/sunglasses-size/detail'),
+  TableclothSizeCalculator: () =>
+    import('@/tools/calculators/tablecloth-size/detail'),
+  TieLengthCalculator: () =>
+    import('@/tools/calculators/tie-length/detail'),
+  WeightedBlanketCalculator: () =>
+    import('@/tools/calculators/weighted-blanket/detail'),
+  ApplianceDepreciationCalculator: () =>
+    import('@/tools/calculators/appliance-depreciation/detail'),
+  ApplianceWattageCalculator: () =>
+    import('@/tools/calculators/appliance-wattage/detail'),
+  BackToSchoolCalculator: () =>
+    import('@/tools/calculators/back-to-school/detail'),
+  BalloonArchCalculator: () =>
+    import('@/tools/calculators/balloon-arch/detail'),
+  BathroomMirrorCalculator: () =>
+    import('@/tools/calculators/bathroom-mirror/detail'),
+  BeanBagFillingCalculator: () =>
+    import('@/tools/calculators/bean-bag-filling/detail'),
+  BedSizeCalculator: () => import('@/tools/calculators/bed-size/detail'),
+  BlindSizeCalculator: () => import('@/tools/calculators/blind-size/detail'),
+  CordOfWoodCalculator: () => import('@/tools/calculators/cord-of-wood/detail'),
+  DataUsageCalculator: () => import('@/tools/calculators/data-usage/detail'),
+  DilutionRatioCalculator: () =>
+    import('@/tools/calculators/dilution-ratio/detail'),
+  ElectricityCostCalculator: () =>
+    import('@/tools/calculators/electricity-cost/detail'),
+  ElectricityCostSingleUsageCalculator: () =>
+    import('@/tools/calculators/electricity-cost-single-usage/detail'),
+  EuiCalculator: () => import('@/tools/calculators/eui/detail'),
+  GasVsElectricDryerCalculator: () =>
+    import('@/tools/calculators/gas-vs-electric-dryer/detail'),
+  GeneratorWattageCalculator: () =>
+    import('@/tools/calculators/generator-wattage/detail'),
+  GroceryCalculator: () => import('@/tools/calculators/grocery/detail'),
+  HotTubCostCalculator: () =>
+    import('@/tools/calculators/hot-tub-cost/detail'),
+  HouseCleaningCostCalculator: () =>
+    import('@/tools/calculators/house-cleaning-cost/detail'),
+  HowManyTablesCalculator: () =>
+    import('@/tools/calculators/how-many-tables/detail'),
+  LedSavingsCalculator: () =>
+    import('@/tools/calculators/led-savings/detail'),
+  LightingCalculator: () =>
+    import('@/tools/calculators/lighting/detail'),
+  LumensToWattsCalculator: () =>
+    import('@/tools/calculators/lumens-to-watts/detail'),
+  MicrowaveWattageConverter: () =>
+    import('@/tools/calculators/microwave-wattage/detail'),
+  PeriodProductsCostCalculator: () =>
+    import('@/tools/calculators/period-products-cost/detail'),
+  PoolSaltCalculator: () =>
+    import('@/tools/calculators/pool-salt/detail'),
+  PoolShockCalculator: () =>
+    import('@/tools/calculators/pool-shock/detail'),
+  QuitSmokingAndSaveCalculator: () =>
+    import('@/tools/calculators/quit-smoking-and-save/detail'),
+  RollLengthCalculator: () =>
+    import('@/tools/calculators/roll-length/detail'),
+  SofaSizeCalculator: () =>
+    import('@/tools/calculators/sofa-size/detail'),
+  UnitPriceCalculator: () =>
+    import('@/tools/calculators/unit-price/detail'),
+  AcceptanceRateCalculator: () =>
+    import('@/tools/calculators/acceptance-rate/detail'),
+  CycleTimeCalculator: () =>
+    import('@/tools/calculators/cycle-time/detail'),
+  DeadlineCalculator: () =>
+    import('@/tools/calculators/deadline/detail'),
+  DeskHeightCalculator: () =>
+    import('@/tools/calculators/desk-height/detail'),
+  DollarsInWordsConverter: () =>
+    import('@/tools/calculators/dollars-in-words/detail'),
+  TimeSpentOnEmailCalculator: () =>
+    import('@/tools/calculators/time-spent-on-email/detail'),
+  EnglishLearningTimeCalculator: () =>
+    import('@/tools/calculators/english-learning-time/detail'),
+  GmatScoreCalculator: () =>
+    import('@/tools/calculators/gmat-score/detail'),
+  GwamCalculator: () => import('@/tools/calculators/gwam/detail'),
+  KeystrokesPerHourCalculator: () =>
+    import('@/tools/calculators/keystrokes-per-hour/detail'),
+  LeadTimeCalculator: () => import('@/tools/calculators/lead-time/detail'),
+  MeetingCostCalculator: () =>
+    import('@/tools/calculators/meeting-cost/detail'),
+  MoneyWeightCalculator: () =>
+    import('@/tools/calculators/money-weight/detail'),
+  NumbersToWordsConverter: () =>
+    import('@/tools/calculators/numbers-to-words/detail'),
+  PaperThicknessCalculator: () =>
+    import('@/tools/calculators/paper-thickness/detail'),
+  ReverseTextGenerator: () =>
+    import('@/tools/calculators/reverse-text/detail'),
+  SatScoreCalculator: () => import('@/tools/calculators/sat-score/detail'),
+  SlackTimeCalculator: () => import('@/tools/calculators/slack-time/detail'),
+  SocialMediaBanImpactCalculator: () =>
+    import('@/tools/calculators/social-media-ban-impact/detail'),
+  SpeakingTimeCalculator: () =>
+    import('@/tools/calculators/speaking-time/detail'),
+  StandingDeskHeightCalculator: () =>
+    import('@/tools/calculators/standing-desk-height/detail'),
+  TimeCardCalculator: () => import('@/tools/calculators/time-card/detail'),
+  WordsPerMinuteCalculator: () =>
+    import('@/tools/calculators/words-per-minute/detail'),
+  AudiobooksDeadTimeCalculator: () =>
+    import('@/tools/calculators/audiobooks-dead-time/detail'),
+  BeachPriceIndexCalculator: () =>
+    import('@/tools/calculators/beach-price-index/detail'),
+  BoldTextGenerator: () => import('@/tools/calculators/bold-text/detail'),
+  ClayShrinkageCalculator: () =>
+    import('@/tools/calculators/clay-shrinkage/detail'),
+  CursiveFontGenerator: () =>
+    import('@/tools/calculators/cursive-font/detail'),
+  DrakeEquationForLoveCalculator: () =>
+    import('@/tools/calculators/drake-equation-love/detail'),
+  GlitchTextGenerator: () => import('@/tools/calculators/glitch-text/detail'),
+  HammockHangCalculator: () =>
+    import('@/tools/calculators/hammock-hang/detail'),
+  HarryPotterCurrencyCalculator: () =>
+    import('@/tools/calculators/harry-potter-currency/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>
