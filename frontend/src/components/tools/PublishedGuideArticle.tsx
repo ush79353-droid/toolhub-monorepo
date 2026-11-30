@@ -2,6 +2,7 @@ import * as React from 'react';
 import Link from 'next/link';
 import { FAQAccordion } from '@/components/shared/FAQAccordion';
 import { inlineNodes, RichCopy } from '@/components/tools/inline-text';
+import { MarkdownPreview } from '@/components/tools/MarkdownPreview';
 import type { PublicPublishedGuide } from '@/server/catalog/tools';
 
 export function PublishedGuideArticle({
@@ -16,7 +17,13 @@ export function PublishedGuideArticle({
   return (
     <div className="rounded-2xl border border-border bg-white px-5 py-6 shadow-xs sm:px-8 sm:py-8">
       <div className="divide-y divide-border">
-        {guide.sections.map((section) => (
+        {guide.articleMarkdown?.trim() ? (
+          <article className="py-7 first:pt-0">
+            <MarkdownPreview markdown={guide.articleMarkdown} />
+          </article>
+        ) : null}
+        {!guide.articleMarkdown?.trim()
+          ? guide.sections.map((section) => (
           <article key={section.id} id={section.id} className="scroll-mt-24 py-7 first:pt-0">
             <h2 className="text-[21px] font-semibold leading-snug tracking-tight text-accent sm:text-2xl">
               {section.title}
@@ -44,8 +51,10 @@ export function PublishedGuideArticle({
               </ul>
             ) : null}
           </article>
-        ))}
+        ))
+          : null}
 
+        {guide.faqs.length > 0 ? (
         <article id="published-faq" className="scroll-mt-24 py-7">
           <h2 className="text-[21px] font-semibold leading-snug tracking-tight text-accent sm:text-2xl">
             FAQ
@@ -54,17 +63,25 @@ export function PublishedGuideArticle({
             <FAQAccordion items={guide.faqs} />
           </div>
         </article>
+        ) : null}
 
         <article id="published-related" className="scroll-mt-24 py-7">
           <h2 className="text-[21px] font-semibold leading-snug tracking-tight text-accent sm:text-2xl">
             Related calculators
           </h2>
           <ul className="mt-4 list-disc space-y-2 pl-5 text-[15px] leading-[1.7] text-foreground/85 sm:text-base">
-            {guide.links.map((link) => (
-              <li key={link.slug}>
-                <Link href={`/tools/${link.slug}`} className="text-primary hover:underline">
-                  {link.anchor}
-                </Link>
+            {guide.links.map((link, index) => (
+              <li key={`${link.slug}-${link.anchor}-${index}`}>
+                {link.proposed || !link.slug ? (
+                  <span>
+                    {link.anchor}
+                    <span className="text-muted-foreground"> (suggested topic)</span>
+                  </span>
+                ) : (
+                  <Link href={`/tools/${link.slug}`} className="text-primary hover:underline">
+                    {link.anchor}
+                  </Link>
+                )}
               </li>
             ))}
             <li>
@@ -76,6 +93,25 @@ export function PublishedGuideArticle({
           <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
             {inlineNodes(guide.disclaimer, 'disclaimer')}
           </p>
+          {guide.sources && guide.sources.length > 0 ? (
+            <div className="mt-5">
+              <h3 className="text-sm font-semibold text-accent">Sources</h3>
+              <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed text-foreground/80">
+                {guide.sources.map((source) => (
+                  <li key={`${source.label}-${source.url}`}>
+                    {source.url ? (
+                      <a href={source.url} className="text-primary hover:underline" target="_blank" rel="noreferrer">
+                        {source.label}
+                      </a>
+                    ) : (
+                      source.label
+                    )}
+                    {source.fact ? `: ${source.fact}` : ''}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
         </article>
       </div>
     </div>

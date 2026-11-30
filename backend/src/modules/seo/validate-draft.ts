@@ -1,4 +1,37 @@
-import { countDraftWords, type SeoContent } from './content';
+import type { SeoContent } from './content';
+
+const KEYWORD_STOP = new Set([
+  'a',
+  'an',
+  'the',
+  'of',
+  'for',
+  'to',
+  'and',
+  'calculator',
+  'calculators',
+  'converter',
+  'converters',
+]);
+
+/** Same topic after dropping articles and the words calculator/converter. */
+export function sameKeywordMeaning(left: string, right: string): boolean {
+  const tokens = (value: string) =>
+    value
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter((token) => token.length > 0 && !KEYWORD_STOP.has(token));
+  const a = tokens(left);
+  const b = tokens(right);
+  if (a.length === 0 || b.length === 0) return false;
+  const leftSet = new Set(a);
+  const rightSet = new Set(b);
+  if (leftSet.size !== rightSet.size) return false;
+  for (const token of leftSet) {
+    if (!rightSet.has(token)) return false;
+  }
+  return true;
+}
 
 export interface DraftIssue {
   code: string;
@@ -37,52 +70,36 @@ export function validateDraft(input: ValidateDraftInput): DraftValidation {
   if (content.keywords.trim().length === 0 || content.keywords.length > 200) {
     block(issues, 'keywords_length', 'Keywords must be 1–200 characters.');
   }
-  if (!allowed.has(content.primaryKeyword.toLowerCase())) {
+  const locked = input.lockedPrimary.trim();
+  const primary = content.primaryKeyword.trim();
+  const inResearch = allowed.has(primary.toLowerCase());
+  const lockedInResearch = locked.length > 0 && allowed.has(locked.toLowerCase());
+  const sameAsLocked = locked.length > 0 && sameKeywordMeaning(primary, locked);
+  if (!inResearch && !(sameAsLocked && lockedInResearch)) {
     block(issues, 'primary_not_in_research', 'Primary keyword was not returned by DataForSEO.');
-  } else if (
-    input.lockedPrimary.trim() &&
-    content.primaryKeyword.toLowerCase() !== input.lockedPrimary.trim().toLowerCase()
-  ) {
+  } else if (locked && lockedInResearch && !sameAsLocked && primary.toLowerCase() !== locked.toLowerCase()) {
     block(
       issues,
       'primary_mismatch',
-      `Primary keyword must stay ${input.lockedPrimary}, the keyword the SERP was fetched for.`
+      `Primary keyword must keep the meaning of ${locked}, the keyword the SERP was fetched for.`
     );
   }
-  if (content.faqs.length < 4 || content.faqs.length > 8) {
-    block(issues, 'faq_count', 'Include 4–8 FAQs.');
+  if (!content.articleMarkdown.trim() && content.sections.length === 0) {
+    block(issues, 'content_empty', 'The draft needs markdown page content or guide sections.');
   }
   if (content.disclaimer.trim().length === 0) {
-    block(issues, 'disclaimer_missing', 'A finance disclaimer is required.');
-  }
-  if (content.links.length < 3 || content.links.length > 6) {
-    block(issues, 'link_count', 'Include 3–6 links to live sibling calculators.');
+    block(issues, 'disclaimer_missing', 'A short disclaimer matched to this tool is required.');
   }
   for (const link of content.links) {
+    if (link.proposed || !link.slug.trim()) continue;
     if (!input.allowedSlugs.has(link.slug)) {
-      block(issues, 'dead_slug', `Link slug “${link.slug}” is not a live Finance & Business calculator.`);
+      block(issues, 'dead_slug', `Link slug “${link.slug}” is not a live calculator on this site.`);
     }
   }
   if (input.duplicatePrimary) {
     block(issues, 'duplicate_primary', 'Another draft in this campaign already uses this primary keyword.');
   }
 
-  const words = countDraftWords(content);
-  if (words < 1200) {
-    block(issues, 'word_count', `Guide is ${words} words. Visible educational copy must be at least 1,200 words.`);
-  } else if (words > 1700) {
-    issues.push({
-      code: 'word_count',
-      message: `Guide is ${words} words. 1,500–1,700 is the target. Above 1,700 is a warning and can still be approved.`,
-      severity: 'flag',
-    });
-  } else if (words < 1500) {
-    issues.push({
-      code: 'word_count',
-      message: `Guide is ${words} words. 1,500–1,700 is the target. 1,200–1,499 is a warning and can still be approved.`,
-      severity: 'flag',
-    });
-  }
   if (content.sections.some((section) => section.formula.trim().length > 0)) {
     issues.push({
       code: 'formula_unverified',

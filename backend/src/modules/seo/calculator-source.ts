@@ -119,7 +119,73 @@ export function readCalculatorSource(componentKey: string): string {
     const body = read(file).trim();
     if (body) parts.push(`// ${file}\n${body}`);
   }
-  const joined = parts.join('\n\n');
-  if (joined.length <= SOURCE_CAP) return joined;
-  return `${joined.slice(0, SOURCE_CAP)}\n\n// source truncated`;
+  const reference = referenceMaterial(dir);
+  const core = parts.join('\n\n');
+  if (!reference) {
+    if (core.length <= SOURCE_CAP) return core;
+    return `${core.slice(0, SOURCE_CAP)}\n\n// source truncated`;
+  }
+  const reserved = Math.min(reference.length, 4000);
+  const room = Math.max(0, SOURCE_CAP - reserved - 40);
+  const coreCut = core.length <= room ? core : `${core.slice(0, room)}\n\n// source truncated`;
+  return `${coreCut}\n\n// reference tables and charts\n${reference.slice(0, 4000)}`;
+}
+
+function cellText(html: string): string {
+  return html
+    .replace(/\{[^}]*\}/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** Literal HTML tables in a guide or detail file, as markdown. */
+export function htmlTablesToMarkdown(source: string): string {
+  const tables: string[] = [];
+  for (const match of source.matchAll(/<table\b[\s\S]*?<\/table>/gi)) {
+    const rows: string[][] = [];
+    for (const row of match[0].matchAll(/<tr\b[\s\S]*?<\/tr>/gi)) {
+      const cells = [...row[0].matchAll(/<t[hd]\b[^>]*>([\s\S]*?)<\/t[hd]>/gi)].map((cell) =>
+        cellText(cell[1] ?? '')
+      );
+      if (cells.some((cell) => cell.length > 0)) rows.push(cells);
+    }
+    if (rows.length === 0) continue;
+    const width = Math.max(...rows.map((row) => row.length));
+    const padded = rows.map((row) => Array.from({ length: width }, (_, index) => row[index] ?? ''));
+    const header = padded[0] ?? [];
+    const lines = [
+      `| ${header.join(' | ')} |`,
+      `| ${header.map(() => '---').join(' | ')} |`,
+      ...padded.slice(1).map((row) => `| ${row.join(' | ')} |`),
+    ];
+    tables.push(lines.join('\n'));
+  }
+  return tables.join('\n\n');
+}
+
+function referenceMaterial(dir: string): string {
+  if (!fs.existsSync(dir)) return '';
+  const chunks: string[] = [];
+  const files = fs.readdirSync(dir);
+  for (const name of files) {
+    if (!name.endsWith('.ts') && !name.endsWith('.tsx')) continue;
+    if (name === 'calculation.ts' || name === 'types.ts' || name.endsWith('.test.ts')) continue;
+    const body = fs.readFileSync(path.join(dir, name), 'utf8');
+    const wantsTable =
+      name === 'detail.tsx' || /guidearticle/i.test(name) || /chart/i.test(name);
+    if (wantsTable) {
+      const tables = htmlTablesToMarkdown(body);
+      if (tables) chunks.push(`// ${name} tables\n${tables}`);
+    }
+    if (
+      /chart/i.test(name) &&
+      name.endsWith('.ts') &&
+      !body.includes("from 'react'") &&
+      !body.includes('from "react"')
+    ) {
+      chunks.push(`// ${name}\n${body.slice(0, 3500)}`);
+    }
+  }
+  return chunks.join('\n\n').slice(0, 4000);
 }

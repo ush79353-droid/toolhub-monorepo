@@ -10,6 +10,12 @@ export interface SeoContent {
   metaDescription: string;
   keywords: string;
   primaryKeyword: string;
+  h1: string;
+  searchIntent: string;
+  keywordMap: string;
+  topicalNote: string;
+  editorialNote: string;
+  articleMarkdown: string;
   disclaimer: string;
   sections: Array<{
     id: string;
@@ -18,9 +24,11 @@ export interface SeoContent {
     bullets: string[];
     formula: string;
     formulaNote: string;
+    markdown: string;
   }>;
   faqs: Array<{ question: string; answer: string }>;
-  links: Array<{ slug: string; anchor: string }>;
+  links: Array<{ slug: string; anchor: string; proposed: boolean }>;
+  sources: Array<{ label: string; url: string; fact: string }>;
 }
 
 export interface SeoIssue {

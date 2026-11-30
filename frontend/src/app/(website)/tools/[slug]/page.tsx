@@ -10,6 +10,7 @@ import { AdSlot } from '@/components/ads/AdSlot';
 import { CalculatorEmbedDialog } from '@/components/tools/CalculatorEmbedDialog';
 import { PublishedGuideArticle } from '@/components/tools/PublishedGuideArticle';
 import { stripInlineMarks } from '@/components/tools/inline-text';
+import { markdownHeadingToc } from '@/components/tools/markdown-blocks';
 import { isToolEmbedEligible } from '@/lib/embed/tool-embed';
 
 import { siteConfig } from '@/config/site';
@@ -561,8 +562,10 @@ export default async function ToolDetailPage({ params }: ToolDetailPageProps) {
   const GuideArticleComponent = pageDetail.GuideArticle;
   const tocItems = publishedGuide
     ? [
-        ...publishedGuide.sections.map((section) => ({ id: section.id, label: section.title })),
-        { id: 'published-faq', label: 'FAQ' },
+        ...(publishedGuide.articleMarkdown?.trim()
+          ? markdownHeadingToc(publishedGuide.articleMarkdown)
+          : publishedGuide.sections.map((section) => ({ id: section.id, label: section.title }))),
+        ...(publishedGuide.faqs.length > 0 ? [{ id: 'published-faq', label: 'FAQ' }] : []),
         { id: 'published-related', label: 'Related calculators' },
       ]
     : pageDetail.tocItems;

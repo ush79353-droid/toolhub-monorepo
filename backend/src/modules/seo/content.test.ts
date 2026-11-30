@@ -100,3 +100,29 @@ test('clipSeoRaw keeps over-split sections inside the Zod limit', () => {
   assert.equal(parsed.sections[1]?.bullets.length, 12);
   assert.match(parsed.sections[1]?.paragraphs[15] ?? '', /Paragraph 20\./);
 });
+
+test('legacy drafts without markdown fields still parse', () => {
+  const legacy = {
+    metaTitle: 'Mortgage Comparison Calculator',
+    metaDescription: 'Compare two mortgage options side by side.',
+    keywords: 'mortgage comparison calculator',
+    primaryKeyword: 'mortgage comparison calculator',
+    disclaimer: 'Educational only. Not financial advice.',
+    sections: [
+      {
+        id: 'what-this-covers',
+        title: 'What this covers',
+        paragraphs: ['Intro about mortgage comparison.'],
+        bullets: [],
+        formula: '',
+        formulaNote: '',
+      },
+    ],
+    faqs: [{ question: 'What does it compare?', answer: 'Two loan options.' }],
+    links: [{ slug: 'loan-calculator', anchor: 'Loan calculator' }],
+  };
+  const parsed = seoContentSchema.parse(legacy);
+  assert.equal(parsed.articleMarkdown, '');
+  assert.equal(parsed.links[0]?.proposed, false);
+  assert.equal(parsed.sections[0]?.markdown, '');
+});

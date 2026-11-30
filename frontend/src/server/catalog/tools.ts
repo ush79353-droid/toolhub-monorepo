@@ -88,10 +88,13 @@ export interface PublicPublishedGuide {
   metaDescription: string;
   keywords: string;
   primaryKeyword: string;
+  h1?: string;
+  articleMarkdown?: string;
   disclaimer: string;
   sections: PublicPublishedGuideSection[];
   faqs: { question: string; answer: string }[];
-  links: { slug: string; anchor: string }[];
+  links: { slug: string; anchor: string; proposed?: boolean }[];
+  sources?: { label: string; url: string; fact: string }[];
 }
 
 export interface PublicPublishedGuideSection {

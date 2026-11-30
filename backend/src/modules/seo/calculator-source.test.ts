@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { calculatorFolders, extractUiLabels, readCalculatorSource } from './calculator-source';
+import { calculatorFolders, extractUiLabels, htmlTablesToMarkdown, readCalculatorSource } from './calculator-source';
 
 const registry = `
   MeterConverter: lazyTool(() =>
@@ -43,4 +43,21 @@ test('reads the auto loan calculation source from the frontend module', () => {
   assert.match(source, /Results: .*Estimated Monthly Payment/);
   assert.match(source, /calculation\.ts/);
   assert.doesNotMatch(source, /from 'react'/);
+});
+
+test('turns a literal guide table into markdown', () => {
+  const markdown = htmlTablesToMarkdown(`
+    <table>
+      <tr><th>Size</th><th>Width</th></tr>
+      <tr><td>M</td><td>131–139 mm</td></tr>
+    </table>
+  `);
+  assert.match(markdown, /\| Size \| Width \|/);
+  assert.match(markdown, /\| M \| 131–139 mm \|/);
+});
+
+test('shares sunglasses chart data with the SEO source', () => {
+  const source = readCalculatorSource('SunglassesSizeCalculator');
+  assert.match(source, /reference tables and charts/);
+  assert.match(source, /FRAME_SIZE_CHART|Extra small/);
 });
