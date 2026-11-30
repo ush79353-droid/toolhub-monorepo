@@ -1,5 +1,6 @@
 ﻿# Current Project State (`CURRENT_STATE.md`)
 
+> **2026-11-30 Reverse Text Generator:** `/tools/reverse-text-generator` (`ReverseTextGenerator`, catalog `6af46f19a27d8d1d4e990e5b`). Entire/word-order/letters/lines/each-line/sentences/digits/mirror; grapheme-aware; palindrome; stats; client-only; **indexable false**; pillar null. Fixture Calculator → rotaluclaC.
 > **2026-11-30 Paper Thickness Calculator:** `/tools/paper-thickness-calculator` (`PaperThicknessCalculator`, catalog `6af46f19a27d8d1d4e990e58`). Sheet/stack/count/caliper; GSM estimate; ream; SVG; **indexable false**; pillar null. Fixture 5 cm/500 → 0.1 mm.
 > **2026-11-30 Numbers to Words Converter:** `/tools/numbers-to-words-converter` (`NumbersToWordsConverter`, catalog `6af46f19a27d8d1d4e990e57`). Words/check; American/British; intl/Indian; BigInt large scales; decimals; **indexable false**; pillar null. Fixture 125.45 check → One hundred twenty-five dollars and 45/100.
 > **2026-11-30 Money Weight Calculator:** Module + registry ready (`MoneyWeightCalculator`, slug `money-weight-calculator`, catalog `6af46f19a27d8d1d4e990e56`). US coins (Mint specs) + ~1 g notes; qty/amount/weight modes; compare; **indexable false**; pillar null. Fixture mixed coins → $12.50 / 704.12 g. **Activation blocker:** `tool:assign` failed (Atlas IP whitelist / connection timeout)—re-run when Mongo is reachable.

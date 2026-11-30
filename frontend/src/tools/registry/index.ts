@@ -7420,6 +7420,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  ReverseTextGenerator: lazyTool(() =>
+    import('@/tools/calculators/reverse-text/ReverseTextGenerator').then(
+      (mod) => ({
+        default: mod.ReverseTextGenerator,
+      }),
+    ),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

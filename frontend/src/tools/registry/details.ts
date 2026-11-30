@@ -2001,6 +2001,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/numbers-to-words/detail'),
   PaperThicknessCalculator: () =>
     import('@/tools/calculators/paper-thickness/detail'),
+  ReverseTextGenerator: () =>
+    import('@/tools/calculators/reverse-text/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

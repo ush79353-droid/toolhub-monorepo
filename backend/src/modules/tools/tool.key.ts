@@ -1238,6 +1238,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'MoneyWeightCalculator',
   'NumbersToWordsConverter',
   'PaperThicknessCalculator',
+  'ReverseTextGenerator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

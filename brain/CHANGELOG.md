@@ -1,3 +1,7 @@
+## 2026-11-30 — Reverse Text Generator
+
+Screenshot-first Everyday Life tool (`ReverseTextGenerator`, slug `reverse-text-generator`, catalog `6af46f19a27d8d1d4e990e5b`, pillar null). Modes: entire, word order, letters in words, line order, each line, sentence order, digits, limited mirror; Intl.Segmenter graphemes + fallback; palindrome checker; live stats; comparison panel; examples; copy/download/swap/share; client-side only (no text API); guide/25 FAQs. Fixtures: Calculator→rotaluclaC; Hello World→dlroW olleH; word order; letters; digits; lines; racecar/Panama palindromes. Meta title trimmed to ≤70. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — Paper Thickness Calculator
 
 Screenshot-first Everyday Life tool (`PaperThicknessCalculator`, slug `paper-thickness-calculator`, catalog `6af46f19a27d8d1d4e990e58`, pillar null). Modes sheet/stack/count/caliper; mm/µm/cm/in/ft/mil/pt (1 pt=0.0254 mm); GSM estimate t=GSM/(1000ρ); presets; ream; SVG stack; guide/25 FAQs. Fixtures: 50 mm/500→0.1 mm; 250×0.12→30 mm; 4 pt→0.1016 mm; 80 GSM@0.8→0.1 mm. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
