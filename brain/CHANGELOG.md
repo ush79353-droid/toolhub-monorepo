@@ -1,3 +1,7 @@
+## 2026-11-30 — Sofa Size Calculator
+
+Screenshot-first Everyday Life tool (`SofaSizeCalculator`, slug `sofa-size-calculator`, catalog `6af46f19a27d8d1d4e990e04`, pillar null). Seat width, footprint/L-shape, room orientations, preliminary delivery screens, SVG views; guide/22 FAQs. Fixture 220−15−15=190 cm; 1.98 m². Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — Roll Length Calculator
 
 Screenshot-first Everyday Life tool (`RollLengthCalculator`, slug `roll-length-calculator`, catalog `6af46f19a27d8d1d4e990e02`, pillar null). Bidirectional L/D/d/T; SI units; SVG diagram; optional W/ρ; guide/20 FAQs. Fixture D=20cm d=5cm T=0.2mm → L≈147.262 m. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.

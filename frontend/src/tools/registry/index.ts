@@ -7305,6 +7305,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.RollLengthCalculator,
     })),
   ),
+  SofaSizeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/sofa-size/SofaSizeCalculator'
+    ).then((mod) => ({
+      default: mod.SofaSizeCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

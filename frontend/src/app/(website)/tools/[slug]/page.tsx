@@ -155,6 +155,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'pool-shock-calculator',
   'quit-smoking-and-save-calculator',
   'roll-length-calculator',
+  'sofa-size-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',
