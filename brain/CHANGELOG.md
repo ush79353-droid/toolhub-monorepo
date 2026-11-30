@@ -1,3 +1,7 @@
+## 2026-11-30 — Lumens to Watts Calculator
+
+Screenshot-first lm↔W tool (`LumensToWattsCalculator`, slug `lumens-to-watts-calculator`, catalog `6af46f19a27d8d1d4e990dfb`, pillar null). Three modes; bulb presets; equal-brightness comparison; energy/cost (**No FX**); LED vs baseline savings; guide/20 FAQs. Fixtures: 1000 lm@100→10 W; 12 W→1200 lm; 900 lm 15 vs 100→60/9 W (85%). Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — Lighting Calculator
 
 Screenshot-first lumen-method tool (`LightingCalculator`, slug `lighting-calculator`, catalog `6af46f19a27d8d1d4e990dfa`, pillar null). Lux/fc; area L×W or direct; UF/MF; design + reverse illuminance; bulb efficacy; energy cost (**No FX**); layout grid SVG; guide/20 FAQs. Fixture: 5×4 m→20 m²; 300 lux→6000 lm; 800 lm→8 bulbs; UF=MF=0.8→9375; reverse 6×800→240 lux. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.

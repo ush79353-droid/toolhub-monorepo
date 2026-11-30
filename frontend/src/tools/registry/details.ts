@@ -1955,6 +1955,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/led-savings/detail'),
   LightingCalculator: () =>
     import('@/tools/calculators/lighting/detail'),
+  LumensToWattsCalculator: () =>
+    import('@/tools/calculators/lumens-to-watts/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>
