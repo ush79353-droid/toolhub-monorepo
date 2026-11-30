@@ -170,6 +170,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'keystrokes-per-hour-calculator',
   'lead-time-calculator',
   'meeting-cost-calculator',
+  'money-weight-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

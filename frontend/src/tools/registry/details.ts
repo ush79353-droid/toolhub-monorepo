@@ -1995,6 +1995,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   LeadTimeCalculator: () => import('@/tools/calculators/lead-time/detail'),
   MeetingCostCalculator: () =>
     import('@/tools/calculators/meeting-cost/detail'),
+  MoneyWeightCalculator: () =>
+    import('@/tools/calculators/money-weight/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

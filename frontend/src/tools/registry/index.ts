@@ -7399,6 +7399,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  MoneyWeightCalculator: lazyTool(() =>
+    import('@/tools/calculators/money-weight/MoneyWeightCalculator').then(
+      (mod) => ({
+        default: mod.MoneyWeightCalculator,
+      }),
+    ),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

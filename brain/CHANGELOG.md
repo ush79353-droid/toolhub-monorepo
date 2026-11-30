@@ -1,3 +1,7 @@
+## 2026-11-30 — Money Weight Calculator
+
+Screenshot-first Everyday Life tool (`MoneyWeightCalculator`, slug `money-weight-calculator`, catalog `6af46f19a27d8d1d4e990e56`, pillar null). US Mint coin masses (zinc/copper penny choice) + ~1 g/note banknotes; denomination qty, amount→weight (exact/max/min fit), weight→value estimate; mg/g/kg/oz/lb/t; denomination compare; integer cents; SVG; guide/25 FAQs. Fixtures: 100 zinc pennies=250 g; mixed 704.12 g/$12.50; $1M@$100→10 kg; 500 g pennies→$2. **Activation blocker:** `npm run tool:assign` failed (Atlas IP whitelist / timeout)—re-run assign when Mongo is reachable before treating the public route as activated.
+
 ## 2026-11-30 — Meeting Cost Calculator
 
 Screenshot-first Everyday Life tool (`MeetingCostCalculator`, slug `meeting-cost-calculator`, catalog `6af46f19a27d8d1d4e990e55`, pillar null). One-time/recurring; average/individual salaries with hourly/daily/weekly/monthly/annual conversion (8×5×52=2080); organizer/all/custom prep; total XOR detailed expenses; live labor timer; scenario compare; efficiency overrun; denomination currency (**No FX**); SVG breakdown; guide/25 FAQs. Fixtures: 10×24×0.5=120; 8×35=280; individuals 280; prep 22.50; total 190; recurring 200×3×52=31200; savings 40%. Meta title trimmed to ≤70. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.

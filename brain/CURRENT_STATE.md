@@ -1,5 +1,6 @@
 ﻿# Current Project State (`CURRENT_STATE.md`)
 
+> **2026-11-30 Money Weight Calculator:** Module + registry ready (`MoneyWeightCalculator`, slug `money-weight-calculator`, catalog `6af46f19a27d8d1d4e990e56`). US coins (Mint specs) + ~1 g notes; qty/amount/weight modes; compare; **indexable false**; pillar null. Fixture mixed coins → $12.50 / 704.12 g. **Activation blocker:** `tool:assign` failed (Atlas IP whitelist / connection timeout)—re-run when Mongo is reachable.
 > **2026-11-30 Meeting Cost Calculator:** `/tools/meeting-cost-calculator` (`MeetingCostCalculator`, catalog `6af46f19a27d8d1d4e990e55`). One-time/recurring; average/individual salary; prep; expenses; live timer; compare/efficiency; **No FX**; **indexable false**; pillar null. Fixture 10×24×0.5h → 120 labor.
 > **2026-11-30 Lead Time Calculator:** `/tools/lead-time-calculator` (`LeadTimeCalculator`, catalog `6af46f19a27d8d1d4e990e54`). Manufacturing/order/supply; business days; completion/reverse; **indexable false**; pillar null. Fixture 3+8+2 days → 13.
 > **2026-11-30 Keystrokes per Hour Calculator:** `/tools/keystrokes-per-hour-calculator` (`KeystrokesPerHourCalculator`, catalog `6af46f19a27d8d1d4e990e53`). WPM↔KPM↔KPH bidirectional; factor C default 5; **indexable false**; pillar null. Fixture 18 WPM → 5,400 KPH.
