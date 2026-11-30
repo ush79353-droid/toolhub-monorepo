@@ -1222,6 +1222,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'QuitSmokingAndSaveCalculator',
   'RollLengthCalculator',
   'SofaSizeCalculator',
+  'UnitPriceCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

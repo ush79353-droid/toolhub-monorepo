@@ -7312,6 +7312,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SofaSizeCalculator,
     })),
   ),
+  UnitPriceCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/unit-price/UnitPriceCalculator'
+    ).then((mod) => ({
+      default: mod.UnitPriceCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
