@@ -1,3 +1,7 @@
+## 2026-11-30 — Drake Equation for Love Calculator
+
+Screenshot-first Everyday Life tool (`DrakeEquationForLoveCalculator`, slug `drake-equation-for-love-calculator`, catalog `6af46f19a27d8d1d4e990d9a`, pillar null). Illustrative N = P×A×G×R×M×L×V×C; adult 18+ gates; user-supplied population (no invented city stats); preference labels separate from fractions; funnel SVG + accessible list; optional encounter 1−(1−q)ⁿ; scenario A/B compare; guide/25 FAQs. Fixture: 1,000,000 → 600; funnel 200k→100k→30k→6k→3k→1.2k→600. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — Cursive Font Generator
 
 Screenshot-first Everyday Life tool (`CursiveFontGenerator`, slug `cursive-font-generator`, catalog `6af46f19a27d8d1d4e990d96`, pillar null). 20 Unicode styles (bold script/script, italic families, bold/Fraktur/double-struck/mono/sans, fullwidth, circled, parenthesized, small-caps, superscript, underline, strikethrough); sample empty-state previews; copy individual/all/original; search + category/favorites filters; localStorage favorites; 5k code-point limit; guide/25 FAQs. Fixtures: Hello → Script ℋℯ𝓁𝓁ℴ, Bold Script 𝓗𝓮𝓵𝓵𝓸. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.

@@ -113,6 +113,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'bold-text-generator',
   'clay-shrinkage-calculator',
   'cursive-font-generator',
+  'drake-equation-for-love-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

@@ -7505,6 +7505,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       })
     ),
   ),
+  DrakeEquationForLoveCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/drake-equation-love/DrakeEquationForLoveCalculator'
+    ).then((mod) => ({
+      default: mod.DrakeEquationForLoveCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

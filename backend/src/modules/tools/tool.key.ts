@@ -1251,6 +1251,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'BoldTextGenerator',
   'ClayShrinkageCalculator',
   'CursiveFontGenerator',
+  'DrakeEquationForLoveCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

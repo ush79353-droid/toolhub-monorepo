@@ -2023,6 +2023,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/clay-shrinkage/detail'),
   CursiveFontGenerator: () =>
     import('@/tools/calculators/cursive-font/detail'),
+  DrakeEquationForLoveCalculator: () =>
+    import('@/tools/calculators/drake-equation-love/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>
