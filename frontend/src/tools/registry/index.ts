@@ -7333,6 +7333,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CycleTimeCalculator,
     })),
   ),
+  DeadlineCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/deadline/DeadlineCalculator'
+    ).then((mod) => ({
+      default: mod.DeadlineCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

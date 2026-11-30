@@ -1977,6 +1977,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/acceptance-rate/detail'),
   CycleTimeCalculator: () =>
     import('@/tools/calculators/cycle-time/detail'),
+  DeadlineCalculator: () =>
+    import('@/tools/calculators/deadline/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

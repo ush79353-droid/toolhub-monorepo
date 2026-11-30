@@ -1,3 +1,7 @@
+## 2026-11-30 — Deadline Calculator
+
+Screenshot-first Everyday Life tool (`DeadlineCalculator`, slug `deadline-calculator`, catalog `6af46f19a27d8d1d4e990e4d`, pillar null). Calendar/business days; before/after; custom weekends; custom holidays; include/exclude start; month/year clamp; days-between & find-start modes; weekend/holiday adjustment; countdown; month calendar; breakdown; guide/20 FAQs. Fixtures: +30d→2026-12-30; BD Dec 4+3→Dec 9; holiday Dec 25 walk→Dec 29; Jan 31+1mo→Feb 28. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — Cycle Time Calculator
 
 Screenshot-first Everyday Life tool (`CycleTimeCalculator`, slug `cycle-time-calculator`, catalog `6af46f19a27d8d1d4e990e4c`, pillar null). Simple/weekly CT; takt/capacity/improve/periods; guide/20 FAQs. Fixture 480/120=4 min; weekly ≈4.833 min. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
