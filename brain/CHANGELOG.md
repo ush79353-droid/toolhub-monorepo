@@ -1,3 +1,7 @@
+## 2026-11-30 — House Cleaning Cost Calculator
+
+Screenshot-first three-mode cleaning estimator (`HouseCleaningCostCalculator`, slug `house-cleaning-cost-calculator`, catalog `6af46f19a27d8d1d4e990df7`, pillar null). Hourly (per-cleaner vs team), area (sqft/sqm/sqyd normalize once), rooms; extras/supplies/fees/min booking floor; discount then tax; recurring 52/26/12; budget + quote compare; denomination (**No FX**); guide/20 FAQs. Fixture: 25×4×2=200; team 50×4=200; 2000×0.15=300; rooms 225; combined 245. Frontend/backend registered; **`tool:assign` blocked** (MongoDB Atlas IP whitelist / server selection). Leave catalog `isDeveloped` unchanged until assign succeeds; **indexable** false. Tests ok.
+
 ## 2026-11-30 — Hot Tub Cost Calculator
 
 Screenshot-first dual-mode hot tub tool (`HotTubCostCalculator`, slug `hot-tub-cost-calculator`, catalog `6af46f19a27d8d1d4e990df6`, pillar null). Basic P×t×rate (W/kW; min/h day/week/month); 30-day & avg-year projections; advanced heat-up Q=m·cp·ΔT / η, heater hours, pump, equipment, standby, TOU, extras, savings; denomination (**No FX**); guide/20 FAQs. Fixture: 1 kW×2 h@$0.12 → 2 kWh/0.24; 60/7.20 (30d); 730/87.60 (365d); 1000 L 20→38°C @95% → ~20.93/22.03 kWh. Mongo `isDeveloped: true`; **indexable** false. Tests ok.

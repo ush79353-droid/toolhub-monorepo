@@ -7228,6 +7228,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HotTubCostCalculator,
     })),
   ),
+  HouseCleaningCostCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/house-cleaning-cost/HouseCleaningCostCalculator'
+    ).then((mod) => ({
+      default: mod.HouseCleaningCostCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
