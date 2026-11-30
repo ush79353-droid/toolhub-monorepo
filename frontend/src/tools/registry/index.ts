@@ -7387,6 +7387,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.KeystrokesPerHourCalculator,
     })),
   ),
+  LeadTimeCalculator: lazyTool(() =>
+    import('@/tools/calculators/lead-time/LeadTimeCalculator').then((mod) => ({
+      default: mod.LeadTimeCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

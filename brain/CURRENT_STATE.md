@@ -1,5 +1,6 @@
 ﻿# Current Project State (`CURRENT_STATE.md`)
 
+> **2026-11-30 Lead Time Calculator:** `/tools/lead-time-calculator` (`LeadTimeCalculator`, catalog `6af46f19a27d8d1d4e990e54`). Manufacturing/order/supply; business days; completion/reverse; **indexable false**; pillar null. Fixture 3+8+2 days → 13.
 > **2026-11-30 Keystrokes per Hour Calculator:** `/tools/keystrokes-per-hour-calculator` (`KeystrokesPerHourCalculator`, catalog `6af46f19a27d8d1d4e990e53`). WPM↔KPM↔KPH bidirectional; factor C default 5; **indexable false**; pillar null. Fixture 18 WPM → 5,400 KPH.
 > **2026-11-30 GWAM Calculator:** `/tools/gwam-calculator` (`GwamCalculator`, catalog `6af46f19a27d8d1d4e990e52`). Gross WPM; sec/min/hr; Net WPM/accuracy optional; standard5; **indexable false**; pillar null. Fixture 200 words / 90 s → 133.33 GWAM.
 > **2026-11-30 GMAT Score Calculator:** `/tools/gmat-score-calculator` (`GmatScoreCalculator`, catalog `6af46f19a27d8d1d4e990e51`). Q/V/DI → unofficial 205–805 estimate; GMAC concordance percentiles; target/sim/combinations; **indexable false**; pillar null. Fixture 82/81/80→625.

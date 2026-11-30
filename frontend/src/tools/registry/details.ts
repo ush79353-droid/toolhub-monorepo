@@ -1992,6 +1992,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   GwamCalculator: () => import('@/tools/calculators/gwam/detail'),
   KeystrokesPerHourCalculator: () =>
     import('@/tools/calculators/keystrokes-per-hour/detail'),
+  LeadTimeCalculator: () => import('@/tools/calculators/lead-time/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

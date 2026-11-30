@@ -1,3 +1,7 @@
+## 2026-11-30 — Lead Time Calculator
+
+Screenshot-first Everyday Life tool (`LeadTimeCalculator`, slug `lead-time-calculator`, catalog `6af46f19a27d8d1d4e990e54`, pillar null). Manufacturing/order/supply modes; unit conversion; business days + custom holidays; completion/reverse; compare; stage SVG; guide/25 FAQs. Fixtures: 3+8+2=13d; mixed 66h; supply 19d; Dec1+10=Dec11; 20→15=25%. Meta title trimmed to ≤70. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — Keystrokes per Hour Calculator
 
 Screenshot-first Everyday Life tool (`KeystrokesPerHourCalculator`, slug `keystrokes-per-hour-calculator`, catalog `6af46f19a27d8d1d4e990e53`, pillar null). Bidirectional WPM↔KPM↔KPH; configurable keystrokes/word (default 5); KPS/WPH; estimator; time calc; compare; target; live conversion table; SVG; guide/25 FAQs. Fixtures: 18 WPM→5400 KPH; 8000 KPH→26.67 WPM; C=6@60→21600. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
