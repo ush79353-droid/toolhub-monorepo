@@ -1,5 +1,6 @@
 ﻿# Current Project State (`CURRENT_STATE.md`)
 
+> **2026-11-30 Audiobooks Calculator – Reclaim the Dead Time:** `/tools/audiobooks-calculator-reclaim-the-dead-time` (`AudiobooksDeadTimeCalculator`, catalog `6af46f19a27d8d1d4e990d92`). Daily activities→weekly/monthly(×52/12)/yearly(×52); efficiency; playback; equivalents; **indexable false**; pillar null. Fixture 120min×7@95%/10h→≈5.76/mo, ≈69.16/yr.
 > **2026-11-30 Words per Minute Calculator:** `/tools/words-per-minute-calculator` (`WordsPerMinuteCalculator`, catalog `6af46f19a27d8d1d4e990e63`). Speak 100/130/160 + read 170/200/230; custom WPM; reverse modes; paste count; pause buffer; **indexable false**; pillar null. Fixture 1000@130→7:42; @200→5:00; 600/4min→150 WPM; 140×10→1400.
 > **2026-11-30 Time Card Calculator:** `/tools/time-card-calculator` (`TimeCardCalculator`, catalog `6af46f19a27d8d1d4e990e61`). Weekly timesheet; breaks; overnight; multi-shift; OT weekly/daily/combined; **No FX** pay; CSV; **indexable false**; pillar null. Fixture Mon–Fri 9–5/60m→35h; 46h@$20×1.5→$980.
 > **2026-11-30 Standing Desk Height Calculator:** `/tools/standing-desk-height-calculator` (`StandingDeskHeightCalculator`, catalog `6af46f19a27d8d1d4e990e60`). Standing/sitting starts; shoe offset; MET calories 1.5/1.3; schedule; SVG; **indexable false**; pillar null. Fixture 170×0.63→107.1 cm; 70kg×3h→315/42 kcal.

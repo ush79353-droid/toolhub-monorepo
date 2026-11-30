@@ -1,3 +1,7 @@
+## 2026-11-30 — Audiobooks Calculator – Reclaim the Dead Time
+
+Screenshot-first Everyday Life tool (`AudiobooksDeadTimeCalculator`, slug `audiobooks-calculator-reclaim-the-dead-time`, catalog `6af46f19a27d8d1d4e990d92`, pillar null). Daily activity minutes; listening days 1–7; 52-week month/year; efficiency presets + custom; playback speeds; monthly/yearly equivalents + progress; speed comparison; safety notes; guide/30 FAQs. Fixtures: 120 min×7 @95%/10h@1× → ≈5.76/mo, ≈69.16/yr. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — Words per Minute Calculator
 
 Screenshot-first Everyday Life tool (`WordsPerMinuteCalculator`, slug `words-per-minute-calculator`, catalog `6af46f19a27d8d1d4e990e63`, pillar null). Speaking 100/130/160 + reading 170/200/230 + custom; duration/speed/word-count modes; paste word counter; speech pause buffer; comparison table; guide/30 FAQs. Fixtures: 1000@130→7:42; @200→5:00; 600/4min→150 WPM; 140×10min→1400 words. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.

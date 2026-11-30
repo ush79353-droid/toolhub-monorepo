@@ -7472,6 +7472,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.WordsPerMinuteCalculator,
     })),
   ),
+  AudiobooksDeadTimeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/audiobooks-dead-time/AudiobooksDeadTimeCalculator'
+    ).then((mod) => ({
+      default: mod.AudiobooksDeadTimeCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

@@ -2014,6 +2014,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   TimeCardCalculator: () => import('@/tools/calculators/time-card/detail'),
   WordsPerMinuteCalculator: () =>
     import('@/tools/calculators/words-per-minute/detail'),
+  AudiobooksDeadTimeCalculator: () =>
+    import('@/tools/calculators/audiobooks-dead-time/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>
