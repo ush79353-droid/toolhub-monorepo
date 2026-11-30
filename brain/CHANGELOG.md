@@ -1,3 +1,7 @@
+## 2026-11-30 — How Many Tables Calculator
+
+Screenshot-first seating planner (`HowManyTablesCalculator`, slug `how-many-tables-calculator`, catalog `6af46f19a27d8d1d4e990df8`, pillar null). Capacity / tables-needed / reverse size / mixed groups; rectangular + round; comfort presets; SVG diagrams; optional rental (**No FX**) + footprint; guide/20 FAQs. Fixture: 240 cm @60 → 8; +ends → 10; ⌀180 → 9; 100 guests @8 → 13 tables / 4 unused; D₈≈152.79 cm; mixed 80 seats. Frontend/backend registered; **`tool:assign` blocked** (MongoDB Atlas timeout / IP). Leave `isDeveloped` unchanged; **indexable** false. Tests ok.
+
 ## 2026-11-30 — House Cleaning Cost Calculator
 
 Screenshot-first three-mode cleaning estimator (`HouseCleaningCostCalculator`, slug `house-cleaning-cost-calculator`, catalog `6af46f19a27d8d1d4e990df7`, pillar null). Hourly (per-cleaner vs team), area (sqft/sqm/sqyd normalize once), rooms; extras/supplies/fees/min booking floor; discount then tax; recurring 52/26/12; budget + quote compare; denomination (**No FX**); guide/20 FAQs. Fixture: 25×4×2=200; team 50×4=200; 2000×0.15=300; rooms 225; combined 245. Frontend/backend registered; **`tool:assign` blocked** (MongoDB Atlas IP whitelist / server selection). Leave catalog `isDeveloped` unchanged until assign succeeds; **indexable** false. Tests ok.

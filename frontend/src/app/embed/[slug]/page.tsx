@@ -73,6 +73,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'grocery-calculator',
   'hot-tub-cost-calculator',
   'house-cleaning-cost-calculator',
+  'how-many-tables-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',
