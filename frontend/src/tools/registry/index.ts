@@ -7242,6 +7242,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HowManyTablesCalculator,
     })),
   ),
+  LedSavingsCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/led-savings/LedSavingsCalculator'
+    ).then((mod) => ({
+      default: mod.LedSavingsCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

@@ -1951,6 +1951,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/house-cleaning-cost/detail'),
   HowManyTablesCalculator: () =>
     import('@/tools/calculators/how-many-tables/detail'),
+  LedSavingsCalculator: () =>
+    import('@/tools/calculators/led-savings/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

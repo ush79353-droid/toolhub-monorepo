@@ -1,3 +1,7 @@
+## 2026-11-30 — LED Savings Calculator
+
+Screenshot-first LED vs conventional TCO tool (`LedSavingsCalculator`, slug `led-savings-calculator`, catalog `6af46f19a27d8d1d4e990df9`, pillar null). Energy/TCO/replacements; simple + ownership break-even; multi-bulb; optional TOU-weighted rate & CO₂e; charts; denomination (**No FX**); guide/20 FAQs. Fixture: 10 W×5 h=0.05 kWh; 60 W→0.30; save 0.25/day; 10 bulbs→2.5 kWh/day; BE≈266.67 h; 10k h → 1 LED / 10 regular. Mongo `isDeveloped: true`; **indexable** false. Tests ok.
+
 ## 2026-11-30 — How Many Tables Calculator
 
 Screenshot-first seating planner (`HowManyTablesCalculator`, slug `how-many-tables-calculator`, catalog `6af46f19a27d8d1d4e990df8`, pillar null). Capacity / tables-needed / reverse size / mixed groups; rectangular + round; comfort presets; SVG diagrams; optional rental (**No FX**) + footprint; guide/20 FAQs. Fixture: 240 cm @60 → 8; +ends → 10; ⌀180 → 9; 100 guests @8 → 13 tables / 4 unused; D₈≈152.79 cm; mixed 80 seats. Frontend/backend registered; **`tool:assign` blocked** (MongoDB Atlas timeout / IP). Leave `isDeveloped` unchanged; **indexable** false. Tests ok.
