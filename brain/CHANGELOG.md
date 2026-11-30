@@ -1,3 +1,7 @@
+## 2026-11-30 — Harry Potter Currency Calculator
+
+Screenshot-first Everyday Life tool (`HarryPotterCurrencyCalculator`, slug `harry-potter-currency-calculator`, catalog `6af46f19a27d8d1d4e990da0`, pillar null). Exact wizarding ratios 1G=17S=493K, 1S=29K; bigint Knuts base; mixed purse + one-denomination modes; normalize (0≤S<17, 0≤K<29); exact rationals + rounded decimal display; conversion table; copy/share; original guide/25 FAQs; non-affiliation + No FX. Fixtures: 2G+5S+10K=1141; 35S+60K→2G 3S 2K; 986→2G. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — Hammock Hang Calculator
 
 Screenshot-first Everyday Life tool (`HammockHangCalculator`, slug `hammock-hang-calculator`, catalog `6af46f19a27d8d1d4e990d9f`, pillar null). Symmetrical equal-anchor geometry; ridgeline ratio; horizontal = (spacing−ridge)/2; L=h/cosθ; drop=h·tanθ; sag √((L/2)²−(R/2)²); static T=W/(2·sinθ); SVG schematic; tension-vs-angle table; ft/m/cm/in + lb/kg + N/lbf; safety disclaimer; guide/25 FAQs. Defaults: 15 ft / 18 in / 180 lb / 10 ft / 8.3 ft / 30°. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.

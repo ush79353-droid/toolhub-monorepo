@@ -116,6 +116,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'drake-equation-for-love-calculator',
   'glitch-text-generator',
   'hammock-hang-calculator',
+  'harry-potter-currency-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

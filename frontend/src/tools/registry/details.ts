@@ -2028,6 +2028,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   GlitchTextGenerator: () => import('@/tools/calculators/glitch-text/detail'),
   HammockHangCalculator: () =>
     import('@/tools/calculators/hammock-hang/detail'),
+  HarryPotterCurrencyCalculator: () =>
+    import('@/tools/calculators/harry-potter-currency/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

@@ -1254,6 +1254,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DrakeEquationForLoveCalculator',
   'GlitchTextGenerator',
   'HammockHangCalculator',
+  'HarryPotterCurrencyCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

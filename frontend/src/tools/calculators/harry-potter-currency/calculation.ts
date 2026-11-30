@@ -31,7 +31,7 @@ export function normalizeFromKnuts(total: bigint): WizardingCurrency {
     throw new RangeError('total knuts must be nonnegative');
   }
   const galleons = total / KNUTS_PER_GALLEON;
-  let rem = total % KNUTS_PER_GALLEON;
+  const rem = total % KNUTS_PER_GALLEON;
   const sickles = rem / KNUTS_PER_SICKLE;
   const knuts = rem % KNUTS_PER_SICKLE;
   return { galleons, sickles, knuts };

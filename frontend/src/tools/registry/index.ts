@@ -7526,6 +7526,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HammockHangCalculator,
     })),
   ),
+  HarryPotterCurrencyCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/harry-potter-currency/HarryPotterCurrencyCalculator'
+    ).then((mod) => ({
+      default: mod.HarryPotterCurrencyCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
