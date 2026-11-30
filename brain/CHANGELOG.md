@@ -1,3 +1,7 @@
+## 2026-11-30 — Speaking Time Calculator
+
+Screenshot-first Everyday Life tool (`SpeakingTimeCalculator`, slug `speaking-time-calculator`, catalog `6af46f19a27d8d1d4e990e5f`, pillar null). Modes words→time, time→words, paste text; WPM presets + custom; pause/intro adjustments; speech planner; comparison chart/tables; duration formatter; guide/30 FAQs. Fixtures: 1400/140=10 min; 350/140=150 s; 15×140=2100 words; pause 5 s/min on 600 s → 650 s. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — Social Media Ban Impact Calculator
 
 Screenshot-first Everyday Life tool (`SocialMediaBanImpactCalculator`, slug `social-media-ban-impact-calculator`, catalog `6af46f19a27d8d1d4e990e5e`, pillar null). Personal/group modes; daily×days/week×(365/7); reducible %; platform breakdown; equivalent days/workdays; optional denomination time value (No FX) with disclaimers; SVG/CSS charts; guide/30 FAQs. Fixtures: 2h×100%=730; 4h×50%=730; 3h×60%=657; weekday 2×5×50%≈260.71; $15×50% of 657=$4,927.50; group 100×365=36,500. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.

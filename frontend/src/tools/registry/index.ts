@@ -7446,6 +7446,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SocialMediaBanImpactCalculator,
     })),
   ),
+  SpeakingTimeCalculator: lazyTool(() =>
+    import('@/tools/calculators/speaking-time/SpeakingTimeCalculator').then(
+      (mod) => ({
+        default: mod.SpeakingTimeCalculator,
+      }),
+    ),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
