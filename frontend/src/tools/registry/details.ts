@@ -1973,6 +1973,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/sofa-size/detail'),
   UnitPriceCalculator: () =>
     import('@/tools/calculators/unit-price/detail'),
+  AcceptanceRateCalculator: () =>
+    import('@/tools/calculators/acceptance-rate/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

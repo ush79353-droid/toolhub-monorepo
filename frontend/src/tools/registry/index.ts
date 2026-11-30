@@ -7319,6 +7319,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.UnitPriceCalculator,
     })),
   ),
+  AcceptanceRateCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/acceptance-rate/AcceptanceRateCalculator'
+    ).then((mod) => ({
+      default: mod.AcceptanceRateCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

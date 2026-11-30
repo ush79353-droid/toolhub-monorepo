@@ -1,5 +1,6 @@
 ﻿# Current Project State (`CURRENT_STATE.md`)
 
+> **2026-11-30 Acceptance Rate Calculator:** `/tools/acceptance-rate-calculator` (`AcceptanceRateCalculator`, catalog `6af46f19a27d8d1d4e990e4b`). Three-way admissions stats; **indexable false**; pillar null. Fixture 15% from 1,500/10,000.
 > **2026-11-30 Unit Price Calculator:** `/tools/unit-price-calculator` (`UnitPriceCalculator`, catalog `6af46f19a27d8d1d4e990e05`). Normalized A/B unit costs; **No FX**; **indexable false**; pillar null. Fixture 500 vs 460/kg.
 > **2026-11-30 Sofa Size Calculator:** `/tools/sofa-size-calculator` (`SofaSizeCalculator`, catalog `6af46f19a27d8d1d4e990e04`). Seat/room/delivery planning; **indexable false**; pillar null. Fixture usable seat 190 cm; footprint 1.98 m².
 > **2026-11-30 Roll Length Calculator:** `/tools/roll-length-calculator` (`RollLengthCalculator`, catalog `6af46f19a27d8d1d4e990e02`). Bidirectional roll geometry; SVG preview; **indexable false**; pillar null. Fixture 20 cm / 5 cm / 0.2 mm → ≈147.262 m.

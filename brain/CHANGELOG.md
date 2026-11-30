@@ -1,3 +1,7 @@
+## 2026-11-30 — Acceptance Rate Calculator
+
+Screenshot-first Everyday Life tool (`AcceptanceRateCalculator`, slug `acceptance-rate-calculator`, catalog `6af46f19a27d8d1d4e990e4b`, pillar null). Three-way R/A/T; rejection/ratio; history YoY; scenario/target; guide/20 FAQs. Fixture 1500/10000=15%. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — Unit Price Calculator
 
 Screenshot-first Everyday Life tool (`UnitPriceCalculator`, slug `unit-price-calculator`, catalog `6af46f19a27d8d1d4e990e05`, pillar null). Weight/volume/length/area/item compare; discounts/tax/fees; **No FX** same-currency; guide/20 FAQs. Fixture 500/kg vs 460/kg → B cheaper 8%/200 on 5 kg. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
