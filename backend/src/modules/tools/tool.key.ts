@@ -1224,6 +1224,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'SofaSizeCalculator',
   'UnitPriceCalculator',
   'AcceptanceRateCalculator',
+  'CycleTimeCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

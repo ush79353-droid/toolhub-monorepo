@@ -1,5 +1,6 @@
 ﻿# Current Project State (`CURRENT_STATE.md`)
 
+> **2026-11-30 Cycle Time Calculator:** `/tools/cycle-time-calculator` (`CycleTimeCalculator`, catalog `6af46f19a27d8d1d4e990e4c`). Simple/weekly production CT; **indexable false**; pillar null. Fixture 4 min/unit from 8 h / 120 units.
 > **2026-11-30 Acceptance Rate Calculator:** `/tools/acceptance-rate-calculator` (`AcceptanceRateCalculator`, catalog `6af46f19a27d8d1d4e990e4b`). Three-way admissions stats; **indexable false**; pillar null. Fixture 15% from 1,500/10,000.
 > **2026-11-30 Unit Price Calculator:** `/tools/unit-price-calculator` (`UnitPriceCalculator`, catalog `6af46f19a27d8d1d4e990e05`). Normalized A/B unit costs; **No FX**; **indexable false**; pillar null. Fixture 500 vs 460/kg.
 > **2026-11-30 Sofa Size Calculator:** `/tools/sofa-size-calculator` (`SofaSizeCalculator`, catalog `6af46f19a27d8d1d4e990e04`). Seat/room/delivery planning; **indexable false**; pillar null. Fixture usable seat 190 cm; footprint 1.98 m².
