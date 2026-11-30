@@ -1987,6 +1987,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/time-spent-on-email/detail'),
   EnglishLearningTimeCalculator: () =>
     import('@/tools/calculators/english-learning-time/detail'),
+  GmatScoreCalculator: () =>
+    import('@/tools/calculators/gmat-score/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

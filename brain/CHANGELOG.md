@@ -1,3 +1,7 @@
+## 2026-11-30 — GMAT Score Calculator
+
+Screenshot-first Everyday Life tool (`GmatScoreCalculator`, slug `gmat-score-calculator`, catalog `6af46f19a27d8d1d4e990e51`, pillar null). Q/V/DI 60–90; unofficial linear total 205–805; GMAC concordance percentiles (Published Aug. 2026); target/simulator/combinations/compare/study; official entry mode; SVG; guide/25 FAQs. Fixtures: 60→205; 90→805; 82/81/80→625; 80s→605. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — English Learning Time Calculator
 
 Screenshot-first Everyday Life tool (`EnglishLearningTimeCalculator`, slug `english-learning-time-calculator`, catalog `6af46f19a27d8d1d4e990e50`, pillar null). Weekly lessons; CEFR A1–C2 illustrative cumulative hours (lower/typical/higher, single profile); transitions A1→C2; personalized plan; breaks; reverse deadline; intensity; allocation; SVG; guide/25 FAQs. Fixtures: 4×1.5=6 h; 200/6→34 weeks ceil; 300@3/6/12→100/50/25. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.

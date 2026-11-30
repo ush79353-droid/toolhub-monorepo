@@ -165,6 +165,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'dollars-in-words-converter',
   'time-spent-on-email-calculator',
   'english-learning-time-calculator',
+  'gmat-score-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

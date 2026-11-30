@@ -7368,6 +7368,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.EnglishLearningTimeCalculator,
     })),
   ),
+  GmatScoreCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/gmat-score/GmatScoreCalculator'
+    ).then((mod) => ({
+      default: mod.GmatScoreCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
