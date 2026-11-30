@@ -1957,6 +1957,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/lighting/detail'),
   LumensToWattsCalculator: () =>
     import('@/tools/calculators/lumens-to-watts/detail'),
+  MicrowaveWattageConverter: () =>
+    import('@/tools/calculators/microwave-wattage/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

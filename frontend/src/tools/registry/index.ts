@@ -7263,6 +7263,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.LumensToWattsCalculator,
     })),
   ),
+  MicrowaveWattageConverter: lazyTool(() =>
+    import(
+      '@/tools/calculators/microwave-wattage/MicrowaveWattageCalculator'
+    ).then((mod) => ({
+      default: mod.MicrowaveWattageConverter,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

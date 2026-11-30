@@ -1,5 +1,6 @@
 ﻿# Current Project State (`CURRENT_STATE.md`)
 
+> **2026-11-30 Microwave Wattage Converter:** `/tools/microwave-wattage-converter` (`MicrowaveWattageConverter`, catalog `6af46f19a27d8d1d4e990dfc`). Wattage time scaling; three modes; comparison; **indexable false**; pillar null. Fixture 180s@1000→800=225s.
 > **2026-11-30 Lumens to Watts Calculator:** `/tools/lumens-to-watts-calculator` (`LumensToWattsCalculator`, catalog `6af46f19a27d8d1d4e990dfb`). lm↔W/efficacy; bulb compare; energy optional; **No FX**; **indexable false**; pillar null. Fixture 1000 lm@100→10 W.
 > **2026-11-30 Lighting Calculator:** `/tools/lighting-calculator` (`LightingCalculator`, catalog `6af46f19a27d8d1d4e990dfa`). Lux/lm bulb sizing; UF/MF; reverse lux; layout grid; energy optional; **No FX**; **indexable false**; pillar null. Fixture 20 m²@300→6000 lm→8@800 lm.
 > **2026-11-30 LED Savings Calculator:** Live at `/tools/led-savings-calculator` (`LedSavingsCalculator`, catalog `6af46f19a27d8d1d4e990df9`). LED vs incandescent/halogen/CFL/custom TCO; break-even; multi-bulb; charts; **No FX**; **indexable false**; pillar null. Fixture 10×5→0.05 kWh; BE≈266.67 h. Mongo `isDeveloped: true`.

@@ -1,3 +1,7 @@
+## 2026-11-30 — Microwave Wattage Converter
+
+Screenshot-first cooking-time scaler (`MicrowaveWattageConverter`, slug `microwave-wattage-converter`, catalog `6af46f19a27d8d1d4e990dfc`, pillar null). t₂=t₁×P₁/P₂; three modes; presets/custom; comparison table/charts; swap; food-safety note; guide/20 FAQs. Fixtures: 180s@1000→800=225s (3:45); 4:30@1000→800≈5:38. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — Lumens to Watts Calculator
 
 Screenshot-first lm↔W tool (`LumensToWattsCalculator`, slug `lumens-to-watts-calculator`, catalog `6af46f19a27d8d1d4e990dfb`, pillar null). Three modes; bulb presets; equal-brightness comparison; energy/cost (**No FX**); LED vs baseline savings; guide/20 FAQs. Fixtures: 1000 lm@100→10 W; 12 W→1200 lm; 900 lm 15 vs 100→60/9 W (85%). Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.

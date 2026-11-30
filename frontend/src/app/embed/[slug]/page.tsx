@@ -77,6 +77,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'led-savings-calculator',
   'lighting-calculator',
   'lumens-to-watts-calculator',
+  'microwave-wattage-converter',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',
