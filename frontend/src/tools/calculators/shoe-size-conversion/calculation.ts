@@ -354,15 +354,10 @@ export function convertShoeSize(args: {
   const warnings: string[] = [];
 
   if (category === 'adult') {
-    if (
-      !isAdultSystem(sourceSystem) ||
-      sourceSystem === 'us-child' ||
-      sourceSystem === 'uk-child' ||
-      sourceSystem === 'eu-child'
-    ) {
+    if (!isAdultSystem(sourceSystem)) {
       return null;
     }
-    const adultSystem = sourceSystem as AdultShoeSystem;
+    const adultSystem = sourceSystem;
     const found = findAdultBySystem(adultSystem, sourceValue);
     if (!found) return null;
     if (found.ambiguous) warnings.push(found.note ?? 'Ambiguous size label.');

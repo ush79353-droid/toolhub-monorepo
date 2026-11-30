@@ -3,7 +3,7 @@ import {
   formatSpeed,
   fromMetersPerSecond,
   toMetersPerSecond,
-} from '../speed/calculation';
+} from '../speed-conversion/calculation';
 import {
   FIELD_SYMBOLS,
   KNOTS_MPH_FIELDS,

@@ -227,9 +227,8 @@ export function calculateBoatSpeedFromInput(
   if (input.mode !== 'speed') {
     const s = parseNum(input.speed);
     if (s == null || s < 0) return null;
-    if (input.mode !== 'crouchConstant' && s <= 0 && input.mode !== 'speed') {
-      // for hp/displacement reverse, speed must be > 0
-    }
+    // Reverse HP / displacement solves need speed > 0; crouch-constant solve may allow 0.
+    if (input.mode !== 'crouchConstant' && s <= 0) return null;
     S_mph = toMph(s, input.speedUnit);
   }
 

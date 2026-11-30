@@ -2291,7 +2291,7 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
     })),
   ),
   SpeedConversionCalculator: lazyTool(() =>
-    import('@/tools/calculators/speed/SpeedConversionCalculator').then((mod) => ({
+    import('@/tools/calculators/speed-conversion/SpeedConversionCalculator').then((mod) => ({
       default: mod.SpeedConversionCalculator,
     })),
   ),

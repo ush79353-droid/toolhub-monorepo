@@ -1,4 +1,4 @@
-import type { SpeedUnit } from '../speed/types';
+import type { SpeedUnit } from '../speed-conversion/types';
 
 /** Primary + expandable fields for this focused converter. */
 export const KNOTS_KPH_FIELDS = ['knot', 'kmh', 'mph', 'mps', 'ftPerSec'] as const;

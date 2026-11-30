@@ -59,9 +59,8 @@ export function collectFieldErrors(input: BSFCInput): BSFCFieldErrors {
       } else if (b.value === 0) {
         errors.bsfc = 'BSFC must be greater than zero.';
       }
-    } else if (mode !== 'bsfc') {
-      // blank handled as incomplete in validateBSFCInputs
     }
+    // blank BSFC is handled as incomplete in validateBSFCInputs
   }
 
   if (mode === 'bsfc') {

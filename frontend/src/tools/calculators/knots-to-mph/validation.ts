@@ -1,4 +1,4 @@
-import { mpsFromField, parseSpeedInput } from '../speed/validation';
+import { mpsFromField, parseSpeedInput } from '../speed-conversion/validation';
 import type { KnotsMphField } from './types';
 
 export { parseSpeedInput };
