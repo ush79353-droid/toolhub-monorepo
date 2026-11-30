@@ -1231,6 +1231,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'TimeSpentOnEmailCalculator',
   'EnglishLearningTimeCalculator',
   'GmatScoreCalculator',
+  'GwamCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

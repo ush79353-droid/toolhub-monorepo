@@ -1,3 +1,7 @@
+## 2026-11-30 — GWAM Calculator
+
+Screenshot-first Everyday Life tool (`GwamCalculator`, slug `gwam-calculator`, catalog `6af46f19a27d8d1d4e990e52`, pillar null). Gross WPM = words÷minutes; sec/min/hr with duration-preserving unit switch; WPS; optional word-error Net WPM/accuracy; standard5 chars÷5; target/estimate/compare/progress SVG; optional practice panel; guide/25 FAQs. Fixtures: 200/90s→133.33; 40/30s→80; 100/2→50; Net 46@92%. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — GMAT Score Calculator
 
 Screenshot-first Everyday Life tool (`GmatScoreCalculator`, slug `gmat-score-calculator`, catalog `6af46f19a27d8d1d4e990e51`, pillar null). Q/V/DI 60–90; unofficial linear total 205–805; GMAC concordance percentiles (Published Aug. 2026); target/simulator/combinations/compare/study; official entry mode; SVG; guide/25 FAQs. Fixtures: 60→205; 90→805; 82/81/80→625; 80s→605. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
