@@ -1,3 +1,7 @@
+## 2026-11-30 — English Learning Time Calculator
+
+Screenshot-first Everyday Life tool (`EnglishLearningTimeCalculator`, slug `english-learning-time-calculator`, catalog `6af46f19a27d8d1d4e990e50`, pillar null). Weekly lessons; CEFR A1–C2 illustrative cumulative hours (lower/typical/higher, single profile); transitions A1→C2; personalized plan; breaks; reverse deadline; intensity; allocation; SVG; guide/25 FAQs. Fixtures: 4×1.5=6 h; 200/6→34 weeks ceil; 300@3/6/12→100/50/25. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — Time Spent on Email Calculator
 
 Screenshot-first Everyday Life tool (`TimeSpentOnEmailCalculator`, slug `time-spent-on-email-calculator`, catalog `6af46f19a27d8d1d4e990e62`, pillar null). Read/reply/new + check overhead; percent-read; weekly/annual/career; workday %; savings; optional **No FX** time value; comparisons; scenarios; SVG bars; guide/20 FAQs. Fixture 150 min/day → 12.5 h/wk → 600 h/yr → 75 days; 20%→120 h; $25×600=$15k. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.

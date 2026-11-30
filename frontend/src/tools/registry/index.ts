@@ -7361,6 +7361,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TimeSpentOnEmailCalculator,
     })),
   ),
+  EnglishLearningTimeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/english-learning-time/EnglishLearningTimeCalculator'
+    ).then((mod) => ({
+      default: mod.EnglishLearningTimeCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
