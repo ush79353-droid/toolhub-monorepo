@@ -7486,6 +7486,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BeachPriceIndexCalculator,
     })),
   ),
+  BoldTextGenerator: lazyTool(() =>
+    import('@/tools/calculators/bold-text/BoldTextGenerator').then((mod) => ({
+      default: mod.BoldTextGenerator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

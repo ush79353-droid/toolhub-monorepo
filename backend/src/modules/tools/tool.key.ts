@@ -1248,6 +1248,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'WordsPerMinuteCalculator',
   'AudiobooksDeadTimeCalculator',
   'BeachPriceIndexCalculator',
+  'BoldTextGenerator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

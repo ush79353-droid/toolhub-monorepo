@@ -2018,6 +2018,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/audiobooks-dead-time/detail'),
   BeachPriceIndexCalculator: () =>
     import('@/tools/calculators/beach-price-index/detail'),
+  BoldTextGenerator: () => import('@/tools/calculators/bold-text/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

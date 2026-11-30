@@ -183,6 +183,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'words-per-minute-calculator',
   'audiobooks-calculator-reclaim-the-dead-time',
   'beach-price-index-calculator',
+  'bold-text-generator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

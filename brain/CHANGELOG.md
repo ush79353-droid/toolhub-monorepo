@@ -1,3 +1,7 @@
+## 2026-11-30 — Bold Text Generator
+
+Screenshot-first Everyday Life tool (`BoldTextGenerator`, slug `bold-text-generator`, catalog `6af46f19a27d8d1d4e990d94`, pillar null). 15 Unicode styles (bold/italic serif & sans, script, Fraktur, double-struck, monospace, circled/squared/negative); code-point-safe transforms; search/filter; per-style copy; localStorage favorites; 10k limit without silent truncate; guide/25 FAQs. Fixture: Hello World 123 → bold serif 𝐇𝐞𝐥𝐥𝐨 𝐖𝐨𝐫𝐥𝐝 𝟏𝟐𝟑. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — Beach Price Index Calculator
 
 Screenshot-first Everyday Life tool (`BeachPriceIndexCalculator`, slug `beach-price-index-calculator`, catalog `6af46f19a27d8d1d4e990d93`, pillar null). Six-item BPI basket (independent of trip multipliers); partial-subtotal labeling; breakdown % + bars; destination compare; quantity-based vacation; budget remaining/utilization; denomination (**No FX**); guide/25 FAQs. Fixtures: $49.50 basket; vacation qty → $244; $500 budget → $256 remaining (48.8%). Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
