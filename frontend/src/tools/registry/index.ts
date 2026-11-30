@@ -7291,6 +7291,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PoolShockCalculator,
     })),
   ),
+  QuitSmokingAndSaveCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/quit-smoking-and-save/QuitSmokingCalculator'
+    ).then((mod) => ({
+      default: mod.QuitSmokingAndSaveCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

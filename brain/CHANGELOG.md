@@ -1,3 +1,7 @@
+## 2026-11-30 — Quit Smoking and Save Calculator
+
+Screenshot-first financial cessation tool (`QuitSmokingAndSaveCalculator`, slug `quit-smoking-and-save-calculator`, catalog `6af46f19a27d8d1d4e990e00`, pillar null). Daily/weekly/annual costs; avoided cigs/spend; FV annuity investing; price increase/inflation options; goals; quit-date tracker; **No FX**; guide/20 FAQs. Fixtures: 20/20@$10→$10/day; annual 3652.425; FV 100×12@0%=1200. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — Pool Shock Calculator
 
 Screenshot-first chlorine dosage tool (`PoolShockCalculator`, slug `pool-shock-calculator`, catalog `6af46f19a27d8d1d4e990dff`, pillar null). CC=TC−FC; available Cl g=V×Δppm/1000; cal-hypo % and liquid g/L; breakpoint≈k×CC; safety caveats; optional cost (**No FX**); guide/20 FAQs. Fixtures: 3−1=2 ppm CC; 10k L×5 ppm=50 g; 65%→≈76.92 g; 100 g/L→0.5 L. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.

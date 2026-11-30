@@ -1,5 +1,6 @@
 ﻿# Current Project State (`CURRENT_STATE.md`)
 
+> **2026-11-30 Quit Smoking and Save Calculator:** `/tools/quit-smoking-and-save-calculator` (`QuitSmokingAndSaveCalculator`, catalog `6af46f19a27d8d1d4e990e00`). Smoking cost + savings/invest scenarios; **No FX**; **indexable false**; pillar null. Fixture 20 cigs/day @$10/pack → $10/day.
 > **2026-11-30 Pool Shock Calculator:** `/tools/pool-shock-calculator` (`PoolShockCalculator`, catalog `6af46f19a27d8d1d4e990dff`). Theoretical shock dose; cal-hypo/liquid; **No FX** cost optional; **indexable false**; pillar null. Fixture 10k L×5 ppm=50 g Cl.
 > **2026-11-30 Pool Salt Calculator:** `/tools/pool-salt-calculator` (`PoolSaltCalculator`, catalog `6af46f19a27d8d1d4e990dfe`). ppm salt mass; bags; dilution; **No FX** cost optional; **indexable false**; pillar null. Fixture 10k L 1000→3200=22 kg.
 > **2026-11-30 Period Products Cost Calculator:** `/tools/period-products-cost-calculator` (`PeriodProductsCostCalculator`, catalog `6af46f19a27d8d1d4e990dfd`). Disposable/reusable budgeting; compare; **No FX**; **indexable false**; pillar null. Fixture $6/period@28d≈$78.27/yr.
