@@ -1,3 +1,7 @@
+## 2026-11-30 — Desk Height Calculator
+
+Screenshot-first Everyday Life tool (`DeskHeightCalculator`, slug `desk-height-calculator`, catalog `6af46f19a27d8d1d4e990e4e`, pillar null). Sitting/standing estimates (Omega Desk Height v1 stature ratios); measured elbow/eye/leg overrides; cm↔ft/in; desk-fit checker; SVG diagram; guide/20 FAQs. Fixtures: 170 cm → sit elbow 71.4 / desk 69.4 (kb 2); measured 68−2=66; stand 108−2=106; 5′7″=170.18 cm. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — Deadline Calculator
 
 Screenshot-first Everyday Life tool (`DeadlineCalculator`, slug `deadline-calculator`, catalog `6af46f19a27d8d1d4e990e4d`, pillar null). Calendar/business days; before/after; custom weekends; custom holidays; include/exclude start; month/year clamp; days-between & find-start modes; weekend/holiday adjustment; countdown; month calendar; breakdown; guide/20 FAQs. Fixtures: +30d→2026-12-30; BD Dec 4+3→Dec 9; holiday Dec 25 walk→Dec 29; Jan 31+1mo→Feb 28. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.

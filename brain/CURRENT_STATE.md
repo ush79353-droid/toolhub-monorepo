@@ -1,5 +1,6 @@
 ﻿# Current Project State (`CURRENT_STATE.md`)
 
+> **2026-11-30 Desk Height Calculator:** `/tools/desk-height-calculator` (`DeskHeightCalculator`, catalog `6af46f19a27d8d1d4e990e4e`). Sitting/standing desk·chair·monitor estimates (Omega v1 ratios); elbow override; desk-fit; SVG; **indexable false**; pillar null. Fixture 170 cm sit desk mid ≈69.4 cm (kb 2).
 > **2026-11-30 Deadline Calculator:** `/tools/deadline-calculator` (`DeadlineCalculator`, catalog `6af46f19a27d8d1d4e990e4d`). Calendar/business days; before/after; weekends/holidays; include/exclude start; month/year clamp; countdown/calendar; **indexable false**; pillar null. Fixture 2026-11-30 + 30d → 2026-12-30.
 > **2026-11-30 Cycle Time Calculator:** `/tools/cycle-time-calculator` (`CycleTimeCalculator`, catalog `6af46f19a27d8d1d4e990e4c`). Simple/weekly production CT; **indexable false**; pillar null. Fixture 4 min/unit from 8 h / 120 units.
 > **2026-11-30 Acceptance Rate Calculator:** `/tools/acceptance-rate-calculator` (`AcceptanceRateCalculator`, catalog `6af46f19a27d8d1d4e990e4b`). Three-way admissions stats; **indexable false**; pillar null. Fixture 15% from 1,500/10,000.
