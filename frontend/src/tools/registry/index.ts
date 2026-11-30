@@ -7380,6 +7380,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GwamCalculator,
     })),
   ),
+  KeystrokesPerHourCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/keystrokes-per-hour/KeystrokesPerHourCalculator'
+    ).then((mod) => ({
+      default: mod.KeystrokesPerHourCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

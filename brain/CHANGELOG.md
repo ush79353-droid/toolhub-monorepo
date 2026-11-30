@@ -1,3 +1,7 @@
+## 2026-11-30 — Keystrokes per Hour Calculator
+
+Screenshot-first Everyday Life tool (`KeystrokesPerHourCalculator`, slug `keystrokes-per-hour-calculator`, catalog `6af46f19a27d8d1d4e990e53`, pillar null). Bidirectional WPM↔KPM↔KPH; configurable keystrokes/word (default 5); KPS/WPH; estimator; time calc; compare; target; live conversion table; SVG; guide/25 FAQs. Fixtures: 18 WPM→5400 KPH; 8000 KPH→26.67 WPM; C=6@60→21600. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — GWAM Calculator
 
 Screenshot-first Everyday Life tool (`GwamCalculator`, slug `gwam-calculator`, catalog `6af46f19a27d8d1d4e990e52`, pillar null). Gross WPM = words÷minutes; sec/min/hr with duration-preserving unit switch; WPS; optional word-error Net WPM/accuracy; standard5 chars÷5; target/estimate/compare/progress SVG; optional practice panel; guide/25 FAQs. Fixtures: 200/90s→133.33; 40/30s→80; 100/2→50; Net 46@92%. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
