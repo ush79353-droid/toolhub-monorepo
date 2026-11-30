@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { BloodVolumeForm } from './BloodVolumeForm';
 import {
@@ -55,7 +56,7 @@ export function BloodVolumeCalculator({
   const pageUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}/tools/${metadata.slug}`
-      : `/tools/${metadata.slug}`;
+      : '/tools/' + metadata.slug;
 
   return (
     <section
@@ -89,7 +90,8 @@ export function BloodVolumeCalculator({
             Clear all changes
           </button>
         </div>
-      </div>
+            <CalculatorActionsBar mode="feedback-only" toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`} />
+</div>
     </section>
   );
 }

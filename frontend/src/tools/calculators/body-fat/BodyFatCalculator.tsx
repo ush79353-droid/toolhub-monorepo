@@ -1,10 +1,8 @@
 'use client';
 
 import * as React from 'react';
-import { Share2, ThumbsDown, ThumbsUp } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import { BodyFatForm } from './BodyFatForm';
 import {
   createDefaultInput,
@@ -29,14 +27,7 @@ export function BodyFatCalculator({
   const [errors, setErrors] = React.useState<BodyFatFieldErrors>({});
   const [result, setResult] = React.useState<BodyFatResult | null>(null);
   const [detailsOpen, setDetailsOpen] = React.useState(false);
-  const [copied, setCopied] = React.useState(false);
   const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-  const [feedback, setFeedback] = React.useState<'yes' | 'no' | null>(null);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const recompute = (next: BodyFatInput) => {
     const hasAny =
@@ -73,9 +64,7 @@ export function BodyFatCalculator({
     setErrors({});
     setResult(null);
     setDetailsOpen(false);
-    setCopied(false);
     setShared(false);
-    setFeedback(null);
   };
 
   const handleClear = () => {
@@ -83,9 +72,7 @@ export function BodyFatCalculator({
     setInput(empty);
     setErrors({});
     setResult(null);
-    setCopied(false);
     setShared(false);
-    setFeedback(null);
   };
 
   const dirty = !inputsEqual(input, baseline);
@@ -94,7 +81,7 @@ export function BodyFatCalculator({
   const pageUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}/tools/${metadata.slug}`
-      : `/tools/${metadata.slug}`;
+      : '/tools/' + metadata.slug;
 
   const summary = result
     ? [
@@ -109,24 +96,6 @@ export function BodyFatCalculator({
         `Calculator: ${pageUrl}`,
       ].join('\n')
     : '';
-
-  const handleShare = async () => {
-    if (!summary) return;
-    if (canShare) {
-      try {
-        await navigator.share({ title: metadata.title, text: summary });
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2000);
-        return;
-      } catch {
-        // fall through
-      }
-    }
-    if (await copyTextToClipboard(summary)) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    }
-  };
 
   return (
     <section
@@ -159,69 +128,17 @@ export function BodyFatCalculator({
           onChange={handleChange}
         />
 
-        <div className="grid grid-cols-[auto_1fr] gap-3 border-t border-border pt-4">
-          <button
-            type="button"
-            onClick={() => void handleShare()}
-            disabled={!summary}
-            aria-label="Share result"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-white text-accent transition-colors hover:bg-muted/40 disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            <Share2 className="h-4 w-4" aria-hidden />
-          </button>
-          <div className="grid gap-2 sm:grid-cols-2">
-            <Button
-              type="button"
-              variant="outline"
-              className="h-11"
-              onClick={handleReload}
-            >
-              Reload calculator
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              className="h-11"
-              disabled={!dirty && !result}
-              onClick={handleClear}
-            >
-              Clear all changes
-            </Button>
-          </div>
-        </div>
-        {copied || shared ? (
-          <p className="text-xs text-muted-foreground" aria-live="polite">
-            {shared ? 'Shared.' : 'Result summary copied (measurements omitted).'}
-          </p>
-        ) : null}
-
-        <div className="rounded-xl border border-border bg-muted/15 px-3.5 py-3">
-          <p className="text-[13px] font-medium text-accent">
-            Did we solve your problem today?
-          </p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            <Button
-              type="button"
-              size="sm"
-              variant={feedback === 'yes' ? 'default' : 'outline'}
-              className="h-9 gap-1.5"
-              onClick={() => setFeedback('yes')}
-            >
-              <ThumbsUp className="h-3.5 w-3.5" aria-hidden />
-              Yes
-            </Button>
-            <Button
-              type="button"
-              size="sm"
-              variant={feedback === 'no' ? 'default' : 'outline'}
-              className="h-9 gap-1.5"
-              onClick={() => setFeedback('no')}
-            >
-              <ThumbsDown className="h-3.5 w-3.5" aria-hidden />
-              No
-            </Button>
-          </div>
-        </div>
+                <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          shareText={metadata.title}
+          copyText={summary}
+          onReload={handleReload}
+          onClear={handleClear}
+          clearDisabled={!dirty && !result}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+        />
       </div>
     </section>
   );

@@ -1,9 +1,10 @@
 'use client';
 
 import * as React from 'react';
-import { Share2, ThumbsDown, ThumbsUp } from 'lucide-react';
+import { Share2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { Covid19VaccineProductionForm } from './Covid19VaccineProductionForm';
 import { buildCovid19VaccineProductionNoticeSummary } from './calculation';
@@ -27,7 +28,6 @@ export function Covid19VaccineProductionCalculator({
   const [copied, setCopied] = React.useState(false);
   const [shared, setShared] = React.useState(false);
   const [canShare, setCanShare] = React.useState(false);
-  const [feedback, setFeedback] = React.useState<'yes' | 'no' | null>(null);
 
   React.useEffect(() => {
     setCanShare(typeof navigator.share === 'function');
@@ -36,12 +36,11 @@ export function Covid19VaccineProductionCalculator({
   const pageUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}/tools/${metadata.slug}`
-      : `/tools/${metadata.slug}`;
+      : '/tools/' + metadata.slug;
 
   const handleReload = () => {
     setCopied(false);
     setShared(false);
-    setFeedback(null);
   };
 
   const handleShare = async () => {
@@ -62,13 +61,6 @@ export function Covid19VaccineProductionCalculator({
     if (await copyTextToClipboard(pageUrl)) {
       setShared(true);
       window.setTimeout(() => setShared(false), 2000);
-    }
-  };
-
-  const handleCopy = async () => {
-    if (await copyTextToClipboard(summary)) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
     }
   };
 
@@ -94,30 +86,7 @@ export function Covid19VaccineProductionCalculator({
       </div>
 
       {!isEmbed ? (
-        <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-          <span>Did we solve your problem today?</span>
-          <Button
-            type="button"
-            variant={feedback === 'yes' ? 'default' : 'outline'}
-            size="sm"
-            onClick={() => setFeedback('yes')}
-          >
-            <ThumbsUp className="mr-1 h-4 w-4" />
-            Yes
-          </Button>
-          <Button
-            type="button"
-            variant={feedback === 'no' ? 'default' : 'outline'}
-            size="sm"
-            onClick={() => setFeedback('no')}
-          >
-            <ThumbsDown className="mr-1 h-4 w-4" />
-            No
-          </Button>
-          <Button type="button" variant="ghost" size="sm" onClick={handleCopy}>
-            {copied ? 'Copied' : 'Copy summary'}
-          </Button>
-        </div>
+                <CalculatorActionsBar mode="feedback-only" />
       ) : null}
     </div>
   );

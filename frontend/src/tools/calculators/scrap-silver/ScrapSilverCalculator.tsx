@@ -1,10 +1,8 @@
 'use client';
 
 import * as React from 'react';
-import { Share2, ThumbsDown, ThumbsUp } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import { shareScrapSilverText } from './calculation';
 import { ScrapSilverForm } from './ScrapSilverForm';
 import {
@@ -29,14 +27,7 @@ export function ScrapSilverCalculator({
   );
   const [errors, setErrors] = React.useState<ScrapSilverFieldErrors>({});
   const [result, setResult] = React.useState<ScrapSilverResult | null>(null);
-  const [copied, setCopied] = React.useState(false);
   const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-  const [feedback, setFeedback] = React.useState<'yes' | 'no' | null>(null);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const run = (next: ScrapSilverInput) => {
     const validation = validateScrapSilverInput(next);
@@ -61,16 +52,13 @@ export function ScrapSilverCalculator({
     setInput(createBlankInput(input.currency));
     setErrors({});
     setResult(null);
-    setFeedback(null);
   };
 
   const handleReload = () => {
     const next = { ...createDefaultInput(), currency: input.currency };
     setInput(next);
     run(next);
-    setCopied(false);
     setShared(false);
-    setFeedback(null);
   };
 
   const handleChange = (next: ScrapSilverInput) => {
@@ -79,24 +67,6 @@ export function ScrapSilverCalculator({
   };
 
   const summary = result ? shareScrapSilverText(result) : '';
-
-  const handleShare = async () => {
-    if (!summary) return;
-    if (canShare) {
-      try {
-        await navigator.share({ title: metadata.title, text: summary });
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2000);
-        return;
-      } catch {
-        // fall through
-      }
-    }
-    if (await copyTextToClipboard(summary)) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    }
-  };
 
   return (
     <section
@@ -131,41 +101,17 @@ export function ScrapSilverCalculator({
           }}
         />
 
-        <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3">
-          <Button
-            type="button"
-            variant="outline"
-            className="h-10 gap-1.5"
-            disabled={!result}
-            onClick={() => void handleShare()}
-          >
-            <Share2 className="h-4 w-4" aria-hidden />
-            {shared ? 'Shared' : copied ? 'Copied' : 'Share result'}
-          </Button>
-          <div className="ml-auto flex items-center gap-1.5 text-xs text-muted-foreground">
-            <span>Did we solve your problem today?</span>
-            <Button
-              type="button"
-              size="icon"
-              variant={feedback === 'yes' ? 'default' : 'outline'}
-              className="h-8 w-8"
-              aria-label="Yes, helpful"
-              onClick={() => setFeedback('yes')}
-            >
-              <ThumbsUp className="h-3.5 w-3.5" />
-            </Button>
-            <Button
-              type="button"
-              size="icon"
-              variant={feedback === 'no' ? 'default' : 'outline'}
-              className="h-8 w-8"
-              aria-label="No, not helpful"
-              onClick={() => setFeedback('no')}
-            >
-              <ThumbsDown className="h-3.5 w-3.5" />
-            </Button>
-          </div>
-        </div>
+                <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareTitle={metadata.title}
+          shareText={metadata.title}
+          copyText={summary}
+          onReload={handleReload}
+          onClear={handleClear}
+          clearDisabled={!dirty}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+        />
       </div>
     </section>
   );

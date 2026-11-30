@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { sendSuccess } from '../../utils/response';
+import { postPublicToolFeedback } from '../feedback/feedback.controller';
 import {
   getPublicCategoryBySlug,
   getPublicToolBySlug,
@@ -11,6 +12,9 @@ import {
 import { getPublicSitemap } from './sitemap-data';
 
 export const catalogRouter = Router();
+
+/** Public Yes/No feedback for a tool page (`Did we solve your problem today?`). */
+catalogRouter.post('/tools/:slug/feedback', postPublicToolFeedback);
 
 
 catalogRouter.get('/sitemap', async (_req, res, next) => {

@@ -90,6 +90,7 @@ Reuse `StickyCalculatorAside` and `TableOfContents` from `calculators/auto-loan/
 - A missing or non-finite rate is an unavailable conversion, not 1:1. Show `fetchedAt`. Older than 48 hours is stale and still usable.
 - The pure `calculation.ts` receives numbers. It does not import Mongo, HTTP, or React.
 - Copy/download helpers: `tools/shared/clipboard.ts`, `tools/shared/download.ts`
+- Calculator actions strip (Copy link / Share result / Reload / Clear + Yes/No feedback): reuse `tools/shared/CalculatorActionsBar.tsx` — do not hardcode a second copy of the strip. Wire `onReload` / `onClear` / `shareUrl` per tool; medical tools must pass URL-only copy/share (no measurements). Pass `toolSlug` so Yes/No saves via Server Action → Mongo (`ToolFeedbackVote` / `ToolFeedbackStat`); admin view `/admin/tool-feedback`. Optional `feedbackStorageKey` mirrors the choice in `localStorage`.
 
 ## 5. Results Simplicity (ADR-023)
 

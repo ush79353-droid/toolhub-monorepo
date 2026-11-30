@@ -1,9 +1,10 @@
 'use client';
 
 import * as React from 'react';
-import { Share2, ThumbsDown, ThumbsUp } from 'lucide-react';
+import { Share2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { shareFinanceText } from './calculation';
 import { FinanceForm } from './FinanceForm';
@@ -44,7 +45,6 @@ export function FinanceCalculator({
   const [copied, setCopied] = React.useState(false);
   const [shared, setShared] = React.useState(false);
   const [canShare, setCanShare] = React.useState(false);
-  const [feedback, setFeedback] = React.useState<'yes' | 'no' | null>(null);
 
   React.useEffect(() => {
     setCanShare(typeof navigator.share === 'function');
@@ -142,30 +142,8 @@ export function FinanceCalculator({
             <Share2 className="h-4 w-4" aria-hidden />
             {shared ? 'Shared' : copied ? 'Copied' : 'Share result'}
           </Button>
-          <div className="ml-auto flex items-center gap-1.5 text-xs text-muted-foreground">
-            <span>Did we solve your problem today?</span>
-            <Button
-              type="button"
-              size="icon"
-              variant={feedback === 'yes' ? 'default' : 'outline'}
-              className="h-8 w-8"
-              aria-label="Yes, helpful"
-              onClick={() => setFeedback('yes')}
-            >
-              <ThumbsUp className="h-3.5 w-3.5" />
-            </Button>
-            <Button
-              type="button"
-              size="icon"
-              variant={feedback === 'no' ? 'default' : 'outline'}
-              className="h-8 w-8"
-              aria-label="No, not helpful"
-              onClick={() => setFeedback('no')}
-            >
-              <ThumbsDown className="h-3.5 w-3.5" />
-            </Button>
-          </div>
-        </div>
+                    <CalculatorActionsBar mode="feedback-only" />
+      </div>
       </div>
     </section>
   );

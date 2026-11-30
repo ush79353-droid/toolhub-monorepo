@@ -1,9 +1,8 @@
 'use client';
 
 import * as React from 'react';
-import { Share2, ThumbsDown, ThumbsUp } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { formatResultSummary } from './calculation';
 import { ClayShrinkageForm } from './ClayShrinkageForm';
@@ -40,12 +39,6 @@ export function ClayShrinkageCalculator({
   );
   const [copied, setCopied] = React.useState(false);
   const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-  const [feedback, setFeedback] = React.useState<'yes' | 'no' | null>(null);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const commit = (next: ClayShrinkageInput) => {
     const evaluation = evaluateClayShrinkage(next);
@@ -63,7 +56,6 @@ export function ClayShrinkageCalculator({
     setResult(evaluation.result);
     setCopied(false);
     setShared(false);
-    setFeedback(null);
   };
 
   const handleClear = () => {
@@ -73,7 +65,6 @@ export function ClayShrinkageCalculator({
     setResult(null);
     setCopied(false);
     setShared(false);
-    setFeedback(null);
   };
 
   const dirty = !inputsEqual(input, baseline);
@@ -83,7 +74,7 @@ export function ClayShrinkageCalculator({
         result,
         typeof window !== 'undefined'
           ? window.location.href
-          : `/tools/${metadata.slug}`
+          : '/tools/' + metadata.slug
       )
     : '';
 
@@ -93,21 +84,6 @@ export function ClayShrinkageCalculator({
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     }
-  };
-
-  const handleShare = async () => {
-    if (!summary) return;
-    if (canShare) {
-      try {
-        await navigator.share({ title: metadata.title, text: summary });
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2000);
-        return;
-      } catch {
-        // fall through
-      }
-    }
-    await handleCopy();
   };
 
   return (
@@ -141,83 +117,17 @@ export function ClayShrinkageCalculator({
         />
         <ClayShrinkageResults result={result} />
 
-        <div className="grid grid-cols-[auto_auto_1fr] gap-3 border-t border-border pt-4">
-          <button
-            type="button"
-            onClick={() => void handleCopy()}
-            disabled={!shareable}
-            className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-border bg-white p-3.5 text-center transition-colors hover:bg-muted/20 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-white shadow-xs text-xs font-bold">
-              {copied ? '✓' : '⧉'}
-            </div>
-            <span className="text-xs font-semibold text-accent">
-              {copied ? 'Copied!' : 'Copy results'}
-            </span>
-          </button>
-          <button
-            type="button"
-            onClick={() => void handleShare()}
-            disabled={!shareable}
-            className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-border bg-white p-3.5 text-center transition-colors hover:bg-muted/20 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-rose-500 text-white shadow-xs">
-              <Share2 className="h-4 w-4" />
-            </div>
-            <span className="text-xs font-semibold text-accent">
-              {shared ? 'Shared' : 'Share result'}
-            </span>
-          </button>
-          <div className="flex flex-col gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              className="h-10 w-full justify-center text-sm"
-              onClick={handleReload}
-            >
-              Reset calculator
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              className="h-10 w-full justify-center text-sm"
-              onClick={handleClear}
-              disabled={!dirty && !input.length && !input.width}
-            >
-              Clear all inputs
-            </Button>
-          </div>
-        </div>
-
-        {!isEmbed ? (
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 text-xs text-muted-foreground">
-            <span>Was this calculator helpful?</span>
-            <div className="flex gap-2">
-              <button
-                type="button"
-                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 ${
-                  feedback === 'yes'
-                    ? 'border-accent bg-accent/10 text-accent'
-                    : 'border-border'
-                }`}
-                onClick={() => setFeedback('yes')}
-              >
-                <ThumbsUp className="h-3.5 w-3.5" /> Yes
-              </button>
-              <button
-                type="button"
-                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 ${
-                  feedback === 'no'
-                    ? 'border-accent bg-accent/10 text-accent'
-                    : 'border-border'
-                }`}
-                onClick={() => setFeedback('no')}
-              >
-                <ThumbsDown className="h-3.5 w-3.5" /> No
-              </button>
-            </div>
-          </div>
-        ) : null}
+                <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareTitle={metadata.title}
+          shareText={metadata.title}
+          copyText={summary}
+          onReload={handleReload}
+          onClear={handleClear}
+          clearDisabled={!dirty && !input.length && !input.width}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+        />
       </div>
     </section>
   );

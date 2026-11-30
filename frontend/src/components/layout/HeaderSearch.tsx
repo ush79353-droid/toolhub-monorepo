@@ -139,41 +139,70 @@ export function HeaderSearch({
       <label htmlFor={inputId} className="sr-only">
         Search tools
       </label>
-      <Search
-        className={`pointer-events-none absolute top-1/2 -translate-y-1/2 ${
-          large ? 'left-5 h-5 w-5 text-primary' : 'left-3 h-4 w-4 text-muted-foreground'
-        }`}
-      />
-      <input
-        id={inputId}
-        role="combobox"
-        aria-expanded={showPanel}
-        aria-controls={`${inputId}-list`}
-        aria-autocomplete="list"
-        autoComplete="off"
-        value={query}
-        placeholder={large ? 'Search calculators, converters, and tools' : 'Search tools'}
-        onChange={(event) => {
-          setQuery(event.target.value);
-          setOpen(true);
-        }}
-        onFocus={() => {
-          if (query.trim()) setOpen(true);
-        }}
-        onKeyDown={onKeyDown}
-        className={`w-full border border-border bg-white text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 ${
-          large
-            ? 'h-14 rounded-2xl pl-14 pr-12 text-base shadow-[0_18px_40px_-24px_rgba(22,60,67,0.55)]'
-            : 'h-10 rounded-xl pl-9 pr-9 text-sm shadow-xs'
-        }`}
-      />
-      {loading ? (
-        <Loader2
-          className={`absolute top-1/2 -translate-y-1/2 animate-spin text-muted-foreground ${
-            large ? 'right-5 h-5 w-5' : 'right-3 h-4 w-4'
-          }`}
-        />
-      ) : null}
+
+      {large ? (
+        <div className="flex flex-col gap-2 rounded-2xl border border-border bg-white p-1.5 shadow-[0_18px_40px_-24px_rgba(22,60,67,0.45)] transition-[border-color,box-shadow] duration-200 focus-within:border-primary focus-within:shadow-[0_18px_44px_-22px_rgba(8,126,139,0.4)] focus-within:ring-2 focus-within:ring-primary/20 sm:flex-row sm:items-center sm:gap-1.5">
+          <div className="relative min-w-0 flex-1">
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-primary" />
+            <input
+              id={inputId}
+              role="combobox"
+              aria-expanded={showPanel}
+              aria-controls={`${inputId}-list`}
+              aria-autocomplete="list"
+              autoComplete="off"
+              value={query}
+              placeholder="Search calculators, converters, and tools"
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setOpen(true);
+              }}
+              onFocus={() => {
+                if (query.trim()) setOpen(true);
+              }}
+              onKeyDown={onKeyDown}
+              className="h-12 w-full rounded-xl border-0 bg-transparent pl-12 pr-11 text-base text-foreground placeholder:text-muted-foreground focus:outline-none sm:h-12"
+            />
+            {loading ? (
+              <Loader2 className="absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 animate-spin text-muted-foreground" />
+            ) : null}
+          </div>
+          <button
+            type="button"
+            onClick={goToDirectory}
+            className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 sm:h-12"
+          >
+            <Search className="h-4 w-4 sm:hidden" aria-hidden="true" />
+            Search
+          </button>
+        </div>
+      ) : (
+        <>
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <input
+            id={inputId}
+            role="combobox"
+            aria-expanded={showPanel}
+            aria-controls={`${inputId}-list`}
+            aria-autocomplete="list"
+            autoComplete="off"
+            value={query}
+            placeholder="Search tools"
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setOpen(true);
+            }}
+            onFocus={() => {
+              if (query.trim()) setOpen(true);
+            }}
+            onKeyDown={onKeyDown}
+            className="h-10 w-full rounded-xl border border-border bg-white pl-9 pr-9 text-sm text-foreground shadow-sm placeholder:text-muted-foreground transition-[border-color,box-shadow] duration-200 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+          />
+          {loading ? (
+            <Loader2 className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-muted-foreground" />
+          ) : null}
+        </>
+      )}
 
       {showPanel ? (
         <div className="absolute left-0 right-0 top-[calc(100%+0.4rem)] z-50 overflow-hidden rounded-xl border border-border bg-white shadow-lg">

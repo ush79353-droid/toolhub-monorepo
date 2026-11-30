@@ -1,9 +1,8 @@
 'use client';
 
 import * as React from 'react';
-import { Share2, ThumbsDown, ThumbsUp } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { ProstateVolumeForm } from './ProstateVolumeForm';
 import {
@@ -31,12 +30,6 @@ export function ProstateVolumeCalculator({
   const [result, setResult] = React.useState<ProstateVolumeResult | null>(null);
   const [copied, setCopied] = React.useState(false);
   const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-  const [feedback, setFeedback] = React.useState<'yes' | 'no' | null>(null);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const apply = (next: ProstateVolumeInput) => {
     const validation = validateProstateVolumeInput(next);
@@ -53,7 +46,6 @@ export function ProstateVolumeCalculator({
     setResult(null);
     setCopied(false);
     setShared(false);
-    setFeedback(null);
   };
 
   const handleClear = () => {
@@ -62,14 +54,13 @@ export function ProstateVolumeCalculator({
     setResult(null);
     setCopied(false);
     setShared(false);
-    setFeedback(null);
   };
 
   const dirty = !inputsEqual(input, baseline);
   const pageUrl =
     typeof window !== 'undefined'
       ? window.location.href
-      : `/tools/${metadata.slug}`;
+      : '/tools/' + metadata.slug;
 
   const summary = [
     metadata.title,
@@ -83,24 +74,6 @@ export function ProstateVolumeCalculator({
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     }
-  };
-
-  const handleShare = async () => {
-    if (canShare) {
-      try {
-        await navigator.share({
-          title: metadata.title,
-          text: 'Prostate Volume Calculator | Omega Calculators',
-          url: pageUrl,
-        });
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2000);
-        return;
-      } catch {
-        // fall through
-      }
-    }
-    await handleCopy();
   };
 
   return (
@@ -132,65 +105,17 @@ export function ProstateVolumeCalculator({
           onChange={apply}
         />
 
-        <div className="flex flex-col gap-2 sm:flex-row">
-          <Button
-            type="button"
-            variant="outline"
-            className="h-11 flex-1 gap-2"
-            onClick={() => void handleShare()}
-          >
-            <Share2 className="h-4 w-4" aria-hidden />
-            {shared ? 'Shared' : copied ? 'Link copied' : 'Share result'}
-          </Button>
-        </div>
-
-        <div className="grid gap-2 sm:grid-cols-2">
-          <Button
-            type="button"
-            variant="outline"
-            className="h-11"
-            onClick={handleReload}
-          >
-            Reload calculator
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            className="h-11"
-            disabled={!dirty && !result}
-            onClick={handleClear}
-          >
-            Clear all changes
-          </Button>
-        </div>
-
-        <div className="rounded-xl border border-border bg-muted/20 px-4 py-3">
-          <p className="text-sm font-medium text-accent">
-            Did we solve your problem today?
-          </p>
-          <div className="mt-2 flex gap-2">
-            <Button
-              type="button"
-              size="sm"
-              variant={feedback === 'yes' ? 'default' : 'outline'}
-              className="gap-1.5"
-              onClick={() => setFeedback('yes')}
-            >
-              <ThumbsUp className="h-3.5 w-3.5" aria-hidden />
-              Yes
-            </Button>
-            <Button
-              type="button"
-              size="sm"
-              variant={feedback === 'no' ? 'default' : 'outline'}
-              className="gap-1.5"
-              onClick={() => setFeedback('no')}
-            >
-              <ThumbsDown className="h-3.5 w-3.5" aria-hidden />
-              No
-            </Button>
-          </div>
-        </div>
+                <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          shareText="Prostate Volume Calculator | Omega Calculators"
+          copyText={summary}
+          onReload={handleReload}
+          onClear={handleClear}
+          clearDisabled={!dirty && !result}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+        />
       </div>
     </section>
   );

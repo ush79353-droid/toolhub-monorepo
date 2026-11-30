@@ -156,3 +156,15 @@
 .font-display {
   font-family: var(--font-display), Georgia, serif;
 }
+
+/* Homepage / catalog micro-interactions — keep chrome quiet; honor reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .home-page .group:hover,
+  .home-page a:hover,
+  .home-page button:hover,
+  .catalog-page .group:hover,
+  .catalog-page a:hover,
+  .catalog-page button:hover {
+    transform: none !important;
+  }
+}

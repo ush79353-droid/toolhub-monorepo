@@ -1,3 +1,35 @@
+## 2026-12-01 — Tool sidebar: same-category card + discover card
+
+Tool detail right rail keeps the original same-category “More {group} tools” card, and adds a **separate** card below — “More tools to try” — with up to 6 random active tools from other categories (`discoverTools` via Mongo `$sample`). Discover card shows tool names only (no category labels). Reshuffles each reload.
+
+## 2026-12-01 — Public Scroll to Top button
+
+Added `ScrollToTopButton` (fixed bottom-right primary FAB) to the public website shell `(website)/layout.tsx`. Appears after ~480px scroll; smooth scroll respects `prefers-reduced-motion`. Not mounted on `/embed`.
+
+## 2026-11-30 — CalculatorActionsBar full catalog rollout (`FE-ACTIONS-01`)
+
+Rolled shared `CalculatorActionsBar` to **all 1411** calculator modules. Hardcoded “Did we solve / Was this helpful?” strips removed (`hard: 0`). Tools with prior Copy/Share/Reload/Clear use `full` mode; others get `feedback-only` (slug + Mongo). Vaccine queues use archive factory; imperial-to-metric inherits imperial Results. Admin `/admin/tool-feedback` unchanged. Temporary codemod scripts lived outside the repo and were deleted after verify.
+
+## 2026-11-30 — Tool feedback Yes/No → Mongo + admin
+
+Persisted “Did we solve your problem today?” votes: `ToolFeedbackVote` + `ToolFeedbackStat` (`backend/src/modules/feedback/*`). Public `POST /catalog/tools/:slug/feedback` via Server Action; admin `GET /admin/tools/feedback` + `/admin/tool-feedback` per-tool Yes/No table. `CalculatorActionsBar` submits when `toolSlug` is set (or path slug fallback).
+
+## 2026-11-30 — Shared CalculatorActionsBar (BMI Kids first)
+
+Extracted reusable Copy link / Share result / Reload calculator / Clear all changes + Yes/No feedback strip to `frontend/src/tools/shared/CalculatorActionsBar.tsx` (design-system secondary Reload, lucide Copy/Check, optional `localStorage` feedback). Wired first on BMI Calculator for Kids (`bmi-kids`) as the visual/behavior reference for rollout to remaining tools. Medical privacy: URL-only share/copy.
+
+## 2026-11-30 — Hide tool-page dummy ads
+
+Set `ADS_DISPLAY_MODE` to `disabled` so placeholder AdSlots no longer appear on `/tools/[slug]`. Placement wiring remains for a future turn-on.
+
+## 2026-11-30 — Catalog pages UI redesign (`FE-CATALOG-01`)
+
+Matched `/categories`, `/categories/[slug]`, and `/tools` to the homepage design system: shared `CatalogPageHero` / `CatalogToolCard` / `CatalogCategoryCard`, pillar jump chips on category detail, premium tool grids. Preserved catalog APIs and navigation. ESLint clean on touched files. Temporary files cleaned: YES.
+
+## 2026-11-30 — Homepage UI/UX redesign (`FE-HOME-01`)
+
+Premium public homepage rebuild: modular `HomeHero` / categories / About product preview / popular tools; large search with Search CTA; recent calculator chips; shared header/footer polish. Preserved catalog counts, featured tools, suggest search, Share/Explore. Verified in browser at 320/375/768/1280 (no horizontal overflow after header fix); eslint clean on touched files; full `tsc` still fails on pre-existing unrelated calculator `ToolMetadata.name` errors. Temporary files cleaned: YES (none created in-repo).
+
 ## 2026-11-30 — Harry Potter Currency Calculator
 
 Screenshot-first Everyday Life tool (`HarryPotterCurrencyCalculator`, slug `harry-potter-currency-calculator`, catalog `6af46f19a27d8d1d4e990da0`, pillar null). Exact wizarding ratios 1G=17S=493K, 1S=29K; bigint Knuts base; mixed purse + one-denomination modes; normalize (0≤S<17, 0≤K<29); exact rationals + rounded decimal display; conversion table; copy/share; original guide/25 FAQs; non-affiliation + No FX. Fixtures: 2G+5S+10K=1141; 35S+60K→2G 3S 2K; 986→2G. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.

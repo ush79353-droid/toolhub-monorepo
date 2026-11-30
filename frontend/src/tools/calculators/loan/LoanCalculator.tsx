@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import { CurrencySelect } from '@/tools/shared/CurrencySelect';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { LoanAmortizationTable } from './LoanAmortizationTable';
@@ -132,7 +133,8 @@ export function LoanCalculator({
         <LoanResults result={result} hasErrors={hasErrors} onCopy={handleCopy} copied={copied} />
 
         {result && !hasErrors && <LoanAmortizationTable result={result} />}
-      </div>
+            <CalculatorActionsBar mode="feedback-only" toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`} />
+</div>
     </section>
   );
 }

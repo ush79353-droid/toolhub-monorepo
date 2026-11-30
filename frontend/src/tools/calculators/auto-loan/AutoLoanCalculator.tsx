@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import { CurrencySelect } from '@/tools/shared/CurrencySelect';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { AmortizationTable } from './AmortizationTable';
@@ -139,6 +140,28 @@ export function AutoLoanCalculator({
           hasErrors={hasErrors}
           onCopy={handleCopy}
           copied={copied}
+        />
+
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={
+            typeof window !== 'undefined'
+              ? window.location.href
+              : '/tools/' + metadata.slug
+          }
+          shareTitle={metadata.title}
+          shareText={metadata.title}
+          copyText={
+            result
+              ? buildResultsSummaryText(draftToInput(draft), result)
+              : typeof window !== 'undefined'
+                ? window.location.href
+                : '/tools/' + metadata.slug
+          }
+          onReload={handleReset}
+          onClear={handleReset}
+          clearDisabled={false}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
         />
 
         {result && !hasErrors && <AmortizationTable result={result} />}

@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { calculateHundredDay, type HundredDayInput, type HundredDayResult } from './calculation';
 import { createDefaultHundredDayInput, PLACEHOLDER_START } from './defaults';
@@ -109,7 +110,8 @@ export function HundredDayCalculator({
             }
           }}
         />
-      </div>
+            <CalculatorActionsBar mode="feedback-only" toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`} />
+</div>
     </section>
   );
 }

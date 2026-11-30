@@ -581,7 +581,6 @@ export default async function ToolDetailPage({ params }: ToolDetailPageProps) {
   const categoryName = dbTool.category?.name ?? 'Tools';
   const categorySlug = dbTool.category?.slug ?? '';
   const safeCategoryHref = categorySlug && dbTool ? `/categories/${categorySlug}` : '/categories';
-  const pillarName = dbTool.pillar?.name ?? null;
   const pageDetail = await loadToolPageDetail(dbTool.componentKey);
 
   if (!pageDetail) {
@@ -605,16 +604,14 @@ export default async function ToolDetailPage({ params }: ToolDetailPageProps) {
     : pageDetail.tocItems;
   const visibleFaqs = publishedGuide ? publishedGuide.faqs : pageDetail.faqs;
   const credits = creditsForTool(dbTool);
-    const sidebarGroupLabel = pillarName || categoryName;
-    const relatedToolsList = dbTool?.relatedTools ?? [];
-    const samePillarTools = relatedToolsList.filter(
-      (tool) => !pillarName || tool.pillarName === pillarName
-    );
-    const moreTools = (samePillarTools.length > 0 ? samePillarTools : relatedToolsList).slice(0, 6);
-    const otherTopicTools = relatedToolsList
-      .filter((tool) => pillarName && tool.pillarName && tool.pillarName !== pillarName)
-      .slice(0, 4);
-    const jsonLd =
+  const sidebarGroupLabel = dbTool.pillar?.name || categoryName;
+  const relatedToolsList = dbTool.relatedTools ?? [];
+  const samePillarTools = relatedToolsList.filter(
+    (tool) => !dbTool.pillar?.name || tool.pillarName === dbTool.pillar.name
+  );
+  const moreTools = (samePillarTools.length > 0 ? samePillarTools : relatedToolsList).slice(0, 6);
+  const discoverTools = (dbTool.discoverTools ?? []).slice(0, 6);
+  const jsonLd =
       dbTool &&
       serializeJsonLd(
         buildToolJsonLd({
@@ -742,7 +739,7 @@ export default async function ToolDetailPage({ params }: ToolDetailPageProps) {
                 browseHref={safeCategoryHref}
                 browseLabel={`See all ${categoryName.toLowerCase()} tools`}
                 moreTools={moreTools}
-                otherTopicTools={otherTopicTools}
+                discoverTools={discoverTools}
                 countryRules={pageDetail.countryRules}
               />
             </div>

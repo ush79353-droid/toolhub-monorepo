@@ -102,13 +102,27 @@ Mounted at `/api/v1/catalog` (`backend/src/modules/catalog/catalog.router.ts`).
 
 ### `GET /api/v1/catalog/tools/:slug`
 - **Auth:** Public
-- **Response (`200`):** `PublicToolDetail` — Active tool (`isActive: true`) matching `slug`, populated with `category`, `pillar`, `subPillar`, and up to 6 existing MongoDB `relatedTools`:
+- **Response (`200`):** `PublicToolDetail` — Active tool (`isActive: true`) matching `slug`, populated with `category`, `pillar`, `subPillar`, and up to 6 MongoDB `relatedTools`:
   `{ id, name, slug, shortDescription, creator, reviewers, iconUrl, executionType, componentKey, category, pillar, subPillar, relatedTools, metaTitle, metaDescription, canonicalUrl, ogTitle, ogDescription, keywords, indexable, robotsFollow, robotsNoarchive, robotsNosnippet, robotsNoimageindex, robotsMaxSnippet, robotsMaxImagePreview, robotsMaxVideoPreview, ogImageUrl, ogImageAlt, ogType, ogSiteName, twitterCard, twitterTitle, twitterDescription, twitterImageUrl, twitterImageAlt, twitterSite, schemaTypes, sitemapInclude, sitemapPriority, sitemapChangeFrequency, isFeatured, updatedAt }`
   `creator` is `null` or `{ name, linkedInUrl, designation, about }`. `reviewers` is an array of that same shape.
-  where each entry in `relatedTools` has `{ id, name, slug, shortDescription, iconUrl, componentKey, isActive, isFeatured, categoryName, categorySlug, pillarName }`.
+  where each entry in `relatedTools` / `discoverTools` has `{ id, name, slug, shortDescription, iconUrl, componentKey, isActive, isFeatured, categoryName, categorySlug, pillarName }`.
+  **`relatedTools`:** up to 6 same-category siblings (active/featured), sorted for the “More {group} tools” card.
+  **`discoverTools`:** random `$sample` of up to 6 **active** tools from **other categories** (excludes current tool + its category). Reshuffles each request (`cache: 'no-store'`) for the separate “More tools to try” card (names only).
   All SEO fields remain optional; blank values mean public `generateMetadata` uses documented fallbacks (`brain/SEO_STANDARDS.md`).
   Also returns embed prefs: `embedEnabled`, `embedDefaultHeight`, `embedPreferredLayout`, `embedAllowedDomains` (see `brain/EMBED_STANDARDS.md`).
 - **Errors:** `404 NOT_FOUND` if slug format is invalid, missing, or `isActive` is `false`.
+
+### `POST /api/v1/catalog/tools/:slug/feedback`
+- **Auth:** Public (Browser → Next.js Server Action → Express; never call Express from the browser)
+- **Body (Zod):** `{ vote: 'yes' | 'no' | null, clientKey: string (8..64, `[a-zA-Z0-9_-]+`) }`
+- **Behavior:** One vote per `(tool, clientKey)`. `null` clears the vote. Counters recomputed on `ToolFeedbackStat`.
+- **Response (`200`):** `{ toolId, slug, name, yesCount, noCount, total, yesPercent, myVote, updatedAt }`
+- **Errors:** `400 VALIDATION_ERROR`, `404 NOT_FOUND`
+
+### `GET /api/v1/admin/tools/feedback`
+- **Auth:** Admin
+- **Query:** `page`, `limit` (1..100, default 20), `search`, `sort` (`updatedAt` | `yesCount` | `noCount` | `name` | `total`), `order` (`asc` | `desc`)
+- **Response (`200`):** `{ items: FeedbackSummary[], page, limit, total, totalPages, totals: { yesCount, noCount, toolsWithVotes } }` — only tools with at least one vote. Admin UI: `/admin/tool-feedback`.
 
 ---
 

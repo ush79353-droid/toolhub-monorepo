@@ -1,9 +1,8 @@
 'use client';
 
 import * as React from 'react';
-import { Share2, ThumbsDown, ThumbsUp } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { convertCurrency } from '@/tools/shared/convert-currency';
 import type { SupportedCurrency } from '@/tools/shared/currency';
@@ -43,10 +42,8 @@ export function BirthControlCalculator({
   const [baseline] = React.useState<BirthControlInput>(() => defaults);
   const [input, setInput] = React.useState<BirthControlInput>(() => defaults);
   const [condomsOpen, setCondomsOpen] = React.useState(true);
-  const [copied, setCopied] = React.useState(false);
   const [shared, setShared] = React.useState(false);
   const [canShare, setCanShare] = React.useState(false);
-  const [feedback, setFeedback] = React.useState<'yes' | 'no' | null>(null);
   const [conversionError, setConversionError] = React.useState<string | null>(
     null
   );
@@ -127,8 +124,6 @@ export function BirthControlCalculator({
 
   const handleReload = () => {
     setInput(defaults);
-    setFeedback(null);
-    setCopied(false);
     setShared(false);
     setConversionError(null);
   };
@@ -145,36 +140,13 @@ export function BirthControlCalculator({
       pricePerPackage: '',
       horizon: '',
     });
-    setFeedback(null);
-    setCopied(false);
     setShared(false);
   };
 
   const pageUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}/tools/${metadata.slug}`
-      : `/tools/${metadata.slug}`;
-
-  const handleShare = async () => {
-    const shareData = {
-      title: metadata.title || 'Birth Control Calculator',
-      url: pageUrl,
-    };
-    try {
-      if (canShare) {
-        await navigator.share(shareData);
-        setShared(true);
-        return;
-      }
-      const ok = await copyTextToClipboard(pageUrl);
-      setCopied(ok);
-      setShared(ok);
-    } catch {
-      const ok = await copyTextToClipboard(pageUrl);
-      setCopied(ok);
-      setShared(ok);
-    }
-  };
+      : '/tools/' + metadata.slug;
 
   const dirty = !inputsEqual(input, baseline);
 
@@ -204,68 +176,17 @@ export function BirthControlCalculator({
       ) : null}
       <p className="text-xs text-muted-foreground">{FX_NOTE}</p>
 
-      <div className="grid grid-cols-[auto_1fr_1fr] gap-2">
-        <Button
-          type="button"
-          variant="outline"
-          className="h-11 w-11 shrink-0 px-0"
-          onClick={() => void handleShare()}
-          aria-label="Share result"
-          title="Share result"
-        >
-          <Share2 className="h-4 w-4 text-rose-600" />
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          className="h-11"
-          onClick={handleReload}
-        >
-          Reload calculator
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          className="h-11"
-          onClick={handleClear}
-          disabled={!dirty && !result}
-        >
-          Clear all changes
-        </Button>
-      </div>
-      {shared || copied ? (
-        <p className="text-xs text-muted-foreground">
-          {canShare && shared
-            ? 'Share sheet opened (page URL only).'
-            : 'Page URL copied. Calculator inputs were not included.'}
-        </p>
-      ) : null}
-
-      <div className="flex flex-wrap items-center gap-3 border-t border-border pt-3">
-        <p className="text-sm text-muted-foreground">
-          Did we solve your problem today?
-        </p>
-        <Button
-          type="button"
-          variant={feedback === 'yes' ? 'default' : 'outline'}
-          size="sm"
-          className="gap-1.5"
-          onClick={() => setFeedback('yes')}
-        >
-          <ThumbsUp className="h-3.5 w-3.5" />
-          Yes
-        </Button>
-        <Button
-          type="button"
-          variant={feedback === 'no' ? 'default' : 'outline'}
-          size="sm"
-          className="gap-1.5"
-          onClick={() => setFeedback('no')}
-        >
-          <ThumbsDown className="h-3.5 w-3.5" />
-          No
-        </Button>
-      </div>
+            <CalculatorActionsBar
+        toolSlug={metadata.slug}
+        shareUrl={pageUrl}
+        shareTitle={metadata.title}
+        shareText={metadata.title}
+        copyText={pageUrl}
+        onReload={handleReload}
+        onClear={handleClear}
+        clearDisabled={!dirty && !result}
+        feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+      />
     </div>
   );
 }

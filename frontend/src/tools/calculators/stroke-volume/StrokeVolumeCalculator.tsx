@@ -1,9 +1,8 @@
 'use client';
 
 import * as React from 'react';
-import { Share2, ThumbsDown, ThumbsUp } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { emptyResult } from './calculation';
 import { StrokeVolumeForm } from './StrokeVolumeForm';
@@ -35,12 +34,6 @@ export function StrokeVolumeCalculator({
   );
   const [copied, setCopied] = React.useState(false);
   const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-  const [feedback, setFeedback] = React.useState<'yes' | 'no' | null>(null);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const apply = (next: StrokeVolumeInput) => {
     const validation = validateStrokeVolumeInput(next);
@@ -57,7 +50,6 @@ export function StrokeVolumeCalculator({
     setResult(emptyResult());
     setCopied(false);
     setShared(false);
-    setFeedback(null);
   };
 
   const handleClear = () => {
@@ -67,7 +59,6 @@ export function StrokeVolumeCalculator({
     setResult(emptyResult());
     setCopied(false);
     setShared(false);
-    setFeedback(null);
   };
 
   const dirty = !inputsEqual(input, baseline);
@@ -75,7 +66,7 @@ export function StrokeVolumeCalculator({
   const pageUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}/tools/${metadata.slug}`
-      : `/tools/${metadata.slug}`;
+      : '/tools/' + metadata.slug;
 
   const summary = [
     'Stroke Volume Calculator',
@@ -93,24 +84,6 @@ export function StrokeVolumeCalculator({
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     }
-  };
-
-  const handleShare = async () => {
-    if (canShare) {
-      try {
-        await navigator.share({
-          title: metadata.title,
-          text: 'Stroke Volume Calculator on Omega Calculators',
-          url: pageUrl,
-        });
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2000);
-        return;
-      } catch {
-        // fall through
-      }
-    }
-    await handleCopy();
   };
 
   return (
@@ -141,72 +114,17 @@ export function StrokeVolumeCalculator({
           onLoadExample={() => apply(createExampleInput())}
         />
 
-        <div className="grid grid-cols-[auto_auto_1fr] gap-3 border-t border-border pt-4">
-          <button
-            type="button"
-            onClick={() => void handleShare()}
-            className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-border bg-white p-3.5 text-center transition-colors hover:bg-muted/20 active:scale-[0.99]"
-          >
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-white shadow-xs">
-              {shared || copied ? (
-                <span className="text-xs font-bold">✓</span>
-              ) : (
-                <Share2 className="h-4 w-4" aria-hidden />
-              )}
-            </div>
-            <span className="text-xs font-semibold text-accent">
-              {shared ? 'Shared!' : copied ? 'Copied!' : 'Share result'}
-            </span>
-          </button>
-
-          <div className="flex flex-col gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              className="h-11 justify-center px-4 text-sm font-semibold"
-              onClick={handleReload}
-            >
-              Reload calculator
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              className="h-11 justify-center px-4 text-sm font-semibold"
-              onClick={handleClear}
-              disabled={!dirty && !result.strokeVolumeMl && !result.bsaM2}
-            >
-              Clear all changes
-            </Button>
-          </div>
-
-          <div className="flex flex-col justify-end gap-2 sm:items-end">
-            <p className="text-xs text-muted-foreground">
-              Did we solve your problem today?
-            </p>
-            <div className="flex gap-2">
-              <Button
-                type="button"
-                variant={feedback === 'yes' ? 'default' : 'outline'}
-                size="sm"
-                className="gap-1.5"
-                onClick={() => setFeedback('yes')}
-              >
-                <ThumbsUp className="h-3.5 w-3.5" aria-hidden />
-                Yes
-              </Button>
-              <Button
-                type="button"
-                variant={feedback === 'no' ? 'default' : 'outline'}
-                size="sm"
-                className="gap-1.5"
-                onClick={() => setFeedback('no')}
-              >
-                <ThumbsDown className="h-3.5 w-3.5" aria-hidden />
-                No
-              </Button>
-            </div>
-          </div>
-        </div>
+                <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          shareText="Stroke Volume Calculator on Omega Calculators"
+          copyText={summary}
+          onReload={handleReload}
+          onClear={handleClear}
+          clearDisabled={!dirty && !result.strokeVolumeMl && !result.bsaM2}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+        />
       </div>
     </section>
   );

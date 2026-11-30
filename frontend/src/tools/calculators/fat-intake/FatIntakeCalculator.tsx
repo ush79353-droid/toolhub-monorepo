@@ -1,9 +1,10 @@
 'use client';
 
 import * as React from 'react';
-import { Share2, ThumbsDown, ThumbsUp } from 'lucide-react';
+import { Share2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { FatIntakeForm } from './FatIntakeForm';
 import {
@@ -33,7 +34,6 @@ export function FatIntakeCalculator({
   const [copied, setCopied] = React.useState(false);
   const [shared, setShared] = React.useState(false);
   const [canShare, setCanShare] = React.useState(false);
-  const [feedback, setFeedback] = React.useState<'yes' | 'no' | null>(null);
 
   React.useEffect(() => {
     setCanShare(typeof navigator.share === 'function');
@@ -54,7 +54,6 @@ export function FatIntakeCalculator({
     setResult(validateFatIntakeInput(fresh).result);
     setCopied(false);
     setShared(false);
-    setFeedback(null);
   };
 
   const clear = () => {
@@ -64,14 +63,13 @@ export function FatIntakeCalculator({
     setResult(validateFatIntakeInput(fresh).result);
     setCopied(false);
     setShared(false);
-    setFeedback(null);
   };
 
   const dirty = !inputsEqual(input, baseline);
   const pageUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}/tools/${metadata.slug}`
-      : `/tools/${metadata.slug}`;
+      : '/tools/' + metadata.slug;
 
   // Nutrition privacy: share public page URL only — never anthropometrics or intakes.
   const summary = [
@@ -158,31 +156,7 @@ export function FatIntakeCalculator({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 border-t border-border pt-4">
-          <p className="text-xs text-muted-foreground">
-            Did we solve your problem today?
-          </p>
-          <Button
-            type="button"
-            size="sm"
-            variant={feedback === 'yes' ? 'default' : 'outline'}
-            className="h-8 gap-1.5"
-            onClick={() => setFeedback('yes')}
-          >
-            <ThumbsUp className="h-3.5 w-3.5" />
-            Yes
-          </Button>
-          <Button
-            type="button"
-            size="sm"
-            variant={feedback === 'no' ? 'default' : 'outline'}
-            className="h-8 gap-1.5"
-            onClick={() => setFeedback('no')}
-          >
-            <ThumbsDown className="h-3.5 w-3.5" />
-            No
-          </Button>
-        </div>
+                <CalculatorActionsBar mode="feedback-only" />
       </div>
     </section>
   );

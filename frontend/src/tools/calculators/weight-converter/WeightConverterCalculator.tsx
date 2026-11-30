@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { buildResult, formatMass, fromKilograms, toKilograms } from './calculation';
 import { WeightConverterForm, type WeightConverterDraft } from './WeightConverterForm';
@@ -255,7 +256,8 @@ export function WeightConverter({
               });
           }}
         />
-      </div>
+            <CalculatorActionsBar mode="feedback-only" toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`} />
+</div>
     </section>
   );
 }

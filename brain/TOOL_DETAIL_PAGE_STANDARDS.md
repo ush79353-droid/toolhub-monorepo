@@ -60,7 +60,7 @@ Verified DOM/section order for two-column tools:
    - `AdSlot` `tool_article_middle` — enabled
    - Guide article (sections + FAQ)
    - `AdSlot` `tool_article_bottom` — **disabled** by default
-7. Right column: `ToolDetailSidebar` — More tools list, Related in other topics, country-rules dark card; desktop `sticky` under header (`top: 84px`, viewport-capped max-height)
+7. Right column: `ToolDetailSidebar` — (1) same-group “More {label} tools” + category browse link, (2) separate “More tools to try” card with random other-category tools (`discoverTools` `$sample`, names only, reshuffles each reload), optional country-rules dark card; desktop `sticky` under header (`top: 84px`, viewport-capped max-height)
 8. `AdSlot` `tool_bottom_banner` (`mt-8`) — enabled
 9. Website `Footer`
 

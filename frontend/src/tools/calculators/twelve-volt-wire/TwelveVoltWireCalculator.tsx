@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { calculateTwelveVolt, type TwelveVoltResult } from './calculation';
 import { TwelveVoltWireForm } from './TwelveVoltWireForm';
@@ -92,7 +93,8 @@ export function TwelveVoltWireCalculator({
           }}
         />
         <p className="text-xs leading-relaxed text-muted-foreground">{SAFETY}</p>
-      </div>
+            <CalculatorActionsBar mode="feedback-only" toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`} />
+</div>
     </section>
   );
 }

@@ -1,0 +1,289 @@
+'use client';
+
+import * as React from 'react';
+import { usePathname } from 'next/navigation';
+import { Check, Copy, Share2, ThumbsDown, ThumbsUp } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { copyTextToClipboard } from '@/tools/shared/clipboard';
+import { submitToolFeedbackAction } from '@/server/feedback/actions';
+
+export type CalculatorFeedback = 'yes' | 'no' | null;
+
+export type CalculatorActionsBarProps = {
+  /**
+   * `full` = Copy/Share/Reload/Clear + feedback (default).
+   * `feedback-only` = Yes/No row only (Results panels).
+   */
+  mode?: 'full' | 'feedback-only';
+  /** Catalog slug — falls back to `/tools/:slug` or `/embed/:slug` from the URL. */
+  toolSlug?: string;
+  shareUrl?: string;
+  shareTitle?: string;
+  shareText?: string;
+  /** Ignored — Copy link always copies the live page URL. */
+  copyText?: string;
+  onReload?: () => void;
+  onClear?: () => void;
+  clearDisabled?: boolean;
+  feedbackStorageKey?: string;
+  className?: string;
+};
+
+const CLIENT_KEY_STORAGE = 'omega-feedback-client-key';
+
+function readStoredFeedback(key: string | undefined): CalculatorFeedback {
+  if (!key || typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(key);
+    if (raw === 'yes' || raw === 'no') return raw;
+  } catch {
+    // ignore
+  }
+  return null;
+}
+
+function writeStoredFeedback(key: string | undefined, value: CalculatorFeedback) {
+  if (!key || typeof window === 'undefined') return;
+  try {
+    if (value == null) window.localStorage.removeItem(key);
+    else window.localStorage.setItem(key, value);
+  } catch {
+    // ignore
+  }
+}
+
+function getOrCreateClientKey(): string {
+  try {
+    const existing = window.localStorage.getItem(CLIENT_KEY_STORAGE);
+    if (existing && /^[a-zA-Z0-9_-]{8,64}$/.test(existing)) return existing;
+    const fresh =
+      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+        ? crypto.randomUUID().replace(/-/g, '')
+        : `k${Date.now().toString(36)}${Math.random().toString(36).slice(2, 12)}`;
+    window.localStorage.setItem(CLIENT_KEY_STORAGE, fresh);
+    return fresh;
+  } catch {
+    return `k${Date.now().toString(36)}${Math.random().toString(36).slice(2, 12)}`;
+  }
+}
+
+function slugFromPath(pathname: string | null): string | null {
+  if (!pathname) return null;
+  const m = pathname.match(/\/(?:tools|embed)\/([^/?#]+)/);
+  return m?.[1] ? decodeURIComponent(m[1]) : null;
+}
+
+/**
+ * Shared Copy / Share / Reload / Clear + Yes/No feedback strip.
+ * Feedback persists via Server Action → Express → Mongo when a slug is known.
+ */
+export function CalculatorActionsBar({
+  mode = 'full',
+  toolSlug,
+  shareUrl,
+  shareTitle = '',
+  shareText,
+  onReload,
+  onClear,
+  clearDisabled = false,
+  feedbackStorageKey,
+  className = '',
+}: CalculatorActionsBarProps) {
+  const pathname = usePathname();
+  const resolvedSlug = toolSlug || slugFromPath(pathname);
+  const storageKey =
+    feedbackStorageKey ||
+    (resolvedSlug ? `tool-feedback:${resolvedSlug}` : undefined);
+
+  const [copied, setCopied] = React.useState(false);
+  const [shared, setShared] = React.useState(false);
+  const [canShare, setCanShare] = React.useState(false);
+  const [feedback, setFeedback] = React.useState<CalculatorFeedback>(null);
+  const [feedbackBusy, setFeedbackBusy] = React.useState(false);
+  const [feedbackError, setFeedbackError] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    setCanShare(typeof navigator !== 'undefined' && typeof navigator.share === 'function');
+    setFeedback(readStoredFeedback(storageKey));
+  }, [storageKey]);
+
+  const livePageUrl = () => {
+    if (typeof window !== 'undefined' && window.location?.href) {
+      return window.location.href;
+    }
+    if (shareUrl && shareUrl.trim()) return shareUrl.trim();
+    if (resolvedSlug) return `/tools/${resolvedSlug}`;
+    return '';
+  };
+
+  const handleCopy = async () => {
+    // "Copy link" = page URL only (never title/summary blobs from callers).
+    const url = livePageUrl();
+    if (!url) return;
+    const ok = await copyTextToClipboard(url);
+    if (!ok) return;
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleShare = async () => {
+    const url = livePageUrl();
+    if (canShare && url) {
+      try {
+        await navigator.share({
+          title: shareTitle || resolvedSlug || 'Omega Calculators',
+          text: shareText,
+          url,
+        });
+        setShared(true);
+        window.setTimeout(() => setShared(false), 2000);
+        return;
+      } catch {
+        // fall through — copy URL only
+      }
+    }
+    await handleCopy();
+  };
+
+  const handleFeedback = (value: 'yes' | 'no') => {
+    const next = feedback === value ? null : value;
+    const previous = feedback;
+    setFeedback(next);
+    writeStoredFeedback(storageKey, next);
+    setFeedbackError(null);
+
+    if (!resolvedSlug) return;
+
+    setFeedbackBusy(true);
+    const clientKey = getOrCreateClientKey();
+    void submitToolFeedbackAction({ slug: resolvedSlug, vote: next, clientKey })
+      .then((result) => {
+        if (!result.success) {
+          setFeedback(previous);
+          writeStoredFeedback(storageKey, previous);
+          setFeedbackError(result.error || 'Could not save feedback.');
+          return;
+        }
+        if (result.data?.myVote !== undefined) {
+          setFeedback(result.data.myVote);
+          writeStoredFeedback(storageKey, result.data.myVote);
+        }
+      })
+      .finally(() => setFeedbackBusy(false));
+  };
+
+  const feedbackRow = (
+    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+      <p className="text-sm text-muted-foreground">Did we solve your problem today?</p>
+      <div className="flex gap-2" role="group" aria-label="Feedback">
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          aria-pressed={feedback === 'yes'}
+          disabled={feedbackBusy}
+          className={`rounded-lg text-xs ${
+            feedback === 'yes' ? 'border-primary bg-primary/10 text-accent' : ''
+          }`}
+          onClick={() => handleFeedback('yes')}
+        >
+          <ThumbsUp className="mr-1.5 h-3.5 w-3.5" aria-hidden />
+          Yes
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          aria-pressed={feedback === 'no'}
+          disabled={feedbackBusy}
+          className={`rounded-lg text-xs ${
+            feedback === 'no' ? 'border-primary bg-primary/10 text-accent' : ''
+          }`}
+          onClick={() => handleFeedback('no')}
+        >
+          <ThumbsDown className="mr-1.5 h-3.5 w-3.5" aria-hidden />
+          No
+        </Button>
+      </div>
+    </div>
+  );
+
+  if (mode === 'feedback-only') {
+    return (
+      <div className={className}>
+        {feedbackRow}
+        {feedbackError ? (
+          <p className="mt-2 text-xs text-rose-600" role="status">
+            {feedbackError}
+          </p>
+        ) : null}
+      </div>
+    );
+  }
+
+  return (
+    <div className={`space-y-4 ${className}`}>
+      <div className="grid grid-cols-[auto_auto_1fr] gap-3 border-t border-border pt-4">
+        <button
+          type="button"
+          onClick={() => void handleCopy()}
+          aria-label={copied ? 'Link copied' : 'Copy link'}
+          className="flex min-w-[4.75rem] flex-col items-center justify-center gap-1.5 rounded-xl border border-border bg-white p-3.5 text-center transition-colors hover:bg-muted/20 active:scale-[0.99]"
+        >
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-white shadow-xs">
+            {copied ? (
+              <Check className="h-4 w-4" aria-hidden />
+            ) : (
+              <Copy className="h-4 w-4" aria-hidden />
+            )}
+          </div>
+          <span className="text-xs font-semibold text-accent">
+            {copied ? 'Copied!' : 'Copy link'}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => void handleShare()}
+          aria-label={shared ? 'Shared' : 'Share result'}
+          className="flex min-w-[4.75rem] flex-col items-center justify-center gap-1.5 rounded-xl border border-border bg-white p-3.5 text-center transition-colors hover:bg-muted/20 active:scale-[0.99]"
+        >
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-rose-500 text-white shadow-xs">
+            <Share2 className="h-4 w-4" aria-hidden />
+          </div>
+          <span className="text-xs font-semibold text-accent">
+            {shared ? 'Shared' : 'Share result'}
+          </span>
+        </button>
+
+        <div className="flex min-w-0 flex-col gap-2">
+          <Button
+            type="button"
+            variant="secondary"
+            className="h-10 w-full justify-center rounded-xl border border-border/60 bg-secondary text-xs font-semibold text-accent hover:bg-secondary/80"
+            onClick={onReload}
+            disabled={!onReload}
+          >
+            Reload calculator
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            className="h-10 w-full justify-center rounded-xl border-border bg-white text-xs font-semibold text-accent hover:bg-muted/20 disabled:bg-white disabled:text-muted-foreground disabled:opacity-50"
+            onClick={onClear}
+            disabled={!onClear || clearDisabled}
+          >
+            Clear all changes
+          </Button>
+        </div>
+      </div>
+
+      {feedbackRow}
+      {feedbackError ? (
+        <p className="text-xs text-rose-600" role="status">
+          {feedbackError}
+        </p>
+      ) : null}
+    </div>
+  );
+}

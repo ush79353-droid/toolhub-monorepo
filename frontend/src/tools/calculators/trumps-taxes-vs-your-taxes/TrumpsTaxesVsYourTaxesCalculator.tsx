@@ -4,6 +4,7 @@ import * as React from 'react';
 import { Share2, ThumbsDown, ThumbsUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { shareResultText } from './calculation';
 import { TrumpTaxesForm } from './TrumpTaxesForm';
@@ -163,7 +164,8 @@ export function TrumpsTaxesVsYourTaxesCalculator({
             </Button>
           </div>
         </div>
-      </div>
+            <CalculatorActionsBar mode="feedback-only" toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`} />
+</div>
     </section>
   );
 }

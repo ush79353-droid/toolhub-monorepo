@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import { BloodDonorForm } from './BloodDonorForm';
 import {
   createDefaultInput,
@@ -73,7 +74,8 @@ export function BloodDonorCalculator({
             Clear all changes
           </button>
         </div>
-      </div>
+            <CalculatorActionsBar mode="feedback-only" toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`} />
+</div>
     </section>
   );
 }

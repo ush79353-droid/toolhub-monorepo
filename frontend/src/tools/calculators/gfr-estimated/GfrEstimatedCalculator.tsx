@@ -1,9 +1,8 @@
 'use client';
 
 import * as React from 'react';
-import { Share2, ThumbsDown, ThumbsUp } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { GfrEstimatedForm } from './GfrEstimatedForm';
 import {
@@ -32,12 +31,6 @@ export function GfrEstimatedCalculator({
   );
   const [copied, setCopied] = React.useState(false);
   const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-  const [feedback, setFeedback] = React.useState<'yes' | 'no' | null>(null);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const apply = (next: GfrEstimatedInput) => {
     const validation = validateGfrEstimatedInput(next);
@@ -54,7 +47,6 @@ export function GfrEstimatedCalculator({
     setResult(validateGfrEstimatedInput(fresh).result);
     setCopied(false);
     setShared(false);
-    setFeedback(null);
   };
 
   const handleClear = () => {
@@ -64,14 +56,13 @@ export function GfrEstimatedCalculator({
     setResult(validateGfrEstimatedInput(fresh).result);
     setCopied(false);
     setShared(false);
-    setFeedback(null);
   };
 
   const dirty = !inputsEqual(input, baseline);
   const pageUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}/tools/${metadata.slug}`
-      : `/tools/${metadata.slug}`;
+      : '/tools/' + metadata.slug;
 
   const summaryLines = [
     'GFR Calculator - Estimated Glomerular Filtration Rate',
@@ -93,26 +84,6 @@ export function GfrEstimatedCalculator({
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     }
-  };
-
-  const handleShare = async () => {
-    if (canShare) {
-      try {
-        await navigator.share({
-          title: metadata.title,
-          text: result?.equations[0]
-            ? `eGFR ${result.equations[0].formatted} mL/min/1.73 m² — GFR Calculator`
-            : 'GFR Calculator on Omega Calculators',
-          url: pageUrl,
-        });
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2000);
-        return;
-      } catch {
-        // fall through
-      }
-    }
-    await handleCopy();
   };
 
   return (
@@ -142,56 +113,17 @@ export function GfrEstimatedCalculator({
           onChange={apply}
         />
 
-        <div className="grid grid-cols-[auto_auto_1fr] gap-3 border-t border-border pt-4">
-          <button
-            type="button"
-            onClick={() => void handleShare()}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground transition hover:opacity-95"
-          >
-            <Share2 className="h-4 w-4" aria-hidden />
-            {shared ? 'Shared' : copied ? 'Copied' : 'Share result'}
-          </button>
-          <Button type="button" variant="outline" className="h-11" onClick={handleReload}>
-            Reload calculator
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            className="h-11"
-            onClick={handleClear}
-            disabled={!dirty && !result?.equations.length}
-          >
-            Clear all changes
-          </Button>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3 border-t border-border pt-4 text-sm text-muted-foreground">
-          <span>Did we solve your problem today?</span>
-          <div className="flex items-center gap-2">
-            <Button
-              type="button"
-              variant={feedback === 'yes' ? 'default' : 'outline'}
-              size="sm"
-              className="h-9 gap-1.5"
-              onClick={() => setFeedback('yes')}
-              aria-pressed={feedback === 'yes'}
-            >
-              <ThumbsUp className="h-3.5 w-3.5" aria-hidden />
-              Yes
-            </Button>
-            <Button
-              type="button"
-              variant={feedback === 'no' ? 'default' : 'outline'}
-              size="sm"
-              className="h-9 gap-1.5"
-              onClick={() => setFeedback('no')}
-              aria-pressed={feedback === 'no'}
-            >
-              <ThumbsDown className="h-3.5 w-3.5" aria-hidden />
-              No
-            </Button>
-          </div>
-        </div>
+                <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          shareText={metadata.title}
+          copyText={summary}
+          onReload={handleReload}
+          onClear={handleClear}
+          clearDisabled={!dirty && !result?.equations.length}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+        />
       </div>
     </section>
   );
