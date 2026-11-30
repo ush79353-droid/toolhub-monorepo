@@ -1,3 +1,7 @@
+## 2026-11-30 — Glitch Text Generator
+
+Screenshot-first Everyday Life tool (`GlitchTextGenerator`, slug `glitch-text-generator`, catalog `6af46f19a27d8d1d4e990d9d`, pillar null). Seeded Mulberry32 combining-mark engine (above/middle/below pools); 8 styles (classic/zalgo/light/heavy/underline/overline/strikethrough/custom); intensity 0–100 capped at 16 marks/grapheme; regenerate via seed; grapheme segmentation with Segmenter fallback; 5k input / 50k output caps; guide/25 FAQs. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — Drake Equation for Love Calculator
 
 Screenshot-first Everyday Life tool (`DrakeEquationForLoveCalculator`, slug `drake-equation-for-love-calculator`, catalog `6af46f19a27d8d1d4e990d9a`, pillar null). Illustrative N = P×A×G×R×M×L×V×C; adult 18+ gates; user-supplied population (no invented city stats); preference labels separate from fractions; funnel SVG + accessible list; optional encounter 1−(1−q)ⁿ; scenario A/B compare; guide/25 FAQs. Fixture: 1,000,000 → 600; funnel 200k→100k→30k→6k→3k→1.2k→600. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.

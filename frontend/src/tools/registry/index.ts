@@ -7512,6 +7512,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DrakeEquationForLoveCalculator,
     })),
   ),
+  GlitchTextGenerator: lazyTool(() =>
+    import('@/tools/calculators/glitch-text/GlitchTextGenerator').then(
+      (mod) => ({
+        default: mod.GlitchTextGenerator,
+      })
+    ),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

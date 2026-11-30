@@ -2025,6 +2025,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/cursive-font/detail'),
   DrakeEquationForLoveCalculator: () =>
     import('@/tools/calculators/drake-equation-love/detail'),
+  GlitchTextGenerator: () => import('@/tools/calculators/glitch-text/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>
