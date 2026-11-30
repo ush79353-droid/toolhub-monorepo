@@ -1,3 +1,7 @@
+## 2026-11-30 — Words per Minute Calculator
+
+Screenshot-first Everyday Life tool (`WordsPerMinuteCalculator`, slug `words-per-minute-calculator`, catalog `6af46f19a27d8d1d4e990e63`, pillar null). Speaking 100/130/160 + reading 170/200/230 + custom; duration/speed/word-count modes; paste word counter; speech pause buffer; comparison table; guide/30 FAQs. Fixtures: 1000@130→7:42; @200→5:00; 600/4min→150 WPM; 140×10min→1400 words. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — Time Card Calculator
 
 Screenshot-first Everyday Life tool (`TimeCardCalculator`, slug `time-card-calculator`, catalog `6af46f19a27d8d1d4e990e61`, pillar null). Mon–Sun time cards; same/varies unpaid breaks; overnight; multi-shift (no overlap); weekly/daily/combined OT + optional double-time; biweekly = 2× week with per-week OT; denomination pay (**No FX**); decimal helper; CSV export; guide/30 FAQs. Fixtures: 9–5/60m×5 → 35h paid; 46h@$20×1.5 → $980. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.

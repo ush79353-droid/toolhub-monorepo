@@ -180,6 +180,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'speaking-time-calculator',
   'standing-desk-height-calculator',
   'time-card-calculator',
+  'words-per-minute-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

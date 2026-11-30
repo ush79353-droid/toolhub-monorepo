@@ -1245,6 +1245,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'SpeakingTimeCalculator',
   'StandingDeskHeightCalculator',
   'TimeCardCalculator',
+  'WordsPerMinuteCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

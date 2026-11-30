@@ -7465,6 +7465,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TimeCardCalculator,
     })),
   ),
+  WordsPerMinuteCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/words-per-minute/WordsPerMinuteCalculator'
+    ).then((mod) => ({
+      default: mod.WordsPerMinuteCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
