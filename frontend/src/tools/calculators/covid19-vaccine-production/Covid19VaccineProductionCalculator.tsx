@@ -19,11 +19,11 @@ export function Covid19VaccineProductionCalculator({
   const isEmbed = presentation === 'embed';
   const notice = validateCovid19VaccineProductionInput(
     createDefaultInput(),
-    metadata.name,
+    metadata.title,
   );
   const summary =
     notice.result.summaryText ||
-    buildCovid19VaccineProductionNoticeSummary(metadata.name);
+    buildCovid19VaccineProductionNoticeSummary(metadata.title);
   const [copied, setCopied] = React.useState(false);
   const [shared, setShared] = React.useState(false);
   const [canShare, setCanShare] = React.useState(false);
@@ -48,7 +48,7 @@ export function Covid19VaccineProductionCalculator({
     if (canShare) {
       try {
         await navigator.share({
-          title: metadata.name,
+          title: metadata.title,
           text: summary,
           url: pageUrl,
         });

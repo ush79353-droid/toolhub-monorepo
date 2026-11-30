@@ -19,11 +19,11 @@ export function SocialDistancingCoronavirusCalculator({
   const isEmbed = presentation === 'embed';
   const notice = validateSocialDistancingCoronavirusInput(
     createDefaultInput(),
-    metadata.name,
+    metadata.title,
   );
   const summary =
     notice.result.summaryText ||
-    buildSocialDistancingNoticeSummary(metadata.name);
+    buildSocialDistancingNoticeSummary(metadata.title);
   const [copied, setCopied] = React.useState(false);
   const [shared, setShared] = React.useState(false);
   const [canShare, setCanShare] = React.useState(false);
@@ -48,7 +48,7 @@ export function SocialDistancingCoronavirusCalculator({
     if (canShare) {
       try {
         await navigator.share({
-          title: metadata.name,
+          title: metadata.title,
           text: summary,
           url: pageUrl,
         });

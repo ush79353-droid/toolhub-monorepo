@@ -48,7 +48,7 @@ export function calculateIss(input: IssInput): IssResult {
 
   const sorted = [...regions].sort((a, b) => b - a);
   const topThree = sorted.slice(0, 3);
-  const iss = topThree.reduce((sum, a) => sum + a * a, 0);
+  const iss = topThree.reduce((sum: number, a) => sum + a * a, 0);
 
   return {
     iss,

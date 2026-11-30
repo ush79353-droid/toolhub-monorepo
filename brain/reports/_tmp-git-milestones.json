@@ -1,0 +1,562 @@
+[
+    {
+        "slug":  "2020-vision-calculator-for-2020",
+        "dir":  "vision-2020",
+        "ui":  "176259870",
+        "engine":  "176259870",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "apache-ii-calculator",
+        "dir":  "apache-ii",
+        "ui":  "5949c1dc4",
+        "engine":  "5949c1dc4",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "apgar-score-calculator",
+        "dir":  "apgar-score",
+        "ui":  "f6a38b7f3",
+        "engine":  "0e0a0928e",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "adjusted-age-calculator",
+        "dir":  "adjusted-age",
+        "ui":  "3d6f480d5",
+        "engine":  "3d6f480d5",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "alvarado-score-calculator",
+        "dir":  "alvarado-score",
+        "ui":  "c423f89a9",
+        "engine":  "c423f89a9",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "baby-eye-color-calculator",
+        "dir":  "baby-eye-color",
+        "ui":  "b8529f5bf",
+        "engine":  "023f24776",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "baby-formula-calculator",
+        "dir":  "baby-formula",
+        "ui":  "bf172d4d2",
+        "engine":  "bf172d4d2",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "babys-milk-intake-calculator",
+        "dir":  "bai",
+        "ui":  "35b757cc4",
+        "engine":  "e42a86696",
+        "integration":  "35b757cc4",
+        "commits":  3
+    },
+    {
+        "slug":  "bidens-vaccine-plan-calculator",
+        "dir":  "average-collection-period",
+        "ui":  "63ca280f6",
+        "engine":  "6d0d7f1de",
+        "integration":  "6d0d7f1de",
+        "commits":  3
+    },
+    {
+        "slug":  "covid-19-mortality-risk-calculator",
+        "dir":  "dapt",
+        "ui":  "a724c1a8e",
+        "engine":  "ebf16c01f",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "covid-19-vaccine-production-calculator",
+        "dir":  "dapt",
+        "ui":  "a724c1a8e",
+        "engine":  "ebf16c01f",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "coronavirus-protection-swiss-cheese-model",
+        "dir":  "dapt",
+        "ui":  "a724c1a8e",
+        "engine":  "ebf16c01f",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "dudit-calculator",
+        "dir":  "dudit",
+        "ui":  "203347b2f",
+        "engine":  "8e05f32c8",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "denver-hiv-risk-score-calculator",
+        "dir":  "dudit",
+        "ui":  "203347b2f",
+        "engine":  "8e05f32c8",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "etg-calculator",
+        "dir":  "etg",
+        "ui":  "7e9958407",
+        "engine":  "cf949fde8",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "event-risk-calculator-coronavirus",
+        "dir":  "event-risk-coronavirus",
+        "ui":  "88b763148",
+        "engine":  "6a077b78b",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "exclusive-pumping-calculator",
+        "dir":  "exclusive-pumping",
+        "ui":  "6550d9383",
+        "engine":  "27c25fd9d",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "fagerstrom-test-for-nicotine-dependence-calculator",
+        "dir":  "fagerstrom",
+        "ui":  "dcf36a000",
+        "engine":  "6272a8538",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "finnegan-score-calculator",
+        "dir":  "finnegan",
+        "ui":  "76c4b3d4b",
+        "engine":  "e8868b127",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "gcs-calculator-glasgow-coma-scale",
+        "dir":  "gcs",
+        "ui":  "71097e88c",
+        "engine":  "169cf7c10",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "gir-calculator-glucose-infusion-rate",
+        "dir":  "gir",
+        "ui":  "449028a9d",
+        "engine":  "c7a694b1f",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "hsi-calculator-heaviness-of-smoking-index",
+        "dir":  "hsi",
+        "ui":  "be138ff58",
+        "engine":  "88032d3fc",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "hand-sanitizer-calculator-coronavirus",
+        "dir":  "hsi",
+        "ui":  "be138ff58",
+        "engine":  "88032d3fc",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "ich-score-calculator",
+        "dir":  "ich-score",
+        "ui":  "1b130c00e",
+        "engine":  "3e46521d7",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "incidence-rate-calculator",
+        "dir":  "incidence-rate",
+        "ui":  "78a8eba31",
+        "engine":  "782e62917",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "infectious-disease-and-epidemic-calculator-sir-model",
+        "dir":  "sir-model",
+        "ui":  "089d5d950",
+        "engine":  "432424daa",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "injury-severity-score-calculator",
+        "dir":  "injury-severity-score",
+        "ui":  "be3beb598",
+        "engine":  "be7c68633",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "lrinec-score-calculator",
+        "dir":  "lrinec",
+        "ui":  "d3ed5d093",
+        "engine":  "5ea2046ce",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "lung-nodule-growth-rate-calculator",
+        "dir":  "vision-2020",
+        "ui":  "176259870",
+        "engine":  "176259870",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "mews-score-calculator",
+        "dir":  "mews-score",
+        "ui":  "499044b93",
+        "engine":  "aab872795",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "maintenance-fluids-calculator",
+        "dir":  "mews-score",
+        "ui":  "499044b93",
+        "engine":  "aab872795",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "mask-vs-no-mask-calculator",
+        "dir":  "mews-score",
+        "ui":  "499044b93",
+        "engine":  "aab872795",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "max-vaccine-immunity-calculator",
+        "dir":  "mews-score",
+        "ui":  "499044b93",
+        "engine":  "aab872795",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "mortality-rate-calculator",
+        "dir":  "nedocs",
+        "ui":  "7f74b6a4f",
+        "engine":  "338f79a62",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "nedocs-calculator",
+        "dir":  "nedocs",
+        "ui":  "7f74b6a4f",
+        "engine":  "338f79a62",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "nih-stroke-scale-calculator",
+        "dir":  "nnt",
+        "ui":  "3b6908671",
+        "engine":  "91df4ae65",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "nnt-calculator",
+        "dir":  "nnt",
+        "ui":  "3b6908671",
+        "engine":  "91df4ae65",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "newborn-hyperbilirubinemia-assessment-calculator",
+        "dir":  "nnt",
+        "ui":  "3b6908671",
+        "engine":  "91df4ae65",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "pecarn-calculator",
+        "dir":  "pecarn",
+        "ui":  "6f8a24127",
+        "engine":  "475440348",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "pack-year-calculator",
+        "dir":  "pack-year",
+        "ui":  "7968060b6",
+        "engine":  "271eac96d",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "pediatric-blood-pressure-calculator",
+        "dir":  "qsofa-score",
+        "ui":  "e04acb6a2",
+        "engine":  "2c69407a7",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "pediatric-blood-transfusion-volume-calculator",
+        "dir":  "qsofa-score",
+        "ui":  "e04acb6a2",
+        "engine":  "2c69407a7",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "pediatric-blood-volume-calculator",
+        "dir":  "qsofa-score",
+        "ui":  "e04acb6a2",
+        "engine":  "2c69407a7",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "pediatric-gfr-calculator-glomerular-filtration-rate",
+        "dir":  "qsofa-score",
+        "ui":  "e04acb6a2",
+        "engine":  "2c69407a7",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "reopening-calculator-coronavirus",
+        "dir":  "saps-ii",
+        "ui":  "207bbf86c",
+        "engine":  "7859d0504",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "revised-trauma-score-calculator",
+        "dir":  "saps-ii",
+        "ui":  "207bbf86c",
+        "engine":  "7859d0504",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "saps-ii-calculator-simplified-acute-physiology-ii-score-calculator",
+        "dir":  "saps-ii",
+        "ui":  "207bbf86c",
+        "engine":  "7859d0504",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "scorad-calculator-scoring-atopic-dermatitis",
+        "dir":  "scorad",
+        "ui":  "4ac48bb9b",
+        "engine":  "b09120dbf",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "sofa-score-calculator",
+        "dir":  "sofa-score",
+        "ui":  "d14660c4a",
+        "engine":  "de4e00b2f",
+        "integration":  "00c267b18",
+        "commits":  3
+    },
+    {
+        "slug":  "sepsis-calculator-sepsis-3-criteria",
+        "dir":  "sepsis-3",
+        "ui":  "031c12fe7",
+        "engine":  "1dd374783",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "shock-index-calculator",
+        "dir":  "shock-index",
+        "ui":  "63413f917",
+        "engine":  "564e21db1",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "smoking-recovery-calculator",
+        "dir":  "smoking-recovery",
+        "ui":  "fc922ffa4",
+        "engine":  "a1968e68e",
+        "integration":  "b52c4e030",
+        "commits":  3
+    },
+    {
+        "slug":  "sobriety-calculator",
+        "dir":  "sobriety",
+        "ui":  "3f8e80ce0",
+        "engine":  "776a826c6",
+        "integration":  "520249629",
+        "commits":  3
+    },
+    {
+        "slug":  "social-distancing-calculator-coronavirus",
+        "dir":  "sofa-score",
+        "ui":  "d14660c4a",
+        "engine":  "de4e00b2f",
+        "integration":  "00c267b18",
+        "commits":  3
+    },
+    {
+        "slug":  "standard-drink-calculator",
+        "dir":  "standard-drink",
+        "ui":  "72e97513e",
+        "engine":  "0d3883d04",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "tidal-volume-calculator",
+        "dir":  "tidal-volume",
+        "ui":  "da5ee25c3",
+        "engine":  "08a91e4a3",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "vaccine-efficacy-calculator",
+        "dir":  "vaccine-efficacy",
+        "ui":  "25c2079a2",
+        "engine":  "b0ad371f8",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    },
+    {
+        "slug":  "vaccine-queue-calculator-for-australia",
+        "dir":  "vaccine-queue-australia",
+        "ui":  "02d4bfc95",
+        "engine":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  1
+    },
+    {
+        "slug":  "vaccine-queue-calculator-for-canada",
+        "dir":  "vaccine-queue-canada",
+        "ui":  "02d4bfc95",
+        "engine":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  1
+    },
+    {
+        "slug":  "vaccine-queue-calculator-for-england",
+        "dir":  "vaccine-queue-england",
+        "ui":  "02d4bfc95",
+        "engine":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  1
+    },
+    {
+        "slug":  "vaccine-queue-calculator-for-ireland",
+        "dir":  "vaccine-queue-ireland",
+        "ui":  "02d4bfc95",
+        "engine":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  1
+    },
+    {
+        "slug":  "vaccine-queue-calculator-for-malaysia",
+        "dir":  "vaccine-queue-malaysia",
+        "ui":  "02d4bfc95",
+        "engine":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  1
+    },
+    {
+        "slug":  "vaccine-queue-calculator-for-northern-ireland",
+        "dir":  "vaccine-queue-scotland",
+        "ui":  "02d4bfc95",
+        "engine":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  1
+    },
+    {
+        "slug":  "vaccine-queue-calculator-for-scotland",
+        "dir":  "vaccine-queue-scotland",
+        "ui":  "02d4bfc95",
+        "engine":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  1
+    },
+    {
+        "slug":  "vaccine-queue-calculator-for-south-africa",
+        "dir":  "vaccine-queue-uk",
+        "ui":  "02d4bfc95",
+        "engine":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  1
+    },
+    {
+        "slug":  "vaccine-queue-calculator-for-wales",
+        "dir":  "vaccine-queue-wales",
+        "ui":  "02d4bfc95",
+        "engine":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  1
+    },
+    {
+        "slug":  "vaccine-queue-calculator-for-the-netherlands",
+        "dir":  "vaccine-queue-uk",
+        "ui":  "02d4bfc95",
+        "engine":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  1
+    },
+    {
+        "slug":  "vaccine-queue-calculator-for-the-philippines",
+        "dir":  "vaccine-queue-uk",
+        "ui":  "02d4bfc95",
+        "engine":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  1
+    },
+    {
+        "slug":  "vaccine-queue-calculator-for-the-uk",
+        "dir":  "vaccine-queue-uk",
+        "ui":  "02d4bfc95",
+        "engine":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  1
+    },
+    {
+        "slug":  "qsofa-score-calculator",
+        "dir":  "qsofa-score",
+        "ui":  "e04acb6a2",
+        "engine":  "2c69407a7",
+        "integration":  "MILESTONE_HISTORY_NOT_VERIFIABLE",
+        "commits":  2
+    }
+]

@@ -21,11 +21,11 @@ export function createVaccineQueueCalculator(regionId: VaccineQueueRegionId) {
     const isEmbed = presentation === 'embed';
     const notice = validateVaccineQueueArchiveInput(
       createDefaultInput(regionId),
-      metadata.name,
+      metadata.title,
     );
     const summary =
       notice.result.summaryText ||
-      buildVaccineQueueArchiveSummary(regionId, metadata.name);
+      buildVaccineQueueArchiveSummary(regionId, metadata.title);
     const [copied, setCopied] = React.useState(false);
     const [shared, setShared] = React.useState(false);
     const [canShare, setCanShare] = React.useState(false);
@@ -50,7 +50,7 @@ export function createVaccineQueueCalculator(regionId: VaccineQueueRegionId) {
       if (canShare) {
         try {
           await navigator.share({
-            title: metadata.name,
+            title: metadata.title,
             text: summary,
             url: pageUrl,
           });

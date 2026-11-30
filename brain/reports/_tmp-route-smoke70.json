@@ -1,0 +1,987 @@
+{
+  "base": "http://localhost:3000",
+  "total": 70,
+  "pass": 0,
+  "fail": 46,
+  "blocked": 24,
+  "failures": [
+    {
+      "slug": "2020-vision-calculator-for-2020",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "apache-ii-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "ApacheIiCalculator"
+    },
+    {
+      "slug": "apgar-score-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "ApgarScoreCalculator"
+    },
+    {
+      "slug": "adjusted-age-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "AdjustedAgeCalculator"
+    },
+    {
+      "slug": "alvarado-score-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "AlvaradoScoreCalculator"
+    },
+    {
+      "slug": "baby-eye-color-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "BabyEyeColorCalculator"
+    },
+    {
+      "slug": "baby-formula-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "BabyFormulaCalculator"
+    },
+    {
+      "slug": "babys-milk-intake-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "BabysMilkIntakeCalculator"
+    },
+    {
+      "slug": "bidens-vaccine-plan-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "BidensVaccinePlanCalculator"
+    },
+    {
+      "slug": "covid-19-mortality-risk-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "Covid19MortalityRiskCalculator"
+    },
+    {
+      "slug": "covid-19-vaccine-production-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "Covid19VaccineProductionCalculator"
+    },
+    {
+      "slug": "coronavirus-protection-swiss-cheese-model",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "CoronavirusSwissCheeseCalculator"
+    },
+    {
+      "slug": "dudit-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "DuditCalculator"
+    },
+    {
+      "slug": "denver-hiv-risk-score-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "DenverHivRiskScoreCalculator"
+    },
+    {
+      "slug": "etg-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "EtgCalculator"
+    },
+    {
+      "slug": "event-risk-calculator-coronavirus",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "EventRiskCoronavirusCalculator"
+    },
+    {
+      "slug": "exclusive-pumping-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "ExclusivePumpingCalculator"
+    },
+    {
+      "slug": "fagerstrom-test-for-nicotine-dependence-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "FagerstromCalculator"
+    },
+    {
+      "slug": "finnegan-score-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "FinneganCalculator"
+    },
+    {
+      "slug": "gcs-calculator-glasgow-coma-scale",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "GcsCalculator"
+    },
+    {
+      "slug": "gir-calculator-glucose-infusion-rate",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "GirCalculator"
+    },
+    {
+      "slug": "hsi-calculator-heaviness-of-smoking-index",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "HsiCalculator"
+    },
+    {
+      "slug": "hand-sanitizer-calculator-coronavirus",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "HandSanitizerCoronavirusCalculator"
+    },
+    {
+      "slug": "ich-score-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "IchScoreCalculator"
+    },
+    {
+      "slug": "incidence-rate-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "IncidenceRateCalculator"
+    },
+    {
+      "slug": "infectious-disease-and-epidemic-calculator-sir-model",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "SirModelCalculator"
+    },
+    {
+      "slug": "injury-severity-score-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "IssCalculator"
+    },
+    {
+      "slug": "lrinec-score-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "LrinecCalculator"
+    },
+    {
+      "slug": "lung-nodule-growth-rate-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "LungNoduleGrowthRateCalculator"
+    },
+    {
+      "slug": "mews-score-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "MewsScoreCalculator"
+    },
+    {
+      "slug": "maintenance-fluids-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "MaintenanceFluidsCalculator"
+    },
+    {
+      "slug": "mask-vs-no-mask-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "MaskVsNoMaskCalculator"
+    },
+    {
+      "slug": "max-vaccine-immunity-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "MaxVaccineImmunityCalculator"
+    },
+    {
+      "slug": "mortality-rate-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "MortalityRateCalculator"
+    },
+    {
+      "slug": "nedocs-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "NedocsCalculator"
+    },
+    {
+      "slug": "nih-stroke-scale-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "NihStrokeScaleCalculator"
+    },
+    {
+      "slug": "nnt-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "NntCalculator"
+    },
+    {
+      "slug": "newborn-hyperbilirubinemia-assessment-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "NewbornHyperbilirubinemiaCalculator"
+    },
+    {
+      "slug": "pecarn-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "PecarnCalculator"
+    },
+    {
+      "slug": "pack-year-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "PackYearCalculator"
+    },
+    {
+      "slug": "pediatric-blood-pressure-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "PediatricBloodPressureCalculator"
+    },
+    {
+      "slug": "pediatric-blood-transfusion-volume-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "PediatricBloodTransfusionVolumeCalculator"
+    },
+    {
+      "slug": "pediatric-blood-volume-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "PediatricBloodVolumeCalculator"
+    },
+    {
+      "slug": "pediatric-gfr-calculator-glomerular-filtration-rate",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "PediatricGfrCalculator"
+    },
+    {
+      "slug": "reopening-calculator-coronavirus",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "ReopeningCoronavirusCalculator"
+    },
+    {
+      "slug": "revised-trauma-score-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "RevisedTraumaScoreCalculator"
+    },
+    {
+      "slug": "saps-ii-calculator-simplified-acute-physiology-ii-score-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "SapsIiCalculator"
+    },
+    {
+      "slug": "scorad-calculator-scoring-atopic-dermatitis",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "sofa-score-calculator",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "sepsis-calculator-sepsis-3-criteria",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "shock-index-calculator",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "smoking-recovery-calculator",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "sobriety-calculator",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "social-distancing-calculator-coronavirus",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "standard-drink-calculator",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "tidal-volume-calculator",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "vaccine-efficacy-calculator",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-australia",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-canada",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-england",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-ireland",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-malaysia",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-northern-ireland",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-scotland",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-south-africa",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-wales",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-the-netherlands",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-the-philippines",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-the-uk",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "qsofa-score-calculator",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    }
+  ],
+  "results": [
+    {
+      "slug": "2020-vision-calculator-for-2020",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "apache-ii-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "ApacheIiCalculator"
+    },
+    {
+      "slug": "apgar-score-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "ApgarScoreCalculator"
+    },
+    {
+      "slug": "adjusted-age-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "AdjustedAgeCalculator"
+    },
+    {
+      "slug": "alvarado-score-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "AlvaradoScoreCalculator"
+    },
+    {
+      "slug": "baby-eye-color-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "BabyEyeColorCalculator"
+    },
+    {
+      "slug": "baby-formula-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "BabyFormulaCalculator"
+    },
+    {
+      "slug": "babys-milk-intake-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "BabysMilkIntakeCalculator"
+    },
+    {
+      "slug": "bidens-vaccine-plan-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "BidensVaccinePlanCalculator"
+    },
+    {
+      "slug": "covid-19-mortality-risk-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "Covid19MortalityRiskCalculator"
+    },
+    {
+      "slug": "covid-19-vaccine-production-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "Covid19VaccineProductionCalculator"
+    },
+    {
+      "slug": "coronavirus-protection-swiss-cheese-model",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "CoronavirusSwissCheeseCalculator"
+    },
+    {
+      "slug": "dudit-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "DuditCalculator"
+    },
+    {
+      "slug": "denver-hiv-risk-score-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "DenverHivRiskScoreCalculator"
+    },
+    {
+      "slug": "etg-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "EtgCalculator"
+    },
+    {
+      "slug": "event-risk-calculator-coronavirus",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "EventRiskCoronavirusCalculator"
+    },
+    {
+      "slug": "exclusive-pumping-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "ExclusivePumpingCalculator"
+    },
+    {
+      "slug": "fagerstrom-test-for-nicotine-dependence-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "FagerstromCalculator"
+    },
+    {
+      "slug": "finnegan-score-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "FinneganCalculator"
+    },
+    {
+      "slug": "gcs-calculator-glasgow-coma-scale",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "GcsCalculator"
+    },
+    {
+      "slug": "gir-calculator-glucose-infusion-rate",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "GirCalculator"
+    },
+    {
+      "slug": "hsi-calculator-heaviness-of-smoking-index",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "HsiCalculator"
+    },
+    {
+      "slug": "hand-sanitizer-calculator-coronavirus",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "HandSanitizerCoronavirusCalculator"
+    },
+    {
+      "slug": "ich-score-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "IchScoreCalculator"
+    },
+    {
+      "slug": "incidence-rate-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "IncidenceRateCalculator"
+    },
+    {
+      "slug": "infectious-disease-and-epidemic-calculator-sir-model",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "SirModelCalculator"
+    },
+    {
+      "slug": "injury-severity-score-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "IssCalculator"
+    },
+    {
+      "slug": "lrinec-score-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "LrinecCalculator"
+    },
+    {
+      "slug": "lung-nodule-growth-rate-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "LungNoduleGrowthRateCalculator"
+    },
+    {
+      "slug": "mews-score-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "MewsScoreCalculator"
+    },
+    {
+      "slug": "maintenance-fluids-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "MaintenanceFluidsCalculator"
+    },
+    {
+      "slug": "mask-vs-no-mask-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "MaskVsNoMaskCalculator"
+    },
+    {
+      "slug": "max-vaccine-immunity-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "MaxVaccineImmunityCalculator"
+    },
+    {
+      "slug": "mortality-rate-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "MortalityRateCalculator"
+    },
+    {
+      "slug": "nedocs-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "NedocsCalculator"
+    },
+    {
+      "slug": "nih-stroke-scale-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "NihStrokeScaleCalculator"
+    },
+    {
+      "slug": "nnt-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "NntCalculator"
+    },
+    {
+      "slug": "newborn-hyperbilirubinemia-assessment-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "NewbornHyperbilirubinemiaCalculator"
+    },
+    {
+      "slug": "pecarn-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "PecarnCalculator"
+    },
+    {
+      "slug": "pack-year-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "PackYearCalculator"
+    },
+    {
+      "slug": "pediatric-blood-pressure-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "PediatricBloodPressureCalculator"
+    },
+    {
+      "slug": "pediatric-blood-transfusion-volume-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "PediatricBloodTransfusionVolumeCalculator"
+    },
+    {
+      "slug": "pediatric-blood-volume-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "PediatricBloodVolumeCalculator"
+    },
+    {
+      "slug": "pediatric-gfr-calculator-glomerular-filtration-rate",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "PediatricGfrCalculator"
+    },
+    {
+      "slug": "reopening-calculator-coronavirus",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "ReopeningCoronavirusCalculator"
+    },
+    {
+      "slug": "revised-trauma-score-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "RevisedTraumaScoreCalculator"
+    },
+    {
+      "slug": "saps-ii-calculator-simplified-acute-physiology-ii-score-calculator",
+      "status": 500,
+      "routeStatus": "FAIL_ROUTE",
+      "bytes": 21,
+      "isActive": true,
+      "componentKey": "SapsIiCalculator"
+    },
+    {
+      "slug": "scorad-calculator-scoring-atopic-dermatitis",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "sofa-score-calculator",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "sepsis-calculator-sepsis-3-criteria",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "shock-index-calculator",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "smoking-recovery-calculator",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "sobriety-calculator",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "social-distancing-calculator-coronavirus",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "standard-drink-calculator",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "tidal-volume-calculator",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "vaccine-efficacy-calculator",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-australia",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-canada",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-england",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-ireland",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-malaysia",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-northern-ireland",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-scotland",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-south-africa",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-wales",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-the-netherlands",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-the-philippines",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-the-uk",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    },
+    {
+      "slug": "qsofa-score-calculator",
+      "routeStatus": "BLOCKED_ENVIRONMENT",
+      "error": "fetch failed"
+    }
+  ]
+}

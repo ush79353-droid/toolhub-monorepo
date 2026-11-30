@@ -104,7 +104,7 @@ export function MaintenanceFluidsCalculator({
   const handleShare = async () => {
     if (canShare) {
       try {
-        await navigator.share({ title: metadata.name, url: pageUrl });
+        await navigator.share({ title: metadata.title, url: pageUrl });
         setShared(true);
         window.setTimeout(() => setShared(false), 2000);
         return;

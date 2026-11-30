@@ -1,0 +1,529 @@
+{
+  "total": 70,
+  "pass": 70,
+  "fail": 0,
+  "missing": 0,
+  "uniqueTestFiles": 41,
+  "failures": [],
+  "results": [
+    {
+      "slug": "2020-vision-calculator-for-2020",
+      "key": "Vision2020Calculator",
+      "dir": "vision-2020",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\vision-2020\\calculation.test.ts"
+    },
+    {
+      "slug": "apache-ii-calculator",
+      "key": "ApacheIiCalculator",
+      "dir": "apache-ii",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\apache-ii\\calculation.test.ts"
+    },
+    {
+      "slug": "apgar-score-calculator",
+      "key": "ApgarScoreCalculator",
+      "dir": "apgar-score",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\apgar-score\\calculation.test.ts"
+    },
+    {
+      "slug": "adjusted-age-calculator",
+      "key": "AdjustedAgeCalculator",
+      "dir": "adjusted-age",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\adjusted-age\\calculation.test.ts"
+    },
+    {
+      "slug": "alvarado-score-calculator",
+      "key": "AlvaradoScoreCalculator",
+      "dir": "alvarado-score",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\alvarado-score\\calculation.test.ts"
+    },
+    {
+      "slug": "baby-eye-color-calculator",
+      "key": "BabyEyeColorCalculator",
+      "dir": "baby-eye-color",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\baby-eye-color\\calculation.test.ts"
+    },
+    {
+      "slug": "baby-formula-calculator",
+      "key": "BabyFormulaCalculator",
+      "dir": "baby-formula",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\baby-formula\\calculation.test.ts"
+    },
+    {
+      "slug": "babys-milk-intake-calculator",
+      "key": "BabysMilkIntakeCalculator",
+      "dir": "bai",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\bai\\calculation.test.ts"
+    },
+    {
+      "slug": "bidens-vaccine-plan-calculator",
+      "key": "BidensVaccinePlanCalculator",
+      "dir": "average-collection-period",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\average-collection-period\\calculation.test.ts"
+    },
+    {
+      "slug": "covid-19-mortality-risk-calculator",
+      "key": "Covid19MortalityRiskCalculator",
+      "dir": "dapt",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\dapt\\calculation.test.ts"
+    },
+    {
+      "slug": "covid-19-vaccine-production-calculator",
+      "key": "Covid19VaccineProductionCalculator",
+      "dir": "dapt",
+      "status": "PASS",
+      "shared": true,
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\dapt\\calculation.test.ts"
+    },
+    {
+      "slug": "coronavirus-protection-swiss-cheese-model",
+      "key": "CoronavirusSwissCheeseCalculator",
+      "dir": "dapt",
+      "status": "PASS",
+      "shared": true,
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\dapt\\calculation.test.ts"
+    },
+    {
+      "slug": "dudit-calculator",
+      "key": "DuditCalculator",
+      "dir": "dudit",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\dudit\\calculation.test.ts"
+    },
+    {
+      "slug": "denver-hiv-risk-score-calculator",
+      "key": "DenverHivRiskScoreCalculator",
+      "dir": "dudit",
+      "status": "PASS",
+      "shared": true,
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\dudit\\calculation.test.ts"
+    },
+    {
+      "slug": "etg-calculator",
+      "key": "EtgCalculator",
+      "dir": "etg",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\etg\\calculation.test.ts"
+    },
+    {
+      "slug": "event-risk-calculator-coronavirus",
+      "key": "EventRiskCoronavirusCalculator",
+      "dir": "event-risk-coronavirus",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\event-risk-coronavirus\\calculation.test.ts"
+    },
+    {
+      "slug": "exclusive-pumping-calculator",
+      "key": "ExclusivePumpingCalculator",
+      "dir": "exclusive-pumping",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\exclusive-pumping\\calculation.test.ts"
+    },
+    {
+      "slug": "fagerstrom-test-for-nicotine-dependence-calculator",
+      "key": "FagerstromCalculator",
+      "dir": "fagerstrom",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\fagerstrom\\calculation.test.ts"
+    },
+    {
+      "slug": "finnegan-score-calculator",
+      "key": "FinneganCalculator",
+      "dir": "finnegan",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\finnegan\\calculation.test.ts"
+    },
+    {
+      "slug": "gcs-calculator-glasgow-coma-scale",
+      "key": "GcsCalculator",
+      "dir": "gcs",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\gcs\\calculation.test.ts"
+    },
+    {
+      "slug": "gir-calculator-glucose-infusion-rate",
+      "key": "GirCalculator",
+      "dir": "gir",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\gir\\calculation.test.ts"
+    },
+    {
+      "slug": "hsi-calculator-heaviness-of-smoking-index",
+      "key": "HsiCalculator",
+      "dir": "hsi",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\hsi\\calculation.test.ts"
+    },
+    {
+      "slug": "hand-sanitizer-calculator-coronavirus",
+      "key": "HandSanitizerCoronavirusCalculator",
+      "dir": "hsi",
+      "status": "PASS",
+      "shared": true,
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\hsi\\calculation.test.ts"
+    },
+    {
+      "slug": "ich-score-calculator",
+      "key": "IchScoreCalculator",
+      "dir": "ich-score",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\ich-score\\calculation.test.ts"
+    },
+    {
+      "slug": "incidence-rate-calculator",
+      "key": "IncidenceRateCalculator",
+      "dir": "incidence-rate",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\incidence-rate\\calculation.test.ts"
+    },
+    {
+      "slug": "infectious-disease-and-epidemic-calculator-sir-model",
+      "key": "SirModelCalculator",
+      "dir": "sir-model",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\sir-model\\calculation.test.ts"
+    },
+    {
+      "slug": "injury-severity-score-calculator",
+      "key": "IssCalculator",
+      "dir": "injury-severity-score",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\injury-severity-score\\calculation.test.ts"
+    },
+    {
+      "slug": "lrinec-score-calculator",
+      "key": "LrinecCalculator",
+      "dir": "lrinec",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\lrinec\\calculation.test.ts"
+    },
+    {
+      "slug": "lung-nodule-growth-rate-calculator",
+      "key": "LungNoduleGrowthRateCalculator",
+      "dir": "vision-2020",
+      "status": "PASS",
+      "shared": true,
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\vision-2020\\calculation.test.ts"
+    },
+    {
+      "slug": "mews-score-calculator",
+      "key": "MewsScoreCalculator",
+      "dir": "mews-score",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\mews-score\\calculation.test.ts"
+    },
+    {
+      "slug": "maintenance-fluids-calculator",
+      "key": "MaintenanceFluidsCalculator",
+      "dir": "mews-score",
+      "status": "PASS",
+      "shared": true,
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\mews-score\\calculation.test.ts"
+    },
+    {
+      "slug": "mask-vs-no-mask-calculator",
+      "key": "MaskVsNoMaskCalculator",
+      "dir": "mews-score",
+      "status": "PASS",
+      "shared": true,
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\mews-score\\calculation.test.ts"
+    },
+    {
+      "slug": "max-vaccine-immunity-calculator",
+      "key": "MaxVaccineImmunityCalculator",
+      "dir": "mews-score",
+      "status": "PASS",
+      "shared": true,
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\mews-score\\calculation.test.ts"
+    },
+    {
+      "slug": "mortality-rate-calculator",
+      "key": "MortalityRateCalculator",
+      "dir": "nedocs",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\nedocs\\calculation.test.ts"
+    },
+    {
+      "slug": "nedocs-calculator",
+      "key": "NedocsCalculator",
+      "dir": "nedocs",
+      "status": "PASS",
+      "shared": true,
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\nedocs\\calculation.test.ts"
+    },
+    {
+      "slug": "nih-stroke-scale-calculator",
+      "key": "NihStrokeScaleCalculator",
+      "dir": "nnt",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\nnt\\calculation.test.ts"
+    },
+    {
+      "slug": "nnt-calculator",
+      "key": "NntCalculator",
+      "dir": "nnt",
+      "status": "PASS",
+      "shared": true,
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\nnt\\calculation.test.ts"
+    },
+    {
+      "slug": "newborn-hyperbilirubinemia-assessment-calculator",
+      "key": "NewbornHyperbilirubinemiaCalculator",
+      "dir": "nnt",
+      "status": "PASS",
+      "shared": true,
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\nnt\\calculation.test.ts"
+    },
+    {
+      "slug": "pecarn-calculator",
+      "key": "PecarnCalculator",
+      "dir": "pecarn",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\pecarn\\calculation.test.ts"
+    },
+    {
+      "slug": "pack-year-calculator",
+      "key": "PackYearCalculator",
+      "dir": "pack-year",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\pack-year\\calculation.test.ts"
+    },
+    {
+      "slug": "pediatric-blood-pressure-calculator",
+      "key": "PediatricBloodPressureCalculator",
+      "dir": "qsofa-score",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\qsofa-score\\calculation.test.ts"
+    },
+    {
+      "slug": "pediatric-blood-transfusion-volume-calculator",
+      "key": "PediatricBloodTransfusionVolumeCalculator",
+      "dir": "qsofa-score",
+      "status": "PASS",
+      "shared": true,
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\qsofa-score\\calculation.test.ts"
+    },
+    {
+      "slug": "pediatric-blood-volume-calculator",
+      "key": "PediatricBloodVolumeCalculator",
+      "dir": "qsofa-score",
+      "status": "PASS",
+      "shared": true,
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\qsofa-score\\calculation.test.ts"
+    },
+    {
+      "slug": "pediatric-gfr-calculator-glomerular-filtration-rate",
+      "key": "PediatricGfrCalculator",
+      "dir": "qsofa-score",
+      "status": "PASS",
+      "shared": true,
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\qsofa-score\\calculation.test.ts"
+    },
+    {
+      "slug": "reopening-calculator-coronavirus",
+      "key": "ReopeningCoronavirusCalculator",
+      "dir": "saps-ii",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\saps-ii\\calculation.test.ts"
+    },
+    {
+      "slug": "revised-trauma-score-calculator",
+      "key": "RevisedTraumaScoreCalculator",
+      "dir": "saps-ii",
+      "status": "PASS",
+      "shared": true,
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\saps-ii\\calculation.test.ts"
+    },
+    {
+      "slug": "saps-ii-calculator-simplified-acute-physiology-ii-score-calculator",
+      "key": "SapsIiCalculator",
+      "dir": "saps-ii",
+      "status": "PASS",
+      "shared": true,
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\saps-ii\\calculation.test.ts"
+    },
+    {
+      "slug": "scorad-calculator-scoring-atopic-dermatitis",
+      "key": "ScoradCalculator",
+      "dir": "scorad",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\scorad\\calculation.test.ts"
+    },
+    {
+      "slug": "sofa-score-calculator",
+      "key": "SofaScoreCalculator",
+      "dir": "sofa-score",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\sofa-score\\calculation.test.ts"
+    },
+    {
+      "slug": "sepsis-calculator-sepsis-3-criteria",
+      "key": "Sepsis3Calculator",
+      "dir": "sepsis-3",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\sepsis-3\\calculation.test.ts"
+    },
+    {
+      "slug": "shock-index-calculator",
+      "key": "ShockIndexCalculator",
+      "dir": "shock-index",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\shock-index\\calculation.test.ts"
+    },
+    {
+      "slug": "smoking-recovery-calculator",
+      "key": "SmokingRecoveryCalculator",
+      "dir": "smoking-recovery",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\smoking-recovery\\calculation.test.ts"
+    },
+    {
+      "slug": "sobriety-calculator",
+      "key": "SobrietyCalculator",
+      "dir": "sobriety",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\sobriety\\calculation.test.ts"
+    },
+    {
+      "slug": "social-distancing-calculator-coronavirus",
+      "key": "SocialDistancingCoronavirusCalculator",
+      "dir": "sofa-score",
+      "status": "PASS",
+      "shared": true,
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\sofa-score\\calculation.test.ts"
+    },
+    {
+      "slug": "standard-drink-calculator",
+      "key": "StandardDrinkCalculator",
+      "dir": "standard-drink",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\standard-drink\\calculation.test.ts"
+    },
+    {
+      "slug": "tidal-volume-calculator",
+      "key": "TidalVolumeCalculator",
+      "dir": "tidal-volume",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\tidal-volume\\calculation.test.ts"
+    },
+    {
+      "slug": "vaccine-efficacy-calculator",
+      "key": "VaccineEfficacyCalculator",
+      "dir": "vaccine-efficacy",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\vaccine-efficacy\\calculation.test.ts"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-australia",
+      "key": "VaccineQueueAustraliaCalculator",
+      "dir": "vaccine-queue-australia",
+      "status": "PASS",
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\vaccine-queue-archive\\calculation.test.ts"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-canada",
+      "key": "VaccineQueueCanadaCalculator",
+      "dir": "vaccine-queue-canada",
+      "status": "PASS",
+      "shared": true,
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\vaccine-queue-archive\\calculation.test.ts"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-england",
+      "key": "VaccineQueueEnglandCalculator",
+      "dir": "vaccine-queue-england",
+      "status": "PASS",
+      "shared": true,
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\vaccine-queue-archive\\calculation.test.ts"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-ireland",
+      "key": "VaccineQueueIrelandCalculator",
+      "dir": "vaccine-queue-ireland",
+      "status": "PASS",
+      "shared": true,
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\vaccine-queue-archive\\calculation.test.ts"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-malaysia",
+      "key": "VaccineQueueMalaysiaCalculator",
+      "dir": "vaccine-queue-malaysia",
+      "status": "PASS",
+      "shared": true,
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\vaccine-queue-archive\\calculation.test.ts"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-northern-ireland",
+      "key": "VaccineQueueNorthernIrelandCalculator",
+      "dir": "vaccine-queue-scotland",
+      "status": "PASS",
+      "shared": true,
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\vaccine-queue-archive\\calculation.test.ts"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-scotland",
+      "key": "VaccineQueueScotlandCalculator",
+      "dir": "vaccine-queue-scotland",
+      "status": "PASS",
+      "shared": true,
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\vaccine-queue-archive\\calculation.test.ts"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-south-africa",
+      "key": "VaccineQueueSouthAfricaCalculator",
+      "dir": "vaccine-queue-uk",
+      "status": "PASS",
+      "shared": true,
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\vaccine-queue-archive\\calculation.test.ts"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-wales",
+      "key": "VaccineQueueWalesCalculator",
+      "dir": "vaccine-queue-wales",
+      "status": "PASS",
+      "shared": true,
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\vaccine-queue-archive\\calculation.test.ts"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-the-netherlands",
+      "key": "VaccineQueueNetherlandsCalculator",
+      "dir": "vaccine-queue-uk",
+      "status": "PASS",
+      "shared": true,
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\vaccine-queue-archive\\calculation.test.ts"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-the-philippines",
+      "key": "VaccineQueuePhilippinesCalculator",
+      "dir": "vaccine-queue-uk",
+      "status": "PASS",
+      "shared": true,
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\vaccine-queue-archive\\calculation.test.ts"
+    },
+    {
+      "slug": "vaccine-queue-calculator-for-the-uk",
+      "key": "VaccineQueueUkCalculator",
+      "dir": "vaccine-queue-uk",
+      "status": "PASS",
+      "shared": true,
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\vaccine-queue-archive\\calculation.test.ts"
+    },
+    {
+      "slug": "qsofa-score-calculator",
+      "key": "QsofaScoreCalculator",
+      "dir": "qsofa-score",
+      "status": "PASS",
+      "shared": true,
+      "testFile": "D:\\Project\\ToolHub\\frontend\\src\\tools\\calculators\\qsofa-score\\calculation.test.ts"
+    }
+  ]
+}
