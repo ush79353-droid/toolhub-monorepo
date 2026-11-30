@@ -1,3 +1,7 @@
+## 2026-11-30 — Paper Thickness Calculator
+
+Screenshot-first Everyday Life tool (`PaperThicknessCalculator`, slug `paper-thickness-calculator`, catalog `6af46f19a27d8d1d4e990e58`, pillar null). Modes sheet/stack/count/caliper; mm/µm/cm/in/ft/mil/pt (1 pt=0.0254 mm); GSM estimate t=GSM/(1000ρ); presets; ream; SVG stack; guide/25 FAQs. Fixtures: 50 mm/500→0.1 mm; 250×0.12→30 mm; 4 pt→0.1016 mm; 80 GSM@0.8→0.1 mm. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — Numbers to Words Converter
 
 Screenshot-first Everyday Life tool (`NumbersToWordsConverter`, slug `numbers-to-words-converter`, catalog `6af46f19a27d8d1d4e990e57`, pillar null). Words + check writing; American/British “and”; international/Indian (lakh/crore/arab/kharab); digit/fractional decimals; hyphen toggle; letter cases; multi-currency check lines; BigInt short-scale through vigintillion groups; guide/25 FAQs. Fixtures: 45→forty-five; 125 British→one hundred and twenty-five; Indian 1,23,45,678 words; quintillion; check 125.45→…45/100. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.

@@ -7413,6 +7413,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  PaperThicknessCalculator: lazyTool(() =>
+    import('@/tools/calculators/paper-thickness/PaperThicknessCalculator').then(
+      (mod) => ({
+        default: mod.PaperThicknessCalculator,
+      }),
+    ),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
