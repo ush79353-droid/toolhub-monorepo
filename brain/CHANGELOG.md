@@ -1,3 +1,7 @@
+## 2026-11-30 — Standing Desk Height Calculator
+
+Screenshot-first Everyday Life tool (`StandingDeskHeightCalculator`, slug `standing-desk-height-calculator`, catalog `6af46f19a27d8d1d4e990e60`, pillar null). Standing measured/estimated elbow (×0.63); shoe offset without double-count; sitting seat+elbow; MET standing 1.5 / sitting 1.3; sit/stand schedule; SVG workstation; comparison table; guide/30 FAQs. Fixtures: 170→107.1 cm; 70kg×3h→315 kcal total / 42 kcal extra. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — Speaking Time Calculator
 
 Screenshot-first Everyday Life tool (`SpeakingTimeCalculator`, slug `speaking-time-calculator`, catalog `6af46f19a27d8d1d4e990e5f`, pillar null). Modes words→time, time→words, paste text; WPM presets + custom; pause/intro adjustments; speech planner; comparison chart/tables; duration formatter; guide/30 FAQs. Fixtures: 1400/140=10 min; 350/140=150 s; 15×140=2100 words; pause 5 s/min on 600 s → 650 s. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.

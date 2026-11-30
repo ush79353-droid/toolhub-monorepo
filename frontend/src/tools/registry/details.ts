@@ -2009,6 +2009,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/social-media-ban-impact/detail'),
   SpeakingTimeCalculator: () =>
     import('@/tools/calculators/speaking-time/detail'),
+  StandingDeskHeightCalculator: () =>
+    import('@/tools/calculators/standing-desk-height/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

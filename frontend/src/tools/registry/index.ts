@@ -7453,6 +7453,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  StandingDeskHeightCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/standing-desk-height/StandingDeskHeightCalculator'
+    ).then((mod) => ({
+      default: mod.StandingDeskHeightCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

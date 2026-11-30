@@ -1243,6 +1243,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'SlackTimeCalculator',
   'SocialMediaBanImpactCalculator',
   'SpeakingTimeCalculator',
+  'StandingDeskHeightCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',
