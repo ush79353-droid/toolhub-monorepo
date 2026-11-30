@@ -1,3 +1,7 @@
+## 2026-11-30 — Hammock Hang Calculator
+
+Screenshot-first Everyday Life tool (`HammockHangCalculator`, slug `hammock-hang-calculator`, catalog `6af46f19a27d8d1d4e990d9f`, pillar null). Symmetrical equal-anchor geometry; ridgeline ratio; horizontal = (spacing−ridge)/2; L=h/cosθ; drop=h·tanθ; sag √((L/2)²−(R/2)²); static T=W/(2·sinθ); SVG schematic; tension-vs-angle table; ft/m/cm/in + lb/kg + N/lbf; safety disclaimer; guide/25 FAQs. Defaults: 15 ft / 18 in / 180 lb / 10 ft / 8.3 ft / 30°. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — Glitch Text Generator
 
 Screenshot-first Everyday Life tool (`GlitchTextGenerator`, slug `glitch-text-generator`, catalog `6af46f19a27d8d1d4e990d9d`, pillar null). Seeded Mulberry32 combining-mark engine (above/middle/below pools); 8 styles (classic/zalgo/light/heavy/underline/overline/strikethrough/custom); intensity 0–100 capped at 16 marks/grapheme; regenerate via seed; grapheme segmentation with Segmenter fallback; 5k input / 50k output caps; guide/25 FAQs. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.

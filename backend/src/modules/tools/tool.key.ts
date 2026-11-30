@@ -1253,6 +1253,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'CursiveFontGenerator',
   'DrakeEquationForLoveCalculator',
   'GlitchTextGenerator',
+  'HammockHangCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

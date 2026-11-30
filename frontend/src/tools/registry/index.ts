@@ -7519,6 +7519,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       })
     ),
   ),
+  HammockHangCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/hammock-hang/HammockHangCalculator'
+    ).then((mod) => ({
+      default: mod.HammockHangCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

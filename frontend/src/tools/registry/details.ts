@@ -2026,6 +2026,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   DrakeEquationForLoveCalculator: () =>
     import('@/tools/calculators/drake-equation-love/detail'),
   GlitchTextGenerator: () => import('@/tools/calculators/glitch-text/detail'),
+  HammockHangCalculator: () =>
+    import('@/tools/calculators/hammock-hang/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>
