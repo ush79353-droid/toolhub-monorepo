@@ -1209,6 +1209,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'GasVsElectricDryerCalculator',
   'GeneratorWattageCalculator',
   'GroceryCalculator',
+  'HotTubCostCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

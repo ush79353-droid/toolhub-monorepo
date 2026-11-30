@@ -1945,6 +1945,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   GeneratorWattageCalculator: () =>
     import('@/tools/calculators/generator-wattage/detail'),
   GroceryCalculator: () => import('@/tools/calculators/grocery/detail'),
+  HotTubCostCalculator: () =>
+    import('@/tools/calculators/hot-tub-cost/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

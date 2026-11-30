@@ -1,3 +1,7 @@
+## 2026-11-30 — Hot Tub Cost Calculator
+
+Screenshot-first dual-mode hot tub tool (`HotTubCostCalculator`, slug `hot-tub-cost-calculator`, catalog `6af46f19a27d8d1d4e990df6`, pillar null). Basic P×t×rate (W/kW; min/h day/week/month); 30-day & avg-year projections; advanced heat-up Q=m·cp·ΔT / η, heater hours, pump, equipment, standby, TOU, extras, savings; denomination (**No FX**); guide/20 FAQs. Fixture: 1 kW×2 h@$0.12 → 2 kWh/0.24; 60/7.20 (30d); 730/87.60 (365d); 1000 L 20→38°C @95% → ~20.93/22.03 kWh. Mongo `isDeveloped: true`; **indexable** false. Tests ok.
+
 ## 2026-11-28 — Grocery Calculator
 
 Screenshot-first dual-mode grocery tool (`GroceryCalculator`, slug `grocery-calculator`, catalog `6af46f19a27d8d1d4e990df4`, pillar null). Budget planner (household types, income %, daily/weekly/biweekly/monthly/yearly via 365.2425 & 52.1775); shopping list (Q×P, %/fixed discount then tax, categories, remaining budget); price/unit compare; meal allocation; denomination (**No FX**); guide/20 FAQs. Fixture: 100k×15%=15k; 18k vs 15k → +3k / 36k/yr; weekly 1000 → ≈4348.13/mo; item 1000−10%+5%=945. Mongo `isDeveloped: true`; **indexable** false. Tests ok.

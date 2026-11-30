@@ -7221,6 +7221,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GroceryCalculator,
     })),
   ),
+  HotTubCostCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/hot-tub-cost/HotTubCostCalculator'
+    ).then((mod) => ({
+      default: mod.HotTubCostCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
