@@ -1,3 +1,19 @@
+## 2026-11-30 — Cycle Time Calculator
+
+Screenshot-first Everyday Life tool (`CycleTimeCalculator`, slug `cycle-time-calculator`, catalog `6af46f19a27d8d1d4e990e4c`, pillar null). Simple/weekly CT; takt/capacity/improve/periods; guide/20 FAQs. Fixture 480/120=4 min; weekly ≈4.833 min. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
+## 2026-11-30 — Acceptance Rate Calculator
+
+Screenshot-first Everyday Life tool (`AcceptanceRateCalculator`, slug `acceptance-rate-calculator`, catalog `6af46f19a27d8d1d4e990e4b`, pillar null). Three-way R/A/T; rejection/ratio; history YoY; scenario/target; guide/20 FAQs. Fixture 1500/10000=15%. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
+## 2026-11-30 — Unit Price Calculator
+
+Screenshot-first Everyday Life tool (`UnitPriceCalculator`, slug `unit-price-calculator`, catalog `6af46f19a27d8d1d4e990e05`, pillar null). Weight/volume/length/area/item compare; discounts/tax/fees; **No FX** same-currency; guide/20 FAQs. Fixture 500/kg vs 460/kg → B cheaper 8%/200 on 5 kg. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
+## 2026-11-30 — Sofa Size Calculator
+
+Screenshot-first Everyday Life tool (`SofaSizeCalculator`, slug `sofa-size-calculator`, catalog `6af46f19a27d8d1d4e990e04`, pillar null). Seat width, footprint/L-shape, room orientations, preliminary delivery screens, SVG views; guide/22 FAQs. Fixture 220−15−15=190 cm; 1.98 m². Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — Roll Length Calculator
 
 Screenshot-first Everyday Life tool (`RollLengthCalculator`, slug `roll-length-calculator`, catalog `6af46f19a27d8d1d4e990e02`, pillar null). Bidirectional L/D/d/T; SI units; SVG diagram; optional W/ρ; guide/20 FAQs. Fixture D=20cm d=5cm T=0.2mm → L≈147.262 m. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.

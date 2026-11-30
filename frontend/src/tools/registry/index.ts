@@ -7305,6 +7305,34 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.RollLengthCalculator,
     })),
   ),
+  SofaSizeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/sofa-size/SofaSizeCalculator'
+    ).then((mod) => ({
+      default: mod.SofaSizeCalculator,
+    })),
+  ),
+  UnitPriceCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/unit-price/UnitPriceCalculator'
+    ).then((mod) => ({
+      default: mod.UnitPriceCalculator,
+    })),
+  ),
+  AcceptanceRateCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/acceptance-rate/AcceptanceRateCalculator'
+    ).then((mod) => ({
+      default: mod.AcceptanceRateCalculator,
+    })),
+  ),
+  CycleTimeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/cycle-time/CycleTimeCalculator'
+    ).then((mod) => ({
+      default: mod.CycleTimeCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

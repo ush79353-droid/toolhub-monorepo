@@ -1969,6 +1969,14 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/quit-smoking-and-save/detail'),
   RollLengthCalculator: () =>
     import('@/tools/calculators/roll-length/detail'),
+  SofaSizeCalculator: () =>
+    import('@/tools/calculators/sofa-size/detail'),
+  UnitPriceCalculator: () =>
+    import('@/tools/calculators/unit-price/detail'),
+  AcceptanceRateCalculator: () =>
+    import('@/tools/calculators/acceptance-rate/detail'),
+  CycleTimeCalculator: () =>
+    import('@/tools/calculators/cycle-time/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>
