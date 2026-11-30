@@ -7479,6 +7479,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AudiobooksDeadTimeCalculator,
     })),
   ),
+  BeachPriceIndexCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/beach-price-index/BeachPriceIndexCalculator'
+    ).then((mod) => ({
+      default: mod.BeachPriceIndexCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

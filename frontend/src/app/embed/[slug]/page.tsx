@@ -109,6 +109,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'time-card-calculator',
   'words-per-minute-calculator',
   'audiobooks-calculator-reclaim-the-dead-time',
+  'beach-price-index-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

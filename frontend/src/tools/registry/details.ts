@@ -2016,6 +2016,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/words-per-minute/detail'),
   AudiobooksDeadTimeCalculator: () =>
     import('@/tools/calculators/audiobooks-dead-time/detail'),
+  BeachPriceIndexCalculator: () =>
+    import('@/tools/calculators/beach-price-index/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

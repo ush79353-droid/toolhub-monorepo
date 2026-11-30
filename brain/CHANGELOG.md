@@ -1,3 +1,7 @@
+## 2026-11-30 — Beach Price Index Calculator
+
+Screenshot-first Everyday Life tool (`BeachPriceIndexCalculator`, slug `beach-price-index-calculator`, catalog `6af46f19a27d8d1d4e990d93`, pillar null). Six-item BPI basket (independent of trip multipliers); partial-subtotal labeling; breakdown % + bars; destination compare; quantity-based vacation; budget remaining/utilization; denomination (**No FX**); guide/25 FAQs. Fixtures: $49.50 basket; vacation qty → $244; $500 budget → $256 remaining (48.8%). Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — Audiobooks Calculator – Reclaim the Dead Time
 
 Screenshot-first Everyday Life tool (`AudiobooksDeadTimeCalculator`, slug `audiobooks-calculator-reclaim-the-dead-time`, catalog `6af46f19a27d8d1d4e990d92`, pillar null). Daily activity minutes; listening days 1–7; 52-week month/year; efficiency presets + custom; playback speeds; monthly/yearly equivalents + progress; speed comparison; safety notes; guide/30 FAQs. Fixtures: 120 min×7 @95%/10h@1× → ≈5.76/mo, ≈69.16/yr. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
