@@ -7277,6 +7277,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PeriodProductsCostCalculator,
     })),
   ),
+  PoolSaltCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/pool-salt/PoolSaltCalculator'
+    ).then((mod) => ({
+      default: mod.PoolSaltCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
