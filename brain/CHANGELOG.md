@@ -1,3 +1,7 @@
+## 2026-11-30 — Roll Length Calculator
+
+Screenshot-first Everyday Life tool (`RollLengthCalculator`, slug `roll-length-calculator`, catalog `6af46f19a27d8d1d4e990e02`, pillar null). Bidirectional L/D/d/T; SI units; SVG diagram; optional W/ρ; guide/20 FAQs. Fixture D=20cm d=5cm T=0.2mm → L≈147.262 m. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — Quit Smoking and Save Calculator
 
 Screenshot-first financial cessation tool (`QuitSmokingAndSaveCalculator`, slug `quit-smoking-and-save-calculator`, catalog `6af46f19a27d8d1d4e990e00`, pillar null). Daily/weekly/annual costs; avoided cigs/spend; FV annuity investing; price increase/inflation options; goals; quit-date tracker; **No FX**; guide/20 FAQs. Fixtures: 20/20@$10→$10/day; annual 3652.425; FV 100×12@0%=1200. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.

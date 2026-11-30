@@ -1967,6 +1967,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/pool-shock/detail'),
   QuitSmokingAndSaveCalculator: () =>
     import('@/tools/calculators/quit-smoking-and-save/detail'),
+  RollLengthCalculator: () =>
+    import('@/tools/calculators/roll-length/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

@@ -1,5 +1,6 @@
 ﻿# Current Project State (`CURRENT_STATE.md`)
 
+> **2026-11-30 Roll Length Calculator:** `/tools/roll-length-calculator` (`RollLengthCalculator`, catalog `6af46f19a27d8d1d4e990e02`). Bidirectional roll geometry; SVG preview; **indexable false**; pillar null. Fixture 20 cm / 5 cm / 0.2 mm → ≈147.262 m.
 > **2026-11-30 Quit Smoking and Save Calculator:** `/tools/quit-smoking-and-save-calculator` (`QuitSmokingAndSaveCalculator`, catalog `6af46f19a27d8d1d4e990e00`). Smoking cost + savings/invest scenarios; **No FX**; **indexable false**; pillar null. Fixture 20 cigs/day @$10/pack → $10/day.
 > **2026-11-30 Pool Shock Calculator:** `/tools/pool-shock-calculator` (`PoolShockCalculator`, catalog `6af46f19a27d8d1d4e990dff`). Theoretical shock dose; cal-hypo/liquid; **No FX** cost optional; **indexable false**; pillar null. Fixture 10k L×5 ppm=50 g Cl.
 > **2026-11-30 Pool Salt Calculator:** `/tools/pool-salt-calculator` (`PoolSaltCalculator`, catalog `6af46f19a27d8d1d4e990dfe`). ppm salt mass; bags; dilution; **No FX** cost optional; **indexable false**; pillar null. Fixture 10k L 1000→3200=22 kg.

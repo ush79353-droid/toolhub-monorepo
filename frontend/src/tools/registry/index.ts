@@ -7298,6 +7298,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.QuitSmokingAndSaveCalculator,
     })),
   ),
+  RollLengthCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/roll-length/RollLengthCalculator'
+    ).then((mod) => ({
+      default: mod.RollLengthCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

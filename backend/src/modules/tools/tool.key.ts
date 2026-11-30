@@ -1220,6 +1220,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PoolSaltCalculator',
   'PoolShockCalculator',
   'QuitSmokingAndSaveCalculator',
+  'RollLengthCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',
