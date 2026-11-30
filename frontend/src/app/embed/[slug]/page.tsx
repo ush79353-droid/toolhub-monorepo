@@ -89,6 +89,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'cycle-time-calculator',
   'deadline-calculator',
   'desk-height-calculator',
+  'dollars-in-words-converter',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

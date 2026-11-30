@@ -7347,6 +7347,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DeskHeightCalculator,
     })),
   ),
+  DollarsInWordsConverter: lazyTool(() =>
+    import(
+      '@/tools/calculators/dollars-in-words/DollarsInWordsConverter'
+    ).then((mod) => ({
+      default: mod.DollarsInWordsConverter,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
