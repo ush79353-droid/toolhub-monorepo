@@ -173,7 +173,14 @@ export function RefinanceCalculator({
           </div>
         </div>
 
-                <CalculatorActionsBar mode="feedback-only" />
+                <CalculatorActionsBar
+          toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
+          shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
+          shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}
+          onReload={handleClear}
+          onClear={handleClear}
+          clearDisabled={inputsEqual(input, baseline)}
+        />
       </div>
     </section>
   );

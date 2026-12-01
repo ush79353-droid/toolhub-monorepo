@@ -1,7 +1,5 @@
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 'use client';
-
-import { Button } from '@/components/ui/button';
-import { Check, Copy, Share2 } from 'lucide-react';
 
 interface OnlineMarketingConversionResultsProps {
   hasResult: boolean;
@@ -29,17 +27,16 @@ export function OnlineMarketingConversionResults({
   }
 
   return (
-    <div className="flex flex-wrap gap-2">
-      <Button type="button" variant="outline" className="h-10" onClick={onCopy}>
-        {copied ? <Check className="mr-1.5 h-4 w-4" /> : <Copy className="mr-1.5 h-4 w-4" />}
-        {copied ? 'Copied' : 'Copy result'}
-      </Button>
-      {canShare ? (
-        <Button type="button" variant="outline" className="h-10" onClick={onShare}>
-          {shared ? <Check className="mr-1.5 h-4 w-4" /> : <Share2 className="mr-1.5 h-4 w-4" />}
-          {shared ? 'Shared' : 'Share result'}
-        </Button>
-      ) : null}
+    <div className="space-y-4">
+      <CalculatorActionsBar
+        onReload={() => {
+          if (typeof window !== 'undefined') window.location.reload();
+        }}
+        onClear={() => {
+          if (typeof window !== 'undefined') window.location.reload();
+        }}
+        clearDisabled={false}
+      />
     </div>
   );
 }

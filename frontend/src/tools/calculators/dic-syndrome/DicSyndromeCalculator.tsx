@@ -1,8 +1,6 @@
 'use client';
 
 import * as React from 'react';
-import { Share2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
@@ -97,25 +95,15 @@ export function DicSyndromeCalculator({
       <div className="space-y-4 p-4 sm:p-5">
         <DicSyndromeForm input={input} errors={errors} result={result} onChange={apply} />
 
-        <div className="grid grid-cols-[auto_auto_1fr] gap-3 border-t border-border pt-4">
-          <button type="button" onClick={() => void handleCopy()} className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-border bg-white p-3.5 text-xs font-semibold text-accent">
-            {copied ? 'Copied!' : 'Copy link'}
-          </button>
-          <button type="button" onClick={() => void handleShare()} className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-border bg-white p-3.5 text-xs font-semibold text-accent">
-            <Share2 className="h-4 w-4 text-rose-500" />
-            {shared ? 'Shared' : 'Share result'}
-          </button>
-          <div className="flex flex-col gap-2">
-            <Button type="button" variant="outline" className="h-10 w-full rounded-xl text-xs" onClick={reload}>
-              Reload calculator
-            </Button>
-            <Button type="button" variant="outline" className="h-10 w-full rounded-xl text-xs" disabled={inputsEqual(input, baseline)} onClick={reload}>
-              Clear all changes
-            </Button>
-          </div>
-        </div>
 
-                <CalculatorActionsBar mode="feedback-only" />
+                <CalculatorActionsBar
+          toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
+          shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
+          shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}
+          onReload={reload}
+          onClear={reload}
+          clearDisabled={false}
+        />
       </div>
     </section>
   );

@@ -1,11 +1,8 @@
 'use client';
 
 import * as React from 'react';
-import { Share2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { TdeeForm } from './TdeeForm';
 import {
   createEmptyInput,
@@ -29,13 +26,6 @@ export function TdeeCalculator({
   const [input, setInput] = React.useState(initial);
   const [errors, setErrors] = React.useState<TdeeFieldErrors>(initialValidation.errors);
   const [result, setResult] = React.useState<TdeeResult | null>(initialValidation.result);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const apply = (next: TdeeInput) => {
     const validation = validateTdeeInput(next);
@@ -51,35 +41,6 @@ export function TdeeCalculator({
     setBaseline(fresh);
     setErrors(v.errors);
     setResult(v.result);
-    setCopied(false);
-    setShared(false);
-  };
-
-  const pageUrl =
-    typeof window !== 'undefined'
-      ? `${window.location.origin}/tools/${metadata.slug}`
-      : '/tools/' + metadata.slug;
-  const summary = ['TDEE Calculator', '', pageUrl, '', 'Omega Calculators'].join('\n');
-
-  const handleCopy = async () => {
-    if (await copyTextToClipboard(summary)) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    }
-  };
-
-  const handleShare = async () => {
-    if (canShare) {
-      try {
-        await navigator.share({ title: metadata.title, url: pageUrl });
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2000);
-        return;
-      } catch {
-        /* noop */
-      }
-    }
-    await handleCopy();
   };
 
   return (
@@ -97,39 +58,19 @@ export function TdeeCalculator({
       <div className="space-y-4 p-4 sm:p-5">
         <TdeeForm input={input} errors={errors} result={result} onChange={apply} />
 
-        <div className="grid grid-cols-[auto_auto_1fr] gap-3 border-t border-border pt-4">
-          <button
-            type="button"
-            onClick={() => void handleCopy()}
-            className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-border bg-white p-3.5 text-xs font-semibold text-accent"
-          >
-            {copied ? 'Copied!' : 'Copy link'}
-          </button>
-          <button
-            type="button"
-            onClick={() => void handleShare()}
-            className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-border bg-white p-3.5 text-xs font-semibold text-accent"
-          >
-            <Share2 className="h-4 w-4 text-rose-500" />
-            {shared ? 'Shared' : 'Share result'}
-          </button>
-          <div className="flex flex-col gap-2">
-            <Button type="button" variant="outline" className="h-10 w-full rounded-xl text-xs" onClick={reload}>
-              Reload calculator
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              className="h-10 w-full rounded-xl text-xs"
-              disabled={inputsEqual(input, baseline)}
-              onClick={reload}
-            >
-              Clear all changes
-            </Button>
-          </div>
-        </div>
-
-                <CalculatorActionsBar mode="feedback-only" />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={
+            typeof window !== 'undefined'
+              ? window.location.href
+              : '/tools/' + metadata.slug
+          }
+          shareTitle={metadata.title}
+          onReload={reload}
+          onClear={reload}
+          clearDisabled={inputsEqual(input, baseline)}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+        />
       </div>
     </section>
   );

@@ -145,7 +145,15 @@ export function DeferredAnnuityCalculator({
             </Button>
           ) : null}
         </div>
-            <CalculatorActionsBar mode="feedback-only" toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`} />
+            <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareTitle={metadata.title}
+          onReload={handleReset}
+          onClear={handleReset}
+          clearDisabled={false}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+        />
 </div>
     </section>
   );

@@ -1,6 +1,7 @@
 # Current Project State (`CURRENT_STATE.md`)
 
 > **2026-11-30 Helium Balloons Calculator:** `/tools/helium-balloons-calculator` (`HeliumBalloonsCalculator`, catalog `6af46f19a27d8d1d4e990da1`). Archimedes net lift; sphere/ellipsoid/custom volume; He/H₂/N₂/custom; envelope+attachments; lift margin; optional T/P density scale; no invented altitude; safety warnings; **indexable false**; pillar null. Fixture 1 m He sphere 50 g envelope → ~0.503 kg net; 1 kg → 2 balloons.
+> **2026-12-01 CalculatorActionsBar visual unify:** All tool pages now use the Auto Loan shared actions design (Copy link / Share result / Reload / Clear / Yes–No). Old Results “Copy result” + feedback-only strips removed catalog-wide; `tsc` clean.
 > **2026-12-01 OMEGA 70-batch ultimate finalization:** Live Mongo 70/70 matched; historical 29 `isDeveloped` FAILs already true (NOOP). Audit wipe path confirmed + guarded. SIR integrated. 15 warnings → archival/alias dispositions. Formula 58/58 PASS (+12 archival N/A). FE/BE `tsc`+build PASS after ActionsBar codemod cleanup. Routes 70/70. Interactive SSR 70/70; deep APACHE/SIR/Australia archival. Reports under `brain/reports/OMEGA-70-BATCH-*`. Queues 0/0/71/0. GitHub sync not performed.
 > **2026-12-01 Tool sidebar:** Same-category “More {group} tools” card kept; separate “More tools to try” card below from other categories (`discoverTools` `$sample`, names only, reshuffles each reload).
 > **2026-12-01 Scroll to Top:** Public website shell shows a fixed primary FAB (`ScrollToTopButton`) after ~480px scroll; embed routes unchanged.

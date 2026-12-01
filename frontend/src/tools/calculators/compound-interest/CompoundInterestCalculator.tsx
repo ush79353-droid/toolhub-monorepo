@@ -1,8 +1,6 @@
 'use client';
 
 import * as React from 'react';
-import { Button } from '@/components/ui/button';
-import { Check, Copy, Share2 } from 'lucide-react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
@@ -183,53 +181,16 @@ export function CompoundInterestCalculator({
           />
         ) : null}
 
-        <div className="flex flex-wrap gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            className="h-10"
-            disabled={!result}
-            onClick={() => {
-              if (!result) return;
-              void copyTextToClipboard(
-                summaryText(metadata.title, draft, result, currencyNote)
-              ).then((ok) => {
-                if (!ok) return;
-                setCopied(true);
-                window.setTimeout(() => setCopied(false), 2000);
-              });
-            }}
-          >
-            {copied ? <Check className="mr-1.5 h-4 w-4" /> : <Copy className="mr-1.5 h-4 w-4" />}
-            {copied ? 'Copied' : 'Copy result'}
-          </Button>
-          {canShare ? (
-            <Button
-              type="button"
-              variant="outline"
-              className="h-10"
-              disabled={!result}
-              onClick={() => {
-                if (!result || typeof navigator.share !== 'function') return;
-                void navigator
-                  .share({
-                    title: metadata.title,
-                    text: sharePayload,
-                    url: typeof window !== 'undefined' ? window.location.href : undefined,
-                  })
-                  .then(() => {
-                    setShared(true);
-                    window.setTimeout(() => setShared(false), 2000);
-                  })
-                  .catch(() => undefined);
-              }}
-            >
-              {shared ? <Check className="mr-1.5 h-4 w-4" /> : <Share2 className="mr-1.5 h-4 w-4" />}
-              {shared ? 'Shared' : 'Share result'}
-            </Button>
-          ) : null}
-        </div>
-            <CalculatorActionsBar mode="feedback-only" toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`} />
+
+            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+        onReload={() => {
+          if (typeof window !== 'undefined') window.location.reload();
+        }}
+        onClear={() => {
+          if (typeof window !== 'undefined') window.location.reload();
+        }}
+        clearDisabled={false}
+      />
 </div>
     </section>
   );

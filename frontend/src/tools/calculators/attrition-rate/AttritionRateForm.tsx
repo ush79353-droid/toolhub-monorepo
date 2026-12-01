@@ -3,8 +3,7 @@
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 
 import * as React from 'react';
-import { MoreHorizontal, RotateCcw, Share2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { MoreHorizontal } from 'lucide-react';
 import { InfoTooltip } from '../auto-loan/InfoTooltip';
 import type { AttritionRateFieldErrors, AttritionRateInput, AttritionRateResult } from './types';
 
@@ -157,48 +156,12 @@ export function AttritionRateForm({
         ) : null}
       </div>
 
-      {/* Action Controls matching screenshot */}
-      <div className="border-t border-border/80 pt-4">
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          {/* Share Result */}
-          <button
-            type="button"
-            onClick={onShare}
-            className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-border bg-white p-3.5 text-center transition-colors hover:bg-muted/20 active:scale-[0.99]"
-          >
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-rose-500 text-white shadow-xs">
-              <Share2 className="h-4 w-4" />
-            </div>
-            <span className="text-xs font-semibold text-accent">
-              {copied ? 'Link Copied!' : 'Share result'}
-            </span>
-          </button>
 
-          {/* Reload / Clear Controls */}
-          <div className="flex flex-col gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              className="h-10 w-full justify-center gap-1.5 rounded-xl border-border text-xs font-semibold text-accent hover:bg-muted/30"
-              onClick={onReset}
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              Reload calculator
-            </Button>
-            <Button
-              type="button"
-              variant="ghost"
-              className="h-9 w-full justify-center text-xs font-normal text-muted-foreground hover:text-foreground"
-              onClick={onReset}
-            >
-              Clear all changes
-            </Button>
-          </div>
-        </div>
-
-        {/* Feedback widget from screenshot */}
-                <CalculatorActionsBar mode="feedback-only" />
-      </div>
+                <CalculatorActionsBar
+          onReload={onReset}
+          onClear={onReset}
+          clearDisabled={false}
+        />
     </div>
   );
 }

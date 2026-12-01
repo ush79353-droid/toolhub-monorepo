@@ -64,7 +64,11 @@ export function MmollToMgdlResults({ result, invalid, isEmbed }: MmollToMgdlResu
       ) : null}
 
       {!isEmbed ? (
-                <CalculatorActionsBar mode="feedback-only" />
+                <CalculatorActionsBar
+          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
+          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
+          clearDisabled={false}
+        />
       ) : null}
     </div>
   );

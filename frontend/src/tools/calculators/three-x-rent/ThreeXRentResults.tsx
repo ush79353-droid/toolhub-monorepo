@@ -1,6 +1,5 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
 import { formatCurrencyValue } from '@/tools/shared/currency';
 import type { ThreeXRentResult } from './types';
 
@@ -66,17 +65,8 @@ export function ThreeXRentResults({
               {heroValue === null ? '—' : money(heroValue)}
             </p>
           </div>
-          <div className="flex flex-wrap gap-2">
-            <Button type="button" variant="outline" size="sm" onClick={onCopy} className="h-8 bg-white px-2.5 text-xs font-medium">
-              {copied ? 'Copied' : 'Copy results'}
-            </Button>
-            {canShare ? (
-              <Button type="button" variant="outline" size="sm" onClick={onShare} className="h-8 bg-white px-2.5 text-xs font-medium">
-                {shared ? 'Shared' : 'Share'}
-              </Button>
-            ) : null}
-          </div>
-        </div>
+
+</div>
         <p className="mt-2 text-xs font-normal leading-relaxed text-muted-foreground">
           {required && result.requiredAnnualIncome !== null
             ? `Required gross annual income is ${money(result.requiredAnnualIncome)}. `

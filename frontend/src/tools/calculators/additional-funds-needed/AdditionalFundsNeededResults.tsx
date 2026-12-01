@@ -1,6 +1,5 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
 import { CURRENCY_DENOMINATION_NOTE, formatCurrencyValue } from '@/tools/shared/currency';
 import { afnInterpretation } from './calculation';
 import type { AfnResult } from './types';
@@ -62,17 +61,8 @@ export function AdditionalFundsNeededResults({
               {money(result.additionalFundsNeeded)}
             </p>
           </div>
-          <div className="flex flex-wrap gap-2">
-            <Button type="button" variant="outline" size="sm" onClick={onCopy} className="h-8 bg-white px-2.5 text-xs font-medium">
-              {copied ? 'Copied' : 'Copy results'}
-            </Button>
-            {canShare ? (
-              <Button type="button" variant="outline" size="sm" onClick={onShare} className="h-8 bg-white px-2.5 text-xs font-medium">
-                {shared ? 'Shared' : 'Share'}
-              </Button>
-            ) : null}
-          </div>
-        </div>
+
+</div>
         <p className="mt-2 text-xs font-normal leading-relaxed text-muted-foreground">
           {interpretationCopy(result)} This is a simplified financing-needs estimate, not a complete cash-flow
           forecast. {CURRENCY_DENOMINATION_NOTE}

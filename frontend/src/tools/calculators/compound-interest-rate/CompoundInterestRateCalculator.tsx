@@ -3,7 +3,6 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { Button } from '@/components/ui/button';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { convertDraftMoneyFields } from '@/tools/shared/convert-currency';
 import {
@@ -176,57 +175,17 @@ export function CompoundInterestRateCalculator({
           onReset={resetAll}
         />
         <CompoundInterestRateResults result={result} invalid={invalid} />
-        <div className="flex flex-wrap gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            className="h-9 px-3 text-xs font-medium"
-            disabled={!sharePayload}
-            onClick={() => {
-              if (!sharePayload) return;
-              void copyTextToClipboard(sharePayload).then((ok) => {
-                if (!ok) return;
-                setCopied(true);
-                window.setTimeout(() => setCopied(false), 2000);
-              });
-            }}
-          >
-            {copied ? 'Copied' : 'Copy results'}
-          </Button>
-          {canShare ? (
-            <Button
-              type="button"
-              variant="outline"
-              className="h-9 px-3 text-xs font-medium"
-              disabled={!sharePayload}
-              onClick={() => {
-                if (!sharePayload || typeof navigator.share !== 'function') return;
-                void navigator
-                  .share({
-                    title: metadata.title,
-                    text: sharePayload,
-                    url: typeof window !== 'undefined' ? window.location.href : undefined,
-                  })
-                  .then(() => {
-                    setShared(true);
-                    window.setTimeout(() => setShared(false), 2000);
-                  })
-                  .catch(() => {
-                    void copyTextToClipboard(
-                      `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                    ).then((ok) => {
-                      if (!ok) return;
-                      setCopied(true);
-                      window.setTimeout(() => setCopied(false), 2000);
-                    });
-                  });
-              }}
-            >
-              {shared ? 'Shared' : 'Share'}
-            </Button>
-          ) : null}
-        </div>
-            <CalculatorActionsBar mode="feedback-only" toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`} />
+
+
+            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+        onReload={() => {
+          if (typeof window !== 'undefined') window.location.reload();
+        }}
+        onClear={() => {
+          if (typeof window !== 'undefined') window.location.reload();
+        }}
+        clearDisabled={false}
+      />
 </div>
     </section>
   );

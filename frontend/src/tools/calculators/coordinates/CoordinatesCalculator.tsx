@@ -337,7 +337,15 @@ export function CoordinatesConverter({
               });
           }}
         />
-            <CalculatorActionsBar mode="feedback-only" toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`} />
+            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+        onReload={() => {
+          if (typeof window !== 'undefined') window.location.reload();
+        }}
+        onClear={() => {
+          if (typeof window !== 'undefined') window.location.reload();
+        }}
+        clearDisabled={false}
+      />
 </div>
     </section>
   );

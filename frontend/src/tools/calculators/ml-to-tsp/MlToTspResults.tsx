@@ -3,9 +3,6 @@
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 
 import * as React from 'react';
-import { Check, Copy, Share2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-
 interface MlToTspResultsProps {
   summaryLines: readonly string[] | null;
   invalid: boolean;
@@ -41,7 +38,11 @@ export function MlToTspResults({
         <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
           Results appear after you enter milliliters or teaspoons. Fields start empty.
         </p>
-        <CalculatorActionsBar mode="feedback-only" />
+        <CalculatorActionsBar
+          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
+          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
+          clearDisabled={false}
+        />
       </div>
     );
   }
@@ -65,24 +66,11 @@ export function MlToTspResults({
         </p>
       </div>
 
-      <div className="flex flex-wrap gap-2">
-        <Button type="button" variant="outline" className="h-10" onClick={onCopy}>
-          {copied ? <Check className="mr-1.5 h-4 w-4" /> : <Copy className="mr-1.5 h-4 w-4" />}
-          {copied ? 'Copied' : 'Copy result'}
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          className="h-10"
-          onClick={onShare}
-          disabled={!canShare}
-        >
-          {shared ? <Check className="mr-1.5 h-4 w-4" /> : <Share2 className="mr-1.5 h-4 w-4" />}
-          {shared ? 'Shared' : 'Share result'}
-        </Button>
-      </div>
-
-      <CalculatorActionsBar mode="feedback-only" />
+<CalculatorActionsBar
+          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
+          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
+          clearDisabled={false}
+        />
     </div>
   );
 }

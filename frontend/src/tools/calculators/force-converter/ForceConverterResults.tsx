@@ -1,7 +1,5 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
-import { Check, Copy, Share2 } from 'lucide-react';
 import { formatForce } from './calculation';
 import { FORCE_UNIT_BY_ID, type ForceConverterResult } from './types';
 
@@ -62,18 +60,6 @@ export function ForceConverterResults({
         </p>
       </div>
 
-      <div className="flex flex-wrap gap-2">
-        <Button type="button" variant="outline" className="h-10" onClick={onCopy}>
-          {copied ? <Check className="mr-1.5 h-4 w-4" /> : <Copy className="mr-1.5 h-4 w-4" />}
-          {copied ? 'Copied' : 'Copy results'}
-        </Button>
-        {canShare ? (
-          <Button type="button" variant="outline" className="h-10" onClick={onShare}>
-            {shared ? <Check className="mr-1.5 h-4 w-4" /> : <Share2 className="mr-1.5 h-4 w-4" />}
-            {shared ? 'Shared' : 'Share'}
-          </Button>
-        ) : null}
-      </div>
-    </div>
+</div>
   );
 }

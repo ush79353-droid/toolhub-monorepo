@@ -1,7 +1,5 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
-import { Check, Copy, Share2 } from 'lucide-react';
 import { formatTorque } from './calculation';
 import { NEWTON_METERS_PER_INCH_POUND, type NmToInLbsResult } from './types';
 
@@ -59,18 +57,6 @@ export function NmToInLbsResults({
         </p>
       </div>
 
-      <div className="flex flex-wrap gap-2">
-        <Button type="button" variant="outline" className="h-10" onClick={onCopy}>
-          {copied ? <Check className="mr-1.5 h-4 w-4" /> : <Copy className="mr-1.5 h-4 w-4" />}
-          {copied ? 'Copied' : 'Copy result'}
-        </Button>
-        {canShare ? (
-          <Button type="button" variant="outline" className="h-10" onClick={onShare}>
-            {shared ? <Check className="mr-1.5 h-4 w-4" /> : <Share2 className="mr-1.5 h-4 w-4" />}
-            {shared ? 'Shared' : 'Share'}
-          </Button>
-        ) : null}
-      </div>
-    </div>
+</div>
   );
 }

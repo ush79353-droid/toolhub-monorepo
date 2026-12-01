@@ -231,7 +231,14 @@ export function HouseAffordabilityCalculator({
           </div>
         </div>
 
-                <CalculatorActionsBar mode="feedback-only" />
+                <CalculatorActionsBar
+          toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
+          shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
+          shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}
+          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
+          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
+          clearDisabled={false}
+        />
       </div>
     </section>
   );

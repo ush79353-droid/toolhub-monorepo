@@ -2,8 +2,7 @@
 
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { calculateImperial, formatImperial, shareResultText } from './calculation';
+import { calculateImperial, formatImperial } from './calculation';
 import {
   ImperialForm,
   draftToValue,
@@ -65,13 +64,6 @@ export function ImperialCalculator({
   const [draft, setDraft] = React.useState<ImperialDraft>(emptyDraft);
   const [errors, setErrors] = React.useState<ImperialFieldErrors>({});
   const [result, setResult] = React.useState<ImperialResult | null>(null);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = (next: ImperialDraft) => {
     if (sourceIncomplete(next)) {
@@ -98,12 +90,20 @@ export function ImperialCalculator({
   const changeCategory = (category: ImperialCategory) => {
     setErrors({});
     setResult(null);
-    setCopied(false);
-    setShared(false);
     setDraft(emptyDraft(category));
   };
 
-  const payload = result ? shareResultText(result, brandName) : '';
+  const handleReload = () => {
+    setDraft(emptyDraft('length'));
+    setErrors({});
+    setResult(null);
+  };
+
+  const handleClear = () => {
+    setDraft((prev) => emptyDraft(prev.category));
+    setErrors({});
+    setResult(null);
+  };
 
   return (
     <section
@@ -129,72 +129,16 @@ export function ImperialCalculator({
             event.preventDefault();
             evaluate(draft);
           }}
-          onReload={() => {
-            setDraft(emptyDraft('length'));
-            setErrors({});
-            setResult(null);
-            setCopied(false);
-            setShared(false);
-          }}
-          onReset={() => {
-            setDraft((prev) => emptyDraft(prev.category));
-            setErrors({});
-            setResult(null);
-            setCopied(false);
-            setShared(false);
-          }}
+          onReload={handleReload}
+          onReset={handleClear}
         >
           <ImperialResults
             result={result}
             invalid={Object.keys(errors).length > 0}
-            copied={copied}
-            shared={shared}
-            canShare={canShare || Boolean(result)}
+            toolSlug={metadata.slug}
             resultHeading={resultHeading}
-            onCopy={() => {
-              if (!result) return;
-              const text =
-                typeof window !== 'undefined'
-                  ? `${payload}\n\n${window.location.href}`
-                  : payload;
-              void copyTextToClipboard(text).then((ok) => {
-                if (!ok) return;
-                setCopied(true);
-                window.setTimeout(() => setCopied(false), 2000);
-              });
-            }}
-            onShare={() => {
-              if (!result) return;
-              const text =
-                typeof window !== 'undefined'
-                  ? `${payload}\n\n${window.location.href}`
-                  : payload;
-              if (typeof navigator.share === 'function') {
-                void navigator
-                  .share({
-                    title: metadata.title,
-                    text,
-                    url: typeof window !== 'undefined' ? window.location.href : undefined,
-                  })
-                  .then(() => {
-                    setShared(true);
-                    window.setTimeout(() => setShared(false), 2000);
-                  })
-                  .catch(() => {
-                    void copyTextToClipboard(text).then((ok) => {
-                      if (!ok) return;
-                      setCopied(true);
-                      window.setTimeout(() => setCopied(false), 2000);
-                    });
-                  });
-                return;
-              }
-              void copyTextToClipboard(text).then((ok) => {
-                if (!ok) return;
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              });
-            }}
+            onReload={handleReload}
+            onClear={handleClear}
           />
         </ImperialForm>
       </div>

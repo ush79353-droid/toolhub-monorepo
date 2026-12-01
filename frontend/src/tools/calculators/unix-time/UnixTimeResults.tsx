@@ -3,8 +3,6 @@
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 
 import * as React from 'react';
-import { Check, Copy, Share2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { formatLongUtc, formatZoneEntry } from './calculation';
 import type { UnixUnit } from './types';
 import { UNIT_LABELS } from './types';
@@ -105,18 +103,11 @@ export function UnixTimeResults({
  selected date; winter dates show standard abbreviations, not summer labels.
       </p>
 
-      <div className="flex flex-wrap gap-2">
-        <Button type="button" variant="outline" className="h-10" onClick={onCopySummary}>
-          {copied ? <Check className="mr-1.5 h-4 w-4" /> : <Copy className="mr-1.5 h-4 w-4" />}
-          {copied ? 'Copied' : 'Copy result'}
-        </Button>
-        <Button type="button" variant="outline" className="h-10" onClick={onShare}>
-          {shared ? <Check className="mr-1.5 h-4 w-4" /> : <Share2 className="mr-1.5 h-4 w-4" />}
-          {shared ? (canShare ? 'Shared' : 'Copied') : 'Share result'}
-        </Button>
-      </div>
-
-            <CalculatorActionsBar mode="feedback-only" />
+<CalculatorActionsBar
+          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
+          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
+          clearDisabled={false}
+        />
     </div>
   );
 }

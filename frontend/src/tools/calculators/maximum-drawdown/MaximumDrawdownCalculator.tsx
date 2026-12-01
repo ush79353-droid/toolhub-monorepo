@@ -164,7 +164,14 @@ export function MaximumDrawdownCalculator({
             <Share2 className="h-4 w-4" aria-hidden />
             {shared ? 'Shared' : copied ? 'Copied' : 'Share result'}
           </Button>
-                    <CalculatorActionsBar mode="feedback-only" />
+                    <CalculatorActionsBar
+          toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
+          shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
+          shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}
+          onReload={handleClear}
+          onClear={handleClear}
+          clearDisabled={false}
+        />
       </div>
       </div>
     </section>

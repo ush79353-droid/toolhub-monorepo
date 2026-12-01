@@ -146,7 +146,14 @@ export function NetCarbsCalculator({
           </div>
         </div>
 
-                <CalculatorActionsBar mode="feedback-only" />
+                <CalculatorActionsBar
+          toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
+          shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
+          shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}
+          onReload={reload}
+          onClear={reload}
+          clearDisabled={inputsEqual(input, baseline)}
+        />
       </div>
     </section>
   );

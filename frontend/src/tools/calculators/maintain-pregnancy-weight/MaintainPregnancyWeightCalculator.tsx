@@ -1,8 +1,6 @@
 'use client';
 
 import * as React from 'react';
-import { Share2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
@@ -103,21 +101,16 @@ export function MaintainPregnancyWeightCalculator({
           onLoadExample={() => apply(createExampleInput())}
         />
         <MaintainPregnancyWeightResults result={result} />
-        <div className="grid grid-cols-[auto_auto_1fr] gap-3 border-t border-border pt-4">
-          <button type="button" onClick={() => void handleCopy()} className="flex flex-col items-center gap-1.5 rounded-xl border border-border p-3.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-xs font-bold text-white">{copied ? '✓' : '⧉'}</div>
-            <span className="text-xs font-semibold text-accent">{copied ? 'Copied!' : 'Copy link'}</span>
-          </button>
-          <button type="button" onClick={() => void handleShare()} className="flex flex-col items-center gap-1.5 rounded-xl border border-border p-3.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-rose-500 text-white"><Share2 className="h-4 w-4" /></div>
-            <span className="text-xs font-semibold text-accent">{shared ? 'Shared' : 'Share result'}</span>
-          </button>
-          <div className="flex flex-col gap-2">
-            <Button type="button" variant="outline" className="h-10 rounded-xl text-xs font-semibold" onClick={handleReload}>Reload calculator</Button>
-            <Button type="button" variant="outline" className="h-10 rounded-xl text-xs font-semibold" disabled={!dirty && !result} onClick={() => apply(createEmptyInput())}>Clear all changes</Button>
-          </div>
-        </div>
-                <CalculatorActionsBar mode="feedback-only" />
+
+
+                <CalculatorActionsBar
+          toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
+          shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
+          shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}
+          onReload={handleReload}
+          onClear={handleReload}
+          clearDisabled={inputsEqual(input, baseline)}
+        />
       </div>
     </section>
   );

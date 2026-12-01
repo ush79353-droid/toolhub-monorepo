@@ -2,6 +2,10 @@
 
 Screenshot-first Everyday Life tool (`HeliumBalloonsCalculator`, slug `helium-balloons-calculator`, catalog `6af46f19a27d8d1d4e990da1`, pillar null). Archimedes buoyancy; sphere/ellipsoid/custom volume; presets 9–36 in; He/H₂/N₂/custom densities; envelope+attachment mass; optional lift margin; advanced T/P ideal-gas density scale; altitude explanation without invented ceiling; H₂ flammability + person-lift safety; guide/25 FAQs. Fixtures: 1 m He + 50 g envelope ≈0.503 kg net; 1 kg payload → 2 balloons; 10 g net → 100 balloons/kg. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
 
+## 2026-12-01 — Unify CalculatorActionsBar to Auto Loan design on all tools
+
+Replaced mismatched per-tool Copy/Share/feedback UIs with the shared Auto Loan `CalculatorActionsBar` (square Copy link + Share result, Reload/Clear, Yes/No). Converter Results that only had outline “Copy result” rows now render the full bar; custom duplicate grids removed. Frontend `tsc --noEmit` passes.
+
 ## 2026-12-01 — OMEGA 70-batch ultimate repair / QA / finalization
 
 Verified the latest 70 Completed calculators end-to-end. Live Mongo already had the historical 29 `isDeveloped=false` rows corrected (`NOOP_ALREADY_CORRECT`); root cause documented as prior `saveDevelopmentAudit` FS false-negative wipes (guard present). SIR Model confirmed present (`SirModelCalculator`). Archival vaccine/COVID warnings accepted; SAPS/Vision title aliases accepted. Executed formula tests (58 PASS / 12 archival N/A), frontend+backend builds, 70 route smokes, and interactive SSR coverage (deep APACHE II + SIR + Australia archival). Repaired CalculatorActionsBar codemod leftovers (`FeedbackRow` stubs, missing `dirty`, `metadata.name`→`title`, Button `asChild` typing, ISS/pediatric BP/prescription-refill TS). Evidence: `brain/reports/OMEGA-70-BATCH-*`. Local commits only — no GitHub sync.

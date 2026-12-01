@@ -1,7 +1,5 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
-import { Check, Copy, Share2 } from 'lucide-react';
 import type { RomanResult } from './types';
 
 interface RomanNumeralsResultsProps {
@@ -43,18 +41,6 @@ export function RomanNumeralsResults({
         <p className="mt-3 break-all font-mono text-sm tabular-nums text-accent">{result.formula}</p>
       </div>
 
-      <div className="flex flex-wrap gap-2">
-        <Button type="button" variant="outline" className="h-10" onClick={onCopy}>
-          {copied ? <Check className="mr-1.5 h-4 w-4" /> : <Copy className="mr-1.5 h-4 w-4" />}
-          {copied ? 'Copied' : 'Copy result'}
-        </Button>
-        {canShare ? (
-          <Button type="button" variant="outline" className="h-10" onClick={onShare}>
-            {shared ? <Check className="mr-1.5 h-4 w-4" /> : <Share2 className="mr-1.5 h-4 w-4" />}
-            {shared ? 'Shared' : 'Share result'}
-          </Button>
-        ) : null}
-      </div>
-    </div>
+</div>
   );
 }

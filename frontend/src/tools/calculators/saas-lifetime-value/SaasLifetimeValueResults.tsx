@@ -1,7 +1,5 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
-import { Check, Copy, Share2 } from 'lucide-react';
 import { CURRENCY_DENOMINATION_NOTE } from '@/tools/shared/currency';
 import type { SaasLifetimeValueResult } from './types';
 
@@ -51,20 +49,6 @@ export function SaasLifetimeValueResults({
           : 'LTV uses the same period for ARPA, expansion, and churn. Expansion is added to ARPA before applying margin and churn.'}{' '}
         {CURRENCY_DENOMINATION_NOTE}
       </p>
-      {result.customerLifetimeValue !== null ? (
-        <div className="flex flex-wrap gap-2">
-          <Button type="button" variant="outline" className="h-10" onClick={onCopy}>
-            {copied ? <Check className="mr-1.5 h-4 w-4" /> : <Copy className="mr-1.5 h-4 w-4" />}
-            {copied ? 'Copied' : 'Copy result'}
-          </Button>
-          {canShare ? (
-            <Button type="button" variant="outline" className="h-10" onClick={onShare}>
-              {shared ? <Check className="mr-1.5 h-4 w-4" /> : <Share2 className="mr-1.5 h-4 w-4" />}
-              {shared ? 'Shared' : 'Share result'}
-            </Button>
-          ) : null}
-        </div>
-      ) : null}
     </div>
   );
 }

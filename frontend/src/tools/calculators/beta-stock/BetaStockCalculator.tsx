@@ -1,7 +1,6 @@
 'use client';
 
 import * as React from 'react';
-import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
@@ -116,52 +115,16 @@ export function BetaStockCalculator({
           <BetaStockChart pairs={chartPairs} />
         ) : null}
 
-        <div className="flex flex-wrap gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            className="h-9 px-3 text-xs font-medium"
-            disabled={!summary}
-            onClick={async () => {
-              if (!summary) return;
-              if (await copyTextToClipboard(summary)) {
-                setCopied(true);
-                window.setTimeout(() => setCopied(false), 2000);
-              }
-            }}
-          >
-            {copied ? 'Copied' : 'Copy results'}
-          </Button>
-          {canShare ? (
-            <Button
-              type="button"
-              variant="outline"
-              className="h-9 px-3 text-xs font-medium"
-              disabled={!summary}
-              onClick={async () => {
-                if (!summary) return;
-                try {
-                  await navigator.share({ title: metadata.title, text: summary });
-                  setShared(true);
-                  window.setTimeout(() => setShared(false), 2000);
-                } catch {
-                  // dismissed
-                }
-              }}
-            >
-              {shared ? 'Shared' : 'Share'}
-            </Button>
-          ) : null}
-          <Button
-            type="button"
-            variant="outline"
-            className="h-9 px-3 text-xs font-medium"
-            onClick={handleReset}
-          >
-            Reset
-          </Button>
-        </div>
-            <CalculatorActionsBar mode="feedback-only" toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`} />
+
+            <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareTitle={metadata.title}
+          onReload={handleReset}
+          onClear={handleReset}
+          clearDisabled={false}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+        />
 </div>
     </section>
   );

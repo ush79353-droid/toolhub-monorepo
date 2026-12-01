@@ -3,8 +3,6 @@
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 
 import * as React from 'react';
-import { Check, Copy, Share2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { WeirdUnitsComparison } from './WeirdUnitsComparison';
 import { formatWeird } from './calculation';
@@ -67,29 +65,11 @@ export function WeirdUnitsResults({
 
       <WeirdUnitsComparison weirdCount={comparisonCount} weird={weird} sentence={sentence} />
 
-      <div className="flex flex-wrap items-center gap-2">
-        <Button
-          type="button"
-          variant="outline"
-          className="h-10"
-          onClick={() => {
-            void copyTextToClipboard(sentence).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-        >
-          {copied ? <Check className="mr-1.5 h-4 w-4" /> : <Copy className="mr-1.5 h-4 w-4" />}
-          {copied ? 'Copied' : 'Copy result'}
-        </Button>
-        <Button type="button" variant="outline" className="h-10" onClick={onShare} disabled={!canShare}>
-          {shared ? <Check className="mr-1.5 h-4 w-4" /> : <Share2 className="mr-1.5 h-4 w-4" />}
-          {shared ? 'Shared' : 'Share result'}
-        </Button>
-      </div>
-
-            <CalculatorActionsBar mode="feedback-only" />
+<CalculatorActionsBar
+          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
+          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
+          clearDisabled={false}
+        />
     </div>
   );
 }

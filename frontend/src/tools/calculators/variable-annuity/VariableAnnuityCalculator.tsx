@@ -124,7 +124,14 @@ export function VariableAnnuityCalculator({
           onClear={handleReload}
         />
 
-                <CalculatorActionsBar mode="feedback-only" />
+                <CalculatorActionsBar
+          toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
+          shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
+          shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}
+          onReload={handleReload}
+          onClear={handleReload}
+          clearDisabled={inputsEqual(input, baseline)}
+        />
       </div>
     </section>
   );
