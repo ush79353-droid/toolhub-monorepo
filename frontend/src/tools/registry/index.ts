@@ -7533,6 +7533,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HarryPotterCurrencyCalculator,
     })),
   ),
+  HeliumBalloonsCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/helium-balloons/HeliumBalloonsCalculator'
+    ).then((mod) => ({
+      default: mod.HeliumBalloonsCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

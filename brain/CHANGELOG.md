@@ -1,3 +1,7 @@
+## 2026-11-30 — Helium Balloons Calculator
+
+Screenshot-first Everyday Life tool (`HeliumBalloonsCalculator`, slug `helium-balloons-calculator`, catalog `6af46f19a27d8d1d4e990da1`, pillar null). Archimedes buoyancy; sphere/ellipsoid/custom volume; presets 9–36 in; He/H₂/N₂/custom densities; envelope+attachment mass; optional lift margin; advanced T/P ideal-gas density scale; altitude explanation without invented ceiling; H₂ flammability + person-lift safety; guide/25 FAQs. Fixtures: 1 m He + 50 g envelope ≈0.503 kg net; 1 kg payload → 2 balloons; 10 g net → 100 balloons/kg. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
 ## 2026-11-30 — Harry Potter Currency Calculator
 
 Screenshot-first Everyday Life tool (`HarryPotterCurrencyCalculator`, slug `harry-potter-currency-calculator`, catalog `6af46f19a27d8d1d4e990da0`, pillar null). Exact wizarding ratios 1G=17S=493K, 1S=29K; bigint Knuts base; mixed purse + one-denomination modes; normalize (0≤S<17, 0≤K<29); exact rationals + rounded decimal display; conversion table; copy/share; original guide/25 FAQs; non-affiliation + No FX. Fixtures: 2G+5S+10K=1141; 35S+60K→2G 3S 2K; 986→2G. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
