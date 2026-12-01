@@ -78,14 +78,19 @@ export function GcsCalculator({
   ].join('\n');
 
   return (
-    <div className={className}>
-      {!isEmbed && headerActions ? (
-        <div className="mb-3 flex justify-end">{headerActions}</div>
-      ) : null}
-
-      <GcsForm input={input} errors={errors} result={result} onChange={apply} />
-
-            <CalculatorActionsBar
+    <section
+      aria-label={`${metadata.title} calculator panel`}
+      className={`overflow-hidden rounded-2xl border border-border bg-white ${
+        isEmbed ? 'shadow-sm' : 'shadow-[0_12px_40px_-16px_rgba(22,60,67,0.28)]'
+      } ${className}`}
+    >
+    <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-border bg-muted/45 px-4 py-3 sm:px-5">
+      <h2 className="text-[15px] font-semibold text-accent">Calculator</h2>
+      {headerActions ? <div className="flex items-center gap-2">{headerActions}</div> : null}
+    </div>
+      <div className="space-y-4 p-4 sm:p-5">
+<GcsForm input={input} errors={errors} result={result} onChange={apply} />
+        <CalculatorActionsBar
         toolSlug={metadata.slug}
         shareUrl={pageUrl}
         shareTitle={metadata.title}
@@ -96,6 +101,7 @@ export function GcsCalculator({
         clearDisabled={!dirty && !copied}
         feedbackStorageKey={`tool-feedback:${metadata.slug}`}
       />
-    </div>
+      </div>
+    </section>
   );
 }
