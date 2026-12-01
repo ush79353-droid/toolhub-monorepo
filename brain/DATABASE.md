@@ -174,6 +174,17 @@ Only the Mongoose models documented below exist. No other collections (`analytic
 
 ---
 
+## 6a. Tool feedback (Yes/No)
+
+### `ToolFeedbackVote` (collection: `toolfeedbackvotes`)
+- One document per `(tool, clientKey)` — browser anonymous key from `localStorage`.
+- Fields: `tool` (ObjectId ref Tool), `slug`, `clientKey` (8..64), `vote` (`yes` | `no`), timestamps.
+- Unique index: `{ tool: 1, clientKey: 1 }`.
+
+### `ToolFeedbackStat` (collection: `toolfeedbackstats`)
+- One summary row per tool with `yesCount`, `noCount`, denormalized `slug` / `name`.
+- Recomputed from votes on each submit. Admin list: `/admin/tool-feedback`.
+
 ## 6. `ToolAudit` (collection: `toolaudits`)
 
 - **Source:** `backend/src/modules/tools/tool-audit.model.ts`

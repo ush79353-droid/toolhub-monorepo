@@ -1,3 +1,4 @@
+import mongoose from 'mongoose';
 import { AppError } from '../../middleware/error.middleware';
 import type { ToolExecutionType } from '../../types/tool';
 import { Category } from '../categories/category.model';
@@ -66,6 +67,8 @@ export interface PublicToolDetail {
   pillar: PublicToolRef | null;
   subPillar: PublicToolRef | null;
   relatedTools: PublicRelatedTool[];
+  /** Random active tools from other categories (sidebar “More tools to try”). */
+  discoverTools: PublicRelatedTool[];
   metaTitle: string;
   metaDescription: string;
   canonicalUrl: string;
@@ -152,6 +155,38 @@ function toRelatedTool(doc: PopulatedRelatedDoc): PublicRelatedTool {
     categorySlug: doc.category?.slug ?? '',
     pillarName: doc.pillar?.name ?? '',
   };
+}
+
+/** Random active tools from other categories (changes each request via `$sample`). */
+async function sampleRelatedFromOtherCategories(
+  excludeToolId: mongoose.Types.ObjectId,
+  excludeCategoryId: string | null,
+  limit: number
+): Promise<PopulatedRelatedDoc[]> {
+  const match: Record<string, unknown> = {
+    _id: { $ne: excludeToolId },
+    isActive: true,
+    componentKey: { $type: 'string', $ne: '' },
+  };
+  if (excludeCategoryId && mongoose.isValidObjectId(excludeCategoryId)) {
+    match.category = { $ne: new mongoose.Types.ObjectId(excludeCategoryId) };
+  }
+
+  const sampled = await Tool.aggregate<{ _id: mongoose.Types.ObjectId }>([
+    { $match: match },
+    { $sample: { size: limit } },
+    { $project: { _id: 1 } },
+  ]);
+  if (!sampled.length) return [];
+
+  const ids = sampled.map((row) => row._id);
+  const docs = await Tool.find({ _id: { $in: ids } })
+    .select('name slug shortDescription iconUrl componentKey isActive isFeatured category pillar')
+    .populate('category pillar', 'name slug')
+    .lean<PopulatedRelatedDoc[]>();
+
+  const byId = new Map(docs.map((d) => [String(d._id), d]));
+  return ids.map((id) => byId.get(String(id))).filter((d): d is PopulatedRelatedDoc => Boolean(d));
 }
 
 export async function listPublicCategories(): Promise<PublicCategory[]> {
@@ -512,7 +547,7 @@ export async function getPublicToolBySlug(rawSlug: string): Promise<PublicToolDe
   const pillarRef = asPublicRef(doc.pillar);
   const subPillarRef = asPublicRef(doc.subPillar);
 
-  const [featuredOrActiveSiblings, pillarSiblings] = await Promise.all([
+  const [sameCategoryDocs, discoverDocs] = await Promise.all([
     categoryRef
       ? Tool.find({
           category: categoryRef.id,
@@ -525,29 +560,15 @@ export async function getPublicToolBySlug(rawSlug: string): Promise<PublicToolDe
           .populate('category pillar', 'name slug')
           .lean<PopulatedRelatedDoc[]>()
       : Promise.resolve([] as PopulatedRelatedDoc[]),
-    pillarRef
-      ? Tool.find({
-          pillar: pillarRef.id,
-          _id: { $ne: doc._id },
-          isActive: true,
-        })
-          .select('name slug shortDescription iconUrl componentKey isActive isFeatured category pillar')
-          .sort({ isFeatured: -1, name: 1 })
-          .limit(6)
-          .populate('category pillar', 'name slug')
-          .lean<PopulatedRelatedDoc[]>()
-      : Promise.resolve([] as PopulatedRelatedDoc[]),
+    sampleRelatedFromOtherCategories(
+      doc._id as mongoose.Types.ObjectId,
+      categoryRef?.id ?? null,
+      6
+    ),
   ]);
 
-  const seenIds = new Set<string>();
-  const relatedTools: PublicRelatedTool[] = [];
-  for (const candidate of [...featuredOrActiveSiblings, ...pillarSiblings]) {
-    const mapped = toRelatedTool(candidate);
-    if (seenIds.has(mapped.id)) continue;
-    seenIds.add(mapped.id);
-    relatedTools.push(mapped);
-    if (relatedTools.length >= 6) break;
-  }
+  const relatedTools: PublicRelatedTool[] = sameCategoryDocs.map(toRelatedTool);
+  const discoverTools: PublicRelatedTool[] = discoverDocs.map(toRelatedTool);
 
   return {
     id: doc.id,
@@ -566,6 +587,7 @@ export async function getPublicToolBySlug(rawSlug: string): Promise<PublicToolDe
     pillar: pillarRef,
     subPillar: subPillarRef,
     relatedTools,
+    discoverTools,
     metaTitle: doc.metaTitle ?? '',
     metaDescription: doc.metaDescription ?? '',
     canonicalUrl: doc.canonicalUrl ?? '',

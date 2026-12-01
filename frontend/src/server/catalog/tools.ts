@@ -44,6 +44,8 @@ export interface PublicToolDetail {
   pillar: PublicToolRef | null;
   subPillar: PublicToolRef | null;
   relatedTools: PublicRelatedTool[];
+  /** Random tools from other categories for the second sidebar card. */
+  discoverTools?: PublicRelatedTool[];
   metaTitle: string;
   metaDescription: string;
   canonicalUrl: string;

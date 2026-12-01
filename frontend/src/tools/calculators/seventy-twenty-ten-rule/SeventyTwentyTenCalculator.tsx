@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import { CurrencySelect } from '@/tools/shared/CurrencySelect';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { convertCurrency } from '@/tools/shared/convert-currency';
@@ -219,7 +220,8 @@ export function SeventyTwentyTenCalculator({
           ) : null}
         </div>
         <SeventyTwentyTenResults result={result} />
-      </div>
+            <CalculatorActionsBar mode="feedback-only" toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`} />
+</div>
     </section>
   );
 }

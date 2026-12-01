@@ -31,7 +31,8 @@ Verified in `StatusBadge.tsx`, `PendingNotice.tsx`, forms, and alerts:
 ## 2. Typography & Scale
 
 - **Fonts:** Loaded in `frontend/src/app/layout.tsx` with `next/font`. **Source Sans 3** is the UI and body face (`font-sans`). **Fraunces** is the title face on `h1` and `h2` (`font-display`). **JetBrains Mono** is `font-mono` for code and figures. Small label headings, such as the footer columns, stay on Source Sans with `font-sans`.
-- **Public Hero / Section Headings:** `text-4xl font-semibold tracking-tight text-accent sm:text-5xl` (home), `text-3xl font-extrabold tracking-tight text-accent sm:text-4xl` (directories), `text-xl font-semibold` / `text-2xl font-bold`.
+- **Public Hero / Section Headings:** Homepage marketing H1 uses `font-display` at ~`2.15rem`→`3.35rem` on `text-accent` with a soft secondary underline accent on the closing phrase; section titles use Fraunces `text-2xl`–`text-4xl`. Directories: `text-3xl font-extrabold tracking-tight text-accent sm:text-4xl`. Shared: `text-xl font-semibold` / `text-2xl font-bold`.
+- **Homepage surfaces:** Soft mint/teal hero gradient (`#d8f0ed` → white), raised white cards with `rounded-2xl`, hairline `border-border`, light elevation shadows, ~150–200ms hover transitions; `prefers-reduced-motion` disables translate lifts (see `globals.css`).
 - **Interactive Calculator & Editorial Pages (master: Auto Loan Calculator — see `TOOL_DETAIL_PAGE_STANDARDS.md`):**
   - Page H1: `text-[30px] font-bold … sm:text-[34px] lg:text-[36px]` on accent; article H2 `text-[21px] font-semibold … sm:text-2xl`; in-card section H2 `text-lg … sm:text-xl`.
   - Form labels: `text-[13px] font-medium text-accent`; helper `text-xs font-normal text-muted-foreground`; controls `h-11` with centered prefix/suffix units and `autoComplete="off"`.
@@ -51,7 +52,7 @@ Verified in `StatusBadge.tsx`, `PendingNotice.tsx`, forms, and alerts:
 - **Base Radius:** `--radius: 0.5rem` (`rounded-lg`, `rounded-md`, `rounded-sm`). Cards typically use `rounded-xl` or `rounded-2xl`; pills use `rounded-full`; auth split container uses `rounded-[28px]`.
 - **Public Container (`Container.tsx`):** `mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8` (note `tailwind.config.ts` also sets `container.screens['2xl'] = '1400px'`).
 - **Ad placeholders (`AdSlot`):** Dashed `border-border`, `rounded-xl`, canvas `#F6F7FE`, centered muted “Advertisement” label; reserved min-heights for leaderboard (~90–100px) and rectangle (~250px). Never sticky; never inside calculator panels. See `AD_STANDARDS.md`.
-- **Public Header:** Sticky `h-16` (`top-0 z-40`), white translucent backdrop (`bg-white/95 backdrop-blur-md`). During a page change, a 2px primary bar sits above it (`z-[70]`).
+- **Public Header:** Sticky `h-16` / `sm:h-[4.25rem]` (`top-0 z-40`), white translucent backdrop (`bg-white/95 backdrop-blur-md`) with a hairline bottom border/shadow. Share is outlined; Explore Tools is primary teal. During a page change, a 2px primary bar sits above it (`z-[70]`). Website shell uses `overflow-x-clip` to contain decorative hero/card accents.
 - **Calculator aside + sticky right rail:** `StickyCalculatorAside` is a plain flow `<aside>` landmark (no sticky/internal overflow). Desktop right `ToolDetailSidebar` uses `lg:sticky lg:top-[84px]` with viewport-capped max-height. Never used on `/embed/*`.
 - **Admin Shell (`AdminDashboardShell.tsx`):**
   - Desktop sidebar (`AdminSidebar`): Sticky full-height `bg-brand-darkAccent text-white`, collapsible between `w-64` (256px) and `w-[72px]`. Uses `.admin-scroll` custom thin scrollbar (`globals.css`).

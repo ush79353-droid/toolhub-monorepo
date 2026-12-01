@@ -1,7 +1,9 @@
 'use client';
 
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
+
 import * as React from 'react';
-import { Check, Copy, Share2, ThumbsDown, ThumbsUp } from 'lucide-react';
+import { Check, Copy, Share2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { formatTemp, type KelvinToFahrenheitResult } from './calculation';
 
@@ -24,7 +26,6 @@ export function KelvinToFahrenheitResults({
   onCopy,
   onShare,
 }: KelvinToFahrenheitResultsProps) {
-  const [feedback, setFeedback] = React.useState<'yes' | 'no' | null>(null);
 
   if (invalid) {
     return (
@@ -40,7 +41,7 @@ export function KelvinToFahrenheitResults({
         <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
           Results appear here after you enter a temperature. Fields start empty.
         </p>
-        <FeedbackRow feedback={feedback} setFeedback={setFeedback} />
+        <CalculatorActionsBar mode="feedback-only" />
       </div>
     );
   }
@@ -77,47 +78,8 @@ export function KelvinToFahrenheitResults({
         </Button>
       </div>
 
-      <FeedbackRow feedback={feedback} setFeedback={setFeedback} />
+      <CalculatorActionsBar mode="feedback-only" />
     </div>
   );
 }
 
-function FeedbackRow({
-  feedback,
-  setFeedback,
-}: {
-  feedback: 'yes' | 'no' | null;
-  setFeedback: (value: 'yes' | 'no') => void;
-}) {
-  return (
-    <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted/20 px-3 py-2 text-xs text-muted-foreground">
-      <span>Did we solve your problem today?</span>
-      <div className="flex items-center gap-1.5">
-        <button
-          type="button"
-          onClick={() => setFeedback('yes')}
-          className={`flex items-center gap-1 rounded-md border px-2 py-1 transition-colors ${
-            feedback === 'yes'
-              ? 'border-primary bg-primary text-white'
-              : 'border-border bg-white text-muted-foreground hover:text-foreground'
-          }`}
-        >
-          <ThumbsUp className="h-3 w-3" />
-          <span>Yes</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setFeedback('no')}
-          className={`flex items-center gap-1 rounded-md border px-2 py-1 transition-colors ${
-            feedback === 'no'
-              ? 'border-primary bg-primary text-white'
-              : 'border-border bg-white text-muted-foreground hover:text-foreground'
-          }`}
-        >
-          <ThumbsDown className="h-3 w-3" />
-          <span>No</span>
-        </button>
-      </div>
-    </div>
-  );
-}

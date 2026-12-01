@@ -1,8 +1,8 @@
 'use client';
 
 import * as React from 'react';
-import { ThumbsDown, ThumbsUp } from 'lucide-react';
 import type { ToolComponentProps } from '@/tools/types';
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { getCurrencySymbol } from '@/tools/shared/currency';
 import { CURRENCY_CONVERSION_UNAVAILABLE_NOTE } from '@/tools/shared/currency-rates';
@@ -114,7 +114,6 @@ export function MarginAndVatCalculator({
   const [errors, setErrors] = React.useState<MarginVatFieldErrors>({});
   const [result, setResult] = React.useState<MarginVatResult | null>(null);
   const [copied, setCopied] = React.useState(false);
-  const [feedback, setFeedback] = React.useState<'yes' | 'no' | null>(null);
 
   const apply = (next: MarginVatInput) => {
     const validation = validateMarginVatInput(next, rates);
@@ -135,7 +134,6 @@ export function MarginAndVatCalculator({
     setErrors({});
     setResult(null);
     setCopied(false);
-    setFeedback(null);
   };
 
   const currencyNote = ratesStatus.available ? FX_NOTE : CURRENCY_CONVERSION_UNAVAILABLE_NOTE;
@@ -184,35 +182,7 @@ export function MarginAndVatCalculator({
           }}
         />
 
-        <div className="rounded-xl border border-border bg-muted/10 px-3.5 py-3">
-          <p className="text-xs font-medium text-accent">Did we solve your problem today?</p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            <button
-              type="button"
-              className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors ${
-                feedback === 'yes'
-                  ? 'border-primary bg-primary/10 text-primary'
-                  : 'border-border bg-white text-accent hover:bg-muted/30'
-              }`}
-              onClick={() => setFeedback('yes')}
-            >
-              <ThumbsUp className="h-3.5 w-3.5" />
-              Yes
-            </button>
-            <button
-              type="button"
-              className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors ${
-                feedback === 'no'
-                  ? 'border-primary bg-primary/10 text-primary'
-                  : 'border-border bg-white text-accent hover:bg-muted/30'
-              }`}
-              onClick={() => setFeedback('no')}
-            >
-              <ThumbsDown className="h-3.5 w-3.5" />
-              No
-            </button>
-          </div>
-        </div>
+                <CalculatorActionsBar mode="feedback-only" />
       </div>
     </section>
   );

@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, ChevronLeft, ChevronRight, Search, SearchX } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
+import { CatalogPageHero } from '@/components/catalog/CatalogPageHero';
+import { CatalogToolCard } from '@/components/catalog/CatalogToolCard';
 import { DirectoryCategoryMenu } from '@/components/tools/DirectoryCategoryMenu';
-import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { getPublicTools } from '@/server/catalog/tools';
 
 export const metadata: Metadata = {
@@ -50,54 +51,52 @@ export default async function ToolsPage({ searchParams }: ToolsPageProps) {
   const end = directory ? Math.min(directory.page * directory.limit, directory.total) : 0;
 
   return (
-    <div>
-      <section className="relative border-b border-border bg-gradient-to-br from-[#cfeeed] via-[#e7f6f4] to-[#f4f7f2]">
-        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <div className="absolute -bottom-24 -left-16 h-80 w-80 rounded-full bg-[radial-gradient(circle_at_32%_32%,#ffffff,hsl(177,42%,78%))]" />
-          <div className="absolute -right-20 top-6 h-72 w-72 rounded-full bg-[radial-gradient(circle_at_35%_30%,#ffffff,hsl(175,35%,84%))]" />
-          <div className="absolute bottom-10 right-[18%] h-40 w-40 rounded-full bg-[radial-gradient(circle_at_40%_40%,#ffffff,hsl(186,35%,86%))]" />
-        </div>
-        <Container className="relative z-10 py-10 sm:py-14">
-          <Breadcrumbs items={[{ label: 'All Tools' }]} />
-          <div className="mx-auto mt-8 max-w-3xl text-center">
-            <h1 className="text-4xl font-semibold tracking-tight text-accent sm:text-5xl">All tools</h1>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-              Search the directory by name, or narrow it to one category.
-            </p>
-          </div>
-
-          <form action="/tools" method="get" className="mx-auto mt-8 flex w-full max-w-3xl flex-col gap-3 sm:flex-row">
-            <div className="flex min-w-0 flex-1 flex-col rounded-2xl border border-border bg-white shadow-[0_18px_40px_-24px_rgba(22,60,67,0.55)] focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 sm:flex-row sm:items-center">
-              <label className="sr-only" htmlFor="tool-search">
-                Search tools
-              </label>
-              <div className="relative min-w-0 flex-1">
-                <Search className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-primary" aria-hidden="true" />
-                <input
-                  id="tool-search"
-                  name="q"
-                  defaultValue={q}
-                  placeholder="Search calculators, converters, and tools"
-                  className="h-14 w-full bg-transparent pl-14 pr-4 text-base text-foreground placeholder:text-muted-foreground focus:outline-none"
-                />
-              </div>
-              <DirectoryCategoryMenu
-                categories={directory?.categories.map((item) => ({ id: item.id, name: item.name, slug: item.slug })) ?? []}
-                value={selected ? category : ''}
+    <div className="catalog-page">
+      <CatalogPageHero
+        breadcrumbs={[{ label: 'All Tools' }]}
+        eyebrow="Directory"
+        title="All tools"
+        description="Search the directory by name, or narrow it to one category."
+      >
+        <form action="/tools" method="get" className="flex w-full flex-col gap-3 sm:flex-row">
+          <div className="flex min-w-0 flex-1 flex-col rounded-2xl border border-border bg-white p-1.5 shadow-[0_18px_40px_-24px_rgba(22,60,67,0.45)] transition-[border-color,box-shadow] duration-200 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 sm:flex-row sm:items-center">
+            <label className="sr-only" htmlFor="tool-search">
+              Search tools
+            </label>
+            <div className="relative min-w-0 flex-1">
+              <Search
+                className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-primary"
+                aria-hidden="true"
+              />
+              <input
+                id="tool-search"
+                name="q"
+                defaultValue={q}
+                placeholder="Search calculators, converters, and tools"
+                className="h-12 w-full rounded-xl border-0 bg-transparent pl-12 pr-4 text-base text-foreground placeholder:text-muted-foreground focus:outline-none"
               />
             </div>
-            <button
-              type="submit"
-              className="h-14 shrink-0 rounded-2xl bg-primary px-6 text-sm font-medium text-white hover:bg-[hsl(var(--primary-hover))]"
-            >
-              Search
-            </button>
-          </form>
+            <DirectoryCategoryMenu
+              categories={
+                directory?.categories.map((item) => ({
+                  id: item.id,
+                  name: item.name,
+                  slug: item.slug,
+                })) ?? []
+              }
+              value={selected ? category : ''}
+            />
+          </div>
+          <button
+            type="submit"
+            className="inline-flex h-12 shrink-0 items-center justify-center rounded-xl bg-primary px-6 text-sm font-semibold text-white transition-colors duration-200 hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 sm:h-[3.25rem]"
+          >
+            Search
+          </button>
+        </form>
+      </CatalogPageHero>
 
-        </Container>
-      </section>
-
-      <section className="bg-muted/30 py-10 sm:py-14">
+      <section className="bg-white py-10 sm:py-14 lg:py-16">
         <Container>
         {!directory ? (
           <div className="mx-auto flex max-w-lg flex-col items-center px-4 py-16 text-center sm:py-24">
@@ -145,26 +144,15 @@ export default async function ToolsPage({ searchParams }: ToolsPageProps) {
               {q ? ` for "${q}"` : ''}
               {selected ? ` in ${selected.name}` : ''}
             </p>
-            <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {directory.items.map((tool) => (
-                <li key={tool.id}>
-                  <Link
-                    href={`/tools/${tool.slug}`}
-                    className="flex h-full flex-col rounded-2xl border border-border bg-white p-4 shadow-xs transition-colors hover:border-primary/40"
-                  >
-                    <span className="flex items-start justify-between gap-3">
-                      <span className="font-semibold leading-snug text-accent">{tool.name}</span>
-                      <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-                    </span>
-                    {tool.shortDescription ? (
-                      <span className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
-                        {tool.shortDescription}
-                      </span>
-                    ) : null}
-                    {tool.categoryName ? (
-                      <span className="mt-auto pt-4 text-xs text-muted-foreground">{tool.categoryName}</span>
-                    ) : null}
-                  </Link>
+                <li key={tool.id} className="min-h-0">
+                  <CatalogToolCard
+                    name={tool.name}
+                    slug={tool.slug}
+                    shortDescription={tool.shortDescription}
+                    label={tool.categoryName}
+                  />
                 </li>
               ))}
             </ul>

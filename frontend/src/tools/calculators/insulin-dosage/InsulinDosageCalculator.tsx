@@ -1,9 +1,8 @@
 'use client';
 
 import * as React from 'react';
-import { Share2, ThumbsDown, ThumbsUp } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { InsulinDosageForm } from './InsulinDosageForm';
 import {
@@ -32,12 +31,6 @@ export function InsulinDosageCalculator({
   const [correctionOpen, setCorrectionOpen] = React.useState(true);
   const [copied, setCopied] = React.useState(false);
   const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-  const [feedback, setFeedback] = React.useState<'yes' | 'no' | null>(null);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const apply = (next: InsulinDosageInput) => {
     const validation = validateInsulinDosageInput(next);
@@ -56,7 +49,6 @@ export function InsulinDosageCalculator({
     setCorrectionOpen(true);
     setCopied(false);
     setShared(false);
-    setFeedback(null);
   };
 
   const handleClear = () => {
@@ -65,14 +57,13 @@ export function InsulinDosageCalculator({
     setResult(null);
     setCopied(false);
     setShared(false);
-    setFeedback(null);
   };
 
   const dirty = !inputsEqual(input, baseline);
   const pageUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}/tools/${metadata.slug}`
-      : `/tools/${metadata.slug}`;
+      : '/tools/' + metadata.slug;
 
   const summary = [
     metadata.title,
@@ -88,24 +79,6 @@ export function InsulinDosageCalculator({
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     }
-  };
-
-  const handleShare = async () => {
-    if (canShare) {
-      try {
-        await navigator.share({
-          title: metadata.title,
-          text: 'Educational insulin dosage arithmetic helper',
-          url: pageUrl,
-        });
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2000);
-        return;
-      } catch {
-        // fall through
-      }
-    }
-    await handleCopy();
   };
 
   return (
@@ -141,83 +114,17 @@ export function InsulinDosageCalculator({
           onChange={apply}
         />
 
-        <div className="grid grid-cols-[auto_auto_1fr] gap-3 border-t border-border pt-4">
-          <button
-            type="button"
-            onClick={() => void handleCopy()}
-            className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-border bg-white p-3.5 text-center transition-colors hover:bg-muted/20 active:scale-[0.99]"
-          >
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-white shadow-xs text-xs font-bold">
-              {copied ? '✓' : '⧉'}
-            </div>
-            <span className="text-xs font-semibold text-accent">
-              {copied ? 'Copied!' : 'Copy link'}
-            </span>
-          </button>
-          <button
-            type="button"
-            onClick={() => void handleShare()}
-            className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-border bg-white p-3.5 text-center transition-colors hover:bg-muted/20 active:scale-[0.99]"
-          >
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-rose-500 text-white shadow-xs">
-              <Share2 className="h-4 w-4" />
-            </div>
-            <span className="text-xs font-semibold text-accent">
-              {shared ? 'Shared' : 'Share result'}
-            </span>
-          </button>
-          <div className="flex flex-col gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              className="h-10 w-full justify-center rounded-xl border-border text-xs font-semibold text-accent hover:bg-muted/30"
-              onClick={handleReload}
-            >
-              Reload calculator
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              className="h-10 w-full justify-center rounded-xl border-border text-xs font-semibold text-accent hover:bg-muted/30 disabled:opacity-40"
-              onClick={handleClear}
-              disabled={!dirty && !result}
-            >
-              Clear all changes
-            </Button>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
-          <p className="text-sm text-muted-foreground">
-            Did we solve your problem today?
-          </p>
-          <div className="flex gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className={`rounded-lg text-xs ${
-                feedback === 'yes' ? 'border-primary bg-primary/10' : ''
-              }`}
-              onClick={() => setFeedback('yes')}
-            >
-              <ThumbsUp className="mr-1.5 h-3.5 w-3.5" />
-              Yes
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className={`rounded-lg text-xs ${
-                feedback === 'no' ? 'border-primary bg-primary/10' : ''
-              }`}
-              onClick={() => setFeedback('no')}
-            >
-              <ThumbsDown className="mr-1.5 h-3.5 w-3.5" />
-              No
-            </Button>
-          </div>
-        </div>
+                <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          shareText="Educational insulin dosage arithmetic helper"
+          copyText={summary}
+          onReload={handleReload}
+          onClear={handleClear}
+          clearDisabled={!dirty && !result}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+        />
       </div>
     </section>
   );

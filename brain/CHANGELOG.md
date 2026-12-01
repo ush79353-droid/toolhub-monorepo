@@ -2,6 +2,42 @@
 
 Screenshot-first Everyday Life tool (`HeliumBalloonsCalculator`, slug `helium-balloons-calculator`, catalog `6af46f19a27d8d1d4e990da1`, pillar null). Archimedes buoyancy; sphere/ellipsoid/custom volume; presets 9–36 in; He/H₂/N₂/custom densities; envelope+attachment mass; optional lift margin; advanced T/P ideal-gas density scale; altitude explanation without invented ceiling; H₂ flammability + person-lift safety; guide/25 FAQs. Fixtures: 1 m He + 50 g envelope ≈0.503 kg net; 1 kg payload → 2 balloons; 10 g net → 100 balloons/kg. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
 
+## 2026-12-01 — OMEGA 70-batch ultimate repair / QA / finalization
+
+Verified the latest 70 Completed calculators end-to-end. Live Mongo already had the historical 29 `isDeveloped=false` rows corrected (`NOOP_ALREADY_CORRECT`); root cause documented as prior `saveDevelopmentAudit` FS false-negative wipes (guard present). SIR Model confirmed present (`SirModelCalculator`). Archival vaccine/COVID warnings accepted; SAPS/Vision title aliases accepted. Executed formula tests (58 PASS / 12 archival N/A), frontend+backend builds, 70 route smokes, and interactive SSR coverage (deep APACHE II + SIR + Australia archival). Repaired CalculatorActionsBar codemod leftovers (`FeedbackRow` stubs, missing `dirty`, `metadata.name`→`title`, Button `asChild` typing, ISS/pediatric BP/prescription-refill TS). Evidence: `brain/reports/OMEGA-70-BATCH-*`. Local commits only — no GitHub sync.
+
+## 2026-12-01 — Tool sidebar: same-category card + discover card
+
+Tool detail right rail keeps the original same-category “More {group} tools” card, and adds a **separate** card below — “More tools to try” — with up to 6 random active tools from other categories (`discoverTools` via Mongo `$sample`). Discover card shows tool names only (no category labels). Reshuffles each reload.
+
+## 2026-12-01 — Public Scroll to Top button
+
+Added `ScrollToTopButton` (fixed bottom-right primary FAB) to the public website shell `(website)/layout.tsx`. Appears after ~480px scroll; smooth scroll respects `prefers-reduced-motion`. Not mounted on `/embed`.
+
+## 2026-11-30 — CalculatorActionsBar full catalog rollout (`FE-ACTIONS-01`)
+
+Rolled shared `CalculatorActionsBar` to **all 1411** calculator modules. Hardcoded “Did we solve / Was this helpful?” strips removed (`hard: 0`). Tools with prior Copy/Share/Reload/Clear use `full` mode; others get `feedback-only` (slug + Mongo). Vaccine queues use archive factory; imperial-to-metric inherits imperial Results. Admin `/admin/tool-feedback` unchanged. Temporary codemod scripts lived outside the repo and were deleted after verify.
+
+## 2026-11-30 — Tool feedback Yes/No → Mongo + admin
+
+Persisted “Did we solve your problem today?” votes: `ToolFeedbackVote` + `ToolFeedbackStat` (`backend/src/modules/feedback/*`). Public `POST /catalog/tools/:slug/feedback` via Server Action; admin `GET /admin/tools/feedback` + `/admin/tool-feedback` per-tool Yes/No table. `CalculatorActionsBar` submits when `toolSlug` is set (or path slug fallback).
+
+## 2026-11-30 — Shared CalculatorActionsBar (BMI Kids first)
+
+Extracted reusable Copy link / Share result / Reload calculator / Clear all changes + Yes/No feedback strip to `frontend/src/tools/shared/CalculatorActionsBar.tsx` (design-system secondary Reload, lucide Copy/Check, optional `localStorage` feedback). Wired first on BMI Calculator for Kids (`bmi-kids`) as the visual/behavior reference for rollout to remaining tools. Medical privacy: URL-only share/copy.
+
+## 2026-11-30 — Hide tool-page dummy ads
+
+Set `ADS_DISPLAY_MODE` to `disabled` so placeholder AdSlots no longer appear on `/tools/[slug]`. Placement wiring remains for a future turn-on.
+
+## 2026-11-30 — Catalog pages UI redesign (`FE-CATALOG-01`)
+
+Matched `/categories`, `/categories/[slug]`, and `/tools` to the homepage design system: shared `CatalogPageHero` / `CatalogToolCard` / `CatalogCategoryCard`, pillar jump chips on category detail, premium tool grids. Preserved catalog APIs and navigation. ESLint clean on touched files. Temporary files cleaned: YES.
+
+## 2026-11-30 — Homepage UI/UX redesign (`FE-HOME-01`)
+
+Premium public homepage rebuild: modular `HomeHero` / categories / About product preview / popular tools; large search with Search CTA; recent calculator chips; shared header/footer polish. Preserved catalog counts, featured tools, suggest search, Share/Explore. Verified in browser at 320/375/768/1280 (no horizontal overflow after header fix); eslint clean on touched files; full `tsc` still fails on pre-existing unrelated calculator `ToolMetadata.name` errors. Temporary files cleaned: YES (none created in-repo).
+
 ## 2026-11-30 — Harry Potter Currency Calculator
 
 Screenshot-first Everyday Life tool (`HarryPotterCurrencyCalculator`, slug `harry-potter-currency-calculator`, catalog `6af46f19a27d8d1d4e990da0`, pillar null). Exact wizarding ratios 1G=17S=493K, 1S=29K; bigint Knuts base; mixed purse + one-denomination modes; normalize (0≤S<17, 0≤K<29); exact rationals + rounded decimal display; conversion table; copy/share; original guide/25 FAQs; non-affiliation + No FX. Fixtures: 2G+5S+10K=1141; 35S+60K→2G 3S 2K; 986→2G. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
@@ -518,6 +554,106 @@ Screenshot-first ideal boost model (`BoostHorsepowerCalculator`, slug `boost-hor
 
 Screenshot-first Crouch formula tool (`BoatSpeedCalculator`, slug `boat-speed-calculator`, catalog `6af46f19a27d8d1d4e990dbe`). S=C√(P/D) in mph/hp/lb; reverse P/D/C; power/displacement/speed units; horsepower comparison chart; guide/FAQ. **No FX**. Registry + tools/embed allowlists; Mongo `isDeveloped: true`; **indexable** false. Example: 3000 hp · 6000 lb · C=150 → ≈106.07 mph. Tests 20/20.
 
+## 2026-11-28 — Sepsis Calculator (Sepsis-3 Criteria)
+
+Screenshot-first Sepsis-3 decision screen (`Sepsis3Calculator`, slug `sepsis-calculator-sepsis-3-criteria`, catalog `6af46f12a27d8d1d4e990322`). qSOFA/SOFA bands, vasopressors, lactate ≤2 vs &gt;2; links to qSOFA+SOFA tools; **No FX**. Mongo active; **indexable** false. Commits `031c12fe` / `1dd37478` / integration.
+
+## 2026-11-28 — SCORAD Calculator
+
+Screenshot-first SCORAD (`ScoradCalculator`, slug `scorad-calculator-scoring-atopic-dermatitis`, catalog `6af46f12a27d8d1d4e990321`). Rule-of-nines regional %; six intensity 0–3; pruritus/insomnia 0–10; A/5+7B/2+C max 103; mild/moderate/severe; **No FX**. Mongo active; **indexable** false. Commits `4ac48bb9` / `b09120db` / integration.
+
+## 2026-11-28 — SAPS II Calculator
+
+Screenshot-first Le Gall SAPS II (`SapsIiCalculator`, slug `saps-ii-calculator-simplified-acute-physiology-ii-score-calculator`, catalog `6af46f12a27d8d1d4e990320`). Full point table; conditional PaO₂/FiO₂; BUN/urea; mortality logit; default scheduled surgical; **No FX**. Mongo active; **indexable** false. Commits `207bbf86` / `7859d050` / integration.
+
+## 2026-11-28 — Revised Trauma Score Calculator
+
+Screenshot-first Champion weighted RTS (`RevisedTraumaScoreCalculator`, slug `revised-trauma-score-calculator`, catalog `6af46f12a27d8d1d4e99031f`). GCS/SBP/RR coded 0–4; weighted 0.9368/0.7326/0.2908; 4/4/4→7.8408; triage sum noted; **No FX**. Mongo active; **indexable** false. Commits `7eaea363` / `0b02b886` / integration.
+
+## 2026-11-28 — Reopening Calculator – Coronavirus
+
+Archival COVID reopening page (`ReopeningCoronavirusCalculator`, slug `reopening-calculator-coronavirus`, catalog `6af46f12a27d8d1d4e99033e`). Unavailable notice + related SIR link; no inputs/engine; **No FX**. Mongo active; **indexable** false. Commits `e6577289` / `22cef5fc` / integration.
+
+## 2026-11-28 — qSOFA Score Calculator
+
+Screenshot-first Sepsis-3 qSOFA (`QsofaScoreCalculator`, slug `qsofa-score-calculator`, catalog `6af46f12a27d8d1d4e99031e`). GCS&lt;15 / RR≥22 / SBP≤100; 0–3; cut-point fixtures; unset until complete; **No FX**. Mongo active; **indexable** false. Commits `e04acb6a` / `2c69407a` / integration.
+
+## 2026-11-28 — Pediatric GFR Calculator
+
+Screenshot-first legacy pediatric eGFR card (`PediatricGfrCalculator`, slug `pediatric-gfr-calculator-glomerular-filtration-rate`, catalog `6af46f12a27d8d1d4e990332`). Bedside 0.413×ht/SCr (100/1→41.3); CKiD CysC-only; combined Cr+CysC+BUN; partial inputs hide incomplete methods; **not U25**; **No FX**. Mongo active; **indexable** false. Commits `4ddcc25b` / `6f2ae4f9` / integration.
+
+## 2026-11-28 — Pediatric Blood Volume Calculator
+
+Screenshot-first age-factor TBV (`PediatricBloodVolumeCalculator`, slug `pediatric-blood-volume-calculator`, catalog `6af46f12a27d8d1d4e990331`). Weight × 100/85/75/70/65 mL/kg; default child &gt;3 mo; ranges noted; **No FX**. Mongo active; **indexable** false. Commits `ecf9a973` / `90b44d1c` / integration.
+
+## 2026-11-28 — Pediatric Blood Transfusion Volume Calculator
+
+Screenshot-first Davies factor-of-3 volume (`PediatricBloodTransfusionVolumeCalculator`, slug `pediatric-blood-transfusion-volume-calculator`, catalog `6af46f12a27d8d1d4e990330`). Weight kg/lb, ΔHb g/dL, product Hct % → mL; 10×1×3/0.60=50; reject Hct≤0; **No FX**. Mongo active; **indexable** false. Commits `5d350b4c` / `6553c3ae` / integration.
+
+## 2026-11-28 — Pediatric Blood Pressure Calculator
+
+Screenshot-first pediatric BP percentiles (`PediatricBloodPressureCalculator`, slug `pediatric-blood-pressure-calculator`, catalog `6af46f12a27d8d1d4e99032f`). Age mos/years, sex, height cm/in, SBP/DBP; CDC height → nearest AAP 2017 height column; age-interpolated Gaussian μ/σ; independent SBP/DBP percentiles; ≥13 y absolute adolescent category rules; infant &lt;12 mo rejected; **No FX**. Mongo active; **indexable** false. Commits `d8865a25` / `3a5ba1a4` / integration.
+
+## 2026-11-28 — PECARN Calculator
+
+Screenshot-first PECARN ciTBI rule (`PecarnCalculator`, slug `pecarn-calculator`, catalog `6af46f12a27d8d1d4e99032e`). Age &lt;2 / ≥2 trees; high then intermediate; observation vs CT for intermediate; incomplete ≠ low risk; **No FX**. Mongo active; **indexable** false. Commits `6f8a2412` / `47544034` / integration.
+
+## 2026-11-28 — Pack Year Calculator
+
+Screenshot-first pack-years (`PackYearCalculator`, slug `pack-year-calculator`, catalog `6af46f12a27d8d1d4e990301`). cigs/day × years ÷ pack size (default 20); collapsed pack details; 10/20y → 10; **No FX**. Mongo active; **indexable** false. Commits `7968060b` / `271eac96` / integration.
+
+## 2026-11-28 — NNT Calculator
+
+Screenshot-first NNT/NNH (`NntCalculator`, slug `nnt-calculator`, catalog `6af46f12a27d8d1d4e99033d`). Percent or counts; ARR; ceil(1/ARR); equal risks undefined; 20% vs 10% → NNT 10; **No FX**. Mongo active; **indexable** false. Commits `3b690867` / `91df4ae6` / integration.
+
+## 2026-11-28 — NIH Stroke Scale Calculator
+
+Screenshot-first NIHSS (`NihStrokeScaleCalculator`, slug `nih-stroke-scale-calculator`, catalog `6af46f12a27d8d1d4e99031d`). 15 items; Select defaults; all-normal 0; max 42; UN excluded; bands 0/1–4/5–15/16–20/21–42; **No FX**. Mongo active; **indexable** false. Commits `aed893d9` / `65c6d89e` / integration.
+
+## 2026-11-28 — Newborn Hyperbilirubinemia Assessment Calculator
+
+Screenshot-first historical AAP 2004 thresholds (`NewbornHyperbilirubinemiaCalculator`, slug `newborn-hyperbilirubinemia-assessment-calculator`, catalog `6af46f12a27d8d1d4e99032d`). Biligram knots; lower/medium/higher tiers; graph toggle; not AAP 2022; 45 h fixture within 0.2 of Omni 14.61/21.66; **No FX**. Mongo active; **indexable** false. Commits `7c8d2251` / `660f60a6` / integration.
+
+## 2026-11-28 — NEDOCS Calculator
+
+Screenshot-first Weiss NEDOCS (`NedocsCalculator`, slug `nedocs-calculator`, catalog `6af46f12a27d8d1d4e99031c`). Seven inputs; 0.93 admit boarding / 5.64 WR wait (Weiss binding); zero beds undefined; hrs|min; **No FX**. Mongo active; **indexable** false. Commits `7f74b6a4` / `338f79a6` / integration.
+
+## 2026-11-28 — Mortality Rate Calculator
+
+Screenshot-first epidemiology rates (`MortalityRateCalculator`, slug `mortality-rate-calculator`, catalog `6af46f12a27d8d1d4e99033c`). Crude/specific ×K; infant ×1k; maternal ×100k; proportionate %; zero denom undefined; **No FX**. Mongo active; **indexable** false. Commits `2d8d87a0` / `de54db83` / integration.
+
+## 2026-11-28 — MEWS Score Calculator
+
+Screenshot-first surgical six-parameter MEWS with urine (`MewsScoreCalculator`, slug `mews-score-calculator`, catalog `6af46f12a27d8d1d4e99031b`). Gardner-Thorpe 2006 Table 1; normal → 0; AVPU voice → +1; **No FX**. Mongo active; **indexable** false. Commits `499044b9` / `aab87279` / integration.
+
+## 2026-11-28 — Max Vaccine Immunity Calculator
+
+Screenshot-first historical primary-series estimator (`MaxVaccineImmunityCalculator`, slug `max-vaccine-immunity-calculator`, catalog `6af46f12a27d8d1d4e99033b`). Brands + CDC +14 d; Pfizer 21→day 35; Moderna 42; J&J 14; AZ requires dose-2 date; **No FX**. Mongo active; **indexable** false. Commits `1359daf2` / `eae90f80` / integration.
+
+## 2026-11-28 — Mask vs. No Mask Calculator
+
+Screenshot-first historical educational mask model (`MaskVsNoMaskCalculator`, slug `mask-vs-no-mask-calculator`, catalog `6af46f12a27d8d1d4e99033a`). Re=R0(1−pε)²; cotton ε=80%; fixture R0=2.5 p=100% → Re 0.1, ~20 protected, 1 life @ 5% CFR; zero p/ε identical curves; **No FX**. Mongo active; **indexable** false. Commits `6cebc760` / `75458dd4` / integration.
+
+## 2026-11-28 — Maintenance Fluids Calculator
+
+Screenshot-first educational Holliday–Segar + 4–2–1 (`MaintenanceFluidsCalculator`, slug `maintenance-fluids-calculator`, catalog `6af46f12a27d8d1d4e99032c`). Weight kg|lb; daily mL/24h; hourly 4–2–1 (not daily÷24); educational 20 mL/kg bolus; fixture 20 kg → 1500 / 60; **No FX**. Mongo active; **indexable** false. Commits `35c6ff4e` / `d65323f7` / integration.
+
+## 2026-11-28 — APACHE II Calculator
+
+Screenshot-first educational Knaus APACHE II (`ApacheIiCalculator`, slug `apache-ii-calculator`, catalog `6af46f12a27d8d1d4e990316`). APS+age+chronic health; FiO₂ branch PaO₂/A–a; acute RF doubles Cr; normal age&lt;45 → 0; **No FX**. Mongo active; **indexable** false. Commits `efa662ee` / `5949c1dc` / integration.
+
+## 2026-11-28 — Alvarado Score Calculator
+
+Screenshot-first educational MANTRELS Alvarado score (`AlvaradoScoreCalculator`, slug `alvarado-score-calculator`, catalog `6af46f12a27d8d1d4e990315`). Signs/symptoms/labs; unanswered fever/WBC radios ≠ normal; all-positive → 10; **No FX**. Mongo active; **indexable** false. Commits `ab0969fa` / `c423f89a` / integration.
+
+## 2026-11-28 — Adjusted Age Calculator
+
+Screenshot-first educational preterm corrected age (`AdjustedAgeCalculator`, slug `adjusted-age-calculator`, catalog `6af46f12a27d8d1d4e990325`). GA or due-date method; chronological mos/days; due+18/22 calendar months; fixture 32w/12w → 4w adjusted; **No FX**. Mongo active; **indexable** false. Commits `c9c7d53b` / `3d6f480d` / integration.
+
+## 2026-11-28 — 20/20 Vision Calculator for 2020
+
+Screenshot-first educational CONSTANCES lifestyle risk (`Vision2020Calculator`, slug `2020-vision-calculator-for-2020`, catalog `6af46f12a27d8d1d4e990340`). Omni-aligned diet sum / get_sport / get_risk + heavy alcohol; healthy defaults SCORE 0; share URL only; **No FX**. Registry + backend allowlist; Mongo active/developed; **indexable** false. Commits `1da183fc` / `17625987` / (integration).
+
 ## 2026-11-25 — RSBI Calculator - Rapid Shallow Breathing Index
 
 Screenshot-first educational RSBI (`RsbiCalculator`, slug `rsbi-calculator-rapid-shallow-breathing-index`, catalog `6af46f12a27d8d1d4e9902f0`). RSBI = f / VT(L); fixture 20/400 mL → 50; share URL only; **No FX**. Registry + backend allowlist; Mongo active/developed; **indexable** false.
@@ -981,7 +1117,7 @@ DataForSEO still drops calculator and converter from names such as 3x Rent Calcu
 - **Mongo:** `6af46f12a27d8d1d4e9902f5`; `tool:assign --set-active` blocked (querySrv EBADRESP / direct host selection timeout). `indexable` unchanged (false).
 - **Commits:** 91701e85 / 48dd451a / (integration this commit)
 - **Verify:** `npx tsx …/audit-score/calculation.test.ts` → ok (fixture total 2).
-  ﻿## 2026-11-25 — Mean Airway Pressure Calculator
+  ## 2026-11-25 — Mean Airway Pressure Calculator
 
 Screenshot-first educational Pmean (`MeanAirwayPressureCalculator`, slug `mean-airway-pressure-calculator`, catalog `6af46f12a27d8d1d4e9902ea`). Pmean = PEEP + k(PIP−PEEP)(Ti/Ttot); frequency Ttot=60/f; reject Ti>Ttot; **No FX**. Fixture PEEP **5** · PIP **25** · k **1** · duty **0.25** → **10**.
 
@@ -8564,3 +8700,46 @@ A campaign turn held by a published or approved draft now starts the next queued
 - **Summary:** Shipped FENa on existing catalog slug `fena-calculator-fractional-excretion-of-sodium` (`FenaCalculator`, catalog `6af46f12a27d8d1d4e9902d0`). Screenshot-first blank serum/urine Cr+Na; FENa=100×(UNa×SCr)/(SNa×UCr); educational bands with diuretic/CKD limits; share URL only. **No FX**. Activated via `tool:assign --set-active`; **indexable** preserved false.
 - **Example:** SCr 2 · SNa 140 · UCr 100 · UNa 70 → FENa **1%**.
 - **Important Files:** `frontend/src/tools/calculators/fena/*`, registry keys/index/details, `tool.key.ts`, brain docs.
+
+## 2026-11-28 — APGAR Score Calculator (continuous Pending resume)
+
+- **Summary:** Shipped APGAR Score on catalog slug `apgar-score-calculator` (`ApgarScoreCalculator`, `6af46f12a27d8d1d4e990326`). Screenshot-first five radio groups; sum 0–10; unanswered ≠ zero; pulse 2 pts at ≥100 bpm (primary standard). **No FX**. `tool:assign --set-active`; **indexable preserved false**.
+- **Commits:** `f6a38b7f` / `0e0a0928` / (integration)
+
+## 2026-11-28 — Baby Eye Color Calculator (continuous Pending)
+
+- **Summary:** Shipped Baby Eye Color on `baby-eye-color-calculator` (`BabyEyeColorCalculator`, `6af46f12a27d8d1d4e990327`). 3-allele Mendelian B>G>b; default brown×brown 75/18.75/6.25; blue×blue 100%. **No FX**. `tool:assign --set-active`; indexable false preserved.
+- **Commits:** `b8529f5b` / `023f2477` / (integration)
+
+## 2026-11-28 — Baby Formula Calculator (continuous Pending)
+
+- **Summary:** Shipped Baby Formula on `baby-formula-calculator` (`BabyFormulaCalculator`, `6af46f12a27d8d1d4e990328`). NHMRC/Stanford-style mL/kg bands; fixture 2 mo × 5 kg → 750 mL/day. **No FX**. `tool:assign --set-active`; indexable false preserved.
+- **Commits:** `c8c4ca71` / `bf172d4d` / (integration)
+
+## 2026-11-28 — Baby's Milk Intake Calculator
+
+- Shipped `babys-milk-intake-calculator` (`BabysMilkIntakeCalculator`, `6af46f12a27d8d1d4e990329`). Table factors win over Omni example conflict. Commits `368210be`/`b1a8a356`/(integ).
+
+## 2026-11-28 — Biden's Vaccine Plan Calculator (archival)
+
+- Shipped `bidens-vaccine-plan-calculator` (`BidensVaccinePlanCalculator`, `6af46f12a27d8d1d4e990305`). Article-only archival notice; no live math. Commits `55de0c04`/`69b0b0ce`/(integ).
+
+## 2026-11-28 — Coronavirus Swiss Cheese
+
+- Shipped `coronavirus-protection-swiss-cheese-model` (`CoronavirusSwissCheeseCalculator`, `6af46f12a27d8d1d4e990333`). Qualitative layers only. `cf00a37d`/`0ee83c22`/(integ).
+
+## 2026-11-28 — COVID-19 Mortality Risk
+
+- Shipped `covid-19-mortality-risk-calculator` (`Covid19MortalityRiskCalculator`, `6af46f12a27d8d1d4e990334`). China CDC marginal CFRs only. `190c940f`/`30f60cc8`/(integ).
+
+## 2026-11-28 — COVID-19 Vaccine Production (archival)
+
+- `covid-19-vaccine-production-calculator` / `Covid19VaccineProductionCalculator` / `6af46f12a27d8d1d4e990306`. `028a1268`/`faa540b6`/(integ).
+
+## 2026-11-28 — Denver HIV Risk Score
+
+- `denver-hiv-risk-score-calculator` / `DenverHivRiskScoreCalculator` / `6af46f12a27d8d1d4e990335`. Fixture 37/moderate/0.99%. `533fd9df`/`9d67263e`/(integ).
+
+## 2026-11-28 — DUDIT Calculator
+
+- `dudit-calculator` / `DuditCalculator` / `6af46f12a27d8d1d4e9902fc`. Berman cuts ≥6 M / ≥2 F; ≥25 dependence. `203347b2`/`8e05f32c`/(integ).

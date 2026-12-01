@@ -1,0 +1,113 @@
+'use client';
+
+import * as React from 'react';
+import type { ToolComponentProps } from '@/tools/types';
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
+import { BabyEyeColorForm } from './BabyEyeColorForm';
+import {
+  createDefaultInput,
+  createEmptyInput,
+  inputsEqual,
+  type BabyEyeColorFieldErrors,
+  type BabyEyeColorInput,
+  type BabyEyeColorResult,
+} from './types';
+import { validateBabyEyeColorInput } from './validation';
+
+export function BabyEyeColorCalculator({
+  metadata,
+  className = '',
+  presentation = 'default',
+  headerActions,
+}: ToolComponentProps) {
+  const isEmbed = presentation === 'embed';
+  const initial = createDefaultInput();
+  const initialValidation = validateBabyEyeColorInput(initial);
+  const [baseline, setBaseline] = React.useState(() => initial);
+  const [input, setInput] = React.useState(() => initial);
+  const [errors, setErrors] = React.useState<BabyEyeColorFieldErrors>(
+    () => initialValidation.errors,
+  );
+  const [result, setResult] = React.useState<BabyEyeColorResult | null>(
+    () => initialValidation.result,
+  );
+  const [copied, setCopied] = React.useState(false);
+  const [shared, setShared] = React.useState(false);
+
+  const apply = (next: BabyEyeColorInput) => {
+    const validation = validateBabyEyeColorInput(next);
+    setInput(next);
+    setErrors(validation.errors);
+    setResult(validation.result);
+  };
+
+  const handleReload = () => {
+    const fresh = createDefaultInput();
+    const validation = validateBabyEyeColorInput(fresh);
+    setInput(fresh);
+    setBaseline(fresh);
+    setErrors(validation.errors);
+    setResult(validation.result);
+    setCopied(false);
+    setShared(false);
+  };
+
+  const handleClear = () => {
+    const fresh = createEmptyInput();
+    const validation = validateBabyEyeColorInput(fresh);
+    setInput(fresh);
+    setErrors(validation.errors);
+    setResult(validation.result);
+    setCopied(false);
+    setShared(false);
+  };
+
+  const dirty = !inputsEqual(input, baseline);
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? `${window.location.origin}/tools/${metadata.slug}`
+      : '/tools/' + metadata.slug;
+
+  const summaryLines = [
+    'Baby Eye Color Calculator',
+    '',
+    'Educational 3-allele model — not a genetic test.',
+  ];
+  if (result) {
+    summaryLines.push(
+      '',
+      `Brown: ${result.brownPercent}%`,
+      `Green: ${result.greenPercent}%`,
+      `Blue: ${result.bluePercent}%`,
+    );
+  }
+  summaryLines.push('', pageUrl, '', 'Omega Calculators');
+  const summary = summaryLines.join('\n');
+
+  return (
+    <div className={className}>
+      {!isEmbed && headerActions ? (
+        <div className="mb-3 flex justify-end">{headerActions}</div>
+      ) : null}
+
+      <BabyEyeColorForm
+        input={input}
+        errors={errors}
+        result={result}
+        onChange={apply}
+      />
+
+            <CalculatorActionsBar
+        toolSlug={metadata.slug}
+        shareUrl={pageUrl}
+        shareTitle={metadata.title}
+        shareText={metadata.title}
+        copyText={summary}
+        onReload={handleReload}
+        onClear={handleClear}
+        clearDisabled={!dirty && !copied}
+        feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+      />
+    </div>
+  );
+}

@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import {
   DEFAULT_COLOR,
@@ -196,7 +197,8 @@ export function ColorConverter({
             }}
           />
         </ColorForm>
-      </div>
+            <CalculatorActionsBar mode="feedback-only" toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`} />
+</div>
     </section>
   );
 }

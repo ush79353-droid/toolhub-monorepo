@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 import { AppError } from '../../middleware/error.middleware';
 import type { SaveToolAuditInput } from '../../validation/tool-audit.schema';
+import { isApprovedComponentKey } from './tool.key';
 import { Tool } from './tool.model';
 import { ToolAudit, type IToolAudit } from './tool-audit.model';
 
@@ -160,8 +161,31 @@ export async function saveDevelopmentAudit(input: SaveToolAuditInput): Promise<S
   const updateIds = new Set(input.updates.map((item) => item.id));
   const ops: mongoose.AnyBulkWriteOperation[] = [];
 
+  // Guard: refuse isDeveloped=false regressions for tools that already have an
+  // approved componentKey. Filesystem/manifest audits can false-negative (stale
+  // scan, export alias, unavailable index) and previously wiped developed flags
+  // without touching updatedAt (timestamps: false).
+  const falseUpdateIds = input.updates
+    .filter((item) => item.isDeveloped === false && mongoose.isValidObjectId(item.id))
+    .map((item) => item.id);
+  const protectedIds = new Set<string>();
+  if (falseUpdateIds.length > 0) {
+    const candidates = await Tool.find({ _id: { $in: falseUpdateIds } })
+      .select('componentKey')
+      .lean<{ _id: { toString(): string }; componentKey?: string }[]>();
+    for (const doc of candidates) {
+      const key = (doc.componentKey ?? '').trim();
+      if (key && isApprovedComponentKey(key)) {
+        protectedIds.add(String(doc._id));
+      }
+    }
+  }
+
   for (const update of input.updates) {
     if (!mongoose.isValidObjectId(update.id)) continue;
+    if (update.isDeveloped === false && protectedIds.has(update.id)) {
+      continue;
+    }
     ops.push({
       updateOne: {
         filter: { _id: update.id, isDeveloped: { $ne: update.isDeveloped } },

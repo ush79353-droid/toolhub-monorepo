@@ -1,10 +1,8 @@
 'use client';
 
 import * as React from 'react';
-import { Share2, ThumbsDown, ThumbsUp } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import { convertCurrency } from '@/tools/shared/convert-currency';
 import { getCurrencySymbol, type SupportedCurrency } from '@/tools/shared/currency';
 import {
@@ -51,17 +49,10 @@ export function RdCalculator({
   const [input, setInput] = React.useState<RdInput>(() => defaults);
   const [errors, setErrors] = React.useState<RdFieldErrors>({});
   const [result, setResult] = React.useState<RdResult | null>(null);
-  const [copied, setCopied] = React.useState(false);
   const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-  const [feedback, setFeedback] = React.useState<'yes' | 'no' | null>(null);
   const [conversionError, setConversionError] = React.useState<string | null>(
     null,
   );
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   React.useEffect(() => {
     const validation = validateRdInput(input, rates);
@@ -146,9 +137,7 @@ export function RdCalculator({
     setErrors({});
     setResult(null);
     setConversionError(null);
-    setCopied(false);
     setShared(false);
-    setFeedback(null);
   };
 
   const handleClear = () => {
@@ -157,9 +146,7 @@ export function RdCalculator({
     setErrors({});
     setResult(null);
     setConversionError(null);
-    setCopied(false);
     setShared(false);
-    setFeedback(null);
   };
 
   const dirty = !inputsEqual(input, baseline);
@@ -178,24 +165,6 @@ export function RdCalculator({
         currencyNote,
       ].join('\n')
     : '';
-
-  const handleShare = async () => {
-    if (!summary) return;
-    if (canShare) {
-      try {
-        await navigator.share({ title: metadata.title, text: summary });
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2000);
-        return;
-      } catch {
-        // fall through
-      }
-    }
-    if (await copyTextToClipboard(summary)) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    }
-  };
 
   return (
     <section
@@ -244,70 +213,17 @@ export function RdCalculator({
         />
         <RdResults result={result} />
 
-        <div className="grid grid-cols-[auto_auto_1fr] gap-3 border-t border-border pt-4">
-          <button
-            type="button"
-            onClick={() => void handleShare()}
-            disabled={!summary}
-            className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-border bg-white p-3.5 text-center transition-colors hover:bg-muted/20 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-rose-500 text-white shadow-xs">
-              <Share2 className="h-4 w-4" />
-            </div>
-            <span className="text-xs font-semibold text-accent">
-              {shared || copied ? 'Shared' : 'Share result'}
-            </span>
-          </button>
-          <div className="col-span-2 flex flex-col gap-2 sm:col-span-1">
-            <Button
-              type="button"
-              variant="outline"
-              className="h-10 w-full justify-center rounded-xl border-border text-xs font-semibold text-accent hover:bg-muted/30"
-              onClick={handleReload}
-            >
-              Reload calculator
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              className="h-10 w-full justify-center rounded-xl border-border text-xs font-semibold text-accent hover:bg-muted/30"
-              disabled={!dirty && !result}
-              onClick={handleClear}
-            >
-              Clear all changes
-            </Button>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted/20 px-3 py-2 text-xs text-muted-foreground">
-          <span>Did we solve your problem today?</span>
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setFeedback('yes')}
-              className={`flex items-center gap-1 rounded-md border px-2 py-1 transition-colors ${
-                feedback === 'yes'
-                  ? 'border-primary bg-primary text-white'
-                  : 'border-border bg-white text-muted-foreground hover:text-foreground'
-              }`}
-            >
-              <ThumbsUp className="h-3 w-3" />
-              <span>Yes</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setFeedback('no')}
-              className={`flex items-center gap-1 rounded-md border px-2 py-1 transition-colors ${
-                feedback === 'no'
-                  ? 'border-primary bg-primary text-white'
-                  : 'border-border bg-white text-muted-foreground hover:text-foreground'
-              }`}
-            >
-              <ThumbsDown className="h-3 w-3" />
-              <span>No</span>
-            </button>
-          </div>
-        </div>
+                <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareTitle={metadata.title}
+          shareText={metadata.title}
+          copyText={summary}
+          onReload={handleReload}
+          onClear={handleClear}
+          clearDisabled={!dirty && !result}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+        />
       </div>
     </section>
   );

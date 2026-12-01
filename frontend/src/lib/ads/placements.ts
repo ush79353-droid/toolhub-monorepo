@@ -2,10 +2,11 @@ import type { AdDisplayMode, AdPlacementConfig, AdPlacementId } from './types';
 
 /**
  * Global ads mode for OmegaCalculators.
- * Keep `placeholder` until real AdSense + consent wiring is approved.
+ * `disabled` — hide all tool-page AdSlots on the public site.
+ * Switch to `placeholder` / `live` when ads should show again.
  * Do not put publisher/slot IDs in env for this phase.
  */
-export const ADS_DISPLAY_MODE: AdDisplayMode = 'placeholder';
+export const ADS_DISPLAY_MODE: AdDisplayMode = 'disabled';
 
 /**
  * Conservative default placements for `/tools/[slug]` only.

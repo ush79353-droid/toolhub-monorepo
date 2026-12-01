@@ -1,10 +1,10 @@
 'use client';
 
 import * as React from 'react';
-import Link from 'next/link';
 import { Search, SearchX, X } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
-import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
+import { CatalogCategoryCard } from '@/components/catalog/CatalogCategoryCard';
+import { CatalogPageHero } from '@/components/catalog/CatalogPageHero';
 import type { PublicCategory } from '@/server/catalog/categories';
 
 export function CategoriesClient({ categories }: { categories: PublicCategory[] }) {
@@ -20,39 +20,43 @@ export function CategoriesClient({ categories }: { categories: PublicCategory[] 
     : categories;
 
   return (
-    <div>
-      <section className="relative border-b border-border bg-gradient-to-br from-[#cfeeed] via-[#e7f6f4] to-[#f4f7f2]">
-        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <div className="absolute -bottom-24 -left-16 h-80 w-80 rounded-full bg-[radial-gradient(circle_at_32%_32%,#ffffff,hsl(177,42%,78%))]" />
-          <div className="absolute -right-20 top-6 h-72 w-72 rounded-full bg-[radial-gradient(circle_at_35%_30%,#ffffff,hsl(175,35%,84%))]" />
-          <div className="absolute bottom-10 right-[18%] h-40 w-40 rounded-full bg-[radial-gradient(circle_at_40%_40%,#ffffff,hsl(186,35%,86%))]" />
-        </div>
-        <Container className="relative z-10 py-10 sm:py-14">
-          <Breadcrumbs items={[{ label: 'All Categories' }]} />
-          <div className="mx-auto mt-8 max-w-3xl text-center">
-            <h1 className="text-4xl font-semibold tracking-tight text-accent sm:text-5xl">All categories</h1>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-              Search the groups, or open one to see its calculators.
+    <div className="catalog-page">
+      <CatalogPageHero
+        breadcrumbs={[{ label: 'All Categories' }]}
+        eyebrow="Directory"
+        title="All categories"
+        description="Search the groups, or open one to see its calculators."
+        meta={
+          categories.length > 0 ? (
+            <p className="inline-flex items-center rounded-full border border-border bg-white/70 px-3 py-1.5 text-sm tabular-nums text-muted-foreground shadow-sm backdrop-blur-sm">
+              {categories.length.toLocaleString()}{' '}
+              {categories.length === 1 ? 'category' : 'categories'}
             </p>
-          </div>
-          <div className="mx-auto mt-8 w-full max-w-2xl">
-            <label className="sr-only" htmlFor="category-search">
-              Search categories
-            </label>
-            <div className="relative">
-              <Search className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-primary" aria-hidden="true" />
+          ) : null
+        }
+      >
+        <label className="sr-only" htmlFor="category-search">
+          Search categories
+        </label>
+        <div className="relative">
+          <div className="flex flex-col gap-2 rounded-2xl border border-border bg-white p-1.5 shadow-[0_18px_40px_-24px_rgba(22,60,67,0.45)] transition-[border-color,box-shadow] duration-200 focus-within:border-primary focus-within:shadow-[0_18px_44px_-22px_rgba(8,126,139,0.4)] focus-within:ring-2 focus-within:ring-primary/20 sm:flex-row sm:items-center">
+            <div className="relative min-w-0 flex-1">
+              <Search
+                className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-primary"
+                aria-hidden="true"
+              />
               <input
                 id="category-search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search categories"
-                className="h-14 w-full rounded-2xl border border-border bg-white pl-14 pr-12 text-base text-foreground shadow-[0_18px_40px_-24px_rgba(22,60,67,0.55)] placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                className="h-12 w-full rounded-xl border-0 bg-transparent pl-12 pr-11 text-base text-foreground placeholder:text-muted-foreground focus:outline-none"
               />
               {query ? (
                 <button
                   type="button"
                   onClick={() => setQuery('')}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                   aria-label="Clear search"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
@@ -60,14 +64,16 @@ export function CategoriesClient({ categories }: { categories: PublicCategory[] 
               ) : null}
             </div>
           </div>
-        </Container>
-      </section>
+        </div>
+      </CatalogPageHero>
 
-      <section className="bg-muted/30 py-10 sm:py-14">
+      <section className="bg-white py-10 sm:py-14 lg:py-16">
         <Container>
           {categories.length === 0 ? (
             <div className="mx-auto flex max-w-lg flex-col items-center px-4 py-16 text-center sm:py-24">
-              <SearchX className="h-10 w-10 text-primary" aria-hidden="true" />
+              <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-primary/15 bg-muted text-primary">
+                <SearchX className="h-7 w-7" aria-hidden="true" />
+              </span>
               <h2 className="mt-6 font-display text-3xl font-semibold tracking-tight text-accent sm:text-4xl">
                 Categories unavailable
               </h2>
@@ -77,7 +83,9 @@ export function CategoriesClient({ categories }: { categories: PublicCategory[] 
             </div>
           ) : visible.length === 0 ? (
             <div className="mx-auto flex max-w-lg flex-col items-center px-4 py-16 text-center sm:py-24">
-              <SearchX className="h-10 w-10 text-primary" aria-hidden="true" />
+              <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-primary/15 bg-muted text-primary">
+                <SearchX className="h-7 w-7" aria-hidden="true" />
+              </span>
               <h2 className="mt-6 font-display text-3xl font-semibold tracking-tight text-accent sm:text-4xl">
                 No categories found
               </h2>
@@ -87,29 +95,21 @@ export function CategoriesClient({ categories }: { categories: PublicCategory[] 
               <button
                 type="button"
                 onClick={() => setQuery('')}
-                className="mt-8 inline-flex items-center rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary"
+                className="mt-8 inline-flex min-h-11 items-center rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-primary-hover"
               >
                 Clear search
               </button>
             </div>
           ) : (
-            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {visible.map((category) => (
                 <li key={category.id}>
-                  <Link
-                    href={`/categories/${category.slug}`}
-                    className="flex h-full flex-col items-center rounded-2xl border border-border bg-white px-3 py-7 text-center shadow-xs transition-colors hover:border-primary/40 hover:bg-muted/50"
-                  >
-                    {category.iconUrl ? (
-                      <img src={category.iconUrl} alt="" className="h-8 w-8 object-contain" />
-                    ) : (
-                      <span className="h-8 w-8 rounded-lg bg-muted" aria-hidden="true" />
-                    )}
-                    <span className="mt-4 line-clamp-2 text-sm font-semibold text-accent">{category.name}</span>
-                    <span className="mt-1 text-xs tabular-nums text-muted-foreground">
-                      {category.toolCount.toLocaleString()} {category.toolCount === 1 ? 'calculator' : 'calculators'}
-                    </span>
-                  </Link>
+                  <CatalogCategoryCard
+                    name={category.name}
+                    slug={category.slug}
+                    toolCount={category.toolCount}
+                    iconUrl={category.iconUrl || undefined}
+                  />
                 </li>
               ))}
             </ul>

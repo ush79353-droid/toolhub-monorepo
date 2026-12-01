@@ -176,24 +176,44 @@ async function run(): Promise<void> {
 
     await tool.save();
 
+    // Fresh read-back: never report success when expected development state is absent.
+    const verified = await Tool.findById(tool._id)
+      .select(
+        'name slug componentKey executionType isActive isDeveloped indexable isFeatured embedEnabled category pillar subPillar metaTitle metaDescription',
+      )
+      .lean();
+    if (!verified) {
+      throw new Error(`Post-save read-back failed for ${slug}`);
+    }
+    if (!skipDeveloped && verified.isDeveloped !== true) {
+      throw new Error(
+        `Assignment persisted but isDeveloped=${String(verified.isDeveloped)} for ${slug}; refusing success.`,
+      );
+    }
+    if (verified.componentKey !== componentKey) {
+      throw new Error(
+        `Assignment persisted but componentKey=${String(verified.componentKey)} for ${slug}; expected ${componentKey}.`,
+      );
+    }
+
     console.log(
       JSON.stringify(
         {
-          id: tool.id,
-          name: tool.name,
-          slug: tool.slug,
-          componentKey: tool.componentKey,
-          executionType: tool.executionType,
-          isActive: tool.isActive,
-          isDeveloped: tool.isDeveloped,
-          indexable: tool.indexable,
-          isFeatured: tool.isFeatured,
-          embedEnabled: tool.embedEnabled,
-          category: tool.category,
-          pillar: tool.pillar,
-          subPillar: tool.subPillar,
-          metaTitleLen: tool.metaTitle?.length,
-          metaDescriptionLen: tool.metaDescription?.length,
+          id: String(verified._id),
+          name: verified.name,
+          slug: verified.slug,
+          componentKey: verified.componentKey,
+          executionType: verified.executionType,
+          isActive: verified.isActive,
+          isDeveloped: verified.isDeveloped,
+          indexable: verified.indexable,
+          isFeatured: verified.isFeatured,
+          embedEnabled: verified.embedEnabled,
+          category: verified.category,
+          pillar: verified.pillar,
+          subPillar: verified.subPillar,
+          metaTitleLen: verified.metaTitle?.length,
+          metaDescriptionLen: verified.metaDescription?.length,
         },
         null,
         2

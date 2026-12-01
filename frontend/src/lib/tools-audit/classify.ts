@@ -348,6 +348,14 @@ export function classifyTools(tools: AuditToolInput[], index: SourceIndex): Clas
   if (index.available && !index.embedUsesRegistry) {
     warningParts.push('The embed route does not use the component registry. Tool pages were still checked on their own.');
   }
+  // Incomplete scans previously emitted mass isDeveloped=false updates that wiped
+  // legitimate catalog flags (timestamps:false left updatedAt looking like assign time).
+  const indexTrusted = index.available && index.registeredKeys.length > 0;
+  if (!indexTrusted) {
+    warningParts.push(
+      'Component source index is incomplete; Mongo isDeveloped=false updates were suppressed.',
+    );
+  }
 
   const updates: ClassifiedAudit['updates'] = [];
   const initializeIds: string[] = [];
@@ -357,7 +365,16 @@ export function classifyTools(tools: AuditToolInput[], index: SourceIndex): Clas
     if (decision.isDeveloped === null) {
       if (!tool.isDevelopedPersisted) initializeIds.push(tool.id);
     } else if (!tool.isDevelopedPersisted || tool.isDeveloped !== decision.isDeveloped) {
-      updates.push({ id: tool.id, slug: tool.slug, isDeveloped: decision.isDeveloped });
+      const wouldRegressDeveloped =
+        decision.isDeveloped === false &&
+        Boolean(tool.componentKey.trim()) &&
+        tool.isDevelopedPersisted &&
+        tool.isDeveloped === true;
+      if (decision.isDeveloped === false && (!indexTrusted || wouldRegressDeveloped)) {
+        // keep report row, do not schedule a destructive catalog write
+      } else {
+        updates.push({ id: tool.id, slug: tool.slug, isDeveloped: decision.isDeveloped });
+      }
     }
     return {
       id: tool.id,

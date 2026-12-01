@@ -12,7 +12,9 @@ interface ToolDetailSidebarProps {
   browseHref: string;
   browseLabel: string;
   moreTools: readonly PublicRelatedTool[];
-  otherTopicTools: readonly PublicRelatedTool[];
+  /** Cross-category random tools — separate card under same-category list. */
+  discoverTools?: readonly PublicRelatedTool[];
+  otherTopicTools?: readonly PublicRelatedTool[];
   countryRules?: ToolDetailSidebarCountryRules | null;
 }
 
@@ -38,21 +40,23 @@ function ToolLink({ tool }: { tool: PublicRelatedTool }) {
 }
 
 /**
- * Right-rail widgets for two-column tool pages (More tools / Other topics / Country rules).
+ * Right-rail widgets: same-category More tools, cross-category discover card, country rules.
  */
 export function ToolDetailSidebar({
   groupLabel,
   browseHref,
   browseLabel,
   moreTools,
-  otherTopicTools,
+  discoverTools = [],
+  otherTopicTools = [],
   countryRules = null,
 }: ToolDetailSidebarProps) {
   const hasMore = moreTools.length > 0;
+  const hasDiscover = discoverTools.length > 0;
   const hasOther = otherTopicTools.length > 0;
   const hasCountries = Boolean(countryRules && countryRules.countries.length > 0);
 
-  if (!hasMore && !hasOther && !hasCountries) return null;
+  if (!hasMore && !hasDiscover && !hasOther && !hasCountries) return null;
 
   return (
     <aside aria-label="Related tools and topics" className="space-y-4">
@@ -74,6 +78,21 @@ export function ToolDetailSidebar({
           >
             {browseLabel}
           </Link>
+        </section>
+      ) : null}
+
+      {hasDiscover ? (
+        <section className="rounded-2xl border border-border bg-white p-5 shadow-xs sm:p-6">
+          <h2 className="text-base font-bold tracking-tight text-accent sm:text-lg">
+            More tools to try
+          </h2>
+          <ul className="mt-4 space-y-3">
+            {discoverTools.map((tool) => (
+              <li key={tool.id}>
+                <ToolLink tool={tool} />
+              </li>
+            ))}
+          </ul>
         </section>
       ) : null}
 

@@ -14,6 +14,9 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/anorexic-bmi/detail'),
   AorticValveAreaCalculator: () =>
     import('@/tools/calculators/aortic-valve-area/detail'),
+  ApacheIiCalculator: () => import('@/tools/calculators/apache-ii/detail'),
+  ApgarScoreCalculator: () =>
+    import('@/tools/calculators/apgar-score/detail'),
   ArmyBodyFatCalculator: () =>
     import('@/tools/calculators/army-body-fat/detail'),
   ArterialAgeCalculator: () =>
@@ -39,14 +42,17 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/chances-of-having-twins/detail'),
   CorrectedCalciumCalculator: () =>
     import('@/tools/calculators/corrected-calcium/detail'),
+  CoronavirusSwissCheeseCalculator: () =>
+    import('@/tools/calculators/coronavirus-swiss-cheese/detail'),
   CorrectedMagnesiumCalculator: () =>
     import('@/tools/calculators/corrected-magnesium/detail'),
   CorrectedReticulocyteCountCalculator: () =>
     import('@/tools/calculators/corrected-reticulocyte-count/detail'),
-
-
+  Covid19MortalityRiskCalculator: () =>
+    import('@/tools/calculators/covid19-mortality-risk/detail'),
+  Covid19VaccineProductionCalculator: () =>
+    import('@/tools/calculators/covid19-vaccine-production/detail'),
   CreatinineClearanceCalculator: () =>
-
     import('@/tools/calculators/creatinine-clearance/detail'),
   DaptCalculator: () => import('@/tools/calculators/dapt/detail'),
   DebtAvalancheCalculator: () =>
@@ -57,6 +63,98 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/debt-service-coverage-ratio/detail'),
   DebtSnowballCalculator: () =>
     import('@/tools/calculators/debt-snowball/detail'),
+  DenverHivRiskScoreCalculator: () =>
+    import('@/tools/calculators/denver-hiv-risk-score/detail'),
+  DuditCalculator: () => import('@/tools/calculators/dudit/detail'),
+  EtgCalculator: () => import('@/tools/calculators/etg/detail'),
+  EventRiskCoronavirusCalculator: () =>
+    import('@/tools/calculators/event-risk-coronavirus/detail'),
+  ExclusivePumpingCalculator: () =>
+    import('@/tools/calculators/exclusive-pumping/detail'),
+  FagerstromCalculator: () => import('@/tools/calculators/fagerstrom/detail'),
+  FinneganCalculator: () => import('@/tools/calculators/finnegan/detail'),
+  GcsCalculator: () => import('@/tools/calculators/gcs/detail'),
+  GirCalculator: () => import('@/tools/calculators/gir/detail'),
+  HandSanitizerCoronavirusCalculator: () =>
+    import('@/tools/calculators/hand-sanitizer-coronavirus/detail'),
+  HsiCalculator: () => import('@/tools/calculators/hsi/detail'),
+  IchScoreCalculator: () => import('@/tools/calculators/ich-score/detail'),
+  IncidenceRateCalculator: () =>
+    import('@/tools/calculators/incidence-rate/detail'),
+  SirModelCalculator: () => import('@/tools/calculators/sir-model/detail'),
+  IssCalculator: () =>
+    import('@/tools/calculators/injury-severity-score/detail'),
+  LrinecCalculator: () => import('@/tools/calculators/lrinec/detail'),
+  MaintenanceFluidsCalculator: () =>
+    import('@/tools/calculators/maintenance-fluids/detail'),
+  MaskVsNoMaskCalculator: () =>
+    import('@/tools/calculators/mask-vs-no-mask/detail'),
+  MaxVaccineImmunityCalculator: () =>
+    import('@/tools/calculators/max-vaccine-immunity/detail'),
+  MewsScoreCalculator: () => import('@/tools/calculators/mews-score/detail'),
+  MortalityRateCalculator: () =>
+    import('@/tools/calculators/mortality-rate/detail'),
+  NedocsCalculator: () => import('@/tools/calculators/nedocs/detail'),
+  NewbornHyperbilirubinemiaCalculator: () =>
+    import('@/tools/calculators/newborn-hyperbilirubinemia/detail'),
+  NihStrokeScaleCalculator: () =>
+    import('@/tools/calculators/nih-stroke-scale/detail'),
+  NntCalculator: () => import('@/tools/calculators/nnt/detail'),
+  PackYearCalculator: () => import('@/tools/calculators/pack-year/detail'),
+  PecarnCalculator: () => import('@/tools/calculators/pecarn/detail'),
+  PediatricBloodPressureCalculator: () =>
+    import('@/tools/calculators/pediatric-blood-pressure/detail'),
+  PediatricBloodTransfusionVolumeCalculator: () =>
+    import('@/tools/calculators/pediatric-blood-transfusion-volume/detail'),
+  PediatricBloodVolumeCalculator: () =>
+    import('@/tools/calculators/pediatric-blood-volume/detail'),
+  PediatricGfrCalculator: () =>
+    import('@/tools/calculators/pediatric-gfr/detail'),
+  QsofaScoreCalculator: () =>
+    import('@/tools/calculators/qsofa-score/detail'),
+  ReopeningCoronavirusCalculator: () =>
+    import('@/tools/calculators/reopening-coronavirus/detail'),
+  RevisedTraumaScoreCalculator: () =>
+    import('@/tools/calculators/revised-trauma-score/detail'),
+  SapsIiCalculator: () => import('@/tools/calculators/saps-ii/detail'),
+  ScoradCalculator: () => import('@/tools/calculators/scorad/detail'),
+  Sepsis3Calculator: () => import('@/tools/calculators/sepsis-3/detail'),
+  ShockIndexCalculator: () =>
+    import('@/tools/calculators/shock-index/detail'),
+  SmokingRecoveryCalculator: () =>
+    import('@/tools/calculators/smoking-recovery/detail'),
+  SobrietyCalculator: () => import('@/tools/calculators/sobriety/detail'),
+  SocialDistancingCoronavirusCalculator: () =>
+    import('@/tools/calculators/social-distancing-coronavirus/detail'),
+  SofaScoreCalculator: () => import('@/tools/calculators/sofa-score/detail'),
+  StandardDrinkCalculator: () =>
+    import('@/tools/calculators/standard-drink/detail'),
+  VaccineEfficacyCalculator: () =>
+    import('@/tools/calculators/vaccine-efficacy/detail'),
+  VaccineQueueAustraliaCalculator: () =>
+    import('@/tools/calculators/vaccine-queue-australia/detail'),
+  VaccineQueueCanadaCalculator: () =>
+    import('@/tools/calculators/vaccine-queue-canada/detail'),
+  VaccineQueueEnglandCalculator: () =>
+    import('@/tools/calculators/vaccine-queue-england/detail'),
+  VaccineQueueIrelandCalculator: () =>
+    import('@/tools/calculators/vaccine-queue-ireland/detail'),
+  VaccineQueueMalaysiaCalculator: () =>
+    import('@/tools/calculators/vaccine-queue-malaysia/detail'),
+  VaccineQueueNorthernIrelandCalculator: () =>
+    import('@/tools/calculators/vaccine-queue-northern-ireland/detail'),
+  VaccineQueueScotlandCalculator: () =>
+    import('@/tools/calculators/vaccine-queue-scotland/detail'),
+  VaccineQueueSouthAfricaCalculator: () =>
+    import('@/tools/calculators/vaccine-queue-south-africa/detail'),
+  VaccineQueueNetherlandsCalculator: () =>
+    import('@/tools/calculators/vaccine-queue-netherlands/detail'),
+  VaccineQueuePhilippinesCalculator: () =>
+    import('@/tools/calculators/vaccine-queue-philippines/detail'),
+  VaccineQueueUkCalculator: () =>
+    import('@/tools/calculators/vaccine-queue-uk/detail'),
+  VaccineQueueWalesCalculator: () =>
+    import('@/tools/calculators/vaccine-queue-wales/detail'),
   DebtToAssetRatioCalculator: () =>
     import('@/tools/calculators/debt-to-asset-ratio/detail'),
   DebtToCapitalRatioCalculator: () =>
@@ -910,6 +1008,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/added-sugar-intake/detail'),
   AdderallDosageCalculator: () =>
     import('@/tools/calculators/adderall-dosage/detail'),
+  AdjustedAgeCalculator: () =>
+    import('@/tools/calculators/adjusted-age/detail'),
   AdjustedBodyWeightCalculator: () =>
     import('@/tools/calculators/adjusted-body-weight/detail'),
   AdrenalWashoutCalculator: () =>
@@ -922,10 +1022,18 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/albumin-globulin-ratio/detail'),
   AlcoholUnitCalculator: () =>
     import('@/tools/calculators/alcohol-unit/detail'),
+  AlvaradoScoreCalculator: () =>
+    import('@/tools/calculators/alvarado-score/detail'),
   AleveDosageCalculator: () =>
     import('@/tools/calculators/aleve-dosage/detail'),
   AllowableBloodLossCalculator: () =>
     import('@/tools/calculators/allowable-blood-loss/detail'),
+  BabyEyeColorCalculator: () =>
+    import('@/tools/calculators/baby-eye-color/detail'),
+  BabyFormulaCalculator: () =>
+    import('@/tools/calculators/baby-formula/detail'),
+  BabysMilkIntakeCalculator: () =>
+    import('@/tools/calculators/babys-milk-intake/detail'),
   BaiCalculator: () => import('@/tools/calculators/bai/detail'),
   BriCalculator: () => import('@/tools/calculators/bri-body-roundness/detail'),
   WaistToHipRatioCalculator: () =>
@@ -992,6 +1100,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/beta-stock/detail'),
   BidensTaxPlanCalculator: () =>
     import('@/tools/calculators/bidens-tax-plan/detail'),
+  BidensVaccinePlanCalculator: () =>
+    import('@/tools/calculators/bidens-vaccine-plan/detail'),
   BirthControlCalculator: () =>
     import('@/tools/calculators/birth-control/detail'),
   BirthWeightPercentileCalculator: () =>
@@ -1602,6 +1712,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/lung-capacity/detail'),
   LungNoduleGrowthRateCalculator: () =>
     import('@/tools/calculators/lung-nodule-growth-rate/detail'),
+  Vision2020Calculator: () =>
+    import('@/tools/calculators/vision-2020/detail'),
   VitalCapacityCalculator: () =>
     import('@/tools/calculators/vital-capacity/detail'),
   CdCalculator: () => import('@/tools/calculators/cd/detail'),

@@ -12,6 +12,13 @@ const SITE_PAGES = [
   { href: '/contact', label: 'Contact' },
 ] as const;
 
+const LEGAL_PAGES = [
+  { href: '/privacy-policy', label: 'Privacy Policy' },
+  { href: '/terms-of-service', label: 'Terms of Service' },
+  { href: '/disclaimer', label: 'Disclaimer' },
+  { href: '/dmca-policy', label: 'DMCA Policy' },
+] as const;
+
 type SocialId = (typeof siteConfig.social)[number]['id'];
 
 function SocialIcon({ id }: { id: SocialId }) {
@@ -67,26 +74,26 @@ function SocialIcon({ id }: { id: SocialId }) {
 export async function Footer() {
   const categories = await getPublicCategories();
   const currentYear = new Date().getFullYear();
-  const columnSize = Math.ceil(categories.length / 3) || 0;
-  const categoryColumns = [0, 1, 2]
-    .map((index) => categories.slice(index * columnSize, (index + 1) * columnSize))
-    .filter((column) => column.length > 0);
   const socialLinks = siteConfig.social.filter((item) => item.href.trim().length > 0);
 
   return (
-    <footer className="border-t border-border bg-background pt-14 pb-8 text-foreground">
+    <footer className="border-t border-border bg-[#F4F8FA] pt-16 pb-8 text-foreground">
       <Container>
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          <div className="sm:col-span-2 lg:col-span-3">
+          <div className="sm:col-span-2 lg:col-span-4">
             <Link href="/" className="inline-flex">
-              <img src="/images/logo/horizontal-logo.png" alt="Omega Calculators" className="h-12 w-auto" />
+              <img
+                src="/images/logo/horizontal-logo.png"
+                alt="Omega Calculators"
+                className="h-11 w-auto sm:h-12"
+              />
             </Link>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
               Your comprehensive platform for fast, free, in-browser online tools. From financial
               calculators and unit converters to developer formatters and PDF utilities.
             </p>
             {socialLinks.length > 0 ? (
-              <nav aria-label="Social media" className="mt-4 flex flex-wrap items-center gap-2">
+              <nav aria-label="Social media" className="mt-5 flex flex-wrap items-center gap-2">
                 {socialLinks.map((item) => (
                   <a
                     key={item.id}
@@ -94,7 +101,7 @@ export async function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={item.label}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary hover:bg-muted hover:text-primary"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-white text-muted-foreground transition-[border-color,background-color,color] duration-200 hover:border-primary/40 hover:bg-secondary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
                   >
                     <SocialIcon id={item.id} />
                   </a>
@@ -103,41 +110,66 @@ export async function Footer() {
             ) : null}
           </div>
 
-          <div className="sm:col-span-2 lg:col-span-7">
-            <h2 className="font-sans text-xs font-semibold uppercase tracking-wider text-accent">Tools Categories</h2>
+          <div className="lg:col-span-3">
+            <h2 className="font-sans text-xs font-semibold uppercase tracking-wider text-accent">
+              Tools Categories
+            </h2>
             {categories.length === 0 ? (
               <p className="mt-4 text-sm text-muted-foreground">Categories are not available right now.</p>
             ) : (
-              <div className="mt-4 grid grid-cols-1 gap-x-6 sm:grid-cols-3">
-                {categoryColumns.map((column, columnIndex) => (
-                  <ul key={columnIndex} className="space-y-2.5 text-sm">
-                    {column.map((category) => (
-                      <li key={category.id}>
-                        <Link
-                          href={`/categories/${category.slug}`}
-                          className="inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-primary"
-                        >
-                          {category.iconUrl ? (
-                            <img src={category.iconUrl} alt="" className="h-4 w-4 shrink-0 object-contain" />
-                          ) : (
-                            <span className="h-4 w-4 shrink-0 rounded-sm bg-muted" aria-hidden="true" />
-                          )}
-                          <span>{category.name}</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
+              <ul className="mt-4 space-y-2.5 text-sm">
+                {categories.map((category) => (
+                  <li key={category.id}>
+                    <Link
+                      href={`/categories/${category.slug}`}
+                      className="inline-flex items-center gap-2 text-muted-foreground transition-colors duration-200 hover:text-primary"
+                    >
+                      {category.iconUrl ? (
+                        <img
+                          src={category.iconUrl}
+                          alt=""
+                          className="h-4 w-4 shrink-0 object-contain"
+                        />
+                      ) : (
+                        <span className="h-4 w-4 shrink-0 rounded-sm bg-muted" aria-hidden="true" />
+                      )}
+                      <span>{category.name}</span>
+                    </Link>
+                  </li>
                 ))}
-              </div>
+              </ul>
             )}
           </div>
 
           <div className="lg:col-span-2">
-            <h2 className="font-sans text-xs font-semibold uppercase tracking-wider text-accent">Meet Omega</h2>
+            <h2 className="font-sans text-xs font-semibold uppercase tracking-wider text-accent">
+              Meet Omega
+            </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               {SITE_PAGES.map((page) => (
                 <li key={page.href}>
-                  <Link href={page.href} className="text-muted-foreground transition-colors hover:text-primary">
+                  <Link
+                    href={page.href}
+                    className="text-muted-foreground transition-colors duration-200 hover:text-primary"
+                  >
+                    {page.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-3">
+            <h2 className="font-sans text-xs font-semibold uppercase tracking-wider text-accent">
+              Legal
+            </h2>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {LEGAL_PAGES.map((page) => (
+                <li key={page.href}>
+                  <Link
+                    href={page.href}
+                    className="text-muted-foreground transition-colors duration-200 hover:text-primary"
+                  >
                     {page.label}
                   </Link>
                 </li>
@@ -146,22 +178,11 @@ export async function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row">
-          <nav aria-label="Legal" className="flex items-center gap-4">
-            <Link href="/privacy-policy" className="transition-colors hover:text-primary">
-              Privacy Policy
-            </Link>
-            <Link href="/terms-of-service" className="transition-colors hover:text-primary">
-              Terms of Service
-            </Link>
-            <Link href="/disclaimer" className="transition-colors hover:text-primary">
-              Disclaimer
-            </Link>
-            <Link href="/dmca-policy" className="transition-colors hover:text-primary">
-              DMCA Policy
-            </Link>
-          </nav>
-          <p className="text-center sm:text-right">© {currentYear} Omega Calculators. All rights reserved.</p>
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row">
+          <p>© {currentYear} Omega Calculators. All rights reserved.</p>
+          <p className="text-center sm:text-right">
+            Free calculators that stay in your browser.
+          </p>
         </div>
       </Container>
     </footer>

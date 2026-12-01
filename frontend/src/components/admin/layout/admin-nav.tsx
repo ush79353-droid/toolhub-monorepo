@@ -18,6 +18,7 @@ import {
   Activity,
   Settings,
   ChevronDown,
+  ThumbsUp,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -53,6 +54,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
   {
     label: 'Insights',
     items: [
+      { label: 'Tool feedback', href: '/admin/tool-feedback', icon: ThumbsUp },
       { label: 'SEO', href: '/admin/seo', icon: Search },
       { label: 'SEO campaigns', href: '/admin/seo-campaigns', icon: FileText },
       { label: 'Analytics', href: '/admin/analytics', icon: BarChart3 },

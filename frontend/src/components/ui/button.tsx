@@ -34,9 +34,23 @@ export interface ButtonProps
 }
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, ...props }, ref) => {
+  ({ className, variant, size, asChild = false, children, ...props }, ref) => {
+    const classes = cn(buttonVariants({ variant, size, className }));
+
+    if (asChild && React.isValidElement(children)) {
+      const child = children as React.ReactElement<{ className?: string }>;
+      // React 19 cloneElement prop typing rejects mixed button/anchor spreads.
+      return React.cloneElement(child, {
+        ...props,
+        className: cn(classes, child.props.className),
+        ref,
+      } as never);
+    }
+
     return (
-      <button className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />
+      <button className={classes} ref={ref} {...props}>
+        {children}
+      </button>
     );
   }
 );

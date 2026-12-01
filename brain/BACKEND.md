@@ -31,6 +31,7 @@
 | `categories` | `modules/categories/` | 3-level taxonomy (`category`, `pillar`, `sub_pillar`) CRUD, tree assembly, search, cascade delete | `/api/v1/admin/categories` |
 | `media` | `modules/media/` | Storage driver (`local` disk or S3), `MediaAsset` persistence, list/filter, file + DB delete | `/api/v1/admin/media` |
 | `tools` | `modules/tools/` | Admin tool catalog CRUD, placement options, media icon validation, allowlisted `componentKey` & `executionType`, unique name/slug enforcement, optional SEO fields, embed gates, and the development audit (`isDeveloped`, `ToolAudit`) | `/api/v1/admin/tools` |
+| `feedback` | `modules/feedback/` | Public Yes/No tool feedback (`ToolFeedbackVote` + `ToolFeedbackStat`); admin per-tool totals | `POST /api/v1/catalog/tools/:slug/feedback`, `GET /api/v1/admin/tools/feedback` |
 | `catalog` | `modules/catalog/` | Public read endpoints for active root categories (with tool counts via aggregation), featured tools, active tool directory, typeahead (`GET /tools/suggest`, 10 items), and active single tool detail by slug. Attaches a published SEO guide when one exists (ADR-027). | `/api/v1/catalog` |
 | `seo` | `modules/seo/` | Finance SEO campaigns: DataForSEO research, OpenAI drafts, validation, admin approve/publish. Bull Board at `/api/v1/admin/queues` when Redis and `BULL_BOARD_PASSWORD` are set. Does not flip `isActive` or `indexable`. | `/api/v1/admin/seo` |
 

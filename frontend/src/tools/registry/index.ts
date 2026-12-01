@@ -50,6 +50,18 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AorticValveAreaCalculator,
     })),
   ),
+  ApacheIiCalculator: lazyTool(() =>
+    import('@/tools/calculators/apache-ii/ApacheIiCalculator').then((mod) => ({
+      default: mod.ApacheIiCalculator,
+    })),
+  ),
+  ApgarScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/apgar-score/ApgarScoreCalculator').then(
+      (mod) => ({
+        default: mod.ApgarScoreCalculator,
+      }),
+    ),
+  ),
   ArmyBodyFatCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/army-body-fat/ArmyBodyFatCalculator'
@@ -145,6 +157,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CorrectedCalciumCalculator,
     })),
   ),
+  CoronavirusSwissCheeseCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/coronavirus-swiss-cheese/CoronavirusSwissCheeseCalculator'
+    ).then((mod) => ({
+      default: mod.CoronavirusSwissCheeseCalculator,
+    })),
+  ),
   CorrectedMagnesiumCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/corrected-magnesium/CorrectedMagnesiumCalculator'
@@ -159,9 +178,20 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CorrectedReticulocyteCountCalculator,
     })),
   ),
-
-
-
+  Covid19MortalityRiskCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/covid19-mortality-risk/Covid19MortalityRiskCalculator'
+    ).then((mod) => ({
+      default: mod.Covid19MortalityRiskCalculator,
+    })),
+  ),
+  Covid19VaccineProductionCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/covid19-vaccine-production/Covid19VaccineProductionCalculator'
+    ).then((mod) => ({
+      default: mod.Covid19VaccineProductionCalculator,
+    })),
+  ),
   CreatinineClearanceCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/creatinine-clearance/CreatinineClearanceCalculator'
@@ -201,6 +231,348 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
     ).then((mod) => ({
       default: mod.DebtSnowballCalculator,
     })),
+  ),
+  DenverHivRiskScoreCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/denver-hiv-risk-score/DenverHivRiskScoreCalculator'
+    ).then((mod) => ({
+      default: mod.DenverHivRiskScoreCalculator,
+    })),
+  ),
+  DuditCalculator: lazyTool(() =>
+    import('@/tools/calculators/dudit/DuditCalculator').then((mod) => ({
+      default: mod.DuditCalculator,
+    })),
+  ),
+  EtgCalculator: lazyTool(() =>
+    import('@/tools/calculators/etg/EtgCalculator').then((mod) => ({
+      default: mod.EtgCalculator,
+    })),
+  ),
+  EventRiskCoronavirusCalculator: lazyTool(() =>
+    import('@/tools/calculators/event-risk-coronavirus/EventRiskCoronavirusCalculator').then(
+      (mod) => ({
+        default: mod.EventRiskCoronavirusCalculator,
+      }),
+    ),
+  ),
+  ExclusivePumpingCalculator: lazyTool(() =>
+    import('@/tools/calculators/exclusive-pumping/ExclusivePumpingCalculator').then(
+      (mod) => ({
+        default: mod.ExclusivePumpingCalculator,
+      }),
+    ),
+  ),
+  FagerstromCalculator: lazyTool(() =>
+    import('@/tools/calculators/fagerstrom/FagerstromCalculator').then(
+      (mod) => ({
+        default: mod.FagerstromCalculator,
+      }),
+    ),
+  ),
+  FinneganCalculator: lazyTool(() =>
+    import('@/tools/calculators/finnegan/FinneganCalculator').then((mod) => ({
+      default: mod.FinneganCalculator,
+    })),
+  ),
+  GcsCalculator: lazyTool(() =>
+    import('@/tools/calculators/gcs/GcsCalculator').then((mod) => ({
+      default: mod.GcsCalculator,
+    })),
+  ),
+  GirCalculator: lazyTool(() =>
+    import('@/tools/calculators/gir/GirCalculator').then((mod) => ({
+      default: mod.GirCalculator,
+    })),
+  ),
+  HandSanitizerCoronavirusCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/hand-sanitizer-coronavirus/HandSanitizerCoronavirusCalculator'
+    ).then((mod) => ({
+      default: mod.HandSanitizerCoronavirusCalculator,
+    })),
+  ),
+  HsiCalculator: lazyTool(() =>
+    import('@/tools/calculators/hsi/HsiCalculator').then((mod) => ({
+      default: mod.HsiCalculator,
+    })),
+  ),
+  IchScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/ich-score/IchScoreCalculator').then((mod) => ({
+      default: mod.IchScoreCalculator,
+    })),
+  ),
+  IncidenceRateCalculator: lazyTool(() =>
+    import('@/tools/calculators/incidence-rate/IncidenceRateCalculator').then(
+      (mod) => ({
+        default: mod.IncidenceRateCalculator,
+      }),
+    ),
+  ),
+  SirModelCalculator: lazyTool(() =>
+    import('@/tools/calculators/sir-model/SirCalculator').then((mod) => ({
+      default: mod.SirCalculator,
+    })),
+  ),
+  IssCalculator: lazyTool(() =>
+    import('@/tools/calculators/injury-severity-score/IssCalculator').then(
+      (mod) => ({
+        default: mod.IssCalculator,
+      }),
+    ),
+  ),
+  LrinecCalculator: lazyTool(() =>
+    import('@/tools/calculators/lrinec/LrinecCalculator').then((mod) => ({
+      default: mod.LrinecCalculator,
+    })),
+  ),
+  MaintenanceFluidsCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/maintenance-fluids/MaintenanceFluidsCalculator'
+    ).then((mod) => ({
+      default: mod.MaintenanceFluidsCalculator,
+    })),
+  ),
+  MaskVsNoMaskCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/mask-vs-no-mask/MaskVsNoMaskCalculator'
+    ).then((mod) => ({
+      default: mod.MaskVsNoMaskCalculator,
+    })),
+  ),
+  MaxVaccineImmunityCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/max-vaccine-immunity/MaxVaccineImmunityCalculator'
+    ).then((mod) => ({
+      default: mod.MaxVaccineImmunityCalculator,
+    })),
+  ),
+  MewsScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/mews-score/MewsScoreCalculator').then(
+      (mod) => ({
+        default: mod.MewsScoreCalculator,
+      }),
+    ),
+  ),
+  MortalityRateCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/mortality-rate/MortalityRateCalculator'
+    ).then((mod) => ({
+      default: mod.MortalityRateCalculator,
+    })),
+  ),
+  NedocsCalculator: lazyTool(() =>
+    import('@/tools/calculators/nedocs/NedocsCalculator').then((mod) => ({
+      default: mod.NedocsCalculator,
+    })),
+  ),
+  NewbornHyperbilirubinemiaCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/newborn-hyperbilirubinemia/NewbornHyperbilirubinemiaCalculator'
+    ).then((mod) => ({
+      default: mod.NewbornHyperbilirubinemiaCalculator,
+    })),
+  ),
+  NihStrokeScaleCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/nih-stroke-scale/NihStrokeScaleCalculator'
+    ).then((mod) => ({
+      default: mod.NihStrokeScaleCalculator,
+    })),
+  ),
+  NntCalculator: lazyTool(() =>
+    import('@/tools/calculators/nnt/NntCalculator').then((mod) => ({
+      default: mod.NntCalculator,
+    })),
+  ),
+  PackYearCalculator: lazyTool(() =>
+    import('@/tools/calculators/pack-year/PackYearCalculator').then((mod) => ({
+      default: mod.PackYearCalculator,
+    })),
+  ),
+  PecarnCalculator: lazyTool(() =>
+    import('@/tools/calculators/pecarn/PecarnCalculator').then((mod) => ({
+      default: mod.PecarnCalculator,
+    })),
+  ),
+  PediatricBloodPressureCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/pediatric-blood-pressure/PediatricBloodPressureCalculator'
+    ).then((mod) => ({
+      default: mod.PediatricBloodPressureCalculator,
+    })),
+  ),
+  PediatricBloodTransfusionVolumeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/pediatric-blood-transfusion-volume/PediatricBloodTransfusionVolumeCalculator'
+    ).then((mod) => ({
+      default: mod.PediatricBloodTransfusionVolumeCalculator,
+    })),
+  ),
+  PediatricBloodVolumeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/pediatric-blood-volume/PediatricBloodVolumeCalculator'
+    ).then((mod) => ({
+      default: mod.PediatricBloodVolumeCalculator,
+    })),
+  ),
+  PediatricGfrCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/pediatric-gfr/PediatricGfrCalculator'
+    ).then((mod) => ({
+      default: mod.PediatricGfrCalculator,
+    })),
+  ),
+  QsofaScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/qsofa-score/QsofaScoreCalculator').then(
+      (mod) => ({
+        default: mod.QsofaScoreCalculator,
+      }),
+    ),
+  ),
+  ReopeningCoronavirusCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/reopening-coronavirus/ReopeningCoronavirusCalculator'
+    ).then((mod) => ({
+      default: mod.ReopeningCoronavirusCalculator,
+    })),
+  ),
+  RevisedTraumaScoreCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/revised-trauma-score/RevisedTraumaScoreCalculator'
+    ).then((mod) => ({
+      default: mod.RevisedTraumaScoreCalculator,
+    })),
+  ),
+  SapsIiCalculator: lazyTool(() =>
+    import('@/tools/calculators/saps-ii/SapsIiCalculator').then((mod) => ({
+      default: mod.SapsIiCalculator,
+    })),
+  ),
+  ScoradCalculator: lazyTool(() =>
+    import('@/tools/calculators/scorad/ScoradCalculator').then((mod) => ({
+      default: mod.ScoradCalculator,
+    })),
+  ),
+  Sepsis3Calculator: lazyTool(() =>
+    import('@/tools/calculators/sepsis-3/Sepsis3Calculator').then((mod) => ({
+      default: mod.Sepsis3Calculator,
+    })),
+  ),
+  ShockIndexCalculator: lazyTool(() =>
+    import('@/tools/calculators/shock-index/ShockIndexCalculator').then(
+      (mod) => ({
+        default: mod.ShockIndexCalculator,
+      }),
+    ),
+  ),
+  SmokingRecoveryCalculator: lazyTool(() =>
+    import('@/tools/calculators/smoking-recovery/SmokingRecoveryCalculator').then(
+      (mod) => ({
+        default: mod.SmokingRecoveryCalculator,
+      }),
+    ),
+  ),
+  SobrietyCalculator: lazyTool(() =>
+    import('@/tools/calculators/sobriety/SobrietyCalculator').then((mod) => ({
+      default: mod.SobrietyCalculator,
+    })),
+  ),
+  SocialDistancingCoronavirusCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/social-distancing-coronavirus/SocialDistancingCoronavirusCalculator'
+    ).then((mod) => ({
+      default: mod.SocialDistancingCoronavirusCalculator,
+    })),
+  ),
+  SofaScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/sofa-score/SofaScoreCalculator').then(
+      (mod) => ({
+        default: mod.SofaScoreCalculator,
+      }),
+    ),
+  ),
+  StandardDrinkCalculator: lazyTool(() =>
+    import('@/tools/calculators/standard-drink/StandardDrinkCalculator').then(
+      (mod) => ({
+        default: mod.StandardDrinkCalculator,
+      }),
+    ),
+  ),
+  VaccineEfficacyCalculator: lazyTool(() =>
+    import('@/tools/calculators/vaccine-efficacy/VaccineEfficacyCalculator').then(
+      (mod) => ({
+        default: mod.VaccineEfficacyCalculator,
+      }),
+    ),
+  ),
+  VaccineQueueAustraliaCalculator: lazyTool(() =>
+    import('@/tools/calculators/vaccine-queue-australia/VaccineQueueAustraliaCalculator').then(
+      (mod) => ({ default: mod.VaccineQueueAustraliaCalculator }),
+    ),
+  ),
+  VaccineQueueCanadaCalculator: lazyTool(() =>
+    import('@/tools/calculators/vaccine-queue-canada/VaccineQueueCanadaCalculator').then(
+      (mod) => ({ default: mod.VaccineQueueCanadaCalculator }),
+    ),
+  ),
+  VaccineQueueEnglandCalculator: lazyTool(() =>
+    import('@/tools/calculators/vaccine-queue-england/VaccineQueueEnglandCalculator').then(
+      (mod) => ({ default: mod.VaccineQueueEnglandCalculator }),
+    ),
+  ),
+  VaccineQueueIrelandCalculator: lazyTool(() =>
+    import('@/tools/calculators/vaccine-queue-ireland/VaccineQueueIrelandCalculator').then(
+      (mod) => ({ default: mod.VaccineQueueIrelandCalculator }),
+    ),
+  ),
+  VaccineQueueMalaysiaCalculator: lazyTool(() =>
+    import('@/tools/calculators/vaccine-queue-malaysia/VaccineQueueMalaysiaCalculator').then(
+      (mod) => ({ default: mod.VaccineQueueMalaysiaCalculator }),
+    ),
+  ),
+  VaccineQueueNorthernIrelandCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/vaccine-queue-northern-ireland/VaccineQueueNorthernIrelandCalculator'
+    ).then((mod) => ({
+      default: mod.VaccineQueueNorthernIrelandCalculator,
+    })),
+  ),
+  VaccineQueueScotlandCalculator: lazyTool(() =>
+    import('@/tools/calculators/vaccine-queue-scotland/VaccineQueueScotlandCalculator').then(
+      (mod) => ({ default: mod.VaccineQueueScotlandCalculator }),
+    ),
+  ),
+  VaccineQueueSouthAfricaCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/vaccine-queue-south-africa/VaccineQueueSouthAfricaCalculator'
+    ).then((mod) => ({
+      default: mod.VaccineQueueSouthAfricaCalculator,
+    })),
+  ),
+  VaccineQueueNetherlandsCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/vaccine-queue-netherlands/VaccineQueueNetherlandsCalculator'
+    ).then((mod) => ({
+      default: mod.VaccineQueueNetherlandsCalculator,
+    })),
+  ),
+  VaccineQueuePhilippinesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/vaccine-queue-philippines/VaccineQueuePhilippinesCalculator'
+    ).then((mod) => ({
+      default: mod.VaccineQueuePhilippinesCalculator,
+    })),
+  ),
+  VaccineQueueUkCalculator: lazyTool(() =>
+    import('@/tools/calculators/vaccine-queue-uk/VaccineQueueUkCalculator').then(
+      (mod) => ({ default: mod.VaccineQueueUkCalculator }),
+    ),
+  ),
+  VaccineQueueWalesCalculator: lazyTool(() =>
+    import('@/tools/calculators/vaccine-queue-wales/VaccineQueueWalesCalculator').then(
+      (mod) => ({ default: mod.VaccineQueueWalesCalculator }),
+    ),
   ),
   DebtToAssetRatioCalculator: lazyTool(() =>
     import(
@@ -3702,6 +4074,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AdderallDosageCalculator,
     })),
   ),
+  AdjustedAgeCalculator: lazyTool(() =>
+    import('@/tools/calculators/adjusted-age/AdjustedAgeCalculator').then(
+      (mod) => ({
+        default: mod.AdjustedAgeCalculator,
+      }),
+    ),
+  ),
   AdjustedBodyWeightCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/adjusted-body-weight/AdjustedBodyWeightCalculator'
@@ -3744,6 +4123,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  AlvaradoScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/alvarado-score/AlvaradoScoreCalculator').then(
+      (mod) => ({
+        default: mod.AlvaradoScoreCalculator,
+      }),
+    ),
+  ),
   AleveDosageCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/aleve-dosage/AleveDosageCalculator'
@@ -3756,6 +4142,27 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       '@/tools/calculators/allowable-blood-loss/AllowableBloodLossCalculator'
     ).then((mod) => ({
       default: mod.AllowableBloodLossCalculator,
+    })),
+  ),
+  BabyEyeColorCalculator: lazyTool(() =>
+    import('@/tools/calculators/baby-eye-color/BabyEyeColorCalculator').then(
+      (mod) => ({
+        default: mod.BabyEyeColorCalculator,
+      }),
+    ),
+  ),
+  BabyFormulaCalculator: lazyTool(() =>
+    import('@/tools/calculators/baby-formula/BabyFormulaCalculator').then(
+      (mod) => ({
+        default: mod.BabyFormulaCalculator,
+      }),
+    ),
+  ),
+  BabysMilkIntakeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/babys-milk-intake/BabysMilkIntakeCalculator'
+    ).then((mod) => ({
+      default: mod.BabysMilkIntakeCalculator,
     })),
   ),
   BaiCalculator: lazyTool(() =>
@@ -3995,6 +4402,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       '@/tools/calculators/bidens-tax-plan/BidensTaxPlanCalculator'
     ).then((mod) => ({
       default: mod.BidensTaxPlanCalculator,
+    })),
+  ),
+  BidensVaccinePlanCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/bidens-vaccine-plan/BidensVaccinePlanCalculator'
+    ).then((mod) => ({
+      default: mod.BidensVaccinePlanCalculator,
     })),
   ),
   BirthControlCalculator: lazyTool(() =>
@@ -5948,6 +6362,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
     ).then((mod) => ({
       default: mod.LungNoduleGrowthRateCalculator,
     })),
+  ),
+  Vision2020Calculator: lazyTool(() =>
+    import('@/tools/calculators/vision-2020/Vision2020Calculator').then(
+      (mod) => ({
+        default: mod.Vision2020Calculator,
+      }),
+    ),
   ),
   VitalCapacityCalculator: lazyTool(() =>
     import('@/tools/calculators/vital-capacity/VitalCapacityCalculator').then(

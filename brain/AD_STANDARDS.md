@@ -26,8 +26,8 @@ Future calculators inherit placements automatically through the shared tool page
 
 `AdDisplayMode`:
 
-- `placeholder` — current default (`ADS_DISPLAY_MODE`)
-- `disabled` — render nothing
+- `placeholder` — dashed “Advertisement” boxes (dev / layout preview)
+- `disabled` — **current default** (`ADS_DISPLAY_MODE`); render nothing on the public site
 - `live` — reserved; must mount consented AdSense units later (do not invent publisher/slot IDs)
 
 ## 4. Placements
