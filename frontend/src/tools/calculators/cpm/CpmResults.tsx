@@ -1,5 +1,6 @@
-import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 'use client';
+
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 
 interface CpmResultsProps {
   ready: boolean;

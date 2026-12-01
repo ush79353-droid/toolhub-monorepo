@@ -1,5 +1,6 @@
-import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 'use client';
+
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 
 import * as React from 'react';
 import { Share2, ThumbsDown, ThumbsUp } from 'lucide-react';
