@@ -250,12 +250,8 @@ export function VaDisabilityForm({
         <Button type="submit" className="h-11">
           Calculate
         </Button>
-        <Button type="button" variant="outline" className="h-11" onClick={onReload}>
-          Reload calculator
-        </Button>
-        <Button type="button" variant="outline" className="h-11" onClick={onClear}>
-          Clear all changes
-        </Button>
+        
+        
       </div>
 
       {result ? (

@@ -70,27 +70,7 @@ export function DriCalculator({
       </div>
       <div className="space-y-4 p-4 sm:p-5">
         <DriForm input={input} errors={errors} result={result} onChange={apply} />
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => void copyTextToClipboard(pageUrl)}
-            className="rounded-xl border px-4 py-2 text-xs font-semibold"
-          >
-            Share result
-          </button>
-          <button type="button" onClick={reload} className="rounded-xl border px-4 py-2 text-xs font-semibold">
-            Reload calculator
-          </button>
-          <button
-            type="button"
-            disabled={!dirty}
-            onClick={clear}
-            className="rounded-xl border px-4 py-2 text-xs font-semibold disabled:opacity-40"
-          >
-            Clear all changes
-          </button>
-        </div>
-            <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
           shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
           shareTitle={metadata.title}

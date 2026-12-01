@@ -114,19 +114,7 @@ export function CdCalculator({
           }}
           onScheduleViewChange={handleScheduleViewChange}
         />
-
-        <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3">
-          <Button
-            type="button"
-            variant="outline"
-            className="h-10 gap-1.5"
-            disabled={!result}
-            onClick={() => void handleShare()}
-          >
-            <Share2 className="h-4 w-4" aria-hidden />
-            {shared ? 'Shared' : copied ? 'Copied' : 'Share result'}
-          </Button>
-                    <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
           shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
           shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}
@@ -134,7 +122,7 @@ export function CdCalculator({
           onClear={handleClear}
           clearDisabled={false}
         />
-      </div>
+
       </div>
     </section>
   );

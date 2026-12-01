@@ -450,18 +450,8 @@ export function LoanInterestForm({
       ) : null}
 
       <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          Reload calculator
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          className="h-11 font-medium"
-          disabled={!dirty}
-          onClick={onReset}
-        >
-          Clear all changes
-        </Button>
+        
+        
       </div>
     </form>
   );

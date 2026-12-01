@@ -57,38 +57,7 @@ export function LeetSpeakResults({
           </p>
         ) : null}
       </div>
-
-      <div className="flex flex-wrap items-center gap-2">
-        <Button
-          type="button"
-          variant="outline"
-          className="h-10"
-          disabled={output.length === 0}
-          onClick={() => {
-            if (!output) return;
-            void copyTextToClipboard(output).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-        >
-          {copied ? <Check className="mr-1.5 h-4 w-4" /> : <Copy className="mr-1.5 h-4 w-4" />}
-          {copied ? 'Copied' : 'Copy translation'}
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          className="h-10"
-          disabled={!canShare && output.length === 0}
-          onClick={onShare}
-        >
-          {shared ? <Check className="mr-1.5 h-4 w-4" /> : <Share2 className="mr-1.5 h-4 w-4" />}
-          {shared ? (canShare ? 'Shared' : 'Copied') : 'Share result'}
-        </Button>
-      </div>
-
-            <CalculatorActionsBar
+        <CalculatorActionsBar
           onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
           onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
           clearDisabled={false}

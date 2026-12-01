@@ -157,26 +157,18 @@ export function ZakatCalculator({
             reset();
           }}
         />
-        <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3">
-          <Button
-            type="button"
-            variant="outline"
-            className="h-10 gap-1.5"
-            disabled={!result}
-            onClick={() => void handleShare()}
-          >
-            <Share2 className="h-4 w-4" aria-hidden />
-            {shared ? 'Shared' : copied ? 'Copied' : 'Share result'}
-          </Button>
-                    <CalculatorActionsBar
-          toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
-          shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}
-          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          clearDisabled={false}
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`}
+          shareTitle={metadata.title}
+          onReload={reset}
+          onClear={() => {
+            if (hasZakatChanges(input) && !window.confirm('Reset the Zakat calculator?')) return;
+            reset();
+          }}
+          clearDisabled={!hasZakatChanges(input)}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
         />
-      </div>
       </div>
     </section>
   );

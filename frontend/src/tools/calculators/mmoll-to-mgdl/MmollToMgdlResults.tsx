@@ -10,9 +10,19 @@ interface MmollToMgdlResultsProps {
   result: MmollToMgdlResult | null;
   invalid: boolean;
   isEmbed: boolean;
+  onReload?: () => void;
+  onClear?: () => void;
+  clearDisabled?: boolean;
 }
 
-export function MmollToMgdlResults({ result, invalid, isEmbed }: MmollToMgdlResultsProps) {
+export function MmollToMgdlResults({
+  result,
+  invalid,
+  isEmbed,
+  onReload,
+  onClear,
+  clearDisabled = false,
+}: MmollToMgdlResultsProps) {
   const hasConversion = Boolean(result?.preset || result?.custom);
 
   return (
@@ -64,10 +74,20 @@ export function MmollToMgdlResults({ result, invalid, isEmbed }: MmollToMgdlResu
       ) : null}
 
       {!isEmbed ? (
-                <CalculatorActionsBar
-          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          clearDisabled={false}
+        <CalculatorActionsBar
+          onReload={
+            onReload ??
+            (() => {
+              if (typeof window !== 'undefined') window.location.reload();
+            })
+          }
+          onClear={
+            onClear ??
+            (() => {
+              if (typeof window !== 'undefined') window.location.reload();
+            })
+          }
+          clearDisabled={clearDisabled}
         />
       ) : null}
     </div>

@@ -3,8 +3,6 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { getCurrencySymbol } from '@/tools/shared/currency';
 import { CURRENCY_CONVERSION_UNAVAILABLE_NOTE } from '@/tools/shared/currency-rates';
 import {
   useCurrencyRates,
@@ -56,50 +54,6 @@ function syncDerivedFields(input: MarginVatInput, result: MarginVatResult): Marg
   return next;
 }
 
-function buildSummary(
-  title: string,
-  result: MarginVatResult,
-  currencyNote: string
-): string {
-  const line = (label: string, symbol: string, formatted: string, unit = '') =>
-    formatted ? `${label}: ${symbol}${formatted}${unit}` : null;
-
-  return [
-    `${title} | Omega Calculators`,
-    result.formattedVatPercent ? `VAT: ${result.formattedVatPercent}%` : null,
-    line(
-      'Net cost',
-      getCurrencySymbol(result.netCostCurrency),
-      result.formattedNetCost
-    ),
-    line(
-      'Gross cost',
-      getCurrencySymbol(result.grossCostCurrency),
-      result.formattedGrossCost
-    ),
-    result.formattedMarginPercent
-      ? `Margin: ${result.formattedMarginPercent}%`
-      : null,
-    result.formattedMarkupPercent
-      ? `Markup: ${result.formattedMarkupPercent}%`
-      : null,
-    line(
-      'My net price',
-      getCurrencySymbol(result.netPriceCurrency),
-      result.formattedNetPrice
-    ),
-    line(
-      'My gross price',
-      getCurrencySymbol(result.grossPriceCurrency),
-      result.formattedGrossPrice
-    ),
-    line('Profit', getCurrencySymbol(result.profitCurrency), result.formattedProfit),
-    currencyNote,
-  ]
-    .filter(Boolean)
-    .join('\n');
-}
-
 export function MarginAndVatCalculator({
   metadata,
   className = '',
@@ -113,7 +67,6 @@ export function MarginAndVatCalculator({
   const [input, setInput] = React.useState<MarginVatInput>(() => defaults);
   const [errors, setErrors] = React.useState<MarginVatFieldErrors>({});
   const [result, setResult] = React.useState<MarginVatResult | null>(null);
-  const [copied, setCopied] = React.useState(false);
 
   const apply = (next: MarginVatInput) => {
     const validation = validateMarginVatInput(next, rates);
@@ -133,11 +86,9 @@ export function MarginAndVatCalculator({
     setInput(fresh);
     setErrors({});
     setResult(null);
-    setCopied(false);
   };
 
   const currencyNote = ratesStatus.available ? FX_NOTE : CURRENCY_CONVERSION_UNAVAILABLE_NOTE;
-  const summary = result ? buildSummary(metadata.title, result, currencyNote) : '';
   const isDefault =
     input.vatPercent === defaults.vatPercent &&
     input.netCost === defaults.netCost &&
@@ -164,31 +115,15 @@ export function MarginAndVatCalculator({
       </div>
 
       <div className="space-y-4 p-4 sm:p-5">
-        <MarginAndVatForm
-          input={input}
-          errors={errors}
-          canShare={Boolean(summary)}
-          shareLabel={copied ? 'Copied!' : 'Share result'}
+        <MarginAndVatForm input={input} errors={errors} onChange={apply} />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`}
+          shareTitle={metadata.title}
+          onReload={handleReload}
+          onClear={handleReload}
           clearDisabled={isDefault}
-          onChange={apply}
-          onReload={handleReload}
-          onClear={handleReload}
-          onShare={async () => {
-            if (!summary) return;
-            if (await copyTextToClipboard(summary)) {
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            }
-          }}
-        />
-
-                <CalculatorActionsBar
-          toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
-          shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}
-          onReload={handleReload}
-          onClear={handleReload}
-          clearDisabled={false}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
         />
       </div>
     </section>

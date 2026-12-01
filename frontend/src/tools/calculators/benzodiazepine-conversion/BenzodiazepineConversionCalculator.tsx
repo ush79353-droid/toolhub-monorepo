@@ -55,23 +55,10 @@ export function BenzodiazepineConversionCalculator({
           onChange={apply}
         />
         <div className="mt-4 flex gap-2">
-          <button
-            type="button"
-            className="text-xs font-semibold text-accent underline"
-            onClick={() => apply(createDefaultInput())}
-          >
-            Reload calculator
-          </button>
-          <button
-            type="button"
-            className="text-xs font-semibold text-muted-foreground underline"
-            onClick={() => apply(createEmptyInput())}
-            disabled={inputsEqual(input, createEmptyInput())}
-          >
-            Clear all changes
-          </button>
+          
+          
         </div>
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+        <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
         onReload={() => {
           if (typeof window !== 'undefined') window.location.reload();
         }}

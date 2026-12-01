@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import type { ReactNode } from 'react';
-import { ChevronDown, Share2 } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { CurrencySelect } from '@/tools/shared/CurrencySelect';
 import { convertCurrency } from '@/tools/shared/convert-currency';
@@ -706,55 +706,3 @@ export function VariableAnnuityForm({
   );
 }
 
-export function VariableAnnuityActions({
-  canShare,
-  shareLabel,
-  clearDisabled,
-  onShare,
-  onReload,
-  onClear,
-}: {
-  canShare: boolean;
-  shareLabel: string;
-  clearDisabled: boolean;
-  onShare: () => void;
-  onReload: () => void;
-  onClear: () => void;
-}) {
-  return (
-    <div className="border-t border-border/80 pt-4">
-      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-        <button
-          type="button"
-          onClick={onShare}
-          disabled={!canShare}
-          className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-border bg-white p-3.5 text-center transition-colors hover:bg-muted/20 enabled:active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-rose-500 text-white shadow-xs">
-            <Share2 className="h-4 w-4" />
-          </div>
-          <span className="text-xs font-semibold text-accent">{shareLabel}</span>
-        </button>
-        <div className="flex flex-col gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            className="h-10 w-full justify-center rounded-xl border-border text-xs font-semibold text-accent hover:bg-muted/30"
-            onClick={onReload}
-          >
-            Reload calculator
-          </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            disabled={clearDisabled}
-            className="h-9 w-full justify-center text-xs font-normal text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
-            onClick={onClear}
-          >
-            Clear all changes
-          </Button>
-        </div>
-      </div>
-    </div>
-  );
-}

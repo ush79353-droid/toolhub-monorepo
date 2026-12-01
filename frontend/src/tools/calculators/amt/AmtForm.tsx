@@ -315,18 +315,8 @@ export function AmtForm({
         <Button type="button" variant="outline" className="h-11" onClick={onLoadExample}>
  Example: $200k AMTI
         </Button>
-        <Button type="button" variant="outline" className="h-11" onClick={onReset}>
-          Reload calculator
-        </Button>
-        <Button
-          type="button"
-          variant="ghost"
-          className="h-11"
-          disabled={!dirty}
-          onClick={onClear}
-        >
-          Clear all changes
-        </Button>
+        
+        
       </div>
     </div>
   );

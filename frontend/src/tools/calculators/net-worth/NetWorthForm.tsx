@@ -380,17 +380,8 @@ export function NetWorthForm({
         <Button type="submit" className="h-10">
           Calculate
         </Button>
-        <Button
-          type="button"
-          variant="outline"
-          className="h-10"
-          onClick={onReload}
-        >
-          Reload calculator
-        </Button>
-        <Button type="button" variant="ghost" className="h-10" onClick={onClear}>
-          Clear all changes
-        </Button>
+        
+        
       </div>
     </form>
   );

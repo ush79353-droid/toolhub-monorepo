@@ -390,12 +390,8 @@ export function UnpaidWorkForm({
         <Button type="submit" className="h-11 font-medium">
           Calculate
         </Button>
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReload}>
-          Reload calculator
-        </Button>
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onClear}>
-          Clear all changes
-        </Button>
+        
+        
         <Button type="button" variant="outline" className="h-11 font-medium" onClick={onLoadExample}>
           Load example
         </Button>

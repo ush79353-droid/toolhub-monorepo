@@ -142,45 +142,9 @@ export function EffectiveCorporateTaxRateCalculator({
             setConversionError(null);
           }}
         />
-        <div className="flex flex-wrap gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            className="h-9 px-3 text-xs font-medium"
-            disabled={!summary}
-            onClick={async () => {
-              if (!summary) return;
-              if (await copyTextToClipboard(summary)) {
-                setCopied(true);
-                window.setTimeout(() => setCopied(false), 2000);
-              }
-            }}
-          >
-            {copied ? 'Copied' : 'Copy results'}
-          </Button>
-          {canShare ? (
-            <Button
-              type="button"
-              variant="outline"
-              className="h-9 px-3 text-xs font-medium"
-              disabled={!summary}
-              onClick={async () => {
-                if (!summary) return;
-                try {
-                  await navigator.share({ title: metadata.title, text: summary });
-                  setShared(true);
-                  window.setTimeout(() => setShared(false), 2000);
-                } catch {
-                  // User dismissed the share sheet.
-                }
-              }}
-            >
-              {shared ? 'Shared' : 'Share'}
-            </Button>
-          ) : null}
-        </div>
+        
         <EffectiveCorporateTaxRateResults />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+        <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
         onReload={() => {
           if (typeof window !== 'undefined') window.location.reload();
         }}

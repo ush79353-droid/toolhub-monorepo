@@ -324,12 +324,8 @@ export function DreamComeTrueForm({
         <Button type="submit" className="h-11 font-medium">
           Calculate
         </Button>
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReload}>
-          Reload calculator
-        </Button>
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onClear}>
-          Clear all changes
-        </Button>
+        
+        
       </div>
 
       <section aria-labelledby="dct-chart-heading" className="space-y-2">

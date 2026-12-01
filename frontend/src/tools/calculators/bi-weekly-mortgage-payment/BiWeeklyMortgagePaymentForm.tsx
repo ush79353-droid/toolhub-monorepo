@@ -428,28 +428,8 @@ export function BiWeeklyMortgagePaymentForm({
       </fieldset>
 
       <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button
-          type="button"
-          variant="outline"
-          className="h-11 font-medium"
-          onClick={() => {
-            setConversionError(null);
-            onReset();
-          }}
-        >
-          Reload calculator
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          className="h-11 font-medium"
-          onClick={() => {
-            setConversionError(null);
-            onReset();
-          }}
-        >
-          Clear all changes
-        </Button>
+        
+        
       </div>
     </form>
   );

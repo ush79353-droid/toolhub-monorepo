@@ -53,28 +53,10 @@ export function BloodDonorCalculator({
       <div className="p-4 sm:p-5">
         <BloodDonorForm input={input} errors={errors} result={result} onChange={apply} />
         <div className="mt-4 flex gap-2">
-          <button
-            type="button"
-            className="text-xs font-semibold text-accent underline"
-            onClick={() => {
-              const fresh = createDefaultInput();
-              setInput(fresh);
-              setBaseline(fresh);
-              setResult(validateBloodDonorInput(fresh).result);
-            }}
-          >
-            Reload calculator
-          </button>
-          <button
-            type="button"
-            className="text-xs font-semibold text-muted-foreground underline disabled:opacity-40"
-            disabled={!dirty}
-            onClick={() => apply(createEmptyInput())}
-          >
-            Clear all changes
-          </button>
+          
+          
         </div>
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+        <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
         onReload={() => {
           if (typeof window !== 'undefined') window.location.reload();
         }}

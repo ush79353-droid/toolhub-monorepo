@@ -262,12 +262,8 @@ export function LongTermCareForm({
         <Button type="submit" className="h-11 min-w-[120px]">
           Calculate
         </Button>
-        <Button type="button" variant="outline" className="h-11" onClick={onReload}>
-          Reload calculator
-        </Button>
-        <Button type="button" variant="outline" className="h-11" onClick={onClear}>
-          Clear all changes
-        </Button>
+        
+        
       </div>
 
       {result ? (

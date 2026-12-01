@@ -81,27 +81,7 @@ export function CarbohydrateCalculator({
           onCalculate={handleCalculate}
           onClear={handleClear}
         />
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => void copyTextToClipboard(pageUrl)}
-            className="rounded-xl border px-4 py-2 text-xs font-semibold"
-          >
-            Share result
-          </button>
-          <button type="button" onClick={handleReload} className="rounded-xl border px-4 py-2 text-xs font-semibold">
-            Reload calculator
-          </button>
-          <button
-            type="button"
-            disabled={!dirty}
-            onClick={handleClear}
-            className="rounded-xl border px-4 py-2 text-xs font-semibold disabled:opacity-40"
-          >
-            Clear all changes
-          </button>
-        </div>
-            <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
           shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
           shareTitle={metadata.title}

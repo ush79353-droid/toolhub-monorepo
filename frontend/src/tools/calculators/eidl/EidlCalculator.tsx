@@ -2,9 +2,6 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import { RotateCcw, Share2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 
@@ -15,24 +12,9 @@ export function EidlCalculator({
   headerActions,
 }: ToolComponentProps) {
   const isEmbed = presentation === 'embed';
-  const [copied, setCopied] = React.useState(false);
-
-  const handleShare = async () => {
-    const summary = [
-      `${metadata.title} | Omega Calculators`,
-      'The U.S. Small Business Administration (SBA) Economic Injury Disaster Loan Emergency Advance (EIDL) program was a COVID-19 relief measure that has officially concluded.',
-      'This program is no longer accepting new applications or providing emergency advances.',
-      'For active commercial and personal borrowing, explore our Loan Calculator: /tools/loan-calculator',
-    ].join('\n');
-
-    if (await copyTextToClipboard(summary)) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    }
-  };
 
   const handleReload = () => {
-    setCopied(false);
+    if (typeof window !== 'undefined') window.location.reload();
   };
 
   return (
@@ -52,21 +34,12 @@ export function EidlCalculator({
         {headerActions ? <div className="flex items-center gap-2">{headerActions}</div> : null}
       </div>
 
-      <div className="p-4 sm:p-5">
-        {/* Historical Notice Card (matching screenshot structure) */}
+      <div className="space-y-4 p-4 sm:p-5">
         <div className="rounded-xl border border-border/80 bg-brand-softTeal/25 p-5 text-accent sm:p-6">
           <p className="text-[14px] leading-relaxed text-foreground/90 sm:text-[15px]">
-            In light of the disastrous effects of COVID-19 on businesses and the employment sector, the
-            U.S. government activated the{' '}
-            <strong className="font-semibold italic text-accent">
-              Economic Injury Disaster Loan Emergency Advance (EIDL)
-            </strong>
-            , which provided forgivable relief of up to $10,000 to businesses currently experiencing
-            temporary difficulties.
-          </p>
-
-          <p className="mt-4 text-[14px] italic leading-relaxed text-foreground/80 sm:text-[15px]">
-            Since COVID-19 is over, the calculations are no longer valid.
+            The U.S. Small Business Administration (SBA) Economic Injury Disaster Loan Emergency
+            Advance (EIDL) program was a COVID-19 relief measure that has officially concluded. This
+            program is no longer accepting new applications or providing emergency advances.
           </p>
 
           <p className="mt-4 text-[14px] leading-relaxed text-foreground/90 sm:text-[15px]">
@@ -82,53 +55,15 @@ export function EidlCalculator({
           </p>
         </div>
 
-        {/* Action Controls matching reference screenshot */}
-        <div className="mt-5 border-t border-border/80 pt-4">
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            {/* Share Result */}
-            <button
-              type="button"
-              onClick={handleShare}
-              className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-border bg-white p-3.5 text-center transition-colors hover:bg-muted/20 active:scale-[0.99]"
-            >
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-rose-500 text-white shadow-xs">
-                <Share2 className="h-4 w-4" />
-              </div>
-              <span className="text-xs font-semibold text-accent">
-                {copied ? 'Link Copied!' : 'Share result'}
-              </span>
-            </button>
-
-            {/* Reload / Clear Controls */}
-            <div className="flex flex-col gap-2">
-              <Button
-                type="button"
-                variant="outline"
-                className="h-10 w-full justify-center gap-1.5 rounded-xl border-border text-xs font-semibold text-accent hover:bg-muted/30"
-                onClick={handleReload}
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-                Reload calculator
-              </Button>
-              <Button
-                type="button"
-                variant="ghost"
-                disabled
-                className="h-9 w-full justify-center text-xs font-normal text-muted-foreground/50 cursor-not-allowed hover:bg-transparent"
-              >
-                Clear all changes
-              </Button>
-            </div>
-          </div>
-<CalculatorActionsBar
-          toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
-          shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`}
+          shareTitle={metadata.title}
           onReload={handleReload}
           onClear={handleReload}
           clearDisabled={false}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
         />
-      </div>
       </div>
     </section>
   );

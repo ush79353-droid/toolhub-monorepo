@@ -203,13 +203,8 @@ export function ColorForm({
         <Button type="submit" className="h-11 min-w-[120px]">
           Convert
         </Button>
-        <Button type="button" variant="outline" className="h-11" onClick={onReload}>
-          <RotateCcw className="mr-1.5 h-4 w-4" />
-          Reload calculator
-        </Button>
-        <Button type="button" variant="outline" className="h-11" onClick={onReset}>
-          Clear all changes
-        </Button>
+        
+        
       </div>
     </form>
   );

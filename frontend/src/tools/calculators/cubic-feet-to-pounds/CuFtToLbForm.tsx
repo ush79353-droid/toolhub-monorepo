@@ -344,13 +344,8 @@ export function CuFtToLbForm({
       {children}
 
       <div className="flex flex-wrap gap-2 pt-1">
-        <Button type="button" variant="outline" className="h-11" onClick={onReload}>
-          <RotateCcw className="mr-1.5 h-4 w-4" />
-          Reload calculator
-        </Button>
-        <Button type="button" variant="outline" className="h-11" onClick={onReset}>
-          Clear all changes
-        </Button>
+        
+        
         <button type="submit" className="sr-only">
           Convert
         </button>

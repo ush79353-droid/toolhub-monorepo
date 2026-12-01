@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import type { ReactNode } from 'react';
-import { Pin, RotateCcw, Share2 } from 'lucide-react';
+import { Pin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { CurrencySelect } from '@/tools/shared/CurrencySelect';
 import { convertCurrency } from '@/tools/shared/convert-currency';
@@ -53,25 +53,13 @@ function FieldShell({
 interface MarginAndVatFormProps {
   input: MarginVatInput;
   errors: MarginVatFieldErrors;
-  canShare: boolean;
-  shareLabel: string;
-  clearDisabled: boolean;
   onChange: (input: MarginVatInput) => void;
-  onReload: () => void;
-  onClear: () => void;
-  onShare: () => void;
 }
 
 export function MarginAndVatForm({
   input,
   errors,
-  canShare,
-  shareLabel,
-  clearDisabled,
   onChange,
-  onReload,
-  onClear,
-  onShare,
 }: MarginAndVatFormProps) {
   const rates = useCurrencyRates();
   const ratesStatus = useCurrencyRatesStatus();
@@ -393,47 +381,6 @@ export function MarginAndVatForm({
         {errors.form ? <p className="text-xs text-rose-600">{errors.form}</p> : null}
       </fieldset>
 
-      <div className="border-t border-border/80 pt-4">
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          <button
-            type="button"
-            onClick={onShare}
-            disabled={!canShare}
-            className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-border bg-white p-3.5 text-center transition-colors hover:bg-muted/20 enabled:active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-rose-500 text-white shadow-xs">
-              <Share2 className="h-4 w-4" />
-            </div>
-            <span className="text-xs font-semibold text-accent">{shareLabel}</span>
-          </button>
-          <div className="flex flex-col gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              className="h-10 w-full justify-center gap-1.5 rounded-xl border-border text-xs font-semibold text-accent hover:bg-muted/30"
-              onClick={() => {
-                setConversionError(null);
-                onReload();
-              }}
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              Reload calculator
-            </Button>
-            <Button
-              type="button"
-              variant="ghost"
-              disabled={clearDisabled}
-              className="h-9 w-full justify-center text-xs font-normal text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
-              onClick={() => {
-                setConversionError(null);
-                onClear();
-              }}
-            >
-              Clear all changes
-            </Button>
-          </div>
-        </div>
-      </div>
     </form>
   );
 }

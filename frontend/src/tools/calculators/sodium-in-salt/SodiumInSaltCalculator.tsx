@@ -208,41 +208,8 @@ export function SodiumInSaltCalculator({
           onChange={onFormChange}
         />
 
-        <div className="grid grid-cols-[auto_1fr] gap-3 border-t border-border pt-4">
-          <button
-            type="button"
-            onClick={() => void handleShare()}
-            className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-border bg-white p-3.5 text-center transition-colors hover:bg-muted/20 active:scale-[0.99]"
-          >
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-rose-500 text-white shadow-xs">
-              <Share2 className="h-4 w-4" />
-            </div>
-            <span className="text-xs font-semibold text-accent">
-              {shared ? 'Shared' : 'Share result'}
-            </span>
-          </button>
-          <div className="flex flex-col gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              className="h-11 justify-start gap-2"
-              onClick={reload}
-            >
-              Reload calculator
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              className="h-11 justify-start gap-2"
-              disabled={!dirty}
-              onClick={clear}
-            >
-              Clear all changes
-            </Button>
-          </div>
-        </div>
-
-                <CalculatorActionsBar
+        
+        <CalculatorActionsBar
           toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
           shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
           shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}

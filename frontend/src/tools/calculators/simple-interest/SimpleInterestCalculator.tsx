@@ -138,51 +138,7 @@ export function SimpleInterestCalculator({
           <summary className="cursor-pointer px-3.5 py-3 text-[13px] font-semibold text-accent sm:px-4">
             Total interest payment calculations
           </summary>
-          <div className="flex flex-wrap gap-2 border-t border-border px-3.5 py-3 sm:px-4">
-            <Button
-              type="button"
-              variant="outline"
-              className="h-9 px-3 text-xs font-medium"
-              disabled={!summary}
-              onClick={async () => {
-                if (!summary) return;
-                if (await copyTextToClipboard(summary)) {
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                }
-              }}
-            >
-              {copied ? 'Copied' : 'Copy results'}
-            </Button>
-            {canShare ? (
-              <Button
-                type="button"
-                variant="outline"
-                className="h-9 px-3 text-xs font-medium"
-                disabled={!summary}
-                onClick={async () => {
-                  if (!summary) return;
-                  try {
-                    await navigator.share({ title: metadata.title, text: summary });
-                    setShared(true);
-                    window.setTimeout(() => setShared(false), 2000);
-                  } catch {
-                    // dismissed
-                  }
-                }}
-              >
-                {shared ? 'Shared' : 'Share'}
-              </Button>
-            ) : null}
-            <Button
-              type="button"
-              variant="outline"
-              className="h-9 px-3 text-xs font-medium"
-              onClick={handleReset}
-            >
-              Reset
-            </Button>
-          </div>
+          
         </details>
         <CalculatorActionsBar
           toolSlug={metadata.slug}

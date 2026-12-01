@@ -72,21 +72,10 @@ export function Covid19VaccineProductionCalculator({
 
       <Covid19VaccineProductionForm />
 
-      <div className="mt-4 flex flex-wrap gap-2">
-        <Button type="button" variant="outline" size="sm" onClick={handleShare}>
-          <Share2 className="mr-1.5 h-4 w-4" />
-          {shared ? 'Link copied' : 'Share result'}
-        </Button>
-        <Button type="button" variant="outline" size="sm" onClick={handleReload}>
-          Reload calculator
-        </Button>
-        <Button type="button" variant="outline" size="sm" disabled>
-          Clear all changes
-        </Button>
-      </div>
+      
 
       {!isEmbed ? (
-                <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
           shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
           shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}

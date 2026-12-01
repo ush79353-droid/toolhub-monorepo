@@ -1,11 +1,8 @@
 'use client';
 
 import * as React from 'react';
-import { Share2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { formatMeasure, shareResultText } from './calculation';
+import { formatMeasure } from './calculation';
 import {
   MmollToMgdlForm,
   draftToInput,
@@ -79,12 +76,6 @@ export function MmollToMgdlCalculator({
   );
   const [errors, setErrors] = React.useState<MmollToMgdlFieldErrors>({});
   const [result, setResult] = React.useState<MmollToMgdlResult | null>(null);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = (next: MmollToMgdlDraft) => {
     const input = draftToInput(next);
@@ -105,7 +96,6 @@ export function MmollToMgdlCalculator({
     setBaseline(fresh);
     setErrors({});
     setResult(null);
-    setShared(false);
   };
 
   const handleClear = () => {
@@ -113,39 +103,9 @@ export function MmollToMgdlCalculator({
     setDraft(fresh);
     setErrors({});
     setResult(null);
-    setShared(false);
   };
 
   const dirty = !draftsEqual(draft, baseline);
-  const pageUrl =
-    typeof window !== 'undefined'
-      ? `${window.location.origin}/tools/${metadata.slug}`
-      : `/tools/${metadata.slug}`;
-
-  const handleShare = async () => {
-    const text =
-      result && (result.preset || result.custom)
-        ? `${shareResultText(result)}\n\nExplore: ${pageUrl}`
-        : `mmol/L to mg/dL Calculator | Omega Calculators\n${pageUrl}`;
-    if (canShare) {
-      try {
-        await navigator.share({
-          title: metadata.title,
-          text,
-          url: pageUrl,
-        });
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2000);
-        return;
-      } catch {
-        /* fall through */
-      }
-    }
-    if (await copyTextToClipboard(text)) {
-      setShared(true);
-      window.setTimeout(() => setShared(false), 2000);
-    }
-  };
 
   return (
     <section
@@ -171,41 +131,10 @@ export function MmollToMgdlCalculator({
           result={result}
           invalid={Object.keys(errors).length > 0}
           isEmbed={isEmbed}
+          onReload={handleReload}
+          onClear={handleClear}
+          clearDisabled={!dirty && !draftHasValues(draft)}
         />
-
-        <div className="grid grid-cols-[auto_1fr] gap-3 border-t border-border pt-4">
-          <button
-            type="button"
-            onClick={() => void handleShare()}
-            className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-border bg-white p-3.5 text-center transition-colors hover:bg-muted/20 active:scale-[0.99]"
-          >
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-rose-500 text-white shadow-xs">
-              <Share2 className="h-4 w-4" aria-hidden />
-            </div>
-            <span className="text-xs font-semibold text-accent">
-              {shared ? 'Link copied' : 'Share result'}
-            </span>
-          </button>
-          <div className="flex flex-col gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              className="h-10 w-full justify-center rounded-xl border-border text-xs font-semibold text-accent hover:bg-muted/30"
-              onClick={handleReload}
-            >
-              Reload calculator
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              className="h-10 w-full justify-center rounded-xl border-border text-xs font-semibold text-accent hover:bg-muted/30"
-              disabled={!dirty && !draftHasValues(draft)}
-              onClick={handleClear}
-            >
-              Clear all changes
-            </Button>
-          </div>
-        </div>
       </div>
     </section>
   );
