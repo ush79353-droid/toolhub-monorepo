@@ -1,5 +1,7 @@
 'use client';
 
+
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
@@ -87,6 +89,22 @@ export function McgToMlConverter({
 
   const payload = result ? shareResultText(result) : '';
 
+  
+  const handleReload = () => {
+            setDraft(initialDraft());
+            setErrors({});
+            setResult(calculateMcgToMl(DEFAULT_MCG_TO_ML_INPUT));
+            setCopied(false);
+            setShared(false);
+          };
+  const handleClear = () => {
+            setDraft(emptyDraft());
+            setErrors({});
+            setResult(null);
+            setCopied(false);
+            setShared(false);
+          };
+
   return (
     <section
       aria-label={`${metadata.title} calculator panel`}
@@ -112,20 +130,8 @@ export function McgToMlConverter({
             event.preventDefault();
             evaluate(draft);
           }}
-          onReload={() => {
-            setDraft(initialDraft());
-            setErrors({});
-            setResult(calculateMcgToMl(DEFAULT_MCG_TO_ML_INPUT));
-            setCopied(false);
-            setShared(false);
-          }}
-          onReset={() => {
-            setDraft(emptyDraft());
-            setErrors({});
-            setResult(null);
-            setCopied(false);
-            setShared(false);
-          }}
+          onReload={handleReload}
+          onReset={handleClear}
         >
           <McgToMlResults
             result={result}
@@ -179,6 +185,16 @@ export function McgToMlConverter({
             }}
           />
         </McgToMlForm>
+
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareTitle={metadata.title}
+          onReload={handleReload}
+          onClear={handleClear}
+          clearDisabled={false}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+        />
       </div>
     </section>
   );

@@ -1,7 +1,5 @@
 'use client';
 
-import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-
 interface CpmResultsProps {
   ready: boolean;
   incomplete: boolean;
@@ -40,17 +38,5 @@ export function CpmResults({
     );
   }
 
-  return (
-    <div className="space-y-4">
-      <CalculatorActionsBar
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-    </div>
-  );
+  return null;
 }

@@ -1,7 +1,5 @@
 'use client';
 
-import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-
 import * as React from 'react';
 import { formatMeasure, fromCc, fromGrams } from './calculation';
 import {
@@ -81,11 +79,7 @@ export function CcToGramsResults({
         <p className="mt-1 font-mono text-xs text-muted-foreground">{result.explanation}</p>
       </div>
 
-<CalculatorActionsBar
-          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          clearDisabled={false}
-        />
+
     </div>
   );
 }

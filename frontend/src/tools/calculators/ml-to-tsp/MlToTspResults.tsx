@@ -1,7 +1,5 @@
 'use client';
 
-import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-
 import * as React from 'react';
 interface MlToTspResultsProps {
   summaryLines: readonly string[] | null;
@@ -38,11 +36,7 @@ export function MlToTspResults({
         <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
           Results appear after you enter milliliters or teaspoons. Fields start empty.
         </p>
-        <CalculatorActionsBar
-          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          clearDisabled={false}
-        />
+
       </div>
     );
   }
@@ -66,11 +60,7 @@ export function MlToTspResults({
         </p>
       </div>
 
-<CalculatorActionsBar
-          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          clearDisabled={false}
-        />
+
     </div>
   );
 }

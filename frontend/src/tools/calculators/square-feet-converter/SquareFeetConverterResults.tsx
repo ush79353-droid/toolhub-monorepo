@@ -1,7 +1,5 @@
 'use client';
 
-import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-
 import * as React from 'react';
 import { formatArea } from './calculation';
 import { AREA_UNIT_SYMBOL, type SquareFeetConverterResult } from './types';
@@ -41,11 +39,7 @@ export function SquareFeetConverterResults({
           Results appear here after you enter an area. Fields start empty; destination defaults to
           m².
         </p>
-        <CalculatorActionsBar
-          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          clearDisabled={false}
-        />
+
       </div>
     );
   }
@@ -67,11 +61,7 @@ export function SquareFeetConverterResults({
         <p className="mt-2 font-mono text-xs text-muted-foreground">{result.explanation}</p>
       </div>
 
-<CalculatorActionsBar
-          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          clearDisabled={false}
-        />
+
     </div>
   );
 }

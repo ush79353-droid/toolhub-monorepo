@@ -1,7 +1,5 @@
 'use client';
 
-import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-
 import * as React from 'react';
 interface MlToUlResultsProps {
   summaryLines: readonly string[] | null;
@@ -37,11 +35,7 @@ export function MlToUlResults({
         <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
           Results appear after you enter milliliters or microliters. Fields start empty.
         </p>
-        <CalculatorActionsBar
-          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          clearDisabled={false}
-        />
+
       </div>
     );
   }
@@ -63,11 +57,7 @@ export function MlToUlResults({
         <p className="mt-2 text-xs text-muted-foreground">1 mL = 1,000 µL exactly · µL = uL</p>
       </div>
 
-<CalculatorActionsBar
-          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          clearDisabled={false}
-        />
+
     </div>
   );
 }

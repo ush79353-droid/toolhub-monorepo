@@ -1,7 +1,5 @@
 'use client';
 
-import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-
 import * as React from 'react';
 interface MlToTbspResultsProps {
   summaryLines: readonly string[] | null;
@@ -39,11 +37,7 @@ export function MlToTbspResults({
           Results appear after you enter milliliters, tablespoons, or another volume unit. Fields
           start empty.
         </p>
-        <CalculatorActionsBar
-          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          clearDisabled={false}
-        />
+
       </div>
     );
   }
@@ -67,11 +61,7 @@ export function MlToTbspResults({
         </p>
       </div>
 
-<CalculatorActionsBar
-          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          clearDisabled={false}
-        />
+
     </div>
   );
 }

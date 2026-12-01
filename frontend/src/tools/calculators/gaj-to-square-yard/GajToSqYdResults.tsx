@@ -1,7 +1,5 @@
 'use client';
 
-import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-
 import * as React from 'react';
 import { formatMeasure } from './calculation';
 import type { AreaResult, LengthResult } from './types';
@@ -45,11 +43,7 @@ export function GajToSqYdResults({
           Results appear here after you enter a land area (or open the length section). Fields start
           empty.
         </p>
-        <CalculatorActionsBar
-          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          clearDisabled={false}
-        />
+
       </div>
     );
   }
@@ -90,11 +84,7 @@ export function GajToSqYdResults({
 
       
 
-      <CalculatorActionsBar
-          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          clearDisabled={false}
-        />
+
     </div>
   );
 }

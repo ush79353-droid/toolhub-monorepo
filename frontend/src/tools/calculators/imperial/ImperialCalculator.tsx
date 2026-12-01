@@ -1,5 +1,7 @@
 'use client';
 
+
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { calculateImperial, formatImperial } from './calculation';
@@ -141,6 +143,16 @@ export function ImperialCalculator({
             onClear={handleClear}
           />
         </ImperialForm>
+
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareTitle={metadata.title}
+          onReload={handleReload}
+          onClear={handleClear}
+          clearDisabled={false}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+        />
       </div>
     </section>
   );

@@ -1,7 +1,5 @@
 'use client';
 
-import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-
 import * as React from 'react';
 import { formatMass } from './calculation';
 import type { LbsToPoundsResult } from './types';
@@ -41,11 +39,7 @@ export function LbsToPoundsResults({
           Results appear here after you enter a mass. Reload restores the default of 1 lb = 1
           pound.
         </p>
-        <CalculatorActionsBar
-          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          clearDisabled={false}
-        />
+
       </div>
     );
   }
@@ -65,11 +59,7 @@ export function LbsToPoundsResults({
         <p className="mt-2 font-mono text-xs text-muted-foreground">{result.explanation}</p>
       </div>
 
-<CalculatorActionsBar
-          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          clearDisabled={false}
-        />
+
     </div>
   );
 }

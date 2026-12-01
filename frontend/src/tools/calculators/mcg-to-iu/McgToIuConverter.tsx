@@ -1,5 +1,7 @@
 'use client';
 
+
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import * as React from 'react';
 import { Share2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -176,6 +178,16 @@ export function McgToIuConverter({
             </Button>
           </div>
         </div>
+
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareTitle={metadata.title}
+          onReload={handleReload}
+          onClear={handleClear}
+          clearDisabled={false}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+        />
       </div>
     </section>
   );

@@ -1,7 +1,5 @@
 'use client';
 
-import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-
 import * as React from 'react';
 import { formatPressure } from './calculation';
 import { PRESSURE_UNIT_LABEL, type BarToPsiResult } from './types';
@@ -61,11 +59,7 @@ export function BarToPsiResults({
         <p className="mt-2 font-mono text-xs text-muted-foreground">{result.explanation}</p>
       </div>
 
-<CalculatorActionsBar
-          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          clearDisabled={false}
-        />
+
     </div>
   );
 }

@@ -1,7 +1,5 @@
 'use client';
 
-import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-
 import * as React from 'react';
 import { SPEED_UNIT_DEFS, type ExtraSpeedUnit, type MainSpeedUnit } from './types';
 
@@ -61,11 +59,7 @@ export function MsToKmhResults({
         <p className="mt-3 text-xs text-muted-foreground">1 m/s = 3.6 km/h exactly</p>
       </div>
 
-<CalculatorActionsBar
-          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          clearDisabled={false}
-        />
+
     </div>
   );
 }

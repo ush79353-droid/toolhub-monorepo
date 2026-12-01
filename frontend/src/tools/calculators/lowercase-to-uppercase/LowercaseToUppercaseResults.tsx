@@ -1,7 +1,5 @@
 'use client';
 
-import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-
 import * as React from 'react';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
 
@@ -62,11 +60,7 @@ export function LowercaseToUppercaseResults({
         Lines: {lines}
       </p>
 
-            <CalculatorActionsBar
-          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          clearDisabled={false}
-        />
+
     </div>
   );
 }

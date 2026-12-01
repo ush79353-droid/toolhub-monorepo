@@ -1,7 +1,5 @@
 'use client';
 
-import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-
 import * as React from 'react';
 import { formatLongDate, formatZuluIso, formatZuluLabel } from './calculation';
 import type { HourCycle, ZuluConversion } from './types';
@@ -96,11 +94,7 @@ export function ZuluTimeResults({
         </dl>
       </div>
 
-<CalculatorActionsBar
-          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          clearDisabled={false}
-        />
+
     </div>
   );
 }

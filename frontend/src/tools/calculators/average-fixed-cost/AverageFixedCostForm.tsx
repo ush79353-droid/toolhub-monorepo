@@ -1,7 +1,5 @@
 'use client';
 
-import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-
 import * as React from 'react';
 import { MoreHorizontal } from 'lucide-react';
 import { CurrencySelect } from '@/tools/shared/CurrencySelect';
@@ -165,11 +163,7 @@ export function AverageFixedCostForm({
         </p>
       ) : null}
 
-      <CalculatorActionsBar
-        onReload={onReset}
-        onClear={onReset}
-        clearDisabled={false}
-      />
+      
     </form>
   );
 }

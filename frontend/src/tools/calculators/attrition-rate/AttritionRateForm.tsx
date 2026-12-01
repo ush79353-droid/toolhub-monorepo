@@ -1,7 +1,5 @@
 'use client';
 
-import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-
 import * as React from 'react';
 import { MoreHorizontal } from 'lucide-react';
 import { InfoTooltip } from '../auto-loan/InfoTooltip';
@@ -157,11 +155,7 @@ export function AttritionRateForm({
       </div>
 
 
-                <CalculatorActionsBar
-          onReload={onReset}
-          onClear={onReset}
-          clearDisabled={false}
-        />
+                
     </div>
   );
 }

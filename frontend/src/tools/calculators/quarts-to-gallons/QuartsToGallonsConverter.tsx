@@ -1,5 +1,7 @@
 'use client';
 
+
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
@@ -170,6 +172,25 @@ export function QuartsToGallonsConverter({
 
   const payload = result ? shareResultText(result) : '';
 
+  
+  const handleReload = () => {
+            const nextResult = initialResult();
+            setDraft(syncDraftFromResult(defaultDraft(), nextResult));
+            setErrors({});
+            setResult(nextResult);
+            litersRef.current = nextResult.liters;
+            setCopied(false);
+            setShared(false);
+          };
+  const handleClear = () => {
+            setDraft(emptyDraft());
+            setErrors({});
+            setResult(null);
+            litersRef.current = null;
+            setCopied(false);
+            setShared(false);
+          };
+
   return (
     <section
       aria-label={`${metadata.title} calculator panel`}
@@ -195,23 +216,8 @@ export function QuartsToGallonsConverter({
             event.preventDefault();
             evaluate(draft);
           }}
-          onReload={() => {
-            const nextResult = initialResult();
-            setDraft(syncDraftFromResult(defaultDraft(), nextResult));
-            setErrors({});
-            setResult(nextResult);
-            litersRef.current = nextResult.liters;
-            setCopied(false);
-            setShared(false);
-          }}
-          onReset={() => {
-            setDraft(emptyDraft());
-            setErrors({});
-            setResult(null);
-            litersRef.current = null;
-            setCopied(false);
-            setShared(false);
-          }}
+          onReload={handleReload}
+          onReset={handleClear}
         >
           <QuartsToGallonsResults
             result={result}
@@ -265,6 +271,16 @@ export function QuartsToGallonsConverter({
             }}
           />
         </QuartsToGallonsForm>
+
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareTitle={metadata.title}
+          onReload={handleReload}
+          onClear={handleClear}
+          clearDisabled={false}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+        />
       </div>
     </section>
   );

@@ -1,7 +1,5 @@
 'use client';
 
-import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-
 import * as React from 'react';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { WeirdUnitsComparison } from './WeirdUnitsComparison';
@@ -65,11 +63,7 @@ export function WeirdUnitsResults({
 
       <WeirdUnitsComparison weirdCount={comparisonCount} weird={weird} sentence={sentence} />
 
-<CalculatorActionsBar
-          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          clearDisabled={false}
-        />
+
     </div>
   );
 }

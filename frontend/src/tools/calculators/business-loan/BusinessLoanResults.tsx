@@ -1,7 +1,5 @@
 'use client';
 
-import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-
 import * as React from 'react';
 import { formatCurrencyValue } from '@/tools/shared/currency';
 import { InfoTooltip } from '../auto-loan/InfoTooltip';
@@ -123,11 +121,7 @@ export function BusinessLoanResults({
         </div>
       </div>
 
-      <CalculatorActionsBar
-        onReload={onReset}
-        onClear={onReset}
-        clearDisabled={false}
-      />
+      
     </div>
   );
 }

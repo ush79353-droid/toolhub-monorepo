@@ -1,7 +1,5 @@
 'use client';
 
-import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-
 import * as React from 'react';
 interface MinutesToHoursResultsProps {
   hours: string | null;
@@ -53,11 +51,7 @@ export function MinutesToHoursResults({
         <p className="mt-3 text-xs text-muted-foreground">Hours = Minutes ÷ 60 · 1 hour = 3600 seconds</p>
       </div>
 
-<CalculatorActionsBar
-          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          clearDisabled={false}
-        />
+
     </div>
   );
 }

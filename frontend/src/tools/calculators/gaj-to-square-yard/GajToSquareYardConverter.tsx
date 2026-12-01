@@ -1,5 +1,7 @@
 'use client';
 
+
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
@@ -126,6 +128,26 @@ export function GajToSquareYardConverter({
 
   const payload = shareResultText(area, length);
 
+  
+  const handleReload = () => {
+            setDraft(emptyDraft());
+            setAreaErrors({});
+            setLengthErrors({});
+            setArea(null);
+            setLength(null);
+            setCopied(false);
+            setShared(false);
+          };
+  const handleClear = () => {
+            setDraft(emptyDraft());
+            setAreaErrors({});
+            setLengthErrors({});
+            setArea(null);
+            setLength(null);
+            setCopied(false);
+            setShared(false);
+          };
+
   return (
     <section
       aria-label={`${metadata.title} calculator panel`}
@@ -150,24 +172,8 @@ export function GajToSquareYardConverter({
             event.preventDefault();
             evaluate(draft);
           }}
-          onReload={() => {
-            setDraft(emptyDraft());
-            setAreaErrors({});
-            setLengthErrors({});
-            setArea(null);
-            setLength(null);
-            setCopied(false);
-            setShared(false);
-          }}
-          onReset={() => {
-            setDraft(emptyDraft());
-            setAreaErrors({});
-            setLengthErrors({});
-            setArea(null);
-            setLength(null);
-            setCopied(false);
-            setShared(false);
-          }}
+          onReload={handleReload}
+          onReset={handleClear}
         >
           <GajToSqYdResults
             area={area}
@@ -223,6 +229,16 @@ export function GajToSquareYardConverter({
             }}
           />
         </GajToSqYdForm>
+
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareTitle={metadata.title}
+          onReload={handleReload}
+          onClear={handleClear}
+          clearDisabled={false}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+        />
       </div>
     </section>
   );

@@ -1,7 +1,5 @@
 'use client';
 
-import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-
 import * as React from 'react';
 import { formatMeasure } from './calculation';
 import type { MmollToMgdlResult } from './types';
@@ -73,23 +71,7 @@ export function MmollToMgdlResults({
         </p>
       ) : null}
 
-      {!isEmbed ? (
-        <CalculatorActionsBar
-          onReload={
-            onReload ??
-            (() => {
-              if (typeof window !== 'undefined') window.location.reload();
-            })
-          }
-          onClear={
-            onClear ??
-            (() => {
-              if (typeof window !== 'undefined') window.location.reload();
-            })
-          }
-          clearDisabled={clearDisabled}
-        />
-      ) : null}
+      
     </div>
   );
 }

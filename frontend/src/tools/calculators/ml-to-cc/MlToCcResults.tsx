@@ -1,7 +1,5 @@
 'use client';
 
-import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-
 import * as React from 'react';
 interface MlToCcResultsProps {
   summaryLines: readonly string[] | null;
@@ -38,11 +36,7 @@ export function MlToCcResults({
           Results appear after you enter milliliters, liters, or cubic centimeters. Fields start
           empty.
         </p>
-        <CalculatorActionsBar
-          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          clearDisabled={false}
-        />
+
       </div>
     );
   }
@@ -64,11 +58,7 @@ export function MlToCcResults({
         <p className="mt-2 text-xs text-muted-foreground">1 mL = 1 cc = 1 cm³ exactly</p>
       </div>
 
-<CalculatorActionsBar
-          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          clearDisabled={false}
-        />
+
     </div>
   );
 }

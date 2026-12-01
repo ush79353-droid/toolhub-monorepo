@@ -1,7 +1,5 @@
 'use client';
 
-import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-
 import * as React from 'react';
 interface YearsToDecadesResultsProps {
   years: string | null;
@@ -46,11 +44,7 @@ export function YearsToDecadesResults({
         <p className="mt-3 text-xs text-muted-foreground">Decades = Years ÷ 10 · Years = Decades × 10</p>
       </div>
 
-<CalculatorActionsBar
-          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          clearDisabled={false}
-        />
+
     </div>
   );
 }

@@ -1,5 +1,7 @@
 'use client';
 
+
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
@@ -89,6 +91,23 @@ export function CcToGramsConverter({
 
   const payload = result ? shareResultText(result) : '';
 
+  
+  const handleReload = () => {
+            setDraft(initialDraft());
+            setErrors({});
+            setResult(null);
+            setCopied(false);
+            setShared(false);
+          };
+  const handleClear = () => {
+            const cleared = emptyMeasureDraft(initialDraft());
+            setDraft(cleared);
+            setErrors({});
+            setResult(null);
+            setCopied(false);
+            setShared(false);
+          };
+
   return (
     <section
       aria-label={`${metadata.title} calculator panel`}
@@ -114,21 +133,8 @@ export function CcToGramsConverter({
             event.preventDefault();
             evaluate(draft);
           }}
-          onReload={() => {
-            setDraft(initialDraft());
-            setErrors({});
-            setResult(null);
-            setCopied(false);
-            setShared(false);
-          }}
-          onReset={() => {
-            const cleared = emptyMeasureDraft(initialDraft());
-            setDraft(cleared);
-            setErrors({});
-            setResult(null);
-            setCopied(false);
-            setShared(false);
-          }}
+          onReload={handleReload}
+          onReset={handleClear}
         >
           <CcToGramsResults
             result={result}
@@ -184,6 +190,16 @@ export function CcToGramsConverter({
             }}
           />
         </CcToGramsForm>
+
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareTitle={metadata.title}
+          onReload={handleReload}
+          onClear={handleClear}
+          clearDisabled={false}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+        />
       </div>
     </section>
   );

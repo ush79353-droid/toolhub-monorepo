@@ -1,7 +1,5 @@
 'use client';
 
-import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-
 import * as React from 'react';
 import { DAYS_PER_AVERAGE_YEAR, formatDuration } from './calculation';
 import type { MinutesToYearsResult } from './types';
@@ -41,11 +39,7 @@ export function MinutesToYearsResults({
           Results appear after you enter minutes or years. Fields start empty. Average year ={' '}
           {DAYS_PER_AVERAGE_YEAR} days.
         </p>
-        <CalculatorActionsBar
-          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          clearDisabled={false}
-        />
+
       </div>
     );
   }
@@ -73,11 +67,7 @@ export function MinutesToYearsResults({
         </pre>
       </div>
 
-<CalculatorActionsBar
-          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          clearDisabled={false}
-        />
+
     </div>
   );
 }

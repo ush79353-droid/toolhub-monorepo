@@ -1,6 +1,5 @@
 'use client';
 
-import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import { formatImperial } from './calculation';
 import { fieldsForCategory } from './types';
 import type { ImperialResult } from './types';
@@ -37,13 +36,7 @@ export function ImperialResults({
         <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
           Results appear after you enter a value. Choose a category, then edit any unit field.
         </p>
-        <CalculatorActionsBar
-          toolSlug={toolSlug}
-          onReload={onReload}
-          onClear={onClear}
-          clearDisabled={false}
-          feedbackStorageKey={toolSlug ? `tool-feedback:${toolSlug}` : undefined}
-        />
+        
       </div>
     );
   }
@@ -75,13 +68,7 @@ export function ImperialResults({
         </ul>
       </div>
 
-      <CalculatorActionsBar
-        toolSlug={toolSlug}
-        onReload={onReload}
-        onClear={onClear}
-        clearDisabled={false}
-        feedbackStorageKey={toolSlug ? `tool-feedback:${toolSlug}` : undefined}
-      />
+      
     </div>
   );
 }

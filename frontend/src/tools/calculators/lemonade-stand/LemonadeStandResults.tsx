@@ -1,7 +1,5 @@
 'use client';
 
-import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-
 import type { LemonadeStandResult } from './types';
 
 interface LemonadeStandResultsProps {
@@ -41,17 +39,5 @@ export function LemonadeStandResults({
     );
   }
 
-  return (
-    <div className="space-y-4">
-      <CalculatorActionsBar
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-    </div>
-  );
+  return null;
 }

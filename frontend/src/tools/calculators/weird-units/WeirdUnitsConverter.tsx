@@ -1,5 +1,7 @@
 'use client';
 
+
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
@@ -122,6 +124,16 @@ export function WeirdUnitsConverter({
     });
   };
 
+  
+  const handleReload = () => {
+            setDraft(emptyDraft());
+            setShared(false);
+          };
+  const handleClear = () => {
+            setDraft(emptyDraft());
+            setShared(false);
+          };
+
   return (
     <section
       aria-label={`${metadata.title} calculator panel`}
@@ -147,14 +159,8 @@ export function WeirdUnitsConverter({
             setShared(false);
           }}
           onSubmit={(event) => event.preventDefault()}
-          onReload={() => {
-            setDraft(emptyDraft());
-            setShared(false);
-          }}
-          onReset={() => {
-            setDraft(emptyDraft());
-            setShared(false);
-          }}
+          onReload={handleReload}
+          onReset={handleClear}
         >
           <WeirdUnitsResults
             sentence={sentence}
@@ -167,6 +173,16 @@ export function WeirdUnitsConverter({
             onShare={share}
           />
         </WeirdUnitsForm>
+
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareTitle={metadata.title}
+          onReload={handleReload}
+          onClear={handleClear}
+          clearDisabled={false}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+        />
       </div>
     </section>
   );

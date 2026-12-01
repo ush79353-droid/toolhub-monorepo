@@ -1,7 +1,5 @@
 'use client';
 
-import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-
 import * as React from 'react';
 import { formatMeasure, fromMcg } from './calculation';
 import type { MassUnit, McgToIuResult } from './types';
@@ -46,13 +44,7 @@ export function McgToIuResults({ result, massUnit, invalid, isEmbed }: McgToIuRe
         </p>
       ) : null}
 
-      {!isEmbed ? (
-                <CalculatorActionsBar
-          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          clearDisabled={false}
-        />
-      ) : null}
+      
     </div>
   );
 }

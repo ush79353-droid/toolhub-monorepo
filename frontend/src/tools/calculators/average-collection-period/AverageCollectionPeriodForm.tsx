@@ -1,7 +1,5 @@
 'use client';
 
-import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-
 import * as React from 'react';
 import { ChevronDown, MoreHorizontal } from 'lucide-react';
 import { CurrencySelect } from '@/tools/shared/CurrencySelect';
@@ -393,11 +391,7 @@ export function AverageCollectionPeriodForm({
         </p>
       ) : null}
 
-      <CalculatorActionsBar
-        onReload={onReset}
-        onClear={onReset}
-        clearDisabled={false}
-      />
+      
     </form>
   );
 }
