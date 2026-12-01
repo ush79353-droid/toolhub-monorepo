@@ -2,20 +2,14 @@ export interface LlmsCategory {
   name: string;
   slug: string;
   description: string;
-}
-
-export interface LlmsTool {
-  name: string;
-  slug: string;
-  shortDescription: string;
-  categorySlug: string;
+  toolCount?: number;
 }
 
 export interface LlmsTxtInput {
   origin: string;
   siteName: string;
+  summary: string;
   categories: LlmsCategory[];
-  tools: LlmsTool[];
 }
 
 function oneLine(value: string): string {
@@ -33,82 +27,59 @@ function absoluteUrl(origin: string, path: string): string {
   return path === '/' ? `${base}/` : `${base}${path}`;
 }
 
+/** Spec list item: `- [name](url)` or `- [name](url): notes`. */
 function linkLine(label: string, url: string, description?: string): string {
-  const line = `- [${label}](${url})`;
-  const detail = description ? oneLine(description) : '';
+  const line = `- [${linkLabel(label, url)}](${url})`;
+  const detail = description ? oneLine(description).replace(/:/g, ' -') : '';
   return detail ? `${line}: ${detail}` : line;
 }
 
 /**
- * Markdown index for language models, following https://llmstxt.org/.
- * Tool links are the calculators that are live on the site. The sitemap remains the crawler URL list.
+ * /llms.txt per https://llmstxt.org/
+ * H1, a blockquote summary, heading-free notes, then H2 file lists.
+ * `## Optional` is last and may be skipped when context is short.
  */
 export function buildLlmsTxt(input: LlmsTxtInput): string {
   const origin = input.origin.replace(/\/+$/, '');
-  const siteName = oneLine(input.siteName) || 'Omega Calculators';
+  const siteName = linkLabel(input.siteName, 'Omega Calculators');
+  const summary = oneLine(input.summary) || `${siteName} publishes free online calculators and converters.`;
+
   const lines: string[] = [
     `# ${siteName}`,
     '',
-    `> ${siteName} is a free collection of online calculators and converters. Each tool page has the calculator, a plain-language explanation, the formula, a worked example, and answers to common questions. Calculations run in the browser. No account is required.`,
+    `> ${summary}`,
     '',
-    'Open a category to see the calculators in that topic, or open a tool page to use that calculator. Results are not stored on the server.',
+    'Use this file to choose which pages to read. It is not a full URL list. Open a category page for the calculators in that topic, or open a tool page to use that calculator. Each tool page has the calculator, a plain-language explanation, the formula, a worked example, and common questions. Calculations run in the browser. Results are estimates for information, not professional, financial, tax, or medical advice.',
     '',
     '## Main pages',
     '',
     linkLine('Home', absoluteUrl(origin, '/'), 'Search calculators and start from a category.'),
-    linkLine('All tools', absoluteUrl(origin, '/tools'), 'Full directory of calculators, with search.'),
+    linkLine('All tools', absoluteUrl(origin, '/tools'), 'Searchable directory of every calculator.'),
     linkLine('Categories', absoluteUrl(origin, '/categories'), 'Every calculator category.'),
-    linkLine('About', absoluteUrl(origin, '/about'), `What ${siteName} is and how each tool is written.`),
+    linkLine('About', absoluteUrl(origin, '/about'), `What ${siteName} is and how the tools are written.`),
     linkLine('Contact', absoluteUrl(origin, '/contact'), 'How to reach the site.'),
+    '',
+    '## Categories',
     '',
   ];
 
-  const toolsByCategory = new Map<string, LlmsTool[]>();
   const seen = new Set<string>();
-  for (const tool of input.tools) {
-    if (!tool.slug || seen.has(tool.slug)) continue;
-    seen.add(tool.slug);
-    const list = toolsByCategory.get(tool.categorySlug) ?? [];
-    list.push(tool);
-    toolsByCategory.set(tool.categorySlug, list);
-  }
-
-  const listedCategorySlugs = new Set<string>();
   for (const category of input.categories) {
-    if (!category.slug || listedCategorySlugs.has(category.slug)) continue;
-    listedCategorySlugs.add(category.slug);
-    const tools = (toolsByCategory.get(category.slug) ?? []).slice().sort((a, b) => a.name.localeCompare(b.name));
-    lines.push(`## ${linkLabel(category.name, category.slug)}`, '');
-    lines.push(
-      linkLine(
-        category.name,
-        absoluteUrl(origin, `/categories/${category.slug}`),
-        category.description || 'Calculators in this category.'
-      )
-    );
-    for (const tool of tools) {
-      lines.push(
-        linkLine(linkLabel(tool.name, tool.slug), absoluteUrl(origin, `/tools/${tool.slug}`), tool.shortDescription)
-      );
-    }
-    lines.push('');
+    if (!category.slug || seen.has(category.slug)) continue;
+    seen.add(category.slug);
+    const count =
+      typeof category.toolCount === 'number' && category.toolCount > 0
+        ? `${category.toolCount} calculators. `
+        : '';
+    const description = `${count}${oneLine(category.description) || 'Calculators in this topic.'}`;
+    lines.push(linkLine(category.name, absoluteUrl(origin, `/categories/${category.slug}`), description));
   }
-
-  const ungrouped = [...toolsByCategory.entries()].filter(([slug]) => !listedCategorySlugs.has(slug));
-  if (ungrouped.length > 0) {
-    lines.push('## Other tools', '');
-    const tools = ungrouped
-      .flatMap(([, rows]) => rows)
-      .sort((a, b) => a.name.localeCompare(b.name));
-    for (const tool of tools) {
-      lines.push(
-        linkLine(linkLabel(tool.name, tool.slug), absoluteUrl(origin, `/tools/${tool.slug}`), tool.shortDescription)
-      );
-    }
-    lines.push('');
+  if (seen.size === 0) {
+    lines.push(linkLine('Categories', absoluteUrl(origin, '/categories'), 'Calculator topics on this site.'));
   }
 
   lines.push(
+    '',
     '## Policies',
     '',
     linkLine('Privacy policy', absoluteUrl(origin, '/privacy-policy'), 'What the site stores and how analytics work.'),
@@ -118,7 +89,7 @@ export function buildLlmsTxt(input: LlmsTxtInput): string {
     '',
     '## Optional',
     '',
-    linkLine('XML sitemap', absoluteUrl(origin, '/sitemap.xml'), 'Every public page, for crawlers.'),
+    linkLine('XML sitemap', absoluteUrl(origin, '/sitemap.xml'), 'Every public URL. Use this only when the category pages are not enough.'),
     ''
   );
 

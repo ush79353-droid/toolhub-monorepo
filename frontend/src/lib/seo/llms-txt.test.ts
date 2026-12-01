@@ -2,59 +2,48 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { buildLlmsTxt } from './llms-txt';
 
-test('llms.txt lists main pages, a category, and its live tool', () => {
+test('llms.txt follows the llmstxt.org section order', () => {
   const text = buildLlmsTxt({
     origin: 'https://omegacalculators.com/',
     siteName: 'Omega Calculators',
+    summary: 'Free calculators and converters, with the formula and a worked example on each tool page.',
     categories: [
       {
         name: 'Finance',
         slug: 'finance',
         description: 'Money and loan calculators.',
-      },
-    ],
-    tools: [
-      {
-        name: 'Loan [calculator]',
-        slug: 'loan-calculator',
-        shortDescription: 'Monthly payment\nfrom principal and rate.',
-        categorySlug: 'finance',
+        toolCount: 12,
       },
     ],
   });
 
-  assert.match(text, /^# Omega Calculators\n/);
-  assert.match(text, /^> Omega Calculators is a free collection/m);
+  assert.match(text, /^# Omega Calculators\n\n> Free calculators and converters/);
+  assert.match(text, /not a full URL list/);
+  const h1 = text.indexOf('# Omega Calculators');
+  const quote = text.indexOf('> Free calculators');
+  const main = text.indexOf('## Main pages');
+  const categories = text.indexOf('## Categories');
+  const policies = text.indexOf('## Policies');
+  const optional = text.indexOf('## Optional');
+  assert.ok(h1 === 0 && quote > h1 && main > quote && categories > main && policies > categories && optional > policies);
   assert.match(text, /- \[Home\]\(https:\/\/omegacalculators\.com\/\): Search calculators/);
-  assert.match(text, /- \[All tools\]\(https:\/\/omegacalculators\.com\/tools\)/);
   assert.match(
     text,
-    /- \[Finance\]\(https:\/\/omegacalculators\.com\/categories\/finance\): Money and loan calculators\./
+    /- \[Finance\]\(https:\/\/omegacalculators\.com\/categories\/finance\): 12 calculators\. Money and loan calculators\./
   );
-  assert.match(
-    text,
-    /- \[Loan calculator\]\(https:\/\/omegacalculators\.com\/tools\/loan-calculator\): Monthly payment from principal and rate\./
-  );
-  assert.match(text, /- \[XML sitemap\]\(https:\/\/omegacalculators\.com\/sitemap\.xml\)/);
-  assert.doesNotMatch(text, /\[\]/);
+  assert.match(text, /## Optional\n\n- \[XML sitemap\]\(https:\/\/omegacalculators\.com\/sitemap\.xml\):/);
+  assert.doesNotMatch(text, /^### /m);
   assert.doesNotMatch(text, /\n\n\n/);
 });
 
-test('tools without a category section are still listed', () => {
+test('an empty category list still links to the category directory', () => {
   const text = buildLlmsTxt({
     origin: '',
     siteName: 'Omega Calculators',
+    summary: '',
     categories: [],
-    tools: [
-      {
-        name: 'BMI calculator',
-        slug: 'bmi-calculator',
-        shortDescription: '',
-        categorySlug: 'health',
-      },
-    ],
   });
 
-  assert.match(text, /## Other tools\n\n- \[BMI calculator\]\(\/tools\/bmi-calculator\)\n/);
-  assert.doesNotMatch(text, /bmi-calculator\):/);
+  assert.match(text, /^# Omega Calculators\n\n> Omega Calculators publishes free online calculators/);
+  assert.match(text, /- \[Categories\]\(\/categories\): Calculator topics on this site\.\n/);
 });
