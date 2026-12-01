@@ -16,7 +16,7 @@ interface DaysOffFormProps {
   onReset: () => void;
 }
 
-export function DaysOffForm({ input, result, onChange, onReset }: DaysOffFormProps) {
+export function DaysOffForm({ input, result, onChange, onReset: _onReset }: DaysOffFormProps) {
   return (
     <form
       onSubmit={(event) => event.preventDefault()}
@@ -107,11 +107,6 @@ export function DaysOffForm({ input, result, onChange, onReset }: DaysOffFormPro
         <p className="text-xs leading-relaxed text-muted-foreground">{result.disclaimer}</p>
       </section>
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          Reset
-        </Button>
-      </div>
-    </form>
+      </form>
   );
 }

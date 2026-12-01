@@ -62,7 +62,7 @@ export function StudentLoanForm({
   errors,
   result,
   onChange,
-  onReset,
+  onReset: _onReset,
 }: StudentLoanFormProps) {
   const rates = useCurrencyRates();
   const ratesStatus = useCurrencyRatesStatus();
@@ -312,19 +312,6 @@ export function StudentLoanForm({
         {errors.form ? <p className="text-xs text-rose-600">{errors.form}</p> : null}
       </fieldset>
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button
-          type="button"
-          variant="outline"
-          className="h-11 font-medium"
-          onClick={() => {
-            setConversionError(null);
-            onReset();
-          }}
-        >
-          Reset
-        </Button>
-      </div>
-    </form>
+      </form>
   );
 }

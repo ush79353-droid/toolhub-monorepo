@@ -2,7 +2,7 @@
 
 import type { FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
-import { ChevronDown, ChevronUp, RotateCcw } from 'lucide-react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import { InfoTooltip } from '../auto-loan/InfoTooltip';
 import { formatLength } from './calculation';
 import {
@@ -73,7 +73,7 @@ export function LengthConverterForm({
   otherUnits,
   onDraftChange,
   onSubmit,
-  onReset,
+  onReset: _onReset,
 }: LengthConverterFormProps) {
   const setText = (field: LengthFieldId, text: string) => {
     const texts = [...draft.texts] as LengthConverterDraft['texts'];
@@ -195,13 +195,10 @@ export function LengthConverterForm({
       </div>
 
       <div className="flex flex-wrap gap-2 pt-1">
-        <Button type="submit" className="h-11 min-w-[120px]">
-          Calculate
-        </Button>
-        <Button type="button" variant="outline" className="h-11" onClick={onReset}>
-          <RotateCcw className="mr-1.5 h-4 w-4" />
-          Reset
-        </Button>
+        <Button type="submit" className="h-11 min-w-[8.5rem] rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-[hsl(var(--primary-hover))]">
+            Calculate
+          </Button>
+        
       </div>
     </form>
   );

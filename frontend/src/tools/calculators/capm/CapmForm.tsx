@@ -37,7 +37,7 @@ interface CapmFormProps {
   onReset: () => void;
 }
 
-export function CapmForm({ input, errors, result, onChange, onReset }: CapmFormProps) {
+export function CapmForm({ input, errors, result, onChange, onReset: _onReset }: CapmFormProps) {
   const set = (patch: Partial<CapmInput>) => onChange({ ...input, ...patch });
 
   return (
@@ -170,11 +170,6 @@ export function CapmForm({ input, errors, result, onChange, onReset }: CapmFormP
         {errors.form ? <p className="text-xs text-rose-600">{errors.form}</p> : null}
       </fieldset>
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          Reset
-        </Button>
-      </div>
-    </form>
+      </form>
   );
 }

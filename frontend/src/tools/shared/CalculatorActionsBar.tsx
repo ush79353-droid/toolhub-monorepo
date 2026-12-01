@@ -2,8 +2,9 @@
 
 import * as React from 'react';
 import { usePathname } from 'next/navigation';
-import { Check, Copy, Share2, ThumbsDown, ThumbsUp } from 'lucide-react';
+import { Check, Copy, MessageSquarePlus, Share2, ThumbsDown, ThumbsUp, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { siteConfig } from '@/config/site';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { submitToolFeedbackAction } from '@/server/feedback/actions';
 
@@ -11,7 +12,7 @@ export type CalculatorFeedback = 'yes' | 'no' | null;
 
 export type CalculatorActionsBarProps = {
   /**
-   * `full` = Copy/Share/Reload/Clear + feedback (default).
+   * `full` = Copy/Share/Reload/Write feedback + Yes/No (default).
    * `feedback-only` = Yes/No row only (Results panels).
    */
   mode?: 'full' | 'feedback-only';
@@ -23,13 +24,17 @@ export type CalculatorActionsBarProps = {
   /** Ignored — Copy link always copies the live page URL. */
   copyText?: string;
   onReload?: () => void;
+  /** @deprecated Clear control removed; prop kept so existing callers compile. */
   onClear?: () => void;
+  /** @deprecated Clear control removed; prop kept so existing callers compile. */
   clearDisabled?: boolean;
   feedbackStorageKey?: string;
   className?: string;
 };
 
 const CLIENT_KEY_STORAGE = 'omega-feedback-client-key';
+const FEEDBACK_EMAIL =
+  siteConfig.contact.businessEmail.trim() || siteConfig.operator.email.trim() || 'info@omegacalculators.com';
 
 function readStoredFeedback(key: string | undefined): CalculatorFeedback {
   if (!key || typeof window === 'undefined') return null;
@@ -74,8 +79,8 @@ function slugFromPath(pathname: string | null): string | null {
 }
 
 /**
- * Shared Copy / Share / Reload / Clear + Yes/No feedback strip.
- * Feedback persists via Server Action → Express → Mongo when a slug is known.
+ * Shared Copy / Share / Reload / Write feedback + Yes/No strip.
+ * Feedback votes persist via Server Action → Express → Mongo when a slug is known.
  */
 export function CalculatorActionsBar({
   mode = 'full',
@@ -84,8 +89,6 @@ export function CalculatorActionsBar({
   shareTitle = '',
   shareText,
   onReload,
-  onClear,
-  clearDisabled = false,
   feedbackStorageKey,
   className = '',
 }: CalculatorActionsBarProps) {
@@ -101,11 +104,33 @@ export function CalculatorActionsBar({
   const [feedback, setFeedback] = React.useState<CalculatorFeedback>(null);
   const [feedbackBusy, setFeedbackBusy] = React.useState(false);
   const [feedbackError, setFeedbackError] = React.useState<string | null>(null);
+  const [writeFeedbackOpen, setWriteFeedbackOpen] = React.useState(false);
+  const writeFeedbackRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
     setCanShare(typeof navigator !== 'undefined' && typeof navigator.share === 'function');
     setFeedback(readStoredFeedback(storageKey));
   }, [storageKey]);
+
+  React.useEffect(() => {
+    if (!writeFeedbackOpen) return;
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') setWriteFeedbackOpen(false);
+    }
+    function onPointerDown(event: MouseEvent) {
+      if (!writeFeedbackRef.current?.contains(event.target as Node)) {
+        setWriteFeedbackOpen(false);
+      }
+    }
+
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('mousedown', onPointerDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('mousedown', onPointerDown);
+    };
+  }, [writeFeedbackOpen]);
 
   const livePageUrl = () => {
     if (typeof window !== 'undefined' && window.location?.href) {
@@ -269,11 +294,13 @@ export function CalculatorActionsBar({
           <Button
             type="button"
             variant="outline"
-            className="h-10 w-full justify-center rounded-xl border-border bg-white text-xs font-semibold text-accent hover:bg-muted/20 disabled:bg-white disabled:text-muted-foreground disabled:opacity-50"
-            onClick={onClear}
-            disabled={!onClear || clearDisabled}
+            className="h-10 w-full justify-center rounded-xl border-border bg-white text-xs font-semibold text-accent hover:bg-muted/20"
+            onClick={() => setWriteFeedbackOpen(true)}
+            aria-haspopup="dialog"
+            aria-expanded={writeFeedbackOpen}
           >
-            Clear all changes
+            <MessageSquarePlus className="mr-1.5 h-3.5 w-3.5" aria-hidden />
+            Write feedback
           </Button>
         </div>
       </div>
@@ -283,6 +310,54 @@ export function CalculatorActionsBar({
         <p className="text-xs text-rose-600" role="status">
           {feedbackError}
         </p>
+      ) : null}
+
+      {writeFeedbackOpen ? (
+        <div
+          ref={writeFeedbackRef}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="write-feedback-title"
+          className="fixed bottom-5 left-5 z-[60] w-[min(22rem,calc(100vw-2.5rem))] rounded-2xl border border-border bg-white p-4 shadow-[0_18px_40px_-20px_rgba(22,60,67,0.45)] sm:bottom-6 sm:left-6"
+        >
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p id="write-feedback-title" className="text-sm font-semibold text-accent">
+                Share your feedback
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                We would be grateful to hear from you. Please send your feedback to{' '}
+                <a
+                  href={`mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent('Omega Calculators feedback')}`}
+                  className="font-medium text-primary underline-offset-2 hover:underline"
+                >
+                  {FEEDBACK_EMAIL}
+                </a>
+                . Every message is appreciated and carefully reviewed.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setWriteFeedbackOpen(false)}
+              aria-label="Close feedback"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-accent"
+            >
+              <X className="h-4 w-4" aria-hidden />
+            </button>
+          </div>
+          <div className="mt-3 flex justify-end">
+            <Button
+              type="button"
+              size="sm"
+              className="rounded-lg text-xs"
+              onClick={() => {
+                window.location.href = `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent('Omega Calculators feedback')}`;
+              }}
+            >
+              Open email
+            </Button>
+          </div>
+        </div>
       ) : null}
     </div>
   );

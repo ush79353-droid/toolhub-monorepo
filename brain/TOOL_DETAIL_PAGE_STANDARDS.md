@@ -77,7 +77,7 @@ Conceptual outline matches this implementation; do not rearrange without approva
 | Main grid | `grid-cols-1 gap-7 lg:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)] lg:items-start lg:gap-8` | page.tsx | ✓ | ✓ |
 | Left stack gap | `space-y-6` | page.tsx | ✓ | ✓ |
 | Sidebar widget gap | `space-y-4` (`ToolDetailSidebar`) | ToolDetailSidebar.tsx | ✓ | ✓ |
-| Intro/guide cards | `rounded-2xl border border-border bg-white` + `p-5 sm:p-6` (intro) / `px-5 py-6 sm:px-8 sm:py-8` (guide) | page / `AutoLoanGuideArticle` | ✓ | ✓ |
+| Intro/guide cards | `rounded-2xl border border-border bg-white` + `p-5 sm:p-6` (intro) / `px-5 py-6 sm:px-8 sm:py-8` (guide) | page wraps TOC + guide (static `GuideArticle` and `PublishedGuideArticle`); guide modules must not re-wrap | ✓ | ✓ |
 | Calculator card | `rounded-2xl border border-border bg-white` + elevation shadow (non-embed) | `AutoLoanCalculator.tsx` | ✓ | ✓ |
 | Calculator shadow | `shadow-[0_12px_40px_-16px_rgba(22,60,67,0.28)]` | AutoLoanCalculator | ✓ | ✓ |
 | Public canvas | `bg-white` (website layout) | `(website)/layout.tsx` | ✓ | ✓ |
@@ -176,7 +176,7 @@ Source: `StickyCalculatorAside.tsx` (name kept for registry continuity)
 
 ## 9. Educational content pattern
 
-- Guide: `LoanGuideArticle` pattern — `divide-y` sections, `scroll-mt-24` anchors
+- Guide: page owns the white card shell; `GuideArticle` content uses `divide-y` sections / `scroll-mt-24` anchors (do not wrap the guide module in a second card)
 - TOC: plain `list-disc` two-column from `sm`
 - Lists: `list-disc`, no decorative check icons
 - FAQ: visible accordion; FAQPage JSON-LD when FAQs are on-page

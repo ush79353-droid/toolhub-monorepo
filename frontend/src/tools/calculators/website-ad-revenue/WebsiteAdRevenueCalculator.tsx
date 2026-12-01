@@ -159,7 +159,6 @@ export function WebsiteAdRevenueCalculator({
         />
         <WebsiteAdRevenueResults />
 
-
             <CalculatorActionsBar
           toolSlug={metadata.slug}
           shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}

@@ -4,7 +4,7 @@ import { GOLD_MELT_FAQS } from './content';
 
 export function GoldMeltGuideArticle() {
   return (
-    <article className="prose prose-slate max-w-none rounded-2xl border border-border bg-white px-5 py-6 sm:px-8 sm:py-8">
+    <article className="prose prose-slate max-w-none">
       <p className="text-sm leading-relaxed text-foreground/90 sm:text-base">
         Gold melt value is an estimate of what the metal content in a piece is worth at a pure-gold
  reference price after adjusting for karat or purity. Weight, purity, and spot price drive

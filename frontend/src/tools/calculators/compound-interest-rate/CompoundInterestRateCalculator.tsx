@@ -176,7 +176,6 @@ export function CompoundInterestRateCalculator({
         />
         <CompoundInterestRateResults result={result} invalid={invalid} />
 
-
             <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
         onReload={() => {
           if (typeof window !== 'undefined') window.location.reload();

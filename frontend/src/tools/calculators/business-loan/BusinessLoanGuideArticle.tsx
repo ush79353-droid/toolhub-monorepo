@@ -4,8 +4,7 @@ import { BUSINESS_LOAN_FAQS } from './content';
 
 export function BusinessLoanGuideArticle() {
   return (
-    <div className="rounded-2xl border border-border bg-white px-5 py-6 shadow-xs sm:px-8 sm:py-8">
-      <div className="divide-y divide-border">
+    <div className="divide-y divide-border">
         {/* 1. Understanding Business Loans */}
         <article id="understanding-business-loans" className="scroll-mt-24 py-7 first:pt-0">
           <h2 className="text-[21px] font-semibold leading-snug tracking-tight text-accent sm:text-2xl">
@@ -208,6 +207,5 @@ export function BusinessLoanGuideArticle() {
           </div>
         </article>
       </div>
-    </div>
   );
 }

@@ -27,35 +27,28 @@ export function AnorexicBmiCalculator({
   );
   const [input, setInput] = React.useState<AnorexicBmiInput>(() => defaults);
   const [errors, setErrors] = React.useState<AnorexicBmiFieldErrors>({});
-  const [result, setResult] = React.useState<AnorexicBmiResult | null>(null);
+  const [result, setResult] = React.useState<AnorexicBmiResult | null>(() =>
+    validateAnorexicBmiInput(defaults).result
+  );
   const [shared, setShared] = React.useState(false);
 
-  const handleChange = (next: AnorexicBmiInput) => {
+  const apply = (next: AnorexicBmiInput) => {
+    const validation = validateAnorexicBmiInput(next);
     setInput(next);
-    setErrors({});
-    setResult(null);
-  };
-
-  const handleCalculate = () => {
-    const validation = validateAnorexicBmiInput(input);
-    setErrors(validation.errors);
-    setResult(validation.isValid ? validation.result : null);
+    setErrors(validation.isValid ? {} : validation.errors);
+    setResult(validation.result);
   };
 
   const handleReload = () => {
     const fresh = createDefaultInput();
-    setInput(fresh);
     setBaseline(fresh);
-    setErrors({});
-    setResult(null);
     setShared(false);
+    apply(fresh);
   };
 
   const handleClear = () => {
-    setInput(createEmptyInput());
-    setErrors({});
-    setResult(null);
     setShared(false);
+    apply(createEmptyInput());
   };
 
   const dirty = !inputsEqual(input, baseline);
@@ -107,12 +100,10 @@ export function AnorexicBmiCalculator({
           input={input}
           errors={errors}
           result={result}
-          onChange={handleChange}
-          onCalculate={handleCalculate}
-          onClear={handleClear}
+          onChange={apply}
         />
 
-                <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareTitle={metadata.title}

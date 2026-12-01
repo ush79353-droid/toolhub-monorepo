@@ -41,9 +41,9 @@ export function AnorexicBmiGuideArticle() {
         <h2 className="text-xl font-semibold text-accent">How to Use</h2>
         <ol className="list-decimal space-y-2 pl-5 text-sm text-muted-foreground">
           <li>Choose US, Metric, or Other Units.</li>
-          <li>Enter age, sex, height, and weight.</li>
-          <li>Click Calculate to see BMI and the adult healthy range when applicable.</li>
-          <li>Use Clear or Reload to reset fields.</li>
+          <li>Enter age, sex, height, and weight — BMI updates automatically.</li>
+          <li>Read BMI and the adult healthy range when age-appropriate.</li>
+          <li>Use Reload calculator to restore defaults.</li>
         </ol>
       </section>
 

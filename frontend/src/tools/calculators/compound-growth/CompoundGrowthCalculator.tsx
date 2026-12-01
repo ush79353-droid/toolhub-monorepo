@@ -135,7 +135,7 @@ export function CompoundGrowthCalculator({
             Compound growth with optional recurring contributions. {currencyNote}
           </p>
         </div>
-        {headerActions ? <div className="flex items-center gap-2">{headerActions}</div> : null}
+        {headerActions ? <div className="ml-auto flex shrink-0 items-center justify-end gap-2">{headerActions}</div> : null}
       </div>
 
       <div className="space-y-4 p-4 sm:p-5">
@@ -155,7 +155,6 @@ export function CompoundGrowthCalculator({
           onReset={handleReset}
         />
         <CompoundGrowthResults input={input} result={result} />
-
 
             <CalculatorActionsBar
           toolSlug={metadata.slug}

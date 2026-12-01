@@ -9,7 +9,7 @@ function ConversionTable({
   rows: readonly { pixels: string; inches: string }[];
 }) {
   return (
-    <div className="mt-4 overflow-x-auto rounded-xl border border-border">
+    <div className="mt-4 overflow-x-auto rounded-xl">
       <table className="w-full min-w-[280px] text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead className="bg-muted/50 text-xs uppercase tracking-wide text-muted-foreground">

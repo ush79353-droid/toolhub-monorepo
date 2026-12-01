@@ -68,7 +68,7 @@ export const MCG_TO_IU_GUIDE_SECTIONS: readonly McgToIuGuideSection[] = [
     title: 'How to Use the Converter',
     paragraphs: [
       'Choose the substance that matches your label. Enter either a mass (mcg, mg, or g) or an IU amount; the other field fills automatically. Changing substance clears the derived field so an old factor cannot linger.',
-      'Share result copies a short summary plus the public page URL only—entered values are not stored. Reload restores the blank Vitamin D starting state; Clear all changes empties both quantity fields.',
+      'Share result copies a short summary plus the public page URL only—entered values are not stored. Reload calculator restores the blank Vitamin D starting state.',
     ],
   },
   {

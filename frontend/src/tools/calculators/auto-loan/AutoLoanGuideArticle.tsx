@@ -9,8 +9,7 @@ import {
 
 export function AutoLoanGuideArticle() {
   return (
-    <div className="rounded-2xl border border-border bg-white px-5 py-6 shadow-xs sm:px-8 sm:py-8">
-      <div className="divide-y divide-border">
+    <div className="divide-y divide-border">
         {AUTO_LOAN_GUIDE_SECTIONS.map((section) => (
           <article
             key={section.id}
@@ -165,6 +164,5 @@ export function AutoLoanGuideArticle() {
           <FAQAccordion items={[...AUTO_LOAN_FAQS]} />
         </section>
       </div>
-    </div>
   );
 }

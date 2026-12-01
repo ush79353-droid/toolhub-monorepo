@@ -4,7 +4,7 @@ import { FINANCE_FAQS } from './content';
 
 export function FinanceGuideArticle() {
   return (
-    <article className="prose prose-slate max-w-none rounded-2xl border border-border bg-white px-5 py-6 sm:px-8 sm:py-8">
+    <article className="prose prose-slate max-w-none">
       <p className="text-sm leading-relaxed text-foreground/90 sm:text-base">
  The Finance Calculator solves the five classic time-value-of-money variables; future value
         (FV), periodic payment (PMT), interest rate (I/Y), number of periods (N), and present value

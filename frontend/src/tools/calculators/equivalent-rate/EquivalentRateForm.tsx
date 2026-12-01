@@ -25,7 +25,7 @@ export function EquivalentRateForm({
   errors,
   result,
   onChange,
-  onReset,
+  onReset: _onReset,
 }: EquivalentRateFormProps) {
   const set = (patch: Partial<EquivalentRateInput>) => onChange({ ...input, ...patch });
 
@@ -156,11 +156,6 @@ export function EquivalentRateForm({
         {errors.form ? <p className="text-xs text-rose-600">{errors.form}</p> : null}
       </fieldset>
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          Reset
-        </Button>
-      </div>
-    </form>
+      </form>
   );
 }

@@ -154,7 +154,7 @@ export function AdditionalFundsNeededForm({
   onDraftChange,
   onCurrencyChange,
   onSubmit,
-  onReset,
+  onReset: _onReset,
 }: AfnFormProps) {
   const symbol = getCurrencySymbol(draft.currency);
   const set = (patch: Partial<AfnDraft>) => onDraftChange({ ...draft, ...patch });
@@ -209,12 +209,10 @@ export function AdditionalFundsNeededForm({
       />
 
       <div className="flex flex-col gap-2 sm:flex-row">
-        <Button type="submit" className="h-11 flex-1 font-medium">
-          Calculate
-        </Button>
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          Reset
-        </Button>
+        <Button type="submit" className="h-11 min-w-[8.5rem] rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-[hsl(var(--primary-hover))]">
+            Calculate
+          </Button>
+        
       </div>
     </form>
   );

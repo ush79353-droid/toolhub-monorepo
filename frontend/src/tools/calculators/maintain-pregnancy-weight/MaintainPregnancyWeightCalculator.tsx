@@ -102,7 +102,6 @@ export function MaintainPregnancyWeightCalculator({
         />
         <MaintainPregnancyWeightResults result={result} />
 
-
                 <CalculatorActionsBar
           toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
           shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}

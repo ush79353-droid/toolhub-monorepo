@@ -45,7 +45,7 @@ export function AnnualizedRateOfReturnForm({
   errors,
   result,
   onChange,
-  onReset,
+  onReset: _onReset,
 }: AnnualizedRateOfReturnFormProps) {
   const setPeriod = (period: PeriodFrequency) => onChange({ ...input, period });
 
@@ -125,11 +125,6 @@ export function AnnualizedRateOfReturnForm({
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          Reset
-        </Button>
-      </div>
-    </form>
+      </form>
   );
 }

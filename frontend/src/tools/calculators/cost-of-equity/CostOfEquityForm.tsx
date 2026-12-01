@@ -63,7 +63,7 @@ export function CostOfEquityForm({
   errors,
   result,
   onChange,
-  onReset,
+  onReset: _onReset,
 }: CostOfEquityFormProps) {
   const rates = useCurrencyRates();
   const ratesStatus = useCurrencyRatesStatus();
@@ -368,11 +368,6 @@ export function CostOfEquityForm({
         ) : null}
       </fieldset>
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          Reset
-        </Button>
-      </div>
-    </form>
+      </form>
   );
 }

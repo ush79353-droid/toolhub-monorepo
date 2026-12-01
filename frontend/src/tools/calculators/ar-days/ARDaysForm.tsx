@@ -57,7 +57,7 @@ export function ARDaysForm({
   onAverageSectionOpenChange,
   onChange,
   onCurrencyChange,
-  onReset,
+  onReset: _onReset,
 }: ARDaysFormProps) {
   const set = (patch: Partial<ARDaysInput>) => onChange({ ...input, ...patch });
   const usingAverage = averageBalanceIsInput(input);
@@ -315,11 +315,6 @@ export function ARDaysForm({
         </p>
       ) : null}
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          Reset
-        </Button>
-      </div>
-    </form>
+      </form>
   );
 }

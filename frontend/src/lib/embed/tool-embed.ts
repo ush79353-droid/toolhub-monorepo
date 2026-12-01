@@ -59,6 +59,12 @@ export function escapeHtmlAttr(value: string): string {
 }
 
 /**
+ * Site-wide public Embed pause (button + `/embed/[slug]`).
+ * Catalog `embedEnabled` is unchanged — flip this to `true` when re-enabling.
+ */
+export const PUBLIC_EMBED_ENABLED = false;
+
+/**
  * Permanent policy: embedding is ON unless an admin explicitly sets false.
  * Missing / null / undefined → enabled.
  */
@@ -66,13 +72,18 @@ export function resolveEmbedEnabled(value: boolean | null | undefined): boolean 
   return value !== false;
 }
 
-/** Public embed button + `/embed/[slug]` require active + implemented + not explicitly disabled. */
-export function isToolEmbedEligible(input: EmbedEligibilityInput): boolean {
+/** Catalog/admin eligibility — ignores the temporary public pause flag. */
+export function isCatalogEmbedEligible(input: EmbedEligibilityInput): boolean {
   return (
     resolveEmbedEnabled(input.embedEnabled) &&
     input.isActive === true &&
     isApprovedComponentKey(input.componentKey)
   );
+}
+
+/** Public embed button + `/embed/[slug]` (respects `PUBLIC_EMBED_ENABLED`). */
+export function isToolEmbedEligible(input: EmbedEligibilityInput): boolean {
+  return PUBLIC_EMBED_ENABLED && isCatalogEmbedEligible(input);
 }
 
 export function parseAllowedDomains(raw: string): string[] {

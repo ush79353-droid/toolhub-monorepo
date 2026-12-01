@@ -15,8 +15,7 @@ export function PublishedGuideArticle({
   categoryName: string;
 }) {
   return (
-    <div className="rounded-2xl border border-border bg-white px-5 py-6 shadow-xs sm:px-8 sm:py-8">
-      <div className="divide-y divide-border">
+    <div className="divide-y divide-border">
         {guide.articleMarkdown?.trim() ? (
           <article className="py-7 first:pt-0">
             <MarkdownPreview markdown={guide.articleMarkdown} />
@@ -113,7 +112,6 @@ export function PublishedGuideArticle({
             </div>
           ) : null}
         </article>
-      </div>
     </div>
   );
 }

@@ -4,7 +4,7 @@ import { UK_COIN_LABELS, UK_COIN_MASS_GRAMS, UK_COIN_IDS } from './constants';
 
 export function UkCoinWeightGuideArticle() {
   return (
-    <article className="prose prose-slate max-w-none rounded-2xl border border-border bg-white px-5 py-6 sm:px-8 sm:py-8">
+    <article className="prose prose-slate max-w-none">
       <h2
         id="introduction"
         className="text-xl font-bold tracking-tight text-accent sm:text-2xl"

@@ -82,7 +82,7 @@ export function FullTimeEquivalentCalculator({
             FTE = full-time employees + (part-time employees × part-time hours ÷ full-time hours)
           </p>
         </div>
-        {headerActions ? <div className="flex items-center gap-2">{headerActions}</div> : null}
+        {headerActions ? <div className="ml-auto flex shrink-0 items-center justify-end gap-2">{headerActions}</div> : null}
       </div>
 
       <div className="space-y-4 p-4 sm:p-5">

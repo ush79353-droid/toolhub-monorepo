@@ -17,7 +17,7 @@ function MiniTable({
   rows: readonly { imperial: string; metric: string }[];
 }) {
   return (
-    <div className="mt-4 overflow-x-auto rounded-xl border border-border">
+    <div className="mt-4 overflow-x-auto rounded-xl">
       <table className="min-w-full text-left text-sm">
         <caption className="bg-muted/40 px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-accent">
           {caption}

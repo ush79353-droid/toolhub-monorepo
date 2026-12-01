@@ -133,7 +133,7 @@ export function InvestmentCalculator({
             Project final balance with compounding and optional contributions. {currencyNote}
           </p>
         </div>
-        {headerActions ? <div className="flex items-center gap-2">{headerActions}</div> : null}
+        {headerActions ? <div className="ml-auto flex shrink-0 items-center justify-end gap-2">{headerActions}</div> : null}
       </div>
 
       <div className="space-y-4 p-4 sm:p-5">
@@ -157,7 +157,6 @@ export function InvestmentCalculator({
           incomplete={incomplete}
           hasErrors={Object.keys(errors).length > 0}
         />
-
 
             <CalculatorActionsBar
           toolSlug={metadata.slug}

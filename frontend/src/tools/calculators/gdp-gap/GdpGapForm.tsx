@@ -124,11 +124,7 @@ export function GdpGapForm({
             role="tab"
             aria-selected={input.mode === m.id}
             onClick={() => setMode(m.id)}
-            className={`rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
-              input.mode === m.id
-                ? 'border-primary bg-primary text-white'
-                : 'border-border bg-white text-accent hover:bg-muted/30'
-            }`}
+            className="h-11 min-w-[8.5rem] rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-[hsl(var(--primary-hover))]"
           >
             Calculate {m.label}
           </button>

@@ -1,3 +1,83 @@
+## 2026-12-02 — Anorexic BMI: live auto-calc (no Calculate button)
+
+`/tools/anorexic-bmi-calculator` now recalculates on every input change (defaults show BMI on load). Removed form Calculate CTA; guide copy updated to Reload-only reset.
+
+## 2026-12-02 — Guide text always in a card (page-owned shell)
+
+Fixed tools whose guide/article body rendered as plain page text (e.g. BMI Weight Loss). `/tools/[slug]` now wraps both static `GuideArticle` and `PublishedGuideArticle` in the Auto Loan guide card. Removed duplicate outer card classes from GuideArticle modules (~1242) and unwrapped bare leftover `<div>` shells (~396). `TOOL_DETAIL_PAGE_STANDARDS.md` updated: guide modules must not re-wrap.
+
+## 2026-12-02 — Unify Calculate button (BMI-style compact primary)
+
+Normalized every explicit form Calculate CTA to the compact left-aligned teal style (`h-11 min-w-[8.5rem] rounded-xl bg-primary px-5 text-sm font-semibold text-white`): removed full-width `flex-1` / `w-full` submit rows and Calculator icons (178 buttons / 177 files). Left disclosure/accordion “Calculate …” toggles alone. Documented in `brain/CALCULATOR_STANDARDS.md` and `brain/DESIGN_SYSTEM.md`. Frontend `tsc --noEmit` clean.
+
+## 2026-12-02 — Remove form Clear buttons (Reload lives in ActionsBar)
+
+Catalog-wide: stripped standalone form/result `Clear` / `Clear all` / `Clear / Reset` / `Clear all changes` buttons (34 tools including Average Return + RREF). Reload stays on shared `CalculatorActionsBar`. Kept specialized non-form clears (e.g. generator wattage “Clear all appliances”). Also fixed Reset-strip leftover invalid `_onReset` / `_onClear` destructuring to `onReset: _onReset` / `onClear: _onClear` so frontend `tsc --noEmit` is clean.
+
+## 2026-12-02 — Tool card redesign (FE-TOOLCARD-01)
+
+Redesigned shared `CatalogToolCard` (`frontend/src/components/catalog/CatalogToolCard.tsx`) for `/`, `/tools`, and `/categories/[slug]`: added crisp 3px top accent strip (`bg-secondary` to `group-hover:bg-primary`), replaced the nested `10px Ω` placeholder with domain-matched `lucide-react` icons (while preserving `iconUrl` support), added a truncated category/pillar pill badge (`min-w-0`), locked multi-column title height (`sm:min-h-12`) to align sibling description baselines across rows, expanded summaries to `line-clamp-3`, and added a bordered `Open tool` + circular arrow footer. Refactored `HomePopularTools.tsx` to reuse `CatalogToolCard` (removing duplicated card markup) and updated grid gaps to `gap-5`. Verified via live SSR, headless Chrome desktop/mobile screenshots, and ESLint (`tsc --noEmit` showed zero errors in modified files; pre-existing `_onReset` errors remain in unrelated modified calculator forms).
+
+## 2026-12-02 — Homepage About vector upgrade (premium editorial composition)
+
+Upgraded HomeAboutIllustration and HomeAbout grid balance (lg:grid-cols-[minmax(0,0.94fr)_minmax(0,1.12fr)]): replaced boxed mint backdrop with radially masked blueprint grid + compass rings that dissolve cleanly to white; added geometric Omega (Ω) badge, tactile V /  inputs, syntax-highlighted V × (r / 100) formula strip, rich dark-accent (#163C43) Clear Answer focal card with circular ratio gauge, and overlapping Worked Example card with step-by-step substitution and linear proportion plot using site CSS fonts (Fraunces, Source Sans 3, JetBrains Mono) with lining tabular figures.
+
+## 2026-12-02 — Homepage About illustration polish
+
+`HomeAboutIllustration` redesigned as a quiet editorial worksheet (formula + result on one sheet, one supporting card). Removed toy calculator, floating FORMULA/RESULT pills, and scattered math ornaments. Still not a tool screenshot.
+
+## 2026-12-02 — Homepage About: replace Auto Loan mock with vector
+
+Removed the Auto Loan CSS product mock (`HomeProductPreview`). About section now renders `HomeAboutIllustration` brand SVG vector (later polished).
+
+## 2026-12-02 — Homepage About: soft vector accents (superseded)
+
+Earlier pass added accents behind the Auto Loan mock; superseded by full mock removal + `HomeAboutIllustration`.
+
+## 2026-12-01 — Remove form Reset buttons (Reload lives in ActionsBar)
+
+Catalog-wide: stripped standalone form `Reset` buttons (including Loan/Auto Loan). Reload stays on shared `CalculatorActionsBar`. Kept specialized controls (`Clear`, meeting-cost timer Reset, Drake “Reset assumptions…”, ARM “Reset” rate badge). Cleaned empty leftover action-row wrappers.
+
+## 2026-12-01 — Fix double Header/Footer on website 404
+
+`notFound()` under `(website)` was rendering root `app/not-found.tsx` (which includes Header/Footer) inside `(website)/layout.tsx` (also Header/Footer). Added `app/(website)/not-found.tsx` with shared `NotFoundContent` only; root not-found keeps chrome for global unmatched URLs.
+
+## 2026-12-01 — Restore Calculator header beside Embed
+
+Four tools rendered Embed alone (`flex justify-end`) without the Auto Loan muted header title: Birth Weight Percentile, Fetal Weight Percentile, Weight Percentile, Ibuprofen Dosage. Restored shared card header (`Calculator` + short subtitle + `headerActions`).
+
+## 2026-12-01 — Deactivate archived / notice-only tools
+
+Set Mongo `isActive: false`, `indexable: false`, `isFeatured: false` on 22 archived/historical notice-only catalog rows (Biden vaccine plan, COVID vaccine production, reopening/social-distancing COVID, 12 vaccine-queue regions, EIDL, COVID student-loan notice, CARES/LWA/HEALS-HEROES unemployment notices, Australia 2020/21 tax-cuts notice). Public catalog / `/tools/{slug}` / sitemap no longer surface them. Live historical estimators (stimulus checks, Swiss Cheese, max vaccine immunity) left active. `tool:assign` gained `--unset-active`.
+
+## 2026-12-01 — Public Embed paused site-wide
+
+`PUBLIC_EMBED_ENABLED = false` in `frontend/src/lib/embed/tool-embed.ts`. Public Embed button and `/embed/[slug]` stay off for all tools until flipped back to `true`. Catalog `embedEnabled` and admin embed settings unchanged (`isCatalogEmbedEligible`).
+
+## 2026-12-01 — No double Clear on calculators
+
+Verified catalog: shared `CalculatorActionsBar` no longer renders Clear all changes (Write feedback instead). Estate Tax live shows Form Clear + Reload + Write feedback only. Removed leftover mcg-to-iu custom Share/Reload/Clear all changes footer that duplicated the shared bar.
+
+## 2026-12-01 — Tool detail breadcrumbs include pillar / subpillar
+
+`/tools/[slug]` breadcrumbs (and matching JSON-LD) insert pillar and subpillar when present: Home → All Tools → Category → Pillar? → Subpillar? → Tool. Pillar/subpillar link to `/categories/{slug}#{anchor}`; category pages now set `id` + `scroll-mt-28` on subpillar blocks.
+
+## 2026-12-01 — Pin calculator Embed button to the right
+
+Long FX/header notes were wrapping the Embed control left. Early Loan Payoff / Loan Repayment headers now use `min-w-0 flex-1` on the note column and `ml-auto shrink-0 justify-end` on `headerActions`. Broader catalog wrappers that used the plain `flex items-center gap-2` pattern were updated with the same `ml-auto` pinning where the bulk pass completed.
+
+## 2026-12-01 — CalculatorActionsBar: Write feedback modal
+
+Replaced shared `Clear all changes` with **Write feedback**. Opens a small fixed bottom-left dialog asking users to email `contact@omegacalculators.com` (from `siteConfig`). `onClear` / `clearDisabled` remain accepted but unused so existing calculator callers keep compiling.
+
+## 2026-12-01 — Tools directory Search button alignment
+
+`/tools` form: Search stays outside the white field shell, vertically centered (`sm:items-center`) at `sm:h-14` to match the input/category row (not stretched to the padded shell).
+
+## 2026-12-01 — Catalog hero dropdown clipping
+
+`CatalogPageHero` moved `overflow-hidden` from the section onto the decorative background layer and set `z-20` on the section so `/tools` `DirectoryCategoryMenu` can open fully over the results band without clipping decorative blobs.
+
 ## 2026-11-30 — Helium Balloons Calculator
 
 Screenshot-first Everyday Life tool (`HeliumBalloonsCalculator`, slug `helium-balloons-calculator`, catalog `6af46f19a27d8d1d4e990da1`, pillar null). Archimedes buoyancy; sphere/ellipsoid/custom volume; presets 9–36 in; He/H₂/N₂/custom densities; envelope+attachment mass; optional lift margin; advanced T/P ideal-gas density scale; altitude explanation without invented ceiling; H₂ flammability + person-lift safety; guide/25 FAQs. Fixtures: 1 m He + 50 g envelope ≈0.503 kg net; 1 kg payload → 2 balloons; 10 g net → 100 balloons/kg. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.

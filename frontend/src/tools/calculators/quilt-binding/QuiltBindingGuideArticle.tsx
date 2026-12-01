@@ -7,7 +7,7 @@ const p = 'mt-3 text-sm leading-relaxed text-foreground/90 sm:text-base';
 
 export function QuiltBindingGuideArticle() {
   return (
-    <article className="prose prose-slate max-w-none rounded-2xl border border-border bg-white px-5 py-6 sm:px-8 sm:py-8">
+    <article className="prose prose-slate max-w-none">
       <h2 id="introduction" className="text-xl font-bold tracking-tight text-accent sm:text-2xl">
         Quilt Binding Calculator – Calculate Binding Length &amp; Fabric Yardage
       </h2>

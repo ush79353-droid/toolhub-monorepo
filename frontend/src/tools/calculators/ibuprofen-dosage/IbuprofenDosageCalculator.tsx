@@ -3,13 +3,9 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { IbuprofenDosageForm } from './IbuprofenDosageForm';
 import { IbuprofenDosageResults } from './IbuprofenDosageResults';
-import {
-  createDefaultInput,
-  type IbuprofenDosageInput,
-} from './types';
+import { createDefaultInput, type IbuprofenDosageInput } from './types';
 import { validateIbuprofenDosageInput } from './validation';
 
 function inputsEqual(a: IbuprofenDosageInput, b: IbuprofenDosageInput): boolean {
@@ -30,12 +26,6 @@ export function IbuprofenDosageCalculator({
   const defaults = React.useMemo(() => createDefaultInput(), []);
   const [baseline] = React.useState<IbuprofenDosageInput>(() => defaults);
   const [input, setInput] = React.useState<IbuprofenDosageInput>(() => defaults);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const validation = React.useMemo(
     () => validateIbuprofenDosageInput(input),
@@ -44,7 +34,6 @@ export function IbuprofenDosageCalculator({
 
   const handleReload = () => {
     setInput(defaults);
-    setShared(false);
   };
 
   const handleClear = () => {
@@ -54,7 +43,6 @@ export function IbuprofenDosageCalculator({
       isSixMonthsOrOlder: true,
       weightUnit: 'kg',
     });
-    setShared(false);
   };
 
   const handleLoadExample = (kg: number) => {
@@ -77,14 +65,24 @@ export function IbuprofenDosageCalculator({
     <section
       aria-label={`${metadata.title} calculator panel`}
       className={`overflow-hidden rounded-2xl border border-border bg-white ${
-        className
-      }`}
+        isEmbed ? 'shadow-sm' : 'shadow-[0_12px_40px_-16px_rgba(22,60,67,0.28)]'
+      } ${className}`}
     >
-      <div className="space-y-4 p-4 sm:p-5">
-        {!isEmbed && headerActions ? (
-          <div className="flex justify-end">{headerActions}</div>
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-border bg-muted/45 px-4 py-3 sm:px-5">
+        <div>
+          <h2 className="text-[15px] font-semibold text-accent">Calculator</h2>
+          <p className="text-xs font-normal text-muted-foreground">
+            US OTC MOTRIN® oral suspension by weight
+          </p>
+        </div>
+        {headerActions ? (
+          <div className="ml-auto flex shrink-0 items-center justify-end gap-2">
+            {headerActions}
+          </div>
         ) : null}
+      </div>
 
+      <div className="space-y-4 p-4 sm:p-5">
         <IbuprofenDosageForm
           input={input}
           errors={validation.errors}
@@ -94,7 +92,7 @@ export function IbuprofenDosageCalculator({
 
         <IbuprofenDosageResults result={validation.result} />
 
-                <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareTitle={metadata.title}

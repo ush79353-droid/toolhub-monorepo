@@ -33,7 +33,6 @@ export function WeightPercentileCalculator({
   const [result, setResult] = React.useState<WeightPercentileResult | null>(
     null,
   );
-  const [shared, setShared] = React.useState(false);
 
   const apply = (next: WeightPercentileInput) => {
     const validation = validateWeightPercentileInput(next);
@@ -48,14 +47,12 @@ export function WeightPercentileCalculator({
     setBaseline(fresh);
     setErrors({});
     setResult(null);
-    setShared(false);
   };
 
   const handleClear = () => {
     setInput(createEmptyInput());
     setErrors({});
     setResult(null);
-    setShared(false);
   };
 
   const dirty = !inputsEqual(input, baseline);
@@ -76,17 +73,29 @@ export function WeightPercentileCalculator({
   return (
     <section
       aria-label={`${metadata.title} calculator panel`}
-      className={`space-y-4 ${className}`}
+      className={`overflow-hidden rounded-2xl border border-border bg-white ${
+        isEmbed ? 'shadow-sm' : 'shadow-[0_12px_40px_-16px_rgba(22,60,67,0.28)]'
+      } ${className}`}
     >
-      {!isEmbed && headerActions ? (
-        <div className="flex justify-end">{headerActions}</div>
-      ) : null}
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-border bg-muted/45 px-4 py-3 sm:px-5">
+        <div>
+          <h2 className="text-[15px] font-semibold text-accent">Calculator</h2>
+          <p className="text-xs font-normal text-muted-foreground">
+            WHO weight-for-age · 0–60 months
+          </p>
+        </div>
+        {headerActions ? (
+          <div className="ml-auto flex shrink-0 items-center justify-end gap-2">
+            {headerActions}
+          </div>
+        ) : null}
+      </div>
 
-      <WeightPercentileForm input={input} errors={errors} onChange={apply} />
-      <WeightPercentileResults result={result} />
+      <div className="space-y-4 p-4 sm:p-5">
+        <WeightPercentileForm input={input} errors={errors} onChange={apply} />
+        <WeightPercentileResults result={result} />
 
-      <div className="rounded-2xl border border-border bg-white p-4 sm:p-5">
-                <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareTitle={metadata.title}

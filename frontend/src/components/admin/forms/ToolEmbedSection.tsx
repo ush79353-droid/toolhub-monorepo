@@ -13,7 +13,7 @@ import {
   buildEmbedUrl,
   buildIframeSnippet,
   EMBED_DEFAULT_HEIGHT,
-  isToolEmbedEligible,
+  isCatalogEmbedEligible,
   normalizeEmbedHeight,
   type EmbedPreferredLayout,
 } from '@/lib/embed/tool-embed';
@@ -48,7 +48,7 @@ export function ToolEmbedSection({
   const siteOrigin = siteConfig.url;
   const embedUrl = toolSlug ? buildEmbedUrl(siteOrigin, toolSlug) : '';
   const height = normalizeEmbedHeight(value.embedDefaultHeight);
-  const eligible = isToolEmbedEligible({
+  const eligible = isCatalogEmbedEligible({
     ...value,
     isActive,
     componentKey,

@@ -30,7 +30,7 @@ export function CarbohydrateCalculatorForm({
   result,
   onChange,
   onCalculate,
-  onClear,
+  onClear: _onClear,
 }: Props) {
   const set = (patch: Partial<CarbohydrateCalculatorInput>) =>
     onChange({ ...input, ...patch, isSubmitted: false });
@@ -218,14 +218,11 @@ export function CarbohydrateCalculatorForm({
         <button
           type="button"
           onClick={onCalculate}
-          className="rounded-xl bg-primary px-6 py-2 text-sm font-semibold text-primary-foreground"
+          className="h-11 min-w-[8.5rem] rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-[hsl(var(--primary-hover))]"
         >
-          Calculate
-        </button>
-        <button type="button" onClick={onClear} className="rounded-xl border px-6 py-2 text-sm">
-          Clear
-        </button>
-      </div>
+            Calculate
+          </button>
+              </div>
 
       {result?.maintenanceKcalPerDay != null && input.isSubmitted ? (
         <section className={sectionClass}>

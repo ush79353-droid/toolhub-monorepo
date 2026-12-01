@@ -41,7 +41,7 @@ export function BurndownChartForm({
   draft,
   errors,
   onChange,
-  onReset,
+  onReset: _onReset,
 }: BurndownChartFormProps) {
   const setDuration = (value: string) => {
     const parsed = Number(value.trim());
@@ -173,11 +173,6 @@ export function BurndownChartForm({
         </p>
       ) : null}
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          Reset
-        </Button>
-      </div>
-    </form>
+      </form>
   );
 }

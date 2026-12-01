@@ -100,7 +100,8 @@
 - **Decision:** Provide one dynamic `/embed/[slug]` route reusing allowlisted calculator components; gate with Tool fields `embedEnabled` (**default `true`**; missing → enabled; only explicit `false` disables), height/layout prefs, and advisory `embedAllowedDomains`; split CSP so only `/embed/*` allows third-party framing; optional `/embed.js` auto-resize with namespaced postMessage validation; lock rules in `brain/EMBED_STANDARDS.md`.
 - **Reason:** Partners need copy-paste iframes without forking calculators or exposing admin chrome; embedding must be independently disableable without taking down normal tool pages. Product policy is opt-out, not opt-in.
 - **Consequences:** Catalog-only / inactive tools still do not render working embeds; public Embed button appears for implemented active tools by default; embed pages are noindex; public iframe URLs remain reusable without signed tokens unless a future auth layer is added; agents must follow embed standards for new calculators.
-- **Status:** Accepted (policy corrected 2026-11-12 from default-OFF to default-ON)
+- **Amendment (2026-12-01):** Temporary site-wide public pause via `PUBLIC_EMBED_ENABLED` (currently `false`) hides the public Embed button and blocks `/embed/[slug]` without changing Mongo `embedEnabled`. Flip the flag to restore. Admin catalog eligibility uses `isCatalogEmbedEligible`.
+- **Status:** Accepted (policy corrected 2026-11-12 from default-OFF to default-ON; public pause flag 2026-12-01)
 
 ## ADR-015: Two-Column Tool Detail — Calculator Left, Sidebar Widgets Right, Unified Scroll
 - **Date:** 2026-11-13

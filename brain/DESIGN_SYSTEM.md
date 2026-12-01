@@ -36,6 +36,7 @@ Verified in `StatusBadge.tsx`, `PendingNotice.tsx`, forms, and alerts:
 - **Interactive Calculator & Editorial Pages (master: Auto Loan Calculator — see `TOOL_DETAIL_PAGE_STANDARDS.md`):**
   - Page H1: `text-[30px] font-bold … sm:text-[34px] lg:text-[36px]` on accent; article H2 `text-[21px] font-semibold … sm:text-2xl`; in-card section H2 `text-lg … sm:text-xl`.
   - Form labels: `text-[13px] font-medium text-accent`; helper `text-xs font-normal text-muted-foreground`; controls `h-11` with centered prefix/suffix units and `autoComplete="off"`.
+  - Primary Calculate CTA: compact left-aligned teal (`h-11 min-w-[8.5rem] rounded-xl bg-primary px-5 text-sm font-semibold text-white`); not full-width; sits under inputs inside the form card (ActionsBar stays below).
   - Article body: `text-[15px] font-normal leading-[1.72] sm:text-base sm:leading-[1.75]` on unified white cards with `divide-y` sections.
   - Primary result figure: teal/dark-accent highlight (`font-bold` hero metric + `font-semibold` secondary `tabular-nums` tiles).
 - **Admin Headings & Labels:**

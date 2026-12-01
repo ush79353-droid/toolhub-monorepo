@@ -62,7 +62,7 @@ export function LaborCostForm({
   onCurrencyChange,
   onToggleAdditional,
   onTogglePercentage,
-  onReset,
+  onReset: _onReset,
 }: LaborCostFormProps) {
   const symbol = getCurrencySymbol(input.currency);
   const set = (patch: Partial<LaborCostInput>) => onChange({ ...input, ...patch });
@@ -409,11 +409,6 @@ export function LaborCostForm({
         ) : null}
       </div>
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          Reset
-        </Button>
-      </div>
-    </form>
+      </form>
   );
 }

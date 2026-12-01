@@ -73,7 +73,7 @@ export function FicaTaxCalculator({
             FICA &amp; SE tax · 2025–2026 · fixed USD
           </p>
         </div>
-        {headerActions ? <div className="flex items-center gap-2">{headerActions}</div> : null}
+        {headerActions ? <div className="ml-auto flex shrink-0 items-center justify-end gap-2">{headerActions}</div> : null}
       </div>
 
       <div className="space-y-4 p-4 sm:p-5">

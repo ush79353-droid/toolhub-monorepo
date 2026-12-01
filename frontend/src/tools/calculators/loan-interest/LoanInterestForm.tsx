@@ -449,10 +449,6 @@ export function LoanInterestForm({
         </section>
       ) : null}
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        
-        
-      </div>
-    </form>
+      </form>
   );
 }

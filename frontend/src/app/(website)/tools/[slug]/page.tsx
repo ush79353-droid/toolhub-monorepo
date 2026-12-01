@@ -582,6 +582,12 @@ export default async function ToolDetailPage({ params }: ToolDetailPageProps) {
   const categoryName = dbTool.category?.name ?? 'Tools';
   const categorySlug = dbTool.category?.slug ?? '';
   const safeCategoryHref = categorySlug && dbTool ? `/categories/${categorySlug}` : '/categories';
+  const pillar = dbTool.pillar;
+  const subPillar = dbTool.subPillar;
+  const pillarHref =
+    categorySlug && pillar?.slug ? `/categories/${categorySlug}#${pillar.slug}` : undefined;
+  const subPillarHref =
+    categorySlug && subPillar?.slug ? `/categories/${categorySlug}#${subPillar.slug}` : undefined;
   const pageDetail = await loadToolPageDetail(dbTool.componentKey);
 
   if (!pageDetail) {
@@ -624,6 +630,12 @@ export default async function ToolDetailPage({ params }: ToolDetailPageProps) {
             { name: 'Home', path: '/' },
             { name: 'All Tools', path: '/tools' },
             { name: categoryName, path: safeCategoryHref },
+            ...(pillar
+              ? [{ name: pillar.name, path: pillarHref || safeCategoryHref }]
+              : []),
+            ...(subPillar
+              ? [{ name: subPillar.name, path: subPillarHref || pillarHref || safeCategoryHref }]
+              : []),
             { name: toolMetadata.title, path: `/tools/${toolMetadata.slug}` },
           ],
           // FAQ sections are visible on these guides — keep FAQPage schema in sync with on-page content.
@@ -671,6 +683,8 @@ export default async function ToolDetailPage({ params }: ToolDetailPageProps) {
             items={[
               { label: 'All Tools', href: '/tools' },
               { label: categoryName, href: safeCategoryHref },
+              ...(pillar ? [{ label: pillar.name, href: pillarHref }] : []),
+              ...(subPillar ? [{ label: subPillar.name, href: subPillarHref }] : []),
               { label: toolMetadata.title },
             ]}
             className="mb-4"
@@ -721,15 +735,17 @@ export default async function ToolDetailPage({ params }: ToolDetailPageProps) {
 
               <AdSlot placement="tool_article_middle" />
 
-              {publishedGuide ? (
-                <PublishedGuideArticle
-                  guide={publishedGuide}
-                  categoryHref={safeCategoryHref}
-                  categoryName={categoryName}
-                />
-              ) : (
-                <GuideArticleComponent />
-              )}
+              <div className="rounded-2xl border border-border bg-white px-5 py-6 shadow-xs sm:px-8 sm:py-8">
+                {publishedGuide ? (
+                  <PublishedGuideArticle
+                    guide={publishedGuide}
+                    categoryHref={safeCategoryHref}
+                    categoryName={categoryName}
+                  />
+                ) : (
+                  <GuideArticleComponent />
+                )}
+              </div>
 
               <AdSlot placement="tool_article_bottom" />
             </div>

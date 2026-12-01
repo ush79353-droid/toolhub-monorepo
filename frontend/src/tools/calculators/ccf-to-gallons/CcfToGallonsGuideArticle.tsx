@@ -3,8 +3,7 @@ import { CCF_TO_GALLONS_FAQS, CCF_TO_GALLONS_GUIDE_SECTIONS } from './content';
 
 export function CcfToGallonsGuideArticle() {
   return (
-    <div className="rounded-2xl border border-border bg-white px-5 py-6 shadow-xs sm:px-8 sm:py-8">
-      <div className="divide-y divide-border">
+    <div className="divide-y divide-border">
         {CCF_TO_GALLONS_GUIDE_SECTIONS.map((section) => (
           <article key={section.id} id={section.id} className="scroll-mt-24 py-7 first:pt-0">
             <h2 className="text-[21px] font-semibold leading-snug tracking-tight text-accent sm:text-2xl">
@@ -63,6 +62,5 @@ export function CcfToGallonsGuideArticle() {
           </div>
         </section>
       </div>
-    </div>
   );
 }

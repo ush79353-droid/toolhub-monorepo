@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
 
 function ToolCards({ tools, label }: { tools: PublicCategoryTool[]; label?: string }) {
   return (
-    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       {tools.map((tool) => (
         <li key={tool.id} className="min-h-0">
           <CatalogToolCard
@@ -70,7 +70,11 @@ function PillarSection({ pillar }: { pillar: PublicPillarGroup }) {
       {pillar.tools.length > 0 ? <ToolCards tools={pillar.tools} label={pillar.name} /> : null}
 
       {pillar.subPillars.map((subPillar) => (
-        <div key={subPillar.id} className={pillar.tools.length > 0 ? 'mt-10' : 'mt-6 first:mt-0'}>
+        <div
+          key={subPillar.id}
+          id={subPillar.slug}
+          className={`scroll-mt-28 ${pillar.tools.length > 0 ? 'mt-10' : 'mt-6 first:mt-0'}`}
+        >
           <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
             <h3 className="font-sans text-sm font-semibold uppercase tracking-wider text-accent">
               {subPillar.name}

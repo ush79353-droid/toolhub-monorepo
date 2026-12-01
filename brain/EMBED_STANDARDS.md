@@ -14,7 +14,7 @@ Read with: `AGENTS.md`, `CALCULATOR_STANDARDS.md`, `SEO_STANDARDS.md`, `ARCHITEC
 
 ## 2. Default policy (locked)
 
-**Embedding is ENABLED by default for every tool.**
+**Embedding is ENABLED by default for every tool** (catalog / admin).
 
 | Stored value | Effective |
 | :--- | :--- |
@@ -22,9 +22,11 @@ Read with: `AGENTS.md`, `CALCULATOR_STANDARDS.md`, `SEO_STANDARDS.md`, `ARCHITEC
 | `embedEnabled === true` | Enabled |
 | `embed` / `embedEnabled` missing | Enabled |
 
-Only an explicit admin disable turns embedding off.
+Only an explicit admin disable turns embedding off **per tool**.
 
-Helpers: `resolveEmbedEnabled()` / `isToolEmbedEligible()` in `frontend/src/lib/embed/tool-embed.ts`.
+**Temporary public pause:** `PUBLIC_EMBED_ENABLED` in `frontend/src/lib/embed/tool-embed.ts` (currently `false`) hides the public Embed button and blocks `/embed/[slug]` for every tool without changing Mongo `embedEnabled`. Flip to `true` to restore. Admin Tool Editor still uses catalog eligibility (`isCatalogEmbedEligible`).
+
+Helpers: `resolveEmbedEnabled()` / `isCatalogEmbedEligible()` / `isToolEmbedEligible()` in `frontend/src/lib/embed/tool-embed.ts`.
 
 ## 3. Public render eligibility
 

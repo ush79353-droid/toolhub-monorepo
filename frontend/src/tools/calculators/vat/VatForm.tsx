@@ -47,8 +47,8 @@ export function VatForm({
   result,
   onChange,
   onCurrencyChange,
-  onClear,
-  onReset,
+  onClear: _onClear,
+  onReset: _onReset,
 }: VatFormProps) {
   const symbol = getCurrencySymbol(input.currency);
 
@@ -239,15 +239,7 @@ export function VatForm({
 
         {errors.form ? <p className="text-xs text-rose-600">{errors.form}</p> : null}
 
-        <div className="flex flex-wrap gap-2 pt-1">
-          <Button type="button" variant="outline" className="h-11" onClick={onReset}>
-            Reset
-          </Button>
-          <Button type="button" variant="ghost" className="h-11" onClick={onClear}>
-            Clear all
-          </Button>
         </div>
-      </div>
     </div>
   );
 }

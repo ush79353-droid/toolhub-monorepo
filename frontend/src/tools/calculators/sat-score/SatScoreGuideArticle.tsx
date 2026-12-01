@@ -6,7 +6,7 @@ const p = 'mt-3 text-sm leading-relaxed text-foreground/90 sm:text-base';
 
 export function SatScoreGuideArticle() {
   return (
-    <article className="prose prose-slate max-w-none rounded-2xl border border-border bg-white px-5 py-6 sm:px-8 sm:py-8">
+    <article className="prose prose-slate max-w-none">
       <p className="text-xs text-muted-foreground">
         Educational overview only. Omega Calculators is not affiliated with or
         endorsed by College Board. SAT® is a registered trademark of College

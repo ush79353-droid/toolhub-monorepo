@@ -4,7 +4,7 @@ import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
-import { Calculator, ChevronDown, ChevronUp, RotateCcw } from 'lucide-react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import { InfoTooltip } from '../auto-loan/InfoTooltip';
 import {
   COMPOUNDING_FREQUENCY_OPTIONS,
@@ -97,7 +97,7 @@ export function AmortizationForm({
   errors,
   onChange,
   onSubmit,
-  onReset,
+  onReset: _onReset,
 }: AmortizationFormProps) {
   const [showAdvanced, setShowAdvanced] = React.useState(false);
   const symbol = getCurrencySymbol(draft.currency);
@@ -532,20 +532,11 @@ export function AmortizationForm({
       <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
         <Button
           type="submit"
-          className="w-full sm:flex-1 h-11 bg-primary hover:bg-primary/90 text-white font-medium text-sm flex items-center justify-center gap-2 shadow-xs transition-colors"
+          className="h-11 min-w-[8.5rem] rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-[hsl(var(--primary-hover))]"
         >
-          <Calculator className="h-4 w-4" />
-          Calculate Amortization
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          onClick={onReset}
-          className="w-full sm:w-auto h-11 px-5 text-sm font-medium border-border hover:bg-muted text-muted-foreground hover:text-foreground flex items-center justify-center gap-1.5 transition-colors"
-        >
-          <RotateCcw className="h-4 w-4" />
-          Reset
-        </Button>
+            Calculate Amortization
+          </Button>
+        
       </div>
     </form>
   );

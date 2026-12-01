@@ -3,7 +3,7 @@ import { MARRIAGE_TAX_FAQS } from './content';
 
 export function MarriageTaxGuideArticle() {
   return (
-    <article className="prose prose-slate max-w-none rounded-2xl border border-border bg-white px-5 py-6 sm:px-8 sm:py-8">
+    <article className="prose prose-slate max-w-none">
       <h2
         id="what-is-marriage-tax"
         className="text-xl font-bold tracking-tight text-accent sm:text-2xl"

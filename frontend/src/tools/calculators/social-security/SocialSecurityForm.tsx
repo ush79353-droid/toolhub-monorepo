@@ -52,7 +52,7 @@ export function SocialSecurityForm({
   result,
   onChange,
   onCalculate,
-  onClear,
+  onClear: _onClear,
 }: SocialSecurityFormProps) {
   return (
     <form
@@ -228,19 +228,11 @@ export function SocialSecurityForm({
       <div className="flex flex-wrap gap-2">
         <Button
           type="submit"
-          className="h-11 min-w-[8.5rem] rounded-xl px-5 text-sm font-semibold"
+          className="h-11 min-w-[8.5rem] rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-[hsl(var(--primary-hover))]"
         >
-          Calculate
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          className="h-11 min-w-[6rem] rounded-xl border-border px-5 text-sm font-semibold text-accent"
-          onClick={onClear}
-        >
-          Clear
-        </Button>
-      </div>
+            Calculate
+          </Button>
+              </div>
 
       <SocialSecurityResults result={result} />
     </form>

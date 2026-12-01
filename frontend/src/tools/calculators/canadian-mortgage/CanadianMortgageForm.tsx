@@ -1,7 +1,6 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { Calculator, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { InfoTooltip } from '../auto-loan/InfoTooltip';
 import { CanadianMortgageResults } from './CanadianMortgageResults';
@@ -46,7 +45,7 @@ export function CanadianMortgageForm({
   result,
   onChange,
   onCalculate,
-  onReset,
+  onReset: _onReset,
 }: CanadianMortgageFormProps) {
   const set = (patch: Partial<CanadianMortgageInput>) =>
     onChange({ ...input, ...patch });
@@ -348,15 +347,10 @@ export function CanadianMortgageForm({
       <div className="flex flex-wrap gap-2.5">
         <Button
           type="submit"
-          className="h-11 flex-1 bg-primary font-medium text-white hover:bg-[hsl(var(--primary-hover))]"
+          className="h-11 min-w-[8.5rem] rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-[hsl(var(--primary-hover))]"
         >
-          <Calculator className="mr-2 h-4 w-4" aria-hidden="true" />
-          Calculate
-        </Button>
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          <RotateCcw className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
-          Clear
-        </Button>
+            Calculate
+          </Button>
       </div>
 
       {result ? (

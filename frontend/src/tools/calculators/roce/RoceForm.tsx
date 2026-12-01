@@ -106,7 +106,7 @@ export function RoceForm({
   result,
   onChange,
   onCurrencyChange,
-  onReset,
+  onReset: _onReset,
 }: RoceFormProps) {
   const symbol = getCurrencySymbol(input.currency);
   const set = (patch: Partial<RoceInput>) => onChange({ ...input, ...patch });
@@ -251,11 +251,6 @@ export function RoceForm({
         {errors.form ? <p className="text-xs text-rose-600">{errors.form}</p> : null}
       </fieldset>
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          Reset
-        </Button>
-      </div>
-    </form>
+      </form>
   );
 }

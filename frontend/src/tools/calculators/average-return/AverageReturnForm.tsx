@@ -71,9 +71,9 @@ export function AverageReturnForm({
   onAverageChange,
   onCurrencyChange,
   onCalculateCashFlow,
-  onClearCashFlow,
+  onClearCashFlow: _onClearCashFlow,
   onCalculateAverage,
-  onClearAverage,
+  onClearAverage: _onClearAverage,
   onLoadCashFlowExample,
   onLoadAverageExample,
 }: AverageReturnFormProps) {
@@ -330,11 +330,8 @@ export function AverageReturnForm({
         ) : null}
 
         <div className="flex flex-wrap gap-2">
-          <Button type="button" className="h-11" onClick={onCalculateCashFlow}>
+          <Button type="button" className="h-11 min-w-[8.5rem] rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-[hsl(var(--primary-hover))]" onClick={onCalculateCashFlow}>
             Calculate
-          </Button>
-          <Button type="button" variant="outline" className="h-11" onClick={onClearCashFlow}>
-            Clear
           </Button>
           <Button
             type="button"
@@ -497,11 +494,8 @@ export function AverageReturnForm({
         ) : null}
 
         <div className="flex flex-wrap gap-2">
-          <Button type="button" className="h-11" onClick={onCalculateAverage}>
+          <Button type="button" className="h-11 min-w-[8.5rem] rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-[hsl(var(--primary-hover))]" onClick={onCalculateAverage}>
             Calculate
-          </Button>
-          <Button type="button" variant="outline" className="h-11" onClick={onClearAverage}>
-            Clear
           </Button>
           <Button
             type="button"

@@ -7,8 +7,7 @@ import {
 
 export function ZeroToSixtyGuideArticle() {
   return (
-    <div className="rounded-2xl border border-border bg-white px-5 py-6 shadow-xs sm:px-8 sm:py-8">
-      <div className="divide-y divide-border">
+    <div className="divide-y divide-border">
         {/* Section 1: What Is a 0-60 Calculator? */}
         <article id="what-is-a-0-60-calculator" className="scroll-mt-24 py-7 first:pt-0">
           <h2 className="text-[21px] font-semibold leading-snug tracking-tight text-accent sm:text-2xl">
@@ -343,6 +342,5 @@ export function ZeroToSixtyGuideArticle() {
           </div>
         </article>
       </div>
-    </div>
   );
 }

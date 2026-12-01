@@ -44,7 +44,7 @@ export function ExpectedReturnForm({
   errors,
   result,
   onChange,
-  onReset,
+  onReset: _onReset,
 }: ExpectedReturnFormProps) {
   const setScenario = (index: number, patch: Partial<ScenarioDraft>) => {
     const scenarios = input.scenarios.map((row, i) =>
@@ -206,11 +206,6 @@ export function ExpectedReturnForm({
         </div>
       </section>
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          Reset
-        </Button>
-      </div>
-    </form>
+      </form>
   );
 }

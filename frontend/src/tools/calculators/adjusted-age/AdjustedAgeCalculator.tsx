@@ -94,7 +94,7 @@ export function AdjustedAgeCalculator({
     >
     <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-border bg-muted/45 px-4 py-3 sm:px-5">
       <h2 className="text-[15px] font-semibold text-accent">Calculator</h2>
-      {headerActions ? <div className="flex items-center gap-2">{headerActions}</div> : null}
+      {headerActions ? <div className="ml-auto flex shrink-0 items-center justify-end gap-2">{headerActions}</div> : null}
     </div>
       <div className="space-y-4 p-4 sm:p-5">
 <AdjustedAgeForm

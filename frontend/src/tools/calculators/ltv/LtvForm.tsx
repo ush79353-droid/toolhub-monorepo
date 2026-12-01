@@ -50,7 +50,7 @@ interface LtvFormProps {
   onReset: () => void;
 }
 
-export function LtvForm({ input, errors, onChange, onReset }: LtvFormProps) {
+export function LtvForm({ input, errors, onChange, onReset: _onReset }: LtvFormProps) {
   const rates = useCurrencyRates();
   const ratesStatus = useCurrencyRatesStatus();
   const [conversionError, setConversionError] = React.useState<string | null>(null);
@@ -336,19 +336,6 @@ export function LtvForm({ input, errors, onChange, onReset }: LtvFormProps) {
         {errors.form ? <p className="text-xs text-rose-600">{errors.form}</p> : null}
       </fieldset>
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button
-          type="button"
-          variant="outline"
-          className="h-11 font-medium"
-          onClick={() => {
-            setConversionError(null);
-            onReset();
-          }}
-        >
-          Reset
-        </Button>
-      </div>
-    </form>
+      </form>
   );
 }

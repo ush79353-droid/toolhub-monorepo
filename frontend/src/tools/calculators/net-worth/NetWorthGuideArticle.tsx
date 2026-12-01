@@ -13,7 +13,7 @@ export function NetWorthGuideArticle() {
   const usd = (v: number) => formatMoneyWithSymbol(v, 'USD');
 
   return (
-    <article className="prose prose-slate max-w-none rounded-2xl border border-border bg-white px-5 py-6 sm:px-8 sm:py-8">
+    <article className="prose prose-slate max-w-none">
       <p className="text-sm leading-relaxed text-foreground/90 sm:text-base">
         Net worth is a snapshot of financial position: what you own minus what
         you owe. Tracking it helps you see progress, spot debt pressure, and

@@ -47,7 +47,7 @@ export function ParkingRatioForm({
   result,
   onInputChange,
   onUnitChange,
-  onReset,
+  onReset: _onReset,
 }: ParkingRatioFormProps) {
   return (
     <form
@@ -134,11 +134,6 @@ export function ParkingRatioForm({
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          Reset
-        </Button>
-      </div>
-    </form>
+      </form>
   );
 }

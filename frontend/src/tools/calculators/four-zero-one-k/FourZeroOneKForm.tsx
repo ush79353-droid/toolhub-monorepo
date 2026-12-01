@@ -152,7 +152,7 @@ interface FourZeroOneKFormProps {
   onReset: () => void;
 }
 
-export function FourZeroOneKForm({ draft, errors, onDraftChange, onSubmit, onReset }: FourZeroOneKFormProps) {
+export function FourZeroOneKForm({ draft, errors, onDraftChange, onSubmit, onReset: _onReset }: FourZeroOneKFormProps) {
   const symbol = getCurrencySymbol(draft.currency);
   const patch = (next: Partial<FourZeroOneKDraft>) => onDraftChange({ ...draft, ...next });
   const solving = draft.mode === 'required';
@@ -366,18 +366,9 @@ export function FourZeroOneKForm({ draft, errors, onDraftChange, onSubmit, onRes
         ) : null}
       </fieldset>
 
-      <div className="flex flex-wrap gap-2">
-        <button type="submit" className="sr-only">
-          Update projection
-        </button>
-        <button
-          type="button"
-          onClick={onReset}
-          className="h-10 rounded-lg border border-border bg-white px-3 text-sm font-medium text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          Reset
-        </button>
-      </div>
+      <button type="submit" className="sr-only">
+        Update projection
+      </button>
     </form>
   );
 }

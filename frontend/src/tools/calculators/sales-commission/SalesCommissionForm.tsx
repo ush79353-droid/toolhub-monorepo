@@ -87,7 +87,7 @@ export function SalesCommissionForm({
   result,
   onDraftChange,
   onSubmit,
-  onReset,
+  onReset: _onReset,
 }: SalesCommissionFormProps) {
   const symbol = getCurrencySymbol(draft.currency);
   const money = (value: number | null | undefined) =>
@@ -245,13 +245,11 @@ export function SalesCommissionForm({
       <div className="flex flex-wrap gap-2.5 pt-1">
         <Button
           type="submit"
-          className="h-11 flex-1 bg-primary font-medium text-white hover:bg-[hsl(var(--primary-hover))]"
+          className="h-11 min-w-[8.5rem] rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-[hsl(var(--primary-hover))]"
         >
-          Calculate
-        </Button>
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          Reset
-        </Button>
+            Calculate
+          </Button>
+        
       </div>
     </form>
   );

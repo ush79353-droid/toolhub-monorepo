@@ -53,7 +53,7 @@ export function PercentageReturnForm({
   result,
   onChange,
   onCurrencyChange,
-  onReset,
+  onReset: _onReset,
 }: PercentageReturnFormProps) {
   const symbol = getCurrencySymbol(input.currency);
   const set = (patch: Partial<PercentageReturnInput>) => onChange({ ...input, ...patch });
@@ -378,11 +378,6 @@ export function PercentageReturnForm({
         ) : null}
       </section>
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          Reset
-        </Button>
-      </div>
-    </form>
+      </form>
   );
 }

@@ -133,7 +133,6 @@ export function ValueAtRiskCalculator({
           onReset={handleReset}
         />
 
-
             <CalculatorActionsBar
           toolSlug={metadata.slug}
           shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}

@@ -1,7 +1,6 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { Button } from '@/components/ui/button';
 import { InfoTooltip } from '../auto-loan/InfoTooltip';
 import { AnorexicBmiResults } from './AnorexicBmiResults';
 import type {
@@ -138,8 +137,6 @@ interface AnorexicBmiFormProps {
   errors: AnorexicBmiFieldErrors;
   result: AnorexicBmiResult | null;
   onChange: (input: AnorexicBmiInput) => void;
-  onCalculate: () => void;
-  onClear: () => void;
 }
 
 export function AnorexicBmiForm({
@@ -147,24 +144,14 @@ export function AnorexicBmiForm({
   errors,
   result,
   onChange,
-  onCalculate,
-  onClear,
 }: AnorexicBmiFormProps) {
   const set = (patch: Partial<AnorexicBmiInput>) =>
     onChange({ ...input, ...patch });
 
   return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        onCalculate();
-      }}
-      className="space-y-4"
-      noValidate
-      autoComplete="off"
-    >
+    <div className="space-y-4">
       <p className="rounded-lg border border-border bg-muted/20 px-3 py-2.5 text-xs leading-relaxed text-muted-foreground">
-        Modify the values and click Calculate. BMI uses weight ÷ height² after
+        Results update as you change values. BMI uses weight ÷ height² after
         converting to kilograms and meters. This tool does not diagnose eating
         disorders.
       </p>
@@ -443,26 +430,9 @@ export function AnorexicBmiForm({
         {errors.form ? (
           <p className="text-xs text-rose-600">{errors.form}</p>
         ) : null}
-
-        <div className="flex flex-wrap gap-2">
-          <Button
-            type="submit"
-            className="h-11 min-w-[8.5rem] rounded-xl px-5 text-sm font-semibold"
-          >
-            Calculate
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            className="h-11 min-w-[6rem] rounded-xl border-border px-5 text-sm font-semibold text-accent"
-            onClick={onClear}
-          >
-            Clear
-          </Button>
-        </div>
       </fieldset>
 
       <AnorexicBmiResults result={result} />
-    </form>
+    </div>
   );
 }

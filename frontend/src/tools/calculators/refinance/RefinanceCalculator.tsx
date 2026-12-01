@@ -122,21 +122,12 @@ export function RefinanceCalculator({
         <div className="flex flex-wrap gap-2">
           <Button
             type="button"
-            className="h-11 rounded-xl px-6 text-sm font-semibold"
+            className="h-11 min-w-[8.5rem] rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-[hsl(var(--primary-hover))]"
             onClick={handleCalculate}
           >
             Calculate
           </Button>
-          <Button
-            type="button"
-            variant="outline"
-            className="h-11 rounded-xl border-border px-6 text-sm font-semibold text-accent"
-            disabled={!dirty && !result}
-            onClick={handleClear}
-          >
-            Clear
-          </Button>
-        </div>
+                  </div>
 
         
         <CalculatorActionsBar

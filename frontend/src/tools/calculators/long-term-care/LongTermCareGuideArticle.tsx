@@ -4,7 +4,7 @@ import { LONG_TERM_CARE_FAQS } from './content';
 
 export function LongTermCareGuideArticle() {
   return (
-    <article className="prose prose-slate max-w-none rounded-2xl border border-border bg-white px-5 py-6 sm:px-8 sm:py-8">
+    <article className="prose prose-slate max-w-none">
       <p className="text-sm leading-relaxed text-foreground/90 sm:text-base">
         Long-term care covers ongoing help with daily activities over an extended period. Costs can
         rise with healthcare inflation, so projecting daily or monthly rates into multi-year totals

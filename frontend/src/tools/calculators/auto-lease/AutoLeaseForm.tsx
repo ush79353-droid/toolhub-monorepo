@@ -57,7 +57,7 @@ export function AutoLeaseForm({
   result,
   onChange,
   onCalculate,
-  onClear,
+  onClear: _onClear,
 }: AutoLeaseFormProps) {
   const set = (patch: Partial<AutoLeaseInput>) => onChange({ ...input, ...patch });
 
@@ -378,18 +378,10 @@ export function AutoLeaseForm({
           {errors.form ? <p className="text-xs text-rose-600">{errors.form}</p> : null}
 
           <div className="flex flex-wrap gap-2 pt-1">
-            <Button type="submit" className="h-10 rounded-xl px-4 text-xs font-semibold">
-              Calculate
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              className="h-10 rounded-xl px-4 text-xs font-semibold"
-              onClick={onClear}
-            >
-              Clear
-            </Button>
-          </div>
+            <Button type="submit" className="h-11 min-w-[8.5rem] rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-[hsl(var(--primary-hover))]">
+            Calculate
+          </Button>
+                      </div>
         </form>
 
         <AutoLeaseResultsPanel result={result} />

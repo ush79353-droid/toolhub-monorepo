@@ -68,7 +68,7 @@ interface ApyFormProps {
   onReset: () => void;
 }
 
-export function ApyForm({ input, errors, result, onChange, onReset }: ApyFormProps) {
+export function ApyForm({ input, errors, result, onChange, onReset: _onReset }: ApyFormProps) {
   const rates = useCurrencyRates();
   const ratesStatus = useCurrencyRatesStatus();
   const [conversionError, setConversionError] = React.useState<string | null>(null);
@@ -296,19 +296,6 @@ export function ApyForm({ input, errors, result, onChange, onReset }: ApyFormPro
 
       {errors.form ? <p className="text-xs text-rose-600">{errors.form}</p> : null}
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button
-          type="button"
-          variant="outline"
-          className="h-11 font-medium"
-          onClick={() => {
-            setConversionError(null);
-            onReset();
-          }}
-        >
-          Reset
-        </Button>
-      </div>
-    </form>
+      </form>
   );
 }

@@ -129,7 +129,7 @@ export function CostFunctionForm({
   incomplete,
   onChange,
   onCurrencyChange,
-  onReset,
+  onReset: _onReset,
 }: CostFunctionFormProps) {
   const set = (patch: Partial<CostFunctionInput>) => onChange({ ...input, ...patch });
   const symbol = getCurrencySymbol(input.currency);
@@ -334,11 +334,6 @@ export function CostFunctionForm({
         </p>
       ) : null}
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          Reset
-        </Button>
-      </div>
-    </form>
+      </form>
   );
 }

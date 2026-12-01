@@ -4,7 +4,7 @@ import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
-import { ChevronDown, ChevronUp, Gauge, RotateCcw, Settings2 } from 'lucide-react';
+import { ChevronDown, ChevronUp, Gauge, Settings2 } from 'lucide-react';
 import { InfoTooltip } from '../auto-loan/InfoTooltip';
 import {
   DEFAULT_DRIVETRAIN_EFFICIENCIES,
@@ -102,7 +102,7 @@ export function ZeroToSixtyForm({
   errors,
   onChange,
   onSubmit,
-  onReset,
+  onReset: _onReset,
 }: ZeroToSixtyFormProps) {
   const [showAdvanced, setShowAdvanced] = React.useState(false);
 
@@ -592,23 +592,13 @@ export function ZeroToSixtyForm({
       <div className="flex items-center gap-3 pt-2">
         <Button
           type="submit"
-          size="lg"
-          className="h-11 flex-1 gap-2 rounded-xl bg-primary font-medium text-white shadow-xs hover:bg-[hsl(var(--primary-hover))]"
+          className="h-11 min-w-[8.5rem] rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-[hsl(var(--primary-hover))]"
         >
-          <Gauge className="h-4 w-4" />
+            <Gauge className="h-4 w-4" />
           <span>Calculate 0–60</span>
-        </Button>
+          </Button>
 
-        <Button
-          type="button"
-          variant="outline"
-          size="lg"
-          onClick={onReset}
-          className="h-11 gap-1.5 rounded-xl border-border px-4 text-sm font-medium text-accent hover:bg-muted/50"
-        >
-          <RotateCcw className="h-4 w-4 text-muted-foreground" />
-          <span>Reset</span>
-        </Button>
+        
       </div>
     </form>
   );

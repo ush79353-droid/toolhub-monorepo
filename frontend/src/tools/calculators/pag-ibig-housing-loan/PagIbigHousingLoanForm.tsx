@@ -94,7 +94,7 @@ export function PagIbigHousingLoanForm({
   errors,
   result,
   onChange,
-  onReset,
+  onReset: _onReset,
 }: PagIbigHousingLoanFormProps) {
   const set = (patch: Partial<PagIbigHousingLoanInput>) =>
     onChange({ ...input, ...patch });
@@ -351,11 +351,6 @@ export function PagIbigHousingLoanForm({
         ) : null}
       </fieldset>
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          Reset
-        </Button>
-      </div>
-    </form>
+      </form>
   );
 }

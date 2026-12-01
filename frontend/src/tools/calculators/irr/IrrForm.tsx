@@ -43,7 +43,7 @@ export function IrrForm({
   result,
   onChange,
   onCurrencyChange,
-  onReset,
+  onReset: _onReset,
 }: IrrFormProps) {
   const symbol = getCurrencySymbol(input.currency);
   const setCashFlow = (index: number, value: string) => {
@@ -185,11 +185,6 @@ export function IrrForm({
 
       {errors.form ? <p className="text-xs text-rose-600">{errors.form}</p> : null}
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          Reset
-        </Button>
-      </div>
-    </form>
+      </form>
   );
 }

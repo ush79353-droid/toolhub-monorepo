@@ -536,10 +536,6 @@ export function DebtForm({ input, errors, result, onChange, onReset }: DebtFormP
         ) : null}
       </fieldset>
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        
-        
-      </div>
-    </form>
+      </form>
   );
 }

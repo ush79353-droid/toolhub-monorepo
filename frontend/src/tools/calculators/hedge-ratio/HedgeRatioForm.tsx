@@ -43,7 +43,7 @@ export function HedgeRatioForm({
   result,
   onChange,
   onCurrencyChange,
-  onReset,
+  onReset: _onReset,
 }: HedgeRatioFormProps) {
   const symbol = getCurrencySymbol(input.currency);
   const set = (patch: Partial<HedgeRatioInput>) => onChange({ ...input, ...patch });
@@ -144,11 +144,6 @@ export function HedgeRatioForm({
 
       {errors.form ? <p className="text-xs text-rose-600">{errors.form}</p> : null}
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          Reset
-        </Button>
-      </div>
-    </form>
+      </form>
   );
 }

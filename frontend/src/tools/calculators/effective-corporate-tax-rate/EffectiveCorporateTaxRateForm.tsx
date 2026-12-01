@@ -48,7 +48,7 @@ export function EffectiveCorporateTaxRateForm({
   result,
   onChange,
   onCurrencyChange,
-  onReset,
+  onReset: _onReset,
 }: EffectiveCorporateTaxRateFormProps) {
   const symbol = getCurrencySymbol(input.currency);
   const set = (patch: Partial<EffectiveCorporateTaxRateInput>) =>
@@ -152,11 +152,6 @@ export function EffectiveCorporateTaxRateForm({
         </p>
       ) : null}
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          Reset
-        </Button>
-      </div>
-    </form>
+      </form>
   );
 }

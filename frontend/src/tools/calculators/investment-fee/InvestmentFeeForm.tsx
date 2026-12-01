@@ -51,7 +51,7 @@ export function InvestmentFeeForm({
   result,
   onChange,
   onCurrencyChange,
-  onReset,
+  onReset: _onReset,
 }: InvestmentFeeFormProps) {
   const symbol = getCurrencySymbol(input.currency);
   const set = (patch: Partial<InvestmentFeeInput>) => onChange({ ...input, ...patch });
@@ -226,11 +226,6 @@ export function InvestmentFeeForm({
         {errors.form ? <p className="mt-2 text-xs text-rose-600">{errors.form}</p> : null}
       </fieldset>
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          Reset
-        </Button>
-      </div>
-    </form>
+      </form>
   );
 }

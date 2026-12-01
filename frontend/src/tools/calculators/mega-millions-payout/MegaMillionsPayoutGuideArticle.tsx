@@ -4,7 +4,7 @@ import { MEGA_MILLIONS_PAYOUT_FAQS } from './content';
 
 export function MegaMillionsPayoutGuideArticle() {
   return (
-    <article className="prose prose-slate max-w-none rounded-2xl border border-border bg-white px-5 py-6 sm:px-8 sm:py-8">
+    <article className="prose prose-slate max-w-none">
       <p className="text-sm leading-relaxed text-foreground/90 sm:text-base">
         Mega Millions is a multi-state lottery jackpot game. When you win the
         jackpot, you typically choose between a one-time cash (lump-sum) option

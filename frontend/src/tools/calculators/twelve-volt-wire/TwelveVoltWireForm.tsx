@@ -4,7 +4,7 @@ import type { FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
-import { ChevronDown, ChevronUp, RotateCcw, Settings2 } from 'lucide-react';
+import { ChevronDown, ChevronUp, Settings2 } from 'lucide-react';
 import { InfoTooltip } from '../auto-loan/InfoTooltip';
 import {
   celsiusToFahrenheit,
@@ -46,7 +46,7 @@ export function TwelveVoltWireForm({
   onAdvanced,
   onChange,
   onSubmit,
-  onReset,
+  onReset: _onReset,
 }: TwelveVoltWireFormProps) {
   const set = (patch: Partial<TwelveVoltInput>) => onChange({ ...input, ...patch });
 
@@ -307,13 +307,10 @@ export function TwelveVoltWireForm({
       </div>
 
       <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button type="submit" className="h-11 flex-1 bg-primary font-medium text-white hover:bg-[hsl(var(--primary-hover))]">
-          Calculate
-        </Button>
-        <Button type="button" variant="outline" className="h-11 gap-1.5 font-medium" onClick={onReset}>
-          <RotateCcw className="h-4 w-4" />
-          Reset
-        </Button>
+        <Button type="submit" className="h-11 min-w-[8.5rem] rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-[hsl(var(--primary-hover))]">
+            Calculate
+          </Button>
+        
       </div>
     </form>
   );

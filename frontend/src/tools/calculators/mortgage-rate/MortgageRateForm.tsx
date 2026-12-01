@@ -574,10 +574,6 @@ export function MortgageRateForm({
 
       {errors.form ? <p className="text-xs text-rose-600">{errors.form}</p> : null}
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        
-        
-      </div>
-    </form>
+      </form>
   );
 }

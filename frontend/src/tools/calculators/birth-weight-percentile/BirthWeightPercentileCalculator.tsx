@@ -30,7 +30,6 @@ export function BirthWeightPercentileCalculator({
   );
   const [result, setResult] =
     React.useState<BirthWeightPercentileResult | null>(null);
-  const [shared, setShared] = React.useState(false);
 
   const apply = (next: BirthWeightPercentileInput) => {
     const validation = validateBirthWeightPercentileInput(next);
@@ -41,7 +40,6 @@ export function BirthWeightPercentileCalculator({
 
   const handleReload = () => {
     apply(createDefaultInput());
-    setShared(false);
   };
 
   const handleClear = () => {
@@ -54,23 +52,33 @@ export function BirthWeightPercentileCalculator({
 
   const pageUrl =
     typeof window !== 'undefined'
-      ? window.location.href.split('?')[0] ||
-        `/tools/${metadata.slug}`
+      ? window.location.href.split('?')[0] || `/tools/${metadata.slug}`
       : '/tools/' + metadata.slug;
   const summary = result ? shareBirthWeightPercentileText(pageUrl) : '';
-
   const dirty = hasBirthWeightPercentileChanges(input);
 
   return (
     <section
       aria-label={`${metadata.title} calculator panel`}
-      className={`rounded-2xl border border-border bg-white p-4 shadow-sm sm:p-5 ${className}`}
+      className={`overflow-hidden rounded-2xl border border-border bg-white ${
+        isEmbed ? 'shadow-sm' : 'shadow-[0_12px_40px_-16px_rgba(22,60,67,0.28)]'
+      } ${className}`}
     >
-      {!isEmbed && headerActions ? (
-        <div className="mb-3 flex justify-end">{headerActions}</div>
-      ) : null}
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-border bg-muted/45 px-4 py-3 sm:px-5">
+        <div>
+          <h2 className="text-[15px] font-semibold text-accent">Calculator</h2>
+          <p className="text-xs font-normal text-muted-foreground">
+            FMF gestational-age birth-weight centiles
+          </p>
+        </div>
+        {headerActions ? (
+          <div className="ml-auto flex shrink-0 items-center justify-end gap-2">
+            {headerActions}
+          </div>
+        ) : null}
+      </div>
 
-      <div className="space-y-5">
+      <div className="space-y-5 p-4 sm:p-5">
         <BirthWeightPercentileForm
           input={input}
           errors={errors}
@@ -78,7 +86,7 @@ export function BirthWeightPercentileCalculator({
           onChange={apply}
         />
 
-                <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareTitle={metadata.title}

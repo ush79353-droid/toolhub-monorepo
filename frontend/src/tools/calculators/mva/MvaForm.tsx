@@ -52,7 +52,7 @@ export function MvaForm({
   result,
   onChange,
   onCurrencyChange,
-  onReset,
+  onReset: _onReset,
 }: MvaFormProps) {
   const symbol = getCurrencySymbol(input.currency);
   const set = (patch: Partial<MvaInput>) => onChange({ ...input, ...patch });
@@ -207,11 +207,6 @@ export function MvaForm({
         )}
       </section>
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          Reset
-        </Button>
-      </div>
-    </form>
+      </form>
   );
 }

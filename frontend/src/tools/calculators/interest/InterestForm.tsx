@@ -54,7 +54,7 @@ export function InterestForm({
   result,
   onChange,
   onSubmit,
-  onReset,
+  onReset: _onReset,
 }: InterestFormProps) {
   const set = (patch: Partial<InterestInput>) => onChange({ ...input, ...patch });
 
@@ -301,18 +301,10 @@ export function InterestForm({
           {errors.form ? <p className="text-xs text-rose-600">{errors.form}</p> : null}
 
           <div className="flex flex-wrap gap-2.5 pt-1">
-            <Button type="submit" className="h-11 font-medium">
-              Calculate
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              className="h-11 font-medium"
-              onClick={onReset}
-            >
-              Clear
-            </Button>
-          </div>
+            <Button type="submit" className="h-11 min-w-[8.5rem] rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-[hsl(var(--primary-hover))]">
+            Calculate
+          </Button>
+                      </div>
         </fieldset>
 
         <fieldset className="space-y-3.5 rounded-xl border border-border bg-muted/15 p-3.5 sm:p-4">

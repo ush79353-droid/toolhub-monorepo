@@ -58,7 +58,7 @@ export default async function ToolsPage({ searchParams }: ToolsPageProps) {
         title="All tools"
         description="Search the directory by name, or narrow it to one category."
       >
-        <form action="/tools" method="get" className="flex w-full flex-col gap-3 sm:flex-row">
+        <form action="/tools" method="get" className="flex w-full flex-col gap-3 sm:flex-row sm:items-center">
           <div className="flex min-w-0 flex-1 flex-col rounded-2xl border border-border bg-white p-1.5 shadow-[0_18px_40px_-24px_rgba(22,60,67,0.45)] transition-[border-color,box-shadow] duration-200 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 sm:flex-row sm:items-center">
             <label className="sr-only" htmlFor="tool-search">
               Search tools
@@ -73,7 +73,7 @@ export default async function ToolsPage({ searchParams }: ToolsPageProps) {
                 name="q"
                 defaultValue={q}
                 placeholder="Search calculators, converters, and tools"
-                className="h-12 w-full rounded-xl border-0 bg-transparent pl-12 pr-4 text-base text-foreground placeholder:text-muted-foreground focus:outline-none"
+                className="h-12 w-full rounded-xl border-0 bg-transparent pl-12 pr-4 text-base text-foreground placeholder:text-muted-foreground focus:outline-none sm:h-14"
               />
             </div>
             <DirectoryCategoryMenu
@@ -89,7 +89,7 @@ export default async function ToolsPage({ searchParams }: ToolsPageProps) {
           </div>
           <button
             type="submit"
-            className="inline-flex h-12 shrink-0 items-center justify-center rounded-xl bg-primary px-6 text-sm font-semibold text-white transition-colors duration-200 hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 sm:h-[3.25rem]"
+            className="inline-flex h-12 w-full shrink-0 items-center justify-center rounded-xl bg-primary px-6 text-sm font-semibold text-white transition-colors duration-200 hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 sm:h-14 sm:w-auto"
           >
             Search
           </button>
@@ -144,7 +144,7 @@ export default async function ToolsPage({ searchParams }: ToolsPageProps) {
               {q ? ` for "${q}"` : ''}
               {selected ? ` in ${selected.name}` : ''}
             </p>
-            <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <ul className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {directory.items.map((tool) => (
                 <li key={tool.id} className="min-h-0">
                   <CatalogToolCard

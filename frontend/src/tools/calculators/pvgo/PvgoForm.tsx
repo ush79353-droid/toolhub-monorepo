@@ -47,7 +47,7 @@ interface PvgoFormProps {
   onReset: () => void;
 }
 
-export function PvgoForm({ input, errors, result, onChange, onCurrencyChange, onReset }: PvgoFormProps) {
+export function PvgoForm({ input, errors, result, onChange, onCurrencyChange, onReset: _onReset }: PvgoFormProps) {
   const symbol = getCurrencySymbol(input.currency);
   const set = (patch: Partial<PvgoInput>) => onChange({ ...input, ...patch });
 
@@ -227,11 +227,6 @@ export function PvgoForm({ input, errors, result, onChange, onCurrencyChange, on
         )}
       </section>
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          Reset
-        </Button>
-      </div>
-    </form>
+      </form>
   );
 }

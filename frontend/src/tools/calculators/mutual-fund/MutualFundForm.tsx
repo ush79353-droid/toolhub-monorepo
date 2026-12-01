@@ -56,7 +56,7 @@ export function MutualFundForm({
   result,
   onChange,
   onCurrencyChange,
-  onReset,
+  onReset: _onReset,
 }: MutualFundFormProps) {
   const symbol = getCurrencySymbol(input.currency);
   const set = (patch: Partial<MutualFundInput>) => onChange({ ...input, ...patch });
@@ -244,11 +244,6 @@ export function MutualFundForm({
 
       {errors.form ? <p className="text-xs text-rose-600">{errors.form}</p> : null}
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          Reset
-        </Button>
-      </div>
-    </form>
+      </form>
   );
 }

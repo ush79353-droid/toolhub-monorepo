@@ -36,7 +36,7 @@ export function IncomeAffordabilityForm({
   stale,
   onChange,
   onCalculate,
-  onClear,
+  onClear: _onClear,
 }: IncomeAffordabilityFormProps) {
   const symbol = getCurrencySymbol(input.currency);
   const set = (patch: Partial<IncomeBasedInput>) =>
@@ -317,18 +317,10 @@ export function IncomeAffordabilityForm({
       ) : null}
 
       <div className="flex flex-wrap gap-2 pt-1">
-        <Button type="submit" className="h-10 rounded-xl px-5 text-xs font-semibold">
-          Calculate
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          className="h-10 rounded-xl border-border px-5 text-xs font-semibold text-accent"
-          onClick={onClear}
-        >
-          Clear
-        </Button>
-      </div>
+        <Button type="submit" className="h-11 min-w-[8.5rem] rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-[hsl(var(--primary-hover))]">
+            Calculate
+          </Button>
+              </div>
     </form>
   );
 }

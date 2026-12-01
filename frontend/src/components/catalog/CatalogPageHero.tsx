@@ -20,8 +20,9 @@ export function CatalogPageHero({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-border/70">
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+    // Clip hero blobs on the decorative layer only — section overflow would cut dropdowns
+    <section className="relative z-20 border-b border-border/70">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div className="absolute inset-0 bg-[linear-gradient(165deg,#d8f0ed_0%,#eaf7f5_38%,#f4f8fa_72%,#ffffff_100%)]" />
         <svg
           className="absolute -left-[12%] top-[-18%] h-[72%] w-[70%] text-primary/[0.07]"

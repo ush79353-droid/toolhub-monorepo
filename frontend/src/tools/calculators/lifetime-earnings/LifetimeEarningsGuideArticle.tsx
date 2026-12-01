@@ -4,7 +4,7 @@ import { LIFETIME_EARNINGS_FAQS } from './content';
 
 export function LifetimeEarningsGuideArticle() {
   return (
-    <article className="prose prose-slate max-w-none rounded-2xl border border-border bg-white px-5 py-6 sm:px-8 sm:py-8">
+    <article className="prose prose-slate max-w-none">
       <p className="text-sm leading-relaxed text-foreground/90 sm:text-base">
         Lifetime earnings estimate the cumulative gross employment income you may earn over the years
         left until retirement. Current salary, expected annual raises, and retirement age drive the

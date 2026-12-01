@@ -308,9 +308,9 @@ export function ZakatForm({
       {errors.form ? <p className="text-xs text-rose-600">{errors.form}</p> : null}
 
       <div className="flex flex-wrap gap-2.5">
-        <Button type="submit" className="h-11">
-          Calculate
-        </Button>
+        <Button type="submit" className="h-11 min-w-[8.5rem] rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-[hsl(var(--primary-hover))]">
+            Calculate
+          </Button>
         
         
       </div>

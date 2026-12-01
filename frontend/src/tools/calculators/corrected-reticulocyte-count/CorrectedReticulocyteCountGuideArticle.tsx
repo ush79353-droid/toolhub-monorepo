@@ -5,7 +5,7 @@ import { DEFAULT_REFERENCE_HEMATOCRIT_PERCENT } from './types';
 
 export function CorrectedReticulocyteCountGuideArticle() {
   return (
-    <article className="prose prose-slate max-w-none rounded-2xl border border-border bg-white px-5 py-6 sm:px-8 sm:py-8">
+    <article className="prose prose-slate max-w-none">
       <h2 id="introduction" className="text-xl font-bold text-accent">Corrected Reticulocyte Count Calculator</h2>
       <p className="mt-3 text-sm text-foreground/90">Educational corrected reticulocyte % and optional reticulocyte production index (RPI).</p>
       <h2 id="formula" className="mt-8 text-lg font-bold text-accent">Formula</h2>

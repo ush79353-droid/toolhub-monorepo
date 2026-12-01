@@ -78,7 +78,7 @@ interface ThreeXRentFormProps {
   onReset: () => void;
 }
 
-export function ThreeXRentForm({ draft, errors, onDraftChange, onSubmit, onReset }: ThreeXRentFormProps) {
+export function ThreeXRentForm({ draft, errors, onDraftChange, onSubmit, onReset: _onReset }: ThreeXRentFormProps) {
   const symbol = getCurrencySymbol(draft.currency);
   const patch = (next: Partial<ThreeXRentDraft>) => onDraftChange({ ...draft, ...next });
 
@@ -293,12 +293,10 @@ export function ThreeXRentForm({ draft, errors, onDraftChange, onSubmit, onReset
       ) : null}
 
       <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button type="submit" className="h-11 flex-1 bg-primary font-medium text-white hover:bg-[hsl(var(--primary-hover))]">
-          Calculate
-        </Button>
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          Reset
-        </Button>
+        <Button type="submit" className="h-11 min-w-[8.5rem] rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-[hsl(var(--primary-hover))]">
+            Calculate
+          </Button>
+        
       </div>
     </form>
   );

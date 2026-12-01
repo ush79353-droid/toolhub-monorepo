@@ -8,7 +8,6 @@ import {
   MIN_COLS,
   MIN_ROWS,
   createDefaultRrefInput,
-  createEmptyDraft,
   resizeDraft,
   type MatrixDraft,
   type RrefFieldErrors,
@@ -79,7 +78,7 @@ interface RrefFormProps {
   onReset: () => void;
 }
 
-export function RrefForm({ draft, errors, onChange, onSubmit, onReset }: RrefFormProps) {
+export function RrefForm({ draft, errors, onChange, onSubmit, onReset: _onReset }: RrefFormProps) {
   const setRows = (rows: number) => {
     const nextRows = Math.min(MAX_ROWS, Math.max(MIN_ROWS, rows));
     onChange({
@@ -103,13 +102,6 @@ export function RrefForm({ draft, errors, onChange, onSubmit, onReset }: RrefFor
       i === row ? r.map((c, j) => (j === col ? value : c)) : [...r]
     );
     onChange({ ...draft, cells });
-  };
-
-  const clearMatrix = () => {
-    onChange({
-      ...draft,
-      cells: createEmptyDraft(draft.rows, draft.cols, '0'),
-    });
   };
 
   return (
@@ -312,16 +304,10 @@ export function RrefForm({ draft, errors, onChange, onSubmit, onReset }: RrefFor
       <div className="flex flex-wrap items-center gap-2.5 pt-1">
         <Button
           type="submit"
-          className="h-11 flex-1 bg-primary font-medium text-white hover:bg-[hsl(var(--primary-hover))]"
+          className="h-11 min-w-[8.5rem] rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-[hsl(var(--primary-hover))]"
         >
-          Calculate RREF
-        </Button>
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          Reset
-        </Button>
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={clearMatrix}>
-          Clear
-        </Button>
+            Calculate RREF
+          </Button>
       </div>
     </form>
   );

@@ -61,7 +61,7 @@ export function BodyShapeForm({
   errors,
   result,
   onChange,
-  onClear,
+  onClear: _onClear,
 }: FormProps) {
   const set = (patch: Partial<BodyShapeInput>) =>
     onChange({ ...input, ...patch });
@@ -145,17 +145,6 @@ export function BodyShapeForm({
             {err ? <p className="mt-1 text-xs text-rose-600">{err}</p> : null}
           </div>
         ))}
-
-        <div className="flex flex-wrap gap-2 pt-1">
-          <Button
-            type="button"
-            variant="outline"
-            className="h-11 rounded-xl border-border px-5 text-sm font-semibold text-accent"
-            onClick={onClear}
-          >
-            Clear
-          </Button>
-        </div>
 
         {result ? (
           <div

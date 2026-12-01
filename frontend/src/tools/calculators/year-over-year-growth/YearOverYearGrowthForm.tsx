@@ -45,7 +45,7 @@ export function YearOverYearGrowthForm({
   errors,
   result,
   onChange,
-  onReset,
+  onReset: _onReset,
 }: YearOverYearGrowthFormProps) {
   const [cagrOpen, setCagrOpen] = React.useState(false);
   const set = (patch: Partial<YearOverYearGrowthInput>) => onChange({ ...input, ...patch });
@@ -183,11 +183,6 @@ export function YearOverYearGrowthForm({
 
       {errors.form ? <p className="text-xs text-rose-600">{errors.form}</p> : null}
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          Reset
-        </Button>
-      </div>
-    </form>
+      </form>
   );
 }

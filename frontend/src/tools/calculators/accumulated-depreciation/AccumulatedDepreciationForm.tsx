@@ -78,7 +78,7 @@ export function AccumulatedDepreciationForm({
   errors,
   onDraftChange,
   onSubmit,
-  onReset,
+  onReset: _onReset,
 }: AccumulatedDepreciationFormProps) {
   const symbol = getCurrencySymbol(draft.currency);
   const patch = (next: Partial<AccumulatedDepreciationDraft>) => onDraftChange({ ...draft, ...next });
@@ -200,12 +200,10 @@ export function AccumulatedDepreciationForm({
       {errors.form ? <p className="text-xs text-rose-600">{errors.form}</p> : null}
 
       <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button type="submit" className="h-11 flex-1 bg-primary font-medium text-white hover:bg-[hsl(var(--primary-hover))]">
-          Calculate
-        </Button>
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          Reset
-        </Button>
+        <Button type="submit" className="h-11 min-w-[8.5rem] rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-[hsl(var(--primary-hover))]">
+            Calculate
+          </Button>
+        
       </div>
     </form>
   );

@@ -2,7 +2,6 @@
 
 import type { FormEvent, ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
-import { RotateCcw } from 'lucide-react';
 import { InfoTooltip } from '../auto-loan/InfoTooltip';
 import { formatArea } from './calculation';
 import { type AresCentSource, type AresToCentFieldErrors, type AresToCentInput } from './types';
@@ -83,7 +82,7 @@ export function AresToCentForm({
   errors,
   onDraftChange,
   onSubmit,
-  onReset,
+  onReset: _onReset,
 }: AresToCentFormProps) {
   const set = (patch: Partial<AresToCentDraft>) => onDraftChange({ ...draft, ...patch });
 
@@ -138,13 +137,10 @@ export function AresToCentForm({
       </FieldShell>
 
       <div className="flex flex-wrap gap-2 pt-1">
-        <Button type="submit" className="h-11 min-w-[120px]">
-          Calculate
-        </Button>
-        <Button type="button" variant="outline" className="h-11" onClick={onReset}>
-          <RotateCcw className="mr-1.5 h-4 w-4" />
-          Reset
-        </Button>
+        <Button type="submit" className="h-11 min-w-[8.5rem] rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-[hsl(var(--primary-hover))]">
+            Calculate
+          </Button>
+        
       </div>
     </form>
   );

@@ -52,7 +52,7 @@ export function BondForm({
   result,
   onChange,
   onCalculate,
-  onClear,
+  onClear: _onClear,
 }: BondFormProps) {
   const set = (patch: Partial<BondInput>) => onChange({ ...input, ...patch });
 
@@ -250,18 +250,10 @@ export function BondForm({
           ) : null}
 
           <div className="flex flex-wrap gap-2 pt-1">
-            <Button type="submit" className="h-10 rounded-xl px-4 text-xs font-semibold">
-              Calculate
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              className="h-10 rounded-xl px-4 text-xs font-semibold"
-              onClick={onClear}
-            >
-              Clear
-            </Button>
-          </div>
+            <Button type="submit" className="h-11 min-w-[8.5rem] rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-[hsl(var(--primary-hover))]">
+            Calculate
+          </Button>
+                      </div>
         </form>
 
         <div className="space-y-3 rounded-xl border border-border bg-white p-3.5 sm:p-4">

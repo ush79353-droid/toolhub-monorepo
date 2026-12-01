@@ -64,7 +64,7 @@ Reuse `StickyCalculatorAside` and `TableOfContents` from `calculators/auto-loan/
 - Breadcrumbs above content
 - Full-width intro (H1 + description), then two-column desktop (`~66%` calculator/guide left / `~34%` sidebar right), single column on `<1024px`
 - Right rail: `ToolDetailSidebar` (More tools list, other-topic links, dark country-rules pills); desktop sticky under header
-- Guide article under the calculator on the left
+- Guide article under the calculator on the left — **page owns the white guide card**; `GuideArticle` / `PublishedGuideArticle` must not add a second outer card (plain page text is not allowed)
 - Calculator column uses `StickyCalculatorAside` as a plain flow `<aside>` landmark
 - Soft elevation shadow on calculator panel; public canvas `bg-white`
 
@@ -90,7 +90,8 @@ Reuse `StickyCalculatorAside` and `TableOfContents` from `calculators/auto-loan/
 - A missing or non-finite rate is an unavailable conversion, not 1:1. Show `fetchedAt`. Older than 48 hours is stale and still usable.
 - The pure `calculation.ts` receives numbers. It does not import Mongo, HTTP, or React.
 - Copy/download helpers: `tools/shared/clipboard.ts`, `tools/shared/download.ts`
-- Calculator actions strip (Copy link / Share result / Reload / Clear + Yes/No feedback): reuse `tools/shared/CalculatorActionsBar.tsx` — do not hardcode a second copy of the strip. Wire `onReload` / `onClear` / `shareUrl` per tool; medical tools must pass URL-only copy/share (no measurements). Pass `toolSlug` so Yes/No saves via Server Action → Mongo (`ToolFeedbackVote` / `ToolFeedbackStat`); admin view `/admin/tool-feedback`. Optional `feedbackStorageKey` mirrors the choice in `localStorage`.
+- **Primary Calculate CTA (locked visual):** When a form has an explicit Calculate submit, use the compact left-aligned primary style — `h-11 min-w-[8.5rem] rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-[hsl(var(--primary-hover))]` — sitting under the last field, left-aligned (not `flex-1` / full-width), no Calculator icon. Do not invent a second Clear/Reset beside it; reset is ActionsBar **Reload calculator**.
+- Calculator actions strip (Copy link / Share result / Reload / Write feedback + Yes/No): reuse `tools/shared/CalculatorActionsBar.tsx` — do not hardcode a second copy of the strip. Wire `onReload` / `shareUrl` per tool; medical tools must pass URL-only copy/share (no measurements). Pass `toolSlug` so Yes/No saves via Server Action → Mongo (`ToolFeedbackVote` / `ToolFeedbackStat`); admin view `/admin/tool-feedback`. Optional `feedbackStorageKey` mirrors the choice in `localStorage`.
 
 ## 5. Results Simplicity (ADR-023)
 

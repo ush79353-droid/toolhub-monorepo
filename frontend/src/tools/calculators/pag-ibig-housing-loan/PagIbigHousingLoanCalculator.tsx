@@ -94,7 +94,7 @@ export function PagIbigHousingLoanCalculator({
             9.750% / 30 years is an example rate for P&amp;I math, not a claimed current circular.
           </p>
         </div>
-        {headerActions ? <div className="flex items-center gap-2">{headerActions}</div> : null}
+        {headerActions ? <div className="ml-auto flex shrink-0 items-center justify-end gap-2">{headerActions}</div> : null}
       </div>
 
       <div className="space-y-4 p-4 sm:p-5">
@@ -105,7 +105,6 @@ export function PagIbigHousingLoanCalculator({
           onChange={apply}
           onReset={handleReset}
         />
-
 
             <CalculatorActionsBar
           toolSlug={metadata.slug}

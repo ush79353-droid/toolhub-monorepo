@@ -5,10 +5,12 @@ import {
   buildEmbedUrl,
   buildIframeSnippet,
   escapeHtmlAttr,
+  isCatalogEmbedEligible,
   isEmbedResizeMessage,
   isToolEmbedEligible,
   normalizeEmbedHeight,
   parseAllowedDomains,
+  PUBLIC_EMBED_ENABLED,
   resolveEmbedEnabled,
 } from './tool-embed';
 
@@ -28,62 +30,30 @@ assert.equal(resolveEmbedEnabled(false), false);
 assert.equal(resolveEmbedEnabled(undefined), true);
 assert.equal(resolveEmbedEnabled(null), true);
 
+const eligibleBase = {
+  embedEnabled: true,
+  isActive: true,
+  componentKey: 'LoanCalculator',
+  embedDefaultHeight: 650,
+  embedPreferredLayout: 'responsive' as const,
+  embedAllowedDomains: '',
+};
+
+assert.equal(isCatalogEmbedEligible(eligibleBase), true);
 assert.equal(
-  isToolEmbedEligible({
-    embedEnabled: true,
-    isActive: true,
-    componentKey: 'LoanCalculator',
-    embedDefaultHeight: 650,
-    embedPreferredLayout: 'responsive',
-    embedAllowedDomains: '',
-  }),
-  true
-);
-assert.equal(
-  isToolEmbedEligible({
+  isCatalogEmbedEligible({
+    ...eligibleBase,
     // Missing config inherits enabled
     embedEnabled: undefined as unknown as boolean,
-    isActive: true,
-    componentKey: 'LoanCalculator',
-    embedDefaultHeight: 650,
-    embedPreferredLayout: 'responsive',
-    embedAllowedDomains: '',
   }),
   true
 );
-assert.equal(
-  isToolEmbedEligible({
-    embedEnabled: false,
-    isActive: true,
-    componentKey: 'LoanCalculator',
-    embedDefaultHeight: 650,
-    embedPreferredLayout: 'responsive',
-    embedAllowedDomains: '',
-  }),
-  false
-);
-assert.equal(
-  isToolEmbedEligible({
-    embedEnabled: true,
-    isActive: false,
-    componentKey: 'LoanCalculator',
-    embedDefaultHeight: 650,
-    embedPreferredLayout: 'responsive',
-    embedAllowedDomains: '',
-  }),
-  false
-);
-assert.equal(
-  isToolEmbedEligible({
-    embedEnabled: true,
-    isActive: true,
-    componentKey: '',
-    embedDefaultHeight: 650,
-    embedPreferredLayout: 'responsive',
-    embedAllowedDomains: '',
-  }),
-  false
-);
+assert.equal(isCatalogEmbedEligible({ ...eligibleBase, embedEnabled: false }), false);
+assert.equal(isCatalogEmbedEligible({ ...eligibleBase, isActive: false }), false);
+assert.equal(isCatalogEmbedEligible({ ...eligibleBase, componentKey: '' }), false);
+
+assert.equal(isToolEmbedEligible(eligibleBase), PUBLIC_EMBED_ENABLED);
+assert.equal(isToolEmbedEligible({ ...eligibleBase, embedEnabled: false }), false);
 
 const snippet = buildIframeSnippet({
   embedUrl: 'https://example.com/embed/loan-calculator',

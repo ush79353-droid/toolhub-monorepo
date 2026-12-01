@@ -74,7 +74,7 @@ export function TrumpTaxesForm({
   errors,
   result,
   onChange,
-  onClear,
+  onClear: _onClear,
 }: TrumpTaxesFormProps) {
   const set = (patch: Partial<TrumpsTaxesInput>) => onChange({ ...input, ...patch });
 
@@ -173,12 +173,7 @@ export function TrumpTaxesForm({
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-2 pt-1">
-          <Button type="button" variant="outline" className="h-11" onClick={onClear}>
-            Clear / Reset
-          </Button>
-        </div>
-      </form>
+        </form>
 
       <Disclosure
         title="If you paid as little as Trump (illustrative)"

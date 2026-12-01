@@ -146,7 +146,7 @@ export function SortinoRatioForm({
   errors,
   result,
   onChange,
-  onReset,
+  onReset: _onReset,
 }: SortinoRatioFormProps) {
   const [asset1Open, setAsset1Open] = React.useState(true);
   const [asset2Open, setAsset2Open] = React.useState(false);
@@ -208,11 +208,6 @@ export function SortinoRatioForm({
 
       {errors.form ? <p className="text-xs text-rose-600">{errors.form}</p> : null}
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          Reset
-        </Button>
-      </div>
-    </form>
+      </form>
   );
 }

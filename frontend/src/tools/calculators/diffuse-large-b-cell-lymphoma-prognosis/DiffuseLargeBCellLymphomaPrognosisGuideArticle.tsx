@@ -4,7 +4,7 @@ import { SOURCE_NOTE } from './calculation';
 
 export function DiffuseLargeBCellLymphomaPrognosisGuideArticle() {
   return (
-    <article className="prose prose-slate max-w-none rounded-2xl border border-border bg-white px-5 py-6 sm:px-8 sm:py-8">
+    <article className="prose prose-slate max-w-none">
       <h2 id="introduction" className="text-xl font-bold text-accent">Diffuse Large B-cell Lymphoma Prognosis</h2>
       <p className="mt-3 text-sm">{SOURCE_NOTE}</p>
       <h2 id="outcomes" className="mt-8 text-lg font-bold text-accent">4-year outcomes</h2>

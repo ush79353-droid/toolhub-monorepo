@@ -111,7 +111,7 @@ export function EstateTaxForm({
   errors,
   onChange,
   onCalculate,
-  onClear,
+  onClear: _onClear,
 }: EstateTaxFormProps) {
   const set =
     (key: keyof EstateTaxInput) => (event: ChangeEvent<HTMLInputElement>) => {
@@ -200,19 +200,11 @@ export function EstateTaxForm({
       <div className="flex flex-wrap gap-2">
         <Button
           type="submit"
-          className="h-11 min-w-[140px] rounded-xl px-5 text-sm font-semibold"
+          className="h-11 min-w-[8.5rem] rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-[hsl(var(--primary-hover))]"
         >
-          Calculate
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          className="h-11 rounded-xl border-border px-5 text-sm font-semibold text-accent"
-          onClick={onClear}
-        >
-          Clear
-        </Button>
-      </div>
+            Calculate
+          </Button>
+              </div>
     </form>
   );
 }

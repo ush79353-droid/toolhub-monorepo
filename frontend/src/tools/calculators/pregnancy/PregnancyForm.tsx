@@ -190,10 +190,10 @@ export function PregnancyForm({
 
       <button
         type="submit"
-        className="inline-flex h-11 w-full items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground transition hover:opacity-95"
+        className="h-11 min-w-[8.5rem] rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-[hsl(var(--primary-hover))]"
       >
-        Calculate
-      </button>
+            Calculate
+          </button>
     </form>
   );
 }

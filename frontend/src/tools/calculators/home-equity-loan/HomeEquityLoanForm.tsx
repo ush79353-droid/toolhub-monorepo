@@ -48,7 +48,7 @@ export function HomeEquityLoanForm({
   errors,
   result,
   onChange,
-  onReset,
+  onReset: _onReset,
 }: HomeEquityLoanFormProps) {
   const set = (patch: Partial<HomeEquityLoanInput>) =>
     onChange({ ...input, ...patch });
@@ -226,11 +226,6 @@ export function HomeEquityLoanForm({
         {errors.form ? <p className="text-xs text-rose-600">{errors.form}</p> : null}
       </fieldset>
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          Clear
-        </Button>
-      </div>
-    </form>
+      </form>
   );
 }

@@ -154,7 +154,6 @@ export function AttritionRateForm({
         ) : null}
       </div>
 
-
                 
     </div>
   );

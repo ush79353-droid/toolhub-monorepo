@@ -43,7 +43,7 @@ function FieldLabel({
   );
 }
 
-export function EarForm({ input, errors, result, onChange, onReset }: EarFormProps) {
+export function EarForm({ input, errors, result, onChange, onReset: _onReset }: EarFormProps) {
   const set = (patch: Partial<EarInput>) => onChange({ ...input, ...patch });
 
   return (
@@ -149,11 +149,6 @@ export function EarForm({ input, errors, result, onChange, onReset }: EarFormPro
 
       {errors.form ? <p className="text-xs text-rose-600">{errors.form}</p> : null}
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          Reset
-        </Button>
-      </div>
-    </form>
+      </form>
   );
 }

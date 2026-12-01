@@ -249,7 +249,7 @@ export function MarriageTaxForm({
   result,
   onChange,
   onCalculate,
-  onClear,
+  onClear: _onClear,
 }: MarriageTaxFormProps) {
   return (
     <form
@@ -297,18 +297,11 @@ export function MarriageTaxForm({
       <div className="flex flex-wrap gap-2">
         <button
           type="submit"
-          className="inline-flex h-11 items-center justify-center rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:opacity-95"
+          className="h-11 min-w-[8.5rem] rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-[hsl(var(--primary-hover))]"
         >
-          Calculate
-        </button>
-        <button
-          type="button"
-          onClick={onClear}
-          className="inline-flex h-11 items-center justify-center rounded-xl border border-border bg-white px-5 text-sm font-semibold text-accent hover:bg-muted/30"
-        >
-          Clear
-        </button>
-      </div>
+            Calculate
+          </button>
+              </div>
 
       {result ? (
         <div className="space-y-3 rounded-xl border border-border bg-muted/15 p-3.5 sm:p-4">

@@ -73,7 +73,7 @@ export function MortgagePointsForm({
   errors,
   result,
   onChange,
-  onReset,
+  onReset: _onReset,
 }: MortgagePointsFormProps) {
   const rates = useCurrencyRates();
   const ratesStatus = useCurrencyRatesStatus();
@@ -840,16 +840,6 @@ export function MortgagePointsForm({
         </div>
       ) : null}
 
-      <div className="flex flex-wrap gap-2">
-        <Button
-          type="button"
-          variant="outline"
-          className="h-9 px-3 text-xs font-medium"
-          onClick={onReset}
-        >
-          Reset
-        </Button>
-      </div>
-    </form>
+      </form>
   );
 }

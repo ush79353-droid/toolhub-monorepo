@@ -3,7 +3,7 @@ import { MARGIN_OF_SAFETY_FAQS } from './content';
 
 export function MarginOfSafetyGuideArticle() {
   return (
-    <article className="prose prose-slate max-w-none rounded-2xl border border-border bg-white px-5 py-6 sm:px-8 sm:py-8">
+    <article className="prose prose-slate max-w-none">
       <h2
         id="what-is-margin-of-safety"
         className="text-xl font-bold tracking-tight text-accent sm:text-2xl"

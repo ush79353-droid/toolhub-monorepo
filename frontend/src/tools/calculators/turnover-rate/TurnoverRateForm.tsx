@@ -46,7 +46,7 @@ export function TurnoverRateForm({
   result,
   onInputChange,
   onModeChange,
-  onReset,
+  onReset: _onReset,
 }: TurnoverRateFormProps) {
   const calculateAverage = input.calculateAverage === 'yes';
 
@@ -203,12 +203,7 @@ export function TurnoverRateForm({
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-2.5 pt-1">
-          <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-            Reset
-          </Button>
         </div>
-      </div>
     </form>
   );
 }

@@ -243,24 +243,7 @@ export function CursiveFontGenerator({
             </span>
           </button>
           <div className="flex flex-col gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              className="h-9 w-full justify-center text-xs"
-              onClick={handleReload}
-            >
-              Reset
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              className="h-9 w-full justify-center text-xs"
-              onClick={handleClear}
-              disabled={!dirty && !input.text}
-            >
-              Clear
-            </Button>
-          </div>
+                                  </div>
         </div>
 
                 <CalculatorActionsBar

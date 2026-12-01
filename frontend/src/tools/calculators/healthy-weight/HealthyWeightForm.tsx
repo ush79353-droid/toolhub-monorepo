@@ -65,7 +65,7 @@ export function HealthyWeightForm({
   result,
   onChange,
   onCalculate,
-  onClear,
+  onClear: _onClear,
 }: FormProps) {
   const set = (patch: Partial<HealthyWeightInput>) =>
     onChange({ ...input, ...patch });
@@ -198,19 +198,11 @@ export function HealthyWeightForm({
         <div className="flex flex-wrap gap-2 pt-1">
           <Button
             type="submit"
-            className="h-11 rounded-xl px-5 text-sm font-semibold"
+            className="h-11 min-w-[8.5rem] rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-[hsl(var(--primary-hover))]"
           >
             Calculate
           </Button>
-          <Button
-            type="button"
-            variant="outline"
-            className="h-11 rounded-xl border-border px-5 text-sm font-semibold text-accent"
-            onClick={onClear}
-          >
-            Clear
-          </Button>
-        </div>
+                  </div>
 
         {result ? (
           <div

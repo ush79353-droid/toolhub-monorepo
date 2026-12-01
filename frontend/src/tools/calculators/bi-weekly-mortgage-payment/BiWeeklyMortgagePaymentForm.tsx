@@ -427,10 +427,6 @@ export function BiWeeklyMortgagePaymentForm({
         <BiWeeklyMortgagePaymentResults result={result} />
       </fieldset>
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        
-        
-      </div>
-    </form>
+      </form>
   );
 }

@@ -4,7 +4,7 @@ import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
-import { Calculator, ChevronDown, ChevronUp, RotateCcw } from 'lucide-react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import { formatCurrencyValue } from './calculation';
 import { InfoTooltip } from './InfoTooltip';
 import {
@@ -182,7 +182,7 @@ export function AutoLoanForm({
   errors,
   onDraftChange,
   onSubmit,
-  onReset,
+  onReset: _onReset,
 }: AutoLoanFormProps) {
   const [showTaxAndFees, setShowTaxAndFees] = React.useState(false);
   const unitSymbol = getCurrencySymbol(draft.currency);
@@ -648,15 +648,11 @@ export function AutoLoanForm({
       <div className="flex flex-wrap items-center gap-2.5 pt-1">
         <Button
           type="submit"
-          className="h-11 flex-1 bg-primary font-medium text-white hover:bg-[hsl(var(--primary-hover))]"
+          className="h-11 min-w-[8.5rem] rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-[hsl(var(--primary-hover))]"
         >
-          <Calculator className="mr-2 h-4 w-4" aria-hidden="true" />
-          Calculate
-        </Button>
-        <Button type="button" variant="outline" onClick={onReset} className="h-11 font-medium">
-          <RotateCcw className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
-          Reset
-        </Button>
+            Calculate
+          </Button>
+        
       </div>
     </form>
   );

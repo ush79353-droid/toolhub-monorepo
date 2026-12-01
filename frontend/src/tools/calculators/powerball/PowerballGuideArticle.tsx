@@ -13,7 +13,7 @@ export function PowerballGuideArticle() {
   const money = (v: number) => formatPowerballMoney(v);
 
   return (
-    <article className="prose prose-slate max-w-none rounded-2xl border border-border bg-white px-5 py-6 sm:px-8 sm:py-8">
+    <article className="prose prose-slate max-w-none">
       <p className="text-sm leading-relaxed text-foreground/90 sm:text-base">
         Powerball is a multi-state lottery jackpot game. The advertised jackpot
         is usually the annuity total; the cash option is a lower one-time

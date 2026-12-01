@@ -16,6 +16,7 @@
  * Optional flags:
  *   --execution client|server|third-party   (default: client)
  *   --set-active                            (sets isActive=true; otherwise preserved)
+ *   --unset-active                          (sets isActive=false; otherwise preserved)
  *   --set-indexable                         (sets indexable=true; otherwise preserved)
  *   --unset-indexable                       (sets indexable=false)
  *   --no-developed                          (skip isDeveloped=true)
@@ -90,6 +91,7 @@ async function run(): Promise<void> {
   const expectedSubPillar = parseExpectedId(argValue('--expected-subpillar'));
 
   const setActive = hasFlag('--set-active');
+  const unsetActive = hasFlag('--unset-active');
   const setIndexable = hasFlag('--set-indexable');
   const unsetIndexable = hasFlag('--unset-indexable');
   const skipDeveloped = hasFlag('--no-developed');
@@ -103,6 +105,9 @@ async function run(): Promise<void> {
   }
   if (!['client', 'server', 'third-party'].includes(executionType)) {
     throw new Error(`Invalid --execution "${executionType}"`);
+  }
+  if (setActive && unsetActive) {
+    throw new Error('Use only one of --set-active / --unset-active');
   }
   if (setIndexable && unsetIndexable) {
     throw new Error('Use only one of --set-indexable / --unset-indexable');
@@ -160,6 +165,8 @@ async function run(): Promise<void> {
     }
     if (setActive) {
       tool.isActive = true;
+    } else if (unsetActive) {
+      tool.isActive = false;
     }
     if (setIndexable) {
       tool.indexable = true;

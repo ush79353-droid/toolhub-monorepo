@@ -48,7 +48,7 @@ export function SharpeRatioForm({
   result,
   riskPremiumDisplay,
   onChange,
-  onReset,
+  onReset: _onReset,
 }: SharpeRatioFormProps) {
   const set = (patch: Partial<SharpeRatioInput>) => onChange({ ...input, ...patch });
 
@@ -184,11 +184,6 @@ export function SharpeRatioForm({
         {errors.form ? <p className="text-xs text-rose-600">{errors.form}</p> : null}
       </fieldset>
 
-      <div className="flex flex-wrap gap-2.5 pt-1">
-        <Button type="button" variant="outline" className="h-11 font-medium" onClick={onReset}>
-          Reset
-        </Button>
-      </div>
-    </form>
+      </form>
   );
 }
