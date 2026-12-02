@@ -1,3 +1,7 @@
+## 2026-12-02 — Everyday Life category placement check
+
+`categories:link` (`link-category-placement.ts`) checks a category's tools against `tools-catalog.json` and the directory hierarchy, then updates only `category` / `pillar` / `subPillar`. Everyday Life & Others (catalog name Everyday Life & Other Calculators): 548 existing tools already sit on the right pillar; 14 pillars match the directory except Age Calculator 16/17. Four catalog rows were never seeded: Quiz: Age in Months, Quiz: 120 Day, Quiz: Fabric, Quiz: Port Length. 465 Other-topic tools stay category-only.
+
 ## 2026-12-02 — Anorexic BMI: live auto-calc (no Calculate button)
 
 `/tools/anorexic-bmi-calculator` now recalculates on every input change (defaults show BMI on load). Removed form Calculate CTA; guide copy updated to Reload-only reset.
