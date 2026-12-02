@@ -1,3 +1,15 @@
+## 2026-12-02 — SEO section title instruction
+
+The system prompt now shows the rejected bold title line and the required `##` heading on its own line. A line that starts with `**` is rejected for every tool. The same instruction is sent on every generation.
+
+## 2026-12-02 — SEO system prompt rules apply to every tool
+
+The system prompt now states the blocking rules once, for every calculator, converter, and estimator. One calculation result is a sentence. One section uses one list type. A section title is a level-2 heading on its own line.
+
+## 2026-12-02 — SEO draft repairs blocking checks once
+
+After a draft is generated, a blocking result triggers one more model call with those checks and the previous article. The prompt also rejects a numbered step followed by a bullet in the same section.
+
 ## 2026-12-02 — SEO calculation results table is two rows or nothing
 
 The draft prompt now states a strict rule at the top: show Calculation results only when the table has more than one data row. One row means delete the heading and the table. The same sentence is sent on every generation request.

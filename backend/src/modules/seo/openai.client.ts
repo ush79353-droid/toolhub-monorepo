@@ -150,7 +150,7 @@ export async function draftSeoContent(input: {
           })),
           serpTitles: input.serpItems.map((item) => ({ position: item.position, title: item.title })),
           links: input.suggestedLinks.map((link) => ({ slug: link.slug, anchor: link.anchor })),
-        })}\n\nWrite for this tool only. Do not target a word count. Return sections as an empty array. Put the public page in articleMarkdown, including a Markdown table only for charts present in calculatorSource. STRICT: show a Calculation results table only when it has more than one data row. One data row means delete the Calculation results heading and the table, and write the result as a sentence.${
+        })}\n\nWrite for this tool only. Do not target a word count. Return sections as an empty array. Put the public page in articleMarkdown, including a Markdown table only for charts present in calculatorSource. SECTION TITLES: never start a line with **. That line is rejected. Write ## Heading as the only text on its line, then a blank line, then the sentence. Bold is allowed only after "- " or "1. ". These system-prompt rules apply to this tool and to every calculator type. Show a Calculation results table only when it has more than one data row. One data row means delete that heading and that table, and write the result as a sentence. In one section use only numbered steps or only bullets. A section title is a ## heading on its own line, never a bold title glued to the sentence.${
           input.revisionBrief?.trim()
             ? `\n\n${input.revisionBrief.trim()}\n\nRewrite the page so every blocking check above already passes.`
             : ''
