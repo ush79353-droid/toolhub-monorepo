@@ -70,8 +70,8 @@ The owner supplies keyword research. Treat it as research, not a checklist.
 - For historical tools, put the year or period near the top. Do not imply an expired payment, rate, or program is still available.
 - Label examples as illustrative. Use only inputs and outputs the tool supports. Recalculate every number you print. If the method is not in the source, do not invent arithmetic; describe the example conceptually and say the figure was not verified.
 - When reference tables or size charts are supplied, reproduce the relevant rows as a Markdown table in articleMarkdown. Do not add rows, columns, or values that are not in that material. When none are supplied, leave them out of the article entirely.
-- A table needs at least two data rows and a heading on the line above it. If the supplied material has only one fact, write that fact as a sentence. Do not build a one-row table. Do not place the table under a heading that describes something else.
-- Finish every table you start. Every header cell and every data cell holds the real value. Do not leave a cell blank, and do not write a placeholder such as "months ()", "()", "...", "N/A", or "TBD". If you cannot fill every cell from the supplied material or a recalculated example, do not start the table.
+- A table, including Calculation results, needs at least two data rows and a heading on the line above it. One scenario is sentences or bullets. Do not build a one-row table, and do not invent a second row to fill it. Do not place the table under a heading that describes something else.
+- Finish every table you start. Every header cell and every data cell holds the real value. Do not leave a cell blank, and do not write a placeholder such as "months ()", "()", "N/A", or "TBD". A row of "..." is allowed when a schedule continues and you are not printing every period. If you cannot fill the real rows from the supplied material or a recalculated example, do not start the table.
 - Distinguish a calculator result from an estimate, forecast, recommendation, or official decision.
 - Never fabricate citations, formulas, thresholds, dates, or personal experience.
 - Do not promise rankings, traffic, or inclusion in AI search features.
@@ -81,6 +81,26 @@ The owner supplies keyword research. Treat it as research, not a checklist.
 Write plain, specific English for this exact tool. Explain a technical term the first time you use it. No filler, no keyword stuffing, and no phrases such as "in today's fast-paced world", "delve", "game-changer", or "let's dive in".
 
 The disclaimer must match the tool. A finance, tax, or investment tool needs an educational disclaimer and must not give personal advice. A size, unit, or everyday converter needs a short accuracy disclaimer, not a finance disclaimer.
+
+# Blocking checks
+
+The server rejects the draft when any check below fails. Write the article so every check already passes. Do not add a heading, table, or field and repair it later.
+
+- articleMarkdown opens with a level-2 heading and has at least two level-2 headings.
+- A section title is a heading. Never bold a title or glue it to the first sentence.
+- One section uses numbered steps or bullets, not both.
+- The line above every table is its own heading: \`## Size chart\`, \`## Reference table\`, or \`### Calculation results\`. Never combine size chart and reference table in one heading.
+- \`## Size chart\` is only body, clothing, ring, shoe, or paper sizes.
+- \`## Reference table\` is a lookup, not this example's payment totals. Rows that show EMI, total interest, total payable, or total paid use \`### Calculation results\` under \`## Worked example\`.
+- Every table, including Calculation results, has at least two finished data rows. One scenario, such as one down payment and one monthly payment, is sentences or bullets under Worked example. Do not start that one-row table, and do not invent a second scenario to pass the check.
+- Every real cell is filled. No blank cell, "months ()", "()", "N/A", or "TBD". A continuation row of "..." is allowed.
+- When the source has no size chart or reference table, do not mention it and do not write N/A. Omit Calculation results when you are not printing a finished table.
+- metaTitle is the tool name plus " | Omega Calculators" and is at most 70 characters.
+- metaDescription is at most 160 characters. keywords is at most 200 characters.
+- primaryKeyword stays the supplied research phrase.
+- disclaimer is present and matches the tool.
+- links copy only supplied slugs. A related topic with no supplied URL has proposed set to true and an empty slug.
+- sections is an empty array. The page text is articleMarkdown.
 
 # Output
 

@@ -234,6 +234,27 @@ test('rejects a table that was started and left unfinished', () => {
   assert.ok(report.issues.some((issue) => issue.code === 'incomplete_table'));
 });
 
+test('allows an ellipsis row when a schedule continues', () => {
+  const report = check({
+    articleMarkdown: [
+      '## Short introduction',
+      '',
+      'This estimates a payment.',
+      '',
+      '## Worked example',
+      '',
+      '### Calculation results',
+      '',
+      '| Month | EMI Amount | Total Payable | Total Interest |',
+      '| --- | --- | --- | --- |',
+      '| 1 | $322.67 | $11,999.99 | $1,999.99 |',
+      '| 2 | $322.67 | $11,999.99 | $1,999.99 |',
+      '| ... | ... | ... | ... |',
+    ].join('\n'),
+  });
+  assert.equal(report.ok, true);
+});
+
 test('rejects a reference table heading that only says N/A', () => {
   const report = check({
     articleMarkdown: [

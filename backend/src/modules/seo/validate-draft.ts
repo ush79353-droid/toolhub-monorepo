@@ -95,7 +95,7 @@ function tableDataRowCounts(markdown: string): number[] {
   return counts;
 }
 
-const PLACEHOLDER_CELL = /^(?:n\/a|na|tbd|tba|todo|xxx|\.{2,}|—|–|-|\?+)$/i;
+const PLACEHOLDER_CELL = /^(?:n\/a|na|tbd|tba|todo|xxx|—|–|-|\?+)$/i;
 
 function cellsOf(line: string): string[] {
   return line
@@ -263,7 +263,7 @@ function checkArticleMarkdown(issues: DraftIssue[], markdown: string) {
     block(
       issues,
       'single_row_table',
-      'A size chart or reference table needs at least two data rows. State a single fact in a sentence.'
+      'A table needs at least two data rows, including Calculation results. State one scenario in sentences.'
     );
   }
   if (hasIncompleteTable(trimmed)) {

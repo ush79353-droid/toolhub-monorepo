@@ -1,3 +1,11 @@
+## 2026-12-02 — SEO ellipsis row allowed
+
+A table cell that is only "..." is allowed, so a schedule can show that later periods continue. Blank cells, "months ()", and "N/A" stay blocked.
+
+## 2026-12-02 — SEO prompt lists blocking checks
+
+The draft prompt now lists the server blocking checks, including the one-row rule for Calculation results. One scenario stays sentences or bullets. The model is told to write the article so those checks already pass.
+
 ## 2026-12-02 — SEO empty reference table rule
 
 A draft is rejected when it includes Reference table, Size chart, or Calculation results without a real table, or when that section is only "N/A". If the source has no table, the article does not mention one.
