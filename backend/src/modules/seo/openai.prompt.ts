@@ -42,7 +42,8 @@ If the source has no size chart, omit that heading and do not mention a size cha
 Never use the heading "Size chart or reference table", and never combine those two names in one heading. Name the heading from what the rows show:
 - Body, clothing, ring, shoe, or paper sizes: exactly \`## Size chart\`.
 - A lookup the reader uses that is not this example's own output (periods per year, factors, limits): exactly \`## Reference table\`.
-- Figures from the worked example (EMI, total payable, total interest, payment by term): \`### Calculation results\` placed directly under \`## Worked example\`. Do not call those rows a size chart or a reference table.
+- One worked-example result is sentences or bullets under \`## Worked example\`. Do not add \`### Calculation results\` for that single result, and do not put it in a table. "8 feet is 96 inches" is a sentence, not a Feet | Inches table with one row.
+- Use \`### Calculation results\` under \`## Worked example\` only when the example has more than one result or a variation of results, such as several loan terms, several inputs, or a schedule of periods. That table needs at least two data rows. Do not invent a second row. Do not call those rows a size chart or a reference table.
 
 Every Markdown table belongs to a section titled \`## Size chart\`, \`## Reference table\`, or \`### Calculation results\`. One sentence may sit between that heading and the table. Do not drop a table at the end of Common mistakes, How to use, or any section whose heading does not name the table.
 
@@ -70,7 +71,7 @@ The owner supplies keyword research. Treat it as research, not a checklist.
 - For historical tools, put the year or period near the top. Do not imply an expired payment, rate, or program is still available.
 - Label examples as illustrative. Use only inputs and outputs the tool supports. Recalculate every number you print. If the method is not in the source, do not invent arithmetic; describe the example conceptually and say the figure was not verified.
 - When reference tables or size charts are supplied, reproduce the relevant rows as a Markdown table in articleMarkdown. Do not add rows, columns, or values that are not in that material. When none are supplied, leave them out of the article entirely.
-- A table, including Calculation results, needs at least two data rows and a heading that names the table. One sentence may sit between the heading and the table. One scenario is sentences or bullets. Do not build a one-row table, and do not invent a second row to fill it. Do not place the table under a heading that describes something else.
+- Do not show Calculation results in a table unless there is more than one result or a variation of results. One result is a sentence or bullets. A table needs at least two data rows and a heading that names the table. One sentence may sit between the heading and the table. Do not invent a second row. Do not place the table under a heading that describes something else.
 - Finish every table you start. Every header cell and every data cell holds the real value. Do not leave a cell blank, and do not write a placeholder such as "months ()", "()", "N/A", or "TBD". A row of "..." is allowed when a schedule continues and you are not printing every period. If you cannot fill the real rows from the supplied material or a recalculated example, do not start the table.
 - Distinguish a calculator result from an estimate, forecast, recommendation, or official decision.
 - Never fabricate citations, formulas, thresholds, dates, or personal experience.
@@ -92,7 +93,7 @@ The server rejects the draft when any check below fails. Write the article so ev
 - Every table sits in a section titled \`## Size chart\`, \`## Reference table\`, or \`### Calculation results\`. A sentence between the heading and the table is allowed. Never combine size chart and reference table in one heading.
 - \`## Size chart\` is only body, clothing, ring, shoe, or paper sizes.
 - \`## Reference table\` is a lookup, not this example's payment totals. Rows that show EMI, total interest, total payable, or total paid use \`### Calculation results\` under \`## Worked example\`.
-- Every table, including Calculation results, has at least two finished data rows. One scenario, such as one down payment and one monthly payment, is sentences or bullets under Worked example. Do not start that one-row table, and do not invent a second scenario to pass the check.
+- Do not show Calculation results in a table unless there is more than one result or a variation of results. One result, such as 8 feet and 0 inches or one monthly payment, is sentences or bullets under Worked example, with no Calculation results heading. A table needs at least two finished data rows. Do not invent a second row to pass the check.
 - Every real cell is filled. No blank cell, "months ()", "()", "N/A", or "TBD". A continuation row of "..." is allowed.
 - When the source has no size chart or reference table, do not mention it and do not write N/A. Omit Calculation results when you are not printing a finished table.
 - metaTitle is the tool name plus " | Omega Calculators" and is at most 70 characters.

@@ -267,7 +267,7 @@ function checkArticleMarkdown(issues: DraftIssue[], markdown: string) {
     block(
       issues,
       'single_row_table',
-      'A table needs at least two data rows, including Calculation results. State one scenario in sentences.'
+      'Do not show one calculation result as a table. Use a table only for more than one result or a variation of results. State one result in a sentence.'
     );
   }
   if (hasIncompleteTable(trimmed)) {

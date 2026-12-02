@@ -1,3 +1,7 @@
+## 2026-12-02 — SEO single calculation result stays prose
+
+A worked example with one result, such as 8 feet and 0 inches, is sentences or bullets. A Calculation results table is allowed only when the example has more than one result or a variation of results.
+
 ## 2026-12-02 — SEO table intro sentence allowed
 
 A draft table may have one sentence between its heading and the rows. The section heading must still be Size chart, Reference table, or Calculation results. A table under Common mistakes or How to use stays blocked.

@@ -177,6 +177,28 @@ test('rejects a table that has no heading of its own', () => {
   assert.ok(report.issues.some((issue) => issue.code === 'table_missing_heading'));
 });
 
+test('rejects a calculation-results table that has only one result', () => {
+  const report = check({
+    articleMarkdown: [
+      '## Short introduction',
+      '',
+      'This converts feet to inches.',
+      '',
+      '## Worked example',
+      '',
+      '### Calculation results',
+      '',
+      'The result of the example calculation is:',
+      '',
+      '| Feet | Inches |',
+      '| --- | --- |',
+      '| 8 | 0 |',
+    ].join('\n'),
+  });
+  assert.equal(report.ok, false);
+  assert.ok(report.issues.some((issue) => issue.code === 'single_row_table'));
+});
+
 test('allows a sentence between a reference-table heading and the table', () => {
   const report = check({
     articleMarkdown: [
