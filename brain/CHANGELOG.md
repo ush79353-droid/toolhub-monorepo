@@ -1,3 +1,11 @@
+## 2026-12-02 — SEO calculation results table is two rows or nothing
+
+The draft prompt now states a strict rule at the top: show Calculation results only when the table has more than one data row. One row means delete the heading and the table. The same sentence is sent on every generation request.
+
+## 2026-12-02 — SEO bold section title instruction
+
+The draft prompt now shows the rejected line `**Short introduction** The tool...` next to the required `## Short introduction` on its own line. The blocking message quotes the bad line so regenerate can fix that line.
+
 ## 2026-12-02 — SEO single calculation result stays prose
 
 A worked example with one result, such as 8 feet and 0 inches, is sentences or bullets. A Calculation results table is allowed only when the example has more than one result or a variation of results.

@@ -150,7 +150,7 @@ export async function draftSeoContent(input: {
           })),
           serpTitles: input.serpItems.map((item) => ({ position: item.position, title: item.title })),
           links: input.suggestedLinks.map((link) => ({ slug: link.slug, anchor: link.anchor })),
-        })}\n\nWrite for this tool only. Do not target a word count. Return sections as an empty array. Put the public page in articleMarkdown, including a Markdown table only for charts present in calculatorSource.${
+        })}\n\nWrite for this tool only. Do not target a word count. Return sections as an empty array. Put the public page in articleMarkdown, including a Markdown table only for charts present in calculatorSource. STRICT: show a Calculation results table only when it has more than one data row. One data row means delete the Calculation results heading and the table, and write the result as a sentence.${
           input.revisionBrief?.trim()
             ? `\n\n${input.revisionBrief.trim()}\n\nRewrite the page so every blocking check above already passes.`
             : ''

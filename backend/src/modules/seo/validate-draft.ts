@@ -256,18 +256,23 @@ function checkArticleMarkdown(issues: DraftIssue[], markdown: string) {
     }
     index = cursor - 1;
   }
-  if (/^\*\*[^*]+\*\*/.test(firstLine) || trimmed.split(/\r?\n/).some((line) => /^\*\*[^*]+\*\*\s+\S/.test(line.trim()))) {
+  const boldTitle = trimmed
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .find((line) => (line === firstLine && /^\*\*[^*]+\*\*/.test(line)) || /^\*\*[^*]+\*\*\s+\S/.test(line));
+  if (boldTitle) {
+    const shown = boldTitle.length > 120 ? `${boldTitle.slice(0, 117)}...` : boldTitle;
     block(
       issues,
       'bold_section_title',
-      'A section title must be a level-2 heading. Do not bold it or glue it to the first sentence.'
+      `Replace "${shown}" with a level-2 heading on its own line, a blank line, then the sentence. Never start a line with **bold words** and then the sentence.`
     );
   }
   if (tableDataRowCounts(trimmed).some((count) => count < 2)) {
     block(
       issues,
       'single_row_table',
-      'Do not show one calculation result as a table. Use a table only for more than one result or a variation of results. State one result in a sentence.'
+      'Do not show Calculation results unless the table has more than one data row. One row means delete the heading and the table, and write the result as a sentence.'
     );
   }
   if (hasIncompleteTable(trimmed)) {
