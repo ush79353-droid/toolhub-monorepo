@@ -76,6 +76,9 @@ Finance SEO campaigns store drafts in `SeoCampaign` / `SeoDraft`. Nothing is pub
 
 - DataForSEO supplies keyword and SERP facts. OpenAI drafts copy. The server rejects a primary keyword that was not in the DataForSEO list.
 - Publish writes `metaTitle`, `metaDescription`, `keywords`, matching Open Graph and Twitter title/description, and `includeFaqSchema`. It does not write `isActive`, `indexable`, `isDeveloped`, `embedEnabled`, or `componentKey`.
+- A drafted `metaTitle` is the tool name plus the exact suffix ` | Omega Calculators`, and the whole title is at most 70 characters.
+- `articleMarkdown` opens with a level-2 heading (`## Short introduction` when that section exists). Every section the table of contents should list is its own `##` heading. Bold text is not a heading.
+- A supplied size chart is titled `## Size chart`. A lookup table is titled `## Reference table`. Worked-example figures (EMI, totals) are `### Calculation results` under `## Worked example`. Do not combine those names, and do not leave a table without that heading on the line above it. A table with only one data row is omitted. Every cell is filled; a blank cell or a placeholder such as "months ()" is rejected. A section does not switch from a numbered list to bullets; a new heading comes first.
 - `/tools/[slug]` renders `PublishedGuideArticle` only when a published draft exists. Otherwise the calculator file guide stays.
 - `/admin/seo` remains the non-saving site preview. Campaigns live at `/admin/seo-campaigns`.
 

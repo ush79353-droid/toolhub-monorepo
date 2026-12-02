@@ -1,3 +1,15 @@
+## 2026-12-02 — SEO incomplete table rule
+
+A draft table is rejected when a cell is blank, holds empty parentheses such as "months ()", or is a placeholder. If the model cannot fill every cell, it must not start the table.
+
+## 2026-12-02 — SEO table heading and list rules
+
+A Markdown table in an SEO draft must sit directly under its own heading: `## Size chart`, `## Reference table`, or `### Calculation results` for worked-example figures. A table under Common mistakes, or a size-chart title on payment rows, is rejected. A numbered list cannot turn into bullets in the same section.
+
+## 2026-12-02 — SEO draft heading and title rules
+
+SEO drafts must open `articleMarkdown` with level-2 headings so the table of contents is not only Related calculators. A chart is `## Size chart` or `## Reference table`, never both, and a one-row table is rejected. `metaTitle` must end with ` | Omega Calculators` and stay within 70 characters.
+
 ## 2026-12-02 — Activate one sub-pillar
 
 `tools:activate` accepts `--subpillar` (alias `--sub-pillar`) with `--category` and `--pillar`, and sets `isActive` only on that sub-pillar's tools plus the category, pillar, and sub-pillar nodes.

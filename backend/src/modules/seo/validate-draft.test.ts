@@ -9,7 +9,7 @@ function words(count: number): string {
 
 function content(overrides: Partial<SeoContent> = {}): SeoContent {
   const base: SeoContent = {
-    metaTitle: 'Auto Loan Calculator — Monthly Payment',
+    metaTitle: 'Auto Loan Calculator | Omega Calculators',
     metaDescription: 'Estimate an auto loan payment from price, rate, term, and down payment.',
     keywords: 'auto loan calculator, car payment calculator',
     primaryKeyword: 'auto loan calculator',
@@ -75,7 +75,10 @@ test('does not block a short guide', () => {
   const sections = content().sections.map((section, index) =>
     index === 0 ? { ...section, paragraphs: ['A short explanation of the payment.'] } : section
   );
-  const report = check({ sections, articleMarkdown: '## How to use\n\nEnter the price.' });
+  const report = check({
+    sections,
+    articleMarkdown: '## Short introduction\n\nA short explanation.\n\n## How to use\n\nEnter the price.',
+  });
   assert.equal(report.ok, true);
   assert.equal(report.issues.some((issue) => issue.code === 'word_count'), false);
 });
@@ -117,6 +120,136 @@ test('allows a short FAQ list and a proposed topic without a slug', () => {
   });
   assert.equal(report.ok, true);
   assert.equal(report.issues.some((issue) => issue.code === 'faq_count' || issue.code === 'link_count'), false);
+});
+
+test('rejects a meta title that omits the brand suffix', () => {
+  const report = check({ metaTitle: 'Auto Loan Calculator' });
+  assert.equal(report.ok, false);
+  assert.ok(report.issues.some((issue) => issue.code === 'title_brand'));
+});
+
+test('rejects an article that does not open with a level-2 heading', () => {
+  const report = check({
+    articleMarkdown: '**Short introduction** The tool estimates a payment.\n\n## How to use\n\nEnter the price.',
+  });
+  assert.equal(report.ok, false);
+  assert.ok(report.issues.some((issue) => issue.code === 'markdown_opening_heading' || issue.code === 'bold_section_title'));
+});
+
+test('rejects a combined size-chart heading and a one-row table', () => {
+  const report = check({
+    articleMarkdown: [
+      '## Short introduction',
+      '',
+      'This estimates a payment.',
+      '',
+      '## Size chart or reference table',
+      '',
+      '| Description | Value |',
+      '| --- | --- |',
+      '| PMI cancellation LTV | 80% |',
+    ].join('\n'),
+  });
+  assert.equal(report.ok, false);
+  assert.ok(report.issues.some((issue) => issue.code === 'ambiguous_table_heading'));
+  assert.ok(report.issues.some((issue) => issue.code === 'single_row_table'));
+});
+
+test('rejects a table that has no heading of its own', () => {
+  const report = check({
+    articleMarkdown: [
+      '## Short introduction',
+      '',
+      'A short explanation.',
+      '',
+      '## Common mistakes',
+      '',
+      '- Mixing the rate period.',
+      '',
+      '| Result | Amount |',
+      '| --- | --- |',
+      '| EMI | 27221 |',
+      '| Total paid | 4483747 |',
+    ].join('\n'),
+  });
+  assert.equal(report.ok, false);
+  assert.ok(report.issues.some((issue) => issue.code === 'table_missing_heading'));
+});
+
+test('rejects a numbered list that turns into bullets', () => {
+  const report = check({
+    articleMarkdown: [
+      '## Short introduction',
+      '',
+      'A short explanation.',
+      '',
+      '## How to use the tool',
+      '',
+      '1. Enter the price.',
+      '2. Enter the rate.',
+      '- Loan amount: amount financed.',
+    ].join('\n'),
+  });
+  assert.equal(report.ok, false);
+  assert.ok(report.issues.some((issue) => issue.code === 'mixed_list'));
+});
+
+test('rejects a size-chart heading on payment rows', () => {
+  const report = check({
+    articleMarkdown: [
+      '## Short introduction',
+      '',
+      'A short explanation.',
+      '',
+      '## Size chart',
+      '',
+      '| Loan term | Monthly payment |',
+      '| --- | --- |',
+      '| 1 year | $2,200 |',
+      '| 2 years | $1,150 |',
+    ].join('\n'),
+  });
+  assert.equal(report.ok, false);
+  assert.ok(report.issues.some((issue) => issue.code === 'wrong_table_heading'));
+});
+
+test('rejects a table that was started and left unfinished', () => {
+  const report = check({
+    articleMarkdown: [
+      '## Short introduction',
+      '',
+      'This estimates a payment.',
+      '',
+      '## Worked example',
+      '',
+      '### Calculation results',
+      '',
+      '| Loan Term | Monthly Payment | Total Interest | Total Loan Payments |',
+      '| --- | --- | --- | --- |',
+      '| months () | | | |',
+      '| 12 months | 500 | 200 | 6200 |',
+    ].join('\n'),
+  });
+  assert.equal(report.ok, false);
+  assert.ok(report.issues.some((issue) => issue.code === 'incomplete_table'));
+});
+
+test('accepts a reference table with two data rows', () => {
+  const report = check({
+    articleMarkdown: [
+      '## Short introduction',
+      '',
+      'This estimates a payment.',
+      '',
+      '## Reference table',
+      '',
+      '| Frequency | Periods per year |',
+      '| --- | --- |',
+      '| Monthly | 12 |',
+      '| Weekly | 52 |',
+    ].join('\n'),
+  });
+  assert.equal(report.ok, true);
 });
 
 test('accepts a grammatical primary-keyword variation', () => {

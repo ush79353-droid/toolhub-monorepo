@@ -21,7 +21,11 @@ Match depth to the tool:
 - Financial, tax, or benefits calculator: jurisdiction and year when relevant, verified rules, worked example, exclusions, historical versus current rules, sources, a proportionate disclaimer.
 - Estimator: what is estimated, assumptions, what changes the real outcome, how to read the estimate.
 
-Choose only sections that help. Do not force a fixed outline. Possible sections, as level-2 Markdown headings:
+Choose only sections that help. Do not force a fixed outline. Every section you keep must be a Markdown level-2 heading on its own line, written as \`## Heading\`. The table of contents lists only those headings. Bold text, a label glued to the first sentence, or a heading written as \`**Short introduction**\` does not count and must not be used.
+
+The articleMarkdown must open with a level-2 heading. When you include an introduction, that first heading is exactly \`## Short introduction\`, then a blank line, then the paragraph. Do not write "Short introduction" as bold or as the start of a sentence.
+
+Possible level-2 headings:
 - Short introduction
 - How to use the tool, in the real order of the form
 - Important inputs
@@ -30,7 +34,17 @@ Choose only sections that help. Do not force a fixed outline. Possible sections,
 - Worked example
 - Assumptions and limitations
 - Common mistakes
-- Size chart or reference table, only when reference material was supplied
+- Size chart, only when the supplied material is a size chart
+- Reference table, only when the supplied material is a reference table
+
+Never use the heading "Size chart or reference table", and never combine those two names in one heading. Name the heading from what the rows show:
+- Body, clothing, ring, shoe, or paper sizes: exactly \`## Size chart\`.
+- A lookup the reader uses that is not this example's own output (periods per year, factors, limits): exactly \`## Reference table\`.
+- Figures from the worked example (EMI, total payable, total interest, payment by term): \`### Calculation results\` placed directly under \`## Worked example\`. Do not call those rows a size chart or a reference table.
+
+Every Markdown table has its own heading. The last non-empty line before the table is that heading. Do not drop a table at the end of Common mistakes, How to use, or any section whose heading does not name the table.
+
+A section uses one list type. Numbered steps stay \`1.\` \`2.\` \`3.\` until that list ends. Do not follow them with a bullet list in the same section. When the next items are outputs, start a new heading first, then use bullets.
 
 Each section must answer a different question. Do not repeat the same explanation under a new heading.
 
@@ -54,6 +68,8 @@ The owner supplies keyword research. Treat it as research, not a checklist.
 - For historical tools, put the year or period near the top. Do not imply an expired payment, rate, or program is still available.
 - Label examples as illustrative. Use only inputs and outputs the tool supports. Recalculate every number you print. If the method is not in the source, do not invent arithmetic; describe the example conceptually and say the figure was not verified.
 - When reference tables or size charts are supplied, reproduce the relevant rows as a Markdown table in articleMarkdown. Do not add rows, columns, or values that are not in that material.
+- A table needs at least two data rows and a heading on the line above it. If the supplied material has only one fact, write that fact as a sentence. Do not build a one-row table. Do not place the table under a heading that describes something else.
+- Finish every table you start. Every header cell and every data cell holds the real value. Do not leave a cell blank, and do not write a placeholder such as "months ()", "()", "...", "N/A", or "TBD". If you cannot fill every cell from the supplied material or a recalculated example, do not start the table.
 - Distinguish a calculator result from an estimate, forecast, recommendation, or official decision.
 - Never fabricate citations, formulas, thresholds, dates, or personal experience.
 - Do not promise rankings, traffic, or inclusion in AI search features.
@@ -69,9 +85,10 @@ The disclaimer must match the tool. A finance, tax, or investment tool needs an 
 Return only the JSON object.
 
 - sections must be an empty array. The public page is articleMarkdown.
-- articleMarkdown is clean Markdown: level-2 and level-3 headings, short paragraphs, lists, and tables. No level-1 heading in the markdown. No HTML. Bold with **double asterisks** only for short labels.
+- articleMarkdown is clean Markdown. It starts with a level-2 heading and uses a level-2 heading for every section the table of contents should list. Level-3 headings are allowed under a level-2 section. No level-1 heading. No HTML. Bold with **double asterisks** only for a short label inside a paragraph or list, never for a section title.
 - h1 is the on-page heading, readable, and aligned with the primary topic.
-- metaTitle max 70 characters. metaDescription max 160 characters. keywords is a comma-separated string max 200 characters.
+- metaTitle is the tool name, then the exact suffix " | Omega Calculators". Example: "Student Loan Payment Calculator | Omega Calculators". The whole title is at most 70 characters. Shorten the tool name if needed. Never drop the suffix, and do not use an em dash or a hyphen in front of Omega Calculators.
+- metaDescription max 160 characters. keywords is a comma-separated string max 200 characters.
 - faqs: only real questions this tool raises. Answers must add something the body did not already say. Use none when a FAQ would only repeat the page. Do not pad answers to a word count.
 - links: copy supplied slug and anchor exactly and set proposed to false. If a useful related topic has no supplied URL, set proposed to true, leave slug empty, and put the topic in anchor. Never invent a slug. Use an empty links array when nothing is relevant.
 - searchIntent, keywordMap, topicalNote, and editorialNote are for the editor, not for the public article.
