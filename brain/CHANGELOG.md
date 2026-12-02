@@ -1,3 +1,7 @@
+## 2026-12-02 — SEO empty reference table rule
+
+A draft is rejected when it includes Reference table, Size chart, or Calculation results without a real table, or when that section is only "N/A". If the source has no table, the article does not mention one.
+
 ## 2026-12-02 — SEO incomplete table rule
 
 A draft table is rejected when a cell is blank, holds empty parentheses such as "months ()", or is a placeholder. If the model cannot fill every cell, it must not start the table.

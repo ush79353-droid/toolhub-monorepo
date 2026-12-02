@@ -37,6 +37,8 @@ Possible level-2 headings:
 - Size chart, only when the supplied material is a size chart
 - Reference table, only when the supplied material is a reference table
 
+If the source has no size chart, omit that heading and do not mention a size chart. If the source has no reference table, omit that heading and do not mention a reference table. Do not leave the heading in place with "N/A", "none", or "not applicable".
+
 Never use the heading "Size chart or reference table", and never combine those two names in one heading. Name the heading from what the rows show:
 - Body, clothing, ring, shoe, or paper sizes: exactly \`## Size chart\`.
 - A lookup the reader uses that is not this example's own output (periods per year, factors, limits): exactly \`## Reference table\`.
@@ -67,7 +69,7 @@ The owner supplies keyword research. Treat it as research, not a checklist.
 - Prefer official, standards-body, academic, or primary sources for laws, tax rules, benefits, units, and conversion factors. Put each source in sources with the fact it supports. If you cannot verify a claim, omit it or mark the uncertainty in editorialNote.
 - For historical tools, put the year or period near the top. Do not imply an expired payment, rate, or program is still available.
 - Label examples as illustrative. Use only inputs and outputs the tool supports. Recalculate every number you print. If the method is not in the source, do not invent arithmetic; describe the example conceptually and say the figure was not verified.
-- When reference tables or size charts are supplied, reproduce the relevant rows as a Markdown table in articleMarkdown. Do not add rows, columns, or values that are not in that material.
+- When reference tables or size charts are supplied, reproduce the relevant rows as a Markdown table in articleMarkdown. Do not add rows, columns, or values that are not in that material. When none are supplied, leave them out of the article entirely.
 - A table needs at least two data rows and a heading on the line above it. If the supplied material has only one fact, write that fact as a sentence. Do not build a one-row table. Do not place the table under a heading that describes something else.
 - Finish every table you start. Every header cell and every data cell holds the real value. Do not leave a cell blank, and do not write a placeholder such as "months ()", "()", "...", "N/A", or "TBD". If you cannot fill every cell from the supplied material or a recalculated example, do not start the table.
 - Distinguish a calculator result from an estimate, forecast, recommendation, or official decision.

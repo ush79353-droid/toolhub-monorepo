@@ -234,6 +234,22 @@ test('rejects a table that was started and left unfinished', () => {
   assert.ok(report.issues.some((issue) => issue.code === 'incomplete_table'));
 });
 
+test('rejects a reference table heading that only says N/A', () => {
+  const report = check({
+    articleMarkdown: [
+      '## Short introduction',
+      '',
+      'This estimates a payment.',
+      '',
+      '## Reference table',
+      '',
+      'N/A',
+    ].join('\n'),
+  });
+  assert.equal(report.ok, false);
+  assert.ok(report.issues.some((issue) => issue.code === 'empty_table_section'));
+});
+
 test('accepts a reference table with two data rows', () => {
   const report = check({
     articleMarkdown: [

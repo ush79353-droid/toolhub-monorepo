@@ -141,6 +141,29 @@ function headingText(line: string): string {
 
 const RESULT_TABLE = /\b(emi|interest|payable|payment|pkr|total paid|amount due)\b|\$\s?\d/i;
 
+const NAMED_TABLE_HEADING = new Set(['reference table', 'size chart', 'calculation results']);
+
+const EMPTY_SECTION = /^(?:n\/a|na|none|not applicable|no reference table|no size chart|—|–|-)\.?$/i;
+
+/** A named table heading whose section has no table, or is only a placeholder such as N/A. */
+function hasEmptyTableSection(lines: string[]): boolean {
+  for (let index = 0; index < lines.length; index += 1) {
+    const line = lines[index].trim();
+    if (!isHeading(line) || !NAMED_TABLE_HEADING.has(headingText(line))) continue;
+    let hasTable = false;
+    let placeholder = false;
+    for (let cursor = index + 1; cursor < lines.length; cursor += 1) {
+      const next = lines[cursor].trim();
+      if (isHeading(next)) break;
+      if (next.startsWith('|')) hasTable = true;
+      if (EMPTY_SECTION.test(next)) placeholder = true;
+    }
+    if (!hasTable || placeholder) return true;
+  }
+  const hasTable = lines.some((line) => line.trim().startsWith('|') && !isSeparatorRow(line));
+  return !hasTable && /\b(reference table|size chart)\b/i.test(lines.join('\n'));
+}
+
 function checkArticleMarkdown(issues: DraftIssue[], markdown: string) {
   const trimmed = markdown.trim();
   if (!trimmed) return;
@@ -248,6 +271,13 @@ function checkArticleMarkdown(issues: DraftIssue[], markdown: string) {
       issues,
       'incomplete_table',
       'Finish every cell. Do not leave a blank, "months ()", or another placeholder in a table.'
+    );
+  }
+  if (hasEmptyTableSection(lines)) {
+    block(
+      issues,
+      'empty_table_section',
+      'Omit Reference table, Size chart, and Calculation results when there is no table. Do not write N/A.'
     );
   }
 }
