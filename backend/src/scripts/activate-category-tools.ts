@@ -6,6 +6,7 @@
  *
  *   npm run tools:activate -- --category "Finance & Business" --pillar "Loan Calculator"
  *   npm run tools:activate -- --category "Finance & Business" --pillar "Loan Calculator" --apply
+ *   npm run tools:activate -- --category "Everyday Life & Others" --pillar "Other" --subpillar "Clothing and sewing" --apply
  *   npm run tools:activate -- --category "Finance & Business" --apply
  */
 import { connectDB, disconnectDB } from '../config/database';
@@ -32,12 +33,13 @@ function findByName(nodes: ICategory[], name: string): ICategory | undefined {
 async function run(): Promise<void> {
   const categoryName = option('--category');
   const pillarName = option('--pillar');
+  const subPillarName = option('--subpillar') ?? option('--sub-pillar');
   const apply = process.argv.includes('--apply');
   const includeSubPillars = !process.argv.includes('--no-subpillars');
   const developedOnly = process.argv.includes('--developed-only');
   if (!categoryName) {
     throw new Error(
-      'Pass --category "Finance & Business". Optional --pillar "Loan Calculator". Add --apply to write.'
+      'Pass --category "Everyday Life & Others" --pillar "Other" --subpillar "Clothing and sewing". Add --apply to write.'
     );
   }
 
@@ -63,15 +65,30 @@ async function run(): Promise<void> {
       }
     }
 
-    const subPillars = includeSubPillars
+    const subPillarParents = pillar ? [pillar._id] : categoryPillars.map((node) => node._id);
+    const subPillars = includeSubPillars || subPillarName
       ? await Category.find({
           kind: 'sub_pillar',
-          parent: pillar ? pillar._id : { $in: categoryPillars.map((node) => node._id) },
+          parent: { $in: subPillarParents },
         }).sort({ name: 1 })
       : [];
+    let subPillar: ICategory | null = null;
+    if (subPillarName) {
+      subPillar = findByName(subPillars, subPillarName) ?? null;
+      if (!subPillar) {
+        throw new Error(
+          `No sub-pillar "${subPillarName}" under ${pillar ? pillar.name : category.name}. Sub-pillars: ${subPillars.map((node) => node.name).join(' | ') || 'none'}`
+        );
+      }
+      if (!pillar) {
+        pillar = categoryPillars.find((node) => String(node._id) === String(subPillar?.parent)) ?? null;
+      }
+    }
 
     const filter: Record<string, unknown> = {};
-    if (pillar && includeSubPillars) {
+    if (subPillar) {
+      filter.subPillar = subPillar._id;
+    } else if (pillar && includeSubPillars) {
       filter.$or = [
         { pillar: pillar._id },
         ...(subPillars.length > 0 ? [{ subPillar: { $in: subPillars.map((node) => node._id) } }] : []),
@@ -95,17 +112,21 @@ async function run(): Promise<void> {
       bySub.set(label, (bySub.get(label) ?? 0) + 1);
     }
 
-    const nodes = [...(pillar ? [pillar] : categoryPillars), ...subPillars, category];
+    const nodes = subPillar
+      ? [category, ...(pillar ? [pillar] : []), subPillar]
+      : [...(pillar ? [pillar] : categoryPillars), ...subPillars, category];
     const nodesOff = nodes.filter((node) => !node.isActive);
 
-    const scope = pillar ? `${category.name} / ${pillar.name}` : category.name;
+    const scope = [category.name, pillar?.name, subPillar?.name].filter(Boolean).join(' / ');
     console.log(
       `${scope}: ${tools.length} tools in scope, ${tools.length - turningOn.length} already active, ${turningOn.length} to activate.`
     );
     console.log(
-      includeSubPillars
-        ? `Sub-pillars included (${subPillars.length}): ${subPillars.map((node) => node.name).join(', ') || 'none'}.`
-        : 'Sub-pillars excluded.'
+      subPillar
+        ? `Only sub-pillar ${subPillar.name}.`
+        : includeSubPillars
+          ? `Sub-pillars included (${subPillars.length}): ${subPillars.map((node) => node.name).join(', ') || 'none'}.`
+          : 'Sub-pillars excluded.'
     );
     for (const [label, count] of [...bySub.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
       console.log(`  ${count} tools → ${label}`);

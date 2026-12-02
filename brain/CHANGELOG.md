@@ -1,3 +1,7 @@
+## 2026-12-02 — Activate one sub-pillar
+
+`tools:activate` accepts `--subpillar` (alias `--sub-pillar`) with `--category` and `--pillar`, and sets `isActive` only on that sub-pillar's tools plus the category, pillar, and sub-pillar nodes.
+
 ## 2026-12-02 — Everyday Life Other pillar
 
 Everyday Life catalog tools that were outside the 14 pillars now use pillar `Other` and a sub-pillar per directory cluster (Time and date 66, Tech and electronics 56, and 21 more, 465 tools). The 14 original pillars are unchanged. `categories:link --apply` creates the missing pillar and sub-pillar nodes and writes tool placement. The live write did not run: Mongo at localhost:27018 refused the connection.
