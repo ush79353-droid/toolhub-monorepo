@@ -124,6 +124,7 @@ export async function draftSeoContent(input: {
   keywordFacts: KeywordFact[];
   serpItems: SerpItem[];
   suggestedLinks: SuggestedLink[];
+  revisionBrief?: string;
 }): Promise<{ content: SeoContent; calls: number }> {
   if (!env.OPENAI_API_KEY || !env.OPENAI_SEO_MODEL) {
     throw new Error('OpenAI SEO model is not configured.');
@@ -149,7 +150,11 @@ export async function draftSeoContent(input: {
           })),
           serpTitles: input.serpItems.map((item) => ({ position: item.position, title: item.title })),
           links: input.suggestedLinks.map((link) => ({ slug: link.slug, anchor: link.anchor })),
-        })}\n\nWrite for this tool only. Do not target a word count. Return sections as an empty array. Put the public page in articleMarkdown, including a Markdown table only for charts present in calculatorSource.`,
+        })}\n\nWrite for this tool only. Do not target a word count. Return sections as an empty array. Put the public page in articleMarkdown, including a Markdown table only for charts present in calculatorSource.${
+          input.revisionBrief?.trim()
+            ? `\n\n${input.revisionBrief.trim()}\n\nRewrite the page so every blocking check above already passes.`
+            : ''
+        }`,
       },
     ],
     response_format: {

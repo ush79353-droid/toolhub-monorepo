@@ -1,3 +1,11 @@
+## 2026-12-02 — SEO table intro sentence allowed
+
+A draft table may have one sentence between its heading and the rows. The section heading must still be Size chart, Reference table, or Calculation results. A table under Common mistakes or How to use stays blocked.
+
+## 2026-12-02 — SEO regenerate includes blocking checks
+
+Regenerate copy and Research again send the draft's blocking checks, the previous article, and an optional editor note into the next generation. The draft page has an "Edits for the next regenerate" field for that note.
+
 ## 2026-12-02 — SEO ellipsis row allowed
 
 A table cell that is only "..." is allowed, so a schedule can show that later periods continue. Blank cells, "months ()", and "N/A" stay blocked.

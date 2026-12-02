@@ -258,14 +258,15 @@ export async function unpublishSeoDraftAction(id: string): Promise<ActionResult<
 
 export async function regenerateSeoDraftAction(
   id: string,
-  researchAgain: boolean
+  researchAgain: boolean,
+  editorNote = ''
 ): Promise<ActionResult<SeoDraftDetail>> {
   const headers = await authHeaders();
   if (!headers) return { success: false, error: 'Authentication session expired. Please sign in again.' };
   try {
     const response = await serverApi.post<SeoDraftDetail>(
       `/admin/seo/drafts/${id}/regenerate`,
-      { researchAgain },
+      { researchAgain, editorNote },
       { headers }
     );
     if (!response.success || !response.data) return { success: false, error: 'Failed to regenerate the draft.' };

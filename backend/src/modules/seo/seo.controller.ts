@@ -100,7 +100,7 @@ export async function postUnpublish(req: Request, res: Response, next: NextFunct
 export async function postRegenerate(req: Request, res: Response, next: NextFunction) {
   try {
     const body = regenerateDraftSchema.parse(req.body ?? {});
-    sendSuccess(res, await regenerateDraft(req.params.id, Boolean(body.researchAgain)));
+    sendSuccess(res, await regenerateDraft(req.params.id, Boolean(body.researchAgain), body.editorNote ?? ''));
   } catch (error) {
     next(error);
   }

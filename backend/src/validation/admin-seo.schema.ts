@@ -12,4 +12,5 @@ export const saveDraftSchema = z.object({
 
 export const regenerateDraftSchema = z.object({
   researchAgain: z.boolean().optional(),
+  editorNote: z.string().trim().max(1000).optional(),
 });

@@ -212,6 +212,7 @@ export async function runContentGeneration(draftId: string): Promise<void> {
     keywordFacts: draft.keywordFacts,
     serpItems: draft.serpItems,
     suggestedLinks: draft.suggestedLinks,
+    revisionBrief: draft.revisionBrief,
   });
   const content = drafted.content;
   const names = await namesForDraft(draft);
@@ -221,6 +222,7 @@ export async function runContentGeneration(draftId: string): Promise<void> {
     names
   );
   draft.callCounts.openai += drafted.calls;
+  draft.revisionBrief = '';
   draft.error = '';
   mark(draft, 'generate');
   draft.completedSteps = draft.completedSteps.filter((step) => step !== 'validate');

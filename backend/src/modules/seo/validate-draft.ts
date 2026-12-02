@@ -219,13 +219,17 @@ function checkArticleMarkdown(issues: DraftIssue[], markdown: string) {
   for (let index = 0; index < lines.length; index += 1) {
     if (!lines[index].trim().startsWith('|')) continue;
     let previous = index - 1;
-    while (previous >= 0 && lines[previous].trim().length === 0) previous -= 1;
+    while (previous >= 0 && !isHeading(lines[previous].trim())) previous -= 1;
     const previousLine = previous >= 0 ? lines[previous].trim() : '';
-    if (!isHeading(previousLine)) {
-      block(issues, 'table_missing_heading', 'Every table needs its own heading on the line above it.');
+    const title = headingText(previousLine);
+    if (!NAMED_TABLE_HEADING.has(title)) {
+      block(
+        issues,
+        'table_missing_heading',
+        'Every table needs a Size chart, Reference table, or Calculation results heading in its section.'
+      );
       break;
     }
-    const title = headingText(previousLine);
     const tableLines: string[] = [];
     let cursor = index;
     while (cursor < lines.length && lines[cursor].trim().startsWith('|')) {

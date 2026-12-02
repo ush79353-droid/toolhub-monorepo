@@ -44,7 +44,7 @@ Never use the heading "Size chart or reference table", and never combine those t
 - A lookup the reader uses that is not this example's own output (periods per year, factors, limits): exactly \`## Reference table\`.
 - Figures from the worked example (EMI, total payable, total interest, payment by term): \`### Calculation results\` placed directly under \`## Worked example\`. Do not call those rows a size chart or a reference table.
 
-Every Markdown table has its own heading. The last non-empty line before the table is that heading. Do not drop a table at the end of Common mistakes, How to use, or any section whose heading does not name the table.
+Every Markdown table belongs to a section titled \`## Size chart\`, \`## Reference table\`, or \`### Calculation results\`. One sentence may sit between that heading and the table. Do not drop a table at the end of Common mistakes, How to use, or any section whose heading does not name the table.
 
 A section uses one list type. Numbered steps stay \`1.\` \`2.\` \`3.\` until that list ends. Do not follow them with a bullet list in the same section. When the next items are outputs, start a new heading first, then use bullets.
 
@@ -70,7 +70,7 @@ The owner supplies keyword research. Treat it as research, not a checklist.
 - For historical tools, put the year or period near the top. Do not imply an expired payment, rate, or program is still available.
 - Label examples as illustrative. Use only inputs and outputs the tool supports. Recalculate every number you print. If the method is not in the source, do not invent arithmetic; describe the example conceptually and say the figure was not verified.
 - When reference tables or size charts are supplied, reproduce the relevant rows as a Markdown table in articleMarkdown. Do not add rows, columns, or values that are not in that material. When none are supplied, leave them out of the article entirely.
-- A table, including Calculation results, needs at least two data rows and a heading on the line above it. One scenario is sentences or bullets. Do not build a one-row table, and do not invent a second row to fill it. Do not place the table under a heading that describes something else.
+- A table, including Calculation results, needs at least two data rows and a heading that names the table. One sentence may sit between the heading and the table. One scenario is sentences or bullets. Do not build a one-row table, and do not invent a second row to fill it. Do not place the table under a heading that describes something else.
 - Finish every table you start. Every header cell and every data cell holds the real value. Do not leave a cell blank, and do not write a placeholder such as "months ()", "()", "N/A", or "TBD". A row of "..." is allowed when a schedule continues and you are not printing every period. If you cannot fill the real rows from the supplied material or a recalculated example, do not start the table.
 - Distinguish a calculator result from an estimate, forecast, recommendation, or official decision.
 - Never fabricate citations, formulas, thresholds, dates, or personal experience.
@@ -89,7 +89,7 @@ The server rejects the draft when any check below fails. Write the article so ev
 - articleMarkdown opens with a level-2 heading and has at least two level-2 headings.
 - A section title is a heading. Never bold a title or glue it to the first sentence.
 - One section uses numbered steps or bullets, not both.
-- The line above every table is its own heading: \`## Size chart\`, \`## Reference table\`, or \`### Calculation results\`. Never combine size chart and reference table in one heading.
+- Every table sits in a section titled \`## Size chart\`, \`## Reference table\`, or \`### Calculation results\`. A sentence between the heading and the table is allowed. Never combine size chart and reference table in one heading.
 - \`## Size chart\` is only body, clothing, ring, shoe, or paper sizes.
 - \`## Reference table\` is a lookup, not this example's payment totals. Rows that show EMI, total interest, total payable, or total paid use \`### Calculation results\` under \`## Worked example\`.
 - Every table, including Calculation results, has at least two finished data rows. One scenario, such as one down payment and one monthly payment, is sentences or bullets under Worked example. Do not start that one-row table, and do not invent a second scenario to pass the check.
@@ -116,3 +116,29 @@ Return only the JSON object.
 - searchIntent, keywordMap, topicalNote, and editorialNote are for the editor, not for the public article.
 - editorialNote lists assumptions, missing tool details, and facts the owner should confirm. If the brief is thin, say what is missing. Do not invent it.
 `;
+
+/** What regenerate sends with the next draft: failed checks, an editor note, and the previous page. */
+export function buildRevisionBrief(input: {
+  issues: readonly { severity: string; message: string }[];
+  editorNote?: string;
+  previousMarkdown?: string;
+}): string {
+  const blocks = input.issues
+    .filter((issue) => issue.severity === 'block')
+    .map((issue) => issue.message.trim())
+    .filter((message) => message.length > 0);
+  const note = input.editorNote?.trim() ?? '';
+  const previous = input.previousMarkdown?.trim() ?? '';
+  if (blocks.length === 0 && note.length === 0) return '';
+  const parts: string[] = [];
+  if (blocks.length > 0) {
+    parts.push(
+      `The previous draft was rejected. Fix every blocking check. Do not repeat the same mistake.\n${blocks
+        .map((message) => `- ${message}`)
+        .join('\n')}`
+    );
+  }
+  if (note.length > 0) parts.push(`Editor edits:\n${note}`);
+  if (previous.length > 0) parts.push(`Previous articleMarkdown:\n${previous.slice(0, 6000)}`);
+  return parts.join('\n\n').slice(0, 8000);
+}

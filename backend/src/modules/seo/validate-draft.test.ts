@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { SeoContent } from './content';
+import { buildRevisionBrief } from './openai.prompt';
 import { sameKeywordMeaning, validateDraft } from './validate-draft';
 
 function words(count: number): string {
@@ -176,6 +177,26 @@ test('rejects a table that has no heading of its own', () => {
   assert.ok(report.issues.some((issue) => issue.code === 'table_missing_heading'));
 });
 
+test('allows a sentence between a reference-table heading and the table', () => {
+  const report = check({
+    articleMarkdown: [
+      '## Short introduction',
+      '',
+      'This estimates a payment.',
+      '',
+      '## Reference table',
+      '',
+      'The table below represents common compounding options and their frequencies:',
+      '',
+      '| Compounding Frequency | Periods per Year |',
+      '| --- | --- |',
+      '| Daily | 365 |',
+      '| Weekly | 52 |',
+    ].join('\n'),
+  });
+  assert.equal(report.ok, true);
+});
+
 test('rejects a numbered list that turns into bullets', () => {
   const report = check({
     articleMarkdown: [
@@ -296,4 +317,23 @@ test('accepts a grammatical primary-keyword variation', () => {
     { locked: 'auto loan calculator', keywords: ['auto loan calculator'] }
   );
   assert.equal(report.ok, true);
+});
+
+test('packs blocking checks and editor edits into the regenerate brief', () => {
+  const brief = buildRevisionBrief({
+    issues: [
+      {
+        severity: 'block',
+        message: 'A table needs at least two data rows, including Calculation results. State one scenario in sentences.',
+      },
+      { severity: 'flag', message: 'A formula is present.' },
+    ],
+    editorNote: 'Write the $25,000 loan as sentences.',
+    previousMarkdown: '## Worked example\n\n| Loan Amount | Total Paid |\n| --- | --- |\n| $25,000 | $28,875 |',
+  });
+  assert.match(brief, /at least two data rows/);
+  assert.match(brief, /Editor edits:\nWrite the \$25,000 loan as sentences\./);
+  assert.match(brief, /Previous articleMarkdown:/);
+  assert.equal(brief.includes('A formula is present'), false);
+  assert.equal(buildRevisionBrief({ issues: [] }), '');
 });
