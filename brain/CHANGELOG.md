@@ -1,3 +1,7 @@
+## 2026-12-02 — Everyday Life Other pillar
+
+Everyday Life catalog tools that were outside the 14 pillars now use pillar `Other` and a sub-pillar per directory cluster (Time and date 66, Tech and electronics 56, and 21 more, 465 tools). The 14 original pillars are unchanged. `categories:link --apply` creates the missing pillar and sub-pillar nodes and writes tool placement. The live write did not run: Mongo at localhost:27018 refused the connection.
+
 ## 2026-12-02 — Reusable category/pillar activation
 
 `tools:activate` sets `isActive` on the tools in a category or in one pillar. Sub-pillars are included by default (`--no-subpillars` opts out). The category, pillar, and sub-pillar nodes are turned on with the tools. `indexable` is unchanged. Dry run unless `--apply`. Finance / Loan Calculator dry run: 30 tools (22 on the pillar, 4 Home Loan, 4 Student Loan), none active yet; 5 have no componentKey.

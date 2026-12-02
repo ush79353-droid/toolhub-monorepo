@@ -4,7 +4,7 @@
  * isActive, indexable, copy, or componentKey (unlike tools:seed).
  *
  * Pillar counts must match data/tools-directory-hierarchy.json before any write.
- * Tools listed under "Other" topics stay on the category with pillar null.
+ * Everyday Life's former Other topics sit on one pillar named Other. Each topic is a sub-pillar.
  *
  *   npm run categories:link -- --category "Everyday Life & Others"
  *   npm run categories:link -- --category "Everyday Life & Others" --apply
@@ -17,6 +17,7 @@ import path from 'node:path';
 import { connectDB, disconnectDB } from '../config/database';
 import { Types } from 'mongoose';
 import { Category, type ICategory } from '../modules/categories/category.model';
+import { slugify } from '../utils/helpers';
 import { toolNameKey } from '../modules/tools/tool.key';
 import { Tool } from '../modules/tools/tool.model';
 
@@ -71,6 +72,44 @@ function norm(value: string): string {
 
 function placeKey(kind: string, parentId: string | null, name: string): string {
   return `${kind}|${parentId ?? ''}|${norm(name)}`;
+}
+
+async function ensureNode(input: {
+  name: string;
+  kind: 'pillar' | 'sub_pillar';
+  parent: ICategory;
+  nodes: Map<string, ICategory>;
+}): Promise<ICategory> {
+  const found = input.nodes.get(placeKey(input.kind, input.parent.id, input.name));
+  if (found) return found;
+
+  const base = slugify(input.name) || input.kind;
+  const seedKey = `${input.kind === 'pillar' ? 'pillar' : 'sub'}:${input.parent.slug}:${base}`;
+  const seeded = await Category.findOne({ seedKey });
+  if (seeded) {
+    input.nodes.set(placeKey(input.kind, input.parent.id, input.name), seeded);
+    return seeded;
+  }
+
+  let slug = base;
+  let suffix = 2;
+  while (await Category.exists({ slug })) {
+    slug = `${base}-${suffix}`;
+    suffix += 1;
+  }
+  const sortOrder = await Category.countDocuments({ parent: input.parent._id });
+  const created = await Category.create({
+    name: input.name,
+    slug,
+    seedKey,
+    kind: input.kind,
+    parent: input.parent._id,
+    sortOrder,
+    description: '',
+    isActive: true,
+  });
+  input.nodes.set(placeKey(input.kind, input.parent.id, input.name), created);
+  return created;
 }
 
 function readJson<T>(fileName: string): T {
@@ -176,29 +215,52 @@ async function run(): Promise<void> {
       );
     }
 
-    const wanted = tools.map((tool) => {
+    const pillarNames = [...new Set(tools.map((tool) => tool.pillar).filter((name): name is string => Boolean(name)))];
+    const createdNodes: string[] = [];
+    for (const name of pillarNames) {
+      if (nodes.get(placeKey('pillar', category.id, name))) continue;
+      if (!apply) {
+        createdNodes.push(`pillar ${name}`);
+        continue;
+      }
+      await ensureNode({ name, kind: 'pillar', parent: category, nodes });
+      createdNodes.push(`pillar ${name}`);
+    }
+
+    const wanted = [];
+    for (const tool of tools) {
       let pillar: ICategory | null = null;
       if (tool.pillar) {
         pillar = nodes.get(placeKey('pillar', category.id, tool.pillar)) ?? null;
-        if (!pillar) throw new Error(`Mongo is missing pillar "${tool.pillar}". Run categories:seed.`);
+        if (!pillar && apply) throw new Error(`Mongo is missing pillar "${tool.pillar}".`);
       }
       let sub: ICategory | null = null;
       if (tool.subPillar) {
-        if (!pillar) throw new Error(`Sub-pillar without pillar: ${tool.name}`);
-        sub = nodes.get(placeKey('sub_pillar', pillar.id, tool.subPillar)) ?? null;
-        if (!sub) throw new Error(`Mongo is missing sub-pillar "${tool.subPillar}" under "${tool.pillar}".`);
+        if (!tool.pillar) throw new Error(`Sub-pillar without pillar: ${tool.name}`);
+        if (pillar) {
+          sub = nodes.get(placeKey('sub_pillar', pillar.id, tool.subPillar)) ?? null;
+          if (!sub && apply) {
+            sub = await ensureNode({ name: tool.subPillar, kind: 'sub_pillar', parent: pillar, nodes });
+            createdNodes.push(`sub-pillar ${tool.subPillar}`);
+          } else if (!sub) {
+            createdNodes.push(`sub-pillar ${tool.subPillar}`);
+          }
+        } else if (!apply) {
+          createdNodes.push(`sub-pillar ${tool.subPillar}`);
+        }
       }
-      return {
+      wanted.push({
         name: tool.name,
         nameKey: toolNameKey(tool.name),
-        pillarName: pillar?.name ?? null,
+        pillarName: tool.pillar,
+        subName: tool.subPillar,
         categoryId: String(category._id),
         pillarId: pillar ? String(pillar._id) : null,
         subPillarId: sub ? String(sub._id) : null,
         pillarRef: (pillar?._id ?? null) as Types.ObjectId | null,
         subRef: (sub?._id ?? null) as Types.ObjectId | null,
-      };
-    });
+      });
+    }
 
     const exactKeys = wanted.map((tool) => tool.nameKey);
     const existing = await Tool.find({
@@ -230,6 +292,7 @@ async function run(): Promise<void> {
       };
     }[] = [];
     let already = 0;
+    let pending = 0;
     let categoryMoves = 0;
     const pillarChanges = new Map<string, number>();
     const samples: string[] = [];
@@ -250,15 +313,26 @@ async function run(): Promise<void> {
       const categoryId = row.category ? String(row.category) : null;
       const pillarId = row.pillar ? String(row.pillar) : null;
       const subPillarId = row.subPillar ? String(row.subPillar) : null;
-      if (categoryId === tool.categoryId && pillarId === tool.pillarId && subPillarId === tool.subPillarId) {
+      const placed =
+        (!tool.pillarName || tool.pillarId !== null) &&
+        (!tool.subName || tool.subPillarId !== null) &&
+        categoryId === tool.categoryId &&
+        pillarId === tool.pillarId &&
+        subPillarId === tool.subPillarId;
+      if (placed) {
         already += 1;
         continue;
       }
       if (categoryId !== tool.categoryId) categoryMoves += 1;
-      if (samples.length < 40) {
-        samples.push(
-          `${tool.name}: pillar ${pillarId ?? 'null'} → ${tool.pillarId ?? 'null'} (${tool.pillarName ?? 'category only'})`
-        );
+      if (samples.length < 12) {
+        const next = [tool.pillarName, tool.subName].filter(Boolean).join(' / ') || 'category only';
+        samples.push(`${tool.name} → ${next}`);
+      }
+      if ((tool.pillarName && !tool.pillarRef) || (tool.subName && !tool.subRef)) {
+        pending += 1;
+        const label = [tool.pillarName, tool.subName].filter(Boolean).join(' / ') || '(category only)';
+        pillarChanges.set(label, (pillarChanges.get(label) ?? 0) + 1);
+        continue;
       }
       const label = tool.pillarName ?? '(category only)';
       pillarChanges.set(label, (pillarChanges.get(label) ?? 0) + 1);
@@ -276,8 +350,12 @@ async function run(): Promise<void> {
       });
     }
 
+    const nodeList = [...new Set(createdNodes)];
+    if (nodeList.length) {
+      console.log(`${apply ? 'Created' : 'Will create'} ${nodeList.length} taxonomy nodes.`);
+    }
     console.log(
-      `${category.name} ← ${catalogName}: ${tools.length} catalog tools, ${already} already linked, ${ops.length} to update, ${missing.length} missing in Mongo.`
+      `${category.name} ← ${catalogName}: ${tools.length} catalog tools, ${already} already linked, ${ops.length + pending} to update, ${missing.length} missing in Mongo.`
     );
     if (categoryMoves) console.log(`${categoryMoves} of the updates also move the category.`);
     for (const line of samples) console.log(`  ${line}`);
@@ -305,7 +383,7 @@ async function run(): Promise<void> {
       for (const name of missing) console.log(`  ${name}`);
     }
     if (!apply) {
-      if (ops.length > 0) {
+      if (ops.length > 0 || pending > 0) {
         console.log('Dry run. Re-run with --apply to write category, pillar, and subPillar only.');
       } else {
         console.log('Nothing to update.');

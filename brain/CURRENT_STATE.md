@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-02 Everyday Life Other pillar:** Catalog and directory now put the 465 non-pillar Everyday Life tools on pillar `Other`, with one sub-pillar per image cluster (23). The 14 PILLAR groups are unchanged. Mongo tool rows are not updated yet because localhost:27018 refused connections. Apply with `npm run categories:link -- --category "Everyday Life & Others" --apply` once that database is up.
 > **2026-12-02 Tool activation script:** `npm run tools:activate -- --category "Finance & Business" --pillar "Loan Calculator"` (add `--apply` to write). Sets tool `isActive` and the category/pillar/sub-pillar nodes. Sub-pillars included unless `--no-subpillars`. Loan Calculator dry run: 30 tools, 0 already active, not written.
 > **2026-12-02 Everyday Life placement:** `npm run categories:link -- --category "Everyday Life & Others"` checks catalog pillars before writing. Dry run: 548/552 tools already linked; 13/14 pillars match the directory exactly; Age Calculator is 16/17 because `Quiz: Age in Months Calculator` is not in Mongo. Three other Quiz rows are also absent. Other-topic tools stay pillar null.
 > **2026-12-02 Anorexic BMI live calc:** `/tools/anorexic-bmi-calculator` auto-updates BMI on input change; Calculate button removed; defaults compute on load.

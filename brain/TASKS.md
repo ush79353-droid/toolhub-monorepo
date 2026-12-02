@@ -1,3 +1,4 @@
+- [ ] Everyday Life Other pillar Mongo apply — catalog/hierarchy updated 2026-12-02 (465 tools → pillar Other + 23 sub-pillars). `categories:link --apply` blocked: localhost:27018 connection refused.
 - [x] Reusable `tools:activate` script 2026-12-02 — category and/or pillar flags; sub-pillars on by default. Loan Calculator dry run only (30 tools, not written).
 - [x] Everyday Life & Others pillar link check 2026-12-02 — `categories:link` dry run: 548 tools already on the correct pillar; 4 Quiz catalog rows are not in Mongo.
 - [x] Archived / notice-only tools deactivated 2026-12-01 — 22 catalog rows `isActive/indexable/isFeatured` false (vaccine queues, Biden/COVID production, reopening/social distancing, EIDL, COVID student-loan + CARES/LWA/HEALS-HEROES notices, Australia 2020/21 tax-cuts notice). Public routes 404.
