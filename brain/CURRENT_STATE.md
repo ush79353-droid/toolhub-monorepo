@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-02 Tool activation script:** `npm run tools:activate -- --category "Finance & Business" --pillar "Loan Calculator"` (add `--apply` to write). Sets tool `isActive` and the category/pillar/sub-pillar nodes. Sub-pillars included unless `--no-subpillars`. Loan Calculator dry run: 30 tools, 0 already active, not written.
 > **2026-12-02 Everyday Life placement:** `npm run categories:link -- --category "Everyday Life & Others"` checks catalog pillars before writing. Dry run: 548/552 tools already linked; 13/14 pillars match the directory exactly; Age Calculator is 16/17 because `Quiz: Age in Months Calculator` is not in Mongo. Three other Quiz rows are also absent. Other-topic tools stay pillar null.
 > **2026-12-02 Anorexic BMI live calc:** `/tools/anorexic-bmi-calculator` auto-updates BMI on input change; Calculate button removed; defaults compute on load.
 > **2026-12-02 Guide article card shell:** Tool detail page owns one guide card (`rounded-2xl border border-border bg-white px-5 py-6 shadow-xs sm:px-8 sm:py-8`) around static `GuideArticle` and `PublishedGuideArticle`. Outer per-tool guide cards stripped (~1242) so plain guides (e.g. BMI Weight Loss) no longer render as bare page text. TOC card unchanged.

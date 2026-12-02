@@ -21,6 +21,7 @@
     "categories:descriptions": "tsx src/scripts/set-category-descriptions.ts",
     "categories:sync-counts": "tsx src/scripts/sync-category-tool-counts.ts",
     "categories:link": "tsx src/scripts/link-category-placement.ts",
+    "tools:activate": "tsx src/scripts/activate-category-tools.ts",
     "currency:fetch": "tsx src/scripts/fetch-currency-rates.ts",
     "indexing:notify": "tsx src/scripts/notify-google-index.ts",
     "format": "prettier --write \"src/**/*.{ts,json,md}\"",

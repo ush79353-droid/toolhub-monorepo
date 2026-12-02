@@ -1,3 +1,7 @@
+## 2026-12-02 — Reusable category/pillar activation
+
+`tools:activate` sets `isActive` on the tools in a category or in one pillar. Sub-pillars are included by default (`--no-subpillars` opts out). The category, pillar, and sub-pillar nodes are turned on with the tools. `indexable` is unchanged. Dry run unless `--apply`. Finance / Loan Calculator dry run: 30 tools (22 on the pillar, 4 Home Loan, 4 Student Loan), none active yet; 5 have no componentKey.
+
 ## 2026-12-02 — Everyday Life category placement check
 
 `categories:link` (`link-category-placement.ts`) checks a category's tools against `tools-catalog.json` and the directory hierarchy, then updates only `category` / `pillar` / `subPillar`. Everyday Life & Others (catalog name Everyday Life & Other Calculators): 548 existing tools already sit on the right pillar; 14 pillars match the directory except Age Calculator 16/17. Four catalog rows were never seeded: Quiz: Age in Months, Quiz: 120 Day, Quiz: Fabric, Quiz: Port Length. 465 Other-topic tools stay category-only.
