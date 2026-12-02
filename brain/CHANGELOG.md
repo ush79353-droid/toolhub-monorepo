@@ -1,3 +1,7 @@
+## 2026-12-02 — Contributor seeders for three categories
+
+Health & Fitness, Conversion & Units, and Everyday Life & Others can each store one creator and one or two reviewers from their spreadsheet. The commands are `tools:seed-health-contributors`, `tools:seed-conversion-contributors`, and `tools:seed-everyday-contributors`. A dry run writes nothing.
+
 ## 2026-12-02 — SEO section title instruction
 
 The system prompt now shows the rejected bold title line and the required `##` heading on its own line. A line that starts with `**` is rejected for every tool. The same instruction is sent on every generation.
