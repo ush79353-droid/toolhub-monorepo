@@ -1,3 +1,7 @@
+## 2026-12-03 — Time Calculator
+
+Screenshot-first Everyday Life tool (`TimeCalculator`, slug `time-calculator`, catalog `6af46f18a27d8d1d4e990d4e`, pillar null). Modes: add/subtract/multiply/divide durations, UTC date–time difference, overnight clock time-to-time; integer-second math with nearest-second rounding for ×÷; guide/15 FAQs. Fixture: 2:30:45+1:15:30 = 3:46:15. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Subtract Time Calculator
 
 Screenshot-first Everyday Life tool (`SubtractTimeCalculator`, slug `subtract-time-calculator`, catalog `6af46f18a27d8d1d4e990d4b`, pillar null). Time 1 − Time 2 HMS; integer-second math; minutes/seconds 0–59; signed negative differences; guide/25 FAQs. Fixture: 1h20m30s − 0h35m45s = 0h44m45s. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
