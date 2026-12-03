@@ -1,3 +1,7 @@
+## 2026-12-03 — Add Time Calculator
+
+Screenshot-first Everyday Life tool (`AddTimeCalculator`, slug `add-time-calculator`, catalog `6af46f18a27d8d1d4e990d22`, pillar null). Multi-row hours/minutes/seconds duration addition via integer seconds; normalize without 24h wrap; result format HMS / decimal hours / minutes / seconds; dynamic breakdown; add/remove rows (min 2, max 20); optional unit converter; guide/30 FAQs. Fixture: 2h 35m 40s + 1h 45m 30s → 4h 21m 10s (15,670 s). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — 8-Hour Shift Calculator
 
 Screenshot-first Everyday Life tool (`EightHourShiftCalculator`, slug `8-hour-shift-calculator`, catalog `6af46f18a27d8d1d4e990d1e`, pillar null). Paid-working-hours vs total-elapsed modes; unpaid breaks extend clock-out in paid mode; paid breaks stay inside paid hours; overnight/day offset; 12/24h formats; custom durations; multi paid/unpaid breaks; optional weekly totals + weekday planner; guide/30 FAQs; not labor-law advice. Fixture: 9:00 AM + 8h + 30m unpaid → 5:30 PM; 10 PM + 8h + 30m → 6:30 AM next day. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

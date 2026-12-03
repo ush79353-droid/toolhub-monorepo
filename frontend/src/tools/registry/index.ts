@@ -8130,6 +8130,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.EightHourShiftCalculator,
     })),
   ),
+  AddTimeCalculator: lazyTool(() =>
+    import('@/tools/calculators/add-time/AddTimeCalculator').then((mod) => ({
+      default: mod.AddTimeCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
