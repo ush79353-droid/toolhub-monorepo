@@ -193,6 +193,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'helium-balloons-calculator',
   'italic-text-generator',
   'the-lord-of-the-rings-calculator',
+  'nato-phonetic-alphabet-translator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

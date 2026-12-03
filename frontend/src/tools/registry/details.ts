@@ -2147,6 +2147,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   ItalicTextGenerator: () => import('@/tools/calculators/italic-text/detail'),
   LordOfTheRingsCalculator: () =>
     import('@/tools/calculators/lord-of-the-rings/detail'),
+  NatoPhoneticAlphabetTranslator: () =>
+    import('@/tools/calculators/nato-phonetic/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

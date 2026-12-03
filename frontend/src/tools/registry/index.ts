@@ -7975,6 +7975,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.LordOfTheRingsCalculator,
     })),
   ),
+  NatoPhoneticAlphabetTranslator: lazyTool(() =>
+    import(
+      '@/tools/calculators/nato-phonetic/NatoPhoneticTranslator'
+    ).then((mod) => ({
+      default: mod.NatoPhoneticTranslator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

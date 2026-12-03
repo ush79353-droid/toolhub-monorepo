@@ -1,3 +1,7 @@
+## 2026-12-03 — NATO Phonetic Alphabet Translator
+
+Screenshot-first Everyday Life tool (`NatoPhoneticAlphabetTranslator`, slug `nato-phonetic-alphabet-translator`, catalog `6af46f19a27d8d1d4e990da6`, pillar null). Text↔NATO; official Alfa/Juliett output with Alpha/Juliet/Xray aliases; aviation vs ordinary digits; slash/newline/double-space word separators; punctuation as `[.]`; strict/lenient unknown tokens; interactive A–Z chart; optional Web Speech; guide/25 FAQs; non-affiliation notice. Fixtures: HELLO→Hotel Echo Lima Lima Oscar; HELLO WORLD round-trip. Mongo assign attempted after checks.
+
 ## 2026-12-03 — The Lord of the Rings Calculator
 
 Screenshot-first Everyday Life tool (`LordOfTheRingsCalculator`, slug `the-lord-of-the-rings-calculator`, catalog `6af46f19a27d8d1d4e990db6`, pillar null). Books / Movies / Both modes; editable illustrative page counts; theatrical/extended movie defaults with overrides; break-after-each-except-last; weekday scheduling; sequential/parallel/custom combined plans; reading-order presets + custom reorder; guide/25 FAQs; independent fan disclaimer. Fixture: 1,200 pages @ 0.5 ppm / 60 min/day → 40 days. Frontend/backend registered. **Activation blocker:** `npm run tool:assign` failed (MongoDB Atlas connection timeout)—re-run assign when Mongo is reachable before treating the public route as activated (`isDeveloped` remains false until then).

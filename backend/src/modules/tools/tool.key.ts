@@ -1326,6 +1326,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'HeliumBalloonsCalculator',
   'ItalicTextGenerator',
   'LordOfTheRingsCalculator',
+  'NatoPhoneticAlphabetTranslator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',
