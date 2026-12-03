@@ -7,6 +7,7 @@ import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { submitContactAction } from '@/server/contact/actions';
 import { CONTACT_SUBJECTS, validateContact, type ContactDraft } from './contact-message';
+import { TurnstileField } from './TurnstileField';
 
 const empty: ContactDraft = { name: '', email: '', subject: '', message: '' };
 
@@ -20,6 +21,8 @@ export function ContactForm() {
   const [notice, setNotice] = React.useState<string | null>(null);
   const [noticeTone, setNoticeTone] = React.useState<'ok' | 'error'>('ok');
   const [pending, setPending] = React.useState(false);
+  const [captchaToken, setCaptchaToken] = React.useState('');
+  const [captchaReset, setCaptchaReset] = React.useState(0);
   const noticeRef = React.useRef<HTMLParagraphElement>(null);
 
   React.useEffect(() => {
@@ -46,10 +49,16 @@ export function ContactForm() {
       setNotice(null);
       return;
     }
+    if (!captchaToken) {
+      setNoticeTone('error');
+      setNotice('Complete the security check and try again.');
+      return;
+    }
     setPending(true);
     setNotice(null);
-    const result = await submitContactAction(values);
+    const result = await submitContactAction({ ...values, captchaToken });
     setPending(false);
+    setCaptchaReset((count) => count + 1);
     if (!result.success) {
       setNoticeTone('error');
       setNotice(result.error || 'Your message could not be saved. Please try again.');
@@ -158,6 +167,9 @@ export function ContactForm() {
             </p>
           ) : null}
         </div>
+      </div>
+      <div className="mt-6">
+        <TurnstileField onToken={setCaptchaToken} resetKey={captchaReset} />
       </div>
       <Button
         type="submit"

@@ -36,11 +36,15 @@ function fail(error: unknown, fallback: string): ActionResult<never> {
 }
 
 export async function submitContactAction(
-  input: ContactDraft
+  input: ContactDraft & { captchaToken: string }
 ): Promise<ActionResult<{ id: string; emailSent: boolean }>> {
   const errors = validateContact(input);
+  const captchaToken = input.captchaToken.trim();
   if (Object.keys(errors).length > 0 || !SUBJECTS.has(input.subject as ContactSubject)) {
     return { success: false, error: 'Check the form and try again.' };
+  }
+  if (!captchaToken) {
+    return { success: false, error: 'Complete the security check and try again.' };
   }
   try {
     const response = await serverApi.post<{ id: string; emailSent: boolean }>('/contact', {
@@ -48,6 +52,7 @@ export async function submitContactAction(
       email: input.email.trim(),
       subject: input.subject,
       message: input.message.trim(),
+      captchaToken,
     });
     if (!response.success || !response.data) {
       return { success: false, error: response.error?.message || 'Your message could not be saved.' };
