@@ -1,3 +1,7 @@
+## 2026-12-03 — Birthday Calculator
+
+Screenshot-first Everyday Life tool (`BirthdayCalculator`, slug `birthday-calculator`, catalog `6af46f18a27d8d1d4e990ce8`, pillar `6af451d4a27d8d1d4e98f9fb`). Exact calendar age; next birthday countdown; optional local birth-time elapsed totals; age unit selector; Feb 29→Feb 28 non-leap policy; guide/34 FAQs. Fixture: 2000-01-15 → 2026-12-03 = 26y 10m 18d. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — BC to AD Calculator
 
 Screenshot-first Everyday Life tool (`BcToAdCalculator`, slug `bc-to-ad-calculator`, catalog `6af46f18a27d8d1d4e990d26`, pillar null). Historical span BC + AD − 1; centuries/millennia; dynamic formula and no-year-zero timeline; pure BC↔BC / AD↔AD helpers; guide/34 FAQs. Fixture: 100 BC → 2022 AD = 2,121 years. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
