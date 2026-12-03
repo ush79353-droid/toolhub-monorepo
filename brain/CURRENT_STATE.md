@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-03 Chronological Age Calculator:** `/tools/chronological-age-calculator` (`ChronologicalAgeCalculator`, catalog `6af46f18a27d8d1d4e990ccb`, Age pillar `6af451d4a27d8d1d4e98f9f7`). Exact Y/M/D; totals; next birthday (Feb 29→Mar 1); guide/33 FAQs; **indexable false**. Fixture 2000-03-15 → 2025-11-29 = 25y 8m 14d.
 > **2026-12-03 Calendar Calculator:** `/tools/calendar-calculator` (`CalendarCalculator`, catalog `6af46f18a27d8d1d4e990d2a`, pillar null). Add/subtract Y/M/W/D; month-end clamp; guide/35 FAQs; **indexable false**. Fixture 2026-01-10 +1y+2m+3w+5d = 2027-04-05.
 > **2026-12-03 Business Days Calculator:** `/tools/business-days-calculator` (`BusinessDaysCalculator`, catalog `6af46f18a27d8d1d4e990d29`, pillar null). All-days / exclude weekends / exclude Sundays; include-end toggle; ≤50 holidays (no double-count); guide/35 FAQs; **indexable false**. Fixture Mon–Sun Dec 1–7 2025 excl. weekends = 5 days.
 > **2026-12-03 Birthday Calculator:** `/tools/birthday-calculator` (`BirthdayCalculator`, catalog `6af46f18a27d8d1d4e990ce8`, pillar `6af451d4a27d8d1d4e98f9fb`). Exact age + next birthday; optional birth-time precision; unit selector; Feb 29→Feb 28; guide/34 FAQs; **indexable false**. Fixture 2000-01-15 → 2026-12-03 = 26y 10m 18d.
