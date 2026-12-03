@@ -1,3 +1,7 @@
+## 2026-12-03 — Time to Decimal Calculator
+
+Screenshot-first Everyday Life tool (`TimeToDecimalCalculator`, slug `time-to-decimal-calculator`, catalog `6af46f18a27d8d1d4e990d51`, pillar null). Clock HMS → decimal hours/minutes/total seconds via integer seconds; guide distinguishing French decimal time; FAQs. Fixture: 02:30:35 → 2.5097… h / 150.583… min / 9035 s. Lint+unit+tsc; no full Next build. **Mongo `tool:assign` blocked (Atlas unreachable)—re-run to set `isDeveloped: true`; keep indexable false.**
+
 ## 2026-12-03 — Time Duration Calculator
 
 Screenshot-first Everyday Life tool (`TimeDurationCalculator`, slug `time-duration-calculator`, catalog `6af46f18a27d8d1d4e990d50`, pillar null). Dual cards: elapsed HMS duration + clock 12/24h intervals; overnight/signed options; integer-second math; guide/FAQs. Fixtures: 09:15:20→17:45:50 = 08:30:30; 08:30 AM→05:45 PM = 9h15. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

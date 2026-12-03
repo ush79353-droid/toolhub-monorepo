@@ -242,6 +242,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'time-calculator',
   'time-difference-calculator',
   'time-duration-calculator',
+  'time-to-decimal-calculator',
   'date-calculator',
   'date-to-date-calculator',
   'day-counter',

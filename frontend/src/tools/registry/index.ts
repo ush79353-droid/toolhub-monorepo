@@ -8290,6 +8290,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TimeDurationCalculator,
     })),
   ),
+  TimeToDecimalCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/time-to-decimal/TimeToDecimalCalculator'
+    ).then((mod) => ({
+      default: mod.TimeToDecimalCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
