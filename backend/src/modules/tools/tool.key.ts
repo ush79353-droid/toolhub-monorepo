@@ -1347,6 +1347,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'SunscreenCalculator',
   'ToiletPaperCalculator',
   'ToiletPaperTariffCalculator',
+  'ToothpasteCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

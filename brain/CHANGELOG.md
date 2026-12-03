@@ -1,3 +1,7 @@
+## 2026-12-03 — Toothpaste Calculator
+
+Screenshot-first Everyday Life tool (`ToothpasteCalculator`, slug `toothpaste-calculator`, catalog `6af46f19a27d8d1d4e990ec6`, pillar null). Capacity units (mL/L/fl oz/g/oz) with editable density for mass↔volume; wastage 0–100%; pea/rice/custom portions labeled as assumptions (not clinical doses); household brushes; durability days; tubes ceil; cost/brush + monthly/annual consumption vs whole-tube purchase; optional A/B compare and wastage savings; denomination CurrencySelect; CSS bars; guide/30 FAQs. Fixture: 100 mL @10% wastage → 90 usable; 0.25×2×4=2 mL/day → 45 days; cost/brush ($5×0.25)/90. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Toilet Paper Tariff Calculator
 
 Screenshot-first Everyday Life tool (`ToiletPaperTariffCalculator`, slug `toilet-paper-tariff-calculator`, catalog `6af46f19a27d8d1d4e990ec5`, pillar null). Rolls-needed/supply-duration + sheet-normalized usage; packs ceil; optional tariff: duty on customs value (retail proxy only when opted in), pass-through 0–100%, other charges + sales tax; before/after household costs; monthly/annual sheet-cost deltas; US/CA compare with user CAD/USD; domestic vs modeled import savings; hypothetical tariff/pass-through tables (not live law); denomination CurrencySelect; CSS bars; guide/30 FAQs. Fixture: customs $8 @10% → $0.80 duty ×75% PT → +$0.60; 6 rolls/1 pack @ $12 → $12.60. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
