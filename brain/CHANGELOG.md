@@ -1,3 +1,7 @@
+## 2026-12-03 — Baby Age Calculator
+
+Screenshot-first Everyday Life tool (`BabyAgeCalculator`, slug `baby-age-calculator`, catalog `6af46f18a27d8d1d4e990cca`, Age pillar `6af451d4a27d8d1d4e98f9f7`). Birthdate → calendar Y/M/D; total weeks/days/hours; decimal approximations; baby month calendar 0–24 (month-end clamp); next month + birthday; day milestones 100/500/1000; development notes (non-medical); guide/37 FAQs. Fixture: 2025-10-10 → 2026-12-03 = 1y 1m 23d; 60d → 8w 4d. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Anniversary Calculator
 
 Screenshot-first Everyday Life tool (`AnniversaryCalculator`, slug `anniversary-calculator`, catalog `6af46f18a27d8d1d4e990d25`, pillar null). Anniversary date + type + wedding checkbox; calendar elapsed Y/M/D; next anniversary/countdown/weekday; milestones; traditional/modern gift map + article table; Feb 29→Mar 1; future-start countdown; guide/35 FAQs. Fixture: 2020-06-15 as of 2026-11-27 → 6y 5m 12d; next 2027-06-15 (7th). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
