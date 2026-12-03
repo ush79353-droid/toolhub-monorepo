@@ -8257,6 +8257,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       })
     ),
   ),
+  SiderealTimeCalculator: lazyTool(() =>
+    import('@/tools/calculators/sidereal-time/SiderealTimeCalculator').then(
+      (mod) => ({
+        default: mod.SiderealTimeCalculator,
+      })
+    ),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

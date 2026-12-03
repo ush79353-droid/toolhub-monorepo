@@ -1,3 +1,7 @@
+## 2026-12-03 — Sidereal Time Calculator
+
+Screenshot-first Everyday Life tool (`SiderealTimeCalculator`, slug `sidereal-time-calculator`, catalog `6af46f18a27d8d1d4e990d49`, pillar null). Modes LMST/GMST/GAST; date/time/UTC offset/longitude; optional lat + RA hour angle; IAU GMST polynomial; Meeus-style equation of equinoxes; UTC≈UT1 documented; guide/32 FAQs. Fixture: JD 2451545.0 GMST ≈ 18.697374558 h. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Reverse Time Calculator
 
 Screenshot-first Everyday Life tool (`ReverseTimeCalculator`, slug `reverse-time-calculator`, catalog `6af46f18a27d8d1d4e990d48`, pillar null). Seven independent occurrence-rate fields (/yr…/sec); interval T=1/f with cross-unit equivalents via seconds; avg Gregorian month/year; zero/negative rejected; guide/32 FAQs. Fixture: 2/sec → 0.5 s/event. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

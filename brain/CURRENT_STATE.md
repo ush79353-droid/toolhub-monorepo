@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-03 Sidereal Time Calculator:** `/tools/sidereal-time-calculator` (`SiderealTimeCalculator`, catalog `6af46f18a27d8d1d4e990d49`, pillar null). LMST/GMST/GAST; JD + IAU GMST; Meeus nutation GAST; UTC≈UT1; guide/32 FAQs; **indexable false**. Fixture J2000 noon GMST ≈ 18.697374558 h.
 > **2026-12-03 Reverse Time Calculator:** `/tools/reverse-time-calculator` (`ReverseTimeCalculator`, catalog `6af46f18a27d8d1d4e990d48`, pillar null). Seven independent frequency fields; T=1/f intervals + unit equivalents; Gregorian avg month/year; guide/32 FAQs; **indexable false**. Fixture 2/sec → 0.5 s/event.
 > **2026-12-03 Palindrome Date Finder:** `/tools/palindrome-date-finder` (`PalindromeDateCalculator`, catalog `6af46f18a27d8d1d4e990d46`, pillar null). DD/MM/YYYY formats × 2/4-digit years; generative Gregorian matches; prev/next + table; guide/32 FAQs; **indexable false**. Fixture 2021 DD-MM-YYYY includes 2021-02-12 → 12022021.
 > **2026-12-03 Moon Phase Calculator:** `/tools/moon-phase-calculator` (`MoonPhaseCalculator`, catalog `6af46f18a27d8d1d4e990d44`, pillar null). Meeus mean synodic phases; illumination/age/angle; next New/Full; SVG disk; more-info + event radios; guide/32 FAQs; **indexable false**. Fixture 2024-10-17 ≈ Full Moon 99.4% ill.
