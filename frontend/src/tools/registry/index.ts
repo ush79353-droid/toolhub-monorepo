@@ -8074,6 +8074,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BeautyProductsCalculator,
     })),
   ),
+  CoronavirusMaskCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/coronavirus-mask/CoronavirusMaskCalculator'
+    ).then((mod) => ({
+      default: mod.CoronavirusMaskCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

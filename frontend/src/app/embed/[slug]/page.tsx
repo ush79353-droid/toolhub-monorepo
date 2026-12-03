@@ -135,6 +135,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'yes-or-no-generator',
   'bath-vs-shower-calculator',
   'beauty-products-calculator',
+  'coronavirus-mask-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

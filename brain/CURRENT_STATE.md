@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-03 Coronavirus Mask Calculator:** `/tools/coronavirus-mask-calculator` (`CoronavirusMaskCalculator`, catalog `6af46f19a27d8d1d4e990ec0`). Disposable/reusable quantity & budget; inventory/boxes/household; hours planning assumption (not medical limit); CSS charts; **indexable false**; pillar null. Fixture 30d×5/7×2 − 5 inv → buy gap × $0.50.
 > **2026-12-03 Beauty Products Calculator:** `/tools/beauty-products-calculator` (`BeautyProductsCalculator`, catalog `6af46f19a27d8d1d4e990ebf`). Usable %; apps/lifespan/cost; mass↔volume blocked without density; optional A/B compare + PAO/expiry; CSS charts; denomination CurrencySelect; **indexable false**; pillar null. Fixture 10 mL×90%/0.1 mL → 90 apps / ~$0.17.
 > **2026-12-03 Bath vs Shower Calculator:** `/tools/bath-vs-shower-calculator` (`BathVsShowerCalculator`, catalog `6af46f19a27d8d1d4e990ebe`). Water/heat/cost compare; habit vs equal-frequency substitution; electric/gas/heat-pump; CSS charts; **indexable false**; pillar null. Fixture 9.5×8=76 L vs 120 L bath → 44 L.
 > **2026-12-03 Yes or No Generator:** `/tools/yes-or-no-generator` (`YesOrNoGenerator`, catalog `6af46f19a27d8d1d4e990dbc`). Crypto 50/50 YES/NO; optional question; reveal animation + reduced-motion; session history/stats (max 50); **indexable false**; pillar null. Not predictive.

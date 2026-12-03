@@ -1341,6 +1341,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'YesOrNoGenerator',
   'BathVsShowerCalculator',
   'BeautyProductsCalculator',
+  'CoronavirusMaskCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',
