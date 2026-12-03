@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-03 Every Second Calculator:** `/tools/every-second-calculator` (`EverySecondCalculator`, catalog `6af46f18a27d8d1d4e990d37`, pillar null). 7 categories / ~33 reference-rate projections; shared 250ms ticker; guide/35 FAQs; **indexable false**. Not a live feed.
 > **2026-12-03 Day of the Year Calculator:** `/tools/day-of-the-year-calculator` (`DayOfTheYearCalculator`, catalog `6af46f18a27d8d1d4e990d32`, pillar null). Present-date panel; ordinal day + remaining + leap/progress; guide/35 FAQs; **indexable false**. Fixture 2026-12-24 = day 358, 7 remaining.
 > **2026-12-03 Day Counter:** `/tools/day-counter` (`DayCounterCalculator`, catalog `6af46f18a27d8d1d4e990d30`, pillar null). From/To; inclusive/exclusive; unit days/weeks/months/years; Working Time + Custom exclusions; guide/35 FAQs; **indexable false**. Fixture Mon–Fri 2027-01-04→08 exclusive = 4 calendar/working days.
 > **2026-12-03 Date To Date Calculator:** `/tools/date-to-date-calculator` (`DateToDateCalculator`, catalog `6af46f18a27d8d1d4e990d2f`, pillar null). Start/end dates; include-end day totals; exact Y/M/D; More data (weeks/hours/minutes/weekdays/leap days); guide/35 FAQs; **indexable false**. Fixture 2026-01-01 → 2027-01-01 = 1y 0m 0d (365 exclusive days).

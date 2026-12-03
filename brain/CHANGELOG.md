@@ -1,3 +1,7 @@
+## 2026-12-03 — Every Second Calculator
+
+Screenshot-first Everyday Life tool (`EverySecondCalculator`, slug `every-second-calculator`, catalog `6af46f18a27d8d1d4e990d37`, pillar null). Seven expandable categories (people → nature) with centralized sourced rates; stock/session/constant projections; single visibility-aware ticker; guide/35 FAQs. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**. Explicitly not a live data feed.
+
 ## 2026-12-03 — Day of the Year Calculator
 
 Screenshot-first Everyday Life tool (`DayOfTheYearCalculator`, slug `day-of-the-year-calculator`, catalog `6af46f18a27d8d1d4e990d32`, pillar null). Present local date panel; selected-date ordinal day, remaining, leap, progress bar; guide/35 FAQs. Fixture: 2026-12-24 = day 358 / 7 remaining. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
