@@ -2213,6 +2213,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   LeapYearCalculator: () => import('@/tools/calculators/leap-year/detail'),
   LunarAgeCalculator: () => import('@/tools/calculators/lunar-age/detail'),
   MinuteCalculator: () => import('@/tools/calculators/minute/detail'),
+  MonthCalculator: () => import('@/tools/calculators/month/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

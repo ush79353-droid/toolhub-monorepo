@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-03 Month Calculator:** `/tools/month-calculator` (`MonthCalculator`, catalog `6af46f18a27d8d1d4e990d41`, pillar null). Start/end dates → complete months + remaining days (calendar arithmetic); reverse flagged; guide/32 FAQs; **indexable false**. Fixture 2026-01-01→07-01 = 6 months.
 > **2026-12-03 Minute Calculator:** `/tools/minute-calculator` (`MinuteCalculator`, catalog `6af46f18a27d8d1d4e990d40`, pillar null). Convert (seconds canonical; avg month/year) + add HMS rows; guide/32 FAQs; **indexable false**. Fixture 60 min = 1 h; 1h20+2h15+30m = 4h5m.
 > **2026-12-03 Lunar Age Calculator:** `/tools/lunar-age-calculator` (`LunarAgeCalculator`, catalog `6af46f18a27d8d1d4e990ccd`, Age pillar `6af451d4a27d8d1d4e98f9f7`). Chinese simplified (+1/+2 CNY) + birth-date relatedYear; Hijri Umm al-Qura completed years via Intl; guide/32 FAQs; **indexable false**. Fixture age 24 CNY yes → 25.
 > **2026-12-03 Leap Year Calculator:** `/tools/leap-year-calculator` (`LeapYearCalculator`, catalog `6af46f18a27d8d1d4e990d3f`, pillar null). Single-year Gregorian check + inclusive range (O(1) count, capped list); next leap / days / February; guide/32 FAQs; **indexable false**. Fixtures: 2024 leap, 1900 common, 2000–2030 = 8 leaps.

@@ -8233,6 +8233,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MinuteCalculator,
     })),
   ),
+  MonthCalculator: lazyTool(() =>
+    import('@/tools/calculators/month/MonthCalculator').then((mod) => ({
+      default: mod.MonthCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

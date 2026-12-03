@@ -1,3 +1,7 @@
+## 2026-12-03 — Month Calculator
+
+Screenshot-first Everyday Life tool (`MonthCalculator`, slug `month-calculator`, catalog `6af46f18a27d8d1d4e990d41`, pillar null). Start/end date pickers; complete months + remaining days via shared `calculateExactAge`; calendar month index; reverse ranges flagged without swapping; leap/month-end via age helpers; guide/32 FAQs. Fixture: 2026-01-01→07-01 = 6 months. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Minute Calculator
 
 Screenshot-first Everyday Life tool (`MinuteCalculator`, slug `minute-calculator`, catalog `6af46f18a27d8d1d4e990d40`, pillar null). Modes: converting time (bidirectional units via seconds; avg month/year labeled) and adding time (dynamic HMS rows); guide/32 FAQs. Fixtures: 60 min→1 h; 1h20+2h15+30m→4h5m. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
