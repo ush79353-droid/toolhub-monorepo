@@ -1,3 +1,7 @@
+## 2026-12-03 — Tent Size Calculator
+
+Screenshot-first Everyday Life tool (`TentSizeCalculator`, slug `tent-size-calculator`, catalog `6af46f19a27d8d1d4e990db5`, pillar null). Seating arrangements with editable sq ft/guest; bars/buffets/waiter footprints; dance/stage/DJ/photo/entrance/custom; contingency; example tent catalog recommendation + alternatives; sq ft/m² display; CSS allocation charts; guide/30 FAQs. Fixture: 50 banquet + 1/1/1 service → 820 sq ft → 30×30 ft (900). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Social Media Time Alternatives Calculator
 
 Screenshot-first Everyday Life tool (`SocialMediaTimeAlternativesCalculator`, slug `social-media-time-alternatives-calculator`, catalog `6af46f19a27d8d1d4e990db3`, pillar null). Check-in vs direct daily usage; period days/weeks/months/years (365.2425); reduction %; multi-activity allocation ≤100%; reading/project/fitness MET/language/guitar/custom; CSS bar charts; non-shaming copy; guide/30 FAQs. Fixture: 8×7 min × 30 days @ 50% → 28 h / 14 h reclaim / 336 pages / 1.34 books. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

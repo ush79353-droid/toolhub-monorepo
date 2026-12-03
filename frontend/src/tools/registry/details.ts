@@ -2159,6 +2159,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/quarantine-silver-lining/detail'),
   SocialMediaTimeAlternativesCalculator: () =>
     import('@/tools/calculators/social-media-time-alternatives/detail'),
+  TentSizeCalculator: () => import('@/tools/calculators/tent-size/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

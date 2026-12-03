@@ -1332,6 +1332,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PodcastDeadTimeCalculator',
   'QuarantineSilverLiningCalculator',
   'SocialMediaTimeAlternativesCalculator',
+  'TentSizeCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

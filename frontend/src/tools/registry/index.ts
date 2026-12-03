@@ -8017,6 +8017,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SocialMediaTimeAlternativesCalculator,
     })),
   ),
+  TentSizeCalculator: lazyTool(() =>
+    import('@/tools/calculators/tent-size/TentSizeCalculator').then((mod) => ({
+      default: mod.TentSizeCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
