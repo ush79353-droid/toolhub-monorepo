@@ -1,3 +1,7 @@
+## 2026-12-03 — Toilet Paper Calculator
+
+Screenshot-first Everyday Life tool (`ToiletPaperCalculator`, slug `toilet-paper-calculator`, catalog `6af46f19a27d8d1d4e990ec4`, pillar null). Modes rolls-needed / supply-duration; low/average/high/custom usage sheet-normalized from 200-sheet reference rolls/month; packs ceil; partial rolls + packs inventory (no double-count); safety stock; optional cost + A/B compare; environmental mass with optional user factors only (no invented LCA); denomination CurrencySelect; CSS bars; guide/30 FAQs. Fixture: 4×20×14/200 → 6 rolls; 12×200/(4×20)=30 days; packs ceil(25/12)=3. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Sunscreen Calculator
 
 Screenshot-first Everyday Life tool (`SunscreenCalculator`, slug `sunscreen-calculator`, catalog `6af46f19a27d8d1d4e990ec3`, pillar null). Adult/child Mosteller BSA; coverage presets + custom %; 2 mg/cm² application density; reapplication count (initial + interval while outdoors, no end double-count); daily/trip/family totals; package ceil; optional cost; mass↔volume via editable density (default 1 g/mL assumption); denomination CurrencySelect; CSS quantity bars; guide/30 FAQs; not medical advice / no SPF safe-minute claims. Fixture: 170 cm/70 kg → BSA ≈1.82 m² → ~36.4 g/app; 5 h @ 2 h interval → 3 apps; 420 mL / 100 mL → 5 packages. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

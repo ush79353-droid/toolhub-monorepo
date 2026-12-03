@@ -8102,6 +8102,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SunscreenCalculator,
     })),
   ),
+  ToiletPaperCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/toilet-paper/ToiletPaperCalculator'
+    ).then((mod) => ({
+      default: mod.ToiletPaperCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

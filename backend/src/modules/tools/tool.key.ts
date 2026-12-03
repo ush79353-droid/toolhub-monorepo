@@ -1345,6 +1345,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'HairGrowthCalculator',
   'ShowerCostCalculator',
   'SunscreenCalculator',
+  'ToiletPaperCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',
