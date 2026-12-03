@@ -2151,6 +2151,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/nato-phonetic/detail'),
   StarWarsMarathonCalculator: () =>
     import('@/tools/calculators/star-wars-marathon/detail'),
+  PigLatinTranslator: () =>
+    import('@/tools/calculators/pig-latin/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

@@ -1,3 +1,7 @@
+## 2026-12-03 — Pig Latin Translator
+
+Screenshot-first Everyday Life tool (`PigLatinTranslator`, slug `pig-latin-translator`, catalog `6af46f19a27d8d1d4e990da9`, pillar null). English→Pig Latin; consonant clusters; vowel suffixes way/yay/ay; Y rule; punctuation/caps; URL/email protect; live/manual; copy/download; guide/28 FAQs. Fixture: Hello world, welcome to Pig Latin! → Ellohay orldway, elcomeway otay Igpay Atinlay!. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Star Wars Marathon Calculator
 
 Screenshot-first Everyday Life tool (`StarWarsMarathonCalculator`, slug `star-wars-marathon-calculator`, catalog `6af46f19a27d8d1d4e990db4`, pillar null). Theatrical movie catalog + labeled TV estimates; release/chronological/episode/machete/custom orders; continuous & daily modes; breaks; optional sleep; schedule + local progress; guide/29 FAQs; non-affiliation disclaimer. Fixture: Skywalker Saga theatrical sum 1,226 min; 1,500@180 → 9 days. Mongo assign after checks; **indexable false**.

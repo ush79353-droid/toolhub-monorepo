@@ -1,8 +1,9 @@
-import { MAX_INPUT_CHARS, calculatePigLatin } from './calculation';
-import type {
-  PigLatinFieldErrors,
-  PigLatinInput,
-  PigLatinResult,
+import { calculatePigLatin } from './calculation';
+import {
+  MAX_INPUT_CHARS,
+  type PigLatinFieldErrors,
+  type PigLatinInput,
+  type PigLatinResult,
 } from './types';
 
 export function evaluatePigLatin(input: PigLatinInput): {
