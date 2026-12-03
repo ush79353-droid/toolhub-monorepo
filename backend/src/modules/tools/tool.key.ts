@@ -1352,6 +1352,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'AddTimeCalculator',
   'AgeCalculator',
   'AgeDifferenceCalculator',
+  'AnniversaryCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

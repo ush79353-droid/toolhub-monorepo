@@ -1,3 +1,7 @@
+## 2026-12-03 — Anniversary Calculator
+
+Screenshot-first Everyday Life tool (`AnniversaryCalculator`, slug `anniversary-calculator`, catalog `6af46f18a27d8d1d4e990d25`, pillar null). Anniversary date + type + wedding checkbox; calendar elapsed Y/M/D; next anniversary/countdown/weekday; milestones; traditional/modern gift map + article table; Feb 29→Mar 1; future-start countdown; guide/35 FAQs. Fixture: 2020-06-15 as of 2026-11-27 → 6y 5m 12d; next 2027-06-15 (7th). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Age Difference Calculator
 
 Screenshot-first Everyday Life tool (`AgeDifferenceCalculator`, slug `age-difference-calculator`, catalog `6af46f18a27d8d1d4e990cc0`, pillar `6af451d4a27d8d1d4e98f9f7`). Three methods: from age (Y/M/D durations), from DOBs (calendar-exact via shared age engine), from birth years (approximate). Older/younger; totals days/weeks/hours only for DOB; precision labels; guide/34 FAQs. Fixture: 1995-06-15 vs 2000-09-20 → 5y 3m 5d; 30y vs 25y → 5y. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

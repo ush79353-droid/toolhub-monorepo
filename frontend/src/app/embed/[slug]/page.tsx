@@ -146,6 +146,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'add-time-calculator',
   'age-calculator',
   'age-difference-calculator',
+  'anniversary-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

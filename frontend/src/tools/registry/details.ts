@@ -2194,6 +2194,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   AgeCalculator: () => import('@/tools/calculators/age/detail'),
   AgeDifferenceCalculator: () =>
     import('@/tools/calculators/age-difference/detail'),
+  AnniversaryCalculator: () =>
+    import('@/tools/calculators/anniversary/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>
