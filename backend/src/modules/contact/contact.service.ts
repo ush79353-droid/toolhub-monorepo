@@ -5,12 +5,14 @@ import { emailService } from '../../services/email.service';
 import { logger } from '../../utils/logger';
 import { contactSubjectLabel } from './contact-mail';
 import { CONTACT_SUBJECTS, ContactMessage, type ContactStatus } from './contact.model';
+import { verifyTurnstileToken } from './turnstile';
 
 export const submitContactSchema = z.object({
   name: z.string().trim().min(1).max(120),
   email: z.string().trim().email().max(200),
   subject: z.enum(CONTACT_SUBJECTS),
   message: z.string().trim().min(10).max(5000),
+  captchaToken: z.string().trim().min(1).max(2048),
 });
 
 export const listContactQuerySchema = z.object({
@@ -29,6 +31,7 @@ function siteUrl(): string {
 }
 
 export async function submitContactMessage(input: z.infer<typeof submitContactSchema>) {
+  await verifyTurnstileToken(input.captchaToken);
   const saved = await ContactMessage.create({
     name: input.name,
     email: input.email.toLowerCase(),
