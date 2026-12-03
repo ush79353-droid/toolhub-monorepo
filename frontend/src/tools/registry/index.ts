@@ -8081,6 +8081,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CoronavirusMaskCalculator,
     })),
   ),
+  HairGrowthCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/hair-growth/HairGrowthCalculator'
+    ).then((mod) => ({
+      default: mod.HairGrowthCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
