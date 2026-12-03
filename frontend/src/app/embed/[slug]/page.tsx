@@ -168,6 +168,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'subtract-time-calculator',
   'time-calculator',
   'time-difference-calculator',
+  'time-duration-calculator',
   'date-calculator',
   'date-to-date-calculator',
   'day-counter',

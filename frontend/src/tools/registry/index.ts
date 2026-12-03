@@ -8283,6 +8283,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TimeDifferenceCalculator,
     })),
   ),
+  TimeDurationCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/time-duration/TimeDurationCalculator'
+    ).then((mod) => ({
+      default: mod.TimeDurationCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

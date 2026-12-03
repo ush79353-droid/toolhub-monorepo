@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-03 Time Duration Calculator:** `/tools/time-duration-calculator` (`TimeDurationCalculator`, catalog `6af46f18a27d8d1d4e990d50`, pillar null). Elapsed HMS + clock 12/24h duration cards; overnight/signed options; integer seconds; guide/FAQs; **indexable false**. Fixture 09:15:20→17:45:50 = 08:30:30; 08:30 AM→05:45 PM = 9h15.
 > **2026-12-03 Time Difference Calculator:** `/tools/time-difference-calculator` (`TimeDifferenceCalculator`, catalog `6af46f18a27d8d1d4e990d4f`, pillar null). Absolute/signed duration diffs + clock + UTC date-time; integer seconds; guide/FAQs; **indexable false**. Fixture 5:30:45 vs 2:15:20 = 3:15:25.
 > **2026-12-03 Time Calculator:** `/tools/time-calculator` (`TimeCalculator`, catalog `6af46f18a27d8d1d4e990d4e`, pillar null). Add/subtract/multiply/divide + date-diff + clock time-to-time; integer seconds; guide/15 FAQs; **indexable false**. Fixture 2:30:45+1:15:30 = 3:46:15.
 > **2026-12-03 Subtract Time Calculator:** `/tools/subtract-time-calculator` (`SubtractTimeCalculator`, catalog `6af46f18a27d8d1d4e990d4b`, pillar null). Time1−Time2 HMS durations; integer seconds; signed negatives; guide/25 FAQs; **indexable false**. Fixture 1h20m30s−0h35m45s = 0h44m45s.

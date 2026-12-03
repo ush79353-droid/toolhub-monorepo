@@ -1,3 +1,7 @@
+## 2026-12-03 — Time Duration Calculator
+
+Screenshot-first Everyday Life tool (`TimeDurationCalculator`, slug `time-duration-calculator`, catalog `6af46f18a27d8d1d4e990d50`, pillar null). Dual cards: elapsed HMS duration + clock 12/24h intervals; overnight/signed options; integer-second math; guide/FAQs. Fixtures: 09:15:20→17:45:50 = 08:30:30; 08:30 AM→05:45 PM = 9h15. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Time Difference Calculator
 
 Screenshot-first Everyday Life tool (`TimeDifferenceCalculator`, slug `time-difference-calculator`, catalog `6af46f18a27d8d1d4e990d4f`, pillar null). Absolute/signed duration diffs, clock (12/24h + overnight), UTC date–time difference; integer-second math; tip panel; guide/FAQs. Fixture: 5:30:45 vs 2:15:20 = 3:15:25. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
