@@ -1,3 +1,7 @@
+## 2026-12-03 — Time Difference Calculator
+
+Screenshot-first Everyday Life tool (`TimeDifferenceCalculator`, slug `time-difference-calculator`, catalog `6af46f18a27d8d1d4e990d4f`, pillar null). Absolute/signed duration diffs, clock (12/24h + overnight), UTC date–time difference; integer-second math; tip panel; guide/FAQs. Fixture: 5:30:45 vs 2:15:20 = 3:15:25. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Time Calculator
 
 Screenshot-first Everyday Life tool (`TimeCalculator`, slug `time-calculator`, catalog `6af46f18a27d8d1d4e990d4e`, pillar null). Modes: add/subtract/multiply/divide durations, UTC date–time difference, overnight clock time-to-time; integer-second math with nearest-second rounding for ×÷; guide/15 FAQs. Fixture: 2:30:45+1:15:30 = 3:46:15. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

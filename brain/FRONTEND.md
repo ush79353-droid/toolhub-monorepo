@@ -346,6 +346,7 @@ Protected by `admin/(dashboard)/layout.tsx` (`export const dynamic = 'force-dyna
 - `src/tools/calculators/mbps/`: Mbps Calculator (`MbpsCalculator`, slug `mbps-calculator`). Mbps↔MB/s and SI bit/byte rates via bits/s; accordions; examples; guide; unit tests.
 - `src/tools/calculators/military-time/`: Military Time Converter (`MilitaryTimeConverter`, slug `military-time-converter`). Military↔12-hour; HHMM/HH:MM; AM/PM; charts; guide; unit tests.
 - `src/tools/calculators/time-zones/`: Time Zones Converter (`TimeZonesConverter`, slug `time-zones-converter`). IANA instant conversion; eastern/western accordions; add-city search; DST; 12/24-hour display; guide; unit tests.
+- `src/tools/calculators/time-difference/`: Time Difference Calculator (`TimeDifferenceCalculator`, slug `time-difference-calculator`). Absolute/signed duration diffs + clock (12/24h) + UTC date-time; integer seconds; tip panel; guide; unit tests.
 - `src/tools/calculators/time/`: Time Calculator (`TimeCalculator`, slug `time-calculator`). Add/subtract/multiply/divide + date-diff + clock time-to-time; integer seconds; guide; unit tests.
 - `src/tools/calculators/subtract-time/`: Subtract Time Calculator (`SubtractTimeCalculator`, slug `subtract-time-calculator`). Time1−Time2 HMS durations; integer seconds; signed negatives; guide; unit tests.
 - `src/tools/calculators/sidereal-time/`: Sidereal Time Calculator (`SiderealTimeCalculator`, slug `sidereal-time-calculator`). LMST/GMST/GAST; Julian Date; IAU GMST + Meeus GAST; guide; unit tests.

@@ -240,6 +240,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'sidereal-time-calculator',
   'subtract-time-calculator',
   'time-calculator',
+  'time-difference-calculator',
   'date-calculator',
   'date-to-date-calculator',
   'day-counter',
