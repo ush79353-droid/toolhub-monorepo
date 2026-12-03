@@ -2205,6 +2205,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   ChronologicalAgeCalculator: () =>
     import('@/tools/calculators/chronological-age/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
+  DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

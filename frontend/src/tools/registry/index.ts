@@ -8193,6 +8193,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DateCalculator,
     })),
   ),
+  DateToDateCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/date-to-date/DateToDateCalculator'
+    ).then((mod) => ({
+      default: mod.DateToDateCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

@@ -1,3 +1,7 @@
+## 2026-12-03 — Date To Date Calculator
+
+Screenshot-first Everyday Life tool (`DateToDateCalculator`, slug `date-to-date-calculator`, catalog `6af46f18a27d8d1d4e990d2f`, pillar null). Start/end dates; Include end date for day totals only; exact Y/M/D via Age engine; More data (weeks/hours/minutes/weekdays/leap days); guide/35 FAQs. Fixture: 2026-01-01 → 2027-01-01 = 1y 0m 0d / 365 exclusive days. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Date Calculator
 
 Screenshot-first Everyday Life tool (`DateCalculator`, slug `date-calculator`, catalog `6af46f18a27d8d1d4e990d2d`, pillar null). Modes: add/subtract Y/M/W/D, days-only, duration between dates with include-end; reuses Calendar/Age/Business-Days helpers; guide/35 FAQs. Fixture: 2027-01-01 +30d → 2027-01-31. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
