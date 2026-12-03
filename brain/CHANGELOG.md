@@ -1,3 +1,7 @@
+## 2026-12-03 — Hours Calculator
+
+Screenshot-first Everyday Life tool (`HoursCalculator`, slug `hours-calculator`, catalog `6af46f18a27d8d1d4e990d3a`, pillar null). Five modes: add hours, convert units, between times (default), weekly schedule with breaks, pause/resume timer; overnight support; guide/35 FAQs. Fixture: 09:00–17:30 = 8h 30m / 8.25 decimal. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Half Birthday Calculator
 
 Screenshot-first Everyday Life / Birthday-pillar tool (`HalfBirthdayCalculator`, slug `half-birthday-calculator`, catalog `6af46f18a27d8d1d4e990cec`, pillar `6af451d4a27d8d1d4e98f9fb`). DOB + 6 calendar months with month-end clamp; next half birthday + next birthday; Feb 29→28 birthday convention; guide/35 FAQs. Fixture: Mar 15 → Sep 15; Aug 31 → Feb 28/29. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

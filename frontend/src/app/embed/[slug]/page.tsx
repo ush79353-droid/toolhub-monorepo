@@ -151,6 +151,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'bc-to-ad-calculator',
   'birthday-calculator',
   'half-birthday-calculator',
+  'hours-calculator',
   'business-days-calculator',
   'calendar-calculator',
   'chronological-age-calculator',

@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-03 Hours Calculator:** `/tools/hours-calculator` (`HoursCalculator`, catalog `6af46f18a27d8d1d4e990d3a`, pillar null). Modes: add, convert, between (default), weekly, timer; overnight + breaks; guide/35 FAQs; **indexable false**. Fixture 09:00–17:30 = 8h 30m.
 > **2026-12-03 Half Birthday Calculator:** `/tools/half-birthday-calculator` (`HalfBirthdayCalculator`, catalog `6af46f18a27d8d1d4e990cec`, Birthday pillar `6af451d4a27d8d1d4e98f9fb`). DOB + 6 calendar months; next half + next birthday; Feb end clamp; guide/35 FAQs; **indexable false**. Fixture Mar 15 → Sep 15 half.
 > **2026-12-03 Every Second Calculator:** `/tools/every-second-calculator` (`EverySecondCalculator`, catalog `6af46f18a27d8d1d4e990d37`, pillar null). 7 categories / ~33 reference-rate projections; shared 250ms ticker; guide/35 FAQs; **indexable false**. Not a live feed.
 > **2026-12-03 Day of the Year Calculator:** `/tools/day-of-the-year-calculator` (`DayOfTheYearCalculator`, catalog `6af46f18a27d8d1d4e990d32`, pillar null). Present-date panel; ordinal day + remaining + leap/progress; guide/35 FAQs; **indexable false**. Fixture 2026-12-24 = day 358, 7 remaining.

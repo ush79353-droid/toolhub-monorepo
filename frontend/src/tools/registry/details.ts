@@ -2201,6 +2201,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   BirthdayCalculator: () => import('@/tools/calculators/birthday/detail'),
   HalfBirthdayCalculator: () =>
     import('@/tools/calculators/half-birthday/detail'),
+  HoursCalculator: () => import('@/tools/calculators/hours/detail'),
   BusinessDaysCalculator: () =>
     import('@/tools/calculators/business-days/detail'),
   CalendarCalculator: () => import('@/tools/calculators/calendar/detail'),
