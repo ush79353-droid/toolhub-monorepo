@@ -205,6 +205,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'tv-series-duration-calculator',
   'underline-text-generator',
   'upside-down-text-generator',
+  'yes-or-no-generator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

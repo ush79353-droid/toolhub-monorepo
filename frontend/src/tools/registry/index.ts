@@ -8055,6 +8055,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.UpsideDownTextGenerator,
     })),
   ),
+  YesOrNoGenerator: lazyTool(() =>
+    import('@/tools/calculators/yes-or-no/YesOrNoGenerator').then((mod) => ({
+      default: mod.YesOrNoGenerator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
