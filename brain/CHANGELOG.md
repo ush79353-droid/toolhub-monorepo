@@ -1,3 +1,7 @@
+## 2026-12-03 — Calendar Calculator
+
+Screenshot-first Everyday Life tool (`CalendarCalculator`, slug `calendar-calculator`, catalog `6af46f18a27d8d1d4e990d2a`, pillar null). Add/subtract years→months→weeks→days; end-of-month clamp via shared month helper; signed day difference; guide/35 FAQs. Fixture: 2026-01-10 +1y+2m+3w+5d → 2027-04-05. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Business Days Calculator
 
 Screenshot-first Everyday Life tool (`BusinessDaysCalculator`, slug `business-days-calculator`, catalog `6af46f18a27d8d1d4e990d29`, pillar null). Calendar vs business days; three weekend modes; include-end; dynamic holidays ≤50 with dedupe; guide/35 FAQs. Fixture: 2025-12-01→2025-12-07 exclude weekends = 5. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
