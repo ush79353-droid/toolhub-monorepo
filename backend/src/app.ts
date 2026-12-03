@@ -16,6 +16,7 @@ import { catalogRouter } from './modules/catalog/catalog.router';
 import { currencyRouter } from './modules/currency/currency.router';
 import { homeValueRouter } from './modules/home-value/home-value.router';
 import { seoRouter } from './modules/seo/seo.router';
+import { adminContactRouter, publicContactRouter } from './modules/contact/contact.router';
 import { bullBoardBasePath, createBullBoardRouter } from './modules/seo/bull-board';
 import { logger } from './utils/logger';
 
@@ -58,6 +59,8 @@ export function createApp(): Application {
   v1Router.use('/admin/media', mediaRouter);
   v1Router.use('/admin/tools', toolRouter);
   v1Router.use('/catalog', catalogRouter);
+  v1Router.use('/contact', publicContactRouter);
+  v1Router.use('/admin/contacts', adminContactRouter);
   v1Router.use('/currency', currencyRouter);
   v1Router.use('/home-value', homeValueRouter);
   v1Router.use('/admin/seo', seoRouter);

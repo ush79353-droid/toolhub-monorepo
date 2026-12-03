@@ -9,7 +9,7 @@ import { siteConfig } from '@/config/site';
 export const metadata: Metadata = {
   title: 'Contact Omega Calculators',
   description:
-    'Write to Omega Calculators with a question, a calculator mistake, a tool idea, or a business note. The form opens your email app.',
+    'Write to Omega Calculators with a question, a calculator mistake, a tool idea, or a business note. We save the message and reply by email.',
 };
 
 function mailHref(email: string, subject?: string): string {
@@ -111,7 +111,7 @@ export default function ContactPage() {
             </aside>
 
             <div className="lg:col-span-3">
-              <ContactForm email={email} businessEmail={businessEmail} />
+              <ContactForm />
             </div>
           </div>
         </Container>
