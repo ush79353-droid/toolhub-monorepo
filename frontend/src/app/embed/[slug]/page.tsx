@@ -130,6 +130,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'the-witcher-calculator',
   'tv-alternatives-calculator',
   'tv-series-duration-calculator',
+  'underline-text-generator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

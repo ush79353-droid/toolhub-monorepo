@@ -1,3 +1,7 @@
+## 2026-12-03 — Underline Text Generator
+
+Screenshot-first Everyday Life tool (`UnderlineTextGenerator`, slug `underline-text-generator`, catalog `6af46f19a27d8d1d4e990dba`, pillar null). Live Unicode combining-mark underlines: continuous (U+0332 + spaces), separated (U+0332 no spaces), double (U+0333), wavy (U+0330), dotted (U+0323); Intl.Segmenter graphemes; optional case + space underline; copy per style / copy all; guide/30 FAQs. Fixture: `hello` → continuous/separated/double/wavy/dotted marks. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — TV Series Duration Calculator
 
 Screenshot-first Everyday Life tool (`TVSeriesDurationCalculator`, slug `tv-series-duration-calculator`, catalog `6af46f19a27d8d1d4e990db9`, pillar null). Average or per-season episode duration; seconds/minutes/hours input; skip intro/credits/recap (subtract-from-full vs content-only-add); binge sessions; episodes/hours per day/week; weekday finish date; progress tracker; CSS season/progress/runtime charts; guide/30 FAQs. Fixture: 50 min × 10 × 8 → 80 eps / 4,000 min / ~66.67 h; skip 2 min intro → 3,840 min. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

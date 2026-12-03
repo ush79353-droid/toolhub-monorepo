@@ -2165,6 +2165,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/tv-alternatives/detail'),
   TVSeriesDurationCalculator: () =>
     import('@/tools/calculators/tv-series-duration/detail'),
+  UnderlineTextGenerator: () =>
+    import('@/tools/calculators/underline-text/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

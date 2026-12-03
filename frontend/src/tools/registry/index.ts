@@ -8041,6 +8041,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TVSeriesDurationCalculator,
     })),
   ),
+  UnderlineTextGenerator: lazyTool(() =>
+    import(
+      '@/tools/calculators/underline-text/UnderlineTextGenerator'
+    ).then((mod) => ({
+      default: mod.UnderlineTextGenerator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

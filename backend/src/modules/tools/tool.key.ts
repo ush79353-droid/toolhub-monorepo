@@ -1336,6 +1336,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'WitcherCalculator',
   'TVAlternativesCalculator',
   'TVSeriesDurationCalculator',
+  'UnderlineTextGenerator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',
