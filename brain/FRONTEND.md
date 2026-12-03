@@ -346,6 +346,7 @@ Protected by `admin/(dashboard)/layout.tsx` (`export const dynamic = 'force-dyna
 - `src/tools/calculators/mbps/`: Mbps Calculator (`MbpsCalculator`, slug `mbps-calculator`). Mbps↔MB/s and SI bit/byte rates via bits/s; accordions; examples; guide; unit tests.
 - `src/tools/calculators/military-time/`: Military Time Converter (`MilitaryTimeConverter`, slug `military-time-converter`). Military↔12-hour; HHMM/HH:MM; AM/PM; charts; guide; unit tests.
 - `src/tools/calculators/time-zones/`: Time Zones Converter (`TimeZonesConverter`, slug `time-zones-converter`). IANA instant conversion; eastern/western accordions; add-city search; DST; 12/24-hour display; guide; unit tests.
+- `src/tools/calculators/moon-phase/`: Moon Phase Calculator (`MoonPhaseCalculator`, slug `moon-phase-calculator`). Meeus mean synodic lunar phases; age/illumination/angle; next/previous New & Full; SVG disk viz; more-info + event-focus radios; guide; unit tests.
 - `src/tools/calculators/month/`: Month Calculator (`MonthCalculator`, slug `month-calculator`). Complete calendar months + remaining days between dates; reverse flagged; reuses age calendar math; guide; unit tests.
 - `src/tools/calculators/minute/`: Minute Calculator (`MinuteCalculator`, slug `minute-calculator`). Convert (seconds canonical; avg month/year) + add HMS rows; guide; unit tests.
 - `src/tools/calculators/lunar-age/`: Lunar Age Calculator (`LunarAgeCalculator`, slug `lunar-age-calculator`). Chinese simplified/birth-date + Hijri Umm al-Qura via Intl; CNY checkbox; guide; unit tests.

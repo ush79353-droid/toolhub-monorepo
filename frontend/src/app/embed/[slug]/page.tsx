@@ -161,6 +161,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'lunar-age-calculator',
   'minute-calculator',
   'month-calculator',
+  'moon-phase-calculator',
   'date-calculator',
   'date-to-date-calculator',
   'day-counter',

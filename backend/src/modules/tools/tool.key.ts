@@ -1367,6 +1367,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'LunarAgeCalculator',
   'MinuteCalculator',
   'MonthCalculator',
+  'MoonPhaseCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

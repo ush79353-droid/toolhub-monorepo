@@ -1,3 +1,7 @@
+## 2026-12-03 — Moon Phase Calculator
+
+Screenshot-first Everyday Life tool (`MoonPhaseCalculator`, slug `moon-phase-calculator`, catalog `6af46f18a27d8d1d4e990d44`, pillar null). Date picker; Display more information; New/Full radios highlight next event only; eight phases via Meeus mean New Moon + synodic age; illumination (1−cos θ)/2; SVG northern-hemisphere disk (no emoji); guide/32 FAQs. Fixture: 2024-10-17 → Full Moon ≈99.4% illuminated. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**. No new astronomy npm dependency.
+
 ## 2026-12-03 — Month Calculator
 
 Screenshot-first Everyday Life tool (`MonthCalculator`, slug `month-calculator`, catalog `6af46f18a27d8d1d4e990d41`, pillar null). Start/end date pickers; complete months + remaining days via shared `calculateExactAge`; calendar month index; reverse ranges flagged without swapping; leap/month-end via age helpers; guide/32 FAQs. Fixture: 2026-01-01→07-01 = 6 months. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

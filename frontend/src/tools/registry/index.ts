@@ -8238,6 +8238,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MonthCalculator,
     })),
   ),
+  MoonPhaseCalculator: lazyTool(() =>
+    import('@/tools/calculators/moon-phase/MoonPhaseCalculator').then((mod) => ({
+      default: mod.MoonPhaseCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
