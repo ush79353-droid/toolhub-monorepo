@@ -173,6 +173,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'week-calculator',
   'audiobook-speed-calculator',
   'olga-tokarczuk-books-calculator',
+  'reading-time-calculator',
   'date-calculator',
   'date-to-date-calculator',
   'day-counter',

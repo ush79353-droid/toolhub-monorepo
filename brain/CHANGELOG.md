@@ -1,3 +1,7 @@
+## 2026-12-03 — Reading Time Calculator
+
+Screenshot-first Everyday Life tool (`ReadingTimeCalculator`, slug `reading-time-calculator`, catalog `6af46f19a27d8d1d4e990ee0`, pillar null). Slow/Average/Quick/custom ppm; pages/hour conversion; total reading time; synced daily hours/minutes; days + final-day remainder; guide/FAQs. Fixture: 300pp@0.5ppm → 600 min / 10 h; 60 min/day → 10 days; 90 min/day → 6 days + 60 min. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Olga Tokarczuk Books Calculator
 
 Screenshot-first Everyday Life tool (`OlgaTokarczukBooksCalculator`, slug `olga-tokarczuk-books-calculator`, catalog `6af46f19a27d8d1d4e990edc`, pillar null). English Riverhead-edition catalog (6 titles); read-everything vs few-books greedy pack; start/total/end dates; Slow/Average/Fast ppm; six sort modes (rating sorts fall back without scores); guide/FAQs. Fixture: 15d×1h@0.5ppm → 900 min / 450 pages. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**. Live `_id` recovered from truncated prompt `…990dec` → `…990edc`.

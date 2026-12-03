@@ -1379,6 +1379,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'WeekCalculator',
   'AudiobookSpeedCalculator',
   'OlgaTokarczukBooksCalculator',
+  'ReadingTimeCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',
