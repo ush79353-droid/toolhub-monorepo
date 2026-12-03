@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-03 Palindrome Date Finder:** `/tools/palindrome-date-finder` (`PalindromeDateCalculator`, catalog `6af46f18a27d8d1d4e990d46`, pillar null). DD/MM/YYYY formats × 2/4-digit years; generative Gregorian matches; prev/next + table; guide/32 FAQs; **indexable false**. Fixture 2021 DD-MM-YYYY includes 2021-02-12 → 12022021.
 > **2026-12-03 Moon Phase Calculator:** `/tools/moon-phase-calculator` (`MoonPhaseCalculator`, catalog `6af46f18a27d8d1d4e990d44`, pillar null). Meeus mean synodic phases; illumination/age/angle; next New/Full; SVG disk; more-info + event radios; guide/32 FAQs; **indexable false**. Fixture 2024-10-17 ≈ Full Moon 99.4% ill.
 > **2026-12-03 Month Calculator:** `/tools/month-calculator` (`MonthCalculator`, catalog `6af46f18a27d8d1d4e990d41`, pillar null). Start/end dates → complete months + remaining days (calendar arithmetic); reverse flagged; guide/32 FAQs; **indexable false**. Fixture 2026-01-01→07-01 = 6 months.
 > **2026-12-03 Minute Calculator:** `/tools/minute-calculator` (`MinuteCalculator`, catalog `6af46f18a27d8d1d4e990d40`, pillar null). Convert (seconds canonical; avg month/year) + add HMS rows; guide/32 FAQs; **indexable false**. Fixture 60 min = 1 h; 1h20+2h15+30m = 4h5m.

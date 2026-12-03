@@ -235,6 +235,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'minute-calculator',
   'month-calculator',
   'moon-phase-calculator',
+  'palindrome-date-finder',
   'date-calculator',
   'date-to-date-calculator',
   'day-counter',

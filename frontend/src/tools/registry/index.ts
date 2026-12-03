@@ -8243,6 +8243,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MoonPhaseCalculator,
     })),
   ),
+  PalindromeDateCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/palindrome-date/PalindromeDateCalculator'
+    ).then((mod) => ({
+      default: mod.PalindromeDateCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

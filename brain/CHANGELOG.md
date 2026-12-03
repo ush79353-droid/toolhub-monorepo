@@ -1,3 +1,7 @@
+## 2026-12-03 — Palindrome Date Finder
+
+Screenshot-first Everyday Life tool (`PalindromeDateCalculator`, slug `palindrome-date-finder`, catalog `6af46f18a27d8d1d4e990d46`, pillar null). Date format + year-width radios; start/end range; generative Gregorian palindrome matches (not day-scan); count, prev/next calendar card, capped table; Fun Fact; guide/32 FAQs. Fixture: 2021 DD-MM-YYYY includes 12-02-2021 → 12022021. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Moon Phase Calculator
 
 Screenshot-first Everyday Life tool (`MoonPhaseCalculator`, slug `moon-phase-calculator`, catalog `6af46f18a27d8d1d4e990d44`, pillar null). Date picker; Display more information; New/Full radios highlight next event only; eight phases via Meeus mean New Moon + synodic age; illumination (1−cos θ)/2; SVG northern-hemisphere disk (no emoji); guide/32 FAQs. Fixture: 2024-10-17 → Full Moon ≈99.4% illuminated. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**. No new astronomy npm dependency.

@@ -2215,6 +2215,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   MinuteCalculator: () => import('@/tools/calculators/minute/detail'),
   MonthCalculator: () => import('@/tools/calculators/month/detail'),
   MoonPhaseCalculator: () => import('@/tools/calculators/moon-phase/detail'),
+  PalindromeDateCalculator: () =>
+    import('@/tools/calculators/palindrome-date/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),
