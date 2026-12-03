@@ -2237,6 +2237,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/olga-tokarczuk-books/detail'),
   ReadingTimeCalculator: () =>
     import('@/tools/calculators/reading-time/detail'),
+  ReadingSpeedCalculator: () =>
+    import('@/tools/calculators/reading-speed/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

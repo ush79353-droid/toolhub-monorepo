@@ -1,3 +1,7 @@
+## 2026-12-03 — Reading Speed Calculator
+
+Screenshot-first Everyday Life tool (`ReadingSpeedCalculator`, slug `reading-speed-calculator`, catalog `6af46f19a27d8d1d4e990edf`, pillar null). Page/word methods; timed sample (amount÷minutes) for speed; daily habit projects amount/day and books/year; ppm↔pph display; short guide/FAQs. Fixture: 30 pages / 60 min → 0.5 ppm, 30 pages/day, ~49.77 books/yr @ 220 pp; 15k words / 60 min → 250 wpm, ~68.44 /yr @ 80k. Timed sample required (daily time + avg book length alone cannot define speed). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Reading Time Calculator
 
 Screenshot-first Everyday Life tool (`ReadingTimeCalculator`, slug `reading-time-calculator`, catalog `6af46f19a27d8d1d4e990ee0`, pillar null). Slow/Average/Quick/custom ppm; pages/hour conversion; total reading time; synced daily hours/minutes; days + final-day remainder; guide/FAQs. Fixture: 300pp@0.5ppm → 600 min / 10 h; 60 min/day → 10 days; 90 min/day → 6 days + 60 min. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

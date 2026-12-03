@@ -8323,6 +8323,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ReadingTimeCalculator,
     })),
   ),
+  ReadingSpeedCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/reading-speed/ReadingSpeedCalculator'
+    ).then((mod) => ({
+      default: mod.ReadingSpeedCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

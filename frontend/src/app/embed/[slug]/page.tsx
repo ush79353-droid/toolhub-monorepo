@@ -174,6 +174,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'audiobook-speed-calculator',
   'olga-tokarczuk-books-calculator',
   'reading-time-calculator',
+  'reading-speed-calculator',
   'date-calculator',
   'date-to-date-calculator',
   'day-counter',
