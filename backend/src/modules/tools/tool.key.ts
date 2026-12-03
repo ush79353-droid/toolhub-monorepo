@@ -1340,6 +1340,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'UpsideDownTextGenerator',
   'YesOrNoGenerator',
   'BathVsShowerCalculator',
+  'BeautyProductsCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

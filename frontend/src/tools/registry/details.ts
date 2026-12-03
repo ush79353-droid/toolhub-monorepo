@@ -2172,6 +2172,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   YesOrNoGenerator: () => import('@/tools/calculators/yes-or-no/detail'),
   BathVsShowerCalculator: () =>
     import('@/tools/calculators/bath-vs-shower/detail'),
+  BeautyProductsCalculator: () =>
+    import('@/tools/calculators/beauty-products/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

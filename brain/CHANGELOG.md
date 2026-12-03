@@ -1,3 +1,7 @@
+## 2026-12-03 — Beauty Products Calculator
+
+Screenshot-first Everyday Life tool (`BeautyProductsCalculator`, slug `beauty-products-calculator`, catalog `6af46f19a27d8d1d4e990ebf`, pillar null). Product type presets (editable); volume/mass units (no cross-dimension without density); usable %; apps/lifespan; cost per use; weekly/monthly/annual amortized + whole-pack cash; optional A/B compare + PAO/expiry earlier-constraint; perfume spray model; CSS charts; denomination CurrencySelect; guide/30 FAQs. Fixture: 10 mL × 90% / 0.1 mL → 90 apps ≈ $0.17/app. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Bath vs Shower Calculator
 
 Screenshot-first Everyday Life tool (`BathVsShowerCalculator`, slug `bath-vs-shower-calculator`, catalog `6af46f19a27d8d1d4e990ebe`, pillar null). Shower flow×time vs bath volume/fill; thermal kWh + efficiency/COP; water $/m³ + electric/gas tariffs; habit totals vs equal-frequency substitution; illustrative emissions; CSS bar charts; denomination CurrencySelect; guide/30 FAQs. Fixture: 9.5 L/min × 8 min = 76 L vs 120 L bath → 44 L. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

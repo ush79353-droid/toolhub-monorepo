@@ -8067,6 +8067,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BathVsShowerCalculator,
     })),
   ),
+  BeautyProductsCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/beauty-products/BeautyProductsCalculator'
+    ).then((mod) => ({
+      default: mod.BeautyProductsCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
