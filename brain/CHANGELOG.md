@@ -1,3 +1,7 @@
+## 2026-12-03 — Date Calculator
+
+Screenshot-first Everyday Life tool (`DateCalculator`, slug `date-calculator`, catalog `6af46f18a27d8d1d4e990d2d`, pillar null). Modes: add/subtract Y/M/W/D, days-only, duration between dates with include-end; reuses Calendar/Age/Business-Days helpers; guide/35 FAQs. Fixture: 2027-01-01 +30d → 2027-01-31. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Chronological Age Calculator
 
 Screenshot-first Everyday Life / Age-pillar tool (`ChronologicalAgeCalculator`, slug `chronological-age-calculator`, catalog `6af46f18a27d8d1d4e990ccb`, pillar `6af451d4a27d8d1d4e98f9f7`). Exact calendar Y/M/D via shared Age engine; day/week/month totals; next birthday; Feb 29→Mar 1; guide/33 FAQs. Fixture: 2000-03-15 → 2025-11-29 = 25y 8m 14d. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

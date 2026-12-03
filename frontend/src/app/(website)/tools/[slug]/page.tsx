@@ -226,6 +226,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'business-days-calculator',
   'calendar-calculator',
   'chronological-age-calculator',
+  'date-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

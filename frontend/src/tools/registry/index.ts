@@ -8188,6 +8188,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ChronologicalAgeCalculator,
     })),
   ),
+  DateCalculator: lazyTool(() =>
+    import('@/tools/calculators/date/DateCalculator').then((mod) => ({
+      default: mod.DateCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
