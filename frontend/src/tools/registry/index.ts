@@ -8159,6 +8159,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BabyAgeCalculator,
     })),
   ),
+  BcToAdCalculator: lazyTool(() =>
+    import('@/tools/calculators/bc-to-ad/BcToAdCalculator').then((mod) => ({
+      default: mod.BcToAdCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

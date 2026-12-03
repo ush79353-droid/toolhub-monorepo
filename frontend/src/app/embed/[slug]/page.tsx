@@ -148,6 +148,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'age-difference-calculator',
   'anniversary-calculator',
   'baby-age-calculator',
+  'bc-to-ad-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

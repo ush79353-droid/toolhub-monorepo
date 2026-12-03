@@ -1,3 +1,7 @@
+## 2026-12-03 — BC to AD Calculator
+
+Screenshot-first Everyday Life tool (`BcToAdCalculator`, slug `bc-to-ad-calculator`, catalog `6af46f18a27d8d1d4e990d26`, pillar null). Historical span BC + AD − 1; centuries/millennia; dynamic formula and no-year-zero timeline; pure BC↔BC / AD↔AD helpers; guide/34 FAQs. Fixture: 100 BC → 2022 AD = 2,121 years. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Baby Age Calculator
 
 Screenshot-first Everyday Life tool (`BabyAgeCalculator`, slug `baby-age-calculator`, catalog `6af46f18a27d8d1d4e990cca`, Age pillar `6af451d4a27d8d1d4e98f9f7`). Birthdate → calendar Y/M/D; total weeks/days/hours; decimal approximations; baby month calendar 0–24 (month-end clamp); next month + birthday; day milestones 100/500/1000; development notes (non-medical); guide/37 FAQs. Fixture: 2025-10-10 → 2026-12-03 = 1y 1m 23d; 60d → 8w 4d. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
