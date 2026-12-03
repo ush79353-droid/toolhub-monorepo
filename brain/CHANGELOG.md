@@ -1,3 +1,7 @@
+## 2026-12-03 — Battery Charge Time Calculator
+
+Screenshot-first Everyday Life tool (`BatteryChargeTimeCalculator`, slug `battery-charge-time-calculator`, catalog `6af46f19a27d8d1d4e990ec7`, pillar null). Capacity Ah/mAh; current A/mA; SOC 0–100%; chemistry dropdown with configurable η (Li-ion 0.90, LiFePO4 0.95, lead-acid/AGM/gel/NiMH 0.85); remaining Ah÷(I×η); hrs/min formatting; guide/FAQs. Fixture: 100 Ah @ 40% / 20 A / 90% → 3h20m. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Reading Speed Calculator
 
 Screenshot-first Everyday Life tool (`ReadingSpeedCalculator`, slug `reading-speed-calculator`, catalog `6af46f19a27d8d1d4e990edf`, pillar null). Page/word methods; timed sample (amount÷minutes) for speed; daily habit projects amount/day and books/year; ppm↔pph display; short guide/FAQs. Fixture: 30 pages / 60 min → 0.5 ppm, 30 pages/day, ~49.77 books/yr @ 220 pp; 15k words / 60 min → 250 wpm, ~68.44 /yr @ 80k. Timed sample required (daily time + avg book length alone cannot define speed). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

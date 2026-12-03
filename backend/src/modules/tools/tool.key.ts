@@ -1381,6 +1381,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'OlgaTokarczukBooksCalculator',
   'ReadingTimeCalculator',
   'ReadingSpeedCalculator',
+  'BatteryChargeTimeCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

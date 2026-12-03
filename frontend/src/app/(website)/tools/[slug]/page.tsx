@@ -248,6 +248,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'olga-tokarczuk-books-calculator',
   'reading-time-calculator',
   'reading-speed-calculator',
+  'battery-charge-time-calculator',
   'date-calculator',
   'date-to-date-calculator',
   'day-counter',

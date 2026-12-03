@@ -8330,6 +8330,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ReadingSpeedCalculator,
     })),
   ),
+  BatteryChargeTimeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/battery-charge-time/BatteryChargeTimeCalculator'
+    ).then((mod) => ({
+      default: mod.BatteryChargeTimeCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

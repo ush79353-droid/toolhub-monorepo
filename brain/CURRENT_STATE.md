@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-03 Battery Charge Time Calculator:** `/tools/battery-charge-time-calculator` (`BatteryChargeTimeCalculator`, catalog `6af46f19a27d8d1d4e990ec7`, pillar null). Remaining Ah÷(I×η); Ah/mAh + A/mA; SOC; chemistry efficiencies; guide/FAQs; **indexable false**. Fixture 100Ah@40%/20A/90% → 3h20m.
 > **2026-12-03 Reading Speed Calculator:** `/tools/reading-speed-calculator` (`ReadingSpeedCalculator`, catalog `6af46f19a27d8d1d4e990edf`, pillar null). Timed sample → ppm/wpm; daily habit → amount/day + books/year; page/word methods; guide/FAQs; **indexable false**. Fixture 30pp/60min → 0.5 ppm, 30/day, ~49.77/yr.
 > **2026-12-03 Reading Time Calculator:** `/tools/reading-time-calculator` (`ReadingTimeCalculator`, catalog `6af46f19a27d8d1d4e990ee0`, pillar null). Pages÷ppm → total time; daily minutes → days + remainder; Slow/Average/Quick/custom + ppm/pph; guide/FAQs; **indexable false**. Fixture 300pp@0.5ppm → 10h; 60 min/day → 10 days.
 > **2026-12-03 Olga Tokarczuk Books Calculator:** `/tools/olga-tokarczuk-books-calculator` (`OlgaTokarczukBooksCalculator`, catalog `6af46f19a27d8d1d4e990edc`, pillar null). English-edition reading planner; everything/few modes; ppm presets; greedy fit; guide/FAQs; **indexable false**. Fixture 15d×1h@0.5ppm → 450 pages.
