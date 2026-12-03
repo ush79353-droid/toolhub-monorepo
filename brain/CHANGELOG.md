@@ -1,3 +1,7 @@
+## 2026-12-03 — Sunscreen Calculator
+
+Screenshot-first Everyday Life tool (`SunscreenCalculator`, slug `sunscreen-calculator`, catalog `6af46f19a27d8d1d4e990ec3`, pillar null). Adult/child Mosteller BSA; coverage presets + custom %; 2 mg/cm² application density; reapplication count (initial + interval while outdoors, no end double-count); daily/trip/family totals; package ceil; optional cost; mass↔volume via editable density (default 1 g/mL assumption); denomination CurrencySelect; CSS quantity bars; guide/30 FAQs; not medical advice / no SPF safe-minute claims. Fixture: 170 cm/70 kg → BSA ≈1.82 m² → ~36.4 g/app; 5 h @ 2 h interval → 3 apps; 420 mL / 100 mL → 5 packages. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Shower Cost Calculator
 
 Screenshot-first Everyday Life tool (`ShowerCostCalculator`, slug `shower-cost-calculator`, catalog `6af46f19a27d8d1d4e990ec2`, pillar null). Household people × duration × frequency; flow presets; water/wastewater volumetric tariffs; electric/gas/η + heat-pump COP heating (same thermal model family as bath-vs-shower); duration comparison table; optional alt scenario savings; CSS charts; denomination CurrencySelect; guide/30 FAQs. Fixture: 8 L/min × 10 min = 80 L; 4×1/day = 320 L/day. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

@@ -2180,6 +2180,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/hair-growth/detail'),
   ShowerCostCalculator: () =>
     import('@/tools/calculators/shower-cost/detail'),
+  SunscreenCalculator: () =>
+    import('@/tools/calculators/sunscreen/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

@@ -8095,6 +8095,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ShowerCostCalculator,
     })),
   ),
+  SunscreenCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/sunscreen/SunscreenCalculator'
+    ).then((mod) => ({
+      default: mod.SunscreenCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
