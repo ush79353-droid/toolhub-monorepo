@@ -1,3 +1,7 @@
+## 2026-12-03 — Upside-Down Text Generator
+
+Screenshot-first Everyday Life tool (`UpsideDownTextGenerator`, slug `upside-down-text-generator`, catalog `6af46f19a27d8d1d4e990dbb`, pillar null). Live Unicode lookalike flip; Normal vs Reversed (map then reverse graphemes per line); uppercase/digits/punctuation table; emoji preserved; alphabet chart; guide/30 FAQs. Fixture: `Hello World!` reversed → `¡plɹoM ollǝH`; `hello` normal → `ɥǝllo`. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Underline Text Generator
 
 Screenshot-first Everyday Life tool (`UnderlineTextGenerator`, slug `underline-text-generator`, catalog `6af46f19a27d8d1d4e990dba`, pillar null). Live Unicode combining-mark underlines: continuous (U+0332 + spaces), separated (U+0332 no spaces), double (U+0333), wavy (U+0330), dotted (U+0323); Intl.Segmenter graphemes; optional case + space underline; copy per style / copy all; guide/30 FAQs. Fixture: `hello` → continuous/separated/double/wavy/dotted marks. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

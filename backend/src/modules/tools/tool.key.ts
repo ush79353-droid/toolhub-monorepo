@@ -1337,6 +1337,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'TVAlternativesCalculator',
   'TVSeriesDurationCalculator',
   'UnderlineTextGenerator',
+  'UpsideDownTextGenerator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

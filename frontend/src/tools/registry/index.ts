@@ -8048,6 +8048,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.UnderlineTextGenerator,
     })),
   ),
+  UpsideDownTextGenerator: lazyTool(() =>
+    import(
+      '@/tools/calculators/upside-down-text/UpsideDownTextGenerator'
+    ).then((mod) => ({
+      default: mod.UpsideDownTextGenerator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
