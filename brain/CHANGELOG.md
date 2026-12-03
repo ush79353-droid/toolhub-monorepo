@@ -1,3 +1,7 @@
+## 2026-12-03 — The Witcher Calculator
+
+Screenshot-first Everyday Life tool (`WitcherCalculator`, slug `the-witcher-calculator`, catalog `6af46f19a27d8d1d4e990db7`, pillar null). Books-only; nine core titles with illustrative page estimates; publication/chronological/short-stories/main-saga/custom orders; min/page presets; weekday schedule + break days; completed/partial progress; per-book timeline; CSS charts; unofficial fan disclaimer; guide/30 FAQs. Fixture: 970 pages × 2 min × 60 min/day → 33 days. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Tent Size Calculator
 
 Screenshot-first Everyday Life tool (`TentSizeCalculator`, slug `tent-size-calculator`, catalog `6af46f19a27d8d1d4e990db5`, pillar null). Seating arrangements with editable sq ft/guest; bars/buffets/waiter footprints; dance/stage/DJ/photo/entrance/custom; contingency; example tent catalog recommendation + alternatives; sq ft/m² display; CSS allocation charts; guide/30 FAQs. Fixture: 50 banquet + 1/1/1 service → 820 sq ft → 30×30 ft (900). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

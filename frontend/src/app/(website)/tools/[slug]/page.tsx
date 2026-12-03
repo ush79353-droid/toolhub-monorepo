@@ -200,6 +200,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'quarantine-silver-lining-calculator',
   'social-media-time-alternatives-calculator',
   'tent-size-calculator',
+  'the-witcher-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

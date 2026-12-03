@@ -8022,6 +8022,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TentSizeCalculator,
     })),
   ),
+  WitcherCalculator: lazyTool(() =>
+    import('@/tools/calculators/the-witcher/WitcherCalculator').then((mod) => ({
+      default: mod.WitcherCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
