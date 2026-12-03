@@ -8022,6 +8022,25 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TentSizeCalculator,
     })),
   ),
+  WitcherCalculator: lazyTool(() =>
+    import('@/tools/calculators/the-witcher/WitcherCalculator').then((mod) => ({
+      default: mod.WitcherCalculator,
+    })),
+  ),
+  TVAlternativesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/tv-alternatives/TVAlternativesCalculator'
+    ).then((mod) => ({
+      default: mod.TVAlternativesCalculator,
+    })),
+  ),
+  TVSeriesDurationCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/tv-series-duration/TVSeriesDurationCalculator'
+    ).then((mod) => ({
+      default: mod.TVSeriesDurationCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
