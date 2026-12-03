@@ -1328,6 +1328,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'LordOfTheRingsCalculator',
   'NatoPhoneticAlphabetTranslator',
   'StarWarsMarathonCalculator',
+  'PigLatinTranslator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

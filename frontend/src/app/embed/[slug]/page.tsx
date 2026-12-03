@@ -122,6 +122,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'the-lord-of-the-rings-calculator',
   'nato-phonetic-alphabet-translator',
   'star-wars-marathon-calculator',
+  'pig-latin-translator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

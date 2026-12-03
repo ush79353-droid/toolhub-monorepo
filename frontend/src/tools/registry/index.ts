@@ -7989,6 +7989,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.StarWarsMarathonCalculator,
     })),
   ),
+  PigLatinTranslator: lazyTool(() =>
+    import(
+      '@/tools/calculators/pig-latin/PigLatinTranslator'
+    ).then((mod) => ({
+      default: mod.PigLatinTranslator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
