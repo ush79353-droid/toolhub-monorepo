@@ -1,3 +1,7 @@
+## 2026-12-03 — Olga Tokarczuk Books Calculator
+
+Screenshot-first Everyday Life tool (`OlgaTokarczukBooksCalculator`, slug `olga-tokarczuk-books-calculator`, catalog `6af46f19a27d8d1d4e990edc`, pillar null). English Riverhead-edition catalog (6 titles); read-everything vs few-books greedy pack; start/total/end dates; Slow/Average/Fast ppm; six sort modes (rating sorts fall back without scores); guide/FAQs. Fixture: 15d×1h@0.5ppm → 900 min / 450 pages. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**. Live `_id` recovered from truncated prompt `…990dec` → `…990edc`.
+
 ## 2026-12-03 — Audiobook Speed Calculator
 
 Screenshot-first Everyday Life tool (`AudiobookSpeedCalculator`, slug `audiobook-speed-calculator`, catalog `6af46f19a27d8d1d4e990eda`, pillar null). Listening time T=L/S; time saved L−T; percentage (1−1/S)×100; nearest-minute format; speed comparison table; guide/FAQs. Fixture: 10h@1.5× → 6h40m / 3h20m / 33.33%. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

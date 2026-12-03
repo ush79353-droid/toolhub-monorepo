@@ -245,6 +245,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'time-to-decimal-calculator',
   'week-calculator',
   'audiobook-speed-calculator',
+  'olga-tokarczuk-books-calculator',
   'date-calculator',
   'date-to-date-calculator',
   'day-counter',

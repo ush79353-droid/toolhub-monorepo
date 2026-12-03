@@ -8309,6 +8309,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AudiobookSpeedCalculator,
     })),
   ),
+  OlgaTokarczukBooksCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/olga-tokarczuk-books/OlgaTokarczukBooksCalculator'
+    ).then((mod) => ({
+      default: mod.OlgaTokarczukBooksCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

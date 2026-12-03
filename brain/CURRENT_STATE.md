@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-03 Olga Tokarczuk Books Calculator:** `/tools/olga-tokarczuk-books-calculator` (`OlgaTokarczukBooksCalculator`, catalog `6af46f19a27d8d1d4e990edc`, pillar null). English-edition reading planner; everything/few modes; ppm presets; greedy fit; guide/FAQs; **indexable false**. Fixture 15d×1h@0.5ppm → 450 pages.
 > **2026-12-03 Audiobook Speed Calculator:** `/tools/audiobook-speed-calculator` (`AudiobookSpeedCalculator`, catalog `6af46f19a27d8d1d4e990eda`, pillar null). T=L/S listening + time saved %; guide/FAQs; **indexable false**. Fixture 10h@1.5× → 6h40m / 3h20m / 33.33%.
 > **2026-12-03 Week Calculator:** `/tools/week-calculator` (`WeekCalculator`, catalog `6af46f18a27d8d1d4e990d55`, pillar null). Exclusive elapsed days → complete weeks + remainder; ISO week labels; guide/FAQs; **indexable false**. Fixtures Jan1→22=3w; Jan1→24=3w2d. Assign recovered after Atlas outage.
 > **2026-12-03 Time to Decimal Calculator:** `/tools/time-to-decimal-calculator` (`TimeToDecimalCalculator`, catalog `6af46f18a27d8d1d4e990d51`, pillar null). HMS → decimal hours/minutes/total seconds; integer-second source; guide/FAQs; **indexable false**. Fixture 02:30:35 → 2.5097… h / 150.583… min / 9035 s. Assign recovered after Atlas outage.

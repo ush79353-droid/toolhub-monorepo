@@ -2233,6 +2233,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   WeekCalculator: () => import('@/tools/calculators/week/detail'),
   AudiobookSpeedCalculator: () =>
     import('@/tools/calculators/audiobook-speed/detail'),
+  OlgaTokarczukBooksCalculator: () =>
+    import('@/tools/calculators/olga-tokarczuk-books/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),
