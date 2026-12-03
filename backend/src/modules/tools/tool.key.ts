@@ -1329,6 +1329,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'NatoPhoneticAlphabetTranslator',
   'StarWarsMarathonCalculator',
   'PigLatinTranslator',
+  'PodcastDeadTimeCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

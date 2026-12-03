@@ -7996,6 +7996,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PigLatinTranslator,
     })),
   ),
+  PodcastDeadTimeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/podcast-dead-time/PodcastDeadTimeCalculator'
+    ).then((mod) => ({
+      default: mod.PodcastDeadTimeCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

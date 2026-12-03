@@ -196,6 +196,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'nato-phonetic-alphabet-translator',
   'star-wars-marathon-calculator',
   'pig-latin-translator',
+  'podcast-calculator-kill-your-dead-time',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

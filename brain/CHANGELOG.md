@@ -1,3 +1,7 @@
+## 2026-12-03 — Podcast Calculator – Kill Your Dead Time
+
+Screenshot-first Everyday Life tool (`PodcastDeadTimeCalculator`, slug `podcast-calculator-kill-your-dead-time`, catalog `6af46f19a27d8d1d4e990daa`, pillar null). Daily activities + custom rows; efficiency; episode length; playback; listening days (no double frequency); content vs clock time; episode equivalents/complete; CSS breakdown charts; 365.2425-year model; safety notes; guide/30 FAQs. Fixture: 120@75%/1.5×/45m → 21 episodes/week. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Pig Latin Translator
 
 Screenshot-first Everyday Life tool (`PigLatinTranslator`, slug `pig-latin-translator`, catalog `6af46f19a27d8d1d4e990da9`, pillar null). English→Pig Latin; consonant clusters; vowel suffixes way/yay/ay; Y rule; punctuation/caps; URL/email protect; live/manual; copy/download; guide/28 FAQs. Fixture: Hello world, welcome to Pig Latin! → Ellohay orldway, elcomeway otay Igpay Atinlay!. Mongo assign; **indexable false**.

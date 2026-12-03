@@ -2153,6 +2153,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/star-wars-marathon/detail'),
   PigLatinTranslator: () =>
     import('@/tools/calculators/pig-latin/detail'),
+  PodcastDeadTimeCalculator: () =>
+    import('@/tools/calculators/podcast-dead-time/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>
