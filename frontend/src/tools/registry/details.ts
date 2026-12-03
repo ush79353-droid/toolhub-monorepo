@@ -2230,6 +2230,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/time-duration/detail'),
   TimeToDecimalCalculator: () =>
     import('@/tools/calculators/time-to-decimal/detail'),
+  WeekCalculator: () => import('@/tools/calculators/week/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

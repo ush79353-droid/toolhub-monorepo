@@ -1,3 +1,7 @@
+## 2026-12-03 — Week Calculator
+
+Screenshot-first Everyday Life tool (`WeekCalculator`, slug `week-calculator`, catalog `6af46f18a27d8d1d4e990d55`, pillar null). Exclusive elapsed calendar days → complete weeks + remaining days; UTC date arithmetic; ISO 8601 week labels (separate); guide/FAQs. Fixtures: 2026-01-01→01-22 = 3 weeks; →01-24 = 3 weeks 2 days. Lint+unit+tsc; no full Next build. **Mongo `tool:assign` blocked (Atlas unreachable)—re-run to set `isDeveloped: true`; keep indexable false.**
+
 ## 2026-12-03 — Time to Decimal Calculator
 
 Screenshot-first Everyday Life tool (`TimeToDecimalCalculator`, slug `time-to-decimal-calculator`, catalog `6af46f18a27d8d1d4e990d51`, pillar null). Clock HMS → decimal hours/minutes/total seconds via integer seconds; guide distinguishing French decimal time; FAQs. Fixture: 02:30:35 → 2.5097… h / 150.583… min / 9035 s. Lint+unit+tsc; no full Next build. **Mongo `tool:assign` blocked (Atlas unreachable)—re-run to set `isDeveloped: true`; keep indexable false.**

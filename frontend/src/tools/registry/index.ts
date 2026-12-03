@@ -8297,6 +8297,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TimeToDecimalCalculator,
     })),
   ),
+  WeekCalculator: lazyTool(() =>
+    import('@/tools/calculators/week/WeekCalculator').then((mod) => ({
+      default: mod.WeekCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
