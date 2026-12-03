@@ -1,3 +1,7 @@
+## 2026-12-03 — Day Counter
+
+Screenshot-first Everyday Life tool (`DayCounterCalculator`, slug `day-counter`, catalog `6af46f18a27d8d1d4e990d30`, pillar null). From/To; inclusive/exclusive ranges; unit selector; Working Time weekdays + manual holidays; Custom excluded dates with dedupe; guide/35 FAQs. Fixture: 2027-01-04→08 Mon–Fri exclusive = 4 days. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Date To Date Calculator
 
 Screenshot-first Everyday Life tool (`DateToDateCalculator`, slug `date-to-date-calculator`, catalog `6af46f18a27d8d1d4e990d2f`, pillar null). Start/end dates; Include end date for day totals only; exact Y/M/D via Age engine; More data (weeks/hours/minutes/weekdays/leap days); guide/35 FAQs. Fixture: 2026-01-01 → 2027-01-01 = 1y 0m 0d / 365 exclusive days. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
