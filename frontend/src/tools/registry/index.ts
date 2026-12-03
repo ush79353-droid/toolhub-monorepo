@@ -8250,6 +8250,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PalindromeDateCalculator,
     })),
   ),
+  ReverseTimeCalculator: lazyTool(() =>
+    import('@/tools/calculators/reverse-time/ReverseTimeCalculator').then(
+      (mod) => ({
+        default: mod.ReverseTimeCalculator,
+      })
+    ),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

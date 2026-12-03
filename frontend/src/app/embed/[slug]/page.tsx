@@ -163,6 +163,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'month-calculator',
   'moon-phase-calculator',
   'palindrome-date-finder',
+  'reverse-time-calculator',
   'date-calculator',
   'date-to-date-calculator',
   'day-counter',
