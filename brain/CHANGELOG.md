@@ -1,3 +1,7 @@
+## 2026-12-03 — Minute Calculator
+
+Screenshot-first Everyday Life tool (`MinuteCalculator`, slug `minute-calculator`, catalog `6af46f18a27d8d1d4e990d40`, pillar null). Modes: converting time (bidirectional units via seconds; avg month/year labeled) and adding time (dynamic HMS rows); guide/32 FAQs. Fixtures: 60 min→1 h; 1h20+2h15+30m→4h5m. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Lunar Age Calculator
 
 Screenshot-first Everyday Life / Age-pillar tool (`LunarAgeCalculator`, slug `lunar-age-calculator`, catalog `6af46f18a27d8d1d4e990ccd`, pillar `6af451d4a27d8d1d4e98f9f7`). Chinese vs Hijri radios; simplified Chinese age (+1/+2 with CNY checkbox) and birth-date relatedYear mode; Hijri completed years via Intl Umm al-Qura; no new deps; guide/32 FAQs. Fixture: 24 + CNY → 25. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
