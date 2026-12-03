@@ -213,6 +213,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'shower-cost-calculator',
   'sunscreen-calculator',
   'toilet-paper-calculator',
+  'toilet-paper-tariff-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

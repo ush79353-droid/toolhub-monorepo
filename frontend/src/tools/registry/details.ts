@@ -2184,6 +2184,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/sunscreen/detail'),
   ToiletPaperCalculator: () =>
     import('@/tools/calculators/toilet-paper/detail'),
+  ToiletPaperTariffCalculator: () =>
+    import('@/tools/calculators/toilet-paper-tariff/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

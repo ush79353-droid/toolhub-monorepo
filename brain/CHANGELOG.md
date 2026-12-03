@@ -1,3 +1,7 @@
+## 2026-12-03 — Toilet Paper Tariff Calculator
+
+Screenshot-first Everyday Life tool (`ToiletPaperTariffCalculator`, slug `toilet-paper-tariff-calculator`, catalog `6af46f19a27d8d1d4e990ec5`, pillar null). Rolls-needed/supply-duration + sheet-normalized usage; packs ceil; optional tariff: duty on customs value (retail proxy only when opted in), pass-through 0–100%, other charges + sales tax; before/after household costs; monthly/annual sheet-cost deltas; US/CA compare with user CAD/USD; domestic vs modeled import savings; hypothetical tariff/pass-through tables (not live law); denomination CurrencySelect; CSS bars; guide/30 FAQs. Fixture: customs $8 @10% → $0.80 duty ×75% PT → +$0.60; 6 rolls/1 pack @ $12 → $12.60. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Toilet Paper Calculator
 
 Screenshot-first Everyday Life tool (`ToiletPaperCalculator`, slug `toilet-paper-calculator`, catalog `6af46f19a27d8d1d4e990ec4`, pillar null). Modes rolls-needed / supply-duration; low/average/high/custom usage sheet-normalized from 200-sheet reference rolls/month; packs ceil; partial rolls + packs inventory (no double-count); safety stock; optional cost + A/B compare; environmental mass with optional user factors only (no invented LCA); denomination CurrencySelect; CSS bars; guide/30 FAQs. Fixture: 4×20×14/200 → 6 rolls; 12×200/(4×20)=30 days; packs ceil(25/12)=3. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
