@@ -7961,6 +7961,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HeliumBalloonsCalculator,
     })),
   ),
+  ItalicTextGenerator: lazyTool(() =>
+    import('@/tools/calculators/italic-text/ItalicTextGenerator').then(
+      (mod) => ({
+        default: mod.ItalicTextGenerator,
+      })
+    ),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

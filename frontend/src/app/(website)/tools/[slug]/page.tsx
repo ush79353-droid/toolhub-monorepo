@@ -191,6 +191,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'hammock-hang-calculator',
   'harry-potter-currency-calculator',
   'helium-balloons-calculator',
+  'italic-text-generator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

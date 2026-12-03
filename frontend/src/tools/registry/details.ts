@@ -2144,6 +2144,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/harry-potter-currency/detail'),
   HeliumBalloonsCalculator: () =>
     import('@/tools/calculators/helium-balloons/detail'),
+  ItalicTextGenerator: () => import('@/tools/calculators/italic-text/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>
