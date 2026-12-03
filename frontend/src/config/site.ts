@@ -60,12 +60,12 @@ export const siteConfig = {
   },
   /** Footer social icons. Change hrefs here; empty href hides that icon. */
   social: [
-    { id: 'facebook', label: 'Facebook', href: 'https://facebook.com/' },
-    { id: 'x', label: 'X', href: 'https://x.com/' },
-    { id: 'instagram', label: 'Instagram', href: 'https://instagram.com/' },
-    { id: 'linkedin', label: 'LinkedIn', href: 'https://linkedin.com/' },
-    { id: 'youtube', label: 'YouTube', href: 'https://youtube.com/' },
-    { id: 'github', label: 'GitHub', href: 'https://github.com/' },
+    { id: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61596926560778' },
+    { id: 'x', label: 'X', href: 'https://x.com/OmegaCalcuun' },
+    // { id: 'instagram', label: 'Instagram', href: 'https://instagram.com/' },
+    { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/omega-calculators-050a28453/' },
+    { id: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@OmegaCalculators' },
+    { id: 'github', label: 'GitHub', href: 'https://github.com/omegacalculators-sys' },
   ],
 } as const;
 
