@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-03 Business Days Calculator:** `/tools/business-days-calculator` (`BusinessDaysCalculator`, catalog `6af46f18a27d8d1d4e990d29`, pillar null). All-days / exclude weekends / exclude Sundays; include-end toggle; ≤50 holidays (no double-count); guide/35 FAQs; **indexable false**. Fixture Mon–Sun Dec 1–7 2025 excl. weekends = 5 days.
 > **2026-12-03 Birthday Calculator:** `/tools/birthday-calculator` (`BirthdayCalculator`, catalog `6af46f18a27d8d1d4e990ce8`, pillar `6af451d4a27d8d1d4e98f9fb`). Exact age + next birthday; optional birth-time precision; unit selector; Feb 29→Feb 28; guide/34 FAQs; **indexable false**. Fixture 2000-01-15 → 2026-12-03 = 26y 10m 18d.
 > **2026-12-03 BC to AD Calculator:** `/tools/bc-to-ad-calculator` (`BcToAdCalculator`, catalog `6af46f18a27d8d1d4e990d26`, pillar null). BC+AD−1 (no year 0); years/centuries/millennia; formula + timeline; BC↔BC and AD↔AD helpers; guide/34 FAQs; **indexable false**. Fixture 100 BC → 2022 AD = 2,121 years.
 > **2026-12-03 Baby Age Calculator:** `/tools/baby-age-calculator` (`BabyAgeCalculator`, catalog `6af46f18a27d8d1d4e990cca`, Age pillar `6af451d4a27d8d1d4e98f9f7`). Exact Y/M/D; weeks/days/hours; month calendar 0–24 with end-clamp; next month + birthday; guide/37 FAQs; **indexable false**. Fixture 2025-10-10 → 2026-12-03 = 1y 1m 23d.

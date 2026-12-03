@@ -8169,6 +8169,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BirthdayCalculator,
     })),
   ),
+  BusinessDaysCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/business-days/BusinessDaysCalculator'
+    ).then((mod) => ({
+      default: mod.BusinessDaysCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
