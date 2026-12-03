@@ -1,3 +1,7 @@
+## 2026-12-03 — Diaper Calculator
+
+Screenshot-first Everyday Life tool (`DiaperCalculator`, slug `diaper-calculator`, catalog `6af46f19a27d8d1d4e990ded`, pillar null). Age/period/weight units; overlapping kg size table; age-band daily midpoints + override; inventory → additional; ceil boxes; denomination-only currency cost; guide/FAQs. Fixture: 6 mo / 7 kg / 7 days / 10 on hand / 40 per box → Size 3, 49 total, 39 more, 1 box. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**. Live `_id` recovered from truncated prompt `…990ed0` → `…990ded`.
+
 ## 2026-12-03 — Battery Charge Time Calculator
 
 Screenshot-first Everyday Life tool (`BatteryChargeTimeCalculator`, slug `battery-charge-time-calculator`, catalog `6af46f19a27d8d1d4e990ec7`, pillar null). Capacity Ah/mAh; current A/mA; SOC 0–100%; chemistry dropdown with configurable η (Li-ion 0.90, LiFePO4 0.95, lead-acid/AGM/gel/NiMH 0.85); remaining Ah÷(I×η); hrs/min formatting; guide/FAQs. Fixture: 100 Ah @ 40% / 20 A / 90% → 3h20m. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

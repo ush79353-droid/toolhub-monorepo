@@ -1382,6 +1382,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ReadingTimeCalculator',
   'ReadingSpeedCalculator',
   'BatteryChargeTimeCalculator',
+  'DiaperCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

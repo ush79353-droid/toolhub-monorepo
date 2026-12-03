@@ -346,6 +346,7 @@ Protected by `admin/(dashboard)/layout.tsx` (`export const dynamic = 'force-dyna
 - `src/tools/calculators/mbps/`: Mbps Calculator (`MbpsCalculator`, slug `mbps-calculator`). Mbps↔MB/s and SI bit/byte rates via bits/s; accordions; examples; guide; unit tests.
 - `src/tools/calculators/military-time/`: Military Time Converter (`MilitaryTimeConverter`, slug `military-time-converter`). Military↔12-hour; HHMM/HH:MM; AM/PM; charts; guide; unit tests.
 - `src/tools/calculators/time-zones/`: Time Zones Converter (`TimeZonesConverter`, slug `time-zones-converter`). IANA instant conversion; eastern/western accordions; add-city search; DST; 12/24-hour display; guide; unit tests.
+- `src/tools/calculators/diaper/`: Diaper Calculator (`DiaperCalculator`, slug `diaper-calculator`). Size/usage/boxes/cost planner; denomination currency; guide; unit tests.
 - `src/tools/calculators/battery-charge-time/`: Battery Charge Time Calculator (`BatteryChargeTimeCalculator`, slug `battery-charge-time-calculator`). Remaining Ah÷(I×η); unit + chemistry options; guide; unit tests.
 - `src/tools/calculators/reading-speed/`: Reading Speed Calculator (`ReadingSpeedCalculator`, slug `reading-speed-calculator`). Timed page/word sample → speed; daily habit → amount/day + books/year; guide; unit tests.
 - `src/tools/calculators/reading-time/`: Reading Time Calculator (`ReadingTimeCalculator`, slug `reading-time-calculator`). Pages÷ppm total time; daily pace → days + remainder; ppm/pph; guide; unit tests.

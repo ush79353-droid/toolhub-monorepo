@@ -176,6 +176,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'reading-time-calculator',
   'reading-speed-calculator',
   'battery-charge-time-calculator',
+  'diaper-calculator',
   'date-calculator',
   'date-to-date-calculator',
   'day-counter',

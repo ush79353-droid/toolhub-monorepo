@@ -8337,6 +8337,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BatteryChargeTimeCalculator,
     })),
   ),
+  DiaperCalculator: lazyTool(() =>
+    import('@/tools/calculators/diaper/DiaperCalculator').then((mod) => ({
+      default: mod.DiaperCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
