@@ -202,6 +202,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'tent-size-calculator',
   'the-witcher-calculator',
   'tv-alternatives-calculator',
+  'tv-series-duration-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

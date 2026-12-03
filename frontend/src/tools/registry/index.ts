@@ -8034,6 +8034,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TVAlternativesCalculator,
     })),
   ),
+  TVSeriesDurationCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/tv-series-duration/TVSeriesDurationCalculator'
+    ).then((mod) => ({
+      default: mod.TVSeriesDurationCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

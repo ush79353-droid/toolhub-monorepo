@@ -1335,6 +1335,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'TentSizeCalculator',
   'WitcherCalculator',
   'TVAlternativesCalculator',
+  'TVSeriesDurationCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

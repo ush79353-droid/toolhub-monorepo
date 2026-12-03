@@ -2163,6 +2163,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   WitcherCalculator: () => import('@/tools/calculators/the-witcher/detail'),
   TVAlternativesCalculator: () =>
     import('@/tools/calculators/tv-alternatives/detail'),
+  TVSeriesDurationCalculator: () =>
+    import('@/tools/calculators/tv-series-duration/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>
