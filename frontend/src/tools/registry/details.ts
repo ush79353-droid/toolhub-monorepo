@@ -2221,6 +2221,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/reverse-time/detail'),
   SiderealTimeCalculator: () =>
     import('@/tools/calculators/sidereal-time/detail'),
+  SubtractTimeCalculator: () =>
+    import('@/tools/calculators/subtract-time/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

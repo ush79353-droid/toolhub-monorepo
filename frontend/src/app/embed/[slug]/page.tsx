@@ -165,6 +165,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'palindrome-date-finder',
   'reverse-time-calculator',
   'sidereal-time-calculator',
+  'subtract-time-calculator',
   'date-calculator',
   'date-to-date-calculator',
   'day-counter',

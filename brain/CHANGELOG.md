@@ -1,3 +1,7 @@
+## 2026-12-03 — Subtract Time Calculator
+
+Screenshot-first Everyday Life tool (`SubtractTimeCalculator`, slug `subtract-time-calculator`, catalog `6af46f18a27d8d1d4e990d4b`, pillar null). Time 1 − Time 2 HMS; integer-second math; minutes/seconds 0–59; signed negative differences; guide/25 FAQs. Fixture: 1h20m30s − 0h35m45s = 0h44m45s. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Sidereal Time Calculator
 
 Screenshot-first Everyday Life tool (`SiderealTimeCalculator`, slug `sidereal-time-calculator`, catalog `6af46f18a27d8d1d4e990d49`, pillar null). Modes LMST/GMST/GAST; date/time/UTC offset/longitude; optional lat + RA hour angle; IAU GMST polynomial; Meeus-style equation of equinoxes; UTC≈UT1 documented; guide/32 FAQs. Fixture: JD 2451545.0 GMST ≈ 18.697374558 h. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

@@ -1371,6 +1371,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PalindromeDateCalculator',
   'ReverseTimeCalculator',
   'SiderealTimeCalculator',
+  'SubtractTimeCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

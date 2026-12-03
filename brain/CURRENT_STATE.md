@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-03 Subtract Time Calculator:** `/tools/subtract-time-calculator` (`SubtractTimeCalculator`, catalog `6af46f18a27d8d1d4e990d4b`, pillar null). Time1−Time2 HMS durations; integer seconds; signed negatives; guide/25 FAQs; **indexable false**. Fixture 1h20m30s−0h35m45s = 0h44m45s.
 > **2026-12-03 Sidereal Time Calculator:** `/tools/sidereal-time-calculator` (`SiderealTimeCalculator`, catalog `6af46f18a27d8d1d4e990d49`, pillar null). LMST/GMST/GAST; JD + IAU GMST; Meeus nutation GAST; UTC≈UT1; guide/32 FAQs; **indexable false**. Fixture J2000 noon GMST ≈ 18.697374558 h.
 > **2026-12-03 Reverse Time Calculator:** `/tools/reverse-time-calculator` (`ReverseTimeCalculator`, catalog `6af46f18a27d8d1d4e990d48`, pillar null). Seven independent frequency fields; T=1/f intervals + unit equivalents; Gregorian avg month/year; guide/32 FAQs; **indexable false**. Fixture 2/sec → 0.5 s/event.
 > **2026-12-03 Palindrome Date Finder:** `/tools/palindrome-date-finder` (`PalindromeDateCalculator`, catalog `6af46f18a27d8d1d4e990d46`, pillar null). DD/MM/YYYY formats × 2/4-digit years; generative Gregorian matches; prev/next + table; guide/32 FAQs; **indexable false**. Fixture 2021 DD-MM-YYYY includes 2021-02-12 → 12022021.
