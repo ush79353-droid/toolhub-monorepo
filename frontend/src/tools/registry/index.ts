@@ -8302,6 +8302,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.WeekCalculator,
     })),
   ),
+  AudiobookSpeedCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/audiobook-speed/AudiobookSpeedCalculator'
+    ).then((mod) => ({
+      default: mod.AudiobookSpeedCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

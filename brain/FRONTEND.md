@@ -346,6 +346,7 @@ Protected by `admin/(dashboard)/layout.tsx` (`export const dynamic = 'force-dyna
 - `src/tools/calculators/mbps/`: Mbps Calculator (`MbpsCalculator`, slug `mbps-calculator`). Mbps↔MB/s and SI bit/byte rates via bits/s; accordions; examples; guide; unit tests.
 - `src/tools/calculators/military-time/`: Military Time Converter (`MilitaryTimeConverter`, slug `military-time-converter`). Military↔12-hour; HHMM/HH:MM; AM/PM; charts; guide; unit tests.
 - `src/tools/calculators/time-zones/`: Time Zones Converter (`TimeZonesConverter`, slug `time-zones-converter`). IANA instant conversion; eastern/western accordions; add-city search; DST; 12/24-hour display; guide; unit tests.
+- `src/tools/calculators/audiobook-speed/`: Audiobook Speed Calculator (`AudiobookSpeedCalculator`, slug `audiobook-speed-calculator`). Listening time T=L/S + time saved; nearest-minute format; guide; unit tests.
 - `src/tools/calculators/week/`: Week Calculator (`WeekCalculator`, slug `week-calculator`). Exclusive elapsed days → complete weeks + remainder; ISO week utility; guide; unit tests.
 - `src/tools/calculators/time-to-decimal/`: Time to Decimal Calculator (`TimeToDecimalCalculator`, slug `time-to-decimal-calculator`). HMS → decimal hours/minutes/seconds; integer-second source; guide; unit tests.
 - `src/tools/calculators/time-duration/`: Time Duration Calculator (`TimeDurationCalculator`, slug `time-duration-calculator`). Elapsed HMS + clock 12/24h cards; overnight/signed; integer seconds; guide; unit tests.

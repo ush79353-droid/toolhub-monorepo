@@ -1,3 +1,7 @@
+## 2026-12-03 — Audiobook Speed Calculator
+
+Screenshot-first Everyday Life tool (`AudiobookSpeedCalculator`, slug `audiobook-speed-calculator`, catalog `6af46f19a27d8d1d4e990eda`, pillar null). Listening time T=L/S; time saved L−T; percentage (1−1/S)×100; nearest-minute format; speed comparison table; guide/FAQs. Fixture: 10h@1.5× → 6h40m / 3h20m / 33.33%. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Week Calculator
 
 Screenshot-first Everyday Life tool (`WeekCalculator`, slug `week-calculator`, catalog `6af46f18a27d8d1d4e990d55`, pillar null). Exclusive elapsed calendar days → complete weeks + remaining days; UTC date arithmetic; ISO 8601 week labels (separate); guide/FAQs. Fixtures: 2026-01-01→01-22 = 3 weeks; →01-24 = 3 weeks 2 days. Lint+unit+tsc; no full Next build. **Mongo `tool:assign` blocked (Atlas unreachable)—re-run to set `isDeveloped: true`; keep indexable false.**

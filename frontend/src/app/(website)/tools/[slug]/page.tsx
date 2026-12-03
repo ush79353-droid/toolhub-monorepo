@@ -244,6 +244,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'time-duration-calculator',
   'time-to-decimal-calculator',
   'week-calculator',
+  'audiobook-speed-calculator',
   'date-calculator',
   'date-to-date-calculator',
   'day-counter',
