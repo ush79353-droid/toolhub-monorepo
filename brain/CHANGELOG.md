@@ -1,3 +1,7 @@
+## 2026-12-03 — Shower Cost Calculator
+
+Screenshot-first Everyday Life tool (`ShowerCostCalculator`, slug `shower-cost-calculator`, catalog `6af46f19a27d8d1d4e990ec2`, pillar null). Household people × duration × frequency; flow presets; water/wastewater volumetric tariffs; electric/gas/η + heat-pump COP heating (same thermal model family as bath-vs-shower); duration comparison table; optional alt scenario savings; CSS charts; denomination CurrencySelect; guide/30 FAQs. Fixture: 8 L/min × 10 min = 80 L; 4×1/day = 320 L/day. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Hair Growth Calculator
 
 Screenshot-first Everyday Life tool (`HairGrowthCalculator`, slug `hair-growth-calculator`, catalog `6af46f19a27d8d1d4e990ec1`, pillar null). Custom growth rate with unit preserve-on-switch; duration growth + final length; target time/date; timeline; optional haircut net growth; length/time converters; CSS charts; scientifically qualified guide/30 FAQs. Fixture: 1 cm/month × 6 → 6 cm (10→16); 15 cm remaining ≈ 15 avg months. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

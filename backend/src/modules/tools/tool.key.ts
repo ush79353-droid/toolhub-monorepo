@@ -1343,6 +1343,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'BeautyProductsCalculator',
   'CoronavirusMaskCalculator',
   'HairGrowthCalculator',
+  'ShowerCostCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

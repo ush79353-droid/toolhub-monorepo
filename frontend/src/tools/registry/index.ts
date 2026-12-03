@@ -8088,6 +8088,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HairGrowthCalculator,
     })),
   ),
+  ShowerCostCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/shower-cost/ShowerCostCalculator'
+    ).then((mod) => ({
+      default: mod.ShowerCostCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
