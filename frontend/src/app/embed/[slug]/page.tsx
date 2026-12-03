@@ -133,6 +133,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'underline-text-generator',
   'upside-down-text-generator',
   'yes-or-no-generator',
+  'bath-vs-shower-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

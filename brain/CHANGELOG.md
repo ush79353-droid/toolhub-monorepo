@@ -1,3 +1,7 @@
+## 2026-12-03 — Bath vs Shower Calculator
+
+Screenshot-first Everyday Life tool (`BathVsShowerCalculator`, slug `bath-vs-shower-calculator`, catalog `6af46f19a27d8d1d4e990ebe`, pillar null). Shower flow×time vs bath volume/fill; thermal kWh + efficiency/COP; water $/m³ + electric/gas tariffs; habit totals vs equal-frequency substitution; illustrative emissions; CSS bar charts; denomination CurrencySelect; guide/30 FAQs. Fixture: 9.5 L/min × 8 min = 76 L vs 120 L bath → 44 L. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Yes or No Generator
 
 Screenshot-first Everyday Life tool (`YesOrNoGenerator`, slug `yes-or-no-generator`, catalog `6af46f19a27d8d1d4e990dbc`, pillar null). Client crypto `getRandomValues` LSB → YES/NO; optional question (ignored by RNG); ~400ms reveal + `prefers-reduced-motion`; session history/stats capped at 50; copy/share; 30 question ideas; guide/30 FAQs; entertainment disclaimer. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

@@ -2170,6 +2170,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   UpsideDownTextGenerator: () =>
     import('@/tools/calculators/upside-down-text/detail'),
   YesOrNoGenerator: () => import('@/tools/calculators/yes-or-no/detail'),
+  BathVsShowerCalculator: () =>
+    import('@/tools/calculators/bath-vs-shower/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>
