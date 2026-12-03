@@ -57,9 +57,9 @@ export function resolveBookOrder(
     }
     return ordered;
   }
-  const base =
+  const base: string[] =
     preset === 'main-story' ? [...MAIN_STORY_ORDER] : [...PUBLICATION_ORDER];
-  const ordered = base.filter((id) => set.has(id));
+  const ordered: string[] = base.filter((id) => set.has(id));
   for (const id of selected) {
     if (!ordered.includes(id)) ordered.push(id);
   }

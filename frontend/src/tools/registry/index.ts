@@ -7968,6 +7968,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       })
     ),
   ),
+  LordOfTheRingsCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/lord-of-the-rings/LordOfTheRingsCalculator'
+    ).then((mod) => ({
+      default: mod.LordOfTheRingsCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

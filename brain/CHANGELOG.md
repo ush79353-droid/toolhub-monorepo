@@ -1,3 +1,7 @@
+## 2026-12-03 — The Lord of the Rings Calculator
+
+Screenshot-first Everyday Life tool (`LordOfTheRingsCalculator`, slug `the-lord-of-the-rings-calculator`, catalog `6af46f19a27d8d1d4e990db6`, pillar null). Books / Movies / Both modes; editable illustrative page counts; theatrical/extended movie defaults with overrides; break-after-each-except-last; weekday scheduling; sequential/parallel/custom combined plans; reading-order presets + custom reorder; guide/25 FAQs; independent fan disclaimer. Fixture: 1,200 pages @ 0.5 ppm / 60 min/day → 40 days. Frontend/backend registered. **Activation blocker:** `npm run tool:assign` failed (MongoDB Atlas connection timeout)—re-run assign when Mongo is reachable before treating the public route as activated (`isDeveloped` remains false until then).
+
 ## 2026-12-03 — Italic Text Generator
 
 Screenshot-first Everyday Life tool (`ItalicTextGenerator`, slug `italic-text-generator`, catalog `6af46f19a27d8d1d4e990da3`, pillar null). Six Unicode styles: mathematical serif/sans italic (± bold), script (± bold); exceptional italic ℎ and script letter maps; live conversion; copy / copy-all; search + favorites; 10k code-point cap; guide/25 FAQs; compatibility disclaimer (not CSS italic). Fixtures: Hello World → 𝐻𝑒𝑙𝑙𝑜 𝑊𝑜𝑟𝑙𝑑 / 𝑯𝒆𝒍𝒍𝒐 𝑾𝒐𝒓𝒍𝒅 / 𝘏𝘦𝘭𝘭𝘰 𝘞𝘰𝘳𝘭𝘥 / 𝙃𝙚𝙡𝙡𝙤 𝙒𝙤𝙧𝙡𝙙 / ℋℯ𝓁𝓁ℴ 𝒲ℴ𝓇𝓁𝒹 / 𝓗𝓮𝓵𝓵𝓸 𝓦𝓸𝓻𝓵𝓭. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.

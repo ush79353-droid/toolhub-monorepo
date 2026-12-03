@@ -1325,6 +1325,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'HarryPotterCurrencyCalculator',
   'HeliumBalloonsCalculator',
   'ItalicTextGenerator',
+  'LordOfTheRingsCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',
