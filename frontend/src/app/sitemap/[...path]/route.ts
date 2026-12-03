@@ -1,5 +1,5 @@
 import { STATIC_SITEMAP_ID, STATIC_SITEMAP_PAGES } from '@/config/static-sitemap';
-import { sitemapIndex, sitemapUrlset, type SitemapUrl } from '@/lib/seo/sitemap-xml';
+import { sitemapUrlset, type SitemapUrl } from '@/lib/seo/sitemap-xml';
 import { resolveSitemapPath } from '@/lib/seo/sitemap-tree';
 import { getSitemapCatalog, sitemapOrigin } from '@/server/seo/sitemap';
 
@@ -50,13 +50,9 @@ export async function GET(
 
   const match = resolveSitemapPath(catalog.categories, parts);
   if (match.kind === 'missing') return xml(sitemapUrlset([]), 404);
-  if (match.kind === 'index') {
-    return xml(sitemapIndex(match.files.map((file) => `${origin}/sitemap/${file}`)));
-  }
   const pages: SitemapUrl[] = match.tools.map((tool) => ({
     url: `${origin}/tools/${tool.slug}`,
     lastModified: tool.publishedAt,
   }));
-  for (const file of match.children) pages.push({ url: `${origin}/sitemap/${file}` });
   return xml(sitemapUrlset(pages));
 }

@@ -42,8 +42,7 @@ export interface RawSitemapCategory {
 }
 
 export type SitemapMatch =
-  | { kind: 'index'; files: string[] }
-  | { kind: 'tools'; tools: SitemapToolRef[]; children: string[] }
+  | { kind: 'tools'; tools: SitemapToolRef[] }
   | { kind: 'missing' };
 
 function segmentFor(slug: string, reserved: ReadonlySet<string>): string {
@@ -76,68 +75,32 @@ export function prepareSitemapCategories(
   });
 }
 
-function pillarBranch(categorySegment: string, pillar: SitemapPillarNode): string[] {
-  const pillarFile = `${categorySegment}/${pillar.segment}.xml`;
-  if (pillar.tools.length === 0 || pillar.subpillars.length === 0) return [pillarFile];
-  return [
-    pillarFile,
-    ...pillar.subpillars.map((subpillar) => `${categorySegment}/${pillar.segment}/${subpillar.segment}.xml`),
-  ];
+/** Every eligible tool in the category, including pillar and subpillar rows. */
+export function categoryToolRefs(category: SitemapCategoryNode): SitemapToolRef[] {
+  const tools = [...category.tools];
+  for (const pillar of category.pillars) {
+    tools.push(...pillar.tools);
+    for (const subpillar of pillar.subpillars) tools.push(...subpillar.tools);
+  }
+  return tools;
 }
 
 export function sitemapIndexFiles(categories: readonly SitemapCategoryNode[]): string[] {
-  const files = ['static.xml'];
-  for (const category of categories) {
-    files.push(`${category.segment}.xml`);
-    if (category.tools.length === 0) continue;
-    for (const pillar of category.pillars) files.push(...pillarBranch(category.segment, pillar));
-  }
-  return files;
+  return ['static.xml', ...categories.map((category) => `${category.segment}.xml`)];
 }
 
 function findCategory(categories: readonly SitemapCategoryNode[], segment: string): SitemapCategoryNode | undefined {
   return categories.find((category) => category.segment === segment);
 }
 
-function findPillar(category: SitemapCategoryNode, segment: string): SitemapPillarNode | undefined {
-  return category.pillars.find((pillar) => pillar.segment === segment);
-}
-
-/** Tool pages are listed in the category or pillar file. A separate tools.xml is not created. */
+/**
+ * One urlset per category. Google rejects a sitemap index that points at another index,
+ * which is what a category file became when every tool sat under a pillar.
+ */
 export function resolveSitemapPath(categories: readonly SitemapCategoryNode[], parts: readonly string[]): SitemapMatch {
-  const category = parts[0] ? findCategory(categories, parts[0]) : undefined;
-  if (!category || parts.length > 3) return { kind: 'missing' };
-
-  if (parts.length === 1) {
-    if (category.tools.length === 0) {
-      const files = category.pillars.flatMap((pillar) => pillarBranch(category.segment, pillar));
-      return files.length > 0 ? { kind: 'index', files } : { kind: 'missing' };
-    }
-    return {
-      kind: 'tools',
-      tools: category.tools,
-      children: category.pillars.map((pillar) => `${category.segment}/${pillar.segment}.xml`),
-    };
-  }
-
-  const pillar = findPillar(category, parts[1] ?? '');
-  if (!pillar || parts.length > 3) return { kind: 'missing' };
-
-  if (parts.length === 2) {
-    if (pillar.subpillars.length === 0) return { kind: 'tools', tools: pillar.tools, children: [] };
-    if (pillar.tools.length === 0) {
-      return {
-        kind: 'index',
-        files: pillar.subpillars.map((subpillar) => `${category.segment}/${pillar.segment}/${subpillar.segment}.xml`),
-      };
-    }
-    return {
-      kind: 'tools',
-      tools: pillar.tools,
-      children: pillar.subpillars.map((subpillar) => `${category.segment}/${pillar.segment}/${subpillar.segment}.xml`),
-    };
-  }
-
-  const subpillar = pillar.subpillars.find((item) => item.segment === parts[2]);
-  return subpillar ? { kind: 'tools', tools: subpillar.tools, children: [] } : { kind: 'missing' };
+  if (parts.length !== 1) return { kind: 'missing' };
+  const category = findCategory(categories, parts[0] ?? '');
+  if (!category) return { kind: 'missing' };
+  const tools = categoryToolRefs(category);
+  return tools.length > 0 ? { kind: 'tools', tools } : { kind: 'missing' };
 }

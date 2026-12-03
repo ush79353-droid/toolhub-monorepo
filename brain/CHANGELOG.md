@@ -1,3 +1,7 @@
+## 2026-12-03 — Sitemap category files are page lists
+
+Google reported nested indexing on the category sitemaps. Those files were sitemap indexes, and `/sitemap.xml` is already an index. Each category file is now a urlset of that category's tool URLs. Pillar and subpillar tools are included in the same file.
+
 ## 2026-12-02 — Contributor seeders for three categories
 
 Health & Fitness, Conversion & Units, and Everyday Life & Others can each store one creator and one or two reviewers from their spreadsheet. The commands are `tools:seed-health-contributors`, `tools:seed-conversion-contributors`, and `tools:seed-everyday-contributors`. A dry run writes nothing.
