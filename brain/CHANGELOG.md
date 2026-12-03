@@ -1,3 +1,7 @@
+## 2026-12-03 — Leap Year Calculator
+
+Screenshot-first Everyday Life tool (`LeapYearCalculator`, slug `leap-year-calculator`, catalog `6af46f18a27d8d1d4e990d3f1`, pillar null). Collapsible single-year checker + inclusive range; Gregorian ÷4/100/400 via shared `age/isLeapYear`; next leap, 365/366, Feb 28/29; capped leap list with exact O(1) count; guide/32 FAQs. Fixtures: 2024 leap, 1900 common, 2000–2030 = 8. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Korean Age Calculator
 
 Screenshot-first Everyday Life / Age-pillar tool (`KoreanAgeCalculator`, slug `korean-age-calculator`, catalog `6af46f18a27d8d1d4e990ccc`, pillar `6af451d4a27d8d1d4e98f9f7`). Methods: birth year (current − birth + 1) or international age + 1; collapsible method radios; traditional Korean age labeling + June 2023 legal note; culture SVG; guide/32 FAQs. Fixture: 2026−2000+1 = 27. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
