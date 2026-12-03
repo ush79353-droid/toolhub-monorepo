@@ -2192,6 +2192,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/eight-hour-shift/detail'),
   AddTimeCalculator: () => import('@/tools/calculators/add-time/detail'),
   AgeCalculator: () => import('@/tools/calculators/age/detail'),
+  AgeDifferenceCalculator: () =>
+    import('@/tools/calculators/age-difference/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

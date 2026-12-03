@@ -218,6 +218,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   '8-hour-shift-calculator',
   'add-time-calculator',
   'age-calculator',
+  'age-difference-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

@@ -1,3 +1,7 @@
+## 2026-12-03 — Age Difference Calculator
+
+Screenshot-first Everyday Life tool (`AgeDifferenceCalculator`, slug `age-difference-calculator`, catalog `6af46f18a27d8d1d4e990cc0`, pillar `6af451d4a27d8d1d4e98f9f7`). Three methods: from age (Y/M/D durations), from DOBs (calendar-exact via shared age engine), from birth years (approximate). Older/younger; totals days/weeks/hours only for DOB; precision labels; guide/34 FAQs. Fixture: 1995-06-15 vs 2000-09-20 → 5y 3m 5d; 30y vs 25y → 5y. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Age Calculator
 
 Screenshot-first Everyday Life tool (`AgeCalculator`, slug `age-calculator`, catalog `6af46f18a27d8d1d4e990cbf`, pillar `6af451d4a27d8d1d4e98f9f7`). Calendar exact age (Y/M/D day-borrow); total days/weeks/hours/minutes/seconds (date-only×24); inclusive end-date on totals only; next birthday + Feb 29→Mar 1 non-leap anniversary; weekday; optional tropical zodiac; guide/35 FAQs. Fixture: 1998-06-15 → 2026-11-27 = 28y 5m 12d. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

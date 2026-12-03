@@ -8140,6 +8140,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AgeCalculator,
     })),
   ),
+  AgeDifferenceCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/age-difference/AgeDifferenceCalculator'
+    ).then((mod) => ({
+      default: mod.AgeDifferenceCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
