@@ -2149,6 +2149,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/lord-of-the-rings/detail'),
   NatoPhoneticAlphabetTranslator: () =>
     import('@/tools/calculators/nato-phonetic/detail'),
+  StarWarsMarathonCalculator: () =>
+    import('@/tools/calculators/star-wars-marathon/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

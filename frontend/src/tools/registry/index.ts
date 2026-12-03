@@ -7982,6 +7982,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.NatoPhoneticTranslator,
     })),
   ),
+  StarWarsMarathonCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/star-wars-marathon/StarWarsMarathonCalculator'
+    ).then((mod) => ({
+      default: mod.StarWarsMarathonCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

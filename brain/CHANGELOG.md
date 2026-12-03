@@ -1,3 +1,7 @@
+## 2026-12-03 — Star Wars Marathon Calculator
+
+Screenshot-first Everyday Life tool (`StarWarsMarathonCalculator`, slug `star-wars-marathon-calculator`, catalog `6af46f19a27d8d1d4e990db4`, pillar null). Theatrical movie catalog + labeled TV estimates; release/chronological/episode/machete/custom orders; continuous & daily modes; breaks; optional sleep; schedule + local progress; guide/29 FAQs; non-affiliation disclaimer. Fixture: Skywalker Saga theatrical sum 1,226 min; 1,500@180 → 9 days. Mongo assign after checks; **indexable false**.
+
 ## 2026-12-03 — NATO Phonetic Alphabet Translator
 
 Screenshot-first Everyday Life tool (`NatoPhoneticAlphabetTranslator`, slug `nato-phonetic-alphabet-translator`, catalog `6af46f19a27d8d1d4e990da6`, pillar null). Text↔NATO; official Alfa/Juliett output with Alpha/Juliet/Xray aliases; aviation vs ordinary digits; slash/newline/double-space word separators; punctuation as `[.]`; strict/lenient unknown tokens; interactive A–Z chart; optional Web Speech; guide/25 FAQs; non-affiliation notice. Fixtures: HELLO→Hotel Echo Lima Lima Oscar; HELLO WORLD round-trip. Mongo assign attempted after checks.

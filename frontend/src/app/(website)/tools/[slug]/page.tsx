@@ -194,6 +194,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'italic-text-generator',
   'the-lord-of-the-rings-calculator',
   'nato-phonetic-alphabet-translator',
+  'star-wars-marathon-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',
