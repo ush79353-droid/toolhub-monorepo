@@ -1348,6 +1348,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ToiletPaperCalculator',
   'ToiletPaperTariffCalculator',
   'ToothpasteCalculator',
+  'EightHourShiftCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

@@ -8123,6 +8123,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ToothpasteCalculator,
     })),
   ),
+  EightHourShiftCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/eight-hour-shift/EightHourShiftCalculator'
+    ).then((mod) => ({
+      default: mod.EightHourShiftCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

@@ -1,3 +1,7 @@
+## 2026-12-03 — 8-Hour Shift Calculator
+
+Screenshot-first Everyday Life tool (`EightHourShiftCalculator`, slug `8-hour-shift-calculator`, catalog `6af46f18a27d8d1d4e990d1e`, pillar null). Paid-working-hours vs total-elapsed modes; unpaid breaks extend clock-out in paid mode; paid breaks stay inside paid hours; overnight/day offset; 12/24h formats; custom durations; multi paid/unpaid breaks; optional weekly totals + weekday planner; guide/30 FAQs; not labor-law advice. Fixture: 9:00 AM + 8h + 30m unpaid → 5:30 PM; 10 PM + 8h + 30m → 6:30 AM next day. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Toothpaste Calculator
 
 Screenshot-first Everyday Life tool (`ToothpasteCalculator`, slug `toothpaste-calculator`, catalog `6af46f19a27d8d1d4e990ec6`, pillar null). Capacity units (mL/L/fl oz/g/oz) with editable density for mass↔volume; wastage 0–100%; pea/rice/custom portions labeled as assumptions (not clinical doses); household brushes; durability days; tubes ceil; cost/brush + monthly/annual consumption vs whole-tube purchase; optional A/B compare and wastage savings; denomination CurrencySelect; CSS bars; guide/30 FAQs. Fixture: 100 mL @10% wastage → 90 usable; 0.25×2×4=2 mL/day → 45 days; cost/brush ($5×0.25)/90. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
