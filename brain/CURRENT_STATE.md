@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-03 TV Alternatives Calculator:** `/tools/tv-alternatives-calculator` (`TVAlternativesCalculator`, catalog `6af46f19a27d8d1d4e990db8`). TV reclaim; explore/allocate; MET exercise; reading/learning; no longevity promises; **indexable false**; pillar null. Fixture 3×7 stop → 21 h/wk, 1092 h/yr, ~218.4 books.
 > **2026-12-03 The Witcher Calculator:** `/tools/the-witcher-calculator` (`WitcherCalculator`, catalog `6af46f19a27d8d1d4e990db7`). Books-only reading planner; orders; weekday schedule; progress; unofficial disclaimer; **indexable false**; pillar null. Fixture 970 pages @ 2 min/page / 60 min/day → 33 days.
 > **2026-12-03 Tent Size Calculator:** `/tools/tent-size-calculator` (`TentSizeCalculator`, catalog `6af46f19a27d8d1d4e990db5`). Seating factors; bars/buffets/waiters; dance/stage/extras; contingency; example tent catalog; **indexable false**; pillar null. Fixture 50 banquet + service → 820 sq ft → 30×30 ft.
 > **2026-12-03 Social Media Time Alternatives Calculator:** `/tools/social-media-time-alternatives-calculator` (`SocialMediaTimeAlternativesCalculator`, catalog `6af46f19a27d8d1d4e990db3`). Check-in/direct usage; reclaim %; reading/project/fitness/language/guitar/custom allocations; **indexable false**; pillar null. Fixture 8×7×30d@50% → 28h total, 14h reclaim, 336 pages / 1.34 books.

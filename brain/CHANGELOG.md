@@ -1,3 +1,7 @@
+## 2026-12-03 — TV Alternatives Calculator
+
+Screenshot-first Everyday Life tool (`TVAlternativesCalculator`, slug `tv-alternatives-calculator`, catalog `6af46f19a27d8d1d4e990db8`, pillar null). Daily hours × days; stop/hours/% reclaim; explore vs allocate; cycling + walk/jog/run MET calories (incremental vs ~1.3 TV MET); illustrative 7700 kcal/kg energy-equiv; reading/learning; educational health note (no longevity years); guide/30 FAQs. Fixture: 3×7 stop → 21 h/wk, 1,092 h/yr, 45.5 days, ~218.4 books. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — The Witcher Calculator
 
 Screenshot-first Everyday Life tool (`WitcherCalculator`, slug `the-witcher-calculator`, catalog `6af46f19a27d8d1d4e990db7`, pillar null). Books-only; nine core titles with illustrative page estimates; publication/chronological/short-stories/main-saga/custom orders; min/page presets; weekday schedule + break days; completed/partial progress; per-book timeline; CSS charts; unofficial fan disclaimer; guide/30 FAQs. Fixture: 970 pages × 2 min × 60 min/day → 33 days. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

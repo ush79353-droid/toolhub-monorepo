@@ -8027,6 +8027,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.WitcherCalculator,
     })),
   ),
+  TVAlternativesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/tv-alternatives/TVAlternativesCalculator'
+    ).then((mod) => ({
+      default: mod.TVAlternativesCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
