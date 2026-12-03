@@ -1,3 +1,7 @@
+## 2026-12-03 — Hours and Minutes Calculator
+
+Screenshot-first Everyday Life tool (`HoursAndMinutesCalculator`, slug `hours-and-minutes-calculator`, catalog `6af46f18a27d8d1d4e990d39`, pillar null). Number-of-rows selector (1–10, default 3); per-row hours + minutes (0–59); auto integer-minute total with carry; independent Converter accordion; Share/Reload/Clear; guide/33 FAQs. Fixture: 2h30+1h45+3h20 = 7h 35m. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Hours Calculator
 
 Screenshot-first Everyday Life tool (`HoursCalculator`, slug `hours-calculator`, catalog `6af46f18a27d8d1d4e990d3a`, pillar null). Five modes: add hours, convert units, between times (default), weekly schedule with breaks, pause/resume timer; overnight support; guide/35 FAQs. Fixture: 09:00–17:30 = 8h 30m / 8.25 decimal. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

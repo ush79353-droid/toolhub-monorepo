@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-03 Hours and Minutes Calculator:** `/tools/hours-and-minutes-calculator` (`HoursAndMinutesCalculator`, catalog `6af46f18a27d8d1d4e990d39`, pillar null). Dynamic rows 1–10 (default 3); hours + minutes (0–59); integer-minute total + Converter accordion; guide/33 FAQs; **indexable false**. Fixture 2h30+1h45+3h20 = 7h 35m.
 > **2026-12-03 Hours Calculator:** `/tools/hours-calculator` (`HoursCalculator`, catalog `6af46f18a27d8d1d4e990d3a`, pillar null). Modes: add, convert, between (default), weekly, timer; overnight + breaks; guide/35 FAQs; **indexable false**. Fixture 09:00–17:30 = 8h 30m.
 > **2026-12-03 Half Birthday Calculator:** `/tools/half-birthday-calculator` (`HalfBirthdayCalculator`, catalog `6af46f18a27d8d1d4e990cec`, Birthday pillar `6af451d4a27d8d1d4e98f9fb`). DOB + 6 calendar months; next half + next birthday; Feb end clamp; guide/35 FAQs; **indexable false**. Fixture Mar 15 → Sep 15 half.
 > **2026-12-03 Every Second Calculator:** `/tools/every-second-calculator` (`EverySecondCalculator`, catalog `6af46f18a27d8d1d4e990d37`, pillar null). 7 categories / ~33 reference-rate projections; shared 250ms ticker; guide/35 FAQs; **indexable false**. Not a live feed.

@@ -346,6 +346,7 @@ Protected by `admin/(dashboard)/layout.tsx` (`export const dynamic = 'force-dyna
 - `src/tools/calculators/mbps/`: Mbps Calculator (`MbpsCalculator`, slug `mbps-calculator`). Mbps↔MB/s and SI bit/byte rates via bits/s; accordions; examples; guide; unit tests.
 - `src/tools/calculators/military-time/`: Military Time Converter (`MilitaryTimeConverter`, slug `military-time-converter`). Military↔12-hour; HHMM/HH:MM; AM/PM; charts; guide; unit tests.
 - `src/tools/calculators/time-zones/`: Time Zones Converter (`TimeZonesConverter`, slug `time-zones-converter`). IANA instant conversion; eastern/western accordions; add-city search; DST; 12/24-hour display; guide; unit tests.
+- `src/tools/calculators/hours-and-minutes/`: Hours and Minutes Calculator (`HoursAndMinutesCalculator`, slug `hours-and-minutes-calculator`). Dynamic 1–10 rows; hours + minutes (0–59); integer-minute total; Converter accordion; guide; unit tests.
 - `src/tools/calculators/minutes-to-hours/`: Minutes to Hours Converter (`MinutesToHoursConverter`, slug `minutes-to-hours-converter`). Hours/minutes/seconds + HH:MM:SS duration; negatives; >24h; guide; unit tests.
 - `src/tools/calculators/years-to-decades/`: Years to Decades Calculator (`YearsToDecadesCalculator`, slug `years-to-decades-calculator`). Bidirectional years↔decades (÷/× 10); DecimalValue; negatives; guide; unit tests.
 - `src/tools/calculators/time-unit/`: Time Unit Converter (`TimeUnitConverter`, slug `time-unit-converter`). Years–seconds plus extra units; 365.25-day average year; DecimalValue seconds; guide; unit tests.
