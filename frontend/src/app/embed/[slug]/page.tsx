@@ -158,6 +158,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'chronological-age-calculator',
   'korean-age-calculator',
   'leap-year-calculator',
+  'lunar-age-calculator',
   'date-calculator',
   'date-to-date-calculator',
   'day-counter',

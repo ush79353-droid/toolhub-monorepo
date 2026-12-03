@@ -1,3 +1,7 @@
+## 2026-12-03 — Lunar Age Calculator
+
+Screenshot-first Everyday Life / Age-pillar tool (`LunarAgeCalculator`, slug `lunar-age-calculator`, catalog `6af46f18a27d8d1d4e990ccd`, pillar `6af451d4a27d8d1d4e98f9f7`). Chinese vs Hijri radios; simplified Chinese age (+1/+2 with CNY checkbox) and birth-date relatedYear mode; Hijri completed years via Intl Umm al-Qura; no new deps; guide/32 FAQs. Fixture: 24 + CNY → 25. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Leap Year Calculator
 
 Screenshot-first Everyday Life tool (`LeapYearCalculator`, slug `leap-year-calculator`, catalog `6af46f18a27d8d1d4e990d3f`, pillar null). Collapsible single-year checker + inclusive range; Gregorian ÷4/100/400 via shared `age/isLeapYear`; next leap, 365/366, Feb 28/29; capped leap list with exact O(1) count; guide/32 FAQs. Fixtures: 2024 leap, 1900 common, 2000–2030 = 8. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
