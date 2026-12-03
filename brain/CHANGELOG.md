@@ -1,3 +1,7 @@
+## 2026-12-03 — Day of the Year Calculator
+
+Screenshot-first Everyday Life tool (`DayOfTheYearCalculator`, slug `day-of-the-year-calculator`, catalog `6af46f18a27d8d1d4e990d32`, pillar null). Present local date panel; selected-date ordinal day, remaining, leap, progress bar; guide/35 FAQs. Fixture: 2026-12-24 = day 358 / 7 remaining. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Day Counter
 
 Screenshot-first Everyday Life tool (`DayCounterCalculator`, slug `day-counter`, catalog `6af46f18a27d8d1d4e990d30`, pillar null). From/To; inclusive/exclusive ranges; unit selector; Working Time weekdays + manual holidays; Custom excluded dates with dedupe; guide/35 FAQs. Fixture: 2027-01-04→08 Mon–Fri exclusive = 4 days. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

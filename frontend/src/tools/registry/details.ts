@@ -2207,6 +2207,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),
+  DayOfTheYearCalculator: () =>
+    import('@/tools/calculators/day-of-the-year/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

@@ -1362,6 +1362,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',
+  'DayOfTheYearCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',
