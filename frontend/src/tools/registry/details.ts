@@ -2209,6 +2209,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   CalendarCalculator: () => import('@/tools/calculators/calendar/detail'),
   ChronologicalAgeCalculator: () =>
     import('@/tools/calculators/chronological-age/detail'),
+  KoreanAgeCalculator: () => import('@/tools/calculators/korean-age/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

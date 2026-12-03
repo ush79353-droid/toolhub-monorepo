@@ -1,3 +1,7 @@
+## 2026-12-03 — Korean Age Calculator
+
+Screenshot-first Everyday Life / Age-pillar tool (`KoreanAgeCalculator`, slug `korean-age-calculator`, catalog `6af46f18a27d8d1d4e990ccc`, pillar `6af451d4a27d8d1d4e98f9f7`). Methods: birth year (current − birth + 1) or international age + 1; collapsible method radios; traditional Korean age labeling + June 2023 legal note; culture SVG; guide/32 FAQs. Fixture: 2026−2000+1 = 27. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Hours and Minutes Calculator
 
 Screenshot-first Everyday Life tool (`HoursAndMinutesCalculator`, slug `hours-and-minutes-calculator`, catalog `6af46f18a27d8d1d4e990d39`, pillar null). Number-of-rows selector (1–10, default 3); per-row hours + minutes (0–59); auto integer-minute total with carry; independent Converter accordion; Share/Reload/Clear; guide/33 FAQs. Fixture: 2h30+1h45+3h20 = 7h 35m. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

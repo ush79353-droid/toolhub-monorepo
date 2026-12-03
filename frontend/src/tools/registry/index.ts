@@ -8207,6 +8207,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ChronologicalAgeCalculator,
     })),
   ),
+  KoreanAgeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/korean-age/KoreanAgeCalculator'
+    ).then((mod) => ({
+      default: mod.KoreanAgeCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
