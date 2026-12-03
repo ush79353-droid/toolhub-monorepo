@@ -1350,6 +1350,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ToothpasteCalculator',
   'EightHourShiftCalculator',
   'AddTimeCalculator',
+  'AgeCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

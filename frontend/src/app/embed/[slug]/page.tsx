@@ -144,6 +144,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'toothpaste-calculator',
   '8-hour-shift-calculator',
   'add-time-calculator',
+  'age-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

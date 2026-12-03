@@ -1,3 +1,7 @@
+## 2026-12-03 — Age Calculator
+
+Screenshot-first Everyday Life tool (`AgeCalculator`, slug `age-calculator`, catalog `6af46f18a27d8d1d4e990cbf`, pillar `6af451d4a27d8d1d4e98f9f7`). Calendar exact age (Y/M/D day-borrow); total days/weeks/hours/minutes/seconds (date-only×24); inclusive end-date on totals only; next birthday + Feb 29→Mar 1 non-leap anniversary; weekday; optional tropical zodiac; guide/35 FAQs. Fixture: 1998-06-15 → 2026-11-27 = 28y 5m 12d. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Add Time Calculator
 
 Screenshot-first Everyday Life tool (`AddTimeCalculator`, slug `add-time-calculator`, catalog `6af46f18a27d8d1d4e990d22`, pillar null). Multi-row hours/minutes/seconds duration addition via integer seconds; normalize without 24h wrap; result format HMS / decimal hours / minutes / seconds; dynamic breakdown; add/remove rows (min 2, max 20); optional unit converter; guide/30 FAQs. Fixture: 2h 35m 40s + 1h 45m 30s → 4h 21m 10s (15,670 s). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
