@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-03 Quarantine Silver Lining Calculator:** `/tools/quarantine-silver-lining-calculator` (`QuarantineSilverLiningCalculator`, catalog `6af46f19a27d8d1d4e990daf`). Time/financial/ecological commute-avoidance; car/transit; hardship disclaimer; **indexable false**; pillar null. Fixture 8wk×5d → 40 days, 40h, 1200 km, 180 kg CO₂, $280 parking+toll.
 > **2026-12-03 Podcast Calculator – Kill Your Dead Time:** `/tools/podcast-calculator-kill-your-dead-time` (`PodcastDeadTimeCalculator`, catalog `6af46f19a27d8d1d4e990daa`). Activities/efficiency/playback; episode capacity; **indexable false**; pillar null. Fixture 120@75%/1.5× → 21 eps/wk.
 > **2026-12-03 Pig Latin Translator:** `/tools/pig-latin-translator` (`PigLatinTranslator`, catalog `6af46f19a27d8d1d4e990da9`). Clusters + vowel suffixes; live translate; copy/download; **indexable false**; pillar null. Fixture Hello… → Ellohay orldway….
 > **2026-12-03 Star Wars Marathon Calculator:** `/tools/star-wars-marathon-calculator` (`StarWarsMarathonCalculator`, catalog `6af46f19a27d8d1d4e990db4`). Movies + series catalog; viewing orders; continuous/daily; breaks/sleep; schedule/progress; **indexable false**; pillar null. Fixture Skywalker theatrical 1,226 min.

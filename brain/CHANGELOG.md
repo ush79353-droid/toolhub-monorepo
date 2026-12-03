@@ -1,3 +1,7 @@
+## 2026-12-03 — Quarantine Silver Lining Calculator
+
+Screenshot-first Everyday Life tool (`QuarantineSilverLiningCalculator`, slug `quarantine-silver-lining-calculator`, catalog `6af46f19a27d8d1d4e990daf`, pillar null). Benefit toggles (time/financial/ecological); duration days/weeks/months/years (365.2425); commute method; car/transit details; congestion fuel multiplier; fuel L/100 km + g CO₂/km; net savings with home costs; CSS bar charts; hardship disclaimer; guide/30 FAQs. Fixture: 8 weeks × 5 days → 40 days, 40 h, 1,200 km, 180 kg CO₂, $280 parking+toll. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Podcast Calculator – Kill Your Dead Time
 
 Screenshot-first Everyday Life tool (`PodcastDeadTimeCalculator`, slug `podcast-calculator-kill-your-dead-time`, catalog `6af46f19a27d8d1d4e990daa`, pillar null). Daily activities + custom rows; efficiency; episode length; playback; listening days (no double frequency); content vs clock time; episode equivalents/complete; CSS breakdown charts; 365.2425-year model; safety notes; guide/30 FAQs. Fixture: 120@75%/1.5×/45m → 21 episodes/week. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

@@ -8003,6 +8003,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PodcastDeadTimeCalculator,
     })),
   ),
+  QuarantineSilverLiningCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/quarantine-silver-lining/QuarantineSilverLiningCalculator'
+    ).then((mod) => ({
+      default: mod.QuarantineSilverLiningCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

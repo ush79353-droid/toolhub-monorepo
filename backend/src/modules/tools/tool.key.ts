@@ -1330,6 +1330,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'StarWarsMarathonCalculator',
   'PigLatinTranslator',
   'PodcastDeadTimeCalculator',
+  'QuarantineSilverLiningCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

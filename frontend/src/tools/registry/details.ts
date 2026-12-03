@@ -2155,6 +2155,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/pig-latin/detail'),
   PodcastDeadTimeCalculator: () =>
     import('@/tools/calculators/podcast-dead-time/detail'),
+  QuarantineSilverLiningCalculator: () =>
+    import('@/tools/calculators/quarantine-silver-lining/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>
