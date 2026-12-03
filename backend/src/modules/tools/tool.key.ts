@@ -1331,6 +1331,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PigLatinTranslator',
   'PodcastDeadTimeCalculator',
   'QuarantineSilverLiningCalculator',
+  'SocialMediaTimeAlternativesCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

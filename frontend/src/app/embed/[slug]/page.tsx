@@ -125,6 +125,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'pig-latin-translator',
   'podcast-calculator-kill-your-dead-time',
   'quarantine-silver-lining-calculator',
+  'social-media-time-alternatives-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',

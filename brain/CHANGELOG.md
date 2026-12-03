@@ -1,3 +1,7 @@
+## 2026-12-03 — Social Media Time Alternatives Calculator
+
+Screenshot-first Everyday Life tool (`SocialMediaTimeAlternativesCalculator`, slug `social-media-time-alternatives-calculator`, catalog `6af46f19a27d8d1d4e990db3`, pillar null). Check-in vs direct daily usage; period days/weeks/months/years (365.2425); reduction %; multi-activity allocation ≤100%; reading/project/fitness MET/language/guitar/custom; CSS bar charts; non-shaming copy; guide/30 FAQs. Fixture: 8×7 min × 30 days @ 50% → 28 h / 14 h reclaim / 336 pages / 1.34 books. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Quarantine Silver Lining Calculator
 
 Screenshot-first Everyday Life tool (`QuarantineSilverLiningCalculator`, slug `quarantine-silver-lining-calculator`, catalog `6af46f19a27d8d1d4e990daf`, pillar null). Benefit toggles (time/financial/ecological); duration days/weeks/months/years (365.2425); commute method; car/transit details; congestion fuel multiplier; fuel L/100 km + g CO₂/km; net savings with home costs; CSS bar charts; hardship disclaimer; guide/30 FAQs. Fixture: 8 weeks × 5 days → 40 days, 40 h, 1,200 km, 180 kg CO₂, $280 parking+toll. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

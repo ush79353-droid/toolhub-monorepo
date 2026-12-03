@@ -8010,6 +8010,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.QuarantineSilverLiningCalculator,
     })),
   ),
+  SocialMediaTimeAlternativesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/social-media-time-alternatives/SocialMediaTimeAlternativesCalculator'
+    ).then((mod) => ({
+      default: mod.SocialMediaTimeAlternativesCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
