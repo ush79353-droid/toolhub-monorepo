@@ -8417,6 +8417,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.EverySecondCalculator,
     })),
   ),
+  OneTwentyDayCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/one-twenty-day/OneTwentyDayCalculator'
+    ).then((mod) => ({
+      default: mod.OneTwentyDayCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

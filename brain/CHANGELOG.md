@@ -1,3 +1,7 @@
+## 2026-12-04 — 120 Day Calculator
+
+Screenshot-first Everyday Life tool (`OneTwentyDayCalculator`, slug `120-day-calculator`, catalog `6af46f18a27d8d1d4e990d17`, pillar null). Default 120 days; weeks/months/years; inclusive/exclusive; forward/reverse via From/To; reuses hundred-day UTC civil dates + calendar month/year; guide/FAQs. Fixture Mar 1 2023 +120 exclusive → Jun 29 2023. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Well Volume Calculator
 
 Screenshot-first Everyday Life tool (`WellVolumeCalculator`, slug `well-volume-calculator`, catalog `6af46f19a27d8d1d4e990ea1`, pillar null). Diameter/total/static depth; water vs geometric volume; 3× water; length+volume units; SVG diagram; guide/FAQs. Fixture 0.2×30−10 → ~0.6283 m³. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

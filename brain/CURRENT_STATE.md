@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-04 120 Day Calculator:** `/tools/120-day-calculator` (`OneTwentyDayCalculator`, catalog `6af46f18a27d8d1d4e990d17`, pillar null). Default 120 days; weeks/months/years; inclusive/exclusive; forward/reverse; UTC civil dates; guide/FAQs; **indexable false**. Fixture 2023-03-01 +120 exclusive → 2023-06-29.
 > **2026-12-04 Well Volume Calculator:** `/tools/well-volume-calculator` (`WellVolumeCalculator`, catalog `6af46f19a27d8d1d4e990ea1`, pillar null). Cylindrical water column Vw=πD²/4×(Ht−Hs); 3×Vw; geometric Vt; m³/L/gal/ft³; SVG diagram; guide/FAQs; **indexable false**. Fixture D0.2 Ht30 Hs10 → ~0.6283 m³.
 > **2026-12-04 TikTok Time Alternatives Calculator:** `/tools/tiktok-time-alternatives-calculator` (`TikTokTimeAlternativesCalculator`, catalog `6af46f18a27d8d1d4e990d4c`, pillar null). Habit→language/MET activity/alt content; month 30.4375 / year 365.25; guide/FAQs; **indexable false**. Fixture 3×25 min/day → 75 min/day.
 > **2026-12-04 Picture Frame Calculator:** `/tools/picture-frame-calculator` (`PictureFrameCalculator`, catalog `6af46f19a27d8d1d4e990e9c`, pillar null). Picture/Collage modes; mat margins + moulding + clearances; length units mm–ft; SVG diagrams; guide/FAQs; **indexable false**. Fixture 8×10 +2 mat +0.75 moulding → 13.5×15.5.

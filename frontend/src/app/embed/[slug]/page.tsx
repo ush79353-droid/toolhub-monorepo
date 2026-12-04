@@ -187,6 +187,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'day-counter',
   'day-of-the-year-calculator',
   'every-second-calculator',
+  '120-day-calculator',
   'belt-size-calculator',
   'bikini-calculator',
   'bra-size-calculator',
