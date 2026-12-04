@@ -1,3 +1,7 @@
+## 2026-12-04 — Picture Frame Calculator
+
+Screenshot-first Everyday Life tool (`PictureFrameCalculator`, slug `picture-frame-calculator`, catalog `6af46f19a27d8d1d4e990e9c`, pillar null). Picture + collage grid modes; mat/moulding/clearance stack; mm/cm/m/in/ft via inch factors; SVG diagrams; guide/FAQs. Fixture 8×10+2+0.75 → 13.5×15.5. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Cost of Having a Baby Calculator
 
 Screenshot-first Everyday Life tool (`CostOfHavingABabyCalculator`, slug `cost-of-having-a-baby-calculator`, catalog `6af46f19a27d8d1d4e990e8e`, pillar null). Planning questionnaire (child count does **not** multiply); nursery/feeding/bath/transportation/other with per-line CurrencySelect + ADR-021 normalize; In total + SVG pie; guide/FAQs. Fixture 500+250+100+600+50 → 1500. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

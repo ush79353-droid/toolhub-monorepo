@@ -1372,6 +1372,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'MonthCalculator',
   'MoonPhaseCalculator',
   'PalindromeDateCalculator',
+  'PictureFrameCalculator',
   'ReverseTimeCalculator',
   'SiderealTimeCalculator',
   'SubtractTimeCalculator',

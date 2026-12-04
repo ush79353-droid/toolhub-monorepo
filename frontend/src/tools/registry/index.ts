@@ -8271,6 +8271,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PalindromeDateCalculator,
     })),
   ),
+  PictureFrameCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/picture-frame/PictureFrameCalculator'
+    ).then((mod) => ({
+      default: mod.PictureFrameCalculator,
+    })),
+  ),
   ReverseTimeCalculator: lazyTool(() =>
     import('@/tools/calculators/reverse-time/ReverseTimeCalculator').then(
       (mod) => ({
