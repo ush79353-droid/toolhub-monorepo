@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-04 Blood Sugar Converter:** `/tools/blood-sugar-converter` (`BloodSugarConverter`, catalog `6af46f12a27d8d1d4e99034c`). mg/dL↔mmol/L ×18.018; two-way live; **No FX**; **indexable false**.
 > **2026-12-04 Berg Balance Test Calculator:** `/tools/berg-balance-test-calculator` (`BergBalanceTestCalculator`, catalog `6af46f12a27d8d1d4e990344`). 14-item BBS 0–56; educational fall-risk bands; **No FX**; **indexable false**.
 > **2026-12-04 Beighton Score Calculator:** `/tools/beighton-score-calculator` (`BeightonScoreCalculator`, catalog `6af46f12a27d8d1d4e990343`). Nine binary maneuvers 0–9; Yes/No distinct from Select; ≥4 educational note; **No FX**; **indexable false**.
 > **2026-12-04 BASDAI Score Calculator:** `/tools/basdai-score-calculator` (`BasdaiScoreCalculator`, catalog `6af46f12a27d8d1d4e990342`). Garrett 1994 formula; six 0–10 items; ≥4 educational band; **No FX**; **indexable false**. Fixture mixed → 5.2.

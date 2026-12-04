@@ -138,6 +138,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  BloodSugarConverter: lazyTool(() =>
+    import(
+      '@/tools/calculators/blood-sugar-converter/BloodSugarConverter'
+    ).then((mod) => ({
+      default: mod.BloodSugarConverter,
+    })),
+  ),
   CageCalculator: lazyTool(() =>
     import('@/tools/calculators/cage/CageCalculator').then((mod) => ({
       default: mod.CageCalculator,

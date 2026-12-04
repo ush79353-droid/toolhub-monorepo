@@ -1,3 +1,7 @@
+## 2026-12-04 — Blood Sugar Converter
+
+Shipped `/tools/blood-sugar-converter` (`BloodSugarConverter`, Mongo `6af46f12a27d8d1d4e99034c`): two-way mg/dL↔mmol/L using ×18.018; unit-switch preserves quantity. Activated; **indexable** preserved false.
+
 ## 2026-12-04 — Berg Balance Test Calculator
 
 Shipped `/tools/berg-balance-test-calculator` (`BergBalanceTestCalculator`, Mongo `6af46f12a27d8d1d4e990344`): 14 Berg tasks × 0–4 = 0–56; educational fall-risk bands; total only when complete. Activated; **indexable** preserved false.
