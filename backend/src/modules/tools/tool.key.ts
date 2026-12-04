@@ -1395,6 +1395,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ClockDurationCalculator',
   'CostOfHavingABabyCalculator',
   'CostPerMileCalculator',
+  'PricePerAcreCalculator',
   'CostPerMinuteCalculator',
   'CountHoursCalculator',
   'CountdownCalculator',

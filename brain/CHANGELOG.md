@@ -1,3 +1,7 @@
+## 2026-12-04 — Price per Acre Calculator
+
+Screenshot-first Everyday Life tool (`PricePerAcreCalculator`, slug `price-per-acre-calculator`, catalog `6af46f19a27d8d1d4e990e78` (brief truncated `…14e990e78`), pillar null). Dual land Option A/B; acres/sqft/sqm/ha/sqyd → acres; PPA = cost÷acres; Which one is cheaper; same-currency denomination (no FX). Fixture 26 ac · $309,900 = $11,919.23; 18 ac · $247,500 = $13,750; A saves ≈ $1,830.77/ac. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Pregnancy Countdown Calculator
 
 Screenshot-first Everyday Life tool (`PregnancyCountdownCalculator`, slug `pregnancy-countdown-calculator`, catalog `6af46f18a27d8d1d4e990cd7` (brief truncated `…14e990cd7`), Countdown pillar `6af451d4a27d8d1d4e98f9f8`). From=LMP / To=EDD; LMP+280 or direct due-date countdown; gestational weeks+days; progress vs 280; overdue without negative remaining. Fixture Jan1 2024 → Oct7 2024; Mar1 2023 → Dec6 2023. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

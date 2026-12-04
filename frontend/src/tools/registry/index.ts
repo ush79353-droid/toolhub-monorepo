@@ -8436,6 +8436,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CostPerMileCalculator,
     })),
   ),
+  PricePerAcreCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/price-per-acre/PricePerAcreCalculator'
+    ).then((mod) => ({
+      default: mod.PricePerAcreCalculator,
+    })),
+  ),
   CostPerMinuteCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/cost-per-minute/CostPerMinuteCalculator'

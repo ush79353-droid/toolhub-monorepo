@@ -2270,6 +2270,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/cost-of-having-a-baby/detail'),
   CostPerMileCalculator: () =>
     import('@/tools/calculators/cost-per-mile/detail'),
+  PricePerAcreCalculator: () =>
+    import('@/tools/calculators/price-per-acre/detail'),
   CostPerMinuteCalculator: () =>
     import('@/tools/calculators/cost-per-minute/detail'),
   CountHoursCalculator: () =>
