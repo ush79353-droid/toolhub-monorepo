@@ -1,3 +1,7 @@
+## 2026-12-04 — CSS Aspect Ratio Calculator
+
+Screenshot-first Everyday Life tool (`CssAspectRatioCalculator`, slug `css-aspect-ratio-calculator`, catalog `6af46f18a27d8d1d4e990cdf` (brief OCR `…19…990cdf`), pillar `6af451d4a27d8d1d4e98f9f9`). Presets (4K/HD 16:9 default) + custom; bidirectional width/height; CSS `aspect-ratio` snippet; nested SVG frames; guide/FAQs. Fixture 1920→1080; 1600×1200→4:3; 1500×1000→3:2. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Carat Weight Calculator
 
 Screenshot-first Everyday Life tool (`CaratWeightCalculator`, slug `carat-weight-calculator`, catalog `6af46f19a27d8d1d4e990ece` (brief OCR `…14e990ece`), pillar null). 10 diamond shapes; round D²×H×0.0061; fancy L×W×H×coeff; girdle/culet/correction; ct↔g/mg; SVG illustration; guide/FAQs. Fixture 6.5×3.9 = 1.0051275 ct; 5×3 = 0.4575 ct; oval 8×6×3.6. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
