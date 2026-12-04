@@ -31,6 +31,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   AuditScoreCalculator: () => import('@/tools/calculators/audit-score/detail'),
   AutoLeaseCalculator: () => import('@/tools/calculators/auto-lease/detail'),
   AutoLoanCalculator: () => import('@/tools/calculators/auto-loan/detail'),
+  BasdaiScoreCalculator: () =>
+    import('@/tools/calculators/basdai-score/detail'),
   CageCalculator: () => import('@/tools/calculators/cage/detail'),
   CaliforniaOvertimeCalculator: () =>
     import('@/tools/calculators/california-overtime/detail'),

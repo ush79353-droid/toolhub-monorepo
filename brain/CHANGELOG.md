@@ -1,3 +1,7 @@
+## 2026-12-04 — BASDAI Score Calculator
+
+Shipped `/tools/basdai-score-calculator` (`BasdaiScoreCalculator`, Mongo `6af46f12a27d8d1d4e990342`): Garrett et al. 1994 BASDAI = (Q1+Q2+Q3+Q4+(Q5+Q6)/2)/5; six 0–10 selects; ≥4 educational note. Activated; **indexable** preserved false.
+
 ## 2026-12-04 — Aldrete Score Calculator
 
 Shipped `/tools/aldrete-score-calculator` (`AldreteScoreCalculator`, Mongo `6af46f12a27d8d1d4e990341`): original 1970 color-based five-category recovery score (0–10), not SpO₂-modified; live selects; discharge disclaimer. Activated; **indexable** preserved false.

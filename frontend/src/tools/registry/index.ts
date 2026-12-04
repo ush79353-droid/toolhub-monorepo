@@ -117,6 +117,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AutoLoanCalculator,
     })),
   ),
+  BasdaiScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/basdai-score/BasdaiScoreCalculator').then(
+      (mod) => ({
+        default: mod.BasdaiScoreCalculator,
+      }),
+    ),
+  ),
   CageCalculator: lazyTool(() =>
     import('@/tools/calculators/cage/CageCalculator').then((mod) => ({
       default: mod.CageCalculator,
