@@ -8473,6 +8473,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AddDaysCalculator,
     })),
   ),
+  AddMinutesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/add-minutes/AddMinutesCalculator'
+    ).then((mod) => ({
+      default: mod.AddMinutesCalculator,
+    })),
+  ),
   AddingHoursAndMinutesCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/adding-hours-and-minutes/AddingHoursAndMinutesCalculator'

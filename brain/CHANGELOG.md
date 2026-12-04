@@ -1,3 +1,7 @@
+## 2026-12-04 — Add Minutes Calculator
+
+Screenshot-first Everyday Life tool (`AddMinutesCalculator`, slug `add-minutes-calculator`, catalog `6af46f18a27d8d1d4e990d21`, pillar null). Auto-growing 2–20 rows; per-row unit/sign; result unit selector; integer-second base; guide/FAQs. Fixture 42+16 → 58 min. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Adding Hours and Minutes Calculator
 
 Screenshot-first Everyday Life tool (`AddingHoursAndMinutesCalculator`, slug `adding-hours-and-minutes-calculator`, catalog `6af46f18a27d8d1d4e990d23`, pillar null). Dynamic 1–20 hour/minute rows with per-row sign; integer-minute sum; no 24h wrap; guide/FAQs. Fixture 2h30m+1h45m → 4h15m. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

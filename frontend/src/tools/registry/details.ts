@@ -2270,6 +2270,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   SixtyDayCalculator: () => import('@/tools/calculators/sixty-day/detail'),
   SixMonthCalculator: () => import('@/tools/calculators/six-month/detail'),
   AddDaysCalculator: () => import('@/tools/calculators/add-days/detail'),
+  AddMinutesCalculator: () => import('@/tools/calculators/add-minutes/detail'),
   AddingHoursAndMinutesCalculator: () =>
     import('@/tools/calculators/adding-hours-and-minutes/detail'),
   TotalAssetTurnoverCalculator: () =>
