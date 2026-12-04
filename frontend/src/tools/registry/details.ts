@@ -35,6 +35,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/basdai-score/detail'),
   BeightonScoreCalculator: () =>
     import('@/tools/calculators/beighton-score/detail'),
+  BergBalanceTestCalculator: () =>
+    import('@/tools/calculators/berg-balance/detail'),
   CageCalculator: () => import('@/tools/calculators/cage/detail'),
   CaliforniaOvertimeCalculator: () =>
     import('@/tools/calculators/california-overtime/detail'),

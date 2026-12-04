@@ -1,3 +1,7 @@
+## 2026-12-04 — Berg Balance Test Calculator
+
+Shipped `/tools/berg-balance-test-calculator` (`BergBalanceTestCalculator`, Mongo `6af46f12a27d8d1d4e990344`): 14 Berg tasks × 0–4 = 0–56; educational fall-risk bands; total only when complete. Activated; **indexable** preserved false.
+
 ## 2026-12-04 — Beighton Score Calculator
 
 Shipped `/tools/beighton-score-calculator` (`BeightonScoreCalculator`, Mongo `6af46f12a27d8d1d4e990343`): nine binary Beighton maneuvers (0–9); Yes/No distinct from unanswered; ≥4 educational note; age/criteria disclaimer. Activated; **indexable** preserved false.

@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-04 Berg Balance Test Calculator:** `/tools/berg-balance-test-calculator` (`BergBalanceTestCalculator`, catalog `6af46f12a27d8d1d4e990344`). 14-item BBS 0–56; educational fall-risk bands; **No FX**; **indexable false**.
 > **2026-12-04 Beighton Score Calculator:** `/tools/beighton-score-calculator` (`BeightonScoreCalculator`, catalog `6af46f12a27d8d1d4e990343`). Nine binary maneuvers 0–9; Yes/No distinct from Select; ≥4 educational note; **No FX**; **indexable false**.
 > **2026-12-04 BASDAI Score Calculator:** `/tools/basdai-score-calculator` (`BasdaiScoreCalculator`, catalog `6af46f12a27d8d1d4e990342`). Garrett 1994 formula; six 0–10 items; ≥4 educational band; **No FX**; **indexable false**. Fixture mixed → 5.2.
 > **2026-12-04 Aldrete Score Calculator:** `/tools/aldrete-score-calculator` (`AldreteScoreCalculator`, catalog `6af46f12a27d8d1d4e990341`). Original 1970 five-category 0–10 score (not SpO₂-modified); live selects; **No FX**; **indexable false**. Fixtures all-2→10, all-0→0.

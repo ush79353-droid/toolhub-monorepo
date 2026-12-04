@@ -131,6 +131,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  BergBalanceTestCalculator: lazyTool(() =>
+    import('@/tools/calculators/berg-balance/BergBalanceTestCalculator').then(
+      (mod) => ({
+        default: mod.BergBalanceTestCalculator,
+      }),
+    ),
+  ),
   CageCalculator: lazyTool(() =>
     import('@/tools/calculators/cage/CageCalculator').then((mod) => ({
       default: mod.CageCalculator,
