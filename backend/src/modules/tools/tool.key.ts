@@ -1398,6 +1398,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PricePerAcreCalculator',
   'PricePerLinearFootCalculator',
   'PricePerOunceCalculator',
+  'PricePerPoundCalculator',
   'CostPerMinuteCalculator',
   'CountHoursCalculator',
   'CountdownCalculator',
