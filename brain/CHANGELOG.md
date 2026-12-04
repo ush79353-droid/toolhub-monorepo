@@ -1,3 +1,7 @@
+## 2026-12-04 — Adding Hours and Minutes Calculator
+
+Screenshot-first Everyday Life tool (`AddingHoursAndMinutesCalculator`, slug `adding-hours-and-minutes-calculator`, catalog `6af46f18a27d8d1d4e990d23`, pillar null). Dynamic 1–20 hour/minute rows with per-row sign; integer-minute sum; no 24h wrap; guide/FAQs. Fixture 2h30m+1h45m → 4h15m. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Add Days Calculator
 
 Screenshot-first Everyday Life tool (`AddDaysCalculator`, slug `add-days-calculator`, catalog `6af46f18a27d8d1d4e990d20`, pillar null). Arbitrary signed day durations (0/negative allowed); include-end; forward/reverse/difference; Working/Custom time; guide/FAQs. Fixture Jan 1 2024 +366 → Jan 1 2025. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

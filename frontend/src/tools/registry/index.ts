@@ -8473,6 +8473,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AddDaysCalculator,
     })),
   ),
+  AddingHoursAndMinutesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/adding-hours-and-minutes/AddingHoursAndMinutesCalculator'
+    ).then((mod) => ({
+      default: mod.AddingHoursAndMinutesCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

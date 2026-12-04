@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-04 Adding Hours and Minutes Calculator:** `/tools/adding-hours-and-minutes-calculator` (`AddingHoursAndMinutesCalculator`, catalog `6af46f18a27d8d1d4e990d23`, pillar null). Dynamic 1–20 hour/minute rows; per-row sign; integer-minute sum; no 24h wrap; guide/FAQs; **indexable false**. Fixture 2h30m+1h45m → 4h15m.
 > **2026-12-04 Add Days Calculator:** `/tools/add-days-calculator` (`AddDaysCalculator`, catalog `6af46f18a27d8d1d4e990d20`, pillar null). Arbitrary signed durations (0/negatives); include-end; forward/reverse/difference; Working/Custom time; UTC civil dates; guide/FAQs; **indexable false**. Fixture 2024-01-01 +366 → 2025-01-01.
 > **2026-12-04 6 Month Calculator:** `/tools/6-month-calculator` (`SixMonthCalculator`, catalog `6af46f18a27d8d1d4e990d1c`, pillar null). Default 6 calendar months (not 180 days); include-end; forward/reverse/difference; Working/Custom time; month-end clamp; UTC civil dates; guide/FAQs; **indexable false**. Fixture 2025-06-26 +6 → 2025-12-26.
 > **2026-12-04 60 Day Calculator:** `/tools/60-day-calculator` (`SixtyDayCalculator`, catalog `6af46f18a27d8d1d4e990d1d`, pillar null). Default 60 days; include-end; forward/reverse/difference; UTC civil dates; guide/FAQs; **indexable false**. Fixture 2025-07-01 +60 exclusive → 2025-08-30.
