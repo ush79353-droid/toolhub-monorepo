@@ -1,3 +1,7 @@
+## 2026-12-04 — Time to Hours Calculator
+
+Screenshot-first Everyday Life tool (`TimeToHoursCalculator`, slug `time-to-hours-calculator`, catalog `6af46f18a27d8d1d4e990d52` (brief OCR `…14e9909d52`), pillar null). Clock HMS → decimal hours (H+M/60+S/3600); display 4 dp; step-by-step checkbox; minutes/seconds 0–59 (no overflow normalize). Fixture 2:30:30 → 2.5083 hrs; 2:45:30 → 2.7583 hrs. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Time Between Dates Calculator
 
 Screenshot-first Everyday Life tool (`TimeBetweenDatesCalculator`, slug `time-between-dates-calculator`, catalog `6af46f18a27d8d1d4e990d15` (brief OCR `…14e9909d15`), pillar `6af451d6a27d8d1d4e98fa04`). From/To + Include end date; Time between units seconds–years (H/M/S = days×24/1440/86400); Working Time accordion (weekdays/weekends/holidays); Custom time date exclusions; reverse To before From rejected. Reuses Day Counter UTC math. Fixture Jan1→5 = 4/5 days; Mon–Fri inclusive = 5 working days. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

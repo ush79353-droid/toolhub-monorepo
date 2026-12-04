@@ -1436,6 +1436,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'TimeDifferenceCalculator',
   'TimeDurationCalculator',
   'TimeToDecimalCalculator',
+  'TimeToHoursCalculator',
   'WeekCalculator',
   'WellVolumeCalculator',
   'AudiobookSpeedCalculator',

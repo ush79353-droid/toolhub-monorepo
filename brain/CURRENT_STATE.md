@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-04 Time to Hours Calculator:** `/tools/time-to-hours-calculator` (`TimeToHoursCalculator`, catalog `6af46f18a27d8d1d4e990d52` (brief OCR `…14e9909d52`), pillar null). HMS → decimal hours (4 dp display); step-by-step; min/sec 0–59; **indexable false**. Fixture 2:30:30 → 2.5083 hrs.
 > **2026-12-04 Time Between Dates Calculator:** `/tools/time-between-dates-calculator` (`TimeBetweenDatesCalculator`, catalog `6af46f18a27d8d1d4e990d15` (brief OCR `…14e9909d15`), pillar `6af451d6a27d8d1d4e98fa04`). From/To + include-end; units s–y; Working Time + Custom time; reverse rejected; **indexable false**. Fixture Jan1→5 = 4 exclusive / 5 inclusive.
 > **2026-12-04 Time Adder Calculator:** `/tools/time-adder-calculator` (`TimeAdderCalculator`, catalog `6af46f18a27d8d1d4e990d4d` (brief OCR `…14e9909d4d`), pillar null). 2–20 HMS rows; seconds sum; no 24h wrap; **indexable false**. Fixture 12:30:45 + 15:40:30 = 28:11:15.
 > **2026-12-04 Retirement Countdown Calculator:** `/tools/retirement-countdown-calculator` (`RetirementCountdownCalculator`, catalog `6af46f18a27d8d1d4e990cd8` (brief OCR `…19…9909cd8`), Countdown pillar `6af451d4a27d8d1d4e98f9f8`). From/To datetime; calendar Y/M/D + clock H/M/S; live From tick; past = arrived message; **indexable false**. Fixture Jan1 2026→2036 = 10y; Aug31 2026→Oct31 2035 = 9y 2m.

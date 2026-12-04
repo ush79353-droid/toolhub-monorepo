@@ -8713,6 +8713,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TimeToDecimalCalculator,
     })),
   ),
+  TimeToHoursCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/time-to-hours/TimeToHoursCalculator'
+    ).then((mod) => ({
+      default: mod.TimeToHoursCalculator,
+    })),
+  ),
   WeekCalculator: lazyTool(() =>
     import('@/tools/calculators/week/WeekCalculator').then((mod) => ({
       default: mod.WeekCalculator,
