@@ -8693,6 +8693,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.EvenParityBitCalculator,
     })),
   ),
+  OddParityBitCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/odd-parity-bit/OddParityBitCalculator'
+    ).then((mod) => ({
+      default: mod.OddParityBitCalculator,
+    })),
+  ),
   GraduationByBirthdayCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/graduation-by-birthday/GraduationByBirthdayCalculator'

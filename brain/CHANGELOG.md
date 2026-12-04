@@ -1,3 +1,7 @@
+## 2026-12-04 — Odd Parity Bit Calculator
+
+Screenshot-first Everyday Life tool (`OddParityBitCalculator`, slug `odd-parity-bit-calculator`, catalog `6af46f18a27d8d1d4e990d10`, Parity Calculator pillar `6af451d6a27d8d1d4e98fa03`). Generate/Check modes; binary validation; 1-based left-to-right parity position (matches Even Parity); odd parity P = 1 − (N mod 2); Check extracts bit at position vs expected from data bits; guide/TOC/FAQs. Fixture 1011→0→10110; 1010→1→10101; 110011→1; 0000→1. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — New Year Countdown Calculator
 
 Screenshot-first Everyday Life tool (`NewYearCountdownCalculator`, slug `new-year-countdown-calculator`, catalog `6af46f18a27d8d1d4e990cd6`, Countdown Calculator pillar `6af451d4a27d8d1d4e98f9f8`). From datetime-local (live sync default); dynamic next January 1 00:00:00 local; D/H/M/S from absolute ms; visibility refresh; Happy New Year at last second; guide/TOC/FAQs; related countdown links only to existing routes. Fixture Dec 4 2026 00:00 → Jan 1 2027 = 28d; Jan 1 midnight advances to next year. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
