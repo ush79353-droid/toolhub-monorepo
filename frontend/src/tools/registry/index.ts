@@ -8333,6 +8333,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CostOfHavingABabyCalculator,
     })),
   ),
+  CostPerMileCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/cost-per-mile/CostPerMileCalculator'
+    ).then((mod) => ({
+      default: mod.CostPerMileCalculator,
+    })),
+  ),
   KoreanAgeCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/korean-age/KoreanAgeCalculator'

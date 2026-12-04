@@ -1380,6 +1380,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ChronologicalAgeCalculator',
   'ClockDurationCalculator',
   'CostOfHavingABabyCalculator',
+  'CostPerMileCalculator',
   'KoreanAgeCalculator',
   'LeapYearCalculator',
   'LinearInchesCalculator',
