@@ -225,6 +225,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'age-difference-calculator',
   'age-in-days-calculator',
   'age-in-hours-calculator',
+  'age-in-minutes-calculator',
   'anniversary-calculator',
   'baby-age-calculator',
   'bc-to-ad-calculator',
