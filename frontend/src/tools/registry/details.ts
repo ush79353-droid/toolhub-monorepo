@@ -2394,6 +2394,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   WellVolumeCalculator: () => import('@/tools/calculators/well-volume/detail'),
   AudiobookSpeedCalculator: () =>
     import('@/tools/calculators/audiobook-speed/detail'),
+  PlaybackSpeedCalculator: () =>
+    import('@/tools/calculators/playback-speed/detail'),
   OlgaTokarczukBooksCalculator: () =>
     import('@/tools/calculators/olga-tokarczuk-books/detail'),
   ReadingTimeCalculator: () =>

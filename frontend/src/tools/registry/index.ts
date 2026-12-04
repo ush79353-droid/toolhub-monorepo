@@ -8898,6 +8898,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AudiobookSpeedCalculator,
     })),
   ),
+  PlaybackSpeedCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/playback-speed/PlaybackSpeedCalculator'
+    ).then((mod) => ({
+      default: mod.PlaybackSpeedCalculator,
+    })),
+  ),
   OlgaTokarczukBooksCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/olga-tokarczuk-books/OlgaTokarczukBooksCalculator'
