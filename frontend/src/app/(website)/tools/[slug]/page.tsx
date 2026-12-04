@@ -249,6 +249,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'how-old-was-i-calculator',
   'minutes-between-two-times-calculator',
   'months-between-two-dates-calculator',
+  'number-of-days-calculator',
   'business-days-calculator',
   'calendar-calculator',
   'calendar-countdown-calculator',
