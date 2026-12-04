@@ -8555,6 +8555,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.VacationCountdownCalculator,
     })),
   ),
+  WeddingCountdownCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/wedding-countdown/WeddingCountdownCalculator'
+    ).then((mod) => ({
+      default: mod.WeddingCountdownCalculator,
+    })),
+  ),
   DaysBetweenDatesCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/days-between-dates/DaysBetweenDatesCalculator'

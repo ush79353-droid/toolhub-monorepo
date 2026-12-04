@@ -1,3 +1,7 @@
+## 2026-12-04 — Wedding Countdown Calculator
+
+Screenshot-first Everyday Life tool (`WeddingCountdownCalculator`, slug `wedding-countdown-calculator`, catalog `6af46f18a27d8d1d4e990cda` (brief OCR `…14e990cda`), Countdown pillar `6af451d4a27d8d1d4e98f9f8`). From/To `datetime-local`; D/H/M/S from ms span (reuses date-countdown); live From tick + visibility refresh; past To → “already passed”; optional wedding planning timeline table; guide/FAQs. Fixture Jan1→Sep5 2023 = 247 elapsed days; Jan1 10:00→Jan3 12:30 2027 = 2d 2h 30m. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Vacation Countdown Calculator
 
 Screenshot-first Everyday Life tool (`VacationCountdownCalculator`, slug `vacation-countdown-calculator`, catalog `6af46f18a27d8d1d4e990cd9` (brief OCR `…14e990cd9`), Countdown pillar `6af451d4a27d8d1d4e98f9f8`). From/To `datetime-local`; D/H/M/S from ms span (reuses date-countdown); live From tick + visibility refresh; past To → “already started”; guide/FAQs (Easter 2024→Jun1 = 62 days). Fixture Jan1 10:00→Jan3 12:30 2027 = 2d 2h 30m. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
