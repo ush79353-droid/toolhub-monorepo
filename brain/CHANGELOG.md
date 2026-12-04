@@ -1,3 +1,7 @@
+## 2026-12-04 — Vacation Countdown Calculator
+
+Screenshot-first Everyday Life tool (`VacationCountdownCalculator`, slug `vacation-countdown-calculator`, catalog `6af46f18a27d8d1d4e990cd9` (brief OCR `…14e990cd9`), Countdown pillar `6af451d4a27d8d1d4e98f9f8`). From/To `datetime-local`; D/H/M/S from ms span (reuses date-countdown); live From tick + visibility refresh; past To → “already started”; guide/FAQs (Easter 2024→Jun1 = 62 days). Fixture Jan1 10:00→Jan3 12:30 2027 = 2d 2h 30m. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — US to UK Shoe Size Converter
 
 Screenshot-first Everyday Life tool (`UsToUkShoeSizeCalculator`, slug `us-to-uk-shoe-size-converter`, catalog `6af46f18a27d8d1d4e990d05` (brief OCR `…14e990d05`), pillar `6af451d5a27d8d1d4e98fa00`). Reuses Omega shoe chart v1 via shoe-size-conversion; Adult/Child; US men/women ↔ AU men/UK; dual cm/in foot fields; Other sizes EU/JP; AU men ≡ UK column. Fixture US Men 9 → UK 8.5 / Women 10.5. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
