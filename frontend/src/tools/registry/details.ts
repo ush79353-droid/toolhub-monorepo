@@ -2257,6 +2257,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   DaysBetweenDatesCalculator: () =>
     import('@/tools/calculators/days-between-dates/detail'),
   DaysOldCalculator: () => import('@/tools/calculators/days-old/detail'),
+  DaysUntilCalculator: () => import('@/tools/calculators/days-until/detail'),
   KoreanAgeCalculator: () => import('@/tools/calculators/korean-age/detail'),
   LeapYearCalculator: () => import('@/tools/calculators/leap-year/detail'),
   LinearInchesCalculator: () =>
