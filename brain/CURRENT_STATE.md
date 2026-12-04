@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-04 Cost per Minute Calculator:** `/tools/cost-per-minute-calculator` (`CostPerMinuteCalculator`, catalog `6af46f19a27d8d1d4e990e76`, pillar null). Duration sec/min/hr/day + cost; PKR default; cost per selected unit; guide/FAQs; **indexable false**. Fixture 40/60 min ≈ 0.6667.
 > **2026-12-04 Cost per Mile Calculator:** `/tools/cost-per-mile-calculator` (`CostPerMileCalculator`, catalog `6af46f19a27d8d1d4e990e75`, pillar null). Dual Option A/B distance+cost; mi/km normalize; PKR default denomination; cheaper-option + savings %; guide/FAQs; no fabricated YouTube; **indexable false**. Fixture 175/350 mi = 0.50.
 > **2026-12-04 CM to Ring Size Converter:** `/tools/cm-to-ring-size-converter` (`CmToRingSizeConverter`, catalog `6af46f18a27d8d1d4e990cfe`, Ring Size pillar `6af451d5a27d8d1d4e98f9ff`). Synced circumference/diameter cm inputs; international equivalents via shared Omega ring chart; full conversion table; guide/FAQs; **indexable false**. Fixture Ø 1.735 cm → US 7.
 > **2026-12-04 cm to mm Ring Size Converter:** `/tools/cm-to-mm-ring-size-converter` (`CmToMmRingSizeConverter`, catalog `6af46f18a27d8d1d4e990cfd`, Ring Size pillar `6af451d5a27d8d1d4e98f9ff`). Four-way cm/mm diameter/circumference sync; Omega ring chart equivalents; guide/FAQs; **indexable false**. Fixture Ø 17.35 mm → US 7.

@@ -2242,6 +2242,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/cost-of-having-a-baby/detail'),
   CostPerMileCalculator: () =>
     import('@/tools/calculators/cost-per-mile/detail'),
+  CostPerMinuteCalculator: () =>
+    import('@/tools/calculators/cost-per-minute/detail'),
   KoreanAgeCalculator: () => import('@/tools/calculators/korean-age/detail'),
   LeapYearCalculator: () => import('@/tools/calculators/leap-year/detail'),
   LinearInchesCalculator: () =>

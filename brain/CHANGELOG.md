@@ -1,3 +1,7 @@
+## 2026-12-04 — Cost per Minute Calculator
+
+Screenshot-first Everyday Life tool (`CostPerMinuteCalculator`, slug `cost-per-minute-calculator`, catalog `6af46f19a27d8d1d4e990e76`, pillar null). Duration sec/min/hr/day + total cost; rate per selected unit; PKR default denomination; guide/FAQs. Fixture 40÷60 min ≈ 0.6667; 120÷2 hr = 60/hr = 1/min. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Cost per Mile Calculator
 
 Screenshot-first Everyday Life tool (`CostPerMileCalculator`, slug `cost-per-mile-calculator`, catalog `6af46f19a27d8d1d4e990e75`, pillar null). Dual Option A/B with distance (mi/km) + cost; independent rates; same-currency comparison; savings per mile + %; PKR default; guide/FAQs; YouTube omitted (no verified ID). Fixture 175÷350 = 0.50. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

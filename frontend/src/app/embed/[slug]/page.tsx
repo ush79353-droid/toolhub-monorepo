@@ -399,6 +399,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'cost-of-goods-sold-calculator',
   'cost-of-having-a-baby-calculator',
   'cost-per-mile-calculator',
+  'cost-per-minute-calculator',
   'cpa-calculator-cost-per-acquisition',
   'cpc-and-cpm-calculator',
   'cpm-calculator',
