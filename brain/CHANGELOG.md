@@ -1,3 +1,7 @@
+## 2026-12-04 — TikTok Time Alternatives Calculator
+
+Screenshot-first Everyday Life tool (`TikTokTimeAlternativesCalculator`, slug `tiktok-time-alternatives-calculator`, catalog `6af46f18a27d8d1d4e990d4c`, pillar null). Four sections: habit frequency, language benchmarks, MET calories, alt videos/podcasts/reading; non-judgmental guide/FAQs. Fixture 3×25 min/day → 75. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Picture Frame Calculator
 
 Screenshot-first Everyday Life tool (`PictureFrameCalculator`, slug `picture-frame-calculator`, catalog `6af46f19a27d8d1d4e990e9c`, pillar null). Picture + collage grid modes; mat/moulding/clearance stack; mm/cm/m/in/ft via inch factors; SVG diagrams; guide/FAQs. Fixture 8×10+2+0.75 → 13.5×15.5. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

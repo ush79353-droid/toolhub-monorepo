@@ -127,6 +127,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'quarantine-silver-lining-calculator',
   'social-media-time-alternatives-calculator',
   'tent-size-calculator',
+  'tiktok-time-alternatives-calculator',
   'the-witcher-calculator',
   'tv-alternatives-calculator',
   'tv-series-duration-calculator',

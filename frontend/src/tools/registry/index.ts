@@ -8022,6 +8022,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TentSizeCalculator,
     })),
   ),
+  TikTokTimeAlternativesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/tiktok-time-alternatives/TikTokTimeAlternativesCalculator'
+    ).then((mod) => ({
+      default: mod.TikTokTimeAlternativesCalculator,
+    })),
+  ),
   WitcherCalculator: lazyTool(() =>
     import('@/tools/calculators/the-witcher/WitcherCalculator').then((mod) => ({
       default: mod.WitcherCalculator,

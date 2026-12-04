@@ -2160,6 +2160,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   SocialMediaTimeAlternativesCalculator: () =>
     import('@/tools/calculators/social-media-time-alternatives/detail'),
   TentSizeCalculator: () => import('@/tools/calculators/tent-size/detail'),
+  TikTokTimeAlternativesCalculator: () =>
+    import('@/tools/calculators/tiktok-time-alternatives/detail'),
   WitcherCalculator: () => import('@/tools/calculators/the-witcher/detail'),
   TVAlternativesCalculator: () =>
     import('@/tools/calculators/tv-alternatives/detail'),
