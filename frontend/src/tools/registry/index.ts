@@ -8408,6 +8408,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DaysUntilDecemberCalculator,
     })),
   ),
+  DaysUntilJuneCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/days-until-june/DaysUntilJuneCalculator'
+    ).then((mod) => ({
+      default: mod.DaysUntilJuneCalculator,
+    })),
+  ),
   KoreanAgeCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/korean-age/KoreanAgeCalculator'

@@ -1,3 +1,7 @@
+## 2026-12-04 — Days Until June Calculator
+
+Screenshot-first Everyday Life tool (`DaysUntilJuneCalculator`, slug `days-until-june-calculator`, catalog pending live confirm from brief `…990cf5`, pillar `6af451d5a27d8d1d4e98f9fd`). Single From → next Jun 1 exclusive days; same-year vs next-year labels; guide/FAQs. Fixture Mar1 2023 = 92; Jun2 → 364. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Days Until December Calculator
 
 Screenshot-first Everyday Life tool (`DaysUntilDecemberCalculator`, slug `days-until-december-calculator`, catalog `6af46f18a27d8d1d4e990cf3` (brief truncated `…14e990cf3`), pillar `6af451d5a27d8d1d4e98f9fd`). Single From date → next Dec 1 exclusive days; Dec 1 = 0; after Dec 1 → next year; guide/FAQs. Fixture Jan1→334, Dec2→364. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
