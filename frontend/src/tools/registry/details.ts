@@ -713,6 +713,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   CmToKmConverter: () => import('@/tools/calculators/cm-to-km/detail'),
   CmToMConverter: () => import('@/tools/calculators/cm-to-m/detail'),
   CmToMmConverter: () => import('@/tools/calculators/cm-to-mm/detail'),
+  CmToMmRingSizeConverter: () =>
+    import('@/tools/calculators/cm-to-mm-ring-size/detail'),
   CubicFeetToCubicMetersConverter: () =>
     import('@/tools/calculators/cubic-feet-to-cubic-meters/detail'),
   CubicFeetToGallonsConverter: () =>

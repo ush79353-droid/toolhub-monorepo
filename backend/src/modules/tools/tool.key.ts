@@ -482,6 +482,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'CmToKmConverter',
   'CmToMConverter',
   'CmToMmConverter',
+  'CmToMmRingSizeConverter',
   'CubicFeetToCubicMetersConverter',
   'CubicFeetToGallonsConverter',
   'CubicFeetToPoundsCalculator',

@@ -2897,6 +2897,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CmToMmConverter,
     })),
   ),
+  CmToMmRingSizeConverter: lazyTool(() =>
+    import(
+      '@/tools/calculators/cm-to-mm-ring-size/CmToMmRingSizeConverter'
+    ).then((mod) => ({
+      default: mod.CmToMmRingSizeConverter,
+    })),
+  ),
   CubicFeetToCubicMetersConverter: lazyTool(() =>
     import(
       '@/tools/calculators/cubic-feet-to-cubic-meters/CubicFeetToCubicMetersConverter'

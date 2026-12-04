@@ -302,6 +302,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'pleated-skirt-calculator',
   'quilt-calculator',
   'quilt-binding-calculator',
+  'cm-to-mm-ring-size-converter',
   'ring-size-converter',
   'shoelace-length-calculator',
   'shoe-size-conversion',

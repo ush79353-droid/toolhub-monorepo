@@ -1,3 +1,7 @@
+## 2026-12-04 — cm to mm Ring Size Converter
+
+Screenshot-first Everyday Life tool (`CmToMmRingSizeConverter`, slug `cm-to-mm-ring-size-converter`, catalog `6af46f18a27d8d1d4e990cdf`, Ring Size pillar `6af451d5a27d8d1d4e98f9ff`). Four synced diameter/circumference cm/mm fields; regional equivalents via shared Omega ring chart; guide/FAQs. Fixture Ø 17.35 mm → US 7. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Clock Duration Calculator
 
 Screenshot-first Everyday Life tool (`ClockDurationCalculator`, slug `clock-duration-calculator`, catalog `6af46f18a27d8d1d4e990d2b`, pillar null). 12/24-hour format; AM/PM; hours/minutes/seconds; overnight wrap; collapsible cards; reuses time-duration clock helpers; guide/FAQs. Fixture 8 AM→5 PM = 9h; 7:48→16:13 = 8h25. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
