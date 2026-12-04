@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-04 EASI Score Calculator:** `/tools/easi-score-calculator` (`EasiScoreCalculator`, catalog `6af46f12a27d8d1d4e990347`). EASI 0–72 area×severity×age factor; **No FX**; **indexable false**.
 > **2026-12-04 Diabetes Risk Calculator:** `/tools/diabetes-risk-calculator` (`DiabetesRiskCalculator`, catalog `6af46f12a27d8d1d4e99034d`). Stern 7.5-year logistic; **No FX**; **indexable false**.
 > **2026-12-04 DASI Calculator:** `/tools/dasi-calculator-duke-activity-status-index` (`DasiCalculator`, catalog `6af46f12a27d8d1d4e990346`). Hlatky 12-item DASI→VO₂peak/METs; **No FX**; **indexable false**.
 > **2026-12-04 Circadian Rhythm Calculator:** `/tools/circadian-rhythm-calculator` (`CircadianRhythmCalculator`, catalog `6af46f12a27d8d1d4e990357`). Wake→bedtime 3–6×90; latency 15; **No FX**; **indexable false**.

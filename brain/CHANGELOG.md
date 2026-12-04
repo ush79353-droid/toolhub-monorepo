@@ -1,3 +1,7 @@
+## 2026-12-04 — EASI Score Calculator
+
+Shipped `/tools/easi-score-calculator` (`EasiScoreCalculator`, Mongo `6af46f12a27d8d1d4e990347`): Eczema Area and Severity Index 0–72 from four regions with age multipliers. Activated; **indexable** preserved false.
+
 ## 2026-12-04 — Diabetes Risk Calculator
 
 Shipped `/tools/diabetes-risk-calculator` (`DiabetesRiskCalculator`, Mongo `6af46f12a27d8d1d4e99034d`): Stern 7.5-year logistic diabetes risk; BMI from height/weight. Activated; **indexable** preserved false.

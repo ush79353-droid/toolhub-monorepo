@@ -47,6 +47,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DiabetesRiskCalculator',
   'DuditCalculator',
   'EtgCalculator',
+  'EasiScoreCalculator',
   'EventRiskCoronavirusCalculator',
   'ExclusivePumpingCalculator',
   'FagerstromCalculator',

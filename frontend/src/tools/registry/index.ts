@@ -171,6 +171,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DiabetesRiskCalculator,
     })),
   ),
+  EasiScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/easi-score/EasiScoreCalculator').then(
+      (mod) => ({
+        default: mod.EasiScoreCalculator,
+      }),
+    ),
+  ),
   CageCalculator: lazyTool(() =>
     import('@/tools/calculators/cage/CageCalculator').then((mod) => ({
       default: mod.CageCalculator,

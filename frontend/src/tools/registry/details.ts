@@ -46,6 +46,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   DasiCalculator: () => import('@/tools/calculators/dasi/detail'),
   DiabetesRiskCalculator: () =>
     import('@/tools/calculators/diabetes-risk/detail'),
+  EasiScoreCalculator: () =>
+    import('@/tools/calculators/easi-score/detail'),
   CageCalculator: () => import('@/tools/calculators/cage/detail'),
   CaliforniaOvertimeCalculator: () =>
     import('@/tools/calculators/california-overtime/detail'),
