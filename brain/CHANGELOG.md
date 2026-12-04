@@ -1,3 +1,7 @@
+## 2026-12-04 — CM to Ring Size Converter
+
+Screenshot-first Everyday Life tool (`CmToRingSizeConverter`, slug `cm-to-ring-size-converter`, catalog `6af46f18a27d8d1d4e990cfe`, Ring Size pillar `6af451d5a27d8d1d4e98f9ff`). Synced inside circumference/diameter cm fields; regional equivalents + full chart table from shared Omega ring dataset; guide/FAQs. Fixture Ø 1.735 cm → US 7. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — cm to mm Ring Size Converter
 
 Screenshot-first Everyday Life tool (`CmToMmRingSizeConverter`, slug `cm-to-mm-ring-size-converter`, catalog `6af46f18a27d8d1d4e990cfd`, Ring Size pillar `6af451d5a27d8d1d4e98f9ff`). Four synced diameter/circumference cm/mm fields; regional equivalents via shared Omega ring chart; guide/FAQs. Fixture Ø 17.35 mm → US 7. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
