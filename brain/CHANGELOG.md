@@ -1,3 +1,7 @@
+## 2026-12-04 — Age in Months Calculator
+
+Screenshot-first Everyday Life tool (`AgeInMonthsCalculator`, slug `age-in-months-calculator`, catalog `6af46f18a27d8d1d4e990cc4`, Age Calculator pillar preserved). Completed calendar months via Age Calculator exact-age borrow (never days÷30); month-end + leap fixtures; day-based hour/minute/second extras; guide/FAQs. Fixture 2000-01-15→2025-01-15 = 300 months. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Age in Minutes Calculator
 
 Screenshot-first Everyday Life tool (`AgeInMinutesCalculator`, slug `age-in-minutes-calculator`, catalog `6af46f18a27d8d1d4e990cc3`, Age Calculator pillar preserved). Elapsed calendar days × 1,440 (birth = day 0); hours/seconds; weeks; Y/M/D via Age Calculator helpers; guide/FAQs. Fixture 2000-01-01→2025-01-01 = 13,150,080 minutes. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

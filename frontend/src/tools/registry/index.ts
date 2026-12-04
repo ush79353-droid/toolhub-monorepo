@@ -8168,6 +8168,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AgeInMinutesCalculator,
     })),
   ),
+  AgeInMonthsCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/age-in-months/AgeInMonthsCalculator'
+    ).then((mod) => ({
+      default: mod.AgeInMonthsCalculator,
+    })),
+  ),
   AgeDifferenceCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/age-difference/AgeDifferenceCalculator'

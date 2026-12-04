@@ -2198,6 +2198,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   AgeInHoursCalculator: () => import('@/tools/calculators/age-in-hours/detail'),
   AgeInMinutesCalculator: () =>
     import('@/tools/calculators/age-in-minutes/detail'),
+  AgeInMonthsCalculator: () =>
+    import('@/tools/calculators/age-in-months/detail'),
   AgeDifferenceCalculator: () =>
     import('@/tools/calculators/age-difference/detail'),
   AnniversaryCalculator: () =>
