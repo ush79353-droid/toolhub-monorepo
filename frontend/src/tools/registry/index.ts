@@ -178,6 +178,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  EpworthSleepinessScaleCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/epworth-sleepiness/EpworthSleepinessScaleCalculator'
+    ).then((mod) => ({
+      default: mod.EpworthSleepinessScaleCalculator,
+    })),
+  ),
   CageCalculator: lazyTool(() =>
     import('@/tools/calculators/cage/CageCalculator').then((mod) => ({
       default: mod.CageCalculator,

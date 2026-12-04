@@ -48,6 +48,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/diabetes-risk/detail'),
   EasiScoreCalculator: () =>
     import('@/tools/calculators/easi-score/detail'),
+  EpworthSleepinessScaleCalculator: () =>
+    import('@/tools/calculators/epworth-sleepiness/detail'),
   CageCalculator: () => import('@/tools/calculators/cage/detail'),
   CaliforniaOvertimeCalculator: () =>
     import('@/tools/calculators/california-overtime/detail'),
