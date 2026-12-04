@@ -220,6 +220,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GlycemicLoadCalculator,
     })),
   ),
+  HomaIrCalculator: lazyTool(() =>
+    import('@/tools/calculators/homa-ir/HomaIrCalculator').then((mod) => ({
+      default: mod.HomaIrCalculator,
+    })),
+  ),
   CageCalculator: lazyTool(() =>
     import('@/tools/calculators/cage/CageCalculator').then((mod) => ({
       default: mod.CageCalculator,

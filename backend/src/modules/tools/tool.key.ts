@@ -54,6 +54,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'FreeTestosteroneCalculator',
   'GlycemicIndexCalculator',
   'GlycemicLoadCalculator',
+  'HomaIrCalculator',
   'EventRiskCoronavirusCalculator',
   'ExclusivePumpingCalculator',
   'FagerstromCalculator',

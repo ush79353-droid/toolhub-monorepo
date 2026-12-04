@@ -1,3 +1,7 @@
+## 2026-12-04 — HOMA-IR Calculator
+
+Shipped `/tools/homa-ir-calculator-insulin-resistance` (`HomaIrCalculator`, Mongo `6af46f12a27d8d1d4e990352`): HOMA-IR + QUICKI from fasting labs. Activated; **indexable** preserved false.
+
 ## 2026-12-04 — Glycemic Load Calculator
 
 Shipped `/tools/glycemic-load-calculator` (`GlycemicLoadCalculator`, Mongo `6af46f12a27d8d1d4e990351`): GL = GI × available carbs ÷ 100. Activated; **indexable** preserved false.
