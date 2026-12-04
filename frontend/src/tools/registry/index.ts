@@ -8443,6 +8443,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PricePerAcreCalculator,
     })),
   ),
+  PricePerLinearFootCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/price-per-linear-foot/PricePerLinearFootCalculator'
+    ).then((mod) => ({
+      default: mod.PricePerLinearFootCalculator,
+    })),
+  ),
   CostPerMinuteCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/cost-per-minute/CostPerMinuteCalculator'

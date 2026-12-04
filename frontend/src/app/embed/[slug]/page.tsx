@@ -427,6 +427,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'cost-of-having-a-baby-calculator',
   'cost-per-mile-calculator',
   'price-per-acre-calculator',
+  'price-per-linear-foot-calculator',
   'cost-per-minute-calculator',
   'cpa-calculator-cost-per-acquisition',
   'cpc-and-cpm-calculator',

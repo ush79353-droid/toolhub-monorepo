@@ -1,3 +1,7 @@
+## 2026-12-04 — Price Per Linear Foot Calculator
+
+Screenshot-first Everyday Life tool (`PricePerLinearFootCalculator`, slug `price-per-linear-foot-calculator`, catalog `6af46f19a27d8d1d4e990e79` (brief truncated `…14e990e79`), pillar null). Dual Option A/B; ft/in/yd/m/cm/mm → feet; PPLF = cost÷ft; Which one is cheaper; same-currency denomination (no FX). Fixture 100 ft · $500 = $5/ft; 200 ft · $1,200 = $6/ft; A saves $1 (20%). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Price per Acre Calculator
 
 Screenshot-first Everyday Life tool (`PricePerAcreCalculator`, slug `price-per-acre-calculator`, catalog `6af46f19a27d8d1d4e990e78` (brief truncated `…14e990e78`), pillar null). Dual land Option A/B; acres/sqft/sqm/ha/sqyd → acres; PPA = cost÷acres; Which one is cheaper; same-currency denomination (no FX). Fixture 26 ac · $309,900 = $11,919.23; 18 ac · $247,500 = $13,750; A saves ≈ $1,830.77/ac. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

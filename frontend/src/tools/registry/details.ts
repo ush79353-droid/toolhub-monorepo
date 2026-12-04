@@ -2272,6 +2272,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/cost-per-mile/detail'),
   PricePerAcreCalculator: () =>
     import('@/tools/calculators/price-per-acre/detail'),
+  PricePerLinearFootCalculator: () =>
+    import('@/tools/calculators/price-per-linear-foot/detail'),
   CostPerMinuteCalculator: () =>
     import('@/tools/calculators/cost-per-minute/detail'),
   CountHoursCalculator: () =>
