@@ -2259,6 +2259,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/number-of-days/detail'),
   BusinessDaysCalculator: () =>
     import('@/tools/calculators/business-days/detail'),
+  WorkingDaysCalculator: () =>
+    import('@/tools/calculators/working-days/detail'),
   CalendarCalculator: () => import('@/tools/calculators/calendar/detail'),
   CalendarCountdownCalculator: () =>
     import('@/tools/calculators/calendar-countdown/detail'),

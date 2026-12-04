@@ -1,3 +1,7 @@
+## 2026-12-04 — Working Days Calculator
+
+Screenshot-first Everyday Life tool (`WorkingDaysCalculator`, slug `working-days-calculator`, catalog `6af46f18a27d8d1d4e990d56` (brief OCR `…14e990d56`), pillar null). Reuses `business-days` date-only UTC engine; modes all / exclude weekends / exclude Sundays; include end date; ≤50 holidays (5 slots default); no double-count weekend holidays. Fixture Aug1–31 2022 Mon–Fri = 23; Aug1–7 all/weekends/Sundays = 7/5/6; Dec 2022 = 22. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Wedding Countdown Calculator
 
 Screenshot-first Everyday Life tool (`WeddingCountdownCalculator`, slug `wedding-countdown-calculator`, catalog `6af46f18a27d8d1d4e990cda` (brief OCR `…14e990cda`), Countdown pillar `6af451d4a27d8d1d4e98f9f8`). From/To `datetime-local`; D/H/M/S from ms span (reuses date-countdown); live From tick + visibility refresh; past To → “already passed”; optional wedding planning timeline table; guide/FAQs. Fixture Jan1→Sep5 2023 = 247 elapsed days; Jan1 10:00→Jan3 12:30 2027 = 2d 2h 30m. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
