@@ -2234,6 +2234,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/half-birthday/detail'),
   HeadphonePowerCalculator: () =>
     import('@/tools/calculators/headphone-power/detail'),
+  HourCountdownCalculator: () =>
+    import('@/tools/calculators/hour-countdown/detail'),
   HoursCalculator: () => import('@/tools/calculators/hours/detail'),
   HoursAndMinutesCalculator: () =>
     import('@/tools/calculators/hours-and-minutes/detail'),

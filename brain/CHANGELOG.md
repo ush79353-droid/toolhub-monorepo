@@ -1,3 +1,7 @@
+## 2026-12-04 — Hour Countdown Calculator
+
+Screenshot-first Everyday Life tool (`HourCountdownCalculator`, slug `hour-countdown-calculator`, catalog `6af46f18a27d8d1d4e990cd5` (brief OCR `…19…990cd51`), Countdown pillar `6af451d4a27d8d1d4e98f9f8`). From/To datetime-local → total hours primary; days/remaining hours/min/sec; rejects end-before-start; reuses countdown parse helpers. Fixture Aug8 9AM→Aug9 4PM = 31 h. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Fuel Mileage Calculator
 
 Screenshot-first Everyday Life tool (`FuelMileageCalculator`, slug `fuel-mileage-calculator`, catalog `6af46f19a27d8d1d4e990dcc` (brief truncated `…14e990dcc`), pillar null). Distance ÷ fuel → km/L · mi/L · US/Imp mpg · L/100 km; Fuel cost and consumption accordion; reuses fuel-consumption helpers. Fixture 500 km · 25 L → 20 km/L; 300 mi · 10 US gal → 30 mpg. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-04 Hour Countdown Calculator:** `/tools/hour-countdown-calculator` (`HourCountdownCalculator`, catalog `6af46f18a27d8d1d4e990cd5`, Countdown pillar `6af451d4a27d8d1d4e98f9f8`). From/To datetime → total hours + days/min/sec; rejects end-before-start; **indexable false**. Fixture Aug8 9AM→Aug9 4PM = 31 h.
 > **2026-12-04 Fuel Mileage Calculator:** `/tools/fuel-mileage-calculator` (`FuelMileageCalculator`, catalog `6af46f19a27d8d1d4e990dcc`, pillar null). Distance ÷ fuel → km/L · mi/L · US/Imp mpg · L/100 km + cost/consumption accordion; **indexable false**. Fixture 500 km · 25 L → 20 km/L.
 > **2026-12-04 Fuel Distance Calculator:** `/tools/fuel-distance-calculator` (`FuelDistanceCalculator`, catalog `6af46f19a27d8d1d4e990dca`, pillar null). Efficiency × quantity → distance + trip cost; **indexable false**. Fixture 15 km/L · 40 L → 600 km.
 > **2026-12-04 Fuel Consumption Calculator:** `/tools/fuel-consumption-calculator` (`FuelConsumptionCalculator`, catalog `6af46f19a27d8d1d4e990dc8`, pillar null). L/100 km · km/L · US/Imp mpg · trip cost; **indexable false**. Fixture 1000 km · 75 L → 7.5 L/100 km.

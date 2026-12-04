@@ -167,6 +167,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'birthday-countdown-calculator',
   'half-birthday-calculator',
   'headphone-power-calculator',
+  'hour-countdown-calculator',
   'hours-calculator',
   'hours-and-minutes-calculator',
   'business-days-calculator',
