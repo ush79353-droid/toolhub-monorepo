@@ -1,3 +1,7 @@
+## 2026-12-04 — Diabetes Risk Calculator
+
+Shipped `/tools/diabetes-risk-calculator` (`DiabetesRiskCalculator`, Mongo `6af46f12a27d8d1d4e99034d`): Stern 7.5-year logistic diabetes risk; BMI from height/weight. Activated; **indexable** preserved false.
+
 ## 2026-12-04 — DASI Calculator (Duke Activity Status Index)
 
 Shipped `/tools/dasi-calculator-duke-activity-status-index` (`DasiCalculator`, Mongo `6af46f12a27d8d1d4e990346`): Hlatky 1989 twelve weighted activities; VO₂peak and METs. Activated; **indexable** preserved false.

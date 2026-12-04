@@ -164,6 +164,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DasiCalculator,
     })),
   ),
+  DiabetesRiskCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/diabetes-risk/DiabetesRiskCalculator'
+    ).then((mod) => ({
+      default: mod.DiabetesRiskCalculator,
+    })),
+  ),
   CageCalculator: lazyTool(() =>
     import('@/tools/calculators/cage/CageCalculator').then((mod) => ({
       default: mod.CageCalculator,

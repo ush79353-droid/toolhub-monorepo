@@ -44,6 +44,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   CircadianRhythmCalculator: () =>
     import('@/tools/calculators/circadian-rhythm/detail'),
   DasiCalculator: () => import('@/tools/calculators/dasi/detail'),
+  DiabetesRiskCalculator: () =>
+    import('@/tools/calculators/diabetes-risk/detail'),
   CageCalculator: () => import('@/tools/calculators/cage/detail'),
   CaliforniaOvertimeCalculator: () =>
     import('@/tools/calculators/california-overtime/detail'),
