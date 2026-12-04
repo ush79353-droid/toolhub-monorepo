@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-04 Aldrete Score Calculator:** `/tools/aldrete-score-calculator` (`AldreteScoreCalculator`, catalog `6af46f12a27d8d1d4e990341`). Original 1970 five-category 0–10 score (not SpO₂-modified); live selects; **No FX**; **indexable false**. Fixtures all-2→10, all-0→0.
 > **2026-12-04 AHI Calculator:** `/tools/ahi-calculator-apnea-hypopnea-index` (`AhiCalculator`, catalog `6af46f12a27d8d1d4e990356`). AHI=(apneas+hypopneas)/sleep_hours; adult bands &lt;5 / 5–&lt;15 / 15–&lt;30 / ≥30; live auto-calc; **No FX**; **indexable false**. Fixture 20+10 over 6 h → 5.
 > **2026-12-04 A1c Calculator:** `/tools/a1c-calculator-hemoglobin-a1c-to-average-blood-sugar` (`A1cHemoglobinCalculator`, catalog `6af46f12a27d8d1d4e99034b`). ADAG eAG↔A1c; mg/dL|mmol/L; ADA bands; live two-way; **No FX**; **indexable false**. Fixture A1c 7% → 154 mg/dL.
 > **2026-12-04 90 Minute Sleep Cycle Calculator:** `/tools/90-minute-sleep-cycle-calculator` (`NinetyMinuteSleepCycleCalculator`, catalog `6af46f12a27d8d1d4e990355`). Bedtime↔wake suggestions for 3–6 cycles; latency default 15; optional custom cycle lengths; collapsed Shen 2016 mortality panel (vs 7 h); live auto-calc; **No FX**; **indexable false**; pillar null. Fixture 23:00+15+5×90 → 06:45.

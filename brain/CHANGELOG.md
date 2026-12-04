@@ -1,3 +1,7 @@
+## 2026-12-04 — Aldrete Score Calculator
+
+Shipped `/tools/aldrete-score-calculator` (`AldreteScoreCalculator`, Mongo `6af46f12a27d8d1d4e990341`): original 1970 color-based five-category recovery score (0–10), not SpO₂-modified; live selects; discharge disclaimer. Activated; **indexable** preserved false.
+
 ## 2026-12-04 — AHI Calculator (Apnea-Hypopnea Index)
 
 Shipped `/tools/ahi-calculator-apnea-hypopnea-index` (`AhiCalculator`, Mongo `6af46f12a27d8d1d4e990356`): AHI from apnea/hypopnea counts and sleep hours+minutes, adult educational OSA bands, live auto-calc, URL-only share. Activated; **indexable** preserved false. Fixture 20+10 over 6 h → 5 events/h. Source: NCBI NBK563147 / AASM adult thresholds.

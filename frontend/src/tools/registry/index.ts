@@ -29,6 +29,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  AldreteScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/aldrete-score/AldreteScoreCalculator').then(
+      (mod) => ({
+        default: mod.AldreteScoreCalculator,
+      }),
+    ),
+  ),
   AfterTaxCostOfDebtCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/after-tax-cost-of-debt/AfterTaxCostOfDebtCalculator'
