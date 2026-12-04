@@ -1,3 +1,7 @@
+## 2026-12-04 — Age in Years Calculator
+
+Screenshot-first Everyday Life tool (`AgeInYearsCalculator`, slug `age-in-years-calculator`, catalog `6af46f18a27d8d1d4e990cc7`, Age Calculator pillar preserved). Chronological Y/M/D via Age Calculator exact-age borrow (not days÷365); compact anniversary label; decimal years = days÷365.2425; guide/FAQs. Fixtures: 2000-01-15→2025-01-15 = 25 years; 1989-04-04→2022-07-05 = 33y 3m 1d. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Age in Weeks Calculator
 
 Screenshot-first Everyday Life tool (`AgeInWeeksCalculator`, slug `age-in-weeks-calculator`, catalog `6af46f18a27d8d1d4e990cc6`, Age Calculator pillar preserved). Elapsed calendar days ÷ 7 (birth = day 0); decimal weeks + completed weeks/remaining days; Y/M/D; baby/pregnancy educational sections; guide/FAQs. Fixture 2000-01-15→2025-01-15 = 1,304 weeks + 4 days. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
