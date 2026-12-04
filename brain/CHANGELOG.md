@@ -1,3 +1,7 @@
+## 2026-12-04 — Price per Round Calculator
+
+Screenshot-first Everyday Life tool (`PricePerRoundCalculator`, slug `price-per-round-calculator`, catalog `6af46f19a27d8d1d4e990e7c` (brief OCR `…14e990e7c1`), pillar null). Dual Option A/B; PPR = cost÷rounds; Which one is cheaper; same-currency denomination (no FX). Fixture 50 rounds · $100 = $2/round; 100 rounds · $150 = $1.50/round; B saves $0.50 (33.33%). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Price per Pound Calculator
 
 Screenshot-first Everyday Life tool (`PricePerPoundCalculator`, slug `price-per-pound-calculator`, catalog `6af46f19a27d8d1d4e990e7b` (brief OCR `…14e990e7b1`), pillar null). Type=Weight; dual Option A/B; lb/oz/g/kg/mg → pounds; PPP = cost÷lb; Which one is cheaper; same-currency denomination (no FX); not fluid volume. Fixture 10 lb · $40 = $4/lb; 20 lb · $60 = $3/lb; B saves $1 (33.33%). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

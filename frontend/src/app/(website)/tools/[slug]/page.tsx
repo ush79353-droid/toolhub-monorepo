@@ -514,6 +514,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'price-per-linear-foot-calculator',
   'price-per-ounce-calculator',
   'price-per-pound-calculator',
+  'price-per-round-calculator',
   'cost-per-minute-calculator',
   'cpa-calculator-cost-per-acquisition',
   'cpc-and-cpm-calculator',
