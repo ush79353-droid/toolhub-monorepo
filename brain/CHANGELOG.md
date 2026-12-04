@@ -1,3 +1,7 @@
+## 2026-12-04 — 4:3 Aspect Ratio Calculator
+
+Screenshot-first Everyday Life tool (`AspectRatio43Calculator`, slug `43-aspect-ratio-calculator`, catalog `6af46f18a27d8d1d4e990cde` (brief OCR `…14e990dcd`), pillar `6af451d4a27d8d1d4e98f9f9`). Bidirectional width/height at 4:3; units px/cm/mm/in/m; SVG diagram; guide/FAQs. Fixture 1600→1200; 1024→768; 800→600; 40 cm→30 cm. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — 16:9 Aspect Ratio Calculator
 
 Screenshot-first Everyday Life tool (`AspectRatio169Calculator`, slug `169-aspect-ratio-calculator`, catalog `6af46f18a27d8d1d4e990cdd` (brief OCR `…14e990dcd`), pillar `6af451d4a27d8d1d4e98f9f9`). Bidirectional width/height at 16:9; units px/cm/mm/in/m; SVG diagram; on-page help link + tutorial fallback (no fake YouTube). Fixture 1920→1080; 1280→720; 3840→2160; 32 cm→18 cm. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
