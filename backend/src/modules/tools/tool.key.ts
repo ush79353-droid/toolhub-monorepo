@@ -38,6 +38,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'Covid19VaccineProductionCalculator',
   'CreatinineClearanceCalculator',
   'DaptCalculator',
+  'DasiCalculator',
   'DebtAvalancheCalculator',
   'DebtCalculator',
   'DebtServiceCoverageRatioCalculator',

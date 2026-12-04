@@ -159,6 +159,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CircadianRhythmCalculator,
     })),
   ),
+  DasiCalculator: lazyTool(() =>
+    import('@/tools/calculators/dasi/DasiCalculator').then((mod) => ({
+      default: mod.DasiCalculator,
+    })),
+  ),
   CageCalculator: lazyTool(() =>
     import('@/tools/calculators/cage/CageCalculator').then((mod) => ({
       default: mod.CageCalculator,

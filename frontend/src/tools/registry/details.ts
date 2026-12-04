@@ -43,6 +43,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/centor-mcisaac/detail'),
   CircadianRhythmCalculator: () =>
     import('@/tools/calculators/circadian-rhythm/detail'),
+  DasiCalculator: () => import('@/tools/calculators/dasi/detail'),
   CageCalculator: () => import('@/tools/calculators/cage/detail'),
   CaliforniaOvertimeCalculator: () =>
     import('@/tools/calculators/california-overtime/detail'),

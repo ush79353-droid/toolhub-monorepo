@@ -1,3 +1,7 @@
+## 2026-12-04 — DASI Calculator (Duke Activity Status Index)
+
+Shipped `/tools/dasi-calculator-duke-activity-status-index` (`DasiCalculator`, Mongo `6af46f12a27d8d1d4e990346`): Hlatky 1989 twelve weighted activities; VO₂peak and METs. Activated; **indexable** preserved false.
+
 ## 2026-12-04 — Circadian Rhythm Calculator
 
 Shipped `/tools/circadian-rhythm-calculator` (`CircadianRhythmCalculator`, Mongo `6af46f12a27d8d1d4e990357`): bedtime suggestions from wake time + latency + cycles (default 90). Sleep-timing only. Activated; **indexable** preserved false.
