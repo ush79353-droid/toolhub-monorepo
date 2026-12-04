@@ -1,6 +1,6 @@
 ## 2026-12-04 — Retirement Countdown Calculator
 
-Screenshot-first Everyday Life tool (`RetirementCountdownCalculator`, slug `retirement-countdown-calculator`, catalog `6af46f19a27d8d1d4e990cd8` (brief OCR `…14e9909cd8`), Countdown pillar `6af451d4a27d8d1d4e98f9f8`). From/To `datetime-local`; calendar Y/M/D via exact-age + clock D/H/M/S; live From tick (birthday pattern); past To → “Your retirement date has arrived” (no negative countdown); guide/FAQs. Reuses date-countdown arithmetic. Fixture Jan1 2026→2036 = 10y; Aug31 2026→Oct31 2035 = 9y 2m; leap decade 3653 days. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+Screenshot-first Everyday Life tool (`RetirementCountdownCalculator`, slug `retirement-countdown-calculator`, catalog `6af46f18a27d8d1d4e990cd8` (brief OCR `…19…9909cd8`), Countdown pillar `6af451d4a27d8d1d4e98f9f8`). From/To `datetime-local`; calendar Y/M/D via exact-age + clock D/H/M/S; live From tick (birthday pattern); past To → “Your retirement date has arrived” (no negative countdown); guide/FAQs. Reuses date-countdown arithmetic. Fixture Jan1 2026→2036 = 10y; Aug31 2026→Oct31 2035 = 9y 2m; leap decade 3653 days. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
 
 ## 2026-12-04 — Price per Weight Calculator
 
