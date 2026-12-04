@@ -2204,6 +2204,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/age-in-seconds/detail'),
   AgeInWeeksCalculator: () => import('@/tools/calculators/age-in-weeks/detail'),
   AgeInYearsCalculator: () => import('@/tools/calculators/age-in-years/detail'),
+  AgeInYearsMonthsAndDaysCalculator: () =>
+    import('@/tools/calculators/age-in-years-months-and-days/detail'),
   AgeDifferenceCalculator: () =>
     import('@/tools/calculators/age-difference/detail'),
   AnniversaryCalculator: () =>
