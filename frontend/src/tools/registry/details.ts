@@ -99,6 +99,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/newborn-hyperbilirubinemia/detail'),
   NihStrokeScaleCalculator: () =>
     import('@/tools/calculators/nih-stroke-scale/detail'),
+  NinetyMinuteSleepCycleCalculator: () =>
+    import('@/tools/calculators/ninety-minute-sleep-cycle/detail'),
   NntCalculator: () => import('@/tools/calculators/nnt/detail'),
   PackYearCalculator: () => import('@/tools/calculators/pack-year/detail'),
   PecarnCalculator: () => import('@/tools/calculators/pecarn/detail'),

@@ -1,3 +1,11 @@
+## 2026-12-04 — 90 Minute Sleep Cycle Calculator
+
+Shipped `/tools/90-minute-sleep-cycle-calculator` (`NinetyMinuteSleepCycleCalculator`, Mongo `6af46f12a27d8d1d4e990355`): dual bedtime/wake suggestion panels (3–6 cycles), 15-minute latency default, optional custom cycle lengths, collapsed Shen 2016 nighttime mortality association (not from cycle math), live auto-calc, ActionsBar reload, URL-only share. Activated `isDeveloped/isActive`; **indexable** preserved false. Fixture 23:00+15+5×90 → 06:45.
+
+## 2026-12-04 — Lock tool-detail UI rules into standards for new tools
+
+Synced stale Reset/full-width Calculate language out of `TOOL_DETAIL_PAGE_STANDARDS.md` and added Calculate/ActionsBar/guide-card checks to `NEW_TOOL_DEVELOPMENT_PLAYBOOK.md` Definition of Done so future calculators inherit the Dec 2026 detail-page cleanup.
+
 ## 2026-12-02 — Anorexic BMI: live auto-calc (no Calculate button)
 
 `/tools/anorexic-bmi-calculator` now recalculates on every input change (defaults show BMI on load). Removed form Calculate CTA; guide copy updated to Reload-only reset.

@@ -380,6 +380,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.NihStrokeScaleCalculator,
     })),
   ),
+  NinetyMinuteSleepCycleCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/ninety-minute-sleep-cycle/NinetyMinuteSleepCycleCalculator'
+    ).then((mod) => ({
+      default: mod.NinetyMinuteSleepCycleCalculator,
+    })),
+  ),
   NntCalculator: lazyTool(() =>
     import('@/tools/calculators/nnt/NntCalculator').then((mod) => ({
       default: mod.NntCalculator,
