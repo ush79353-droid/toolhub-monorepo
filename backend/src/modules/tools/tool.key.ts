@@ -56,6 +56,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'GlycemicLoadCalculator',
   'HomaIrCalculator',
   'PediatricEpworthSleepinessScaleCalculator',
+  'QuickiCalculator',
   'EventRiskCoronavirusCalculator',
   'ExclusivePumpingCalculator',
   'FagerstromCalculator',

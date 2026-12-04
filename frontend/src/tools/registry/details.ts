@@ -63,6 +63,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   HomaIrCalculator: () => import('@/tools/calculators/homa-ir/detail'),
   PediatricEpworthSleepinessScaleCalculator: () =>
     import('@/tools/calculators/pediatric-epworth/detail'),
+  QuickiCalculator: () => import('@/tools/calculators/quicki/detail'),
   CageCalculator: () => import('@/tools/calculators/cage/detail'),
   CaliforniaOvertimeCalculator: () =>
     import('@/tools/calculators/california-overtime/detail'),
