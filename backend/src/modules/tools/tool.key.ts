@@ -1430,6 +1430,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ReverseTimeCalculator',
   'SiderealTimeCalculator',
   'SubtractTimeCalculator',
+  'TimeAdderCalculator',
   'TimeCalculator',
   'TimeDifferenceCalculator',
   'TimeDurationCalculator',

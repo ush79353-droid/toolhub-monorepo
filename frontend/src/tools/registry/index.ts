@@ -8673,6 +8673,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       })
     ),
   ),
+  TimeAdderCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/time-adder/TimeAdderCalculator'
+    ).then((mod) => ({
+      default: mod.TimeAdderCalculator,
+    })),
+  ),
   TimeCalculator: lazyTool(() =>
     import('@/tools/calculators/time/TimeCalculator').then((mod) => ({
       default: mod.TimeCalculator,

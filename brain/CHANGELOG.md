@@ -1,3 +1,7 @@
+## 2026-12-04 — Time Adder Calculator
+
+Screenshot-first Everyday Life tool (`TimeAdderCalculator`, slug `time-adder-calculator`, catalog `6af46f18a27d8d1d4e990d4d` (brief OCR `…14e9909d4d`), pillar null). 2–20 Time rows with hrs/min/sec; empty=0; minutes/seconds 0–59; sum in seconds without 24h wrap; format `H hrs | M min | S sec`. Fixture 12:30:45 + 15:40:30 = 28:11:15; 20×1h = 20h. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Retirement Countdown Calculator
 
 Screenshot-first Everyday Life tool (`RetirementCountdownCalculator`, slug `retirement-countdown-calculator`, catalog `6af46f18a27d8d1d4e990cd8` (brief OCR `…19…9909cd8`), Countdown pillar `6af451d4a27d8d1d4e98f9f8`). From/To `datetime-local`; calendar Y/M/D via exact-age + clock D/H/M/S; live From tick (birthday pattern); past To → “Your retirement date has arrived” (no negative countdown); guide/FAQs. Reuses date-countdown arithmetic. Fixture Jan1 2026→2036 = 10y; Aug31 2026→Oct31 2035 = 9y 2m; leap decade 3653 days. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

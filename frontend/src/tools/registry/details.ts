@@ -2332,6 +2332,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/sidereal-time/detail'),
   SubtractTimeCalculator: () =>
     import('@/tools/calculators/subtract-time/detail'),
+  TimeAdderCalculator: () =>
+    import('@/tools/calculators/time-adder/detail'),
   TimeCalculator: () => import('@/tools/calculators/time/detail'),
   TimeDifferenceCalculator: () =>
     import('@/tools/calculators/time-difference/detail'),
