@@ -1,3 +1,7 @@
+## 2026-12-04 — Months Between Two Dates Calculator
+
+Screenshot-first Everyday Life tool (`MonthsBetweenTwoDatesCalculator`, slug `months-between-two-dates-calculator`, catalog `6af46f18a27d8d1d4e990d43` (brief truncated `…14e990d43`), pillar null). From/To + include-end; exact-age complete months + remainingDays÷referenceMonthDays; include-end = To+1 UTC day. Fixture Jan1→Jun1 2022 = 5; Jan1→Jun29 ≈ 5+28/30. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — mm to Ring Size Converter
 
 Screenshot-first Everyday Life tool (`MmToRingSizeConverter`, slug `mm-to-ring-size-converter`, catalog `6af46f18a27d8d1d4e990d00` (brief truncated `…14e990d00`), Ring Size pillar `6af451d5a27d8d1d4e98f9ff`). Diameter/circ with mm/cm/in (mm default); Convert from + ring size; C=πD sync; shared Omega chart + mm table (US/UK/EU). Fixture Ø 17.35 mm → US 7; 18 mm → C≈56.55; 16 mm → US 5.25 nearest. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

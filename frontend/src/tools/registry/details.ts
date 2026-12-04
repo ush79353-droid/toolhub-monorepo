@@ -2253,6 +2253,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/how-old-was-i/detail'),
   MinutesBetweenTwoTimesCalculator: () =>
     import('@/tools/calculators/minutes-between-two-times/detail'),
+  MonthsBetweenTwoDatesCalculator: () =>
+    import('@/tools/calculators/months-between-two-dates/detail'),
   BusinessDaysCalculator: () =>
     import('@/tools/calculators/business-days/detail'),
   CalendarCalculator: () => import('@/tools/calculators/calendar/detail'),

@@ -8375,6 +8375,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MinutesBetweenTwoTimesCalculator,
     })),
   ),
+  MonthsBetweenTwoDatesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/months-between-two-dates/MonthsBetweenTwoDatesCalculator'
+    ).then((mod) => ({
+      default: mod.MonthsBetweenTwoDatesCalculator,
+    })),
+  ),
   BusinessDaysCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/business-days/BusinessDaysCalculator'
