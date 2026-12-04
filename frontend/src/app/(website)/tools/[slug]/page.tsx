@@ -251,6 +251,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'date-of-birth-calculator',
   'day-countdown-calculator',
   'days-between-dates-calculator',
+  'days-old-calculator',
   'chronological-age-calculator',
   'clock-duration-calculator',
   'korean-age-calculator',

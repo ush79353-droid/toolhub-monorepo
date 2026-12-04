@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-04 Days Old Calculator:** `/tools/days-old-calculator` (`DaysOldCalculator`, catalog pending live confirm, pillar null). DOB + current date + unit dropdown; exclusive days; exact-age months/years; guide/FAQs; **indexable false**. Fixture 1987-09-15→2021-01-20 = 12,181 days.
 > **2026-12-04 Days Between Dates Calculator:** `/tools/days-between-dates-calculator` (`DaysBetweenDatesCalculator`, catalog `6af46f18a27d8d1d4e990d33` (brief OCR `…990cd33`), pillar null). From/To + include end + unit dropdown; signed days; exact-age months/years; guide/FAQs; **indexable false**. Fixture Jul4→Jul26 = 22 exclusive / 23 inclusive.
 > **2026-12-04 Day Countdown Calculator:** `/tools/day-countdown-calculator` (`DayCountdownCalculator`, catalog `6af46f18a27d8d1d4e990cd4` (brief OCR `…990cd04`), Countdown pillar `6af451d4a27d8d1d4e98f9f8`). From/To date-only exclusive days; remaining/elapsed; guide/FAQs; **indexable false**. Fixture Sep1→Sep20 = 19; Oct31→Dec31 = 61.
 > **2026-12-04 Date of Birth Calculator:** `/tools/date-of-birth-calculator` (`DateOfBirthCalculator`, catalog `6af46f18a27d8d1d4e990d2e` (brief truncated `…14e990d2e`), pillar null). On + Age units + DOB; hours/minutes optional; age or estimated DOB; guide/FAQs; **indexable false**. Fixture Jan15 2000→2026 = 26y; Oct29 2026 − 25y3m14d → Jul15 2001.
