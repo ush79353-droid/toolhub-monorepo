@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-04 Days Until December Calculator:** `/tools/days-until-december-calculator` (`DaysUntilDecemberCalculator`, catalog pending live confirm, pillar `6af451d5a27d8d1d4e98f9fd`). From → next Dec 1 exclusive days; guide/FAQs; **indexable false**. Fixture Jan1 2026 = 334; Dec2 2026 → Dec1 2027 = 364.
 > **2026-12-04 Days Until Calculator:** `/tools/days-until-calculator` (`DaysUntilCalculator`, catalog `6af46f18a27d8d1d4e990cf2` (brief truncated `…14e990cf2`), pillar `6af451d5a27d8d1d4e98f9fd`). From/To exclusive calendar days; signed past/future; guide/FAQs; **indexable false**. Fixture Sep2→Sep30 = 28 days.
 > **2026-12-04 Days Old Calculator:** `/tools/days-old-calculator` (`DaysOldCalculator`, catalog `6af46f18a27d8d1d4e990d34` (brief OCR `…990cd34`), pillar null). DOB + current date + unit dropdown; exclusive days; exact-age months/years; guide/FAQs; **indexable false**. Fixture 1987-09-15→2021-01-20 = 12,181 days.
 > **2026-12-04 Days Between Dates Calculator:** `/tools/days-between-dates-calculator` (`DaysBetweenDatesCalculator`, catalog `6af46f18a27d8d1d4e990d33` (brief OCR `…990cd33`), pillar null). From/To + include end + unit dropdown; signed days; exact-age months/years; guide/FAQs; **indexable false**. Fixture Jul4→Jul26 = 22 exclusive / 23 inclusive.

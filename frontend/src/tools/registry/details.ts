@@ -2258,6 +2258,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/days-between-dates/detail'),
   DaysOldCalculator: () => import('@/tools/calculators/days-old/detail'),
   DaysUntilCalculator: () => import('@/tools/calculators/days-until/detail'),
+  DaysUntilDecemberCalculator: () =>
+    import('@/tools/calculators/days-until-december/detail'),
   KoreanAgeCalculator: () => import('@/tools/calculators/korean-age/detail'),
   LeapYearCalculator: () => import('@/tools/calculators/leap-year/detail'),
   LinearInchesCalculator: () =>

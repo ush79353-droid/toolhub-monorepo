@@ -1390,6 +1390,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DaysBetweenDatesCalculator',
   'DaysOldCalculator',
   'DaysUntilCalculator',
+  'DaysUntilDecemberCalculator',
   'KoreanAgeCalculator',
   'LeapYearCalculator',
   'LinearInchesCalculator',

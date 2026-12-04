@@ -8401,6 +8401,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       })
     ),
   ),
+  DaysUntilDecemberCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/days-until-december/DaysUntilDecemberCalculator'
+    ).then((mod) => ({
+      default: mod.DaysUntilDecemberCalculator,
+    })),
+  ),
   KoreanAgeCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/korean-age/KoreanAgeCalculator'
