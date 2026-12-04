@@ -1,3 +1,7 @@
+## 2026-12-04 — Date Countdown Calculator
+
+Screenshot-first Everyday Life tool (`DateCountdownCalculator`, slug `date-countdown-calculator`, catalog `6af46f18a27d8d1d4e990dc3`, Countdown pillar `6af451d4a27d8d1d4e98f9f8`). From/To local datetime; primary D/H/M/S from timestamps; calendar Y/M/D via exact-age borrow; past targets show elapsed; guide/FAQs. Fixture Jul 31→Aug 31 = 1m; overnight 14:00→10:45 = 20h45m. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Count Hours Calculator
 
 Screenshot-first Everyday Life tool (`CountHoursCalculator`, slug `count-hours-calculator`, catalog `6af46f18a27d8d1d4e990d2c`, pillar null). Dynamic 2–20 time rows with hrs/min/sec units; optional Total Time; mixed-unit seconds sum; formatted + decimal totals; guide/FAQs. Fixture 2h+30m+45s+15m = 9,945 s (2:45:45). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

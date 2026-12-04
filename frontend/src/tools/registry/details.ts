@@ -2248,6 +2248,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/count-hours/detail'),
   CountdownCalculator: () =>
     import('@/tools/calculators/countdown/detail'),
+  DateCountdownCalculator: () =>
+    import('@/tools/calculators/date-countdown/detail'),
   KoreanAgeCalculator: () => import('@/tools/calculators/korean-age/detail'),
   LeapYearCalculator: () => import('@/tools/calculators/leap-year/detail'),
   LinearInchesCalculator: () =>
