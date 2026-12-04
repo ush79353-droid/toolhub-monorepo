@@ -2228,6 +2228,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   BusinessDaysCalculator: () =>
     import('@/tools/calculators/business-days/detail'),
   CalendarCalculator: () => import('@/tools/calculators/calendar/detail'),
+  CalendarCountdownCalculator: () =>
+    import('@/tools/calculators/calendar-countdown/detail'),
   ChronologicalAgeCalculator: () =>
     import('@/tools/calculators/chronological-age/detail'),
   CostOfHavingABabyCalculator: () =>
