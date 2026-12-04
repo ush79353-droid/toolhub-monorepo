@@ -1,3 +1,7 @@
+## 2026-12-04 — Elapsed Time Calculator
+
+Screenshot-first Everyday Life tool (`ElapsedTimeCalculator`, slug `elapsed-time-calculator`, catalog `6af46f18a27d8d1d4e990d36` (brief wrongly reused Days Until `…990cf2`), pillar null). Dual cards: HMS duration + 12/24 clock with overnight +86400; guide/FAQs. Fixture 08:15:20→13:45:50 = 5h30m30s; 22:30→02:15 = 3h45m. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Decimal Time Converter
 
 Screenshot-first Everyday Life tool (`DecimalTimeConverter`, slug `decimal-time-converter`, catalog `6af46f18a27d8d1d4e990d35` (brief wrongly reused June `…990cf5`), pillar null). Clock HMS → decimal h/m/s via integer seconds; 3 d.p. display; step-by-step checkbox; guide/FAQs. Fixture 3h40m → 3.667 h / 220 min / 13200 s. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

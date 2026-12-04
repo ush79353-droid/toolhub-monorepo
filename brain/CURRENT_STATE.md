@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-04 Elapsed Time Calculator:** `/tools/elapsed-time-calculator` (`ElapsedTimeCalculator`, catalog `6af46f18a27d8d1d4e990d36`, pillar null). HMS duration + 12/24 clock overnight wrap; **indexable false**. Fixture 08:15:20→13:45:50 = 5h30m30s; 10:30 PM→2:15 AM = 3h45m.
 > **2026-12-04 Decimal Time Converter:** `/tools/decimal-time-converter` (`DecimalTimeConverter`, catalog `6af46f18a27d8d1d4e990d35`, pillar null). Clock HMS → decimal hours/minutes/total seconds; step-by-step; **indexable false**. Fixture 3h40m → 3.667 h / 220 min / 13200 s.
 > **2026-12-04 Days Until June Calculator:** `/tools/days-until-june-calculator` (`DaysUntilJuneCalculator`, catalog `6af46f18a27d8d1d4e990cf5`, pillar `6af451d5a27d8d1d4e98f9fd`). From → next Jun 1 exclusive days; guide/FAQs; **indexable false**. Fixture Mar1 2023 = 92; Jun2 2026 → Jun1 2027 = 364.
 > **2026-12-04 Days Until December Calculator:** `/tools/days-until-december-calculator` (`DaysUntilDecemberCalculator`, catalog `6af46f18a27d8d1d4e990cf3` (brief truncated `…14e990cf3`), pillar `6af451d5a27d8d1d4e98f9fd`). From → next Dec 1 exclusive days; guide/FAQs; **indexable false**. Fixture Jan1 2026 = 334; Dec2 2026 → Dec1 2027 = 364.
