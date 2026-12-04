@@ -2213,6 +2213,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/chronological-age/detail'),
   KoreanAgeCalculator: () => import('@/tools/calculators/korean-age/detail'),
   LeapYearCalculator: () => import('@/tools/calculators/leap-year/detail'),
+  LinearInchesCalculator: () =>
+    import('@/tools/calculators/linear-inches/detail'),
   LunarAgeCalculator: () => import('@/tools/calculators/lunar-age/detail'),
   MinuteCalculator: () => import('@/tools/calculators/minute/detail'),
   MonthCalculator: () => import('@/tools/calculators/month/detail'),

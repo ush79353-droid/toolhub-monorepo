@@ -8228,6 +8228,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.LeapYearCalculator,
     })),
   ),
+  LinearInchesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/linear-inches/LinearInchesCalculator'
+    ).then((mod) => ({
+      default: mod.LinearInchesCalculator,
+    })),
+  ),
   LunarAgeCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/lunar-age/LunarAgeCalculator'

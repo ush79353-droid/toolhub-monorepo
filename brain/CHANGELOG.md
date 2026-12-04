@@ -1,3 +1,7 @@
+## 2026-12-04 — Linear Inches Calculator
+
+Screenshot-first Everyday Life tool (`LinearInchesCalculator`, slug `linear-inches-calculator`, catalog `6af46f19a27d8d1d4e990e9a`, pillar null). Length/width/height with in/ft/cm/mm/m; convert to inches then sum; unit selector preserves physical size; cm total + 62 in reference note; guide/30 FAQs. Fixture: 30+20+12 in = 62; mixed 1 ft + 12 in + 30.48 cm = 36. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Headphone Power Calculator
 
 Screenshot-first Everyday Life tool (`HeadphonePowerCalculator`, slug `headphone-power-calculator`, catalog `6af46f19a27d8d1d4e990eca`, pillar null). Three cards: specs (Ω + dB SPL/1 mW or /1 V), loudness + optional headroom, optional amp P/V/I/Zout; required power/voltage/current; limiting amp capability; damping factor; guide/30 FAQs. Fixture: 32 Ω · 100 dB/mW · 100 dB SPL → 1 mW. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
