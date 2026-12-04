@@ -8459,6 +8459,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CssAspectRatioCalculator,
     })),
   ),
+  PixelAspectRatioCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/pixel-aspect-ratio/PixelAspectRatioCalculator'
+    ).then((mod) => ({
+      default: mod.PixelAspectRatioCalculator,
+    })),
+  ),
   CalendarCalculator: lazyTool(() =>
     import('@/tools/calculators/calendar/CalendarCalculator').then((mod) => ({
       default: mod.CalendarCalculator,

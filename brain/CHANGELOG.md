@@ -1,3 +1,7 @@
+## 2026-12-04 — Pixel Aspect Ratio Calculator
+
+Screenshot-first Everyday Life tool (`PixelAspectRatioCalculator`, slug `pixel-aspect-ratio-calculator`, catalog `6af46f18a27d8d1d4e990ce0`, Aspect Ratio Calculator pillar `6af451d4a27d8d1d4e98f9f9`). Display aspect ratio (DAR) from integer pixel W×H; presets 16:9/4:3/1:1/3:2/5:4/21:9/9:16/4:5/2:3 + custom; missing side via Math.round; GCD simplify + match status; dynamic SVG; PAR vs DAR education; guide/TOC/FAQs. Fixture 1920×1080→16:9; 1280×720→16:9; 1080×1080→1:1; 1024×768→4:3; 1500×1000→3:2; 1080×1350→4:5; 1080×1920→9:16; 100@16:9→56 rounded drift. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Parity Calculator
 
 Screenshot-first Everyday Life tool (`ParityCalculator`, slug `parity-calculator`, catalog `6af46f18a27d8d1d4e990d0e`, Parity Calculator pillar `6af451d6a27d8d1d4e98fa03`). Mathematics mode (integer even/odd via BigInt mod 2, negatives/0/fractions handled) and Computer Science mode (count 1 bits; base 2 string or base 10 → |n| binary); guide/TOC/FAQs. Fixture 10/0/−8 even; 7/−7 odd; 1011 odd CS; 11→1011 odd CS; 15→1111 even CS. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
