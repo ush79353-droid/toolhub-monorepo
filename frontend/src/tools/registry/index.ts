@@ -8679,6 +8679,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.EvenParityBitCalculator,
     })),
   ),
+  GraduationByBirthdayCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/graduation-by-birthday/GraduationByBirthdayCalculator'
+    ).then((mod) => ({
+      default: mod.GraduationByBirthdayCalculator,
+    })),
+  ),
   EuToUsShoeSizeCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/eu-to-us-shoe-size/EuToUsShoeSizeCalculator'

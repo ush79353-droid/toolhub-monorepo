@@ -1430,6 +1430,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DaysUntilValentinesDayCalculator',
   'ElapsedTimeCalculator',
   'EvenParityBitCalculator',
+  'GraduationByBirthdayCalculator',
   'EuToUsShoeSizeCalculator',
   'UkToUsShoeSizeCalculator',
   'UsToEuShoeSizeCalculator',

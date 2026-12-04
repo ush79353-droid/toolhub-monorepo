@@ -2338,6 +2338,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/elapsed-time/detail'),
   EvenParityBitCalculator: () =>
     import('@/tools/calculators/even-parity-bit/detail'),
+  GraduationByBirthdayCalculator: () =>
+    import('@/tools/calculators/graduation-by-birthday/detail'),
   EuToUsShoeSizeCalculator: () =>
     import('@/tools/calculators/eu-to-us-shoe-size/detail'),
   UkToUsShoeSizeCalculator: () =>

@@ -1,3 +1,7 @@
+## 2026-12-04 — Graduation Calculator by Birthday
+
+Screenshot-first Everyday Life tool (`GraduationByBirthdayCalculator`, slug `graduation-calculator-by-birthday`, catalog `6af46f18a27d8d1d4e990ceb`, Birthday Calculator pillar `6af451d4a27d8d1d4e98f9fb`). State/district selector + DOB; ECS June 2023 kindergarten entrance cutoffs (50 states + DC); onOrBefore/before/district-discretion with fallback; kindergarten fall start → graduation year K+13; timeline disclosure; guide/TOC/FAQs. Fixture TX Aug15 2013 → K 2018 / grad 2031; TX Sep2 2013 → 2032; AZ before Sept1; CT Jan1 next calendar year. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Even Parity Bit Calculator
 
 Screenshot-first Everyday Life tool (`EvenParityBitCalculator`, slug `even-parity-bit-calculator`, catalog `6af46f18a27d8d1d4e990d0f`, Parity pillar `6af451d6a27d8d1d4e98fa03`). Generate/Check modes; binary validation; 1-based left-to-right parity position; MOD-2 even parity; copyable result; guide/TOC/FAQs. Fixture 1010→10100; 1011→10111; 10100 valid; 10110 invalid; 1001011 parity 0. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
