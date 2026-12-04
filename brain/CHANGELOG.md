@@ -1,3 +1,7 @@
+## 2026-12-04 — Days Until Fall Calculator
+
+Screenshot-first Everyday Life tool (`DaysUntilFallCalculator`, slug `days-until-fall-calculator`, catalog `6af46f18a27d8d1d4e990cf4`, Days Until pillar `6af451d5a27d8d1d4e98f9fd`). From date + Northern/Southern hemisphere; Meeus Ch. 27 September/March autumnal equinox; editable equinox datetime; D/H/M/S live tick when From is today; guide/TOC/FAQs; related links only to existing Omega routes. Fixture Sep 2024 ≈ Sep 22 UT; Mar 2025 ≈ Mar 20 UT; N after Oct → next year; S after Apr → next March; 2d 2h 30m span. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — CSS Aspect Ratio Calculator
 
 Screenshot-first Everyday Life tool (`CssAspectRatioCalculator`, slug `css-aspect-ratio-calculator`, catalog `6af46f18a27d8d1d4e990cdf` (brief OCR `…19…990cdf`), pillar `6af451d4a27d8d1d4e98f9f9`). Presets (4K/HD 16:9 default) + custom; bidirectional width/height; CSS `aspect-ratio` snippet; nested SVG frames; guide/FAQs. Fixture 1920→1080; 1600×1200→4:3; 1500×1000→3:2. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

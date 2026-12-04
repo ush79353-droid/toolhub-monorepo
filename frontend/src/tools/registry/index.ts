@@ -8637,6 +8637,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DaysUntilDecemberCalculator,
     })),
   ),
+  DaysUntilFallCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/days-until-fall/DaysUntilFallCalculator'
+    ).then((mod) => ({
+      default: mod.DaysUntilFallCalculator,
+    })),
+  ),
   DaysUntilJuneCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/days-until-june/DaysUntilJuneCalculator'
