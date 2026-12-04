@@ -8700,6 +8700,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.OddParityBitCalculator,
     })),
   ),
+  ParityCalculator: lazyTool(() =>
+    import('@/tools/calculators/parity/ParityCalculator').then((mod) => ({
+      default: mod.ParityCalculator,
+    })),
+  ),
   GraduationByBirthdayCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/graduation-by-birthday/GraduationByBirthdayCalculator'

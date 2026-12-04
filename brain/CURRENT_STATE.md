@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-04 Parity Calculator:** `/tools/parity-calculator` (`ParityCalculator`, catalog `6af46f18a27d8d1d4e990d0e`, Parity pillar `6af451d6a27d8d1d4e98fa03`). Math even/odd (BigInt) + CS 1-bit count (binary or decimal→binary); **indexable false**. Fixture 10 even; 1011 odd CS; 11→1011 odd CS.
 > **2026-12-04 Odd Parity Bit Calculator:** `/tools/odd-parity-bit-calculator` (`OddParityBitCalculator`, catalog `6af46f18a27d8d1d4e990d10`, Parity pillar `6af451d6a27d8d1d4e98fa03`). Generate/Check; 1-based L→R position; P=1−(N mod 2); check compares expected vs actual; **indexable false**. Fixture 1011→10110; 1010→10101; 110011→1.
 > **2026-12-04 New Year Countdown Calculator:** `/tools/new-year-countdown-calculator` (`NewYearCountdownCalculator`, catalog `6af46f18a27d8d1d4e990cd6`, Countdown pillar `6af451d4a27d8d1d4e98f9f8`). From datetime → next local Jan 1 00:00; D/H/M/S live tick; celebration at zero; **indexable false**. Fixture Dec4 2026 → Jan1 2027 = 28d; Jan1 midnight advances year.
 > **2026-12-04 mm to carat conversion:** `/tools/mm-to-carat-conversion` (`MmToCaratCalculator`, catalog `6af46f19a27d8d1d4e990ed1`, pillar null). 12 shapes + SVG; mm/cm/in; optional girdle + shape/weight correction; reuses Diamond Carat trade coeffs; **indexable false**. Fixture round 6×2 = 0.4392 ct (≈0.439 ct).

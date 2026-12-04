@@ -1433,6 +1433,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ElapsedTimeCalculator',
   'EvenParityBitCalculator',
   'OddParityBitCalculator',
+  'ParityCalculator',
   'GraduationByBirthdayCalculator',
   'EuToUsShoeSizeCalculator',
   'UkToUsShoeSizeCalculator',

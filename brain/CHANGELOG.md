@@ -1,3 +1,7 @@
+## 2026-12-04 — Parity Calculator
+
+Screenshot-first Everyday Life tool (`ParityCalculator`, slug `parity-calculator`, catalog `6af46f18a27d8d1d4e990d0e`, Parity Calculator pillar `6af451d6a27d8d1d4e98fa03`). Mathematics mode (integer even/odd via BigInt mod 2, negatives/0/fractions handled) and Computer Science mode (count 1 bits; base 2 string or base 10 → |n| binary); guide/TOC/FAQs. Fixture 10/0/−8 even; 7/−7 odd; 1011 odd CS; 11→1011 odd CS; 15→1111 even CS. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Odd Parity Bit Calculator
 
 Screenshot-first Everyday Life tool (`OddParityBitCalculator`, slug `odd-parity-bit-calculator`, catalog `6af46f18a27d8d1d4e990d10`, Parity Calculator pillar `6af451d6a27d8d1d4e98fa03`). Generate/Check modes; binary validation; 1-based left-to-right parity position (matches Even Parity); odd parity P = 1 − (N mod 2); Check extracts bit at position vs expected from data bits; guide/TOC/FAQs. Fixture 1011→0→10110; 1010→1→10101; 110011→1; 0000→1. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

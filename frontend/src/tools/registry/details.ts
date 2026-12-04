@@ -2344,6 +2344,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/even-parity-bit/detail'),
   OddParityBitCalculator: () =>
     import('@/tools/calculators/odd-parity-bit/detail'),
+  ParityCalculator: () => import('@/tools/calculators/parity/detail'),
   GraduationByBirthdayCalculator: () =>
     import('@/tools/calculators/graduation-by-birthday/detail'),
   EuToUsShoeSizeCalculator: () =>
