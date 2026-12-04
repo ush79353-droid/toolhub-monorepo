@@ -1,3 +1,7 @@
+## 2026-12-04 — Date of Birth Calculator
+
+Screenshot-first Everyday Life tool (`DateOfBirthCalculator`, slug `date-of-birth-calculator`, catalog `6af46f18a27d8d1d4e990d2e` pending live confirm, pillar null). On date + Age (yrs/mos/wks/days) + DOB; count hours/minutes; age from DOB or estimated DOB from age; guide/FAQs. Fixture Jan15 2000→2026 = 26y; FAQ Oct29 2026 − 25y3m14d → Jul15 2001. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Date Countdown Calculator
 
 Screenshot-first Everyday Life tool (`DateCountdownCalculator`, slug `date-countdown-calculator`, catalog `6af46f18a27d8d1d4e990cd3` (brief truncated `…990dc3`), Countdown pillar `6af451d4a27d8d1d4e98f9f8`). From/To local datetime; primary D/H/M/S from timestamps; calendar Y/M/D via exact-age borrow; past targets show elapsed; guide/FAQs. Fixture Jul 31→Aug 31 = 1m; overnight 14:00→10:45 = 20h45m. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
