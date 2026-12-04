@@ -1,3 +1,7 @@
+## 2026-12-04 — Diamond Carat Calculator
+
+Screenshot-first Everyday Life tool (`DiamondCaratCalculator`, slug `diamond-carat-calculator`, catalog `6af46f19a27d8d1d4e990ecf`, pillar null). Twelve shapes with SVG silhouettes; L/W/D (diameter for round); mm/cm/in; optional GT/WC/AF multipliers; trade volumetric coeffs shared with Carat Weight (+ baguette 0.0097, trillion 0.0057); guide/TOC/FAQs. Fixture round 6.5×3.9 = 1.0051275 ct; oval 8×6×3.6; thick girdle × WC × AF. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Days Until Valentine's Day Calculator
 
 Screenshot-first Everyday Life tool (`DaysUntilValentinesDayCalculator`, slug `days-until-valentines-day-calculator`, catalog `6af46f18a27d8d1d4e990cf6`, Days Until pillar `6af451d5a27d8d1d4e98f9fd`). From → next February 14 exclusive calendar days; same-day 0; post-Feb 14 rolls year; guide/TOC/FAQs; related links only to existing Omega routes. Fixture Jan6 2027 = 39; Feb14 = 0; Feb15 2026 → 364; Feb15 2024 → 365; Christmas→Valentine = 51. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

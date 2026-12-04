@@ -8438,6 +8438,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CaratWeightCalculator,
     })),
   ),
+  DiamondCaratCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/diamond-carat/DiamondCaratCalculator'
+    ).then((mod) => ({
+      default: mod.DiamondCaratCalculator,
+    })),
+  ),
   CssAspectRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/css-aspect-ratio/CssAspectRatioCalculator'
