@@ -21,6 +21,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'BeightonScoreCalculator',
   'BergBalanceTestCalculator',
   'BloodSugarConverter',
+  'CentorMcIsaacCalculator',
   'CageCalculator',
   'CaliforniaOvertimeCalculator',
   'CalorieDeficitCalculator',

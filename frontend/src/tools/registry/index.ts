@@ -145,6 +145,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BloodSugarConverter,
     })),
   ),
+  CentorMcIsaacCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/centor-mcisaac/CentorMcIsaacCalculator'
+    ).then((mod) => ({
+      default: mod.CentorMcIsaacCalculator,
+    })),
+  ),
   CageCalculator: lazyTool(() =>
     import('@/tools/calculators/cage/CageCalculator').then((mod) => ({
       default: mod.CageCalculator,

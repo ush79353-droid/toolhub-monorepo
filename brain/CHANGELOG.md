@@ -1,3 +1,7 @@
+## 2026-12-04 — Centor Score Calculator (Modified/McIsaac)
+
+Shipped `/tools/centor-score-calculator-modifiedmcisaac` (`CentorMcIsaacCalculator`, Mongo `6af46f12a27d8d1d4e990345`): McIsaac modified Centor (−1 to 5); educational prediction rule. Activated; **indexable** preserved false.
+
 ## 2026-12-04 — Blood Sugar Converter
 
 Shipped `/tools/blood-sugar-converter` (`BloodSugarConverter`, Mongo `6af46f12a27d8d1d4e99034c`): two-way mg/dL↔mmol/L using ×18.018; unit-switch preserves quantity. Activated; **indexable** preserved false.
