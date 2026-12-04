@@ -1382,6 +1382,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'CostOfHavingABabyCalculator',
   'CostPerMileCalculator',
   'CostPerMinuteCalculator',
+  'CountHoursCalculator',
   'CountdownCalculator',
   'KoreanAgeCalculator',
   'LeapYearCalculator',

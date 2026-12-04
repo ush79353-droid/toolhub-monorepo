@@ -8347,6 +8347,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CostPerMinuteCalculator,
     })),
   ),
+  CountHoursCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/count-hours/CountHoursCalculator'
+    ).then((mod) => ({
+      default: mod.CountHoursCalculator,
+    })),
+  ),
   CountdownCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/countdown/CountdownCalculator'
