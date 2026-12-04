@@ -8232,6 +8232,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BirthdayCalculator,
     })),
   ),
+  BirthdayCountdownCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/birthday-countdown/BirthdayCountdownCalculator'
+    ).then((mod) => ({
+      default: mod.BirthdayCountdownCalculator,
+    })),
+  ),
   HalfBirthdayCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/half-birthday/HalfBirthdayCalculator'

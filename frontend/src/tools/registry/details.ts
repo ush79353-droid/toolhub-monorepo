@@ -2213,6 +2213,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   BabyAgeCalculator: () => import('@/tools/calculators/baby-age/detail'),
   BcToAdCalculator: () => import('@/tools/calculators/bc-to-ad/detail'),
   BirthdayCalculator: () => import('@/tools/calculators/birthday/detail'),
+  BirthdayCountdownCalculator: () =>
+    import('@/tools/calculators/birthday-countdown/detail'),
   HalfBirthdayCalculator: () =>
     import('@/tools/calculators/half-birthday/detail'),
   HeadphonePowerCalculator: () =>
