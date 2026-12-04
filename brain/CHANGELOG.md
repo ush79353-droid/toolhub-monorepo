@@ -1,3 +1,7 @@
+## 2026-12-04 — Free Testosterone Calculator (Bioavailable)
+
+Shipped `/tools/free-testosterone-calculator-with-bioavailable-levels` (`FreeTestosteroneCalculator`, Mongo `6af46f12a27d8d1d4e990349`): Vermeulen 1999 free T + CBAT. Activated; **indexable** preserved false.
+
 ## 2026-12-04 — Fatigue Severity Scale Calculator
 
 Shipped `/tools/fatigue-severity-scale-calculator` (`FatigueSeverityScaleCalculator`, Mongo `6af46f12a27d8d1d4e990348`): Krupp FSS nine items mean 1–7 (+ total). Activated; **indexable** preserved false.

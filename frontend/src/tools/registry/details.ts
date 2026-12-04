@@ -54,6 +54,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/estimated-average-glucose/detail'),
   FatigueSeverityScaleCalculator: () =>
     import('@/tools/calculators/fatigue-severity/detail'),
+  FreeTestosteroneCalculator: () =>
+    import('@/tools/calculators/free-testosterone/detail'),
   CageCalculator: () => import('@/tools/calculators/cage/detail'),
   CaliforniaOvertimeCalculator: () =>
     import('@/tools/calculators/california-overtime/detail'),

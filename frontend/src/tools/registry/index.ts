@@ -199,6 +199,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.FatigueSeverityScaleCalculator,
     })),
   ),
+  FreeTestosteroneCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/free-testosterone/FreeTestosteroneCalculator'
+    ).then((mod) => ({
+      default: mod.FreeTestosteroneCalculator,
+    })),
+  ),
   CageCalculator: lazyTool(() =>
     import('@/tools/calculators/cage/CageCalculator').then((mod) => ({
       default: mod.CageCalculator,
