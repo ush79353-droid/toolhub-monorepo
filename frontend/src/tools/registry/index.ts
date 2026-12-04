@@ -22,6 +22,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.A1cHemoglobinCalculator,
     })),
   ),
+  AhiCalculator: lazyTool(() =>
+    import('@/tools/calculators/ahi-apnea-hypopnea/AhiCalculator').then(
+      (mod) => ({
+        default: mod.AhiCalculator,
+      }),
+    ),
+  ),
   AfterTaxCostOfDebtCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/after-tax-cost-of-debt/AfterTaxCostOfDebtCalculator'

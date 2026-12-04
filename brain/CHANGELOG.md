@@ -1,3 +1,7 @@
+## 2026-12-04 — AHI Calculator (Apnea-Hypopnea Index)
+
+Shipped `/tools/ahi-calculator-apnea-hypopnea-index` (`AhiCalculator`, Mongo `6af46f12a27d8d1d4e990356`): AHI from apnea/hypopnea counts and sleep hours+minutes, adult educational OSA bands, live auto-calc, URL-only share. Activated; **indexable** preserved false. Fixture 20+10 over 6 h → 5 events/h. Source: NCBI NBK563147 / AASM adult thresholds.
+
 ## 2026-12-04 — A1c Calculator (HbA1c ↔ eAG)
 
 Shipped `/tools/a1c-calculator-hemoglobin-a1c-to-average-blood-sugar` (`A1cHemoglobinCalculator`, Mongo `6af46f12a27d8d1d4e99034b`): ADAG two-way conversion, mg/dL|mmol/L, ADA educational bands, live auto-calc, URL-only share. Activated; **indexable** preserved false. Fixture A1c 7% → 154 mg/dL.
