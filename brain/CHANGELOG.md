@@ -1,3 +1,7 @@
+## 2026-12-04 — Price Per Square Inch Calculator
+
+Screenshot-first Everyday Life tool (`PricePerSquareInchCalculator`, slug `price-per-square-inch-calculator`, catalog `6af46f19a27d8d1d4e990e7d` (brief OCR `…14e990e7d1`), pillar null). Dual Option A/B; in²/ft²/cm²/m²/mm²/yd² → in²; PPSI = cost÷in²; Which one is cheaper; same-currency denomination (no FX). Fixture 1,000 ft² · $200k ≈ $1.3889/in²; 150,000 in² · $180k = $1.20/in²; B saves ≈ $0.1889 (15.74%). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Price per Round Calculator
 
 Screenshot-first Everyday Life tool (`PricePerRoundCalculator`, slug `price-per-round-calculator`, catalog `6af46f19a27d8d1d4e990e7c` (brief OCR `…14e990e7c1`), pillar null). Dual Option A/B; PPR = cost÷rounds; Which one is cheaper; same-currency denomination (no FX). Fixture 50 rounds · $100 = $2/round; 100 rounds · $150 = $1.50/round; B saves $0.50 (33.33%). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
