@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-04 30 Day Calculator:** `/tools/30-day-calculator` (`ThirtyDayCalculator`, catalog `6af46f18a27d8d1d4e990d19`, pillar null). Default 30 days; include-end; forward/reverse; working/custom exclusions; UTC civil dates; guide/FAQs; **indexable false**. Fixture 2023-03-01 +30 exclusive → 2023-03-31.
 > **2026-12-04 180 Day Calculator:** `/tools/180-day-calculator` (`OneEightyDayCalculator`, catalog `6af46f18a27d8d1d4e990d18`, pillar null). Default 180 days; include-end; forward/reverse; working/custom exclusions; UTC civil dates; guide/FAQs; **indexable false**. Fixture 2023-03-01 +180 exclusive → 2023-08-28.
 > **2026-12-04 120 Day Calculator:** `/tools/120-day-calculator` (`OneTwentyDayCalculator`, catalog `6af46f18a27d8d1d4e990d17`, pillar null). Default 120 days; weeks/months/years; inclusive/exclusive; forward/reverse; UTC civil dates; guide/FAQs; **indexable false**. Fixture 2023-03-01 +120 exclusive → 2023-06-29.
 > **2026-12-04 Well Volume Calculator:** `/tools/well-volume-calculator` (`WellVolumeCalculator`, catalog `6af46f19a27d8d1d4e990ea1`, pillar null). Cylindrical water column Vw=πD²/4×(Ht−Hs); 3×Vw; geometric Vt; m³/L/gal/ft³; SVG diagram; guide/FAQs; **indexable false**. Fixture D0.2 Ht30 Hs10 → ~0.6283 m³.
