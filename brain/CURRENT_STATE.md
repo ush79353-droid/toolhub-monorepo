@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-04 Decimal Time Converter:** `/tools/decimal-time-converter` (`DecimalTimeConverter`, catalog `6af46f18a27d8d1d4e990d35`, pillar null). Clock HMS → decimal hours/minutes/total seconds; step-by-step; **indexable false**. Fixture 3h40m → 3.667 h / 220 min / 13200 s.
 > **2026-12-04 Days Until June Calculator:** `/tools/days-until-june-calculator` (`DaysUntilJuneCalculator`, catalog `6af46f18a27d8d1d4e990cf5`, pillar `6af451d5a27d8d1d4e98f9fd`). From → next Jun 1 exclusive days; guide/FAQs; **indexable false**. Fixture Mar1 2023 = 92; Jun2 2026 → Jun1 2027 = 364.
 > **2026-12-04 Days Until December Calculator:** `/tools/days-until-december-calculator` (`DaysUntilDecemberCalculator`, catalog `6af46f18a27d8d1d4e990cf3` (brief truncated `…14e990cf3`), pillar `6af451d5a27d8d1d4e98f9fd`). From → next Dec 1 exclusive days; guide/FAQs; **indexable false**. Fixture Jan1 2026 = 334; Dec2 2026 → Dec1 2027 = 364.
 > **2026-12-04 Days Until Calculator:** `/tools/days-until-calculator` (`DaysUntilCalculator`, catalog `6af46f18a27d8d1d4e990cf2` (brief truncated `…14e990cf2`), pillar `6af451d5a27d8d1d4e98f9fd`). From/To exclusive calendar days; signed past/future; guide/FAQs; **indexable false**. Fixture Sep2→Sep30 = 28 days.

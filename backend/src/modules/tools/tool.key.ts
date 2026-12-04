@@ -380,6 +380,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'GreekGematriaCalculator',
   'BinaryToOctalConverter',
   'HexadecimalConverter',
+  'DecimalTimeConverter',
   'DecimalToHexConverter',
   'RomanNumeralsConverter',
   'DecimalToOctalConverter',

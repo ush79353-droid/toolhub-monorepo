@@ -601,6 +601,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   GreekGematriaCalculator: () => import('@/tools/calculators/greek-gematria/detail'),
   BinaryToOctalConverter: () => import('@/tools/calculators/binary-to-octal/detail'),
   HexadecimalConverter: () => import('@/tools/calculators/hexadecimal/detail'),
+  DecimalTimeConverter: () =>
+    import('@/tools/calculators/decimal-time/detail'),
   DecimalToHexConverter: () =>
     import('@/tools/calculators/decimal-to-hexadecimal/detail'),
   RomanNumeralsConverter: () => import('@/tools/calculators/roman-numerals/detail'),

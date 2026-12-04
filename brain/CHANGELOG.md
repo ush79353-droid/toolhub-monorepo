@@ -1,3 +1,7 @@
+## 2026-12-04 — Decimal Time Converter
+
+Screenshot-first Everyday Life tool (`DecimalTimeConverter`, slug `decimal-time-converter`, catalog `6af46f18a27d8d1d4e990d35` (brief wrongly reused June `…990cf5`), pillar null). Clock HMS → decimal h/m/s via integer seconds; 3 d.p. display; step-by-step checkbox; guide/FAQs. Fixture 3h40m → 3.667 h / 220 min / 13200 s. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Days Until June Calculator
 
 Screenshot-first Everyday Life tool (`DaysUntilJuneCalculator`, slug `days-until-june-calculator`, catalog `6af46f18a27d8d1d4e990cf5` (brief truncated `…14e990cf5`), pillar `6af451d5a27d8d1d4e98f9fd`). Single From → next Jun 1 exclusive days; same-year vs next-year labels; guide/FAQs. Fixture Mar1 2023 = 92; Jun2 → 364. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

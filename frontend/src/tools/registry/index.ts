@@ -2377,6 +2377,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HexadecimalConverter,
     })),
   ),
+  DecimalTimeConverter: lazyTool(() =>
+    import('@/tools/calculators/decimal-time/DecimalTimeConverter').then((mod) => ({
+      default: mod.DecimalTimeConverter,
+    })),
+  ),
   DecimalToHexConverter: lazyTool(() =>
     import('@/tools/calculators/decimal-to-hexadecimal/DecimalToHexCalculator').then((mod) => ({
       default: mod.DecimalToHexConverter,

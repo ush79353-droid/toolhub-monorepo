@@ -273,6 +273,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'time-difference-calculator',
   'time-duration-calculator',
   'time-to-decimal-calculator',
+  'decimal-time-converter',
   'week-calculator',
   'well-volume-calculator',
   'audiobook-speed-calculator',
