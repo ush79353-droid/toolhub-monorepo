@@ -369,6 +369,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'cost-of-doing-business-calculator',
   'cost-of-equity-calculator',
   'cost-of-goods-sold-calculator',
+  'cost-of-having-a-baby-calculator',
   'cpa-calculator-cost-per-acquisition',
   'cpc-and-cpm-calculator',
   'cpm-calculator',
