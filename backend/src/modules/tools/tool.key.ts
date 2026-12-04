@@ -1419,6 +1419,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ElapsedTimeCalculator',
   'EuToUsShoeSizeCalculator',
   'UkToUsShoeSizeCalculator',
+  'UsToEuShoeSizeCalculator',
   'KoreanAgeCalculator',
   'LeapYearCalculator',
   'LinearInchesCalculator',

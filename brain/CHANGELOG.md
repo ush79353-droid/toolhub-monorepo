@@ -1,3 +1,7 @@
+## 2026-12-04 — US to EU Shoe Size Converter
+
+Screenshot-first Everyday Life tool (`UsToEuShoeSizeCalculator`, slug `us-to-eu-shoe-size-converter`, catalog `6af46f18a27d8d1d4e990d04` (brief OCR `…14e990d04`), pillar `6af451d5a27d8d1d4e98fa00`). Reuses Omega shoe chart v1 via shoe-size-conversion; Adult/Child; US men/women ↔ EU; dual cm/in foot fields; Other sizes UK/JP; no invented KR. Fixture US Men 9 → EU 42 / Women 10.5. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — UK to US Shoe Size Converter
 
 Screenshot-first Everyday Life tool (`UkToUsShoeSizeCalculator`, slug `uk-to-us-shoe-size-converter`, catalog `6af46f18a27d8d1d4e990d03` (brief OCR `…14e9909d03`), pillar `6af451d5a27d8d1d4e98fa00`). Reuses Omega shoe chart v1 via shoe-size-conversion; Adult/Child; UK↔US men/women; foot mm/cm/in; More sizes EU / MX-JP / Korean-mm (Mondopoint); no invented KR retail scale. Fixture UK 8.5 → Men 9 / Women 10.5 / EU 42. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

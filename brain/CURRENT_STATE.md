@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-04 US to EU Shoe Size Converter:** `/tools/us-to-eu-shoe-size-converter` (`UsToEuShoeSizeCalculator`, catalog `6af46f18a27d8d1d4e990d04` (brief OCR `…14e990d04`), pillar `6af451d5a27d8d1d4e98fa00`). Chart-driven US men/women ↔ EU + dual cm/in foot length; Adult/Child; **indexable false**. Fixture US Men 9 → EU 42 / Women 10.5.
 > **2026-12-04 UK to US Shoe Size Converter:** `/tools/uk-to-us-shoe-size-converter` (`UkToUsShoeSizeCalculator`, catalog `6af46f18a27d8d1d4e990d03` (brief OCR `…14e9909d03`), pillar `6af451d5a27d8d1d4e98fa00`). Chart-driven UK↔US men/women + EU/MX-JP/Korean-mm + foot length; Adult/Child; **indexable false**. Fixture UK 8.5 → Men 9 / Women 10.5.
 > **2026-12-04 Time Until Calculator:** `/tools/time-until-calculator` (`TimeUntilCalculator`, catalog `6af46f18a27d8d1d4e990d53` (brief OCR `…14e9909d53`), pillar null). From/To datetime; D/H/M/S countdown; past = already passed; **indexable false**. Fixture Jan1 10:00→Jan3 12:30 2027 = 2d 2h 30m.
 > **2026-12-04 Time to Hours Calculator:** `/tools/time-to-hours-calculator` (`TimeToHoursCalculator`, catalog `6af46f18a27d8d1d4e990d52` (brief OCR `…14e9909d52`), pillar null). HMS → decimal hours (4 dp display); step-by-step; min/sec 0–59; **indexable false**. Fixture 2:30:30 → 2.5083 hrs.
