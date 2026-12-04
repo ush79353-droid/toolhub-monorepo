@@ -2322,6 +2322,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/retirement-countdown/detail'),
   VacationCountdownCalculator: () =>
     import('@/tools/calculators/vacation-countdown/detail'),
+  NewYearCountdownCalculator: () =>
+    import('@/tools/calculators/new-year-countdown/detail'),
   WeddingCountdownCalculator: () =>
     import('@/tools/calculators/wedding-countdown/detail'),
   DaysBetweenDatesCalculator: () =>

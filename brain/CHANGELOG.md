@@ -1,3 +1,7 @@
+## 2026-12-04 — New Year Countdown Calculator
+
+Screenshot-first Everyday Life tool (`NewYearCountdownCalculator`, slug `new-year-countdown-calculator`, catalog `6af46f18a27d8d1d4e990cd6`, Countdown Calculator pillar `6af451d4a27d8d1d4e98f9f8`). From datetime-local (live sync default); dynamic next January 1 00:00:00 local; D/H/M/S from absolute ms; visibility refresh; Happy New Year at last second; guide/TOC/FAQs; related countdown links only to existing routes. Fixture Dec 4 2026 00:00 → Jan 1 2027 = 28d; Jan 1 midnight advances to next year. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — mm to carat conversion
 
 Screenshot-first Everyday Life tool (`MmToCaratCalculator`, slug `mm-to-carat-conversion`, catalog `6af46f19a27d8d1d4e990ed1`, pillar null). Twelve shapes with SVG silhouettes; diameter/depth (round) or L×W×D; mm/cm/in; optional girdle thickness + shape/weight correction; reuses Diamond Carat / Carat Weight trade volumetric coefficients; guide/TOC/FAQs. Fixture round 6×2 × 0.0061 = 0.4392 ct (display ≈ 0.439 ct); thick girdle × correction. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

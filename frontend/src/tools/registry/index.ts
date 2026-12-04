@@ -8618,6 +8618,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.VacationCountdownCalculator,
     })),
   ),
+  NewYearCountdownCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/new-year-countdown/NewYearCountdownCalculator'
+    ).then((mod) => ({
+      default: mod.NewYearCountdownCalculator,
+    })),
+  ),
   WeddingCountdownCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/wedding-countdown/WeddingCountdownCalculator'
