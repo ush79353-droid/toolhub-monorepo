@@ -1,3 +1,7 @@
+## 2026-12-04 — EU to US Shoe Size Calculator
+
+Screenshot-first Everyday Life tool (`EuToUsShoeSizeCalculator`, slug `eu-to-us-shoe-size-calculator`, catalog `6af46f18a27d8d1d4e990d02`, pillar `6af451d5a27d8d1d4e98fa00`). Reuses Omega shoe chart v1 via shoe-size-conversion; Adult/Child; EU↔US men/women; foot mm/cm/in; UK/JP extras; no invented KR. Fixture EU 42 → Men 9 / Women 10.5. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Elapsed Time Calculator
 
 Screenshot-first Everyday Life tool (`ElapsedTimeCalculator`, slug `elapsed-time-calculator`, catalog `6af46f18a27d8d1d4e990d36` (brief wrongly reused Days Until `…990cf2`), pillar null). Dual cards: HMS duration + 12/24 clock with overnight +86400; guide/FAQs. Fixture 08:15:20→13:45:50 = 5h30m30s; 22:30→02:15 = 3h45m. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

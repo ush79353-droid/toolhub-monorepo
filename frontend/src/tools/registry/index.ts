@@ -8427,6 +8427,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ElapsedTimeCalculator,
     })),
   ),
+  EuToUsShoeSizeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/eu-to-us-shoe-size/EuToUsShoeSizeCalculator'
+    ).then((mod) => ({
+      default: mod.EuToUsShoeSizeCalculator,
+    })),
+  ),
   KoreanAgeCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/korean-age/KoreanAgeCalculator'

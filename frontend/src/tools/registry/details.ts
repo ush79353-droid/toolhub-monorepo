@@ -2266,6 +2266,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/days-until-june/detail'),
   ElapsedTimeCalculator: () =>
     import('@/tools/calculators/elapsed-time/detail'),
+  EuToUsShoeSizeCalculator: () =>
+    import('@/tools/calculators/eu-to-us-shoe-size/detail'),
   KoreanAgeCalculator: () => import('@/tools/calculators/korean-age/detail'),
   LeapYearCalculator: () => import('@/tools/calculators/leap-year/detail'),
   LinearInchesCalculator: () =>
