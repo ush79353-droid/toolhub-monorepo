@@ -1,3 +1,7 @@
+## 2026-12-04 — Countdown Calculator
+
+Screenshot-first Everyday Life tool (`CountdownCalculator`, slug `countdown-calculator`, catalog `6af46f18a27d8d1d4e990cd0`, Countdown pillar `6af451d4a27d8d1d4e98f9f8`). From/To local datetime; days/hours/minutes/seconds + total hours/minutes/seconds; equal → zero; past To → validation error; guide/FAQs. Fixture 2026-09-01T10:00→2026-09-03T12:30 = 2d 2h 30m (50.5 h). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Cost per Minute Calculator
 
 Screenshot-first Everyday Life tool (`CostPerMinuteCalculator`, slug `cost-per-minute-calculator`, catalog `6af46f19a27d8d1d4e990e76`, pillar null). Duration sec/min/hr/day + total cost; rate per selected unit; PKR default denomination; guide/FAQs. Fixture 40÷60 min ≈ 0.6667; 120÷2 hr = 60/hr = 1/min. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
