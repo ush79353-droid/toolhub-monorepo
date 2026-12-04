@@ -8541,6 +8541,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PregnancyCountdownCalculator,
     })),
   ),
+  RetirementCountdownCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/retirement-countdown/RetirementCountdownCalculator'
+    ).then((mod) => ({
+      default: mod.RetirementCountdownCalculator,
+    })),
+  ),
   DaysBetweenDatesCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/days-between-dates/DaysBetweenDatesCalculator'
