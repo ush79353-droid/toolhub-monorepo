@@ -2232,6 +2232,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/calendar-countdown/detail'),
   ChronologicalAgeCalculator: () =>
     import('@/tools/calculators/chronological-age/detail'),
+  ClockDurationCalculator: () =>
+    import('@/tools/calculators/clock-duration/detail'),
   CostOfHavingABabyCalculator: () =>
     import('@/tools/calculators/cost-of-having-a-baby/detail'),
   KoreanAgeCalculator: () => import('@/tools/calculators/korean-age/detail'),

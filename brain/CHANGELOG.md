@@ -1,3 +1,7 @@
+## 2026-12-04 — Clock Duration Calculator
+
+Screenshot-first Everyday Life tool (`ClockDurationCalculator`, slug `clock-duration-calculator`, catalog `6af46f18a27d8d1d4e990d2b`, pillar null). 12/24-hour format; AM/PM; hours/minutes/seconds; overnight wrap; collapsible cards; reuses time-duration clock helpers; guide/FAQs. Fixture 8 AM→5 PM = 9h; 7:48→16:13 = 8h25. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Calendar Countdown Calculator
 
 Screenshot-first Everyday Life tool (`CalendarCountdownCalculator`, slug `calendar-countdown-calculator`, catalog `6af46f18a27d8d1d4e990cd1`, Countdown pillar `6af451d4a27d8d1d4e98f9f8`). From/To UTC calendar-day exclusive absolute span; reverse + same-day; leap days; guide/FAQs. Fixture 2025-09-03→2026-09-07 = 369. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

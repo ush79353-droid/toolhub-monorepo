@@ -8305,6 +8305,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ChronologicalAgeCalculator,
     })),
   ),
+  ClockDurationCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/clock-duration/ClockDurationCalculator'
+    ).then((mod) => ({
+      default: mod.ClockDurationCalculator,
+    })),
+  ),
   CostOfHavingABabyCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/cost-of-having-a-baby/CostOfHavingABabyCalculator'

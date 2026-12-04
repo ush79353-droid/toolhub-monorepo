@@ -1376,6 +1376,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'CalendarCalculator',
   'CalendarCountdownCalculator',
   'ChronologicalAgeCalculator',
+  'ClockDurationCalculator',
   'CostOfHavingABabyCalculator',
   'KoreanAgeCalculator',
   'LeapYearCalculator',
