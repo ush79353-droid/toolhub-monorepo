@@ -312,6 +312,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'fuel-cost-calculator',
   'fuel-distance-calculator',
   'fuel-injector-calculator',
+  'fuel-mileage-calculator',
   'fuel-pump-calculator',
   'gas-calculator',
   'gas-oil-ratio-calculator',

@@ -1110,6 +1110,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'FuelCostCalculator',
   'FuelDistanceCalculator',
   'FuelInjectorCalculator',
+  'FuelMileageCalculator',
   'FuelPumpCalculator',
   'GasCalculator',
   'GasOilRatioCalculator',
