@@ -1,3 +1,7 @@
+## 2026-12-04 — mm to carat conversion
+
+Screenshot-first Everyday Life tool (`MmToCaratCalculator`, slug `mm-to-carat-conversion`, catalog `6af46f19a27d8d1d4e990ed1`, pillar null). Twelve shapes with SVG silhouettes; diameter/depth (round) or L×W×D; mm/cm/in; optional girdle thickness + shape/weight correction; reuses Diamond Carat / Carat Weight trade volumetric coefficients; guide/TOC/FAQs. Fixture round 6×2 × 0.0061 = 0.4392 ct (display ≈ 0.439 ct); thick girdle × correction. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Graduation Calculator by Birthday
 
 Screenshot-first Everyday Life tool (`GraduationByBirthdayCalculator`, slug `graduation-calculator-by-birthday`, catalog `6af46f18a27d8d1d4e990ceb`, Birthday Calculator pillar `6af451d4a27d8d1d4e98f9fb`). State/district selector + DOB; ECS June 2023 kindergarten entrance cutoffs (50 states + DC); onOrBefore/before/district-discretion with fallback; kindergarten fall start → graduation year K+13; timeline disclosure; guide/TOC/FAQs. Fixture TX Aug15 2013 → K 2018 / grad 2031; TX Sep2 2013 → 2032; AZ before Sept1; CT Jan1 next calendar year. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
