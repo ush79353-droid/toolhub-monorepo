@@ -1,3 +1,7 @@
+## 2026-12-04 — Even Parity Bit Calculator
+
+Screenshot-first Everyday Life tool (`EvenParityBitCalculator`, slug `even-parity-bit-calculator`, catalog `6af46f18a27d8d1d4e990d0f`, Parity pillar `6af451d6a27d8d1d4e98fa03`). Generate/Check modes; binary validation; 1-based left-to-right parity position; MOD-2 even parity; copyable result; guide/TOC/FAQs. Fixture 1010→10100; 1011→10111; 10100 valid; 10110 invalid; 1001011 parity 0. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Diamond Carat Calculator
 
 Screenshot-first Everyday Life tool (`DiamondCaratCalculator`, slug `diamond-carat-calculator`, catalog `6af46f19a27d8d1d4e990ecf`, pillar null). Twelve shapes with SVG silhouettes; L/W/D (diameter for round); mm/cm/in; optional GT/WC/AF multipliers; trade volumetric coeffs shared with Carat Weight (+ baguette 0.0097, trillion 0.0057); guide/TOC/FAQs. Fixture round 6.5×3.9 = 1.0051275 ct; oval 8×6×3.6; thick girdle × WC × AF. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

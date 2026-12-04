@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-04 Even Parity Bit Calculator:** `/tools/even-parity-bit-calculator` (`EvenParityBitCalculator`, catalog `6af46f18a27d8d1d4e990d0f`, Parity pillar `6af451d6a27d8d1d4e98fa03`). Generate/Check; 1-based position insert; **indexable false**. Fixture 1011→10111; 10100 valid; 1001011 parity 0.
 > **2026-12-04 Diamond Carat Calculator:** `/tools/diamond-carat-calculator` (`DiamondCaratCalculator`, catalog `6af46f19a27d8d1d4e990ecf`, pillar null). 12 shapes + GT/WC/AF; trade coeffs (+ baguette 0.0097, trillion 0.0057); **indexable false**. Fixture round 6.5×3.9 = 1.0051275 ct.
 > **2026-12-04 Days Until Valentine's Day Calculator:** `/tools/days-until-valentines-day-calculator` (`DaysUntilValentinesDayCalculator`, catalog `6af46f18a27d8d1d4e990cf6`, Days Until pillar `6af451d5a27d8d1d4e98f9fd`). From → next Feb 14 exclusive days; **indexable false**. Fixture Jan6 2027 = 39; Feb14 = 0; Feb15 2026 → 364; Christmas→Valentine = 51.
 > **2026-12-04 Days Until Fall Calculator:** `/tools/days-until-fall-calculator` (`DaysUntilFallCalculator`, catalog `6af46f18a27d8d1d4e990cf4`, Days Until pillar `6af451d5a27d8d1d4e98f9fd`). From + hemisphere; Meeus Ch. 27 next autumnal equinox; D/H/M/S live tick; **indexable false**. Fixture Sep 2024 equinox ~Sep 22 UT; N after Oct → next year; S after Apr → next March.
