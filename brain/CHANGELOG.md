@@ -1,3 +1,7 @@
+## 2026-12-04 — Days Until Valentine's Day Calculator
+
+Screenshot-first Everyday Life tool (`DaysUntilValentinesDayCalculator`, slug `days-until-valentines-day-calculator`, catalog `6af46f18a27d8d1d4e990cf6`, Days Until pillar `6af451d5a27d8d1d4e98f9fd`). From → next February 14 exclusive calendar days; same-day 0; post-Feb 14 rolls year; guide/TOC/FAQs; related links only to existing Omega routes. Fixture Jan6 2027 = 39; Feb14 = 0; Feb15 2026 → 364; Feb15 2024 → 365; Christmas→Valentine = 51. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Days Until Fall Calculator
 
 Screenshot-first Everyday Life tool (`DaysUntilFallCalculator`, slug `days-until-fall-calculator`, catalog `6af46f18a27d8d1d4e990cf4`, Days Until pillar `6af451d5a27d8d1d4e98f9fd`). From date + Northern/Southern hemisphere; Meeus Ch. 27 September/March autumnal equinox; editable equinox datetime; D/H/M/S live tick when From is today; guide/TOC/FAQs; related links only to existing Omega routes. Fixture Sep 2024 ≈ Sep 22 UT; Mar 2025 ≈ Mar 20 UT; N after Oct → next year; S after Apr → next March; 2d 2h 30m span. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

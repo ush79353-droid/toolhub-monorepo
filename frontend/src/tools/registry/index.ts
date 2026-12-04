@@ -8651,6 +8651,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DaysUntilJuneCalculator,
     })),
   ),
+  DaysUntilValentinesDayCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/days-until-valentines-day/DaysUntilValentinesDayCalculator'
+    ).then((mod) => ({
+      default: mod.DaysUntilValentinesDayCalculator,
+    })),
+  ),
   ElapsedTimeCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/elapsed-time/ElapsedTimeCalculator'

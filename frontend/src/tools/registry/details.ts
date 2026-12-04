@@ -2330,6 +2330,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/days-until-fall/detail'),
   DaysUntilJuneCalculator: () =>
     import('@/tools/calculators/days-until-june/detail'),
+  DaysUntilValentinesDayCalculator: () =>
+    import('@/tools/calculators/days-until-valentines-day/detail'),
   ElapsedTimeCalculator: () =>
     import('@/tools/calculators/elapsed-time/detail'),
   EuToUsShoeSizeCalculator: () =>

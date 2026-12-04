@@ -1426,6 +1426,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DaysUntilDecemberCalculator',
   'DaysUntilFallCalculator',
   'DaysUntilJuneCalculator',
+  'DaysUntilValentinesDayCalculator',
   'ElapsedTimeCalculator',
   'EuToUsShoeSizeCalculator',
   'UkToUsShoeSizeCalculator',
