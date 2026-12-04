@@ -780,6 +780,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   ImperialToMetricConversion: () => import('@/tools/calculators/imperial-to-metric/detail'),
   InchConverter: () => import('@/tools/calculators/inch-converter/detail'),
   InchToMeterCalculator: () => import('@/tools/calculators/inch-to-meter/detail'),
+  InchesToRingSizeConverter: () =>
+    import('@/tools/calculators/inches-to-ring-size/detail'),
   InchesToYardConversion: () => import('@/tools/calculators/inches-to-yards/detail'),
   InToCmConverter: () => import('@/tools/calculators/in-to-cm/detail'),
   KathaToSquareFeetConverter: () => import('@/tools/calculators/katha-to-sqft/detail'),

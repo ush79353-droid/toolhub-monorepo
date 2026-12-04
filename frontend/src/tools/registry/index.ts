@@ -3195,6 +3195,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.InchToMeterCalculator,
     })),
   ),
+  InchesToRingSizeConverter: lazyTool(() =>
+    import(
+      '@/tools/calculators/inches-to-ring-size/InchesToRingSizeConverter'
+    ).then((mod) => ({
+      default: mod.InchesToRingSizeConverter,
+    })),
+  ),
   InchesToYardConversion: lazyTool(() =>
     import('@/tools/calculators/inches-to-yards/InchesToYardsConverter').then((mod) => ({
       default: mod.InchesToYardsConverter,

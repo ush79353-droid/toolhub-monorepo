@@ -321,6 +321,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'quilt-binding-calculator',
   'cm-to-mm-ring-size-converter',
   'cm-to-ring-size-converter',
+  'inches-to-ring-size-converter',
   'ring-size-converter',
   'shoelace-length-calculator',
   'shoe-size-conversion',

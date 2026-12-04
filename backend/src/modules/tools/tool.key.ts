@@ -538,6 +538,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ImperialToMetricConversion',
   'InchConverter',
   'InchToMeterCalculator',
+  'InchesToRingSizeConverter',
   'InchesToYardConversion',
   'InToCmConverter',
   'KathaToSquareFeetConverter',

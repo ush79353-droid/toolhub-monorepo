@@ -1,3 +1,7 @@
+## 2026-12-04 — Inches to Ring Size Converter
+
+Screenshot-first Everyday Life tool (`InchesToRingSizeConverter`, slug `inches-to-ring-size-converter`, catalog `6af46f18a27d8d1d4e990cff` (brief truncated `…14e990cff`), Ring Size pillar `6af451d5a27d8d1d4e98f9ff`). Diameter/circumference with in/mm/cm selectors; C=πD sync; nearest match on shared Omega ring chart; inches conversion table. Fixture Ø 0.683 in → US 7; 0.70 in → C≈2.199 in. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — How Old Was I Calculator
 
 Screenshot-first Everyday Life tool (`HowOldWasICalculator`, slug `how-old-was-i-calculator`, catalog `6af46f18a27d8d1d4e990d3e` (brief truncated `…14e990d3e`), pillar null). DOB + Calculate age on + Show result as (Y/M/D · Total Months · Weeks · Days); exact-age borrow; exclusive UTC days; Feb 29→Mar 1 non-leap; reuses age helpers. Fixture 1983-01-15→2010-01-20 = 27y 0m 5d. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
