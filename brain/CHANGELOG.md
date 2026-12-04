@@ -1,3 +1,7 @@
+## 2026-12-04 — Hours to Decimal Calculator
+
+Screenshot-first Everyday Life tool (`HoursToDecimalCalculator`, slug `hours-to-decimal-calculator`, catalog `6af46f18a27d8d1d4e990d3b` (brief truncated `…14e990d3b`), pillar null). Dual mode hours↔decimal with step-by-step; reuses time-to-decimal helpers. Fixture 1h30m → 1.5; 2.25 hrs → 2h15m. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Hours Between Two Times Calculator
 
 Screenshot-first Everyday Life tool (`HoursBetweenTwoTimesCalculator`, slug `hours-between-two-times-calculator`, catalog `6af46f18a27d8d1d4e990d13` (brief OCR `…19…990cd13`), pillar `6af451d6a27d8d1d4e98fa04`). Start/end clock HMS → duration; overnight +86400 when end&lt;start; identical=0; reuses clock-duration helpers. Fixture 9AM→5PM = 8 h; 10PM→6AM = 8 h. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

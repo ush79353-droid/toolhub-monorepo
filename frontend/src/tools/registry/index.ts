@@ -8333,6 +8333,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HoursBetweenTwoTimesCalculator,
     })),
   ),
+  HoursToDecimalCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/hours-to-decimal/HoursToDecimalCalculator'
+    ).then((mod) => ({
+      default: mod.HoursToDecimalCalculator,
+    })),
+  ),
   BusinessDaysCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/business-days/BusinessDaysCalculator'
