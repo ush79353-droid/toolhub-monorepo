@@ -1,3 +1,7 @@
+## 2026-12-04 — Price Per Unit Calculator
+
+Screenshot-first Everyday Life tool (`PricePerUnitCalculator`, slug `price-per-unit-calculator`, catalog `6af46f19a27d8d1d4e990e7e` (brief OCR `…14e990e7e1`), pillar null). Type=Weight|Volume|Item|Length|Area; dual Option A/B; base normalize (g/mL/piece/m/m²); unit price + Which one is cheaper; same-currency denomination (no FX). Distinct from advanced `UnitPriceCalculator`. Fixture 10 lb · $8.40 = $0.84/lb; 5 lb · $3.50 = $0.70/lb; B saves $0.14 (20%). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Price Per Square Inch Calculator
 
 Screenshot-first Everyday Life tool (`PricePerSquareInchCalculator`, slug `price-per-square-inch-calculator`, catalog `6af46f19a27d8d1d4e990e7d` (brief OCR `…14e990e7d1`), pillar null). Dual Option A/B; in²/ft²/cm²/m²/mm²/yd² → in²; PPSI = cost÷in²; Which one is cheaper; same-currency denomination (no FX). Fixture 1,000 ft² · $200k ≈ $1.3889/in²; 150,000 in² · $180k = $1.20/in²; B saves ≈ $0.1889 (15.74%). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
