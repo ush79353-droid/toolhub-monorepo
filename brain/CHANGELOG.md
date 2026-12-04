@@ -1,3 +1,7 @@
+## 2026-12-04 — Time Until Calculator
+
+Screenshot-first Everyday Life tool (`TimeUntilCalculator`, slug `time-until-calculator`, catalog `6af46f18a27d8d1d4e990d53` (brief OCR `…14e9909d53`), pillar null). From/To `datetime-local`; D/H/M/S from ms span (reuses date-countdown); past To → “already passed” (no positive remaining); guide/FAQs. Fixture Jan1 10:00→Jan3 12:30 2027 = 2d 2h 30m / 50.5 h. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Time to Hours Calculator
 
 Screenshot-first Everyday Life tool (`TimeToHoursCalculator`, slug `time-to-hours-calculator`, catalog `6af46f18a27d8d1d4e990d52` (brief OCR `…14e9909d52`), pillar null). Clock HMS → decimal hours (H+M/60+S/3600); display 4 dp; step-by-step checkbox; minutes/seconds 0–59 (no overflow normalize). Fixture 2:30:30 → 2.5083 hrs; 2:45:30 → 2.7583 hrs. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

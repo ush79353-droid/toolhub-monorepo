@@ -8720,6 +8720,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TimeToHoursCalculator,
     })),
   ),
+  TimeUntilCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/time-until/TimeUntilCalculator'
+    ).then((mod) => ({
+      default: mod.TimeUntilCalculator,
+    })),
+  ),
   WeekCalculator: lazyTool(() =>
     import('@/tools/calculators/week/WeekCalculator').then((mod) => ({
       default: mod.WeekCalculator,

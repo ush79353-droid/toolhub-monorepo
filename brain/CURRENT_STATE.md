@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-04 Time Until Calculator:** `/tools/time-until-calculator` (`TimeUntilCalculator`, catalog `6af46f18a27d8d1d4e990d53` (brief OCR `…14e9909d53`), pillar null). From/To datetime; D/H/M/S countdown; past = already passed; **indexable false**. Fixture Jan1 10:00→Jan3 12:30 2027 = 2d 2h 30m.
 > **2026-12-04 Time to Hours Calculator:** `/tools/time-to-hours-calculator` (`TimeToHoursCalculator`, catalog `6af46f18a27d8d1d4e990d52` (brief OCR `…14e9909d52`), pillar null). HMS → decimal hours (4 dp display); step-by-step; min/sec 0–59; **indexable false**. Fixture 2:30:30 → 2.5083 hrs.
 > **2026-12-04 Time Between Dates Calculator:** `/tools/time-between-dates-calculator` (`TimeBetweenDatesCalculator`, catalog `6af46f18a27d8d1d4e990d15` (brief OCR `…14e9909d15`), pillar `6af451d6a27d8d1d4e98fa04`). From/To + include-end; units s–y; Working Time + Custom time; reverse rejected; **indexable false**. Fixture Jan1→5 = 4 exclusive / 5 inclusive.
 > **2026-12-04 Time Adder Calculator:** `/tools/time-adder-calculator` (`TimeAdderCalculator`, catalog `6af46f18a27d8d1d4e990d4d` (brief OCR `…14e9909d4d`), pillar null). 2–20 HMS rows; seconds sum; no 24h wrap; **indexable false**. Fixture 12:30:45 + 15:40:30 = 28:11:15.

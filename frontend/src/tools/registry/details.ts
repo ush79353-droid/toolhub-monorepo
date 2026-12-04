@@ -2345,6 +2345,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/time-to-decimal/detail'),
   TimeToHoursCalculator: () =>
     import('@/tools/calculators/time-to-hours/detail'),
+  TimeUntilCalculator: () =>
+    import('@/tools/calculators/time-until/detail'),
   WeekCalculator: () => import('@/tools/calculators/week/detail'),
   WellVolumeCalculator: () => import('@/tools/calculators/well-volume/detail'),
   AudiobookSpeedCalculator: () =>
