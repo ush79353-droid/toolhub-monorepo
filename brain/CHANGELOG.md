@@ -1,3 +1,7 @@
+## 2026-12-04 — Well Volume Calculator
+
+Screenshot-first Everyday Life tool (`WellVolumeCalculator`, slug `well-volume-calculator`, catalog `6af46f19a27d8d1d4e990ea1`, pillar null). Diameter/total/static depth; water vs geometric volume; 3× water; length+volume units; SVG diagram; guide/FAQs. Fixture 0.2×30−10 → ~0.6283 m³. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — TikTok Time Alternatives Calculator
 
 Screenshot-first Everyday Life tool (`TikTokTimeAlternativesCalculator`, slug `tiktok-time-alternatives-calculator`, catalog `6af46f18a27d8d1d4e990d4c`, pillar null). Four sections: habit frequency, language benchmarks, MET calories, alt videos/podcasts/reading; non-judgmental guide/FAQs. Fixture 3×25 min/day → 75. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

@@ -8337,6 +8337,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.WeekCalculator,
     })),
   ),
+  WellVolumeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/well-volume/WellVolumeCalculator'
+    ).then((mod) => ({
+      default: mod.WellVolumeCalculator,
+    })),
+  ),
   AudiobookSpeedCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/audiobook-speed/AudiobookSpeedCalculator'
