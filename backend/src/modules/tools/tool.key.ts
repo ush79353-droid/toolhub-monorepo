@@ -1357,6 +1357,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'BcToAdCalculator',
   'BirthdayCalculator',
   'HalfBirthdayCalculator',
+  'HeadphonePowerCalculator',
   'HoursCalculator',
   'HoursAndMinutesCalculator',
   'BusinessDaysCalculator',

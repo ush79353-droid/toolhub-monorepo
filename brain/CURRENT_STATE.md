@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-04 Headphone Power Calculator:** `/tools/headphone-power-calculator` (`HeadphonePowerCalculator`, catalog `6af46f19a27d8d1d4e990eca`, pillar null). Impedance + sensitivity (dB SPL/1 mW or /1 V); target SPL + optional headroom; required P/V/I; optional amp sufficiency + damping factor; guide/30 FAQs; **indexable false**. Fixture 32 Ω / 100 dB/mW / 100 dB SPL → 1 mW listening.
 > **2026-12-03 Diaper Calculator:** `/tools/diaper-calculator` (`DiaperCalculator`, catalog `6af46f19a27d8d1d4e990ded`, pillar null). Weight→size; age-band daily usage; inventory/boxes/cost (denomination currency); guide/FAQs; **indexable false**. Fixture 6mo/7kg/7d → Size 3, 49 total @ 7/day.
 > **2026-12-03 Battery Charge Time Calculator:** `/tools/battery-charge-time-calculator` (`BatteryChargeTimeCalculator`, catalog `6af46f19a27d8d1d4e990ec7`, pillar null). Remaining Ah÷(I×η); Ah/mAh + A/mA; SOC; chemistry efficiencies; guide/FAQs; **indexable false**. Fixture 100Ah@40%/20A/90% → 3h20m.
 > **2026-12-03 Reading Speed Calculator:** `/tools/reading-speed-calculator` (`ReadingSpeedCalculator`, catalog `6af46f19a27d8d1d4e990edf`, pillar null). Timed sample → ppm/wpm; daily habit → amount/day + books/year; page/word methods; guide/FAQs; **indexable false**. Fixture 30pp/60min → 0.5 ppm, 30/day, ~49.77/yr.

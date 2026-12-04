@@ -8176,6 +8176,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HalfBirthdayCalculator,
     })),
   ),
+  HeadphonePowerCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/headphone-power/HeadphonePowerCalculator'
+    ).then((mod) => ({
+      default: mod.HeadphonePowerCalculator,
+    })),
+  ),
   HoursCalculator: lazyTool(() =>
     import('@/tools/calculators/hours/HoursCalculator').then((mod) => ({
       default: mod.HoursCalculator,

@@ -224,6 +224,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'bc-to-ad-calculator',
   'birthday-calculator',
   'half-birthday-calculator',
+  'headphone-power-calculator',
   'hours-calculator',
   'hours-and-minutes-calculator',
   'business-days-calculator',

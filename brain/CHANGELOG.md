@@ -1,3 +1,7 @@
+## 2026-12-04 — Headphone Power Calculator
+
+Screenshot-first Everyday Life tool (`HeadphonePowerCalculator`, slug `headphone-power-calculator`, catalog `6af46f19a27d8d1d4e990eca`, pillar null). Three cards: specs (Ω + dB SPL/1 mW or /1 V), loudness + optional headroom, optional amp P/V/I/Zout; required power/voltage/current; limiting amp capability; damping factor; guide/30 FAQs. Fixture: 32 Ω · 100 dB/mW · 100 dB SPL → 1 mW. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-03 — Diaper Calculator
 
 Screenshot-first Everyday Life tool (`DiaperCalculator`, slug `diaper-calculator`, catalog `6af46f19a27d8d1d4e990ded`, pillar null). Age/period/weight units; overlapping kg size table; age-band daily midpoints + override; inventory → additional; ceil boxes; denomination-only currency cost; guide/FAQs. Fixture: 6 mo / 7 kg / 7 days / 10 on hand / 40 per box → Size 3, 49 total, 39 more, 1 box. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**. Live `_id` recovered from truncated prompt `…990ed0` → `…990ded`.
