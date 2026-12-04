@@ -1,3 +1,7 @@
+## 2026-12-04 — Glycemic Index Calculator
+
+Shipped `/tools/glycemic-index-calculator` (`GlycemicIndexCalculator`, Mongo `6af46f12a27d8d1d4e990350`): curated GI food lookup with low/mid/high bands. Activated; **indexable** preserved false.
+
 ## 2026-12-04 — Free Testosterone Calculator (Bioavailable)
 
 Shipped `/tools/free-testosterone-calculator-with-bioavailable-levels` (`FreeTestosteroneCalculator`, Mongo `6af46f12a27d8d1d4e990349`): Vermeulen 1999 free T + CBAT. Activated; **indexable** preserved false.

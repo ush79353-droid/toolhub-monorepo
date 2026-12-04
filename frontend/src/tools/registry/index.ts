@@ -206,6 +206,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.FreeTestosteroneCalculator,
     })),
   ),
+  GlycemicIndexCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/glycemic-index/GlycemicIndexCalculator'
+    ).then((mod) => ({
+      default: mod.GlycemicIndexCalculator,
+    })),
+  ),
   CageCalculator: lazyTool(() =>
     import('@/tools/calculators/cage/CageCalculator').then((mod) => ({
       default: mod.CageCalculator,

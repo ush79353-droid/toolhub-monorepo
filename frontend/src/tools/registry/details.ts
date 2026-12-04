@@ -56,6 +56,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/fatigue-severity/detail'),
   FreeTestosteroneCalculator: () =>
     import('@/tools/calculators/free-testosterone/detail'),
+  GlycemicIndexCalculator: () =>
+    import('@/tools/calculators/glycemic-index/detail'),
   CageCalculator: () => import('@/tools/calculators/cage/detail'),
   CaliforniaOvertimeCalculator: () =>
     import('@/tools/calculators/california-overtime/detail'),
