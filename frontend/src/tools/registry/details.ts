@@ -2245,6 +2245,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/hours-to-decimal/detail'),
   HowManyDaysHaveIBeenAliveCalculator: () =>
     import('@/tools/calculators/how-many-days-alive/detail'),
+  HowOldWasICalculator: () =>
+    import('@/tools/calculators/how-old-was-i/detail'),
   BusinessDaysCalculator: () =>
     import('@/tools/calculators/business-days/detail'),
   CalendarCalculator: () => import('@/tools/calculators/calendar/detail'),

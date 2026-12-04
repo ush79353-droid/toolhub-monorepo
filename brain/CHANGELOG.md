@@ -1,3 +1,7 @@
+## 2026-12-04 — How Old Was I Calculator
+
+Screenshot-first Everyday Life tool (`HowOldWasICalculator`, slug `how-old-was-i-calculator`, catalog `6af46f18a27d8d1d4e990d3e` (brief truncated `…14e990d3e`), pillar null). DOB + Calculate age on + Show result as (Y/M/D · Total Months · Weeks · Days); exact-age borrow; exclusive UTC days; Feb 29→Mar 1 non-leap; reuses age helpers. Fixture 1983-01-15→2010-01-20 = 27y 0m 5d. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — How Many Days Have I Been Alive Calculator
 
 Screenshot-first Everyday Life tool (`HowManyDaysHaveIBeenAliveCalculator`, slug `how-many-days-have-i-been-alive-calculator`, catalog `6af46f18a27d8d1d4e990d3c` (brief truncated `…14e990d3c`), pillar null). DOB + Calculate age on → exclusive UTC calendar days; weeks + exact-age; milestone tables; reuses age helpers. Fixture 2000-02-28→2026-07-21 = 9,640 days (brief claimed 9,631). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

@@ -8347,6 +8347,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HowManyDaysHaveIBeenAliveCalculator,
     })),
   ),
+  HowOldWasICalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/how-old-was-i/HowOldWasICalculator'
+    ).then((mod) => ({
+      default: mod.HowOldWasICalculator,
+    })),
+  ),
   BusinessDaysCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/business-days/BusinessDaysCalculator'
