@@ -8431,6 +8431,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AspectRatio43Calculator,
     })),
   ),
+  CaratWeightCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/carat-weight/CaratWeightCalculator'
+    ).then((mod) => ({
+      default: mod.CaratWeightCalculator,
+    })),
+  ),
   CalendarCalculator: lazyTool(() =>
     import('@/tools/calculators/calendar/CalendarCalculator').then((mod) => ({
       default: mod.CalendarCalculator,

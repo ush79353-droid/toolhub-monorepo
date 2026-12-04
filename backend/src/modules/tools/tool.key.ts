@@ -1394,6 +1394,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'AspectRatio1610Calculator',
   'AspectRatio169Calculator',
   'AspectRatio43Calculator',
+  'CaratWeightCalculator',
   'CalendarCalculator',
   'CalendarCountdownCalculator',
   'ChronologicalAgeCalculator',
