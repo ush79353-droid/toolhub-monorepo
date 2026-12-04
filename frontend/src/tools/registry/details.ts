@@ -65,6 +65,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/pediatric-epworth/detail'),
   QuickiCalculator: () => import('@/tools/calculators/quicki/detail'),
   RemSleepCalculator: () => import('@/tools/calculators/rem-sleep/detail'),
+  SleepCycleCalculator: () =>
+    import('@/tools/calculators/sleep-cycle/detail'),
   CageCalculator: () => import('@/tools/calculators/cage/detail'),
   CaliforniaOvertimeCalculator: () =>
     import('@/tools/calculators/california-overtime/detail'),

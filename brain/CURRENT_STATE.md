@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-04 Sleep Cycle Calculator:** `/tools/sleep-cycle-calculator` (`SleepCycleCalculator`, catalog `6af46f12a27d8d1d4e99035b`). Bidirectional cycle schedule; **No FX**; **indexable false**.
 > **2026-12-04 REM Sleep Calculator:** `/tools/rem-sleep-calculator` (`RemSleepCalculator`, catalog `6af46f12a27d8d1d4e99035a`). Average-cycle wake/REM markers; **No FX**; **indexable false**.
 > **2026-12-04 QUICKI Calculator:** `/tools/quicki-calculator` (`QuickiCalculator`, catalog `6af46f12a27d8d1d4e990353`). Katz QUICKI; **No FX**; **indexable false**.
 > **2026-12-04 Pediatric Epworth Sleepiness Scale:** `/tools/pediatric-epworth-sleepiness-scale-calculator` (`PediatricEpworthSleepinessScaleCalculator`, catalog `6af46f12a27d8d1d4e990359`). ESS-CHAD 0–24; **No FX**; **indexable false**.

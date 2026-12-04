@@ -58,6 +58,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PediatricEpworthSleepinessScaleCalculator',
   'QuickiCalculator',
   'RemSleepCalculator',
+  'SleepCycleCalculator',
   'EventRiskCoronavirusCalculator',
   'ExclusivePumpingCalculator',
   'FagerstromCalculator',
