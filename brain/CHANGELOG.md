@@ -1,6 +1,6 @@
 ## 2026-12-04 — Day Countdown Calculator
 
-Screenshot-first Everyday Life tool (`DayCountdownCalculator`, slug `day-countdown-calculator`, catalog pending live confirm from brief `…990cd04`, Countdown pillar `6af451d4a27d8d1d4e98f9f8`). From/To date-only; exclusive UTC calendar days; signed remaining/elapsed; guide/FAQs. Fixture Sep1→Sep20 2026 = 19; Halloween→NYE = 61. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+Screenshot-first Everyday Life tool (`DayCountdownCalculator`, slug `day-countdown-calculator`, catalog `6af46f18a27d8d1d4e990cd4` (brief OCR `…990cd04`), Countdown pillar `6af451d4a27d8d1d4e98f9f8`). From/To date-only; exclusive UTC calendar days; signed remaining/elapsed; guide/FAQs. Fixture Sep1→Sep20 2026 = 19; Halloween→NYE = 61. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
 
 ## 2026-12-04 — Date of Birth Calculator
 
