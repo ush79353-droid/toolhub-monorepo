@@ -1,3 +1,7 @@
+## 2026-12-04 — 180 Day Calculator
+
+Screenshot-first Everyday Life tool (`OneEightyDayCalculator`, slug `180-day-calculator`, catalog `6af46f18a27d8d1d4e990d18`, pillar null). Default 180 days; include-end counting; forward/reverse; Day Counter–style working/custom exclusions; guide/FAQs. Fixture Mar 1 2023 +180 exclusive → Aug 28 2023. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — 120 Day Calculator
 
 Screenshot-first Everyday Life tool (`OneTwentyDayCalculator`, slug `120-day-calculator`, catalog `6af46f18a27d8d1d4e990d17`, pillar null). Default 120 days; weeks/months/years; inclusive/exclusive; forward/reverse via From/To; reuses hundred-day UTC civil dates + calendar month/year; guide/FAQs. Fixture Mar 1 2023 +120 exclusive → Jun 29 2023. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
