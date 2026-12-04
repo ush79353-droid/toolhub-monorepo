@@ -1,6 +1,6 @@
 ## 2026-12-04 — Days Between Dates Calculator
 
-Screenshot-first Everyday Life tool (`DaysBetweenDatesCalculator`, slug `days-between-dates-calculator`, catalog pending live confirm from brief `…990cd33`, pillar null). From/To + include end + days/weeks/months/years; signed exclusive/inclusive; exact-age months/years; guide/FAQs. Fixture Jul4→Jul26 = 22/23; Sep1 2021→Jun5 2022 = 277. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+Screenshot-first Everyday Life tool (`DaysBetweenDatesCalculator`, slug `days-between-dates-calculator`, catalog `6af46f18a27d8d1d4e990d33` (brief OCR `…990cd33`), pillar null). From/To + include end + days/weeks/months/years; signed exclusive/inclusive; exact-age months/years; guide/FAQs. Fixture Jul4→Jul26 = 22/23; Sep1 2021→Jun5 2022 = 277. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
 
 ## 2026-12-04 — Day Countdown Calculator
 
