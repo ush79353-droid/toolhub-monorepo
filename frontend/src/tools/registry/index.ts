@@ -185,6 +185,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.EpworthSleepinessScaleCalculator,
     })),
   ),
+  EstimatedAverageGlucoseCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/estimated-average-glucose/EstimatedAverageGlucoseCalculator'
+    ).then((mod) => ({
+      default: mod.EstimatedAverageGlucoseCalculator,
+    })),
+  ),
   CageCalculator: lazyTool(() =>
     import('@/tools/calculators/cage/CageCalculator').then((mod) => ({
       default: mod.CageCalculator,

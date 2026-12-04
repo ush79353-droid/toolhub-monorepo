@@ -1,23 +1,22 @@
 # OMEGA Continuous Pending Development Checkpoint
 
-- Updated: 2026-12-04T12:25:00Z
+- Updated: 2026-12-04T12:30:00Z
 - Initial Pending: 31
-- Current Pending: 16
+- Current Pending: 15
 - Progress: 0
-- Completed (queue): 14
+- Completed (queue): 15
 - Issued: 1 (Diabetic Ketoacidosis Calculator)
-- Last completed: Epworth Sleepiness Scale Calculator — (reg commit next)
+- Last completed: Estimated Average Glucose Calculator
 - Last issued: DKA — criteria version + mortality equation blockers
-- Next: Estimated Average Glucose Calculator
-- Git HEAD: (after Epworth commit 3)
+- Next: Fatigue Severity Scale Calculator
 - GitHub sync: NONE
 
 ## Session tally
-- Newly Completed: 14 (Sleep Cycle through Epworth; DKA Issued)
+- Newly Completed: 15 (Sleep Cycle through eAG; DKA Issued)
 - Issued: 1 (DKA)
-- Remaining Pending: 16
+- Remaining Pending: 15
 
 ## Resume
-Claim **Estimated Average Glucose Calculator** next. See `OMEGA-PENDING-BATCH-BLOCKERS.md` for DKA.
+Claim **Fatigue Severity Scale Calculator** next. See `OMEGA-PENDING-BATCH-BLOCKERS.md` for DKA.
 
 Temporary files cleaned: YES

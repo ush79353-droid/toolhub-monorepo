@@ -1,3 +1,7 @@
+## 2026-12-04 — Estimated Average Glucose Calculator
+
+Shipped `/tools/estimated-average-glucose-calculator` (`EstimatedAverageGlucoseCalculator`, Mongo `6af46f12a27d8d1d4e99034f`): ADAG eAG↔HbA1c; diabetes Yes/No for context copy only. Activated; **indexable** preserved false.
+
 ## 2026-12-04 — Epworth Sleepiness Scale Calculator
 
 Shipped `/tools/epworth-sleepiness-scale-calculator` (`EpworthSleepinessScaleCalculator`, Mongo `6af46f12a27d8d1d4e990358`): adult ESS eight situations 0–24 with educational daytime-sleepiness bands. Activated; **indexable** preserved false.

@@ -49,6 +49,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'EtgCalculator',
   'EasiScoreCalculator',
   'EpworthSleepinessScaleCalculator',
+  'EstimatedAverageGlucoseCalculator',
   'EventRiskCoronavirusCalculator',
   'ExclusivePumpingCalculator',
   'FagerstromCalculator',
