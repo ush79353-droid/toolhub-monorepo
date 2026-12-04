@@ -225,6 +225,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HomaIrCalculator,
     })),
   ),
+  PediatricEpworthSleepinessScaleCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/pediatric-epworth/PediatricEpworthSleepinessScaleCalculator'
+    ).then((mod) => ({
+      default: mod.PediatricEpworthSleepinessScaleCalculator,
+    })),
+  ),
   CageCalculator: lazyTool(() =>
     import('@/tools/calculators/cage/CageCalculator').then((mod) => ({
       default: mod.CageCalculator,

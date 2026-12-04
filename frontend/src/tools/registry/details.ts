@@ -61,6 +61,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   GlycemicLoadCalculator: () =>
     import('@/tools/calculators/glycemic-load/detail'),
   HomaIrCalculator: () => import('@/tools/calculators/homa-ir/detail'),
+  PediatricEpworthSleepinessScaleCalculator: () =>
+    import('@/tools/calculators/pediatric-epworth/detail'),
   CageCalculator: () => import('@/tools/calculators/cage/detail'),
   CaliforniaOvertimeCalculator: () =>
     import('@/tools/calculators/california-overtime/detail'),

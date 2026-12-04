@@ -1,3 +1,7 @@
+## 2026-12-04 — Pediatric Epworth Sleepiness Scale
+
+Shipped `/tools/pediatric-epworth-sleepiness-scale-calculator` (`PediatricEpworthSleepinessScaleCalculator`, Mongo `6af46f12a27d8d1d4e990359`): ESS-CHAD eight situations 0–24. Activated; **indexable** preserved false.
+
 ## 2026-12-04 — HOMA-IR Calculator
 
 Shipped `/tools/homa-ir-calculator-insulin-resistance` (`HomaIrCalculator`, Mongo `6af46f12a27d8d1d4e990352`): HOMA-IR + QUICKI from fasting labs. Activated; **indexable** preserved false.
