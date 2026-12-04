@@ -1384,6 +1384,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'HoursToDecimalCalculator',
   'HowManyDaysHaveIBeenAliveCalculator',
   'HowOldWasICalculator',
+  'MinutesBetweenTwoTimesCalculator',
   'BusinessDaysCalculator',
   'CalendarCalculator',
   'CalendarCountdownCalculator',

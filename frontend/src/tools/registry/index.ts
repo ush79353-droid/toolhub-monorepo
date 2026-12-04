@@ -8361,6 +8361,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HowOldWasICalculator,
     })),
   ),
+  MinutesBetweenTwoTimesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/minutes-between-two-times/MinutesBetweenTwoTimesCalculator'
+    ).then((mod) => ({
+      default: mod.MinutesBetweenTwoTimesCalculator,
+    })),
+  ),
   BusinessDaysCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/business-days/BusinessDaysCalculator'

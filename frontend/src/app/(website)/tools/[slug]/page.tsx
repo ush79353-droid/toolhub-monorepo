@@ -247,6 +247,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'hours-to-decimal-calculator',
   'how-many-days-have-i-been-alive-calculator',
   'how-old-was-i-calculator',
+  'minutes-between-two-times-calculator',
   'business-days-calculator',
   'calendar-calculator',
   'calendar-countdown-calculator',
