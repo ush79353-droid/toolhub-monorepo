@@ -57,6 +57,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'HomaIrCalculator',
   'PediatricEpworthSleepinessScaleCalculator',
   'QuickiCalculator',
+  'RemSleepCalculator',
   'EventRiskCoronavirusCalculator',
   'ExclusivePumpingCalculator',
   'FagerstromCalculator',

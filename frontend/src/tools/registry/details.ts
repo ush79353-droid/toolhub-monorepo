@@ -64,6 +64,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   PediatricEpworthSleepinessScaleCalculator: () =>
     import('@/tools/calculators/pediatric-epworth/detail'),
   QuickiCalculator: () => import('@/tools/calculators/quicki/detail'),
+  RemSleepCalculator: () => import('@/tools/calculators/rem-sleep/detail'),
   CageCalculator: () => import('@/tools/calculators/cage/detail'),
   CaliforniaOvertimeCalculator: () =>
     import('@/tools/calculators/california-overtime/detail'),

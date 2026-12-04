@@ -1,3 +1,7 @@
+## 2026-12-04 — REM Sleep Calculator
+
+Shipped `/tools/rem-sleep-calculator` (`RemSleepCalculator`, Mongo `6af46f12a27d8d1d4e99035a`): average-cycle wake + illustrative REM-end markers. Activated; **indexable** preserved false.
+
 ## 2026-12-04 — QUICKI Calculator
 
 Shipped `/tools/quicki-calculator` (`QuickiCalculator`, Mongo `6af46f12a27d8d1d4e990353`): Katz QUICKI from fasting insulin/glucose. Activated; **indexable** preserved false.
