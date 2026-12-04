@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-04 A1c Calculator:** `/tools/a1c-calculator-hemoglobin-a1c-to-average-blood-sugar` (`A1cHemoglobinCalculator`, catalog `6af46f12a27d8d1d4e99034b`). ADAG eAG↔A1c; mg/dL|mmol/L; ADA bands; live two-way; **No FX**; **indexable false**. Fixture A1c 7% → 154 mg/dL.
 > **2026-12-04 90 Minute Sleep Cycle Calculator:** `/tools/90-minute-sleep-cycle-calculator` (`NinetyMinuteSleepCycleCalculator`, catalog `6af46f12a27d8d1d4e990355`). Bedtime↔wake suggestions for 3–6 cycles; latency default 15; optional custom cycle lengths; collapsed Shen 2016 mortality panel (vs 7 h); live auto-calc; **No FX**; **indexable false**; pillar null. Fixture 23:00+15+5×90 → 06:45.
 > **2026-12-02 Anorexic BMI live calc:** `/tools/anorexic-bmi-calculator` auto-updates BMI on input change; Calculate button removed; defaults compute on load.
 > **2026-12-02 Guide article card shell:** Tool detail page owns one guide card (`rounded-2xl border border-border bg-white px-5 py-6 shadow-xs sm:px-8 sm:py-8`) around static `GuideArticle` and `PublishedGuideArticle`. Outer per-tool guide cards stripped (~1242) so plain guides (e.g. BMI Weight Loss) no longer render as bare page text. TOC card unchanged.

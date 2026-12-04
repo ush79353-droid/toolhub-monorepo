@@ -1,3 +1,7 @@
+## 2026-12-04 — A1c Calculator (HbA1c ↔ eAG)
+
+Shipped `/tools/a1c-calculator-hemoglobin-a1c-to-average-blood-sugar` (`A1cHemoglobinCalculator`, Mongo `6af46f12a27d8d1d4e99034b`): ADAG two-way conversion, mg/dL|mmol/L, ADA educational bands, live auto-calc, URL-only share. Activated; **indexable** preserved false. Fixture A1c 7% → 154 mg/dL.
+
 ## 2026-12-04 — 90 Minute Sleep Cycle Calculator
 
 Shipped `/tools/90-minute-sleep-cycle-calculator` (`NinetyMinuteSleepCycleCalculator`, Mongo `6af46f12a27d8d1d4e990355`): dual bedtime/wake suggestion panels (3–6 cycles), 15-minute latency default, optional custom cycle lengths, collapsed Shen 2016 nighttime mortality association (not from cycle math), live auto-calc, ActionsBar reload, URL-only share. Activated `isDeveloped/isActive`; **indexable** preserved false. Fixture 23:00+15+5×90 → 06:45.

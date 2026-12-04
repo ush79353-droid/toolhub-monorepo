@@ -15,6 +15,13 @@ function lazyTool(
  * The chunk loads when that tool is rendered.
  */
 const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolComponent>> = {
+  A1cHemoglobinCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/a1c-hemoglobin/A1cHemoglobinCalculator'
+    ).then((mod) => ({
+      default: mod.A1cHemoglobinCalculator,
+    })),
+  ),
   AfterTaxCostOfDebtCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/after-tax-cost-of-debt/AfterTaxCostOfDebtCalculator'
