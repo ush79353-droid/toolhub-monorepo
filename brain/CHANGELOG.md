@@ -1,3 +1,7 @@
+## 2026-12-04 — Birth Year Calculator
+
+Screenshot-first Everyday Life tool (`BirthYearCalculator`, slug `birth-year-calculator`, catalog `6af46f18a27d8d1d4e990d28`, pillar null). Reference date + age years/months/days; before vs on/after birthday radios; days mode calendar subtract; guide/FAQs. Fixture 2026-06-15 / 52 → 1974 (on/after) or 1973 (before). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Birth From Death Date Calculator
 
 Screenshot-first Everyday Life tool (`BirthFromDeathDateCalculator`, slug `birth-from-death-date-calculator`, catalog `6af46f18a27d8d1d4e990d27`, pillar null). Death date + age years/months/days; calendar subtract (month-end clamp); estimated label for Y/M; combined YMD helper; guide/FAQs. Fixture 2025-01-10 − 80y → 1945-01-10. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

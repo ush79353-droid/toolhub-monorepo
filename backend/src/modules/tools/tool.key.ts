@@ -1365,6 +1365,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'BabyAgeCalculator',
   'BcToAdCalculator',
   'BirthFromDeathDateCalculator',
+  'BirthYearCalculator',
   'BirthdayCalculator',
   'BirthdayCountdownCalculator',
   'HalfBirthdayCalculator',

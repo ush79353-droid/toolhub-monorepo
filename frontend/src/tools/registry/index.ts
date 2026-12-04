@@ -8234,6 +8234,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BirthFromDeathDateCalculator,
     })),
   ),
+  BirthYearCalculator: lazyTool(() =>
+    import('@/tools/calculators/birth-year/BirthYearCalculator').then(
+      (mod) => ({
+        default: mod.BirthYearCalculator,
+      }),
+    ),
+  ),
   BirthdayCalculator: lazyTool(() =>
     import('@/tools/calculators/birthday/BirthdayCalculator').then((mod) => ({
       default: mod.BirthdayCalculator,

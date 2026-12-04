@@ -2214,6 +2214,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   BcToAdCalculator: () => import('@/tools/calculators/bc-to-ad/detail'),
   BirthFromDeathDateCalculator: () =>
     import('@/tools/calculators/birth-from-death-date/detail'),
+  BirthYearCalculator: () => import('@/tools/calculators/birth-year/detail'),
   BirthdayCalculator: () => import('@/tools/calculators/birthday/detail'),
   BirthdayCountdownCalculator: () =>
     import('@/tools/calculators/birthday-countdown/detail'),
