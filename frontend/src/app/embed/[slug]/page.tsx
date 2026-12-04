@@ -185,6 +185,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'date-countdown-calculator',
   'date-of-birth-calculator',
   'day-countdown-calculator',
+  'pregnancy-countdown-calculator',
   'days-between-dates-calculator',
   'days-old-calculator',
   'days-until-calculator',

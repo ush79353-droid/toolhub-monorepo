@@ -1,3 +1,7 @@
+## 2026-12-04 — Pregnancy Countdown Calculator
+
+Screenshot-first Everyday Life tool (`PregnancyCountdownCalculator`, slug `pregnancy-countdown-calculator`, catalog `6af46f18a27d8d1d4e990cd7` (brief truncated `…14e990cd7`), Countdown pillar `6af451d4a27d8d1d4e98f9f8`). From=LMP / To=EDD; LMP+280 or direct due-date countdown; gestational weeks+days; progress vs 280; overdue without negative remaining. Fixture Jan1 2024 → Oct7 2024; Mar1 2023 → Dec6 2023. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Number of Days Calculator
 
 Screenshot-first Everyday Life tool (`NumberOfDaysCalculator`, slug `number-of-days-calculator`, catalog `6af46f18a27d8d1d4e990d45` (brief truncated `…14e990d45`), pillar null). From/To + include-end; Business Days accordion + Custom Time exclusions; wraps Day Counter UTC calendar/business math; weekdays/weekend/business metrics. Fixture Apr4→Apr7 2022 = 3 exclusive / 4 inclusive; Jan1 2024→2025 = 366. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

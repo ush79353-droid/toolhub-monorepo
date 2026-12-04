@@ -1401,6 +1401,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DateCountdownCalculator',
   'DateOfBirthCalculator',
   'DayCountdownCalculator',
+  'PregnancyCountdownCalculator',
   'DaysBetweenDatesCalculator',
   'DaysOldCalculator',
   'DaysUntilCalculator',
