@@ -50,6 +50,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'EasiScoreCalculator',
   'EpworthSleepinessScaleCalculator',
   'EstimatedAverageGlucoseCalculator',
+  'FatigueSeverityScaleCalculator',
   'EventRiskCoronavirusCalculator',
   'ExclusivePumpingCalculator',
   'FagerstromCalculator',

@@ -192,6 +192,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.EstimatedAverageGlucoseCalculator,
     })),
   ),
+  FatigueSeverityScaleCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/fatigue-severity/FatigueSeverityScaleCalculator'
+    ).then((mod) => ({
+      default: mod.FatigueSeverityScaleCalculator,
+    })),
+  ),
   CageCalculator: lazyTool(() =>
     import('@/tools/calculators/cage/CageCalculator').then((mod) => ({
       default: mod.CageCalculator,

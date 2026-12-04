@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-04 Fatigue Severity Scale Calculator:** `/tools/fatigue-severity-scale-calculator` (`FatigueSeverityScaleCalculator`, catalog `6af46f12a27d8d1d4e990348`). FSS mean 1–7 (Krupp); **No FX**; **indexable false**.
 > **2026-12-04 Estimated Average Glucose Calculator:** `/tools/estimated-average-glucose-calculator` (`EstimatedAverageGlucoseCalculator`, catalog `6af46f12a27d8d1d4e99034f`). ADAG eAG↔HbA1c; diabetes copy-only; **No FX**; **indexable false**.
 > **2026-12-04 Epworth Sleepiness Scale Calculator:** `/tools/epworth-sleepiness-scale-calculator` (`EpworthSleepinessScaleCalculator`, catalog `6af46f12a27d8d1d4e990358`). Adult ESS 0–24 eight situations; educational bands; **No FX**; **indexable false**.
 > **2026-12-04 EASI Score Calculator:** `/tools/easi-score-calculator` (`EasiScoreCalculator`, catalog `6af46f12a27d8d1d4e990347`). EASI 0–72 area×severity×age factor; **No FX**; **indexable false**.

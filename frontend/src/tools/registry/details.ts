@@ -52,6 +52,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/epworth-sleepiness/detail'),
   EstimatedAverageGlucoseCalculator: () =>
     import('@/tools/calculators/estimated-average-glucose/detail'),
+  FatigueSeverityScaleCalculator: () =>
+    import('@/tools/calculators/fatigue-severity/detail'),
   CageCalculator: () => import('@/tools/calculators/cage/detail'),
   CaliforniaOvertimeCalculator: () =>
     import('@/tools/calculators/california-overtime/detail'),

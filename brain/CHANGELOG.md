@@ -1,3 +1,7 @@
+## 2026-12-04 — Fatigue Severity Scale Calculator
+
+Shipped `/tools/fatigue-severity-scale-calculator` (`FatigueSeverityScaleCalculator`, Mongo `6af46f12a27d8d1d4e990348`): Krupp FSS nine items mean 1–7 (+ total). Activated; **indexable** preserved false.
+
 ## 2026-12-04 — Estimated Average Glucose Calculator
 
 Shipped `/tools/estimated-average-glucose-calculator` (`EstimatedAverageGlucoseCalculator`, Mongo `6af46f12a27d8d1d4e99034f`): ADAG eAG↔HbA1c; diabetes Yes/No for context copy only. Activated; **indexable** preserved false.
