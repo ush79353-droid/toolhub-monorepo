@@ -1399,6 +1399,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ThirtyDayCalculator',
   'ThirtyMinCalculator',
   'FortyFiveDayCalculator',
+  'SixtyDayCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

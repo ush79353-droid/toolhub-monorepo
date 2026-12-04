@@ -1,3 +1,7 @@
+## 2026-12-04 — 60 Day Calculator
+
+Screenshot-first Everyday Life tool (`SixtyDayCalculator`, slug `60-day-calculator`, catalog `6af46f18a27d8d1d4e990d1c`, pillar null). Default 60 days; include-end; forward/reverse/difference; guide/FAQs. Fixture Jul 1 2025 +60 exclusive → Aug 30 2025. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — 45 Day Calculator
 
 Screenshot-first Everyday Life tool (`FortyFiveDayCalculator`, slug `45-day-calculator`, catalog `6af46f18a27d8d1d4e990d1b`, pillar null). Default 45 days; include-end; forward/reverse/difference; clickable examples; guide/FAQs. Fixture Dec 20 2024 +45 exclusive → Feb 3 2025. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

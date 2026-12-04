@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-04 60 Day Calculator:** `/tools/60-day-calculator` (`SixtyDayCalculator`, catalog `6af46f18a27d8d1d4e990d1c`, pillar null). Default 60 days; include-end; forward/reverse/difference; UTC civil dates; guide/FAQs; **indexable false**. Fixture 2025-07-01 +60 exclusive → 2025-08-30.
 > **2026-12-04 45 Day Calculator:** `/tools/45-day-calculator` (`FortyFiveDayCalculator`, catalog `6af46f18a27d8d1d4e990d1b`, pillar null). Default 45 days; include-end; forward/reverse/difference; examples; UTC civil dates; guide/FAQs; **indexable false**. Fixture 2024-12-20 +45 exclusive → 2025-02-03.
 > **2026-12-04 30 Min Calculator:** `/tools/30-min-calculator` (`ThirtyMinCalculator`, catalog `6af46f18a27d8d1d4e990d1a`, pillar null). Dynamic duration rows (2–20); sec/min/hr/day; integer-second sum; guide/FAQs; **indexable false**. Fixture 30+30 min → 1 hour.
 > **2026-12-04 30 Day Calculator:** `/tools/30-day-calculator` (`ThirtyDayCalculator`, catalog `6af46f18a27d8d1d4e990d19`, pillar null). Default 30 days; include-end; forward/reverse; working/custom exclusions; UTC civil dates; guide/FAQs; **indexable false**. Fixture 2023-03-01 +30 exclusive → 2023-03-31.
