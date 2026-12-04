@@ -2269,6 +2269,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/forty-five-day/detail'),
   SixtyDayCalculator: () => import('@/tools/calculators/sixty-day/detail'),
   SixMonthCalculator: () => import('@/tools/calculators/six-month/detail'),
+  AddDaysCalculator: () => import('@/tools/calculators/add-days/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>
