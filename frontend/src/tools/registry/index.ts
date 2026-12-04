@@ -8680,6 +8680,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TimeAdderCalculator,
     })),
   ),
+  TimeBetweenDatesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/time-between-dates/TimeBetweenDatesCalculator'
+    ).then((mod) => ({
+      default: mod.TimeBetweenDatesCalculator,
+    })),
+  ),
   TimeCalculator: lazyTool(() =>
     import('@/tools/calculators/time/TimeCalculator').then((mod) => ({
       default: mod.TimeCalculator,

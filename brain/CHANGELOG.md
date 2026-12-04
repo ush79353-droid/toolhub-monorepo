@@ -1,3 +1,7 @@
+## 2026-12-04 — Time Between Dates Calculator
+
+Screenshot-first Everyday Life tool (`TimeBetweenDatesCalculator`, slug `time-between-dates-calculator`, catalog `6af46f18a27d8d1d4e990d15` (brief OCR `…14e9909d15`), pillar `6af451d6a27d8d1d4e98fa04`). From/To + Include end date; Time between units seconds–years (H/M/S = days×24/1440/86400); Working Time accordion (weekdays/weekends/holidays); Custom time date exclusions; reverse To before From rejected. Reuses Day Counter UTC math. Fixture Jan1→5 = 4/5 days; Mon–Fri inclusive = 5 working days. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Time Adder Calculator
 
 Screenshot-first Everyday Life tool (`TimeAdderCalculator`, slug `time-adder-calculator`, catalog `6af46f18a27d8d1d4e990d4d` (brief OCR `…14e9909d4d`), pillar null). 2–20 Time rows with hrs/min/sec; empty=0; minutes/seconds 0–59; sum in seconds without 24h wrap; format `H hrs | M min | S sec`. Fixture 12:30:45 + 15:40:30 = 28:11:15; 20×1h = 20h. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
