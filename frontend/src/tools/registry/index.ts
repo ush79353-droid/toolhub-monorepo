@@ -124,6 +124,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  BeightonScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/beighton-score/BeightonScoreCalculator').then(
+      (mod) => ({
+        default: mod.BeightonScoreCalculator,
+      }),
+    ),
+  ),
   CageCalculator: lazyTool(() =>
     import('@/tools/calculators/cage/CageCalculator').then((mod) => ({
       default: mod.CageCalculator,
