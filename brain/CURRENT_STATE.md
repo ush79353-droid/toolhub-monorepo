@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-04 Age in Weeks Calculator:** `/tools/age-in-weeks-calculator` (`AgeInWeeksCalculator`, catalog `6af46f18a27d8d1d4e990cc6`, Age Calculator pillar preserved). Elapsed days ÷ 7; completed weeks + remainder; Y/M/D; baby/pregnancy educational guide; **indexable false**. Fixture 2000-01-15→2025-01-15 = 1,304 weeks + 4 days.
 > **2026-12-04 Age in Seconds Calculator:** `/tools/age-in-seconds-calculator` (`AgeInSecondsCalculator`, catalog `6af46f18a27d8d1d4e990cc5`, Age Calculator pillar preserved). Elapsed days × 86,400; minutes/hours/weeks; Y/M/D; approx mean-year/month; guide/FAQs; **indexable false**. Fixture 2000-01-15→2025-01-15 = 789,004,800 seconds.
 > **2026-12-04 Age in Months Calculator:** `/tools/age-in-months-calculator` (`AgeInMonthsCalculator`, catalog `6af46f18a27d8d1d4e990cc4`, Age Calculator pillar preserved). Completed calendar months via exact-age borrow (not days÷30); weeks + day-based extras; guide/FAQs; **indexable false**. Fixture 2000-01-15→2025-01-15 = 300 months.
 > **2026-12-04 Age in Minutes Calculator:** `/tools/age-in-minutes-calculator` (`AgeInMinutesCalculator`, catalog `6af46f18a27d8d1d4e990cc3`, Age Calculator pillar preserved). Elapsed days × 1,440; hours/seconds; weeks; Y/M/D; guide/FAQs; **indexable false**. Fixture 2000-01-01→2025-01-01 = 13,150,080 minutes.

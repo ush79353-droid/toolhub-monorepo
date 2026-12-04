@@ -1,3 +1,7 @@
+## 2026-12-04 — Age in Weeks Calculator
+
+Screenshot-first Everyday Life tool (`AgeInWeeksCalculator`, slug `age-in-weeks-calculator`, catalog `6af46f18a27d8d1d4e990cc6`, Age Calculator pillar preserved). Elapsed calendar days ÷ 7 (birth = day 0); decimal weeks + completed weeks/remaining days; Y/M/D; baby/pregnancy educational sections; guide/FAQs. Fixture 2000-01-15→2025-01-15 = 1,304 weeks + 4 days. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Age in Seconds Calculator
 
 Screenshot-first Everyday Life tool (`AgeInSecondsCalculator`, slug `age-in-seconds-calculator`, catalog `6af46f18a27d8d1d4e990cc5`, Age Calculator pillar preserved). Elapsed calendar days × 86,400 (birth = day 0); minutes/hours/weeks; Y/M/D; labelled mean Gregorian year/month approximations; guide/FAQs. Fixture 2000-01-15→2025-01-15 = 789,004,800 seconds. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
