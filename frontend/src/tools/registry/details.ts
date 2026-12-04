@@ -822,6 +822,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   MmToInchesConversion: () => import('@/tools/calculators/mm-to-inches/detail'),
   MmToKmConversion: () => import('@/tools/calculators/mm-to-km/detail'),
   MmToMConversion: () => import('@/tools/calculators/mm-to-m/detail'),
+  MmToRingSizeConverter: () =>
+    import('@/tools/calculators/mm-to-ring-size/detail'),
   MillisecondsConverter: () => import('@/tools/calculators/milliseconds/detail'),
   MilToInchConversion: () => import('@/tools/calculators/mil-to-inch/detail'),
   MilToMmConversion: () => import('@/tools/calculators/mil-to-mm/detail'),

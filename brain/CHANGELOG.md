@@ -1,3 +1,7 @@
+## 2026-12-04 — mm to Ring Size Converter
+
+Screenshot-first Everyday Life tool (`MmToRingSizeConverter`, slug `mm-to-ring-size-converter`, catalog `6af46f18a27d8d1d4e990d00` (brief truncated `…14e990d00`), Ring Size pillar `6af451d5a27d8d1d4e98f9ff`). Diameter/circ with mm/cm/in (mm default); Convert from + ring size; C=πD sync; shared Omega chart + mm table (US/UK/EU). Fixture Ø 17.35 mm → US 7; 18 mm → C≈56.55; 16 mm → US 5.25 nearest. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Minutes Between Two Times Calculator
 
 Screenshot-first Everyday Life tool (`MinutesBetweenTwoTimesCalculator`, slug `minutes-between-two-times-calculator`, catalog `6af46f18a27d8d1d4e990d14` (brief truncated `…14e990d14`), pillar `6af451d6a27d8d1d4e98fa04`). Start/end HMS → total minutes (seconds÷60); overnight +86400; 12/24-hour; reuses clock-duration. Fixture 3PM→9PM = 360; 10PM→2AM = 240; 10:00→10:01:30 = 1.5. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

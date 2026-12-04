@@ -3402,6 +3402,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MmToMConversion,
     })),
   ),
+  MmToRingSizeConverter: lazyTool(() =>
+    import(
+      '@/tools/calculators/mm-to-ring-size/MmToRingSizeConverter'
+    ).then((mod) => ({
+      default: mod.MmToRingSizeConverter,
+    })),
+  ),
   MillisecondsConverter: lazyTool(() =>
     import('@/tools/calculators/milliseconds/MillisecondsConverter').then((mod) => ({
       default: mod.MillisecondsConverter,

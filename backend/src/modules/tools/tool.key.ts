@@ -579,6 +579,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'MmToInchesConversion',
   'MmToKmConversion',
   'MmToMConversion',
+  'MmToRingSizeConverter',
   'MillisecondsConverter',
   'MilToInchConversion',
   'MilToMmConversion',
