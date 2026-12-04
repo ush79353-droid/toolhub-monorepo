@@ -41,6 +41,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/blood-sugar-converter/detail'),
   CentorMcIsaacCalculator: () =>
     import('@/tools/calculators/centor-mcisaac/detail'),
+  CircadianRhythmCalculator: () =>
+    import('@/tools/calculators/circadian-rhythm/detail'),
   CageCalculator: () => import('@/tools/calculators/cage/detail'),
   CaliforniaOvertimeCalculator: () =>
     import('@/tools/calculators/california-overtime/detail'),

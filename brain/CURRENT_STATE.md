@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-04 Circadian Rhythm Calculator:** `/tools/circadian-rhythm-calculator` (`CircadianRhythmCalculator`, catalog `6af46f12a27d8d1d4e990357`). Wake→bedtime 3–6×90; latency 15; **No FX**; **indexable false**.
 > **2026-12-04 Centor/McIsaac Score:** `/tools/centor-score-calculator-modifiedmcisaac` (`CentorMcIsaacCalculator`, catalog `6af46f12a27d8d1d4e990345`). Modified Centor −1…5; **No FX**; **indexable false**.
 > **2026-12-04 Blood Sugar Converter:** `/tools/blood-sugar-converter` (`BloodSugarConverter`, catalog `6af46f12a27d8d1d4e99034c`). mg/dL↔mmol/L ×18.018; two-way live; **No FX**; **indexable false**.
 > **2026-12-04 Berg Balance Test Calculator:** `/tools/berg-balance-test-calculator` (`BergBalanceTestCalculator`, catalog `6af46f12a27d8d1d4e990344`). 14-item BBS 0–56; educational fall-risk bands; **No FX**; **indexable false**.

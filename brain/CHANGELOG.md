@@ -1,3 +1,7 @@
+## 2026-12-04 — Circadian Rhythm Calculator
+
+Shipped `/tools/circadian-rhythm-calculator` (`CircadianRhythmCalculator`, Mongo `6af46f12a27d8d1d4e990357`): bedtime suggestions from wake time + latency + cycles (default 90). Sleep-timing only. Activated; **indexable** preserved false.
+
 ## 2026-12-04 — Centor Score Calculator (Modified/McIsaac)
 
 Shipped `/tools/centor-score-calculator-modifiedmcisaac` (`CentorMcIsaacCalculator`, Mongo `6af46f12a27d8d1d4e990345`): McIsaac modified Centor (−1 to 5); educational prediction rule. Activated; **indexable** preserved false.
