@@ -2239,6 +2239,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   HoursCalculator: () => import('@/tools/calculators/hours/detail'),
   HoursAndMinutesCalculator: () =>
     import('@/tools/calculators/hours-and-minutes/detail'),
+  HoursBetweenTwoTimesCalculator: () =>
+    import('@/tools/calculators/hours-between-two-times/detail'),
   BusinessDaysCalculator: () =>
     import('@/tools/calculators/business-days/detail'),
   CalendarCalculator: () => import('@/tools/calculators/calendar/detail'),

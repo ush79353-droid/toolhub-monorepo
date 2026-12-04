@@ -243,6 +243,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'hour-countdown-calculator',
   'hours-calculator',
   'hours-and-minutes-calculator',
+  'hours-between-two-times-calculator',
   'business-days-calculator',
   'calendar-calculator',
   'calendar-countdown-calculator',
