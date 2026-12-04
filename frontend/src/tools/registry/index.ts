@@ -8340,6 +8340,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HoursToDecimalCalculator,
     })),
   ),
+  HowManyDaysHaveIBeenAliveCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/how-many-days-alive/HowManyDaysHaveIBeenAliveCalculator'
+    ).then((mod) => ({
+      default: mod.HowManyDaysHaveIBeenAliveCalculator,
+    })),
+  ),
   BusinessDaysCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/business-days/BusinessDaysCalculator'

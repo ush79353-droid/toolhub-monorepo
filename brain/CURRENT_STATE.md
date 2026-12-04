@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-04 How Many Days Have I Been Alive Calculator:** `/tools/how-many-days-have-i-been-alive-calculator` (`HowManyDaysHaveIBeenAliveCalculator`, catalog `6af46f18a27d8d1d4e990d3c`, pillar null). DOB + Calculate age on → exclusive calendar days; leap-safe; **indexable false**. Fixture 2000-02-28→2026-07-21 = 9,640 days.
 > **2026-12-04 Hours to Decimal Calculator:** `/tools/hours-to-decimal-calculator` (`HoursToDecimalCalculator`, catalog `6af46f18a27d8d1d4e990d3b`, pillar null). Dual mode hours↔decimal; step-by-step; **indexable false**. Fixture 1h30m → 1.5 hrs; 2.25 hrs → 2h15m.
 > **2026-12-04 Hours Between Two Times Calculator:** `/tools/hours-between-two-times-calculator` (`HoursBetweenTwoTimesCalculator`, catalog `6af46f18a27d8d1d4e990d13`, pillar `6af451d6a27d8d1d4e98fa04`). Start/end clock HMS → duration; overnight wrap; identical=0; **indexable false**. Fixture 9AM→5PM = 8 h.
 > **2026-12-04 Hour Countdown Calculator:** `/tools/hour-countdown-calculator` (`HourCountdownCalculator`, catalog `6af46f18a27d8d1d4e990cd5`, Countdown pillar `6af451d4a27d8d1d4e98f9f8`). From/To datetime → total hours + days/min/sec; rejects end-before-start; **indexable false**. Fixture Aug8 9AM→Aug9 4PM = 31 h.
