@@ -1,3 +1,7 @@
+## 2026-12-04 — Birth From Death Date Calculator
+
+Screenshot-first Everyday Life tool (`BirthFromDeathDateCalculator`, slug `birth-from-death-date-calculator`, catalog `6af46f18a27d8d1d4e990d27`, pillar null). Death date + age years/months/days; calendar subtract (month-end clamp); estimated label for Y/M; combined YMD helper; guide/FAQs. Fixture 2025-01-10 − 80y → 1945-01-10. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Birthday Countdown Calculator
 
 Screenshot-first Everyday Life tool (`BirthdayCountdownCalculator`, slug `birthday-countdown-calculator`, catalog `6af46f18a27d8d1d4e990cea`, Birthday pillar `6af451d4a27d8d1d4e98f9fb`). From/To local datetime; live countdown; next-birthday helper (Feb 29→Feb 28); custom To never auto-rewritten; Happy Birthday completion; guide/FAQs. Fixture 2026-12-03T17:00→2026-12-10T17:00 = 7d. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

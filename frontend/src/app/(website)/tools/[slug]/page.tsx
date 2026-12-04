@@ -234,6 +234,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'anniversary-calculator',
   'baby-age-calculator',
   'bc-to-ad-calculator',
+  'birth-from-death-date-calculator',
   'birthday-calculator',
   'birthday-countdown-calculator',
   'half-birthday-calculator',
