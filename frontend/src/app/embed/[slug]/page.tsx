@@ -192,6 +192,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   '30-day-calculator',
   '30-min-calculator',
   '45-day-calculator',
+  '6-month-calculator',
   '60-day-calculator',
   'belt-size-calculator',
   'bikini-calculator',

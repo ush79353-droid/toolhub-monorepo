@@ -1,3 +1,7 @@
+## 2026-12-04 — 6 Month Calculator
+
+Screenshot-first Everyday Life tool (`SixMonthCalculator`, slug `6-month-calculator`, catalog `6af46f18a27d8d1d4e990d1c`, pillar null). Default 6 calendar months (not 180 days); include-end; forward/reverse/difference; Working/Custom time; month-end clamp; guide/FAQs. Fixture Jun 26 2025 +6 → Dec 26 2025. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — 60 Day Calculator
 
 Screenshot-first Everyday Life tool (`SixtyDayCalculator`, slug `60-day-calculator`, catalog `6af46f18a27d8d1d4e990d1d`, pillar null). Default 60 days; include-end; forward/reverse/difference; guide/FAQs. Fixture Jul 1 2025 +60 exclusive → Aug 30 2025. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
