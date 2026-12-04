@@ -1,3 +1,7 @@
+## 2026-12-04 — 16:10 Aspect Ratio Calculator
+
+Screenshot-first Everyday Life tool (`AspectRatio1610Calculator`, slug `1610-aspect-ratio-calculator`, catalog `6af46f18a27d8d1d4e990cdc` (brief OCR `…14e990dcd`), pillar `6af451d4a27d8d1d4e98f9f9`). Bidirectional width/height at 16:10 (8:5); units px/cm/mm/in/m (px via 96 dpi); SVG diagram fixed geometry; guide/FAQs. Fixture 1920→1200; 40 cm→25 cm; 40 cm≈15.748 in. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Years Between Two Dates Calculator
 
 Screenshot-first Everyday Life tool (`YearsBetweenTwoDatesCalculator`, slug `years-between-two-dates-calculator`, catalog `6af46f18a27d8d1d4e990d57` (brief OCR `…14e990d57`), pillar null). Decimal years = calendar days ÷ 365.25; include end date increments day count (not +1 year); completed years via exact-age; Other time units accordion (days/weeks/months/hours). Fixture Jul1 2022→Jan1 2025 = 915 days ≈ 2.5051 yrs; leap 366 ≈ 1.0021. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

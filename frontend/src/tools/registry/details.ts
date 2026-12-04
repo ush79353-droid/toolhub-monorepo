@@ -2263,7 +2263,10 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/working-days/detail'),
   YearsBetweenTwoDatesCalculator: () =>
     import('@/tools/calculators/years-between-two-dates/detail'),
-  CalendarCalculator: () => import('@/tools/calculators/calendar/detail'),  CalendarCountdownCalculator: () =>
+  AspectRatio1610Calculator: () =>
+    import('@/tools/calculators/aspect-ratio-1610/detail'),
+  CalendarCalculator: () => import('@/tools/calculators/calendar/detail'),
+  CalendarCountdownCalculator: () =>
     import('@/tools/calculators/calendar-countdown/detail'),
   ChronologicalAgeCalculator: () =>
     import('@/tools/calculators/chronological-age/detail'),
