@@ -1,3 +1,7 @@
+## 2026-12-04 — Portrait Aspect Ratio Calculator
+
+Screenshot-first Everyday Life tool (`PortraitAspectRatioCalculator`, slug `portrait-aspect-ratio-calculator`, catalog `6af46f18a27d8d1d4e990ce1`, Aspect Ratio Calculator pillar `6af451d4a27d8d1d4e98f9f9`). Radios 9:16 (default)/2:3/4:5/3:2 + custom; lastEdited width/height sync; CSS aspect-ratio preview; units px/cm/mm/in; guide/TOC/FAQs. Fixture 1080→1920 @9:16; 1000→1500 @2:3; 1080→1350 @4:5; 1200→800 @3:2; custom 7:10 700→1000. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Playback Speed Calculator
 
 Screenshot-first Everyday Life tool (`PlaybackSpeedCalculator`, slug `playback-speed-calculator`, catalog `6af46f19a27d8d1d4e990e15`, pillar null). HMS media duration ÷ playback speed → new duration + time saved/additional; nearest-second rounding; speed presets + custom; comparison table from same engine; guide/TOC/FAQs. Fixture 60m@1.5×→40m; @1.75×→34m17s / save 25m43s; @0.5× additional 60m; 59m@1.5×→39m20s; 40m@1.5×→26m40s. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

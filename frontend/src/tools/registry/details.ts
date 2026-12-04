@@ -2279,6 +2279,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/css-aspect-ratio/detail'),
   PixelAspectRatioCalculator: () =>
     import('@/tools/calculators/pixel-aspect-ratio/detail'),
+  PortraitAspectRatioCalculator: () =>
+    import('@/tools/calculators/portrait-aspect-ratio/detail'),
   CalendarCalculator: () => import('@/tools/calculators/calendar/detail'),
   CalendarCountdownCalculator: () =>
     import('@/tools/calculators/calendar-countdown/detail'),
