@@ -8403,6 +8403,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.WorkingDaysCalculator,
     })),
   ),
+  YearsBetweenTwoDatesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/years-between-two-dates/YearsBetweenTwoDatesCalculator'
+    ).then((mod) => ({
+      default: mod.YearsBetweenTwoDatesCalculator,
+    })),
+  ),
   CalendarCalculator: lazyTool(() =>
     import('@/tools/calculators/calendar/CalendarCalculator').then((mod) => ({
       default: mod.CalendarCalculator,
