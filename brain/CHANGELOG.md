@@ -1,3 +1,7 @@
+## 2026-12-04 — Fuel Consumption Calculator
+
+Screenshot-first Everyday Life tool (`FuelConsumptionCalculator`, slug `fuel-consumption-calculator`, catalog `6af46f19a27d8d1d4e990dc8`, pillar null). Distance/fuel ↔ L/100 km & km/L with US/Imperial mpg; trip cost accordion; reuses MPG gallon constants. Fixture 1000 km · 75 L → 7.5 L/100 km. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — EU to US Shoe Size Calculator
 
 Screenshot-first Everyday Life tool (`EuToUsShoeSizeCalculator`, slug `eu-to-us-shoe-size-calculator`, catalog `6af46f18a27d8d1d4e990d02`, pillar `6af451d5a27d8d1d4e98fa00`). Reuses Omega shoe chart v1 via shoe-size-conversion; Adult/Child; EU↔US men/women; foot mm/cm/in; UK/JP extras; no invented KR. Fixture EU 42 → Men 9 / Women 10.5. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

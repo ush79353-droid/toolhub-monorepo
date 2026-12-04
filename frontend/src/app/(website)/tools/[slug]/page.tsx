@@ -393,6 +393,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'drive-time-calculator',
   'engine-hours-to-miles-converter',
   'flight-radiation-calculator',
+  'fuel-consumption-calculator',
   'fuel-cost-calculator',
   'fuel-injector-calculator',
   'fuel-pump-calculator',

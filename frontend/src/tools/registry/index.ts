@@ -6587,6 +6587,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.FlightRadiationCalculator,
     })),
   ),
+  FuelConsumptionCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/fuel-consumption/FuelConsumptionCalculator'
+    ).then((mod) => ({
+      default: mod.FuelConsumptionCalculator,
+    })),
+  ),
   FuelCostCalculator: lazyTool(() =>
     import('@/tools/calculators/fuel-cost/FuelCostCalculator').then((mod) => ({
       default: mod.FuelCostCalculator,

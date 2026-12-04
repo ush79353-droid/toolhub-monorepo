@@ -1779,6 +1779,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/engine-hours-to-miles/detail'),
   FlightRadiationCalculator: () =>
     import('@/tools/calculators/flight-radiation/detail'),
+  FuelConsumptionCalculator: () =>
+    import('@/tools/calculators/fuel-consumption/detail'),
   FuelCostCalculator: () =>
     import('@/tools/calculators/fuel-cost/detail'),
   FuelInjectorCalculator: () =>
