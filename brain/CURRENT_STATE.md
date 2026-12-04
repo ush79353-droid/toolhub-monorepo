@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-04 Glycemic Load Calculator:** `/tools/glycemic-load-calculator` (`GlycemicLoadCalculator`, catalog `6af46f12a27d8d1d4e990351`). GL = GI × carbs ÷ 100; **No FX**; **indexable false**.
 > **2026-12-04 Glycemic Index Calculator:** `/tools/glycemic-index-calculator` (`GlycemicIndexCalculator`, catalog `6af46f12a27d8d1d4e990350`). Curated GI lookup; **No FX**; **indexable false**.
 > **2026-12-04 Free Testosterone Calculator:** `/tools/free-testosterone-calculator-with-bioavailable-levels` (`FreeTestosteroneCalculator`, catalog `6af46f12a27d8d1d4e990349`). Vermeulen free + CBAT; **No FX**; **indexable false**.
 > **2026-12-04 Fatigue Severity Scale Calculator:** `/tools/fatigue-severity-scale-calculator` (`FatigueSeverityScaleCalculator`, catalog `6af46f12a27d8d1d4e990348`). FSS mean 1–7 (Krupp); **No FX**; **indexable false**.
