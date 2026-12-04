@@ -2318,6 +2318,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/uk-to-us-shoe-size/detail'),
   UsToEuShoeSizeCalculator: () =>
     import('@/tools/calculators/us-to-eu-shoe-size/detail'),
+  UsToUkShoeSizeCalculator: () =>
+    import('@/tools/calculators/us-to-uk-shoe-size/detail'),
   KoreanAgeCalculator: () => import('@/tools/calculators/korean-age/detail'),
   LeapYearCalculator: () => import('@/tools/calculators/leap-year/detail'),
   LinearInchesCalculator: () =>

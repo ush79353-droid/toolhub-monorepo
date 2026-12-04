@@ -333,6 +333,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'eu-to-us-shoe-size-calculator',
   'uk-to-us-shoe-size-converter',
   'us-to-eu-shoe-size-converter',
+  'us-to-uk-shoe-size-converter',
   'sock-size-calculator',
   'sunglasses-size-calculator',
   'tablecloth-size-calculator',
