@@ -8450,6 +8450,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PricePerLinearFootCalculator,
     })),
   ),
+  PricePerOunceCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/price-per-ounce/PricePerOunceCalculator'
+    ).then((mod) => ({
+      default: mod.PricePerOunceCalculator,
+    })),
+  ),
   CostPerMinuteCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/cost-per-minute/CostPerMinuteCalculator'

@@ -1,3 +1,7 @@
+## 2026-12-04 — Price per Ounce Calculator
+
+Screenshot-first Everyday Life tool (`PricePerOunceCalculator`, slug `price-per-ounce-calculator`, catalog `6af46f19a27d8d1d4e990e7a` (brief OCR `…14e990e7a1`), pillar null). Type=Weight; dual Option A/B; oz/lb/g/kg/mg → ounces; PPO = cost÷oz; Which one is cheaper; same-currency denomination (no FX); not fluid ounces. Fixture 10 oz · $20 = $2/oz; 20 oz · $30 = $1.50/oz; B saves $0.50 (33.33%). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Price Per Linear Foot Calculator
 
 Screenshot-first Everyday Life tool (`PricePerLinearFootCalculator`, slug `price-per-linear-foot-calculator`, catalog `6af46f19a27d8d1d4e990e79` (brief truncated `…14e990e79`), pillar null). Dual Option A/B; ft/in/yd/m/cm/mm → feet; PPLF = cost÷ft; Which one is cheaper; same-currency denomination (no FX). Fixture 100 ft · $500 = $5/ft; 200 ft · $1,200 = $6/ft; A saves $1 (20%). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

@@ -512,6 +512,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'cost-per-mile-calculator',
   'price-per-acre-calculator',
   'price-per-linear-foot-calculator',
+  'price-per-ounce-calculator',
   'cost-per-minute-calculator',
   'cpa-calculator-cost-per-acquisition',
   'cpc-and-cpm-calculator',
