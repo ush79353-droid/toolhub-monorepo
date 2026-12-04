@@ -8417,6 +8417,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AspectRatio1610Calculator,
     })),
   ),
+  AspectRatio169Calculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/aspect-ratio-169/AspectRatio169Calculator'
+    ).then((mod) => ({
+      default: mod.AspectRatio169Calculator,
+    })),
+  ),
   CalendarCalculator: lazyTool(() =>
     import('@/tools/calculators/calendar/CalendarCalculator').then((mod) => ({
       default: mod.CalendarCalculator,

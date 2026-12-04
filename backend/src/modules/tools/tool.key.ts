@@ -1392,6 +1392,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'WorkingDaysCalculator',
   'YearsBetweenTwoDatesCalculator',
   'AspectRatio1610Calculator',
+  'AspectRatio169Calculator',
   'CalendarCalculator',
   'CalendarCountdownCalculator',
   'ChronologicalAgeCalculator',

@@ -2265,6 +2265,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/years-between-two-dates/detail'),
   AspectRatio1610Calculator: () =>
     import('@/tools/calculators/aspect-ratio-1610/detail'),
+  AspectRatio169Calculator: () =>
+    import('@/tools/calculators/aspect-ratio-169/detail'),
   CalendarCalculator: () => import('@/tools/calculators/calendar/detail'),
   CalendarCountdownCalculator: () =>
     import('@/tools/calculators/calendar-countdown/detail'),
