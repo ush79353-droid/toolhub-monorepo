@@ -365,6 +365,7 @@ Protected by `admin/(dashboard)/layout.tsx` (`export const dynamic = 'force-dyna
 - `src/tools/calculators/month/`: Month Calculator (`MonthCalculator`, slug `month-calculator`). Complete calendar months + remaining days between dates; reverse flagged; reuses age calendar math; guide; unit tests.
 - `src/tools/calculators/minute/`: Minute Calculator (`MinuteCalculator`, slug `minute-calculator`). Convert (seconds canonical; avg month/year) + add HMS rows; guide; unit tests.
 - `src/tools/calculators/linear-inches/`: Linear Inches Calculator (`LinearInchesCalculator`, slug `linear-inches-calculator`). L+W+H after converting in/ft/cm/mm/m to inches; unit-change preserves length; luggage 62 in note; guide; unit tests.
+- `src/tools/calculators/forty-five-day/`: 45 Day Calculator (`FortyFiveDayCalculator`, slug `45-day-calculator`). Duration + From/To; include-end; difference mode; examples; UTC civil dates; guide; unit tests.
 - `src/tools/calculators/thirty-min/`: 30 Min Calculator (`ThirtyMinCalculator`, slug `30-min-calculator`). Dynamic duration rows; sec/min/hr/day; integer-second sum; guide; unit tests.
 - `src/tools/calculators/thirty-day/`: 30 Day Calculator (`ThirtyDayCalculator`, slug `30-day-calculator`). Duration + From/To; include-end; working/custom exclusions; UTC civil dates; guide; unit tests.
 - `src/tools/calculators/one-eighty-day/`: 180 Day Calculator (`OneEightyDayCalculator`, slug `180-day-calculator`). Duration + From/To; include-end; working/custom exclusions; UTC civil dates; guide; unit tests.
