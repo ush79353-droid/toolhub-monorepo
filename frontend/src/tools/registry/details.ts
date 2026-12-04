@@ -1783,6 +1783,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/fuel-consumption/detail'),
   FuelCostCalculator: () =>
     import('@/tools/calculators/fuel-cost/detail'),
+  FuelDistanceCalculator: () =>
+    import('@/tools/calculators/fuel-distance/detail'),
   FuelInjectorCalculator: () =>
     import('@/tools/calculators/fuel-injector/detail'),
   FuelPumpCalculator: () =>

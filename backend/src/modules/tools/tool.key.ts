@@ -1108,6 +1108,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'FlightRadiationCalculator',
   'FuelConsumptionCalculator',
   'FuelCostCalculator',
+  'FuelDistanceCalculator',
   'FuelInjectorCalculator',
   'FuelPumpCalculator',
   'GasCalculator',

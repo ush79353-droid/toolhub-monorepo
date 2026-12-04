@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-04 Fuel Distance Calculator:** `/tools/fuel-distance-calculator` (`FuelDistanceCalculator`, catalog `6af46f19a27d8d1d4e990dca`, pillar null). Efficiency × quantity → distance + trip cost; **indexable false**. Fixture 15 km/L · 40 L → 600 km.
 > **2026-12-04 Fuel Consumption Calculator:** `/tools/fuel-consumption-calculator` (`FuelConsumptionCalculator`, catalog `6af46f19a27d8d1d4e990dc8`, pillar null). L/100 km · km/L · US/Imp mpg · trip cost; **indexable false**. Fixture 1000 km · 75 L → 7.5 L/100 km.
 > **2026-12-04 EU to US Shoe Size Calculator:** `/tools/eu-to-us-shoe-size-calculator` (`EuToUsShoeSizeCalculator`, catalog `6af46f18a27d8d1d4e990d02`, pillar `6af451d5a27d8d1d4e98fa00`). Chart-driven EU↔US + foot length; **indexable false**. Fixture EU 42 → Men 9 / Women 10.5.
 > **2026-12-04 Elapsed Time Calculator:** `/tools/elapsed-time-calculator` (`ElapsedTimeCalculator`, catalog `6af46f18a27d8d1d4e990d36`, pillar null). HMS duration + 12/24 clock overnight wrap; **indexable false**. Fixture 08:15:20→13:45:50 = 5h30m30s; 10:30 PM→2:15 AM = 3h45m.

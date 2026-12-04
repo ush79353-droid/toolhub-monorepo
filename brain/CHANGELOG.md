@@ -1,3 +1,7 @@
+## 2026-12-04 — Fuel Distance Calculator
+
+Screenshot-first Everyday Life tool (`FuelDistanceCalculator`, slug `fuel-distance-calculator`, catalog `6af46f19a27d8d1d4e990dca`, pillar null). Efficiency × quantity → km/mi; trip cost; reuses fuel-consumption gallon/economy helpers. Fixture 15 km/L · 40 L → 600 km; 25 US mpg · 10 gal → 250 mi. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Fuel Consumption Calculator
 
 Screenshot-first Everyday Life tool (`FuelConsumptionCalculator`, slug `fuel-consumption-calculator`, catalog `6af46f19a27d8d1d4e990dc8`, pillar null). Distance/fuel ↔ L/100 km & km/L with US/Imperial mpg; trip cost accordion; reuses MPG gallon constants. Fixture 1000 km · 75 L → 7.5 L/100 km. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

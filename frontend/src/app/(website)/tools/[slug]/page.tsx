@@ -395,6 +395,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'flight-radiation-calculator',
   'fuel-consumption-calculator',
   'fuel-cost-calculator',
+  'fuel-distance-calculator',
   'fuel-injector-calculator',
   'fuel-pump-calculator',
   'gas-calculator',

@@ -6599,6 +6599,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.FuelCostCalculator,
     })),
   ),
+  FuelDistanceCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/fuel-distance/FuelDistanceCalculator'
+    ).then((mod) => ({
+      default: mod.FuelDistanceCalculator,
+    })),
+  ),
   FuelInjectorCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/fuel-injector/FuelInjectorCalculator'
