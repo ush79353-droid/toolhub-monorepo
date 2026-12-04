@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-04 Age in Days Calculator:** `/tools/age-in-days-calculator` (`AgeInDaysCalculator`, catalog `6af46f18a27d8d1d4e990cc1`, Age Calculator pillar preserved). Elapsed calendar days; weeks; Y/M/D; guide/FAQs; **indexable false**. Fixture 2000-01-01→2025-01-01 = 9,132 days.
 > **2026-12-04 Add Minutes Calculator:** `/tools/add-minutes-calculator` (`AddMinutesCalculator`, catalog `6af46f18a27d8d1d4e990d21`, pillar null). Auto-growing 2–20 rows; per-row unit/sign; result unit selector; integer-second base; guide/FAQs; **indexable false**. Fixture 42+16 → 58 min.
 > **2026-12-04 Adding Hours and Minutes Calculator:** `/tools/adding-hours-and-minutes-calculator` (`AddingHoursAndMinutesCalculator`, catalog `6af46f18a27d8d1d4e990d23`, pillar null). Dynamic 1–20 hour/minute rows; per-row sign; integer-minute sum; no 24h wrap; guide/FAQs; **indexable false**. Fixture 2h30m+1h45m → 4h15m.
 > **2026-12-04 Add Days Calculator:** `/tools/add-days-calculator` (`AddDaysCalculator`, catalog `6af46f18a27d8d1d4e990d20`, pillar null). Arbitrary signed durations (0/negatives); include-end; forward/reverse/difference; Working/Custom time; UTC civil dates; guide/FAQs; **indexable false**. Fixture 2024-01-01 +366 → 2025-01-01.

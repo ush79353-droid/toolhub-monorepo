@@ -1,3 +1,7 @@
+## 2026-12-04 — Age in Days Calculator
+
+Screenshot-first Everyday Life tool (`AgeInDaysCalculator`, slug `age-in-days-calculator`, catalog `6af46f18a27d8d1d4e990cc1`, Age Calculator pillar preserved). Elapsed calendar days (birth = day 0); weeks; Y/M/D via Age Calculator helpers; guide/FAQs. Fixture 2000-01-01→2025-01-01 = 9,132 days. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Add Minutes Calculator
 
 Screenshot-first Everyday Life tool (`AddMinutesCalculator`, slug `add-minutes-calculator`, catalog `6af46f18a27d8d1d4e990d21`, pillar null). Auto-growing 2–20 rows; per-row unit/sign; result unit selector; integer-second base; guide/FAQs. Fixture 42+16 → 58 min. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
