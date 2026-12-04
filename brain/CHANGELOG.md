@@ -1,3 +1,7 @@
+## 2026-12-04 — Price per Weight Calculator
+
+Screenshot-first Everyday Life tool (`PricePerWeightCalculator`, slug `price-per-weight-calculator`, catalog `6af46f19a27d8d1d4e990e7f` (brief OCR `…14e990e7f1`), pillar null). Type=Weight (default g)|Volume|Items|Length|Area; dual Option A/B; weight→grams; PPW compare; savings/g; same-currency denomination (no FX). Fixture 1 kg · PKR 1,000 = PKR 1/g; 500 g · PKR 600 = PKR 1.20/g; A saves PKR 0.20/g (20%). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Price Per Unit Calculator
 
 Screenshot-first Everyday Life tool (`PricePerUnitCalculator`, slug `price-per-unit-calculator`, catalog `6af46f19a27d8d1d4e990e7e` (brief OCR `…14e990e7e1`), pillar null). Type=Weight|Volume|Item|Length|Area; dual Option A/B; base normalize (g/mL/piece/m/m²); unit price + Which one is cheaper; same-currency denomination (no FX). Distinct from advanced `UnitPriceCalculator`. Fixture 10 lb · $8.40 = $0.84/lb; 5 lb · $3.50 = $0.70/lb; B saves $0.14 (20%). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

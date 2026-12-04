@@ -433,6 +433,7 @@ const CURRENCY_CONVERSION_SLUGS = new Set([
   'price-per-round-calculator',
   'price-per-square-inch-calculator',
   'price-per-unit-calculator',
+  'price-per-weight-calculator',
   'cost-per-minute-calculator',
   'cpa-calculator-cost-per-acquisition',
   'cpc-and-cpm-calculator',

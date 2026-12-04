@@ -2284,6 +2284,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/price-per-square-inch/detail'),
   PricePerUnitCalculator: () =>
     import('@/tools/calculators/price-per-unit/detail'),
+  PricePerWeightCalculator: () =>
+    import('@/tools/calculators/price-per-weight/detail'),
   CostPerMinuteCalculator: () =>
     import('@/tools/calculators/cost-per-minute/detail'),
   CountHoursCalculator: () =>

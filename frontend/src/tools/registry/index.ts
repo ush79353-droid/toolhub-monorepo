@@ -8485,6 +8485,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PricePerUnitCalculator,
     })),
   ),
+  PricePerWeightCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/price-per-weight/PricePerWeightCalculator'
+    ).then((mod) => ({
+      default: mod.PricePerWeightCalculator,
+    })),
+  ),
   CostPerMinuteCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/cost-per-minute/CostPerMinuteCalculator'
