@@ -1,3 +1,7 @@
+## 2026-12-04 — 30 Min Calculator
+
+Screenshot-first Everyday Life tool (`ThirtyMinCalculator`, slug `30-min-calculator`, catalog `6af46f18a27d8d1d4e990d1a1`, pillar null). Dynamic 2–20 duration entries with independent units; integer-second totals; guide/FAQs. Fixture 30+30 min → 1 hour. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — 30 Day Calculator
 
 Screenshot-first Everyday Life tool (`ThirtyDayCalculator`, slug `30-day-calculator`, catalog `6af46f18a27d8d1d4e990d19`, pillar null). Default 30 days; include-end counting; forward/reverse; Day Counter–style working/custom exclusions; guide/FAQs. Fixture Mar 1 2023 +30 exclusive → Mar 31 2023. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.

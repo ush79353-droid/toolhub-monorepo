@@ -8438,6 +8438,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ThirtyDayCalculator,
     })),
   ),
+  ThirtyMinCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/thirty-min/ThirtyMinCalculator'
+    ).then((mod) => ({
+      default: mod.ThirtyMinCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'
