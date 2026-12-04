@@ -1,6 +1,6 @@
 ## 2026-12-04 — Count Hours Calculator
 
-Screenshot-first Everyday Life tool (`CountHoursCalculator`, slug `count-hours-calculator`, catalog `6af46f18a27d8d1d4e990dc2`, pillar null). Dynamic 2–20 time rows with hrs/min/sec units; optional Total Time; mixed-unit seconds sum; formatted + decimal totals; guide/FAQs. Fixture 2h+30m+45s+15m = 9,945 s (2:45:45). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+Screenshot-first Everyday Life tool (`CountHoursCalculator`, slug `count-hours-calculator`, catalog `6af46f18a27d8d1d4e990d2c`, pillar null). Dynamic 2–20 time rows with hrs/min/sec units; optional Total Time; mixed-unit seconds sum; formatted + decimal totals; guide/FAQs. Fixture 2h+30m+45s+15m = 9,945 s (2:45:45). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
 
 ## 2026-12-04 — Countdown Calculator
 
