@@ -1,6 +1,6 @@
 ## 2026-12-04 — Days Until Calculator
 
-Screenshot-first Everyday Life tool (`DaysUntilCalculator`, slug `days-until-calculator`, catalog pending live confirm from brief `…990cf2`, pillar `6af451d5a27d8d1d4e98f9fd`). From/To date-only exclusive days; signed past/future; guide/FAQs. Fixture Sep2→Sep30 = 28; Jan2→May2 2024 = 121. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+Screenshot-first Everyday Life tool (`DaysUntilCalculator`, slug `days-until-calculator`, catalog `6af46f18a27d8d1d4e990cf2` (brief truncated `…14e990cf2`), pillar `6af451d5a27d8d1d4e98f9fd`). From/To date-only exclusive days; signed past/future; guide/FAQs. Fixture Sep2→Sep30 = 28; Jan2→May2 2024 = 121. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
 
 ## 2026-12-04 — Days Old Calculator
 
