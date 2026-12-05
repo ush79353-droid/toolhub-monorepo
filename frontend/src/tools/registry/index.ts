@@ -9635,6 +9635,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.UptimeCalculator,
     })),
   ),
+  PrintingCostCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/printing-cost/PrintingCostCalculator'
+    ).then((mod) => ({
+      default: mod.PrintingCostCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

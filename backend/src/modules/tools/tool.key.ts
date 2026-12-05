@@ -1579,6 +1579,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'StreamingBitrateCalculator',
   'UploadTimeCalculator',
   'UptimeCalculator',
+  'PrintingCostCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

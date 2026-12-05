@@ -2588,6 +2588,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   UploadTimeCalculator: () =>
     import('@/tools/calculators/upload-time/detail'),
   UptimeCalculator: () => import('@/tools/calculators/uptime/detail'),
+  PrintingCostCalculator: () =>
+    import('@/tools/calculators/printing-cost/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

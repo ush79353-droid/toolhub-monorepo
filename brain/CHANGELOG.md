@@ -1,3 +1,7 @@
+## 2026-12-05 — 3D Printing Cost Calculator
+
+Screenshot-first Everyday Life tool (PrintingCostCalculator, slug 3d-printing-cost-calculator, catalog 6af46f18a27d8d1d4e990d58, pillar null). ABS–TPU density presets; πr²L filament weight auto/manual; material+labor+markup; currency label; FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Uptime Calculator
 
 Screenshot-first Everyday Life tool (UptimeCalculator, slug uptime-calculator, catalog 6af46f19a27d8d1d4e990ebd, pillar null). Availability %; downtime/uptime display; day/week/30-day month/365-day year; SLA table + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
