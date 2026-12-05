@@ -1,3 +1,7 @@
+## 2026-12-05 — DPMO Calculator
+
+Screenshot-first Everyday Life tool (DpmoCalculator, slug dpmo-calculator, catalog 6af46f19a27d8d1d4e990ed5, pillar null). Defects/units/opportunities → DPMO/DPO/DPU/defect %; Acklam Φ⁻¹ +1.5σ estimate; quality bands; defects≤opportunities; guide + Six Sigma table + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Dimensional Weight Calculator
 
 Screenshot-first Everyday Life tool (DimensionalWeightCalculator, slug dimensional-weight-calculator, catalog 6af46f19a27d8d1d4e990ed4, pillar null). cm/kg↔in/lb with value conversion; configurable UPS/FedEx/USPS divisors; billable=max(actual,DIM); USPS educational longest-side>12in gate; round-up optional. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

@@ -9289,6 +9289,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DimensionalWeightCalculator,
     })),
   ),
+  DpmoCalculator: lazyTool(() =>
+    import('@/tools/calculators/dpmo/DpmoCalculator').then((mod) => ({
+      default: mod.DpmoCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

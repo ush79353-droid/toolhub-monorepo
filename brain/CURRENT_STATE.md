@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 DPMO Calculator:** `/tools/dpmo-calculator` (`DpmoCalculator`, catalog `6af46f19a27d8d1d4e990ed5`, pillar null). Defects/units/opportunities → DPMO/DPO/DPU/%; estimated σ via Φ⁻¹(yield)+1.5; quality bands; **indexable false**. Fixture 20/10k/5 → 400 DPMO.
 > **2026-12-05 Dimensional Weight Calculator:** `/tools/dimensional-weight-calculator` (`DimensionalWeightCalculator`, catalog `6af46f19a27d8d1d4e990ed4`, pillar null). UPS/FedEx/USPS illustrative DIM÷factor; billable=max; USPS >12in gate; cm/kg↔in/lb convert; **indexable false**. Fixture 70×14×14 in → 13720 in³; /139≈98.71→99; /166≈82.65→83.
 > **2026-12-05 Container Loading Calculator:** `/tools/container-loading-calculator` (`ContainerLoadingCalculator`, catalog `6af46f19a27d8d1d4e990ed3`, pillar null). Axis-aligned ≤6 orientations; greedy multi-SKU heuristic; util + payload; presets 20/40/40HC/45HC/PW; **indexable false**. Fixture 0.4×0.3×0.25 in 20ft grid; 5in cubes finite count.
 > **2026-12-05 CBM Calculator:** `/tools/cbm-calculator` (`CbmCalculator`, catalog `6af46f19a27d8d1d4e990ed2`, pillar null). L×W×H→m³; multi-package; density; configurable volumetric divisor; air chargeable=max(actual,vol); container util with approx 20/40/40HC/45HC; **indexable false**. Fixture 50×40×30 cm×10 → 0.6 m³ / 200 kg / vol@6000=100 kg.
