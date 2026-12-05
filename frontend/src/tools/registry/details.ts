@@ -69,6 +69,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/sleep-cycle/detail'),
   SleepDebtCalculator: () => import('@/tools/calculators/sleep-debt/detail'),
   SleepTimeCalculator: () => import('@/tools/calculators/sleep-time/detail'),
+  StopBangCalculator: () => import('@/tools/calculators/stop-bang/detail'),
   CageCalculator: () => import('@/tools/calculators/cage/detail'),
   CaliforniaOvertimeCalculator: () =>
     import('@/tools/calculators/california-overtime/detail'),

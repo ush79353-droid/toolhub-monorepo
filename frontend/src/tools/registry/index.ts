@@ -259,6 +259,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SleepTimeCalculator,
     })),
   ),
+  StopBangCalculator: lazyTool(() =>
+    import('@/tools/calculators/stop-bang/StopBangCalculator').then((mod) => ({
+      default: mod.StopBangCalculator,
+    })),
+  ),
   CageCalculator: lazyTool(() =>
     import('@/tools/calculators/cage/CageCalculator').then((mod) => ({
       default: mod.CageCalculator,

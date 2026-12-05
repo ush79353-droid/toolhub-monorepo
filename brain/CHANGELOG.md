@@ -1,3 +1,7 @@
+## 2026-12-05 — STOP-BANG Calculator
+
+Shipped `/tools/stop-bang-calculator` (`StopBangCalculator`, Mongo `6af46f12a27d8d1d4e99035e`): Chung STOP-Bang 0–8 OSA screening with BMI. Activated; **indexable** preserved false.
+
 ## 2026-12-05 — Sleep Time Calculator
 
 Shipped `/tools/sleep-time-calculator` (`SleepTimeCalculator`, Mongo `6af46f12a27d8d1d4e99035d`): bedtime suggestions from wake + latency + cycles. Activated; **indexable** preserved false.
