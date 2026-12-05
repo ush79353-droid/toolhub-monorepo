@@ -1618,6 +1618,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PropagationDelayCalculator',
   'RaidCalculator',
   'RamLatencyCalculator',
+  'RfUnitConverter',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

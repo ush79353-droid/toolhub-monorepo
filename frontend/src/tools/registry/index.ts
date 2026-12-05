@@ -9894,6 +9894,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.RamLatencyCalculator,
     })),
   ),
+  RfUnitConverter: lazyTool(() =>
+    import(
+      '@/tools/calculators/rf-unit-converter/RfUnitConverter'
+    ).then((mod) => ({
+      default: mod.RfUnitConverter,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
