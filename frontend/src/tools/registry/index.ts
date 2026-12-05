@@ -8424,6 +8424,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BusinessDaysCalculator,
     })),
   ),
+  CaesarCipherShifterCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/caesar-cipher-shifter/CaesarCipherShifterCalculator'
+    ).then((mod) => ({
+      default: mod.CaesarCipherShifterCalculator,
+    })),
+  ),
   WorkingDaysCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/working-days/WorkingDaysCalculator'

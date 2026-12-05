@@ -1393,6 +1393,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'MonthsBetweenTwoDatesCalculator',
   'NumberOfDaysCalculator',
   'BusinessDaysCalculator',
+  'CaesarCipherShifterCalculator',
   'WorkingDaysCalculator',
   'YearsBetweenTwoDatesCalculator',
   'AspectRatio1610Calculator',

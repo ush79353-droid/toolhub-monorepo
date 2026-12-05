@@ -2267,6 +2267,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/number-of-days/detail'),
   BusinessDaysCalculator: () =>
     import('@/tools/calculators/business-days/detail'),
+  CaesarCipherShifterCalculator: () =>
+    import('@/tools/calculators/caesar-cipher-shifter/detail'),
   WorkingDaysCalculator: () =>
     import('@/tools/calculators/working-days/detail'),
   YearsBetweenTwoDatesCalculator: () =>

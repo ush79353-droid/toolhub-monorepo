@@ -1,3 +1,7 @@
+## 2026-12-05 — Caesar Cipher Shifter
+
+Screenshot-first Everyday Life tool (CaesarCipherShifterCalculator, slug caesar-cipher-shifter, catalog 6af46f19a27d8d1d4e990d60, pillar null). E(x)=(x+k) mod N encode / decode reverse; normalized modulo; preserve case / lower-only / upper-only alphabets; interactive SVG Caesar wheel; spaces/punct unchanged. Fixture HELLO+3=KHOOR; Caesar+7=Jhlzhy; round-trip. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Aquarium Calculator
 
 Screenshot-first Everyday Life tool (AquariumCalculator, slug aquarium-calculator, catalog 6af46f19a27d8d1d4e990d90, pillar null). Seven tank shapes with SVG diagrams; cm-basis V then L/US gal/Imp gal/cm3/m3; bow-front = rect body + circular segment; corner = quarter-circle footprint. Fixture 100x40x50 cm = 200 L; cube 50 = 125 L; cyl r20 h50 ~62.83 L. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
