@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 Data Transfer Calculator:** `/tools/data-transfer-calculator` (`DataTransferCalculator`, catalog `6af46f19a27d8d1d4e990eb8`, pillar null). Solve time/speed/size; SI+IEC sizes; bit/byte speeds; **indexable false**. Fixture 600 MB @ 15 Mbit/s → 320 s.
 > **2026-12-05 Baud Rate Calculator:** `/tools/baud-rate-calculator` (`BaudRateCalculator`, catalog `6af46f19a27d8d1d4e990eb7`, pillar null). Simple B=Rb/k; ASK B=BW/2; FSK B=(BW−Δf)/2; fs=B; **indexable false**. Fixture 9600/1 → 9600 Bd; ASK 9600 Hz → 4800 Bd.
 > **2026-12-05 Base64 Encoder & Decoder:** `/tools/base64-encoder-decoder` (`Base64EncoderDecoder`, catalog `6af46f19a27d8d1d4e990eb6`, pillar null). UTF-8 TextEncoder↔Base64; strict decode validation; not encryption; **indexable false**. Fixture hello → aGVsbG8=; 😀 → 8J+YgA==.
 > **2026-12-05 Bandwidth Delay Product Calculator:** `/tools/bandwidth-delay-product-calculator` (`BandwidthDelayProductCalculator`, catalog `6af46f19a27d8d1d4e990eb5`, pillar null). BDP=B×RTT; SI decimal bit/byte; **indexable false**. Fixture 100 Mbit/s × 50 ms → 5 Mbit.

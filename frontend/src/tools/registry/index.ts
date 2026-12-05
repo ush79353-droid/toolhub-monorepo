@@ -9403,6 +9403,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BaudRateCalculator,
     })),
   ),
+  DataTransferCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/data-transfer/DataTransferCalculator'
+    ).then((mod) => ({
+      default: mod.DataTransferCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

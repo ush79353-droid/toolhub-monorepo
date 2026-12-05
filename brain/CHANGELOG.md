@@ -1,3 +1,7 @@
+## 2026-12-05 — Data Transfer Calculator
+
+Screenshot-first Everyday Life tool (DataTransferCalculator, slug data-transfer-calculator, catalog 6af46f19a27d8d1d4e990eb8, pillar null). Solve time/speed/size; SI+IEC file units; bit/byte speeds; iPhone/Android transfer guide + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Baud Rate Calculator
 
 Screenshot-first Everyday Life tool (BaudRateCalculator, slug baud-rate-calculator, catalog 6af46f19a27d8d1d4e990eb7, pillar null). Four methods: simple B=Rb/k, ideal ASK B=BW/2, educational FSK B=(BW−Δf)/2, fs=B; common UART table + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
