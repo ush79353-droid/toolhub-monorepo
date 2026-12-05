@@ -1485,6 +1485,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'FlagCalculatorUsa',
   'GenderPayGapCalculator',
   'ExpertVsFresherHiringCalculator',
+  'HpCalculator5e',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

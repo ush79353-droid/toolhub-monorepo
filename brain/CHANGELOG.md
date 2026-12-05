@@ -1,3 +1,7 @@
+## 2026-12-05 — HP Calculator 5e – Dungeons & Dragons
+
+Screenshot-first Everyday Life tool (HpCalculator5e, slug hp-calculator-5e-dungeons-dragons, catalog 6af46f19a27d8d1d4e990da2, pillar null). 13 classes incl. Artificer; L1 HD max+CON; later ⌈HD/2⌉+1 or manual rolls; Hill Dwarf +1/lvl; Tough +2/lvl; multiclass level rows + Hit Dice pool; guide/TOC/FAQs. Fixture L1 Barb CON+2=14; L5 Wizard CON+2=32; L5 Hill+Tough Barb=65. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Expert vs Fresher Hiring Cost Calculator
 
 Screenshot-first Everyday Life tool (ExpertVsFresherHiringCalculator, slug cost-of-hiring-an-expert-vs-hiring-a-fresher-calculator, catalog 6af46f19a27d8d1d4e990e8f, pillar null). Ce=We×Te+He; Cf=Wf×Tf+Hf+Rf (training one-time); absolute/% of lower; SVG cumulative dual-line chart; PKR default CurrencySelect (no FX); guide/TOC/FAQs. Fixture expert 100k×12+50k=1.25M vs fresher 50k×12+20k+100k=720k. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

@@ -9050,6 +9050,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ExpertVsFresherHiringCalculator,
     })),
   ),
+  HpCalculator5e: lazyTool(() =>
+    import('@/tools/calculators/hp-calculator-5e/HpCalculator5e').then(
+      (mod) => ({
+        default: mod.HpCalculator5e,
+      }),
+    ),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
