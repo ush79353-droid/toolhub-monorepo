@@ -2607,6 +2607,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/capital-case/detail'),
   ChmodCalculator: () => import('@/tools/calculators/chmod/detail'),
   CidrCalculator: () => import('@/tools/calculators/cidr/detail'),
+  CrosstalkCalculator: () =>
+    import('@/tools/calculators/crosstalk/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

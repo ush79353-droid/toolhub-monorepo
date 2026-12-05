@@ -1590,6 +1590,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'CapitalCaseConverter',
   'ChmodCalculator',
   'CidrCalculator',
+  'CrosstalkCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

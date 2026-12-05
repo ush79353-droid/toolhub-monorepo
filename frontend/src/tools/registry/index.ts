@@ -9706,6 +9706,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CidrCalculator,
     })),
   ),
+  CrosstalkCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/crosstalk/CrosstalkCalculator'
+    ).then((mod) => ({
+      default: mod.CrosstalkCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
