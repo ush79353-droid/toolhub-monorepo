@@ -1,3 +1,7 @@
+## 2026-12-05 — Christmas Tree Calculator
+
+Screenshot-first Everyday Life tool (ChristmasTreeCalculator, slug christmas-tree-calculator, catalog 6af46f19a27d8d1d4e990eac, pillar null). Omni-aligned foliage height×bottom diameter; conical-helix strand length for lights/ribbons (rotations or spacing); cone lateral area bauble estimates with density presets; SVG plain/strand/bauble preview; safety/history guide + FAQs. Fixture 180×100 cm / 12 rotations / medium Ø6 cm. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Wind Chill Calculator
 
 Screenshot-first Everyday Life tool (WindChillCalculator, slug wind-chill-calculator, catalog 6af46f19a27d8d1d4e990eab, pillar null). North American NWS/EC wind chill (°C+km/h and °F+mph); validity T≤10°C and V>4.8 km/h with no silent extrapolation; Beaufort-style presets + custom; km/h/mph/m/s/knots; frostbite/hypothermia/survival guide + FAQs. Fixture 5 °C / 25 km/h applicable; −10 °C / 30 km/h ≈ −19.5 °C. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
