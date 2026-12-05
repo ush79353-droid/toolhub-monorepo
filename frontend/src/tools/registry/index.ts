@@ -8726,6 +8726,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GraduationByBirthdayCalculator,
     })),
   ),
+  WhatGradeWasIInYearCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/what-grade-was-i-in-year/WhatGradeWasIInYearCalculator'
+    ).then((mod) => ({
+      default: mod.WhatGradeWasIInYearCalculator,
+    })),
+  ),
   EuToUsShoeSizeCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/eu-to-us-shoe-size/EuToUsShoeSizeCalculator'

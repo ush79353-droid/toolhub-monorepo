@@ -1437,6 +1437,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'OddParityBitCalculator',
   'ParityCalculator',
   'GraduationByBirthdayCalculator',
+  'WhatGradeWasIInYearCalculator',
   'EuToUsShoeSizeCalculator',
   'UkToUsShoeSizeCalculator',
   'UsToEuShoeSizeCalculator',

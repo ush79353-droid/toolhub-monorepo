@@ -1,3 +1,7 @@
+## 2026-12-05 — What Grade Was I in Year Calculator
+
+Screenshot-first Everyday Life tool (WhatGradeWasIInYearCalculator, slug what-grade-was-i-in-year-calculator, catalog 6af46f18a27d8d1d4e990ce7, Grade Calculator pillar 6af451d4a27d8d1d4e98f9fa). K=0..12 index; years elapsed = interest - start; HS Freshman/Sophomore/Junior/Senior; not-started / completed-12th; year options 1950..now+30; guide/TOC/dynamic class-of FAQs. Fixture K2016→2024=8th; →2025 Freshman; 1st2010→2015=6th. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Screen Ratio Calculator
 
 Screenshot-first Everyday Life tool (`ScreenRatioCalculator`, slug `screen-ratio-calculator`, catalog `6af46f19a27d8d1d4e990e19`, pillar null). Measure W×H → GCD simplify + decimal + closest standard (never replaces actual; 2560×1080 → 64:27 ≈21:9); preset fill for missing side; HD/FHD both 16:9; custom; SVG diagram; units px/in/cm/mm; guide/TOC/FAQs. Fixture 1920×1080→16:9; 1024×768→4:3; 3840×1080→32:9. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

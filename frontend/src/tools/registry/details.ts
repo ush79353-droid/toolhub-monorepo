@@ -2351,6 +2351,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   ParityCalculator: () => import('@/tools/calculators/parity/detail'),
   GraduationByBirthdayCalculator: () =>
     import('@/tools/calculators/graduation-by-birthday/detail'),
+  WhatGradeWasIInYearCalculator: () =>
+    import('@/tools/calculators/what-grade-was-i-in-year/detail'),
   EuToUsShoeSizeCalculator: () =>
     import('@/tools/calculators/eu-to-us-shoe-size/detail'),
   UkToUsShoeSizeCalculator: () =>
