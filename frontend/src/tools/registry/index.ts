@@ -9337,6 +9337,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MinecraftCircleCalculator,
     })),
   ),
+  MinecraftEndPortalCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/minecraft-end-portal/MinecraftEndPortalCalculator'
+    ).then((mod) => ({
+      default: mod.MinecraftEndPortalCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

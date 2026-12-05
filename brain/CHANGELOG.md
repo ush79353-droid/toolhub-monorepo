@@ -1,3 +1,7 @@
+## 2026-12-05 — Minecraft End Portal Finder
+
+Screenshot-first Everyday Life tool (MinecraftEndPortalCalculator, slug minecraft-end-portal-finder, catalog 6af46f19a27d8d1d4e990e86, pillar null). Two-ray XZ triangulation (0°=+X); optional third-ray least-squares; forward-only intersection; parallel/near-parallel warnings; distance+bearing; estimate≠portal room; guide + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Minecraft Circle Generator
 
 Screenshot-first Everyday Life tool (MinecraftCircleCalculator, slug minecraft-circle-generator, catalog 6af46f19a27d8d1d4e990e85, pillar null). Discrete filled-disk outline (outer − inner) for diameter/thickness; live block grid; block count from same mask; pattern export; guide chart + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
