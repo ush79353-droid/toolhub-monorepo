@@ -2631,6 +2631,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/impedance-matching/detail'),
   LettersToNumbersConverter: () =>
     import('@/tools/calculators/letters-to-numbers/detail'),
+  Lm317Calculator: () => import('@/tools/calculators/lm317/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

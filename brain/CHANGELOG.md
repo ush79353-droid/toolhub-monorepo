@@ -1,3 +1,7 @@
+## 2026-12-05 — LM317 Calculator
+
+Screenshot-first Everyday Life tool (Lm317Calculator, slug lm317-calculator, catalog 6af46f19a27d8d1d4e990d72, pillar null). Full/ideal Vout; solve R1/R2; Ω/kΩ/MΩ; Vin headroom warning; SVG circuit. Lint+unit (11); no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Letters to Numbers Converter
 
 Screenshot-first Everyday Life tool (LettersToNumbersConverter, slug letters-to-numbers-converter, catalog 6af46f19a27d8d1d4e990d71, pillar null). A1Z26/A0Z25/reversed/ASCII/hex/binary/T9; forward+reverse; T9 reverse ambiguous sets. Lint+unit (18); no full Next build. Mongo assign; **indexable false**.
