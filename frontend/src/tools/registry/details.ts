@@ -2467,6 +2467,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   EarthquakeCalculator: () => import('@/tools/calculators/earthquake/detail'),
   LatitudeLongitudeDistanceCalculator: () =>
     import('@/tools/calculators/latitude-longitude-distance/detail'),
+  RainfallCalculator: () => import('@/tools/calculators/rainfall/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

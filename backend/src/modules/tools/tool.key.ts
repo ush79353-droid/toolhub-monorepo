@@ -1505,6 +1505,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'AzimuthCalculator',
   'EarthquakeCalculator',
   'LatitudeLongitudeDistanceCalculator',
+  'RainfallCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

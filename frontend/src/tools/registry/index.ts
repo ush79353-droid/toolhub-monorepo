@@ -9178,6 +9178,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.LatitudeLongitudeDistanceCalculator,
     })),
   ),
+  RainfallCalculator: lazyTool(() =>
+    import('@/tools/calculators/rainfall/RainfallCalculator').then((mod) => ({
+      default: mod.RainfallCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

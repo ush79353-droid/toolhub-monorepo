@@ -1,3 +1,7 @@
+## 2026-12-05 — Rainfall Calculator
+
+Screenshot-first Everyday Life tool (RainfallCalculator, slug rainfall-calculator, catalog 6af46f19a27d8d1d4e990ea9, pillar null). Catchment L×W or advanced direct area; V=d×A via SI (depth m × area m²); 1 mm×1 m²=1 L; depth mm/cm/in; volume L/m³/ft³/US gal; water-cycle guide/TOC/FAQs; theoretical≠harvested. Fixture 10×10 m @20 mm → 2000 L. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Latitude Longitude Distance Calculator
 
 Screenshot-first Everyday Life tool (LatitudeLongitudeDistanceCalculator, slug latitude-longitude-distance-calculator, catalog 6af46f19a27d8d1d4e990ea7, pillar null). Expandable format/Point A/Point B/distance; DD or DMS (N/S E/W); Haversine R=6371.0088 km; units km/m/mi/nmi; format switch preserves location; guide examples Paris–Kraków ≈1275.57 km, Everest–ESB ≈12122.30 km; poles ≈πR. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

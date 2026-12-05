@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 Rainfall Calculator:** `/tools/rainfall-calculator` (`RainfallCalculator`, catalog `6af46f19a27d8d1d4e990ea9`, pillar null). V=d×A (SI normalize); 1 mm·1 m²=1 L; L×W or advanced direct area; depth mm/cm/in; volume L/m³/ft³/gal; **indexable false**. Fixture 10×10 m @20 mm → 2000 L.
 > **2026-12-05 Latitude Longitude Distance Calculator:** `/tools/latitude-longitude-distance-calculator` (`LatitudeLongitudeDistanceCalculator`, catalog `6af46f19a27d8d1d4e990ea7`, pillar null). DD/DMS points A/B; Haversine R=6371.0088 km; km/m/mi/nmi; format switch preserves coords; **indexable false**. Fixture 0/0→0/90 ≈10007.54 km; Paris–Kraków ≈1275.57 km.
 > **2026-12-05 Earthquake Calculator:** `/tools/earthquake-calculator` (`EarthquakeCalculator`, catalog `6af46f19a27d8d1d4e990ea5`, pillar null). E=10^(1.5M+4.8); energy ratio 10^(1.5ΔM); M₀=μAD → Mw=(2/3)(log₁₀M₀−9.1); MMI reference only; **indexable false**. Fixture M6 → 10^13.8 J; M5 vs M6 ≈31.62×; μ30 GPa·100 km²·1 m → M₀ 3e18.
 > **2026-12-05 Azimuth Calculator:** `/tools/azimuth-calculator` (`AzimuthCalculator`, catalog `6af46f19a27d8d1d4e990ea3`, pillar null). Haversine d=R·c (R=6371.0088 km) + atan2 initial bearing → [0,360); identical/antipodal undefined azimuth; expandable start/end/azimuth; **indexable false**. Fixture 0/0→0/90 ≈10007.54 km @ 90°.
