@@ -1,3 +1,7 @@
+## 2026-12-05 — Trick-or-Treat Calculator
+
+Screenshot-first Everyday Life tool (TrickOrTreatCalculator, slug trick-or-treat-calculator, catalog 6af46f19a27d8d1d4e990eb1, pillar null). Need vs container modes; visitors×pieces + reserve %; pack ceil + purchase cost; bowl/box volume packing estimates with measured override; decoration/weather context without multipliers; no invented Halloween stats. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Snowman Calculator
 
 Screenshot-first Everyday Life tool (SnowmanCalculator, slug snowman-calculator, catalog 6af46f19a27d8d1d4e990eb0, pillar null). Build vs estimate modes; illustrative density presets; area helper; 2–3 ball ratios (small→large); sphere volumes/mass; snow sufficiency; lift threshold note; qualitative survival band (no fake melt clock). Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

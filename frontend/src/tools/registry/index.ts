@@ -9249,6 +9249,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SnowmanCalculator,
     })),
   ),
+  TrickOrTreatCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/trick-or-treat/TrickOrTreatCalculator'
+    ).then((mod) => ({
+      default: mod.TrickOrTreatCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
