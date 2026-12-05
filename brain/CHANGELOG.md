@@ -1,3 +1,7 @@
+## 2026-12-05 — Baud Rate Calculator
+
+Screenshot-first Everyday Life tool (BaudRateCalculator, slug baud-rate-calculator, catalog 6af46f19a27d8d1d4e990eb7, pillar null). Four methods: simple B=Rb/k, ideal ASK B=BW/2, educational FSK B=(BW−Δf)/2, fs=B; common UART table + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Base64 Encoder & Decoder
 
 Screenshot-first Everyday Life tool (Base64EncoderDecoder, slug base64-encoder-decoder, catalog 6af46f19a27d8d1d4e990eb6, pillar null). UTF-8 encode/decode; strict Base64 validation; alphabet table + padding examples; not encryption. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

@@ -9398,6 +9398,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.Base64EncoderDecoder,
     })),
   ),
+  BaudRateCalculator: lazyTool(() =>
+    import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
+      default: mod.BaudRateCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
