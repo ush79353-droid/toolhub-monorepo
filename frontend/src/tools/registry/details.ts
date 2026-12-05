@@ -2599,6 +2599,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/battery-life/detail'),
   BatterySizeCalculator: () =>
     import('@/tools/calculators/battery-size/detail'),
+  BinaryToTextConverter: () =>
+    import('@/tools/calculators/binary-to-text/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

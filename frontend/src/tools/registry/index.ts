@@ -9675,6 +9675,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BatterySizeCalculator,
     })),
   ),
+  BinaryToTextConverter: lazyTool(() =>
+    import(
+      '@/tools/calculators/binary-to-text/BinaryToTextConverter'
+    ).then((mod) => ({
+      default: mod.BinaryToTextConverter,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

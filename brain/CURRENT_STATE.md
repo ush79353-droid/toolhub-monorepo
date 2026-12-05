@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 Binary to Text Converter:** `/tools/binary-to-text-converter` (`BinaryToTextConverter`, catalog `6af46f19a27d8d1d4e990d5e`, pillar null). 8-bit bytes → UTF-8/ASCII/Latin-1/Windows-1252; fatal UTF-8; **indexable false**. Fixture 01001000 01101001 → Hi; C3 A9 → é.
 > **2026-12-05 Battery Size Calculator:** `/tools/battery-size-calculator` (`BatterySizeCalculator`, catalog `6af46f19a27d8d1d4e990d5d`, pillar null). Il=P/V; Bn=(100×Il×t)/(100−Q); lead-acid e=0 / Li-ion; **indexable false**. Fixture 120 W·12 V·5 h·20% → 10 A · 62.5 Ah.
 > **2026-12-05 Battery Life Calculator:** `/tools/battery-life-calculator` (`BatteryLifeCalculator`, catalog `6af46f19a27d8d1d4e990d5c`, pillar null). Usable mAh÷avg mA; awake/sleep weighted avg; wattage via Wh=Ah×V; **indexable false**. Fixture 5000 mAh·20%·500 mA → 8 h; sleep avg 48 mA → ≈83.33 h.
 > **2026-12-05 Battery Capacity Calculator:** `/tools/battery-capacity-calculator` (`BatteryCapacityCalculator`, catalog `6af46f18a27d8d1d4e990d5b`, pillar null). Wh=V×Ah; C-rate; charge/discharge time; DoD runtime; **indexable false**. Fixture 12 V×100 Ah → 1,200 Wh; 11.1 V×2.2 Ah → 24.42 Wh.
