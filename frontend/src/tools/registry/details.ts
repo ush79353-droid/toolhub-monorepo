@@ -2485,6 +2485,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   SnowmanCalculator: () => import('@/tools/calculators/snowman/detail'),
   TrickOrTreatCalculator: () =>
     import('@/tools/calculators/trick-or-treat/detail'),
+  WhiteChristmasCalculator: () =>
+    import('@/tools/calculators/white-christmas/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),
