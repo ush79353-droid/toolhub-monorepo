@@ -1,3 +1,7 @@
+## 2026-12-05 — Letters to Numbers Converter
+
+Screenshot-first Everyday Life tool (LettersToNumbersConverter, slug letters-to-numbers-converter, catalog 6af46f19a27d8d1d4e990d71, pillar null). A1Z26/A0Z25/reversed/ASCII/hex/binary/T9; forward+reverse; T9 reverse ambiguous sets. Lint+unit (18); no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Impedance Matching Calculator
 
 Screenshot-first Everyday Life tool (ImpedanceMatchingCalculator, slug impedance-matching-calculator, catalog 6af46f19a27d8d1d4e990d70, pillar null). L/Pi/T complex matching, DC pass/block polarity, Zin verification, SVG frequency sweep. Lint+unit (12); no full Next build. Mongo assign; **indexable false**.

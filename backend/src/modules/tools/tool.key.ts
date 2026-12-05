@@ -1602,6 +1602,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'HashIdentifierCalculator',
   'HexToTextConverter',
   'ImpedanceMatchingCalculator',
+  'LettersToNumbersConverter',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

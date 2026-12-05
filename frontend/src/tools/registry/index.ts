@@ -9786,6 +9786,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ImpedanceMatchingCalculator,
     })),
   ),
+  LettersToNumbersConverter: lazyTool(() =>
+    import(
+      '@/tools/calculators/letters-to-numbers/LettersToNumbersConverter'
+    ).then((mod) => ({
+      default: mod.LettersToNumbersConverter,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

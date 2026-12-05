@@ -2629,6 +2629,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/hex-to-text/detail'),
   ImpedanceMatchingCalculator: () =>
     import('@/tools/calculators/impedance-matching/detail'),
+  LettersToNumbersConverter: () =>
+    import('@/tools/calculators/letters-to-numbers/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),
