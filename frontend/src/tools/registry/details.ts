@@ -2226,6 +2226,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/age-on-other-planets/detail'),
   AiJobRiskCalculator: () =>
     import('@/tools/calculators/ai-job-risk/detail'),
+  AngleOfImpactCalculator: () =>
+    import('@/tools/calculators/angle-of-impact/detail'),
   AgeDifferenceCalculator: () =>
     import('@/tools/calculators/age-difference/detail'),
   AnniversaryCalculator: () =>

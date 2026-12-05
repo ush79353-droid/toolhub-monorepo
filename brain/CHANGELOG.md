@@ -1,3 +1,7 @@
+## 2026-12-05 — Angle of Impact Calculator
+
+Screenshot-first Everyday Life tool (AngleOfImpactCalculator, slug angle-of-impact-calculator, catalog 6af46f19a27d8d1d4e990ee1, pillar null). α = arcsin(w/l) in degrees; mm/cm/m/in via mm common unit; w≤l; formula breakdown + SVG; educational BPA only. Fixture 5/10→30°; ≈7.07/10→≈45°; 10/10→90°. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — AI Job Risk Calculator
 
 Screenshot-first Everyday Life tool (AiJobRiskCalculator, slug ai-job-risk-calculator, catalog 6af46f19a27d8d1d4e990e8d, pillar null). Deterministic task-level AI exposure heuristic (65% task avg + 35% dimension blend + work/industry/AI modifiers); bands 0-20 Very Low … 81-100 Very High; not an unemployment forecast; no external occupational dataset. Guide/TOC/FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
