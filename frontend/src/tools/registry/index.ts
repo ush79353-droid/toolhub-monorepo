@@ -9029,6 +9029,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.EngagementRateCalculator,
     })),
   ),
+  FlagCalculatorUsa: lazyTool(() =>
+    import(
+      '@/tools/calculators/flag-calculator-usa/FlagCalculatorUsa'
+    ).then((mod) => ({
+      default: mod.FlagCalculatorUsa,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

@@ -1,3 +1,7 @@
+## 2026-12-05 — Flag Calculator | USA
+
+Screenshot-first Everyday Life tool (FlagCalculatorUsa, slug flag-calculator-usa, catalog 6af46f19a27d8d1d4e990d9c, pillar null). EO 10834 proportions 10:19; H=W/13; C=7W/13; D=2L/5; star K/E/F/G/H coeffs; live SVG 13 stripes + 50 stars (9 alternating rows); lock-ratio vs custom; Show Proportion Coefficient; mm/cm/m/in/ft. Fixture 10×19 in official; unlocked 10×15 custom. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Engagement Rate Calculator
 
 Screenshot-first Everyday Life tool (EngagementRateCalculator, slug engagement-rate-calculator, catalog 6af46f19a27d8d1d4e990e90, pillar null). Five modes: ER by reach/impressions/followers/views + multi-post average with distinct arithmetic vs weighted rates; denominator validation; no artificial 100% cap. Fixture 250÷5000=5%; 5%+3% → avg 4% / weighted ≈3.67%. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
