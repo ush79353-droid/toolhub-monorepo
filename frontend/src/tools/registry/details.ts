@@ -2473,6 +2473,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   WindChillCalculator: () => import('@/tools/calculators/wind-chill/detail'),
   ChristmasTreeCalculator: () =>
     import('@/tools/calculators/christmas-tree/detail'),
+  ChristmasCountdownCalculator: () =>
+    import('@/tools/calculators/christmas-countdown/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),
