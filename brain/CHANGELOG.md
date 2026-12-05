@@ -1,3 +1,7 @@
+## 2026-12-05 — Wake Up Calculator
+
+Shipped `/tools/wake-up-calculator` (`WakeUpCalculator`, Mongo `6af46f12a27d8d1d4e99035f`): bidirectional cycle wake/bedtimes + optional Shen panel. Activated; **indexable** preserved false.
+
 ## 2026-12-05 — STOP-BANG Calculator
 
 Shipped `/tools/stop-bang-calculator` (`StopBangCalculator`, Mongo `6af46f12a27d8d1d4e99035e`): Chung STOP-Bang 0–8 OSA screening with BMI. Activated; **indexable** preserved false.

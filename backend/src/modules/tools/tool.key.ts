@@ -62,6 +62,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'SleepDebtCalculator',
   'SleepTimeCalculator',
   'StopBangCalculator',
+  'WakeUpCalculator',
   'EventRiskCoronavirusCalculator',
   'ExclusivePumpingCalculator',
   'FagerstromCalculator',

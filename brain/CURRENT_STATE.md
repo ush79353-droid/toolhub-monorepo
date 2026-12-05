@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 Wake Up Calculator:** `/tools/wake-up-calculator` (`WakeUpCalculator`, catalog `6af46f12a27d8d1d4e99035f`). Bidirectional cycle wake/bedtimes; **No FX**; **indexable false**.
 > **2026-12-05 STOP-BANG Calculator:** `/tools/stop-bang-calculator` (`StopBangCalculator`, catalog `6af46f12a27d8d1d4e99035e`). Chung STOP-Bang 0–8; **No FX**; **indexable false**.
 > **2026-12-05 Sleep Time Calculator:** `/tools/sleep-time-calculator` (`SleepTimeCalculator`, catalog `6af46f12a27d8d1d4e99035d`). Wake→bedtime 3–6 cycles (90 min); latency 15; **No FX**; **indexable false**.
 > **2026-12-05 Sleep Debt Calculator:** `/tools/sleep-debt-calculator` (`SleepDebtCalculator`, catalog `6af46f12a27d8d1d4e99035c`). Weekly debt = desired×7 − sum(Mon–Sun); overnight helper; Shen 2016 table educational only; **No FX**; **indexable false**.
