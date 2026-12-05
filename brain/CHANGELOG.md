@@ -1,3 +1,7 @@
+## 2026-12-05 — Poker EV Calculator
+
+Screenshot-first Everyday Life tool (PokerEvCalculator, slug poker-ev-calculator, catalog 6af46f19a27d8d1d4e990dac, pillar null). Two-outcome EV=(Pw×Vw)−(Pl×Vl) with %→decimal; Pw+Pl must total 100% (±0.01) without silent renormalize; CurrencySelect denomination PKR default; positive/negative/breakeven status + contribution breakdown; responsible-gambling callout; guide/TOC/FAQs. Fixture 60%/500 vs 40%/200 → win 300 / lose 80 / EV +220. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Point Buy Calculator 5e
 
 Screenshot-first Everyday Life tool (PointBuyCalculator5e, slug point-buy-calculator-5e, catalog 6af46f19a27d8d1d4e990dab, pillar null). Configurable 27-pt budget + 8–15 limits; official PHB cost table; six ability scores; 2014 PHB race ASIs (Human +1 all default) + Custom/2024 flexible editable bonuses; results table base/bonus/total/mod; over-budget warning without silent edits. Fixture 15/14/13/10/10/8 Human → 25 spent / 2 rem; STR 16 (+3). Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

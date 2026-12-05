@@ -9102,6 +9102,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PointBuyCalculator5e,
     })),
   ),
+  PokerEvCalculator: lazyTool(() =>
+    import('@/tools/calculators/poker-ev/PokerEvCalculator').then((mod) => ({
+      default: mod.PokerEvCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
