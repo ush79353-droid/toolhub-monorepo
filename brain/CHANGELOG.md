@@ -1,3 +1,7 @@
+## 2026-12-05 — Small Caps Generator
+
+Screenshot-first Everyday Life tool (SmallCapsGenerator, slug small-caps-generator, catalog 6af46f19a27d8d1d4e990d84, pillar null). Unicode small capitals A–Z; alphabet table. Lint+unit (12); no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Sentence Case Converter
 
 Screenshot-first Everyday Life tool (SentenceCaseConverter, slug sentence-case-converter, catalog 6af46f19a27d8d1d4e990d83, pillar null). First-letter / every-sentence; Unicode; abbreviations. Lint+unit (12); no full Next build. Mongo assign; **indexable false**.

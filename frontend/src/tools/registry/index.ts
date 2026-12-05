@@ -9908,6 +9908,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SentenceCaseConverter,
     })),
   ),
+  SmallCapsGenerator: lazyTool(() =>
+    import(
+      '@/tools/calculators/small-caps/SmallCapsGenerator'
+    ).then((mod) => ({
+      default: mod.SmallCapsGenerator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

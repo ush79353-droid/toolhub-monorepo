@@ -1620,6 +1620,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'RamLatencyCalculator',
   'RfUnitConverter',
   'SentenceCaseConverter',
+  'SmallCapsGenerator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',
