@@ -9812,6 +9812,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MirrorTextGenerator,
     })),
   ),
+  NumbersToLettersConverter: lazyTool(() =>
+    import(
+      '@/tools/calculators/numbers-to-letters/NumbersToLettersConverter'
+    ).then((mod) => ({
+      default: mod.NumbersToLettersConverter,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

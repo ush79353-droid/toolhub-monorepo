@@ -1,3 +1,7 @@
+## 2026-12-05 — Numbers to Letters Converter
+
+Screenshot-first Everyday Life tool (NumbersToLettersConverter, slug numbers-to-letters-converter, catalog 6af46f19a27d8d1d4e990d76, pillar null). Eight modes incl. T9 sets + periodic Z→symbol; UTF-8 hex/binary. Lint+unit (15); no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Mirror Text Generator
 
 Screenshot-first Everyday Life tool (MirrorTextGenerator, slug mirror-text-generator, catalog 6af46f19a27d8d1d4e990d74, pillar null). Five transform modes; Intl.Segmenter graphemes; conservative Unicode mirror map; copy/share. Lint+unit (14); no full Next build. Mongo assign; **indexable false**.

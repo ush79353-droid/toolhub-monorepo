@@ -1606,6 +1606,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'Lm317Calculator',
   'LogicGateCalculator',
   'MirrorTextGenerator',
+  'NumbersToLettersConverter',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',
