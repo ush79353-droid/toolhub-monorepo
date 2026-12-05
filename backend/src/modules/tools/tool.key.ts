@@ -1592,6 +1592,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'CidrCalculator',
   'CrosstalkCalculator',
   'DroneFlightTimeCalculator',
+  'DroneMotorCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

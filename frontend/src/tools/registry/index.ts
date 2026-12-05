@@ -9720,6 +9720,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DroneFlightTimeCalculator,
     })),
   ),
+  DroneMotorCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/drone-motor/DroneMotorCalculator'
+    ).then((mod) => ({
+      default: mod.DroneMotorCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
