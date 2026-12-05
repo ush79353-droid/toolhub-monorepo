@@ -9826,6 +9826,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.OpAmpGainCalculator,
     })),
   ),
+  ParityBitCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/parity-bit/ParityBitCalculator'
+    ).then((mod) => ({
+      default: mod.ParityBitCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

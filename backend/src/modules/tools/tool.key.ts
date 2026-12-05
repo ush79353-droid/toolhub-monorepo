@@ -1608,6 +1608,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'MirrorTextGenerator',
   'NumbersToLettersConverter',
   'OpAmpGainCalculator',
+  'ParityBitCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

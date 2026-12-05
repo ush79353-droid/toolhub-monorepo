@@ -1,3 +1,7 @@
+## 2026-12-05 — Parity Bit Calculator
+
+Screenshot-first Everyday Life tool (ParityBitCalculator, slug parity-bit-calculator, catalog 6af46f18a27d8d1d4e990d11, pillar Parity Calculator). Even/odd generate+verify; binary validation. Lint+unit (13); no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Op-Amp Gain Calculator
 
 Screenshot-first Everyday Life tool (OpAmpGainCalculator, slug op-amp-gain-calculator, catalog 6af46f19a27d8d1d4e990d77, pillar null). Ideal inverting/non-inverting gain; Ω/kΩ/MΩ; SVG circuits; formula+phase. Lint+unit (10); no full Next build. Mongo assign; **indexable false**.
