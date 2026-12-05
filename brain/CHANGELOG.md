@@ -1,3 +1,7 @@
+## 2026-12-05 — Pyramid Block Calculator
+
+Screenshot-first Everyday Life tool (PyramidBlockCalculator, slug pyramid-block-calculator, catalog 6af46f19a27d8d1d4e990e8a, pillar null). Stepped square pyramid N=Σ(B−2i)²; nth layer; inventory → largest pointed fit; guide. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Pokémon Go Candy Calculator
 
 Screenshot-first Everyday Life tool (PokemonGoCandyCalculator, slug pokmon-go-candy-calculator, catalog 6af46f19a27d8d1d4e990e89, pillar null). Evolutions=⌊avail÷req⌋; rem=avail−evo×req; XP=evo×500 / ×1000 Lucky Egg; live slug preserves missing “e” in pokmon. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

@@ -9365,6 +9365,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PokemonGoCandyCalculator,
     })),
   ),
+  PyramidBlockCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/pyramid-block/PyramidBlockCalculator'
+    ).then((mod) => ({
+      default: mod.PyramidBlockCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
