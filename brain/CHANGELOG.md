@@ -1,3 +1,7 @@
+## 2026-12-05 — Download Time Calculator
+
+Screenshot-first Everyday Life tool (DownloadTimeCalculator, slug download-time-calculator, catalog 6af46f19a27d8d1d4e990eb9, pillar null). Solve time/required speed/downloadable size; SI+IEC; SI/IEC tables + 20 GB examples + FAQs; no invented embed video. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Data Transfer Calculator
 
 Screenshot-first Everyday Life tool (DataTransferCalculator, slug data-transfer-calculator, catalog 6af46f19a27d8d1d4e990eb8, pillar null). Solve time/speed/size; SI+IEC file units; bit/byte speeds; iPhone/Android transfer guide + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

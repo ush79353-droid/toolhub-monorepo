@@ -9410,6 +9410,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DataTransferCalculator,
     })),
   ),
+  DownloadTimeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/download-time/DownloadTimeCalculator'
+    ).then((mod) => ({
+      default: mod.DownloadTimeCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

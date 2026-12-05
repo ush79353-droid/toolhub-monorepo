@@ -2527,6 +2527,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/baud-rate/detail'),
   DataTransferCalculator: () =>
     import('@/tools/calculators/data-transfer/detail'),
+  DownloadTimeCalculator: () =>
+    import('@/tools/calculators/download-time/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

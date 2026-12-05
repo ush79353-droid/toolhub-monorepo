@@ -1541,6 +1541,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'Base64EncoderDecoder',
   'BaudRateCalculator',
   'DataTransferCalculator',
+  'DownloadTimeCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',
