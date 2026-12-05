@@ -9746,6 +9746,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.FloatingPointCalculator,
     })),
   ),
+  GothicFontGenerator: lazyTool(() =>
+    import(
+      '@/tools/calculators/gothic-font/GothicFontGenerator'
+    ).then((mod) => ({
+      default: mod.GothicFontGenerator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

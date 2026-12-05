@@ -1,3 +1,7 @@
+## 2026-12-05 — Gothic Font Generator
+
+Screenshot-first Everyday Life tool (GothicFontGenerator, slug gothic-font-generator, catalog 6af46f19a27d8d1d4e990d6a, pillar null). Mathematical Fraktur / bold Fraktur Unicode maps; copy; FAQs. Lint+unit; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Floating-Point Calculator
 
 Screenshot-first Everyday Life tool (FloatingPointCalculator, slug floating-point-calculator, catalog 6af46f19a27d8d1d4e990d69, pillar null). IEEE 754 Float16/32/64 bit inspection; hex; specials; precision accordion; FAQs. Lint+unit; no full Next build. Mongo assign; **indexable false**.

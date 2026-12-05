@@ -2618,6 +2618,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   EdpiCalculator: () => import('@/tools/calculators/edpi/detail'),
   FloatingPointCalculator: () =>
     import('@/tools/calculators/floating-point/detail'),
+  GothicFontGenerator: () =>
+    import('@/tools/calculators/gothic-font/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

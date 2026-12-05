@@ -1596,6 +1596,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DutyCycleCalculator',
   'EdpiCalculator',
   'FloatingPointCalculator',
+  'GothicFontGenerator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',
