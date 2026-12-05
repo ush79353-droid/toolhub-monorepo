@@ -9417,6 +9417,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DownloadTimeCalculator,
     })),
   ),
+  IpAddressConverter: lazyTool(() =>
+    import(
+      '@/tools/calculators/ip-address-converter/IpAddressConverter'
+    ).then((mod) => ({
+      default: mod.IpAddressConverter,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

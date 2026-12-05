@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 IP Address Converter:** `/tools/ip-address-converter` (`IpAddressConverter`, catalog `6af46f19a27d8d1d4e990eba`, pillar null). IPv4↔bin/hex/dec/oct; IPv6 expand/compress/binary/BigInt; **indexable false**. Fixture 192.168.0.1 → 3232235521.
 > **2026-12-05 Download Time Calculator:** `/tools/download-time-calculator` (`DownloadTimeCalculator`, catalog `6af46f19a27d8d1d4e990eb9`, pillar null). Solve time/speed/size; SI+IEC; days/h/m/s result; **indexable false**. Fixture 1 GB @ 100 Mbit/s → 80 s.
 > **2026-12-05 Data Transfer Calculator:** `/tools/data-transfer-calculator` (`DataTransferCalculator`, catalog `6af46f19a27d8d1d4e990eb8`, pillar null). Solve time/speed/size; SI+IEC sizes; bit/byte speeds; **indexable false**. Fixture 600 MB @ 15 Mbit/s → 320 s.
 > **2026-12-05 Baud Rate Calculator:** `/tools/baud-rate-calculator` (`BaudRateCalculator`, catalog `6af46f19a27d8d1d4e990eb7`, pillar null). Simple B=Rb/k; ASK B=BW/2; FSK B=(BW−Δf)/2; fs=B; **indexable false**. Fixture 9600/1 → 9600 Bd; ASK 9600 Hz → 4800 Bd.

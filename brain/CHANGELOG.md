@@ -1,3 +1,7 @@
+## 2026-12-05 — IP Address Converter
+
+Screenshot-first Everyday Life tool (IpAddressConverter, slug ip-address-converter, catalog 6af46f19a27d8d1d4e990eba, pillar null). IPv4 binary/hex/decimal/octal + reverse; IPv6 expand/compress/binary/BigInt; auto-detect prefers decimal over bare octal; copy rows. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Download Time Calculator
 
 Screenshot-first Everyday Life tool (DownloadTimeCalculator, slug download-time-calculator, catalog 6af46f19a27d8d1d4e990eb9, pillar null). Solve time/required speed/downloadable size; SI+IEC; SI/IEC tables + 20 GB examples + FAQs; no invented embed video. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
