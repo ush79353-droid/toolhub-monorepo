@@ -1,3 +1,7 @@
+## 2026-12-05 — Warsaw Method Calculator
+
+Shipped `/tools/warsaw-method-calculator` (`WarsawMethodCalculator`, Mongo `6af46f12a27d8d1d4e990354`): fat/protein FPU, carb-equivalent, insulin estimate, sourced bolus duration. Activated; **indexable** preserved false.
+
 ## 2026-12-05 — Wake Up Calculator
 
 Shipped `/tools/wake-up-calculator` (`WakeUpCalculator`, Mongo `6af46f12a27d8d1d4e99035f`): bidirectional cycle wake/bedtimes + optional Shen panel. Activated; **indexable** preserved false.

@@ -269,6 +269,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.WakeUpCalculator,
     })),
   ),
+  WarsawMethodCalculator: lazyTool(() =>
+    import('@/tools/calculators/warsaw-method/WarsawMethodCalculator').then(
+      (mod) => ({
+        default: mod.WarsawMethodCalculator,
+      }),
+    ),
+  ),
   CageCalculator: lazyTool(() =>
     import('@/tools/calculators/cage/CageCalculator').then((mod) => ({
       default: mod.CageCalculator,

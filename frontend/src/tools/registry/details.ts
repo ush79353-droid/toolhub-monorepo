@@ -71,6 +71,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   SleepTimeCalculator: () => import('@/tools/calculators/sleep-time/detail'),
   StopBangCalculator: () => import('@/tools/calculators/stop-bang/detail'),
   WakeUpCalculator: () => import('@/tools/calculators/wake-up/detail'),
+  WarsawMethodCalculator: () =>
+    import('@/tools/calculators/warsaw-method/detail'),
   CageCalculator: () => import('@/tools/calculators/cage/detail'),
   CaliforniaOvertimeCalculator: () =>
     import('@/tools/calculators/california-overtime/detail'),
