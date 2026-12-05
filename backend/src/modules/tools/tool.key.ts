@@ -1544,6 +1544,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DownloadTimeCalculator',
   'IpAddressConverter',
   'IpSubnetCalculator',
+  'StreamingBitrateCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

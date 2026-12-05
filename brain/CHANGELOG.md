@@ -1,3 +1,7 @@
+## 2026-12-05 — Streaming Bitrate Calculator
+
+Screenshot-first Everyday Life tool (StreamingBitrateCalculator, slug streaming-bitrate-calculator, catalog 6af46f19a27d8d1d4e990ebb, pillar null). Platform/resolution/FPS/A/V bitrate; Kbps internal; overhead% + 1.5× safety; suitability vs upload; recommendation table + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — IP Subnet Calculator
 
 Screenshot-first Developer & Misc tool (IpSubnetCalculator, slug ip-subnet-calculator, catalog 6af46f1aa27d8d1d4e991044, pillar null). IPv4 CIDR/contiguous mask; network/broadcast/wildcard/hosts; /31 RFC3021 + /32; /0–/32 table; FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

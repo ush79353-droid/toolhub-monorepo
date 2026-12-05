@@ -9429,6 +9429,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.IpSubnetCalculator,
     })),
   ),
+  StreamingBitrateCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/streaming-bitrate/StreamingBitrateCalculator'
+    ).then((mod) => ({
+      default: mod.StreamingBitrateCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
