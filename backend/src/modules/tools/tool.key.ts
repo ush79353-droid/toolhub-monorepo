@@ -1520,6 +1520,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'WhiteChristmasCalculator',
   'ZombieInvasionCalculator',
   'CbmCalculator',
+  'ContainerLoadingCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

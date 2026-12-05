@@ -9275,6 +9275,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CbmCalculator,
     })),
   ),
+  ContainerLoadingCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/container-loading/ContainerLoadingCalculator'
+    ).then((mod) => ({
+      default: mod.ContainerLoadingCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
