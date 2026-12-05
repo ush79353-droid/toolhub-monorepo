@@ -1578,6 +1578,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'IpSubnetCalculator',
   'StreamingBitrateCalculator',
   'UploadTimeCalculator',
+  'UptimeCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

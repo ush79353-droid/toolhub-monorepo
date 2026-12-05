@@ -9630,6 +9630,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  UptimeCalculator: lazyTool(() =>
+    import('@/tools/calculators/uptime/UptimeCalculator').then((mod) => ({
+      default: mod.UptimeCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 Uptime Calculator:** `/tools/uptime-calculator` (`UptimeCalculator`, catalog `6af46f19a27d8d1d4e990ebd`, pillar null). Availability % → daily/weekly/30d/365d uptime|downtime; **indexable false**. Fixture 99.9% → 86.4 s/day downtime.
 > **2026-12-05 Upload Time Calculator:** `/tools/upload-time-calculator` (`UploadTimeCalculator`, catalog `6af46f19a27d8d1d4e990ebc`, pillar null). Binary file size (1024) ÷ decimal MB/s upload; H/M/S; **indexable false**. Fixture 40 MB @ 2 MB/s → 20 s.
 > **2026-12-05 Streaming Bitrate Calculator:** `/tools/streaming-bitrate-calculator` (`StreamingBitrateCalculator`, catalog `6af46f19a27d8d1d4e990ebb`, pillar null). Video+audio Kbps + overhead% + safety×; suitability vs upload; platform soft caps illustrative; **indexable false**. Fixture 3500+160 @10%×1.5 → 4026 Kbps req / 6039 Kbps rec.
 > **2026-12-05 IP Subnet Calculator:** `/tools/ip-subnet-calculator` (`IpSubnetCalculator`, catalog `6af46f1aa27d8d1d4e991044`, pillar null). IPv4 CIDR/mask; network/broadcast/hosts; /31·/32; **indexable false**. Fixture 192.168.1.100/24 → 192.168.1.0–255.

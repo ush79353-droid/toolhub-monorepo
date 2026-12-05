@@ -2587,6 +2587,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/streaming-bitrate/detail'),
   UploadTimeCalculator: () =>
     import('@/tools/calculators/upload-time/detail'),
+  UptimeCalculator: () => import('@/tools/calculators/uptime/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

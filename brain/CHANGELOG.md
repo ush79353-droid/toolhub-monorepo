@@ -1,3 +1,7 @@
+## 2026-12-05 — Uptime Calculator
+
+Screenshot-first Everyday Life tool (UptimeCalculator, slug uptime-calculator, catalog 6af46f19a27d8d1d4e990ebd, pillar null). Availability %; downtime/uptime display; day/week/30-day month/365-day year; SLA table + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Upload Time Calculator
 
 Screenshot-first Everyday Life tool (UploadTimeCalculator, slug upload-time-calculator, catalog 6af46f19a27d8d1d4e990ebc, pillar null). Binary file sizes (1024); decimal Kbps/Mbps/MB/s; time=binary-MB÷decimal-MB/s; H/M/S + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
