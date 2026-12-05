@@ -1,3 +1,7 @@
+## 2026-12-05 — Reorder Point Calculator
+
+Screenshot-first Everyday Life tool (ReorderPointCalculator, slug reorder-point-calculator, catalog 6af46f19a27d8d1d4e990ed8, pillar null). Day-based ROP=(basic+safety+lead)×daily sales with Math.ceil; unit breakdown; standard ROP helper kept; guide + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Pallet Calculator
 
 Screenshot-first Everyday Life tool (PalletCalculator, slug pallet-calculator, catalog 6af46f19a27d8d1d4e990ed7, pillar null). NA/Euro/AU/Asia/custom presets; max load height; package orientations + uniform/strip/greedy-layer heuristic (labeled non-optimal); optional weight min(geo,weight); SVG top-view; guide + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

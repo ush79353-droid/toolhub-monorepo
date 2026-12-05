@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 Reorder Point Calculator:** `/tools/reorder-point-calculator` (`ReorderPointCalculator`, catalog `6af46f19a27d8d1d4e990ed8`, pillar null). ROP=(basic+safety+lead)days×daily sales, Math.ceil items; breakdown units; **indexable false**. Fixture (4+3+6)×10 → 130.
 > **2026-12-05 Pallet Calculator:** `/tools/pallet-calculator` (`PalletCalculator`, catalog `6af46f19a27d8d1d4e990ed7`, pillar null). Preset/custom footprint + max load height; package A×B×C orientations; uniform/strip/greedy-layer heuristic; optional weight cap; SVG layer preview; **indexable false**. Fixture 1200×1000 / 150×200×200 @1000 → ≥200 (40×5 grid).
 > **2026-12-05 Freight Class Calculator:** `/tools/freight-class-calculator` (`FreightClassCalculator`, catalog `6af46f19a27d8d1d4e990ed6`, pillar null). L×W×H+mass → volume/density lb/ft³ → density-band NMFC estimate; optional CWT cost; unit preserve on convert; **indexable false**. Fixture 4×4×3 ft / 960 lb → 48 ft³ / 20 lb/ft³ / class 70.
 > **2026-12-05 DPMO Calculator:** `/tools/dpmo-calculator` (`DpmoCalculator`, catalog `6af46f19a27d8d1d4e990ed5`, pillar null). Defects/units/opportunities → DPMO/DPO/DPU/%; estimated σ via Φ⁻¹(yield)+1.5; quality bands; **indexable false**. Fixture 20/10k/5 → 400 DPMO.

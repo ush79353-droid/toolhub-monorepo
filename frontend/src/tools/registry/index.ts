@@ -9306,6 +9306,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PalletCalculator,
     })),
   ),
+  ReorderPointCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/reorder-point/ReorderPointCalculator'
+    ).then((mod) => ({
+      default: mod.ReorderPointCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
