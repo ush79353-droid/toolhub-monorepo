@@ -1,3 +1,7 @@
+## 2026-12-05 — New Year's Resolutions Calculator
+
+Screenshot-first Everyday Life tool (NewYearsResolutionsCalculator, slug new-years-resolutions-calculator, catalog 6af46f19a27d8d1d4e990eaf, pillar null). Measurable goal planner by category (incl. weight decrease); remaining ÷ calendar-day span for daily/weekly/monthly pace; progress % + capped schedule; guide examples from engine; no invented survey percentages. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Mayan Calendar Converter
 
 Screenshot-first Everyday Life tool (MayanCalendarConverter, slug mayan-calendar-converter, catalog 6af46f19a27d8d1d4e990eae, pillar null). Proleptic Gregorian→JDN; GMT 584283 default (+ optional 584285); Long Count 144000/7200/360/20/1; Tzolk’in/Haab’ offsets from epoch 4 Ajaw 8 Kumk’u; Calendar Round LCM 18980; guide tables generated from engine; 2012-12-21→13.0.0.0.0. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

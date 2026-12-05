@@ -1514,6 +1514,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'EasterCalculator',
   'VampireApocalypseCalculator',
   'MayanCalendarConverter',
+  'NewYearsResolutionsCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

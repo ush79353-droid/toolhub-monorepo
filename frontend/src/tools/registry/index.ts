@@ -9237,6 +9237,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MayanCalendarConverter,
     })),
   ),
+  NewYearsResolutionsCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/new-years-resolutions/NewYearsResolutionsCalculator'
+    ).then((mod) => ({
+      default: mod.NewYearsResolutionsCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
