@@ -9840,6 +9840,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PasswordEntropyCalculator,
     })),
   ),
+  PcbImpedanceCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/pcb-impedance/PcbImpedanceCalculator'
+    ).then((mod) => ({
+      default: mod.PcbImpedanceCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

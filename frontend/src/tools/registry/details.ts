@@ -2644,6 +2644,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/parity-bit/detail'),
   PasswordEntropyCalculator: () =>
     import('@/tools/calculators/password-entropy/detail'),
+  PcbImpedanceCalculator: () =>
+    import('@/tools/calculators/pcb-impedance/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

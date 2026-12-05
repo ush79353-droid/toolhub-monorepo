@@ -1,3 +1,7 @@
+## 2026-12-05 — PCB Impedance Calculator
+
+Screenshot-first Everyday Life tool (PcbImpedanceCalculator, slug pcb-impedance-calculator, catalog 6af46f19a27d8d1d4e990d79, pillar null). Eight topologies (microstrip/stripline/coupled); Hammerstad+Weff; unit convert; SVG diagrams. Lint+unit (12); no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Password Entropy Calculator
 
 Screenshot-first Everyday Life tool (PasswordEntropyCalculator, slug password-entropy-calculator, catalog 6af46f19a27d8d1d4e990d78, pillar null). H=L×log₂(N); unique pool union; BigInt/sci combinations; strength tiers. Lint+unit (13); no full Next build. Mongo assign; **indexable false**.
