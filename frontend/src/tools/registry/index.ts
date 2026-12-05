@@ -9121,6 +9121,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.RoundsPerMinuteCalculator,
     })),
   ),
+  SaltDoughCalculator: lazyTool(() =>
+    import('@/tools/calculators/salt-dough/SaltDoughCalculator').then(
+      (mod) => ({
+        default: mod.SaltDoughCalculator,
+      })
+    ),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

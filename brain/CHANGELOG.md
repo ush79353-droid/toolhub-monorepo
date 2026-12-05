@@ -1,3 +1,7 @@
+## 2026-12-05 — Salt Dough Calculator
+
+Screenshot-first Everyday Life tool (SaltDoughCalculator, slug salt-dough-calculator, catalog 6af46f19a27d8d1d4e990db1, pillar null). Classic weight 200:200:125 g flour:salt:water + volume 2:1:¾ cups; scale from any ingredient; g/kg/cups dry + mL/L/cups water with flour≠salt cup densities; recipe blurb callout; craft guide/TOC. Fixture 200→200/125; 400→400/250; 100→62.5 water; volume 2 cups→1/0.75. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Rounds per Minute Calculator
 
 Screenshot-first Everyday Life tool (RoundsPerMinuteCalculator, slug rounds-per-minute-calculator, catalog 6af46f19a27d8d1d4e990db0, pillar null). Count + duration → RPM via (N/T_seconds)×60; unit select seconds/minutes/hours (default minutes); validation &gt;0; display-only rounding; educational article/TOC/FAQs (published-spec FAQs clearly non-operational). Fixture 90/1 min→90; 120/2 min→60; 60/30 s→120; 300/0.5 h→10. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

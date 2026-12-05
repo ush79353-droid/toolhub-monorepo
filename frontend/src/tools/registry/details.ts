@@ -2454,6 +2454,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   PokerOddsCalculator: () => import('@/tools/calculators/poker-odds/detail'),
   RoundsPerMinuteCalculator: () =>
     import('@/tools/calculators/rounds-per-minute/detail'),
+  SaltDoughCalculator: () => import('@/tools/calculators/salt-dough/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),
