@@ -9223,6 +9223,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.EasterCalculator,
     })),
   ),
+  VampireApocalypseCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/vampire-apocalypse/VampireApocalypseCalculator'
+    ).then((mod) => ({
+      default: mod.VampireApocalypseCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

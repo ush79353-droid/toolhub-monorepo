@@ -2476,6 +2476,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   ChristmasCountdownCalculator: () =>
     import('@/tools/calculators/christmas-countdown/detail'),
   EasterCalculator: () => import('@/tools/calculators/easter/detail'),
+  VampireApocalypseCalculator: () =>
+    import('@/tools/calculators/vampire-apocalypse/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

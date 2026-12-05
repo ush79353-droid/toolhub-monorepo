@@ -1,3 +1,7 @@
+## 2026-12-05 — Vampire Apocalypse Calculator
+
+Screenshot-first Everyday Life tool (VampireApocalypseCalculator, slug vampire-apocalypse-calculator, catalog 6af46f19a27d8d1d4e990eb2, pillar null). Lotka–Volterra–inspired humans/vampires ODEs (optional logistic K); RK4 integration; presets Working for the Night / Outbreak / Rapid / Slow / Custom; dual SVG charts (absolute + share) with optional log scale; dynamic stats/crossover/extinction; guide + Lotka formulas + FAQs; fiction-only disclaimer. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Easter Calculator
 
 Screenshot-first Everyday Life tool (EasterCalculator, slug easter-calculator, catalog 6af46f19a27d8d1d4e990ead, pillar null). Meeus/Jones/Butcher Gregorian Easter Sunday; ecclesiastical Paschal Full Moon via ℓ+1 offset; dynamic next-ten-years table; days-until next Easter; Western-only disclaimer; guide/TOC/FAQs. Fixture 2026→April 5 (PFM April 2); known set 2016–2030 verified; always Sunday; Mar 22–Apr 25 band 1900–2100. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
