@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 Streaming Royalties Calculator:** `/tools/streaming-services-royalties-calculator` (`StreamingRoyaltiesCalculator`, catalog `6af46f19a27d8d1d4e990e96`, pillar null). Platform USD/stream × streams from 226.93 s avg track; hours/days monthly listening; FX display; **indexable false**. Fixture Spotify 10 h → finite streams/royalties.
 > **2026-12-05 Dating Theory Calculator:** `/tools/dating-theory-calculator` (`DatingTheoryCalculator`, catalog `6af46f19a27d8d1d4e990d97`, pillar null). Secretary problem; r=⌊n/e⌋; exact P(r,n); custom %/count; 1/e compare; math analogy disclaimer; **indexable false**. Fixture n=5 → r=1, P≈41.67%; n=100 r=36.
 > **2026-12-05 Sandbox Calculator:** `/tools/sandbox-calculator` (`SandboxCalculator`, catalog `6af46f19a27d8d1d4e990db2`, pillar null). Round/rect/pent/hex/custom; age depths; V=A×h; density 0.087874 lb/in³; bags ⌈mass/50⌉; **indexable false**. Fixture infant 6.35 cm; πr²h + bag ceiling tests.
 > **2026-12-05 Salt Dough Calculator:** `/tools/salt-dough-calculator` (`SaltDoughCalculator`, catalog `6af46f19a27d8d1d4e990db1`, pillar null). Classic 200:200:125 g + volume 2:1:¾ cups; flour/salt/water scale; ingredient-specific cup factors; **indexable false**. Fixture 200→200/125; 400→400/250; 100→100/62.5.

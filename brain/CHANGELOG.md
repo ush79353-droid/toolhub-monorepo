@@ -1,3 +1,7 @@
+## 2026-12-05 — Streaming Services’ Royalties Calculator
+
+Screenshot-first Everyday Life tool (StreamingRoyaltiesCalculator, slug streaming-services-royalties-calculator, catalog 6af46f19a27d8d1d4e990e96, pillar null). Spotify default + Apple/TIDAL/YouTube Music/Amazon/Deezer; illustrative USD/stream table; monthly listening hours or days×24; streams = minutes/(226.93/60); royalties USD then ADR-021 FX; estimate disclaimer. Fixture 10 h Spotify → streams≈158.6 royalty≈$0.60. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Dating Theory Calculator
 
 Screenshot-first Everyday Life tool (DatingTheoryCalculator, slug dating-theory-calculator, catalog 6af46f19a27d8d1d4e990d97, pillar null). Classic secretary / optimal stopping; r=⌊n/e⌋; exact P=(r/n)Σ 1/(k−1); optimal vs custom %/count; expandable odds + 1/e compare; progress bar; relationship-disclaimer copy. Fixture n=5→r=1 P≈41.67%; n=3 r=1 P=50%; n=100 r=36. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

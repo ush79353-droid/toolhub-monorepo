@@ -9140,6 +9140,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DatingTheoryCalculator,
     })),
   ),
+  StreamingRoyaltiesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/streaming-royalties/StreamingRoyaltiesCalculator'
+    ).then((mod) => ({
+      default: mod.StreamingRoyaltiesCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
