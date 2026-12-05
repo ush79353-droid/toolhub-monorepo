@@ -1,3 +1,7 @@
+## 2026-12-05 — Sunbathing Calculator
+
+Screenshot-first Everyday Life tool (SunbathingCalculator, slug sunbathing-calculator, catalog 6af46f19a27d8d1d4e990eaa, pillar null). Measured local UVI; E=UVI/40; optional D=E×t and SED=D/100; WHO-style risk bands; Fitzpatrick I–VI; SPF educational (no time×SPF); weather/altitude context without double-counting; anti-tanning safety copy; guide/TOC/FAQs. Fixture UVI 2 @60 min → 0.05 W/m² / 180 J/m² / 1.8 SED. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Rain to Snow Calculator
 
 Screenshot-first Everyday Life tool (RainToSnowCalculator, slug rain-to-snow-calculator, catalog 6af46f19a27d8d1d4e990ea8, pillar null). Liquid-equivalent precip × snow-to-liquid ratio S=P×R; presets 5/8/10/12/15/20:1 + custom; mm/cm/in in/out; expandable snow coefficient; ratio estimate≠forecast; guide/TOC/FAQs + conversion table. Fixture 20 mm × 10:1 → 200 mm = 20 cm; 10 mm × 10 → 100 mm. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

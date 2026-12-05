@@ -2469,6 +2469,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/latitude-longitude-distance/detail'),
   RainfallCalculator: () => import('@/tools/calculators/rainfall/detail'),
   RainToSnowCalculator: () => import('@/tools/calculators/rain-to-snow/detail'),
+  SunbathingCalculator: () => import('@/tools/calculators/sunbathing/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

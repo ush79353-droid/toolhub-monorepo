@@ -9190,6 +9190,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.RainToSnowCalculator,
     })),
   ),
+  SunbathingCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/sunbathing/SunbathingCalculator'
+    ).then((mod) => ({
+      default: mod.SunbathingCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
