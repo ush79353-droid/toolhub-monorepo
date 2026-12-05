@@ -1533,6 +1533,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'MinecraftEndPortalCalculator',
   'MinecraftStackCalculator',
   'MinecraftNetherPortalCalculator',
+  'PokemonGoCandyCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 Pokémon Go Candy Calculator:** `/tools/pokmon-go-candy-calculator` (`PokemonGoCandyCalculator`, catalog `6af46f19a27d8d1d4e990e89`, pillar null). Evolutions=⌊avail÷req⌋; XP 500/1000 Lucky Egg; **indexable false**. Fixture 12/120 → 10 evo / 5,000 XP. Live slug `pokmon-go-candy-calculator`.
 > **2026-12-05 Nether Portal Calculator:** `/tools/nether-portal-calculator` (`MinecraftNetherPortalCalculator`, catalog `6af46f19a27d8d1d4e990e88`, pillar null). OW↔Nether X/Z ×÷8 floor; Y unchanged; coords+blocks; **indexable false**. Fixture 800,70,−400 → 100,70,−50. Live slug is `nether-portal-calculator` (not minecraft-…).
 > **2026-12-05 Minecraft Stack Calculator:** `/tools/minecraft-stack-calculator` (`MinecraftStackCalculator`, catalog `6af46f19a27d8d1d4e990e87`, pillar null). Items↔stacks; S∈{64,16,1,custom}; slots=⌈N/S⌉; **indexable false**. Fixture 250@64 → 3 full + 58 / 4 slots.
 > **2026-12-05 Minecraft End Portal Finder:** `/tools/minecraft-end-portal-finder` (`MinecraftEndPortalCalculator`, catalog `6af46f19a27d8d1d4e990e86`, pillar null). Eye rays P+t(cosθ,sinθ); two-ray forward intersect + optional 3-ray LS; **indexable false**. Fixture (0,0)@45°+(100,0)@135° → ~(50,50).

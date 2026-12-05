@@ -1,3 +1,7 @@
+## 2026-12-05 — Pokémon Go Candy Calculator
+
+Screenshot-first Everyday Life tool (PokemonGoCandyCalculator, slug pokmon-go-candy-calculator, catalog 6af46f19a27d8d1d4e990e89, pillar null). Evolutions=⌊avail÷req⌋; rem=avail−evo×req; XP=evo×500 / ×1000 Lucky Egg; live slug preserves missing “e” in pokmon. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Nether Portal Calculator
 
 Screenshot-first Everyday Life tool (MinecraftNetherPortalCalculator, slug nether-portal-calculator, catalog 6af46f19a27d8d1d4e990e88, pillar null). OW↔Nether X/Z ×÷8 with floor(−∞); Y copy; coordinates + blocks modes; linking caveat; `--set-active` (row was inactive). Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

@@ -9358,6 +9358,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MinecraftNetherPortalCalculator,
     })),
   ),
+  PokemonGoCandyCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/pokemon-go-candy/PokemonGoCandyCalculator'
+    ).then((mod) => ({
+      default: mod.PokemonGoCandyCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
