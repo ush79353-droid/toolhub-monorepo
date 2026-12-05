@@ -1494,6 +1494,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PizzaTipCalculator',
   'PointBuyCalculator5e',
   'PokerEvCalculator',
+  'PokerOddsCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

@@ -1,3 +1,7 @@
+## 2026-12-05 — Poker Odds Calculator
+
+Screenshot-first Everyday Life tool (PokerOddsCalculator, slug poker-odds-calculator, catalog 6af46f19a27d8d1d4e990dad, pillar null). 52-card picker with duplicate lockout; hero + 1–9 opponents (optional known holes); 0–5 community cards; Texas Hold’em best-five-of-seven evaluator (royal→high card, Ace-low straight); exact enumeration under threshold else Monte Carlo; win/tie/lose + equity (ties split); async UI loading; guide/TOC/hands/FAQs + link to Poker EV. Fixture AA dry river vs 1 → exact 990, win>80%; AA vs KK river win; board royal → 50% equity tie. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Poker EV Calculator
 
 Screenshot-first Everyday Life tool (PokerEvCalculator, slug poker-ev-calculator, catalog 6af46f19a27d8d1d4e990dac, pillar null). Two-outcome EV=(Pw×Vw)−(Pl×Vl) with %→decimal; Pw+Pl must total 100% (±0.01) without silent renormalize; CurrencySelect denomination PKR default; positive/negative/breakeven status + contribution breakdown; responsible-gambling callout; guide/TOC/FAQs. Fixture 60%/500 vs 40%/200 → win 300 / lose 80 / EV +220. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

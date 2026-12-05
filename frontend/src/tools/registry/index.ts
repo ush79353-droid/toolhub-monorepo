@@ -9107,6 +9107,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PokerEvCalculator,
     })),
   ),
+  PokerOddsCalculator: lazyTool(() =>
+    import('@/tools/calculators/poker-odds/PokerOddsCalculator').then(
+      (mod) => ({
+        default: mod.PokerOddsCalculator,
+      })
+    ),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
