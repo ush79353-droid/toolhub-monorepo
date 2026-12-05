@@ -1369,6 +1369,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'AgeInWeeksCalculator',
   'AgeInYearsCalculator',
   'AgeInYearsMonthsAndDaysCalculator',
+  'AgeOnOtherPlanetsCalculator',
   'AnniversaryCalculator',
   'BabyAgeCalculator',
   'BcToAdCalculator',
