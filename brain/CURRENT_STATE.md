@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 Gender Pay Gap Calculator:** `/tools/gender-pay-gap-calculator` (`GenderPayGapCalculator`, catalog `6af46f19a27d8d1d4e990e92`, pillar null). OECD median full-time gap × salary; Women/Men direction; 35 countries; manual override; no FX; **indexable false**. Fixture 60k men @17% → 49.8k; US default 17.3% (2024).
 > **2026-12-05 Flag Calculator | USA:** `/tools/flag-calculator-usa` (`FlagCalculatorUsa`, catalog `6af46f19a27d8d1d4e990d9c`, pillar null). EO 10834 10:19 hoist:fly; stripes/union/stars; live SVG 13+50; lock-ratio or custom; proportion coefficients; mm/cm/m/in/ft; **indexable false**. Fixture 10×19 in official; unlocked 10×15 custom.
 > **2026-12-05 Engagement Rate Calculator:** `/tools/engagement-rate-calculator` (`EngagementRateCalculator`, catalog `6af46f19a27d8d1d4e990e90`, pillar null). ER by reach/impressions/followers/views + multi-post arithmetic average & weighted aggregate; no 100% cap; **indexable false**. Fixture 250/5000=5%; posts 5%+3% → avg 4% / weighted ≈3.67%.
 > **2026-12-05 Encounter Calculator 5e:** `/tools/encounter-calculator-5e` (`EncounterCalculator5e`, catalog `6af46f19a27d8d1d4e990d9b`, pillar null). DMG thresholds L1–20 + CR XP + monster-count multipliers with party-size steps; Below Easy→Deadly; **indexable false**. Fixture 4×L3 vs 3×CR1 → 1200 adj XP = Hard.

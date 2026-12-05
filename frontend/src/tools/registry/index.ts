@@ -9036,6 +9036,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.FlagCalculatorUsa,
     })),
   ),
+  GenderPayGapCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/gender-pay-gap/GenderPayGapCalculator'
+    ).then((mod) => ({
+      default: mod.GenderPayGapCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

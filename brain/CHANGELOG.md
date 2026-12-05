@@ -1,3 +1,7 @@
+## 2026-12-05 — Gender Pay Gap Calculator
+
+Screenshot-first Everyday Life tool (GenderPayGapCalculator, slug gender-pay-gap-calculator, catalog 6af46f19a27d8d1d4e990e92, pillar null). OECD unadjusted median full-time gap by country (35 nations); searchable country; manual % override; Women/Men direction; W=M×(1−g/100) / inverse; currency label only (no FX); sortable data table; guide/TOC/FAQs. Fixture 60k@17%→49.8k; US 17.3% (2024). Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Flag Calculator | USA
 
 Screenshot-first Everyday Life tool (FlagCalculatorUsa, slug flag-calculator-usa, catalog 6af46f19a27d8d1d4e990d9c, pillar null). EO 10834 proportions 10:19; H=W/13; C=7W/13; D=2L/5; star K/E/F/G/H coeffs; live SVG 13 stripes + 50 stars (9 alternating rows); lock-ratio vs custom; Show Proportion Coefficient; mm/cm/m/in/ft. Fixture 10×19 in official; unlocked 10×15 custom. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
