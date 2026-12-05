@@ -9294,6 +9294,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DpmoCalculator,
     })),
   ),
+  FreightClassCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/freight-class/FreightClassCalculator'
+    ).then((mod) => ({
+      default: mod.FreightClassCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
