@@ -1,3 +1,7 @@
+## 2026-12-05 — Matched Betting Calculator
+
+Screenshot-first Everyday Life tool (MatchedBettingCalculator, slug matched-betting-calculator, catalog 6af46f19a27d8d1d4e990da5, pillar null). Qualifying / Free SNR / Free SR; LS=SB/(L−c) or S(B−1)/(L−c); liability; commission on net exchange wins; both-outcome balance; GBP default CurrencySelect; guide/TOC/FAQs. Fixture £10@2.00/2.10@2% → LS≈9.62 loss≈0.58; SNR 4.00/4.20 → ≈70.3% conversion. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — HP Calculator 5e – Dungeons & Dragons
 
 Screenshot-first Everyday Life tool (HpCalculator5e, slug hp-calculator-5e-dungeons-dragons, catalog 6af46f19a27d8d1d4e990da2, pillar null). 13 classes incl. Artificer; L1 HD max+CON; later ⌈HD/2⌉+1 or manual rolls; Hill Dwarf +1/lvl; Tough +2/lvl; multiclass level rows + Hit Dice pool; guide/TOC/FAQs. Fixture L1 Barb CON+2=14; L5 Wizard CON+2=32; L5 Hill+Tough Barb=65. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

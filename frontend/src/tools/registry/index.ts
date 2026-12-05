@@ -9057,6 +9057,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  MatchedBettingCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/matched-betting/MatchedBettingCalculator'
+    ).then((mod) => ({
+      default: mod.MatchedBettingCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
