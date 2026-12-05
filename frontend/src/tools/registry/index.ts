@@ -9318,6 +9318,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TaktTimeCalculator,
     })),
   ),
+  DropChanceCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/drop-chance/DropChanceCalculator'
+    ).then((mod) => ({
+      default: mod.DropChanceCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

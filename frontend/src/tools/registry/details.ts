@@ -2501,6 +2501,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   ReorderPointCalculator: () =>
     import('@/tools/calculators/reorder-point/detail'),
   TaktTimeCalculator: () => import('@/tools/calculators/takt-time/detail'),
+  DropChanceCalculator: () => import('@/tools/calculators/drop-chance/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

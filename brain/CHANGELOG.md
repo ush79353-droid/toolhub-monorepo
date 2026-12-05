@@ -1,3 +1,7 @@
+## 2026-12-05 — Drop Chance Calculator
+
+Screenshot-first Everyday Life tool (DropChanceCalculator, slug drop-chance-calculator, catalog 6af46f19a27d8d1d4e990e82, pillar null). Independent Bernoulli P(≥1)=1−(1−p)^n (log1p-stable); percent/1-in-N sync; expected drops; reverse required runs; game FAQs without invented rates; guide. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Takt Time Calculator
 
 Screenshot-first Everyday Life tool (TaktTimeCalculator, slug takt-time-calculator, catalog 6af46f19a27d8d1d4e990ed9, pillar null). Simple/batch/weekly modes; internal seconds; takt=available÷demand; batch ceil + per-batch; weekly (daily−break)×days; guide + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

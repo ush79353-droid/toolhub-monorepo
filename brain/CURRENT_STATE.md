@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 Drop Chance Calculator:** `/tools/drop-chance-calculator` (`DropChanceCalculator`, catalog `6af46f19a27d8d1d4e990e82`, pillar null). P(≥1)=1−(1−p)^n via log1p; % / 1-in-N; expected=n×p; reverse ⌈ln(1−T)/ln(1−p)⌉; **indexable false**. Fixture 1%/100→~63.40%; 50% target→69.
 > **2026-12-05 Takt Time Calculator:** `/tools/takt-time-calculator` (`TaktTimeCalculator`, catalog `6af46f19a27d8d1d4e990ed9`, pillar null). Simple/batch/weekly modes; time→seconds; takt=available÷demand; batch ceil; weekly (daily−break)×days; **indexable false**. Fixture 3h/500 → 21.6 s/unit.
 > **2026-12-05 Reorder Point Calculator:** `/tools/reorder-point-calculator` (`ReorderPointCalculator`, catalog `6af46f19a27d8d1d4e990ed8`, pillar null). ROP=(basic+safety+lead)days×daily sales, Math.ceil items; breakdown units; **indexable false**. Fixture (4+3+6)×10 → 130.
 > **2026-12-05 Pallet Calculator:** `/tools/pallet-calculator` (`PalletCalculator`, catalog `6af46f19a27d8d1d4e990ed7`, pillar null). Preset/custom footprint + max load height; package A×B×C orientations; uniform/strip/greedy-layer heuristic; optional weight cap; SVG layer preview; **indexable false**. Fixture 1200×1000 / 150×200×200 @1000 → ≥200 (40×5 grid).
