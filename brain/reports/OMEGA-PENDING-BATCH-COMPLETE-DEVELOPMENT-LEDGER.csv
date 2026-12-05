@@ -29,3 +29,4 @@ Sleep Debt Calculator,Sleep Debt Calculator,sleep-debt-calculator,SleepDebtCalcu
 Sleep Time Calculator,Sleep Time Calculator,sleep-time-calculator,SleepTimeCalculator,6af46f12a27d8d1d4e99035d,yes,yes,wake-latency-cycles,done,done,done,pass,assigned indexable=false,617284633,Completed,COMPLETE,
 STOP-BANG Calculator,STOP-BANG Calculator,stop-bang-calculator,StopBangCalculator,6af46f12a27d8d1d4e99035e,yes,yes,Chung STOP-Bang,done,done,done,pass,assigned indexable=false,6cdddc874,Completed,COMPLETE,
 Wake Up Calculator,Wake Up Calculator,wake-up-calculator,WakeUpCalculator,6af46f12a27d8d1d4e99035f,yes,yes,bidirectional cycles,done,done,done,pass,assigned indexable=false,537055de5,Completed,COMPLETE,
+Warsaw Method Calculator,Warsaw Method Calculator,warsaw-method-calculator,WarsawMethodCalculator,6af46f12a27d8d1d4e990354,yes,yes,Warsaw FPU/insulin,done,done,done,pass,assigned indexable=false,0bf44235c,Completed,COMPLETE,
