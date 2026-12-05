@@ -2478,6 +2478,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   EasterCalculator: () => import('@/tools/calculators/easter/detail'),
   VampireApocalypseCalculator: () =>
     import('@/tools/calculators/vampire-apocalypse/detail'),
+  MayanCalendarConverter: () =>
+    import('@/tools/calculators/mayan-calendar/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

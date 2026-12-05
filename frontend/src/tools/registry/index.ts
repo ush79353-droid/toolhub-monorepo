@@ -9230,6 +9230,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.VampireApocalypseCalculator,
     })),
   ),
+  MayanCalendarConverter: lazyTool(() =>
+    import(
+      '@/tools/calculators/mayan-calendar/MayanCalendarConverter'
+    ).then((mod) => ({
+      default: mod.MayanCalendarConverter,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

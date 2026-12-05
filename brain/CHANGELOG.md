@@ -1,3 +1,7 @@
+## 2026-12-05 — Mayan Calendar Converter
+
+Screenshot-first Everyday Life tool (MayanCalendarConverter, slug mayan-calendar-converter, catalog 6af46f19a27d8d1d4e990eae, pillar null). Proleptic Gregorian→JDN; GMT 584283 default (+ optional 584285); Long Count 144000/7200/360/20/1; Tzolk’in/Haab’ offsets from epoch 4 Ajaw 8 Kumk’u; Calendar Round LCM 18980; guide tables generated from engine; 2012-12-21→13.0.0.0.0. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Vampire Apocalypse Calculator
 
 Screenshot-first Everyday Life tool (VampireApocalypseCalculator, slug vampire-apocalypse-calculator, catalog 6af46f19a27d8d1d4e990eb2, pillar null). Lotka–Volterra–inspired humans/vampires ODEs (optional logistic K); RK4 integration; presets Working for the Night / Outbreak / Rapid / Slow / Custom; dual SVG charts (absolute + share) with optional log scale; dynamic stats/crossover/extinction; guide + Lotka formulas + FAQs; fiction-only disclaimer. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

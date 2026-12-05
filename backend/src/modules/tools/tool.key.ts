@@ -1513,6 +1513,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ChristmasCountdownCalculator',
   'EasterCalculator',
   'VampireApocalypseCalculator',
+  'MayanCalendarConverter',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',
