@@ -1,3 +1,7 @@
+## 2026-12-05 — Bandwidth Calculator
+
+Screenshot-first Developer & Misc tool (BandwidthCalculator, slug bandwidth-calculator, catalog 6af46f1aa27d8d1d4e991040, pillar null). Solve-for time/speed/size; SI decimal file units; bit/s and B/s speed units; H:M:S time; T=(S×8)/R; Mbps vs MB/s guide table + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Rust Decay Calculator
 
 Screenshot-first Everyday Life tool (RustDecayCalculator, slug rust-decay-calculator, catalog 6af46f19a27d8d1d4e990e8b, pillar null). Material presets (twig→armored) × health% proportional Tr=Td×H/100; illustrative durations; TC/server caveat; guide + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

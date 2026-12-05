@@ -2517,6 +2517,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/pyramid-block/detail'),
   RustDecayCalculator: () =>
     import('@/tools/calculators/rust-decay/detail'),
+  BandwidthCalculator: () =>
+    import('@/tools/calculators/bandwidth/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

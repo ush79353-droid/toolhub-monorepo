@@ -1536,6 +1536,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PokemonGoCandyCalculator',
   'PyramidBlockCalculator',
   'RustDecayCalculator',
+  'BandwidthCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

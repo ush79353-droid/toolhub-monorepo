@@ -9379,6 +9379,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  BandwidthCalculator: lazyTool(() =>
+    import('@/tools/calculators/bandwidth/BandwidthCalculator').then(
+      (mod) => ({
+        default: mod.BandwidthCalculator,
+      }),
+    ),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
