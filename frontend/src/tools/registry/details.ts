@@ -2426,6 +2426,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),
+  DayOfTheWeekCalculator: () =>
+    import('@/tools/calculators/day-of-the-week/detail'),
   DayOfTheYearCalculator: () =>
     import('@/tools/calculators/day-of-the-year/detail'),
   EverySecondCalculator: () => import('@/tools/calculators/every-second/detail'),

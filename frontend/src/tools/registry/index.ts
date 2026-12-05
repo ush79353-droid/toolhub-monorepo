@@ -9020,6 +9020,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DayCounterCalculator,
     })),
   ),
+  DayOfTheWeekCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/day-of-the-week/DayOfTheWeekCalculator'
+    ).then((mod) => ({
+      default: mod.DayOfTheWeekCalculator,
+    })),
+  ),
   DayOfTheYearCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/day-of-the-year/DayOfTheYearCalculator'
