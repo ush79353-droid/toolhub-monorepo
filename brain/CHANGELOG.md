@@ -1,3 +1,7 @@
+## 2026-12-05 — PCB Trace Resistance Calculator
+
+Screenshot-first Everyday Life tool (PcbTraceResistanceCalculator, slug pcb-trace-resistance-calculator, catalog 6af46f19a27d8d1d4e990d7b, pillar null). R=ρ(T)L/A; copper ρ₀/α/T₀; optional V/P with current; SVG diagram. Lint+unit (14); no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — PCB Trace Current Calculator
 
 Screenshot-first Everyday Life tool (PcbTraceCurrentCalculator, slug pcb-trace-current-calculator, catalog 6af46f19a27d8d1d4e990d7a, pillar null). IPC-2221 internal/external; area mil²; optional R/V/P; SVG+chart. Lint+unit (12); no full Next build. Mongo assign; **indexable false**.

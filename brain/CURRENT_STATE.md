@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 PCB Trace Resistance Calculator:** `/tools/pcb-trace-resistance-calculator` (`PcbTraceResistanceCalculator`, catalog `6af46f19a27d8d1d4e990d7b`, pillar null). R=ρ(T)L/A; ρ(T)=ρ₀[1+α(T−T₀)]; optional V=IR / P=I²R with explicit I; **indexable false**. Fixture 1 mm×10 cm×35 µm @25 °C → R≈50.2 mΩ.
 > **2026-12-05 PCB Trace Current Calculator:** `/tools/pcb-trace-current-calculator` (`PcbTraceCurrentCalculator`, catalog `6af46f19a27d8d1d4e990d7a`, pillar null). IPC-2221 I=k·ΔT^0.44·A^0.725; internal k=0.024 / external k=0.048; R/V/P with length; **indexable false**. Fixture internal 1 mm×35 µm ΔT10 → Imax; external ≈2×.
 > **2026-12-05 PCB Impedance Calculator:** `/tools/pcb-impedance-calculator` (`PcbImpedanceCalculator`, catalog `6af46f19a27d8d1d4e990d79`, pillar null). Microstrip/stripline/coupled analytical Z₀; Weff/εeff; µm–in; **indexable false**. Fixture microstrip 35/200/100 µm εr4.5 → ~50 Ω class.
 > **2026-12-05 Password Entropy Calculator:** `/tools/password-entropy-calculator` (`PasswordEntropyCalculator`, catalog `6af46f19a27d8d1d4e990d78`, pillar null). H=L×log₂(N); a–z/A–Z/0–9/32 symbols; **indexable false**. Fixture L=12 N=94 → ≈78.66 bits (Strong).
