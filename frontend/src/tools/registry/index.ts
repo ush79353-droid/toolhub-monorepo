@@ -9183,6 +9183,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.RainfallCalculator,
     })),
   ),
+  RainToSnowCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/rain-to-snow/RainToSnowCalculator'
+    ).then((mod) => ({
+      default: mod.RainToSnowCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

@@ -1,3 +1,7 @@
+## 2026-12-05 — Rain to Snow Calculator
+
+Screenshot-first Everyday Life tool (RainToSnowCalculator, slug rain-to-snow-calculator, catalog 6af46f19a27d8d1d4e990ea8, pillar null). Liquid-equivalent precip × snow-to-liquid ratio S=P×R; presets 5/8/10/12/15/20:1 + custom; mm/cm/in in/out; expandable snow coefficient; ratio estimate≠forecast; guide/TOC/FAQs + conversion table. Fixture 20 mm × 10:1 → 200 mm = 20 cm; 10 mm × 10 → 100 mm. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Rainfall Calculator
 
 Screenshot-first Everyday Life tool (RainfallCalculator, slug rainfall-calculator, catalog 6af46f19a27d8d1d4e990ea9, pillar null). Catchment L×W or advanced direct area; V=d×A via SI (depth m × area m²); 1 mm×1 m²=1 L; depth mm/cm/in; volume L/m³/ft³/US gal; water-cycle guide/TOC/FAQs; theoretical≠harvested. Fixture 10×10 m @20 mm → 2000 L. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
