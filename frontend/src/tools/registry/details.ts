@@ -2444,6 +2444,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/nanowrimo/detail'),
   OxygenTankDurationCalculator: () =>
     import('@/tools/calculators/oxygen-tank-duration/detail'),
+  PayGapCalculator: () => import('@/tools/calculators/pay-gap/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

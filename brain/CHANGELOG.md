@@ -1,3 +1,7 @@
+## 2026-12-05 — Pay Gap Calculator
+
+Screenshot-first Everyday Life tool (PayGapCalculator, slug pay-gap-calculator, catalog 6af46f19a27d8d1d4e990e93, pillar null). Dual-salary unadjusted GPG=(M−W)/M×100; searchable OECD country reference (shared with Gender Pay Gap); hourly/weekly/monthly/annually label; US Census FTYR history + earnings bars + OECD country bars; guide distinguishes aggregate gap vs unequal pay. Fixture 60k/51k → 15% / $9k. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Oxygen Tank Duration Calculator
 
 Screenshot-first Everyday Life tool (OxygenTankDurationCalculator, slug oxygen-tank-duration-calculator, catalog 6af46f19a27d8d1d4e990da8, pillar null). T=(P×CF)/F continuous-flow estimate; shared tank chart C/D/E/F/M/M60/H/J/K (E 680 L CF 0.28; M60 Catalina ~1699 L CF 0.77); empty pressure/flow defaults; medical safety disclaimer; guide/TOC/FAQs/chart. Fixture E 2000 psi @2 LPM → 280 min / 4h 40m. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

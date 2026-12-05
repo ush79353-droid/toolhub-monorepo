@@ -9078,6 +9078,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.OxygenTankDurationCalculator,
     })),
   ),
+  PayGapCalculator: lazyTool(() =>
+    import('@/tools/calculators/pay-gap/PayGapCalculator').then((mod) => ({
+      default: mod.PayGapCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
