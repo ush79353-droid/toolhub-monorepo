@@ -1511,6 +1511,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'WindChillCalculator',
   'ChristmasTreeCalculator',
   'ChristmasCountdownCalculator',
+  'EasterCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

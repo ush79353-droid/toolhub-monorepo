@@ -9218,6 +9218,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ChristmasCountdownCalculator,
     })),
   ),
+  EasterCalculator: lazyTool(() =>
+    import('@/tools/calculators/easter/EasterCalculator').then((mod) => ({
+      default: mod.EasterCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
