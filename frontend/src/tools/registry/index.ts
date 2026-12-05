@@ -9623,6 +9623,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.StreamingBitrateCalculator,
     })),
   ),
+  UploadTimeCalculator: lazyTool(() =>
+    import('@/tools/calculators/upload-time/UploadTimeCalculator').then(
+      (mod) => ({
+        default: mod.UploadTimeCalculator,
+      }),
+    ),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
