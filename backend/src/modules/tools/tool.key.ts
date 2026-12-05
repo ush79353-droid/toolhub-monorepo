@@ -1479,6 +1479,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'RecruitmentProcessDurationCalculator',
   'BatteryChargeTimeCalculator',
   'DiaperCalculator',
+  'DndMoneyConversionCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

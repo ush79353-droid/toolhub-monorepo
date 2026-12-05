@@ -9008,6 +9008,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DiaperCalculator,
     })),
   ),
+  DndMoneyConversionCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/dnd-money-conversion/DndMoneyConversionCalculator'
+    ).then((mod) => ({
+      default: mod.DndMoneyConversionCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

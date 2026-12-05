@@ -2425,6 +2425,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   BatteryChargeTimeCalculator: () =>
     import('@/tools/calculators/battery-charge-time/detail'),
   DiaperCalculator: () => import('@/tools/calculators/diaper/detail'),
+  DndMoneyConversionCalculator: () =>
+    import('@/tools/calculators/dnd-money-conversion/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

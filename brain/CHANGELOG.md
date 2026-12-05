@@ -1,3 +1,7 @@
+## 2026-12-05 — DnD Money Conversion
+
+Screenshot-first Everyday Life tool (DndMoneyConversionCalculator, slug dnd-money-conversion, catalog 6af46f19a27d8d1d4e990d99, pillar null). Three modes: convert purse, exchange denominations, split among players; copper base CP=1/SP=10/EP=50/GP=100/PP=1000; remainder never discarded. Fixture 10 GP→100 SP; 100 GP÷4=25 GP each. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Diamond Weight Calculator
 
 Screenshot-first Everyday Life tool (DiamondWeightCalculator, slug diamond-weight-calculator, catalog 6af46f19a27d8d1d4e990ed0, pillar null). Ten shapes (Round–Asscher); reuses Diamond Carat trade volumetric coefficients + GT/WC/AF; mm/cm/in; SVG illustrations from diamond-carat. Fixture round 6.5×3.9 mm ≈1.005 ct. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
