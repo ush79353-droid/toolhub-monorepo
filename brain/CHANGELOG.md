@@ -1,3 +1,7 @@
+## 2026-12-05 — Oxygen Tank Duration Calculator
+
+Screenshot-first Everyday Life tool (OxygenTankDurationCalculator, slug oxygen-tank-duration-calculator, catalog 6af46f19a27d8d1d4e990da8, pillar null). T=(P×CF)/F continuous-flow estimate; shared tank chart C/D/E/F/M/M60/H/J/K (E 680 L CF 0.28; M60 Catalina ~1699 L CF 0.77); empty pressure/flow defaults; medical safety disclaimer; guide/TOC/FAQs/chart. Fixture E 2000 psi @2 LPM → 280 min / 4h 40m. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — NaNoWriMo Calculator
 
 Screenshot-first Everyday Life tool (NaNoWriMoCalculator, slug nanowrimo-calculator, catalog 6af46f19a27d8d1d4e990e48, pillar null). Goal setting + progress + on-track + WPM writing time; inclusive start→end calendar days; “Today in…” last recorded day; expected = G×elapsed/total (± band); ceil display for daily targets; independent educational planner (not official NaNo). Fixture 50k Nov1–30 through Nov10 @15k → 30%/1500 avg/20 left/1750 req/behind; 50k÷30 → 1667 display; 15k@15 WPM → 16h40m. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

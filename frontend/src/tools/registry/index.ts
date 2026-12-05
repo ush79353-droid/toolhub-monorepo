@@ -9071,6 +9071,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.NaNoWriMoCalculator,
     })),
   ),
+  OxygenTankDurationCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/oxygen-tank-duration/OxygenTankDurationCalculator'
+    ).then((mod) => ({
+      default: mod.OxygenTankDurationCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
