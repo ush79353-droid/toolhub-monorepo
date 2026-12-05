@@ -292,6 +292,8 @@ A new calculator is **not** done when the form merely renders. The first items a
 - [ ] Embed renders calculator-only when eligible
 - [ ] Responsive check at 375, 768, 1024, 1280
 - [ ] UI matches the Auto Loan visual shell (not Auto Loan functional scope)
+- [ ] Calculate CTA matches locked compact primary (or live auto-calc with no Calculate); no form Clear/Reset — reload via shared `CalculatorActionsBar` only
+- [ ] Guide/article content relies on the page-owned white card (no plain page text; do not double-wrap)
 - [ ] Results spot-checked against the engine and kept compact
 - [ ] Topic-specific guide, FAQ, and related links
 - [ ] Shared ad placements inherited (none inside the calculator)
