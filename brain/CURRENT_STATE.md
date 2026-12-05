@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 Propagation Delay Calculator:** `/tools/propagation-delay-calculator` (`PropagationDelayCalculator`, catalog `6af46f19a27d8d1d4e990d7e`, pillar null). t=d/(c×VF); dielectric VF presets; **indexable false**. Fixture 100 m VF1 → t=100/c; Ethernet 3 m VF0.65 → ~15.4 ns; 5667 km VF1 → ~18.9 ms.
 > **2026-12-05 Pi Attenuator Calculator:** `/tools/pi-attenuator-calculator` (`PiAttenuatorCalculator`, catalog `6af46f19a27d8d1d4e990d7d`, pillar null). Equal/unequal resistive π-pad; ABCD Zin/Zout + available-power IL verify; **indexable false**. Fixture equal 20 dB · 50 Ω → R1=R3≈61.11 Ω · R2=247.5 Ω; 40 dB → R2=2499.75 Ω.
 > **2026-12-05 PCB Trace Width Calculator:** `/tools/pcb-trace-width-calculator` (`PcbTraceWidthCalculator`, catalog `6af46f19a27d8d1d4e990d7c`, pillar null). IPC-2221 required W from I/T/ΔT; internal k=0.024 / external k=0.048; 1 oz≡35 µm; optional R/V/P; **indexable false**. Fixture internal 1 A · 1 oz · ΔT10 → W from A/T.
 > **2026-12-05 PCB Trace Resistance Calculator:** `/tools/pcb-trace-resistance-calculator` (`PcbTraceResistanceCalculator`, catalog `6af46f19a27d8d1d4e990d7b`, pillar null). R=ρ(T)L/A; ρ(T)=ρ₀[1+α(T−T₀)]; optional V=IR / P=I²R with explicit I; **indexable false**. Fixture 1 mm×10 cm×35 µm @25 °C → R≈50.2 mΩ.

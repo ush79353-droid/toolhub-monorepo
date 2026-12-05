@@ -9875,6 +9875,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PiAttenuatorCalculator,
     })),
   ),
+  PropagationDelayCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/propagation-delay/PropagationDelayCalculator'
+    ).then((mod) => ({
+      default: mod.PropagationDelayCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

@@ -1,3 +1,7 @@
+## 2026-12-05 — Propagation Delay Calculator
+
+Screenshot-first Everyday Life tool (PropagationDelayCalculator, slug propagation-delay-calculator, catalog 6af46f19a27d8d1d4e990d7e, pillar null). t=d/(c×VF); dielectric presets; unit convert. Lint+unit (10); no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Pi Attenuator Calculator
 
 Screenshot-first Everyday Life tool (PiAttenuatorCalculator, slug pi-attenuator-calculator, catalog 6af46f19a27d8d1d4e990d7d, pillar null). Equal/unequal π-pad; ABCD match+IL; SVG. Lint+unit (11); no full Next build. Mongo assign; **indexable false**.
