@@ -2283,6 +2283,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/carat-weight/detail'),
   DiamondCaratCalculator: () =>
     import('@/tools/calculators/diamond-carat/detail'),
+  DiamondWeightCalculator: () =>
+    import('@/tools/calculators/diamond-weight/detail'),
   MmToCaratCalculator: () =>
     import('@/tools/calculators/mm-to-carat/detail'),
   CssAspectRatioCalculator: () =>

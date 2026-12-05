@@ -8480,6 +8480,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DiamondCaratCalculator,
     })),
   ),
+  DiamondWeightCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/diamond-weight/DiamondWeightCalculator'
+    ).then((mod) => ({
+      default: mod.DiamondWeightCalculator,
+    })),
+  ),
   MmToCaratCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/mm-to-carat/MmToCaratCalculator'

@@ -1404,6 +1404,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PixelAspectRatioCalculator',
   'PortraitAspectRatioCalculator',
   'DiamondCaratCalculator',
+  'DiamondWeightCalculator',
   'MmToCaratCalculator',
   'CalendarCalculator',
   'CalendarCountdownCalculator',

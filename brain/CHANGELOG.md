@@ -1,3 +1,7 @@
+## 2026-12-05 — Diamond Weight Calculator
+
+Screenshot-first Everyday Life tool (DiamondWeightCalculator, slug diamond-weight-calculator, catalog 6af46f19a27d8d1d4e990ed0, pillar null). Ten shapes (Round–Asscher); reuses Diamond Carat trade volumetric coefficients + GT/WC/AF; mm/cm/in; SVG illustrations from diamond-carat. Fixture round 6.5×3.9 mm ≈1.005 ct. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Day of the Week Calculator
 
 Screenshot-first Everyday Life tool (DayOfTheWeekCalculator, slug day-of-the-week-calculator, catalog 6af46f18a27d8d1d4e990d31, pillar null). Gregorian date picker → weekday via UTC date-only (reuse age calendar helpers); leap-year validation; weekday origins table; related date tools. Fixture Dec 4 2026=Friday; Apr 8 2024=Monday; Jan 1 2000=Saturday; Feb 29 2024=Thursday. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
