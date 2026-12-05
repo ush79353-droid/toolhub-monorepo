@@ -9861,6 +9861,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PcbTraceResistanceCalculator,
     })),
   ),
+  PcbTraceWidthCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/pcb-trace-width/PcbTraceWidthCalculator'
+    ).then((mod) => ({
+      default: mod.PcbTraceWidthCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

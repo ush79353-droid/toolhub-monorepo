@@ -2650,6 +2650,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/pcb-trace-current/detail'),
   PcbTraceResistanceCalculator: () =>
     import('@/tools/calculators/pcb-trace-resistance/detail'),
+  PcbTraceWidthCalculator: () =>
+    import('@/tools/calculators/pcb-trace-width/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),
