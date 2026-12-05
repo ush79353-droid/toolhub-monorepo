@@ -28,3 +28,4 @@ Sleep Cycle Calculator,Sleep Cycle Calculator,sleep-cycle-calculator,SleepCycleC
 Sleep Debt Calculator,Sleep Debt Calculator,sleep-debt-calculator,SleepDebtCalculator,6af46f12a27d8d1d4e99035c,yes,yes,weekly debt formula,done,done,done,pass,assigned indexable=false,64c1a8bb9,Completed,COMPLETE,
 Sleep Time Calculator,Sleep Time Calculator,sleep-time-calculator,SleepTimeCalculator,6af46f12a27d8d1d4e99035d,yes,yes,wake-latency-cycles,done,done,done,pass,assigned indexable=false,617284633,Completed,COMPLETE,
 STOP-BANG Calculator,STOP-BANG Calculator,stop-bang-calculator,StopBangCalculator,6af46f12a27d8d1d4e99035e,yes,yes,Chung STOP-Bang,done,done,done,pass,assigned indexable=false,6cdddc874,Completed,COMPLETE,
+Wake Up Calculator,Wake Up Calculator,wake-up-calculator,WakeUpCalculator,6af46f12a27d8d1d4e99035f,yes,yes,bidirectional cycles,done,done,done,pass,assigned indexable=false,537055de5,Completed,COMPLETE,
