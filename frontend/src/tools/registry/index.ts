@@ -9696,6 +9696,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CapitalCaseConverter,
     })),
   ),
+  ChmodCalculator: lazyTool(() =>
+    import('@/tools/calculators/chmod/ChmodCalculator').then((mod) => ({
+      default: mod.ChmodCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

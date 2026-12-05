@@ -1588,6 +1588,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'BinaryToTextConverter',
   'CableImpedanceCalculator',
   'CapitalCaseConverter',
+  'ChmodCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',
