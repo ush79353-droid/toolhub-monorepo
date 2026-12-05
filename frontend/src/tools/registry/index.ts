@@ -9765,6 +9765,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HammingCodeCalculator,
     })),
   ),
+  HashIdentifierCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/hash-identifier/HashIdentifierCalculator'
+    ).then((mod) => ({
+      default: mod.HashIdentifierCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

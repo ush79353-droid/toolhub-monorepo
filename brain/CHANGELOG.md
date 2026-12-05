@@ -1,3 +1,7 @@
+## 2026-12-05 — Hash Identifier
+
+Screenshot-first Everyday Life tool (HashIdentifierCalculator, slug hash-identifier, catalog 6af46f19a27d8d1d4e990d6e, pillar null). Hex length → possible algorithms; bcrypt/Argon2/PBKDF2 format recognition; optional generate (Web Crypto SHA-* + pure MD5). Lint+unit (13); no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Hamming Code Calculator
 
 Screenshot-first Everyday Life tool (HammingCodeCalculator, slug hamming-code-calculator, catalog 6af46f19a27d8d1d4e990d6c, pillar null). Encode/detect/decode; even/odd; SECDED; bit grid; FAQs. Lint+unit; no full Next build. Mongo assign; **indexable false**.

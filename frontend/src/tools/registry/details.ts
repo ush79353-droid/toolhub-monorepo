@@ -2623,6 +2623,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   GsdCalculator: () => import('@/tools/calculators/gsd/detail'),
   HammingCodeCalculator: () =>
     import('@/tools/calculators/hamming-code/detail'),
+  HashIdentifierCalculator: () =>
+    import('@/tools/calculators/hash-identifier/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

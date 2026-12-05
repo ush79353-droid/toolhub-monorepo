@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 Hash Identifier:** `/tools/hash-identifier` (`HashIdentifierCalculator`, catalog `6af46f19a27d8d1d4e990d6e`, pillar null). Hex length candidates + bcrypt/Argon2/PBKDF2 formats; optional MD5/SHA generate; **indexable false**. Fixture MD5("hello") → `5d41402abc4b2a76b9719d911017c592`; 64 hex → SHA-256/SHA3-256/… possible.
 > **2026-12-05 Hamming Code Calculator:** `/tools/hamming-code-calculator` (`HammingCodeCalculator`, catalog `6af46f19a27d8d1d4e990d6c`, pillar null). Encode/syndrome/SECDED; **indexable false**. Fixture 1011 even → 0110011; flip pos3 → syndrome 3.
 > **2026-12-05 GSD Calculator:** `/tools/gsd-calculator-ground-sample-distance` (`GsdCalculator`, catalog `6af46f19a27d8d1d4e990d6b`, pillar null). GSD=(A×S)/(f×I); coverage; **indexable false**. Fixture 100 m·10 mm·5000 px·13 mm → 0.026 m/px · 2.6 cm/px · 130 m coverage.
 > **2026-12-05 Gothic Font Generator:** `/tools/gothic-font-generator` (`GothicFontGenerator`, catalog `6af46f19a27d8d1d4e990d6a`, pillar null). Mathematical Fraktur / bold Fraktur Unicode; **indexable false**. Fixture Hello World → ℌ𝔢𝔩𝔩𝔬 𝔚𝔬𝔯𝔩𝔡; bold 𝕳𝖊𝖑𝖑𝖔 𝖂𝖔𝖗𝖑𝖉.

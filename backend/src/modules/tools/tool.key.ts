@@ -1599,6 +1599,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'GothicFontGenerator',
   'GsdCalculator',
   'HammingCodeCalculator',
+  'HashIdentifierCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',
