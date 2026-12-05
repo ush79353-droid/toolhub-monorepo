@@ -2418,6 +2418,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/reading-time/detail'),
   ReadingSpeedCalculator: () =>
     import('@/tools/calculators/reading-speed/detail'),
+  RecruitmentProcessDurationCalculator: () =>
+    import('@/tools/calculators/recruitment-process-duration/detail'),
   BatteryChargeTimeCalculator: () =>
     import('@/tools/calculators/battery-charge-time/detail'),
   DiaperCalculator: () => import('@/tools/calculators/diaper/detail'),

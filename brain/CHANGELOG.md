@@ -1,3 +1,7 @@
+## 2026-12-05 — Recruitment Process Duration Calculator
+
+Screenshot-first Everyday Life tool (RecruitmentProcessDurationCalculator, slug recruitment-process-duration-calculator, catalog 6af46f19a27d8d1d4e990e95, pillar null). Four accordion sections: screening (skill/CV/phone/other), interview rounds 1–5, offer discussion, totals. All times normalize to minutes then ÷60 to hours; stage staffing separate; combined hours = sum of stage per-person. Fixture CV 10min×30=5h; default mix screening 13.33h / 2 recruiters. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Caesar Cipher Shifter
 
 Screenshot-first Everyday Life tool (CaesarCipherShifterCalculator, slug caesar-cipher-shifter, catalog 6af46f19a27d8d1d4e990d60, pillar null). E(x)=(x+k) mod N encode / decode reverse; normalized modulo; preserve case / lower-only / upper-only alphabets; interactive SVG Caesar wheel; spaces/punct unchanged. Fixture HELLO+3=KHOOR; Caesar+7=Jhlzhy; round-trip. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

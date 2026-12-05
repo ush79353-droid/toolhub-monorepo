@@ -8982,6 +8982,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ReadingSpeedCalculator,
     })),
   ),
+  RecruitmentProcessDurationCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/recruitment-process-duration/RecruitmentProcessDurationCalculator'
+    ).then((mod) => ({
+      default: mod.RecruitmentProcessDurationCalculator,
+    })),
+  ),
   BatteryChargeTimeCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/battery-charge-time/BatteryChargeTimeCalculator'
