@@ -9114,6 +9114,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       })
     ),
   ),
+  RoundsPerMinuteCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/rounds-per-minute/RoundsPerMinuteCalculator'
+    ).then((mod) => ({
+      default: mod.RoundsPerMinuteCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

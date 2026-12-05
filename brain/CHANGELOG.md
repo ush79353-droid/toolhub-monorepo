@@ -1,3 +1,7 @@
+## 2026-12-05 — Rounds per Minute Calculator
+
+Screenshot-first Everyday Life tool (RoundsPerMinuteCalculator, slug rounds-per-minute-calculator, catalog 6af46f19a27d8d1d4e990db0, pillar null). Count + duration → RPM via (N/T_seconds)×60; unit select seconds/minutes/hours (default minutes); validation &gt;0; display-only rounding; educational article/TOC/FAQs (published-spec FAQs clearly non-operational). Fixture 90/1 min→90; 120/2 min→60; 60/30 s→120; 300/0.5 h→10. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Poker Odds Calculator
 
 Screenshot-first Everyday Life tool (PokerOddsCalculator, slug poker-odds-calculator, catalog 6af46f19a27d8d1d4e990dad, pillar null). 52-card picker with duplicate lockout; hero + 1–9 opponents (optional known holes); 0–5 community cards; Texas Hold’em best-five-of-seven evaluator (royal→high card, Ace-low straight); exact enumeration under threshold else Monte Carlo; win/tie/lose + equity (ties split); async UI loading; guide/TOC/hands/FAQs + link to Poker EV. Fixture AA dry river vs 1 → exact 990, win>80%; AA vs KK river win; board royal → 50% equity tie. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

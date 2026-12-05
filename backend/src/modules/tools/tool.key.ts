@@ -1495,6 +1495,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PointBuyCalculator5e',
   'PokerEvCalculator',
   'PokerOddsCalculator',
+  'RoundsPerMinuteCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',
