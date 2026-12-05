@@ -9682,6 +9682,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BinaryToTextConverter,
     })),
   ),
+  CableImpedanceCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/cable-impedance/CableImpedanceCalculator'
+    ).then((mod) => ({
+      default: mod.CableImpedanceCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
