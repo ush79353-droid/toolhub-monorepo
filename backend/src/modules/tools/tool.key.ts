@@ -1503,6 +1503,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'TipFromNetPriceCalculator',
   'AntipodeCalculator',
   'AzimuthCalculator',
+  'EarthquakeCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

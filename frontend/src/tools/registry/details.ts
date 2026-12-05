@@ -2464,6 +2464,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/tip-from-net-price/detail'),
   AntipodeCalculator: () => import('@/tools/calculators/antipode/detail'),
   AzimuthCalculator: () => import('@/tools/calculators/azimuth/detail'),
+  EarthquakeCalculator: () => import('@/tools/calculators/earthquake/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),
