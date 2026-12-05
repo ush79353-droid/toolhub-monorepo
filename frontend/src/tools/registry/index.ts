@@ -9301,6 +9301,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.FreightClassCalculator,
     })),
   ),
+  PalletCalculator: lazyTool(() =>
+    import('@/tools/calculators/pallet/PalletCalculator').then((mod) => ({
+      default: mod.PalletCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

@@ -1524,6 +1524,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DimensionalWeightCalculator',
   'DpmoCalculator',
   'FreightClassCalculator',
+  'PalletCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

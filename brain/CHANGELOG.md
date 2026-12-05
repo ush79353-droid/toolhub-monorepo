@@ -1,3 +1,7 @@
+## 2026-12-05 — Pallet Calculator
+
+Screenshot-first Everyday Life tool (PalletCalculator, slug pallet-calculator, catalog 6af46f19a27d8d1d4e990ed7, pillar null). NA/Euro/AU/Asia/custom presets; max load height; package orientations + uniform/strip/greedy-layer heuristic (labeled non-optimal); optional weight min(geo,weight); SVG top-view; guide + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Freight Class Calculator
 
 Screenshot-first Everyday Life tool (FreightClassCalculator, slug freight-class-calculator, catalog 6af46f19a27d8d1d4e990ed6, pillar null). Pallet L×W×H + mass with unit preserve; density lb/ft³ → configurable NMFC density-band class estimate; optional (lb÷100)×CWT rate cost (denomination currency); density≠official NMFC notice; guide table + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

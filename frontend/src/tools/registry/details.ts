@@ -2497,6 +2497,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   DpmoCalculator: () => import('@/tools/calculators/dpmo/detail'),
   FreightClassCalculator: () =>
     import('@/tools/calculators/freight-class/detail'),
+  PalletCalculator: () => import('@/tools/calculators/pallet/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),
