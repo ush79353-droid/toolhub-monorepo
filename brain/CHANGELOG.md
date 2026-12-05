@@ -1,3 +1,7 @@
+## 2026-12-05 — Zombie Invasion Calculator
+
+Screenshot-first Everyday Life tool (ZombieInvasionCalculator, slug zombie-invasion-calculator, catalog 6af46f19a27d8d1d4e990eb4, pillar null). Deterministic daily SEIZR fiction sim (S/E/I/Z/R); presets Slow/Classic/Fast/Resistant/Custom; SVG charts + same-duration scenario compare; fiction disclaimer. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — White Christmas Calculator
 
 Screenshot-first Everyday Life tool (WhiteChristmasCalculator, slug white-christmas-calculator, catalog 6af46f19a27d8d1d4e990eb3, pillar null). Historical mode P=(qualifying÷valid)×100 from MN DNR catalog stations (MSP explicit 87/124) or user counts; custom snow-depth vs threshold with coverage; missing years excluded; no fabricated city probabilities; guide (Minneapolis + igloo) + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

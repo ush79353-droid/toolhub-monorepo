@@ -9263,6 +9263,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.WhiteChristmasCalculator,
     })),
   ),
+  ZombieInvasionCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/zombie-invasion/ZombieInvasionCalculator'
+    ).then((mod) => ({
+      default: mod.ZombieInvasionCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
