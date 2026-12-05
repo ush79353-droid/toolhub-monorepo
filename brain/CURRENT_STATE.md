@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 Battery Life Calculator:** `/tools/battery-life-calculator` (`BatteryLifeCalculator`, catalog `6af46f19a27d8d1d4e990d5c`, pillar null). Usable mAh÷avg mA; awake/sleep weighted avg; wattage via Wh=Ah×V; **indexable false**. Fixture 5000 mAh·20%·500 mA → 8 h; sleep avg 48 mA → ≈83.33 h.
 > **2026-12-05 Battery Capacity Calculator:** `/tools/battery-capacity-calculator` (`BatteryCapacityCalculator`, catalog `6af46f18a27d8d1d4e990d5b`, pillar null). Wh=V×Ah; C-rate; charge/discharge time; DoD runtime; **indexable false**. Fixture 12 V×100 Ah → 1,200 Wh; 11.1 V×2.2 Ah → 24.42 Wh.
 > **2026-12-05 ASCII Converter:** `/tools/ascii-converter` (`AsciiConverter`, catalog `6af46f18a27d8d1d4e990d5a`, pillar null). Text↔ASCII decimal/binary/octal/hex; 0–127 strict + optional extended 0–255; char table; **indexable false**. Fixture ABC → 65 66 67; HELLO hex → 48 45 4C 4C 4F.
 > **2026-12-05 Amdahl's Law Calculator:** `/tools/amdahls-law-calculator` (`AmdahlsLawCalculator`, catalog `6af46f18a27d8d1d4e990d59`, pillar null). S(N)=1/((1−P)+P/N); Smax; Tnew; time reduction ≠ perf improvement; seq opt K; multi-portion; **indexable false**. Fixture P=0.9 N=4 → ≈3.0769×; T₀=100 → 32.5 s / 67.5%.

@@ -1,3 +1,7 @@
+## 2026-12-05 — Battery Life Calculator
+
+Screenshot-first Everyday Life tool (BatteryLifeCalculator, slug battery-life-calculator, catalog 6af46f19a27d8d1d4e990d5c, pillar null). Discharge safety; continuous vs awake/sleep; current mA or wattage+V; weighted average; video placeholder; FAQs. Lint+unit; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Battery Capacity Calculator
 
 Screenshot-first Everyday Life tool (BatteryCapacityCalculator, slug battery-capacity-calculator, catalog 6af46f18a27d8d1d4e990d5b, pillar null). Wh=V×Ah; mV/V/kV + mAh/Ah; C-rate; charge time with SOC/η; DoD discharge/runtime; medical/drone presets; FAQs. Lint+unit; no full Next build. Mongo assign; **indexable false**.

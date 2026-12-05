@@ -1583,6 +1583,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'AmdahlsLawCalculator',
   'AsciiConverter',
   'BatteryCapacityCalculator',
+  'BatteryLifeCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',
