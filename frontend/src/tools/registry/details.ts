@@ -2616,6 +2616,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   DutyCycleCalculator: () =>
     import('@/tools/calculators/duty-cycle/detail'),
   EdpiCalculator: () => import('@/tools/calculators/edpi/detail'),
+  FloatingPointCalculator: () =>
+    import('@/tools/calculators/floating-point/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

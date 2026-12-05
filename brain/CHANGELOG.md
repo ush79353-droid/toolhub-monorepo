@@ -1,3 +1,7 @@
+## 2026-12-05 — Floating-Point Calculator
+
+Screenshot-first Everyday Life tool (FloatingPointCalculator, slug floating-point-calculator, catalog 6af46f19a27d8d1d4e990d69, pillar null). IEEE 754 Float16/32/64 bit inspection; hex; specials; precision accordion; FAQs. Lint+unit; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — eDPI Calculator
 
 Screenshot-first Everyday Life tool (EdpiCalculator, slug edpi-calculator, catalog 6af46f19a27d8d1d4e990d68, pillar null). Fortnite % conversion; CS2/Valorant/custom DPI×sens; additional notes accordion; FAQs. Lint+unit; no full Next build. Mongo assign; **indexable false**.

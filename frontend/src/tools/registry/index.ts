@@ -9739,6 +9739,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.EdpiCalculator,
     })),
   ),
+  FloatingPointCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/floating-point/FloatingPointCalculator'
+    ).then((mod) => ({
+      default: mod.FloatingPointCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

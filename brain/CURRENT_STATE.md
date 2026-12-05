@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 Floating-Point Calculator:** `/tools/floating-point-calculator` (`FloatingPointCalculator`, catalog `6af46f19a27d8d1d4e990d69`, pillar null). IEEE 754 Float16/32/64; bits/hex/specials/rounding; **indexable false**. Fixture 12.5 f32 → 0x41480000; 1 f16 → 0x3C00; 12.5 f64 → 0x4029000000000000.
 > **2026-12-05 eDPI Calculator:** `/tools/edpi-calculator` (`EdpiCalculator`, catalog `6af46f19a27d8d1d4e990d68`, pillar null). Fortnite DPI×(sens/100); CS2/Valorant/custom DPI×sens; **indexable false**. Fixture Fortnite 800·10% → 80; CS2 800·1.5 → 1200; Valorant 800·0.4 → 320.
 > **2026-12-05 Duty Cycle Calculator:** `/tools/duty-cycle-calculator` (`DutyCycleCalculator`, catalog `6af46f19a27d8d1d4e990d67`, pillar null). PWM D=(tON/T)×100; reverse tON; tOFF; f=1/T; ns–s; **indexable false**. Fixture 2 ms / 8 ms → 25% · 6 ms off · 125 Hz.
 > **2026-12-05 Drone Motor Calculator:** `/tools/drone-motor-calculator` (`DroneMotorCalculator`, catalog `6af46f19a27d8d1d4e990d66`, pillar null). AUW (frame+battery+equipment); T/W × weight → total/per-motor thrust; g/kg; **indexable false**. Fixture 500+150+50 g · 2:1 · 4 motors → 700 g · 1400 g · 350 g/motor.

@@ -1595,6 +1595,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DroneMotorCalculator',
   'DutyCycleCalculator',
   'EdpiCalculator',
+  'FloatingPointCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',
