@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 Op-Amp Gain Calculator:** `/tools/op-amp-gain-calculator` (`OpAmpGainCalculator`, catalog `6af46f19a27d8d1d4e990d77`, pillar null). Inverting Av=−Rf/Rin; non-inverting Av=1+Rf/Rin; Ω/kΩ/MΩ; SVG circuits; **indexable false**. Fixture 1 kΩ/10 kΩ → −10 / 11.
 > **2026-12-05 Numbers to Letters Converter:** `/tools/numbers-to-letters-converter` (`NumbersToLettersConverter`, catalog `6af46f19a27d8d1d4e990d76`, pillar null). A1Z26/A0Z25/reverse/ASCII/hex/binary/T9/periodic; **indexable false**. Fixture 8 5 12 12 15 → HELLO; hex 48 65 6C 6C 6F → Hello; 1 6 8 → H C O.
 > **2026-12-05 Mirror Text Generator:** `/tools/mirror-text-generator` (`MirrorTextGenerator`, catalog `6af46f19a27d8d1d4e990d74`, pillar null). Reverse / mirror characters / reverse each word / reverse word order / mirror words+text; grapheme-safe; **indexable false**. Fixture Hello → olleH; Hello World → dlroW olleH; each-word → olleH dlroW.
 > **2026-12-05 Logic Gate Calculator:** `/tools/logic-gate-calculator` (`LogicGateCalculator`, catalog `6af46f19a27d8d1d4e990d73`, pillar null). AND/OR/NOT/NAND/NOR/XOR/XNOR/BUFFER; SVG + truth table; **indexable false**. Fixture AND 1,1 → 1; XOR table 0,1,1,0.

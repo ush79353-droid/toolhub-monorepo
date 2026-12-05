@@ -9819,6 +9819,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.NumbersToLettersConverter,
     })),
   ),
+  OpAmpGainCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/op-amp-gain/OpAmpGainCalculator'
+    ).then((mod) => ({
+      default: mod.OpAmpGainCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
