@@ -2435,6 +2435,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/flag-calculator-usa/detail'),
   GenderPayGapCalculator: () =>
     import('@/tools/calculators/gender-pay-gap/detail'),
+  ExpertVsFresherHiringCalculator: () =>
+    import('@/tools/calculators/expert-vs-fresher-hiring/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

@@ -1,3 +1,7 @@
+## 2026-12-05 — Expert vs Fresher Hiring Cost Calculator
+
+Screenshot-first Everyday Life tool (ExpertVsFresherHiringCalculator, slug cost-of-hiring-an-expert-vs-hiring-a-fresher-calculator, catalog 6af46f19a27d8d1d4e990e8f, pillar null). Ce=We×Te+He; Cf=Wf×Tf+Hf+Rf (training one-time); absolute/% of lower; SVG cumulative dual-line chart; PKR default CurrencySelect (no FX); guide/TOC/FAQs. Fixture expert 100k×12+50k=1.25M vs fresher 50k×12+20k+100k=720k. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Gender Pay Gap Calculator
 
 Screenshot-first Everyday Life tool (GenderPayGapCalculator, slug gender-pay-gap-calculator, catalog 6af46f19a27d8d1d4e990e92, pillar null). OECD unadjusted median full-time gap by country (35 nations); searchable country; manual % override; Women/Men direction; W=M×(1−g/100) / inverse; currency label only (no FX); sortable data table; guide/TOC/FAQs. Fixture 60k@17%→49.8k; US 17.3% (2024). Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

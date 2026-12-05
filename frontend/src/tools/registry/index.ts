@@ -9043,6 +9043,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GenderPayGapCalculator,
     })),
   ),
+  ExpertVsFresherHiringCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/expert-vs-fresher-hiring/ExpertVsFresherHiringCalculator'
+    ).then((mod) => ({
+      default: mod.ExpertVsFresherHiringCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
