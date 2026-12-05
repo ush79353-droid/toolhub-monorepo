@@ -2625,6 +2625,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/hamming-code/detail'),
   HashIdentifierCalculator: () =>
     import('@/tools/calculators/hash-identifier/detail'),
+  HexToTextConverter: () =>
+    import('@/tools/calculators/hex-to-text/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

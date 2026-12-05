@@ -9772,6 +9772,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HashIdentifierCalculator,
     })),
   ),
+  HexToTextConverter: lazyTool(() =>
+    import(
+      '@/tools/calculators/hex-to-text/HexToTextConverter'
+    ).then((mod) => ({
+      default: mod.HexToTextConverter,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

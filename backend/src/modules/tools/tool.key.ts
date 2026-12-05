@@ -1600,6 +1600,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'GsdCalculator',
   'HammingCodeCalculator',
   'HashIdentifierCalculator',
+  'HexToTextConverter',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',
