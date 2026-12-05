@@ -2448,6 +2448,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   PertCalculator: () => import('@/tools/calculators/pert/detail'),
   PizzaTipCalculator: () =>
     import('@/tools/calculators/pizza-tip/detail'),
+  PointBuyCalculator5e: () =>
+    import('@/tools/calculators/point-buy-5e/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

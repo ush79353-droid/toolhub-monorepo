@@ -1,3 +1,7 @@
+## 2026-12-05 — Point Buy Calculator 5e
+
+Screenshot-first Everyday Life tool (PointBuyCalculator5e, slug point-buy-calculator-5e, catalog 6af46f19a27d8d1d4e990dab, pillar null). Configurable 27-pt budget + 8–15 limits; official PHB cost table; six ability scores; 2014 PHB race ASIs (Human +1 all default) + Custom/2024 flexible editable bonuses; results table base/bonus/total/mod; over-budget warning without silent edits. Fixture 15/14/13/10/10/8 Human → 25 spent / 2 rem; STR 16 (+3). Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Pizza Tip Calculator
 
 Screenshot-first Everyday Life tool (PizzaTipCalculator, slug pizza-tip-calculator, catalog 6af46f19a27d8d1d4e990e77, pillar null). Bill+delivery / payment-split cards; service tip table 10–20% + documented +3 pp delivery boost; custom tip Sure!/Nah; equal split cost+tip per person; CurrencySelect denomination PKR default; guide/TOC/FAQs. Fixture Good/no delivery bill 1000 people 2 → tip 150 / total 1150 / 575 each. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

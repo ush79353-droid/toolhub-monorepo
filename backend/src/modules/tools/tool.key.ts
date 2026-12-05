@@ -1492,6 +1492,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PayGapCalculator',
   'PertCalculator',
   'PizzaTipCalculator',
+  'PointBuyCalculator5e',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

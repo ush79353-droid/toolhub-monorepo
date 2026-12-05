@@ -9095,6 +9095,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PizzaTipCalculator,
     })),
   ),
+  PointBuyCalculator5e: lazyTool(() =>
+    import(
+      '@/tools/calculators/point-buy-5e/PointBuyCalculator5e'
+    ).then((mod) => ({
+      default: mod.PointBuyCalculator5e,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
