@@ -2656,6 +2656,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/pi-attenuator/detail'),
   PropagationDelayCalculator: () =>
     import('@/tools/calculators/propagation-delay/detail'),
+  RaidCalculator: () => import('@/tools/calculators/raid/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

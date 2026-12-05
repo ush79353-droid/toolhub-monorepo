@@ -9882,6 +9882,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PropagationDelayCalculator,
     })),
   ),
+  RaidCalculator: lazyTool(() =>
+    import('@/tools/calculators/raid/RaidCalculator').then((mod) => ({
+      default: mod.RaidCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
