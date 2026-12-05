@@ -1,3 +1,7 @@
+## 2026-12-05 — Dating Theory Calculator
+
+Screenshot-first Everyday Life tool (DatingTheoryCalculator, slug dating-theory-calculator, catalog 6af46f19a27d8d1d4e990d97, pillar null). Classic secretary / optimal stopping; r=⌊n/e⌋; exact P=(r/n)Σ 1/(k−1); optimal vs custom %/count; expandable odds + 1/e compare; progress bar; relationship-disclaimer copy. Fixture n=5→r=1 P≈41.67%; n=3 r=1 P=50%; n=100 r=36. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Sandbox Calculator
 
 Screenshot-first Everyday Life tool (SandboxCalculator, slug sandbox-calculator, catalog 6af46f19a27d8d1d4e990db2, pillar null). Shapes round/4-sided/pentagon/hexagon/custom-area; SVG diagrams; age→depth (infant 2.5 in=6.35 cm … grade 4 in); V=A×h; sand mass @ 0.087874 lb/in³; bags ceil to 50 lb; cm/in/m/ft; guide/TOC formulas. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

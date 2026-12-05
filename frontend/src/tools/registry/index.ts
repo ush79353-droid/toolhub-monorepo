@@ -9133,6 +9133,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SandboxCalculator,
     })),
   ),
+  DatingTheoryCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/dating-theory/DatingTheoryCalculator'
+    ).then((mod) => ({
+      default: mod.DatingTheoryCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

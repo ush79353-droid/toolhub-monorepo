@@ -1498,6 +1498,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'RoundsPerMinuteCalculator',
   'SaltDoughCalculator',
   'SandboxCalculator',
+  'DatingTheoryCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',
