@@ -1,3 +1,7 @@
+## 2026-12-05 — Latitude Longitude Distance Calculator
+
+Screenshot-first Everyday Life tool (LatitudeLongitudeDistanceCalculator, slug latitude-longitude-distance-calculator, catalog 6af46f19a27d8d1d4e990ea7, pillar null). Expandable format/Point A/Point B/distance; DD or DMS (N/S E/W); Haversine R=6371.0088 km; units km/m/mi/nmi; format switch preserves location; guide examples Paris–Kraków ≈1275.57 km, Everest–ESB ≈12122.30 km; poles ≈πR. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Earthquake Calculator
 
 Screenshot-first Everyday Life tool (EarthquakeCalculator, slug earthquake-calculator, catalog 6af46f19a27d8d1d4e990ea5, pillar null). Expandable magnitude→energy (log₁₀ E=1.5M+4.8), compare 10^(1.5ΔM), seismic moment μAD→Mw; energy unit J–PJ; MMI I–XII reference table (not inferred from M alone); historical Mw table; safety copy; no prediction claims. Fixture M6→10^13.8 J; M5 vs M6≈31.62×; 30 GPa·100 km²·1 m→3e18 N·m. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

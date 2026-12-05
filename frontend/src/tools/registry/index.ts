@@ -9171,6 +9171,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.EarthquakeCalculator,
     })),
   ),
+  LatitudeLongitudeDistanceCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/latitude-longitude-distance/LatLonDistanceCalculator'
+    ).then((mod) => ({
+      default: mod.LatitudeLongitudeDistanceCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
