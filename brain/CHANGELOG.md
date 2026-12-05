@@ -1,3 +1,7 @@
+## 2026-12-05 — Aquarium Calculator
+
+Screenshot-first Everyday Life tool (AquariumCalculator, slug aquarium-calculator, catalog 6af46f19a27d8d1d4e990d90, pillar null). Seven tank shapes with SVG diagrams; cm-basis V then L/US gal/Imp gal/cm3/m3; bow-front = rect body + circular segment; corner = quarter-circle footprint. Fixture 100x40x50 cm = 200 L; cube 50 = 125 L; cyl r20 h50 ~62.83 L. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Angle of Impact Calculator
 
 Screenshot-first Everyday Life tool (AngleOfImpactCalculator, slug angle-of-impact-calculator, catalog 6af46f19a27d8d1d4e990ee1, pillar null). α = arcsin(w/l) in degrees; mm/cm/m/in via mm common unit; w≤l; formula breakdown + SVG; educational BPA only. Fixture 5/10→30°; ≈7.07/10→≈45°; 10/10→90°. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

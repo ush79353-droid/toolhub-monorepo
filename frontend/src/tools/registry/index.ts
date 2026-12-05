@@ -8292,6 +8292,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AnniversaryCalculator,
     })),
   ),
+  AquariumCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/aquarium/AquariumCalculator'
+    ).then((mod) => ({
+      default: mod.AquariumCalculator,
+    })),
+  ),
   BabyAgeCalculator: lazyTool(() =>
     import('@/tools/calculators/baby-age/BabyAgeCalculator').then((mod) => ({
       default: mod.BabyAgeCalculator,

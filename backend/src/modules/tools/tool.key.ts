@@ -1373,6 +1373,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'AiJobRiskCalculator',
   'AngleOfImpactCalculator',
   'AnniversaryCalculator',
+  'AquariumCalculator',
   'BabyAgeCalculator',
   'BcToAdCalculator',
   'BirthFromDeathDateCalculator',
