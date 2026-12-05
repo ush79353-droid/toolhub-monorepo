@@ -1,3 +1,7 @@
+## 2026-12-05 — Encounter Calculator 5e
+
+Screenshot-first Everyday Life tool (EncounterCalculator5e, slug encounter-calculator-5e, catalog 6af46f19a27d8d1d4e990d9b, pillar null). Dynamic party levels 1–20 + CR 0–30 monsters; summed DMG thresholds; multipliers with <3/+1 step and ≥6/−1 step; Below Easy→Deadly. Fixture 4×L3 vs 3×CR1 = 1200 adj XP Hard. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — DnD Money Conversion
 
 Screenshot-first Everyday Life tool (DndMoneyConversionCalculator, slug dnd-money-conversion, catalog 6af46f19a27d8d1d4e990d99, pillar null). Three modes: convert purse, exchange denominations, split among players; copper base CP=1/SP=10/EP=50/GP=100/PP=1000; remainder never discarded. Fixture 10 GP→100 SP; 100 GP÷4=25 GP each. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

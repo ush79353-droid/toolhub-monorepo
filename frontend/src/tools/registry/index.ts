@@ -9015,6 +9015,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DndMoneyConversionCalculator,
     })),
   ),
+  EncounterCalculator5e: lazyTool(() =>
+    import(
+      '@/tools/calculators/encounter-calculator-5e/EncounterCalculator5e'
+    ).then((mod) => ({
+      default: mod.EncounterCalculator5e,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

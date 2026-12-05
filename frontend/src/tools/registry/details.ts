@@ -2427,6 +2427,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   DiaperCalculator: () => import('@/tools/calculators/diaper/detail'),
   DndMoneyConversionCalculator: () =>
     import('@/tools/calculators/dnd-money-conversion/detail'),
+  EncounterCalculator5e: () =>
+    import('@/tools/calculators/encounter-calculator-5e/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),
