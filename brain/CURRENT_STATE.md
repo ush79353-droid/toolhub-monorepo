@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 Antipode Calculator:** `/tools/antipode-calculator` (`AntipodeCalculator`, catalog `6af46f19a27d8d1d4e990ea2`, pillar null). φ′=−φ; λ′=λ−180 (λ≥0) or λ+180 (λ<0); decimal degrees; guide/TOC/FAQs + lat/lon SVG; **indexable false**. Fixture 40/30 → −40/−150; (0,0)→(0,−180).
 > **2026-12-05 Tip from Net Price Calculator:** `/tools/tip-from-net-price-calculator` (`TipFromNetPriceCalculator`, catalog `6af46f19a27d8d1d4e990e81`, pillar null). Tip always on net (pre-tax); net↔gross sync via priceSource; Gross=Net×(1+Tax/100); Total=Gross+Tip; FX on currency change; **indexable false**. Fixture net 50 / tax 20% / tip 15% → gross 60 / tip 7.50 / total 67.50.
 > **2026-12-05 Streaming Royalties Calculator:** `/tools/streaming-services-royalties-calculator` (`StreamingRoyaltiesCalculator`, catalog `6af46f19a27d8d1d4e990e96`, pillar null). Platform USD/stream × streams from 226.93 s avg track; hours/days monthly listening; FX display; **indexable false**. Fixture Spotify 10 h → finite streams/royalties.
 > **2026-12-05 Dating Theory Calculator:** `/tools/dating-theory-calculator` (`DatingTheoryCalculator`, catalog `6af46f19a27d8d1d4e990d97`, pillar null). Secretary problem; r=⌊n/e⌋; exact P(r,n); custom %/count; 1/e compare; math analogy disclaimer; **indexable false**. Fixture n=5 → r=1, P≈41.67%; n=100 r=36.

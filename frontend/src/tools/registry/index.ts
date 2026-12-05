@@ -9154,6 +9154,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TipFromNetPriceCalculator,
     })),
   ),
+  AntipodeCalculator: lazyTool(() =>
+    import('@/tools/calculators/antipode/AntipodeCalculator').then((mod) => ({
+      default: mod.AntipodeCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

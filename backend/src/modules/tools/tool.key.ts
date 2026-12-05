@@ -1501,6 +1501,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DatingTheoryCalculator',
   'StreamingRoyaltiesCalculator',
   'TipFromNetPriceCalculator',
+  'AntipodeCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',
