@@ -9197,6 +9197,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SunbathingCalculator,
     })),
   ),
+  WindChillCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/wind-chill/WindChillCalculator'
+    ).then((mod) => ({
+      default: mod.WindChillCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

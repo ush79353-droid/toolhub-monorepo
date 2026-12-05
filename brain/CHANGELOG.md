@@ -1,3 +1,7 @@
+## 2026-12-05 — Wind Chill Calculator
+
+Screenshot-first Everyday Life tool (WindChillCalculator, slug wind-chill-calculator, catalog 6af46f19a27d8d1d4e990eab, pillar null). North American NWS/EC wind chill (°C+km/h and °F+mph); validity T≤10°C and V>4.8 km/h with no silent extrapolation; Beaufort-style presets + custom; km/h/mph/m/s/knots; frostbite/hypothermia/survival guide + FAQs. Fixture 5 °C / 25 km/h applicable; −10 °C / 30 km/h ≈ −19.5 °C. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Sunbathing Calculator
 
 Screenshot-first Everyday Life tool (SunbathingCalculator, slug sunbathing-calculator, catalog 6af46f19a27d8d1d4e990eaa, pillar null). Measured local UVI; E=UVI/40; optional D=E×t and SED=D/100; WHO-style risk bands; Fitzpatrick I–VI; SPF educational (no time×SPF); weather/altitude context without double-counting; anti-tanning safety copy; guide/TOC/FAQs. Fixture UVI 2 @60 min → 0.05 W/m² / 180 J/m² / 1.8 SED. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

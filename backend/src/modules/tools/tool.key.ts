@@ -1508,6 +1508,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'RainfallCalculator',
   'RainToSnowCalculator',
   'SunbathingCalculator',
+  'WindChillCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

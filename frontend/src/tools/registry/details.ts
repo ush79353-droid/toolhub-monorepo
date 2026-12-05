@@ -2470,6 +2470,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   RainfallCalculator: () => import('@/tools/calculators/rainfall/detail'),
   RainToSnowCalculator: () => import('@/tools/calculators/rain-to-snow/detail'),
   SunbathingCalculator: () => import('@/tools/calculators/sunbathing/detail'),
+  WindChillCalculator: () => import('@/tools/calculators/wind-chill/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),
