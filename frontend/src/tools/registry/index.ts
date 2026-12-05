@@ -9351,6 +9351,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MinecraftStackCalculator,
     })),
   ),
+  MinecraftNetherPortalCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/minecraft-nether-portal/MinecraftNetherPortalCalculator'
+    ).then((mod) => ({
+      default: mod.MinecraftNetherPortalCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

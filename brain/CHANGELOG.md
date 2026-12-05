@@ -1,3 +1,7 @@
+## 2026-12-05 — Nether Portal Calculator
+
+Screenshot-first Everyday Life tool (MinecraftNetherPortalCalculator, slug nether-portal-calculator, catalog 6af46f19a27d8d1d4e990e88, pillar null). OW↔Nether X/Z ×÷8 with floor(−∞); Y copy; coordinates + blocks modes; linking caveat; `--set-active` (row was inactive). Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Minecraft Stack Calculator
 
 Screenshot-first Everyday Life tool (MinecraftStackCalculator, slug minecraft-stack-calculator, catalog 6af46f19a27d8d1d4e990e87, pillar null). Items↔stacks integer math; presets 64/16/1/custom; slots/capacity/unused; stack bar viz; guide + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
