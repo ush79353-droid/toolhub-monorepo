@@ -9868,6 +9868,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PcbTraceWidthCalculator,
     })),
   ),
+  PiAttenuatorCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/pi-attenuator/PiAttenuatorCalculator'
+    ).then((mod) => ({
+      default: mod.PiAttenuatorCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

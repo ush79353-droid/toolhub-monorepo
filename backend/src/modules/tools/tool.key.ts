@@ -1614,6 +1614,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PcbTraceCurrentCalculator',
   'PcbTraceResistanceCalculator',
   'PcbTraceWidthCalculator',
+  'PiAttenuatorCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

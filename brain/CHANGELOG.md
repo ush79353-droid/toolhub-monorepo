@@ -1,3 +1,7 @@
+## 2026-12-05 — Pi Attenuator Calculator
+
+Screenshot-first Everyday Life tool (PiAttenuatorCalculator, slug pi-attenuator-calculator, catalog 6af46f19a27d8d1d4e990d7d, pillar null). Equal/unequal π-pad; ABCD match+IL; SVG. Lint+unit (11); no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — PCB Trace Width Calculator
 
 Screenshot-first Everyday Life tool (PcbTraceWidthCalculator, slug pcb-trace-width-calculator, catalog 6af46f19a27d8d1d4e990d7c, pillar null). IPC-2221 required width; oz/µm thickness; optional R/V/P; SVG. Lint+unit (14); no full Next build. Mongo assign; **indexable false**.
