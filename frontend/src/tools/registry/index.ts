@@ -9088,6 +9088,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PertCalculator,
     })),
   ),
+  PizzaTipCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/pizza-tip/PizzaTipCalculator'
+    ).then((mod) => ({
+      default: mod.PizzaTipCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

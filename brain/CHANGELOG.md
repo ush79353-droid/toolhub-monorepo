@@ -1,3 +1,7 @@
+## 2026-12-05 — Pizza Tip Calculator
+
+Screenshot-first Everyday Life tool (PizzaTipCalculator, slug pizza-tip-calculator, catalog 6af46f19a27d8d1d4e990e77, pillar null). Bill+delivery / payment-split cards; service tip table 10–20% + documented +3 pp delivery boost; custom tip Sure!/Nah; equal split cost+tip per person; CurrencySelect denomination PKR default; guide/TOC/FAQs. Fixture Good/no delivery bill 1000 people 2 → tip 150 / total 1150 / 575 each. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — PERT Calculator
 
 Screenshot-first Everyday Life tool (PertCalculator, slug pert-calculator, catalog 6af46f19a27d8d1d4e990e94, pillar null). Three-point TE=(O+4M+P)/6; SD=(P−O)/6; Z=(D−TE)/SD; completion probability Φ(Z) via Abramowitz–Stegun erf; minutes/hours/days/weeks normalized to hours; zero-variance guard; collapsible estimate/result sections. Fixture 5/6/9 days → 6.33 / 0.67; D=7 → Z=1 ≈84.13%. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

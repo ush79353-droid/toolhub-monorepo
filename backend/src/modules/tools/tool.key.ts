@@ -1491,6 +1491,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'OxygenTankDurationCalculator',
   'PayGapCalculator',
   'PertCalculator',
+  'PizzaTipCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',
