@@ -1,3 +1,7 @@
+## 2026-12-05 — Duty Cycle Calculator
+
+Screenshot-first Everyday Life tool (DutyCycleCalculator, slug duty-cycle-calculator, catalog 6af46f19a27d8d1d4e990d67, pillar null). PWM D from tON/T; reverse pulse width; tOFF; frequency; ns–s; FAQs. Lint+unit; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Drone Motor Calculator
 
 Screenshot-first Everyday Life tool (DroneMotorCalculator, slug drone-motor-calculator, catalog 6af46f19a27d8d1d4e990d66, pillar null). AUW frame+battery+equipment; T/W total & per-motor thrust; g/kg units; FAQs. Lint+unit; no full Next build. Mongo assign; **indexable false**.

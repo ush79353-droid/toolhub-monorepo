@@ -2613,6 +2613,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/drone-flight-time/detail'),
   DroneMotorCalculator: () =>
     import('@/tools/calculators/drone-motor/detail'),
+  DutyCycleCalculator: () =>
+    import('@/tools/calculators/duty-cycle/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

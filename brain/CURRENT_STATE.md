@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 Duty Cycle Calculator:** `/tools/duty-cycle-calculator` (`DutyCycleCalculator`, catalog `6af46f19a27d8d1d4e990d67`, pillar null). PWM D=(tON/T)×100; reverse tON; tOFF; f=1/T; ns–s; **indexable false**. Fixture 2 ms / 8 ms → 25% · 6 ms off · 125 Hz.
 > **2026-12-05 Drone Motor Calculator:** `/tools/drone-motor-calculator` (`DroneMotorCalculator`, catalog `6af46f19a27d8d1d4e990d66`, pillar null). AUW (frame+battery+equipment); T/W × weight → total/per-motor thrust; g/kg; **indexable false**. Fixture 500+150+50 g · 2:1 · 4 motors → 700 g · 1400 g · 350 g/motor.
 > **2026-12-05 Drone Flight Time Calculator:** `/tools/drone-flight-time-calculator` (`DroneFlightTimeCalculator`, catalog `6af46f19a27d8d1d4e990d65`, pillar null). Usable Ah÷A; measured or AUW×W/kg; **indexable false**. Fixture 5 Ah·80%·36 V·2.5 kg·170 W/kg → ≈11.81 A · ≈20.3 min.
 > **2026-12-05 Crosstalk Calculator:** `/tools/crosstalk-calculator` (`CrosstalkCalculator`, catalog `6af46f19a27d8d1d4e990d64`, pillar null). Microstrip/stripline NEXT; **indexable false**. Model K_geom·min(1,L/Lcrit); Vc=K·Vs.
