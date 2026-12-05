@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 Engagement Rate Calculator:** `/tools/engagement-rate-calculator` (`EngagementRateCalculator`, catalog `6af46f19a27d8d1d4e990e90`, pillar null). ER by reach/impressions/followers/views + multi-post arithmetic average & weighted aggregate; no 100% cap; **indexable false**. Fixture 250/5000=5%; posts 5%+3% → avg 4% / weighted ≈3.67%.
 > **2026-12-05 Encounter Calculator 5e:** `/tools/encounter-calculator-5e` (`EncounterCalculator5e`, catalog `6af46f19a27d8d1d4e990d9b`, pillar null). DMG thresholds L1–20 + CR XP + monster-count multipliers with party-size steps; Below Easy→Deadly; **indexable false**. Fixture 4×L3 vs 3×CR1 → 1200 adj XP = Hard.
 > **2026-12-05 DnD Money Conversion:** `/tools/dnd-money-conversion` (`DndMoneyConversionCalculator`, catalog `6af46f19a27d8d1d4e990d99`, pillar null). CP/SP/EP/GP/PP copper-base; convert/exchange/split modes; remainder tracked; **indexable false**. Fixture 10 GP=100 SP=1000 CP; 10 GP÷3 → 333 CP each + 1 CP remainder.
 > **2026-12-05 Diamond Weight Calculator:** `/tools/diamond-weight-calculator` (`DiamondWeightCalculator`, catalog `6af46f19a27d8d1d4e990ed0`, pillar null). Ten shapes; reuses Diamond Carat trade coeffs (round D²×depth×0.0061); GT/WC/AF; mm/cm/in; SVG silhouettes; **indexable false**. Fixture round 6.5×3.9≈1.005 ct.

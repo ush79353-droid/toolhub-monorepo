@@ -1481,6 +1481,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DiaperCalculator',
   'DndMoneyConversionCalculator',
   'EncounterCalculator5e',
+  'EngagementRateCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

@@ -9022,6 +9022,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.EncounterCalculator5e,
     })),
   ),
+  EngagementRateCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/engagement-rate/EngagementRateCalculator'
+    ).then((mod) => ({
+      default: mod.EngagementRateCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

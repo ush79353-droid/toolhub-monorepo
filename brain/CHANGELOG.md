@@ -1,3 +1,7 @@
+## 2026-12-05 — Engagement Rate Calculator
+
+Screenshot-first Everyday Life tool (EngagementRateCalculator, slug engagement-rate-calculator, catalog 6af46f19a27d8d1d4e990e90, pillar null). Five modes: ER by reach/impressions/followers/views + multi-post average with distinct arithmetic vs weighted rates; denominator validation; no artificial 100% cap. Fixture 250÷5000=5%; 5%+3% → avg 4% / weighted ≈3.67%. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Encounter Calculator 5e
 
 Screenshot-first Everyday Life tool (EncounterCalculator5e, slug encounter-calculator-5e, catalog 6af46f19a27d8d1d4e990d9b, pillar null). Dynamic party levels 1–20 + CR 0–30 monsters; summed DMG thresholds; multipliers with <3/+1 step and ≥6/−1 step; Below Easy→Deadly. Fixture 4×L3 vs 3×CR1 = 1200 adj XP Hard. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
