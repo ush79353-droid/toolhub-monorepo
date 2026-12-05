@@ -1587,6 +1587,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'BatterySizeCalculator',
   'BinaryToTextConverter',
   'CableImpedanceCalculator',
+  'CapitalCaseConverter',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

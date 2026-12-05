@@ -9689,6 +9689,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CableImpedanceCalculator,
     })),
   ),
+  CapitalCaseConverter: lazyTool(() =>
+    import(
+      '@/tools/calculators/capital-case/CapitalCaseConverter'
+    ).then((mod) => ({
+      default: mod.CapitalCaseConverter,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

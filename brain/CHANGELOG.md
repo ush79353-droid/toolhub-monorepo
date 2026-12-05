@@ -1,3 +1,7 @@
+## 2026-12-05 — Capital Case Converter
+
+Screenshot-first Everyday Life tool (CapitalCaseConverter, slug capital-case-converter, catalog 6af46f19a27d8d1d4e990d61, pillar null). Capital/Title Case + sentence/upper/lower/camel/Pascal/snake/kebab/CONSTANT/alternating; live convert; FAQs. Lint+unit; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Cable Impedance Calculator
 
 Screenshot-first Everyday Life tool (CableImpedanceCalculator, slug cable-impedance-calculator, catalog 6af46f19a27d8d1d4e990d5f, pillar null). Coax Z₀=(60/√εr)ln(D/d); twisted idealized Z₀=(120/√εr)acosh(s/d); C′/L′/delay; cutoff N/A; FAQs. Lint+unit; no full Next build. Mongo assign; **indexable false**.

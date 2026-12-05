@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 Capital Case Converter:** `/tools/capital-case-converter` (`CapitalCaseConverter`, catalog `6af46f19a27d8d1d4e990d61`, pillar null). Capital Case + 9 alternate styles; **indexable false**. Fixture `welcome to omega calculators` → `Welcome To Omega Calculators`.
 > **2026-12-05 Cable Impedance Calculator:** `/tools/cable-impedance-calculator` (`CableImpedanceCalculator`, catalog `6af46f19a27d8d1d4e990d5f`, pillar null). Coax/twisted TEM Z₀·C′·L′·delay; cutoff N/A; **indexable false**. Fixture coax d=1 D=5 εr=2.25 → ≈64.38 Ω.
 > **2026-12-05 Binary to Text Converter:** `/tools/binary-to-text-converter` (`BinaryToTextConverter`, catalog `6af46f19a27d8d1d4e990d5e`, pillar null). 8-bit bytes → UTF-8/ASCII/Latin-1/Windows-1252; fatal UTF-8; **indexable false**. Fixture 01001000 01101001 → Hi; C3 A9 → é.
 > **2026-12-05 Battery Size Calculator:** `/tools/battery-size-calculator` (`BatterySizeCalculator`, catalog `6af46f19a27d8d1d4e990d5d`, pillar null). Il=P/V; Bn=(100×Il×t)/(100−Q); lead-acid e=0 / Li-ion; **indexable false**. Fixture 120 W·12 V·5 h·20% → 10 A · 62.5 Ah.
