@@ -1,3 +1,7 @@
+## 2026-12-05 — AI Job Risk Calculator
+
+Screenshot-first Everyday Life tool (AiJobRiskCalculator, slug ai-job-risk-calculator, catalog 6af46f19a27d8d1d4e990e8d, pillar null). Deterministic task-level AI exposure heuristic (65% task avg + 35% dimension blend + work/industry/AI modifiers); bands 0-20 Very Low … 81-100 Very High; not an unemployment forecast; no external occupational dataset. Guide/TOC/FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Age on Other Planets Calculator
 
 Screenshot-first Everyday Life tool (AgeOnOtherPlanetsCalculator, slug age-on-other-planets-calculator, catalog 6af46f18a27d8d1d4e990cc9, Age Calculator pillar 6af451d4a27d8d1d4e98f9f7). Planetary age = Earth age / orbital period (Earth years); Mercury 0.2408467 … Neptune 164.79132; Earth-age or DOB (elapsed days / 365.2425); eight-planet table; schematic solar system; guide/TOC/FAQs. Fixture Earth 30 → Mercury ≈124.56, Venus ≈48.76, Mars ≈15.95, Jupiter ≈2.53, Saturn ≈1.02, Uranus ≈0.36, Neptune ≈0.18. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
