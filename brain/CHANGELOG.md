@@ -1,3 +1,7 @@
+## 2026-12-05 — CBM Calculator
+
+Screenshot-first Everyday Life tool (CbmCalculator, slug cbm-calculator, catalog 6af46f19a27d8d1d4e990ed2, pillar null). Normalize L×W×H to meters; multi-package rows; density kg/m³; configurable volumetric divisor; air chargeable=max(actual,vol); approx container util 20/40/40HC/45HC with over-capacity warning. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Zombie Invasion Calculator
 
 Screenshot-first Everyday Life tool (ZombieInvasionCalculator, slug zombie-invasion-calculator, catalog 6af46f19a27d8d1d4e990eb4, pillar null). Deterministic daily SEIZR fiction sim (S/E/I/Z/R); presets Slow/Classic/Fast/Resistant/Custom; SVG charts + same-duration scenario compare; fiction disclaimer. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

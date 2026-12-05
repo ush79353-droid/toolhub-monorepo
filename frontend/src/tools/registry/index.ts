@@ -9270,6 +9270,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ZombieInvasionCalculator,
     })),
   ),
+  CbmCalculator: lazyTool(() =>
+    import('@/tools/calculators/cbm/CbmCalculator').then((mod) => ({
+      default: mod.CbmCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

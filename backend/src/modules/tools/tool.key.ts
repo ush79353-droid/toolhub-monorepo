@@ -1519,6 +1519,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'TrickOrTreatCalculator',
   'WhiteChristmasCalculator',
   'ZombieInvasionCalculator',
+  'CbmCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',
