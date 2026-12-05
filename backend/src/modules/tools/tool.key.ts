@@ -1500,6 +1500,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'SandboxCalculator',
   'DatingTheoryCalculator',
   'StreamingRoyaltiesCalculator',
+  'TipFromNetPriceCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

@@ -1,3 +1,7 @@
+## 2026-12-05 — Tip from Net Price Calculator
+
+Screenshot-first Everyday Life tool (TipFromNetPriceCalculator, slug tip-from-net-price-calculator, catalog 6af46f19a27d8d1d4e990e81, pillar null). Tip always on net (pre-tax); bidir net↔gross via priceSource; Gross=Net×(1+Tax/100); Tip=Net×Tip%/100; Total=Gross+Tip; CurrencySelect + ADR-021 FX on currency change; guide/TOC/FAQs. Fixture net 50/tax 20%/tip 15% → gross 60 / tip 7.50 / total 67.50; gross-first equivalent; $100@20%/10% → ≈108.33; 0% tax. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Streaming Services’ Royalties Calculator
 
 Screenshot-first Everyday Life tool (StreamingRoyaltiesCalculator, slug streaming-services-royalties-calculator, catalog 6af46f19a27d8d1d4e990e96, pillar null). Spotify default + Apple/TIDAL/YouTube Music/Amazon/Deezer; illustrative USD/stream table; monthly listening hours or days×24; streams = minutes/(226.93/60); royalties USD then ADR-021 FX; estimate disclaimer. Fixture 10 h Spotify → streams≈158.6 royalty≈$0.60. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

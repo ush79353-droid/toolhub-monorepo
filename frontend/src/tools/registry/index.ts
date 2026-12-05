@@ -9147,6 +9147,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.StreamingRoyaltiesCalculator,
     })),
   ),
+  TipFromNetPriceCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/tip-from-net-price/TipFromNetPriceCalculator'
+    ).then((mod) => ({
+      default: mod.TipFromNetPriceCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
