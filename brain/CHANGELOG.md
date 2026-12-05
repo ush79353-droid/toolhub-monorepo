@@ -1,3 +1,7 @@
+## 2026-12-05 — Rust Decay Calculator
+
+Screenshot-first Everyday Life tool (RustDecayCalculator, slug rust-decay-calculator, catalog 6af46f19a27d8d1d4e990e8b, pillar null). Material presets (twig→armored) × health% proportional Tr=Td×H/100; illustrative durations; TC/server caveat; guide + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Pyramid Block Calculator
 
 Screenshot-first Everyday Life tool (PyramidBlockCalculator, slug pyramid-block-calculator, catalog 6af46f19a27d8d1d4e990e8a, pillar null). Stepped square pyramid N=Σ(B−2i)²; nth layer; inventory → largest pointed fit; guide. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

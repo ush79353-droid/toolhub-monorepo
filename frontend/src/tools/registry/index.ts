@@ -9372,6 +9372,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PyramidBlockCalculator,
     })),
   ),
+  RustDecayCalculator: lazyTool(() =>
+    import('@/tools/calculators/rust-decay/RustDecayCalculator').then(
+      (mod) => ({
+        default: mod.RustDecayCalculator,
+      }),
+    ),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
