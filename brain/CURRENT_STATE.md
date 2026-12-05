@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 Minecraft Circle Generator:** `/tools/minecraft-circle-generator` (`MinecraftCircleCalculator`, catalog `6af46f19a27d8d1d4e990e85`, pillar null). Outer filled disk − inner (D−2T); live D×D grid; block count from ring mask; max D 64; **indexable false**. Fixture D10 T1 symmetric; T2 ≥ T1 blocks.
 > **2026-12-05 KD Calculator:** `/tools/kd-calculator-killdeath-ratio` (`KdCalculator`, catalog `6af46f19a27d8d1d4e990e84`, pillar null). KD=K/D, KDA=(K+A)/D; ∞ / N/A zero-death; optional target KD; **indexable false**. Fixture 25/10/15 → 2.50 / 4.00.
 > **2026-12-05 Drop Chance Calculator:** `/tools/drop-chance-calculator` (`DropChanceCalculator`, catalog `6af46f19a27d8d1d4e990e82`, pillar null). P(≥1)=1−(1−p)^n via log1p; % / 1-in-N; expected=n×p; reverse ⌈ln(1−T)/ln(1−p)⌉; **indexable false**. Fixture 1%/100→~63.40%; 50% target→69.
 > **2026-12-05 Takt Time Calculator:** `/tools/takt-time-calculator` (`TaktTimeCalculator`, catalog `6af46f19a27d8d1d4e990ed9`, pillar null). Simple/batch/weekly modes; time→seconds; takt=available÷demand; batch ceil; weekly (daily−break)×days; **indexable false**. Fixture 3h/500 → 21.6 s/unit.

@@ -9330,6 +9330,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.KdCalculator,
     })),
   ),
+  MinecraftCircleCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/minecraft-circle/MinecraftCircleCalculator'
+    ).then((mod) => ({
+      default: mod.MinecraftCircleCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
