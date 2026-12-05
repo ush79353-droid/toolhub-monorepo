@@ -1,3 +1,7 @@
+## 2026-12-05 — Takt Time Calculator
+
+Screenshot-first Everyday Life tool (TaktTimeCalculator, slug takt-time-calculator, catalog 6af46f19a27d8d1d4e990ed9, pillar null). Simple/batch/weekly modes; internal seconds; takt=available÷demand; batch ceil + per-batch; weekly (daily−break)×days; guide + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Reorder Point Calculator
 
 Screenshot-first Everyday Life tool (ReorderPointCalculator, slug reorder-point-calculator, catalog 6af46f19a27d8d1d4e990ed8, pillar null). Day-based ROP=(basic+safety+lead)×daily sales with Math.ceil; unit breakdown; standard ROP helper kept; guide + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

@@ -9313,6 +9313,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ReorderPointCalculator,
     })),
   ),
+  TaktTimeCalculator: lazyTool(() =>
+    import('@/tools/calculators/takt-time/TaktTimeCalculator').then((mod) => ({
+      default: mod.TaktTimeCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
