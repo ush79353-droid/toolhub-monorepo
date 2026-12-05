@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 IP Subnet Calculator:** `/tools/ip-subnet-calculator` (`IpSubnetCalculator`, catalog `6af46f1aa27d8d1d4e991044`, pillar null). IPv4 CIDR/mask; network/broadcast/hosts; /31·/32; **indexable false**. Fixture 192.168.1.100/24 → 192.168.1.0–255.
 > **2026-12-05 IP Address Converter:** `/tools/ip-address-converter` (`IpAddressConverter`, catalog `6af46f19a27d8d1d4e990eba`, pillar null). IPv4↔bin/hex/dec/oct; IPv6 expand/compress/binary/BigInt; **indexable false**. Fixture 192.168.0.1 → 3232235521.
 > **2026-12-05 Download Time Calculator:** `/tools/download-time-calculator` (`DownloadTimeCalculator`, catalog `6af46f19a27d8d1d4e990eb9`, pillar null). Solve time/speed/size; SI+IEC; days/h/m/s result; **indexable false**. Fixture 1 GB @ 100 Mbit/s → 80 s.
 > **2026-12-05 Data Transfer Calculator:** `/tools/data-transfer-calculator` (`DataTransferCalculator`, catalog `6af46f19a27d8d1d4e990eb8`, pillar null). Solve time/speed/size; SI+IEC sizes; bit/byte speeds; **indexable false**. Fixture 600 MB @ 15 Mbit/s → 320 s.

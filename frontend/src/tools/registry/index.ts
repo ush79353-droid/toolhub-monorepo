@@ -9424,6 +9424,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.IpAddressConverter,
     })),
   ),
+  IpSubnetCalculator: lazyTool(() =>
+    import('@/tools/calculators/ip-subnet/IpSubnetCalculator').then((mod) => ({
+      default: mod.IpSubnetCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
