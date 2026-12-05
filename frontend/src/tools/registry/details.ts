@@ -2593,6 +2593,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   AmdahlsLawCalculator: () =>
     import('@/tools/calculators/amdahls-law/detail'),
   AsciiConverter: () => import('@/tools/calculators/ascii/detail'),
+  BatteryCapacityCalculator: () =>
+    import('@/tools/calculators/battery-capacity/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

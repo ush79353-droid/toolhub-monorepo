@@ -1582,6 +1582,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PrintingCostCalculator',
   'AmdahlsLawCalculator',
   'AsciiConverter',
+  'BatteryCapacityCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

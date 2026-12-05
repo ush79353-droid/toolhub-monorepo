@@ -9654,6 +9654,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AsciiConverter,
     })),
   ),
+  BatteryCapacityCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/battery-capacity/BatteryCapacityCalculator'
+    ).then((mod) => ({
+      default: mod.BatteryCapacityCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

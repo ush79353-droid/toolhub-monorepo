@@ -1,3 +1,7 @@
+## 2026-12-05 — Battery Capacity Calculator
+
+Screenshot-first Everyday Life tool (BatteryCapacityCalculator, slug battery-capacity-calculator, catalog 6af46f18a27d8d1d4e990d5b, pillar null). Wh=V×Ah; mV/V/kV + mAh/Ah; C-rate; charge time with SOC/η; DoD discharge/runtime; medical/drone presets; FAQs. Lint+unit; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — ASCII Converter
 
 Screenshot-first Everyday Life tool (AsciiConverter, slug ascii-converter, catalog 6af46f18a27d8d1d4e990d5a, pillar null). Encode/decode text↔decimal/binary/octal/hex; strict ASCII 0–127 + optional extended 0–255; char table; generated 0–127 reference; FAQs. Lint+unit; no full Next build. Mongo assign; **indexable false**.
