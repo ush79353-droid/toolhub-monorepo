@@ -9244,6 +9244,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.NewYearsResolutionsCalculator,
     })),
   ),
+  SnowmanCalculator: lazyTool(() =>
+    import('@/tools/calculators/snowman/SnowmanCalculator').then((mod) => ({
+      default: mod.SnowmanCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

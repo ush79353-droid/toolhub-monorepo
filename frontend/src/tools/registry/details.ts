@@ -2482,6 +2482,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/mayan-calendar/detail'),
   NewYearsResolutionsCalculator: () =>
     import('@/tools/calculators/new-years-resolutions/detail'),
+  SnowmanCalculator: () => import('@/tools/calculators/snowman/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

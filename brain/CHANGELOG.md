@@ -1,3 +1,7 @@
+## 2026-12-05 — Snowman Calculator
+
+Screenshot-first Everyday Life tool (SnowmanCalculator, slug snowman-calculator, catalog 6af46f19a27d8d1d4e990eb0, pillar null). Build vs estimate modes; illustrative density presets; area helper; 2–3 ball ratios (small→large); sphere volumes/mass; snow sufficiency; lift threshold note; qualitative survival band (no fake melt clock). Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — New Year's Resolutions Calculator
 
 Screenshot-first Everyday Life tool (NewYearsResolutionsCalculator, slug new-years-resolutions-calculator, catalog 6af46f19a27d8d1d4e990eaf, pillar null). Measurable goal planner by category (incl. weight decrease); remaining ÷ calendar-day span for daily/weekly/monthly pace; progress % + capped schedule; guide examples from engine; no invented survey percentages. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
