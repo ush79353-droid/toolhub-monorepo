@@ -1,3 +1,7 @@
+## 2026-12-05 — CIDR Calculator
+
+Screenshot-first Everyday Life tool (CidrCalculator, slug cidr-calculator, catalog 6af46f19a27d8d1d4e990d63, pillar null). CIDR↔IP range; BigInt masks; /31·/32; exact range→CIDR decomposition; FAQs. Lint+unit; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Chmod Calculator
 
 Screenshot-first Everyday Life tool (ChmodCalculator, slug chmod-calculator, catalog 6af46f19a27d8d1d4e990d62, pillar null). UGO rwx Allow/Deny; setuid/setgid/sticky; symbolic/octal/binary + conversions; FAQs. Lint+unit; no full Next build. Mongo assign; **indexable false**.

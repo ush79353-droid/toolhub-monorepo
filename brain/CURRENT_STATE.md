@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 CIDR Calculator:** `/tools/cidr-calculator` (`CidrCalculator`, catalog `6af46f19a27d8d1d4e990d63`, pillar null). CIDR↔range; /0–/32; **indexable false**. Fixture 192.168.1.0/24 → 256 total / 254 usable; range 192.168.1.0–255 → /24.
 > **2026-12-05 Chmod Calculator:** `/tools/chmod-calculator` (`ChmodCalculator`, catalog `6af46f19a27d8d1d4e990d62`, pillar null). UGO + specials; symbolic/octal/binary; **indexable false**. Fixture default → `chmod 755 filename` / `rwxr-xr-x`.
 > **2026-12-05 Capital Case Converter:** `/tools/capital-case-converter` (`CapitalCaseConverter`, catalog `6af46f19a27d8d1d4e990d61`, pillar null). Capital Case + 9 alternate styles; **indexable false**. Fixture `welcome to omega calculators` → `Welcome To Omega Calculators`.
 > **2026-12-05 Cable Impedance Calculator:** `/tools/cable-impedance-calculator` (`CableImpedanceCalculator`, catalog `6af46f19a27d8d1d4e990d5f`, pillar null). Coax/twisted TEM Z₀·C′·L′·delay; cutoff N/A; **indexable false**. Fixture coax d=1 D=5 εr=2.25 → ≈64.38 Ω.

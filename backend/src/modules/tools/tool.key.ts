@@ -1589,6 +1589,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'CableImpedanceCalculator',
   'CapitalCaseConverter',
   'ChmodCalculator',
+  'CidrCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

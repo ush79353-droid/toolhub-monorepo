@@ -9701,6 +9701,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ChmodCalculator,
     })),
   ),
+  CidrCalculator: lazyTool(() =>
+    import('@/tools/calculators/cidr/CidrCalculator').then((mod) => ({
+      default: mod.CidrCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
