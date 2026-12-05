@@ -9282,6 +9282,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ContainerLoadingCalculator,
     })),
   ),
+  DimensionalWeightCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/dimensional-weight/DimensionalWeightCalculator'
+    ).then((mod) => ({
+      default: mod.DimensionalWeightCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

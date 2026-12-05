@@ -1521,6 +1521,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ZombieInvasionCalculator',
   'CbmCalculator',
   'ContainerLoadingCalculator',
+  'DimensionalWeightCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

@@ -1,3 +1,7 @@
+## 2026-12-05 — Dimensional Weight Calculator
+
+Screenshot-first Everyday Life tool (DimensionalWeightCalculator, slug dimensional-weight-calculator, catalog 6af46f19a27d8d1d4e990ed4, pillar null). cm/kg↔in/lb with value conversion; configurable UPS/FedEx/USPS divisors; billable=max(actual,DIM); USPS educational longest-side>12in gate; round-up optional. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Container Loading Calculator
 
 Screenshot-first Everyday Life tool (ContainerLoadingCalculator, slug container-loading-calculator, catalog 6af46f19a27d8d1d4e990ed3, pillar null). Preset/custom internals; ≤6 axis-aligned orientations; theoretical volume cap labeled separately; greedy multi-SKU heuristic (not optimal); utilization + payload warnings; size chart. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
