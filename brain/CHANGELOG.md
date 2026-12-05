@@ -1,3 +1,7 @@
+## 2026-12-05 — PCB Trace Current Calculator
+
+Screenshot-first Everyday Life tool (PcbTraceCurrentCalculator, slug pcb-trace-current-calculator, catalog 6af46f19a27d8d1d4e990d7a, pillar null). IPC-2221 internal/external; area mil²; optional R/V/P; SVG+chart. Lint+unit (12); no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — PCB Impedance Calculator
 
 Screenshot-first Everyday Life tool (PcbImpedanceCalculator, slug pcb-impedance-calculator, catalog 6af46f19a27d8d1d4e990d79, pillar null). Eight topologies (microstrip/stripline/coupled); Hammerstad+Weff; unit convert; SVG diagrams. Lint+unit (12); no full Next build. Mongo assign; **indexable false**.

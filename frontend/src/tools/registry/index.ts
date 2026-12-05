@@ -9847,6 +9847,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PcbImpedanceCalculator,
     })),
   ),
+  PcbTraceCurrentCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/pcb-trace-current/PcbTraceCurrentCalculator'
+    ).then((mod) => ({
+      default: mod.PcbTraceCurrentCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

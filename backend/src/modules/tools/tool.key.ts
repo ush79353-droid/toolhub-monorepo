@@ -1611,6 +1611,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ParityBitCalculator',
   'PasswordEntropyCalculator',
   'PcbImpedanceCalculator',
+  'PcbTraceCurrentCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',
