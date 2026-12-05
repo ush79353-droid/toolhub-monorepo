@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 ASCII Converter:** `/tools/ascii-converter` (`AsciiConverter`, catalog `6af46f18a27d8d1d4e990d5a`, pillar null). Text↔ASCII decimal/binary/octal/hex; 0–127 strict + optional extended 0–255; char table; **indexable false**. Fixture ABC → 65 66 67; HELLO hex → 48 45 4C 4C 4F.
 > **2026-12-05 Amdahl's Law Calculator:** `/tools/amdahls-law-calculator` (`AmdahlsLawCalculator`, catalog `6af46f18a27d8d1d4e990d59`, pillar null). S(N)=1/((1−P)+P/N); Smax; Tnew; time reduction ≠ perf improvement; seq opt K; multi-portion; **indexable false**. Fixture P=0.9 N=4 → ≈3.0769×; T₀=100 → 32.5 s / 67.5%.
 > **2026-12-05 3D Printing Cost Calculator:** `/tools/3d-printing-cost-calculator` (`PrintingCostCalculator`, catalog `6af46f18a27d8d1d4e990d58`, pillar null). Filament πr²L×ρ → material + labor + markup; ABS–TPU dens; auto/manual weight; **indexable false**. Fixture ABS 1.75mm×100cm → ≈2.526 g; 20+10@10% → 33.
 > **2026-12-05 Uptime Calculator:** `/tools/uptime-calculator` (`UptimeCalculator`, catalog `6af46f19a27d8d1d4e990ebd`, pillar null). Availability % → daily/weekly/30d/365d uptime|downtime; **indexable false**. Fixture 99.9% → 86.4 s/day downtime.

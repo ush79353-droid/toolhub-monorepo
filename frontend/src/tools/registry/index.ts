@@ -9649,6 +9649,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AmdahlsLawCalculator,
     })),
   ),
+  AsciiConverter: lazyTool(() =>
+    import('@/tools/calculators/ascii/AsciiConverter').then((mod) => ({
+      default: mod.AsciiConverter,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

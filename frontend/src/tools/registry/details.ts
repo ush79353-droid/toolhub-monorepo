@@ -2592,6 +2592,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/printing-cost/detail'),
   AmdahlsLawCalculator: () =>
     import('@/tools/calculators/amdahls-law/detail'),
+  AsciiConverter: () => import('@/tools/calculators/ascii/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

@@ -1,3 +1,7 @@
+## 2026-12-05 — ASCII Converter
+
+Screenshot-first Everyday Life tool (AsciiConverter, slug ascii-converter, catalog 6af46f18a27d8d1d4e990d5a, pillar null). Encode/decode text↔decimal/binary/octal/hex; strict ASCII 0–127 + optional extended 0–255; char table; generated 0–127 reference; FAQs. Lint+unit; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Amdahl's Law Calculator
 
 Screenshot-first Everyday Life tool (AmdahlsLawCalculator, slug amdahls-law-calculator, catalog 6af46f18a27d8d1d4e990d59, pillar null). S(N)=1/((1−P)+P/N); Smax; improved time; time reduction vs performance improvement; sequential K; multi-portion Σ Pi/Ni; further properties + parallel programs; formula guide + FAQs. Lint+unit; no full Next build. Mongo assign; **indexable false**.
