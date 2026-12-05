@@ -1604,6 +1604,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ImpedanceMatchingCalculator',
   'LettersToNumbersConverter',
   'Lm317Calculator',
+  'LogicGateCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

@@ -9798,6 +9798,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.Lm317Calculator,
     })),
   ),
+  LogicGateCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/logic-gate/LogicGateCalculator'
+    ).then((mod) => ({
+      default: mod.LogicGateCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
