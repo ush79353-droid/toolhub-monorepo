@@ -1,3 +1,7 @@
+## 2026-12-05 — Mirror Text Generator
+
+Screenshot-first Everyday Life tool (MirrorTextGenerator, slug mirror-text-generator, catalog 6af46f19a27d8d1d4e990d74, pillar null). Five transform modes; Intl.Segmenter graphemes; conservative Unicode mirror map; copy/share. Lint+unit (14); no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Logic Gate Calculator
 
 Screenshot-first Everyday Life tool (LogicGateCalculator, slug logic-gate-calculator, catalog 6af46f19a27d8d1d4e990d73, pillar null). Eight gates; live Boolean output; SVG symbols; truth tables. Lint+unit (14); no full Next build. Mongo assign; **indexable false**.

@@ -9805,6 +9805,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.LogicGateCalculator,
     })),
   ),
+  MirrorTextGenerator: lazyTool(() =>
+    import(
+      '@/tools/calculators/mirror-text/MirrorTextGenerator'
+    ).then((mod) => ({
+      default: mod.MirrorTextGenerator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

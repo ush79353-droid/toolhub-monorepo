@@ -2634,6 +2634,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   Lm317Calculator: () => import('@/tools/calculators/lm317/detail'),
   LogicGateCalculator: () =>
     import('@/tools/calculators/logic-gate/detail'),
+  MirrorTextGenerator: () =>
+    import('@/tools/calculators/mirror-text/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

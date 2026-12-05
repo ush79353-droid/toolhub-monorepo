@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 Mirror Text Generator:** `/tools/mirror-text-generator` (`MirrorTextGenerator`, catalog `6af46f19a27d8d1d4e990d74`, pillar null). Reverse / mirror characters / reverse each word / reverse word order / mirror words+text; grapheme-safe; **indexable false**. Fixture Hello → olleH; Hello World → dlroW olleH; each-word → olleH dlroW.
 > **2026-12-05 Logic Gate Calculator:** `/tools/logic-gate-calculator` (`LogicGateCalculator`, catalog `6af46f19a27d8d1d4e990d73`, pillar null). AND/OR/NOT/NAND/NOR/XOR/XNOR/BUFFER; SVG + truth table; **indexable false**. Fixture AND 1,1 → 1; XOR table 0,1,1,0.
 > **2026-12-05 LM317 Calculator:** `/tools/lm317-calculator` (`Lm317Calculator`, catalog `6af46f19a27d8d1d4e990d72`, pillar null). Vout=Vref(1+R2/R1)+Iadj·R2; solve R1/R2; **indexable false**. Fixture 240/1200 Ω → ideal 7.50 V · full 7.56 V.
 > **2026-12-05 Letters to Numbers Converter:** `/tools/letters-to-numbers-converter` (`LettersToNumbersConverter`, catalog `6af46f19a27d8d1d4e990d71`, pillar null). A1Z26/A0Z25/reversed/ASCII/hex/binary/T9; **indexable false**. Fixture HELLO → 8-5-12-12-15; HI hex → 48 49; T9 → 4-3-5-5-6.
