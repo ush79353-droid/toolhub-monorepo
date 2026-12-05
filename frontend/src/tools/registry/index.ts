@@ -9325,6 +9325,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DropChanceCalculator,
     })),
   ),
+  KdCalculator: lazyTool(() =>
+    import('@/tools/calculators/kd-ratio/KdCalculator').then((mod) => ({
+      default: mod.KdCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
