@@ -1,3 +1,7 @@
+## 2026-12-05 — Sleep Time Calculator
+
+Shipped `/tools/sleep-time-calculator` (`SleepTimeCalculator`, Mongo `6af46f12a27d8d1d4e99035d`): bedtime suggestions from wake + latency + cycles. Activated; **indexable** preserved false.
+
 ## 2026-12-05 — Sleep Debt Calculator
 
 Shipped `/tools/sleep-debt-calculator` (`SleepDebtCalculator`, Mongo `6af46f12a27d8d1d4e99035c`): Mon–Sun durations, desired sleep default 7.5 h, weekly debt/surplus, overnight bedtime helper. Activated; **indexable** preserved false.

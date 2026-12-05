@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 Sleep Time Calculator:** `/tools/sleep-time-calculator` (`SleepTimeCalculator`, catalog `6af46f12a27d8d1d4e99035d`). Wake→bedtime 3–6 cycles (90 min); latency 15; **No FX**; **indexable false**.
 > **2026-12-05 Sleep Debt Calculator:** `/tools/sleep-debt-calculator` (`SleepDebtCalculator`, catalog `6af46f12a27d8d1d4e99035c`). Weekly debt = desired×7 − sum(Mon–Sun); overnight helper; Shen 2016 table educational only; **No FX**; **indexable false**.
 > **2026-12-04 Sleep Cycle Calculator:** `/tools/sleep-cycle-calculator` (`SleepCycleCalculator`, catalog `6af46f12a27d8d1d4e99035b`). Bidirectional cycle schedule; **No FX**; **indexable false**.
 > **2026-12-04 REM Sleep Calculator:** `/tools/rem-sleep-calculator` (`RemSleepCalculator`, catalog `6af46f12a27d8d1d4e99035a`). Average-cycle wake/REM markers; **No FX**; **indexable false**.
