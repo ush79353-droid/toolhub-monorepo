@@ -1,21 +1,26 @@
 ﻿# OMEGA Continuous Pending Development Checkpoint
 
-- Updated: 2026-12-04T12:55:00Z
+- Updated: 2026-12-05T09:30:00Z
 - Initial Pending: 31
-- Current Pending: 11
+- Current Pending: 4
 - Progress: 0
-- Completed (this continuous batch): 19
-- Issued: 1 (DKA)
-- Last completed: Glycemic Load Calculator — 033f007ae
-- Recent: EASI cb5f784b3 · Epworth ad35d52ef · eAG bafade1b6 · FSS f2736d391 · Free T 1d79ca62f · GI 16d0f9815 · GL 033f007ae
-- Next: Gut Microbiome Score Calculator
-- Git HEAD: 033f007ae
+- Completed (this continuous wave): 25
+- Issued: 2 (DKA, Gut Microbiome)
+- Last completed: Sleep Debt Calculator — reg commit pending in this update
+- Git HEAD: (see after commit 3)
 - GitHub sync: NONE
 
-## Remaining Pending (11)
-Gut Microbiome Score, HOMA-IR, Pediatric Epworth, QUICKI, REM Sleep, Sleep Cycle, Sleep Debt, Sleep Time, STOP-BANG, Wake Up, Warsaw Method
+## Remaining Pending (4)
+1. Sleep Time Calculator
+2. STOP-BANG Calculator
+3. Wake Up Calculator
+4. Warsaw Method Calculator
+
+## Issued
+- DKA — criteria/mortality
+- Gut Microbiome — no scoring key
 
 ## Resume
-Claim **Gut Microbiome Score Calculator** next. Continue until Pending empty. Do not push.
+**NEXT: Sleep Time Calculator.** Continue one-by-one until Pending empty. Local commits only — do not push.
 
 Temporary files cleaned: YES
