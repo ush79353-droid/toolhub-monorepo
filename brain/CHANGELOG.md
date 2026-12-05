@@ -1,3 +1,7 @@
+## 2026-12-05 — Bandwidth Delay Product Calculator
+
+Screenshot-first Everyday Life tool (BandwidthDelayProductCalculator, slug bandwidth-delay-product-calculator, catalog 6af46f19a27d8d1d4e990eb5, pillar null). BDP=B×RTT; bandwidth + RTT units; BDP output bit/byte SI; TCP window guide + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Bandwidth Calculator
 
 Screenshot-first Developer & Misc tool (BandwidthCalculator, slug bandwidth-calculator, catalog 6af46f1aa27d8d1d4e991040, pillar null). Solve-for time/speed/size; SI decimal file units; bit/s and B/s speed units; H:M:S time; T=(S×8)/R; Mbps vs MB/s guide table + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

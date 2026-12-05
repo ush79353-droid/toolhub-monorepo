@@ -2519,6 +2519,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/rust-decay/detail'),
   BandwidthCalculator: () =>
     import('@/tools/calculators/bandwidth/detail'),
+  BandwidthDelayProductCalculator: () =>
+    import('@/tools/calculators/bandwidth-delay-product/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

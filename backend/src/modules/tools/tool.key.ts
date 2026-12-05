@@ -1537,6 +1537,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PyramidBlockCalculator',
   'RustDecayCalculator',
   'BandwidthCalculator',
+  'BandwidthDelayProductCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

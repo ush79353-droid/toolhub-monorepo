@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 Bandwidth Delay Product Calculator:** `/tools/bandwidth-delay-product-calculator` (`BandwidthDelayProductCalculator`, catalog `6af46f19a27d8d1d4e990eb5`, pillar null). BDP=B×RTT; SI decimal bit/byte; **indexable false**. Fixture 100 Mbit/s × 50 ms → 5 Mbit.
 > **2026-12-05 Bandwidth Calculator:** `/tools/bandwidth-calculator` (`BandwidthCalculator`, catalog `6af46f1aa27d8d1d4e991040`, pillar null). Solve time/speed/size; SI decimal KB=10³ B; bit vs byte rates; T=(S×8)/R; **indexable false**. Fixture 100 MB @ 100 Mbit/s → 8 s.
 > **2026-12-05 Rust Decay Calculator:** `/tools/rust-decay-calculator` (`RustDecayCalculator`, catalog `6af46f19a27d8d1d4e990e8b`, pillar null). Tr=Td×H/100; materials twig1h…armored12h illustrative; **indexable false**. Fixture wood 50% → 1h 30m.
 > **2026-12-05 Pyramid Block Calculator:** `/tools/pyramid-block-calculator` (`PyramidBlockCalculator`, catalog `6af46f19a27d8d1d4e990e8a`, pillar null). N=Σ(B−2i)²; nth layer; inventory pointed fit; **indexable false**. Fixture 9×5 → 165; tier 3 → 25.
