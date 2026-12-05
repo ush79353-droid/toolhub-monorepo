@@ -1,3 +1,7 @@
+## 2026-12-05 — Battery Size Calculator
+
+Screenshot-first Everyday Life tool (BatterySizeCalculator, slug battery-size-calculator, catalog 6af46f19a27d8d1d4e990d5d, pillar null). Il=P/V; Bn=(100×Il×t)/(100−Q); lead-acid e=0 / Li-ion; optional nominal remaining; FAQs. Lint+unit; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Battery Life Calculator
 
 Screenshot-first Everyday Life tool (BatteryLifeCalculator, slug battery-life-calculator, catalog 6af46f19a27d8d1d4e990d5c, pillar null). Discharge safety; continuous vs awake/sleep; current mA or wattage+V; weighted average; video placeholder; FAQs. Lint+unit; no full Next build. Mongo assign; **indexable false**.
