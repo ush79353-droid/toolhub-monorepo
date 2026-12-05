@@ -9159,6 +9159,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AntipodeCalculator,
     })),
   ),
+  AzimuthCalculator: lazyTool(() =>
+    import('@/tools/calculators/azimuth/AzimuthCalculator').then((mod) => ({
+      default: mod.AzimuthCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

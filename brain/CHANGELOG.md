@@ -1,3 +1,7 @@
+## 2026-12-05 — Azimuth Calculator
+
+Screenshot-first Everyday Life tool (AzimuthCalculator, slug azimuth-calculator, catalog 6af46f19a27d8d1d4e990ea3, pillar null). Expandable start/end/azimuth; Haversine d=R·c (R=6371.0088 km); atan2 initial bearing normalized [0,360); identical/antipodal azimuth undefined; antimeridian/poles; NYC–London worked example ≈5570.23 km / 51.21°. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Antipode Calculator
 
 Screenshot-first Everyday Life tool (AntipodeCalculator, slug antipode-calculator, catalog 6af46f19a27d8d1d4e990ea2, pillar null). Decimal lat/lon; φ′=−φ; λ′ case shift ±180° (QA cases incl. (0,0)→(0,−180)); directional N/S E/W display; guide/TOC/FAQs + lat/lon SVG diagram. Fixture 40/30 → −40/−150; −25/−70 → 25/110; poles/decimals. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
