@@ -2521,6 +2521,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/bandwidth/detail'),
   BandwidthDelayProductCalculator: () =>
     import('@/tools/calculators/bandwidth-delay-product/detail'),
+  Base64EncoderDecoder: () =>
+    import('@/tools/calculators/base64/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

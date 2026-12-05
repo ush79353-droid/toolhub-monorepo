@@ -9393,6 +9393,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BandwidthDelayProductCalculator,
     })),
   ),
+  Base64EncoderDecoder: lazyTool(() =>
+    import('@/tools/calculators/base64/Base64EncoderDecoder').then((mod) => ({
+      default: mod.Base64EncoderDecoder,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

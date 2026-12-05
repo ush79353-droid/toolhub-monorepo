@@ -1538,6 +1538,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'RustDecayCalculator',
   'BandwidthCalculator',
   'BandwidthDelayProductCalculator',
+  'Base64EncoderDecoder',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

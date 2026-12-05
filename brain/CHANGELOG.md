@@ -1,3 +1,7 @@
+## 2026-12-05 — Base64 Encoder & Decoder
+
+Screenshot-first Everyday Life tool (Base64EncoderDecoder, slug base64-encoder-decoder, catalog 6af46f19a27d8d1d4e990eb6, pillar null). UTF-8 encode/decode; strict Base64 validation; alphabet table + padding examples; not encryption. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Bandwidth Delay Product Calculator
 
 Screenshot-first Everyday Life tool (BandwidthDelayProductCalculator, slug bandwidth-delay-product-calculator, catalog 6af46f19a27d8d1d4e990eb5, pillar null). BDP=B×RTT; bandwidth + RTT units; BDP output bit/byte SI; TCP window guide + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
