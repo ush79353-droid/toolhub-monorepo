@@ -9083,6 +9083,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PayGapCalculator,
     })),
   ),
+  PertCalculator: lazyTool(() =>
+    import('@/tools/calculators/pert/PertCalculator').then((mod) => ({
+      default: mod.PertCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

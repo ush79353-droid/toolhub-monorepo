@@ -1,3 +1,7 @@
+## 2026-12-05 — PERT Calculator
+
+Screenshot-first Everyday Life tool (PertCalculator, slug pert-calculator, catalog 6af46f19a27d8d1d4e990e94, pillar null). Three-point TE=(O+4M+P)/6; SD=(P−O)/6; Z=(D−TE)/SD; completion probability Φ(Z) via Abramowitz–Stegun erf; minutes/hours/days/weeks normalized to hours; zero-variance guard; collapsible estimate/result sections. Fixture 5/6/9 days → 6.33 / 0.67; D=7 → Z=1 ≈84.13%. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Pay Gap Calculator
 
 Screenshot-first Everyday Life tool (PayGapCalculator, slug pay-gap-calculator, catalog 6af46f19a27d8d1d4e990e93, pillar null). Dual-salary unadjusted GPG=(M−W)/M×100; searchable OECD country reference (shared with Gender Pay Gap); hourly/weekly/monthly/annually label; US Census FTYR history + earnings bars + OECD country bars; guide distinguishes aggregate gap vs unequal pay. Fixture 60k/51k → 15% / $9k. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

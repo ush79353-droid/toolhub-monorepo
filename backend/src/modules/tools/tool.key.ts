@@ -1490,6 +1490,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'NaNoWriMoCalculator',
   'OxygenTankDurationCalculator',
   'PayGapCalculator',
+  'PertCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

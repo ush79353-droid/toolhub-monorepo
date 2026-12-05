@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 PERT Calculator:** `/tools/pert-calculator` (`PertCalculator`, catalog `6af46f19a27d8d1d4e990e94`, pillar null). TE=(O+4M+P)/6, SD=(P−O)/6, Z=(D−TE)/SD, Φ(Z) A&S CDF; min/h/day/week normalize to hours; **indexable false**. Fixture 5/6/9 days → TE 6.33 / SD 0.67; D=7 → Z=1 ≈84.13%.
 > **2026-12-05 Pay Gap Calculator:** `/tools/pay-gap-calculator` (`PayGapCalculator`, catalog `6af46f19a27d8d1d4e990e93`, pillar null). GPG=(M−W)/M×100 from dual earnings + frequency; reuses OECD country dataset; Census US history charts; **indexable false**. Fixture 60k/51k → 15% / $9k.
 > **2026-12-05 Oxygen Tank Duration Calculator:** `/tools/oxygen-tank-duration-calculator` (`OxygenTankDurationCalculator`, catalog `6af46f19a27d8d1d4e990da8`, pillar null). T=(P×CF)/F; tanks C–K + M60 shared chart; default E 680 L; medical estimate disclaimer; **indexable false**. Fixture E 2000 psi @2 LPM → 280 min / 4h 40m.
 > **2026-12-05 NaNoWriMo Calculator:** `/tools/nanowrimo-calculator` (`NaNoWriMoCalculator`, catalog `6af46f19a27d8d1d4e990e48`, pillar null). Goal/dates/progress/on-track/WPM time; inclusive UTC date-only days; default next/current Nov 1–30; **indexable false**. Fixture 50k Nov1–30 through Nov10 @15k → 30% / 1500 avg / 1750 req / behind; 50k/30 → 1667 display.
