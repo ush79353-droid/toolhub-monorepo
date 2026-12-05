@@ -1,3 +1,7 @@
+## 2026-12-05 — Sandbox Calculator
+
+Screenshot-first Everyday Life tool (SandboxCalculator, slug sandbox-calculator, catalog 6af46f19a27d8d1d4e990db2, pillar null). Shapes round/4-sided/pentagon/hexagon/custom-area; SVG diagrams; age→depth (infant 2.5 in=6.35 cm … grade 4 in); V=A×h; sand mass @ 0.087874 lb/in³; bags ceil to 50 lb; cm/in/m/ft; guide/TOC formulas. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Salt Dough Calculator
 
 Screenshot-first Everyday Life tool (SaltDoughCalculator, slug salt-dough-calculator, catalog 6af46f19a27d8d1d4e990db1, pillar null). Classic weight 200:200:125 g flour:salt:water + volume 2:1:¾ cups; scale from any ingredient; g/kg/cups dry + mL/L/cups water with flour≠salt cup densities; recipe blurb callout; craft guide/TOC. Fixture 200→200/125; 400→400/250; 100→62.5 water; volume 2 cups→1/0.75. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

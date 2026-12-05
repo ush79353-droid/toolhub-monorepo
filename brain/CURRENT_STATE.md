@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 Sandbox Calculator:** `/tools/sandbox-calculator` (`SandboxCalculator`, catalog `6af46f19a27d8d1d4e990db2`, pillar null). Round/rect/pent/hex/custom; age depths; V=A×h; density 0.087874 lb/in³; bags ⌈mass/50⌉; **indexable false**. Fixture infant 6.35 cm; πr²h + bag ceiling tests.
 > **2026-12-05 Salt Dough Calculator:** `/tools/salt-dough-calculator` (`SaltDoughCalculator`, catalog `6af46f19a27d8d1d4e990db1`, pillar null). Classic 200:200:125 g + volume 2:1:¾ cups; flour/salt/water scale; ingredient-specific cup factors; **indexable false**. Fixture 200→200/125; 400→400/250; 100→100/62.5.
 > **2026-12-05 Rounds per Minute Calculator:** `/tools/rounds-per-minute-calculator` (`RoundsPerMinuteCalculator`, catalog `6af46f19a27d8d1d4e990db0`, pillar null). RPM=(N/T_sec)×60; seconds/minutes/hours; educational rate only; **indexable false**. Fixture 90/1 min→90; 60/30s→120; 300/0.5h→10.
 > **2026-12-05 Poker Odds Calculator:** `/tools/poker-odds-calculator` (`PokerOddsCalculator`, catalog `6af46f19a27d8d1d4e990dad`, pillar null). Hold’em best-of-7 evaluator; exact enumeration or Monte Carlo; win/tie/lose + equity; 52-card picker + known opponents; **indexable false**. Fixture AA river dry vs random 1 → exact 990 deals, win &gt;80%; AA vs KK river exact win; board royal split → 50% equity.

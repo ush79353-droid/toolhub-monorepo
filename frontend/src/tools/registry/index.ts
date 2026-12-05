@@ -9128,6 +9128,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       })
     ),
   ),
+  SandboxCalculator: lazyTool(() =>
+    import('@/tools/calculators/sandbox/SandboxCalculator').then((mod) => ({
+      default: mod.SandboxCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

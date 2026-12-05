@@ -2455,6 +2455,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   RoundsPerMinuteCalculator: () =>
     import('@/tools/calculators/rounds-per-minute/detail'),
   SaltDoughCalculator: () => import('@/tools/calculators/salt-dough/detail'),
+  SandboxCalculator: () => import('@/tools/calculators/sandbox/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),
