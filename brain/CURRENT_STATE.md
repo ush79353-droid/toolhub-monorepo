@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 Password Entropy Calculator:** `/tools/password-entropy-calculator` (`PasswordEntropyCalculator`, catalog `6af46f19a27d8d1d4e990d78`, pillar null). H=L×log₂(N); a–z/A–Z/0–9/32 symbols; **indexable false**. Fixture L=12 N=94 → ≈78.66 bits (Strong).
 > **2026-12-05 Parity Bit Calculator:** `/tools/parity-bit-calculator` (`ParityBitCalculator`, catalog `6af46f18a27d8d1d4e990d11`, pillar Parity Calculator). Even/odd generate+verify; **indexable false**. Fixture 1011001 even → P=0 · 10110010; odd → P=1 · 10110011.
 > **2026-12-05 Op-Amp Gain Calculator:** `/tools/op-amp-gain-calculator` (`OpAmpGainCalculator`, catalog `6af46f19a27d8d1d4e990d77`, pillar null). Inverting Av=−Rf/Rin; non-inverting Av=1+Rf/Rin; Ω/kΩ/MΩ; SVG circuits; **indexable false**. Fixture 1 kΩ/10 kΩ → −10 / 11.
 > **2026-12-05 Numbers to Letters Converter:** `/tools/numbers-to-letters-converter` (`NumbersToLettersConverter`, catalog `6af46f19a27d8d1d4e990d76`, pillar null). A1Z26/A0Z25/reverse/ASCII/hex/binary/T9/periodic; **indexable false**. Fixture 8 5 12 12 15 → HELLO; hex 48 65 6C 6C 6F → Hello; 1 6 8 → H C O.

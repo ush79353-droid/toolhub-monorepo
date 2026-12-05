@@ -2642,6 +2642,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/op-amp-gain/detail'),
   ParityBitCalculator: () =>
     import('@/tools/calculators/parity-bit/detail'),
+  PasswordEntropyCalculator: () =>
+    import('@/tools/calculators/password-entropy/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

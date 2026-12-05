@@ -9833,6 +9833,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ParityBitCalculator,
     })),
   ),
+  PasswordEntropyCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/password-entropy/PasswordEntropyCalculator'
+    ).then((mod) => ({
+      default: mod.PasswordEntropyCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

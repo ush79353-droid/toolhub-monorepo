@@ -1609,6 +1609,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'NumbersToLettersConverter',
   'OpAmpGainCalculator',
   'ParityBitCalculator',
+  'PasswordEntropyCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

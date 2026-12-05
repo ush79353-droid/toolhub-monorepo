@@ -1,3 +1,7 @@
+## 2026-12-05 — Password Entropy Calculator
+
+Screenshot-first Everyday Life tool (PasswordEntropyCalculator, slug password-entropy-calculator, catalog 6af46f19a27d8d1d4e990d78, pillar null). H=L×log₂(N); unique pool union; BigInt/sci combinations; strength tiers. Lint+unit (13); no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Parity Bit Calculator
 
 Screenshot-first Everyday Life tool (ParityBitCalculator, slug parity-bit-calculator, catalog 6af46f18a27d8d1d4e990d11, pillar Parity Calculator). Even/odd generate+verify; binary validation. Lint+unit (13); no full Next build. Mongo assign; **indexable false**.
