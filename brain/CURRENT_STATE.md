@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 Drone Flight Time Calculator:** `/tools/drone-flight-time-calculator` (`DroneFlightTimeCalculator`, catalog `6af46f19a27d8d1d4e990d65`, pillar null). Usable Ah÷A; measured or AUW×W/kg; **indexable false**. Fixture 5 Ah·80%·36 V·2.5 kg·170 W/kg → ≈11.81 A · ≈20.3 min.
 > **2026-12-05 Crosstalk Calculator:** `/tools/crosstalk-calculator` (`CrosstalkCalculator`, catalog `6af46f19a27d8d1d4e990d64`, pillar null). Microstrip/stripline NEXT; **indexable false**. Model K_geom·min(1,L/Lcrit); Vc=K·Vs.
 > **2026-12-05 CIDR Calculator:** `/tools/cidr-calculator` (`CidrCalculator`, catalog `6af46f19a27d8d1d4e990d63`, pillar null). CIDR↔range; /0–/32; **indexable false**. Fixture 192.168.1.0/24 → 256 total / 254 usable; range 192.168.1.0–255 → /24.
 > **2026-12-05 Chmod Calculator:** `/tools/chmod-calculator` (`ChmodCalculator`, catalog `6af46f19a27d8d1d4e990d62`, pillar null). UGO + specials; symbolic/octal/binary; **indexable false**. Fixture default → `chmod 755 filename` / `rwxr-xr-x`.

@@ -1591,6 +1591,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ChmodCalculator',
   'CidrCalculator',
   'CrosstalkCalculator',
+  'DroneFlightTimeCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

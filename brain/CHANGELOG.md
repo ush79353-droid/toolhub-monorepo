@@ -1,3 +1,7 @@
+## 2026-12-05 — Drone Flight Time Calculator
+
+Screenshot-first Everyday Life tool (DroneFlightTimeCalculator, slug drone-flight-time-calculator, catalog 6af46f19a27d8d1d4e990d65, pillar null). Usable Ah÷A; measured flight or AUW×W/kg; Wh; FAQs. Lint+unit; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Crosstalk Calculator
 
 Screenshot-first Everyday Life tool (CrosstalkCalculator, slug crosstalk-calculator, catalog 6af46f19a27d8d1d4e990d64, pillar null). Microstrip/stripline NEXT; K_geom·lengthFactor; Vc=K·Vs; FAQs. Lint+unit; no full Next build. Mongo assign; **indexable false**.

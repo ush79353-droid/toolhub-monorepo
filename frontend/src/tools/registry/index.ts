@@ -9713,6 +9713,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CrosstalkCalculator,
     })),
   ),
+  DroneFlightTimeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/drone-flight-time/DroneFlightTimeCalculator'
+    ).then((mod) => ({
+      default: mod.DroneFlightTimeCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
