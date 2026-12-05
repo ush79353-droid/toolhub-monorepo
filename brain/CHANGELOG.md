@@ -1,3 +1,7 @@
+## 2026-12-05 — Amdahl's Law Calculator
+
+Screenshot-first Everyday Life tool (AmdahlsLawCalculator, slug amdahls-law-calculator, catalog 6af46f18a27d8d1d4e990d59, pillar null). S(N)=1/((1−P)+P/N); Smax; improved time; time reduction vs performance improvement; sequential K; multi-portion Σ Pi/Ni; further properties + parallel programs; formula guide + FAQs. Lint+unit; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — 3D Printing Cost Calculator
 
 Screenshot-first Everyday Life tool (PrintingCostCalculator, slug 3d-printing-cost-calculator, catalog 6af46f18a27d8d1d4e990d58, pillar null). ABS–TPU density presets; πr²L filament weight auto/manual; material+labor+markup; currency label; FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

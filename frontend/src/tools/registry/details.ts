@@ -2590,6 +2590,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   UptimeCalculator: () => import('@/tools/calculators/uptime/detail'),
   PrintingCostCalculator: () =>
     import('@/tools/calculators/printing-cost/detail'),
+  AmdahlsLawCalculator: () =>
+    import('@/tools/calculators/amdahls-law/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

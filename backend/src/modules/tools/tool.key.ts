@@ -1580,6 +1580,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'UploadTimeCalculator',
   'UptimeCalculator',
   'PrintingCostCalculator',
+  'AmdahlsLawCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

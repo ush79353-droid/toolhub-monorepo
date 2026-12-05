@@ -9642,6 +9642,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PrintingCostCalculator,
     })),
   ),
+  AmdahlsLawCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/amdahls-law/AmdahlsLawCalculator'
+    ).then((mod) => ({
+      default: mod.AmdahlsLawCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
