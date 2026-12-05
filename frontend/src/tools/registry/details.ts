@@ -2621,6 +2621,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   GothicFontGenerator: () =>
     import('@/tools/calculators/gothic-font/detail'),
   GsdCalculator: () => import('@/tools/calculators/gsd/detail'),
+  HammingCodeCalculator: () =>
+    import('@/tools/calculators/hamming-code/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

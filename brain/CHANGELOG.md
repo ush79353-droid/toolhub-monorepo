@@ -1,3 +1,7 @@
+## 2026-12-05 — Hamming Code Calculator
+
+Screenshot-first Everyday Life tool (HammingCodeCalculator, slug hamming-code-calculator, catalog 6af46f19a27d8d1d4e990d6c, pillar null). Encode/detect/decode; even/odd; SECDED; bit grid; FAQs. Lint+unit; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — GSD Calculator – Ground Sample Distance
 
 Screenshot-first Everyday Life tool (GsdCalculator, slug gsd-calculator-ground-sample-distance, catalog 6af46f19a27d8d1d4e990d6b, pillar null). GSD=(A×S)/(f×I); unit conversion; coverage width; FAQs. Lint+unit; no full Next build. Mongo assign; **indexable false**.

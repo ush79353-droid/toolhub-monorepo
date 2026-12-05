@@ -9758,6 +9758,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GsdCalculator,
     })),
   ),
+  HammingCodeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/hamming-code/HammingCodeCalculator'
+    ).then((mod) => ({
+      default: mod.HammingCodeCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
