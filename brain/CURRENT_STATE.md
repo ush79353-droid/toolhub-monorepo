@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 RAM Latency Calculator:** `/tools/ram-latency-calculator` (`RamLatencyCalculator`, catalog `6af46f19a27d8d1d4e990d80`, pillar null). CAS ns=(CL×2000)/MT/s; DDR clock=MT/s÷2; **indexable false**. Fixture DDR4-3200 CL16 → 10 ns · bandwidth 25600 MB/s.
 > **2026-12-05 RAID Calculator:** `/tools/raid-calculator` (`RaidCalculator`, catalog `6af46f19a27d8d1d4e990d7f`, pillar null). RAID 0/1/5/6/10/0+1/50/60/1E + JBOD; TB/TiB; dynamic SVG; **indexable false**. Fixture 4×2 TB RAID5 → 6 TB usable · RAID10 → 4 TB.
 > **2026-12-05 Propagation Delay Calculator:** `/tools/propagation-delay-calculator` (`PropagationDelayCalculator`, catalog `6af46f19a27d8d1d4e990d7e`, pillar null). t=d/(c×VF); dielectric VF presets; **indexable false**. Fixture 100 m VF1 → t=100/c; Ethernet 3 m VF0.65 → ~15.4 ns; 5667 km VF1 → ~18.9 ms.
 > **2026-12-05 Pi Attenuator Calculator:** `/tools/pi-attenuator-calculator` (`PiAttenuatorCalculator`, catalog `6af46f19a27d8d1d4e990d7d`, pillar null). Equal/unequal resistive π-pad; ABCD Zin/Zout + available-power IL verify; **indexable false**. Fixture equal 20 dB · 50 Ω → R1=R3≈61.11 Ω · R2=247.5 Ω; 40 dB → R2=2499.75 Ω.

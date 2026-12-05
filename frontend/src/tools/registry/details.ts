@@ -2657,6 +2657,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   PropagationDelayCalculator: () =>
     import('@/tools/calculators/propagation-delay/detail'),
   RaidCalculator: () => import('@/tools/calculators/raid/detail'),
+  RamLatencyCalculator: () =>
+    import('@/tools/calculators/ram-latency/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

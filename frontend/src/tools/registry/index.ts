@@ -9887,6 +9887,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.RaidCalculator,
     })),
   ),
+  RamLatencyCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/ram-latency/RamLatencyCalculator'
+    ).then((mod) => ({
+      default: mod.RamLatencyCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

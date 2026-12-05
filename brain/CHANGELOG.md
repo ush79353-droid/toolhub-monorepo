@@ -1,3 +1,7 @@
+## 2026-12-05 — RAM Latency Calculator
+
+Screenshot-first Everyday Life tool (RamLatencyCalculator, slug ram-latency-calculator, catalog 6af46f19a27d8d1d4e990d80, pillar null). CAS ns from MT/s+CL; optional timings; bandwidth. Lint+unit (14); no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — RAID Calculator
 
 Screenshot-first Everyday Life tool (RaidCalculator, slug raid-calculator, catalog 6af46f19a27d8d1d4e990d7f, pillar null). RAID 0/1/5/6/10/0+1/50/60/1E/JBOD; TB/TiB; SVG diagrams. Lint+unit (14); no full Next build. Mongo assign; **indexable false**.
