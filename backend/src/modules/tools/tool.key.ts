@@ -1465,6 +1465,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'WellVolumeCalculator',
   'AudiobookSpeedCalculator',
   'PlaybackSpeedCalculator',
+  'ScreenRatioCalculator',
   'OlgaTokarczukBooksCalculator',
   'ReadingTimeCalculator',
   'ReadingSpeedCalculator',

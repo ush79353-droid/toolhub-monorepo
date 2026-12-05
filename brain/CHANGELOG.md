@@ -1,3 +1,7 @@
+## 2026-12-05 — Screen Ratio Calculator
+
+Screenshot-first Everyday Life tool (`ScreenRatioCalculator`, slug `screen-ratio-calculator`, catalog `6af46f19a27d8d1d4e990e19`, pillar null). Measure W×H → GCD simplify + decimal + closest standard (never replaces actual; 2560×1080 → 64:27 ≈21:9); preset fill for missing side; HD/FHD both 16:9; custom; SVG diagram; units px/in/cm/mm; guide/TOC/FAQs. Fixture 1920×1080→16:9; 1024×768→4:3; 3840×1080→32:9. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-04 — Portrait Aspect Ratio Calculator
 
 Screenshot-first Everyday Life tool (`PortraitAspectRatioCalculator`, slug `portrait-aspect-ratio-calculator`, catalog `6af46f18a27d8d1d4e990ce1`, Aspect Ratio Calculator pillar `6af451d4a27d8d1d4e98f9f9`). Radios 9:16 (default)/2:3/4:5/3:2 + custom; lastEdited width/height sync; CSS aspect-ratio preview; units px/cm/mm/in; guide/TOC/FAQs. Fixture 1080→1920 @9:16; 1000→1500 @2:3; 1080→1350 @4:5; 1200→800 @3:2; custom 7:10 700→1000. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

@@ -8912,6 +8912,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PlaybackSpeedCalculator,
     })),
   ),
+  ScreenRatioCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/screen-ratio/ScreenRatioCalculator'
+    ).then((mod) => ({
+      default: mod.ScreenRatioCalculator,
+    })),
+  ),
   OlgaTokarczukBooksCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/olga-tokarczuk-books/OlgaTokarczukBooksCalculator'

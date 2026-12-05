@@ -2398,6 +2398,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/audiobook-speed/detail'),
   PlaybackSpeedCalculator: () =>
     import('@/tools/calculators/playback-speed/detail'),
+  ScreenRatioCalculator: () =>
+    import('@/tools/calculators/screen-ratio/detail'),
   OlgaTokarczukBooksCalculator: () =>
     import('@/tools/calculators/olga-tokarczuk-books/detail'),
   ReadingTimeCalculator: () =>
