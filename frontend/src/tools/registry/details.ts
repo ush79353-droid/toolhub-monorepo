@@ -2,8 +2,14 @@ import type { ToolPageDetail } from '@/tools/page-detail';
 import { isRegisteredComponentKey, type RegisteredComponentKey } from './keys';
 
 const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: ToolPageDetail }>> = {
+  A1cHemoglobinCalculator: () =>
+    import('@/tools/calculators/a1c-hemoglobin/detail'),
+  AhiCalculator: () =>
+    import('@/tools/calculators/ahi-apnea-hypopnea/detail'),
   AfterTaxCostOfDebtCalculator: () =>
     import('@/tools/calculators/after-tax-cost-of-debt/detail'),
+  AldreteScoreCalculator: () =>
+    import('@/tools/calculators/aldrete-score/detail'),
   AltmanZScoreCalculator: () =>
     import('@/tools/calculators/altman-z-score/detail'),
   AnnuityCalculator: () =>
@@ -25,6 +31,48 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   AuditScoreCalculator: () => import('@/tools/calculators/audit-score/detail'),
   AutoLeaseCalculator: () => import('@/tools/calculators/auto-lease/detail'),
   AutoLoanCalculator: () => import('@/tools/calculators/auto-loan/detail'),
+  BasdaiScoreCalculator: () =>
+    import('@/tools/calculators/basdai-score/detail'),
+  BeightonScoreCalculator: () =>
+    import('@/tools/calculators/beighton-score/detail'),
+  BergBalanceTestCalculator: () =>
+    import('@/tools/calculators/berg-balance/detail'),
+  BloodSugarConverter: () =>
+    import('@/tools/calculators/blood-sugar-converter/detail'),
+  CentorMcIsaacCalculator: () =>
+    import('@/tools/calculators/centor-mcisaac/detail'),
+  CircadianRhythmCalculator: () =>
+    import('@/tools/calculators/circadian-rhythm/detail'),
+  DasiCalculator: () => import('@/tools/calculators/dasi/detail'),
+  DiabetesRiskCalculator: () =>
+    import('@/tools/calculators/diabetes-risk/detail'),
+  EasiScoreCalculator: () =>
+    import('@/tools/calculators/easi-score/detail'),
+  EpworthSleepinessScaleCalculator: () =>
+    import('@/tools/calculators/epworth-sleepiness/detail'),
+  EstimatedAverageGlucoseCalculator: () =>
+    import('@/tools/calculators/estimated-average-glucose/detail'),
+  FatigueSeverityScaleCalculator: () =>
+    import('@/tools/calculators/fatigue-severity/detail'),
+  FreeTestosteroneCalculator: () =>
+    import('@/tools/calculators/free-testosterone/detail'),
+  GlycemicIndexCalculator: () =>
+    import('@/tools/calculators/glycemic-index/detail'),
+  GlycemicLoadCalculator: () =>
+    import('@/tools/calculators/glycemic-load/detail'),
+  HomaIrCalculator: () => import('@/tools/calculators/homa-ir/detail'),
+  PediatricEpworthSleepinessScaleCalculator: () =>
+    import('@/tools/calculators/pediatric-epworth/detail'),
+  QuickiCalculator: () => import('@/tools/calculators/quicki/detail'),
+  RemSleepCalculator: () => import('@/tools/calculators/rem-sleep/detail'),
+  SleepCycleCalculator: () =>
+    import('@/tools/calculators/sleep-cycle/detail'),
+  SleepDebtCalculator: () => import('@/tools/calculators/sleep-debt/detail'),
+  SleepTimeCalculator: () => import('@/tools/calculators/sleep-time/detail'),
+  StopBangCalculator: () => import('@/tools/calculators/stop-bang/detail'),
+  WakeUpCalculator: () => import('@/tools/calculators/wake-up/detail'),
+  WarsawMethodCalculator: () =>
+    import('@/tools/calculators/warsaw-method/detail'),
   CageCalculator: () => import('@/tools/calculators/cage/detail'),
   CaliforniaOvertimeCalculator: () =>
     import('@/tools/calculators/california-overtime/detail'),
@@ -99,6 +147,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/newborn-hyperbilirubinemia/detail'),
   NihStrokeScaleCalculator: () =>
     import('@/tools/calculators/nih-stroke-scale/detail'),
+  NinetyMinuteSleepCycleCalculator: () =>
+    import('@/tools/calculators/ninety-minute-sleep-cycle/detail'),
   NntCalculator: () => import('@/tools/calculators/nnt/detail'),
   PackYearCalculator: () => import('@/tools/calculators/pack-year/detail'),
   PecarnCalculator: () => import('@/tools/calculators/pecarn/detail'),

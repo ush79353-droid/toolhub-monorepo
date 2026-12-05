@@ -15,6 +15,27 @@ function lazyTool(
  * The chunk loads when that tool is rendered.
  */
 const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolComponent>> = {
+  A1cHemoglobinCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/a1c-hemoglobin/A1cHemoglobinCalculator'
+    ).then((mod) => ({
+      default: mod.A1cHemoglobinCalculator,
+    })),
+  ),
+  AhiCalculator: lazyTool(() =>
+    import('@/tools/calculators/ahi-apnea-hypopnea/AhiCalculator').then(
+      (mod) => ({
+        default: mod.AhiCalculator,
+      }),
+    ),
+  ),
+  AldreteScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/aldrete-score/AldreteScoreCalculator').then(
+      (mod) => ({
+        default: mod.AldreteScoreCalculator,
+      }),
+    ),
+  ),
   AfterTaxCostOfDebtCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/after-tax-cost-of-debt/AfterTaxCostOfDebtCalculator'
@@ -95,6 +116,165 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
     import('@/tools/calculators/auto-loan/AutoLoanCalculator').then((mod) => ({
       default: mod.AutoLoanCalculator,
     })),
+  ),
+  BasdaiScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/basdai-score/BasdaiScoreCalculator').then(
+      (mod) => ({
+        default: mod.BasdaiScoreCalculator,
+      }),
+    ),
+  ),
+  BeightonScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/beighton-score/BeightonScoreCalculator').then(
+      (mod) => ({
+        default: mod.BeightonScoreCalculator,
+      }),
+    ),
+  ),
+  BergBalanceTestCalculator: lazyTool(() =>
+    import('@/tools/calculators/berg-balance/BergBalanceTestCalculator').then(
+      (mod) => ({
+        default: mod.BergBalanceTestCalculator,
+      }),
+    ),
+  ),
+  BloodSugarConverter: lazyTool(() =>
+    import(
+      '@/tools/calculators/blood-sugar-converter/BloodSugarConverter'
+    ).then((mod) => ({
+      default: mod.BloodSugarConverter,
+    })),
+  ),
+  CentorMcIsaacCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/centor-mcisaac/CentorMcIsaacCalculator'
+    ).then((mod) => ({
+      default: mod.CentorMcIsaacCalculator,
+    })),
+  ),
+  CircadianRhythmCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/circadian-rhythm/CircadianRhythmCalculator'
+    ).then((mod) => ({
+      default: mod.CircadianRhythmCalculator,
+    })),
+  ),
+  DasiCalculator: lazyTool(() =>
+    import('@/tools/calculators/dasi/DasiCalculator').then((mod) => ({
+      default: mod.DasiCalculator,
+    })),
+  ),
+  DiabetesRiskCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/diabetes-risk/DiabetesRiskCalculator'
+    ).then((mod) => ({
+      default: mod.DiabetesRiskCalculator,
+    })),
+  ),
+  EasiScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/easi-score/EasiScoreCalculator').then(
+      (mod) => ({
+        default: mod.EasiScoreCalculator,
+      }),
+    ),
+  ),
+  EpworthSleepinessScaleCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/epworth-sleepiness/EpworthSleepinessScaleCalculator'
+    ).then((mod) => ({
+      default: mod.EpworthSleepinessScaleCalculator,
+    })),
+  ),
+  EstimatedAverageGlucoseCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/estimated-average-glucose/EstimatedAverageGlucoseCalculator'
+    ).then((mod) => ({
+      default: mod.EstimatedAverageGlucoseCalculator,
+    })),
+  ),
+  FatigueSeverityScaleCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/fatigue-severity/FatigueSeverityScaleCalculator'
+    ).then((mod) => ({
+      default: mod.FatigueSeverityScaleCalculator,
+    })),
+  ),
+  FreeTestosteroneCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/free-testosterone/FreeTestosteroneCalculator'
+    ).then((mod) => ({
+      default: mod.FreeTestosteroneCalculator,
+    })),
+  ),
+  GlycemicIndexCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/glycemic-index/GlycemicIndexCalculator'
+    ).then((mod) => ({
+      default: mod.GlycemicIndexCalculator,
+    })),
+  ),
+  GlycemicLoadCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/glycemic-load/GlycemicLoadCalculator'
+    ).then((mod) => ({
+      default: mod.GlycemicLoadCalculator,
+    })),
+  ),
+  HomaIrCalculator: lazyTool(() =>
+    import('@/tools/calculators/homa-ir/HomaIrCalculator').then((mod) => ({
+      default: mod.HomaIrCalculator,
+    })),
+  ),
+  PediatricEpworthSleepinessScaleCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/pediatric-epworth/PediatricEpworthSleepinessScaleCalculator'
+    ).then((mod) => ({
+      default: mod.PediatricEpworthSleepinessScaleCalculator,
+    })),
+  ),
+  QuickiCalculator: lazyTool(() =>
+    import('@/tools/calculators/quicki/QuickiCalculator').then((mod) => ({
+      default: mod.QuickiCalculator,
+    })),
+  ),
+  RemSleepCalculator: lazyTool(() =>
+    import('@/tools/calculators/rem-sleep/RemSleepCalculator').then((mod) => ({
+      default: mod.RemSleepCalculator,
+    })),
+  ),
+  SleepCycleCalculator: lazyTool(() =>
+    import('@/tools/calculators/sleep-cycle/SleepCycleCalculator').then(
+      (mod) => ({
+        default: mod.SleepCycleCalculator,
+      }),
+    ),
+  ),
+  SleepDebtCalculator: lazyTool(() =>
+    import('@/tools/calculators/sleep-debt/SleepDebtCalculator').then((mod) => ({
+      default: mod.SleepDebtCalculator,
+    })),
+  ),
+  SleepTimeCalculator: lazyTool(() =>
+    import('@/tools/calculators/sleep-time/SleepTimeCalculator').then((mod) => ({
+      default: mod.SleepTimeCalculator,
+    })),
+  ),
+  StopBangCalculator: lazyTool(() =>
+    import('@/tools/calculators/stop-bang/StopBangCalculator').then((mod) => ({
+      default: mod.StopBangCalculator,
+    })),
+  ),
+  WakeUpCalculator: lazyTool(() =>
+    import('@/tools/calculators/wake-up/WakeUpCalculator').then((mod) => ({
+      default: mod.WakeUpCalculator,
+    })),
+  ),
+  WarsawMethodCalculator: lazyTool(() =>
+    import('@/tools/calculators/warsaw-method/WarsawMethodCalculator').then(
+      (mod) => ({
+        default: mod.WarsawMethodCalculator,
+      }),
+    ),
   ),
   CageCalculator: lazyTool(() =>
     import('@/tools/calculators/cage/CageCalculator').then((mod) => ({
@@ -378,6 +558,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       '@/tools/calculators/nih-stroke-scale/NihStrokeScaleCalculator'
     ).then((mod) => ({
       default: mod.NihStrokeScaleCalculator,
+    })),
+  ),
+  NinetyMinuteSleepCycleCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/ninety-minute-sleep-cycle/NinetyMinuteSleepCycleCalculator'
+    ).then((mod) => ({
+      default: mod.NinetyMinuteSleepCycleCalculator,
     })),
   ),
   NntCalculator: lazyTool(() =>

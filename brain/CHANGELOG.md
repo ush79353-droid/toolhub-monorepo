@@ -1,3 +1,7 @@
+## 2026-12-05 — Upload Time Calculator
+
+Screenshot-first Everyday Life tool (UploadTimeCalculator, slug upload-time-calculator, catalog 6af46f19a27d8d1d4e990ebc, pillar null). Binary file sizes (1024); decimal Kbps/Mbps/MB/s; time=binary-MB÷decimal-MB/s; H/M/S + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Streaming Bitrate Calculator
 
 Screenshot-first Everyday Life tool (StreamingBitrateCalculator, slug streaming-bitrate-calculator, catalog 6af46f19a27d8d1d4e990ebb, pillar null). Platform/resolution/FPS/A/V bitrate; Kbps internal; overhead% + 1.5× safety; suitability vs upload; recommendation table + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
@@ -41,6 +45,125 @@ Screenshot-first Everyday Life tool (RustDecayCalculator, slug rust-decay-calcul
 ## 2026-12-05 — Pyramid Block Calculator
 
 Screenshot-first Everyday Life tool (PyramidBlockCalculator, slug pyramid-block-calculator, catalog 6af46f19a27d8d1d4e990e8a, pillar null). Stepped square pyramid N=Σ(B−2i)²; nth layer; inventory → largest pointed fit; guide. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+## 2026-12-05 — Warsaw Method Calculator
+
+Shipped `/tools/warsaw-method-calculator` (`WarsawMethodCalculator`, Mongo `6af46f12a27d8d1d4e990354`): fat/protein FPU, carb-equivalent, insulin estimate, sourced bolus duration. Activated; **indexable** preserved false.
+
+## 2026-12-05 — Wake Up Calculator
+
+Shipped `/tools/wake-up-calculator` (`WakeUpCalculator`, Mongo `6af46f12a27d8d1d4e99035f`): bidirectional cycle wake/bedtimes + optional Shen panel. Activated; **indexable** preserved false.
+
+## 2026-12-05 — STOP-BANG Calculator
+
+Shipped `/tools/stop-bang-calculator` (`StopBangCalculator`, Mongo `6af46f12a27d8d1d4e99035e`): Chung STOP-Bang 0–8 OSA screening with BMI. Activated; **indexable** preserved false.
+
+## 2026-12-05 — Sleep Time Calculator
+
+Shipped `/tools/sleep-time-calculator` (`SleepTimeCalculator`, Mongo `6af46f12a27d8d1d4e99035d`): bedtime suggestions from wake + latency + cycles. Activated; **indexable** preserved false.
+
+## 2026-12-05 — Sleep Debt Calculator
+
+Shipped `/tools/sleep-debt-calculator` (`SleepDebtCalculator`, Mongo `6af46f12a27d8d1d4e99035c`): Mon–Sun durations, desired sleep default 7.5 h, weekly debt/surplus, overnight bedtime helper. Activated; **indexable** preserved false.
+
+## 2026-12-04 — Sleep Cycle Calculator
+
+Shipped `/tools/sleep-cycle-calculator` (`SleepCycleCalculator`, Mongo `6af46f12a27d8d1d4e99035b`): bidirectional bedtime/wake cycle suggestions. Activated; **indexable** preserved false.
+
+## 2026-12-04 — REM Sleep Calculator
+
+Shipped `/tools/rem-sleep-calculator` (`RemSleepCalculator`, Mongo `6af46f12a27d8d1d4e99035a`): average-cycle wake + illustrative REM-end markers. Activated; **indexable** preserved false.
+
+## 2026-12-04 — QUICKI Calculator
+
+Shipped `/tools/quicki-calculator` (`QuickiCalculator`, Mongo `6af46f12a27d8d1d4e990353`): Katz QUICKI from fasting insulin/glucose. Activated; **indexable** preserved false.
+
+## 2026-12-04 — Pediatric Epworth Sleepiness Scale
+
+Shipped `/tools/pediatric-epworth-sleepiness-scale-calculator` (`PediatricEpworthSleepinessScaleCalculator`, Mongo `6af46f12a27d8d1d4e990359`): ESS-CHAD eight situations 0–24. Activated; **indexable** preserved false.
+
+## 2026-12-04 — HOMA-IR Calculator
+
+Shipped `/tools/homa-ir-calculator-insulin-resistance` (`HomaIrCalculator`, Mongo `6af46f12a27d8d1d4e990352`): HOMA-IR + QUICKI from fasting labs. Activated; **indexable** preserved false.
+
+## 2026-12-04 — Glycemic Load Calculator
+
+Shipped `/tools/glycemic-load-calculator` (`GlycemicLoadCalculator`, Mongo `6af46f12a27d8d1d4e990351`): GL = GI × available carbs ÷ 100. Activated; **indexable** preserved false.
+
+## 2026-12-04 — Glycemic Index Calculator
+
+Shipped `/tools/glycemic-index-calculator` (`GlycemicIndexCalculator`, Mongo `6af46f12a27d8d1d4e990350`): curated GI food lookup with low/mid/high bands. Activated; **indexable** preserved false.
+
+## 2026-12-04 — Free Testosterone Calculator (Bioavailable)
+
+Shipped `/tools/free-testosterone-calculator-with-bioavailable-levels` (`FreeTestosteroneCalculator`, Mongo `6af46f12a27d8d1d4e990349`): Vermeulen 1999 free T + CBAT. Activated; **indexable** preserved false.
+
+## 2026-12-04 — Fatigue Severity Scale Calculator
+
+Shipped `/tools/fatigue-severity-scale-calculator` (`FatigueSeverityScaleCalculator`, Mongo `6af46f12a27d8d1d4e990348`): Krupp FSS nine items mean 1–7 (+ total). Activated; **indexable** preserved false.
+
+## 2026-12-04 — Estimated Average Glucose Calculator
+
+Shipped `/tools/estimated-average-glucose-calculator` (`EstimatedAverageGlucoseCalculator`, Mongo `6af46f12a27d8d1d4e99034f`): ADAG eAG↔HbA1c; diabetes Yes/No for context copy only. Activated; **indexable** preserved false.
+
+## 2026-12-04 — Epworth Sleepiness Scale Calculator
+
+Shipped `/tools/epworth-sleepiness-scale-calculator` (`EpworthSleepinessScaleCalculator`, Mongo `6af46f12a27d8d1d4e990358`): adult ESS eight situations 0–24 with educational daytime-sleepiness bands. Activated; **indexable** preserved false.
+
+## 2026-12-04 — EASI Score Calculator
+
+Shipped `/tools/easi-score-calculator` (`EasiScoreCalculator`, Mongo `6af46f12a27d8d1d4e990347`): Eczema Area and Severity Index 0–72 from four regions with age multipliers. Activated; **indexable** preserved false.
+
+## 2026-12-04 — Diabetes Risk Calculator
+
+Shipped `/tools/diabetes-risk-calculator` (`DiabetesRiskCalculator`, Mongo `6af46f12a27d8d1d4e99034d`): Stern 7.5-year logistic diabetes risk; BMI from height/weight. Activated; **indexable** preserved false.
+
+## 2026-12-04 — DASI Calculator (Duke Activity Status Index)
+
+Shipped `/tools/dasi-calculator-duke-activity-status-index` (`DasiCalculator`, Mongo `6af46f12a27d8d1d4e990346`): Hlatky 1989 twelve weighted activities; VO₂peak and METs. Activated; **indexable** preserved false.
+
+## 2026-12-04 — Circadian Rhythm Calculator
+
+Shipped `/tools/circadian-rhythm-calculator` (`CircadianRhythmCalculator`, Mongo `6af46f12a27d8d1d4e990357`): bedtime suggestions from wake time + latency + cycles (default 90). Sleep-timing only. Activated; **indexable** preserved false.
+
+## 2026-12-04 — Centor Score Calculator (Modified/McIsaac)
+
+Shipped `/tools/centor-score-calculator-modifiedmcisaac` (`CentorMcIsaacCalculator`, Mongo `6af46f12a27d8d1d4e990345`): McIsaac modified Centor (−1 to 5); educational prediction rule. Activated; **indexable** preserved false.
+
+## 2026-12-04 — Blood Sugar Converter
+
+Shipped `/tools/blood-sugar-converter` (`BloodSugarConverter`, Mongo `6af46f12a27d8d1d4e99034c`): two-way mg/dL↔mmol/L using ×18.018; unit-switch preserves quantity. Activated; **indexable** preserved false.
+
+## 2026-12-04 — Berg Balance Test Calculator
+
+Shipped `/tools/berg-balance-test-calculator` (`BergBalanceTestCalculator`, Mongo `6af46f12a27d8d1d4e990344`): 14 Berg tasks × 0–4 = 0–56; educational fall-risk bands; total only when complete. Activated; **indexable** preserved false.
+
+## 2026-12-04 — Beighton Score Calculator
+
+Shipped `/tools/beighton-score-calculator` (`BeightonScoreCalculator`, Mongo `6af46f12a27d8d1d4e990343`): nine binary Beighton maneuvers (0–9); Yes/No distinct from unanswered; ≥4 educational note; age/criteria disclaimer. Activated; **indexable** preserved false.
+
+## 2026-12-04 — BASDAI Score Calculator
+
+Shipped `/tools/basdai-score-calculator` (`BasdaiScoreCalculator`, Mongo `6af46f12a27d8d1d4e990342`): Garrett et al. 1994 BASDAI = (Q1+Q2+Q3+Q4+(Q5+Q6)/2)/5; six 0–10 selects; ≥4 educational note. Activated; **indexable** preserved false.
+
+## 2026-12-04 — Aldrete Score Calculator
+
+Shipped `/tools/aldrete-score-calculator` (`AldreteScoreCalculator`, Mongo `6af46f12a27d8d1d4e990341`): original 1970 color-based five-category recovery score (0–10), not SpO₂-modified; live selects; discharge disclaimer. Activated; **indexable** preserved false.
+
+## 2026-12-04 — AHI Calculator (Apnea-Hypopnea Index)
+
+Shipped `/tools/ahi-calculator-apnea-hypopnea-index` (`AhiCalculator`, Mongo `6af46f12a27d8d1d4e990356`): AHI from apnea/hypopnea counts and sleep hours+minutes, adult educational OSA bands, live auto-calc, URL-only share. Activated; **indexable** preserved false. Fixture 20+10 over 6 h → 5 events/h. Source: NCBI NBK563147 / AASM adult thresholds.
+
+## 2026-12-04 — A1c Calculator (HbA1c ↔ eAG)
+
+Shipped `/tools/a1c-calculator-hemoglobin-a1c-to-average-blood-sugar` (`A1cHemoglobinCalculator`, Mongo `6af46f12a27d8d1d4e99034b`): ADAG two-way conversion, mg/dL|mmol/L, ADA educational bands, live auto-calc, URL-only share. Activated; **indexable** preserved false. Fixture A1c 7% → 154 mg/dL.
+
+## 2026-12-04 — 90 Minute Sleep Cycle Calculator
+
+Shipped `/tools/90-minute-sleep-cycle-calculator` (`NinetyMinuteSleepCycleCalculator`, Mongo `6af46f12a27d8d1d4e990355`): dual bedtime/wake suggestion panels (3–6 cycles), 15-minute latency default, optional custom cycle lengths, collapsed Shen 2016 nighttime mortality association (not from cycle math), live auto-calc, ActionsBar reload, URL-only share. Activated `isDeveloped/isActive`; **indexable** preserved false. Fixture 23:00+15+5×90 → 06:45.
+
+## 2026-12-04 — Lock tool-detail UI rules into standards for new tools
+
+Synced stale Reset/full-width Calculate language out of `TOOL_DETAIL_PAGE_STANDARDS.md` and added Calculate/ActionsBar/guide-card checks to `NEW_TOOL_DEVELOPMENT_PLAYBOOK.md` Definition of Done so future calculators inherit the Dec 2026 detail-page cleanup.
 
 ## 2026-12-05 — Pokémon Go Candy Calculator
 

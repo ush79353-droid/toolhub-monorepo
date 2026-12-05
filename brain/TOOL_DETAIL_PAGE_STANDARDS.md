@@ -147,14 +147,15 @@ Exactly **one** page H1 (tool name). SEO title may differ (admin metadata).
 - Guide article sections / FAQs / TOC ids
 - Validation copy
 
-### Form control conventions (Loan-verified)
+### Form control conventions (Loan-verified shell; CTA rules locked 2026-12)
 
-- Control height: `h-11` (inputs, selects, Calculate/Reset)
+- Control height: `h-11` (inputs, selects, Calculate when present)
 - Affixed currency/unit fields: `h-11` flex row, muted affix `bg-muted/50`
-- Primary Calculate: `h-11 flex-1 bg-primary font-medium text-white`
-- Reset: `h-11` outline
+- Primary Calculate (when the tool uses an explicit submit): compact left-aligned `h-11 min-w-[8.5rem] rounded-xl bg-primary px-5 text-sm font-semibold text-white` — **not** `flex-1` / full-width, no Calculator icon. Live/auto-calc tools may omit Calculate entirely when the reference does.
+- **No form Reset / Clear** beside Calculate. Reset is only ActionsBar **Reload calculator**. Do not invent a second Clear/Reset strip.
+- Actions strip: shared `CalculatorActionsBar` only (Copy / Share / Reload / Write feedback + Yes/No) — mount on the calculator card host.
 - Panel body: `space-y-4 p-4 sm:p-5`
-- Header row: Embed + currency on the right (keeps left/right cards top-aligned)
+- Header row: Embed (when public embed enabled) + currency on the right when justified (keeps left/right cards top-aligned)
 
 Do **not** force loan fields onto unrelated tools. Do **reuse** heights, labels, cards, and shared primitives.
 
