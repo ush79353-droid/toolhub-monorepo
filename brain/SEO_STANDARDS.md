@@ -46,10 +46,9 @@ Admin SEO UI does **not** expose robots directives or sitemap fields. Public rob
 ## 6. Crawl surfaces
 
 - `frontend/src/app/robots.ts` — allow public site; disallow `/admin/`, `/api/`, `/embed/`.
-- `/sitemap.xml` is a sitemap index. The first file is `/sitemap/static.xml`: fixed pages in `frontend/src/config/static-sitemap.ts` (their `lastModified` is stored there) plus each active category hub.
-- Each active category with eligible tools is `/sitemap/{categorySlug}.xml`. That file lists the category's tool URLs (tools with no pillar) and then each pillar sitemap. There is no separate `tools.xml`.
-- A pillar file lists that pillar's tool URLs (tools with no subpillar) and then each subpillar sitemap. A subpillar file lists only its tool URLs. When a file lists tool URLs, the main index also lists the child sitemap files so those files stay reachable.
-- Do not add a tool slug to a sitemap file. A tool is included only when `isActive`, `indexable`, and `sitemapInclude` are on, a `SeoDraft` is `published`, and its component is registered. A tool with no pillar stays in its category file. A tool with no subpillar stays in its pillar file.
+- `/sitemap.xml` is the only sitemap index. The first file is `/sitemap/static.xml`: fixed pages in `frontend/src/config/static-sitemap.ts` (their `lastModified` is stored there) plus each active category hub.
+- Each active category with eligible tools is `/sitemap/{categorySlug}.xml`. That file is a urlset of every eligible tool URL in the category, including tools under a pillar or subpillar. It does not point at another sitemap. Google rejects a sitemap index that references another sitemap index.
+- Do not add a tool slug to a sitemap file. A tool is included only when `isActive`, `indexable`, and `sitemapInclude` are on, a `SeoDraft` is `published`, and its component is registered.
 - **Site-wide indexing kill switch:** `SITE_ALLOW_INDEXING` must be exactly `true` to allow crawling. When unset/false: `robots.txt` is `Disallow: /`, and a production sitemap is empty. `next dev` still renders the sitemap on localhost so the files can be checked. Root and tool meta stay `noindex,nofollow` until the flag is on.
 
 ## 7. Cache Policy
@@ -76,6 +75,9 @@ Finance SEO campaigns store drafts in `SeoCampaign` / `SeoDraft`. Nothing is pub
 
 - DataForSEO supplies keyword and SERP facts. OpenAI drafts copy. The server rejects a primary keyword that was not in the DataForSEO list.
 - Publish writes `metaTitle`, `metaDescription`, `keywords`, matching Open Graph and Twitter title/description, and `includeFaqSchema`. It does not write `isActive`, `indexable`, `isDeveloped`, `embedEnabled`, or `componentKey`.
+- A drafted `metaTitle` is the tool name plus the exact suffix ` | Omega Calculators`, and the whole title is at most 70 characters.
+- `articleMarkdown` opens with a level-2 heading (`## Short introduction` when that section exists). Every section the table of contents should list is its own `##` heading. Bold text is not a heading.
+- A supplied size chart is titled `## Size chart`. A lookup table is titled `## Reference table`. When the source has neither, those headings are omitted and the article does not mention them or write N/A. Worked-example figures (EMI, totals) are `### Calculation results` under `## Worked example`. Do not combine those names. A sentence may sit between that heading and the table. A table under a heading that does not name it is rejected. Calculation results are a table only when the example has more than one result or a variation of results. One result stays a sentence or bullets, with no Calculation results heading. The draft prompt lists the blocking checks so the model writes against them. Regenerate sends the current blocking checks, any editor note from the draft page, and the previous article with the next generation. Every real cell is filled; a blank cell or a placeholder such as "months ()" is rejected. A continuation row of "..." is allowed. A section does not switch from a numbered list to bullets; a new heading comes first.
 - `/tools/[slug]` renders `PublishedGuideArticle` only when a published draft exists. Otherwise the calculator file guide stays.
 - `/admin/seo` remains the non-saving site preview. Campaigns live at `/admin/seo-campaigns`.
 

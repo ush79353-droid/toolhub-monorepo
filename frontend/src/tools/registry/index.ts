@@ -2564,6 +2564,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HexadecimalConverter,
     })),
   ),
+  DecimalTimeConverter: lazyTool(() =>
+    import('@/tools/calculators/decimal-time/DecimalTimeConverter').then((mod) => ({
+      default: mod.DecimalTimeConverter,
+    })),
+  ),
   DecimalToHexConverter: lazyTool(() =>
     import('@/tools/calculators/decimal-to-hexadecimal/DecimalToHexCalculator').then((mod) => ({
       default: mod.DecimalToHexConverter,
@@ -3084,6 +3089,20 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CmToMmConverter,
     })),
   ),
+  CmToMmRingSizeConverter: lazyTool(() =>
+    import(
+      '@/tools/calculators/cm-to-mm-ring-size/CmToMmRingSizeConverter'
+    ).then((mod) => ({
+      default: mod.CmToMmRingSizeConverter,
+    })),
+  ),
+  CmToRingSizeConverter: lazyTool(() =>
+    import(
+      '@/tools/calculators/cm-to-ring-size/CmToRingSizeConverter'
+    ).then((mod) => ({
+      default: mod.CmToRingSizeConverter,
+    })),
+  ),
   CubicFeetToCubicMetersConverter: lazyTool(() =>
     import(
       '@/tools/calculators/cubic-feet-to-cubic-meters/CubicFeetToCubicMetersConverter'
@@ -3363,6 +3382,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.InchToMeterCalculator,
     })),
   ),
+  InchesToRingSizeConverter: lazyTool(() =>
+    import(
+      '@/tools/calculators/inches-to-ring-size/InchesToRingSizeConverter'
+    ).then((mod) => ({
+      default: mod.InchesToRingSizeConverter,
+    })),
+  ),
   InchesToYardConversion: lazyTool(() =>
     import('@/tools/calculators/inches-to-yards/InchesToYardsConverter').then((mod) => ({
       default: mod.InchesToYardsConverter,
@@ -3561,6 +3587,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
   MmToMConversion: lazyTool(() =>
     import('@/tools/calculators/mm-to-m/MmToMConversion').then((mod) => ({
       default: mod.MmToMConversion,
+    })),
+  ),
+  MmToRingSizeConverter: lazyTool(() =>
+    import(
+      '@/tools/calculators/mm-to-ring-size/MmToRingSizeConverter'
+    ).then((mod) => ({
+      default: mod.MmToRingSizeConverter,
     })),
   ),
   MillisecondsConverter: lazyTool(() =>
@@ -6755,9 +6788,23 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.FlightRadiationCalculator,
     })),
   ),
+  FuelConsumptionCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/fuel-consumption/FuelConsumptionCalculator'
+    ).then((mod) => ({
+      default: mod.FuelConsumptionCalculator,
+    })),
+  ),
   FuelCostCalculator: lazyTool(() =>
     import('@/tools/calculators/fuel-cost/FuelCostCalculator').then((mod) => ({
       default: mod.FuelCostCalculator,
+    })),
+  ),
+  FuelDistanceCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/fuel-distance/FuelDistanceCalculator'
+    ).then((mod) => ({
+      default: mod.FuelDistanceCalculator,
     })),
   ),
   FuelInjectorCalculator: lazyTool(() =>
@@ -6765,6 +6812,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       '@/tools/calculators/fuel-injector/FuelInjectorCalculator'
     ).then((mod) => ({
       default: mod.FuelInjectorCalculator,
+    })),
+  ),
+  FuelMileageCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/fuel-mileage/FuelMileageCalculator'
+    ).then((mod) => ({
+      default: mod.FuelMileageCalculator,
     })),
   ),
   FuelPumpCalculator: lazyTool(() =>
@@ -8146,6 +8200,1466 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       '@/tools/calculators/helium-balloons/HeliumBalloonsCalculator'
     ).then((mod) => ({
       default: mod.HeliumBalloonsCalculator,
+    })),
+  ),
+  ItalicTextGenerator: lazyTool(() =>
+    import('@/tools/calculators/italic-text/ItalicTextGenerator').then(
+      (mod) => ({
+        default: mod.ItalicTextGenerator,
+      })
+    ),
+  ),
+  LordOfTheRingsCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/lord-of-the-rings/LordOfTheRingsCalculator'
+    ).then((mod) => ({
+      default: mod.LordOfTheRingsCalculator,
+    })),
+  ),
+  NatoPhoneticAlphabetTranslator: lazyTool(() =>
+    import(
+      '@/tools/calculators/nato-phonetic/NatoPhoneticTranslator'
+    ).then((mod) => ({
+      default: mod.NatoPhoneticTranslator,
+    })),
+  ),
+  StarWarsMarathonCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/star-wars-marathon/StarWarsMarathonCalculator'
+    ).then((mod) => ({
+      default: mod.StarWarsMarathonCalculator,
+    })),
+  ),
+  PigLatinTranslator: lazyTool(() =>
+    import(
+      '@/tools/calculators/pig-latin/PigLatinTranslator'
+    ).then((mod) => ({
+      default: mod.PigLatinTranslator,
+    })),
+  ),
+  PodcastDeadTimeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/podcast-dead-time/PodcastDeadTimeCalculator'
+    ).then((mod) => ({
+      default: mod.PodcastDeadTimeCalculator,
+    })),
+  ),
+  QuarantineSilverLiningCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/quarantine-silver-lining/QuarantineSilverLiningCalculator'
+    ).then((mod) => ({
+      default: mod.QuarantineSilverLiningCalculator,
+    })),
+  ),
+  SocialMediaTimeAlternativesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/social-media-time-alternatives/SocialMediaTimeAlternativesCalculator'
+    ).then((mod) => ({
+      default: mod.SocialMediaTimeAlternativesCalculator,
+    })),
+  ),
+  TentSizeCalculator: lazyTool(() =>
+    import('@/tools/calculators/tent-size/TentSizeCalculator').then((mod) => ({
+      default: mod.TentSizeCalculator,
+    })),
+  ),
+  TikTokTimeAlternativesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/tiktok-time-alternatives/TikTokTimeAlternativesCalculator'
+    ).then((mod) => ({
+      default: mod.TikTokTimeAlternativesCalculator,
+    })),
+  ),
+  WitcherCalculator: lazyTool(() =>
+    import('@/tools/calculators/the-witcher/WitcherCalculator').then((mod) => ({
+      default: mod.WitcherCalculator,
+    })),
+  ),
+  TVAlternativesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/tv-alternatives/TVAlternativesCalculator'
+    ).then((mod) => ({
+      default: mod.TVAlternativesCalculator,
+    })),
+  ),
+  TVSeriesDurationCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/tv-series-duration/TVSeriesDurationCalculator'
+    ).then((mod) => ({
+      default: mod.TVSeriesDurationCalculator,
+    })),
+  ),
+  UnderlineTextGenerator: lazyTool(() =>
+    import(
+      '@/tools/calculators/underline-text/UnderlineTextGenerator'
+    ).then((mod) => ({
+      default: mod.UnderlineTextGenerator,
+    })),
+  ),
+  UpsideDownTextGenerator: lazyTool(() =>
+    import(
+      '@/tools/calculators/upside-down-text/UpsideDownTextGenerator'
+    ).then((mod) => ({
+      default: mod.UpsideDownTextGenerator,
+    })),
+  ),
+  YesOrNoGenerator: lazyTool(() =>
+    import('@/tools/calculators/yes-or-no/YesOrNoGenerator').then((mod) => ({
+      default: mod.YesOrNoGenerator,
+    })),
+  ),
+  BathVsShowerCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/bath-vs-shower/BathVsShowerCalculator'
+    ).then((mod) => ({
+      default: mod.BathVsShowerCalculator,
+    })),
+  ),
+  BeautyProductsCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/beauty-products/BeautyProductsCalculator'
+    ).then((mod) => ({
+      default: mod.BeautyProductsCalculator,
+    })),
+  ),
+  CoronavirusMaskCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/coronavirus-mask/CoronavirusMaskCalculator'
+    ).then((mod) => ({
+      default: mod.CoronavirusMaskCalculator,
+    })),
+  ),
+  HairGrowthCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/hair-growth/HairGrowthCalculator'
+    ).then((mod) => ({
+      default: mod.HairGrowthCalculator,
+    })),
+  ),
+  ShowerCostCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/shower-cost/ShowerCostCalculator'
+    ).then((mod) => ({
+      default: mod.ShowerCostCalculator,
+    })),
+  ),
+  SunscreenCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/sunscreen/SunscreenCalculator'
+    ).then((mod) => ({
+      default: mod.SunscreenCalculator,
+    })),
+  ),
+  ToiletPaperCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/toilet-paper/ToiletPaperCalculator'
+    ).then((mod) => ({
+      default: mod.ToiletPaperCalculator,
+    })),
+  ),
+  ToiletPaperTariffCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/toilet-paper-tariff/ToiletPaperTariffCalculator'
+    ).then((mod) => ({
+      default: mod.ToiletPaperTariffCalculator,
+    })),
+  ),
+  ToothpasteCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/toothpaste/ToothpasteCalculator'
+    ).then((mod) => ({
+      default: mod.ToothpasteCalculator,
+    })),
+  ),
+  EightHourShiftCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/eight-hour-shift/EightHourShiftCalculator'
+    ).then((mod) => ({
+      default: mod.EightHourShiftCalculator,
+    })),
+  ),
+  AddTimeCalculator: lazyTool(() =>
+    import('@/tools/calculators/add-time/AddTimeCalculator').then((mod) => ({
+      default: mod.AddTimeCalculator,
+    })),
+  ),
+  AgeCalculator: lazyTool(() =>
+    import('@/tools/calculators/age/AgeCalculator').then((mod) => ({
+      default: mod.AgeCalculator,
+    })),
+  ),
+  AgeInDaysCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/age-in-days/AgeInDaysCalculator'
+    ).then((mod) => ({
+      default: mod.AgeInDaysCalculator,
+    })),
+  ),
+  AgeInHoursCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/age-in-hours/AgeInHoursCalculator'
+    ).then((mod) => ({
+      default: mod.AgeInHoursCalculator,
+    })),
+  ),
+  AgeInMinutesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/age-in-minutes/AgeInMinutesCalculator'
+    ).then((mod) => ({
+      default: mod.AgeInMinutesCalculator,
+    })),
+  ),
+  AgeInMonthsCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/age-in-months/AgeInMonthsCalculator'
+    ).then((mod) => ({
+      default: mod.AgeInMonthsCalculator,
+    })),
+  ),
+  AgeInSecondsCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/age-in-seconds/AgeInSecondsCalculator'
+    ).then((mod) => ({
+      default: mod.AgeInSecondsCalculator,
+    })),
+  ),
+  AgeInWeeksCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/age-in-weeks/AgeInWeeksCalculator'
+    ).then((mod) => ({
+      default: mod.AgeInWeeksCalculator,
+    })),
+  ),
+  AgeInYearsCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/age-in-years/AgeInYearsCalculator'
+    ).then((mod) => ({
+      default: mod.AgeInYearsCalculator,
+    })),
+  ),
+  AgeInYearsMonthsAndDaysCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/age-in-years-months-and-days/AgeInYearsMonthsAndDaysCalculator'
+    ).then((mod) => ({
+      default: mod.AgeInYearsMonthsAndDaysCalculator,
+    })),
+  ),
+  AgeOnOtherPlanetsCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/age-on-other-planets/AgeOnOtherPlanetsCalculator'
+    ).then((mod) => ({
+      default: mod.AgeOnOtherPlanetsCalculator,
+    })),
+  ),
+  AiJobRiskCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/ai-job-risk/AiJobRiskCalculator'
+    ).then((mod) => ({
+      default: mod.AiJobRiskCalculator,
+    })),
+  ),
+  AngleOfImpactCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/angle-of-impact/AngleOfImpactCalculator'
+    ).then((mod) => ({
+      default: mod.AngleOfImpactCalculator,
+    })),
+  ),
+  AgeDifferenceCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/age-difference/AgeDifferenceCalculator'
+    ).then((mod) => ({
+      default: mod.AgeDifferenceCalculator,
+    })),
+  ),
+  AnniversaryCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/anniversary/AnniversaryCalculator'
+    ).then((mod) => ({
+      default: mod.AnniversaryCalculator,
+    })),
+  ),
+  AquariumCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/aquarium/AquariumCalculator'
+    ).then((mod) => ({
+      default: mod.AquariumCalculator,
+    })),
+  ),
+  BabyAgeCalculator: lazyTool(() =>
+    import('@/tools/calculators/baby-age/BabyAgeCalculator').then((mod) => ({
+      default: mod.BabyAgeCalculator,
+    })),
+  ),
+  BcToAdCalculator: lazyTool(() =>
+    import('@/tools/calculators/bc-to-ad/BcToAdCalculator').then((mod) => ({
+      default: mod.BcToAdCalculator,
+    })),
+  ),
+  BirthFromDeathDateCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/birth-from-death-date/BirthFromDeathDateCalculator'
+    ).then((mod) => ({
+      default: mod.BirthFromDeathDateCalculator,
+    })),
+  ),
+  BirthYearCalculator: lazyTool(() =>
+    import('@/tools/calculators/birth-year/BirthYearCalculator').then(
+      (mod) => ({
+        default: mod.BirthYearCalculator,
+      }),
+    ),
+  ),
+  BirthdayCalculator: lazyTool(() =>
+    import('@/tools/calculators/birthday/BirthdayCalculator').then((mod) => ({
+      default: mod.BirthdayCalculator,
+    })),
+  ),
+  BirthdayCountdownCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/birthday-countdown/BirthdayCountdownCalculator'
+    ).then((mod) => ({
+      default: mod.BirthdayCountdownCalculator,
+    })),
+  ),
+  HalfBirthdayCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/half-birthday/HalfBirthdayCalculator'
+    ).then((mod) => ({
+      default: mod.HalfBirthdayCalculator,
+    })),
+  ),
+  HeadphonePowerCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/headphone-power/HeadphonePowerCalculator'
+    ).then((mod) => ({
+      default: mod.HeadphonePowerCalculator,
+    })),
+  ),
+  HourCountdownCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/hour-countdown/HourCountdownCalculator'
+    ).then((mod) => ({
+      default: mod.HourCountdownCalculator,
+    })),
+  ),
+  HoursCalculator: lazyTool(() =>
+    import('@/tools/calculators/hours/HoursCalculator').then((mod) => ({
+      default: mod.HoursCalculator,
+    })),
+  ),
+  HoursAndMinutesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/hours-and-minutes/HoursAndMinutesCalculator'
+    ).then((mod) => ({
+      default: mod.HoursAndMinutesCalculator,
+    })),
+  ),
+  HoursBetweenTwoTimesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/hours-between-two-times/HoursBetweenTwoTimesCalculator'
+    ).then((mod) => ({
+      default: mod.HoursBetweenTwoTimesCalculator,
+    })),
+  ),
+  HoursToDecimalCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/hours-to-decimal/HoursToDecimalCalculator'
+    ).then((mod) => ({
+      default: mod.HoursToDecimalCalculator,
+    })),
+  ),
+  HowManyDaysHaveIBeenAliveCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/how-many-days-alive/HowManyDaysHaveIBeenAliveCalculator'
+    ).then((mod) => ({
+      default: mod.HowManyDaysHaveIBeenAliveCalculator,
+    })),
+  ),
+  HowOldWasICalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/how-old-was-i/HowOldWasICalculator'
+    ).then((mod) => ({
+      default: mod.HowOldWasICalculator,
+    })),
+  ),
+  MinutesBetweenTwoTimesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/minutes-between-two-times/MinutesBetweenTwoTimesCalculator'
+    ).then((mod) => ({
+      default: mod.MinutesBetweenTwoTimesCalculator,
+    })),
+  ),
+  MonthsBetweenTwoDatesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/months-between-two-dates/MonthsBetweenTwoDatesCalculator'
+    ).then((mod) => ({
+      default: mod.MonthsBetweenTwoDatesCalculator,
+    })),
+  ),
+  NumberOfDaysCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/number-of-days/NumberOfDaysCalculator'
+    ).then((mod) => ({
+      default: mod.NumberOfDaysCalculator,
+    })),
+  ),
+  BusinessDaysCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/business-days/BusinessDaysCalculator'
+    ).then((mod) => ({
+      default: mod.BusinessDaysCalculator,
+    })),
+  ),
+  CaesarCipherShifterCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/caesar-cipher-shifter/CaesarCipherShifterCalculator'
+    ).then((mod) => ({
+      default: mod.CaesarCipherShifterCalculator,
+    })),
+  ),
+  WorkingDaysCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/working-days/WorkingDaysCalculator'
+    ).then((mod) => ({
+      default: mod.WorkingDaysCalculator,
+    })),
+  ),
+  YearsBetweenTwoDatesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/years-between-two-dates/YearsBetweenTwoDatesCalculator'
+    ).then((mod) => ({
+      default: mod.YearsBetweenTwoDatesCalculator,
+    })),
+  ),
+  AspectRatio1610Calculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/aspect-ratio-1610/AspectRatio1610Calculator'
+    ).then((mod) => ({
+      default: mod.AspectRatio1610Calculator,
+    })),
+  ),
+  AspectRatio169Calculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/aspect-ratio-169/AspectRatio169Calculator'
+    ).then((mod) => ({
+      default: mod.AspectRatio169Calculator,
+    })),
+  ),
+  AspectRatio43Calculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/aspect-ratio-43/AspectRatio43Calculator'
+    ).then((mod) => ({
+      default: mod.AspectRatio43Calculator,
+    })),
+  ),
+  CaratWeightCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/carat-weight/CaratWeightCalculator'
+    ).then((mod) => ({
+      default: mod.CaratWeightCalculator,
+    })),
+  ),
+  DiamondCaratCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/diamond-carat/DiamondCaratCalculator'
+    ).then((mod) => ({
+      default: mod.DiamondCaratCalculator,
+    })),
+  ),
+  DiamondWeightCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/diamond-weight/DiamondWeightCalculator'
+    ).then((mod) => ({
+      default: mod.DiamondWeightCalculator,
+    })),
+  ),
+  MmToCaratCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/mm-to-carat/MmToCaratCalculator'
+    ).then((mod) => ({
+      default: mod.MmToCaratCalculator,
+    })),
+  ),
+  CssAspectRatioCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/css-aspect-ratio/CssAspectRatioCalculator'
+    ).then((mod) => ({
+      default: mod.CssAspectRatioCalculator,
+    })),
+  ),
+  PixelAspectRatioCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/pixel-aspect-ratio/PixelAspectRatioCalculator'
+    ).then((mod) => ({
+      default: mod.PixelAspectRatioCalculator,
+    })),
+  ),
+  PortraitAspectRatioCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/portrait-aspect-ratio/PortraitAspectRatioCalculator'
+    ).then((mod) => ({
+      default: mod.PortraitAspectRatioCalculator,
+    })),
+  ),
+  CalendarCalculator: lazyTool(() =>
+    import('@/tools/calculators/calendar/CalendarCalculator').then((mod) => ({
+      default: mod.CalendarCalculator,
+    })),
+  ),
+  CalendarCountdownCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/calendar-countdown/CalendarCountdownCalculator'
+    ).then((mod) => ({
+      default: mod.CalendarCountdownCalculator,
+    })),
+  ),
+  ChronologicalAgeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/chronological-age/ChronologicalAgeCalculator'
+    ).then((mod) => ({
+      default: mod.ChronologicalAgeCalculator,
+    })),
+  ),
+  ClockDurationCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/clock-duration/ClockDurationCalculator'
+    ).then((mod) => ({
+      default: mod.ClockDurationCalculator,
+    })),
+  ),
+  CostOfHavingABabyCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/cost-of-having-a-baby/CostOfHavingABabyCalculator'
+    ).then((mod) => ({
+      default: mod.CostOfHavingABabyCalculator,
+    })),
+  ),
+  CostPerMileCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/cost-per-mile/CostPerMileCalculator'
+    ).then((mod) => ({
+      default: mod.CostPerMileCalculator,
+    })),
+  ),
+  PricePerAcreCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/price-per-acre/PricePerAcreCalculator'
+    ).then((mod) => ({
+      default: mod.PricePerAcreCalculator,
+    })),
+  ),
+  PricePerLinearFootCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/price-per-linear-foot/PricePerLinearFootCalculator'
+    ).then((mod) => ({
+      default: mod.PricePerLinearFootCalculator,
+    })),
+  ),
+  PricePerOunceCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/price-per-ounce/PricePerOunceCalculator'
+    ).then((mod) => ({
+      default: mod.PricePerOunceCalculator,
+    })),
+  ),
+  PricePerPoundCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/price-per-pound/PricePerPoundCalculator'
+    ).then((mod) => ({
+      default: mod.PricePerPoundCalculator,
+    })),
+  ),
+  PricePerRoundCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/price-per-round/PricePerRoundCalculator'
+    ).then((mod) => ({
+      default: mod.PricePerRoundCalculator,
+    })),
+  ),
+  PricePerSquareInchCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/price-per-square-inch/PricePerSquareInchCalculator'
+    ).then((mod) => ({
+      default: mod.PricePerSquareInchCalculator,
+    })),
+  ),
+  PricePerUnitCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/price-per-unit/PricePerUnitCalculator'
+    ).then((mod) => ({
+      default: mod.PricePerUnitCalculator,
+    })),
+  ),
+  PricePerWeightCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/price-per-weight/PricePerWeightCalculator'
+    ).then((mod) => ({
+      default: mod.PricePerWeightCalculator,
+    })),
+  ),
+  CostPerMinuteCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/cost-per-minute/CostPerMinuteCalculator'
+    ).then((mod) => ({
+      default: mod.CostPerMinuteCalculator,
+    })),
+  ),
+  CountHoursCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/count-hours/CountHoursCalculator'
+    ).then((mod) => ({
+      default: mod.CountHoursCalculator,
+    })),
+  ),
+  CountdownCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/countdown/CountdownCalculator'
+    ).then((mod) => ({
+      default: mod.CountdownCalculator,
+    })),
+  ),
+  DateCountdownCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/date-countdown/DateCountdownCalculator'
+    ).then((mod) => ({
+      default: mod.DateCountdownCalculator,
+    })),
+  ),
+  DateOfBirthCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/date-of-birth/DateOfBirthCalculator'
+    ).then((mod) => ({
+      default: mod.DateOfBirthCalculator,
+    })),
+  ),
+  DayCountdownCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/day-countdown/DayCountdownCalculator'
+    ).then((mod) => ({
+      default: mod.DayCountdownCalculator,
+    })),
+  ),
+  PregnancyCountdownCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/pregnancy-countdown/PregnancyCountdownCalculator'
+    ).then((mod) => ({
+      default: mod.PregnancyCountdownCalculator,
+    })),
+  ),
+  RetirementCountdownCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/retirement-countdown/RetirementCountdownCalculator'
+    ).then((mod) => ({
+      default: mod.RetirementCountdownCalculator,
+    })),
+  ),
+  VacationCountdownCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/vacation-countdown/VacationCountdownCalculator'
+    ).then((mod) => ({
+      default: mod.VacationCountdownCalculator,
+    })),
+  ),
+  NewYearCountdownCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/new-year-countdown/NewYearCountdownCalculator'
+    ).then((mod) => ({
+      default: mod.NewYearCountdownCalculator,
+    })),
+  ),
+  WeddingCountdownCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/wedding-countdown/WeddingCountdownCalculator'
+    ).then((mod) => ({
+      default: mod.WeddingCountdownCalculator,
+    })),
+  ),
+  DaysBetweenDatesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/days-between-dates/DaysBetweenDatesCalculator'
+    ).then((mod) => ({
+      default: mod.DaysBetweenDatesCalculator,
+    })),
+  ),
+  DaysOldCalculator: lazyTool(() =>
+    import('@/tools/calculators/days-old/DaysOldCalculator').then((mod) => ({
+      default: mod.DaysOldCalculator,
+    })),
+  ),
+  DaysUntilCalculator: lazyTool(() =>
+    import('@/tools/calculators/days-until/DaysUntilCalculator').then(
+      (mod) => ({
+        default: mod.DaysUntilCalculator,
+      })
+    ),
+  ),
+  DaysUntilDecemberCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/days-until-december/DaysUntilDecemberCalculator'
+    ).then((mod) => ({
+      default: mod.DaysUntilDecemberCalculator,
+    })),
+  ),
+  DaysUntilFallCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/days-until-fall/DaysUntilFallCalculator'
+    ).then((mod) => ({
+      default: mod.DaysUntilFallCalculator,
+    })),
+  ),
+  DaysUntilJuneCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/days-until-june/DaysUntilJuneCalculator'
+    ).then((mod) => ({
+      default: mod.DaysUntilJuneCalculator,
+    })),
+  ),
+  DaysUntilValentinesDayCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/days-until-valentines-day/DaysUntilValentinesDayCalculator'
+    ).then((mod) => ({
+      default: mod.DaysUntilValentinesDayCalculator,
+    })),
+  ),
+  ElapsedTimeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/elapsed-time/ElapsedTimeCalculator'
+    ).then((mod) => ({
+      default: mod.ElapsedTimeCalculator,
+    })),
+  ),
+  EvenParityBitCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/even-parity-bit/EvenParityBitCalculator'
+    ).then((mod) => ({
+      default: mod.EvenParityBitCalculator,
+    })),
+  ),
+  OddParityBitCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/odd-parity-bit/OddParityBitCalculator'
+    ).then((mod) => ({
+      default: mod.OddParityBitCalculator,
+    })),
+  ),
+  ParityCalculator: lazyTool(() =>
+    import('@/tools/calculators/parity/ParityCalculator').then((mod) => ({
+      default: mod.ParityCalculator,
+    })),
+  ),
+  GraduationByBirthdayCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/graduation-by-birthday/GraduationByBirthdayCalculator'
+    ).then((mod) => ({
+      default: mod.GraduationByBirthdayCalculator,
+    })),
+  ),
+  WhatGradeWasIInYearCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/what-grade-was-i-in-year/WhatGradeWasIInYearCalculator'
+    ).then((mod) => ({
+      default: mod.WhatGradeWasIInYearCalculator,
+    })),
+  ),
+  EuToUsShoeSizeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/eu-to-us-shoe-size/EuToUsShoeSizeCalculator'
+    ).then((mod) => ({
+      default: mod.EuToUsShoeSizeCalculator,
+    })),
+  ),
+  UkToUsShoeSizeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/uk-to-us-shoe-size/UkToUsShoeSizeCalculator'
+    ).then((mod) => ({
+      default: mod.UkToUsShoeSizeCalculator,
+    })),
+  ),
+  UsToEuShoeSizeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/us-to-eu-shoe-size/UsToEuShoeSizeCalculator'
+    ).then((mod) => ({
+      default: mod.UsToEuShoeSizeCalculator,
+    })),
+  ),
+  UsToUkShoeSizeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/us-to-uk-shoe-size/UsToUkShoeSizeCalculator'
+    ).then((mod) => ({
+      default: mod.UsToUkShoeSizeCalculator,
+    })),
+  ),
+  KoreanAgeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/korean-age/KoreanAgeCalculator'
+    ).then((mod) => ({
+      default: mod.KoreanAgeCalculator,
+    })),
+  ),
+  LeapYearCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/leap-year/LeapYearCalculator'
+    ).then((mod) => ({
+      default: mod.LeapYearCalculator,
+    })),
+  ),
+  LinearInchesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/linear-inches/LinearInchesCalculator'
+    ).then((mod) => ({
+      default: mod.LinearInchesCalculator,
+    })),
+  ),
+  LunarAgeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/lunar-age/LunarAgeCalculator'
+    ).then((mod) => ({
+      default: mod.LunarAgeCalculator,
+    })),
+  ),
+  MinuteCalculator: lazyTool(() =>
+    import('@/tools/calculators/minute/MinuteCalculator').then((mod) => ({
+      default: mod.MinuteCalculator,
+    })),
+  ),
+  MonthCalculator: lazyTool(() =>
+    import('@/tools/calculators/month/MonthCalculator').then((mod) => ({
+      default: mod.MonthCalculator,
+    })),
+  ),
+  MoonPhaseCalculator: lazyTool(() =>
+    import('@/tools/calculators/moon-phase/MoonPhaseCalculator').then((mod) => ({
+      default: mod.MoonPhaseCalculator,
+    })),
+  ),
+  PalindromeDateCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/palindrome-date/PalindromeDateCalculator'
+    ).then((mod) => ({
+      default: mod.PalindromeDateCalculator,
+    })),
+  ),
+  PictureFrameCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/picture-frame/PictureFrameCalculator'
+    ).then((mod) => ({
+      default: mod.PictureFrameCalculator,
+    })),
+  ),
+  ReverseTimeCalculator: lazyTool(() =>
+    import('@/tools/calculators/reverse-time/ReverseTimeCalculator').then(
+      (mod) => ({
+        default: mod.ReverseTimeCalculator,
+      })
+    ),
+  ),
+  SiderealTimeCalculator: lazyTool(() =>
+    import('@/tools/calculators/sidereal-time/SiderealTimeCalculator').then(
+      (mod) => ({
+        default: mod.SiderealTimeCalculator,
+      })
+    ),
+  ),
+  SubtractTimeCalculator: lazyTool(() =>
+    import('@/tools/calculators/subtract-time/SubtractTimeCalculator').then(
+      (mod) => ({
+        default: mod.SubtractTimeCalculator,
+      })
+    ),
+  ),
+  TimeAdderCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/time-adder/TimeAdderCalculator'
+    ).then((mod) => ({
+      default: mod.TimeAdderCalculator,
+    })),
+  ),
+  TimeBetweenDatesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/time-between-dates/TimeBetweenDatesCalculator'
+    ).then((mod) => ({
+      default: mod.TimeBetweenDatesCalculator,
+    })),
+  ),
+  TimeCalculator: lazyTool(() =>
+    import('@/tools/calculators/time/TimeCalculator').then((mod) => ({
+      default: mod.TimeCalculator,
+    }))
+  ),
+  TimeDifferenceCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/time-difference/TimeDifferenceCalculator'
+    ).then((mod) => ({
+      default: mod.TimeDifferenceCalculator,
+    })),
+  ),
+  TimeDurationCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/time-duration/TimeDurationCalculator'
+    ).then((mod) => ({
+      default: mod.TimeDurationCalculator,
+    })),
+  ),
+  TimeToDecimalCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/time-to-decimal/TimeToDecimalCalculator'
+    ).then((mod) => ({
+      default: mod.TimeToDecimalCalculator,
+    })),
+  ),
+  TimeToHoursCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/time-to-hours/TimeToHoursCalculator'
+    ).then((mod) => ({
+      default: mod.TimeToHoursCalculator,
+    })),
+  ),
+  TimeUntilCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/time-until/TimeUntilCalculator'
+    ).then((mod) => ({
+      default: mod.TimeUntilCalculator,
+    })),
+  ),
+  WeekCalculator: lazyTool(() =>
+    import('@/tools/calculators/week/WeekCalculator').then((mod) => ({
+      default: mod.WeekCalculator,
+    })),
+  ),
+  WellVolumeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/well-volume/WellVolumeCalculator'
+    ).then((mod) => ({
+      default: mod.WellVolumeCalculator,
+    })),
+  ),
+  AudiobookSpeedCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/audiobook-speed/AudiobookSpeedCalculator'
+    ).then((mod) => ({
+      default: mod.AudiobookSpeedCalculator,
+    })),
+  ),
+  PlaybackSpeedCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/playback-speed/PlaybackSpeedCalculator'
+    ).then((mod) => ({
+      default: mod.PlaybackSpeedCalculator,
+    })),
+  ),
+  ScreenRatioCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/screen-ratio/ScreenRatioCalculator'
+    ).then((mod) => ({
+      default: mod.ScreenRatioCalculator,
+    })),
+  ),
+  OlgaTokarczukBooksCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/olga-tokarczuk-books/OlgaTokarczukBooksCalculator'
+    ).then((mod) => ({
+      default: mod.OlgaTokarczukBooksCalculator,
+    })),
+  ),
+  ReadingTimeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/reading-time/ReadingTimeCalculator'
+    ).then((mod) => ({
+      default: mod.ReadingTimeCalculator,
+    })),
+  ),
+  ReadingSpeedCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/reading-speed/ReadingSpeedCalculator'
+    ).then((mod) => ({
+      default: mod.ReadingSpeedCalculator,
+    })),
+  ),
+  RecruitmentProcessDurationCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/recruitment-process-duration/RecruitmentProcessDurationCalculator'
+    ).then((mod) => ({
+      default: mod.RecruitmentProcessDurationCalculator,
+    })),
+  ),
+  BatteryChargeTimeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/battery-charge-time/BatteryChargeTimeCalculator'
+    ).then((mod) => ({
+      default: mod.BatteryChargeTimeCalculator,
+    })),
+  ),
+  DiaperCalculator: lazyTool(() =>
+    import('@/tools/calculators/diaper/DiaperCalculator').then((mod) => ({
+      default: mod.DiaperCalculator,
+    })),
+  ),
+  DndMoneyConversionCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/dnd-money-conversion/DndMoneyConversionCalculator'
+    ).then((mod) => ({
+      default: mod.DndMoneyConversionCalculator,
+    })),
+  ),
+  EncounterCalculator5e: lazyTool(() =>
+    import(
+      '@/tools/calculators/encounter-calculator-5e/EncounterCalculator5e'
+    ).then((mod) => ({
+      default: mod.EncounterCalculator5e,
+    })),
+  ),
+  EngagementRateCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/engagement-rate/EngagementRateCalculator'
+    ).then((mod) => ({
+      default: mod.EngagementRateCalculator,
+    })),
+  ),
+  FlagCalculatorUsa: lazyTool(() =>
+    import(
+      '@/tools/calculators/flag-calculator-usa/FlagCalculatorUsa'
+    ).then((mod) => ({
+      default: mod.FlagCalculatorUsa,
+    })),
+  ),
+  GenderPayGapCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/gender-pay-gap/GenderPayGapCalculator'
+    ).then((mod) => ({
+      default: mod.GenderPayGapCalculator,
+    })),
+  ),
+  ExpertVsFresherHiringCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/expert-vs-fresher-hiring/ExpertVsFresherHiringCalculator'
+    ).then((mod) => ({
+      default: mod.ExpertVsFresherHiringCalculator,
+    })),
+  ),
+  HpCalculator5e: lazyTool(() =>
+    import('@/tools/calculators/hp-calculator-5e/HpCalculator5e').then(
+      (mod) => ({
+        default: mod.HpCalculator5e,
+      }),
+    ),
+  ),
+  MatchedBettingCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/matched-betting/MatchedBettingCalculator'
+    ).then((mod) => ({
+      default: mod.MatchedBettingCalculator,
+    })),
+  ),
+  NaNoWriMoCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/nanowrimo/NaNoWriMoCalculator'
+    ).then((mod) => ({
+      default: mod.NaNoWriMoCalculator,
+    })),
+  ),
+  OxygenTankDurationCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/oxygen-tank-duration/OxygenTankDurationCalculator'
+    ).then((mod) => ({
+      default: mod.OxygenTankDurationCalculator,
+    })),
+  ),
+  PayGapCalculator: lazyTool(() =>
+    import('@/tools/calculators/pay-gap/PayGapCalculator').then((mod) => ({
+      default: mod.PayGapCalculator,
+    })),
+  ),
+  PertCalculator: lazyTool(() =>
+    import('@/tools/calculators/pert/PertCalculator').then((mod) => ({
+      default: mod.PertCalculator,
+    })),
+  ),
+  PizzaTipCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/pizza-tip/PizzaTipCalculator'
+    ).then((mod) => ({
+      default: mod.PizzaTipCalculator,
+    })),
+  ),
+  PointBuyCalculator5e: lazyTool(() =>
+    import(
+      '@/tools/calculators/point-buy-5e/PointBuyCalculator5e'
+    ).then((mod) => ({
+      default: mod.PointBuyCalculator5e,
+    })),
+  ),
+  PokerEvCalculator: lazyTool(() =>
+    import('@/tools/calculators/poker-ev/PokerEvCalculator').then((mod) => ({
+      default: mod.PokerEvCalculator,
+    })),
+  ),
+  PokerOddsCalculator: lazyTool(() =>
+    import('@/tools/calculators/poker-odds/PokerOddsCalculator').then(
+      (mod) => ({
+        default: mod.PokerOddsCalculator,
+      })
+    ),
+  ),
+  RoundsPerMinuteCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/rounds-per-minute/RoundsPerMinuteCalculator'
+    ).then((mod) => ({
+      default: mod.RoundsPerMinuteCalculator,
+    })),
+  ),
+  SaltDoughCalculator: lazyTool(() =>
+    import('@/tools/calculators/salt-dough/SaltDoughCalculator').then(
+      (mod) => ({
+        default: mod.SaltDoughCalculator,
+      })
+    ),
+  ),
+  SandboxCalculator: lazyTool(() =>
+    import('@/tools/calculators/sandbox/SandboxCalculator').then((mod) => ({
+      default: mod.SandboxCalculator,
+    })),
+  ),
+  DatingTheoryCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/dating-theory/DatingTheoryCalculator'
+    ).then((mod) => ({
+      default: mod.DatingTheoryCalculator,
+    })),
+  ),
+  StreamingRoyaltiesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/streaming-royalties/StreamingRoyaltiesCalculator'
+    ).then((mod) => ({
+      default: mod.StreamingRoyaltiesCalculator,
+    })),
+  ),
+  TipFromNetPriceCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/tip-from-net-price/TipFromNetPriceCalculator'
+    ).then((mod) => ({
+      default: mod.TipFromNetPriceCalculator,
+    })),
+  ),
+  AntipodeCalculator: lazyTool(() =>
+    import('@/tools/calculators/antipode/AntipodeCalculator').then((mod) => ({
+      default: mod.AntipodeCalculator,
+    })),
+  ),
+  AzimuthCalculator: lazyTool(() =>
+    import('@/tools/calculators/azimuth/AzimuthCalculator').then((mod) => ({
+      default: mod.AzimuthCalculator,
+    })),
+  ),
+  EarthquakeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/earthquake/EarthquakeCalculator'
+    ).then((mod) => ({
+      default: mod.EarthquakeCalculator,
+    })),
+  ),
+  LatitudeLongitudeDistanceCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/latitude-longitude-distance/LatLonDistanceCalculator'
+    ).then((mod) => ({
+      default: mod.LatitudeLongitudeDistanceCalculator,
+    })),
+  ),
+  RainfallCalculator: lazyTool(() =>
+    import('@/tools/calculators/rainfall/RainfallCalculator').then((mod) => ({
+      default: mod.RainfallCalculator,
+    })),
+  ),
+  RainToSnowCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/rain-to-snow/RainToSnowCalculator'
+    ).then((mod) => ({
+      default: mod.RainToSnowCalculator,
+    })),
+  ),
+  SunbathingCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/sunbathing/SunbathingCalculator'
+    ).then((mod) => ({
+      default: mod.SunbathingCalculator,
+    })),
+  ),
+  WindChillCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/wind-chill/WindChillCalculator'
+    ).then((mod) => ({
+      default: mod.WindChillCalculator,
+    })),
+  ),
+  ChristmasTreeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/christmas-tree/ChristmasTreeCalculator'
+    ).then((mod) => ({
+      default: mod.ChristmasTreeCalculator,
+    })),
+  ),
+  ChristmasCountdownCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/christmas-countdown/ChristmasCountdownCalculator'
+    ).then((mod) => ({
+      default: mod.ChristmasCountdownCalculator,
+    })),
+  ),
+  EasterCalculator: lazyTool(() =>
+    import('@/tools/calculators/easter/EasterCalculator').then((mod) => ({
+      default: mod.EasterCalculator,
+    })),
+  ),
+  VampireApocalypseCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/vampire-apocalypse/VampireApocalypseCalculator'
+    ).then((mod) => ({
+      default: mod.VampireApocalypseCalculator,
+    })),
+  ),
+  MayanCalendarConverter: lazyTool(() =>
+    import(
+      '@/tools/calculators/mayan-calendar/MayanCalendarConverter'
+    ).then((mod) => ({
+      default: mod.MayanCalendarConverter,
+    })),
+  ),
+  NewYearsResolutionsCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/new-years-resolutions/NewYearsResolutionsCalculator'
+    ).then((mod) => ({
+      default: mod.NewYearsResolutionsCalculator,
+    })),
+  ),
+  SnowmanCalculator: lazyTool(() =>
+    import('@/tools/calculators/snowman/SnowmanCalculator').then((mod) => ({
+      default: mod.SnowmanCalculator,
+    })),
+  ),
+  TrickOrTreatCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/trick-or-treat/TrickOrTreatCalculator'
+    ).then((mod) => ({
+      default: mod.TrickOrTreatCalculator,
+    })),
+  ),
+  WhiteChristmasCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/white-christmas/WhiteChristmasCalculator'
+    ).then((mod) => ({
+      default: mod.WhiteChristmasCalculator,
+    })),
+  ),
+  ZombieInvasionCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/zombie-invasion/ZombieInvasionCalculator'
+    ).then((mod) => ({
+      default: mod.ZombieInvasionCalculator,
+    })),
+  ),
+  CbmCalculator: lazyTool(() =>
+    import('@/tools/calculators/cbm/CbmCalculator').then((mod) => ({
+      default: mod.CbmCalculator,
+    })),
+  ),
+  ContainerLoadingCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/container-loading/ContainerLoadingCalculator'
+    ).then((mod) => ({
+      default: mod.ContainerLoadingCalculator,
+    })),
+  ),
+  DimensionalWeightCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/dimensional-weight/DimensionalWeightCalculator'
+    ).then((mod) => ({
+      default: mod.DimensionalWeightCalculator,
+    })),
+  ),
+  DpmoCalculator: lazyTool(() =>
+    import('@/tools/calculators/dpmo/DpmoCalculator').then((mod) => ({
+      default: mod.DpmoCalculator,
+    })),
+  ),
+  FreightClassCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/freight-class/FreightClassCalculator'
+    ).then((mod) => ({
+      default: mod.FreightClassCalculator,
+    })),
+  ),
+  PalletCalculator: lazyTool(() =>
+    import('@/tools/calculators/pallet/PalletCalculator').then((mod) => ({
+      default: mod.PalletCalculator,
+    })),
+  ),
+  ReorderPointCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/reorder-point/ReorderPointCalculator'
+    ).then((mod) => ({
+      default: mod.ReorderPointCalculator,
+    })),
+  ),
+  TaktTimeCalculator: lazyTool(() =>
+    import('@/tools/calculators/takt-time/TaktTimeCalculator').then((mod) => ({
+      default: mod.TaktTimeCalculator,
+    })),
+  ),
+  DropChanceCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/drop-chance/DropChanceCalculator'
+    ).then((mod) => ({
+      default: mod.DropChanceCalculator,
+    })),
+  ),
+  KdCalculator: lazyTool(() =>
+    import('@/tools/calculators/kd-ratio/KdCalculator').then((mod) => ({
+      default: mod.KdCalculator,
+    })),
+  ),
+  MinecraftCircleCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/minecraft-circle/MinecraftCircleCalculator'
+    ).then((mod) => ({
+      default: mod.MinecraftCircleCalculator,
+    })),
+  ),
+  MinecraftEndPortalCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/minecraft-end-portal/MinecraftEndPortalCalculator'
+    ).then((mod) => ({
+      default: mod.MinecraftEndPortalCalculator,
+    })),
+  ),
+  MinecraftStackCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/minecraft-stack/MinecraftStackCalculator'
+    ).then((mod) => ({
+      default: mod.MinecraftStackCalculator,
+    })),
+  ),
+  MinecraftNetherPortalCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/minecraft-nether-portal/MinecraftNetherPortalCalculator'
+    ).then((mod) => ({
+      default: mod.MinecraftNetherPortalCalculator,
+    })),
+  ),
+  PokemonGoCandyCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/pokemon-go-candy/PokemonGoCandyCalculator'
+    ).then((mod) => ({
+      default: mod.PokemonGoCandyCalculator,
+    })),
+  ),
+  DateCalculator: lazyTool(() =>
+    import('@/tools/calculators/date/DateCalculator').then((mod) => ({
+      default: mod.DateCalculator,
+    })),
+  ),
+  DateToDateCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/date-to-date/DateToDateCalculator'
+    ).then((mod) => ({
+      default: mod.DateToDateCalculator,
+    })),
+  ),
+  DayCounterCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/day-counter/DayCounterCalculator'
+    ).then((mod) => ({
+      default: mod.DayCounterCalculator,
+    })),
+  ),
+  DayOfTheWeekCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/day-of-the-week/DayOfTheWeekCalculator'
+    ).then((mod) => ({
+      default: mod.DayOfTheWeekCalculator,
+    })),
+  ),
+  DayOfTheYearCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/day-of-the-year/DayOfTheYearCalculator'
+    ).then((mod) => ({
+      default: mod.DayOfTheYearCalculator,
+    })),
+  ),
+  EverySecondCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/every-second/EverySecondCalculator'
+    ).then((mod) => ({
+      default: mod.EverySecondCalculator,
+    })),
+  ),
+  OneTwentyDayCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/one-twenty-day/OneTwentyDayCalculator'
+    ).then((mod) => ({
+      default: mod.OneTwentyDayCalculator,
+    })),
+  ),
+  OneEightyDayCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/one-eighty-day/OneEightyDayCalculator'
+    ).then((mod) => ({
+      default: mod.OneEightyDayCalculator,
+    })),
+  ),
+  ThirtyDayCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/thirty-day/ThirtyDayCalculator'
+    ).then((mod) => ({
+      default: mod.ThirtyDayCalculator,
+    })),
+  ),
+  ThirtyMinCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/thirty-min/ThirtyMinCalculator'
+    ).then((mod) => ({
+      default: mod.ThirtyMinCalculator,
+    })),
+  ),
+  FortyFiveDayCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/forty-five-day/FortyFiveDayCalculator'
+    ).then((mod) => ({
+      default: mod.FortyFiveDayCalculator,
+    })),
+  ),
+  SixtyDayCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/sixty-day/SixtyDayCalculator'
+    ).then((mod) => ({
+      default: mod.SixtyDayCalculator,
+    })),
+  ),
+  SixMonthCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/six-month/SixMonthCalculator'
+    ).then((mod) => ({
+      default: mod.SixMonthCalculator,
+    })),
+  ),
+  AddDaysCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/add-days/AddDaysCalculator'
+    ).then((mod) => ({
+      default: mod.AddDaysCalculator,
+    })),
+  ),
+  AddMinutesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/add-minutes/AddMinutesCalculator'
+    ).then((mod) => ({
+      default: mod.AddMinutesCalculator,
+    })),
+  ),
+  AddingHoursAndMinutesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/adding-hours-and-minutes/AddingHoursAndMinutesCalculator'
+    ).then((mod) => ({
+      default: mod.AddingHoursAndMinutesCalculator,
     })),
   ),
   TotalAssetTurnoverCalculator: lazyTool(() =>

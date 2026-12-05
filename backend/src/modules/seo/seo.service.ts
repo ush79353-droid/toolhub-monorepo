@@ -12,6 +12,7 @@ import { buildPublishPatch } from './publish-patch';
 import { kickCampaign } from './pipeline';
 import { assertSeoConfigured, enqueueSeoStep, type SeoQueueName } from './queue';
 import { SeoCampaign, SeoDraft, type ISeoCampaign, type ISeoDraft, type SeoDraftStatus } from './seo.model';
+import { buildRevisionBrief } from './openai.prompt';
 import { validateDraft, type DraftValidation } from './validate-draft';
 
 const TERMINAL = new Set(['needs_review', 'approved', 'published', 'rejected', 'failed']);
@@ -390,12 +391,17 @@ export async function unpublishDraft(id: string) {
   return { draft: draftDetailDto(draft, campaign), slug: draft.snapshot.slug };
 }
 
-export async function regenerateDraft(id: string, researchAgain: boolean) {
+export async function regenerateDraft(id: string, researchAgain: boolean, editorNote = '') {
   assertSeoConfigured();
   const draft = await mustDraft(id);
   if (draft.status === 'published') {
     throw new AppError('Unpublish the draft before regenerating it.', 409, 'CONFLICT');
   }
+  draft.revisionBrief = buildRevisionBrief({
+    issues: draft.validation?.issues ?? [],
+    editorNote,
+    previousMarkdown: draft.content?.articleMarkdown ?? '',
+  });
   draft.error = '';
   draft.failedStep = '';
   if (researchAgain || !draft.primaryKeyword) {

@@ -651,6 +651,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   GreekGematriaCalculator: () => import('@/tools/calculators/greek-gematria/detail'),
   BinaryToOctalConverter: () => import('@/tools/calculators/binary-to-octal/detail'),
   HexadecimalConverter: () => import('@/tools/calculators/hexadecimal/detail'),
+  DecimalTimeConverter: () =>
+    import('@/tools/calculators/decimal-time/detail'),
   DecimalToHexConverter: () =>
     import('@/tools/calculators/decimal-to-hexadecimal/detail'),
   RomanNumeralsConverter: () => import('@/tools/calculators/roman-numerals/detail'),
@@ -763,6 +765,10 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   CmToKmConverter: () => import('@/tools/calculators/cm-to-km/detail'),
   CmToMConverter: () => import('@/tools/calculators/cm-to-m/detail'),
   CmToMmConverter: () => import('@/tools/calculators/cm-to-mm/detail'),
+  CmToMmRingSizeConverter: () =>
+    import('@/tools/calculators/cm-to-mm-ring-size/detail'),
+  CmToRingSizeConverter: () =>
+    import('@/tools/calculators/cm-to-ring-size/detail'),
   CubicFeetToCubicMetersConverter: () =>
     import('@/tools/calculators/cubic-feet-to-cubic-meters/detail'),
   CubicFeetToGallonsConverter: () =>
@@ -824,6 +830,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   ImperialToMetricConversion: () => import('@/tools/calculators/imperial-to-metric/detail'),
   InchConverter: () => import('@/tools/calculators/inch-converter/detail'),
   InchToMeterCalculator: () => import('@/tools/calculators/inch-to-meter/detail'),
+  InchesToRingSizeConverter: () =>
+    import('@/tools/calculators/inches-to-ring-size/detail'),
   InchesToYardConversion: () => import('@/tools/calculators/inches-to-yards/detail'),
   InToCmConverter: () => import('@/tools/calculators/in-to-cm/detail'),
   KathaToSquareFeetConverter: () => import('@/tools/calculators/katha-to-sqft/detail'),
@@ -864,6 +872,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   MmToInchesConversion: () => import('@/tools/calculators/mm-to-inches/detail'),
   MmToKmConversion: () => import('@/tools/calculators/mm-to-km/detail'),
   MmToMConversion: () => import('@/tools/calculators/mm-to-m/detail'),
+  MmToRingSizeConverter: () =>
+    import('@/tools/calculators/mm-to-ring-size/detail'),
   MillisecondsConverter: () => import('@/tools/calculators/milliseconds/detail'),
   MilToInchConversion: () => import('@/tools/calculators/mil-to-inch/detail'),
   MilToMmConversion: () => import('@/tools/calculators/mil-to-mm/detail'),
@@ -1823,10 +1833,16 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/engine-hours-to-miles/detail'),
   FlightRadiationCalculator: () =>
     import('@/tools/calculators/flight-radiation/detail'),
+  FuelConsumptionCalculator: () =>
+    import('@/tools/calculators/fuel-consumption/detail'),
   FuelCostCalculator: () =>
     import('@/tools/calculators/fuel-cost/detail'),
+  FuelDistanceCalculator: () =>
+    import('@/tools/calculators/fuel-distance/detail'),
   FuelInjectorCalculator: () =>
     import('@/tools/calculators/fuel-injector/detail'),
+  FuelMileageCalculator: () =>
+    import('@/tools/calculators/fuel-mileage/detail'),
   FuelPumpCalculator: () =>
     import('@/tools/calculators/fuel-pump/detail'),
   GasCalculator: () => import('@/tools/calculators/gas/detail'),
@@ -2194,6 +2210,381 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/harry-potter-currency/detail'),
   HeliumBalloonsCalculator: () =>
     import('@/tools/calculators/helium-balloons/detail'),
+  ItalicTextGenerator: () => import('@/tools/calculators/italic-text/detail'),
+  LordOfTheRingsCalculator: () =>
+    import('@/tools/calculators/lord-of-the-rings/detail'),
+  NatoPhoneticAlphabetTranslator: () =>
+    import('@/tools/calculators/nato-phonetic/detail'),
+  StarWarsMarathonCalculator: () =>
+    import('@/tools/calculators/star-wars-marathon/detail'),
+  PigLatinTranslator: () =>
+    import('@/tools/calculators/pig-latin/detail'),
+  PodcastDeadTimeCalculator: () =>
+    import('@/tools/calculators/podcast-dead-time/detail'),
+  QuarantineSilverLiningCalculator: () =>
+    import('@/tools/calculators/quarantine-silver-lining/detail'),
+  SocialMediaTimeAlternativesCalculator: () =>
+    import('@/tools/calculators/social-media-time-alternatives/detail'),
+  TentSizeCalculator: () => import('@/tools/calculators/tent-size/detail'),
+  TikTokTimeAlternativesCalculator: () =>
+    import('@/tools/calculators/tiktok-time-alternatives/detail'),
+  WitcherCalculator: () => import('@/tools/calculators/the-witcher/detail'),
+  TVAlternativesCalculator: () =>
+    import('@/tools/calculators/tv-alternatives/detail'),
+  TVSeriesDurationCalculator: () =>
+    import('@/tools/calculators/tv-series-duration/detail'),
+  UnderlineTextGenerator: () =>
+    import('@/tools/calculators/underline-text/detail'),
+  UpsideDownTextGenerator: () =>
+    import('@/tools/calculators/upside-down-text/detail'),
+  YesOrNoGenerator: () => import('@/tools/calculators/yes-or-no/detail'),
+  BathVsShowerCalculator: () =>
+    import('@/tools/calculators/bath-vs-shower/detail'),
+  BeautyProductsCalculator: () =>
+    import('@/tools/calculators/beauty-products/detail'),
+  CoronavirusMaskCalculator: () =>
+    import('@/tools/calculators/coronavirus-mask/detail'),
+  HairGrowthCalculator: () =>
+    import('@/tools/calculators/hair-growth/detail'),
+  ShowerCostCalculator: () =>
+    import('@/tools/calculators/shower-cost/detail'),
+  SunscreenCalculator: () =>
+    import('@/tools/calculators/sunscreen/detail'),
+  ToiletPaperCalculator: () =>
+    import('@/tools/calculators/toilet-paper/detail'),
+  ToiletPaperTariffCalculator: () =>
+    import('@/tools/calculators/toilet-paper-tariff/detail'),
+  ToothpasteCalculator: () =>
+    import('@/tools/calculators/toothpaste/detail'),
+  EightHourShiftCalculator: () =>
+    import('@/tools/calculators/eight-hour-shift/detail'),
+  AddTimeCalculator: () => import('@/tools/calculators/add-time/detail'),
+  AgeCalculator: () => import('@/tools/calculators/age/detail'),
+  AgeInDaysCalculator: () => import('@/tools/calculators/age-in-days/detail'),
+  AgeInHoursCalculator: () => import('@/tools/calculators/age-in-hours/detail'),
+  AgeInMinutesCalculator: () =>
+    import('@/tools/calculators/age-in-minutes/detail'),
+  AgeInMonthsCalculator: () =>
+    import('@/tools/calculators/age-in-months/detail'),
+  AgeInSecondsCalculator: () =>
+    import('@/tools/calculators/age-in-seconds/detail'),
+  AgeInWeeksCalculator: () => import('@/tools/calculators/age-in-weeks/detail'),
+  AgeInYearsCalculator: () => import('@/tools/calculators/age-in-years/detail'),
+  AgeInYearsMonthsAndDaysCalculator: () =>
+    import('@/tools/calculators/age-in-years-months-and-days/detail'),
+  AgeOnOtherPlanetsCalculator: () =>
+    import('@/tools/calculators/age-on-other-planets/detail'),
+  AiJobRiskCalculator: () =>
+    import('@/tools/calculators/ai-job-risk/detail'),
+  AngleOfImpactCalculator: () =>
+    import('@/tools/calculators/angle-of-impact/detail'),
+  AgeDifferenceCalculator: () =>
+    import('@/tools/calculators/age-difference/detail'),
+  AnniversaryCalculator: () =>
+    import('@/tools/calculators/anniversary/detail'),
+  AquariumCalculator: () =>
+    import('@/tools/calculators/aquarium/detail'),
+  BabyAgeCalculator: () => import('@/tools/calculators/baby-age/detail'),
+  BcToAdCalculator: () => import('@/tools/calculators/bc-to-ad/detail'),
+  BirthFromDeathDateCalculator: () =>
+    import('@/tools/calculators/birth-from-death-date/detail'),
+  BirthYearCalculator: () => import('@/tools/calculators/birth-year/detail'),
+  BirthdayCalculator: () => import('@/tools/calculators/birthday/detail'),
+  BirthdayCountdownCalculator: () =>
+    import('@/tools/calculators/birthday-countdown/detail'),
+  HalfBirthdayCalculator: () =>
+    import('@/tools/calculators/half-birthday/detail'),
+  HeadphonePowerCalculator: () =>
+    import('@/tools/calculators/headphone-power/detail'),
+  HourCountdownCalculator: () =>
+    import('@/tools/calculators/hour-countdown/detail'),
+  HoursCalculator: () => import('@/tools/calculators/hours/detail'),
+  HoursAndMinutesCalculator: () =>
+    import('@/tools/calculators/hours-and-minutes/detail'),
+  HoursBetweenTwoTimesCalculator: () =>
+    import('@/tools/calculators/hours-between-two-times/detail'),
+  HoursToDecimalCalculator: () =>
+    import('@/tools/calculators/hours-to-decimal/detail'),
+  HowManyDaysHaveIBeenAliveCalculator: () =>
+    import('@/tools/calculators/how-many-days-alive/detail'),
+  HowOldWasICalculator: () =>
+    import('@/tools/calculators/how-old-was-i/detail'),
+  MinutesBetweenTwoTimesCalculator: () =>
+    import('@/tools/calculators/minutes-between-two-times/detail'),
+  MonthsBetweenTwoDatesCalculator: () =>
+    import('@/tools/calculators/months-between-two-dates/detail'),
+  NumberOfDaysCalculator: () =>
+    import('@/tools/calculators/number-of-days/detail'),
+  BusinessDaysCalculator: () =>
+    import('@/tools/calculators/business-days/detail'),
+  CaesarCipherShifterCalculator: () =>
+    import('@/tools/calculators/caesar-cipher-shifter/detail'),
+  WorkingDaysCalculator: () =>
+    import('@/tools/calculators/working-days/detail'),
+  YearsBetweenTwoDatesCalculator: () =>
+    import('@/tools/calculators/years-between-two-dates/detail'),
+  AspectRatio1610Calculator: () =>
+    import('@/tools/calculators/aspect-ratio-1610/detail'),
+  AspectRatio169Calculator: () =>
+    import('@/tools/calculators/aspect-ratio-169/detail'),
+  AspectRatio43Calculator: () =>
+    import('@/tools/calculators/aspect-ratio-43/detail'),
+  CaratWeightCalculator: () =>
+    import('@/tools/calculators/carat-weight/detail'),
+  DiamondCaratCalculator: () =>
+    import('@/tools/calculators/diamond-carat/detail'),
+  DiamondWeightCalculator: () =>
+    import('@/tools/calculators/diamond-weight/detail'),
+  MmToCaratCalculator: () =>
+    import('@/tools/calculators/mm-to-carat/detail'),
+  CssAspectRatioCalculator: () =>
+    import('@/tools/calculators/css-aspect-ratio/detail'),
+  PixelAspectRatioCalculator: () =>
+    import('@/tools/calculators/pixel-aspect-ratio/detail'),
+  PortraitAspectRatioCalculator: () =>
+    import('@/tools/calculators/portrait-aspect-ratio/detail'),
+  CalendarCalculator: () => import('@/tools/calculators/calendar/detail'),
+  CalendarCountdownCalculator: () =>
+    import('@/tools/calculators/calendar-countdown/detail'),
+  ChronologicalAgeCalculator: () =>
+    import('@/tools/calculators/chronological-age/detail'),
+  ClockDurationCalculator: () =>
+    import('@/tools/calculators/clock-duration/detail'),
+  CostOfHavingABabyCalculator: () =>
+    import('@/tools/calculators/cost-of-having-a-baby/detail'),
+  CostPerMileCalculator: () =>
+    import('@/tools/calculators/cost-per-mile/detail'),
+  PricePerAcreCalculator: () =>
+    import('@/tools/calculators/price-per-acre/detail'),
+  PricePerLinearFootCalculator: () =>
+    import('@/tools/calculators/price-per-linear-foot/detail'),
+  PricePerOunceCalculator: () =>
+    import('@/tools/calculators/price-per-ounce/detail'),
+  PricePerPoundCalculator: () =>
+    import('@/tools/calculators/price-per-pound/detail'),
+  PricePerRoundCalculator: () =>
+    import('@/tools/calculators/price-per-round/detail'),
+  PricePerSquareInchCalculator: () =>
+    import('@/tools/calculators/price-per-square-inch/detail'),
+  PricePerUnitCalculator: () =>
+    import('@/tools/calculators/price-per-unit/detail'),
+  PricePerWeightCalculator: () =>
+    import('@/tools/calculators/price-per-weight/detail'),
+  CostPerMinuteCalculator: () =>
+    import('@/tools/calculators/cost-per-minute/detail'),
+  CountHoursCalculator: () =>
+    import('@/tools/calculators/count-hours/detail'),
+  CountdownCalculator: () =>
+    import('@/tools/calculators/countdown/detail'),
+  DateCountdownCalculator: () =>
+    import('@/tools/calculators/date-countdown/detail'),
+  DateOfBirthCalculator: () =>
+    import('@/tools/calculators/date-of-birth/detail'),
+  DayCountdownCalculator: () =>
+    import('@/tools/calculators/day-countdown/detail'),
+  PregnancyCountdownCalculator: () =>
+    import('@/tools/calculators/pregnancy-countdown/detail'),
+  RetirementCountdownCalculator: () =>
+    import('@/tools/calculators/retirement-countdown/detail'),
+  VacationCountdownCalculator: () =>
+    import('@/tools/calculators/vacation-countdown/detail'),
+  NewYearCountdownCalculator: () =>
+    import('@/tools/calculators/new-year-countdown/detail'),
+  WeddingCountdownCalculator: () =>
+    import('@/tools/calculators/wedding-countdown/detail'),
+  DaysBetweenDatesCalculator: () =>
+    import('@/tools/calculators/days-between-dates/detail'),
+  DaysOldCalculator: () => import('@/tools/calculators/days-old/detail'),
+  DaysUntilCalculator: () => import('@/tools/calculators/days-until/detail'),
+  DaysUntilDecemberCalculator: () =>
+    import('@/tools/calculators/days-until-december/detail'),
+  DaysUntilFallCalculator: () =>
+    import('@/tools/calculators/days-until-fall/detail'),
+  DaysUntilJuneCalculator: () =>
+    import('@/tools/calculators/days-until-june/detail'),
+  DaysUntilValentinesDayCalculator: () =>
+    import('@/tools/calculators/days-until-valentines-day/detail'),
+  ElapsedTimeCalculator: () =>
+    import('@/tools/calculators/elapsed-time/detail'),
+  EvenParityBitCalculator: () =>
+    import('@/tools/calculators/even-parity-bit/detail'),
+  OddParityBitCalculator: () =>
+    import('@/tools/calculators/odd-parity-bit/detail'),
+  ParityCalculator: () => import('@/tools/calculators/parity/detail'),
+  GraduationByBirthdayCalculator: () =>
+    import('@/tools/calculators/graduation-by-birthday/detail'),
+  WhatGradeWasIInYearCalculator: () =>
+    import('@/tools/calculators/what-grade-was-i-in-year/detail'),
+  EuToUsShoeSizeCalculator: () =>
+    import('@/tools/calculators/eu-to-us-shoe-size/detail'),
+  UkToUsShoeSizeCalculator: () =>
+    import('@/tools/calculators/uk-to-us-shoe-size/detail'),
+  UsToEuShoeSizeCalculator: () =>
+    import('@/tools/calculators/us-to-eu-shoe-size/detail'),
+  UsToUkShoeSizeCalculator: () =>
+    import('@/tools/calculators/us-to-uk-shoe-size/detail'),
+  KoreanAgeCalculator: () => import('@/tools/calculators/korean-age/detail'),
+  LeapYearCalculator: () => import('@/tools/calculators/leap-year/detail'),
+  LinearInchesCalculator: () =>
+    import('@/tools/calculators/linear-inches/detail'),
+  LunarAgeCalculator: () => import('@/tools/calculators/lunar-age/detail'),
+  MinuteCalculator: () => import('@/tools/calculators/minute/detail'),
+  MonthCalculator: () => import('@/tools/calculators/month/detail'),
+  MoonPhaseCalculator: () => import('@/tools/calculators/moon-phase/detail'),
+  PalindromeDateCalculator: () =>
+    import('@/tools/calculators/palindrome-date/detail'),
+  PictureFrameCalculator: () =>
+    import('@/tools/calculators/picture-frame/detail'),
+  ReverseTimeCalculator: () =>
+    import('@/tools/calculators/reverse-time/detail'),
+  SiderealTimeCalculator: () =>
+    import('@/tools/calculators/sidereal-time/detail'),
+  SubtractTimeCalculator: () =>
+    import('@/tools/calculators/subtract-time/detail'),
+  TimeAdderCalculator: () =>
+    import('@/tools/calculators/time-adder/detail'),
+  TimeBetweenDatesCalculator: () =>
+    import('@/tools/calculators/time-between-dates/detail'),
+  TimeCalculator: () => import('@/tools/calculators/time/detail'),
+  TimeDifferenceCalculator: () =>
+    import('@/tools/calculators/time-difference/detail'),
+  TimeDurationCalculator: () =>
+    import('@/tools/calculators/time-duration/detail'),
+  TimeToDecimalCalculator: () =>
+    import('@/tools/calculators/time-to-decimal/detail'),
+  TimeToHoursCalculator: () =>
+    import('@/tools/calculators/time-to-hours/detail'),
+  TimeUntilCalculator: () =>
+    import('@/tools/calculators/time-until/detail'),
+  WeekCalculator: () => import('@/tools/calculators/week/detail'),
+  WellVolumeCalculator: () => import('@/tools/calculators/well-volume/detail'),
+  AudiobookSpeedCalculator: () =>
+    import('@/tools/calculators/audiobook-speed/detail'),
+  PlaybackSpeedCalculator: () =>
+    import('@/tools/calculators/playback-speed/detail'),
+  ScreenRatioCalculator: () =>
+    import('@/tools/calculators/screen-ratio/detail'),
+  OlgaTokarczukBooksCalculator: () =>
+    import('@/tools/calculators/olga-tokarczuk-books/detail'),
+  ReadingTimeCalculator: () =>
+    import('@/tools/calculators/reading-time/detail'),
+  ReadingSpeedCalculator: () =>
+    import('@/tools/calculators/reading-speed/detail'),
+  RecruitmentProcessDurationCalculator: () =>
+    import('@/tools/calculators/recruitment-process-duration/detail'),
+  BatteryChargeTimeCalculator: () =>
+    import('@/tools/calculators/battery-charge-time/detail'),
+  DiaperCalculator: () => import('@/tools/calculators/diaper/detail'),
+  DndMoneyConversionCalculator: () =>
+    import('@/tools/calculators/dnd-money-conversion/detail'),
+  EncounterCalculator5e: () =>
+    import('@/tools/calculators/encounter-calculator-5e/detail'),
+  EngagementRateCalculator: () =>
+    import('@/tools/calculators/engagement-rate/detail'),
+  FlagCalculatorUsa: () =>
+    import('@/tools/calculators/flag-calculator-usa/detail'),
+  GenderPayGapCalculator: () =>
+    import('@/tools/calculators/gender-pay-gap/detail'),
+  ExpertVsFresherHiringCalculator: () =>
+    import('@/tools/calculators/expert-vs-fresher-hiring/detail'),
+  HpCalculator5e: () => import('@/tools/calculators/hp-calculator-5e/detail'),
+  MatchedBettingCalculator: () =>
+    import('@/tools/calculators/matched-betting/detail'),
+  NaNoWriMoCalculator: () =>
+    import('@/tools/calculators/nanowrimo/detail'),
+  OxygenTankDurationCalculator: () =>
+    import('@/tools/calculators/oxygen-tank-duration/detail'),
+  PayGapCalculator: () => import('@/tools/calculators/pay-gap/detail'),
+  PertCalculator: () => import('@/tools/calculators/pert/detail'),
+  PizzaTipCalculator: () =>
+    import('@/tools/calculators/pizza-tip/detail'),
+  PointBuyCalculator5e: () =>
+    import('@/tools/calculators/point-buy-5e/detail'),
+  PokerEvCalculator: () => import('@/tools/calculators/poker-ev/detail'),
+  PokerOddsCalculator: () => import('@/tools/calculators/poker-odds/detail'),
+  RoundsPerMinuteCalculator: () =>
+    import('@/tools/calculators/rounds-per-minute/detail'),
+  SaltDoughCalculator: () => import('@/tools/calculators/salt-dough/detail'),
+  SandboxCalculator: () => import('@/tools/calculators/sandbox/detail'),
+  DatingTheoryCalculator: () =>
+    import('@/tools/calculators/dating-theory/detail'),
+  StreamingRoyaltiesCalculator: () =>
+    import('@/tools/calculators/streaming-royalties/detail'),
+  TipFromNetPriceCalculator: () =>
+    import('@/tools/calculators/tip-from-net-price/detail'),
+  AntipodeCalculator: () => import('@/tools/calculators/antipode/detail'),
+  AzimuthCalculator: () => import('@/tools/calculators/azimuth/detail'),
+  EarthquakeCalculator: () => import('@/tools/calculators/earthquake/detail'),
+  LatitudeLongitudeDistanceCalculator: () =>
+    import('@/tools/calculators/latitude-longitude-distance/detail'),
+  RainfallCalculator: () => import('@/tools/calculators/rainfall/detail'),
+  RainToSnowCalculator: () => import('@/tools/calculators/rain-to-snow/detail'),
+  SunbathingCalculator: () => import('@/tools/calculators/sunbathing/detail'),
+  WindChillCalculator: () => import('@/tools/calculators/wind-chill/detail'),
+  ChristmasTreeCalculator: () =>
+    import('@/tools/calculators/christmas-tree/detail'),
+  ChristmasCountdownCalculator: () =>
+    import('@/tools/calculators/christmas-countdown/detail'),
+  EasterCalculator: () => import('@/tools/calculators/easter/detail'),
+  VampireApocalypseCalculator: () =>
+    import('@/tools/calculators/vampire-apocalypse/detail'),
+  MayanCalendarConverter: () =>
+    import('@/tools/calculators/mayan-calendar/detail'),
+  NewYearsResolutionsCalculator: () =>
+    import('@/tools/calculators/new-years-resolutions/detail'),
+  SnowmanCalculator: () => import('@/tools/calculators/snowman/detail'),
+  TrickOrTreatCalculator: () =>
+    import('@/tools/calculators/trick-or-treat/detail'),
+  WhiteChristmasCalculator: () =>
+    import('@/tools/calculators/white-christmas/detail'),
+  ZombieInvasionCalculator: () =>
+    import('@/tools/calculators/zombie-invasion/detail'),
+  CbmCalculator: () => import('@/tools/calculators/cbm/detail'),
+  ContainerLoadingCalculator: () =>
+    import('@/tools/calculators/container-loading/detail'),
+  DimensionalWeightCalculator: () =>
+    import('@/tools/calculators/dimensional-weight/detail'),
+  DpmoCalculator: () => import('@/tools/calculators/dpmo/detail'),
+  FreightClassCalculator: () =>
+    import('@/tools/calculators/freight-class/detail'),
+  PalletCalculator: () => import('@/tools/calculators/pallet/detail'),
+  ReorderPointCalculator: () =>
+    import('@/tools/calculators/reorder-point/detail'),
+  TaktTimeCalculator: () => import('@/tools/calculators/takt-time/detail'),
+  DropChanceCalculator: () => import('@/tools/calculators/drop-chance/detail'),
+  KdCalculator: () => import('@/tools/calculators/kd-ratio/detail'),
+  MinecraftCircleCalculator: () =>
+    import('@/tools/calculators/minecraft-circle/detail'),
+  MinecraftEndPortalCalculator: () =>
+    import('@/tools/calculators/minecraft-end-portal/detail'),
+  MinecraftStackCalculator: () =>
+    import('@/tools/calculators/minecraft-stack/detail'),
+  MinecraftNetherPortalCalculator: () =>
+    import('@/tools/calculators/minecraft-nether-portal/detail'),
+  PokemonGoCandyCalculator: () =>
+    import('@/tools/calculators/pokemon-go-candy/detail'),
+  DateCalculator: () => import('@/tools/calculators/date/detail'),
+  DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
+  DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),
+  DayOfTheWeekCalculator: () =>
+    import('@/tools/calculators/day-of-the-week/detail'),
+  DayOfTheYearCalculator: () =>
+    import('@/tools/calculators/day-of-the-year/detail'),
+  EverySecondCalculator: () => import('@/tools/calculators/every-second/detail'),
+  OneTwentyDayCalculator: () =>
+    import('@/tools/calculators/one-twenty-day/detail'),
+  OneEightyDayCalculator: () =>
+    import('@/tools/calculators/one-eighty-day/detail'),
+  ThirtyDayCalculator: () => import('@/tools/calculators/thirty-day/detail'),
+  ThirtyMinCalculator: () => import('@/tools/calculators/thirty-min/detail'),
+  FortyFiveDayCalculator: () =>
+    import('@/tools/calculators/forty-five-day/detail'),
+  SixtyDayCalculator: () => import('@/tools/calculators/sixty-day/detail'),
+  SixMonthCalculator: () => import('@/tools/calculators/six-month/detail'),
+  AddDaysCalculator: () => import('@/tools/calculators/add-days/detail'),
+  AddMinutesCalculator: () => import('@/tools/calculators/add-minutes/detail'),
+  AddingHoursAndMinutesCalculator: () =>
+    import('@/tools/calculators/adding-hours-and-minutes/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>

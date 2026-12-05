@@ -163,6 +163,7 @@
 - **Amendment (2026-11-25):** Do not add a tool slug to a sitemap file. `/sitemap.xml` is an index. Static pages keep `lastModified` in `frontend/src/config/static-sitemap.ts`, and active category hubs share `/sitemap/static.xml`. Each pillar is `/sitemap/{pillarSlug}.xml`. A tool URL is included only when `isActive`, `indexable`, `sitemapInclude`, a published SEO draft, and a registered component all hold. Tools with no pillar go in `/sitemap/unassigned.xml`.
 - **Amendment (2026-11-25, sitemap nesting):** The index is static, then categories. `/sitemap/{category}.xml` is an index: tools with no pillar, then each pillar. A pillar with subpillars is an index of its direct tools, then each subpillar urlset. A pillar with no subpillars is a urlset of its tools. There is no `unassigned` file.
 - **Amendment (2026-11-25, no tools.xml):** Category and pillar files list their own tool URLs. Child sitemap links come after those URLs. A separate `tools.xml` is not generated.
+- **Amendment (2026-12-03):** `/sitemap.xml` is the only sitemap index. `/sitemap/{category}.xml` is a urlset of every eligible tool in that category, including pillar and subpillar tools. A category file must not be another sitemap index. Google Search Console rejects that nesting.
 - **Status:** Accepted
 
 ## ADR-023: Screenshot-First Functional Parity, Minimal UI Complexity, and Verified Automatic Activation

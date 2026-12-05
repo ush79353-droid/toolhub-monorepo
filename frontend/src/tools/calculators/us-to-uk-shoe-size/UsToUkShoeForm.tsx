@@ -1,0 +1,365 @@
+'use client';
+
+import type { ReactNode } from 'react';
+import { FootMeasureDiagram } from '../shoe-size-conversion/FootMeasureDiagram';
+import {
+  convertMmToLength,
+  formatShoeSize,
+  fmt,
+  getDisplayValue,
+  primarySizeLabel,
+} from './calculation';
+import { BAND_LABELS } from './calculation';
+import type {
+  ShoeCategory,
+  ShoeSizeFieldErrors,
+  ShoeSizeInput,
+  ShoeSizeResult,
+  ShoeSizeSystem,
+} from './types';
+import { DISCLAIMER, MODEL_NOTE } from './types';
+import { switchAgeGroup } from './validation';
+
+const labelClass =
+  'mb-1.5 flex items-center gap-1.5 text-[13px] font-medium text-accent';
+const inputClass =
+  'h-11 w-full rounded-lg border border-border bg-white px-3 text-sm tabular-nums text-accent outline-none focus:ring-2 focus:ring-ring';
+
+function Section({
+  title,
+  open,
+  onToggle,
+  children,
+}: {
+  title: string;
+  open: boolean;
+  onToggle: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <div className="rounded-xl border border-border bg-muted/10">
+      <button
+        type="button"
+        onClick={onToggle}
+        className="flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left text-sm font-semibold text-accent"
+        aria-expanded={open}
+      >
+        <span>{title}</span>
+        <span className="text-muted-foreground" aria-hidden>
+          {open ? '−' : '+'}
+        </span>
+      </button>
+      {open ? (
+        <div className="space-y-3 border-t border-border px-3 py-3">
+          {children}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function FieldError({ message }: { message?: string }) {
+  if (!message) return null;
+  return (
+    <p className="mt-1 text-xs text-destructive" role="alert">
+      {message}
+    </p>
+  );
+}
+
+interface Props {
+  input: ShoeSizeInput;
+  errors: ShoeSizeFieldErrors;
+  result: ShoeSizeResult | null;
+  sectionOpen: {
+    age: boolean;
+    sizes: boolean;
+    foot: boolean;
+    other: boolean;
+  };
+  onChange: (next: ShoeSizeInput) => void;
+  onSectionToggle: (key: keyof Props['sectionOpen']) => void;
+}
+
+export function UsToUkShoeForm({
+  input,
+  errors,
+  result,
+  sectionOpen,
+  onChange,
+  onSectionToggle,
+}: Props) {
+  const isAdult = input.category === 'adult';
+
+  const setSource = (system: ShoeSizeSystem, value: string) => {
+    onChange({ ...input, sourceSystem: system, sourceValue: value });
+  };
+
+  const fieldValue = (system: ShoeSizeSystem): string => {
+    if (input.sourceSystem === system) return input.sourceValue;
+    if (result) return getDisplayValue(result, system);
+    return '';
+  };
+
+  return (
+    <div className="space-y-4">
+      <p className="rounded-lg border border-border bg-muted/20 px-3 py-2.5 text-xs leading-relaxed text-muted-foreground">
+        Edit US men, US women, AU men / UK, or foot length — conversions use the
+        Omega chart from that source (not chained rounding). AU men share the UK
+        men’s column on this chart. Brands vary.
+      </p>
+
+      <Section
+        title="Adult or child?"
+        open={sectionOpen.age}
+        onToggle={() => onSectionToggle('age')}
+      >
+        <div className="flex flex-wrap gap-2" role="radiogroup">
+          {(['adult', 'child'] as ShoeCategory[]).map((c) => (
+            <label
+              key={c}
+              className={`inline-flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm ${
+                input.category === c
+                  ? 'border-primary bg-primary/5 text-accent'
+                  : 'border-border bg-white text-muted-foreground'
+              }`}
+            >
+              <input
+                type="radio"
+                name="us-uk-age"
+                className="accent-primary"
+                checked={input.category === c}
+                onChange={() => onChange(switchAgeGroup(input, c))}
+              />
+              {c === 'adult' ? 'Adult' : 'Child'}
+            </label>
+          ))}
+        </div>
+      </Section>
+
+      <Section
+        title="Input any size you know"
+        open={sectionOpen.sizes}
+        onToggle={() => onSectionToggle('sizes')}
+      >
+        {errors.form ? <FieldError message={errors.form} /> : null}
+        {isAdult ? (
+          <div className="grid gap-3">
+            <div>
+              <label className={labelClass} htmlFor="usuk-men">
+                US / CA men (4–14)
+              </label>
+              <input
+                id="usuk-men"
+                type="text"
+                inputMode="decimal"
+                className={inputClass}
+                value={fieldValue('us-men')}
+                onChange={(e) => setSource('us-men', e.target.value)}
+                aria-invalid={
+                  input.sourceSystem === 'us-men' &&
+                  Boolean(errors.sourceValue)
+                }
+              />
+            </div>
+            <div>
+              <label className={labelClass} htmlFor="usuk-women">
+                US / CA / AU women (5.5–15.5)
+              </label>
+              <input
+                id="usuk-women"
+                type="text"
+                inputMode="decimal"
+                className={inputClass}
+                value={fieldValue('us-women')}
+                onChange={(e) => setSource('us-women', e.target.value)}
+                aria-invalid={
+                  input.sourceSystem === 'us-women' &&
+                  Boolean(errors.sourceValue)
+                }
+              />
+            </div>
+            <div>
+              <label className={labelClass} htmlFor="usuk-uk">
+                AU men / UK (3.5–13.5)
+              </label>
+              <input
+                id="usuk-uk"
+                type="text"
+                inputMode="decimal"
+                className={inputClass}
+                value={fieldValue('uk')}
+                onChange={(e) => setSource('uk', e.target.value)}
+                aria-invalid={
+                  input.sourceSystem === 'uk' && Boolean(errors.sourceValue)
+                }
+              />
+            </div>
+          </div>
+        ) : (
+          <div className="grid gap-3">
+            <div>
+              <label className={labelClass} htmlFor="usuk-us-child">
+                US child / youth
+              </label>
+              <input
+                id="usuk-us-child"
+                type="text"
+                inputMode="decimal"
+                className={inputClass}
+                value={fieldValue('us-child')}
+                onChange={(e) => setSource('us-child', e.target.value)}
+              />
+            </div>
+            <div>
+              <label className={labelClass} htmlFor="usuk-uk-child">
+                UK child
+              </label>
+              <input
+                id="usuk-uk-child"
+                type="text"
+                inputMode="decimal"
+                className={inputClass}
+                value={fieldValue('uk-child')}
+                onChange={(e) => setSource('uk-child', e.target.value)}
+              />
+            </div>
+            <p className="text-xs text-muted-foreground">
+              Children’s charts are separate from adult men’s/women’s scales.
+            </p>
+          </div>
+        )}
+        {errors.sourceValue ? (
+          <FieldError message={errors.sourceValue} />
+        ) : null}
+        <p className="text-sm font-medium text-accent" aria-live="polite">
+          {primarySizeLabel(input.category, result)}
+        </p>
+      </Section>
+
+      <Section
+        title="Shoe size"
+        open={sectionOpen.foot}
+        onToggle={() => onSectionToggle('foot')}
+      >
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div>
+            <label className={labelClass} htmlFor="usuk-foot-cm">
+              Foot length in centimeters
+            </label>
+            <input
+              id="usuk-foot-cm"
+              type="text"
+              inputMode="decimal"
+              className={inputClass}
+              value={fieldValue('foot-cm')}
+              onChange={(e) => setSource('foot-cm', e.target.value)}
+              aria-invalid={
+                input.sourceSystem === 'foot-cm' &&
+                Boolean(errors.sourceValue)
+              }
+            />
+            <p className="mt-1 text-xs text-muted-foreground">cm</p>
+          </div>
+          <div>
+            <label className={labelClass} htmlFor="usuk-foot-in">
+              Foot length in inches
+            </label>
+            <input
+              id="usuk-foot-in"
+              type="text"
+              inputMode="decimal"
+              className={inputClass}
+              value={fieldValue('foot-in')}
+              onChange={(e) => setSource('foot-in', e.target.value)}
+              aria-invalid={
+                input.sourceSystem === 'foot-in' &&
+                Boolean(errors.sourceValue)
+              }
+            />
+            <p className="mt-1 text-xs text-muted-foreground">
+              in (1 in = 2.54 cm)
+            </p>
+          </div>
+        </div>
+        <FootMeasureDiagram
+          lengthLabel={
+            result
+              ? `${fmt(convertMmToLength(result.footLengthMm, 'cm'), 2)} cm`
+              : '—'
+          }
+        />
+        {result?.betweenNote ? (
+          <p className="text-xs text-muted-foreground">{result.betweenNote}</p>
+        ) : null}
+      </Section>
+
+      <Section
+        title="Other shoe sizes"
+        open={sectionOpen.other}
+        onToggle={() => onSectionToggle('other')}
+      >
+        {result?.adult ? (
+          <ul className="space-y-1.5 text-sm text-muted-foreground">
+            <li>
+              EU:{' '}
+              <strong className="text-accent">
+                {formatShoeSize(result.adult.eu)}
+              </strong>
+            </li>
+            <li>
+              JP / CM (Mondopoint-style):{' '}
+              <strong className="text-accent">
+                {formatShoeSize(result.adult.jpCm)}
+              </strong>
+            </li>
+            <li>
+              Foot length:{' '}
+              <strong className="text-accent">
+                {fmt(result.footLengthMm, 1)} mm ·{' '}
+                {fmt(convertMmToLength(result.footLengthMm, 'cm'), 2)} cm ·{' '}
+                {fmt(convertMmToLength(result.footLengthMm, 'in'), 2)} in
+              </strong>
+            </li>
+            <li className="text-xs">
+              Korean retail labels are not on this chart — do not invent a KR
+              size from US/UK alone.
+            </li>
+          </ul>
+        ) : null}
+        {result?.child ? (
+          <ul className="space-y-1.5 text-sm text-muted-foreground">
+            <li>
+              Band:{' '}
+              <strong className="text-accent">
+                {BAND_LABELS[result.child.band]}
+              </strong>
+            </li>
+            <li>
+              EU child:{' '}
+              <strong className="text-accent">
+                {formatShoeSize(result.child.euChild)}
+              </strong>
+            </li>
+            <li>
+              Foot length:{' '}
+              <strong className="text-accent">
+                {fmt(convertMmToLength(result.footLengthMm, 'cm'), 2)} cm ·{' '}
+                {fmt(convertMmToLength(result.footLengthMm, 'in'), 2)} in
+              </strong>
+            </li>
+          </ul>
+        ) : (
+          !result && (
+            <p className="text-sm text-muted-foreground">
+              Enter a valid size to see additional equivalents.
+            </p>
+          )
+        )}
+      </Section>
+
+      <p className="text-xs text-muted-foreground">{MODEL_NOTE}</p>
+      <p className="text-xs text-muted-foreground">{DISCLAIMER}</p>
+    </div>
+  );
+}

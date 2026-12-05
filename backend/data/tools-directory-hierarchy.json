@@ -1530,102 +1530,107 @@
           "pillar": "Time in Between Calculator",
           "declared_cluster_tool_count": 4,
           "sub_pillars": []
+        },
+        {
+          "pillar": "Other",
+          "declared_cluster_tool_count": 465,
+          "sub_pillars": [
+            {
+              "name": "Time and date",
+              "declared_tool_count": 66
+            },
+            {
+              "name": "Tech and electronics",
+              "declared_tool_count": 56
+            },
+            {
+              "name": "Leisure and fun",
+              "declared_tool_count": 45
+            },
+            {
+              "name": "Transportation",
+              "declared_tool_count": 37
+            },
+            {
+              "name": "Home economics",
+              "declared_tool_count": 36
+            },
+            {
+              "name": "Photo and video",
+              "declared_tool_count": 29
+            },
+            {
+              "name": "Clothing and sewing",
+              "declared_tool_count": 27
+            },
+            {
+              "name": "Education",
+              "declared_tool_count": 13
+            },
+            {
+              "name": "Office, school, and productivity",
+              "declared_tool_count": 25
+            },
+            {
+              "name": "Music",
+              "declared_tool_count": 17
+            },
+            {
+              "name": "Prices and unit cost",
+              "declared_tool_count": 13
+            },
+            {
+              "name": "Video games",
+              "declared_tool_count": 11
+            },
+            {
+              "name": "Work and economy",
+              "declared_tool_count": 11
+            },
+            {
+              "name": "Building materials (bridge to Construction)",
+              "declared_tool_count": 10
+            },
+            {
+              "name": "Earth and weather",
+              "declared_tool_count": 10
+            },
+            {
+              "name": "Seasons and holidays",
+              "declared_tool_count": 9
+            },
+            {
+              "name": "Internet and network",
+              "declared_tool_count": 9
+            },
+            {
+              "name": "Personal hygiene",
+              "declared_tool_count": 9
+            },
+            {
+              "name": "Electrical (bridge to Physics)",
+              "declared_tool_count": 7
+            },
+            {
+              "name": "Jewelry and gems",
+              "declared_tool_count": 4
+            },
+            {
+              "name": "Logistics",
+              "declared_tool_count": 8
+            },
+            {
+              "name": "Books and reading",
+              "declared_tool_count": 7
+            },
+            {
+              "name": "Science basics (bridge to Physics/Chemistry)",
+              "declared_tool_count": 6
+            }
+          ]
         }
       ],
-      "other_topics": [
-        {
-          "topic": "Time and date",
-          "declared_tool_count": 66
-        },
-        {
-          "topic": "Tech and electronics",
-          "declared_tool_count": 56
-        },
-        {
-          "topic": "Leisure and fun",
-          "declared_tool_count": 45
-        },
-        {
-          "topic": "Transportation",
-          "declared_tool_count": 37
-        },
-        {
-          "topic": "Home economics",
-          "declared_tool_count": 36
-        },
-        {
-          "topic": "Photo and video",
-          "declared_tool_count": 29
-        },
-        {
-          "topic": "Clothing and sewing",
-          "declared_tool_count": 27
-        },
-        {
-          "topic": "Education",
-          "declared_tool_count": 13
-        },
-        {
-          "topic": "Office, school, and productivity",
-          "declared_tool_count": 25
-        },
-        {
-          "topic": "Music",
-          "declared_tool_count": 17
-        },
-        {
-          "topic": "Prices and unit cost",
-          "declared_tool_count": 13
-        },
-        {
-          "topic": "Video games",
-          "declared_tool_count": 11
-        },
-        {
-          "topic": "Work and economy",
-          "declared_tool_count": 11
-        },
-        {
-          "topic": "Building materials (bridge to Construction)",
-          "declared_tool_count": 10
-        },
-        {
-          "topic": "Earth and weather",
-          "declared_tool_count": 10
-        },
-        {
-          "topic": "Seasons and holidays",
-          "declared_tool_count": 9
-        },
-        {
-          "topic": "Internet and network",
-          "declared_tool_count": 9
-        },
-        {
-          "topic": "Personal hygiene",
-          "declared_tool_count": 9
-        },
-        {
-          "topic": "Electrical (bridge to Physics)",
-          "declared_tool_count": 7
-        },
-        {
-          "topic": "Jewelry and gems",
-          "declared_tool_count": 4
-        },
-        {
-          "topic": "Logistics",
-          "declared_tool_count": 8
-        },
-        {
-          "topic": "Books and reading",
-          "declared_tool_count": 7
-        },
-        {
-          "topic": "Science basics (bridge to Physics/Chemistry)",
-          "declared_tool_count": 6
-        }
-      ]
+      "other_topics": []
     },
     "Writing, Text & AI": {
       "declared_tool_count": 69,

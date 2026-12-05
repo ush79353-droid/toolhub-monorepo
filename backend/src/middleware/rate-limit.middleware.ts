@@ -82,3 +82,10 @@ export const forgotPasswordRateLimiter = createRateLimiter({
   message: 'Too many password reset requests. Please wait 15 minutes before trying again.',
   code: 'FORGOT_PASSWORD_RATE_LIMITED',
 });
+
+export const contactRateLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  maxRequests: 5,
+  message: 'Too many messages from this network. Please wait 15 minutes and try again.',
+  code: 'CONTACT_RATE_LIMITED',
+});

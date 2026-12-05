@@ -1,0 +1,163 @@
+import {
+  calculateDiamondWeight,
+  convertLength,
+  convertLengthToMm,
+} from './calculation';
+import type {
+  CaratWeightFieldErrors,
+  CaratWeightInput,
+  CaratWeightResult,
+  LengthUnit,
+} from './types';
+import { DIAMOND_SHAPES, LENGTH_UNITS, shapeUsesDiameter } from './types';
+
+const MAX_MM = 500;
+
+function parsePositive(raw: string): {
+  value: number | null;
+  blank: boolean;
+  invalid: boolean;
+} {
+  const cleaned = raw.trim().replace(/,/g, '');
+  if (cleaned === '') return { value: null, blank: true, invalid: false };
+  if (/infinity|nan/i.test(cleaned)) {
+    return { value: null, blank: false, invalid: true };
+  }
+  const n = Number(cleaned);
+  if (!Number.isFinite(n)) return { value: null, blank: false, invalid: true };
+  return { value: n, blank: false, invalid: false };
+}
+
+function requirePositive(
+  raw: string,
+  emptyMsg: string,
+  zeroMsg: string
+): { value: number | null; error?: string } {
+  const p = parsePositive(raw);
+  if (p.blank) return { value: null, error: emptyMsg };
+  if (p.invalid || p.value == null) return { value: null, error: emptyMsg };
+  if (p.value <= 0) return { value: null, error: zeroMsg };
+  return { value: p.value };
+}
+
+export function evaluateCaratWeight(input: CaratWeightInput): {
+  errors: CaratWeightFieldErrors;
+  result: CaratWeightResult | null;
+} {
+  const errors: CaratWeightFieldErrors = {};
+
+  if (!(DIAMOND_SHAPES as readonly string[]).includes(input.shape)) {
+    return { errors: { form: 'Please select a diamond shape.' }, result: null };
+  }
+  if (!(LENGTH_UNITS as readonly string[]).includes(input.unit)) {
+    return { errors: { form: 'Please select a valid unit.' }, result: null };
+  }
+
+  const depthReq = requirePositive(
+    input.depth,
+    'Please enter a valid depth.',
+    'Depth must be greater than zero.'
+  );
+  if (depthReq.error) errors.depth = depthReq.error;
+
+  let diameterMm: number | null = null;
+  let lengthMm: number | null = null;
+  let widthMm: number | null = null;
+
+  if (shapeUsesDiameter(input.shape)) {
+    const d = requirePositive(
+      input.diameter,
+      'Please enter a valid diameter.',
+      'Diameter must be greater than zero.'
+    );
+    if (d.error) errors.diameter = d.error;
+    else if (d.value != null) {
+      diameterMm = convertLengthToMm(d.value, input.unit);
+    }
+  } else {
+    const l = requirePositive(
+      input.length,
+      'Please enter a valid length.',
+      'Length must be greater than zero.'
+    );
+    const w = requirePositive(
+      input.width,
+      'Please enter a valid width.',
+      'Width must be greater than zero.'
+    );
+    if (l.error) errors.length = l.error;
+    if (w.error) errors.width = w.error;
+    if (l.value != null) lengthMm = convertLengthToMm(l.value, input.unit);
+    if (w.value != null) widthMm = convertLengthToMm(w.value, input.unit);
+  }
+
+  const corrParsed = parsePositive(input.correctionFactor);
+  let correctionFactor = 1;
+  if (corrParsed.blank) {
+    correctionFactor = 1;
+  } else if (
+    corrParsed.invalid ||
+    corrParsed.value == null ||
+    corrParsed.value <= 0
+  ) {
+    errors.correctionFactor = 'Correction factor must be greater than zero.';
+  } else if (corrParsed.value > 5) {
+    errors.correctionFactor = 'Correction factor is too large.';
+  } else {
+    correctionFactor = corrParsed.value;
+  }
+
+  if (Object.keys(errors).length > 0 || depthReq.value == null) {
+    return { errors, result: null };
+  }
+
+  const depthMm = convertLengthToMm(depthReq.value, input.unit);
+  if (
+    depthMm > MAX_MM ||
+    (diameterMm != null && diameterMm > MAX_MM) ||
+    (lengthMm != null && lengthMm > MAX_MM) ||
+    (widthMm != null && widthMm > MAX_MM)
+  ) {
+    return {
+      errors: { form: 'Dimensions are too large for a gemstone estimate.' },
+      result: null,
+    };
+  }
+
+  try {
+    return {
+      errors,
+      result: calculateDiamondWeight({
+        shape: input.shape,
+        diameterMm,
+        lengthMm,
+        widthMm,
+        depthMm,
+        girdle: input.girdle,
+        culet: input.culet,
+        correctionFactor,
+      }),
+    };
+  } catch {
+    return {
+      errors: { form: 'Unable to estimate diamond weight.' },
+      result: null,
+    };
+  }
+}
+
+export function convertInputUnits(
+  input: CaratWeightInput,
+  nextUnit: LengthUnit
+): CaratWeightInput {
+  if (nextUnit === input.unit) return input;
+  const patch: CaratWeightInput = { ...input, unit: nextUnit };
+  for (const key of ['diameter', 'length', 'width', 'depth'] as const) {
+    const p = parsePositive(input[key]);
+    if (p.value == null || p.blank || p.invalid) continue;
+    patch[key] = String(
+      Number(convertLength(p.value, input.unit, nextUnit).toPrecision(10))
+    );
+  }
+  return patch;
+}

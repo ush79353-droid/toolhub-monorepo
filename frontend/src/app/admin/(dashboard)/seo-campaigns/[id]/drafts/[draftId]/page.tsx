@@ -31,6 +31,7 @@ export default function SeoDraftReviewPage() {
   const [dirty, setDirty] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [busy, setBusy] = React.useState(false);
+  const [editorNote, setEditorNote] = React.useState('');
   const dirtyRef = React.useRef(false);
 
   const load = React.useCallback(async () => {
@@ -317,6 +318,19 @@ export default function SeoDraftReviewPage() {
         <p className="text-sm text-muted-foreground">Copy appears here after research and generation finish.</p>
       )}
 
+      <label className="block text-xs font-medium text-accent">
+        Edits for the next regenerate
+        <Textarea
+          className="mt-1"
+          value={editorNote}
+          placeholder="Optional. Example: write the one loan scenario as sentences, not a one-row table."
+          onChange={(event) => setEditorNote(event.target.value)}
+          disabled={busy || draft?.status === 'published'}
+        />
+        <span className="mt-1 block font-normal text-muted-foreground">
+          Regenerate sends the blocking checks on this draft, plus anything you write here.
+        </span>
+      </label>
       <div className="flex flex-wrap gap-2">
         <Button
           type="button"
@@ -330,7 +344,13 @@ export default function SeoDraftReviewPage() {
           type="button"
           variant="outline"
           disabled={busy || draft?.status === 'published'}
-          onClick={() => void run(() => regenerateSeoDraftAction(params.draftId, false))}
+          onClick={() =>
+            void run(async () => {
+              const result = await regenerateSeoDraftAction(params.draftId, false, editorNote);
+              if (result.success) setEditorNote('');
+              return result;
+            })
+          }
         >
           Regenerate copy
         </Button>
@@ -338,7 +358,13 @@ export default function SeoDraftReviewPage() {
           type="button"
           variant="outline"
           disabled={busy || draft?.status === 'published'}
-          onClick={() => void run(() => regenerateSeoDraftAction(params.draftId, true))}
+          onClick={() =>
+            void run(async () => {
+              const result = await regenerateSeoDraftAction(params.draftId, true, editorNote);
+              if (result.success) setEditorNote('');
+              return result;
+            })
+          }
         >
           Research again
         </Button>

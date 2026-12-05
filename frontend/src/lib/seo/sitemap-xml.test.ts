@@ -19,7 +19,7 @@ test('urlset keeps a stored lastmod and does not invent one', () => {
   assert.equal(xml.match(/<loc>/g)?.length, 2);
 });
 
-test('category file lists its own tools, then pillar sitemaps', () => {
+test('category file is one urlset of every eligible tool', () => {
   const loose = { slug: 'loose', componentKey: 'Loose', publishedAt: null };
   const categories = prepareSitemapCategories(
     [
@@ -50,29 +50,41 @@ test('category file lists its own tools, then pillar sitemaps', () => {
     ],
     (tool) => tool.componentKey !== 'Dropped'
   );
-  assert.deepEqual(sitemapIndexFiles(categories), [
-    'static.xml',
-    'section-static.xml',
-    'section-static/cards.xml',
-    'section-static/cards/rewards.xml',
-    'section-static/loans.xml',
-  ]);
-  assert.deepEqual(resolveSitemapPath(categories, ['section-static']), {
-    kind: 'tools',
-    tools: [loose],
-    children: ['section-static/cards.xml', 'section-static/loans.xml'],
-  });
-  assert.deepEqual(resolveSitemapPath(categories, ['section-static', 'loans']), {
-    kind: 'tools',
-    tools: [{ slug: 'kept', componentKey: 'Kept', publishedAt: null }],
-    children: [],
-  });
-  assert.deepEqual(resolveSitemapPath(categories, ['section-static', 'cards']), {
-    kind: 'tools',
-    tools: [{ slug: 'direct', componentKey: 'Direct', publishedAt: null }],
-    children: ['section-static/cards/rewards.xml'],
-  });
-  const nested = resolveSitemapPath(categories, ['section-static', 'cards', 'rewards']);
-  assert.equal(nested.kind, 'tools');
-  if (nested.kind === 'tools') assert.deepEqual(nested.tools.map((tool) => tool.slug), ['nested']);
+  assert.deepEqual(sitemapIndexFiles(categories), ['static.xml', 'section-static.xml']);
+  const category = resolveSitemapPath(categories, ['section-static']);
+  assert.equal(category.kind, 'tools');
+  if (category.kind === 'tools') {
+    assert.deepEqual(category.tools.map((tool) => tool.slug), ['loose', 'direct', 'nested', 'kept']);
+  }
+  assert.equal(resolveSitemapPath(categories, ['section-static', 'loans']).kind, 'missing');
+});
+
+test('category with only pillar tools stays a urlset, not a nested index', () => {
+  const categories = prepareSitemapCategories(
+    [
+      {
+        slug: 'finance-business',
+        tools: [],
+        pillars: [
+          {
+            slug: 'loan-calculator',
+            tools: [{ slug: 'auto-loan-calculator', componentKey: 'Auto', publishedAt: null }],
+            subpillars: [
+              {
+                slug: 'home-loan-calculator',
+                tools: [{ slug: 'mortgage-calculator', componentKey: 'Mortgage', publishedAt: null }],
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    () => true
+  );
+  assert.deepEqual(sitemapIndexFiles(categories), ['static.xml', 'finance-business.xml']);
+  const match = resolveSitemapPath(categories, ['finance-business']);
+  assert.equal(match.kind, 'tools');
+  if (match.kind === 'tools') {
+    assert.deepEqual(match.tools.map((tool) => tool.slug), ['auto-loan-calculator', 'mortgage-calculator']);
+  }
 });

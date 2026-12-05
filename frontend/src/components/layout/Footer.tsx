@@ -42,12 +42,6 @@ function SocialIcon({ id }: { id: SocialId }) {
           <path d="M18.244 2H21.5l-7.1 8.11L22.5 22h-6.53l-5.11-6.69L5.2 22H1.93l7.59-8.67L1.5 2h6.7l4.62 6.13L18.244 2zm-1.15 18.02h1.81L7.01 3.88H5.07l12.02 16.14z" />
         </svg>
       );
-    case 'instagram':
-      return (
-        <svg {...common}>
-          <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm11 1.75a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />
-        </svg>
-      );
     case 'linkedin':
       return (
         <svg {...common}>

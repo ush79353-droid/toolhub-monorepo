@@ -118,6 +118,990 @@ Shipped `/tools/90-minute-sleep-cycle-calculator` (`NinetyMinuteSleepCycleCalcul
 
 Synced stale Reset/full-width Calculate language out of `TOOL_DETAIL_PAGE_STANDARDS.md` and added Calculate/ActionsBar/guide-card checks to `NEW_TOOL_DEVELOPMENT_PLAYBOOK.md` Definition of Done so future calculators inherit the Dec 2026 detail-page cleanup.
 
+## 2026-12-05 — Pokémon Go Candy Calculator
+
+Screenshot-first Everyday Life tool (PokemonGoCandyCalculator, slug pokmon-go-candy-calculator, catalog 6af46f19a27d8d1d4e990e89, pillar null). Evolutions=⌊avail÷req⌋; rem=avail−evo×req; XP=evo×500 / ×1000 Lucky Egg; live slug preserves missing “e” in pokmon. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Nether Portal Calculator
+
+Screenshot-first Everyday Life tool (MinecraftNetherPortalCalculator, slug nether-portal-calculator, catalog 6af46f19a27d8d1d4e990e88, pillar null). OW↔Nether X/Z ×÷8 with floor(−∞); Y copy; coordinates + blocks modes; linking caveat; `--set-active` (row was inactive). Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Minecraft Stack Calculator
+
+Screenshot-first Everyday Life tool (MinecraftStackCalculator, slug minecraft-stack-calculator, catalog 6af46f19a27d8d1d4e990e87, pillar null). Items↔stacks integer math; presets 64/16/1/custom; slots/capacity/unused; stack bar viz; guide + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Minecraft End Portal Finder
+
+Screenshot-first Everyday Life tool (MinecraftEndPortalCalculator, slug minecraft-end-portal-finder, catalog 6af46f19a27d8d1d4e990e86, pillar null). Two-ray XZ triangulation (0°=+X); optional third-ray least-squares; forward-only intersection; parallel/near-parallel warnings; distance+bearing; estimate≠portal room; guide + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Minecraft Circle Generator
+
+Screenshot-first Everyday Life tool (MinecraftCircleCalculator, slug minecraft-circle-generator, catalog 6af46f19a27d8d1d4e990e85, pillar null). Discrete filled-disk outline (outer − inner) for diameter/thickness; live block grid; block count from same mask; pattern export; guide chart + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — KD Calculator (Kill/Death Ratio)
+
+Screenshot-first Everyday Life tool (KdCalculator, slug kd-calculator-killdeath-ratio, catalog 6af46f19a27d8d1d4e990e84, pillar null). KD=K/D, KDA=(K+A)/D; ∞/N/A zero-death; optional target KD additional kills; guide + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Drop Chance Calculator
+
+Screenshot-first Everyday Life tool (DropChanceCalculator, slug drop-chance-calculator, catalog 6af46f19a27d8d1d4e990e82, pillar null). Independent Bernoulli P(≥1)=1−(1−p)^n (log1p-stable); percent/1-in-N sync; expected drops; reverse required runs; game FAQs without invented rates; guide. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Takt Time Calculator
+
+Screenshot-first Everyday Life tool (TaktTimeCalculator, slug takt-time-calculator, catalog 6af46f19a27d8d1d4e990ed9, pillar null). Simple/batch/weekly modes; internal seconds; takt=available÷demand; batch ceil + per-batch; weekly (daily−break)×days; guide + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Reorder Point Calculator
+
+Screenshot-first Everyday Life tool (ReorderPointCalculator, slug reorder-point-calculator, catalog 6af46f19a27d8d1d4e990ed8, pillar null). Day-based ROP=(basic+safety+lead)×daily sales with Math.ceil; unit breakdown; standard ROP helper kept; guide + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Pallet Calculator
+
+Screenshot-first Everyday Life tool (PalletCalculator, slug pallet-calculator, catalog 6af46f19a27d8d1d4e990ed7, pillar null). NA/Euro/AU/Asia/custom presets; max load height; package orientations + uniform/strip/greedy-layer heuristic (labeled non-optimal); optional weight min(geo,weight); SVG top-view; guide + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Freight Class Calculator
+
+Screenshot-first Everyday Life tool (FreightClassCalculator, slug freight-class-calculator, catalog 6af46f19a27d8d1d4e990ed6, pillar null). Pallet L×W×H + mass with unit preserve; density lb/ft³ → configurable NMFC density-band class estimate; optional (lb÷100)×CWT rate cost (denomination currency); density≠official NMFC notice; guide table + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — DPMO Calculator
+
+Screenshot-first Everyday Life tool (DpmoCalculator, slug dpmo-calculator, catalog 6af46f19a27d8d1d4e990ed5, pillar null). Defects/units/opportunities → DPMO/DPO/DPU/defect %; Acklam Φ⁻¹ +1.5σ estimate; quality bands; defects≤opportunities; guide + Six Sigma table + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Dimensional Weight Calculator
+
+Screenshot-first Everyday Life tool (DimensionalWeightCalculator, slug dimensional-weight-calculator, catalog 6af46f19a27d8d1d4e990ed4, pillar null). cm/kg↔in/lb with value conversion; configurable UPS/FedEx/USPS divisors; billable=max(actual,DIM); USPS educational longest-side>12in gate; round-up optional. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Container Loading Calculator
+
+Screenshot-first Everyday Life tool (ContainerLoadingCalculator, slug container-loading-calculator, catalog 6af46f19a27d8d1d4e990ed3, pillar null). Preset/custom internals; ≤6 axis-aligned orientations; theoretical volume cap labeled separately; greedy multi-SKU heuristic (not optimal); utilization + payload warnings; size chart. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — CBM Calculator
+
+Screenshot-first Everyday Life tool (CbmCalculator, slug cbm-calculator, catalog 6af46f19a27d8d1d4e990ed2, pillar null). Normalize L×W×H to meters; multi-package rows; density kg/m³; configurable volumetric divisor; air chargeable=max(actual,vol); approx container util 20/40/40HC/45HC with over-capacity warning. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Zombie Invasion Calculator
+
+Screenshot-first Everyday Life tool (ZombieInvasionCalculator, slug zombie-invasion-calculator, catalog 6af46f19a27d8d1d4e990eb4, pillar null). Deterministic daily SEIZR fiction sim (S/E/I/Z/R); presets Slow/Classic/Fast/Resistant/Custom; SVG charts + same-duration scenario compare; fiction disclaimer. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — White Christmas Calculator
+
+Screenshot-first Everyday Life tool (WhiteChristmasCalculator, slug white-christmas-calculator, catalog 6af46f19a27d8d1d4e990eb3, pillar null). Historical mode P=(qualifying÷valid)×100 from MN DNR catalog stations (MSP explicit 87/124) or user counts; custom snow-depth vs threshold with coverage; missing years excluded; no fabricated city probabilities; guide (Minneapolis + igloo) + FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Trick-or-Treat Calculator
+
+Screenshot-first Everyday Life tool (TrickOrTreatCalculator, slug trick-or-treat-calculator, catalog 6af46f19a27d8d1d4e990eb1, pillar null). Need vs container modes; visitors×pieces + reserve %; pack ceil + purchase cost; bowl/box volume packing estimates with measured override; decoration/weather context without multipliers; no invented Halloween stats. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Snowman Calculator
+
+Screenshot-first Everyday Life tool (SnowmanCalculator, slug snowman-calculator, catalog 6af46f19a27d8d1d4e990eb0, pillar null). Build vs estimate modes; illustrative density presets; area helper; 2–3 ball ratios (small→large); sphere volumes/mass; snow sufficiency; lift threshold note; qualitative survival band (no fake melt clock). Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — New Year's Resolutions Calculator
+
+Screenshot-first Everyday Life tool (NewYearsResolutionsCalculator, slug new-years-resolutions-calculator, catalog 6af46f19a27d8d1d4e990eaf, pillar null). Measurable goal planner by category (incl. weight decrease); remaining ÷ calendar-day span for daily/weekly/monthly pace; progress % + capped schedule; guide examples from engine; no invented survey percentages. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Mayan Calendar Converter
+
+Screenshot-first Everyday Life tool (MayanCalendarConverter, slug mayan-calendar-converter, catalog 6af46f19a27d8d1d4e990eae, pillar null). Proleptic Gregorian→JDN; GMT 584283 default (+ optional 584285); Long Count 144000/7200/360/20/1; Tzolk’in/Haab’ offsets from epoch 4 Ajaw 8 Kumk’u; Calendar Round LCM 18980; guide tables generated from engine; 2012-12-21→13.0.0.0.0. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Vampire Apocalypse Calculator
+
+Screenshot-first Everyday Life tool (VampireApocalypseCalculator, slug vampire-apocalypse-calculator, catalog 6af46f19a27d8d1d4e990eb2, pillar null). Lotka–Volterra–inspired humans/vampires ODEs (optional logistic K); RK4 integration; presets Working for the Night / Outbreak / Rapid / Slow / Custom; dual SVG charts (absolute + share) with optional log scale; dynamic stats/crossover/extinction; guide + Lotka formulas + FAQs; fiction-only disclaimer. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Easter Calculator
+
+Screenshot-first Everyday Life tool (EasterCalculator, slug easter-calculator, catalog 6af46f19a27d8d1d4e990ead, pillar null). Meeus/Jones/Butcher Gregorian Easter Sunday; ecclesiastical Paschal Full Moon via ℓ+1 offset; dynamic next-ten-years table; days-until next Easter; Western-only disclaimer; guide/TOC/FAQs. Fixture 2026→April 5 (PFM April 2); known set 2016–2030 verified; always Sunday; Mar 22–Apr 25 band 1900–2100. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Christmas Countdown Calculator
+
+Screenshot-first Everyday Life tool (ChristmasCountdownCalculator, slug christmas-countdown-calculator, catalog 6af46f18a27d8d1d4e990cd2, Countdown pillar 6af451d4a27d8d1d4e98f9f8). From → next Dec 25 exclusive UTC calendar days; same-day 0; after Dec 25 rolls to next year; dynamic weekday; guide/TOC/FAQs; related links only to existing routes. Fixture Dec4 2026→21; Dec24→1; Dec25→0; Dec26 2026→364; Dec26 2023→365. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Christmas Tree Calculator
+
+Screenshot-first Everyday Life tool (ChristmasTreeCalculator, slug christmas-tree-calculator, catalog 6af46f19a27d8d1d4e990eac, pillar null). Omni-aligned foliage height×bottom diameter; conical-helix strand length for lights/ribbons (rotations or spacing); cone lateral area bauble estimates with density presets; SVG plain/strand/bauble preview; safety/history guide + FAQs. Fixture 180×100 cm / 12 rotations / medium Ø6 cm. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Wind Chill Calculator
+
+Screenshot-first Everyday Life tool (WindChillCalculator, slug wind-chill-calculator, catalog 6af46f19a27d8d1d4e990eab, pillar null). North American NWS/EC wind chill (°C+km/h and °F+mph); validity T≤10°C and V>4.8 km/h with no silent extrapolation; Beaufort-style presets + custom; km/h/mph/m/s/knots; frostbite/hypothermia/survival guide + FAQs. Fixture 5 °C / 25 km/h applicable; −10 °C / 30 km/h ≈ −19.5 °C. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Sunbathing Calculator
+
+Screenshot-first Everyday Life tool (SunbathingCalculator, slug sunbathing-calculator, catalog 6af46f19a27d8d1d4e990eaa, pillar null). Measured local UVI; E=UVI/40; optional D=E×t and SED=D/100; WHO-style risk bands; Fitzpatrick I–VI; SPF educational (no time×SPF); weather/altitude context without double-counting; anti-tanning safety copy; guide/TOC/FAQs. Fixture UVI 2 @60 min → 0.05 W/m² / 180 J/m² / 1.8 SED. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Rain to Snow Calculator
+
+Screenshot-first Everyday Life tool (RainToSnowCalculator, slug rain-to-snow-calculator, catalog 6af46f19a27d8d1d4e990ea8, pillar null). Liquid-equivalent precip × snow-to-liquid ratio S=P×R; presets 5/8/10/12/15/20:1 + custom; mm/cm/in in/out; expandable snow coefficient; ratio estimate≠forecast; guide/TOC/FAQs + conversion table. Fixture 20 mm × 10:1 → 200 mm = 20 cm; 10 mm × 10 → 100 mm. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Rainfall Calculator
+
+Screenshot-first Everyday Life tool (RainfallCalculator, slug rainfall-calculator, catalog 6af46f19a27d8d1d4e990ea9, pillar null). Catchment L×W or advanced direct area; V=d×A via SI (depth m × area m²); 1 mm×1 m²=1 L; depth mm/cm/in; volume L/m³/ft³/US gal; water-cycle guide/TOC/FAQs; theoretical≠harvested. Fixture 10×10 m @20 mm → 2000 L. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Latitude Longitude Distance Calculator
+
+Screenshot-first Everyday Life tool (LatitudeLongitudeDistanceCalculator, slug latitude-longitude-distance-calculator, catalog 6af46f19a27d8d1d4e990ea7, pillar null). Expandable format/Point A/Point B/distance; DD or DMS (N/S E/W); Haversine R=6371.0088 km; units km/m/mi/nmi; format switch preserves location; guide examples Paris–Kraków ≈1275.57 km, Everest–ESB ≈12122.30 km; poles ≈πR. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Earthquake Calculator
+
+Screenshot-first Everyday Life tool (EarthquakeCalculator, slug earthquake-calculator, catalog 6af46f19a27d8d1d4e990ea5, pillar null). Expandable magnitude→energy (log₁₀ E=1.5M+4.8), compare 10^(1.5ΔM), seismic moment μAD→Mw; energy unit J–PJ; MMI I–XII reference table (not inferred from M alone); historical Mw table; safety copy; no prediction claims. Fixture M6→10^13.8 J; M5 vs M6≈31.62×; 30 GPa·100 km²·1 m→3e18 N·m. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Azimuth Calculator
+
+Screenshot-first Everyday Life tool (AzimuthCalculator, slug azimuth-calculator, catalog 6af46f19a27d8d1d4e990ea3, pillar null). Expandable start/end/azimuth; Haversine d=R·c (R=6371.0088 km); atan2 initial bearing normalized [0,360); identical/antipodal azimuth undefined; antimeridian/poles; NYC–London worked example ≈5570.23 km / 51.21°. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Antipode Calculator
+
+Screenshot-first Everyday Life tool (AntipodeCalculator, slug antipode-calculator, catalog 6af46f19a27d8d1d4e990ea2, pillar null). Decimal lat/lon; φ′=−φ; λ′ case shift ±180° (QA cases incl. (0,0)→(0,−180)); directional N/S E/W display; guide/TOC/FAQs + lat/lon SVG diagram. Fixture 40/30 → −40/−150; −25/−70 → 25/110; poles/decimals. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Tip from Net Price Calculator
+
+Screenshot-first Everyday Life tool (TipFromNetPriceCalculator, slug tip-from-net-price-calculator, catalog 6af46f19a27d8d1d4e990e81, pillar null). Tip always on net (pre-tax); bidir net↔gross via priceSource; Gross=Net×(1+Tax/100); Tip=Net×Tip%/100; Total=Gross+Tip; CurrencySelect + ADR-021 FX on currency change; guide/TOC/FAQs. Fixture net 50/tax 20%/tip 15% → gross 60 / tip 7.50 / total 67.50; gross-first equivalent; $100@20%/10% → ≈108.33; 0% tax. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Streaming Services’ Royalties Calculator
+
+Screenshot-first Everyday Life tool (StreamingRoyaltiesCalculator, slug streaming-services-royalties-calculator, catalog 6af46f19a27d8d1d4e990e96, pillar null). Spotify default + Apple/TIDAL/YouTube Music/Amazon/Deezer; illustrative USD/stream table; monthly listening hours or days×24; streams = minutes/(226.93/60); royalties USD then ADR-021 FX; estimate disclaimer. Fixture 10 h Spotify → streams≈158.6 royalty≈$0.60. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Dating Theory Calculator
+
+Screenshot-first Everyday Life tool (DatingTheoryCalculator, slug dating-theory-calculator, catalog 6af46f19a27d8d1d4e990d97, pillar null). Classic secretary / optimal stopping; r=⌊n/e⌋; exact P=(r/n)Σ 1/(k−1); optimal vs custom %/count; expandable odds + 1/e compare; progress bar; relationship-disclaimer copy. Fixture n=5→r=1 P≈41.67%; n=3 r=1 P=50%; n=100 r=36. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Sandbox Calculator
+
+Screenshot-first Everyday Life tool (SandboxCalculator, slug sandbox-calculator, catalog 6af46f19a27d8d1d4e990db2, pillar null). Shapes round/4-sided/pentagon/hexagon/custom-area; SVG diagrams; age→depth (infant 2.5 in=6.35 cm … grade 4 in); V=A×h; sand mass @ 0.087874 lb/in³; bags ceil to 50 lb; cm/in/m/ft; guide/TOC formulas. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Salt Dough Calculator
+
+Screenshot-first Everyday Life tool (SaltDoughCalculator, slug salt-dough-calculator, catalog 6af46f19a27d8d1d4e990db1, pillar null). Classic weight 200:200:125 g flour:salt:water + volume 2:1:¾ cups; scale from any ingredient; g/kg/cups dry + mL/L/cups water with flour≠salt cup densities; recipe blurb callout; craft guide/TOC. Fixture 200→200/125; 400→400/250; 100→62.5 water; volume 2 cups→1/0.75. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Rounds per Minute Calculator
+
+Screenshot-first Everyday Life tool (RoundsPerMinuteCalculator, slug rounds-per-minute-calculator, catalog 6af46f19a27d8d1d4e990db0, pillar null). Count + duration → RPM via (N/T_seconds)×60; unit select seconds/minutes/hours (default minutes); validation &gt;0; display-only rounding; educational article/TOC/FAQs (published-spec FAQs clearly non-operational). Fixture 90/1 min→90; 120/2 min→60; 60/30 s→120; 300/0.5 h→10. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Poker Odds Calculator
+
+Screenshot-first Everyday Life tool (PokerOddsCalculator, slug poker-odds-calculator, catalog 6af46f19a27d8d1d4e990dad, pillar null). 52-card picker with duplicate lockout; hero + 1–9 opponents (optional known holes); 0–5 community cards; Texas Hold’em best-five-of-seven evaluator (royal→high card, Ace-low straight); exact enumeration under threshold else Monte Carlo; win/tie/lose + equity (ties split); async UI loading; guide/TOC/hands/FAQs + link to Poker EV. Fixture AA dry river vs 1 → exact 990, win>80%; AA vs KK river win; board royal → 50% equity tie. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Poker EV Calculator
+
+Screenshot-first Everyday Life tool (PokerEvCalculator, slug poker-ev-calculator, catalog 6af46f19a27d8d1d4e990dac, pillar null). Two-outcome EV=(Pw×Vw)−(Pl×Vl) with %→decimal; Pw+Pl must total 100% (±0.01) without silent renormalize; CurrencySelect denomination PKR default; positive/negative/breakeven status + contribution breakdown; responsible-gambling callout; guide/TOC/FAQs. Fixture 60%/500 vs 40%/200 → win 300 / lose 80 / EV +220. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Point Buy Calculator 5e
+
+Screenshot-first Everyday Life tool (PointBuyCalculator5e, slug point-buy-calculator-5e, catalog 6af46f19a27d8d1d4e990dab, pillar null). Configurable 27-pt budget + 8–15 limits; official PHB cost table; six ability scores; 2014 PHB race ASIs (Human +1 all default) + Custom/2024 flexible editable bonuses; results table base/bonus/total/mod; over-budget warning without silent edits. Fixture 15/14/13/10/10/8 Human → 25 spent / 2 rem; STR 16 (+3). Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Pizza Tip Calculator
+
+Screenshot-first Everyday Life tool (PizzaTipCalculator, slug pizza-tip-calculator, catalog 6af46f19a27d8d1d4e990e77, pillar null). Bill+delivery / payment-split cards; service tip table 10–20% + documented +3 pp delivery boost; custom tip Sure!/Nah; equal split cost+tip per person; CurrencySelect denomination PKR default; guide/TOC/FAQs. Fixture Good/no delivery bill 1000 people 2 → tip 150 / total 1150 / 575 each. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — PERT Calculator
+
+Screenshot-first Everyday Life tool (PertCalculator, slug pert-calculator, catalog 6af46f19a27d8d1d4e990e94, pillar null). Three-point TE=(O+4M+P)/6; SD=(P−O)/6; Z=(D−TE)/SD; completion probability Φ(Z) via Abramowitz–Stegun erf; minutes/hours/days/weeks normalized to hours; zero-variance guard; collapsible estimate/result sections. Fixture 5/6/9 days → 6.33 / 0.67; D=7 → Z=1 ≈84.13%. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Pay Gap Calculator
+
+Screenshot-first Everyday Life tool (PayGapCalculator, slug pay-gap-calculator, catalog 6af46f19a27d8d1d4e990e93, pillar null). Dual-salary unadjusted GPG=(M−W)/M×100; searchable OECD country reference (shared with Gender Pay Gap); hourly/weekly/monthly/annually label; US Census FTYR history + earnings bars + OECD country bars; guide distinguishes aggregate gap vs unequal pay. Fixture 60k/51k → 15% / $9k. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Oxygen Tank Duration Calculator
+
+Screenshot-first Everyday Life tool (OxygenTankDurationCalculator, slug oxygen-tank-duration-calculator, catalog 6af46f19a27d8d1d4e990da8, pillar null). T=(P×CF)/F continuous-flow estimate; shared tank chart C/D/E/F/M/M60/H/J/K (E 680 L CF 0.28; M60 Catalina ~1699 L CF 0.77); empty pressure/flow defaults; medical safety disclaimer; guide/TOC/FAQs/chart. Fixture E 2000 psi @2 LPM → 280 min / 4h 40m. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — NaNoWriMo Calculator
+
+Screenshot-first Everyday Life tool (NaNoWriMoCalculator, slug nanowrimo-calculator, catalog 6af46f19a27d8d1d4e990e48, pillar null). Goal setting + progress + on-track + WPM writing time; inclusive start→end calendar days; “Today in…” last recorded day; expected = G×elapsed/total (± band); ceil display for daily targets; independent educational planner (not official NaNo). Fixture 50k Nov1–30 through Nov10 @15k → 30%/1500 avg/20 left/1750 req/behind; 50k÷30 → 1667 display; 15k@15 WPM → 16h40m. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Matched Betting Calculator
+
+Screenshot-first Everyday Life tool (MatchedBettingCalculator, slug matched-betting-calculator, catalog 6af46f19a27d8d1d4e990da5, pillar null). Qualifying / Free SNR / Free SR; LS=SB/(L−c) or S(B−1)/(L−c); liability; commission on net exchange wins; both-outcome balance; GBP default CurrencySelect; guide/TOC/FAQs. Fixture £10@2.00/2.10@2% → LS≈9.62 loss≈0.58; SNR 4.00/4.20 → ≈70.3% conversion. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — HP Calculator 5e – Dungeons & Dragons
+
+Screenshot-first Everyday Life tool (HpCalculator5e, slug hp-calculator-5e-dungeons-dragons, catalog 6af46f19a27d8d1d4e990da2, pillar null). 13 classes incl. Artificer; L1 HD max+CON; later ⌈HD/2⌉+1 or manual rolls; Hill Dwarf +1/lvl; Tough +2/lvl; multiclass level rows + Hit Dice pool; guide/TOC/FAQs. Fixture L1 Barb CON+2=14; L5 Wizard CON+2=32; L5 Hill+Tough Barb=65. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Expert vs Fresher Hiring Cost Calculator
+
+Screenshot-first Everyday Life tool (ExpertVsFresherHiringCalculator, slug cost-of-hiring-an-expert-vs-hiring-a-fresher-calculator, catalog 6af46f19a27d8d1d4e990e8f, pillar null). Ce=We×Te+He; Cf=Wf×Tf+Hf+Rf (training one-time); absolute/% of lower; SVG cumulative dual-line chart; PKR default CurrencySelect (no FX); guide/TOC/FAQs. Fixture expert 100k×12+50k=1.25M vs fresher 50k×12+20k+100k=720k. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Gender Pay Gap Calculator
+
+Screenshot-first Everyday Life tool (GenderPayGapCalculator, slug gender-pay-gap-calculator, catalog 6af46f19a27d8d1d4e990e92, pillar null). OECD unadjusted median full-time gap by country (35 nations); searchable country; manual % override; Women/Men direction; W=M×(1−g/100) / inverse; currency label only (no FX); sortable data table; guide/TOC/FAQs. Fixture 60k@17%→49.8k; US 17.3% (2024). Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Flag Calculator | USA
+
+Screenshot-first Everyday Life tool (FlagCalculatorUsa, slug flag-calculator-usa, catalog 6af46f19a27d8d1d4e990d9c, pillar null). EO 10834 proportions 10:19; H=W/13; C=7W/13; D=2L/5; star K/E/F/G/H coeffs; live SVG 13 stripes + 50 stars (9 alternating rows); lock-ratio vs custom; Show Proportion Coefficient; mm/cm/m/in/ft. Fixture 10×19 in official; unlocked 10×15 custom. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Engagement Rate Calculator
+
+Screenshot-first Everyday Life tool (EngagementRateCalculator, slug engagement-rate-calculator, catalog 6af46f19a27d8d1d4e990e90, pillar null). Five modes: ER by reach/impressions/followers/views + multi-post average with distinct arithmetic vs weighted rates; denominator validation; no artificial 100% cap. Fixture 250÷5000=5%; 5%+3% → avg 4% / weighted ≈3.67%. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Encounter Calculator 5e
+
+Screenshot-first Everyday Life tool (EncounterCalculator5e, slug encounter-calculator-5e, catalog 6af46f19a27d8d1d4e990d9b, pillar null). Dynamic party levels 1–20 + CR 0–30 monsters; summed DMG thresholds; multipliers with <3/+1 step and ≥6/−1 step; Below Easy→Deadly. Fixture 4×L3 vs 3×CR1 = 1200 adj XP Hard. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — DnD Money Conversion
+
+Screenshot-first Everyday Life tool (DndMoneyConversionCalculator, slug dnd-money-conversion, catalog 6af46f19a27d8d1d4e990d99, pillar null). Three modes: convert purse, exchange denominations, split among players; copper base CP=1/SP=10/EP=50/GP=100/PP=1000; remainder never discarded. Fixture 10 GP→100 SP; 100 GP÷4=25 GP each. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Diamond Weight Calculator
+
+Screenshot-first Everyday Life tool (DiamondWeightCalculator, slug diamond-weight-calculator, catalog 6af46f19a27d8d1d4e990ed0, pillar null). Ten shapes (Round–Asscher); reuses Diamond Carat trade volumetric coefficients + GT/WC/AF; mm/cm/in; SVG illustrations from diamond-carat. Fixture round 6.5×3.9 mm ≈1.005 ct. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Day of the Week Calculator
+
+Screenshot-first Everyday Life tool (DayOfTheWeekCalculator, slug day-of-the-week-calculator, catalog 6af46f18a27d8d1d4e990d31, pillar null). Gregorian date picker → weekday via UTC date-only (reuse age calendar helpers); leap-year validation; weekday origins table; related date tools. Fixture Dec 4 2026=Friday; Apr 8 2024=Monday; Jan 1 2000=Saturday; Feb 29 2024=Thursday. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Recruitment Process Duration Calculator
+
+Screenshot-first Everyday Life tool (RecruitmentProcessDurationCalculator, slug recruitment-process-duration-calculator, catalog 6af46f19a27d8d1d4e990e95, pillar null). Four accordion sections: screening (skill/CV/phone/other), interview rounds 1–5, offer discussion, totals. All times normalize to minutes then ÷60 to hours; stage staffing separate; combined hours = sum of stage per-person. Fixture CV 10min×30=5h; default mix screening 13.33h / 2 recruiters. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Caesar Cipher Shifter
+
+Screenshot-first Everyday Life tool (CaesarCipherShifterCalculator, slug caesar-cipher-shifter, catalog 6af46f19a27d8d1d4e990d60, pillar null). E(x)=(x+k) mod N encode / decode reverse; normalized modulo; preserve case / lower-only / upper-only alphabets; interactive SVG Caesar wheel; spaces/punct unchanged. Fixture HELLO+3=KHOOR; Caesar+7=Jhlzhy; round-trip. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Aquarium Calculator
+
+Screenshot-first Everyday Life tool (AquariumCalculator, slug aquarium-calculator, catalog 6af46f19a27d8d1d4e990d90, pillar null). Seven tank shapes with SVG diagrams; cm-basis V then L/US gal/Imp gal/cm3/m3; bow-front = rect body + circular segment; corner = quarter-circle footprint. Fixture 100x40x50 cm = 200 L; cube 50 = 125 L; cyl r20 h50 ~62.83 L. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Angle of Impact Calculator
+
+Screenshot-first Everyday Life tool (AngleOfImpactCalculator, slug angle-of-impact-calculator, catalog 6af46f19a27d8d1d4e990ee1, pillar null). α = arcsin(w/l) in degrees; mm/cm/m/in via mm common unit; w≤l; formula breakdown + SVG; educational BPA only. Fixture 5/10→30°; ≈7.07/10→≈45°; 10/10→90°. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — AI Job Risk Calculator
+
+Screenshot-first Everyday Life tool (AiJobRiskCalculator, slug ai-job-risk-calculator, catalog 6af46f19a27d8d1d4e990e8d, pillar null). Deterministic task-level AI exposure heuristic (65% task avg + 35% dimension blend + work/industry/AI modifiers); bands 0-20 Very Low … 81-100 Very High; not an unemployment forecast; no external occupational dataset. Guide/TOC/FAQs. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Age on Other Planets Calculator
+
+Screenshot-first Everyday Life tool (AgeOnOtherPlanetsCalculator, slug age-on-other-planets-calculator, catalog 6af46f18a27d8d1d4e990cc9, Age Calculator pillar 6af451d4a27d8d1d4e98f9f7). Planetary age = Earth age / orbital period (Earth years); Mercury 0.2408467 … Neptune 164.79132; Earth-age or DOB (elapsed days / 365.2425); eight-planet table; schematic solar system; guide/TOC/FAQs. Fixture Earth 30 → Mercury ≈124.56, Venus ≈48.76, Mars ≈15.95, Jupiter ≈2.53, Saturn ≈1.02, Uranus ≈0.36, Neptune ≈0.18. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — What Grade Was I in Year Calculator
+
+Screenshot-first Everyday Life tool (WhatGradeWasIInYearCalculator, slug what-grade-was-i-in-year-calculator, catalog 6af46f18a27d8d1d4e990ce7, Grade Calculator pillar 6af451d4a27d8d1d4e98f9fa). K=0..12 index; years elapsed = interest - start; HS Freshman/Sophomore/Junior/Senior; not-started / completed-12th; year options 1950..now+30; guide/TOC/dynamic class-of FAQs. Fixture K2016→2024=8th; →2025 Freshman; 1st2010→2015=6th. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-05 — Screen Ratio Calculator
+
+Screenshot-first Everyday Life tool (`ScreenRatioCalculator`, slug `screen-ratio-calculator`, catalog `6af46f19a27d8d1d4e990e19`, pillar null). Measure W×H → GCD simplify + decimal + closest standard (never replaces actual; 2560×1080 → 64:27 ≈21:9); preset fill for missing side; HD/FHD both 16:9; custom; SVG diagram; units px/in/cm/mm; guide/TOC/FAQs. Fixture 1920×1080→16:9; 1024×768→4:3; 3840×1080→32:9. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Portrait Aspect Ratio Calculator
+
+Screenshot-first Everyday Life tool (`PortraitAspectRatioCalculator`, slug `portrait-aspect-ratio-calculator`, catalog `6af46f18a27d8d1d4e990ce1`, Aspect Ratio Calculator pillar `6af451d4a27d8d1d4e98f9f9`). Radios 9:16 (default)/2:3/4:5/3:2 + custom; lastEdited width/height sync; CSS aspect-ratio preview; units px/cm/mm/in; guide/TOC/FAQs. Fixture 1080→1920 @9:16; 1000→1500 @2:3; 1080→1350 @4:5; 1200→800 @3:2; custom 7:10 700→1000. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Playback Speed Calculator
+
+Screenshot-first Everyday Life tool (`PlaybackSpeedCalculator`, slug `playback-speed-calculator`, catalog `6af46f19a27d8d1d4e990e15`, pillar null). HMS media duration ÷ playback speed → new duration + time saved/additional; nearest-second rounding; speed presets + custom; comparison table from same engine; guide/TOC/FAQs. Fixture 60m@1.5×→40m; @1.75×→34m17s / save 25m43s; @0.5× additional 60m; 59m@1.5×→39m20s; 40m@1.5×→26m40s. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Pixel Aspect Ratio Calculator
+
+Screenshot-first Everyday Life tool (`PixelAspectRatioCalculator`, slug `pixel-aspect-ratio-calculator`, catalog `6af46f18a27d8d1d4e990ce0`, Aspect Ratio Calculator pillar `6af451d4a27d8d1d4e98f9f9`). Display aspect ratio (DAR) from integer pixel W×H; presets 16:9/4:3/1:1/3:2/5:4/21:9/9:16/4:5/2:3 + custom; missing side via Math.round; GCD simplify + match status; dynamic SVG; PAR vs DAR education; guide/TOC/FAQs. Fixture 1920×1080→16:9; 1280×720→16:9; 1080×1080→1:1; 1024×768→4:3; 1500×1000→3:2; 1080×1350→4:5; 1080×1920→9:16; 100@16:9→56 rounded drift. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Parity Calculator
+
+Screenshot-first Everyday Life tool (`ParityCalculator`, slug `parity-calculator`, catalog `6af46f18a27d8d1d4e990d0e`, Parity Calculator pillar `6af451d6a27d8d1d4e98fa03`). Mathematics mode (integer even/odd via BigInt mod 2, negatives/0/fractions handled) and Computer Science mode (count 1 bits; base 2 string or base 10 → |n| binary); guide/TOC/FAQs. Fixture 10/0/−8 even; 7/−7 odd; 1011 odd CS; 11→1011 odd CS; 15→1111 even CS. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Odd Parity Bit Calculator
+
+Screenshot-first Everyday Life tool (`OddParityBitCalculator`, slug `odd-parity-bit-calculator`, catalog `6af46f18a27d8d1d4e990d10`, Parity Calculator pillar `6af451d6a27d8d1d4e98fa03`). Generate/Check modes; binary validation; 1-based left-to-right parity position (matches Even Parity); odd parity P = 1 − (N mod 2); Check extracts bit at position vs expected from data bits; guide/TOC/FAQs. Fixture 1011→0→10110; 1010→1→10101; 110011→1; 0000→1. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — New Year Countdown Calculator
+
+Screenshot-first Everyday Life tool (`NewYearCountdownCalculator`, slug `new-year-countdown-calculator`, catalog `6af46f18a27d8d1d4e990cd6`, Countdown Calculator pillar `6af451d4a27d8d1d4e98f9f8`). From datetime-local (live sync default); dynamic next January 1 00:00:00 local; D/H/M/S from absolute ms; visibility refresh; Happy New Year at last second; guide/TOC/FAQs; related countdown links only to existing routes. Fixture Dec 4 2026 00:00 → Jan 1 2027 = 28d; Jan 1 midnight advances to next year. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — mm to carat conversion
+
+Screenshot-first Everyday Life tool (`MmToCaratCalculator`, slug `mm-to-carat-conversion`, catalog `6af46f19a27d8d1d4e990ed1`, pillar null). Twelve shapes with SVG silhouettes; diameter/depth (round) or L×W×D; mm/cm/in; optional girdle thickness + shape/weight correction; reuses Diamond Carat / Carat Weight trade volumetric coefficients; guide/TOC/FAQs. Fixture round 6×2 × 0.0061 = 0.4392 ct (display ≈ 0.439 ct); thick girdle × correction. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Graduation Calculator by Birthday
+
+Screenshot-first Everyday Life tool (`GraduationByBirthdayCalculator`, slug `graduation-calculator-by-birthday`, catalog `6af46f18a27d8d1d4e990ceb`, Birthday Calculator pillar `6af451d4a27d8d1d4e98f9fb`). State/district selector + DOB; ECS June 2023 kindergarten entrance cutoffs (50 states + DC); onOrBefore/before/district-discretion with fallback; kindergarten fall start → graduation year K+13; timeline disclosure; guide/TOC/FAQs. Fixture TX Aug15 2013 → K 2018 / grad 2031; TX Sep2 2013 → 2032; AZ before Sept1; CT Jan1 next calendar year. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Even Parity Bit Calculator
+
+Screenshot-first Everyday Life tool (`EvenParityBitCalculator`, slug `even-parity-bit-calculator`, catalog `6af46f18a27d8d1d4e990d0f`, Parity pillar `6af451d6a27d8d1d4e98fa03`). Generate/Check modes; binary validation; 1-based left-to-right parity position; MOD-2 even parity; copyable result; guide/TOC/FAQs. Fixture 1010→10100; 1011→10111; 10100 valid; 10110 invalid; 1001011 parity 0. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Diamond Carat Calculator
+
+Screenshot-first Everyday Life tool (`DiamondCaratCalculator`, slug `diamond-carat-calculator`, catalog `6af46f19a27d8d1d4e990ecf`, pillar null). Twelve shapes with SVG silhouettes; L/W/D (diameter for round); mm/cm/in; optional GT/WC/AF multipliers; trade volumetric coeffs shared with Carat Weight (+ baguette 0.0097, trillion 0.0057); guide/TOC/FAQs. Fixture round 6.5×3.9 = 1.0051275 ct; oval 8×6×3.6; thick girdle × WC × AF. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Days Until Valentine's Day Calculator
+
+Screenshot-first Everyday Life tool (`DaysUntilValentinesDayCalculator`, slug `days-until-valentines-day-calculator`, catalog `6af46f18a27d8d1d4e990cf6`, Days Until pillar `6af451d5a27d8d1d4e98f9fd`). From → next February 14 exclusive calendar days; same-day 0; post-Feb 14 rolls year; guide/TOC/FAQs; related links only to existing Omega routes. Fixture Jan6 2027 = 39; Feb14 = 0; Feb15 2026 → 364; Feb15 2024 → 365; Christmas→Valentine = 51. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Days Until Fall Calculator
+
+Screenshot-first Everyday Life tool (`DaysUntilFallCalculator`, slug `days-until-fall-calculator`, catalog `6af46f18a27d8d1d4e990cf4`, Days Until pillar `6af451d5a27d8d1d4e98f9fd`). From date + Northern/Southern hemisphere; Meeus Ch. 27 September/March autumnal equinox; editable equinox datetime; D/H/M/S live tick when From is today; guide/TOC/FAQs; related links only to existing Omega routes. Fixture Sep 2024 ≈ Sep 22 UT; Mar 2025 ≈ Mar 20 UT; N after Oct → next year; S after Apr → next March; 2d 2h 30m span. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — CSS Aspect Ratio Calculator
+
+Screenshot-first Everyday Life tool (`CssAspectRatioCalculator`, slug `css-aspect-ratio-calculator`, catalog `6af46f18a27d8d1d4e990cdf` (brief OCR `…19…990cdf`), pillar `6af451d4a27d8d1d4e98f9f9`). Presets (4K/HD 16:9 default) + custom; bidirectional width/height; CSS `aspect-ratio` snippet; nested SVG frames; guide/FAQs. Fixture 1920→1080; 1600×1200→4:3; 1500×1000→3:2. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Carat Weight Calculator
+
+Screenshot-first Everyday Life tool (`CaratWeightCalculator`, slug `carat-weight-calculator`, catalog `6af46f19a27d8d1d4e990ece` (brief OCR `…14e990ece`), pillar null). 10 diamond shapes; round D²×H×0.0061; fancy L×W×H×coeff; girdle/culet/correction; ct↔g/mg; SVG illustration; guide/FAQs. Fixture 6.5×3.9 = 1.0051275 ct; 5×3 = 0.4575 ct; oval 8×6×3.6. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — 4:3 Aspect Ratio Calculator
+
+Screenshot-first Everyday Life tool (`AspectRatio43Calculator`, slug `43-aspect-ratio-calculator`, catalog `6af46f18a27d8d1d4e990cde` (brief OCR `…14e990dcd`), pillar `6af451d4a27d8d1d4e98f9f9`). Bidirectional width/height at 4:3; units px/cm/mm/in/m; SVG diagram; guide/FAQs. Fixture 1600→1200; 1024→768; 800→600; 40 cm→30 cm. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — 16:9 Aspect Ratio Calculator
+
+Screenshot-first Everyday Life tool (`AspectRatio169Calculator`, slug `169-aspect-ratio-calculator`, catalog `6af46f18a27d8d1d4e990cdd` (brief OCR `…14e990dcd`), pillar `6af451d4a27d8d1d4e98f9f9`). Bidirectional width/height at 16:9; units px/cm/mm/in/m; SVG diagram; on-page help link + tutorial fallback (no fake YouTube). Fixture 1920→1080; 1280→720; 3840→2160; 32 cm→18 cm. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — 16:10 Aspect Ratio Calculator
+
+Screenshot-first Everyday Life tool (`AspectRatio1610Calculator`, slug `1610-aspect-ratio-calculator`, catalog `6af46f18a27d8d1d4e990cdc` (brief OCR `…14e990dcd`), pillar `6af451d4a27d8d1d4e98f9f9`). Bidirectional width/height at 16:10 (8:5); units px/cm/mm/in/m (px via 96 dpi); SVG diagram fixed geometry; guide/FAQs. Fixture 1920→1200; 40 cm→25 cm; 40 cm≈15.748 in. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Years Between Two Dates Calculator
+
+Screenshot-first Everyday Life tool (`YearsBetweenTwoDatesCalculator`, slug `years-between-two-dates-calculator`, catalog `6af46f18a27d8d1d4e990d57` (brief OCR `…14e990d57`), pillar null). Decimal years = calendar days ÷ 365.25; include end date increments day count (not +1 year); completed years via exact-age; Other time units accordion (days/weeks/months/hours). Fixture Jul1 2022→Jan1 2025 = 915 days ≈ 2.5051 yrs; leap 366 ≈ 1.0021. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Working Days Calculator
+
+Screenshot-first Everyday Life tool (`WorkingDaysCalculator`, slug `working-days-calculator`, catalog `6af46f18a27d8d1d4e990d56` (brief OCR `…14e990d56`), pillar null). Reuses `business-days` date-only UTC engine; modes all / exclude weekends / exclude Sundays; include end date; ≤50 holidays (5 slots default); no double-count weekend holidays. Fixture Aug1–31 2022 Mon–Fri = 23; Aug1–7 all/weekends/Sundays = 7/5/6; Dec 2022 = 22. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Wedding Countdown Calculator
+
+Screenshot-first Everyday Life tool (`WeddingCountdownCalculator`, slug `wedding-countdown-calculator`, catalog `6af46f18a27d8d1d4e990cda` (brief OCR `…14e990cda`), Countdown pillar `6af451d4a27d8d1d4e98f9f8`). From/To `datetime-local`; D/H/M/S from ms span (reuses date-countdown); live From tick + visibility refresh; past To → “already passed”; optional wedding planning timeline table; guide/FAQs. Fixture Jan1→Sep5 2023 = 247 elapsed days; Jan1 10:00→Jan3 12:30 2027 = 2d 2h 30m. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Vacation Countdown Calculator
+
+Screenshot-first Everyday Life tool (`VacationCountdownCalculator`, slug `vacation-countdown-calculator`, catalog `6af46f18a27d8d1d4e990cd9` (brief OCR `…14e990cd9`), Countdown pillar `6af451d4a27d8d1d4e98f9f8`). From/To `datetime-local`; D/H/M/S from ms span (reuses date-countdown); live From tick + visibility refresh; past To → “already started”; guide/FAQs (Easter 2024→Jun1 = 62 days). Fixture Jan1 10:00→Jan3 12:30 2027 = 2d 2h 30m. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — US to UK Shoe Size Converter
+
+Screenshot-first Everyday Life tool (`UsToUkShoeSizeCalculator`, slug `us-to-uk-shoe-size-converter`, catalog `6af46f18a27d8d1d4e990d05` (brief OCR `…14e990d05`), pillar `6af451d5a27d8d1d4e98fa00`). Reuses Omega shoe chart v1 via shoe-size-conversion; Adult/Child; US men/women ↔ AU men/UK; dual cm/in foot fields; Other sizes EU/JP; AU men ≡ UK column. Fixture US Men 9 → UK 8.5 / Women 10.5. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — US to EU Shoe Size Converter
+
+Screenshot-first Everyday Life tool (`UsToEuShoeSizeCalculator`, slug `us-to-eu-shoe-size-converter`, catalog `6af46f18a27d8d1d4e990d04` (brief OCR `…14e990d04`), pillar `6af451d5a27d8d1d4e98fa00`). Reuses Omega shoe chart v1 via shoe-size-conversion; Adult/Child; US men/women ↔ EU; dual cm/in foot fields; Other sizes UK/JP; no invented KR. Fixture US Men 9 → EU 42 / Women 10.5. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — UK to US Shoe Size Converter
+
+Screenshot-first Everyday Life tool (`UkToUsShoeSizeCalculator`, slug `uk-to-us-shoe-size-converter`, catalog `6af46f18a27d8d1d4e990d03` (brief OCR `…14e9909d03`), pillar `6af451d5a27d8d1d4e98fa00`). Reuses Omega shoe chart v1 via shoe-size-conversion; Adult/Child; UK↔US men/women; foot mm/cm/in; More sizes EU / MX-JP / Korean-mm (Mondopoint); no invented KR retail scale. Fixture UK 8.5 → Men 9 / Women 10.5 / EU 42. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Time Until Calculator
+
+Screenshot-first Everyday Life tool (`TimeUntilCalculator`, slug `time-until-calculator`, catalog `6af46f18a27d8d1d4e990d53` (brief OCR `…14e9909d53`), pillar null). From/To `datetime-local`; D/H/M/S from ms span (reuses date-countdown); past To → “already passed” (no positive remaining); guide/FAQs. Fixture Jan1 10:00→Jan3 12:30 2027 = 2d 2h 30m / 50.5 h. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Time to Hours Calculator
+
+Screenshot-first Everyday Life tool (`TimeToHoursCalculator`, slug `time-to-hours-calculator`, catalog `6af46f18a27d8d1d4e990d52` (brief OCR `…14e9909d52`), pillar null). Clock HMS → decimal hours (H+M/60+S/3600); display 4 dp; step-by-step checkbox; minutes/seconds 0–59 (no overflow normalize). Fixture 2:30:30 → 2.5083 hrs; 2:45:30 → 2.7583 hrs. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Time Between Dates Calculator
+
+Screenshot-first Everyday Life tool (`TimeBetweenDatesCalculator`, slug `time-between-dates-calculator`, catalog `6af46f18a27d8d1d4e990d15` (brief OCR `…14e9909d15`), pillar `6af451d6a27d8d1d4e98fa04`). From/To + Include end date; Time between units seconds–years (H/M/S = days×24/1440/86400); Working Time accordion (weekdays/weekends/holidays); Custom time date exclusions; reverse To before From rejected. Reuses Day Counter UTC math. Fixture Jan1→5 = 4/5 days; Mon–Fri inclusive = 5 working days. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Time Adder Calculator
+
+Screenshot-first Everyday Life tool (`TimeAdderCalculator`, slug `time-adder-calculator`, catalog `6af46f18a27d8d1d4e990d4d` (brief OCR `…14e9909d4d`), pillar null). 2–20 Time rows with hrs/min/sec; empty=0; minutes/seconds 0–59; sum in seconds without 24h wrap; format `H hrs | M min | S sec`. Fixture 12:30:45 + 15:40:30 = 28:11:15; 20×1h = 20h. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Retirement Countdown Calculator
+
+Screenshot-first Everyday Life tool (`RetirementCountdownCalculator`, slug `retirement-countdown-calculator`, catalog `6af46f18a27d8d1d4e990cd8` (brief OCR `…19…9909cd8`), Countdown pillar `6af451d4a27d8d1d4e98f9f8`). From/To `datetime-local`; calendar Y/M/D via exact-age + clock D/H/M/S; live From tick (birthday pattern); past To → “Your retirement date has arrived” (no negative countdown); guide/FAQs. Reuses date-countdown arithmetic. Fixture Jan1 2026→2036 = 10y; Aug31 2026→Oct31 2035 = 9y 2m; leap decade 3653 days. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Price per Weight Calculator
+
+Screenshot-first Everyday Life tool (`PricePerWeightCalculator`, slug `price-per-weight-calculator`, catalog `6af46f19a27d8d1d4e990e7f` (brief OCR `…14e990e7f1`), pillar null). Type=Weight (default g)|Volume|Items|Length|Area; dual Option A/B; weight→grams; PPW compare; savings/g; same-currency denomination (no FX). Fixture 1 kg · PKR 1,000 = PKR 1/g; 500 g · PKR 600 = PKR 1.20/g; A saves PKR 0.20/g (20%). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Price Per Unit Calculator
+
+Screenshot-first Everyday Life tool (`PricePerUnitCalculator`, slug `price-per-unit-calculator`, catalog `6af46f19a27d8d1d4e990e7e` (brief OCR `…14e990e7e1`), pillar null). Type=Weight|Volume|Item|Length|Area; dual Option A/B; base normalize (g/mL/piece/m/m²); unit price + Which one is cheaper; same-currency denomination (no FX). Distinct from advanced `UnitPriceCalculator`. Fixture 10 lb · $8.40 = $0.84/lb; 5 lb · $3.50 = $0.70/lb; B saves $0.14 (20%). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Price Per Square Inch Calculator
+
+Screenshot-first Everyday Life tool (`PricePerSquareInchCalculator`, slug `price-per-square-inch-calculator`, catalog `6af46f19a27d8d1d4e990e7d` (brief OCR `…14e990e7d1`), pillar null). Dual Option A/B; in²/ft²/cm²/m²/mm²/yd² → in²; PPSI = cost÷in²; Which one is cheaper; same-currency denomination (no FX). Fixture 1,000 ft² · $200k ≈ $1.3889/in²; 150,000 in² · $180k = $1.20/in²; B saves ≈ $0.1889 (15.74%). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Price per Round Calculator
+
+Screenshot-first Everyday Life tool (`PricePerRoundCalculator`, slug `price-per-round-calculator`, catalog `6af46f19a27d8d1d4e990e7c` (brief OCR `…14e990e7c1`), pillar null). Dual Option A/B; PPR = cost÷rounds; Which one is cheaper; same-currency denomination (no FX). Fixture 50 rounds · $100 = $2/round; 100 rounds · $150 = $1.50/round; B saves $0.50 (33.33%). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Price per Pound Calculator
+
+Screenshot-first Everyday Life tool (`PricePerPoundCalculator`, slug `price-per-pound-calculator`, catalog `6af46f19a27d8d1d4e990e7b` (brief OCR `…14e990e7b1`), pillar null). Type=Weight; dual Option A/B; lb/oz/g/kg/mg → pounds; PPP = cost÷lb; Which one is cheaper; same-currency denomination (no FX); not fluid volume. Fixture 10 lb · $40 = $4/lb; 20 lb · $60 = $3/lb; B saves $1 (33.33%). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Price per Ounce Calculator
+
+Screenshot-first Everyday Life tool (`PricePerOunceCalculator`, slug `price-per-ounce-calculator`, catalog `6af46f19a27d8d1d4e990e7a` (brief OCR `…14e990e7a1`), pillar null). Type=Weight; dual Option A/B; oz/lb/g/kg/mg → ounces; PPO = cost÷oz; Which one is cheaper; same-currency denomination (no FX); not fluid ounces. Fixture 10 oz · $20 = $2/oz; 20 oz · $30 = $1.50/oz; B saves $0.50 (33.33%). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Price Per Linear Foot Calculator
+
+Screenshot-first Everyday Life tool (`PricePerLinearFootCalculator`, slug `price-per-linear-foot-calculator`, catalog `6af46f19a27d8d1d4e990e79` (brief truncated `…14e990e79`), pillar null). Dual Option A/B; ft/in/yd/m/cm/mm → feet; PPLF = cost÷ft; Which one is cheaper; same-currency denomination (no FX). Fixture 100 ft · $500 = $5/ft; 200 ft · $1,200 = $6/ft; A saves $1 (20%). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Price per Acre Calculator
+
+Screenshot-first Everyday Life tool (`PricePerAcreCalculator`, slug `price-per-acre-calculator`, catalog `6af46f19a27d8d1d4e990e78` (brief truncated `…14e990e78`), pillar null). Dual land Option A/B; acres/sqft/sqm/ha/sqyd → acres; PPA = cost÷acres; Which one is cheaper; same-currency denomination (no FX). Fixture 26 ac · $309,900 = $11,919.23; 18 ac · $247,500 = $13,750; A saves ≈ $1,830.77/ac. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Pregnancy Countdown Calculator
+
+Screenshot-first Everyday Life tool (`PregnancyCountdownCalculator`, slug `pregnancy-countdown-calculator`, catalog `6af46f18a27d8d1d4e990cd7` (brief truncated `…14e990cd7`), Countdown pillar `6af451d4a27d8d1d4e98f9f8`). From=LMP / To=EDD; LMP+280 or direct due-date countdown; gestational weeks+days; progress vs 280; overdue without negative remaining. Fixture Jan1 2024 → Oct7 2024; Mar1 2023 → Dec6 2023. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Number of Days Calculator
+
+Screenshot-first Everyday Life tool (`NumberOfDaysCalculator`, slug `number-of-days-calculator`, catalog `6af46f18a27d8d1d4e990d45` (brief truncated `…14e990d45`), pillar null). From/To + include-end; Business Days accordion + Custom Time exclusions; wraps Day Counter UTC calendar/business math; weekdays/weekend/business metrics. Fixture Apr4→Apr7 2022 = 3 exclusive / 4 inclusive; Jan1 2024→2025 = 366. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Months Between Two Dates Calculator
+
+Screenshot-first Everyday Life tool (`MonthsBetweenTwoDatesCalculator`, slug `months-between-two-dates-calculator`, catalog `6af46f18a27d8d1d4e990d43` (brief truncated `…14e990d43`), pillar null). From/To + include-end; exact-age complete months + remainingDays÷referenceMonthDays; include-end = To+1 UTC day. Fixture Jan1→Jun1 2022 = 5; Jan1→Jun29 ≈ 5+28/30. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — mm to Ring Size Converter
+
+Screenshot-first Everyday Life tool (`MmToRingSizeConverter`, slug `mm-to-ring-size-converter`, catalog `6af46f18a27d8d1d4e990d00` (brief truncated `…14e990d00`), Ring Size pillar `6af451d5a27d8d1d4e98f9ff`). Diameter/circ with mm/cm/in (mm default); Convert from + ring size; C=πD sync; shared Omega chart + mm table (US/UK/EU). Fixture Ø 17.35 mm → US 7; 18 mm → C≈56.55; 16 mm → US 5.25 nearest. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Minutes Between Two Times Calculator
+
+Screenshot-first Everyday Life tool (`MinutesBetweenTwoTimesCalculator`, slug `minutes-between-two-times-calculator`, catalog `6af46f18a27d8d1d4e990d14` (brief truncated `…14e990d14`), pillar `6af451d6a27d8d1d4e98fa04`). Start/end HMS → total minutes (seconds÷60); overnight +86400; 12/24-hour; reuses clock-duration. Fixture 3PM→9PM = 360; 10PM→2AM = 240; 10:00→10:01:30 = 1.5. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Inches to Ring Size Converter
+
+Screenshot-first Everyday Life tool (`InchesToRingSizeConverter`, slug `inches-to-ring-size-converter`, catalog `6af46f18a27d8d1d4e990cff` (brief truncated `…14e990cff`), Ring Size pillar `6af451d5a27d8d1d4e98f9ff`). Diameter/circumference with in/mm/cm selectors; C=πD sync; nearest match on shared Omega ring chart; inches conversion table. Fixture Ø 0.683 in → US 7; 0.70 in → C≈2.199 in. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — How Old Was I Calculator
+
+Screenshot-first Everyday Life tool (`HowOldWasICalculator`, slug `how-old-was-i-calculator`, catalog `6af46f18a27d8d1d4e990d3e` (brief truncated `…14e990d3e`), pillar null). DOB + Calculate age on + Show result as (Y/M/D · Total Months · Weeks · Days); exact-age borrow; exclusive UTC days; Feb 29→Mar 1 non-leap; reuses age helpers. Fixture 1983-01-15→2010-01-20 = 27y 0m 5d. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — How Many Days Have I Been Alive Calculator
+
+Screenshot-first Everyday Life tool (`HowManyDaysHaveIBeenAliveCalculator`, slug `how-many-days-have-i-been-alive-calculator`, catalog `6af46f18a27d8d1d4e990d3c` (brief truncated `…14e990d3c`), pillar null). DOB + Calculate age on → exclusive UTC calendar days; weeks + exact-age; milestone tables; reuses age helpers. Fixture 2000-02-28→2026-07-21 = 9,640 days (brief claimed 9,631). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Hours to Decimal Calculator
+
+Screenshot-first Everyday Life tool (`HoursToDecimalCalculator`, slug `hours-to-decimal-calculator`, catalog `6af46f18a27d8d1d4e990d3b` (brief truncated `…14e990d3b`), pillar null). Dual mode hours↔decimal with step-by-step; reuses time-to-decimal helpers. Fixture 1h30m → 1.5; 2.25 hrs → 2h15m. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Hours Between Two Times Calculator
+
+Screenshot-first Everyday Life tool (`HoursBetweenTwoTimesCalculator`, slug `hours-between-two-times-calculator`, catalog `6af46f18a27d8d1d4e990d13` (brief OCR `…19…990cd13`), pillar `6af451d6a27d8d1d4e98fa04`). Start/end clock HMS → duration; overnight +86400 when end&lt;start; identical=0; reuses clock-duration helpers. Fixture 9AM→5PM = 8 h; 10PM→6AM = 8 h. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Hour Countdown Calculator
+
+Screenshot-first Everyday Life tool (`HourCountdownCalculator`, slug `hour-countdown-calculator`, catalog `6af46f18a27d8d1d4e990cd5` (brief OCR `…19…990cd51`), Countdown pillar `6af451d4a27d8d1d4e98f9f8`). From/To datetime-local → total hours primary; days/remaining hours/min/sec; rejects end-before-start; reuses countdown parse helpers. Fixture Aug8 9AM→Aug9 4PM = 31 h. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Fuel Mileage Calculator
+
+Screenshot-first Everyday Life tool (`FuelMileageCalculator`, slug `fuel-mileage-calculator`, catalog `6af46f19a27d8d1d4e990dcc` (brief truncated `…14e990dcc`), pillar null). Distance ÷ fuel → km/L · mi/L · US/Imp mpg · L/100 km; Fuel cost and consumption accordion; reuses fuel-consumption helpers. Fixture 500 km · 25 L → 20 km/L; 300 mi · 10 US gal → 30 mpg. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Fuel Distance Calculator
+
+Screenshot-first Everyday Life tool (`FuelDistanceCalculator`, slug `fuel-distance-calculator`, catalog `6af46f19a27d8d1d4e990dca`, pillar null). Efficiency × quantity → km/mi; trip cost; reuses fuel-consumption gallon/economy helpers. Fixture 15 km/L · 40 L → 600 km; 25 US mpg · 10 gal → 250 mi. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Fuel Consumption Calculator
+
+Screenshot-first Everyday Life tool (`FuelConsumptionCalculator`, slug `fuel-consumption-calculator`, catalog `6af46f19a27d8d1d4e990dc8`, pillar null). Distance/fuel ↔ L/100 km & km/L with US/Imperial mpg; trip cost accordion; reuses MPG gallon constants. Fixture 1000 km · 75 L → 7.5 L/100 km. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — EU to US Shoe Size Calculator
+
+Screenshot-first Everyday Life tool (`EuToUsShoeSizeCalculator`, slug `eu-to-us-shoe-size-calculator`, catalog `6af46f18a27d8d1d4e990d02`, pillar `6af451d5a27d8d1d4e98fa00`). Reuses Omega shoe chart v1 via shoe-size-conversion; Adult/Child; EU↔US men/women; foot mm/cm/in; UK/JP extras; no invented KR. Fixture EU 42 → Men 9 / Women 10.5. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Elapsed Time Calculator
+
+Screenshot-first Everyday Life tool (`ElapsedTimeCalculator`, slug `elapsed-time-calculator`, catalog `6af46f18a27d8d1d4e990d36` (brief wrongly reused Days Until `…990cf2`), pillar null). Dual cards: HMS duration + 12/24 clock with overnight +86400; guide/FAQs. Fixture 08:15:20→13:45:50 = 5h30m30s; 22:30→02:15 = 3h45m. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Decimal Time Converter
+
+Screenshot-first Everyday Life tool (`DecimalTimeConverter`, slug `decimal-time-converter`, catalog `6af46f18a27d8d1d4e990d35` (brief wrongly reused June `…990cf5`), pillar null). Clock HMS → decimal h/m/s via integer seconds; 3 d.p. display; step-by-step checkbox; guide/FAQs. Fixture 3h40m → 3.667 h / 220 min / 13200 s. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Days Until June Calculator
+
+Screenshot-first Everyday Life tool (`DaysUntilJuneCalculator`, slug `days-until-june-calculator`, catalog `6af46f18a27d8d1d4e990cf5` (brief truncated `…14e990cf5`), pillar `6af451d5a27d8d1d4e98f9fd`). Single From → next Jun 1 exclusive days; same-year vs next-year labels; guide/FAQs. Fixture Mar1 2023 = 92; Jun2 → 364. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Days Until December Calculator
+
+Screenshot-first Everyday Life tool (`DaysUntilDecemberCalculator`, slug `days-until-december-calculator`, catalog `6af46f18a27d8d1d4e990cf3` (brief truncated `…14e990cf3`), pillar `6af451d5a27d8d1d4e98f9fd`). Single From date → next Dec 1 exclusive days; Dec 1 = 0; after Dec 1 → next year; guide/FAQs. Fixture Jan1→334, Dec2→364. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Days Until Calculator
+
+Screenshot-first Everyday Life tool (`DaysUntilCalculator`, slug `days-until-calculator`, catalog `6af46f18a27d8d1d4e990cf2` (brief truncated `…14e990cf2`), pillar `6af451d5a27d8d1d4e98f9fd`). From/To date-only exclusive days; signed past/future; guide/FAQs. Fixture Sep2→Sep30 = 28; Jan2→May2 2024 = 121. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Days Old Calculator
+
+Screenshot-first Everyday Life tool (`DaysOldCalculator`, slug `days-old-calculator`, catalog `6af46f18a27d8d1d4e990d34` (brief OCR `…990cd34`), pillar null). DOB + current date + days/weeks/months/years; exclusive calendar days; exact-age months/years; guide/FAQs. Fixture 1987-09-15→2021-01-20 = 12,181 days / 33y 4m 5d. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Days Between Dates Calculator
+
+Screenshot-first Everyday Life tool (`DaysBetweenDatesCalculator`, slug `days-between-dates-calculator`, catalog `6af46f18a27d8d1d4e990d33` (brief OCR `…990cd33`), pillar null). From/To + include end + days/weeks/months/years; signed exclusive/inclusive; exact-age months/years; guide/FAQs. Fixture Jul4→Jul26 = 22/23; Sep1 2021→Jun5 2022 = 277. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Day Countdown Calculator
+
+Screenshot-first Everyday Life tool (`DayCountdownCalculator`, slug `day-countdown-calculator`, catalog `6af46f18a27d8d1d4e990cd4` (brief OCR `…990cd04`), Countdown pillar `6af451d4a27d8d1d4e98f9f8`). From/To date-only; exclusive UTC calendar days; signed remaining/elapsed; guide/FAQs. Fixture Sep1→Sep20 2026 = 19; Halloween→NYE = 61. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Date of Birth Calculator
+
+Screenshot-first Everyday Life tool (`DateOfBirthCalculator`, slug `date-of-birth-calculator`, catalog `6af46f18a27d8d1d4e990d2e` (brief truncated `…14e990d2e`), pillar null). On date + Age (yrs/mos/wks/days) + DOB; count hours/minutes; age from DOB or estimated DOB from age; guide/FAQs. Fixture Jan15 2000→2026 = 26y; FAQ Oct29 2026 − 25y3m14d → Jul15 2001. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Date Countdown Calculator
+
+Screenshot-first Everyday Life tool (`DateCountdownCalculator`, slug `date-countdown-calculator`, catalog `6af46f18a27d8d1d4e990cd3` (brief truncated `…990dc3`), Countdown pillar `6af451d4a27d8d1d4e98f9f8`). From/To local datetime; primary D/H/M/S from timestamps; calendar Y/M/D via exact-age borrow; past targets show elapsed; guide/FAQs. Fixture Jul 31→Aug 31 = 1m; overnight 14:00→10:45 = 20h45m. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Count Hours Calculator
+
+Screenshot-first Everyday Life tool (`CountHoursCalculator`, slug `count-hours-calculator`, catalog `6af46f18a27d8d1d4e990d2c`, pillar null). Dynamic 2–20 time rows with hrs/min/sec units; optional Total Time; mixed-unit seconds sum; formatted + decimal totals; guide/FAQs. Fixture 2h+30m+45s+15m = 9,945 s (2:45:45). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Countdown Calculator
+
+Screenshot-first Everyday Life tool (`CountdownCalculator`, slug `countdown-calculator`, catalog `6af46f18a27d8d1d4e990cd0`, Countdown pillar `6af451d4a27d8d1d4e98f9f8`). From/To local datetime; days/hours/minutes/seconds + total hours/minutes/seconds; equal → zero; past To → validation error; guide/FAQs. Fixture 2026-09-01T10:00→2026-09-03T12:30 = 2d 2h 30m (50.5 h). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Cost per Minute Calculator
+
+Screenshot-first Everyday Life tool (`CostPerMinuteCalculator`, slug `cost-per-minute-calculator`, catalog `6af46f19a27d8d1d4e990e76`, pillar null). Duration sec/min/hr/day + total cost; rate per selected unit; PKR default denomination; guide/FAQs. Fixture 40÷60 min ≈ 0.6667; 120÷2 hr = 60/hr = 1/min. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Cost per Mile Calculator
+
+Screenshot-first Everyday Life tool (`CostPerMileCalculator`, slug `cost-per-mile-calculator`, catalog `6af46f19a27d8d1d4e990e75`, pillar null). Dual Option A/B with distance (mi/km) + cost; independent rates; same-currency comparison; savings per mile + %; PKR default; guide/FAQs; YouTube omitted (no verified ID). Fixture 175÷350 = 0.50. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — CM to Ring Size Converter
+
+Screenshot-first Everyday Life tool (`CmToRingSizeConverter`, slug `cm-to-ring-size-converter`, catalog `6af46f18a27d8d1d4e990cfe`, Ring Size pillar `6af451d5a27d8d1d4e98f9ff`). Synced inside circumference/diameter cm fields; regional equivalents + full chart table from shared Omega ring dataset; guide/FAQs. Fixture Ø 1.735 cm → US 7. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — cm to mm Ring Size Converter
+
+Screenshot-first Everyday Life tool (`CmToMmRingSizeConverter`, slug `cm-to-mm-ring-size-converter`, catalog `6af46f18a27d8d1d4e990cfd`, Ring Size pillar `6af451d5a27d8d1d4e98f9ff`). Four synced diameter/circumference cm/mm fields; regional equivalents via shared Omega ring chart; guide/FAQs. Fixture Ø 17.35 mm → US 7. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Clock Duration Calculator
+
+Screenshot-first Everyday Life tool (`ClockDurationCalculator`, slug `clock-duration-calculator`, catalog `6af46f18a27d8d1d4e990d2b`, pillar null). 12/24-hour format; AM/PM; hours/minutes/seconds; overnight wrap; collapsible cards; reuses time-duration clock helpers; guide/FAQs. Fixture 8 AM→5 PM = 9h; 7:48→16:13 = 8h25. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Calendar Countdown Calculator
+
+Screenshot-first Everyday Life tool (`CalendarCountdownCalculator`, slug `calendar-countdown-calculator`, catalog `6af46f18a27d8d1d4e990cd1`, Countdown pillar `6af451d4a27d8d1d4e98f9f8`). From/To UTC calendar-day exclusive absolute span; reverse + same-day; leap days; guide/FAQs. Fixture 2025-09-03→2026-09-07 = 369. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Birth Year Calculator
+
+Screenshot-first Everyday Life tool (`BirthYearCalculator`, slug `birth-year-calculator`, catalog `6af46f18a27d8d1d4e990d28`, pillar null). Reference date + age years/months/days; before vs on/after birthday radios; days mode calendar subtract; guide/FAQs. Fixture 2026-06-15 / 52 → 1974 (on/after) or 1973 (before). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Birth From Death Date Calculator
+
+Screenshot-first Everyday Life tool (`BirthFromDeathDateCalculator`, slug `birth-from-death-date-calculator`, catalog `6af46f18a27d8d1d4e990d27`, pillar null). Death date + age years/months/days; calendar subtract (month-end clamp); estimated label for Y/M; combined YMD helper; guide/FAQs. Fixture 2025-01-10 − 80y → 1945-01-10. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Birthday Countdown Calculator
+
+Screenshot-first Everyday Life tool (`BirthdayCountdownCalculator`, slug `birthday-countdown-calculator`, catalog `6af46f18a27d8d1d4e990cea`, Birthday pillar `6af451d4a27d8d1d4e98f9fb`). From/To local datetime; live countdown; next-birthday helper (Feb 29→Feb 28); custom To never auto-rewritten; Happy Birthday completion; guide/FAQs. Fixture 2026-12-03T17:00→2026-12-10T17:00 = 7d. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Age in Years, Months, and Days Calculator
+
+Screenshot-first Everyday Life tool (`AgeInYearsMonthsAndDaysCalculator`, slug `age-in-years-months-and-days-calculator`, catalog `6af46f18a27d8d1d4e990cc8`, Age Calculator pillar preserved). Three-part years|months|days outputs with unit selectors; chronological exact-age borrow; decimal years = days÷365.2425; guide/FAQs. Fixture 1989-04-04→2022-07-05 = 33y 3m 1d. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Age in Years Calculator
+
+Screenshot-first Everyday Life tool (`AgeInYearsCalculator`, slug `age-in-years-calculator`, catalog `6af46f18a27d8d1d4e990cc7`, Age Calculator pillar preserved). Chronological Y/M/D via Age Calculator exact-age borrow (not days÷365); compact anniversary label; decimal years = days÷365.2425; guide/FAQs. Fixtures: 2000-01-15→2025-01-15 = 25 years; 1989-04-04→2022-07-05 = 33y 3m 1d. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Age in Weeks Calculator
+
+Screenshot-first Everyday Life tool (`AgeInWeeksCalculator`, slug `age-in-weeks-calculator`, catalog `6af46f18a27d8d1d4e990cc6`, Age Calculator pillar preserved). Elapsed calendar days ÷ 7 (birth = day 0); decimal weeks + completed weeks/remaining days; Y/M/D; baby/pregnancy educational sections; guide/FAQs. Fixture 2000-01-15→2025-01-15 = 1,304 weeks + 4 days. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Age in Seconds Calculator
+
+Screenshot-first Everyday Life tool (`AgeInSecondsCalculator`, slug `age-in-seconds-calculator`, catalog `6af46f18a27d8d1d4e990cc5`, Age Calculator pillar preserved). Elapsed calendar days × 86,400 (birth = day 0); minutes/hours/weeks; Y/M/D; labelled mean Gregorian year/month approximations; guide/FAQs. Fixture 2000-01-15→2025-01-15 = 789,004,800 seconds. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Age in Months Calculator
+
+Screenshot-first Everyday Life tool (`AgeInMonthsCalculator`, slug `age-in-months-calculator`, catalog `6af46f18a27d8d1d4e990cc4`, Age Calculator pillar preserved). Completed calendar months via Age Calculator exact-age borrow (never days÷30); month-end + leap fixtures; day-based hour/minute/second extras; guide/FAQs. Fixture 2000-01-15→2025-01-15 = 300 months. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Age in Minutes Calculator
+
+Screenshot-first Everyday Life tool (`AgeInMinutesCalculator`, slug `age-in-minutes-calculator`, catalog `6af46f18a27d8d1d4e990cc3`, Age Calculator pillar preserved). Elapsed calendar days × 1,440 (birth = day 0); hours/seconds; weeks; Y/M/D via Age Calculator helpers; guide/FAQs. Fixture 2000-01-01→2025-01-01 = 13,150,080 minutes. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Age in Hours Calculator
+
+Screenshot-first Everyday Life tool (`AgeInHoursCalculator`, slug `age-in-hours-calculator`, catalog `6af46f18a27d8d1d4e990cc2`, Age Calculator pillar preserved). Elapsed calendar days × 24 (birth = day 0); minutes/seconds; weeks; Y/M/D via Age Calculator helpers; guide/FAQs. Fixture 2000-01-01→2025-01-01 = 219,168 hours. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Age in Days Calculator
+
+Screenshot-first Everyday Life tool (`AgeInDaysCalculator`, slug `age-in-days-calculator`, catalog `6af46f18a27d8d1d4e990cc1`, Age Calculator pillar preserved). Elapsed calendar days (birth = day 0); weeks; Y/M/D via Age Calculator helpers; guide/FAQs. Fixture 2000-01-01→2025-01-01 = 9,132 days. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Add Minutes Calculator
+
+Screenshot-first Everyday Life tool (`AddMinutesCalculator`, slug `add-minutes-calculator`, catalog `6af46f18a27d8d1d4e990d21`, pillar null). Auto-growing 2–20 rows; per-row unit/sign; result unit selector; integer-second base; guide/FAQs. Fixture 42+16 → 58 min. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Adding Hours and Minutes Calculator
+
+Screenshot-first Everyday Life tool (`AddingHoursAndMinutesCalculator`, slug `adding-hours-and-minutes-calculator`, catalog `6af46f18a27d8d1d4e990d23`, pillar null). Dynamic 1–20 hour/minute rows with per-row sign; integer-minute sum; no 24h wrap; guide/FAQs. Fixture 2h30m+1h45m → 4h15m. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Add Days Calculator
+
+Screenshot-first Everyday Life tool (`AddDaysCalculator`, slug `add-days-calculator`, catalog `6af46f18a27d8d1d4e990d20`, pillar null). Arbitrary signed day durations (0/negative allowed); include-end; forward/reverse/difference; Working/Custom time; guide/FAQs. Fixture Jan 1 2024 +366 → Jan 1 2025. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — 6 Month Calculator
+
+Screenshot-first Everyday Life tool (`SixMonthCalculator`, slug `6-month-calculator`, catalog `6af46f18a27d8d1d4e990d1c`, pillar null). Default 6 calendar months (not 180 days); include-end; forward/reverse/difference; Working/Custom time; month-end clamp; guide/FAQs. Fixture Jun 26 2025 +6 → Dec 26 2025. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — 60 Day Calculator
+
+Screenshot-first Everyday Life tool (`SixtyDayCalculator`, slug `60-day-calculator`, catalog `6af46f18a27d8d1d4e990d1d`, pillar null). Default 60 days; include-end; forward/reverse/difference; guide/FAQs. Fixture Jul 1 2025 +60 exclusive → Aug 30 2025. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — 45 Day Calculator
+
+Screenshot-first Everyday Life tool (`FortyFiveDayCalculator`, slug `45-day-calculator`, catalog `6af46f18a27d8d1d4e990d1b`, pillar null). Default 45 days; include-end; forward/reverse/difference; clickable examples; guide/FAQs. Fixture Dec 20 2024 +45 exclusive → Feb 3 2025. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — 30 Min Calculator
+
+Screenshot-first Everyday Life tool (`ThirtyMinCalculator`, slug `30-min-calculator`, catalog `6af46f18a27d8d1d4e990d1a`, pillar null). Dynamic 2–20 duration entries with independent units; integer-second totals; guide/FAQs. Fixture 30+30 min → 1 hour. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — 30 Day Calculator
+
+Screenshot-first Everyday Life tool (`ThirtyDayCalculator`, slug `30-day-calculator`, catalog `6af46f18a27d8d1d4e990d19`, pillar null). Default 30 days; include-end counting; forward/reverse; Day Counter–style working/custom exclusions; guide/FAQs. Fixture Mar 1 2023 +30 exclusive → Mar 31 2023. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — 180 Day Calculator
+
+Screenshot-first Everyday Life tool (`OneEightyDayCalculator`, slug `180-day-calculator`, catalog `6af46f18a27d8d1d4e990d18`, pillar null). Default 180 days; include-end counting; forward/reverse; Day Counter–style working/custom exclusions; guide/FAQs. Fixture Mar 1 2023 +180 exclusive → Aug 28 2023. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — 120 Day Calculator
+
+Screenshot-first Everyday Life tool (`OneTwentyDayCalculator`, slug `120-day-calculator`, catalog `6af46f18a27d8d1d4e990d17`, pillar null). Default 120 days; weeks/months/years; inclusive/exclusive; forward/reverse via From/To; reuses hundred-day UTC civil dates + calendar month/year; guide/FAQs. Fixture Mar 1 2023 +120 exclusive → Jun 29 2023. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Well Volume Calculator
+
+Screenshot-first Everyday Life tool (`WellVolumeCalculator`, slug `well-volume-calculator`, catalog `6af46f19a27d8d1d4e990ea1`, pillar null). Diameter/total/static depth; water vs geometric volume; 3× water; length+volume units; SVG diagram; guide/FAQs. Fixture 0.2×30−10 → ~0.6283 m³. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — TikTok Time Alternatives Calculator
+
+Screenshot-first Everyday Life tool (`TikTokTimeAlternativesCalculator`, slug `tiktok-time-alternatives-calculator`, catalog `6af46f18a27d8d1d4e990d4c`, pillar null). Four sections: habit frequency, language benchmarks, MET calories, alt videos/podcasts/reading; non-judgmental guide/FAQs. Fixture 3×25 min/day → 75. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Picture Frame Calculator
+
+Screenshot-first Everyday Life tool (`PictureFrameCalculator`, slug `picture-frame-calculator`, catalog `6af46f19a27d8d1d4e990e9c`, pillar null). Picture + collage grid modes; mat/moulding/clearance stack; mm/cm/m/in/ft via inch factors; SVG diagrams; guide/FAQs. Fixture 8×10+2+0.75 → 13.5×15.5. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Cost of Having a Baby Calculator
+
+Screenshot-first Everyday Life tool (`CostOfHavingABabyCalculator`, slug `cost-of-having-a-baby-calculator`, catalog `6af46f19a27d8d1d4e990e8e`, pillar null). Planning questionnaire (child count does **not** multiply); nursery/feeding/bath/transportation/other with per-line CurrencySelect + ADR-021 normalize; In total + SVG pie; guide/FAQs. Fixture 500+250+100+600+50 → 1500. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Linear Inches Calculator
+
+Screenshot-first Everyday Life tool (`LinearInchesCalculator`, slug `linear-inches-calculator`, catalog `6af46f19a27d8d1d4e990e9a`, pillar null). Length/width/height with in/ft/cm/mm/m; convert to inches then sum; unit selector preserves physical size; cm total + 62 in reference note; guide/30 FAQs. Fixture: 30+20+12 in = 62; mixed 1 ft + 12 in + 30.48 cm = 36. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-04 — Headphone Power Calculator
+
+Screenshot-first Everyday Life tool (`HeadphonePowerCalculator`, slug `headphone-power-calculator`, catalog `6af46f19a27d8d1d4e990eca`, pillar null). Three cards: specs (Ω + dB SPL/1 mW or /1 V), loudness + optional headroom, optional amp P/V/I/Zout; required power/voltage/current; limiting amp capability; damping factor; guide/30 FAQs. Fixture: 32 Ω · 100 dB/mW · 100 dB SPL → 1 mW. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Diaper Calculator
+
+Screenshot-first Everyday Life tool (`DiaperCalculator`, slug `diaper-calculator`, catalog `6af46f19a27d8d1d4e990ded`, pillar null). Age/period/weight units; overlapping kg size table; age-band daily midpoints + override; inventory → additional; ceil boxes; denomination-only currency cost; guide/FAQs. Fixture: 6 mo / 7 kg / 7 days / 10 on hand / 40 per box → Size 3, 49 total, 39 more, 1 box. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**. Live `_id` recovered from truncated prompt `…990ed0` → `…990ded`.
+
+## 2026-12-03 — Battery Charge Time Calculator
+
+Screenshot-first Everyday Life tool (`BatteryChargeTimeCalculator`, slug `battery-charge-time-calculator`, catalog `6af46f19a27d8d1d4e990ec7`, pillar null). Capacity Ah/mAh; current A/mA; SOC 0–100%; chemistry dropdown with configurable η (Li-ion 0.90, LiFePO4 0.95, lead-acid/AGM/gel/NiMH 0.85); remaining Ah÷(I×η); hrs/min formatting; guide/FAQs. Fixture: 100 Ah @ 40% / 20 A / 90% → 3h20m. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Reading Speed Calculator
+
+Screenshot-first Everyday Life tool (`ReadingSpeedCalculator`, slug `reading-speed-calculator`, catalog `6af46f19a27d8d1d4e990edf`, pillar null). Page/word methods; timed sample (amount÷minutes) for speed; daily habit projects amount/day and books/year; ppm↔pph display; short guide/FAQs. Fixture: 30 pages / 60 min → 0.5 ppm, 30 pages/day, ~49.77 books/yr @ 220 pp; 15k words / 60 min → 250 wpm, ~68.44 /yr @ 80k. Timed sample required (daily time + avg book length alone cannot define speed). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Reading Time Calculator
+
+Screenshot-first Everyday Life tool (`ReadingTimeCalculator`, slug `reading-time-calculator`, catalog `6af46f19a27d8d1d4e990ee0`, pillar null). Slow/Average/Quick/custom ppm; pages/hour conversion; total reading time; synced daily hours/minutes; days + final-day remainder; guide/FAQs. Fixture: 300pp@0.5ppm → 600 min / 10 h; 60 min/day → 10 days; 90 min/day → 6 days + 60 min. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Olga Tokarczuk Books Calculator
+
+Screenshot-first Everyday Life tool (`OlgaTokarczukBooksCalculator`, slug `olga-tokarczuk-books-calculator`, catalog `6af46f19a27d8d1d4e990edc`, pillar null). English Riverhead-edition catalog (6 titles); read-everything vs few-books greedy pack; start/total/end dates; Slow/Average/Fast ppm; six sort modes (rating sorts fall back without scores); guide/FAQs. Fixture: 15d×1h@0.5ppm → 900 min / 450 pages. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**. Live `_id` recovered from truncated prompt `…990dec` → `…990edc`.
+
+## 2026-12-03 — Audiobook Speed Calculator
+
+Screenshot-first Everyday Life tool (`AudiobookSpeedCalculator`, slug `audiobook-speed-calculator`, catalog `6af46f19a27d8d1d4e990eda`, pillar null). Listening time T=L/S; time saved L−T; percentage (1−1/S)×100; nearest-minute format; speed comparison table; guide/FAQs. Fixture: 10h@1.5× → 6h40m / 3h20m / 33.33%. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Week Calculator
+
+Screenshot-first Everyday Life tool (`WeekCalculator`, slug `week-calculator`, catalog `6af46f18a27d8d1d4e990d55`, pillar null). Exclusive elapsed calendar days → complete weeks + remaining days; UTC date arithmetic; ISO 8601 week labels (separate); guide/FAQs. Fixtures: 2026-01-01→01-22 = 3 weeks; →01-24 = 3 weeks 2 days. Lint+unit+tsc; no full Next build. **Mongo `tool:assign` blocked (Atlas unreachable)—re-run to set `isDeveloped: true`; keep indexable false.**
+
+## 2026-12-03 — Time to Decimal Calculator
+
+Screenshot-first Everyday Life tool (`TimeToDecimalCalculator`, slug `time-to-decimal-calculator`, catalog `6af46f18a27d8d1d4e990d51`, pillar null). Clock HMS → decimal hours/minutes/total seconds via integer seconds; guide distinguishing French decimal time; FAQs. Fixture: 02:30:35 → 2.5097… h / 150.583… min / 9035 s. Lint+unit+tsc; no full Next build. **Mongo `tool:assign` blocked (Atlas unreachable)—re-run to set `isDeveloped: true`; keep indexable false.**
+
+## 2026-12-03 — Time Duration Calculator
+
+Screenshot-first Everyday Life tool (`TimeDurationCalculator`, slug `time-duration-calculator`, catalog `6af46f18a27d8d1d4e990d50`, pillar null). Dual cards: elapsed HMS duration + clock 12/24h intervals; overnight/signed options; integer-second math; guide/FAQs. Fixtures: 09:15:20→17:45:50 = 08:30:30; 08:30 AM→05:45 PM = 9h15. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Time Difference Calculator
+
+Screenshot-first Everyday Life tool (`TimeDifferenceCalculator`, slug `time-difference-calculator`, catalog `6af46f18a27d8d1d4e990d4f`, pillar null). Absolute/signed duration diffs, clock (12/24h + overnight), UTC date–time difference; integer-second math; tip panel; guide/FAQs. Fixture: 5:30:45 vs 2:15:20 = 3:15:25. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Time Calculator
+
+Screenshot-first Everyday Life tool (`TimeCalculator`, slug `time-calculator`, catalog `6af46f18a27d8d1d4e990d4e`, pillar null). Modes: add/subtract/multiply/divide durations, UTC date–time difference, overnight clock time-to-time; integer-second math with nearest-second rounding for ×÷; guide/15 FAQs. Fixture: 2:30:45+1:15:30 = 3:46:15. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Subtract Time Calculator
+
+Screenshot-first Everyday Life tool (`SubtractTimeCalculator`, slug `subtract-time-calculator`, catalog `6af46f18a27d8d1d4e990d4b`, pillar null). Time 1 − Time 2 HMS; integer-second math; minutes/seconds 0–59; signed negative differences; guide/25 FAQs. Fixture: 1h20m30s − 0h35m45s = 0h44m45s. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Sidereal Time Calculator
+
+Screenshot-first Everyday Life tool (`SiderealTimeCalculator`, slug `sidereal-time-calculator`, catalog `6af46f18a27d8d1d4e990d49`, pillar null). Modes LMST/GMST/GAST; date/time/UTC offset/longitude; optional lat + RA hour angle; IAU GMST polynomial; Meeus-style equation of equinoxes; UTC≈UT1 documented; guide/32 FAQs. Fixture: JD 2451545.0 GMST ≈ 18.697374558 h. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Reverse Time Calculator
+
+Screenshot-first Everyday Life tool (`ReverseTimeCalculator`, slug `reverse-time-calculator`, catalog `6af46f18a27d8d1d4e990d48`, pillar null). Seven independent occurrence-rate fields (/yr…/sec); interval T=1/f with cross-unit equivalents via seconds; avg Gregorian month/year; zero/negative rejected; guide/32 FAQs. Fixture: 2/sec → 0.5 s/event. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Palindrome Date Finder
+
+Screenshot-first Everyday Life tool (`PalindromeDateCalculator`, slug `palindrome-date-finder`, catalog `6af46f18a27d8d1d4e990d46`, pillar null). Date format + year-width radios; start/end range; generative Gregorian palindrome matches (not day-scan); count, prev/next calendar card, capped table; Fun Fact; guide/32 FAQs. Fixture: 2021 DD-MM-YYYY includes 12-02-2021 → 12022021. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Moon Phase Calculator
+
+Screenshot-first Everyday Life tool (`MoonPhaseCalculator`, slug `moon-phase-calculator`, catalog `6af46f18a27d8d1d4e990d44`, pillar null). Date picker; Display more information; New/Full radios highlight next event only; eight phases via Meeus mean New Moon + synodic age; illumination (1−cos θ)/2; SVG northern-hemisphere disk (no emoji); guide/32 FAQs. Fixture: 2024-10-17 → Full Moon ≈99.4% illuminated. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**. No new astronomy npm dependency.
+
+## 2026-12-03 — Month Calculator
+
+Screenshot-first Everyday Life tool (`MonthCalculator`, slug `month-calculator`, catalog `6af46f18a27d8d1d4e990d41`, pillar null). Start/end date pickers; complete months + remaining days via shared `calculateExactAge`; calendar month index; reverse ranges flagged without swapping; leap/month-end via age helpers; guide/32 FAQs. Fixture: 2026-01-01→07-01 = 6 months. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Minute Calculator
+
+Screenshot-first Everyday Life tool (`MinuteCalculator`, slug `minute-calculator`, catalog `6af46f18a27d8d1d4e990d40`, pillar null). Modes: converting time (bidirectional units via seconds; avg month/year labeled) and adding time (dynamic HMS rows); guide/32 FAQs. Fixtures: 60 min→1 h; 1h20+2h15+30m→4h5m. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Lunar Age Calculator
+
+Screenshot-first Everyday Life / Age-pillar tool (`LunarAgeCalculator`, slug `lunar-age-calculator`, catalog `6af46f18a27d8d1d4e990ccd`, pillar `6af451d4a27d8d1d4e98f9f7`). Chinese vs Hijri radios; simplified Chinese age (+1/+2 with CNY checkbox) and birth-date relatedYear mode; Hijri completed years via Intl Umm al-Qura; no new deps; guide/32 FAQs. Fixture: 24 + CNY → 25. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Leap Year Calculator
+
+Screenshot-first Everyday Life tool (`LeapYearCalculator`, slug `leap-year-calculator`, catalog `6af46f18a27d8d1d4e990d3f`, pillar null). Collapsible single-year checker + inclusive range; Gregorian ÷4/100/400 via shared `age/isLeapYear`; next leap, 365/366, Feb 28/29; capped leap list with exact O(1) count; guide/32 FAQs. Fixtures: 2024 leap, 1900 common, 2000–2030 = 8. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Korean Age Calculator
+
+Screenshot-first Everyday Life / Age-pillar tool (`KoreanAgeCalculator`, slug `korean-age-calculator`, catalog `6af46f18a27d8d1d4e990ccc`, pillar `6af451d4a27d8d1d4e98f9f7`). Methods: birth year (current − birth + 1) or international age + 1; collapsible method radios; traditional Korean age labeling + June 2023 legal note; culture SVG; guide/32 FAQs. Fixture: 2026−2000+1 = 27. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Hours and Minutes Calculator
+
+Screenshot-first Everyday Life tool (`HoursAndMinutesCalculator`, slug `hours-and-minutes-calculator`, catalog `6af46f18a27d8d1d4e990d39`, pillar null). Number-of-rows selector (1–10, default 3); per-row hours + minutes (0–59); auto integer-minute total with carry; independent Converter accordion; Share/Reload/Clear; guide/33 FAQs. Fixture: 2h30+1h45+3h20 = 7h 35m. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Hours Calculator
+
+Screenshot-first Everyday Life tool (`HoursCalculator`, slug `hours-calculator`, catalog `6af46f18a27d8d1d4e990d3a`, pillar null). Five modes: add hours, convert units, between times (default), weekly schedule with breaks, pause/resume timer; overnight support; guide/35 FAQs. Fixture: 09:00–17:30 = 8h 30m / 8.25 decimal. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Half Birthday Calculator
+
+Screenshot-first Everyday Life / Birthday-pillar tool (`HalfBirthdayCalculator`, slug `half-birthday-calculator`, catalog `6af46f18a27d8d1d4e990cec`, pillar `6af451d4a27d8d1d4e98f9fb`). DOB + 6 calendar months with month-end clamp; next half birthday + next birthday; Feb 29→28 birthday convention; guide/35 FAQs. Fixture: Mar 15 → Sep 15; Aug 31 → Feb 28/29. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Every Second Calculator
+
+Screenshot-first Everyday Life tool (`EverySecondCalculator`, slug `every-second-calculator`, catalog `6af46f18a27d8d1d4e990d37`, pillar null). Seven expandable categories (people → nature) with centralized sourced rates; stock/session/constant projections; single visibility-aware ticker; guide/35 FAQs. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**. Explicitly not a live data feed.
+
+## 2026-12-03 — Day of the Year Calculator
+
+Screenshot-first Everyday Life tool (`DayOfTheYearCalculator`, slug `day-of-the-year-calculator`, catalog `6af46f18a27d8d1d4e990d32`, pillar null). Present local date panel; selected-date ordinal day, remaining, leap, progress bar; guide/35 FAQs. Fixture: 2026-12-24 = day 358 / 7 remaining. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Day Counter
+
+Screenshot-first Everyday Life tool (`DayCounterCalculator`, slug `day-counter`, catalog `6af46f18a27d8d1d4e990d30`, pillar null). From/To; inclusive/exclusive ranges; unit selector; Working Time weekdays + manual holidays; Custom excluded dates with dedupe; guide/35 FAQs. Fixture: 2027-01-04→08 Mon–Fri exclusive = 4 days. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Date To Date Calculator
+
+Screenshot-first Everyday Life tool (`DateToDateCalculator`, slug `date-to-date-calculator`, catalog `6af46f18a27d8d1d4e990d2f`, pillar null). Start/end dates; Include end date for day totals only; exact Y/M/D via Age engine; More data (weeks/hours/minutes/weekdays/leap days); guide/35 FAQs. Fixture: 2026-01-01 → 2027-01-01 = 1y 0m 0d / 365 exclusive days. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Date Calculator
+
+Screenshot-first Everyday Life tool (`DateCalculator`, slug `date-calculator`, catalog `6af46f18a27d8d1d4e990d2d`, pillar null). Modes: add/subtract Y/M/W/D, days-only, duration between dates with include-end; reuses Calendar/Age/Business-Days helpers; guide/35 FAQs. Fixture: 2027-01-01 +30d → 2027-01-31. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Chronological Age Calculator
+
+Screenshot-first Everyday Life / Age-pillar tool (`ChronologicalAgeCalculator`, slug `chronological-age-calculator`, catalog `6af46f18a27d8d1d4e990ccb`, pillar `6af451d4a27d8d1d4e98f9f7`). Exact calendar Y/M/D via shared Age engine; day/week/month totals; next birthday; Feb 29→Mar 1; guide/33 FAQs. Fixture: 2000-03-15 → 2025-11-29 = 25y 8m 14d. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Calendar Calculator
+
+Screenshot-first Everyday Life tool (`CalendarCalculator`, slug `calendar-calculator`, catalog `6af46f18a27d8d1d4e990d2a`, pillar null). Add/subtract years→months→weeks→days; end-of-month clamp via shared month helper; signed day difference; guide/35 FAQs. Fixture: 2026-01-10 +1y+2m+3w+5d → 2027-04-05. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Business Days Calculator
+
+Screenshot-first Everyday Life tool (`BusinessDaysCalculator`, slug `business-days-calculator`, catalog `6af46f18a27d8d1d4e990d29`, pillar null). Calendar vs business days; three weekend modes; include-end; dynamic holidays ≤50 with dedupe; guide/35 FAQs. Fixture: 2025-12-01→2025-12-07 exclude weekends = 5. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Birthday Calculator
+
+Screenshot-first Everyday Life tool (`BirthdayCalculator`, slug `birthday-calculator`, catalog `6af46f18a27d8d1d4e990ce8`, pillar `6af451d4a27d8d1d4e98f9fb`). Exact calendar age; next birthday countdown; optional local birth-time elapsed totals; age unit selector; Feb 29→Feb 28 non-leap policy; guide/34 FAQs. Fixture: 2000-01-15 → 2026-12-03 = 26y 10m 18d. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — BC to AD Calculator
+
+Screenshot-first Everyday Life tool (`BcToAdCalculator`, slug `bc-to-ad-calculator`, catalog `6af46f18a27d8d1d4e990d26`, pillar null). Historical span BC + AD − 1; centuries/millennia; dynamic formula and no-year-zero timeline; pure BC↔BC / AD↔AD helpers; guide/34 FAQs. Fixture: 100 BC → 2022 AD = 2,121 years. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Baby Age Calculator
+
+Screenshot-first Everyday Life tool (`BabyAgeCalculator`, slug `baby-age-calculator`, catalog `6af46f18a27d8d1d4e990cca`, Age pillar `6af451d4a27d8d1d4e98f9f7`). Birthdate → calendar Y/M/D; total weeks/days/hours; decimal approximations; baby month calendar 0–24 (month-end clamp); next month + birthday; day milestones 100/500/1000; development notes (non-medical); guide/37 FAQs. Fixture: 2025-10-10 → 2026-12-03 = 1y 1m 23d; 60d → 8w 4d. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Anniversary Calculator
+
+Screenshot-first Everyday Life tool (`AnniversaryCalculator`, slug `anniversary-calculator`, catalog `6af46f18a27d8d1d4e990d25`, pillar null). Anniversary date + type + wedding checkbox; calendar elapsed Y/M/D; next anniversary/countdown/weekday; milestones; traditional/modern gift map + article table; Feb 29→Mar 1; future-start countdown; guide/35 FAQs. Fixture: 2020-06-15 as of 2026-11-27 → 6y 5m 12d; next 2027-06-15 (7th). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Age Difference Calculator
+
+Screenshot-first Everyday Life tool (`AgeDifferenceCalculator`, slug `age-difference-calculator`, catalog `6af46f18a27d8d1d4e990cc0`, pillar `6af451d4a27d8d1d4e98f9f7`). Three methods: from age (Y/M/D durations), from DOBs (calendar-exact via shared age engine), from birth years (approximate). Older/younger; totals days/weeks/hours only for DOB; precision labels; guide/34 FAQs. Fixture: 1995-06-15 vs 2000-09-20 → 5y 3m 5d; 30y vs 25y → 5y. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Age Calculator
+
+Screenshot-first Everyday Life tool (`AgeCalculator`, slug `age-calculator`, catalog `6af46f18a27d8d1d4e990cbf`, pillar `6af451d4a27d8d1d4e98f9f7`). Calendar exact age (Y/M/D day-borrow); total days/weeks/hours/minutes/seconds (date-only×24); inclusive end-date on totals only; next birthday + Feb 29→Mar 1 non-leap anniversary; weekday; optional tropical zodiac; guide/35 FAQs. Fixture: 1998-06-15 → 2026-11-27 = 28y 5m 12d. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Add Time Calculator
+
+Screenshot-first Everyday Life tool (`AddTimeCalculator`, slug `add-time-calculator`, catalog `6af46f18a27d8d1d4e990d22`, pillar null). Multi-row hours/minutes/seconds duration addition via integer seconds; normalize without 24h wrap; result format HMS / decimal hours / minutes / seconds; dynamic breakdown; add/remove rows (min 2, max 20); optional unit converter; guide/30 FAQs. Fixture: 2h 35m 40s + 1h 45m 30s → 4h 21m 10s (15,670 s). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — 8-Hour Shift Calculator
+
+Screenshot-first Everyday Life tool (`EightHourShiftCalculator`, slug `8-hour-shift-calculator`, catalog `6af46f18a27d8d1d4e990d1e`, pillar null). Paid-working-hours vs total-elapsed modes; unpaid breaks extend clock-out in paid mode; paid breaks stay inside paid hours; overnight/day offset; 12/24h formats; custom durations; multi paid/unpaid breaks; optional weekly totals + weekday planner; guide/30 FAQs; not labor-law advice. Fixture: 9:00 AM + 8h + 30m unpaid → 5:30 PM; 10 PM + 8h + 30m → 6:30 AM next day. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Toothpaste Calculator
+
+Screenshot-first Everyday Life tool (`ToothpasteCalculator`, slug `toothpaste-calculator`, catalog `6af46f19a27d8d1d4e990ec6`, pillar null). Capacity units (mL/L/fl oz/g/oz) with editable density for mass↔volume; wastage 0–100%; pea/rice/custom portions labeled as assumptions (not clinical doses); household brushes; durability days; tubes ceil; cost/brush + monthly/annual consumption vs whole-tube purchase; optional A/B compare and wastage savings; denomination CurrencySelect; CSS bars; guide/30 FAQs. Fixture: 100 mL @10% wastage → 90 usable; 0.25×2×4=2 mL/day → 45 days; cost/brush ($5×0.25)/90. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Toilet Paper Tariff Calculator
+
+Screenshot-first Everyday Life tool (`ToiletPaperTariffCalculator`, slug `toilet-paper-tariff-calculator`, catalog `6af46f19a27d8d1d4e990ec5`, pillar null). Rolls-needed/supply-duration + sheet-normalized usage; packs ceil; optional tariff: duty on customs value (retail proxy only when opted in), pass-through 0–100%, other charges + sales tax; before/after household costs; monthly/annual sheet-cost deltas; US/CA compare with user CAD/USD; domestic vs modeled import savings; hypothetical tariff/pass-through tables (not live law); denomination CurrencySelect; CSS bars; guide/30 FAQs. Fixture: customs $8 @10% → $0.80 duty ×75% PT → +$0.60; 6 rolls/1 pack @ $12 → $12.60. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Toilet Paper Calculator
+
+Screenshot-first Everyday Life tool (`ToiletPaperCalculator`, slug `toilet-paper-calculator`, catalog `6af46f19a27d8d1d4e990ec4`, pillar null). Modes rolls-needed / supply-duration; low/average/high/custom usage sheet-normalized from 200-sheet reference rolls/month; packs ceil; partial rolls + packs inventory (no double-count); safety stock; optional cost + A/B compare; environmental mass with optional user factors only (no invented LCA); denomination CurrencySelect; CSS bars; guide/30 FAQs. Fixture: 4×20×14/200 → 6 rolls; 12×200/(4×20)=30 days; packs ceil(25/12)=3. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Sunscreen Calculator
+
+Screenshot-first Everyday Life tool (`SunscreenCalculator`, slug `sunscreen-calculator`, catalog `6af46f19a27d8d1d4e990ec3`, pillar null). Adult/child Mosteller BSA; coverage presets + custom %; 2 mg/cm² application density; reapplication count (initial + interval while outdoors, no end double-count); daily/trip/family totals; package ceil; optional cost; mass↔volume via editable density (default 1 g/mL assumption); denomination CurrencySelect; CSS quantity bars; guide/30 FAQs; not medical advice / no SPF safe-minute claims. Fixture: 170 cm/70 kg → BSA ≈1.82 m² → ~36.4 g/app; 5 h @ 2 h interval → 3 apps; 420 mL / 100 mL → 5 packages. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Shower Cost Calculator
+
+Screenshot-first Everyday Life tool (`ShowerCostCalculator`, slug `shower-cost-calculator`, catalog `6af46f19a27d8d1d4e990ec2`, pillar null). Household people × duration × frequency; flow presets; water/wastewater volumetric tariffs; electric/gas/η + heat-pump COP heating (same thermal model family as bath-vs-shower); duration comparison table; optional alt scenario savings; CSS charts; denomination CurrencySelect; guide/30 FAQs. Fixture: 8 L/min × 10 min = 80 L; 4×1/day = 320 L/day. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Hair Growth Calculator
+
+Screenshot-first Everyday Life tool (`HairGrowthCalculator`, slug `hair-growth-calculator`, catalog `6af46f19a27d8d1d4e990ec1`, pillar null). Custom growth rate with unit preserve-on-switch; duration growth + final length; target time/date; timeline; optional haircut net growth; length/time converters; CSS charts; scientifically qualified guide/30 FAQs. Fixture: 1 cm/month × 6 → 6 cm (10→16); 15 cm remaining ≈ 15 avg months. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Coronavirus Mask Calculator
+
+Screenshot-first Everyday Life tool (`CoronavirusMaskCalculator`, slug `coronavirus-mask-calculator`, catalog `6af46f19a27d8d1d4e990ec0`, pillar null). Disposable consumption vs reusable inventory; masks/day or hours planning assumption; days/week × period; inventory + optional boxes/household; filter cost optional; safety disclaimers (not infection risk); CSS charts; denomination CurrencySelect; guide/30 FAQs. Fixture: 30 d × 5/7 × 2 − 5 inventory. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Beauty Products Calculator
+
+Screenshot-first Everyday Life tool (`BeautyProductsCalculator`, slug `beauty-products-calculator`, catalog `6af46f19a27d8d1d4e990ebf`, pillar null). Product type presets (editable); volume/mass units (no cross-dimension without density); usable %; apps/lifespan; cost per use; weekly/monthly/annual amortized + whole-pack cash; optional A/B compare + PAO/expiry earlier-constraint; perfume spray model; CSS charts; denomination CurrencySelect; guide/30 FAQs. Fixture: 10 mL × 90% / 0.1 mL → 90 apps ≈ $0.17/app. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Bath vs Shower Calculator
+
+Screenshot-first Everyday Life tool (`BathVsShowerCalculator`, slug `bath-vs-shower-calculator`, catalog `6af46f19a27d8d1d4e990ebe`, pillar null). Shower flow×time vs bath volume/fill; thermal kWh + efficiency/COP; water $/m³ + electric/gas tariffs; habit totals vs equal-frequency substitution; illustrative emissions; CSS bar charts; denomination CurrencySelect; guide/30 FAQs. Fixture: 9.5 L/min × 8 min = 76 L vs 120 L bath → 44 L. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Yes or No Generator
+
+Screenshot-first Everyday Life tool (`YesOrNoGenerator`, slug `yes-or-no-generator`, catalog `6af46f19a27d8d1d4e990dbc`, pillar null). Client crypto `getRandomValues` LSB → YES/NO; optional question (ignored by RNG); ~400ms reveal + `prefers-reduced-motion`; session history/stats capped at 50; copy/share; 30 question ideas; guide/30 FAQs; entertainment disclaimer. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Upside-Down Text Generator
+
+Screenshot-first Everyday Life tool (`UpsideDownTextGenerator`, slug `upside-down-text-generator`, catalog `6af46f19a27d8d1d4e990dbb`, pillar null). Live Unicode lookalike flip; Normal vs Reversed (map then reverse graphemes per line); uppercase/digits/punctuation table; emoji preserved; alphabet chart; guide/30 FAQs. Fixture: `Hello World!` reversed → `¡plɹoM ollǝH`; `hello` normal → `ɥǝllo`. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Underline Text Generator
+
+Screenshot-first Everyday Life tool (`UnderlineTextGenerator`, slug `underline-text-generator`, catalog `6af46f19a27d8d1d4e990dba`, pillar null). Live Unicode combining-mark underlines: continuous (U+0332 + spaces), separated (U+0332 no spaces), double (U+0333), wavy (U+0330), dotted (U+0323); Intl.Segmenter graphemes; optional case + space underline; copy per style / copy all; guide/30 FAQs. Fixture: `hello` → continuous/separated/double/wavy/dotted marks. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — TV Series Duration Calculator
+
+Screenshot-first Everyday Life tool (`TVSeriesDurationCalculator`, slug `tv-series-duration-calculator`, catalog `6af46f19a27d8d1d4e990db9`, pillar null). Average or per-season episode duration; seconds/minutes/hours input; skip intro/credits/recap (subtract-from-full vs content-only-add); binge sessions; episodes/hours per day/week; weekday finish date; progress tracker; CSS season/progress/runtime charts; guide/30 FAQs. Fixture: 50 min × 10 × 8 → 80 eps / 4,000 min / ~66.67 h; skip 2 min intro → 3,840 min. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — TV Alternatives Calculator
+
+Screenshot-first Everyday Life tool (`TVAlternativesCalculator`, slug `tv-alternatives-calculator`, catalog `6af46f19a27d8d1d4e990db8`, pillar null). Daily hours × days; stop/hours/% reclaim; explore vs allocate; cycling + walk/jog/run MET calories (incremental vs ~1.3 TV MET); illustrative 7700 kcal/kg energy-equiv; reading/learning; educational health note (no longevity years); guide/30 FAQs. Fixture: 3×7 stop → 21 h/wk, 1,092 h/yr, 45.5 days, ~218.4 books. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — The Witcher Calculator
+
+Screenshot-first Everyday Life tool (`WitcherCalculator`, slug `the-witcher-calculator`, catalog `6af46f19a27d8d1d4e990db7`, pillar null). Books-only; nine core titles with illustrative page estimates; publication/chronological/short-stories/main-saga/custom orders; min/page presets; weekday schedule + break days; completed/partial progress; per-book timeline; CSS charts; unofficial fan disclaimer; guide/30 FAQs. Fixture: 970 pages × 2 min × 60 min/day → 33 days. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Tent Size Calculator
+
+Screenshot-first Everyday Life tool (`TentSizeCalculator`, slug `tent-size-calculator`, catalog `6af46f19a27d8d1d4e990db5`, pillar null). Seating arrangements with editable sq ft/guest; bars/buffets/waiter footprints; dance/stage/DJ/photo/entrance/custom; contingency; example tent catalog recommendation + alternatives; sq ft/m² display; CSS allocation charts; guide/30 FAQs. Fixture: 50 banquet + 1/1/1 service → 820 sq ft → 30×30 ft (900). Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Social Media Time Alternatives Calculator
+
+Screenshot-first Everyday Life tool (`SocialMediaTimeAlternativesCalculator`, slug `social-media-time-alternatives-calculator`, catalog `6af46f19a27d8d1d4e990db3`, pillar null). Check-in vs direct daily usage; period days/weeks/months/years (365.2425); reduction %; multi-activity allocation ≤100%; reading/project/fitness MET/language/guitar/custom; CSS bar charts; non-shaming copy; guide/30 FAQs. Fixture: 8×7 min × 30 days @ 50% → 28 h / 14 h reclaim / 336 pages / 1.34 books. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Quarantine Silver Lining Calculator
+
+Screenshot-first Everyday Life tool (`QuarantineSilverLiningCalculator`, slug `quarantine-silver-lining-calculator`, catalog `6af46f19a27d8d1d4e990daf`, pillar null). Benefit toggles (time/financial/ecological); duration days/weeks/months/years (365.2425); commute method; car/transit details; congestion fuel multiplier; fuel L/100 km + g CO₂/km; net savings with home costs; CSS bar charts; hardship disclaimer; guide/30 FAQs. Fixture: 8 weeks × 5 days → 40 days, 40 h, 1,200 km, 180 kg CO₂, $280 parking+toll. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Podcast Calculator – Kill Your Dead Time
+
+Screenshot-first Everyday Life tool (`PodcastDeadTimeCalculator`, slug `podcast-calculator-kill-your-dead-time`, catalog `6af46f19a27d8d1d4e990daa`, pillar null). Daily activities + custom rows; efficiency; episode length; playback; listening days (no double frequency); content vs clock time; episode equivalents/complete; CSS breakdown charts; 365.2425-year model; safety notes; guide/30 FAQs. Fixture: 120@75%/1.5×/45m → 21 episodes/week. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Pig Latin Translator
+
+Screenshot-first Everyday Life tool (`PigLatinTranslator`, slug `pig-latin-translator`, catalog `6af46f19a27d8d1d4e990da9`, pillar null). English→Pig Latin; consonant clusters; vowel suffixes way/yay/ay; Y rule; punctuation/caps; URL/email protect; live/manual; copy/download; guide/28 FAQs. Fixture: Hello world, welcome to Pig Latin! → Ellohay orldway, elcomeway otay Igpay Atinlay!. Mongo assign; **indexable false**.
+
+## 2026-12-03 — Star Wars Marathon Calculator
+
+Screenshot-first Everyday Life tool (`StarWarsMarathonCalculator`, slug `star-wars-marathon-calculator`, catalog `6af46f19a27d8d1d4e990db4`, pillar null). Theatrical movie catalog + labeled TV estimates; release/chronological/episode/machete/custom orders; continuous & daily modes; breaks; optional sleep; schedule + local progress; guide/29 FAQs; non-affiliation disclaimer. Fixture: Skywalker Saga theatrical sum 1,226 min; 1,500@180 → 9 days. Mongo assign after checks; **indexable false**.
+
+## 2026-12-03 — NATO Phonetic Alphabet Translator
+
+Screenshot-first Everyday Life tool (`NatoPhoneticAlphabetTranslator`, slug `nato-phonetic-alphabet-translator`, catalog `6af46f19a27d8d1d4e990da6`, pillar null). Text↔NATO; official Alfa/Juliett output with Alpha/Juliet/Xray aliases; aviation vs ordinary digits; slash/newline/double-space word separators; punctuation as `[.]`; strict/lenient unknown tokens; interactive A–Z chart; optional Web Speech; guide/25 FAQs; non-affiliation notice. Fixtures: HELLO→Hotel Echo Lima Lima Oscar; HELLO WORLD round-trip. Mongo assign attempted after checks.
+
+## 2026-12-03 — The Lord of the Rings Calculator
+
+Screenshot-first Everyday Life tool (`LordOfTheRingsCalculator`, slug `the-lord-of-the-rings-calculator`, catalog `6af46f19a27d8d1d4e990db6`, pillar null). Books / Movies / Both modes; editable illustrative page counts; theatrical/extended movie defaults with overrides; break-after-each-except-last; weekday scheduling; sequential/parallel/custom combined plans; reading-order presets + custom reorder; guide/25 FAQs; independent fan disclaimer. Fixture: 1,200 pages @ 0.5 ppm / 60 min/day → 40 days. Frontend/backend registered. **Activation blocker:** `npm run tool:assign` failed (MongoDB Atlas connection timeout)—re-run assign when Mongo is reachable before treating the public route as activated (`isDeveloped` remains false until then).
+
+## 2026-12-03 — Italic Text Generator
+
+Screenshot-first Everyday Life tool (`ItalicTextGenerator`, slug `italic-text-generator`, catalog `6af46f19a27d8d1d4e990da3`, pillar null). Six Unicode styles: mathematical serif/sans italic (± bold), script (± bold); exceptional italic ℎ and script letter maps; live conversion; copy / copy-all; search + favorites; 10k code-point cap; guide/25 FAQs; compatibility disclaimer (not CSS italic). Fixtures: Hello World → 𝐻𝑒𝑙𝑙𝑜 𝑊𝑜𝑟𝑙𝑑 / 𝑯𝒆𝒍𝒍𝒐 𝑾𝒐𝒓𝒍𝒅 / 𝘏𝘦𝘭𝘭𝘰 𝘞𝘰𝘳𝘭𝘥 / 𝙃𝙚𝙡𝙡𝙤 𝙒𝙤𝙧𝙡𝙙 / ℋℯ𝓁𝓁ℴ 𝒲ℴ𝓇𝓁𝒹 / 𝓗𝓮𝓵𝓵𝓸 𝓦𝓸𝓻𝓵𝓭. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+
+## 2026-12-03 — Sitemap category files are page lists
+
+Google reported nested indexing on the category sitemaps. Those files were sitemap indexes, and `/sitemap.xml` is already an index. Each category file is now a urlset of that category's tool URLs. Pillar and subpillar tools are included in the same file.
+
+## 2026-12-02 — Contributor seeders for three categories
+
+Health & Fitness, Conversion & Units, and Everyday Life & Others can each store one creator and one or two reviewers from their spreadsheet. The commands are `tools:seed-health-contributors`, `tools:seed-conversion-contributors`, and `tools:seed-everyday-contributors`. A dry run writes nothing.
+
+## 2026-12-02 — SEO section title instruction
+
+The system prompt now shows the rejected bold title line and the required `##` heading on its own line. A line that starts with `**` is rejected for every tool. The same instruction is sent on every generation.
+
+## 2026-12-02 — SEO system prompt rules apply to every tool
+
+The system prompt now states the blocking rules once, for every calculator, converter, and estimator. One calculation result is a sentence. One section uses one list type. A section title is a level-2 heading on its own line.
+
+## 2026-12-02 — SEO draft repairs blocking checks once
+
+After a draft is generated, a blocking result triggers one more model call with those checks and the previous article. The prompt also rejects a numbered step followed by a bullet in the same section.
+
+## 2026-12-02 — SEO calculation results table is two rows or nothing
+
+The draft prompt now states a strict rule at the top: show Calculation results only when the table has more than one data row. One row means delete the heading and the table. The same sentence is sent on every generation request.
+
+## 2026-12-02 — SEO bold section title instruction
+
+The draft prompt now shows the rejected line `**Short introduction** The tool...` next to the required `## Short introduction` on its own line. The blocking message quotes the bad line so regenerate can fix that line.
+
+## 2026-12-02 — SEO single calculation result stays prose
+
+A worked example with one result, such as 8 feet and 0 inches, is sentences or bullets. A Calculation results table is allowed only when the example has more than one result or a variation of results.
+
+## 2026-12-02 — SEO table intro sentence allowed
+
+A draft table may have one sentence between its heading and the rows. The section heading must still be Size chart, Reference table, or Calculation results. A table under Common mistakes or How to use stays blocked.
+
+## 2026-12-02 — SEO regenerate includes blocking checks
+
+Regenerate copy and Research again send the draft's blocking checks, the previous article, and an optional editor note into the next generation. The draft page has an "Edits for the next regenerate" field for that note.
+
+## 2026-12-02 — SEO ellipsis row allowed
+
+A table cell that is only "..." is allowed, so a schedule can show that later periods continue. Blank cells, "months ()", and "N/A" stay blocked.
+
+## 2026-12-02 — SEO prompt lists blocking checks
+
+The draft prompt now lists the server blocking checks, including the one-row rule for Calculation results. One scenario stays sentences or bullets. The model is told to write the article so those checks already pass.
+
+## 2026-12-02 — SEO empty reference table rule
+
+A draft is rejected when it includes Reference table, Size chart, or Calculation results without a real table, or when that section is only "N/A". If the source has no table, the article does not mention one.
+
+## 2026-12-02 — SEO incomplete table rule
+
+A draft table is rejected when a cell is blank, holds empty parentheses such as "months ()", or is a placeholder. If the model cannot fill every cell, it must not start the table.
+
+## 2026-12-02 — SEO table heading and list rules
+
+A Markdown table in an SEO draft must sit directly under its own heading: `## Size chart`, `## Reference table`, or `### Calculation results` for worked-example figures. A table under Common mistakes, or a size-chart title on payment rows, is rejected. A numbered list cannot turn into bullets in the same section.
+
+## 2026-12-02 — SEO draft heading and title rules
+
+SEO drafts must open `articleMarkdown` with level-2 headings so the table of contents is not only Related calculators. A chart is `## Size chart` or `## Reference table`, never both, and a one-row table is rejected. `metaTitle` must end with ` | Omega Calculators` and stay within 70 characters.
+
+## 2026-12-02 — Activate one sub-pillar
+
+`tools:activate` accepts `--subpillar` (alias `--sub-pillar`) with `--category` and `--pillar`, and sets `isActive` only on that sub-pillar's tools plus the category, pillar, and sub-pillar nodes.
+
+## 2026-12-02 — Everyday Life Other pillar
+
+Everyday Life catalog tools that were outside the 14 pillars now use pillar `Other` and a sub-pillar per directory cluster (Time and date 66, Tech and electronics 56, and 21 more, 465 tools). The 14 original pillars are unchanged. `categories:link --apply` creates the missing pillar and sub-pillar nodes and writes tool placement. The live write did not run: Mongo at localhost:27018 refused the connection.
+
+## 2026-12-02 — Reusable category/pillar activation
+
+`tools:activate` sets `isActive` on the tools in a category or in one pillar. Sub-pillars are included by default (`--no-subpillars` opts out). The category, pillar, and sub-pillar nodes are turned on with the tools. `indexable` is unchanged. Dry run unless `--apply`. Finance / Loan Calculator dry run: 30 tools (22 on the pillar, 4 Home Loan, 4 Student Loan), none active yet; 5 have no componentKey.
+
+## 2026-12-02 — Everyday Life category placement check
+
+`categories:link` (`link-category-placement.ts`) checks a category's tools against `tools-catalog.json` and the directory hierarchy, then updates only `category` / `pillar` / `subPillar`. Everyday Life & Others (catalog name Everyday Life & Other Calculators): 548 existing tools already sit on the right pillar; 14 pillars match the directory except Age Calculator 16/17. Four catalog rows were never seeded: Quiz: Age in Months, Quiz: 120 Day, Quiz: Fabric, Quiz: Port Length. 465 Other-topic tools stay category-only.
+
 ## 2026-12-02 — Anorexic BMI: live auto-calc (no Calculate button)
 
 `/tools/anorexic-bmi-calculator` now recalculates on every input change (defaults show BMI on load). Removed form Calculate CTA; guide copy updated to Reload-only reset.

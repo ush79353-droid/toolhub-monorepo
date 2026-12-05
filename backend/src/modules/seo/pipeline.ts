@@ -7,6 +7,7 @@ import { choosePrimaryKeyword, chooseSecondaryKeywords, keywordContainsSeed, key
 import { alignDraftContent, seoContentSchema } from './content';
 import { fetchKeywordSuggestions, fetchOrganicSerp, parseKeywordIdeas, parseOrganicSerp } from './dataforseo.client';
 import { draftSeoContent } from './openai.client';
+import { buildRevisionBrief } from './openai.prompt';
 import { enqueueSeoStep } from './queue';
 import { SeoCampaign, SeoDraft, SeoProviderCache, type ISeoDraft } from './seo.model';
 import { validateDraft } from './validate-draft';
@@ -212,6 +213,7 @@ export async function runContentGeneration(draftId: string): Promise<void> {
     keywordFacts: draft.keywordFacts,
     serpItems: draft.serpItems,
     suggestedLinks: draft.suggestedLinks,
+    revisionBrief: draft.revisionBrief,
   });
   const content = drafted.content;
   const names = await namesForDraft(draft);
@@ -221,6 +223,7 @@ export async function runContentGeneration(draftId: string): Promise<void> {
     names
   );
   draft.callCounts.openai += drafted.calls;
+  draft.revisionBrief = '';
   draft.error = '';
   mark(draft, 'generate');
   draft.completedSteps = draft.completedSteps.filter((step) => step !== 'validate');
@@ -255,13 +258,43 @@ export async function runContentValidation(draftId: string): Promise<void> {
     return peerPrimary.length > 0 && peerPrimary === primary;
   });
   draft.content = parsed.data;
-  draft.validation = validateDraft({
-    content: parsed.data,
+  const reviewInput = {
     allowedKeywords: draft.keywordFacts.map((fact) => fact.keyword),
     lockedPrimary: draft.primaryKeyword,
     allowedSlugs: names,
     duplicatePrimary,
-  });
+  };
+  let validation = validateDraft({ content: parsed.data, ...reviewInput });
+  const blocks = validation.issues.filter((issue) => issue.severity === 'block');
+  if (blocks.length > 0) {
+    try {
+      const repaired = await draftSeoContent({
+        snapshot: draft.snapshot,
+        calculatorSource: readCalculatorSource(draft.snapshot.componentKey),
+        primaryKeyword: draft.primaryKeyword,
+        secondaryKeywords: draft.secondaryKeywords,
+        keywordFacts: draft.keywordFacts,
+        serpItems: draft.serpItems,
+        suggestedLinks: draft.suggestedLinks,
+        revisionBrief: buildRevisionBrief({
+          issues: blocks,
+          previousMarkdown: parsed.data.articleMarkdown,
+          editorNote:
+            'Fix every blocking check. A line that starts with ** is rejected. Put the section title on its own line as ## Heading, then a blank line, then the sentence. In one section use only numbered steps or only bullets. If Calculation results has one data row, delete that heading and that table and write the result as a sentence.',
+        }),
+      });
+      draft.callCounts.openai += repaired.calls;
+      const aligned = alignDraftContent(repaired.content, reviewInput.allowedKeywords, names);
+      const again = seoContentSchema.safeParse(aligned);
+      if (again.success) {
+        draft.content = again.data;
+        validation = validateDraft({ content: again.data, ...reviewInput });
+      }
+    } catch {
+      // Keep the first draft when the repair call fails.
+    }
+  }
+  draft.validation = validation;
   draft.error = '';
   mark(draft, 'validate');
   draft.status = 'needs_review';

@@ -66,6 +66,8 @@ export interface ISeoDraft extends Document {
   suggestedLinks: SuggestedLink[];
   content: SeoContent | null;
   validation: DraftValidation;
+  /** Blocking checks and editor edits sent with the next regenerate. Cleared after generation. */
+  revisionBrief: string;
   completedSteps: string[];
   callCounts: SeoCallCounts;
   error: string;
@@ -163,6 +165,7 @@ const draftSchema = new Schema<ISeoDraft>(
     serpPayload: { type: Schema.Types.Mixed, default: null },
     suggestedLinks: { type: [suggestedLinkSchema], default: [] },
     content: { type: Schema.Types.Mixed, default: null },
+    revisionBrief: { type: String, default: '', maxlength: 8000 },
     validation: {
       ok: { type: Boolean, default: false },
       issues: {

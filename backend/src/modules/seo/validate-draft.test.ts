@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { SeoContent } from './content';
+import { buildRevisionBrief } from './openai.prompt';
 import { sameKeywordMeaning, validateDraft } from './validate-draft';
 
 function words(count: number): string {
@@ -9,7 +10,7 @@ function words(count: number): string {
 
 function content(overrides: Partial<SeoContent> = {}): SeoContent {
   const base: SeoContent = {
-    metaTitle: 'Auto Loan Calculator — Monthly Payment',
+    metaTitle: 'Auto Loan Calculator | Omega Calculators',
     metaDescription: 'Estimate an auto loan payment from price, rate, term, and down payment.',
     keywords: 'auto loan calculator, car payment calculator',
     primaryKeyword: 'auto loan calculator',
@@ -75,7 +76,10 @@ test('does not block a short guide', () => {
   const sections = content().sections.map((section, index) =>
     index === 0 ? { ...section, paragraphs: ['A short explanation of the payment.'] } : section
   );
-  const report = check({ sections, articleMarkdown: '## How to use\n\nEnter the price.' });
+  const report = check({
+    sections,
+    articleMarkdown: '## Short introduction\n\nA short explanation.\n\n## How to use\n\nEnter the price.',
+  });
   assert.equal(report.ok, true);
   assert.equal(report.issues.some((issue) => issue.code === 'word_count'), false);
 });
@@ -119,6 +123,215 @@ test('allows a short FAQ list and a proposed topic without a slug', () => {
   assert.equal(report.issues.some((issue) => issue.code === 'faq_count' || issue.code === 'link_count'), false);
 });
 
+test('rejects a meta title that omits the brand suffix', () => {
+  const report = check({ metaTitle: 'Auto Loan Calculator' });
+  assert.equal(report.ok, false);
+  assert.ok(report.issues.some((issue) => issue.code === 'title_brand'));
+});
+
+test('rejects an article that does not open with a level-2 heading', () => {
+  const report = check({
+    articleMarkdown: '**Short introduction** The tool estimates a payment.\n\n## How to use\n\nEnter the price.',
+  });
+  assert.equal(report.ok, false);
+  assert.ok(report.issues.some((issue) => issue.code === 'markdown_opening_heading' || issue.code === 'bold_section_title'));
+});
+
+test('rejects a combined size-chart heading and a one-row table', () => {
+  const report = check({
+    articleMarkdown: [
+      '## Short introduction',
+      '',
+      'This estimates a payment.',
+      '',
+      '## Size chart or reference table',
+      '',
+      '| Description | Value |',
+      '| --- | --- |',
+      '| PMI cancellation LTV | 80% |',
+    ].join('\n'),
+  });
+  assert.equal(report.ok, false);
+  assert.ok(report.issues.some((issue) => issue.code === 'ambiguous_table_heading'));
+  assert.ok(report.issues.some((issue) => issue.code === 'single_row_table'));
+});
+
+test('rejects a table that has no heading of its own', () => {
+  const report = check({
+    articleMarkdown: [
+      '## Short introduction',
+      '',
+      'A short explanation.',
+      '',
+      '## Common mistakes',
+      '',
+      '- Mixing the rate period.',
+      '',
+      '| Result | Amount |',
+      '| --- | --- |',
+      '| EMI | 27221 |',
+      '| Total paid | 4483747 |',
+    ].join('\n'),
+  });
+  assert.equal(report.ok, false);
+  assert.ok(report.issues.some((issue) => issue.code === 'table_missing_heading'));
+});
+
+test('rejects a calculation-results table that has only one result', () => {
+  const report = check({
+    articleMarkdown: [
+      '## Short introduction',
+      '',
+      'This converts feet to inches.',
+      '',
+      '## Worked example',
+      '',
+      '### Calculation results',
+      '',
+      'The result of the example calculation is:',
+      '',
+      '| Feet | Inches |',
+      '| --- | --- |',
+      '| 8 | 0 |',
+    ].join('\n'),
+  });
+  assert.equal(report.ok, false);
+  assert.ok(report.issues.some((issue) => issue.code === 'single_row_table'));
+});
+
+test('allows a sentence between a reference-table heading and the table', () => {
+  const report = check({
+    articleMarkdown: [
+      '## Short introduction',
+      '',
+      'This estimates a payment.',
+      '',
+      '## Reference table',
+      '',
+      'The table below represents common compounding options and their frequencies:',
+      '',
+      '| Compounding Frequency | Periods per Year |',
+      '| --- | --- |',
+      '| Daily | 365 |',
+      '| Weekly | 52 |',
+    ].join('\n'),
+  });
+  assert.equal(report.ok, true);
+});
+
+test('rejects a numbered list that turns into bullets', () => {
+  const report = check({
+    articleMarkdown: [
+      '## Short introduction',
+      '',
+      'A short explanation.',
+      '',
+      '## How to use the tool',
+      '',
+      '1. Enter the price.',
+      '2. Enter the rate.',
+      '- Loan amount: amount financed.',
+    ].join('\n'),
+  });
+  assert.equal(report.ok, false);
+  assert.ok(report.issues.some((issue) => issue.code === 'mixed_list'));
+});
+
+test('rejects a size-chart heading on payment rows', () => {
+  const report = check({
+    articleMarkdown: [
+      '## Short introduction',
+      '',
+      'A short explanation.',
+      '',
+      '## Size chart',
+      '',
+      '| Loan term | Monthly payment |',
+      '| --- | --- |',
+      '| 1 year | $2,200 |',
+      '| 2 years | $1,150 |',
+    ].join('\n'),
+  });
+  assert.equal(report.ok, false);
+  assert.ok(report.issues.some((issue) => issue.code === 'wrong_table_heading'));
+});
+
+test('rejects a table that was started and left unfinished', () => {
+  const report = check({
+    articleMarkdown: [
+      '## Short introduction',
+      '',
+      'This estimates a payment.',
+      '',
+      '## Worked example',
+      '',
+      '### Calculation results',
+      '',
+      '| Loan Term | Monthly Payment | Total Interest | Total Loan Payments |',
+      '| --- | --- | --- | --- |',
+      '| months () | | | |',
+      '| 12 months | 500 | 200 | 6200 |',
+    ].join('\n'),
+  });
+  assert.equal(report.ok, false);
+  assert.ok(report.issues.some((issue) => issue.code === 'incomplete_table'));
+});
+
+test('allows an ellipsis row when a schedule continues', () => {
+  const report = check({
+    articleMarkdown: [
+      '## Short introduction',
+      '',
+      'This estimates a payment.',
+      '',
+      '## Worked example',
+      '',
+      '### Calculation results',
+      '',
+      '| Month | EMI Amount | Total Payable | Total Interest |',
+      '| --- | --- | --- | --- |',
+      '| 1 | $322.67 | $11,999.99 | $1,999.99 |',
+      '| 2 | $322.67 | $11,999.99 | $1,999.99 |',
+      '| ... | ... | ... | ... |',
+    ].join('\n'),
+  });
+  assert.equal(report.ok, true);
+});
+
+test('rejects a reference table heading that only says N/A', () => {
+  const report = check({
+    articleMarkdown: [
+      '## Short introduction',
+      '',
+      'This estimates a payment.',
+      '',
+      '## Reference table',
+      '',
+      'N/A',
+    ].join('\n'),
+  });
+  assert.equal(report.ok, false);
+  assert.ok(report.issues.some((issue) => issue.code === 'empty_table_section'));
+});
+
+test('accepts a reference table with two data rows', () => {
+  const report = check({
+    articleMarkdown: [
+      '## Short introduction',
+      '',
+      'This estimates a payment.',
+      '',
+      '## Reference table',
+      '',
+      '| Frequency | Periods per year |',
+      '| --- | --- |',
+      '| Monthly | 12 |',
+      '| Weekly | 52 |',
+    ].join('\n'),
+  });
+  assert.equal(report.ok, true);
+});
+
 test('accepts a grammatical primary-keyword variation', () => {
   assert.equal(sameKeywordMeaning('Auto Loan Calculator', 'the auto loan calculator'), true);
   const report = check(
@@ -126,4 +339,23 @@ test('accepts a grammatical primary-keyword variation', () => {
     { locked: 'auto loan calculator', keywords: ['auto loan calculator'] }
   );
   assert.equal(report.ok, true);
+});
+
+test('packs blocking checks and editor edits into the regenerate brief', () => {
+  const brief = buildRevisionBrief({
+    issues: [
+      {
+        severity: 'block',
+        message: 'A table needs at least two data rows, including Calculation results. State one scenario in sentences.',
+      },
+      { severity: 'flag', message: 'A formula is present.' },
+    ],
+    editorNote: 'Write the $25,000 loan as sentences.',
+    previousMarkdown: '## Worked example\n\n| Loan Amount | Total Paid |\n| --- | --- |\n| $25,000 | $28,875 |',
+  });
+  assert.match(brief, /at least two data rows/);
+  assert.match(brief, /Editor edits:\nWrite the \$25,000 loan as sentences\./);
+  assert.match(brief, /Previous articleMarkdown:/);
+  assert.equal(brief.includes('A formula is present'), false);
+  assert.equal(buildRevisionBrief({ issues: [] }), '');
 });

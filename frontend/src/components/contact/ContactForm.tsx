@@ -5,13 +5,9 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import {
-  CONTACT_SUBJECTS,
-  contactDestination,
-  contactMailto,
-  validateContact,
-  type ContactDraft,
-} from './contact-message';
+import { submitContactAction } from '@/server/contact/actions';
+import { CONTACT_SUBJECTS, validateContact, type ContactDraft } from './contact-message';
+import { TurnstileField } from './TurnstileField';
 
 const empty: ContactDraft = { name: '', email: '', subject: '', message: '' };
 
@@ -19,10 +15,14 @@ function fieldClass(invalid: boolean): string {
   return invalid ? 'h-11 border-rose-500' : 'h-11';
 }
 
-export function ContactForm({ email, businessEmail }: { email: string; businessEmail: string }) {
+export function ContactForm() {
   const [values, setValues] = React.useState<ContactDraft>(empty);
   const [errors, setErrors] = React.useState<Partial<Record<keyof ContactDraft, string>>>({});
   const [notice, setNotice] = React.useState<string | null>(null);
+  const [noticeTone, setNoticeTone] = React.useState<'ok' | 'error'>('ok');
+  const [pending, setPending] = React.useState(false);
+  const [captchaToken, setCaptchaToken] = React.useState('');
+  const [captchaReset, setCaptchaReset] = React.useState(0);
   const noticeRef = React.useRef<HTMLParagraphElement>(null);
 
   React.useEffect(() => {
@@ -39,7 +39,7 @@ export function ContactForm({ email, businessEmail }: { email: string; businessE
     });
   }
 
-  function onSubmit(event: React.FormEvent) {
+  async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
     const next = validateContact(values);
     setErrors(next);
@@ -49,27 +49,35 @@ export function ContactForm({ email, businessEmail }: { email: string; businessE
       setNotice(null);
       return;
     }
-    const subject = CONTACT_SUBJECTS.find((item) => item.value === values.subject);
-    const to = subject ? contactDestination(subject.value, email, businessEmail) : '';
-    if (!subject || !to) {
-      setNotice('There is no public email address on this page yet, so this message was not sent.');
+    if (!captchaToken) {
+      setNoticeTone('error');
+      setNotice('Complete the security check and try again.');
       return;
     }
-    window.location.href = contactMailto({
-      to,
-      name: values.name,
-      replyTo: values.email,
-      subjectLabel: subject.mailSubject,
-      message: values.message,
-    });
-    setNotice('Your email app should open with this message. Send it there to finish.');
+    setPending(true);
+    setNotice(null);
+    const result = await submitContactAction({ ...values, captchaToken });
+    setPending(false);
+    setCaptchaReset((count) => count + 1);
+    if (!result.success) {
+      setNoticeTone('error');
+      setNotice(result.error || 'Your message could not be saved. Please try again.');
+      return;
+    }
+    setValues(empty);
+    setNoticeTone('ok');
+    setNotice(
+      result.data?.emailSent
+        ? 'Thank you. We saved your message and sent a confirmation to your email.'
+        : 'Thank you. We saved your message. The confirmation email could not be sent just now, but we have your note.'
+    );
   }
 
   return (
     <form onSubmit={onSubmit} noValidate className="rounded-2xl border border-border bg-white p-6 shadow-xs sm:p-8">
       <h2 className="font-sans text-xl font-semibold tracking-tight text-accent">Send a message</h2>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-        This opens your email app with the note filled in. We do not keep a copy on the site.
+        We save your message and reply by email. A short confirmation is sent to the address you enter.
       </p>
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <div>
@@ -160,11 +168,23 @@ export function ContactForm({ email, businessEmail }: { email: string; businessE
           ) : null}
         </div>
       </div>
-      <Button type="submit" className="mt-6 h-11 bg-primary px-8 text-white hover:bg-primary-hover">
-        Send message
+      <div className="mt-6">
+        <TurnstileField onToken={setCaptchaToken} resetKey={captchaReset} />
+      </div>
+      <Button
+        type="submit"
+        disabled={pending}
+        className="mt-6 h-11 bg-primary px-8 text-white hover:bg-primary-hover"
+      >
+        {pending ? 'Sending…' : 'Send message'}
       </Button>
       {notice ? (
-        <p ref={noticeRef} tabIndex={-1} role="status" className="mt-4 text-sm leading-relaxed text-accent outline-none">
+        <p
+          ref={noticeRef}
+          tabIndex={-1}
+          role="status"
+          className={`mt-4 text-sm leading-relaxed outline-none ${noticeTone === 'error' ? 'text-rose-600' : 'text-accent'}`}
+        >
           {notice}
         </p>
       ) : null}
