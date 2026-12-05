@@ -1,3 +1,7 @@
+## 2026-12-05 — Impedance Matching Calculator
+
+Screenshot-first Everyday Life tool (ImpedanceMatchingCalculator, slug impedance-matching-calculator, catalog 6af46f19a27d8d1d4e990d70, pillar null). L/Pi/T complex matching, DC pass/block polarity, Zin verification, SVG frequency sweep. Lint+unit (12); no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Hex-to-Text Converter
 
 Screenshot-first Everyday Life tool (HexToTextConverter, slug hex-to-text-converter, catalog 6af46f19a27d8d1d4e990d6f, pillar null). Hex pairs → UTF-8/ASCII/Latin-1/UTF-16LE/BE/Windows-1252; odd-length + invalid hex rejected. Lint+unit (22); no full Next build. Mongo assign; **indexable false**.

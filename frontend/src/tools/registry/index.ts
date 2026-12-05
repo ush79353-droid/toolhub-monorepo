@@ -9779,6 +9779,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HexToTextConverter,
     })),
   ),
+  ImpedanceMatchingCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/impedance-matching/ImpedanceMatchingCalculator'
+    ).then((mod) => ({
+      default: mod.ImpedanceMatchingCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

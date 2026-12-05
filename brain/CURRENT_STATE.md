@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 Impedance Matching Calculator:** `/tools/impedance-matching-calculator` (`ImpedanceMatchingCalculator`, catalog `6af46f19a27d8d1d4e990d70`, pillar null). L/Pi/T; complex Z; Zin verify; sweep plot; **indexable false**. Fixture L 50→100 Ω @100 MHz pass-DC → Zin≈50; Q=1.
 > **2026-12-05 Hex-to-Text Converter:** `/tools/hex-to-text-converter` (`HexToTextConverter`, catalog `6af46f19a27d8d1d4e990d6f`, pillar null). Hex pairs → UTF-8/ASCII/Latin-1/UTF-16/Windows-1252; **indexable false**. Fixture `48 69` → Hi; `F0 9F 98 80` → 😀.
 > **2026-12-05 Hash Identifier:** `/tools/hash-identifier` (`HashIdentifierCalculator`, catalog `6af46f19a27d8d1d4e990d6e`, pillar null). Hex length candidates + bcrypt/Argon2/PBKDF2 formats; optional MD5/SHA generate; **indexable false**. Fixture MD5("hello") → `5d41402abc4b2a76b9719d911017c592`; 64 hex → SHA-256/SHA3-256/… possible.
 > **2026-12-05 Hamming Code Calculator:** `/tools/hamming-code-calculator` (`HammingCodeCalculator`, catalog `6af46f19a27d8d1d4e990d6c`, pillar null). Encode/syndrome/SECDED; **indexable false**. Fixture 1011 even → 0110011; flip pos3 → syndrome 3.
