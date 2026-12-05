@@ -1,3 +1,7 @@
+## 2026-12-05 — NaNoWriMo Calculator
+
+Screenshot-first Everyday Life tool (NaNoWriMoCalculator, slug nanowrimo-calculator, catalog 6af46f19a27d8d1d4e990e48, pillar null). Goal setting + progress + on-track + WPM writing time; inclusive start→end calendar days; “Today in…” last recorded day; expected = G×elapsed/total (± band); ceil display for daily targets; independent educational planner (not official NaNo). Fixture 50k Nov1–30 through Nov10 @15k → 30%/1500 avg/20 left/1750 req/behind; 50k÷30 → 1667 display; 15k@15 WPM → 16h40m. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Matched Betting Calculator
 
 Screenshot-first Everyday Life tool (MatchedBettingCalculator, slug matched-betting-calculator, catalog 6af46f19a27d8d1d4e990da5, pillar null). Qualifying / Free SNR / Free SR; LS=SB/(L−c) or S(B−1)/(L−c); liability; commission on net exchange wins; both-outcome balance; GBP default CurrencySelect; guide/TOC/FAQs. Fixture £10@2.00/2.10@2% → LS≈9.62 loss≈0.58; SNR 4.00/4.20 → ≈70.3% conversion. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.

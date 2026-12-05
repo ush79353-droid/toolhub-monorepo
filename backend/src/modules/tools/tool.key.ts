@@ -1487,6 +1487,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ExpertVsFresherHiringCalculator',
   'HpCalculator5e',
   'MatchedBettingCalculator',
+  'NaNoWriMoCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

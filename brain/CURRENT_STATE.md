@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 NaNoWriMo Calculator:** `/tools/nanowrimo-calculator` (`NaNoWriMoCalculator`, catalog `6af46f19a27d8d1d4e990e48`, pillar null). Goal/dates/progress/on-track/WPM time; inclusive UTC date-only days; default next/current Nov 1–30; **indexable false**. Fixture 50k Nov1–30 through Nov10 @15k → 30% / 1500 avg / 1750 req / behind; 50k/30 → 1667 display.
 > **2026-12-05 Matched Betting Calculator:** `/tools/matched-betting-calculator` (`MatchedBettingCalculator`, catalog `6af46f19a27d8d1d4e990da5`, pillar null). Qualifying/SNR/SR lay stakes + liability + conversion; GBP default; **indexable false**. Fixture £10@2/2.10@2% → LS≈9.62 / loss≈£0.58.
 > **2026-12-05 HP Calculator 5e:** `/tools/hp-calculator-5e-dungeons-dragons` (`HpCalculator5e`, catalog `6af46f19a27d8d1d4e990da2`, pillar null). 5e max HP from class HD, CON every level, Hill Dwarf/Tough, multiclass + Hit Dice pool; **indexable false**. Fixture L1 Barb+2 CON=14; L5 Wizard+2=32; L5 Hill+Tough Barb=65.
 > **2026-12-05 Expert vs Fresher Hiring Cost:** `/tools/cost-of-hiring-an-expert-vs-hiring-a-fresher-calculator` (`ExpertVsFresherHiringCalculator`, catalog `6af46f19a27d8d1d4e990e8f`, pillar null). Wages×tenure + hiring (+ one-time training); cumulative SVG chart; PKR default; **indexable false**. Fixture 1.25M expert vs 720k fresher.

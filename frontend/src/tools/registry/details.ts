@@ -2440,6 +2440,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   HpCalculator5e: () => import('@/tools/calculators/hp-calculator-5e/detail'),
   MatchedBettingCalculator: () =>
     import('@/tools/calculators/matched-betting/detail'),
+  NaNoWriMoCalculator: () =>
+    import('@/tools/calculators/nanowrimo/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

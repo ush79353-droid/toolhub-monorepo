@@ -9064,6 +9064,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MatchedBettingCalculator,
     })),
   ),
+  NaNoWriMoCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/nanowrimo/NaNoWriMoCalculator'
+    ).then((mod) => ({
+      default: mod.NaNoWriMoCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
