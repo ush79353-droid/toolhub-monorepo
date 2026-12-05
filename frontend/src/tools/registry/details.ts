@@ -2507,6 +2507,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/minecraft-circle/detail'),
   MinecraftEndPortalCalculator: () =>
     import('@/tools/calculators/minecraft-end-portal/detail'),
+  MinecraftStackCalculator: () =>
+    import('@/tools/calculators/minecraft-stack/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

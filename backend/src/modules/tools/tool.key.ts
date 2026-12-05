@@ -1531,6 +1531,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'KdCalculator',
   'MinecraftCircleCalculator',
   'MinecraftEndPortalCalculator',
+  'MinecraftStackCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',
