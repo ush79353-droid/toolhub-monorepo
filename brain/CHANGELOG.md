@@ -1,3 +1,7 @@
+## 2026-12-05 — GSD Calculator – Ground Sample Distance
+
+Screenshot-first Everyday Life tool (GsdCalculator, slug gsd-calculator-ground-sample-distance, catalog 6af46f19a27d8d1d4e990d6b, pillar null). GSD=(A×S)/(f×I); unit conversion; coverage width; FAQs. Lint+unit; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — Gothic Font Generator
 
 Screenshot-first Everyday Life tool (GothicFontGenerator, slug gothic-font-generator, catalog 6af46f19a27d8d1d4e990d6a, pillar null). Mathematical Fraktur / bold Fraktur Unicode maps; copy; FAQs. Lint+unit; no full Next build. Mongo assign; **indexable false**.

@@ -9753,6 +9753,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GothicFontGenerator,
     })),
   ),
+  GsdCalculator: lazyTool(() =>
+    import('@/tools/calculators/gsd/GsdCalculator').then((mod) => ({
+      default: mod.GsdCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

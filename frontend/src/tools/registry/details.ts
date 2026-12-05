@@ -2620,6 +2620,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/floating-point/detail'),
   GothicFontGenerator: () =>
     import('@/tools/calculators/gothic-font/detail'),
+  GsdCalculator: () => import('@/tools/calculators/gsd/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),
