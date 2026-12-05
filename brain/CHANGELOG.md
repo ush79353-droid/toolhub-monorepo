@@ -1,3 +1,7 @@
+## 2026-12-05 — Sentence Case Converter
+
+Screenshot-first Everyday Life tool (SentenceCaseConverter, slug sentence-case-converter, catalog 6af46f19a27d8d1d4e990d83, pillar null). First-letter / every-sentence; Unicode; abbreviations. Lint+unit (12); no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-05 — RF Unit Converter
 
 Screenshot-first Everyday Life tool (RfUnitConverter, slug rf-unit-converter, catalog 6af46f19a27d8d1d4e990d81, pillar null). P=Vrms²/Z; RMS/peak/pp; dBm/dBW; optional current. Lint+unit (9); no full Next build. Mongo assign; **indexable false**.

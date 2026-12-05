@@ -9901,6 +9901,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.RfUnitConverter,
     })),
   ),
+  SentenceCaseConverter: lazyTool(() =>
+    import(
+      '@/tools/calculators/sentence-case/SentenceCaseConverter'
+    ).then((mod) => ({
+      default: mod.SentenceCaseConverter,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

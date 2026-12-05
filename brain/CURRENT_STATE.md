@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-05 Sentence Case Converter:** `/tools/sentence-case-converter` (`SentenceCaseConverter`, catalog `6af46f19a27d8d1d4e990d83`, pillar null). First-letter or every-sentence; abbreviation-aware; **indexable false**. Fixture HELLO WORLD → Hello world; every-sentence HELLO. HOW? → Hello. How?
 > **2026-12-05 RF Unit Converter:** `/tools/rf-unit-converter` (`RfUnitConverter`, catalog `6af46f19a27d8d1d4e990d81`, pillar null). P=Vrms²/Z; RMS/peak/pp; dBm/dBW; optional I; **indexable false**. Fixture 1 Vrms·50 Ω → 20 mW · ≈13.01 dBm.
 > **2026-12-05 RAM Latency Calculator:** `/tools/ram-latency-calculator` (`RamLatencyCalculator`, catalog `6af46f19a27d8d1d4e990d80`, pillar null). CAS ns=(CL×2000)/MT/s; DDR clock=MT/s÷2; **indexable false**. Fixture DDR4-3200 CL16 → 10 ns · bandwidth 25600 MB/s.
 > **2026-12-05 RAID Calculator:** `/tools/raid-calculator` (`RaidCalculator`, catalog `6af46f19a27d8d1d4e990d7f`, pillar null). RAID 0/1/5/6/10/0+1/50/60/1E + JBOD; TB/TiB; dynamic SVG; **indexable false**. Fixture 4×2 TB RAID5 → 6 TB usable · RAID10 → 4 TB.
