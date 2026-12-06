@@ -1,3 +1,7 @@
+## 2026-12-06 — AST/ALT Ratio Calculator (module ready; Mongo assign blocked)
+
+Implemented `/tools/ast-alt-ratio-calculator` (`AstAltRatioCalculator`): AST÷ALT De Ritis ratio; U/L|IU/L labels; educational interpretation; 7/7 tests. Registry registered. **Issued:** Mongo Atlas SRV DNS `querySrv EBADRESP` blocks `_id` lookup/`tool:assign`.
+
 ## 2026-12-06 — APRI Calculator (module ready; Mongo assign blocked)
 
 Implemented `/tools/apri-calculator` (`ApriCalculator`): AST/ULN/platelets → APRI; screenshot thresholds as educational reference; live validation; 7/7 unit tests (fixture 110/40/110 → 2.5). Registry + `tool.key.ts` registered. **Issued:** Mongo Atlas SRV DNS `querySrv EBADRESP` blocked `_id` lookup and `tool:assign`. Re-assign when connectivity returns; preserve `indexable`.
