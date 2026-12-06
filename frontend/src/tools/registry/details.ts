@@ -1176,6 +1176,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/babys-milk-intake/detail'),
   BaiCalculator: () => import('@/tools/calculators/bai/detail'),
   BalusterCalculator: () => import('@/tools/calculators/baluster/detail'),
+  BeamDeflectionCalculator: () =>
+    import('@/tools/calculators/beam-deflection/detail'),
   BriCalculator: () => import('@/tools/calculators/bri-body-roundness/detail'),
   WaistToHipRatioCalculator: () =>
     import('@/tools/calculators/waist-to-hip/detail'),

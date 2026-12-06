@@ -4708,6 +4708,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BalusterCalculator,
     })),
   ),
+  BeamDeflectionCalculator: lazyTool(() =>
+    import('@/tools/calculators/beam-deflection/BeamDeflectionCalculator').then(
+      (mod) => ({
+        default: mod.BeamDeflectionCalculator,
+      }),
+    ),
+  ),
   BriCalculator: lazyTool(() =>
     import('@/tools/calculators/bri-body-roundness/BriCalculator').then((mod) => ({
       default: mod.BriCalculator,
