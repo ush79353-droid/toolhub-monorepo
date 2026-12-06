@@ -5301,6 +5301,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  ChickenCoopSizeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/chicken-coop-size/ChickenCoopSizeCalculator'
+    ).then((mod) => ({
+      default: mod.ChickenCoopSizeCalculator,
+    })),
+  ),
   ChildTaxCreditCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/child-tax-credit/ChildTaxCreditCalculator'

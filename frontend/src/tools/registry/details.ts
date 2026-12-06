@@ -1358,6 +1358,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/cerebral-perfusion-pressure/detail'),
   CheckDigitCalculator: () =>
     import('@/tools/calculators/check-digit/detail'),
+  ChickenCoopSizeCalculator: () =>
+    import('@/tools/calculators/chicken-coop-size/detail'),
   ChildTaxCreditCalculator: () =>
     import('@/tools/calculators/child-tax-credit/detail'),
   CigaretteCalculator: () =>

@@ -911,6 +911,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'CashBackCalculator',
   'CashBackOrLowInterestCalculator',
   'CashFlowToDebtRatioCalculator',
+  'ChickenCoopSizeCalculator',
   'ChildTaxCreditCalculator',
   'CaffeineCalculator',
   'CigaretteCalculator',
