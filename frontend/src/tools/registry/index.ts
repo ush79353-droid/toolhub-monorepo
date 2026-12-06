@@ -6180,6 +6180,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.FenceCalculator,
     })),
   ),
+  FenceCostCalculator: lazyTool(() =>
+    import('@/tools/calculators/fence-cost/FenceCostCalculator').then((mod) => ({
+      default: mod.FenceCostCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
