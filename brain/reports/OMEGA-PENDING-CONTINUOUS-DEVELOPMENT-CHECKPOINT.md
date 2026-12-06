@@ -8,5 +8,5 @@
 - **Last action:** Time Of Death Mongo assign `6af46f12a27d8d1d4e990390`; Progress emptied
 - **Mongo:** SRV fallback OK for late assigns; indexable preserved
 - **GitHub:** NONE
-- **HEAD:** after TOD/Tinetti docs commit
+- **HEAD:** `991fbaf2e` (queue reconciliation)
 - **Status:** Mission stopping condition satisfied — no actionable Pending/Progress work remains.
