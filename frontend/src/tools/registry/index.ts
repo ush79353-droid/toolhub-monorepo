@@ -3072,6 +3072,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.RadiationConverter,
     })),
   ),
+  RadiationDoseCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/radiation-dose/RadiationDoseCalculator'
+    ).then((mod) => ({
+      default: mod.RadiationDoseCalculator,
+    })),
+  ),
   HardnessConversionCalculator: lazyTool(() =>
     import('@/tools/calculators/hardness/HardnessConversionCalculator').then((mod) => ({
       default: mod.HardnessConversionCalculator,
@@ -9814,6 +9821,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       '@/tools/calculators/pokemon-go-candy/PokemonGoCandyCalculator'
     ).then((mod) => ({
       default: mod.PokemonGoCandyCalculator,
+    })),
+  ),
+  PokemonGoWeightLossCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/pokemon-go-weight-loss/PokemonGoWeightLossCalculator'
+    ).then((mod) => ({
+      default: mod.PokemonGoWeightLossCalculator,
     })),
   ),
   PyramidBlockCalculator: lazyTool(() =>

@@ -772,6 +772,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   QuartersToDollarsCalculator: () => import('@/tools/calculators/quarters-to-dollars/detail'),
   GramsToCaloriesCalculator: () => import('@/tools/calculators/grams-to-calories/detail'),
   RadiationConverter: () => import('@/tools/calculators/radiation/detail'),
+  RadiationDoseCalculator: () =>
+    import('@/tools/calculators/radiation-dose/detail'),
   HardnessConversionCalculator: () => import('@/tools/calculators/hardness/detail'),
   RmsToWattsConverter: () => import('@/tools/calculators/rms-to-watts/detail'),
   JoulesToVoltsCalculator: () => import('@/tools/calculators/joules-to-volts/detail'),
@@ -2631,6 +2633,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/minecraft-nether-portal/detail'),
   PokemonGoCandyCalculator: () =>
     import('@/tools/calculators/pokemon-go-candy/detail'),
+  PokemonGoWeightLossCalculator: () =>
+    import('@/tools/calculators/pokemon-go-weight-loss/detail'),
   PyramidBlockCalculator: () =>
     import('@/tools/calculators/pyramid-block/detail'),
   RustDecayCalculator: () =>
