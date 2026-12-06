@@ -1,15 +1,15 @@
 # OMEGA Pending Continuous Development Checkpoint
 
-- **Updated:** 2026-12-06 (MELD Issued)
+- **Updated:** 2026-12-06 (Maddrey Issued)
 - **Initial Pending:** 10
-- **Pending:** 5
+- **Pending:** 4
 - **Progress:** 0
 - **Completed:** 0
-- **Issued:** 5 (APRI, AST/ALT, FIB-4, Child-Pugh, MELD) — modules complete; Mongo SRV DNS blocks assign
-- **Last completed (module):** MELD Calculator — commits `fe7c594d1` … `29154b0b3` + Brain commit pending
+- **Issued:** 6 (APRI, AST/ALT, FIB-4, Child-Pugh, MELD, Maddrey) — modules complete; Mongo SRV DNS blocks assign
+- **Last completed (module):** Maddrey — commits `541808000` … `1c84e3beb` + Brain
 - **Mongo blocker:** `querySrv EBADRESP _mongodb._tcp.cluster0.pa6smuw.mongodb.net`
 - **GitHub:** NONE (local commits only)
-- **Next:** Maddrey → Lille → NAFLD → CDAI → Alzheimer's
+- **Next:** Lille → NAFLD → CDAI → Alzheimer's
 
 ## Resume instruction
 

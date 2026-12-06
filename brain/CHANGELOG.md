@@ -1,3 +1,7 @@
+## 2026-12-06 — Maddrey DF Calculator (module ready; Mongo assign blocked)
+
+Implemented `/tools/maddreys-discriminant-function-calculator` (`MaddreyDiscriminantFunctionCalculator`): MDF=4.6×(PT−control)+bili mg/dL; µmol/L÷17.1; >32 threshold; 6/6 tests. **Issued:** Mongo Atlas SRV DNS blocks assign.
+
 ## 2026-12-06 — MELD Calculator (module ready; Mongo assign blocked)
 
 Implemented `/tools/meld-calculator` (`MeldCalculator`): legacy original MELD + 2016 MELD-Na; lab floors/caps; historical 90-day mortality bands; educational not OPTN 3.0; 5/5 tests. **Issued:** Mongo Atlas SRV DNS blocks assign.

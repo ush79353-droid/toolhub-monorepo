@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-06 Maddrey DF Calculator (Issued — Mongo DNS):** Module + registry (`MaddreyDiscriminantFunctionCalculator`, slug `maddreys-discriminant-function-calculator`). Modified MDF; bili µmol÷17.1; threshold >32; tests 6/6. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 MELD Calculator (Issued — Mongo DNS):** Module + registry (`MeldCalculator`, slug `meld-calculator`). Legacy original MELD + 2016 MELD-Na; historical mortality bands; not OPTN MELD 3.0; tests 5/5. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 Child-Pugh Calculator (Issued — Mongo DNS):** Module + registry (`ChildPughCalculator`, slug `child-pugh-calculator`). Modified INR Child–Pugh 5–15 → A/B/C; tests 5/5. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 FIB-4 Calculator (Issued — Mongo DNS):** Module + registry (`Fib4Calculator`, slug `fib-4-calculator`). Sterling FIB-4 + APRI×100 ULN40; tests 6/6. **Assign blocked:** Atlas SRV DNS.
