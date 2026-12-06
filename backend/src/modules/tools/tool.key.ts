@@ -583,6 +583,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'FeetToMilesConverter',
   'FeetToYardsConverter',
   'FluidOuncesToPoundsConverter',
+  'FloorJoistCalculator',
   'FootToCentimeterConverter',
   'FtToMConverter',
   'GajToSquareYardConverter',

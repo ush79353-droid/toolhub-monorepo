@@ -876,6 +876,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   FeetToYardsConverter: () => import('@/tools/calculators/feet-to-yards/detail'),
   FluidOuncesToPoundsConverter: () =>
     import('@/tools/calculators/fluid-ounces-to-pounds/detail'),
+  FloorJoistCalculator: () =>
+    import('@/tools/calculators/floor-joist/detail'),
   FootToCentimeterConverter: () => import('@/tools/calculators/foot-to-centimeter/detail'),
   FtToMConverter: () => import('@/tools/calculators/ft-to-m/detail'),
   GajToSquareYardConverter: () => import('@/tools/calculators/gaj-to-square-yard/detail'),

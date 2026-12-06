@@ -3528,6 +3528,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  FloorJoistCalculator: lazyTool(() =>
+    import('@/tools/calculators/floor-joist/FloorJoistCalculator').then(
+      (mod) => ({
+        default: mod.FloorJoistCalculator,
+      }),
+    ),
+  ),
   FootToCentimeterConverter: lazyTool(() =>
     import('@/tools/calculators/foot-to-centimeter/FootToCentimeterConverter').then((mod) => ({
       default: mod.FootToCentimeterConverter,
