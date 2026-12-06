@@ -1,12 +1,12 @@
 ﻿# OMEGA Pending Continuous Development Checkpoint
 
 - **Updated:** 2026-12-07
-- **Current Pending:** **76**
-- **Progress:** claiming next
+- **Current Pending:** **75**
+- **Progress:** **0** (claiming Floor Joist next)
 - **Issued:** **1**
-- **Completed:** **22**
-- **Last completed:** CFM Calculator (e314a0d08)
-- **Also recent:** Box Fill, Carbon Equivalent
-- **Next:** Construction Door Header Size Calculator
+- **Completed:** **23**
+- **Last completed:** Door Header Size (2ed39f48f)
+- **Session deliveries since resume:** Box Fill, Carbon Equivalent, CFM, Door Header
+- **Next:** Construction Floor Joist Calculator
 - **GitHub:** NONE
 - Temporary files cleaned: YES
