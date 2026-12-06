@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — DIY Shed Cost Calculator
+
+Implemented `/tools/diy-shed-cost-calculator` (`DiyShedCostCalculator`, catalog `6af46f16a27d8d1d4e990a3b`): flat/slanted/gable Af/Aw/S/Ar; Omni slanted sample; tests 2/2; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Wallpaper Calculator
 
 Implemented `/tools/wallpaper-calculator` (`WallpaperCalculator`, catalog `6af46f16a27d8d1d4e990a79`): rectangular/custom wall area; openings; pattern-adjusted height; ceil rolls; Omni 28 m² FAQ; tests 2/2; active; **indexable false**. No FX.

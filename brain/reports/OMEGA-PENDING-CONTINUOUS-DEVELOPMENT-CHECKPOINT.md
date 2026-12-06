@@ -1,21 +1,18 @@
 ﻿# OMEGA Pending Continuous Development Checkpoint
 
 - **Updated:** 2026-12-07
-- **Pending:** **54** (after Wallpaper Complete + DIY Shed claim)
-- **Progress:** **1** (`DIY Shed Cost Calculator` after claim)
-- **Issued:** **1** (Beam Load Quiz)
-- **Completed:** **44**
-- **Last completed:** Construction Wallpaper Calculator
-- **Commits (wallpaper):** `84350816f` UI · `6be07589e` engine · `eb23060c3` tests · `040a79c95` register · brain (this cycle)
-- **Mongo:** `6af46f16a27d8d1d4e990a79` · WallpaperCalculator · developed+active · indexable=false
-- **Tests:** wallpaper 2/2 PASS
-- **GitHub:** NONE (local commits only)
-- **Next:** `DIY Shed Cost Calculator`
-
-## Delivered this continuation
-… Wainscoting · **Wallpaper**
+- **Pending:** **53** (after DIY Shed Complete + Drywall claim)
+- **Progress:** **1** (`Drywall Calculator`)
+- **Issued:** **1**
+- **Completed:** **45**
+- **Last completed:** DIY Shed Cost Calculator
+- **Commits:** `68a02107f` UI · `ad042798d` engine · `85316f909` tests · `56440928e` register · brain
+- **Mongo:** `6af46f16a27d8d1d4e990a3b` · DiyShedCostCalculator · developed+active · indexable=false
+- **Tests:** diy-shed-cost 2/2 PASS
+- **GitHub:** NONE
+- **Next:** `Drywall Calculator`
 
 ## Mission status
-Pending **54** — continue serial ADR-019 until empty.
+Pending **53** — continue serial ADR-019 until empty.
 
 ## Temporary files cleaned: YES
