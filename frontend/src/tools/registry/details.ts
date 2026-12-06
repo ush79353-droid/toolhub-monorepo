@@ -1654,6 +1654,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   FramingCalculator: () => import('@/tools/calculators/framing/detail'),
   FrenchDrainCalculator: () =>
     import('@/tools/calculators/french-drain/detail'),
+  FurnaceSizeCalculator: () =>
+    import('@/tools/calculators/furnace-size/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>

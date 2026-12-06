@@ -6251,6 +6251,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  FurnaceSizeCalculator: lazyTool(() =>
+    import('@/tools/calculators/furnace-size/FurnaceSizeCalculator').then(
+      (mod) => ({
+        default: mod.FurnaceSizeCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
