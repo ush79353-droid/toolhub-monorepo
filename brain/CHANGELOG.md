@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Pipe Weight Quiz (ISSUED)
+
+Implemented `PipeWeightQuizCalculator` (7 MCQs, tests 3/3) and registered allowlists. **Blocked:** no MongoDB catalog row for assign/activation. Moved to `Tools/Issued`.
+
 ## 2026-12-07 — Pipe Weight Calculator
 
 Implemented `/tools/pipe-weight-calculator` (`PipeWeightCalculator`, catalog `6af46f16a27d8d1d4e990a48`): hollow cylinder; mild steel 7.88 g/cm³; Omni 221.95 kg FAQ; tests 2/2; active; **indexable false**. No FX.

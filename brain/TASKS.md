@@ -1,6 +1,7 @@
 ﻿
 - [ ] **Follow-up:** Interactive browser QA for 53 Completed tools → re-classify VERIFIED_PERFECT → archive to `Tools/Archive/Perfectly_Developed/` (see `OMEGA-COMPLETED-FINAL-AUDIT-REPORT.md`).
 - [ ] Drain construction `Tools/Pending` batch (70 at session start) — continuous development until Pending=0.
+- [x] 2026-12-07 Pipe Weight Quiz (`PipeWeightQuizCalculator`) — module+registry done; **ISSUED** no Mongo catalog ID.
 - [x] 2026-12-07 Pipe Weight Calculator (`PipeWeightCalculator`, `pipe-weight-calculator`, `6af46f16a27d8d1d4e990a48`) — mild steel 7.88; Omni 221.95; tests 2/2; active; indexable false.
 - [x] 2026-12-07 Pea Gravel Calculator (`PeaGravelCalculator`, `pea-gravel-calculator`, `6af46f16a27d8d1d4e990a47`) — ρ=1788; 1072.8 kg; tests 2/2; active; indexable false.
 - [x] 2026-12-07 Metal Weight Calculator (`MetalWeightCalculator`, `metal-weight-calculator`, `6af46f16a27d8d1d4e990a46`) — steel 7860; 39.3 kg plate; tests 2/2; active; indexable false.
