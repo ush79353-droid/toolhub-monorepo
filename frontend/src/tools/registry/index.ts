@@ -4323,6 +4323,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TidalVolumeCalculator,
     })),
   ),
+  TiradsCalculator: lazyTool(() =>
+    import('@/tools/calculators/ti-rads/TiradsCalculator').then((mod) => ({
+      default: mod.TiradsCalculator,
+    })),
+  ),
   TtkgCalculator: lazyTool(() =>
     import('@/tools/calculators/ttkg/TtkgCalculator').then((mod) => ({
       default: mod.TtkgCalculator,
@@ -4709,6 +4714,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
   LdlCalculator: lazyTool(() =>
     import('@/tools/calculators/ldl/LdlCalculator').then((mod) => ({
       default: mod.LdlCalculator,
+    })),
+  ),
+  VldlCalculator: lazyTool(() =>
+    import('@/tools/calculators/vldl/VldlCalculator').then((mod) => ({
+      default: mod.VldlCalculator,
     })),
   ),
   LeanBodyMassCalculator: lazyTool(() =>

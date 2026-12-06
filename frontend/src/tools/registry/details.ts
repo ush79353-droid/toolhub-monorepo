@@ -1069,6 +1069,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/testosterone-estradiol-ratio/detail'),
   TidalVolumeCalculator: () =>
     import('@/tools/calculators/tidal-volume/detail'),
+  TiradsCalculator: () => import('@/tools/calculators/ti-rads/detail'),
   TimeValueOfMoneyCalculator: () =>
     import('@/tools/calculators/time-value-of-money/detail'),
   TtkgCalculator: () => import('@/tools/calculators/ttkg/detail'),
@@ -1180,6 +1181,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/water-intake/detail'),
   RfmCalculator: () => import('@/tools/calculators/rfm/detail'),
   LdlCalculator: () => import('@/tools/calculators/ldl/detail'),
+  VldlCalculator: () => import('@/tools/calculators/vldl/detail'),
   LeanBodyMassCalculator: () =>
     import('@/tools/calculators/lean-body-mass/detail'),
   NlrCalculator: () => import('@/tools/calculators/nlr/detail'),
