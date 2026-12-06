@@ -708,6 +708,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MeldCalculator,
     })),
   ),
+  MetabolicSyndromeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/metabolic-syndrome/MetabolicSyndromeCalculator'
+    ).then((mod) => ({
+      default: mod.MetabolicSyndromeCalculator,
+    })),
+  ),
   MewsScoreCalculator: lazyTool(() =>
     import('@/tools/calculators/mews-score/MewsScoreCalculator').then(
       (mod) => ({

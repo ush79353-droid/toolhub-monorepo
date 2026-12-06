@@ -186,6 +186,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   MedicalRadiationCalculator: () =>
     import('@/tools/calculators/medical-radiation/detail'),
   MeldCalculator: () => import('@/tools/calculators/meld/detail'),
+  MetabolicSyndromeCalculator: () =>
+    import('@/tools/calculators/metabolic-syndrome/detail'),
   MewsScoreCalculator: () => import('@/tools/calculators/mews-score/detail'),
   MortalityRateCalculator: () =>
     import('@/tools/calculators/mortality-rate/detail'),

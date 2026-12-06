@@ -108,6 +108,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'MaxVaccineImmunityCalculator',
   'MedicalRadiationCalculator',
   'MeldCalculator',
+  'MetabolicSyndromeCalculator',
   'MewsScoreCalculator',
   'MortalityRateCalculator',
   'NafldFibrosisScoreCalculator',
