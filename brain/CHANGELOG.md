@@ -1,3 +1,7 @@
+## 2026-12-06 — CDAI Calculator (module ready; Mongo assign blocked)
+
+Implemented `/tools/cdai-calculator` (`CdaiCalculator`): Best CDAI eight determinants; Omni average pain/well-being ratings; bands <150/150–450/>450; 7/7 tests. **Issued:** Mongo Atlas SRV DNS blocks assign.
+
 ## 2026-12-06 — NAFLD Fibrosis Score Calculator (module ready; Mongo assign blocked)
 
 Implemented `/tools/nafld-fibrosis-score-calculator` (`NafldFibrosisScoreCalculator`): Angulo NFS; BMI; IFG checkbox; bands −1.455/0.676; 6/6 tests. **Issued:** Mongo Atlas SRV DNS blocks assign.
