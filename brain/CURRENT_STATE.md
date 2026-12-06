@@ -1,3 +1,4 @@
+> **2026-12-06 Dog Walking Benefits (Issued — Mongo DNS):** `DogWalkingBenefitsCalculator` / `dog-walking-benefits-calculator`. Compendium METs; tests 6/6. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 PHQ-2 Calculator (Issued — Mongo DNS):** Module + registry (`Phq2Calculator`, slug `depression-screening-by-phq-2-calculator` or catalog slug). Kroenke ≥3; tests 8/8. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 Cholesterol Ratio Calculator (Issued — Mongo DNS):** Module + registry (`CholesterolRatioCalculator`, slug `cholesterol-ratio-calculator`). TC/HDL TG/HDL LDL/HDL; tests 4/4. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 Charlson CCI (Issued — Mongo DNS):** Module + registry (`CharlsonComorbidityIndexCalculator`, slug `charlson-comorbidity-index-calculator`). Age-adjusted CCI + S10; tests 1/1. **Assign blocked:** Atlas SRV DNS.

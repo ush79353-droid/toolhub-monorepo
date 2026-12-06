@@ -10269,3 +10269,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 - Module `phq-2/` + `Phq2Calculator`; Kroenke 2003 threshold =3; tests 8/8.
 - Mongo blocked ? Issued MODULE_READY.
 
+
+## 2026-12-06 — Dog Walking Benefits Calculator (Issued)
+
+- Module `dog-walking/` + `DogWalkingBenefitsCalculator`; Compendium METs; tests 6/6.
+- Mongo blocked ? Issued MODULE_READY.
+
