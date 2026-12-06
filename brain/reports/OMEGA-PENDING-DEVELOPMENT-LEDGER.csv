@@ -9,3 +9,6 @@ task_folder,calculator_name,slug,component_key,mongodb_id,prompt_inspected,scree
 "NAFLD Fibrosis Score Calculator",NAFLD Fibrosis Score,nafld-fibrosis-score-calculator,NafldFibrosisScoreCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,6/6 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
 "CDAI Calculator (Crohn's Disease Activity Index)",CDAI Calculator,cdai-calculator,CdaiCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,7/7 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
 "Alzheimer's Life Expectancy Calculator",Alzheimer's LE,alzheimers-life-expectancy-calculator,AlzheimersLifeExpectancyCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,4/4 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
+"ACFT Calculator",ACFT Calculator,acft-calculator,AcftCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,3/3 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
+"Cholesterol Units Converter",Cholesterol Units Converter,cholesterol-units-converter,CholesterolUnitsConverter,,YES,YES,DONE,DONE,KEY_ONLY,DONE,4/4 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
+"AFT Calculator — US Army Fitness Test",AFT Calculator,aft-calculator,AftCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,11/11 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP

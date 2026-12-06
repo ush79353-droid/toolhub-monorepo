@@ -1,8 +1,9 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-06 AFT Calculator (Issued — Mongo DNS):** Module + registry (`AftCalculator`, slug `aft-calculator`). Official AFT scales effective 1 June 2025; General 300 / Combat 350; tests 11/11. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 Cholesterol Units Converter (Issued — Mongo DNS):** Module + registry (`CholesterolUnitsConverter`, slug `cholesterol-units-converter`). Lipid mg/dL↔mmol/L; tests 4/4. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 ACFT Calculator (Issued — Mongo DNS):** Module + registry (`AcftCalculator`, slug `acft-calculator`). Historical MOS Heavy/Significant/Moderate ACFT; not AFT; tests 3/3. **Assign blocked:** Atlas SRV DNS.
-> **2026-12-06 New Pending batch (20):** Fitness/clinical queue after prior 10 Issued. Continuous development resumed; AFT in Progress.
+> **2026-12-06 New Pending batch (20):** Fitness/clinical queue after prior 10 Issued. Continuous development resumed.
 > **2026-12-06 Alzheimer's LE Calculator (Issued — Mongo DNS):** Module + registry (`AlzheimersLifeExpectancyCalculator`, slug `alzheimers-life-expectancy-calculator`). GDS stage lookup; tests 4/4. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 Prior Pending batch:** 10 Issued (liver/health); Mongo DNS blocks assign→Completed. GitHub sync: none.
 > **2026-12-06 CDAI Calculator (Issued — Mongo DNS):** Module + registry (`CdaiCalculator`, slug `cdai-calculator`). Best CDAI; Omni average-rating weights; tests 7/7. **Assign blocked:** Atlas SRV DNS.

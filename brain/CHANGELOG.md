@@ -1,3 +1,7 @@
+## 2026-12-06 — AFT Calculator (module ready; Mongo assign blocked)
+
+Implemented `/tools/aft-calculator` (`AftCalculator`): Army Fitness Test scales approved 15 May 2025 / effective 1 June 2025; General 300 / Combat 350; sex-neutral Combat = M|C; alternate Go/No-Go. Tests 11/11. **Issued:** Mongo DNS. No FX.
+
 ## 2026-12-06 — Cholesterol Units Converter (module ready; Mongo assign blocked)
 
 Implemented `/tools/cholesterol-units-converter` (`CholesterolUnitsConverter`): TC/HDL/LDL/triglycerides mg/dL↔mmol/L (÷38.67 / ÷88.57). Tests 4/4. **Issued:** Mongo DNS. No FX.
