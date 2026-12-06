@@ -10242,3 +10242,10 @@ A campaign turn held by a published or approved draft now starts the next queued
 ## 2026-11-28 — DUDIT Calculator
 
 - `dudit-calculator` / `DuditCalculator` / `6af46f12a27d8d1d4e9902fc`. Berman cuts ≥6 M / ≥2 F; ≥25 dependence. `203347b2`/`8e05f32c`/(integ).
+
+## 2026-12-06 � Charlson Comorbidity Index Calculator (Issued)
+
+- Module `frontend/src/tools/calculators/charlson/` + registry key `CharlsonComorbidityIndexCalculator`.
+- Age-adjusted CCI teaching weights; S10 = 0.983^(exp(0.9�CCI)); tests 1/1.
+- Mongo `tool:assign` blocked (`querySrv EBADRESP`) ? Issued MODULE_READY.
+

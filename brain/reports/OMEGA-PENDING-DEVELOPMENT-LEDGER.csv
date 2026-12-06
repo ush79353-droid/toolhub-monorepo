@@ -18,3 +18,4 @@ task_folder,calculator_name,slug,component_key,mongodb_id,prompt_inspected,scree
 "Barthel Index Calculator",Barthel Index,barthel-index-calculator,BarthelIndexCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,6/6 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
 "BIMS Calculator – Brief Interview for Mental Status",BIMS Calculator,bims-calculator,BimsCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,8/8 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
 "Braden Score Calculator",Braden Score,braden-score-calculator,BradenScoreCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,8/8 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
+"Charlson Comorbidity Index Calculator",Charlson CCI,charlson-comorbidity-index-calculator,CharlsonComorbidityIndexCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,1/1 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP

@@ -1,3 +1,5 @@
+> **2026-12-06 Charlson CCI (Issued — Mongo DNS):** Module + registry (`CharlsonComorbidityIndexCalculator`, slug `charlson-comorbidity-index-calculator`). Age-adjusted CCI + S10; tests 1/1. **Assign blocked:** Atlas SRV DNS.
+> **2026-12-06 BED Calculator (Progress):** LQ BED/EQD2 (`BedCalculator`, `bed-calculator`). Tests 6/6. Assign blocked pending Issue.
 # Current Project State (`CURRENT_STATE.md`)
 
 > **2026-12-06 Braden Score Calculator (Issued — Mongo DNS):** Module + registry (`BradenScoreCalculator`, slug `braden-score-calculator`). Braden Scale; tests 8/8. **Assign blocked:** Atlas SRV DNS.
