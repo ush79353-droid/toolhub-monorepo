@@ -1666,6 +1666,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/landscape-rock/detail'),
   LimestoneCalculator: () => import('@/tools/calculators/limestone/detail'),
   LogWeightCalculator: () => import('@/tools/calculators/log-weight/detail'),
+  LumberCalculator: () => import('@/tools/calculators/lumber/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>

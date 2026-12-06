@@ -6301,6 +6301,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.LogWeightCalculator,
     })),
   ),
+  LumberCalculator: lazyTool(() =>
+    import('@/tools/calculators/lumber/LumberCalculator').then((mod) => ({
+      default: mod.LumberCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
