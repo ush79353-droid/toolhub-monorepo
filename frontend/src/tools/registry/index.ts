@@ -5186,6 +5186,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CapmCalculator,
     })),
   ),
+  CarpetCalculator: lazyTool(() =>
+    import('@/tools/calculators/carpet/CarpetCalculator').then((mod) => ({
+      default: mod.CarpetCalculator,
+    })),
+  ),
   CardiacOutputCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/cardiac-output/CardiacOutputCalculator'

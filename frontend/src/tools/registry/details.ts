@@ -1322,6 +1322,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/calories-burned/detail'),
   CallOptionCalculator: () => import('@/tools/calculators/call-option/detail'),
   CapmCalculator: () => import('@/tools/calculators/capm/detail'),
+  CarpetCalculator: () => import('@/tools/calculators/carpet/detail'),
   CardiacOutputCalculator: () =>
     import('@/tools/calculators/cardiac-output/detail'),
   CardiacIndexCalculator: () =>

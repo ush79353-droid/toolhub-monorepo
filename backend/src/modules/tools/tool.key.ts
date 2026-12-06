@@ -894,6 +894,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'CalorieCalculator',
   'CalorieIntakeSimpleCalculator',
   'CapmCalculator',
+  'CarpetCalculator',
   'CapitalGainsYieldCalculator',
   'CaloriesBurnedCalculator',
   'CapitalGainsTaxUkCalculator',
