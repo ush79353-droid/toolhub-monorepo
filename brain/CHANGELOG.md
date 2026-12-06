@@ -10311,3 +10311,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 - Module `happiness/` + `HappinessCalculator`; SHS; tests 9/9.
 - Mongo blocked ? Issued MODULE_READY.
 
+
+## 2026-12-06 — Head Circumference Percentile Calculator (Issued)
+
+- Module `head-circumference-percentile/` WHO/CDC LMS; tests pass.
+- Mongo blocked ? Issued MODULE_READY.
+

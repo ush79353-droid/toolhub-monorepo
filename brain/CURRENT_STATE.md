@@ -1,3 +1,4 @@
+> **2026-12-06 Head Circumference Percentile (Issued — Mongo DNS):** `HeadCircumferencePercentileCalculator` WHO/CDC LMS; tests pass. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 Happiness Calculator (Issued — Mongo DNS):** `HappinessCalculator` SHS Lyubomirsky; tests 9/9. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 Gout Diagnosis Calculator (Issued — Mongo DNS):** `GoutDiagnosisCalculator`. Janssens 2010; tests 1/1. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 GAD-7 Calculator (Issued — Mongo DNS):** `Gad7Calculator` / `gad-7-calculator`. Spitzer 2006; tests 9/9. **Assign blocked:** Atlas SRV DNS.
