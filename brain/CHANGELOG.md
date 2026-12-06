@@ -10391,3 +10391,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 - Fixture 5 km in 25:00 ? 10 km ˜ 52:07; educational six-level comparison bands.
 - Mongo `6af46f12a27d8d1d4e990386`; isDeveloped/isActive true; indexable preserved false.
 - Commits: `5a2ff8e34` UI, `08b5fd646` engine, `6513bbaf7` tests, `1c00bcf6f` register.
+
+## 2026-12-07 — Pediatric Dose Calculator
+
+Screenshot-first Health tool (PediatricDoseCalculator, slug pediatric-dose-calculator, catalog 6af46f12a27d8d1d4e990382, pillar null). Omni liquid volume formulas for mg/kg/day|/kg/dose|/day|/dose; frequency qd–q1h; µg?mg; kg/lb. Fixture 10 mg/kg/day · 10 kg · bid · 120 mg/5 mL ? ˜2.083 mL/dose. Tests 8/8. Active; indexable false.
+

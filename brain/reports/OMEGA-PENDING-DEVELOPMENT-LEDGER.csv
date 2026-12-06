@@ -1,7 +1,7 @@
 task_folder,calculator_name,slug,component_key,mongodb_id,prompt_inspected,screenshots_inspected,formula_status,frontend_status,backend_status,registry_status,test_result,mongodb_readback,local_commits,final_queue,final_status,blocker
-Osteoporosis Risk Calculator,Osteoporosis Risk Calculator,osteoporosis-risk-calculator,OsteoporosisRiskCalculator,6af46f12a27d8d1d4e990370,yes,yes,verified_OST,done,allowlist,done,14/14,pass,9793ac854|55011efcc|ebbe414a3|085a7e493,Completed,COMPLETED,
-Pace Calculator,Pace Calculator,pace-calculator,,6af46f12a27d8d1d4e990386,yes,pending,pending,pending,pending,pending,,,,Pending,QUEUED,
-Pediatric Dose Calculator,Pediatric Dose Calculator,pediatric-dose-calculator,,6af46f12a27d8d1d4e990382,yes,pending,pending,pending,pending,pending,,,,Pending,QUEUED,
+Osteoporosis Risk Calculator,Osteoporosis Risk Calculator,osteoporosis-risk-calculator,OsteoporosisRiskCalculator,6af46f12a27d8d1d4e990370,yes,yes,verified_OST,done,allowlist,done,14/14,pass,9793ac854|55011efcc|ebbe414a3|085a7e493|bf3476e0b,Completed,COMPLETED,
+Pace Calculator,Pace Calculator,pace-calculator,PaceCalculator,6af46f12a27d8d1d4e990386,yes,yes,verified_Riegel_1.06,done,allowlist,done,7/7,pass,5a2ff8e34|08b5fd646|6513bbaf7|1c00bcf6f|6605f1d30,Completed,COMPLETED,
+Pediatric Dose Calculator,Pediatric Dose Calculator,pediatric-dose-calculator,PediatricDoseCalculator,6af46f12a27d8d1d4e990382,yes,yes,verified_Omni_liquid,done,allowlist,done,8/8,pass,67ce0c6f2|60b156a16|d13f05827|382dd8fa3,Completed,COMPLETED,
 Pediatric Epinephrine Dose Calculator,Pediatric Epinephrine Dose Calculator,pediatric-epinephrine-dose-calculator,,6af46f12a27d8d1d4e990383,yes,pending,pending,pending,pending,pending,,,,Pending,QUEUED,
 Pokémon GO Weight Loss Calculator,Pokémon GO Weight Loss Calculator,pokmon-go-weight-loss-calculator,,6af46f12a27d8d1d4e99038f,yes,pending,pending,pending,pending,pending,,,,Pending,QUEUED,
 Radiation Dose Calculator,Radiation Dose Calculator,radiation-dose-calculator,,6af46f12a27d8d1d4e990393,yes,pending,pending,pending,pending,pending,,,,Pending,QUEUED,
