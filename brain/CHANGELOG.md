@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Pipe Weight Calculator
+
+Implemented `/tools/pipe-weight-calculator` (`PipeWeightCalculator`, catalog `6af46f16a27d8d1d4e990a48`): hollow cylinder; mild steel 7.88 g/cm³; Omni 221.95 kg FAQ; tests 2/2; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Pea Gravel Calculator
 
 Implemented `/tools/pea-gravel-calculator` (`PeaGravelCalculator`, catalog `6af46f16a27d8d1d4e990a47`): ρ=1,788 kg/m³; 10×0.8×7.5 cm → 0.6 m³ / 1,072.8 kg; tests 2/2; active; **indexable false**. No FX.
