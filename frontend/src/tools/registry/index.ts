@@ -6258,6 +6258,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  GlassWeightCalculator: lazyTool(() =>
+    import('@/tools/calculators/glass-weight/GlassWeightCalculator').then(
+      (mod) => ({
+        default: mod.GlassWeightCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
