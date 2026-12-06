@@ -44,6 +44,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  AirChangesPerHourCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/air-changes-per-hour/AirChangesPerHourCalculator'
+    ).then((mod) => ({
+      default: mod.AirChangesPerHourCalculator,
+    })),
+  ),
   AirForcePtCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/air-force-pt/AirForcePtCalculator'
