@@ -94,6 +94,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'HappinessCalculator',
   'HeadCircumferencePercentileCalculator',
   'HeightPercentileCalculator',
+  'HotCarCalculator',
   'HsiCalculator',
   'IchScoreCalculator',
   'IncidenceRateCalculator',

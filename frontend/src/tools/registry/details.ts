@@ -164,6 +164,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/head-circumference-percentile/detail'),
   HeightPercentileCalculator: () =>
     import('@/tools/calculators/height-percentile/detail'),
+  HotCarCalculator: () => import('@/tools/calculators/hot-car/detail'),
   HsiCalculator: () => import('@/tools/calculators/hsi/detail'),
   IchScoreCalculator: () => import('@/tools/calculators/ich-score/detail'),
   IncidenceRateCalculator: () =>

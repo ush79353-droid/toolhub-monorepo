@@ -624,6 +624,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HeightPercentileCalculator,
     })),
   ),
+  HotCarCalculator: lazyTool(() =>
+    import('@/tools/calculators/hot-car/HotCarCalculator').then((mod) => ({
+      default: mod.HotCarCalculator,
+    })),
+  ),
   HsiCalculator: lazyTool(() =>
     import('@/tools/calculators/hsi/HsiCalculator').then((mod) => ({
       default: mod.HsiCalculator,
