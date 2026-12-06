@@ -143,6 +143,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ApriCalculator,
     })),
   ),
+  ArchCalculator: lazyTool(() =>
+    import('@/tools/calculators/arch/ArchCalculator').then((mod) => ({
+      default: mod.ArchCalculator,
+    })),
+  ),
   ArmyBodyFatCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/army-body-fat/ArmyBodyFatCalculator'
