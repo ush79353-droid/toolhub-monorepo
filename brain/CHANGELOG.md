@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Fence Calculator
+
+Implemented `/tools/fence-calculator` (`FenceCalculator`, catalog `6af46f16a27d8d1d4e990a29`, Fence pillar): posts/rails/pickets; Omni 8 m FAQ; tests 2/2; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Epoxy Calculator
 
 Implemented `/tools/epoxy-calculator` (`EpoxyCalculator`, catalog `6af46f16a27d8d1d4e990a68`): rectangular/circular coating volume; mm×cm → mL; tests 2/2; active; **indexable false**. No FX.
