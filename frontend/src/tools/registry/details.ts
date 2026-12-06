@@ -11,6 +11,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/ahi-apnea-hypopnea/detail'),
   AirChangesPerHourCalculator: () =>
     import('@/tools/calculators/air-changes-per-hour/detail'),
+  AirConditionerRoomSizeCalculator: () =>
+    import('@/tools/calculators/air-conditioner-room-size/detail'),
   AirForcePtCalculator: () =>
     import('@/tools/calculators/air-force-pt/detail'),
   AfterTaxCostOfDebtCalculator: () =>

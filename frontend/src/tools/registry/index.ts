@@ -51,6 +51,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AirChangesPerHourCalculator,
     })),
   ),
+  AirConditionerRoomSizeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/air-conditioner-room-size/AcRoomSizeCalculator'
+    ).then((mod) => ({
+      default: mod.AirConditionerRoomSizeCalculator,
+    })),
+  ),
   AirForcePtCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/air-force-pt/AirForcePtCalculator'

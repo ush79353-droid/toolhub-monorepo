@@ -7,6 +7,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'AftCalculator',
   'AhiCalculator',
   'AirChangesPerHourCalculator',
+  'AirConditionerRoomSizeCalculator',
   'AirForcePtCalculator',
   'AfterTaxCostOfDebtCalculator',
   'AldreteScoreCalculator',

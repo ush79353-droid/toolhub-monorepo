@@ -123,9 +123,9 @@ export function calculateRecommendedBtu(input: {
     Math.max(0, input.ceilingFt - STANDARD_CEILING_FT) * EXTRA_CEILING_BTU_PER_FT;
   const peopleExtra = Math.max(0, input.occupants - 2) * EXTRA_PERSON_BTU;
   const kitchenExtra = input.roomType === 'kitchen' ? KITCHEN_BTU : 0;
-  return (
+  return Math.round(
     (base + ceilingExtra + peopleExtra + kitchenExtra) *
-    sunlightFactor(input.sunlight)
+      sunlightFactor(input.sunlight),
   );
 }
 

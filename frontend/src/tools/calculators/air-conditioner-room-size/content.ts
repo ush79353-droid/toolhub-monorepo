@@ -11,7 +11,7 @@ export const AC_ROOM_SIZE_FAQS = [
   {
     question: 'How do I convert BTU/h to watts?',
     answer:
-      'Divide BTU/h by 3.412142. Example: 6,000 BTU/h ≈ 1,759 W.',
+      'Divide BTU/h by 3.412142. Example: 6,000 BTU/h ≈ 1,758 W.',
   },
   {
     question: 'Is this Manual J?',

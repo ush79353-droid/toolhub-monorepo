@@ -28,7 +28,7 @@ describe('recommended capacity', () => {
       sunlight: 'normal',
     });
     assert.equal(btu, 6_000);
-    assert.equal(Math.round(btuToWatts(btu)), 1_759);
+    assert.equal(Math.round(btuToWatts(btu)), 1_758);
   });
 
   it('kitchen sunny adds kitchen + sun', () => {
@@ -66,6 +66,6 @@ describe('validation', () => {
     });
     assert.ok(v.result);
     assert.equal(v.result!.recommendedBtuPerHour, 6_000);
-    assert.equal(v.result!.recommendedWatts, 1_759);
+    assert.equal(v.result!.recommendedWatts, 1_758);
   });
 });
