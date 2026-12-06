@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — French Drain Calculator
+
+Implemented `/tools/french-drain-calculator` (`FrenchDrainCalculator`, catalog `6af46f16a27d8d1d4e990a3f`): trench−pipe gravel; Sch40/SDR35; fabric modes; Omni ~14.5 ft³; tests 2/2; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Framing Calculator
 
 Implemented `/tools/framing-calculator` (`FramingCalculator`, catalog `6af46f16a27d8d1d4e990a3e`): studs=ceil(L/OC)+1; waste 15%; PKR cost; tests 2/2; active; **indexable false**. No FX.
