@@ -591,6 +591,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GirCalculator,
     })),
   ),
+  GoutDiagnosisCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/gout-diagnosis/GoutDiagnosisCalculator'
+    ).then((mod) => ({
+      default: mod.GoutDiagnosisCalculator,
+    })),
+  ),
   HandSanitizerCoronavirusCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/hand-sanitizer-coronavirus/HandSanitizerCoronavirusCalculator'

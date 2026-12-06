@@ -155,6 +155,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   Gad7Calculator: () => import('@/tools/calculators/gad-7/detail'),
   GcsCalculator: () => import('@/tools/calculators/gcs/detail'),
   GirCalculator: () => import('@/tools/calculators/gir/detail'),
+  GoutDiagnosisCalculator: () =>
+    import('@/tools/calculators/gout-diagnosis/detail'),
   HandSanitizerCoronavirusCalculator: () =>
     import('@/tools/calculators/hand-sanitizer-coronavirus/detail'),
   HsiCalculator: () => import('@/tools/calculators/hsi/detail'),

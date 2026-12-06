@@ -89,6 +89,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'Gad7Calculator',
   'GcsCalculator',
   'GirCalculator',
+  'GoutDiagnosisCalculator',
   'HandSanitizerCoronavirusCalculator',
   'HsiCalculator',
   'IchScoreCalculator',
