@@ -4886,6 +4886,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BodyTypeCalculator,
     })),
   ),
+  BoardAndBattenCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/board-and-batten/BoardAndBattenCalculator'
+    ).then((mod) => ({
+      default: mod.BoardAndBattenCalculator,
+    })),
+  ),
   BodeIndexCalculator: lazyTool(() =>
     import('@/tools/calculators/bode-index/BodeIndexCalculator').then((mod) => ({
       default: mod.BodeIndexCalculator,

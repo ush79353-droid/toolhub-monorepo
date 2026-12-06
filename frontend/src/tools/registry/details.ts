@@ -1225,6 +1225,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/body-surface-area/detail'),
   BodyTypeCalculator: () =>
     import('@/tools/calculators/body-type/detail'),
+  BoardAndBattenCalculator: () =>
+    import('@/tools/calculators/board-and-batten/detail'),
   BodeIndexCalculator: () =>
     import('@/tools/calculators/bode-index/detail'),
   BsaCalculator: () => import('@/tools/calculators/bsa/detail'),
