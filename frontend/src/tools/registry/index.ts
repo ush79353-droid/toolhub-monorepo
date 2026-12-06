@@ -743,6 +743,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.NafldFibrosisScoreCalculator,
     })),
   ),
+  NavyPrtCalculator: lazyTool(() =>
+    import('@/tools/calculators/navy-prt/NavyPrtCalculator').then((mod) => ({
+      default: mod.NavyPrtCalculator,
+    })),
+  ),
   NedocsCalculator: lazyTool(() =>
     import('@/tools/calculators/nedocs/NedocsCalculator').then((mod) => ({
       default: mod.NedocsCalculator,

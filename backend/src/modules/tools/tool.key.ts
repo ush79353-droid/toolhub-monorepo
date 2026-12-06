@@ -1003,6 +1003,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'NationalInsuranceCalculator',
   'NavCalculator',
   'NavyBodyFatCalculator',
+  'NavyPrtCalculator',
   'NuchalTranslucencyCalculator',
   'SkinfoldBodyFatCalculator',
   'NopatCalculator',
