@@ -28,3 +28,4 @@ task_folder,calculator_name,slug,component_key,mongodb_id,prompt_inspected,scree
 "Frailty Index Calculator",Frailty Index,frailty-index-calculator,FrailtyIndexCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,10/10 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
 "GAD-7 Calculator",GAD-7,gad-7-calculator,Gad7Calculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,9/9 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
 "Gout Diagnosis Calculator",Gout Diagnosis,gout-diagnosis-calculator,GoutDiagnosisCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,1/1 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
+"Happiness Calculator",Happiness,happiness-calculator,HappinessCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,9/9 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP

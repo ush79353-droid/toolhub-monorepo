@@ -10305,3 +10305,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 - Module `gout-diagnosis/` + `GoutDiagnosisCalculator`; Janssens score; tests pass.
 - Mongo blocked ? Issued MODULE_READY.
 
+
+## 2026-12-06 — Happiness Calculator (Issued)
+
+- Module `happiness/` + `HappinessCalculator`; SHS; tests 9/9.
+- Mongo blocked ? Issued MODULE_READY.
+
