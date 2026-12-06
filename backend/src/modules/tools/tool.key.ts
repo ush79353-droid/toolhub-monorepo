@@ -1057,6 +1057,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'OsteoporosisRiskCalculator',
   'PaceCalculator',
   'PaduaScoreCalculator',
+  'PaintCalculator',
   'ParkingRatioCalculator',
 
   'PartiallyAmortizedLoanCalculator',

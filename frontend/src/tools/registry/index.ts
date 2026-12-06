@@ -6106,6 +6106,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PaduaScoreCalculator,
     })),
   ),
+  PaintCalculator: lazyTool(() =>
+    import('@/tools/calculators/paint/PaintCalculator').then((mod) => ({
+      default: mod.PaintCalculator,
+    })),
+  ),
   PayPalFeeCalculator: lazyTool(() =>
     import('@/tools/calculators/paypal-fee/PayPalFeeCalculator').then((mod) => ({
       default: mod.PayPalFeeCalculator,

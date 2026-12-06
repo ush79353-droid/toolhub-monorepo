@@ -1618,6 +1618,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   PaceCalculator: () => import('@/tools/calculators/pace/detail'),
   PaduaScoreCalculator: () =>
     import('@/tools/calculators/padua-score/detail'),
+  PaintCalculator: () => import('@/tools/calculators/paint/detail'),
   ParacetamolDosageCalculator: () =>
     import('@/tools/calculators/paracetamol-dosage/detail'),
   PayPalFeeCalculator: () =>
