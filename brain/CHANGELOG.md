@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Flooring Calculator
+
+Implemented `/tools/flooring-calculator` (`FlooringCalculator`, catalog `6af46f16a27d8d1d4e990a6a`): L×W area; material=area×(1+waste%); optional PKR/m²; Omni 218.4 fixture; tests 2/2; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Floor Area Ratio Calculator
 
 Implemented `/tools/floor-area-ratio-calculator` (`FloorAreaRatioCalculator`, catalog `6af46f16a27d8d1d4e990a69`): carpet/built-up/super, LF, OSR, FAR/FSI; Omni 0.8035 fixture; tests 2/2; active; **indexable false**. No FX.
