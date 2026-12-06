@@ -49,6 +49,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   CentorMcIsaacCalculator: () =>
     import('@/tools/calculators/centor-mcisaac/detail'),
   ChildPughCalculator: () => import('@/tools/calculators/child-pugh/detail'),
+  CholesterolUnitsConverter: () =>
+    import('@/tools/calculators/cholesterol-units/detail'),
   CircadianRhythmCalculator: () =>
     import('@/tools/calculators/circadian-rhythm/detail'),
   DasiCalculator: () => import('@/tools/calculators/dasi/detail'),

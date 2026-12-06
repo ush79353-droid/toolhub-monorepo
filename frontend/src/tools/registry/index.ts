@@ -186,6 +186,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ChildPughCalculator,
     })),
   ),
+  CholesterolUnitsConverter: lazyTool(() =>
+    import(
+      '@/tools/calculators/cholesterol-units/CholesterolUnitsConverter'
+    ).then((mod) => ({
+      default: mod.CholesterolUnitsConverter,
+    })),
+  ),
   CircadianRhythmCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/circadian-rhythm/CircadianRhythmCalculator'

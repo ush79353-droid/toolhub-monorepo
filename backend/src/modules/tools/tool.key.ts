@@ -28,6 +28,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'CdaiCalculator',
   'CentorMcIsaacCalculator',
   'ChildPughCalculator',
+  'CholesterolUnitsConverter',
   'CircadianRhythmCalculator',
   'CageCalculator',
   'CaliforniaOvertimeCalculator',
