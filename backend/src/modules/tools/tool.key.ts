@@ -5,6 +5,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'AhiCalculator',
   'AfterTaxCostOfDebtCalculator',
   'AldreteScoreCalculator',
+  'AlzheimersLifeExpectancyCalculator',
   'AnnuityCalculator',
   'AnnuityPayoutCalculator',
   'AnorexicBmiCalculator',

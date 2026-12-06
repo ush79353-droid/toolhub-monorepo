@@ -36,6 +36,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  AlzheimersLifeExpectancyCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/alzheimers-life-expectancy/AlzheimersLifeExpectancyCalculator'
+    ).then((mod) => ({
+      default: mod.AlzheimersLifeExpectancyCalculator,
+    })),
+  ),
   AfterTaxCostOfDebtCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/after-tax-cost-of-debt/AfterTaxCostOfDebtCalculator'
