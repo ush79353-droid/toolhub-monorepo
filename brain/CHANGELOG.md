@@ -10396,3 +10396,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 Screenshot-first Health tool (PediatricDoseCalculator, slug pediatric-dose-calculator, catalog 6af46f12a27d8d1d4e990382, pillar null). Omni liquid volume formulas for mg/kg/day|/kg/dose|/day|/dose; frequency qd–q1h; µg?mg; kg/lb. Fixture 10 mg/kg/day · 10 kg · bid · 120 mg/5 mL ? ˜2.083 mL/dose. Tests 8/8. Active; indexable false.
 
+
+## 2026-12-07 — Pediatric Epinephrine Dose Calculator
+- Educational epi mg?mL worksheet (`PediatricEpinephrineCalculator`) on `/tools/pediatric-epinephrine-dose-calculator`.
+- AHA PALS IV/IM/ET rates; neonatal IV/ET ranges; ET max 2.5 mg (AHA) vs Omni 10 mg documented.
+- Mongo `6af46f12a27d8d1d4e990383`; active; indexable false.
+- Commits: `9065e251b` UI, `169da2439` engine, `f10fdac4c` tests, `afda5b99a` register.
