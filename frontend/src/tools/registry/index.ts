@@ -6265,6 +6265,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  HeatLossCalculator: lazyTool(() =>
+    import('@/tools/calculators/heat-loss/HeatLossCalculator').then((mod) => ({
+      default: mod.HeatLossCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
