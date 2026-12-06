@@ -1,3 +1,7 @@
+## 2026-12-06 — BIMS Calculator (module ready; Mongo assign blocked)
+
+Implemented `/tools/bims-calculator` (`BimsCalculator`): MDS 3.0 BIMS 00–15; tests 8/8. **Issued:** Mongo DNS. No FX.
+
 ## 2026-12-06 — Barthel Index Calculator (module ready; Mongo assign blocked)
 
 Implemented `/tools/barthel-index-calculator` (`BarthelIndexCalculator`): 10-item Mahoney–Barthel ADL 0–100; tests 6/6. **Issued:** Mongo DNS. No FX.

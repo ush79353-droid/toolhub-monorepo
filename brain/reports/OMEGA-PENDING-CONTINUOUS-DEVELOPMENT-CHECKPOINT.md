@@ -1,15 +1,18 @@
 # OMEGA Pending Continuous Development Checkpoint
 
-- **Updated:** 2026-12-06 (Barthel Issued)
-- **Batch 2 initial Pending:** 20
-- **Pending:** 12 (after Barthel)
-- **Progress:** 0
+- **Updated:** 2026-12-06 (BIMS Issued)
+- **Pending:** ~34 after BIMS (new packets arrived mid-session; rescanned 35 before BIMS claim)
+- **Progress:** 0 after Issue
 - **Completed:** 0
-- **Issued:** 17
-- **Last module:** Barthel — `929b45eee` … `ed4c32905` (+ Brain)
+- **Issued:** 18
+- **Last module:** BIMS — `6296c0e33` … `0f9a6da91` (+ Brain)
 - **Mongo blocker:** `querySrv EBADRESP`
 - **GitHub:** NONE
-- **Next:** BIMS → Braden → Charlson → Cholesterol Ratio → Frailty → Gout → Head/Height/IQ percentiles → Morse → Navy PRT → Osteoporosis → Tinetti
+- **Next:** Braden → Charlson → Cholesterol Ratio → … (full Pending rescan after each Issue)
 
-## Session developed (batch 2 so far)
-ACFT, Cholesterol Units, AFT, Air Force PT, APFT, Baby Percentile, Barthel
+## Session batch-2 developed
+ACFT, Cholesterol Units, AFT, Air Force PT, APFT, Baby Percentile, Barthel, BIMS
+(+ batch1 10 still Issued)
+
+## Note
+Pending grew during session (new folders). Continue until Pending=0 and Progress=0.
