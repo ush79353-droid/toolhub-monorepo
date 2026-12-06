@@ -3447,6 +3447,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DaysToYearsCalculator,
     })),
   ),
+  DeckStainCalculator: lazyTool(() =>
+    import('@/tools/calculators/deck-stain/DeckStainCalculator').then((mod) => ({
+      default: mod.DeckStainCalculator,
+    })),
+  ),
   DegreesToMinutesConverter: lazyTool(() =>
     import('@/tools/calculators/degrees-to-minutes/DegreesToMinutesConverter').then((mod) => ({
       default: mod.DegreesToMinutesConverter,

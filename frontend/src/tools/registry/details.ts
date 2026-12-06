@@ -858,6 +858,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   DaysToMonthsCalculator: () => import('@/tools/calculators/days-to-months/detail'),
   DaysToWeeksCalculator: () => import('@/tools/calculators/days-to-weeks/detail'),
   DaysToYearsCalculator: () => import('@/tools/calculators/days-to-years/detail'),
+  DeckStainCalculator: () => import('@/tools/calculators/deck-stain/detail'),
   DegreesToMinutesConverter: () => import('@/tools/calculators/degrees-to-minutes/detail'),
   DegreesToRadiansConverter: () => import('@/tools/calculators/degrees-to-radians/detail'),
   RadiansToDegreesConverter: () => import('@/tools/calculators/radians-to-degrees/detail'),
