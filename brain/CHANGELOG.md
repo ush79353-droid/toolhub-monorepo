@@ -10335,3 +10335,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 - Module `iq-percentile/` + `IqPercentileCalculator`; tests 16/16.
 - Mongo blocked ? Issued MODULE_READY.
 
+
+## 2026-12-06 — LDL Calculator (Issued)
+
+- Module `ldl/` + `LdlCalculator`; Friedewald + Martin/Hopkins; tests pass.
+- Mongo blocked ? Issued MODULE_READY.
+
