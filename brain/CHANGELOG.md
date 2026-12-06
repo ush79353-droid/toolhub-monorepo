@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Log Weight Calculator
+
+Implemented `/tools/log-weight-calculator` (`LogWeightCalculator`, catalog `6af46f16a27d8d1d4e990a43`): Huber V=L·π·dm²/4; Alder red 736.8 kg/m³; tests 3/3; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Limestone Calculator
 
 Implemented `/tools/limestone-calculator` (`LimestoneCalculator`, catalog `6af46f16a27d8d1d4e990a42`): crushed 2410 kg/m³; Omni 10×3×10 cm +10% → 7953 kg; tests 2/2; active; **indexable false**. No FX.
