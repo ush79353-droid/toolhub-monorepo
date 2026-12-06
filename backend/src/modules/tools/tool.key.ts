@@ -569,6 +569,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DaysToWeeksCalculator',
   'DaysToYearsCalculator',
   'DeckStainCalculator',
+  'DeckingCalculator',
   'DegreesToMinutesConverter',
   'DegreesToRadiansConverter',
   'RadiansToDegreesConverter',

@@ -3452,6 +3452,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DeckStainCalculator,
     })),
   ),
+  DeckingCalculator: lazyTool(() =>
+    import('@/tools/calculators/decking/DeckingCalculator').then((mod) => ({
+      default: mod.DeckingCalculator,
+    })),
+  ),
   DegreesToMinutesConverter: lazyTool(() =>
     import('@/tools/calculators/degrees-to-minutes/DegreesToMinutesConverter').then((mod) => ({
       default: mod.DegreesToMinutesConverter,
