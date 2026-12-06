@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Shiplap Calculator
+
+Implemented `/tools/shiplap-calculator` (`ShiplapCalculator`, catalog `6af46f16a27d8d1d4e990a74`): board count = ceil(area/boardArea) with openings and optional 5% waste; expandable PKR costs; tests 2/2; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Rivet Size Calculator
 
 Implemented `/tools/rivet-size-calculator` (`RivetSizeCalculator`, catalog `6af46f17a27d8d1d4e990a8a`): Omni D_min=3·t_max, standard shank chart, closing-head allowance, hole min/max; tests 4/4; active; **indexable false**. No FX.
