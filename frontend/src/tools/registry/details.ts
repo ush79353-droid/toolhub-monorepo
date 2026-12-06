@@ -1071,6 +1071,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   TidalVolumeCalculator: () =>
     import('@/tools/calculators/tidal-volume/detail'),
   TiradsCalculator: () => import('@/tools/calculators/ti-rads/detail'),
+  TimeOfDeathCalculator: () => import('@/tools/calculators/time-of-death/detail'),
+  TinettiCalculator: () => import('@/tools/calculators/tinetti/detail'),
   TimeValueOfMoneyCalculator: () =>
     import('@/tools/calculators/time-value-of-money/detail'),
   TtkgCalculator: () => import('@/tools/calculators/ttkg/detail'),

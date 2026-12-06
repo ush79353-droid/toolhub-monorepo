@@ -4323,6 +4323,16 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TimeValueOfMoneyCalculator,
     })),
   ),
+  TimeOfDeathCalculator: lazyTool(() =>
+    import('@/tools/calculators/time-of-death/TimeOfDeathCalculator').then((mod) => ({
+      default: mod.TimeOfDeathCalculator,
+    })),
+  ),
+  TinettiCalculator: lazyTool(() =>
+    import('@/tools/calculators/tinetti/TinettiCalculator').then((mod) => ({
+      default: mod.TinettiCalculator,
+    })),
+  ),
   TidalVolumeCalculator: lazyTool(() =>
     import('@/tools/calculators/tidal-volume/TidalVolumeCalculator').then((mod) => ({
       default: mod.TidalVolumeCalculator,
