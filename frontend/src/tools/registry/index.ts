@@ -6284,6 +6284,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  LandscapeRockCalculator: lazyTool(() =>
+    import('@/tools/calculators/landscape-rock/LandscapeRockCalculator').then(
+      (mod) => ({
+        default: mod.LandscapeRockCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'

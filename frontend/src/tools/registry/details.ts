@@ -1662,6 +1662,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   HoopHouseCalculator: () => import('@/tools/calculators/hoop-house/detail'),
   LadderAngleCalculator: () =>
     import('@/tools/calculators/ladder-angle/detail'),
+  LandscapeRockCalculator: () =>
+    import('@/tools/calculators/landscape-rock/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
