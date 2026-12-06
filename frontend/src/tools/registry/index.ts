@@ -6091,6 +6091,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PlywoodCalculator,
     })),
   ),
+  PunchForceCalculator: lazyTool(() =>
+    import('@/tools/calculators/punch-force/PunchForceCalculator').then(
+      (mod) => ({
+        default: mod.PunchForceCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'

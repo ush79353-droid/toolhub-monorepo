@@ -1613,6 +1613,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   PitchDiameterCalculator: () =>
     import('@/tools/calculators/pitch-diameter/detail'),
   PlywoodCalculator: () => import('@/tools/calculators/plywood/detail'),
+  PunchForceCalculator: () =>
+    import('@/tools/calculators/punch-force/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
