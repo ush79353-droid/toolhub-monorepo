@@ -1372,6 +1372,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.IvigDoseCalculator,
     })),
   ),
+  KFactorCalculator: lazyTool(() =>
+    import('@/tools/calculators/k-factor/KFactorCalculator').then((mod) => ({
+      default: mod.KFactorCalculator,
+    })),
+  ),
   KarvonenFormulaCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/karvonen-formula/KarvonenFormulaCalculator'

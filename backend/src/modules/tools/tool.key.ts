@@ -211,6 +211,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'IronDeficiencyCalculator',
   'IsotretinoinDoseCalculator',
   'IvigDoseCalculator',
+  'KFactorCalculator',
   'KarvonenFormulaCalculator',
   'KatchMcardleCalculator',
   'KtvDaugirdasCalculator',

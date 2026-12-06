@@ -372,6 +372,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/isotretinoin-dose/detail'),
   IvigDoseCalculator: () =>
     import('@/tools/calculators/ivig-dose/detail'),
+  KFactorCalculator: () => import('@/tools/calculators/k-factor/detail'),
   KarvonenFormulaCalculator: () =>
     import('@/tools/calculators/karvonen-formula/detail'),
   KatchMcardleCalculator: () =>
