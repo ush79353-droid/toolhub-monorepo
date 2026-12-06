@@ -1163,6 +1163,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   WaterIntakeCalculator: () =>
     import('@/tools/calculators/water-intake/detail'),
   RfmCalculator: () => import('@/tools/calculators/rfm/detail'),
+  LdlCalculator: () => import('@/tools/calculators/ldl/detail'),
   LeanBodyMassCalculator: () =>
     import('@/tools/calculators/lean-body-mass/detail'),
   NlrCalculator: () => import('@/tools/calculators/nlr/detail'),

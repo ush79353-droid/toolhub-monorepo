@@ -4647,6 +4647,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.RfmCalculator,
     })),
   ),
+  LdlCalculator: lazyTool(() =>
+    import('@/tools/calculators/ldl/LdlCalculator').then((mod) => ({
+      default: mod.LdlCalculator,
+    })),
+  ),
   LeanBodyMassCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/lean-body-mass/LeanBodyMassCalculator'

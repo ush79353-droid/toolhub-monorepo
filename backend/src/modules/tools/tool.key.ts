@@ -797,6 +797,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'WintersFormulaCalculator',
   'WaterIntakeCalculator',
   'RfmCalculator',
+  'LdlCalculator',
   'LeanBodyMassCalculator',
   'NlrCalculator',
   'TransferrinSaturationCalculator',
