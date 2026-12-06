@@ -1,3 +1,7 @@
+## 2026-12-06 — Lille Score Calculator (module ready; Mongo assign blocked)
+
+Implemented `/tools/lille-score-calculator` (`LilleScoreCalculator`): Louvet 2007 R→logistic; Cr>1.3 renal; unit converts; ≥0.45 educational cutoff; 6/6 tests. **Issued:** Mongo Atlas SRV DNS blocks assign.
+
 ## 2026-12-06 — Maddrey DF Calculator (module ready; Mongo assign blocked)
 
 Implemented `/tools/maddreys-discriminant-function-calculator` (`MaddreyDiscriminantFunctionCalculator`): MDF=4.6×(PT−control)+bili mg/dL; µmol/L÷17.1; >32 threshold; 6/6 tests. **Issued:** Mongo Atlas SRV DNS blocks assign.

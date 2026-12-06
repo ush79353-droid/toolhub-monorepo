@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-06 Lille Score Calculator (Issued — Mongo DNS):** Module + registry (`LilleScoreCalculator`, slug `lille-score-calculator`). Louvet 2007; bili0−bili7; renal Cr>1.3; logistic; tests 6/6. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 Maddrey DF Calculator (Issued — Mongo DNS):** Module + registry (`MaddreyDiscriminantFunctionCalculator`, slug `maddreys-discriminant-function-calculator`). Modified MDF; bili µmol÷17.1; threshold >32; tests 6/6. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 MELD Calculator (Issued — Mongo DNS):** Module + registry (`MeldCalculator`, slug `meld-calculator`). Legacy original MELD + 2016 MELD-Na; historical mortality bands; not OPTN MELD 3.0; tests 5/5. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 Child-Pugh Calculator (Issued — Mongo DNS):** Module + registry (`ChildPughCalculator`, slug `child-pugh-calculator`). Modified INR Child–Pugh 5–15 → A/B/C; tests 5/5. **Assign blocked:** Atlas SRV DNS.
