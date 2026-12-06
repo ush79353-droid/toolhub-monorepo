@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Fence Post Depth Calculator
+
+Implemented `/tools/fence-post-depth-calculator` (`FencePostDepthCalculator`, catalog `6af46f16a27d8d1d4e990a2f`, Fence pillar): depth=H×ratio (default 0.33); length=H×(1+ratio); tests 2/2; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Fence Picket Calculator
 
 Implemented `/tools/fence-picket-calculator` (`FencePicketCalculator`, catalog `6af46f16a27d8d1d4e990a2e`, Fence pillar): ceil(L/(w+g)); optional posts/rails/concrete; Omni 400/21 fixtures; tests 2/2; active; **indexable false**. No FX.
