@@ -1080,6 +1080,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'FenceCalculator',
   'FenceCostCalculator',
   'FenceEstimateCalculator',
+  'FenceMaterialCalculator',
   'PartiallyAmortizedLoanCalculator',
   'ParacetamolDosageCalculator',
   'PaydayLoanCalculator',
