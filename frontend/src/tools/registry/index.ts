@@ -569,6 +569,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.FinneganCalculator,
     })),
   ),
+  FrailtyIndexCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/frailty-index/FrailtyIndexCalculator'
+    ).then((mod) => ({
+      default: mod.FrailtyIndexCalculator,
+    })),
+  ),
   GcsCalculator: lazyTool(() =>
     import('@/tools/calculators/gcs/GcsCalculator').then((mod) => ({
       default: mod.GcsCalculator,

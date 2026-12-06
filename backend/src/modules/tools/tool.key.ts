@@ -84,6 +84,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ExclusivePumpingCalculator',
   'FagerstromCalculator',
   'Fib4Calculator',
+  'FrailtyIndexCalculator',
   'FinneganCalculator',
   'GcsCalculator',
   'GirCalculator',

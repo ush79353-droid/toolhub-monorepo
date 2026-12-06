@@ -149,6 +149,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/exclusive-pumping/detail'),
   FagerstromCalculator: () => import('@/tools/calculators/fagerstrom/detail'),
   Fib4Calculator: () => import('@/tools/calculators/fib-4/detail'),
+  FrailtyIndexCalculator: () =>
+    import('@/tools/calculators/frailty-index/detail'),
   FinneganCalculator: () => import('@/tools/calculators/finnegan/detail'),
   GcsCalculator: () => import('@/tools/calculators/gcs/detail'),
   GirCalculator: () => import('@/tools/calculators/gir/detail'),
