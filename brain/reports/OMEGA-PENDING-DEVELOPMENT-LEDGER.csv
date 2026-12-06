@@ -36,3 +36,4 @@ task_folder,calculator_name,slug,component_key,mongodb_id,prompt_inspected,scree
 "LDL Calculator",LDL Calculator,ldl-calculator,LdlCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,1/1 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
 "Medical Radiation Calculator",Medical Radiation,medical-radiation-calculator,MedicalRadiationCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,6/6 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
 "Metabolic Syndrome Calculator",Metabolic Syndrome,metabolic-syndrome-calculator,MetabolicSyndromeCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,1/1 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
+"Morse Fall Scale Calculator",Morse Fall Scale,morse-fall-scale-calculator,MorseFallScaleCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,13/13 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP

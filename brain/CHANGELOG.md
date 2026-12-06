@@ -10353,3 +10353,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 - Module `metabolic-syndrome/` + `MetabolicSyndromeCalculator`; ATP III; tests pass.
 - Mongo blocked ? Issued MODULE_READY.
 
+
+## 2026-12-07 — Morse Fall Scale Calculator (Issued)
+
+- Module `morse-fall-scale/` + `MorseFallScaleCalculator`; Morse 1989; tests 13/13.
+- Mongo blocked ? Issued MODULE_READY.
+

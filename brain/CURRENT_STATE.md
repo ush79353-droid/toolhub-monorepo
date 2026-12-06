@@ -1,3 +1,4 @@
+> **2026-12-07 Morse Fall Scale Calculator (Issued — Mongo DNS):** `MorseFallScaleCalculator`; tests 13/13. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-07 Metabolic Syndrome Calculator (Issued — Mongo DNS):** `MetabolicSyndromeCalculator` ATP III ≥3/5; tests pass. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-07 Medical Radiation Calculator (Issued — Mongo DNS):** `MedicalRadiationCalculator`; tests 6/6. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 LDL Calculator (Issued — Mongo DNS):** `LdlCalculator` Friedewald/Martin-Hopkins; tests pass. **Assign blocked:** Atlas SRV DNS.
