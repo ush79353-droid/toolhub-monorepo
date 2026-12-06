@@ -1632,6 +1632,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   WallpaperCalculator: () => import('@/tools/calculators/wallpaper/detail'),
   DiyShedCostCalculator: () =>
     import('@/tools/calculators/diy-shed-cost/detail'),
+  DrywallCalculator: () => import('@/tools/calculators/drywall/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
