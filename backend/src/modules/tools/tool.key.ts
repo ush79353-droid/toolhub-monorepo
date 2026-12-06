@@ -861,6 +861,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'BmiPercentileCalculator',
   'BmiWeightLossCalculator',
   'BoardAndBattenCalculator',
+  'BoardOnBoardFenceCalculator',
   'BodeIndexCalculator',
   'DueDateCalculator',
   'DopplerEchoCardiacOutputCalculator',

@@ -4893,6 +4893,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BoardAndBattenCalculator,
     })),
   ),
+  BoardOnBoardFenceCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/board-on-board-fence/BoardOnBoardFenceCalculator'
+    ).then((mod) => ({
+      default: mod.BoardOnBoardFenceCalculator,
+    })),
+  ),
   BodeIndexCalculator: lazyTool(() =>
     import('@/tools/calculators/bode-index/BodeIndexCalculator').then((mod) => ({
       default: mod.BodeIndexCalculator,
