@@ -6143,6 +6143,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  TaperCalculator: lazyTool(() =>
+    import('@/tools/calculators/taper/TaperCalculator').then((mod) => ({
+      default: mod.TaperCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
