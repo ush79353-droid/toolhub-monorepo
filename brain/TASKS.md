@@ -1,6 +1,7 @@
 ﻿
 - [ ] **Follow-up:** Interactive browser QA for 53 Completed tools → re-classify VERIFIED_PERFECT → archive to `Tools/Archive/Perfectly_Developed/` (see `OMEGA-COMPLETED-FINAL-AUDIT-REPORT.md`).
 - [ ] Drain construction `Tools/Pending` batch (70 at session start) — continuous development until Pending=0.
+- [x] 2026-12-07 Fire Glass Calculator (`FireGlassCalculator`, `fire-glass-calculator`, `6af46f16a27d8d1d4e990a3d`) — volume×density; tests 2/2; active; indexable false.
 - [x] 2026-12-07 Fence Stain Calculator (`FenceStainCalculator`, `fence-stain-calculator`, `6af46f16a27d8d1d4e990a30`) — area×coats/coverage; tests 2/2; active; indexable false.
 - [x] 2026-12-07 Fence Post Depth Calculator (`FencePostDepthCalculator`, `fence-post-depth-calculator`, `6af46f16a27d8d1d4e990a2f`) — H×0.33; tests 2/2; active; indexable false.
 - [x] 2026-12-07 Board-on-Board Fence Calculator (`BoardOnBoardFenceCalculator`, `board-on-board-fence-calculator`, `6af46f16a27d8d1d4e990a2a`) — overlap pickets; tests 4/4; active; indexable false.

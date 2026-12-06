@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Fire Glass Calculator
+
+Implemented `/tools/fire-glass-calculator` (`FireGlassCalculator`, catalog `6af46f16a27d8d1d4e990a3d`): weight=volume×density; reflective 1.4597 / recycled 1.445 g/cm³; rect/square/circular; tests 2/2; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Fence Stain Calculator
 
 Implemented `/tools/fence-stain-calculator` (`FenceStainCalculator`, catalog `6af46f16a27d8d1d4e990a30`, Fence pillar): area=L×H×sides×coats (box×1.5); liters=area/coverage; optional PKR cost; tests 2/2; active; **indexable false**. No FX.
