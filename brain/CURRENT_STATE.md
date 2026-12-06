@@ -1,3 +1,4 @@
+> **2026-12-06 IQ Percentile Calculator (Issued — Mongo DNS):** `IqPercentileCalculator`; Φ(z) μ=100; tests 16/16. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 Hot Car Calculator (Issued — Mongo DNS):** `HotCarCalculator` McLaren/Null cabin model; tests 8/8. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 Height Percentile Calculator (Issued — Mongo DNS):** `HeightPercentileCalculator` WHO LHFA; tests pass. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 Head Circumference Percentile (Issued — Mongo DNS):** `HeadCircumferencePercentileCalculator` WHO/CDC LMS; tests pass. **Assign blocked:** Atlas SRV DNS.

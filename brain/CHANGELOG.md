@@ -10329,3 +10329,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 - Module `hot-car/` + `HotCarCalculator`; McLaren/Null; tests 8/8.
 - Mongo blocked ? Issued MODULE_READY.
 
+
+## 2026-12-06 — IQ Percentile Calculator (Issued)
+
+- Module `iq-percentile/` + `IqPercentileCalculator`; tests 16/16.
+- Mongo blocked ? Issued MODULE_READY.
+
