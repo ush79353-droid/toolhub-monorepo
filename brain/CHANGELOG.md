@@ -1,3 +1,7 @@
+## 2026-12-06 — APRI Calculator (module ready; Mongo assign blocked)
+
+Implemented `/tools/apri-calculator` (`ApriCalculator`): AST/ULN/platelets → APRI; screenshot thresholds as educational reference; live validation; 7/7 unit tests (fixture 110/40/110 → 2.5). Registry + `tool.key.ts` registered. **Issued:** Mongo Atlas SRV DNS `querySrv EBADRESP` blocked `_id` lookup and `tool:assign`. Re-assign when connectivity returns; preserve `indexable`.
+
 ## 2026-12-06 — ADR-019 five-commit calculator delivery
 
 Amended ADR-019 from three to exactly **five** meaningful commits per completed calculator: (1) UI, (2) engine, (3) tests/+FX, (4) registration/SEO/activation, (5) Brain/cleanup. Synced `AGENTS.md`, playbook Step 19, `CALCULATOR_STANDARDS.md` §9, `brain/README.md`, and Cursor/Antigravity always-on git/calculator rules. Empty/padded commits still forbidden; Cursor remains local-only.

@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-06 APRI Calculator (Issued — Mongo DNS):** Module + registry ready (`ApriCalculator`, slug `apri-calculator`). Formula Wai APRI; fixtures 110/40/110→2.5; tests 7/7. **Activation blocker:** Atlas `querySrv EBADRESP` — cannot read `_id` or run `tool:assign`. Re-run assign when Mongo DNS works. **indexable** preserve on assign.
 > **2026-12-06 ADR-019 five-commit delivery:** Calculator delivery is exactly five meaningful commits — UI → engine → tests/+FX → registration/SEO/activation → Brain/cleanup. Synced AGENTS, playbook, calculator standards, README, and Cursor/Antigravity git rules. No empty/padded commits; Cursor stays local-only.
 > **2026-12-05 Small Caps Generator:** `/tools/small-caps-generator` (`SmallCapsGenerator`, catalog `6af46f19a27d8d1d4e990d84`, pillar null). Unicode small caps A–Z; x stays Latin; **indexable false**. Fixture OMEGA CALCULATORS → ᴏᴍᴇɢᴀ ᴄᴀʟᴄᴜʟᴀᴛᴏʀꜱ.
 > **2026-12-05 Sentence Case Converter:** `/tools/sentence-case-converter` (`SentenceCaseConverter`, catalog `6af46f19a27d8d1d4e990d83`, pillar null). First-letter or every-sentence; abbreviation-aware; **indexable false**. Fixture HELLO WORLD → Hello world; every-sentence HELLO. HOW? → Hello. How?

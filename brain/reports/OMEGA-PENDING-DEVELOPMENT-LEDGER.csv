@@ -1,0 +1,2 @@
+task_folder,calculator_name,slug,component_key,mongodb_id,prompt_inspected,screenshot_inspected,formula_status,frontend_status,backend_status,registry_status,test_result,mongodb_readback,local_commits,final_queue,final_status,blocker
+"APRI Calculator",APRI Calculator,apri-calculator,ApriCalculator,,YES,YES,IN_PROGRESS,IN_PROGRESS,PENDING,PENDING,PENDING,PENDING,PENDING,Progress,IN_PROGRESS,Mongo DNS EBADRESP at start
