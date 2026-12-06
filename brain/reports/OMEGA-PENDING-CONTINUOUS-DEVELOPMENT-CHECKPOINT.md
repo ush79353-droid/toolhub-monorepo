@@ -1,21 +1,21 @@
 ﻿# OMEGA Pending Continuous Development Checkpoint
 
 - **Updated:** 2026-12-07
-- **Pending:** **45** (after Fence Post Depth Complete + Fence Stain claim)
-- **Progress:** **1** (`Fence Stain Calculator`)
+- **Pending:** **45** (after Fence Stain Complete; Fire Glass not yet claimed)
+- **Progress:** **0**
 - **Issued:** **1** (Beam Load Quiz)
-- **Completed:** **53**
-- **Last completed:** Fence Post Depth Calculator
-- **Commits:** `c1e5d6cb5` UI · `5c683bd35` engine · `b7fdc02c9` tests · `3429202e9` register · brain
-- **Mongo:** `6af46f16a27d8d1d4e990a2f` · FencePostDepthCalculator · pillar Fence · developed+active · indexable=false
+- **Completed:** **54**
+- **Last completed:** Fence Stain Calculator
+- **Commits:** `f29128559` UI · `42a3510bd` engine · `35b140cbd` tests · `4c15bbdef` register · brain pending
+- **Mongo:** `6af46f16a27d8d1d4e990a30` · FenceStainCalculator · pillar Fence · developed+active · indexable=false
 - **GitHub:** NONE
-- **Next:** `Fence Stain Calculator`
+- **Next:** `Fire Glass Calculator`
 
 ## Delivered since Wainscoting resume (this long session)
-Wainscoting · Wallpaper · DIY Shed · Drywall · Epoxy · Fence · Fence Cost · Fence Estimate · Fence Material · Fence Picket · **Fence Post Depth**
+Wainscoting · Wallpaper · DIY Shed · Drywall · Epoxy · Fence · Fence Cost · Fence Estimate · Fence Material · Fence Picket · Fence Post Depth · **Fence Stain**
 
-## Remaining after Fence Stain
-Fire Glass · Floor Area Ratio · Flooring · Framing · French Drain · Furnace Size · Glass Weight · Heat Loss · Hoop House · …
+## Remaining after Fire Glass claim
+Floor Area Ratio · Flooring · Framing · French Drain · Furnace Size · Glass Weight · Heat Loss · Hoop House · …
 
 ## Mission status
 Pending **45** — continue serial ADR-019 until empty. Do not voluntary-stop.

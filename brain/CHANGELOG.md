@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Fence Stain Calculator
+
+Implemented `/tools/fence-stain-calculator` (`FenceStainCalculator`, catalog `6af46f16a27d8d1d4e990a30`, Fence pillar): area=L×H×sides×coats (box×1.5); liters=area/coverage; optional PKR cost; tests 2/2; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Fence Post Depth Calculator
 
 Implemented `/tools/fence-post-depth-calculator` (`FencePostDepthCalculator`, catalog `6af46f16a27d8d1d4e990a2f`, Fence pillar): depth=H×ratio (default 0.33); length=H×(1+ratio); tests 2/2; active; **indexable false**. No FX.
