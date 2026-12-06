@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Board and Batten Calculator
+
+Implemented `/tools/board-and-batten-calculator` (`BoardAndBattenCalculator`, catalog `6af46f16a27d8d1d4e990a38`): boards=ceil(W/(board+spacing)), battens=boards−1; Omni 3×5 m → 24/23; tests 3/3; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Baluster Calculator
 
 Implemented `/tools/baluster-calculator` (`BalusterCalculator`, catalog `6af46f16a27d8d1d4e990a37`): ceil((railing − posts×width)/(baluster+spacing)); Omni 20 ft → 46 fixture; 4 in spacing warning; tests 3/3; active; **indexable false**. No FX.

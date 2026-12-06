@@ -1,6 +1,7 @@
 ﻿
 - [ ] **Follow-up:** Interactive browser QA for 53 Completed tools → re-classify VERIFIED_PERFECT → archive to `Tools/Archive/Perfectly_Developed/` (see `OMEGA-COMPLETED-FINAL-AUDIT-REPORT.md`).
 - [ ] Drain construction `Tools/Pending` batch (70 at session start) — continuous development until Pending=0.
+- [x] 2026-12-07 Board and Batten Calculator (`BoardAndBattenCalculator`, `board-and-batten-calculator`, `6af46f16a27d8d1d4e990a38`) — Omni 24/23; tests 3/3; active; indexable false.
 - [x] 2026-12-07 Baluster Calculator (`BalusterCalculator`, `baluster-calculator`, `6af46f16a27d8d1d4e990a37`) — Omni ceil formula; tests 3/3; active; indexable false.
 - [x] 2026-12-07 Arch Calculator (`ArchCalculator`, `arch-calculator`, `6af46f16a27d8d1d4e990a62`) — circular segment; tests 4/4; active; indexable false.
 - [x] 2026-12-07 Aluminum Weight Calculator (`AluminumWeightCalculator`, `aluminum-weight-calculator`, `6af46f16a27d8d1d4e990a36`) — density×volume; tests 3/3; active; indexable false.
