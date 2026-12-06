@@ -1,17 +1,18 @@
 # OMEGA Pending Continuous Development Checkpoint
 
-- **Updated:** 2026-12-06 (APFT Issued)
+- **Updated:** 2026-12-06 (Baby Percentile Issued)
 - **Batch 2 initial Pending:** 20
-- **Pending:** 15 after APFT claim/Issue cycle
-- **Progress:** 0 (claim next immediately)
+- **Pending:** ~14 after Baby Issue
+- **Progress:** 0
 - **Completed:** 0
-- **Issued:** 15 (batch1 10 + ACFT + Cholesterol + AFT + AF PT + APFT)
-- **Last module:** APFT — `ee9ab872a` … `2f7dff713` (+ Brain)
+- **Issued:** 16
+- **Last module:** Baby Percentile — `c0115559c` … `38eb3842e` (+ Brain)
 - **Mongo blocker:** `querySrv EBADRESP` (still)
 - **GitHub:** NONE
-- **Next:** Baby Percentile → Barthel → BIMS → Braden → Charlson → …
+- **Next:** Barthel → BIMS → Braden → Charlson → Cholesterol Ratio → …
+
+## Developed this session (batch 2)
+ACFT, Cholesterol Units, AFT, Air Force PT, APFT, Baby Percentile (+ prior batch1 Issued)
 
 ## Resume
-
-1. Rescan Pending; continue serial Issue-on-Mongo-DNS path.
-2. Prefer simpler clinical scores next for throughput.
+Continue serial Pending drain; Issue on Mongo DNS.

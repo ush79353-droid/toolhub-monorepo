@@ -1,3 +1,7 @@
+## 2026-12-06 — Baby Percentile Calculator (module ready; Mongo assign blocked)
+
+Implemented `/tools/baby-percentile-calculator` (`BabyPercentileCalculator`): WHO 2006 WFA/LHFA/HCFA LMS 0–24 mo; tests 14/14. **Issued:** Mongo DNS. No FX.
+
 ## 2026-12-06 — APFT Calculator (module ready; Mongo assign blocked)
 
 Implemented `/tools/apft-calculator` (`ApftCalculator`): legacy DA Form 705 push-ups/sit-ups/2-mile; 60/event pass; tests 8/8. **Issued:** Mongo DNS. No FX.
