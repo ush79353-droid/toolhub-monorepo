@@ -549,6 +549,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MaxVaccineImmunityCalculator,
     })),
   ),
+  MeldCalculator: lazyTool(() =>
+    import('@/tools/calculators/meld/MeldCalculator').then((mod) => ({
+      default: mod.MeldCalculator,
+    })),
+  ),
   MewsScoreCalculator: lazyTool(() =>
     import('@/tools/calculators/mews-score/MewsScoreCalculator').then(
       (mod) => ({
