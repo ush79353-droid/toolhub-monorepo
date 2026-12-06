@@ -106,6 +106,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'MaintenanceFluidsCalculator',
   'MaskVsNoMaskCalculator',
   'MaxVaccineImmunityCalculator',
+  'MedicalRadiationCalculator',
   'MeldCalculator',
   'MewsScoreCalculator',
   'MortalityRateCalculator',

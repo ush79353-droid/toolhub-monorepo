@@ -183,6 +183,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/mask-vs-no-mask/detail'),
   MaxVaccineImmunityCalculator: () =>
     import('@/tools/calculators/max-vaccine-immunity/detail'),
+  MedicalRadiationCalculator: () =>
+    import('@/tools/calculators/medical-radiation/detail'),
   MeldCalculator: () => import('@/tools/calculators/meld/detail'),
   MewsScoreCalculator: () => import('@/tools/calculators/mews-score/detail'),
   MortalityRateCalculator: () =>

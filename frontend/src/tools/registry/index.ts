@@ -696,6 +696,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MaxVaccineImmunityCalculator,
     })),
   ),
+  MedicalRadiationCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/medical-radiation/MedicalRadiationCalculator'
+    ).then((mod) => ({
+      default: mod.MedicalRadiationCalculator,
+    })),
+  ),
   MeldCalculator: lazyTool(() =>
     import('@/tools/calculators/meld/MeldCalculator').then((mod) => ({
       default: mod.MeldCalculator,
