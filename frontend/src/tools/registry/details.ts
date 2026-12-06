@@ -789,6 +789,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   HardnessConversionCalculator: () => import('@/tools/calculators/hardness/detail'),
   RmsToWattsConverter: () => import('@/tools/calculators/rms-to-watts/detail'),
   JoulesToVoltsCalculator: () => import('@/tools/calculators/joules-to-volts/detail'),
+  JunctionBoxSizingCalculator: () =>
+    import('@/tools/calculators/junction-box-sizing/detail'),
   SpeedConversionCalculator: () => import('@/tools/calculators/speed/detail'),
   KnotsToMphConverter: () => import('@/tools/calculators/knots-to-mph/detail'),
   UppercaseToLowercaseConverter: () =>

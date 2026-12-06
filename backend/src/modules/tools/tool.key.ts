@@ -508,6 +508,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'HardnessConversionCalculator',
   'RmsToWattsConverter',
   'JoulesToVoltsCalculator',
+  'JunctionBoxSizingCalculator',
   'SpeedConversionCalculator',
   'KnotsToKphConverter',
   'TemperatureConversionCalculator',

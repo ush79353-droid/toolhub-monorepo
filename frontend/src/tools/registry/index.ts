@@ -3139,6 +3139,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.JoulesToVoltsCalculator,
     })),
   ),
+  JunctionBoxSizingCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/junction-box-sizing/JunctionBoxSizingCalculator'
+    ).then((mod) => ({
+      default: mod.JunctionBoxSizingCalculator,
+    })),
+  ),
   SpeedConversionCalculator: lazyTool(() =>
     import('@/tools/calculators/speed-conversion/SpeedConversionCalculator').then((mod) => ({
       default: mod.SpeedConversionCalculator,
