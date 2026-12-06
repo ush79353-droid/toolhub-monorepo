@@ -1,20 +1,20 @@
 ﻿# OMEGA Pending Continuous Development Checkpoint
 
 - **Updated:** 2026-12-07
-- **Pending:** **43** (after Fire Glass Complete + Floor Area Ratio claim pending)
-- **Progress:** **0** (claiming next)
+- **Pending:** **42** (after FAR Complete; Flooring claim next)
+- **Progress:** **0** → claiming Flooring
 - **Issued:** **1** (Beam Load Quiz)
-- **Completed:** **55**
-- **Last completed:** Fire Glass Calculator
-- **Commits:** `c5cb7360e` UI · `bea02f8f9` engine · `0c27f0a10` tests · `05ad55ef3` register · brain pending
-- **Mongo:** `6af46f16a27d8d1d4e990a3d` · FireGlassCalculator · pillar null · developed+active · indexable=false
+- **Completed:** **56**
+- **Last completed:** Floor Area Ratio Calculator
+- **Commits:** `abece040b` UI · `a095b76d8` engine · `c9df992e2` tests · `e5f30518b` register · brain pending
+- **Mongo:** `6af46f16a27d8d1d4e990a69` · FloorAreaRatioCalculator · pillar null · developed+active · indexable=false
 - **GitHub:** NONE
-- **Next:** `Floor Area Ratio Calculator`
+- **Next:** `Flooring Calculator`
 
-## Delivered since Wainscoting resume
-… Fence Post Depth · Fence Stain · **Fire Glass**
+## Delivered recently
+Fence Stain · Fire Glass · **Floor Area Ratio**
 
 ## Mission status
-Pending **43+** — continue serial ADR-019 until empty. Do not voluntary-stop.
+Pending **42** — continue serial ADR-019 until empty. Do not voluntary-stop.
 
 ## Temporary files cleaned: YES

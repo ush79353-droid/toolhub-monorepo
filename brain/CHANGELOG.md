@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Floor Area Ratio Calculator
+
+Implemented `/tools/floor-area-ratio-calculator` (`FloorAreaRatioCalculator`, catalog `6af46f16a27d8d1d4e990a69`): carpet/built-up/super, LF, OSR, FAR/FSI; Omni 0.8035 fixture; tests 2/2; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Fire Glass Calculator
 
 Implemented `/tools/fire-glass-calculator` (`FireGlassCalculator`, catalog `6af46f16a27d8d1d4e990a3d`): weight=volume×density; reflective 1.4597 / recycled 1.445 g/cm³; rect/square/circular; tests 2/2; active; **indexable false**. No FX.
