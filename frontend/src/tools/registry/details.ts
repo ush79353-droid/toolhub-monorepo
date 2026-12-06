@@ -1013,6 +1013,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   RoceCalculator: () => import('@/tools/calculators/roce/detail'),
   RoiCalculator: () =>
     import('@/tools/calculators/roi/detail'),
+  SaagCalculator: () => import('@/tools/calculators/saag/detail'),
   SaasLifetimeValueCalculator: () =>
     import('@/tools/calculators/saas-lifetime-value/detail'),
   SafetyStockCalculator: () =>
@@ -2621,6 +2622,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   ReorderPointCalculator: () =>
     import('@/tools/calculators/reorder-point/detail'),
   TaktTimeCalculator: () => import('@/tools/calculators/takt-time/detail'),
+  TargetHeartRateCalculator: () =>
+    import('@/tools/calculators/target-heart-rate/detail'),
   DropChanceCalculator: () => import('@/tools/calculators/drop-chance/detail'),
   KdCalculator: () => import('@/tools/calculators/kd-ratio/detail'),
   MinecraftCircleCalculator: () =>

@@ -4158,6 +4158,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
     })),
   ),
 
+  SaagCalculator: lazyTool(() =>
+    import('@/tools/calculators/saag/SaagCalculator').then((mod) => ({
+      default: mod.SaagCalculator,
+    })),
+  ),
   SaasLifetimeValueCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/saas-lifetime-value/SaasLifetimeValueCalculator'
@@ -9774,6 +9779,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
   TaktTimeCalculator: lazyTool(() =>
     import('@/tools/calculators/takt-time/TaktTimeCalculator').then((mod) => ({
       default: mod.TaktTimeCalculator,
+    })),
+  ),
+  TargetHeartRateCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/target-heart-rate/TargetHeartRateCalculator'
+    ).then((mod) => ({
+      default: mod.TargetHeartRateCalculator,
     })),
   ),
   DropChanceCalculator: lazyTool(() =>
