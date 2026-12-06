@@ -1,4 +1,5 @@
-﻿> **2026-12-07 Furnace Size:** `FurnaceSizeCalculator` / `furnace-size-calculator` (`6af46f16a27d8d1d4e990a6b`). zone BTU range; tests 2/2; active; indexable false. Pending 38 (Glass Weight next).
+﻿> **2026-12-07 Glass Weight:** `GlassWeightCalculator` / `glass-weight-calculator` (`6af46f16a27d8d1d4e990a40`). density×volume×qty; tests 2/2; active; indexable false. Pending 37 (Heat Loss next).
+> **2026-12-07 Furnace Size:** `FurnaceSizeCalculator` / `furnace-size-calculator` (`6af46f16a27d8d1d4e990a6b`). zone BTU range; tests 2/2; active; indexable false. Pending 38 (Glass Weight next).
 > **2026-12-07 French Drain:** `FrenchDrainCalculator` / `french-drain-calculator` (`6af46f16a27d8d1d4e990a3f`). trench−pipe gravel + fabric/pipe; tests 2/2; active; indexable false. Pending 39 (Furnace Size next).
 > **2026-12-07 Framing:** `FramingCalculator` / `framing-calculator` (`6af46f16a27d8d1d4e990a3e`). ceil(L/OC)+1; waste 15%; tests 2/2; active; indexable false. Pending 40 (French Drain next).
 > **2026-12-07 Flooring:** `FlooringCalculator` / `flooring-calculator` (`6af46f16a27d8d1d4e990a6a`). area×(1+waste%); PKR/m²; tests 2/2; active; indexable false. Pending 41 (Framing next).
