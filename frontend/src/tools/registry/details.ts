@@ -1636,6 +1636,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   EpoxyCalculator: () => import('@/tools/calculators/epoxy/detail'),
   FenceCalculator: () => import('@/tools/calculators/fence/detail'),
   FenceCostCalculator: () => import('@/tools/calculators/fence-cost/detail'),
+  FenceEstimateCalculator: () =>
+    import('@/tools/calculators/fence-estimate/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
