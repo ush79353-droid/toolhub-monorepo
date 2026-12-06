@@ -1660,6 +1660,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/glass-weight/detail'),
   HeatLossCalculator: () => import('@/tools/calculators/heat-loss/detail'),
   HoopHouseCalculator: () => import('@/tools/calculators/hoop-house/detail'),
+  LadderAngleCalculator: () =>
+    import('@/tools/calculators/ladder-angle/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>

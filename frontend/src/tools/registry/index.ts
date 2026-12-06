@@ -6277,6 +6277,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  LadderAngleCalculator: lazyTool(() =>
+    import('@/tools/calculators/ladder-angle/LadderAngleCalculator').then(
+      (mod) => ({
+        default: mod.LadderAngleCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
