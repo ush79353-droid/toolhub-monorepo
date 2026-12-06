@@ -1,11 +1,21 @@
-task_folder,prompt,screenshots,expected_name,initial_queue,final_queue
-"APRI Calculator",prompt.txt,1,APRI Calculator,Pending,Issued
-"AST ALT Ratio Calculator",prompt.txt,1,AST ALT Ratio Calculator,Pending,Issued
-"FIB-4 Calculator",prompt.txt,1,FIB-4 Calculator,Pending,Issued
-"Child Pugh Calculator",prompt.txt,1,Child-Pugh Calculator,Pending,Issued
-"MELD Calculator (Model for End-Stage Liver Disease)",prompt.txt,1,MELD Calculator,Pending,Issued
-"Maddrey's Discriminant Function Calculator",prompt.txt,1,Maddrey DF Calculator,Pending,Issued
-"Lille Score Calculator",prompt.txt,1,Lille Score Calculator,Pending,Issued
-"NAFLD Fibrosis Score Calculator",prompt.txt,1,NAFLD Fibrosis Score Calculator,Pending,Issued
-"CDAI Calculator (Crohn's Disease Activity Index)",prompt.txt,1,CDAI Calculator,Pending,Issued
-"Alzheimer's Life Expectancy Calculator",prompt.txt,1,Alzheimer's Life Expectancy Calculator,Pending,Issued
+task_folder,prompt,screenshots,expected_name,queue_status
+"ACFT Calculator",prompt.txt,1,ACFT Calculator,Pending
+"AFT Calculator — US Army Fitness Test",prompt.txt,1,AFT Calculator,Pending
+"Air Force PT Calculator",prompt.txt,1,Air Force PT Calculator,Pending
+"APFT Calculator",prompt.txt,1,APFT Calculator,Pending
+"Baby Percentile Calculator",prompt.txt,1,Baby Percentile Calculator,Pending
+"Barthel Index Calculator",prompt.txt,1,Barthel Index Calculator,Pending
+"BIMS Calculator – Brief Interview for Mental Status",prompt.txt,1,BIMS Calculator,Pending
+"Braden Score Calculator",prompt.txt,1,Braden Score Calculator,Pending
+"Charlson Comorbidity Index Calculator",prompt.txt,1,Charlson Comorbidity Index Calculator,Pending
+"Cholesterol Ratio Calculator",prompt.txt,1,Cholesterol Ratio Calculator,Pending
+"Cholesterol Units Converter",prompt.txt,1,Cholesterol Units Converter,Pending
+"Frailty Index Calculator",prompt.txt,1,Frailty Index Calculator,Pending
+"Gout Diagnosis Calculator",prompt.txt,1,Gout Diagnosis Calculator,Pending
+"Head Circumference Percentile Calculator",prompt.txt,1,Head Circumference Percentile Calculator,Pending
+"Height Percentile Calculator",prompt.txt,1,Height Percentile Calculator,Pending
+"IQ Percentile Calculator",prompt.txt,1,IQ Percentile Calculator,Pending
+"Morse Fall Scale Calculator",prompt.txt,1,Morse Fall Scale Calculator,Pending
+"Navy PRT Calculator",prompt.txt,1,Navy PRT Calculator,Pending
+"Osteoporosis Risk Calculator",prompt.txt,1,Osteoporosis Risk Calculator,Pending
+"Tinetti Calculator",prompt.txt,1,Tinetti Calculator,Pending
