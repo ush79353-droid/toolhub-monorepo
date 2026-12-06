@@ -15,3 +15,4 @@ task_folder,calculator_name,slug,component_key,mongodb_id,prompt_inspected,scree
 "Air Force PT Calculator",Air Force PT Calculator,air-force-pt-calculator,AirForcePtCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,7/7 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
 "APFT Calculator",APFT Calculator,apft-calculator,ApftCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,8/8 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
 "Baby Percentile Calculator",Baby Percentile Calculator,baby-percentile-calculator,BabyPercentileCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,14/14 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
+"Barthel Index Calculator",Barthel Index,barthel-index-calculator,BarthelIndexCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,6/6 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP

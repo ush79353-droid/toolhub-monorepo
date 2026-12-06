@@ -1,3 +1,7 @@
+## 2026-12-06 — Barthel Index Calculator (module ready; Mongo assign blocked)
+
+Implemented `/tools/barthel-index-calculator` (`BarthelIndexCalculator`): 10-item Mahoney–Barthel ADL 0–100; tests 6/6. **Issued:** Mongo DNS. No FX.
+
 ## 2026-12-06 — Baby Percentile Calculator (module ready; Mongo assign blocked)
 
 Implemented `/tools/baby-percentile-calculator` (`BabyPercentileCalculator`): WHO 2006 WFA/LHFA/HCFA LMS 0–24 mo; tests 14/14. **Issued:** Mongo DNS. No FX.

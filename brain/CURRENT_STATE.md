@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-06 Barthel Index Calculator (Issued — Mongo DNS):** Module + registry (`BarthelIndexCalculator`, slug `barthel-index-calculator`). Mahoney–Barthel ADL; tests 6/6. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 Baby Percentile Calculator (Issued — Mongo DNS):** Module + registry (`BabyPercentileCalculator`, slug `baby-percentile-calculator`). WHO LMS 0–24 mo; tests 14/14. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 APFT Calculator (Issued — Mongo DNS):** Module + registry (`ApftCalculator`, slug `apft-calculator`). Legacy DA Form 705; tests 8/8. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 Air Force PT Calculator (Issued — Mongo DNS):** Module + registry (`AirForcePtCalculator`, slug `air-force-pt-calculator`). Legacy AC FA charts; walk VO₂; tests 7/7. **Assign blocked:** Atlas SRV DNS.
