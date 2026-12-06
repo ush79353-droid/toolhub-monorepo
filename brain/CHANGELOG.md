@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — AC Tonnage Calculator
+
+Implemented `/tools/ac-tonnage-calculator` (`AcTonnageCalculator`, catalog `6af46f16a27d8d1d4e990a5f`): Quick ENERGY STAR room-AC chart + occupant/kitchen/sun/ceiling/insulation adjustments; simplified Manual J `area×height + people×100 + windows/doors×1000`; 1 TR = 12,000 BTU/h; Omni fixtures 0.97 / 0.41 TR; tests 10/10; active; **indexable false**. No FX. Construction Pending continuous batch started (70).
+
 ## 2026-12-07 — Completed tools final audit (no archive)
 
 - Audited all **53** `Tools/Completed` task folders (strict `VERIFIED_PERFECT` bar).
