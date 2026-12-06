@@ -6270,6 +6270,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HeatLossCalculator,
     })),
   ),
+  HoopHouseCalculator: lazyTool(() =>
+    import('@/tools/calculators/hoop-house/HoopHouseCalculator').then(
+      (mod) => ({
+        default: mod.HoopHouseCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
