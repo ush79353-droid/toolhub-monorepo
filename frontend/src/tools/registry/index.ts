@@ -6122,6 +6122,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SidingCalculator,
     })),
   ),
+  SpindleSpeedCalculator: lazyTool(() =>
+    import('@/tools/calculators/spindle-speed/SpindleSpeedCalculator').then(
+      (mod) => ({
+        default: mod.SpindleSpeedCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'

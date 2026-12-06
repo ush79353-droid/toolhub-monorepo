@@ -1621,6 +1621,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/rivet-size/detail'),
   ShiplapCalculator: () => import('@/tools/calculators/shiplap/detail'),
   SidingCalculator: () => import('@/tools/calculators/siding/detail'),
+  SpindleSpeedCalculator: () =>
+    import('@/tools/calculators/spindle-speed/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
