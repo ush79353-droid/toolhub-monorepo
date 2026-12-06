@@ -1,9 +1,9 @@
 # OMEGA Pending Continuous Development Checkpoint
 
-- **Updated:** 2026-12-07 (Medical Radiation Issued)
-- **Pending:** 18 before claim
-- **Issued:** 35
+- **Updated:** 2026-12-07 (Metabolic Syndrome Issued)
+- **Pending:** 17 before claim
+- **Issued:** 36
 - **Completed:** 0
-- **Last:** Medical Radiation `ded5785a0`…`397e46c46`
+- **Last:** Metabolic Syndrome `e2a5c974e`…`9554d084f`
 - **Mongo:** querySrv EBADRESP
-- **Next:** Metabolic Syndrome → Morse → Navy PRT → Noise → 1RM → Osteoporosis → Pace → Pediatric Dose → Pediatric Epi → Pokemon → Radiation Dose → SAAG → Snap → Target HR → TI-RADS → Time Of Death → Tinetti → VLDL
+- **Next:** Morse → Navy PRT → Noise → 1RM → Osteoporosis → Pace → Pediatric Dose → Pediatric Epi → Pokemon → Radiation Dose → SAAG → Snap → Target HR → TI-RADS → Time Of Death → Tinetti → VLDL

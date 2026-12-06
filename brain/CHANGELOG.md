@@ -10347,3 +10347,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 - Module `medical-radiation/` + `MedicalRadiationCalculator`; tests 6/6.
 - Mongo blocked ? Issued MODULE_READY.
 
+
+## 2026-12-07 — Metabolic Syndrome Calculator (Issued)
+
+- Module `metabolic-syndrome/` + `MetabolicSyndromeCalculator`; ATP III; tests pass.
+- Mongo blocked ? Issued MODULE_READY.
+
