@@ -87,6 +87,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   HomaIrCalculator: () => import('@/tools/calculators/homa-ir/detail'),
   PediatricEpworthSleepinessScaleCalculator: () =>
     import('@/tools/calculators/pediatric-epworth/detail'),
+  Phq2Calculator: () => import('@/tools/calculators/phq-2/detail'),
   QuickiCalculator: () => import('@/tools/calculators/quicki/detail'),
   RemSleepCalculator: () => import('@/tools/calculators/rem-sleep/detail'),
   SleepCycleCalculator: () =>

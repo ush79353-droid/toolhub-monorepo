@@ -324,6 +324,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PediatricEpworthSleepinessScaleCalculator,
     })),
   ),
+  Phq2Calculator: lazyTool(() =>
+    import('@/tools/calculators/phq-2/Phq2Calculator').then((mod) => ({
+      default: mod.Phq2Calculator,
+    })),
+  ),
   QuickiCalculator: lazyTool(() =>
     import('@/tools/calculators/quicki/QuickiCalculator').then((mod) => ({
       default: mod.QuickiCalculator,
