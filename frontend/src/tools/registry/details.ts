@@ -47,6 +47,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/beighton-score/detail'),
   BarthelIndexCalculator: () =>
     import('@/tools/calculators/barthel/detail'),
+  BimsCalculator: () => import('@/tools/calculators/bims/detail'),
   BergBalanceTestCalculator: () =>
     import('@/tools/calculators/berg-balance/detail'),
   BloodSugarConverter: () =>

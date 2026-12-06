@@ -798,6 +798,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'BergBalanceTestCalculator',
   'BeltSizeCalculator',
   'BikiniCalculator',
+  'BimsCalculator',
   'BraSizeCalculator',
   'BenadrylDosageCalculator',
   'BenzodiazepineConversionCalculator',

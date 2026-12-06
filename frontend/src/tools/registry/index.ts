@@ -177,6 +177,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BarthelIndexCalculator,
     })),
   ),
+  BimsCalculator: lazyTool(() =>
+    import('@/tools/calculators/bims/BimsCalculator').then((mod) => ({
+      default: mod.BimsCalculator,
+    })),
+  ),
   BergBalanceTestCalculator: lazyTool(() =>
     import('@/tools/calculators/berg-balance/BergBalanceTestCalculator').then(
       (mod) => ({
