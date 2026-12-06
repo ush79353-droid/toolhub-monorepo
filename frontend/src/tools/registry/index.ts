@@ -6067,6 +6067,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ParkingRatioCalculator,
     })),
   ),
+  PaverCalculator: lazyTool(() =>
+    import('@/tools/calculators/paver/PaverCalculator').then((mod) => ({
+      default: mod.PaverCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'

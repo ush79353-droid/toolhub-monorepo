@@ -1059,7 +1059,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PaduaScoreCalculator',
   'PaintCalculator',
   'ParkingRatioCalculator',
-
+  'PaverCalculator',
   'PartiallyAmortizedLoanCalculator',
   'ParacetamolDosageCalculator',
   'PaydayLoanCalculator',
