@@ -93,6 +93,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'HandSanitizerCoronavirusCalculator',
   'HappinessCalculator',
   'HeadCircumferencePercentileCalculator',
+  'HeightPercentileCalculator',
   'HsiCalculator',
   'IchScoreCalculator',
   'IncidenceRateCalculator',

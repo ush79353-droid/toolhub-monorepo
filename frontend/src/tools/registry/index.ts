@@ -617,6 +617,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HeadCircumferencePercentileCalculator,
     })),
   ),
+  HeightPercentileCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/height-percentile/HeightPercentileCalculator'
+    ).then((mod) => ({
+      default: mod.HeightPercentileCalculator,
+    })),
+  ),
   HsiCalculator: lazyTool(() =>
     import('@/tools/calculators/hsi/HsiCalculator').then((mod) => ({
       default: mod.HsiCalculator,
