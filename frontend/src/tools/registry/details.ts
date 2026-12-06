@@ -51,6 +51,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   AutoLoanCalculator: () => import('@/tools/calculators/auto-loan/detail'),
   BasdaiScoreCalculator: () =>
     import('@/tools/calculators/basdai-score/detail'),
+  BendingStressCalculator: () =>
+    import('@/tools/calculators/bending-stress/detail'),
   BeightonScoreCalculator: () =>
     import('@/tools/calculators/beighton-score/detail'),
   BarthelIndexCalculator: () =>

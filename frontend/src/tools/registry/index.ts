@@ -196,6 +196,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  BendingStressCalculator: lazyTool(() =>
+    import('@/tools/calculators/bending-stress/BendingStressCalculator').then(
+      (mod) => ({
+        default: mod.BendingStressCalculator,
+      }),
+    ),
+  ),
   BeightonScoreCalculator: lazyTool(() =>
     import('@/tools/calculators/beighton-score/BeightonScoreCalculator').then(
       (mod) => ({
