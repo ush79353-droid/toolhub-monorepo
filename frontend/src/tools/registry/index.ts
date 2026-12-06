@@ -4693,6 +4693,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BaiCalculator,
     })),
   ),
+  BalusterCalculator: lazyTool(() =>
+    import('@/tools/calculators/baluster/BalusterCalculator').then((mod) => ({
+      default: mod.BalusterCalculator,
+    })),
+  ),
   BriCalculator: lazyTool(() =>
     import('@/tools/calculators/bri-body-roundness/BriCalculator').then((mod) => ({
       default: mod.BriCalculator,

@@ -804,6 +804,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'BabyPercentileCalculator',
   'BabysMilkIntakeCalculator',
   'BaiCalculator',
+  'BalusterCalculator',
   'BriCalculator',
   'WaistToHeightRatioCalculator',
   'WaistToHipRatioCalculator',
