@@ -1,5 +1,5 @@
-# OMEGA Pending Development — Blockers
+﻿# OMEGA Pending Development Blockers
 
-No genuine unresolved blockers yet for the 2026-12-07 construction Pending batch.
+No genuine unresolved blockers recorded in this continuous session so far.
 
-Mongo Atlas `querySrv EBADRESP` still occurs on the default DNS path; `connectDB` process-local SRV seedlist fallback works for `tool:assign` and read-back.
+All completed Pending tools assigned via `npm run tool:assign` with preserved `indexable` and `--set-active`.
