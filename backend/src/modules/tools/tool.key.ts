@@ -1073,6 +1073,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'StairCarpetCalculator',
   'TaperCalculator',
   'WainscotingCalculator',
+  'WallpaperCalculator',
   'PartiallyAmortizedLoanCalculator',
   'ParacetamolDosageCalculator',
   'PaydayLoanCalculator',

@@ -6153,6 +6153,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.WainscotingCalculator,
     })),
   ),
+  WallpaperCalculator: lazyTool(() =>
+    import('@/tools/calculators/wallpaper/WallpaperCalculator').then((mod) => ({
+      default: mod.WallpaperCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
