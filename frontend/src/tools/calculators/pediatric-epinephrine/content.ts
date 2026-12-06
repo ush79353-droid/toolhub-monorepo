@@ -1,26 +1,27 @@
 import type { TableOfContentsItem } from '@/tools/calculators/auto-loan/TableOfContents';
 
-export const PEDIATRIC_EPI_TOC_ITEMS: readonly TableOfContentsItem[] = [
-  { id: 'how', label: 'How Dosing Works' },
-  { id: 'routes', label: 'Routes and Maxima' },
+export const PEDIATRIC_EPI_TOC: readonly TableOfContentsItem[] = [
+  { id: 'what-is', label: 'What This Tool Covers' },
+  { id: 'sources', label: 'Verified Sources' },
   { id: 'concentrations', label: '1:1,000 vs 1:10,000' },
+  { id: 'limits', label: 'Limits' },
   { id: 'faq', label: 'FAQ' },
 ];
 
 export const PEDIATRIC_EPI_FAQS = [
   {
-    question: 'What IV dose does this tool use for infants and children?',
+    question: 'Why is IV/IO max 1 mg here when some calculators show 0.5 mg?',
     answer:
-      '0.01 mg/kg using a 1:10,000 (0.1 mg/mL) solution, with a 1 mg single-dose ceiling aligned to AHA PALS cardiac-arrest teaching summaries.',
+      'The AHA/AAP PALS 2025 Pediatric Cardiac Arrest Algorithm lists epinephrine 0.01 mg/kg IV/IO with a maximum dose of 1 mg. This tool follows that official algorithm rather than conflicting consumer-site maxima.',
   },
   {
-    question: 'Why is the ET maximum 2.5 mg instead of 10 mg?',
+    question: 'Are anaphylaxis and cardiac-arrest doses the same?',
     answer:
-      'AHA PALS materials cite an endotracheal single-dose maximum of 2.5 mg. Omni’s article lists 10 mg; this calculator follows AHA and documents the discrepancy.',
+      'Both often use 0.01 mg/kg, but concentration, route, and maxima differ. Arrest IV/IO uses 0.1 mg/mL (1:10,000) with max 1 mg. Anaphylaxis IM uses 1 mg/mL (1:1,000) with a pediatric educational max of 0.3 mg per AAAAI 2023.',
   },
   {
-    question: 'Is this for emergency use?',
+    question: 'Is this an emergency protocol?',
     answer:
-      'No. It is an educational volume worksheet. Live resuscitation and anaphylaxis care must follow current institutional protocols with bedside double-checks.',
+      'No. It is an educational volume worksheet. Use current institutional cards and live clinical judgment for emergencies.',
   },
 ] as const;

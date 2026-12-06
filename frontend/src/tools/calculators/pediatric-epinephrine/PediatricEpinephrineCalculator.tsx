@@ -59,9 +59,7 @@ export function PediatricEpinephrineCalculator({
 
   const summary = [
     `${metadata.title} | Omega Calculators`,
-    result
-      ? `Epi ${result.doseMg.toFixed(3)} mg · ${result.recommendedConcentration} · max ${result.maxDoseMg} mg`
-      : 'Educational pediatric epinephrine worksheet (URL only; inputs not stored).',
+    'Educational epinephrine volume worksheet (URL only; weight/route are not stored).',
     pageUrl,
   ].join('\n');
 
@@ -78,7 +76,7 @@ export function PediatricEpinephrineCalculator({
         <div>
           <h2 className="text-[15px] font-semibold text-accent">Calculator</h2>
           <p className="text-xs font-normal text-muted-foreground">
-            Pediatric epinephrine dose → volume worksheet.
+            Verified educational epinephrine volumes by indication.
           </p>
         </div>
         {headerActions ? (
