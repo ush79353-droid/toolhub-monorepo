@@ -164,6 +164,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CentorMcIsaacCalculator,
     })),
   ),
+  ChildPughCalculator: lazyTool(() =>
+    import('@/tools/calculators/child-pugh/ChildPughCalculator').then((mod) => ({
+      default: mod.ChildPughCalculator,
+    })),
+  ),
   CircadianRhythmCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/circadian-rhythm/CircadianRhythmCalculator'
