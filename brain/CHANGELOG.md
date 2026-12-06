@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Furnace Size Calculator
+
+Implemented `/tools/furnace-size-calculator` (`FurnaceSizeCalculator`, catalog `6af46f16a27d8d1d4e990a6b`): Omni zones 1–9 BTU/ft²×area×Fs×Fi×e; min/max BTU/h; tests 2/2; active; **indexable false**. No FX.
+
 ## 2026-12-07 — French Drain Calculator
 
 Implemented `/tools/french-drain-calculator` (`FrenchDrainCalculator`, catalog `6af46f16a27d8d1d4e990a3f`): trench−pipe gravel; Sch40/SDR35; fabric modes; Omni ~14.5 ft³; tests 2/2; active; **indexable false**. No FX.
