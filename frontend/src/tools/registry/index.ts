@@ -4912,6 +4912,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  BrickCalculator: lazyTool(() =>
+    import('@/tools/calculators/brick/BrickCalculator').then((mod) => ({
+      default: mod.BrickCalculator,
+    })),
+  ),
   BsaCalculator: lazyTool(() =>
     import('@/tools/calculators/bsa/BsaCalculator').then((mod) => ({
       default: mod.BsaCalculator,

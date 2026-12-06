@@ -864,6 +864,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'BoardOnBoardFenceCalculator',
   'BodeIndexCalculator',
   'BoilerSizeCalculator',
+  'BrickCalculator',
   'DueDateCalculator',
   'DopplerEchoCardiacOutputCalculator',
   'DukeTreadmillScoreCalculator',
