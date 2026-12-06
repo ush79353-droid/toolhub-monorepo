@@ -1,3 +1,7 @@
+## 2026-12-06 — APFT Calculator (module ready; Mongo assign blocked)
+
+Implemented `/tools/apft-calculator` (`ApftCalculator`): legacy DA Form 705 push-ups/sit-ups/2-mile; 60/event pass; tests 8/8. **Issued:** Mongo DNS. No FX.
+
 ## 2026-12-06 — Air Force PT Calculator (module ready; Mongo assign blocked)
 
 Implemented `/tools/air-force-pt-calculator` (`AirForcePtCalculator`): legacy AFI 36-2905 FA (AC/20 + PU/10 + SU/10 + run/60); 1.0-mile walk VO₂ alternate; tests 7/7. **Issued:** Mongo DNS. No FX.

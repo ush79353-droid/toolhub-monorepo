@@ -1,19 +1,17 @@
 # OMEGA Pending Continuous Development Checkpoint
 
-- **Updated:** 2026-12-06 (Air Force PT Issued)
-- **Batch 1 Issued (prior):** 10 liver/health tools — Mongo DNS blocks Completed
+- **Updated:** 2026-12-06 (APFT Issued)
 - **Batch 2 initial Pending:** 20
-- **Pending:** 16 (before claiming next)
-- **Progress:** 0 after AF PT Issued
+- **Pending:** 15 after APFT claim/Issue cycle
+- **Progress:** 0 (claim next immediately)
 - **Completed:** 0
-- **Issued:** 14 (prior 10 + ACFT + Cholesterol + AFT + Air Force PT)
-- **Last module:** Air Force PT — `1d77dcabf` … `ccba92319` (+ Brain)
+- **Issued:** 15 (batch1 10 + ACFT + Cholesterol + AFT + AF PT + APFT)
+- **Last module:** APFT — `ee9ab872a` … `2f7dff713` (+ Brain)
 - **Mongo blocker:** `querySrv EBADRESP` (still)
 - **GitHub:** NONE
-- **Next:** APFT → Baby Percentile → Barthel → …
+- **Next:** Baby Percentile → Barthel → BIMS → Braden → Charlson → …
 
 ## Resume
 
-1. Rescan Pending.
-2. Continue serial development; Issue on Mongo DNS after module+registry+tests.
-3. Do not redevelop prior Issued tools.
+1. Rescan Pending; continue serial Issue-on-Mongo-DNS path.
+2. Prefer simpler clinical scores next for throughput.
