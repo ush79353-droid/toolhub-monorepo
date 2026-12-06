@@ -1,3 +1,7 @@
+## 2026-12-06 — Braden Score Calculator (module ready; Mongo assign blocked)
+
+Implemented `/tools/braden-score-calculator` (`BradenScoreCalculator`): Braden Scale 6–23; tests 8/8. **Issued:** Mongo DNS. No FX.
+
 ## 2026-12-06 — BIMS Calculator (module ready; Mongo assign blocked)
 
 Implemented `/tools/bims-calculator` (`BimsCalculator`): MDS 3.0 BIMS 00–15; tests 8/8. **Issued:** Mongo DNS. No FX.

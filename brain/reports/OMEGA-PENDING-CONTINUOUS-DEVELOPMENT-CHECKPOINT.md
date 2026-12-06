@@ -1,18 +1,18 @@
 # OMEGA Pending Continuous Development Checkpoint
 
-- **Updated:** 2026-12-06 (BIMS Issued)
-- **Pending:** ~34 after BIMS (new packets arrived mid-session; rescanned 35 before BIMS claim)
-- **Progress:** 0 after Issue
+- **Updated:** 2026-12-06 (Braden Issued)
+- **Pending:** ~33
+- **Progress:** claim next after Issue
 - **Completed:** 0
-- **Issued:** 18
-- **Last module:** BIMS — `6296c0e33` … `0f9a6da91` (+ Brain)
+- **Issued:** 19
+- **Last module:** Braden — `98817447c` … `c509a0009` (+ Brain)
 - **Mongo blocker:** `querySrv EBADRESP`
 - **GitHub:** NONE
-- **Next:** Braden → Charlson → Cholesterol Ratio → … (full Pending rescan after each Issue)
+- **HEAD:** after Brain commit
+- **Next:** Charlson → Cholesterol Ratio → Depression PHQ-2 → Dog Walking → EPDS → …
 
-## Session batch-2 developed
-ACFT, Cholesterol Units, AFT, Air Force PT, APFT, Baby Percentile, Barthel, BIMS
-(+ batch1 10 still Issued)
+## Developed this continuous session
+Batch1 Issued (10) + ACFT, Cholesterol Units, AFT, Air Force PT, APFT, Baby Percentile, Barthel, BIMS, Braden
 
-## Note
-Pending grew during session (new folders). Continue until Pending=0 and Progress=0.
+## Resume rule
+Rescan Pending; develop next; Issue on Mongo DNS; do not stop while Pending>0.
