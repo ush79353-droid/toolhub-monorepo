@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Taper Calculator
+
+Implemented `/tools/taper-calculator` (`TaperCalculator`, catalog `6af46f17a27d8d1d4e990a8c`): T=(D₁−Dₛ)/Tₗ; half-angle θ; linked solves; tests 2/2; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Stair Carpet Calculator
 
 Implemented `/tools/stair-carpet-calculator` (`StairCarpetCalculator`, catalog `6af46f16a27d8d1d4e990a77`): riser/tread/landing path with rounded/rect/tri nosing; Omni 4-step fixture; tests 2/2; active; **indexable false**. No FX.
