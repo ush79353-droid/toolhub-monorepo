@@ -81,6 +81,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'SirModelCalculator',
   'IssCalculator',
   'LrinecCalculator',
+  'MaddreyDiscriminantFunctionCalculator',
   'MaintenanceFluidsCalculator',
   'MaskVsNoMaskCalculator',
   'MaxVaccineImmunityCalculator',

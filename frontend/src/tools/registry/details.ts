@@ -138,6 +138,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   IssCalculator: () =>
     import('@/tools/calculators/injury-severity-score/detail'),
   LrinecCalculator: () => import('@/tools/calculators/lrinec/detail'),
+  MaddreyDiscriminantFunctionCalculator: () =>
+    import('@/tools/calculators/maddrey/detail'),
   MaintenanceFluidsCalculator: () =>
     import('@/tools/calculators/maintenance-fluids/detail'),
   MaskVsNoMaskCalculator: () =>

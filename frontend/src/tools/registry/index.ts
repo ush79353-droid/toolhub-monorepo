@@ -528,6 +528,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.LrinecCalculator,
     })),
   ),
+  MaddreyDiscriminantFunctionCalculator: lazyTool(() =>
+    import('@/tools/calculators/maddrey/MaddreyCalculator').then((mod) => ({
+      default: mod.MaddreyDiscriminantFunctionCalculator,
+    })),
+  ),
   MaintenanceFluidsCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/maintenance-fluids/MaintenanceFluidsCalculator'
