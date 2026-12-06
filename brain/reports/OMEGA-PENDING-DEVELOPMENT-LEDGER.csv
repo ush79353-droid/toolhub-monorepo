@@ -1,2 +1,11 @@
 task_folder,calculator_name,slug,component_key,mongodb_id,prompt_inspected,screenshot_inspected,formula_status,frontend_status,backend_status,registry_status,test_result,mongodb_readback,local_commits,final_queue,final_status,blocker
-"APRI Calculator",APRI Calculator,apri-calculator,ApriCalculator,,YES,YES,IN_PROGRESS,IN_PROGRESS,PENDING,PENDING,PENDING,PENDING,PENDING,Progress,IN_PROGRESS,Mongo DNS EBADRESP at start
+"APRI Calculator",APRI Calculator,apri-calculator,ApriCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,7/7 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
+"AST ALT Ratio Calculator",AST/ALT Ratio,ast-alt-ratio-calculator,AstAltRatioCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,7/7 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
+"FIB-4 Calculator",FIB-4 Calculator,fib-4-calculator,Fib4Calculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,6/6 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
+"Child Pugh Calculator",Child-Pugh Calculator,child-pugh-calculator,ChildPughCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,5/5 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
+"MELD Calculator (Model for End-Stage Liver Disease)",MELD Calculator,meld-calculator,MeldCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,5/5 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
+"Maddrey's Discriminant Function Calculator",Maddrey DF,maddreys-discriminant-function-calculator,MaddreyDiscriminantFunctionCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,6/6 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
+"Lille Score Calculator",Lille Score,lille-score-calculator,LilleScoreCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,6/6 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
+"NAFLD Fibrosis Score Calculator",NAFLD Fibrosis Score,nafld-fibrosis-score-calculator,NafldFibrosisScoreCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,6/6 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
+"CDAI Calculator (Crohn's Disease Activity Index)",CDAI Calculator,cdai-calculator,CdaiCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,7/7 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
+"Alzheimer's Life Expectancy Calculator",Alzheimer's LE,alzheimers-life-expectancy-calculator,AlzheimersLifeExpectancyCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,4/4 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP

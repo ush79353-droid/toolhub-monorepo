@@ -1,11 +1,11 @@
-folder,prompt,screenshot_count,expected_name,notes
-"Alzheimer's Life Expectancy Calculator",prompt.txt,1,Alzheimer's Life Expectancy Calculator,Pending at inventory
-"APRI Calculator",prompt.txt,1,APRI Calculator,Moved to Progress first
-"AST ALT Ratio Calculator",prompt.txt,1,AST ALT Ratio Calculator,Pending
-"CDAI Calculator (Crohn's Disease Activity Index)",prompt.txt,1,CDAI Calculator (Crohn's Disease Activity Index),Pending
-"Child Pugh Calculator",prompt.txt,1,Child Pugh Calculator,Pending
-"FIB-4 Calculator",prompt.txt,1,FIB-4 Calculator,Pending
-"Lille Score Calculator",prompt.txt,1,Lille Score Calculator,Pending
-"Maddrey's Discriminant Function Calculator",prompt.txt,1,Maddrey's Discriminant Function Calculator,Pending
-"MELD Calculator (Model for End-Stage Liver Disease)",prompt.txt,1,MELD Calculator (Model for End-Stage Liver Disease),Pending
-"NAFLD Fibrosis Score Calculator",prompt.txt,1,NAFLD Fibrosis Score Calculator,Pending
+task_folder,prompt,screenshots,expected_name,initial_queue,final_queue
+"APRI Calculator",prompt.txt,1,APRI Calculator,Pending,Issued
+"AST ALT Ratio Calculator",prompt.txt,1,AST ALT Ratio Calculator,Pending,Issued
+"FIB-4 Calculator",prompt.txt,1,FIB-4 Calculator,Pending,Issued
+"Child Pugh Calculator",prompt.txt,1,Child-Pugh Calculator,Pending,Issued
+"MELD Calculator (Model for End-Stage Liver Disease)",prompt.txt,1,MELD Calculator,Pending,Issued
+"Maddrey's Discriminant Function Calculator",prompt.txt,1,Maddrey DF Calculator,Pending,Issued
+"Lille Score Calculator",prompt.txt,1,Lille Score Calculator,Pending,Issued
+"NAFLD Fibrosis Score Calculator",prompt.txt,1,NAFLD Fibrosis Score Calculator,Pending,Issued
+"CDAI Calculator (Crohn's Disease Activity Index)",prompt.txt,1,CDAI Calculator,Pending,Issued
+"Alzheimer's Life Expectancy Calculator",prompt.txt,1,Alzheimer's Life Expectancy Calculator,Pending,Issued

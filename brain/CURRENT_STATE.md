@@ -1,5 +1,7 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-06 Alzheimer's LE Calculator (Issued — Mongo DNS):** Module + registry (`AlzheimersLifeExpectancyCalculator`, slug `alzheimers-life-expectancy-calculator`). GDS stage lookup; tests 4/4. **Assign blocked:** Atlas SRV DNS.
+> **2026-12-06 Pending queue drained:** Initial 10 → Pending 0 / Progress 0 / Issued 10 (Mongo DNS blocks assign→Completed). GitHub sync: none.
 > **2026-12-06 CDAI Calculator (Issued — Mongo DNS):** Module + registry (`CdaiCalculator`, slug `cdai-calculator`). Best CDAI; Omni average-rating weights; tests 7/7. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 NAFLD Fibrosis Score (Issued — Mongo DNS):** Module + registry (`NafldFibrosisScoreCalculator`, slug `nafld-fibrosis-score-calculator`). Angulo NFS; bands −1.455/0.676; tests 6/6. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 Lille Score Calculator (Issued — Mongo DNS):** Module + registry (`LilleScoreCalculator`, slug `lille-score-calculator`). Louvet 2007; bili0−bili7; renal Cr>1.3; logistic; tests 6/6. **Assign blocked:** Atlas SRV DNS.

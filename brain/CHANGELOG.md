@@ -1,3 +1,7 @@
+## 2026-12-06 — Alzheimer's Life Expectancy Calculator (module ready; Mongo assign blocked)
+
+Implemented `/tools/alzheimers-life-expectancy-calculator` (`AlzheimersLifeExpectancyCalculator`): GDS stage dropdown lookup; stage 1 N/A; 4/4 tests. **Issued:** Mongo Atlas SRV DNS blocks assign. **Pending queue now empty** (10/10 modules; all Issued pending Mongo).
+
 ## 2026-12-06 — CDAI Calculator (module ready; Mongo assign blocked)
 
 Implemented `/tools/cdai-calculator` (`CdaiCalculator`): Best CDAI eight determinants; Omni average pain/well-being ratings; bands <150/150–450/>450; 7/7 tests. **Issued:** Mongo Atlas SRV DNS blocks assign.
