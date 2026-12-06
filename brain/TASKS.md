@@ -1,4 +1,5 @@
 - [x] 2026-12-07 VLDL Calculator (`VldlCalculator`, `vldl-calculator`, `6af46f12a27d8d1d4e990381`) — Friedewald + Wilson; tests 4/4; active; indexable false.
+- [x] 2026-12-07 Tinetti Calculator (`TinettiCalculator`, `tinetti-calculator`, `6af46f12a27d8d1d4e990371`) — POMA; tests 4/4; active; indexable false.
 - [x] 2026-12-07 Snap Score Calculator (`SnapScoreCalculator`, `snap-score-calculator`, `6af46f12a27d8d1d4e99038c`) — SNAP-IV 26; tests 14/14; active; indexable false.
 - [x] 2026-12-07 TI-RADS Calculator (`TiradsCalculator`, `ti-rads-calculator`, `6af46f12a27d8d1d4e990394`) — ACR 2017; tests 7/7; active; indexable false.
 - [x] 2026-12-07 Issued queue clearance (36 MODULE_READY) — `tool:assign` via `connectDB` SRV fallback; `Tools/Issued` empty; Morse Fall Scale delivered.

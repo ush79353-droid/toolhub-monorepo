@@ -1,3 +1,7 @@
+## 2026-12-07 — Tinetti Calculator
+
+Implemented `/tools/tinetti-calculator` (`TinettiCalculator`, catalog `6af46f12a27d8d1d4e990371`): POMA balance/16 + gait/12; Omni fall-risk ≤18 high / 19–23 moderate / ≥24 low; screenshot fixture 10+10=20; tests 4/4; active; **indexable false**. No FX.
+
 ## 2026-12-07 — VLDL Calculator
 
 Implemented `/tools/vldl-calculator` (`VldlCalculator`, catalog `6af46f12a27d8d1d4e990381`): Friedewald VLDL-C ≈ TG/5 (mg/dL) and Wilson hyperlipidemia ≈ 0.166×TG; mg/dL↔mmol/L via NCBI 88.57/38.67; cautions >400 / >1000 mg/dL; teaching range 2–30 mg/dL; tests 4/4; active; **indexable false**. No FX. Registry keys co-landed with concurrent TI-RADS register commit `f5a5309e9`; Mongo `tool:assign --set-active` verified this session.
