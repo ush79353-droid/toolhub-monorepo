@@ -135,14 +135,14 @@ Reuse `StickyCalculatorAside` and `TableOfContents` from `calculators/auto-loan/
 
 Intentional deviations require a Brain note / ADR and Git review.
 
-## 9. Three-commit delivery (ADR-019)
+## 9. Five-commit delivery (ADR-019)
 
 Does not change ADR-016 or ADR-018.
 
-- Exactly three meaningful commits per successfully developed calculator: (1) UI/components/fields/layout, (2) formulas/validation/results and Phase 2 FX where applicable, (3) registration/sitemap/Mongo/SEO/Brain/cleanup last.
+- Exactly five meaningful commits per successfully developed calculator: (1) UI/components/fields/layout, (2) formulas/validation/results, (3) tests and Phase 2 FX where applicable, (4) registration/sitemap/Mongo/SEO/activation, (5) Brain/cleanup last.
 - Empty, duplicate, padded, or artificial commits are not allowed. If development is skipped or blocked, create no unnecessary commits.
-- Do not register a key or activate Mongo before the UI and engine commits exist.
-- Brain docs (`CURRENT_STATE.md`, `TASKS.md`, `CHANGELOG.md`) land in commit 3. Push all three commits together to `origin/development`.
-- The delivery report names all three commit hashes separately and the checks run.
+- Do not register a key or activate Mongo before the UI, engine, and tests commits exist.
+- Brain docs (`CURRENT_STATE.md`, `TASKS.md`, `CHANGELOG.md`) land in commit 5. Cursor keeps commits local-only; Antigravity may push all five together when a fast-forward is possible.
+- The delivery report names all five commit hashes separately and the checks run.
 
 The sequence and the safety rules are in `NEW_TOOL_DEVELOPMENT_PLAYBOOK.md` Step 19 and `AGENTS.md`.

@@ -1,3 +1,7 @@
+## 2026-12-06 — ADR-019 five-commit calculator delivery
+
+Amended ADR-019 from three to exactly **five** meaningful commits per completed calculator: (1) UI, (2) engine, (3) tests/+FX, (4) registration/SEO/activation, (5) Brain/cleanup. Synced `AGENTS.md`, playbook Step 19, `CALCULATOR_STANDARDS.md` §9, `brain/README.md`, and Cursor/Antigravity always-on git/calculator rules. Empty/padded commits still forbidden; Cursor remains local-only.
+
 ## 2026-12-05 — Small Caps Generator
 
 Screenshot-first Everyday Life tool (SmallCapsGenerator, slug small-caps-generator, catalog 6af46f19a27d8d1d4e990d84, pillar null). Unicode small capitals A–Z; alphabet table. Lint+unit (12); no full Next build. Mongo assign; **indexable false**.

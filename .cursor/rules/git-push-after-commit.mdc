@@ -9,7 +9,7 @@ Cursor **creates git commits** when the task requires delivery commits. Cursor d
 
 ## Mandatory sequence
 
-Whenever you run `git commit` (single commit, merge commit, or any of the three ADR-019 calculator commits):
+Whenever you run `git commit` (single commit, merge commit, or any of the five ADR-019 calculator commits):
 
 1. Confirm the commit succeeded (`git status` / `git log -1`).
 2. **Stop.** Do **not** run `git push`, `git push -u`, or any equivalent.
@@ -18,7 +18,7 @@ Whenever you run `git commit` (single commit, merge commit, or any of the three 
 
 ## Locked
 
-- **Do not** push to GitHub after Cursor-created commits (including ADR-019 three-commit calculators).
+- **Do not** push to GitHub after Cursor-created commits (including ADR-019 five-commit calculators).
 - **Do not** treat push as part of finishing a commit.
 - **Do not** force-push (`--force`, `--force-with-lease`) or rewrite shared history.
 - **Do not** stack “I’ll push for you” follow-ups unless the user **explicitly** asks to push in that request.

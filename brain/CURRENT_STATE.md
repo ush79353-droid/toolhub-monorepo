@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-06 ADR-019 five-commit delivery:** Calculator delivery is exactly five meaningful commits — UI → engine → tests/+FX → registration/SEO/activation → Brain/cleanup. Synced AGENTS, playbook, calculator standards, README, and Cursor/Antigravity git rules. No empty/padded commits; Cursor stays local-only.
 > **2026-12-05 Small Caps Generator:** `/tools/small-caps-generator` (`SmallCapsGenerator`, catalog `6af46f19a27d8d1d4e990d84`, pillar null). Unicode small caps A–Z; x stays Latin; **indexable false**. Fixture OMEGA CALCULATORS → ᴏᴍᴇɢᴀ ᴄᴀʟᴄᴜʟᴀᴛᴏʀꜱ.
 > **2026-12-05 Sentence Case Converter:** `/tools/sentence-case-converter` (`SentenceCaseConverter`, catalog `6af46f19a27d8d1d4e990d83`, pillar null). First-letter or every-sentence; abbreviation-aware; **indexable false**. Fixture HELLO WORLD → Hello world; every-sentence HELLO. HOW? → Hello. How?
 > **2026-12-05 RF Unit Converter:** `/tools/rf-unit-converter` (`RfUnitConverter`, catalog `6af46f19a27d8d1d4e990d81`, pillar null). P=Vrms²/Z; RMS/peak/pp; dBm/dBW; optional I; **indexable false**. Fixture 1 Vrms·50 Ω → 20 mW · ≈13.01 dBm.
