@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Plywood Calculator
+
+Implemented `/tools/plywood-calculator` (`PlywoodCalculator`, catalog `6af46f16a27d8d1d4e990a72`): sheets = ceil(area×(1+waste%/100)/sheetArea); whole-sheet vs area-based PKR/m² cost; tests 3/3; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Pitch Diameter Calculator
 
 Implemented `/tools/pitch-diameter-calculator` (`PitchDiameterCalculator`, catalog `6af46f16a27d8d1d4e990a87`): ISO metric d₂ = d − 3√3·P/8; external es (e/f/g/h) and Td₂; internal EI (G/H); tests 5/5; active; **indexable false**. No FX.
