@@ -1,5 +1,9 @@
 ﻿# OMEGA Pending Development Blockers
 
-No genuine unresolved blockers recorded in this continuous session so far.
+## Open
 
-All completed Pending tools assigned via `npm run tool:assign` with preserved `indexable` and `--set-active`.
+### Construction Beam Load Quiz Calculator
+- No MongoDB catalog row for beam-load quiz / beam balance challenge.
+- Module + allowlists committed; `tool:assign` blocked until owner provides catalog identity.
+- Queue location: `Tools/Issued/Construction Beam Load Quiz Calculator`
+
