@@ -1628,6 +1628,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   StairCarpetCalculator: () =>
     import('@/tools/calculators/stair-carpet/detail'),
   TaperCalculator: () => import('@/tools/calculators/taper/detail'),
+  WainscotingCalculator: () => import('@/tools/calculators/wainscoting/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
