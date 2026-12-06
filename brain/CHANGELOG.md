@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Limestone Calculator
+
+Implemented `/tools/limestone-calculator` (`LimestoneCalculator`, catalog `6af46f16a27d8d1d4e990a42`): crushed 2410 kg/m³; Omni 10×3×10 cm +10% → 7953 kg; tests 2/2; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Landscape Rock Calculator
 
 Implemented `/tools/landscape-rock-calculator` (`LandscapeRockCalculator`, catalog `6af46f16a27d8d1d4e990a41`): V=A×d; circular πr²; +10% waste; tests 2/2; active; **indexable false**. No FX.

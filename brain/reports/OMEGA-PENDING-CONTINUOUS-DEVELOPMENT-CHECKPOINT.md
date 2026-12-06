@@ -1,19 +1,19 @@
 ﻿# OMEGA Pending Continuous Development Checkpoint
 
 - **Updated:** 2026-12-07
-- **Pending:** **33** (after Landscape Rock Complete; Limestone next)
-- **Progress:** **0** → claiming Limestone
+- **Pending:** **32** (after Limestone Complete; Log Weight next)
+- **Progress:** **0** → claiming Log Weight
 - **Issued:** **1** (Beam Load Quiz)
-- **Completed:** **65**
-- **Last completed:** Landscape Rock Calculator
-- **Commits:** `cb124200c` UI · `ab2c83b5c` engine · `f3e9dd10d` tests · `9fd148df4` register · brain pending
-- **Mongo:** `6af46f16a27d8d1d4e990a41` · LandscapeRockCalculator · pillar null · developed+active · indexable=false
+- **Completed:** **66**
+- **Last completed:** Limestone Calculator
+- **Commits:** `8dcf3799e` UI · `6fa372d6c` engine · `530cb01ff` tests · `f821032cd` register · brain pending
+- **Mongo:** `6af46f16a27d8d1d4e990a42` · LimestoneCalculator · pillar null · developed+active · indexable=false
 - **GitHub:** NONE (local only)
-- **Next:** `Limestone Calculator`
+- **Next:** `Log Weight Calculator`
 - **HEAD after this brain commit:** (see git log)
 
 ## Mission status
-Pending **33** — continue serial ADR-019 until empty. Do not voluntary-stop.
-Resume from: **Limestone Calculator** after claim.
+Pending **32** — continue serial ADR-019 until empty. Do not voluntary-stop.
+Resume from: **Log Weight Calculator** after claim.
 
 ## Temporary files cleaned: YES
