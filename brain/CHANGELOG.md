@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Plate Weight Calculator
+
+Implemented `/tools/plate-weight-calculator` (`PlateWeightCalculator`, catalog `6af46f16a27d8d1d4e990a49`): silver 10,500 kg/m³; Omni lead 108.864 kg; tests 2/2; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Pipe Weight Quiz (ISSUED)
 
 Implemented `PipeWeightQuizCalculator` (7 MCQs, tests 3/3) and registered allowlists. **Blocked:** no MongoDB catalog row for assign/activation. Moved to `Tools/Issued`.

@@ -1,4 +1,5 @@
-﻿> **2026-12-07 Pipe Weight Quiz:** `PipeWeightQuizCalculator` implemented+registered; **ISSUED** — no Mongo catalog row for assign. Pending 25 (Plate Weight next). Issued=2.
+﻿> **2026-12-07 Plate Weight:** `PlateWeightCalculator` / `plate-weight-calculator` (`6af46f16a27d8d1d4e990a49`). silver 10500; lead 108.864; tests 2/2; active; indexable false. Pending 24 (Privacy Fence next).
+> **2026-12-07 Pipe Weight Quiz:** `PipeWeightQuizCalculator` implemented+registered; **ISSUED** — no Mongo catalog row for assign. Pending 25 (Plate Weight next). Issued=2.
 > **2026-12-07 Pipe Weight:** `PipeWeightCalculator` / `pipe-weight-calculator` (`6af46f16a27d8d1d4e990a48`). mild steel 7.88; Omni 221.95; tests 2/2; active; indexable false. Pending 26 (Pipe Weight Quiz next).
 > **2026-12-07 Pea Gravel:** `PeaGravelCalculator` / `pea-gravel-calculator` (`6af46f16a27d8d1d4e990a47`). ρ=1788; 0.6 m³→1072.8 kg; tests 2/2; active; indexable false. Pending 27 (Pipe Weight next).
 > **2026-12-07 Metal Weight:** `MetalWeightCalculator` / `metal-weight-calculator` (`6af46f16a27d8d1d4e990a46`). steel 7860; plate 39.3 kg; tests 2/2; active; indexable false. Pending 28 (Pea Gravel next).
