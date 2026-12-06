@@ -10323,3 +10323,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 - Module `height-percentile/` WHO LHFA LMS; tests pass.
 - Mongo blocked ? Issued MODULE_READY.
 
+
+## 2026-12-06 — Hot Car Calculator (Issued)
+
+- Module `hot-car/` + `HotCarCalculator`; McLaren/Null; tests 8/8.
+- Mongo blocked ? Issued MODULE_READY.
+
