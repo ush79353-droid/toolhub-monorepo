@@ -1,6 +1,7 @@
 ﻿
 - [ ] **Follow-up:** Interactive browser QA for 53 Completed tools → re-classify VERIFIED_PERFECT → archive to `Tools/Archive/Perfectly_Developed/` (see `OMEGA-COMPLETED-FINAL-AUDIT-REPORT.md`).
 - [ ] Drain construction `Tools/Pending` batch (70 at session start) — continuous development until Pending=0.
+- [x] 2026-12-07 Air Changes per Hour Calculator (`AirChangesPerHourCalculator`, `air-changes-per-hour-calculator`, `6af46f16a27d8d1d4e990a60`) — ACH=Q/V; tests 6/6; active; indexable false.
 - [x] 2026-12-07 AC Tonnage Calculator (`AcTonnageCalculator`, `ac-tonnage-calculator`, `6af46f16a27d8d1d4e990a5f`) — ENERGY STAR + Manual J; tests 10/10; active; indexable false.
 - [x] 2026-12-07 Time Of Death Calculator (`TimeOfDeathCalculator`, `time-of-death-calculator`, `6af46f12a27d8d1d4e990390`) — Glaister; tests 6/6; active; indexable false.
 - [x] 2026-12-07 VLDL Calculator (`VldlCalculator`, `vldl-calculator`, `6af46f12a27d8d1d4e990381`) — Friedewald + Wilson; tests 4/4; active; indexable false.
