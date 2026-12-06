@@ -5320,6 +5320,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CigaretteCalculator,
     })),
   ),
+  ClearanceHoleCalculator: lazyTool(() =>
+    import('@/tools/calculators/clearance-hole/ClearanceHoleCalculator').then(
+      (mod) => ({
+        default: mod.ClearanceHoleCalculator,
+      }),
+    ),
+  ),
   CircleSkirtCalculator: lazyTool(() =>
     import('@/tools/calculators/circle-skirt/CircleSkirtCalculator').then(
       (mod) => ({

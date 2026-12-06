@@ -1364,6 +1364,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/child-tax-credit/detail'),
   CigaretteCalculator: () =>
     import('@/tools/calculators/cigarette/detail'),
+  ClearanceHoleCalculator: () =>
+    import('@/tools/calculators/clearance-hole/detail'),
   CircleSkirtCalculator: () =>
     import('@/tools/calculators/circle-skirt/detail'),
   CiwaCalculator: () => import('@/tools/calculators/ciwa/detail'),
