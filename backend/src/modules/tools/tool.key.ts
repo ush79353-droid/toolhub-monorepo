@@ -872,6 +872,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'BodeIndexCalculator',
   'BoilerSizeCalculator',
   'BoltTorqueCalculator',
+  'BoxFillCalculator',
   'BrickCalculator',
   'DueDateCalculator',
   'DopplerEchoCardiacOutputCalculator',

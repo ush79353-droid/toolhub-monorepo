@@ -1244,6 +1244,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/boiler-size/detail'),
   BoltTorqueCalculator: () =>
     import('@/tools/calculators/bolt-torque/detail'),
+  BoxFillCalculator: () => import('@/tools/calculators/box-fill/detail'),
   BrickCalculator: () => import('@/tools/calculators/brick/detail'),
   BsaCalculator: () => import('@/tools/calculators/bsa/detail'),
 

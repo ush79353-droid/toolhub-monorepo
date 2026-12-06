@@ -4955,6 +4955,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  BoxFillCalculator: lazyTool(() =>
+    import('@/tools/calculators/box-fill/BoxFillCalculator').then((mod) => ({
+      default: mod.BoxFillCalculator,
+    })),
+  ),
   BrickCalculator: lazyTool(() =>
     import('@/tools/calculators/brick/BrickCalculator').then((mod) => ({
       default: mod.BrickCalculator,
