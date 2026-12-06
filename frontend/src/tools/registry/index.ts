@@ -6206,6 +6206,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  FencePostDepthCalculator: lazyTool(() =>
+    import('@/tools/calculators/fence-post-depth/FencePostDepthCalculator').then(
+      (mod) => ({
+        default: mod.FencePostDepthCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
