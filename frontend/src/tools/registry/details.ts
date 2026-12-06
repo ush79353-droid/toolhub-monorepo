@@ -150,6 +150,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   MewsScoreCalculator: () => import('@/tools/calculators/mews-score/detail'),
   MortalityRateCalculator: () =>
     import('@/tools/calculators/mortality-rate/detail'),
+  NafldFibrosisScoreCalculator: () =>
+    import('@/tools/calculators/nafld-fibrosis/detail'),
   NedocsCalculator: () => import('@/tools/calculators/nedocs/detail'),
   NewbornHyperbilirubinemiaCalculator: () =>
     import('@/tools/calculators/newborn-hyperbilirubinemia/detail'),

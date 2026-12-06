@@ -573,6 +573,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MortalityRateCalculator,
     })),
   ),
+  NafldFibrosisScoreCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/nafld-fibrosis/NafldFibrosisCalculator'
+    ).then((mod) => ({
+      default: mod.NafldFibrosisScoreCalculator,
+    })),
+  ),
   NedocsCalculator: lazyTool(() =>
     import('@/tools/calculators/nedocs/NedocsCalculator').then((mod) => ({
       default: mod.NedocsCalculator,
