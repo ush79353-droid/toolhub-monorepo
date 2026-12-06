@@ -1625,6 +1625,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/spindle-speed/detail'),
   SquareYardCalculator: () =>
     import('@/tools/calculators/square-yard/detail'),
+  StairCarpetCalculator: () =>
+    import('@/tools/calculators/stair-carpet/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>

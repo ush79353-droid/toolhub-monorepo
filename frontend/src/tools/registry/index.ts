@@ -6136,6 +6136,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  StairCarpetCalculator: lazyTool(() =>
+    import('@/tools/calculators/stair-carpet/StairCarpetCalculator').then(
+      (mod) => ({
+        default: mod.StairCarpetCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
