@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Punch Force Calculator
+
+Implemented `/tools/punch-force-calculator` (`PunchForceCalculator`, catalog `6af46f17a27d8d1d4e990a88`): F = P·t·S with Al6061-O 82.7 MPa default and UniPunch-aligned aluminum presets; tests 4/4; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Plywood Calculator
 
 Implemented `/tools/plywood-calculator` (`PlywoodCalculator`, catalog `6af46f16a27d8d1d4e990a72`): sheets = ceil(area×(1+waste%/100)/sheetArea); whole-sheet vs area-based PKR/m² cost; tests 3/3; active; **indexable false**. No FX.
