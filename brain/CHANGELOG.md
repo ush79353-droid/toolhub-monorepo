@@ -1,3 +1,7 @@
+## 2026-12-07 — Osteoporosis Risk Calculator
+
+Implemented `/tools/osteoporosis-risk-calculator` (`OsteoporosisRiskCalculator`, catalog `6af46f12a27d8d1d4e990370`): OST = 0.2×(weight kg − age); female teaching bands (PMC4301225); male numeric score only (USPSTF I for men); kg/lb; tests 14/14; active; **indexable false**. No FX.
+
 ## 2026-12-07 — One Rep Max Calculator
 
 Implemented `/tools/one-rep-max-calculator` (`OneRepMaxCalculator`, catalog `6af46f12a27d8d1d4e990385`): Epley for unspecified lift; NSCA squat/bench/deadlift coefficients 1–10; %1RM / reps tables; tests 7/7; active; **indexable false**. No FX.

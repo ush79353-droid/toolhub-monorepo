@@ -1,21 +1,14 @@
-task_folder,prompt,screenshots,expected_name,queue_status
-"ACFT Calculator",prompt.txt,1,ACFT Calculator,Pending
-"AFT Calculator — US Army Fitness Test",prompt.txt,1,AFT Calculator,Pending
-"Air Force PT Calculator",prompt.txt,1,Air Force PT Calculator,Pending
-"APFT Calculator",prompt.txt,1,APFT Calculator,Pending
-"Baby Percentile Calculator",prompt.txt,1,Baby Percentile Calculator,Pending
-"Barthel Index Calculator",prompt.txt,1,Barthel Index Calculator,Pending
-"BIMS Calculator – Brief Interview for Mental Status",prompt.txt,1,BIMS Calculator,Pending
-"Braden Score Calculator",prompt.txt,1,Braden Score Calculator,Pending
-"Charlson Comorbidity Index Calculator",prompt.txt,1,Charlson Comorbidity Index Calculator,Pending
-"Cholesterol Ratio Calculator",prompt.txt,1,Cholesterol Ratio Calculator,Pending
-"Cholesterol Units Converter",prompt.txt,1,Cholesterol Units Converter,Pending
-"Frailty Index Calculator",prompt.txt,1,Frailty Index Calculator,Pending
-"Gout Diagnosis Calculator",prompt.txt,1,Gout Diagnosis Calculator,Pending
-"Head Circumference Percentile Calculator",prompt.txt,1,Head Circumference Percentile Calculator,Pending
-"Height Percentile Calculator",prompt.txt,1,Height Percentile Calculator,Pending
-"IQ Percentile Calculator",prompt.txt,1,IQ Percentile Calculator,Pending
-"Morse Fall Scale Calculator",prompt.txt,1,Morse Fall Scale Calculator,Pending
-"Navy PRT Calculator",prompt.txt,1,Navy PRT Calculator,Pending
-"Osteoporosis Risk Calculator",prompt.txt,1,Osteoporosis Risk Calculator,Pending
-"Tinetti Calculator",prompt.txt,1,Tinetti Calculator,Pending
+﻿task_folder,expected_name,slug,mongodb_id,screenshots,prompt,queue_at_inventory,notes
+Osteoporosis Risk Calculator,Osteoporosis Risk Calculator,osteoporosis-risk-calculator,6af46f12a27d8d1d4e990370,1,yes,Progress,OST screenshot mode; claimed at session start
+Pace Calculator,Pace Calculator,pace-calculator,6af46f12a27d8d1d4e990386,1,yes,Pending,
+Pediatric Dose Calculator,Pediatric Dose Calculator,pediatric-dose-calculator,6af46f12a27d8d1d4e990382,1,yes,Pending,
+Pediatric Epinephrine Dose Calculator,Pediatric Epinephrine Dose Calculator,pediatric-epinephrine-dose-calculator,6af46f12a27d8d1d4e990383,1,yes,Pending,Verify official epi dosing before completion
+Pokémon GO Weight Loss Calculator,Pokémon GO Weight Loss Calculator,pokmon-go-weight-loss-calculator,6af46f12a27d8d1d4e99038f,1,yes,Pending,Catalog slug uses pokmon typo
+Radiation Dose Calculator,Radiation Dose Calculator,radiation-dose-calculator,6af46f12a27d8d1d4e990393,1,yes,Pending,
+SAAG Calculator - Serum-Ascites Albumin Gradient,SAAG Calculator – Serum-Ascites Albumin Gradient,saag-calculator-serum-ascites-albumin-gradient,6af46f12a27d8d1d4e990380,1,yes,Pending,
+Snap Score Calculator,SNAP-IV Screening Calculator,snap-score-calculator,6af46f12a27d8d1d4e99038c,1,yes,Pending,Rights/scoring may block
+Target Heart Rate Calculator,Target Heart Rate Calculator,target-heart-rate-calculator,6af46f12a27d8d1d4e990387,1,yes,Pending,
+TI-RADS Calculator,ACR TI-RADS Calculator,ti-rads-calculator,6af46f12a27d8d1d4e990394,1,yes,Pending,
+Time Of Death Calculator,Time Of Death Calculator,time-of-death-calculator,6af46f12a27d8d1d4e990390,1,yes,Pending,
+Tinetti Calculator,Tinetti Calculator,tinetti-calculator,6af46f12a27d8d1d4e990371,1,yes,Pending,
+VLDL Calculator,VLDL Calculator,vldl-calculator,6af46f12a27d8d1d4e990381,1,yes,Pending,

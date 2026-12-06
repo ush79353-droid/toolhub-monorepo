@@ -1,3 +1,4 @@
+> **2026-12-07 Osteoporosis Risk Calculator:** `OsteoporosisRiskCalculator` / `osteoporosis-risk-calculator` (`6af46f12a27d8d1d4e990370`). OST=0.2×(kg−age); women PMC4301225 bands; men score-only; tests 14/14; active; indexable false.
 > **2026-12-07 Morse Fall Scale Calculator (Issued — Mongo DNS):** `MorseFallScaleCalculator`; tests 13/13. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-07 One Rep Max Calculator:** `OneRepMaxCalculator` / `one-rep-max-calculator` (`6af46f12a27d8d1d4e990385`). Epley + NSCA; tests 7/7; active; indexable false.
 > **2026-12-07 Noise Pollution Calculator:** `NoisePollutionCalculator` / `noise-pollution-calculator-maximal-exposure-time` (`6af46f12a27d8d1d4e99038e`). NIOSH 85 dBA/3 dB; tests 9/9; active; indexable false.

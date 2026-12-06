@@ -1,39 +1,14 @@
-task_folder,calculator_name,slug,component_key,mongodb_id,prompt_inspected,screenshot_inspected,formula_status,frontend_status,backend_status,registry_status,test_result,mongodb_readback,local_commits,final_queue,final_status,blocker
-"APRI Calculator",APRI Calculator,apri-calculator,ApriCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,7/7 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"AST ALT Ratio Calculator",AST/ALT Ratio,ast-alt-ratio-calculator,AstAltRatioCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,7/7 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"FIB-4 Calculator",FIB-4 Calculator,fib-4-calculator,Fib4Calculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,6/6 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"Child Pugh Calculator",Child-Pugh Calculator,child-pugh-calculator,ChildPughCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,5/5 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"MELD Calculator (Model for End-Stage Liver Disease)",MELD Calculator,meld-calculator,MeldCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,5/5 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"Maddrey's Discriminant Function Calculator",Maddrey DF,maddreys-discriminant-function-calculator,MaddreyDiscriminantFunctionCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,6/6 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"Lille Score Calculator",Lille Score,lille-score-calculator,LilleScoreCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,6/6 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"NAFLD Fibrosis Score Calculator",NAFLD Fibrosis Score,nafld-fibrosis-score-calculator,NafldFibrosisScoreCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,6/6 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"CDAI Calculator (Crohn's Disease Activity Index)",CDAI Calculator,cdai-calculator,CdaiCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,7/7 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"Alzheimer's Life Expectancy Calculator",Alzheimer's LE,alzheimers-life-expectancy-calculator,AlzheimersLifeExpectancyCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,4/4 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"ACFT Calculator",ACFT Calculator,acft-calculator,AcftCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,3/3 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"Cholesterol Units Converter",Cholesterol Units Converter,cholesterol-units-converter,CholesterolUnitsConverter,,YES,YES,DONE,DONE,KEY_ONLY,DONE,4/4 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"AFT Calculator — US Army Fitness Test",AFT Calculator,aft-calculator,AftCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,11/11 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"Air Force PT Calculator",Air Force PT Calculator,air-force-pt-calculator,AirForcePtCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,7/7 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"APFT Calculator",APFT Calculator,apft-calculator,ApftCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,8/8 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"Baby Percentile Calculator",Baby Percentile Calculator,baby-percentile-calculator,BabyPercentileCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,14/14 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"Barthel Index Calculator",Barthel Index,barthel-index-calculator,BarthelIndexCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,6/6 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"BIMS Calculator – Brief Interview for Mental Status",BIMS Calculator,bims-calculator,BimsCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,8/8 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"Braden Score Calculator",Braden Score,braden-score-calculator,BradenScoreCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,8/8 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"Charlson Comorbidity Index Calculator",Charlson CCI,charlson-comorbidity-index-calculator,CharlsonComorbidityIndexCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,1/1 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"BED Calculator",BED Calculator,bed-calculator,BedCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,6/6 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"Cholesterol Ratio Calculator",Cholesterol Ratio,cholesterol-ratio-calculator,CholesterolRatioCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,4/4 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"Depression Screening by PHQ-2 Calculator",PHQ-2,depression-screening-by-phq-2-calculator,Phq2Calculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,8/8 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"Dog Walking Benefits Calculator",Dog Walking Benefits,dog-walking-benefits-calculator,DogWalkingBenefitsCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,6/6 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"EPDS Calculator",EPDS,epds-calculator,EpdsCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,11/11 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"Frailty Index Calculator",Frailty Index,frailty-index-calculator,FrailtyIndexCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,10/10 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"Frailty Index Calculator",Frailty Index,frailty-index-calculator,FrailtyIndexCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,10/10 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"GAD-7 Calculator",GAD-7,gad-7-calculator,Gad7Calculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,9/9 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"Gout Diagnosis Calculator",Gout Diagnosis,gout-diagnosis-calculator,GoutDiagnosisCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,1/1 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"Happiness Calculator",Happiness,happiness-calculator,HappinessCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,9/9 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"Head Circumference Percentile Calculator",Head Circumference Percentile,head-circumference-percentile-calculator,HeadCircumferencePercentileCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,1/1 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"Height Percentile Calculator",Height Percentile,height-percentile-calculator,HeightPercentileCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,1/1 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"Hot Car Calculator",Hot Car,hot-car-calculator,HotCarCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,8/8 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"IQ Percentile Calculator",IQ Percentile,iq-percentile-calculator,IqPercentileCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,16/16 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"LDL Calculator",LDL Calculator,ldl-calculator,LdlCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,1/1 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"Medical Radiation Calculator",Medical Radiation,medical-radiation-calculator,MedicalRadiationCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,6/6 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"Metabolic Syndrome Calculator",Metabolic Syndrome,metabolic-syndrome-calculator,MetabolicSyndromeCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,1/1 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
-"Morse Fall Scale Calculator",Morse Fall Scale,morse-fall-scale-calculator,MorseFallScaleCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,13/13 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
+task_folder,calculator_name,slug,component_key,mongodb_id,prompt_inspected,screenshots_inspected,formula_status,frontend_status,backend_status,registry_status,test_result,mongodb_readback,local_commits,final_queue,final_status,blocker
+Osteoporosis Risk Calculator,Osteoporosis Risk Calculator,osteoporosis-risk-calculator,OsteoporosisRiskCalculator,6af46f12a27d8d1d4e990370,yes,yes,verified_OST,done,allowlist,done,14/14,pass,9793ac854|55011efcc|ebbe414a3|085a7e493,Completed,COMPLETED,
+Pace Calculator,Pace Calculator,pace-calculator,,6af46f12a27d8d1d4e990386,yes,pending,pending,pending,pending,pending,,,,Pending,QUEUED,
+Pediatric Dose Calculator,Pediatric Dose Calculator,pediatric-dose-calculator,,6af46f12a27d8d1d4e990382,yes,pending,pending,pending,pending,pending,,,,Pending,QUEUED,
+Pediatric Epinephrine Dose Calculator,Pediatric Epinephrine Dose Calculator,pediatric-epinephrine-dose-calculator,,6af46f12a27d8d1d4e990383,yes,pending,pending,pending,pending,pending,,,,Pending,QUEUED,
+Pokémon GO Weight Loss Calculator,Pokémon GO Weight Loss Calculator,pokmon-go-weight-loss-calculator,,6af46f12a27d8d1d4e99038f,yes,pending,pending,pending,pending,pending,,,,Pending,QUEUED,
+Radiation Dose Calculator,Radiation Dose Calculator,radiation-dose-calculator,,6af46f12a27d8d1d4e990393,yes,pending,pending,pending,pending,pending,,,,Pending,QUEUED,
+SAAG Calculator - Serum-Ascites Albumin Gradient,SAAG Calculator,saag-calculator-serum-ascites-albumin-gradient,,6af46f12a27d8d1d4e990380,yes,pending,pending,pending,pending,pending,,,,Pending,QUEUED,
+Snap Score Calculator,SNAP-IV Screening Calculator,snap-score-calculator,,6af46f12a27d8d1d4e99038c,yes,pending,pending,pending,pending,pending,,,,Pending,QUEUED,
+Target Heart Rate Calculator,Target Heart Rate Calculator,target-heart-rate-calculator,,6af46f12a27d8d1d4e990387,yes,pending,pending,pending,pending,pending,,,,Pending,QUEUED,
+TI-RADS Calculator,ACR TI-RADS Calculator,ti-rads-calculator,,6af46f12a27d8d1d4e990394,yes,pending,pending,pending,pending,pending,,,,Pending,QUEUED,
+Time Of Death Calculator,Time Of Death Calculator,time-of-death-calculator,,6af46f12a27d8d1d4e990390,yes,pending,pending,pending,pending,pending,,,,Pending,QUEUED,
+Tinetti Calculator,Tinetti Calculator,tinetti-calculator,,6af46f12a27d8d1d4e990371,yes,pending,pending,pending,pending,pending,,,,Pending,QUEUED,
+VLDL Calculator,VLDL Calculator,vldl-calculator,,6af46f12a27d8d1d4e990381,yes,pending,pending,pending,pending,pending,,,,Pending,QUEUED,
