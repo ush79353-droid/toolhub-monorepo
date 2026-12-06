@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Pitch Diameter Calculator
+
+Implemented `/tools/pitch-diameter-calculator` (`PitchDiameterCalculator`, catalog `6af46f16a27d8d1d4e990a87`): ISO metric d₂ = d − 3√3·P/8; external es (e/f/g/h) and Td₂; internal EI (G/H); tests 5/5; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Board-on-Board Fence Calculator
 
 Implemented `/tools/board-on-board-fence-calculator` (`BoardOnBoardFenceCalculator`, catalog `6af46f16a27d8d1d4e990a2a`, pillar Fence Calculator): pickets=ceil((L−w)/(w−overlap)+1); posts/rails conventional; Omni 24/38 fixtures; tests 4/4; active; **indexable false**. No FX.

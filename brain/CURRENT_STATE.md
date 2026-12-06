@@ -1,4 +1,5 @@
-﻿> **2026-12-07 Board-on-Board Fence:** `BoardOnBoardFenceCalculator` / `board-on-board-fence-calculator` (`6af46f16a27d8d1d4e990a2a`, pillar Fence). Overlap pickets; Omni 24/38 fixtures; tests 4/4; active; indexable false. Pending 62.
+﻿> **2026-12-07 Pitch Diameter:** `PitchDiameterCalculator` / `pitch-diameter-calculator` (`6af46f16a27d8d1d4e990a87`). ISO metric d₂ + es/EI/Td₂; tests 5/5; active; indexable false. Pending 67.
+> **2026-12-07 Board-on-Board Fence:** `BoardOnBoardFenceCalculator` / `board-on-board-fence-calculator` (`6af46f16a27d8d1d4e990a2a`, pillar Fence). Overlap pickets; Omni 24/38 fixtures; tests 4/4; active; indexable false. Pending 62.
 > **2026-12-07 Board and Batten:** `BoardAndBattenCalculator` / `board-and-batten-calculator` (`6af46f16a27d8d1d4e990a38`). ceil pitch; battens=boards−1; Omni 24/23; tests 3/3; active; indexable false. Pending 63.
 > **2026-12-07 Baluster Calculator:** `BalusterCalculator` / `baluster-calculator` (`6af46f16a27d8d1d4e990a37`). ceil((L−posts×w)/(bal+gap)); Omni 46 fixture; tests 3/3; active; indexable false. Pending 64.
 > **2026-12-07 Arch Calculator:** `ArchCalculator` / `arch-calculator` (`6af46f16a27d8d1d4e990a62`). Circular segment R=b²/(8h)+h/2; S=Rθ; tests 4/4; active; indexable false. Pending 65.
