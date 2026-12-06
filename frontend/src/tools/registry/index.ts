@@ -4905,6 +4905,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BodeIndexCalculator,
     })),
   ),
+  BoilerSizeCalculator: lazyTool(() =>
+    import('@/tools/calculators/boiler-size/BoilerSizeCalculator').then(
+      (mod) => ({
+        default: mod.BoilerSizeCalculator,
+      }),
+    ),
+  ),
   BsaCalculator: lazyTool(() =>
     import('@/tools/calculators/bsa/BsaCalculator').then((mod) => ({
       default: mod.BsaCalculator,
