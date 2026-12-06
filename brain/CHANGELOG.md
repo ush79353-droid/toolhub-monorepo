@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Air Conditioner Room Size Calculator
+
+Implemented `/tools/air-conditioner-btu-calculator` (`AirConditionerRoomSizeCalculator`, catalog `6af46f16a27d8d1d4e990a61`): ENERGY STAR room-AC chart → BTU/h and W; purchase vs check modes; tests 6/6; active; **indexable false**. No FX. Catalog name updated to Room Size; slug preserved.
+
 ## 2026-12-07 — Air Changes per Hour Calculator
 
 Implemented `/tools/air-changes-per-hour-calculator` (`AirChangesPerHourCalculator`, catalog `6af46f16a27d8d1d4e990a60`): ACH = hourly airflow ÷ (area × height); CFM and metric volume/time selectors; tests 6/6; active; **indexable false**. No FX.
