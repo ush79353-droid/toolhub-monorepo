@@ -102,6 +102,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ArterialAgeCalculator,
     })),
   ),
+  AstAltRatioCalculator: lazyTool(() =>
+    import('@/tools/calculators/ast-alt-ratio/AstAltRatioCalculator').then(
+      (mod) => ({
+        default: mod.AstAltRatioCalculator,
+      }),
+    ),
+  ),
   AuditCCalculator: lazyTool(() =>
     import('@/tools/calculators/audit-c/AuditCCalculator').then((mod) => ({
       default: mod.AuditCCalculator,

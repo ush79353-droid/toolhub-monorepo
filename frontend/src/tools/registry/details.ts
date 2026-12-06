@@ -28,6 +28,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/army-body-fat/detail'),
   ArterialAgeCalculator: () =>
     import('@/tools/calculators/arterial-age/detail'),
+  AstAltRatioCalculator: () =>
+    import('@/tools/calculators/ast-alt-ratio/detail'),
   AuditCCalculator: () => import('@/tools/calculators/audit-c/detail'),
   AuditScoreCalculator: () => import('@/tools/calculators/audit-score/detail'),
   AutoLeaseCalculator: () => import('@/tools/calculators/auto-lease/detail'),

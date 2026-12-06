@@ -14,6 +14,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ApriCalculator',
   'ArmyBodyFatCalculator',
   'ArterialAgeCalculator',
+  'AstAltRatioCalculator',
   'AuditCCalculator',
   'AuditScoreCalculator',
   'AutoLeaseCalculator',
