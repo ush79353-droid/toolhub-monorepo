@@ -1,27 +1,24 @@
 ﻿# OMEGA Pending Continuous Development Checkpoint
 
 - **Updated:** 2026-12-07
-- **Pending:** **49** (after Fence Cost Complete + Fence Estimate claim)
-- **Progress:** **1** (`Fence Estimate Calculator`)
-- **Issued:** **1** (Beam Load Quiz — not in this batch)
-- **Completed:** **49**
-- **Last completed:** Fence Cost Calculator
-- **Commits (fence-cost):** `9d25f031f` UI · `67cc92e3d` engine · `6017fe699` tests · `193f7697f` register · brain
-- **Mongo:** `6af46f16a27d8d1d4e990a2b` · FenceCostCalculator · pillar `6af451d0a27d8d1d4e98f9df` · developed+active · indexable=false
-- **Tests:** fence-cost 3/3 PASS
-- **Git HEAD (after brain):** see latest commit
-- **GitHub:** NONE (local commits only; do not push)
-- **Next:** `Fence Estimate Calculator`
+- **Pending:** **48** (after Fence Estimate Complete + Fence Material claim)
+- **Progress:** **1** (`Fence Material Calculator`)
+- **Issued:** **1** (Beam Load Quiz)
+- **Completed:** **50**
+- **Last completed:** Fence Estimate Calculator
+- **Commits (fence-estimate):** `455c7b4cd` UI · `caaacda06` engine · `5866357e8` tests · `a662d8d2a` register · brain
+- **Mongo:** `6af46f16a27d8d1d4e990a2c` · FenceEstimateCalculator · pillar Fence · developed+active · indexable=false
+- **Tests:** fence-estimate 2/2 PASS
+- **GitHub:** NONE
+- **Next:** `Fence Material Calculator`
 
 ## Delivered since Wainscoting resume
-Wainscoting · Wallpaper · DIY Shed · Drywall · Epoxy · Fence · **Fence Cost**
+Wainscoting · Wallpaper · DIY Shed · Drywall · Epoxy · Fence · Fence Cost · **Fence Estimate**
+
+## Remaining Pending (sample)
+Fence Material · Fence Picket · Fence Post Depth · Fence Stain · Fire Glass · Floor Area Ratio · Flooring · …
 
 ## Mission status
-Pending **49** — continue serial ADR-019 until Pending=0 and Progress=0.
-
-## Assign reminders
-- Fence family tools: `--expected-pillar 6af451d0a27d8d1d4e98f9df`
-- Preserve `indexable` (do not force true)
-- Use `--set-active` after module complete
+Pending **48** — continue serial ADR-019 until empty. Do not stop voluntarily.
 
 ## Temporary files cleaned: YES

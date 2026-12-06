@@ -1,4 +1,5 @@
-﻿> **2026-12-07 Fence Cost:** `FenceCostCalculator` / `fence-cost-calculator` (`6af46f16a27d8d1d4e990a2b`). qty×price + footing concrete; pillar Fence; tests 3/3; active; indexable false. Pending 49 (Fence Estimate next).
+﻿> **2026-12-07 Fence Estimate:** `FenceEstimateCalculator` / `fence-estimate-calculator` (`6af46f16a27d8d1d4e990a2c`). material qty + concrete; 44-post fixture; pillar Fence; tests 2/2; active; indexable false. Pending 48 (Fence Material next).
+> **2026-12-07 Fence Cost:** `FenceCostCalculator` / `fence-cost-calculator` (`6af46f16a27d8d1d4e990a2b`). qty×price + footing concrete; pillar Fence; tests 3/3; active; indexable false. Pending 49 (Fence Estimate next).
 > **2026-12-07 Fence:** `FenceCalculator` / `fence-calculator` (`6af46f16a27d8d1d4e990a29`). posts=ceil(L/s)+1; Omni 8 m FAQ; pillar Fence; tests 2/2; active; indexable false. Pending 50 (Fence Cost next).
 > **2026-12-07 Epoxy:** `EpoxyCalculator` / `epoxy-calculator` (`6af46f16a27d8d1d4e990a68`). V=area×t; 450 mL fixture; tests 2/2; active; indexable false. Pending 51 (Fence next).
 > **2026-12-07 Drywall:** `DrywallCalculator` / `drywall-calculator` (`6af46f16a27d8d1d4e990a3c`). Walls±ceiling±slopes−openings; ceil panels+waste; tests 2/2; active; indexable false. Pending 52 (Epoxy next).

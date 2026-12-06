@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Fence Estimate Calculator
+
+Implemented `/tools/fence-estimate-calculator` (`FenceEstimateCalculator`, catalog `6af46f16a27d8d1d4e990a2c`, Fence pillar): material quantities + footing concrete; Omni 300 ft→44 posts; tests 2/2; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Fence Cost Calculator
 
 Implemented `/tools/fence-cost-calculator` (`FenceCostCalculator`, catalog `6af46f16a27d8d1d4e990a2b`, Fence pillar): layout×PKR prices + cuboid/cylindrical concrete; tests 3/3; active; **indexable false**. No FX.
