@@ -1,6 +1,7 @@
 ﻿
 - [ ] **Follow-up:** Interactive browser QA for 53 Completed tools → re-classify VERIFIED_PERFECT → archive to `Tools/Archive/Perfectly_Developed/` (see `OMEGA-COMPLETED-FINAL-AUDIT-REPORT.md`).
 - [ ] Drain construction `Tools/Pending` batch (70 at session start) — continuous development until Pending=0.
+- [x] 2026-12-07 Arch Calculator (`ArchCalculator`, `arch-calculator`, `6af46f16a27d8d1d4e990a62`) — circular segment; tests 4/4; active; indexable false.
 - [x] 2026-12-07 Aluminum Weight Calculator (`AluminumWeightCalculator`, `aluminum-weight-calculator`, `6af46f16a27d8d1d4e990a36`) — density×volume; tests 3/3; active; indexable false.
 - [x] 2026-12-07 Air Conditioner Room Size (`AirConditionerRoomSizeCalculator`, `air-conditioner-btu-calculator`, `6af46f16a27d8d1d4e990a61`) — ENERGY STAR BTU/W; tests 6/6; active; indexable false.
 - [x] 2026-12-07 Air Changes per Hour Calculator (`AirChangesPerHourCalculator`, `air-changes-per-hour-calculator`, `6af46f16a27d8d1d4e990a60`) — ACH=Q/V; tests 6/6; active; indexable false.
