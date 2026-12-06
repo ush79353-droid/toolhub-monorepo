@@ -11,13 +11,13 @@ describe('punch-force', () => {
   });
 
   it('computes F = P*t*S for circular hole example', () => {
-    // Independent: 31.42 × 1.5 × 82.7 = 3897.681 → 3897.68 N
+    // Independent: 31.42 × 1.5 × 82.7 = 3897.651 → 3897.65 N
     const r = calculatePunchForce({
       perimeterMm: 31.42,
       thicknessMm: 1.5,
       shearMpa: 82.7,
     });
-    assert.equal(r.forceN, 3897.68);
+    assert.equal(r.forceN, 3897.65);
   });
 
   it('matches Omni Al7075-T6 walkthrough 15×5×331', () => {
