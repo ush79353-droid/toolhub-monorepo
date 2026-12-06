@@ -205,6 +205,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'IifymCalculator',
   'InfantTylenolDosageCalculator',
   'InrCalculator',
+  'InsulationCalculator',
   'InsulinDosageCalculator',
   'InterestRateParityCalculator',
   'IronDeficiencyCalculator',

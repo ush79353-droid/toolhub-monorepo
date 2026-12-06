@@ -360,6 +360,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   InfantTylenolDosageCalculator: () =>
     import('@/tools/calculators/infant-tylenol-dosage/detail'),
   InrCalculator: () => import('@/tools/calculators/inr/detail'),
+  InsulationCalculator: () =>
+    import('@/tools/calculators/insulation/detail'),
   InsulinDosageCalculator: () =>
     import('@/tools/calculators/insulin-dosage/detail'),
   InterestRateParityCalculator: () =>

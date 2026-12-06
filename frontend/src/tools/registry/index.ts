@@ -1330,6 +1330,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.InrCalculator,
     })),
   ),
+  InsulationCalculator: lazyTool(() =>
+    import('@/tools/calculators/insulation/InsulationCalculator').then(
+      (mod) => ({
+        default: mod.InsulationCalculator,
+      }),
+    ),
+  ),
   InsulinDosageCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/insulin-dosage/InsulinDosageCalculator'
