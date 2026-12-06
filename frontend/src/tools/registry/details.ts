@@ -204,6 +204,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   NinetyMinuteSleepCycleCalculator: () =>
     import('@/tools/calculators/ninety-minute-sleep-cycle/detail'),
   NntCalculator: () => import('@/tools/calculators/nnt/detail'),
+  NoisePollutionCalculator: () =>
+    import('@/tools/calculators/noise-pollution/detail'),
   PackYearCalculator: () => import('@/tools/calculators/pack-year/detail'),
   PecarnCalculator: () => import('@/tools/calculators/pecarn/detail'),
   PediatricBloodPressureCalculator: () =>

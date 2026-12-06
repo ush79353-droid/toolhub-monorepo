@@ -779,6 +779,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.NntCalculator,
     })),
   ),
+  NoisePollutionCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/noise-pollution/NoisePollutionCalculator'
+    ).then((mod) => ({
+      default: mod.NoisePollutionCalculator,
+    })),
+  ),
   PackYearCalculator: lazyTool(() =>
     import('@/tools/calculators/pack-year/PackYearCalculator').then((mod) => ({
       default: mod.PackYearCalculator,

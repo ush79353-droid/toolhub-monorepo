@@ -118,6 +118,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'NihStrokeScaleCalculator',
   'NinetyMinuteSleepCycleCalculator',
   'NntCalculator',
+  'NoisePollutionCalculator',
   'PackYearCalculator',
   'PecarnCalculator',
   'PediatricBloodPressureCalculator',
