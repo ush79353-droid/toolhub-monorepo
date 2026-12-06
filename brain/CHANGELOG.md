@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Framing Calculator
+
+Implemented `/tools/framing-calculator` (`FramingCalculator`, catalog `6af46f16a27d8d1d4e990a3e`): studs=ceil(L/OC)+1; waste 15%; PKR cost; tests 2/2; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Flooring Calculator
 
 Implemented `/tools/flooring-calculator` (`FlooringCalculator`, catalog `6af46f16a27d8d1d4e990a6a`): L×W area; material=area×(1+waste%); optional PKR/m²; Omni 218.4 fixture; tests 2/2; active; **indexable false**. No FX.

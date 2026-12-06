@@ -1,4 +1,5 @@
-﻿> **2026-12-07 Flooring:** `FlooringCalculator` / `flooring-calculator` (`6af46f16a27d8d1d4e990a6a`). area×(1+waste%); PKR/m²; tests 2/2; active; indexable false. Pending 41 (Framing next).
+﻿> **2026-12-07 Framing:** `FramingCalculator` / `framing-calculator` (`6af46f16a27d8d1d4e990a3e`). ceil(L/OC)+1; waste 15%; tests 2/2; active; indexable false. Pending 40 (French Drain next).
+> **2026-12-07 Flooring:** `FlooringCalculator` / `flooring-calculator` (`6af46f16a27d8d1d4e990a6a`). area×(1+waste%); PKR/m²; tests 2/2; active; indexable false. Pending 41 (Framing next).
 > **2026-12-07 Floor Area Ratio:** `FloorAreaRatioCalculator` / `floor-area-ratio-calculator` (`6af46f16a27d8d1d4e990a69`). FAR/FSI OSR LF; Omni 0.8035; tests 2/2; active; indexable false. Pending 42 (Flooring next).
 > **2026-12-07 Fire Glass:** `FireGlassCalculator` / `fire-glass-calculator` (`6af46f16a27d8d1d4e990a3d`). volume×density; reflective/recycled; tests 2/2; active; indexable false. Pending 43 (Floor Area Ratio next).
 > **2026-12-07 Fence Stain:** `FenceStainCalculator` / `fence-stain-calculator` (`6af46f16a27d8d1d4e990a30`). area×coats/coverage; picket/box; pillar Fence; tests 2/2; active; indexable false. Pending 44 (Fire Glass next).

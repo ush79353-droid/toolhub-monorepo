@@ -1,6 +1,7 @@
 ﻿
 - [ ] **Follow-up:** Interactive browser QA for 53 Completed tools → re-classify VERIFIED_PERFECT → archive to `Tools/Archive/Perfectly_Developed/` (see `OMEGA-COMPLETED-FINAL-AUDIT-REPORT.md`).
 - [ ] Drain construction `Tools/Pending` batch (70 at session start) — continuous development until Pending=0.
+- [x] 2026-12-07 Framing Calculator (`FramingCalculator`, `framing-calculator`, `6af46f16a27d8d1d4e990a3e`) — ceil(L/OC)+1 + waste; tests 2/2; active; indexable false.
 - [x] 2026-12-07 Flooring Calculator (`FlooringCalculator`, `flooring-calculator`, `6af46f16a27d8d1d4e990a6a`) — waste-adjusted area + PKR; tests 2/2; active; indexable false.
 - [x] 2026-12-07 Floor Area Ratio Calculator (`FloorAreaRatioCalculator`, `floor-area-ratio-calculator`, `6af46f16a27d8d1d4e990a69`) — FAR/FSI OSR LF; tests 2/2; active; indexable false.
 - [x] 2026-12-07 Fire Glass Calculator (`FireGlassCalculator`, `fire-glass-calculator`, `6af46f16a27d8d1d4e990a3d`) — volume×density; tests 2/2; active; indexable false.
