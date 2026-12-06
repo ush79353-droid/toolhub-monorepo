@@ -10317,3 +10317,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 - Module `head-circumference-percentile/` WHO/CDC LMS; tests pass.
 - Mongo blocked ? Issued MODULE_READY.
 
+
+## 2026-12-06 — Height Percentile Calculator (Issued)
+
+- Module `height-percentile/` WHO LHFA LMS; tests pass.
+- Mongo blocked ? Issued MODULE_READY.
+
