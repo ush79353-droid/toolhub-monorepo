@@ -6105,6 +6105,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  RivetSizeCalculator: lazyTool(() =>
+    import('@/tools/calculators/rivet-size/RivetSizeCalculator').then(
+      (mod) => ({
+        default: mod.RivetSizeCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
