@@ -5356,6 +5356,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  CfmCalculator: lazyTool(() =>
+    import('@/tools/calculators/cfm/CfmCalculator').then((mod) => ({
+      default: mod.CfmCalculator,
+    })),
+  ),
   ChickenCoopSizeCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/chicken-coop-size/ChickenCoopSizeCalculator'

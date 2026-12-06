@@ -1372,6 +1372,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/cerebral-perfusion-pressure/detail'),
   CheckDigitCalculator: () =>
     import('@/tools/calculators/check-digit/detail'),
+  CfmCalculator: () => import('@/tools/calculators/cfm/detail'),
   ChickenCoopSizeCalculator: () =>
     import('@/tools/calculators/chicken-coop-size/detail'),
   ChildTaxCreditCalculator: () =>
