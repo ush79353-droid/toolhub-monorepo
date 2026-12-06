@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import { calculateBrick } from './calculation';
+
+describe('Brick calculator', () => {
+  it('5×2.5 m wall, 200×100×100 mm, 10 mm joint, 5% waste → 542 / 570', () => {
+    // Independent: face = 0.21 × 0.11 = 0.0231 m²; 12.5 / 0.0231 ≈ 541.125 → 542
+    // total = ceil(542 × 1.05) = 570
+    const result = calculateBrick({
+      wallType: 'single',
+      wallLengthM: 5,
+      wallHeightM: 2.5,
+      brickLengthM: 0.2,
+      brickHeightM: 0.1,
+      brickWidthM: 0.1,
+      mortarJointM: 0.01,
+      wastePercent: 5,
+      pricePerBrick: null,
+    });
+    assert.equal(result.wallAreaM2, 12.5);
+    assert.equal(result.bricksNeeded, 542);
+    assert.equal(result.totalBricks, 570);
+  });
+
+  it('double wall doubles the layer count', () => {
+    const result = calculateBrick({
+      wallType: 'double',
+      wallLengthM: 5,
+      wallHeightM: 2.5,
+      brickLengthM: 0.2,
+      brickHeightM: 0.1,
+      brickWidthM: 0.1,
+      mortarJointM: 0.01,
+      wastePercent: 0,
+      pricePerBrick: 0.5,
+    });
+    assert.equal(result.layers, 2);
+    assert.equal(result.bricksNeeded, 1083);
+    assert.equal(result.totalBricks, 1083);
+    assert.equal(result.totalCost, 541.5);
+  });
+
+  it('rejects non-positive wall size', () => {
+    assert.throws(() =>
+      calculateBrick({
+        wallType: 'single',
+        wallLengthM: 0,
+        wallHeightM: 2,
+        brickLengthM: 0.2,
+        brickHeightM: 0.1,
+        brickWidthM: 0.1,
+        mortarJointM: 0.01,
+        wastePercent: 0,
+        pricePerBrick: null,
+      }),
+    );
+  });
+});
