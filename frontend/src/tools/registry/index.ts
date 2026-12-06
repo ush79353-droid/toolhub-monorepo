@@ -6291,6 +6291,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  LimestoneCalculator: lazyTool(() =>
+    import('@/tools/calculators/limestone/LimestoneCalculator').then((mod) => ({
+      default: mod.LimestoneCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
