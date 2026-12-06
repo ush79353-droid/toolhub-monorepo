@@ -794,6 +794,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'IvFlowRateCalculator',
   'SodiumCorrectionRateCalculator',
   'BeeCalculator',
+  'BedCalculator',
   'BarthelIndexCalculator',
   'BeightonScoreCalculator',
   'BergBalanceTestCalculator',

@@ -47,6 +47,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/beighton-score/detail'),
   BarthelIndexCalculator: () =>
     import('@/tools/calculators/barthel/detail'),
+  BedCalculator: () => import('@/tools/calculators/bed/detail'),
   BimsCalculator: () => import('@/tools/calculators/bims/detail'),
   BradenScoreCalculator: () =>
     import('@/tools/calculators/braden/detail'),

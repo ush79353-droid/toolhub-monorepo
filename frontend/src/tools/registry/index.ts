@@ -177,6 +177,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BarthelIndexCalculator,
     })),
   ),
+  BedCalculator: lazyTool(() =>
+    import('@/tools/calculators/bed/BedCalculator').then((mod) => ({
+      default: mod.BedCalculator,
+    })),
+  ),
   BimsCalculator: lazyTool(() =>
     import('@/tools/calculators/bims/BimsCalculator').then((mod) => ({
       default: mod.BimsCalculator,
