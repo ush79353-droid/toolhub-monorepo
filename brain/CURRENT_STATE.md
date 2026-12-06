@@ -1,4 +1,5 @@
-﻿> **2026-12-07 Wainscoting:** `WainscotingCalculator` / `wainscoting-calculator` (`6af46f16a27d8d1d4e990a78`). Shadow-box/recessed L=n·w+(n+1)·s(+2e); H=c+t+h+br+b; Omni 62.5 cm; tests 2/2; active; indexable false. Pending 55 (Wallpaper in Progress).
+﻿> **2026-12-07 Wallpaper:** `WallpaperCalculator` / `wallpaper-calculator` (`6af46f16a27d8d1d4e990a79`). A=2(L+W)H; pattern h′; Omni 28 m²→4 rolls; tests 2/2; active; indexable false. Pending 54 (DIY Shed next).
+> **2026-12-07 Wainscoting:** `WainscotingCalculator` / `wainscoting-calculator` (`6af46f16a27d8d1d4e990a78`). Shadow-box/recessed L=n·w+(n+1)·s(+2e); H=c+t+h+br+b; Omni 62.5 cm; tests 2/2; active; indexable false. Pending 55 (Wallpaper in Progress).
 > **2026-12-07 Taper:** `TaperCalculator` / `taper-calculator` (`6af46f17a27d8d1d4e990a8c`). T=(D1−Ds)/Tl; half-angle; tests 2/2; active; indexable false. Pending 57.
 > **2026-12-07 Stair Carpet:** `StairCarpetCalculator` / `stair-carpet-calculator` (`6af46f16a27d8d1d4e990a77`). Omni nosing path; tests 2/2; active; indexable false. Pending 58.
 > **2026-12-07 Square Yard:** `SquareYardCalculator` / `square-yard-calculator` (`6af46f16a27d8d1d4e990a76`). Shape area/perimeter yd + cost; Omni 24 yd² fixture; tests 2/2; active; indexable false. Pending 59.
