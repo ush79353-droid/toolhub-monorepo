@@ -1608,6 +1608,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   ParkingRatioCalculator: () =>
     import('@/tools/calculators/parking-ratio/detail'),
   PaverCalculator: () => import('@/tools/calculators/paver/detail'),
+  PaverSandCalculator: () =>
+    import('@/tools/calculators/paver-sand/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
