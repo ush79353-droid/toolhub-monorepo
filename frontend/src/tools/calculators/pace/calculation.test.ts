@@ -1,15 +1,18 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
+  KM_PER_MI,
   RIEGEL_EXPONENT,
   calculatePace,
   classifyLevel,
+  fromKm,
   paceSecPerKm,
   riegelPredict,
   speedKmh,
+  toKm,
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
-import { validatePaceInput } from './validation';
+import { syncPrevRace, validatePaceInput } from './validation';
 
 describe('pace and speed identities', () => {
   it('5 km in 25:00 → 5:00 min/km and 12 km/h', () => {
@@ -43,10 +46,45 @@ describe('calculatePace defaults', () => {
     assert.equal(result!.level, 'beginner');
   });
 
-  it('male 300 s/km is beginner; elite threshold holds', () => {
-    assert.equal(classifyLevel(300, 'male'), 'beginner');
+  it('male band thresholds at elite and fast anchors', () => {
+    assert.equal(classifyLevel(312.74, 'male'), 'beginner');
     assert.equal(classifyLevel(233, 'male'), 'elite');
     assert.equal(classifyLevel(258, 'male'), 'fast');
+  });
+});
+
+describe('unit conversion', () => {
+  it('km ↔ mi preserves physical distance', () => {
+    const km = 5;
+    const mi = fromKm(km, 'mi');
+    assert.ok(Math.abs(toKm(mi, 'mi') - km) < 1e-9);
+    assert.ok(Math.abs(mi * KM_PER_MI - km) < 1e-6);
+  });
+
+  it('bidirectional sync keeps 5:00/km at 12 km/h after unit flip', () => {
+    const metric = syncPrevRace(createDefaultInput(), 'distanceTime');
+    const imperial = syncPrevRace(
+      {
+        ...metric,
+        distanceUnit: 'mi',
+        prevDistance: fromKm(5, 'mi').toFixed(4),
+        nextDistance: fromKm(10, 'mi').toFixed(4),
+      },
+      'distanceTime',
+    );
+    assert.equal(imperial.paceMinutes, '8');
+    assert.ok(Math.abs(Number(imperial.speed) - 7.4565) < 0.01);
+    const back = syncPrevRace(
+      {
+        ...imperial,
+        distanceUnit: 'km',
+        prevDistance: '5',
+        nextDistance: '10',
+      },
+      'distanceTime',
+    );
+    assert.equal(back.paceMinutes, '5');
+    assert.equal(Number(back.speed), 12);
   });
 });
 

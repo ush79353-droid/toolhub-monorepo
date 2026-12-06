@@ -1,6 +1,6 @@
 ﻿> **2026-12-07 Pediatric Epinephrine Dose:** `PediatricEpinephrineCalculator` / `pediatric-epinephrine-dose-calculator` (`6af46f12a27d8d1d4e990383`). PALS/NRP teaching rates; ET max AHA 2.5 mg (Omni 10 mg discrepancy documented); tests 8/8; active; indexable false.
 > **2026-12-07 Pediatric Dose Calculator:** `PediatricDoseCalculator` / `pediatric-dose-calculator` (`6af46f12a27d8d1d4e990382`). Omni liquid mL formulas (mg/kg/day|/kg/dose|/day|/dose); tests 8/8; active; indexable false.
-> **2026-12-07 Pace Calculator:** `PaceCalculator` / `pace-calculator` (`6af46f12a27d8d1d4e990386`). Riegel 1.06; fixture 5 km/25:00 → 10 km ~52:07; tests 7/7; active; indexable false.
+> **2026-12-07 Pace Calculator:** `PaceCalculator` / `pace-calculator` (`6af46f12a27d8d1d4e990386`). Bidirectional pace/speed; Riegel 1.06; fixture 5 km/25:00 → 10 km ~52:07; tests 9/9; active; indexable false.
 > **2026-12-07 Osteoporosis Risk Calculator:** `OsteoporosisRiskCalculator` / `osteoporosis-risk-calculator` (`6af46f12a27d8d1d4e990370`). OST=0.2×(kg−age); women PMC4301225 bands; men score-only; tests 14/14; active; indexable false.
 > **2026-12-07 Morse Fall Scale Calculator (Issued — Mongo DNS):** `MorseFallScaleCalculator`; tests 13/13. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-07 One Rep Max Calculator:** `OneRepMaxCalculator` / `one-rep-max-calculator` (`6af46f12a27d8d1d4e990385`). Epley + NSCA; tests 7/7; active; indexable false.

@@ -18,6 +18,8 @@
  * Sources:
  * - Riegel P. Runner's World 1977; Omni race-predictor article.
  * - Omni pace FAQ elite/fast amateur km/h figures (used as elite/fast anchors).
+ * - Omni FAQ average human run ≈7.5 mph (12.07008 km/h) for the average band.
+ * - World Record / World Class: educational 5K-class paces (not live official tables).
  */
 
 import type {
@@ -66,11 +68,11 @@ export const LEVEL_PACE_SEC_PER_KM: Record<
   Record<PerformanceLevel, number>
 > = {
   male: {
-    worldRecord: 155, // ~23.2 km/h class
+    worldRecord: 155, // educational ~5K WR-class (~12:35/5 km)
     worldClass: 190,
     elite: 233, // ~15.45 km/h (Omni FAQ)
-    fast: 258, // ~13.95 km/h (Omni FAQ fast amateur)
-    average: 285,
+    fast: 258, // ~13.95 km/h (4:18/km; Omni FAQ fast amateur)
+    average: 299, // ~12.07 km/h (7.5 mph; Omni FAQ average human)
     beginner: 330, // slower than 5:00/km so 300 s/km → beginner
   },
   female: {
@@ -78,7 +80,7 @@ export const LEVEL_PACE_SEC_PER_KM: Record<
     worldClass: 210,
     elite: 263, // ~13.7 km/h (Omni FAQ)
     fast: 314, // ~11.46 km/h (Omni FAQ fast amateur)
-    average: 345,
+    average: 336, // scaled from male 7.5 mph anchor
     beginner: 390,
   },
 };
@@ -174,6 +176,10 @@ export function formatDuration(totalSec: number): string {
   const p = splitSeconds(Math.round(totalSec));
   const pad = (n: number) => String(Math.floor(n)).padStart(2, '0');
   return `${p.hours}:${pad(p.minutes)}:${pad(p.seconds)}`;
+}
+
+export function formatMeasure(value: number, digits = 4): string {
+  return String(Number(value.toFixed(digits)));
 }
 
 export function resolveNextDistanceKm(input: PaceInput): number | null {

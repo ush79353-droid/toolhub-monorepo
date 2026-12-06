@@ -1,7 +1,11 @@
 import {
   KM_PER_MI,
+  PRESET_KM,
   calculatePace,
+  formatMeasure,
   fromKm,
+  paceSecPerKm,
+  speedKmh,
   toKm,
 } from './calculation';
 import type {
@@ -9,6 +13,7 @@ import type {
   PaceFieldErrors,
   PaceInput,
   PaceResult,
+  PrevRaceDriver,
   RacePreset,
 } from './types';
 
@@ -26,8 +31,102 @@ function parseNonNeg(raw: string): number | null {
   return n;
 }
 
-export function formatMeasure(value: number, digits = 4): string {
-  return String(Number(value.toFixed(digits)));
+function splitPaceDisplay(secPerUnit: number): { min: string; sec: string } {
+  const total = Math.max(0, secPerUnit);
+  const minutes = Math.floor(total / 60);
+  const seconds = Math.round((total - minutes * 60) * 10) / 10;
+  const secStr =
+    seconds < 10
+      ? `0${seconds.toFixed(seconds % 1 === 0 ? 0 : 1)}`
+      : String(seconds);
+  return { min: String(minutes), sec: secStr };
+}
+
+function readTimeSec(input: PaceInput): number | null {
+  const h = parseNonNeg(input.prevHours);
+  const m = parseNonNeg(input.prevMinutes);
+  const s = parseNonNeg(input.prevSeconds);
+  if (h === null || m === null || s === null) return null;
+  return h * 3600 + m * 60 + s;
+}
+
+function readPaceSecPerUnit(input: PaceInput): number | null {
+  const pm = parseNonNeg(input.paceMinutes);
+  const ps = parseNonNeg(input.paceSeconds);
+  if (pm === null || ps === null) return null;
+  if (ps >= 60) return null;
+  return pm * 60 + ps;
+}
+
+function readSpeed(input: PaceInput): number | null {
+  const raw = input.speed.trim();
+  if (raw === '') return null;
+  const n = Number(raw);
+  if (!Number.isFinite(n) || n <= 0) return null;
+  return n;
+}
+
+function writeTimeFromSec(input: PaceInput, timeSec: number): PaceInput {
+  const safe = Math.max(0, Math.round(timeSec));
+  const hours = Math.floor(safe / 3600);
+  const minutes = Math.floor((safe % 3600) / 60);
+  const seconds = safe % 60;
+  return {
+    ...input,
+    prevHours: String(hours),
+    prevMinutes: String(minutes),
+    prevSeconds: String(seconds),
+  };
+}
+
+export function syncPrevRace(
+  input: PaceInput,
+  driver: PrevRaceDriver,
+): PaceInput {
+  const distRaw = input.prevDistance.trim();
+  const dist = Number(distRaw);
+  if (!distRaw || !Number.isFinite(dist) || dist <= 0) {
+    return { ...input, prevDriver: driver };
+  }
+  const distKm = toKm(dist, input.distanceUnit);
+
+  let timeSec: number | null = null;
+  if (driver === 'distanceTime') {
+    timeSec = readTimeSec(input);
+  } else if (driver === 'pace') {
+    const paceUnit = readPaceSecPerUnit(input);
+    if (paceUnit !== null && paceUnit > 0) {
+      timeSec = paceUnit * dist;
+    }
+  } else {
+    const spd = readSpeed(input);
+    if (spd !== null) {
+      const spdKmh =
+        input.distanceUnit === 'km' ? spd : spd * KM_PER_MI;
+      timeSec = (distKm / spdKmh) * 3600;
+    }
+  }
+
+  if (timeSec === null || timeSec <= 0) {
+    return { ...input, prevDriver: driver };
+  }
+
+  let next = writeTimeFromSec({ ...input, prevDriver: driver }, timeSec);
+  const paceKm = paceSecPerKm(timeSec, distKm);
+  const paceUnit =
+    input.distanceUnit === 'km' ? paceKm : paceKm * KM_PER_MI;
+  const parts = splitPaceDisplay(paceUnit);
+  const spdKmh = speedKmh(distKm, timeSec);
+  const spdDisplay =
+    input.distanceUnit === 'km' ? spdKmh : spdKmh / KM_PER_MI;
+
+  next = {
+    ...next,
+    paceMinutes: parts.min,
+    paceSeconds: parts.sec,
+    speed: formatMeasure(spdDisplay, 2),
+  };
+  return next;
 }
 
 export function convertDistanceDisplay(
@@ -48,16 +147,7 @@ export function applyPreset(
   if (preset === 'custom') {
     return { ...input, nextPreset: 'custom' };
   }
-  const km = (
-    {
-      '1mi': 1.609344,
-      '5k': 5,
-      '10k': 10,
-      '15k': 15,
-      half: 21.0975,
-      marathon: 42.195,
-    } as const
-  )[preset];
+  const km = PRESET_KM[preset];
   return {
     ...input,
     nextPreset: preset,
@@ -65,20 +155,38 @@ export function applyPreset(
   };
 }
 
+export function applyPrevPreset(
+  input: PaceInput,
+  preset: RacePreset,
+): PaceInput {
+  if (preset === 'custom') {
+    return { ...input, prevPreset: 'custom' };
+  }
+  const km = PRESET_KM[preset];
+  const next = {
+    ...input,
+    prevPreset: preset,
+    prevDistance: formatMeasure(fromKm(km, input.distanceUnit)),
+  };
+  return syncPrevRace(next, 'distanceTime');
+}
+
 export function validatePaceInput(input: PaceInput): PaceValidation {
   const distRaw = input.prevDistance.trim();
   const nextRaw = input.nextDistance.trim();
-  const hRaw = input.prevHours.trim();
-  const mRaw = input.prevMinutes.trim();
-  const sRaw = input.prevSeconds.trim();
 
+  const t = (v: string | undefined) => (v ?? '').trim();
   const blank =
     !distRaw &&
     !nextRaw &&
-    !hRaw &&
-    !mRaw &&
-    !sRaw &&
-    input.nextPreset === 'custom';
+    !t(input.prevHours) &&
+    !t(input.prevMinutes) &&
+    !t(input.prevSeconds) &&
+    !t(input.paceMinutes) &&
+    !t(input.paceSeconds) &&
+    !t(input.speed) &&
+    input.nextPreset === 'custom' &&
+    input.prevPreset === 'custom';
   if (blank) {
     return { isValid: false, errors: {}, result: null };
   }

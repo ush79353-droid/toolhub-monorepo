@@ -3,14 +3,21 @@ import {
   formatDuration,
   formatPace,
 } from './calculation';
-import type { PaceResult } from './types';
+import type { ComparisonMetric, ComparisonView, PaceResult } from './types';
 
 interface Props {
   result: PaceResult | null;
   unitLabel: 'km' | 'mi';
+  comparisonView: ComparisonView;
+  comparisonMetric: ComparisonMetric;
 }
 
-export function PaceResults({ result, unitLabel }: Props) {
+export function PaceResults({
+  result,
+  unitLabel,
+  comparisonView,
+  comparisonMetric,
+}: Props) {
   if (!result) {
     return (
       <p className="text-xs text-muted-foreground">
@@ -32,10 +39,14 @@ export function PaceResults({ result, unitLabel }: Props) {
     unitLabel === 'km' ? result.adjustedSpeedKmh : result.adjustedSpeedMph;
   const speedUnit = unitLabel === 'km' ? 'km/h' : 'mph';
   const paceUnit = unitLabel === 'km' ? 'min/km' : 'min/mi';
+  const youSpeed =
+    unitLabel === 'km' ? result.adjustedSpeedKmh : result.adjustedSpeedMph;
 
-  const maxFinish = Math.max(
-    ...result.comparison.map((row) => row.finishSeconds),
-    result.predicted.totalSeconds,
+  const maxSpeed = Math.max(
+    ...result.comparison.map((row) =>
+      unitLabel === 'km' ? row.speedKmh : row.speedKmh / 1.609344,
+    ),
+    youSpeed,
   );
 
   return (
@@ -71,45 +82,64 @@ export function PaceResults({ result, unitLabel }: Props) {
 
       <div className="rounded-xl border border-border px-4 py-3">
         <p className="text-sm font-medium text-accent">
-          Comparison level: {result.levelLabel}
+          Your level is {result.levelLabel.toLowerCase()}.
         </p>
         <p className="mt-1 text-xs text-muted-foreground">
-          Educational six-level legend (1 World Record … 6 Beginner). Higher
-          bars are slower finishes at the next-race distance.
+          Six-level legend (1 World Record … 6 Beginner). Level uses your
+          adjusted pace at the next-race distance; chart heights use speed
+          (higher = faster).
         </p>
 
-        <div className="mt-3 space-y-2">
-          {result.comparison.map((row) => {
-            const you = row.level === result.level;
-            const width = Math.max(
-              8,
-              (row.finishSeconds / maxFinish) * 100,
-            );
-            return (
-              <div key={row.level}>
-                <div className="mb-0.5 flex items-center justify-between text-xs">
-                  <span className="text-accent">
-                    {row.rank}. {LEVEL_LABEL[row.level]}
-                    {you ? ' — you' : ''}
-                  </span>
-                  <span className="tabular-nums text-muted-foreground">
-                    {formatDuration(row.finishSeconds)}
-                  </span>
+        {comparisonView === 'chart' ? (
+          <div
+            className="mt-3 space-y-2"
+            role="img"
+            aria-label="Finishing time speed comparison chart"
+          >
+            {result.comparison.map((row) => {
+              const you = row.level === result.level;
+              const rowSpeed =
+                unitLabel === 'km'
+                  ? row.speedKmh
+                  : row.speedKmh / 1.609344;
+              const width = Math.max(8, (rowSpeed / maxSpeed) * 100);
+              const labelValue =
+                comparisonMetric === 'speed'
+                  ? `${rowSpeed.toFixed(2)} ${speedUnit}`
+                  : formatPace(
+                      unitLabel === 'km'
+                        ? row.paceSecPerKm
+                        : row.paceSecPerKm * 1.609344,
+                    ) + ` ${paceUnit}`;
+              return (
+                <div key={row.level}>
+                  <div className="mb-0.5 flex items-center justify-between text-xs">
+                    <span className="text-accent">
+                      {row.rank}. {LEVEL_LABEL[row.level]}
+                      {you ? ' — you' : ''}
+                    </span>
+                    <span className="tabular-nums text-muted-foreground">
+                      {labelValue}
+                    </span>
+                  </div>
+                  <div className="h-2 rounded bg-muted">
+                    <div
+                      className={`h-2 rounded ${
+                        you ? 'bg-accent' : 'bg-sky-300'
+                      }`}
+                      style={{ width: `${width}%` }}
+                    />
+                  </div>
                 </div>
-                <div className="h-2 rounded bg-muted">
-                  <div
-                    className={`h-2 rounded ${
-                      you ? 'bg-accent' : 'bg-sky-300'
-                    }`}
-                    style={{ width: `${width}%` }}
-                  />
-                </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+            <p className="pt-1 text-xs text-muted-foreground">
+              You: {youSpeed.toFixed(2)} {speedUnit}
+            </p>
+          </div>
+        ) : null}
 
-        {result ? (
+        {comparisonView === 'table' ? (
           <div className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[28rem] text-left text-xs">
               <thead>
@@ -153,6 +183,18 @@ export function PaceResults({ result, unitLabel }: Props) {
                     </td>
                   </tr>
                 ))}
+                <tr className="border-t border-border bg-muted/30 font-medium text-accent">
+                  <td className="py-1.5 pr-2">You (predicted)</td>
+                  <td className="py-1.5 pr-2 tabular-nums">
+                    {formatDuration(result.predicted.totalSeconds)}
+                  </td>
+                  <td className="py-1.5 pr-2 tabular-nums">
+                    {formatPace(adjPace)} {paceUnit}
+                  </td>
+                  <td className="py-1.5 tabular-nums">
+                    {adjSpeed.toFixed(2)} {speedUnit}
+                  </td>
+                </tr>
               </tbody>
             </table>
           </div>
