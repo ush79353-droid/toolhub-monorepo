@@ -107,6 +107,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  ApftCalculator: lazyTool(() =>
+    import('@/tools/calculators/apft/ApftCalculator').then((mod) => ({
+      default: mod.ApftCalculator,
+    })),
+  ),
   ApriCalculator: lazyTool(() =>
     import('@/tools/calculators/apri/ApriCalculator').then((mod) => ({
       default: mod.ApriCalculator,

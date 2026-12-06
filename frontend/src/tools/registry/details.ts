@@ -29,6 +29,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   ApacheIiCalculator: () => import('@/tools/calculators/apache-ii/detail'),
   ApgarScoreCalculator: () =>
     import('@/tools/calculators/apgar-score/detail'),
+  ApftCalculator: () => import('@/tools/calculators/apft/detail'),
   ApriCalculator: () => import('@/tools/calculators/apri/detail'),
   ArmyBodyFatCalculator: () =>
     import('@/tools/calculators/army-body-fat/detail'),
