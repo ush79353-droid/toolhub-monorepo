@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Heat Loss Calculator
+
+Implemented `/tools/heat-loss-calculator` (`HeatLossCalculator`, catalog `6af46f16a27d8d1d4e990a6c`): H=Σ(U·A); Omni 54 W/K → 2160 W sample; tests 2/2; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Glass Weight Calculator
 
 Implemented `/tools/glass-weight-calculator` (`GlassWeightCalculator`, catalog `6af46f16a27d8d1d4e990a40`): density×volume×qty; annealed 2.5; Omni aquarium fixture; tests 2/2; active; **indexable false**. No FX.

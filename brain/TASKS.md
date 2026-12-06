@@ -1,6 +1,7 @@
 ﻿
 - [ ] **Follow-up:** Interactive browser QA for 53 Completed tools → re-classify VERIFIED_PERFECT → archive to `Tools/Archive/Perfectly_Developed/` (see `OMEGA-COMPLETED-FINAL-AUDIT-REPORT.md`).
 - [ ] Drain construction `Tools/Pending` batch (70 at session start) — continuous development until Pending=0.
+- [x] 2026-12-07 Heat Loss Calculator (`HeatLossCalculator`, `heat-loss-calculator`, `6af46f16a27d8d1d4e990a6c`) — H=Σ(U·A); tests 2/2; active; indexable false.
 - [x] 2026-12-07 Glass Weight Calculator (`GlassWeightCalculator`, `glass-weight-calculator`, `6af46f16a27d8d1d4e990a40`) — density×volume×qty; tests 2/2; active; indexable false.
 - [x] 2026-12-07 Furnace Size Calculator (`FurnaceSizeCalculator`, `furnace-size-calculator`, `6af46f16a27d8d1d4e990a6b`) — zone BTU min/max; tests 2/2; active; indexable false.
 - [x] 2026-12-07 French Drain Calculator (`FrenchDrainCalculator`, `french-drain-calculator`, `6af46f16a27d8d1d4e990a3f`) — gravel/pipe/fabric; tests 2/2; active; indexable false.
