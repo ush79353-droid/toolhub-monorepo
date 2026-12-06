@@ -160,6 +160,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   HandSanitizerCoronavirusCalculator: () =>
     import('@/tools/calculators/hand-sanitizer-coronavirus/detail'),
   HappinessCalculator: () => import('@/tools/calculators/happiness/detail'),
+  HeadCircumferencePercentileCalculator: () =>
+    import('@/tools/calculators/head-circumference-percentile/detail'),
   HsiCalculator: () => import('@/tools/calculators/hsi/detail'),
   IchScoreCalculator: () => import('@/tools/calculators/ich-score/detail'),
   IncidenceRateCalculator: () =>
