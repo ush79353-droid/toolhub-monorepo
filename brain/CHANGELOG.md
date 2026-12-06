@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Pea Gravel Calculator
+
+Implemented `/tools/pea-gravel-calculator` (`PeaGravelCalculator`, catalog `6af46f16a27d8d1d4e990a47`): ρ=1,788 kg/m³; 10×0.8×7.5 cm → 0.6 m³ / 1,072.8 kg; tests 2/2; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Metal Weight Calculator
 
 Implemented `/tools/metal-weight-calculator` (`MetalWeightCalculator`, catalog `6af46f16a27d8d1d4e990a46`): steel 7,860 kg/m³; plate fixture 39.3 kg; tests 2/2; active; **indexable false**. No FX.
