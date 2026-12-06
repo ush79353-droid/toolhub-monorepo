@@ -10406,3 +10406,8 @@ Screenshot-first Health tool (PediatricDoseCalculator, slug pediatric-dose-calcu
 ## 2026-12-07 — Pokémon GO Weight Loss Calculator
 - `PokemonGoWeightLossCalculator` on `/tools/pokmon-go-weight-loss-calculator`; ShapeSense 0% grade; Mongo `6af46f12a27d8d1d4e99038f`; commits `9bab41131`…`664978c38`.
 
+
+## 2026-12-07 — Radiation Dose Calculator
+
+Screenshot-first Health tool (RadiationDoseCalculator, slug radiation-dose-calculator, catalog 6af46f12a27d8d1d4e990393). Annual mrem sum; natural default 287; 100 mrem=1 mSv; US avg 361. Tests 6/6. Active; indexable false. Commits 6f506bace / 73d56a2a6 / 9febc0378 (+ registry via concurrent integration).
+
