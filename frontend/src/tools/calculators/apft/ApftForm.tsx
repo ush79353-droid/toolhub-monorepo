@@ -1,7 +1,7 @@
 'use client';
 
 import { ApftResults } from './ApftResults';
-import { APFT_RETIRED_NOTICE } from './scoring-tables';
+import { APFT_RETIRED_NOTE } from './scoring-tables';
 import type { ApftFieldErrors, ApftInput, ApftResult, Sex } from './types';
 
 const labelClass = 'mb-1.5 block text-[13px] font-medium text-accent';
@@ -26,7 +26,7 @@ export function ApftForm({ input, errors, result, onChange }: Props) {
   return (
     <div className="space-y-4">
       <p className="rounded-lg border border-amber-200/80 bg-amber-50/80 px-3 py-2.5 text-xs leading-relaxed text-amber-950">
-        <span className="font-semibold">Legacy test.</span> {APFT_RETIRED_NOTICE}{' '}
+        <span className="font-semibold">Legacy test.</span> {APFT_RETIRED_NOTE}{' '}
         Use for historical scores only; the ACFT and AFT are the current Army
         fitness tests.
       </p>

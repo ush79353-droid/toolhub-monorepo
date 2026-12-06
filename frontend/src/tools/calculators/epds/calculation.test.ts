@@ -101,7 +101,7 @@ describe('EPDS totals and bands', () => {
   });
 
   it('item 10 “Never” (index 3) does not flag self-harm', () => {
-    const input = { ...allMaxDistress(), item10: 3 };
+    const input = { ...allMaxDistress(), item10: 3 as const };
     assert.equal(item10SelfHarmConcern(input), false);
     const result = calculateEpds(input);
     assert.ok(result);
@@ -109,7 +109,7 @@ describe('EPDS totals and bands', () => {
   });
 
   it('item 10 “Hardly ever” flags self-harm even if total is low', () => {
-    const input = { ...allZeros(), item10: 2 };
+    const input = { ...allZeros(), item10: 2 as const };
     assert.equal(item10SelfHarmConcern(input), true);
     const result = calculateEpds(input);
     assert.ok(result);

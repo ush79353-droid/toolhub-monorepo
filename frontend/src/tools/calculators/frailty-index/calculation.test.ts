@@ -113,8 +113,8 @@ describe('Frailty validation', () => {
       deficitsMeasured: '99',
       questionnaire: {
         ...createEmptyQuestionnaire(),
-        cough: 'yes',
-        tired: 'no',
+        cough: 'yes' as const,
+        tired: 'no' as const,
       },
     };
     const merged = mergeInputCounts(input);

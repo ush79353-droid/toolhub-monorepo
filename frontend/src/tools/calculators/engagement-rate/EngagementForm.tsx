@@ -53,7 +53,7 @@ export function EngagementForm({
 
   const singleMode = input.mode !== 'average';
   const denLabel = singleMode
-    ? denominatorLabel(input.mode)
+    ? denominatorLabel(input.mode as Exclude<EngagementMode, 'average'>)
     : 'Reach';
 
   const sectionTitle =

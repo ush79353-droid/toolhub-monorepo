@@ -125,7 +125,7 @@ export function inputsEqual(a: CharlsonInput, b: CharlsonInput): boolean {
     a.renalDisease === b.renalDisease &&
     a.malignancy === b.malignancy &&
     a.leukemia === b.leukemia &&
-    a.lympoma === b.lymphoma &&
+    a.lymphoma === b.lymphoma &&
     a.aids === b.aids
   );
 }

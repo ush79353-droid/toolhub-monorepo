@@ -234,7 +234,6 @@ export function createDefaultPackage(
   partial?: Partial<PackageRow>
 ): PackageRow {
   return {
-    id: newPackageId(),
     name: 'Carton',
     length: '40',
     width: '30',

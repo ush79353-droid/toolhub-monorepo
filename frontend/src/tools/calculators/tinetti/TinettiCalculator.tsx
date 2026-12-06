@@ -95,11 +95,15 @@ export function TinettiCalculator({
           onChange={apply}
         />
         <CalculatorActionsBar
-          dirty={dirty}
-          onClear={handleClear}
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          shareText={metadata.title}
+          copyText={summary}
           onReload={handleReload}
-          shareSummary={summary}
-          shareDisabled={false}
+          onClear={handleClear}
+          clearDisabled={!dirty && !result}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
         />
       </div>
     </section>
