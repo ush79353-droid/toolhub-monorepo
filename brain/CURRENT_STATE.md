@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-06 Child-Pugh Calculator (Issued — Mongo DNS):** Module + registry (`ChildPughCalculator`, slug `child-pugh-calculator`). Modified INR Child–Pugh 5–15 → A/B/C; tests 5/5. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 FIB-4 Calculator (Issued — Mongo DNS):** Module + registry (`Fib4Calculator`, slug `fib-4-calculator`). Sterling FIB-4 + APRI×100 ULN40; tests 6/6. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 AST/ALT Ratio Calculator (Issued — Mongo DNS):** Module + registry (`AstAltRatioCalculator`, slug `ast-alt-ratio-calculator`). De Ritis AST÷ALT; tests 7/7. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 APRI Calculator (Issued — Mongo DNS):** Module + registry ready (`ApriCalculator`, slug `apri-calculator`). Formula Wai APRI; fixtures 110/40/110→2.5; tests 7/7. **Activation blocker:** Atlas `querySrv EBADRESP` — cannot read `_id` or run `tool:assign`. Re-run assign when Mongo DNS works. **indexable** preserve on assign.

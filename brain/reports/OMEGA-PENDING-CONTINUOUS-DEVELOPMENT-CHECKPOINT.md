@@ -1,20 +1,17 @@
 # OMEGA Pending Continuous Development Checkpoint
 
-- **Updated:** 2026-12-06
+- **Updated:** 2026-12-06 (Child-Pugh Issued)
 - **Initial Pending:** 10
-- **Pending now:** 7 (after FIB-4 claim→Issued)
+- **Pending:** 6
 - **Progress:** 0
 - **Completed:** 0
-- **Issued:** 3 — APRI, AST ALT Ratio, FIB-4 (all Mongo SRV DNS blockers after full module+registry+tests)
-- **Mongo:** still `querySrv EBADRESP`
-- **GitHub sync:** NONE
+- **Issued:** 4 (APRI, AST/ALT, FIB-4, Child-Pugh) — modules complete; Mongo SRV DNS blocks assign
+- **Mongo blocker:** `querySrv EBADRESP _mongodb._tcp.cluster0.pa6smuw.mongodb.net`
+- **GitHub:** NONE (local commits only)
+- **Next:** MELD / Maddrey / Lille / NAFLD / CDAI / Alzheimer's (rescan Pending)
 
-## Commit tips (local)
+## Resume instruction
 
-- APRI: `61e365205` … `55a0bc09f`
-- AST/ALT: `682adc127` … `a8a439a7d`
-- FIB-4: `9c9eb5701` UI, `a9d057bc8` engine, `5ec8962b8` tests, `b5fb4f3c7` registry (+ Brain next)
-
-## Remaining Pending folders
-
-Rescan `Tools/Pending` after each move. Expected remaining at this checkpoint write: Alzheimer's, CDAI, Child Pugh, Lille, Maddrey, MELD, NAFLD (FIB-4 leaving Progress→Issued).
+1. Rescan `Tools/Pending`.
+2. If Mongo DNS recovers, assign all Issued tools via `tool:assign` with live `_id`, preserve `indexable`, then move Issued→Completed when read-back passes.
+3. Otherwise continue module+registry+tests for remaining Pending, Issue each with the same Mongo blocker.

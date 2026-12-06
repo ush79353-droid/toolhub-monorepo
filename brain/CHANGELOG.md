@@ -1,3 +1,7 @@
+## 2026-12-06 — Child-Pugh Calculator (module ready; Mongo assign blocked)
+
+Implemented `/tools/child-pugh-calculator` (`ChildPughCalculator`): five radio domains; class A/B/C; 5/5 tests. **Issued:** Mongo Atlas SRV DNS blocks assign.
+
 ## 2026-12-06 — FIB-4 Calculator (module ready; Mongo assign blocked)
 
 Implemented `/tools/fib-4-calculator` (`Fib4Calculator`): Sterling FIB-4 + companion APRI (×100, ULN 40); platelet unit labels; 6/6 tests. **Issued:** Mongo Atlas SRV DNS blocks assign.
