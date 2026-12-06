@@ -1,4 +1,5 @@
-﻿> **2026-12-07 Ladder Angle:** `LadderAngleCalculator` / `ladder-angle-calculator` (`6af46f16a27d8d1d4e990a6e`). α=atan(R/B); 4:1 rule; tests 2/2; active; indexable false. Pending 34 (Landscape Rock next).
+﻿> **2026-12-07 Landscape Rock:** `LandscapeRockCalculator` / `landscape-rock-calculator` (`6af46f16a27d8d1d4e990a41`). V=A×d +10% waste; tests 2/2; active; indexable false. Pending 33 (Limestone next).
+> **2026-12-07 Ladder Angle:** `LadderAngleCalculator` / `ladder-angle-calculator` (`6af46f16a27d8d1d4e990a6e`). α=atan(R/B); 4:1 rule; tests 2/2; active; indexable false. Pending 34 (Landscape Rock next).
 > **2026-12-07 Hoop House:** `HoopHouseCalculator` / `hoop-house-calculator` (`6af46f16a27d8d1d4e990a6d`). gabled cover+heat loss; tests 2/2; active; indexable false. Pending 35 (Ladder Angle next).
 > **2026-12-07 Heat Loss:** `HeatLossCalculator` / `heat-loss-calculator` (`6af46f16a27d8d1d4e990a6c`). H=Σ(U·A); 54 W/K sample; tests 2/2; active; indexable false. Pending 36 (Hoop House next).
 > **2026-12-07 Glass Weight:** `GlassWeightCalculator` / `glass-weight-calculator` (`6af46f16a27d8d1d4e990a40`). density×volume×qty; tests 2/2; active; indexable false. Pending 37 (Heat Loss next).
