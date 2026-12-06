@@ -214,6 +214,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/pediatric-blood-transfusion-volume/detail'),
   PediatricBloodVolumeCalculator: () =>
     import('@/tools/calculators/pediatric-blood-volume/detail'),
+  PediatricDoseCalculator: () =>
+    import('@/tools/calculators/pediatric-dose/detail'),
   PediatricGfrCalculator: () =>
     import('@/tools/calculators/pediatric-gfr/detail'),
   QsofaScoreCalculator: () =>

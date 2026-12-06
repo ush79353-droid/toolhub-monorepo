@@ -124,6 +124,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PediatricBloodPressureCalculator',
   'PediatricBloodTransfusionVolumeCalculator',
   'PediatricBloodVolumeCalculator',
+  'PediatricDoseCalculator',
   'PediatricGfrCalculator',
   'QsofaScoreCalculator',
   'ReopeningCoronavirusCalculator',
