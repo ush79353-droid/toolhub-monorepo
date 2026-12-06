@@ -1,3 +1,4 @@
+- [x] 2026-12-07 TI-RADS Calculator (`TiradsCalculator`, `ti-rads-calculator`, `6af46f12a27d8d1d4e990394`) — ACR 2017; tests 7/7; active; indexable false.
 - [x] 2026-12-07 Issued queue clearance (36 MODULE_READY) — `tool:assign` via `connectDB` SRV fallback; `Tools/Issued` empty; Morse Fall Scale delivered.
 - [ ] Everyday Life Other pillar Mongo apply — catalog/hierarchy updated 2026-12-02 (465 tools → pillar Other + 23 sub-pillars). `categories:link --apply` blocked: localhost:27018 connection refused.
 - [x] Reusable `tools:activate` script 2026-12-02 — category and/or pillar flags; sub-pillars on by default. Loan Calculator dry run only (30 tools, not written).

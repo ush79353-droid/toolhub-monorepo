@@ -1,3 +1,11 @@
+## 2026-12-07 — TI-RADS Calculator
+
+Implemented `/tools/ti-rads-calculator` (`TiradsCalculator`, catalog `6af46f12a27d8d1d4e990394`): ACR TI-RADS 2017 (Tessler) composition/echogenicity/shape/margin radios + additive echogenic foci; TR1–TR5 with ACR FNA size chart text; score 1→TR2; tests 7/7; active; **indexable false**. No FX.
+
+## 2026-12-07 — Target Heart Rate Calculator
+
+Implemented `/tools/target-heart-rate-calculator` (`TargetHeartRateCalculator`, catalog `6af46f12a27d8d1d4e990387`): Karvonen target = resting + intensity×(220−age−resting); moderate–redline zones; age blank by default; tests 4/4; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Osteoporosis Risk Calculator
 
 Implemented `/tools/osteoporosis-risk-calculator` (`OsteoporosisRiskCalculator`, catalog `6af46f12a27d8d1d4e990370`): OST = 0.2×(weight kg − age); female teaching bands (PMC4301225); male numeric score only (USPSTF I for men); kg/lb; tests 14/14; active; **indexable false**. No FX.
