@@ -157,6 +157,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BloodSugarConverter,
     })),
   ),
+  CdaiCalculator: lazyTool(() =>
+    import('@/tools/calculators/cdai/CdaiCalculator').then((mod) => ({
+      default: mod.CdaiCalculator,
+    })),
+  ),
   CentorMcIsaacCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/centor-mcisaac/CentorMcIsaacCalculator'

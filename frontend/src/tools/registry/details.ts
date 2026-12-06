@@ -42,6 +42,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/berg-balance/detail'),
   BloodSugarConverter: () =>
     import('@/tools/calculators/blood-sugar-converter/detail'),
+  CdaiCalculator: () => import('@/tools/calculators/cdai/detail'),
   CentorMcIsaacCalculator: () =>
     import('@/tools/calculators/centor-mcisaac/detail'),
   ChildPughCalculator: () => import('@/tools/calculators/child-pugh/detail'),
