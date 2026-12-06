@@ -230,6 +230,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ChildPughCalculator,
     })),
   ),
+  CholesterolRatioCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/cholesterol-ratio/CholesterolRatioCalculator'
+    ).then((mod) => ({
+      default: mod.CholesterolRatioCalculator,
+    })),
+  ),
   CholesterolUnitsConverter: lazyTool(() =>
     import(
       '@/tools/calculators/cholesterol-units/CholesterolUnitsConverter'

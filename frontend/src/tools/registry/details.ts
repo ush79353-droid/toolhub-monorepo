@@ -61,6 +61,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   CharlsonComorbidityIndexCalculator: () =>
     import('@/tools/calculators/charlson/detail'),
   ChildPughCalculator: () => import('@/tools/calculators/child-pugh/detail'),
+  CholesterolRatioCalculator: () =>
+    import('@/tools/calculators/cholesterol-ratio/detail'),
   CholesterolUnitsConverter: () =>
     import('@/tools/calculators/cholesterol-units/detail'),
   CircadianRhythmCalculator: () =>
