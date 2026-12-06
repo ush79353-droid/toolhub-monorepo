@@ -22,6 +22,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.A1cHemoglobinCalculator,
     })),
   ),
+  AcTonnageCalculator: lazyTool(() =>
+    import('@/tools/calculators/ac-tonnage/AcTonnageCalculator').then((mod) => ({
+      default: mod.AcTonnageCalculator,
+    })),
+  ),
   AcftCalculator: lazyTool(() =>
     import('@/tools/calculators/acft/AcftCalculator').then((mod) => ({
       default: mod.AcftCalculator,

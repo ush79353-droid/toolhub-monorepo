@@ -2,6 +2,7 @@ const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export const APPROVED_COMPONENT_KEYS = [
   'A1cHemoglobinCalculator',
+  'AcTonnageCalculator',
   'AcftCalculator',
   'AftCalculator',
   'AhiCalculator',

@@ -4,6 +4,7 @@ import { isRegisteredComponentKey, type RegisteredComponentKey } from './keys';
 const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: ToolPageDetail }>> = {
   A1cHemoglobinCalculator: () =>
     import('@/tools/calculators/a1c-hemoglobin/detail'),
+  AcTonnageCalculator: () => import('@/tools/calculators/ac-tonnage/detail'),
   AcftCalculator: () => import('@/tools/calculators/acft/detail'),
   AftCalculator: () => import('@/tools/calculators/aft/detail'),
   AhiCalculator: () =>
