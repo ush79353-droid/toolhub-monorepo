@@ -1010,6 +1010,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'NopatCalculator',
   'NpvCalculator',
   'OnlineMarketingConversionCalculator',
+  'OneRepMaxCalculator',
   'OperatingAssetTurnoverCalculator',
   'OptimalHedgeRatioCalculator',
   'OptimalPriceCalculator',

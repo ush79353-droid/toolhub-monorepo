@@ -5803,6 +5803,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.OnlineMarketingConversionCalculator,
     })),
   ),
+  OneRepMaxCalculator: lazyTool(() =>
+    import('@/tools/calculators/one-rep-max/OneRepMaxCalculator').then(
+      (mod) => ({
+        default: mod.OneRepMaxCalculator,
+      }),
+    ),
+  ),
   OperatingAssetTurnoverCalculator: lazyTool(() =>
     import('@/tools/calculators/operating-asset-turnover/OperatingAssetTurnoverCalculator').then((mod) => ({
       default: mod.OperatingAssetTurnoverCalculator,

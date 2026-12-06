@@ -1535,6 +1535,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/npv/detail'),
   OnlineMarketingConversionCalculator: () =>
     import('@/tools/calculators/online-marketing-conversion/detail'),
+  OneRepMaxCalculator: () => import('@/tools/calculators/one-rep-max/detail'),
   OperatingAssetTurnoverCalculator: () =>
     import('@/tools/calculators/operating-asset-turnover/detail'),
   OptimalHedgeRatioCalculator: () =>
