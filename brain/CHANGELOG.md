@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Spindle Speed Calculator
+
+Implemented `/tools/spindle-speed-calculator` (`SpindleSpeedCalculator`, catalog `6af46f17a27d8d1d4e990a8b`): Nₛ=1000·V/(π·D); linked feed rate; tests 2/2; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Siding Calculator
 
 Implemented `/tools/siding-calculator` (`SidingCalculator`, catalog `6af46f16a27d8d1d4e990a75`): wall/gable gross − openings × (1+waste%); tests 2/2; active; **indexable false**. No FX.

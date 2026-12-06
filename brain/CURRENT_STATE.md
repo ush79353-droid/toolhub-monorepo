@@ -1,4 +1,5 @@
-﻿> **2026-12-07 Siding:** `SidingCalculator` / `siding-calculator` (`6af46f16a27d8d1d4e990a75`). Wall/gable net area + 5% waste; tests 2/2; active; indexable false. Pending 61.
+﻿> **2026-12-07 Spindle Speed:** `SpindleSpeedCalculator` / `spindle-speed-calculator` (`6af46f17a27d8d1d4e990a8b`). Nₛ=1000V/(πD); linked feed; tests 2/2; active; indexable false. Pending 60.
+> **2026-12-07 Siding:** `SidingCalculator` / `siding-calculator` (`6af46f16a27d8d1d4e990a75`). Wall/gable net area + 5% waste; tests 2/2; active; indexable false. Pending 61.
 > **2026-12-07 Shiplap:** `ShiplapCalculator` / `shiplap-calculator` (`6af46f16a27d8d1d4e990a74`). Boards ceil(area/board); openings + 5% waste; tests 2/2; active; indexable false. Pending 62.
 > **2026-12-07 Rivet Size:** `RivetSizeCalculator` / `rivet-size-calculator` (`6af46f17a27d8d1d4e990a8a`). Omni D_min/chart/hole; tests 4/4; active; indexable false. Pending 63.
 > **2026-12-07 Ramp Slope:** `RampSlopeCalculator` / `ramp-calculator` (`6af46f16a27d8d1d4e990a73`). ADA 1:12/15/20; dog-leg/switchback; tests 3/3; active; indexable false. Pending 64.

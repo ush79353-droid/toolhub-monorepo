@@ -1,17 +1,17 @@
 ﻿# OMEGA Pending Development — Mid-Session Status
 
-- **As of:** 2026-12-07 (continuation after context compaction)
-- **Pending remaining:** 62
+- **As of:** 2026-12-07
+- **Pending remaining:** 60
 - **Progress:** 0
-- **Completed (queue):** 37
-- **Issued:** 1 (Beam Load Quiz — not requeued)
-- **GitHub sync:** NONE (local commits only)
-- **Last HEAD:** 2741a2f73
+- **Completed (queue):** 39
+- **Issued:** 1 (Beam Load Quiz)
+- **GitHub sync:** NONE
+- **Last HEAD:** 48cd83ef5
 
-## Delivered in this continuation segment
-Pitch Diameter, Plywood, Punch Force, Ramp Slope, Rivet Size, Shiplap
+## Delivered this continuation (8)
+Pitch Diameter, Plywood, Punch Force, Ramp Slope, Rivet Size, Shiplap, Siding, Spindle Speed
 
 ## Next
-Construction Siding Calculator
+Construction Square Yard Calculator
 
-Mission continues until Pending=0 and Progress=0.
+Continue until Pending=0 and Progress=0.
