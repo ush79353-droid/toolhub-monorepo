@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Siding Calculator
+
+Implemented `/tools/siding-calculator` (`SidingCalculator`, catalog `6af46f16a27d8d1d4e990a75`): wall/gable gross − openings × (1+waste%); tests 2/2; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Shiplap Calculator
 
 Implemented `/tools/shiplap-calculator` (`ShiplapCalculator`, catalog `6af46f16a27d8d1d4e990a74`): board count = ceil(area/boardArea) with openings and optional 5% waste; expandable PKR costs; tests 2/2; active; **indexable false**. No FX.
