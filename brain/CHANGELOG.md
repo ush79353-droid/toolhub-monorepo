@@ -1,3 +1,7 @@
+## 2026-12-06 — MELD Calculator (module ready; Mongo assign blocked)
+
+Implemented `/tools/meld-calculator` (`MeldCalculator`): legacy original MELD + 2016 MELD-Na; lab floors/caps; historical 90-day mortality bands; educational not OPTN 3.0; 5/5 tests. **Issued:** Mongo Atlas SRV DNS blocks assign.
+
 ## 2026-12-06 — Child-Pugh Calculator (module ready; Mongo assign blocked)
 
 Implemented `/tools/child-pugh-calculator` (`ChildPughCalculator`): five radio domains; class A/B/C; 5/5 tests. **Issued:** Mongo Atlas SRV DNS blocks assign.
