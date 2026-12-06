@@ -1,3 +1,5 @@
+﻿
+- [ ] **Follow-up:** Interactive browser QA for 53 Completed tools → re-classify VERIFIED_PERFECT → archive to `Tools/Archive/Perfectly_Developed/` (see `OMEGA-COMPLETED-FINAL-AUDIT-REPORT.md`).
 - [x] 2026-12-07 Time Of Death Calculator (`TimeOfDeathCalculator`, `time-of-death-calculator`, `6af46f12a27d8d1d4e990390`) — Glaister; tests 6/6; active; indexable false.
 - [x] 2026-12-07 VLDL Calculator (`VldlCalculator`, `vldl-calculator`, `6af46f12a27d8d1d4e990381`) — Friedewald + Wilson; tests 4/4; active; indexable false.
 - [x] 2026-12-07 Tinetti Calculator (`TinettiCalculator`, `tinetti-calculator`, `6af46f12a27d8d1d4e990371`) — POMA; tests 4/4; active; indexable false.
@@ -1664,3 +1666,4 @@ _No code implementation tasks currently active (TOOL-811 Creatinine Clearance mo
 - componentKey: `RuleOf72Calculator`
 - Mongo: `6af46f10a27d8d1d4e9901bc` (isDeveloped/isActive true; indexable false)
 - Commits: UI `05cd36a8`, engine `fe742ea5`, reg (this commit)
+
