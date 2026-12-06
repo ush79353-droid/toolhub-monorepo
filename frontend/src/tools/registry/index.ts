@@ -5234,6 +5234,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CapmCalculator,
     })),
   ),
+  CarbonEquivalentCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/carbon-equivalent/CarbonEquivalentCalculator'
+    ).then((mod) => ({
+      default: mod.CarbonEquivalentCalculator,
+    })),
+  ),
   CarpetCalculator: lazyTool(() =>
     import('@/tools/calculators/carpet/CarpetCalculator').then((mod) => ({
       default: mod.CarpetCalculator,
