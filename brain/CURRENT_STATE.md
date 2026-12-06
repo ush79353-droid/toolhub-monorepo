@@ -1,4 +1,5 @@
-﻿> **2026-12-07 Lumber Weight:** `LumberWeightCalculator` / `lumber-weight-calculator` (`6af46f16a27d8d1d4e990a45`). Alder 448.5 kg/m³; tests 2/2; active; indexable false. Pending 29 (Metal Weight next).
+﻿> **2026-12-07 Metal Weight:** `MetalWeightCalculator` / `metal-weight-calculator` (`6af46f16a27d8d1d4e990a46`). steel 7860; plate 39.3 kg; tests 2/2; active; indexable false. Pending 28 (Pea Gravel next).
+> **2026-12-07 Lumber Weight:** `LumberWeightCalculator` / `lumber-weight-calculator` (`6af46f16a27d8d1d4e990a45`). Alder 448.5 kg/m³; tests 2/2; active; indexable false. Pending 29 (Metal Weight next).
 > **2026-12-07 Lumber:** `LumberCalculator` / `lumber-calculator` (`6af46f16a27d8d1d4e990a44`). Omni 0.3 m³ FAQ; tests 2/2; active; indexable false. Pending 30 (Lumber Weight next).
 > **2026-12-07 Log Weight:** `LogWeightCalculator` / `log-weight-calculator` (`6af46f16a27d8d1d4e990a43`). Huber; Alder 736.8; tests 3/3; active; indexable false. Pending 31 (Lumber next).
 > **2026-12-07 Limestone:** `LimestoneCalculator` / `limestone-calculator` (`6af46f16a27d8d1d4e990a42`). crushed 2410 kg/m³; Omni 7953 kg; tests 2/2; active; indexable false. Pending 32 (Log Weight next).

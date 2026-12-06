@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Metal Weight Calculator
+
+Implemented `/tools/metal-weight-calculator` (`MetalWeightCalculator`, catalog `6af46f16a27d8d1d4e990a46`): steel 7,860 kg/m³; plate fixture 39.3 kg; tests 2/2; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Lumber Weight Calculator
 
 Implemented `/tools/lumber-weight-calculator` (`LumberWeightCalculator`, catalog `6af46f16a27d8d1d4e990a45`): air-dry Alder 448.5 kg/m³; tests 2/2; active; **indexable false**. No FX.
