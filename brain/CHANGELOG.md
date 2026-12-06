@@ -10299,3 +10299,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 - Module `gad-7/` + `Gad7Calculator`; Spitzer bands 5/10/15; tests 9/9.
 - Mongo blocked ? Issued MODULE_READY.
 
+
+## 2026-12-06 — Gout Diagnosis Calculator (Issued)
+
+- Module `gout-diagnosis/` + `GoutDiagnosisCalculator`; Janssens score; tests pass.
+- Mongo blocked ? Issued MODULE_READY.
+
