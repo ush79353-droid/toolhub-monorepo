@@ -634,6 +634,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HsiCalculator,
     })),
   ),
+  IqPercentileCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/iq-percentile/IqPercentileCalculator'
+    ).then((mod) => ({
+      default: mod.IqPercentileCalculator,
+    })),
+  ),
   IchScoreCalculator: lazyTool(() =>
     import('@/tools/calculators/ich-score/IchScoreCalculator').then((mod) => ({
       default: mod.IchScoreCalculator,
