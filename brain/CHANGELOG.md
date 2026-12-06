@@ -10256,3 +10256,10 @@ A campaign turn held by a published or approved draft now starts the next queued
 - Short/long LQ BED + EQD2; cGy?Gy; tests 6/6.
 - Mongo assign blocked ? Issued MODULE_READY.
 
+
+## 2026-12-06 — Cholesterol Ratio Calculator (Issued)
+
+- Module `cholesterol-ratio/` + `CholesterolRatioCalculator`.
+- NCBI 38.67/88.57; TG/HDL mmol checkbox; tests 4/4.
+- Mongo blocked ? Issued MODULE_READY.
+
