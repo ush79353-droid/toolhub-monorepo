@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Aluminum Weight Calculator
+
+Implemented `/tools/aluminum-weight-calculator` (`AluminumWeightCalculator`, catalog `6af46f16a27d8d1d4e990a36`): Omni alloy densities × shape volumes × pieces; plate fixture ≈51 kg; tests 3/3; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Air Conditioner Room Size Calculator
 
 Implemented `/tools/air-conditioner-btu-calculator` (`AirConditionerRoomSizeCalculator`, catalog `6af46f16a27d8d1d4e990a61`): ENERGY STAR room-AC chart → BTU/h and W; purchase vs check modes; tests 6/6; active; **indexable false**. No FX. Catalog name updated to Room Size; slug preserved.
