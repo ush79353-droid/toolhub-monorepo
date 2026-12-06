@@ -6320,6 +6320,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  PeaGravelCalculator: lazyTool(() =>
+    import('@/tools/calculators/pea-gravel/PeaGravelCalculator').then((mod) => ({
+      default: mod.PeaGravelCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
