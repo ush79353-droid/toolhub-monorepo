@@ -6158,6 +6158,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.WallpaperCalculator,
     })),
   ),
+  DiyShedCostCalculator: lazyTool(() =>
+    import('@/tools/calculators/diy-shed-cost/DiyShedCostCalculator').then(
+      (mod) => ({
+        default: mod.DiyShedCostCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
