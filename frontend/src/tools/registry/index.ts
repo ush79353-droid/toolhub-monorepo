@@ -39,6 +39,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  AirForcePtCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/air-force-pt/AirForcePtCalculator'
+    ).then((mod) => ({
+      default: mod.AirForcePtCalculator,
+    })),
+  ),
   AldreteScoreCalculator: lazyTool(() =>
     import('@/tools/calculators/aldrete-score/AldreteScoreCalculator').then(
       (mod) => ({

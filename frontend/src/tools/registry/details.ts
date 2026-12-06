@@ -8,6 +8,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   AftCalculator: () => import('@/tools/calculators/aft/detail'),
   AhiCalculator: () =>
     import('@/tools/calculators/ahi-apnea-hypopnea/detail'),
+  AirForcePtCalculator: () =>
+    import('@/tools/calculators/air-force-pt/detail'),
   AfterTaxCostOfDebtCalculator: () =>
     import('@/tools/calculators/after-tax-cost-of-debt/detail'),
   AldreteScoreCalculator: () =>
