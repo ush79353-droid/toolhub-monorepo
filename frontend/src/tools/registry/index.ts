@@ -27,6 +27,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AcftCalculator,
     })),
   ),
+  AftCalculator: lazyTool(() =>
+    import('@/tools/calculators/aft/AftCalculator').then((mod) => ({
+      default: mod.AftCalculator,
+    })),
+  ),
   AhiCalculator: lazyTool(() =>
     import('@/tools/calculators/ahi-apnea-hypopnea/AhiCalculator').then(
       (mod) => ({

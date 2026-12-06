@@ -1,6 +1,7 @@
 export const APPROVED_COMPONENT_KEYS = [
   'A1cHemoglobinCalculator',
   'AcftCalculator',
+  'AftCalculator',
   'AhiCalculator',
   'AfterTaxCostOfDebtCalculator',
   'AldreteScoreCalculator',
@@ -1746,6 +1747,7 @@ export function isApprovedComponentKey(key: string): key is ApprovedComponentKey
 export const REGISTERED_COMPONENT_KEYS = [
   'A1cHemoglobinCalculator',
   'AcftCalculator',
+  'AftCalculator',
   'AhiCalculator',
   'AfterTaxCostOfDebtCalculator',
   'AldreteScoreCalculator',

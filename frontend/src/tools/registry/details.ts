@@ -5,6 +5,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   A1cHemoglobinCalculator: () =>
     import('@/tools/calculators/a1c-hemoglobin/detail'),
   AcftCalculator: () => import('@/tools/calculators/acft/detail'),
+  AftCalculator: () => import('@/tools/calculators/aft/detail'),
   AhiCalculator: () =>
     import('@/tools/calculators/ahi-apnea-hypopnea/detail'),
   AfterTaxCostOfDebtCalculator: () =>
