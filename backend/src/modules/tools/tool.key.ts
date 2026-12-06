@@ -1066,6 +1066,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PunchForceCalculator',
   'RampSlopeCalculator',
   'RivetSizeCalculator',
+  'ShiplapCalculator',
   'PartiallyAmortizedLoanCalculator',
   'ParacetamolDosageCalculator',
   'PaydayLoanCalculator',

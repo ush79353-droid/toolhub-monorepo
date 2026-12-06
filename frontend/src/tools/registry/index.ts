@@ -6112,6 +6112,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  ShiplapCalculator: lazyTool(() =>
+    import('@/tools/calculators/shiplap/ShiplapCalculator').then((mod) => ({
+      default: mod.ShiplapCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
