@@ -1,3 +1,6 @@
+## 2026-12-07 â€” Noise Pollution Calculator (Maximal Exposure Time)
+
+Implemented `/tools/noise-pollution-calculator-maximal-exposure-time` (`NoisePollutionCalculator`, catalog `6af46f12a27d8d1d4e99038e`): NIOSH REL T=8Ã—2^((85âˆ’L)/3); blank dBA input; h/m/s output; documented screenshot 95 dBâ†’2 h mismatch vs NIOSH; tests 9/9; active; **indexable false**. No FX.
 ## 2026-12-07 â€” Navy PRT Calculator
 
 Implemented `/tools/navy-prt-calculator` (`NavyPrtCalculator`, catalog `6af46f12a27d8d1d4e99037a`): Guide 5 JUN 2021 push-up / forearm plank / cardio (1.5-mi run, 500-yd swim, 450-m swim, 2-km row) with altitude tables; composite /300; tests 10/10; active; **indexable false**. No FX.
@@ -10253,118 +10256,118 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 - `dudit-calculator` / `DuditCalculator` / `6af46f12a27d8d1d4e9902fc`. Berman cuts â‰¥6 M / â‰¥2 F; â‰¥25 dependence. `203347b2`/`8e05f32c`/(integ).
 
-## 2026-12-06 — Charlson Comorbidity Index Calculator (Issued)
+## 2026-12-06 ï¿½ Charlson Comorbidity Index Calculator (Issued)
 
 - Module `frontend/src/tools/calculators/charlson/` + registry key `CharlsonComorbidityIndexCalculator`.
-- Age-adjusted CCI teaching weights; S10 = 0.983^(exp(0.9×CCI)); tests 1/1.
+- Age-adjusted CCI teaching weights; S10 = 0.983^(exp(0.9ï¿½CCI)); tests 1/1.
 - Mongo `tool:assign` blocked (`querySrv EBADRESP`) ? Issued MODULE_READY.
 
 
-## 2026-12-06 — BED Calculator (Issued)
+## 2026-12-06 ï¿½ BED Calculator (Issued)
 
 - Module `frontend/src/tools/calculators/bed/` + `BedCalculator` / `bed-calculator`.
 - Short/long LQ BED + EQD2; cGy?Gy; tests 6/6.
 - Mongo assign blocked ? Issued MODULE_READY.
 
 
-## 2026-12-06 — Cholesterol Ratio Calculator (Issued)
+## 2026-12-06 ï¿½ Cholesterol Ratio Calculator (Issued)
 
 - Module `cholesterol-ratio/` + `CholesterolRatioCalculator`.
 - NCBI 38.67/88.57; TG/HDL mmol checkbox; tests 4/4.
 - Mongo blocked ? Issued MODULE_READY.
 
 
-## 2026-12-06 — PHQ-2 Depression Screening (Issued)
+## 2026-12-06 ï¿½ PHQ-2 Depression Screening (Issued)
 
 - Module `phq-2/` + `Phq2Calculator`; Kroenke 2003 threshold =3; tests 8/8.
 - Mongo blocked ? Issued MODULE_READY.
 
 
-## 2026-12-06 — Dog Walking Benefits Calculator (Issued)
+## 2026-12-06 ï¿½ Dog Walking Benefits Calculator (Issued)
 
 - Module `dog-walking/` + `DogWalkingBenefitsCalculator`; Compendium METs; tests 6/6.
 - Mongo blocked ? Issued MODULE_READY.
 
 
-## 2026-12-06 — EPDS Calculator (Issued)
+## 2026-12-06 ï¿½ EPDS Calculator (Issued)
 
 - Module `epds/` + `EpdsCalculator`; Cox 1987; =13 band; tests 11/11.
 - Mongo blocked ? Issued MODULE_READY.
 
 
-## 2026-12-06 — Frailty Index Calculator (Issued)
+## 2026-12-06 ï¿½ Frailty Index Calculator (Issued)
 
 - Module `frailty-index/` + `FrailtyIndexCalculator`; Rockwood FI; tests 10/10.
 - Mongo blocked ? Issued MODULE_READY.
 
 
-## 2026-12-06 — Frailty Index Calculator (Issued)
+## 2026-12-06 ï¿½ Frailty Index Calculator (Issued)
 
 - Module `frailty-index/` + `FrailtyIndexCalculator`; Rockwood FI; tests 10/10.
 - Mongo blocked ? Issued MODULE_READY.
 
 
-## 2026-12-06 — GAD-7 Calculator (Issued)
+## 2026-12-06 ï¿½ GAD-7 Calculator (Issued)
 
 - Module `gad-7/` + `Gad7Calculator`; Spitzer bands 5/10/15; tests 9/9.
 - Mongo blocked ? Issued MODULE_READY.
 
 
-## 2026-12-06 — Gout Diagnosis Calculator (Issued)
+## 2026-12-06 ï¿½ Gout Diagnosis Calculator (Issued)
 
 - Module `gout-diagnosis/` + `GoutDiagnosisCalculator`; Janssens score; tests pass.
 - Mongo blocked ? Issued MODULE_READY.
 
 
-## 2026-12-06 — Happiness Calculator (Issued)
+## 2026-12-06 ï¿½ Happiness Calculator (Issued)
 
 - Module `happiness/` + `HappinessCalculator`; SHS; tests 9/9.
 - Mongo blocked ? Issued MODULE_READY.
 
 
-## 2026-12-06 — Head Circumference Percentile Calculator (Issued)
+## 2026-12-06 ï¿½ Head Circumference Percentile Calculator (Issued)
 
 - Module `head-circumference-percentile/` WHO/CDC LMS; tests pass.
 - Mongo blocked ? Issued MODULE_READY.
 
 
-## 2026-12-06 — Height Percentile Calculator (Issued)
+## 2026-12-06 ï¿½ Height Percentile Calculator (Issued)
 
 - Module `height-percentile/` WHO LHFA LMS; tests pass.
 - Mongo blocked ? Issued MODULE_READY.
 
 
-## 2026-12-06 — Hot Car Calculator (Issued)
+## 2026-12-06 ï¿½ Hot Car Calculator (Issued)
 
 - Module `hot-car/` + `HotCarCalculator`; McLaren/Null; tests 8/8.
 - Mongo blocked ? Issued MODULE_READY.
 
 
-## 2026-12-06 — IQ Percentile Calculator (Issued)
+## 2026-12-06 ï¿½ IQ Percentile Calculator (Issued)
 
 - Module `iq-percentile/` + `IqPercentileCalculator`; tests 16/16.
 - Mongo blocked ? Issued MODULE_READY.
 
 
-## 2026-12-06 — LDL Calculator (Issued)
+## 2026-12-06 ï¿½ LDL Calculator (Issued)
 
 - Module `ldl/` + `LdlCalculator`; Friedewald + Martin/Hopkins; tests pass.
 - Mongo blocked ? Issued MODULE_READY.
 
 
-## 2026-12-07 — Medical Radiation Calculator (Issued)
+## 2026-12-07 ï¿½ Medical Radiation Calculator (Issued)
 
 - Module `medical-radiation/` + `MedicalRadiationCalculator`; tests 6/6.
 - Mongo blocked ? Issued MODULE_READY.
 
 
-## 2026-12-07 — Metabolic Syndrome Calculator (Issued)
+## 2026-12-07 ï¿½ Metabolic Syndrome Calculator (Issued)
 
 - Module `metabolic-syndrome/` + `MetabolicSyndromeCalculator`; ATP III; tests pass.
 - Mongo blocked ? Issued MODULE_READY.
 
 
-## 2026-12-07 — Morse Fall Scale Calculator (Issued)
+## 2026-12-07 ï¿½ Morse Fall Scale Calculator (Issued)
 
 - Module `morse-fall-scale/` + `MorseFallScaleCalculator`; Morse 1989; tests 13/13.
 - Mongo blocked ? Issued MODULE_READY.

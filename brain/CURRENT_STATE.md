@@ -1,4 +1,5 @@
 > **2026-12-07 Morse Fall Scale Calculator (Issued — Mongo DNS):** `MorseFallScaleCalculator`; tests 13/13. **Assign blocked:** Atlas SRV DNS.
+> **2026-12-07 Noise Pollution Calculator:** `NoisePollutionCalculator` / `noise-pollution-calculator-maximal-exposure-time` (`6af46f12a27d8d1d4e99038e`). NIOSH 85 dBA/3 dB; tests 9/9; active; indexable false.
 > **2026-12-07 Navy PRT Calculator:** `NavyPrtCalculator` / `navy-prt-calculator` (`6af46f12a27d8d1d4e99037a`). Guide 5 JUN 2021 tables; tests 10/10; active; indexable false.
 > **2026-12-07 Issued queue cleared (36):** All MODULE_READY Issued tools assigned via `connectDB` SRV fallback (`tool:assign` + read-back 37/37 incl. Morse). `Tools/Issued` = 0. Indexable preserved false. Reports: `OMEGA-ISSUED-RESOLUTION-*`.
 > **2026-12-07 Morse Fall Scale Calculator:** `MorseFallScaleCalculator` / `morse-fall-scale-calculator` (`6af46f12a27d8d1d4e99036f`). AHRQ bands 0–24/25–45/>45; tests 11/11; active; indexable false.
