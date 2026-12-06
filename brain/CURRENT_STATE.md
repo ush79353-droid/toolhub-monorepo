@@ -1,4 +1,5 @@
-﻿> **2026-12-07 Radiation Dose Calculator:** `RadiationDoseCalculator` / `radiation-dose-calculator` (`6af46f12a27d8d1d4e990393`). Annual mrem sum baseline 287; tests 6/6; active; indexable false.
+﻿> **2026-12-07 SAAG Calculator:** `SaagCalculator` / `saag-calculator-serum-ascites-albumin-gradient` (`6af46f12a27d8d1d4e990380`). SAAG≥1.1 high; tests 6/6; active; indexable false.
+> **2026-12-07 Radiation Dose Calculator:** `RadiationDoseCalculator` / `radiation-dose-calculator` (`6af46f12a27d8d1d4e990393`). Annual mrem sum baseline 287; tests 6/6; active; indexable false.
 > **2026-12-07 Pokémon GO Weight Loss:** `PokemonGoWeightLossCalculator` / `pokmon-go-weight-loss-calculator` (`6af46f12a27d8d1d4e99038f`). ShapeSense flat kcal; 7700 kcal/kg; tests 4/4; active; indexable false.
 > **2026-12-07 Pediatric Epinephrine Dose:** `PediatricEpinephrineCalculator` / `pediatric-epinephrine-dose-calculator` (`6af46f12a27d8d1d4e990383`). PALS/NRP teaching rates; ET max AHA 2.5 mg (Omni 10 mg discrepancy documented); tests 8/8; active; indexable false.
 > **2026-12-07 Pediatric Dose Calculator:** `PediatricDoseCalculator` / `pediatric-dose-calculator` (`6af46f12a27d8d1d4e990382`). Omni liquid mL formulas (mg/kg/day|/kg/dose|/day|/dose); tests 8/8; active; indexable false.
@@ -1703,6 +1704,7 @@
 - **Profitability Index Calculator (`/tools/profitability-index-calculator`):** Live client-side PI calculator (`componentKey: 'ProfitabilityIndexCalculator'`, catalog `6af46f0fa27d8d1d4e9900b2`). Initial investment + PV of future cash flow → PI = PV ÷ investment; compact interpretation (PI >, =, < 1). Optional “PV unknown” tip (no invented cash-flow schedule). Denomination currency (PKR). Omega UI. `isDeveloped`/`isActive`/`indexable` true; embed on.
 
 - **Rule of 72 Calculator (/tools/rule-of-72-calculator):** Live client-side doubling estimator (componentKey: 'RuleOf72Calculator', catalog 6af46f10a27d8d1d4e9901bc). Bidirectional Increase %/period ? Doubling time periods via Rule of 72; exact compound comparison; no FX. Activated; **`indexable` left false**. Example: **8%** ? **9** periods.
+
 
 
 
