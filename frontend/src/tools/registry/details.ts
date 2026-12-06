@@ -1615,6 +1615,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   PlywoodCalculator: () => import('@/tools/calculators/plywood/detail'),
   PunchForceCalculator: () =>
     import('@/tools/calculators/punch-force/detail'),
+  RampSlopeCalculator: () =>
+    import('@/tools/calculators/ramp-slope/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>

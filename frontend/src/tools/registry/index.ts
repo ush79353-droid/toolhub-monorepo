@@ -6098,6 +6098,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  RampSlopeCalculator: lazyTool(() =>
+    import('@/tools/calculators/ramp-slope/RampSlopeCalculator').then(
+      (mod) => ({
+        default: mod.RampSlopeCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
