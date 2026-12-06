@@ -6220,6 +6220,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  FireGlassCalculator: lazyTool(() =>
+    import('@/tools/calculators/fire-glass/FireGlassCalculator').then(
+      (mod) => ({
+        default: mod.FireGlassCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
