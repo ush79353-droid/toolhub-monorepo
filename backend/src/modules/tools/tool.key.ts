@@ -11,6 +11,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'AirForcePtCalculator',
   'AfterTaxCostOfDebtCalculator',
   'AldreteScoreCalculator',
+  'AluminumWeightCalculator',
   'AlzheimersLifeExpectancyCalculator',
   'AnnuityCalculator',
   'AnnuityPayoutCalculator',

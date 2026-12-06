@@ -72,6 +72,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  AluminumWeightCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/aluminum-weight/AluminumWeightCalculator'
+    ).then((mod) => ({
+      default: mod.AluminumWeightCalculator,
+    })),
+  ),
   AlzheimersLifeExpectancyCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/alzheimers-life-expectancy/AlzheimersLifeExpectancyCalculator'

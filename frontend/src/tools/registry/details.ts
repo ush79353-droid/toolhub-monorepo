@@ -19,6 +19,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/after-tax-cost-of-debt/detail'),
   AldreteScoreCalculator: () =>
     import('@/tools/calculators/aldrete-score/detail'),
+  AluminumWeightCalculator: () =>
+    import('@/tools/calculators/aluminum-weight/detail'),
   AlzheimersLifeExpectancyCalculator: () =>
     import('@/tools/calculators/alzheimers-life-expectancy/detail'),
   AltmanZScoreCalculator: () =>
