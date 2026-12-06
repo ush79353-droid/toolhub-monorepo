@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Rivet Size Calculator
+
+Implemented `/tools/rivet-size-calculator` (`RivetSizeCalculator`, catalog `6af46f17a27d8d1d4e990a8a`): Omni D_min=3·t_max, standard shank chart, closing-head allowance, hole min/max; tests 4/4; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Ramp Slope Calculator
 
 Implemented `/tools/ramp-calculator` (`RampSlopeCalculator`, catalog `6af46f16a27d8d1d4e990a73`): ADA-style 1:12/1:15/1:20 + custom; straight/dog-leg/switchback; tests 3/3; active; **indexable false**. No FX.
