@@ -6170,6 +6170,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DrywallCalculator,
     })),
   ),
+  EpoxyCalculator: lazyTool(() =>
+    import('@/tools/calculators/epoxy/EpoxyCalculator').then((mod) => ({
+      default: mod.EpoxyCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
