@@ -10287,3 +10287,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 - Module `frailty-index/` + `FrailtyIndexCalculator`; Rockwood FI; tests 10/10.
 - Mongo blocked ? Issued MODULE_READY.
 
+
+## 2026-12-06 — Frailty Index Calculator (Issued)
+
+- Module `frailty-index/` + `FrailtyIndexCalculator`; Rockwood FI; tests 10/10.
+- Mongo blocked ? Issued MODULE_READY.
+

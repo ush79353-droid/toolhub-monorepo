@@ -1,4 +1,5 @@
 > **2026-12-06 Frailty Index Calculator (Issued — Mongo DNS):** `FrailtyIndexCalculator` / `frailty-index-calculator`. Rockwood FI; tests 10/10. **Assign blocked:** Atlas SRV DNS.
+> **2026-12-06 Frailty Index Calculator (Issued — Mongo DNS):** `FrailtyIndexCalculator` / `frailty-index-calculator`. Rockwood FI; tests 10/10. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 EPDS Calculator (Issued — Mongo DNS):** `EpdsCalculator` / `epds-calculator`. Cox 1987; tests 11/11. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 Dog Walking Benefits (Issued — Mongo DNS):** `DogWalkingBenefitsCalculator` / `dog-walking-benefits-calculator`. Compendium METs; tests 6/6. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 PHQ-2 Calculator (Issued — Mongo DNS):** Module + registry (`Phq2Calculator`, slug `depression-screening-by-phq-2-calculator` or catalog slug). Kroenke ≥3; tests 8/8. **Assign blocked:** Atlas SRV DNS.
