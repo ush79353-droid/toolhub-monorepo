@@ -172,6 +172,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  BarthelIndexCalculator: lazyTool(() =>
+    import('@/tools/calculators/barthel/BarthelIndexCalculator').then((mod) => ({
+      default: mod.BarthelIndexCalculator,
+    })),
+  ),
   BergBalanceTestCalculator: lazyTool(() =>
     import('@/tools/calculators/berg-balance/BergBalanceTestCalculator').then(
       (mod) => ({
