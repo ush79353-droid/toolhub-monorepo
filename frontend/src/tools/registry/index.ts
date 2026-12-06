@@ -182,6 +182,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BimsCalculator,
     })),
   ),
+  BradenScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/braden/BradenScoreCalculator').then((mod) => ({
+      default: mod.BradenScoreCalculator,
+    })),
+  ),
   BergBalanceTestCalculator: lazyTool(() =>
     import('@/tools/calculators/berg-balance/BergBalanceTestCalculator').then(
       (mod) => ({
