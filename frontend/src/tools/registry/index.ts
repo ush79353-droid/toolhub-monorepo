@@ -462,6 +462,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  Fib4Calculator: lazyTool(() =>
+    import('@/tools/calculators/fib-4/Fib4Calculator').then((mod) => ({
+      default: mod.Fib4Calculator,
+    })),
+  ),
   FinneganCalculator: lazyTool(() =>
     import('@/tools/calculators/finnegan/FinneganCalculator').then((mod) => ({
       default: mod.FinneganCalculator,

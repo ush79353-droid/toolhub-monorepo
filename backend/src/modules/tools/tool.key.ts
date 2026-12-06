@@ -69,6 +69,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'EventRiskCoronavirusCalculator',
   'ExclusivePumpingCalculator',
   'FagerstromCalculator',
+  'Fib4Calculator',
   'FinneganCalculator',
   'GcsCalculator',
   'GirCalculator',
