@@ -10249,3 +10249,10 @@ A campaign turn held by a published or approved draft now starts the next queued
 - Age-adjusted CCI teaching weights; S10 = 0.983^(exp(0.9×CCI)); tests 1/1.
 - Mongo `tool:assign` blocked (`querySrv EBADRESP`) ? Issued MODULE_READY.
 
+
+## 2026-12-06 — BED Calculator (Issued)
+
+- Module `frontend/src/tools/calculators/bed/` + `BedCalculator` / `bed-calculator`.
+- Short/long LQ BED + EQD2; cGy?Gy; tests 6/6.
+- Mongo assign blocked ? Issued MODULE_READY.
+
