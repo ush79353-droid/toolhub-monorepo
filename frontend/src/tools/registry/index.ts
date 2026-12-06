@@ -605,6 +605,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HandSanitizerCoronavirusCalculator,
     })),
   ),
+  HappinessCalculator: lazyTool(() =>
+    import('@/tools/calculators/happiness/HappinessCalculator').then((mod) => ({
+      default: mod.HappinessCalculator,
+    })),
+  ),
   HsiCalculator: lazyTool(() =>
     import('@/tools/calculators/hsi/HsiCalculator').then((mod) => ({
       default: mod.HsiCalculator,
