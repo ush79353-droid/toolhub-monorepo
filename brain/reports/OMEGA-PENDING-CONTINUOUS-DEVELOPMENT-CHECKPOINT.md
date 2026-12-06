@@ -2,37 +2,34 @@
 
 - **Updated:** 2026-12-07
 - **Initial Pending:** **70**
-- **Pending:** **62** after Board-and-Batten Completed + next claim
-- **Progress:** next tool claimed after commit
+- **Pending:** **61** (after Board-on-Board Completed + Boiler claimed)
+- **Progress:** Boiler Size Calculator (next)
 - **Issued:** **0**
-- **Completed (this batch):** **7**
-- **GitHub:** NONE — local commits on development (ahead of origin)
-- **HEAD:** after board-and-batten brain commit
+- **Completed (this batch):** **8**
+- **GitHub:** NONE
+- **Branch:** development ahead of origin (~40+ local commits this session)
 
-## Completed (7)
+## Completed (8)
 
-1. AC Tonnage — AcTonnageCalculator — 6af46f16a27d8d1d4e990a5f
-2. Air Changes per Hour — AirChangesPerHourCalculator — 6af46f16a27d8d1d4e990a60
-3. AC Room Size — AirConditionerRoomSizeCalculator — air-conditioner-btu-calculator — 6af46f16a27d8d1d4e990a61
-4. Aluminum Weight — AluminumWeightCalculator — 6af46f16a27d8d1d4e990a36
-5. Arch — ArchCalculator — 6af46f16a27d8d1d4e990a62
-6. Baluster — BalusterCalculator — 6af46f16a27d8d1d4e990a37
-7. Board and Batten — BoardAndBattenCalculator — 6af46f16a27d8d1d4e990a38 — register 91709bb91
+1. AC Tonnage
+2. Air Changes per Hour
+3. AC Room Size (slug ir-conditioner-btu-calculator)
+4. Aluminum Weight
+5. Arch
+6. Baluster
+7. Board and Batten
+8. Board-on-Board Fence — register 5072e2b64 — pillar Fence preserved
 
-## Next Pending (alphabetical)
+## Next
 
-1. Board-on-Board Fence Calculator
-2. Boiler Size Calculator
-3. Brick Calculator
-4. Carpet Calculator
-… (58 more)
+**Boiler Size Calculator** (in Progress after claim)
 
-## Resume instructions
+Then: Brick, Carpet, Chicken Coop, Clearance Hole, Deck Stain, …
 
-1. Read this checkpoint + ledger CSV
-2. Confirm Tools/Pending count
-3. Claim next folder → Progress
-4. ADR-019 five local commits; 	ool:assign --set-active; preserve indexable
-5. Continue until Pending=0 and Progress=0
+## Assign notes
 
-Temporary files cleaned: YES
+- Most construction tools: --expected-pillar null
+- Fence tools under Fence Calculator pillar need explicit --expected-pillar 6af451d0a27d8d1d4e98f9df
+- Always preserve indexable; use --set-active
+
+## Temporary files cleaned: YES

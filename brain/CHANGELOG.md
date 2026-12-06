@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Board-on-Board Fence Calculator
+
+Implemented `/tools/board-on-board-fence-calculator` (`BoardOnBoardFenceCalculator`, catalog `6af46f16a27d8d1d4e990a2a`, pillar Fence Calculator): pickets=ceil((L−w)/(w−overlap)+1); posts/rails conventional; Omni 24/38 fixtures; tests 4/4; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Board and Batten Calculator
 
 Implemented `/tools/board-and-batten-calculator` (`BoardAndBattenCalculator`, catalog `6af46f16a27d8d1d4e990a38`): boards=ceil(W/(board+spacing)), battens=boards−1; Omni 3×5 m → 24/23; tests 3/3; active; **indexable false**. No FX.

@@ -11,3 +11,5 @@
 "Baluster Calculator","Baluster Calculator","baluster-calculator","BalusterCalculator","6af46f16a27d8d1d4e990a37",YES,YES,"Omni ceil VERIFIED",DONE,allowlist+assign,DONE,"3/3 PASS","developed+active indexable=false","2bda79600;76cc9ac03;8f8fbe0;11e2927d2;pending-brain",Tools/Completed,COMPLETED,
 
 "Board and Batten Calculator","Board and Batten Calculator","board-and-batten-calculator","BoardAndBattenCalculator","6af46f16a27d8d1d4e990a38",YES,YES,"Omni 24/23 VERIFIED",DONE,allowlist+assign,DONE,"3/3 PASS","developed+active indexable=false","3d73e83b4;141b9653f;8e56a24f5;91709bb91;pending-brain",Tools/Completed,COMPLETED,
+
+"Board-on-Board Fence Calculator","Board-on-Board Fence Calculator","board-on-board-fence-calculator","BoardOnBoardFenceCalculator","6af46f16a27d8d1d4e990a2a",YES,YES,"overlap pickets VERIFIED",DONE,allowlist+assign,DONE,"4/4 PASS","developed+active indexable=false pillar=Fence","fbb14367b;67d9f62c3;1e3071c0c;5072e2b64;pending-brain",Tools/Completed,COMPLETED,
