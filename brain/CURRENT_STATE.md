@@ -1,4 +1,5 @@
-﻿> **2026-12-07 Arch Calculator:** `ArchCalculator` / `arch-calculator` (`6af46f16a27d8d1d4e990a62`). Circular segment R=b²/(8h)+h/2; S=Rθ; tests 4/4; active; indexable false. Pending 65.
+﻿> **2026-12-07 Baluster Calculator:** `BalusterCalculator` / `baluster-calculator` (`6af46f16a27d8d1d4e990a37`). ceil((L−posts×w)/(bal+gap)); Omni 46 fixture; tests 3/3; active; indexable false. Pending 64.
+> **2026-12-07 Arch Calculator:** `ArchCalculator` / `arch-calculator` (`6af46f16a27d8d1d4e990a62`). Circular segment R=b²/(8h)+h/2; S=Rθ; tests 4/4; active; indexable false. Pending 65.
 > **2026-12-07 Aluminum Weight:** `AluminumWeightCalculator` / `aluminum-weight-calculator` (`6af46f16a27d8d1d4e990a36`). Density×volume×pieces; Omni alloys; 4×8×1/4 in ≈51 kg; tests 3/3; active; indexable false. Pending 66.
 > **2026-12-07 AC Room Size:** `AirConditionerRoomSizeCalculator` / `air-conditioner-btu-calculator` (`6af46f16a27d8d1d4e990a61`). ENERGY STAR BTU→W; purchase/check modes; tests 6/6; active; indexable false. Pending 67.
 > **2026-12-07 Air Changes per Hour:** `AirChangesPerHourCalculator` / `air-changes-per-hour-calculator` (`6af46f16a27d8d1d4e990a60`). ACH=Q/V; CFM×60/(A×H); tests 6/6; active; indexable false. Pending 68.

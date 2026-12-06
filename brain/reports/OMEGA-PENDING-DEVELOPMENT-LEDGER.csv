@@ -7,3 +7,5 @@
 "Aluminum Weight Calculator","Aluminum Weight Calculator","aluminum-weight-calculator","AluminumWeightCalculator","6af46f16a27d8d1d4e990a36",YES,YES,"density×volume VERIFIED",DONE,allowlist+assign,DONE,"3/3 PASS","developed+active indexable=false","f550ff9d4;8c77c5596;845566331;0b3e232a1;pending-brain",Tools/Completed,COMPLETED,
 
 "Arch Calculator","Arch Calculator","arch-calculator","ArchCalculator","6af46f16a27d8d1d4e990a62",YES,YES,"circular segment VERIFIED",DONE,allowlist+assign,DONE,"4/4 PASS","developed+active indexable=false","3b841f1f2;d5da940f2;b3c371eed;b6d721155;pending-brain",Tools/Completed,COMPLETED,
+
+"Baluster Calculator","Baluster Calculator","baluster-calculator","BalusterCalculator","6af46f16a27d8d1d4e990a37",YES,YES,"Omni ceil VERIFIED",DONE,allowlist+assign,DONE,"3/3 PASS","developed+active indexable=false","2bda79600;76cc9ac03;8f8fbe0;11e2927d2;pending-brain",Tools/Completed,COMPLETED,

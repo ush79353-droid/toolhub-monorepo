@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Baluster Calculator
+
+Implemented `/tools/baluster-calculator` (`BalusterCalculator`, catalog `6af46f16a27d8d1d4e990a37`): ceil((railing − posts×width)/(baluster+spacing)); Omni 20 ft → 46 fixture; 4 in spacing warning; tests 3/3; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Arch Calculator
 
 Implemented `/tools/arch-calculator` (`ArchCalculator`, catalog `6af46f16a27d8d1d4e990a62`): circular-segment arch R=b²/(8h)+h/2, θ=2asin(b/(2R)), S=Rθ; tests 4/4; active; **indexable false**. No FX.
