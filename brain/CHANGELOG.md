@@ -10293,3 +10293,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 - Module `frailty-index/` + `FrailtyIndexCalculator`; Rockwood FI; tests 10/10.
 - Mongo blocked ? Issued MODULE_READY.
 
+
+## 2026-12-06 — GAD-7 Calculator (Issued)
+
+- Module `gad-7/` + `Gad7Calculator`; Spitzer bands 5/10/15; tests 9/9.
+- Mongo blocked ? Issued MODULE_READY.
+

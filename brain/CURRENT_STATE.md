@@ -1,3 +1,4 @@
+> **2026-12-06 GAD-7 Calculator (Issued — Mongo DNS):** `Gad7Calculator` / `gad-7-calculator`. Spitzer 2006; tests 9/9. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 Frailty Index Calculator (Issued — Mongo DNS):** `FrailtyIndexCalculator` / `frailty-index-calculator`. Rockwood FI; tests 10/10. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 Frailty Index Calculator (Issued — Mongo DNS):** `FrailtyIndexCalculator` / `frailty-index-calculator`. Rockwood FI; tests 10/10. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 EPDS Calculator (Issued — Mongo DNS):** `EpdsCalculator` / `epds-calculator`. Cox 1987; tests 11/11. **Assign blocked:** Atlas SRV DNS.
