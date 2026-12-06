@@ -23,3 +23,4 @@ task_folder,calculator_name,slug,component_key,mongodb_id,prompt_inspected,scree
 "Cholesterol Ratio Calculator",Cholesterol Ratio,cholesterol-ratio-calculator,CholesterolRatioCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,4/4 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
 "Depression Screening by PHQ-2 Calculator",PHQ-2,depression-screening-by-phq-2-calculator,Phq2Calculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,8/8 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
 "Dog Walking Benefits Calculator",Dog Walking Benefits,dog-walking-benefits-calculator,DogWalkingBenefitsCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,6/6 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP
+"EPDS Calculator",EPDS,epds-calculator,EpdsCalculator,,YES,YES,DONE,DONE,KEY_ONLY,DONE,11/11 PASS,BLOCKED,YES,Issued,MODULE_READY,Mongo DNS EBADRESP

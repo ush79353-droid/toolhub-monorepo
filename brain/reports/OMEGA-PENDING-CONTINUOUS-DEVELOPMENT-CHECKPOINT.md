@@ -1,10 +1,9 @@
 # OMEGA Pending Continuous Development Checkpoint
 
-- **Updated:** 2026-12-06 (Dog Walking Issued)
-- **Pending:** 29 before claim
-- **Progress:** 0 after Issue
+- **Updated:** 2026-12-06 (EPDS Issued)
+- **Pending:** 28 before claim
+- **Issued:** 25
 - **Completed:** 0
-- **Issued:** 24
-- **Last:** Dog Walking `b94bc2cce`…`cffcbcd8d`
+- **Last:** EPDS `1795dddaa`…`register`
 - **Mongo:** querySrv EBADRESP
-- **Next:** EPDS → Frailty → GAD-7 → Gout → Happiness → …
+- **Next:** Frailty → GAD-7 → Gout → Happiness → Head Circumference → …

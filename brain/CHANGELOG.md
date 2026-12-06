@@ -10275,3 +10275,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 - Module `dog-walking/` + `DogWalkingBenefitsCalculator`; Compendium METs; tests 6/6.
 - Mongo blocked ? Issued MODULE_READY.
 
+
+## 2026-12-06 — EPDS Calculator (Issued)
+
+- Module `epds/` + `EpdsCalculator`; Cox 1987; =13 band; tests 11/11.
+- Mongo blocked ? Issued MODULE_READY.
+
