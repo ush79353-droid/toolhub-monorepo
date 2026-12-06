@@ -809,6 +809,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'BalusterCalculator',
   'BeamDeflectionCalculator',
   'BeamLoadCalculator',
+  'BeamLoadQuizCalculator',
   'BriCalculator',
   'WaistToHeightRatioCalculator',
   'WaistToHipRatioCalculator',

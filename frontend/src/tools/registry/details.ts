@@ -1179,6 +1179,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   BeamDeflectionCalculator: () =>
     import('@/tools/calculators/beam-deflection/detail'),
   BeamLoadCalculator: () => import('@/tools/calculators/beam-load/detail'),
+  BeamLoadQuizCalculator: () =>
+    import('@/tools/calculators/beam-load-quiz/detail'),
   BriCalculator: () => import('@/tools/calculators/bri-body-roundness/detail'),
   WaistToHipRatioCalculator: () =>
     import('@/tools/calculators/waist-to-hip/detail'),

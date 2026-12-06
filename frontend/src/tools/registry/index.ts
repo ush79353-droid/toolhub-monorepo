@@ -4720,6 +4720,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BeamLoadCalculator,
     })),
   ),
+  BeamLoadQuizCalculator: lazyTool(() =>
+    import('@/tools/calculators/beam-load-quiz/BeamLoadQuizCalculator').then(
+      (mod) => ({
+        default: mod.BeamLoadQuizCalculator,
+      }),
+    ),
+  ),
   BriCalculator: lazyTool(() =>
     import('@/tools/calculators/bri-body-roundness/BriCalculator').then((mod) => ({
       default: mod.BriCalculator,
