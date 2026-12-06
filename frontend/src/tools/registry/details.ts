@@ -1675,6 +1675,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   PipeWeightCalculator: () => import('@/tools/calculators/pipe-weight/detail'),
   PipeWeightQuizCalculator: () =>
     import('@/tools/calculators/pipe-weight-quiz/detail'),
+  PlateWeightCalculator: () =>
+    import('@/tools/calculators/plate-weight/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
