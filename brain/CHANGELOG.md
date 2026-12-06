@@ -1,3 +1,7 @@
+## 2026-12-06 — Air Force PT Calculator (module ready; Mongo assign blocked)
+
+Implemented `/tools/air-force-pt-calculator` (`AirForcePtCalculator`): legacy AFI 36-2905 FA (AC/20 + PU/10 + SU/10 + run/60); 1.0-mile walk VO₂ alternate; tests 7/7. **Issued:** Mongo DNS. No FX.
+
 ## 2026-12-06 — AFT Calculator (module ready; Mongo assign blocked)
 
 Implemented `/tools/aft-calculator` (`AftCalculator`): Army Fitness Test scales approved 15 May 2025 / effective 1 June 2025; General 300 / Combat 350; sex-neutral Combat = M|C; alternate Go/No-Go. Tests 11/11. **Issued:** Mongo DNS. No FX.

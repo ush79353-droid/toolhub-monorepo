@@ -1,5 +1,6 @@
 # Current Project State (`CURRENT_STATE.md`)
 
+> **2026-12-06 Air Force PT Calculator (Issued — Mongo DNS):** Module + registry (`AirForcePtCalculator`, slug `air-force-pt-calculator`). Legacy AC FA charts; walk VO₂; tests 7/7. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 AFT Calculator (Issued — Mongo DNS):** Module + registry (`AftCalculator`, slug `aft-calculator`). Official AFT scales effective 1 June 2025; General 300 / Combat 350; tests 11/11. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 Cholesterol Units Converter (Issued — Mongo DNS):** Module + registry (`CholesterolUnitsConverter`, slug `cholesterol-units-converter`). Lipid mg/dL↔mmol/L; tests 4/4. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 ACFT Calculator (Issued — Mongo DNS):** Module + registry (`AcftCalculator`, slug `acft-calculator`). Historical MOS Heavy/Significant/Moderate ACFT; not AFT; tests 3/3. **Assign blocked:** Atlas SRV DNS.
