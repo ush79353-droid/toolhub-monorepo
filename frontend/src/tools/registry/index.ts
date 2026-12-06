@@ -1178,6 +1178,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.LidocaineDoseCalculator,
     })),
   ),
+  LilleScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/lille/LilleCalculator').then((mod) => ({
+      default: mod.LilleScoreCalculator,
+    })),
+  ),
   LoanCalculator: lazyTool(() =>
     import('@/tools/calculators/loan/LoanCalculator').then((mod) => ({
       default: mod.LoanCalculator,

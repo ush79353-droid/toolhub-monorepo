@@ -183,6 +183,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'KetoCalculator',
   'KidneyFailureRiskCalculator',
   'LidocaineDoseCalculator',
+  'LilleScoreCalculator',
   'LoanCalculator',
   'LoanInterestCalculator',
   'LocalAnestheticCalculator',
