@@ -31,7 +31,7 @@ describe('One-rep max formulas', () => {
 
   it('NSCA bench 5 reps uses 1.15', () => {
     assert.equal(NSCA_COEFFICIENTS.bench[5], 1.15);
-    assert.equal(nscaOneRm(100, 5, 'bench'), 115);
+    assert.ok(Math.abs(nscaOneRm(100, 5, 'bench') - 115) < 1e-9);
   });
 
   it('NSCA squat / deadlift sample coeffs', () => {
