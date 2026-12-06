@@ -1,24 +1,23 @@
 ﻿# OMEGA Pending Continuous Development Checkpoint
 
 - **Updated:** 2026-12-07
-- **Pending:** **48** (after Fence Estimate Complete + Fence Material claim)
-- **Progress:** **1** (`Fence Material Calculator`)
-- **Issued:** **1** (Beam Load Quiz)
-- **Completed:** **50**
-- **Last completed:** Fence Estimate Calculator
-- **Commits (fence-estimate):** `455c7b4cd` UI · `caaacda06` engine · `5866357e8` tests · `a662d8d2a` register · brain
-- **Mongo:** `6af46f16a27d8d1d4e990a2c` · FenceEstimateCalculator · pillar Fence · developed+active · indexable=false
-- **Tests:** fence-estimate 2/2 PASS
+- **Pending:** **47** (after Fence Material Complete + Fence Picket claim)
+- **Progress:** **1** (`Fence Picket Calculator`)
+- **Issued:** **1**
+- **Completed:** **51**
+- **Last completed:** Fence Material Calculator
+- **Commits:** `660ed99c1` UI · `1d912bfb8` engine · `8310ec923` tests · `d55eaa5ed` register · brain
+- **Mongo:** `6af46f16a27d8d1d4e990a2d` · FenceMaterialCalculator · pillar Fence · developed+active · indexable=false
 - **GitHub:** NONE
-- **Next:** `Fence Material Calculator`
+- **Next:** `Fence Picket Calculator`
 
 ## Delivered since Wainscoting resume
-Wainscoting · Wallpaper · DIY Shed · Drywall · Epoxy · Fence · Fence Cost · **Fence Estimate**
+Wainscoting · Wallpaper · DIY Shed · Drywall · Epoxy · Fence · Fence Cost · Fence Estimate · **Fence Material**
 
-## Remaining Pending (sample)
-Fence Material · Fence Picket · Fence Post Depth · Fence Stain · Fire Glass · Floor Area Ratio · Flooring · …
+## Remaining fence cluster then Fire Glass…
+Fence Picket · Fence Post Depth · Fence Stain · Fire Glass · …
 
 ## Mission status
-Pending **48** — continue serial ADR-019 until empty. Do not stop voluntarily.
+Pending **47** — continue serial ADR-019 until empty.
 
 ## Temporary files cleaned: YES

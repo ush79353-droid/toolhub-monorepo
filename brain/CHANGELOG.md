@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Fence Material Calculator
+
+Implemented `/tools/fence-material-calculator` (`FenceMaterialCalculator`, catalog `6af46f16a27d8d1d4e990a2d`, Fence pillar): takeoff + concrete; Omni 100 ft→150 pickets; tests 2/2; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Fence Estimate Calculator
 
 Implemented `/tools/fence-estimate-calculator` (`FenceEstimateCalculator`, catalog `6af46f16a27d8d1d4e990a2c`, Fence pillar): material quantities + footing concrete; Omni 300 ft→44 posts; tests 2/2; active; **indexable false**. No FX.
