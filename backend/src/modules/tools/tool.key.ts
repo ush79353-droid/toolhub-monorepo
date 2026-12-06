@@ -1015,6 +1015,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'OptimalHedgeRatioCalculator',
   'OptimalPriceCalculator',
   'OpportunityCostCalculator',
+  'OsteoporosisRiskCalculator',
   'PaduaScoreCalculator',
   'ParkingRatioCalculator',
   'PartiallyAmortizedLoanCalculator',

@@ -5830,6 +5830,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.OpportunityCostCalculator,
     })),
   ),
+  OsteoporosisRiskCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/osteoporosis-risk/OsteoporosisRiskCalculator'
+    ).then((mod) => ({
+      default: mod.OsteoporosisRiskCalculator,
+    })),
+  ),
   ParkingRatioCalculator: lazyTool(() =>
     import('@/tools/calculators/parking-ratio/ParkingRatioCalculator').then((mod) => ({
       default: mod.ParkingRatioCalculator,

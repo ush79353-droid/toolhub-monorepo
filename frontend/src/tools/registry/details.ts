@@ -1544,6 +1544,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/optimal-price/detail'),
   OpportunityCostCalculator: () =>
     import('@/tools/calculators/opportunity-cost/detail'),
+  OsteoporosisRiskCalculator: () =>
+    import('@/tools/calculators/osteoporosis-risk/detail'),
   ParkingRatioCalculator: () =>
     import('@/tools/calculators/parking-ratio/detail'),
   PartiallyAmortizedLoanCalculator: () =>
