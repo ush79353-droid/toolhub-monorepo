@@ -1,3 +1,4 @@
+> **2026-12-07 Medical Radiation Calculator (Issued — Mongo DNS):** `MedicalRadiationCalculator`; tests 6/6. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 LDL Calculator (Issued — Mongo DNS):** `LdlCalculator` Friedewald/Martin-Hopkins; tests pass. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 IQ Percentile Calculator (Issued — Mongo DNS):** `IqPercentileCalculator`; Φ(z) μ=100; tests 16/16. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 Hot Car Calculator (Issued — Mongo DNS):** `HotCarCalculator` McLaren/Null cabin model; tests 8/8. **Assign blocked:** Atlas SRV DNS.

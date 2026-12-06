@@ -10341,3 +10341,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 - Module `ldl/` + `LdlCalculator`; Friedewald + Martin/Hopkins; tests pass.
 - Mongo blocked ? Issued MODULE_READY.
 
+
+## 2026-12-07 — Medical Radiation Calculator (Issued)
+
+- Module `medical-radiation/` + `MedicalRadiationCalculator`; tests 6/6.
+- Mongo blocked ? Issued MODULE_READY.
+
