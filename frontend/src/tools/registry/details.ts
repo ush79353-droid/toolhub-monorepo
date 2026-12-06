@@ -74,6 +74,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/dog-walking/detail'),
   EasiScoreCalculator: () =>
     import('@/tools/calculators/easi-score/detail'),
+  EpdsCalculator: () => import('@/tools/calculators/epds/detail'),
   EpworthSleepinessScaleCalculator: () =>
     import('@/tools/calculators/epworth-sleepiness/detail'),
   EstimatedAverageGlucoseCalculator: () =>

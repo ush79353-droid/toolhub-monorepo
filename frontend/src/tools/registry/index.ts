@@ -277,6 +277,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  EpdsCalculator: lazyTool(() =>
+    import('@/tools/calculators/epds/EpdsCalculator').then((mod) => ({
+      default: mod.EpdsCalculator,
+    })),
+  ),
   EpworthSleepinessScaleCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/epworth-sleepiness/EpworthSleepinessScaleCalculator'
