@@ -6332,6 +6332,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  PipeWeightQuizCalculator: lazyTool(() =>
+    import('@/tools/calculators/pipe-weight-quiz/PipeWeightQuizCalculator').then(
+      (mod) => ({
+        default: mod.PipeWeightQuizCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
