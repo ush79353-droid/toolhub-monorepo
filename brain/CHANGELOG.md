@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Lumber Calculator
+
+Implemented `/tools/lumber-calculator` (`LumberCalculator`, catalog `6af46f16a27d8d1d4e990a44`): V=L×W×T×n; Omni 10×2×0.3×0.05 → 0.3 m³; tests 2/2; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Log Weight Calculator
 
 Implemented `/tools/log-weight-calculator` (`LogWeightCalculator`, catalog `6af46f16a27d8d1d4e990a43`): Huber V=L·π·dm²/4; Alder red 736.8 kg/m³; tests 3/3; active; **indexable false**. No FX.
