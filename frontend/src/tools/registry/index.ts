@@ -6815,6 +6815,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BlackScholesCalculator,
     })),
   ),
+  DoorHeaderSizeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/door-header-size/DoorHeaderSizeCalculator'
+    ).then((mod) => ({
+      default: mod.DoorHeaderSizeCalculator,
+    })),
+  ),
   DueDateCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/due-date/DueDateCalculator'

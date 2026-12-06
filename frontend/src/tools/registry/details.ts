@@ -1282,6 +1282,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/bmi-percentile/detail'),
   BmiWeightLossCalculator: () =>
     import('@/tools/calculators/bmi-weight-loss/detail'),
+  DoorHeaderSizeCalculator: () =>
+    import('@/tools/calculators/door-header-size/detail'),
   DueDateCalculator: () =>
     import('@/tools/calculators/due-date/detail'),
   DopplerEchoCardiacOutputCalculator: () =>
