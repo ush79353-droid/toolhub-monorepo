@@ -576,6 +576,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.FrailtyIndexCalculator,
     })),
   ),
+  Gad7Calculator: lazyTool(() =>
+    import('@/tools/calculators/gad-7/Gad7Calculator').then((mod) => ({
+      default: mod.Gad7Calculator,
+    })),
+  ),
   GcsCalculator: lazyTool(() =>
     import('@/tools/calculators/gcs/GcsCalculator').then((mod) => ({
       default: mod.GcsCalculator,

@@ -152,6 +152,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   FrailtyIndexCalculator: () =>
     import('@/tools/calculators/frailty-index/detail'),
   FinneganCalculator: () => import('@/tools/calculators/finnegan/detail'),
+  Gad7Calculator: () => import('@/tools/calculators/gad-7/detail'),
   GcsCalculator: () => import('@/tools/calculators/gcs/detail'),
   GirCalculator: () => import('@/tools/calculators/gir/detail'),
   HandSanitizerCoronavirusCalculator: () =>

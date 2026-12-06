@@ -86,6 +86,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'Fib4Calculator',
   'FrailtyIndexCalculator',
   'FinneganCalculator',
+  'Gad7Calculator',
   'GcsCalculator',
   'GirCalculator',
   'HandSanitizerCoronavirusCalculator',
