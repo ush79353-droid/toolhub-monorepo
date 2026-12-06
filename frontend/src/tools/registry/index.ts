@@ -5871,6 +5871,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ParacetamolDosageCalculator,
     })),
   ),
+  PaceCalculator: lazyTool(() =>
+    import('@/tools/calculators/pace/PaceCalculator').then((mod) => ({
+      default: mod.PaceCalculator,
+    })),
+  ),
   PaduaScoreCalculator: lazyTool(() =>
     import('@/tools/calculators/padua-score/PaduaScoreCalculator').then((mod) => ({
       default: mod.PaduaScoreCalculator,
