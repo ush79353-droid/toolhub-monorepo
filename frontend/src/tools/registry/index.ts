@@ -722,6 +722,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  MorseFallScaleCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/morse-fall-scale/MorseFallScaleCalculator'
+    ).then((mod) => ({
+      default: mod.MorseFallScaleCalculator,
+    })),
+  ),
   MortalityRateCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/mortality-rate/MortalityRateCalculator'

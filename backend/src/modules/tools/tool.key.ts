@@ -110,6 +110,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'MeldCalculator',
   'MetabolicSyndromeCalculator',
   'MewsScoreCalculator',
+  'MorseFallScaleCalculator',
   'MortalityRateCalculator',
   'NafldFibrosisScoreCalculator',
   'NedocsCalculator',
