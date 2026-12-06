@@ -1,3 +1,7 @@
+## 2026-12-06 — Cholesterol Units Converter (module ready; Mongo assign blocked)
+
+Implemented `/tools/cholesterol-units-converter` (`CholesterolUnitsConverter`): TC/HDL/LDL/triglycerides mg/dL↔mmol/L (÷38.67 / ÷88.57). Tests 4/4. **Issued:** Mongo DNS. No FX.
+
 ## 2026-12-06 — ACFT Calculator (module ready; Mongo assign blocked)
 
 Implemented `/tools/acft-calculator` (`AcftCalculator`): historical age/sex-neutral MOS ACFT; Heavy/Significant/Moderate; leg tuck/plank; 3/3 tests. **Issued:** Mongo DNS. New Pending batch of 20 in progress.
