@@ -1,3 +1,7 @@
+## 2026-12-07 — Time Of Death Calculator
+
+Implemented `/tools/time-of-death-calculator` (`TimeOfDeathCalculator`, catalog `6af46f12a27d8d1d4e990390`): Glaister PMI hours = (98.6 °F − body °F) / T with T = 1.5 when ambient < 32 °F else 0.75; bidirectional body solve; °C default; ±15% educational band; tests 6/6; active; **indexable false**. No FX. Registry co-landed with concurrent Tinetti register `e07ac0e8c`; Mongo `tool:assign --set-active` verified this session.
+
 ## 2026-12-07 — Tinetti Calculator
 
 Implemented `/tools/tinetti-calculator` (`TinettiCalculator`, catalog `6af46f12a27d8d1d4e990371`): POMA balance/16 + gait/12; Omni fall-risk ≤18 high / 19–23 moderate / ≥24 low; screenshot fixture 10+10=20; tests 4/4; active; **indexable false**. No FX.
@@ -10430,4 +10434,10 @@ Screenshot-first Health tool (PediatricDoseCalculator, slug pediatric-dose-calcu
 ## 2026-12-07 � Radiation Dose Calculator
 
 Screenshot-first Health tool (RadiationDoseCalculator, slug radiation-dose-calculator, catalog 6af46f12a27d8d1d4e990393). Annual mrem sum; natural default 287; 100 mrem=1 mSv; US avg 361. Tests 6/6. Active; indexable false. Commits 6f506bace / 73d56a2a6 / 9febc0378 (+ registry via concurrent integration).
+
+
+## 2026-12-07 � Time Of Death Calculator
+
+- Module `time-of-death/` + `TimeOfDeathCalculator`; Glaister f=1.5/0.75; tests 6/6.
+- Mongo assign `6af46f12a27d8d1d4e990390`; isDeveloped/isActive true; indexable false preserved.
 

@@ -1,8 +1,13 @@
 # OMEGA Pending Development — Blockers
 
-No genuine blockers recorded yet for the 2026-12-07 13-tool Pending batch.
+## Resolved during session
 
-Watch list (not blockers until confirmed):
+### MongoDB Atlas SRV DNS (`querySrv EBADRESP`)
 
-- **Pediatric Epinephrine Dose Calculator** — must verify current official pediatric dosing by route/age; conflict → Issued.
-- **Snap Score Calculator (SNAP-IV)** — item wording/rights and validated cutoffs must be verified; unresolved rights → Issued.
+- Early tools were parked as **MODULE_READY / Issued** when SRV lookup failed.
+- Later assigns succeeded via process-local **direct seedlist fallback** in `connectDB`.
+- Final queue: those tools live under **Completed** after successful assign + activation (indexable preserved).
+
+## Open blockers
+
+**None** for the Pending drain mission (`Pending=0`, `Progress=0`).

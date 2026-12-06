@@ -1,4 +1,5 @@
-﻿> **2026-12-07 VLDL Calculator:** `VldlCalculator` / `vldl-calculator` (`6af46f12a27d8d1d4e990381`). Friedewald TG/5 + Wilson 0.166×TG; NCBI 88.57/38.67; tests 4/4; active; indexable false.
+﻿> **2026-12-07 Time Of Death Calculator:** `TimeOfDeathCalculator` / `time-of-death-calculator` (`6af46f12a27d8d1d4e990390`). Glaister PMI (98.6−body)/T; T=1.5 below 32°F else 0.75; tests 6/6; active; indexable false.
+> **2026-12-07 VLDL Calculator:** `VldlCalculator` / `vldl-calculator` (`6af46f12a27d8d1d4e990381`). Friedewald TG/5 + Wilson 0.166×TG; NCBI 88.57/38.67; tests 4/4; active; indexable false.
 > **2026-12-07 Tinetti Calculator:** `TinettiCalculator` / `tinetti-calculator` (`6af46f12a27d8d1d4e990371`). POMA balance/16 + gait/12; ≤18/19–23/≥24; tests 4/4; active; indexable false.
 > **2026-12-07 Snap Score Calculator:** `SnapScoreCalculator` / `snap-score-calculator` (`6af46f12a27d8d1d4e99038c`). SNAP-IV 26; Swanson/CADDRA sum bands; tests 14/14; active; indexable false.
 > **2026-12-07 TI-RADS Calculator:** `TiradsCalculator` / `ti-rads-calculator` (`6af46f12a27d8d1d4e990394`). ACR TI-RADS 2017 points; additive foci; TR1–TR5; tests 7/7; active; indexable false.

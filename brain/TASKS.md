@@ -1,3 +1,4 @@
+- [x] 2026-12-07 Time Of Death Calculator (`TimeOfDeathCalculator`, `time-of-death-calculator`, `6af46f12a27d8d1d4e990390`) — Glaister; tests 6/6; active; indexable false.
 - [x] 2026-12-07 VLDL Calculator (`VldlCalculator`, `vldl-calculator`, `6af46f12a27d8d1d4e990381`) — Friedewald + Wilson; tests 4/4; active; indexable false.
 - [x] 2026-12-07 Tinetti Calculator (`TinettiCalculator`, `tinetti-calculator`, `6af46f12a27d8d1d4e990371`) — POMA; tests 4/4; active; indexable false.
 - [x] 2026-12-07 Snap Score Calculator (`SnapScoreCalculator`, `snap-score-calculator`, `6af46f12a27d8d1d4e99038c`) — SNAP-IV 26; tests 14/14; active; indexable false.
