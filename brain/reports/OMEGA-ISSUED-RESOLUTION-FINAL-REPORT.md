@@ -65,6 +65,15 @@ Issued recoveries required **no new module commits** (assign-only).
 
 None for Issued queue clearance. Optional later: `indexable` SEO promotion; system DNS hardening so Node primary SRV succeeds without fallback.
 
+## Session continuation (Pending)
+
+After Issued clearance, Pending development continued in the same session:
+
+- Morse Fall Scale — Completed
+- Navy PRT — Completed  
+- Noise Pollution (NIOSH) — Completed
+- Remaining Pending at report refresh: 14
+
 ## Temporary files cleaned
 
 **YES** (session temp Mongo scripts and assign CSV removed).

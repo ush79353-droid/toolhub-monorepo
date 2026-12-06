@@ -1,3 +1,6 @@
+## 2026-12-07 — One Rep Max Calculator
+
+Implemented `/tools/one-rep-max-calculator` (`OneRepMaxCalculator`, catalog `6af46f12a27d8d1d4e990385`): Epley for unspecified lift; NSCA squat/bench/deadlift coefficients 1–10; %1RM / reps tables; tests 7/7; active; **indexable false**. No FX.
 ## 2026-12-07 — Noise Pollution Calculator (Maximal Exposure Time)
 
 Implemented `/tools/noise-pollution-calculator-maximal-exposure-time` (`NoisePollutionCalculator`, catalog `6af46f12a27d8d1d4e99038e`): NIOSH REL T=8×2^((85−L)/3); blank dBA input; h/m/s output; documented screenshot 95 dB→2 h mismatch vs NIOSH; tests 9/9; active; **indexable false**. No FX.
