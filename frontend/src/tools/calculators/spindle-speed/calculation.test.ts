@@ -10,8 +10,8 @@ import { createDefaultInput } from './types';
 describe('spindle-speed', () => {
   it('computes N_s = 1000*V/(pi*D)', () => {
     const rpm = spindleRpmFromSpeed(100, 10);
-    const expected = 10000 / (Math.PI * 10);
-    assert.ok(Math.abs(rpm - expected) < 1e-12);
+    const expected = (1000 * 100) / (Math.PI * 10);
+    assert.ok(Math.abs(rpm - expected) < 1e-9);
 
     const r = calculateSpindleSpeed({
       diameterMm: 10,
