@@ -1061,6 +1061,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ParkingRatioCalculator',
   'PaverCalculator',
   'PaverSandCalculator',
+  'PitchDiameterCalculator',
   'PartiallyAmortizedLoanCalculator',
   'ParacetamolDosageCalculator',
   'PaydayLoanCalculator',

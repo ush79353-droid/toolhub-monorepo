@@ -6079,6 +6079,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  PitchDiameterCalculator: lazyTool(() =>
+    import('@/tools/calculators/pitch-diameter/PitchDiameterCalculator').then(
+      (mod) => ({
+        default: mod.PitchDiameterCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
