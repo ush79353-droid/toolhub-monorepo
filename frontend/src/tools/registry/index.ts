@@ -4463,6 +4463,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  BabyPercentileCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/baby-percentile/BabyPercentileCalculator'
+    ).then((mod) => ({
+      default: mod.BabyPercentileCalculator,
+    })),
+  ),
   BabysMilkIntakeCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/babys-milk-intake/BabysMilkIntakeCalculator'

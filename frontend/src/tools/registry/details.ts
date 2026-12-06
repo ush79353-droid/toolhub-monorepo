@@ -1113,6 +1113,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/baby-eye-color/detail'),
   BabyFormulaCalculator: () =>
     import('@/tools/calculators/baby-formula/detail'),
+  BabyPercentileCalculator: () =>
+    import('@/tools/calculators/baby-percentile/detail'),
   BabysMilkIntakeCalculator: () =>
     import('@/tools/calculators/babys-milk-intake/detail'),
   BaiCalculator: () => import('@/tools/calculators/bai/detail'),
