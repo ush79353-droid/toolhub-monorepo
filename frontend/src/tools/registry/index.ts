@@ -4948,6 +4948,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  BoltTorqueCalculator: lazyTool(() =>
+    import('@/tools/calculators/bolt-torque/BoltTorqueCalculator').then(
+      (mod) => ({
+        default: mod.BoltTorqueCalculator,
+      }),
+    ),
+  ),
   BrickCalculator: lazyTool(() =>
     import('@/tools/calculators/brick/BrickCalculator').then((mod) => ({
       default: mod.BrickCalculator,
