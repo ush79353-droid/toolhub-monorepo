@@ -3,10 +3,11 @@ export function MorseFallScaleGuideArticle() {
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what-is">What Is the Morse Fall Scale?</h2>
       <p>
-        The Morse Fall Scale is a structured nursing screen used in acute and
-        long-term care to summarize six factors linked to inpatient fall risk:
-        recent fall history, secondary diagnosis, ambulatory aid, intravenous
-        therapy, gait, and mental status. Totals range from 0 to 125.
+        The Morse Fall Scale is a structured nursing screen developed by Janice
+        Morse and colleagues (Morse JM, Morse RM, Tylko SJ, <em>Can J Aging</em>{' '}
+        1989;8(4):366-377) to summarize six factors linked to inpatient fall
+        risk: recent fall history, secondary diagnosis, ambulatory aid,
+        intravenous therapy, gait, and mental status. Totals range from 0 to 125.
       </p>
       <h2 id="scoring">Scoring</h2>
       <p>

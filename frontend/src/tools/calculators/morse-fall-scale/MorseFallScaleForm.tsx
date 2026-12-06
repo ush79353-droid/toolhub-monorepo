@@ -1,5 +1,10 @@
 'use client';
 
+import {
+  AMBULATORY_AID_OPTIONS,
+  GAIT_OPTIONS,
+  MENTAL_STATUS_OPTIONS,
+} from './calculation';
 import { MorseFallScaleResults } from './MorseFallScaleResults';
 import type {
   AmbulatoryAid,
@@ -16,32 +21,6 @@ const sectionClass =
 const optionClass =
   'flex items-start gap-2 rounded-lg border border-border bg-white px-3 py-2 text-sm text-accent';
 
-const YES_NO_OPTIONS = [
-  { value: true as const, label: 'Yes' },
-  { value: false as const, label: 'No' },
-];
-
-const AMBULATORY_AID_OPTIONS = [
-  { value: 'none' as const, label: 'None / bed rest / nurse assist', points: 0 },
-  { value: 'crutches' as const, label: 'Crutches / cane / walker', points: 15 },
-  { value: 'furniture' as const, label: 'Furniture', points: 30 },
-];
-
-const GAIT_OPTIONS = [
-  { value: 'normal' as const, label: 'Normal / bed rest / wheelchair', points: 0 },
-  { value: 'weak' as const, label: 'Weak', points: 10 },
-  { value: 'impaired' as const, label: 'Impaired', points: 20 },
-];
-
-const MENTAL_STATUS_OPTIONS = [
-  { value: 'oriented' as const, label: 'Oriented to own ability', points: 0 },
-  {
-    value: 'overestimates' as const,
-    label: 'Overestimates / forgets limitations',
-    points: 15,
-  },
-];
-
 interface Props {
   input: MorseInput;
   errors: MorseFieldErrors;
@@ -50,35 +29,32 @@ interface Props {
   onChange: (input: MorseInput) => void;
 }
 
-function YesNoGroup({
-  name,
-  legend,
+function TickCheckbox({
+  label,
+  pointsYes,
   value,
   onSelect,
 }: {
-  name: string;
-  legend: string;
+  label: string;
+  pointsYes: number;
   value: boolean | null;
   onSelect: (value: boolean) => void;
 }) {
   return (
-    <fieldset className="mb-4 last:mb-0">
-      <legend className={legendClass}>{legend}</legend>
-      <div className="space-y-2">
-        {YES_NO_OPTIONS.map((opt) => (
-          <label key={String(opt.value)} className={optionClass}>
-            <input
-              type="radio"
-              className="mt-1"
-              name={name}
-              checked={value === opt.value}
-              onChange={() => onSelect(opt.value)}
-            />
-            <span>{opt.label}</span>
-          </label>
-        ))}
-      </div>
-    </fieldset>
+    <label className={optionClass}>
+      <input
+        type="checkbox"
+        className="mt-1 accent-[var(--accent)]"
+        checked={value === true}
+        onChange={(e) => onSelect(e.target.checked)}
+      />
+      <span>
+        {label}{' '}
+        <span className="text-muted-foreground">
+          (if yes: {pointsYes} pts; if no: 0)
+        </span>
+      </span>
+    </label>
   );
 }
 
@@ -103,14 +79,16 @@ function ChoiceGroup<T extends string>({
           <label key={opt.value} className={optionClass}>
             <input
               type="radio"
-              className="mt-1"
+              className="mt-1 accent-[var(--accent)]"
               name={name}
               checked={value === opt.value}
               onChange={() => onSelect(opt.value)}
             />
             <span>
               {opt.label}{' '}
-              <span className="text-muted-foreground">({opt.points})</span>
+              <span className="text-muted-foreground">
+                (Points: {opt.points})
+              </span>
             </span>
           </label>
         ))}
@@ -126,102 +104,87 @@ export function MorseFallScaleForm({
   answeredCount,
   onChange,
 }: Props) {
+  const set = (patch: Partial<MorseInput>) => onChange({ ...input, ...patch });
+
+  const setBinary = (
+    key: 'historyOfFalling' | 'secondaryDiagnosis' | 'intravenousTherapy',
+    checked: boolean,
+  ) => {
+    set({ [key]: checked });
+  };
+
   return (
     <div className="space-y-5">
-      <details className="rounded-lg border border-border bg-muted/20 px-3 py-2.5">
-        <summary className="cursor-pointer text-sm font-medium text-accent">
-          About the Morse Fall Scale
-        </summary>
-        <div className="mt-2 space-y-2 text-xs leading-relaxed text-muted-foreground">
-          <p>
-            Nurses score six observed factors linked to inpatient fall risk.
-            Totals range from 0 to 125. Nothing is preselected — complete every
-            item before interpreting the category.
-          </p>
-          <p>
-            Screening is for trained clinical use. Observe the patient and follow
-            facility protocol. Entries stay on this device only.
-          </p>
+      <p className="rounded-lg border border-border bg-muted/20 px-3 py-2.5 text-xs leading-relaxed text-muted-foreground">
+        Morse Fall Scale (MFS) — educational inpatient fall-risk scoring for
+        trained clinicians. Observe the patient and follow facility protocol.
+        No item is preselected; share links contain only this page URL.
+      </p>
+
+      <div>
+        <h3 className={sectionClass}>Please tick all that apply…</h3>
+        <p className="mb-3 text-xs text-muted-foreground">
+          Check a line when the factor applies. Leave unchecked when it does not
+          (0 points).
+        </p>
+        <div className="space-y-2">
+          <TickCheckbox
+            label="History of falling (immediate or previous)"
+            pointsYes={25}
+            value={input.historyOfFalling}
+            onSelect={(historyOfFalling) => setBinary('historyOfFalling', historyOfFalling)}
+          />
+          <TickCheckbox
+            label="Secondary diagnosis (2 or more medical diagnoses on chart)"
+            pointsYes={15}
+            value={input.secondaryDiagnosis}
+            onSelect={(secondaryDiagnosis) =>
+              setBinary('secondaryDiagnosis', secondaryDiagnosis)
+            }
+          />
+          <TickCheckbox
+            label="Intravenous therapy / heparin lock"
+            pointsYes={20}
+            value={input.intravenousTherapy}
+            onSelect={(intravenousTherapy) =>
+              setBinary('intravenousTherapy', intravenousTherapy)
+            }
+          />
         </div>
-      </details>
-
-      <div>
-        <h3 className={sectionClass}>History of falling</h3>
-        <YesNoGroup
-          name="morse-history"
-          legend="Immediate or within about 3 months (yes = 25)"
-          value={input.historyOfFalling}
-          onSelect={(historyOfFalling) =>
-            onChange({ ...input, historyOfFalling })
-          }
-        />
       </div>
 
-      <div>
-        <h3 className={sectionClass}>Secondary diagnosis</h3>
-        <YesNoGroup
-          name="morse-secondary"
-          legend="Two or more medical diagnoses on the chart (yes = 15)"
-          value={input.secondaryDiagnosis}
-          onSelect={(secondaryDiagnosis) =>
-            onChange({ ...input, secondaryDiagnosis })
-          }
-        />
-      </div>
+      <ChoiceGroup<AmbulatoryAid>
+        name="morse-ambulatory"
+        legend="Ambulatory aid"
+        options={AMBULATORY_AID_OPTIONS}
+        value={input.ambulatoryAid}
+        onSelect={(ambulatoryAid) => set({ ambulatoryAid })}
+      />
 
-      <div>
-        <h3 className={sectionClass}>Ambulatory aid</h3>
-        <ChoiceGroup<AmbulatoryAid>
-          name="morse-ambulatory"
-          legend="How the patient walks or is assisted"
-          options={AMBULATORY_AID_OPTIONS}
-          value={input.ambulatoryAid}
-          onSelect={(ambulatoryAid) => onChange({ ...input, ambulatoryAid })}
-        />
-      </div>
+      <ChoiceGroup<GaitStatus>
+        name="morse-gait"
+        legend="Gait"
+        options={GAIT_OPTIONS}
+        value={input.gait}
+        onSelect={(gait) => set({ gait })}
+      />
 
-      <div>
-        <h3 className={sectionClass}>Intravenous therapy</h3>
-        <YesNoGroup
-          name="morse-iv"
-          legend="IV therapy or heparin lock present (yes = 20)"
-          value={input.intravenousTherapy}
-          onSelect={(intravenousTherapy) =>
-            onChange({ ...input, intravenousTherapy })
-          }
-        />
-      </div>
-
-      <div>
-        <h3 className={sectionClass}>Gait</h3>
-        <ChoiceGroup<GaitStatus>
-          name="morse-gait"
-          legend="Observed walking pattern"
-          options={GAIT_OPTIONS}
-          value={input.gait}
-          onSelect={(gait) => onChange({ ...input, gait })}
-        />
-      </div>
-
-      <div>
-        <h3 className={sectionClass}>Mental status</h3>
-        <ChoiceGroup<MentalStatus>
-          name="morse-mental"
-          legend="Awareness of own mobility limits"
-          options={MENTAL_STATUS_OPTIONS}
-          value={input.mentalStatus}
-          onSelect={(mentalStatus) => onChange({ ...input, mentalStatus })}
-        />
-      </div>
+      <ChoiceGroup<MentalStatus>
+        name="morse-mental"
+        legend="Mental status"
+        options={MENTAL_STATUS_OPTIONS}
+        value={input.mentalStatus}
+        onSelect={(mentalStatus) => set({ mentalStatus })}
+      />
 
       {errors.form ? (
-        <p className="text-xs text-destructive" role="alert">
+        <p className="text-xs text-rose-600" role="alert">
           {errors.form}
         </p>
       ) : null}
 
       <div>
-        <h3 className={sectionClass}>Results</h3>
+        <h3 className={sectionClass}>Morse scale score</h3>
         <MorseFallScaleResults result={result} answeredCount={answeredCount} />
       </div>
     </div>

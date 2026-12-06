@@ -17,7 +17,7 @@ import {
   scoreMorseItems,
   zeroRiskFixture,
 } from './calculation';
-import { validateMorseInput } from './validation';
+import { coalesceMorseInput, validateMorseInput } from './validation';
 import { createDefaultInput } from './types';
 
 describe('Morse Fall Scale scoring', () => {
@@ -131,5 +131,28 @@ describe('Morse validation', () => {
     const v = validateMorseInput(createDefaultInput());
     assert.equal(v.result, null);
     assert.equal(v.errors.form, undefined);
+  });
+
+  it('unchecked tick items coalesce to no when choice groups are complete', () => {
+    const partial = {
+      ...createDefaultInput(),
+      ambulatoryAid: 'none' as const,
+      gait: 'normal' as const,
+      mentalStatus: 'oriented' as const,
+    };
+    const coalesced = coalesceMorseInput(partial);
+    assert.equal(coalesced.historyOfFalling, false);
+    const v = validateMorseInput(partial);
+    assert.ok(v.result);
+    assert.equal(v.result!.total, 0);
+  });
+
+  it('checkbox transition yes → no changes score', () => {
+    const base = {
+      ...zeroRiskFixture(),
+      historyOfFalling: true,
+    };
+    assert.equal(calculateMorse(base)!.total, 25);
+    assert.equal(calculateMorse({ ...base, historyOfFalling: false })!.total, 0);
   });
 });

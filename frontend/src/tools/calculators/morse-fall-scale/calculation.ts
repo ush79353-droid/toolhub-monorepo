@@ -18,9 +18,10 @@
  * - >45 (46–125): High risk
  *
  * Sources:
+ * - Morse JM, Morse RM, Tylko SJ. Development of a scale to identify the
+ *   fall-prone patient. Can J Aging 1989;8(4):366-377.
  * - AHRQ Preventing Falls in Hospitals toolkit (PDF)
  *   https://www.ahrq.gov/sites/default/files/publications2/files/fallpxtoolkit-update.pdf
- * - Morse JM. Preventing patient falls. Springer.
  *
  * Screening aid for trained clinical use — observe the patient and follow facility
  * protocol. Does not diagnose fall risk alone or prescribe interventions.
@@ -109,6 +110,40 @@ export const MENTAL_STATUS_OPTIONS = [
     points: MENTAL_STATUS_POINTS.overestimates,
   },
 ];
+
+/** Authoritative weights for docs and tests. */
+export const MORSE_SCORING_TABLE = [
+  { variable: 'History of falling (immediate or previous)', yes: 25, no: 0 },
+  {
+    variable: 'Secondary diagnosis (2 or more medical diagnoses)',
+    yes: 15,
+    no: 0,
+  },
+  { variable: 'Intravenous therapy / heparin lock', yes: 20, no: 0 },
+  {
+    variable: 'Ambulatory aid',
+    choices: [
+      { label: 'None / bed rest / nurse assist', points: 0 },
+      { label: 'Crutches / cane / walker', points: 15 },
+      { label: 'Furniture', points: 30 },
+    ],
+  },
+  {
+    variable: 'Gait',
+    choices: [
+      { label: 'Normal / bed rest / wheelchair', points: 0 },
+      { label: 'Weak', points: 10 },
+      { label: 'Impaired', points: 20 },
+    ],
+  },
+  {
+    variable: 'Mental status',
+    choices: [
+      { label: 'Oriented to own ability', points: 0 },
+      { label: 'Overestimates / forgets limitations', points: 15 },
+    ],
+  },
+] as const;
 
 export const ITEM_LABELS = {
   historyOfFalling: 'History of falling',
@@ -203,15 +238,21 @@ export function classifyMorse(total: number): MorseBand | null {
 }
 
 export function preventionGuidance(band: MorseBand): string {
-  if (band === 'high') {
-    return 'High-risk fall prevention interventions are typically considered in addition to standard precautions — follow your facility protocol.';
+  switch (band) {
+    case 'low':
+      return 'It is commonly recommended to use fall-prevention interventions tailored to low fall risk and continue routine observation per unit protocol.';
+    case 'medium':
+      return 'It is commonly recommended to implement standard (moderate-risk) fall-prevention interventions and reassess per facility protocol.';
+    case 'high':
+      return 'It is commonly recommended to implement high-risk fall-prevention interventions (enhanced surveillance and individualized planning) per facility protocol.';
   }
-  return 'Standard fall prevention interventions are typically considered — follow your facility protocol.';
 }
 
 export function interpretationSentence(total: number, band: MorseBand): string {
   const pointsWord = total === 1 ? 'point' : 'points';
-  return `According to the score of ${total} ${pointsWord}, the patient is in the ${bandLabel(band).toLowerCase()} fall-risk category on this scale.`;
+  const riskWord =
+    band === 'medium' ? 'medium (moderate)' : bandLabel(band).toLowerCase();
+  return `According to the score of ${total} ${pointsWord}, the patient has ${riskWord} fall risk on this scale.`;
 }
 
 /** All zero-weight selections → total 0, low risk. */

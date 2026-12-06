@@ -4,7 +4,19 @@ import type {
   MorseInput,
   MorseResult,
 } from './types';
-import { MORSE_FIELDS } from './types';
+import { MORSE_CHOICE_FIELDS, MORSE_FIELDS } from './types';
+
+/** Unchecked tick items count as no (0) once all choice groups are selected. */
+export function coalesceMorseInput(input: MorseInput): MorseInput {
+  const choicesComplete = MORSE_CHOICE_FIELDS.every((key) => input[key] !== null);
+  if (!choicesComplete) return input;
+  return {
+    ...input,
+    historyOfFalling: input.historyOfFalling ?? false,
+    secondaryDiagnosis: input.secondaryDiagnosis ?? false,
+    intravenousTherapy: input.intravenousTherapy ?? false,
+  };
+}
 
 export interface MorseValidation {
   isValid: boolean;
@@ -14,10 +26,12 @@ export interface MorseValidation {
 }
 
 export function countAnswered(input: MorseInput): number {
-  return MORSE_FIELDS.filter((key) => input[key] !== null).length;
+  const coalesced = coalesceMorseInput(input);
+  return MORSE_FIELDS.filter((key) => coalesced[key] !== null).length;
 }
 
 export function validateMorseInput(input: MorseInput): MorseValidation {
+  const coalesced = coalesceMorseInput(input);
   const answeredCount = countAnswered(input);
 
   if (answeredCount === 0) {
@@ -28,14 +42,14 @@ export function validateMorseInput(input: MorseInput): MorseValidation {
     return {
       isValid: false,
       errors: {
-        form: 'Answer all six Morse Fall Scale items to compute the total and risk category.',
+        form: 'Select ambulatory aid, gait, and mental status. Tick factors that apply; unchecked items count as no.',
       },
       result: null,
       answeredCount,
     };
   }
 
-  const result = calculateMorse(input);
+  const result = calculateMorse(coalesced);
   if (!result) {
     return {
       isValid: false,
