@@ -1,4 +1,5 @@
-﻿> **2026-12-07 Heat Loss:** `HeatLossCalculator` / `heat-loss-calculator` (`6af46f16a27d8d1d4e990a6c`). H=Σ(U·A); 54 W/K sample; tests 2/2; active; indexable false. Pending 36 (Hoop House next).
+﻿> **2026-12-07 Hoop House:** `HoopHouseCalculator` / `hoop-house-calculator` (`6af46f16a27d8d1d4e990a6d`). gabled cover+heat loss; tests 2/2; active; indexable false. Pending 35 (Ladder Angle next).
+> **2026-12-07 Heat Loss:** `HeatLossCalculator` / `heat-loss-calculator` (`6af46f16a27d8d1d4e990a6c`). H=Σ(U·A); 54 W/K sample; tests 2/2; active; indexable false. Pending 36 (Hoop House next).
 > **2026-12-07 Glass Weight:** `GlassWeightCalculator` / `glass-weight-calculator` (`6af46f16a27d8d1d4e990a40`). density×volume×qty; tests 2/2; active; indexable false. Pending 37 (Heat Loss next).
 > **2026-12-07 Furnace Size:** `FurnaceSizeCalculator` / `furnace-size-calculator` (`6af46f16a27d8d1d4e990a6b`). zone BTU range; tests 2/2; active; indexable false. Pending 38 (Glass Weight next).
 > **2026-12-07 French Drain:** `FrenchDrainCalculator` / `french-drain-calculator` (`6af46f16a27d8d1d4e990a3f`). trench−pipe gravel + fabric/pipe; tests 2/2; active; indexable false. Pending 39 (Furnace Size next).
