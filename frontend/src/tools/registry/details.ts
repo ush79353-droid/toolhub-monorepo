@@ -1648,6 +1648,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/fence-stain/detail'),
   FireGlassCalculator: () =>
     import('@/tools/calculators/fire-glass/detail'),
+  FloorAreaRatioCalculator: () =>
+    import('@/tools/calculators/floor-area-ratio/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>

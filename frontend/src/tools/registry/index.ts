@@ -6227,6 +6227,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  FloorAreaRatioCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/floor-area-ratio/FloorAreaRatioCalculator'
+    ).then((mod) => ({
+      default: mod.FloorAreaRatioCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
