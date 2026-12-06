@@ -1620,6 +1620,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   RivetSizeCalculator: () =>
     import('@/tools/calculators/rivet-size/detail'),
   ShiplapCalculator: () => import('@/tools/calculators/shiplap/detail'),
+  SidingCalculator: () => import('@/tools/calculators/siding/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
