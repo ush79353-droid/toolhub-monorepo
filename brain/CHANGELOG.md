@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Stair Carpet Calculator
+
+Implemented `/tools/stair-carpet-calculator` (`StairCarpetCalculator`, catalog `6af46f16a27d8d1d4e990a77`): riser/tread/landing path with rounded/rect/tri nosing; Omni 4-step fixture; tests 2/2; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Square Yard Calculator
 
 Implemented `/tools/square-yard-calculator` (`SquareYardCalculator`, catalog `6af46f16a27d8d1d4e990a76`): square/rectangle/circle/triangle area & perimeter in yd; PKR cost; Omni 18×12 ft → 24 yd²/1600; tests 2/2; active; **indexable false**. No FX.

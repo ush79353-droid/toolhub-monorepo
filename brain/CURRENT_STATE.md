@@ -1,4 +1,5 @@
-﻿> **2026-12-07 Square Yard:** `SquareYardCalculator` / `square-yard-calculator` (`6af46f16a27d8d1d4e990a76`). Shape area/perimeter yd + cost; Omni 24 yd² fixture; tests 2/2; active; indexable false. Pending 59.
+﻿> **2026-12-07 Stair Carpet:** `StairCarpetCalculator` / `stair-carpet-calculator` (`6af46f16a27d8d1d4e990a77`). Omni nosing path; tests 2/2; active; indexable false. Pending 58.
+> **2026-12-07 Square Yard:** `SquareYardCalculator` / `square-yard-calculator` (`6af46f16a27d8d1d4e990a76`). Shape area/perimeter yd + cost; Omni 24 yd² fixture; tests 2/2; active; indexable false. Pending 59.
 > **2026-12-07 Spindle Speed:** `SpindleSpeedCalculator` / `spindle-speed-calculator` (`6af46f17a27d8d1d4e990a8b`). Nₛ=1000V/(πD); linked feed; tests 2/2; active; indexable false. Pending 60.
 > **2026-12-07 Siding:** `SidingCalculator` / `siding-calculator` (`6af46f16a27d8d1d4e990a75`). Wall/gable net area + 5% waste; tests 2/2; active; indexable false. Pending 61.
 > **2026-12-07 Shiplap:** `ShiplapCalculator` / `shiplap-calculator` (`6af46f16a27d8d1d4e990a74`). Boards ceil(area/board); openings + 5% waste; tests 2/2; active; indexable false. Pending 62.
