@@ -1,6 +1,7 @@
 ﻿
 - [ ] **Follow-up:** Interactive browser QA for 53 Completed tools → re-classify VERIFIED_PERFECT → archive to `Tools/Archive/Perfectly_Developed/` (see `OMEGA-COMPLETED-FINAL-AUDIT-REPORT.md`).
 - [ ] Drain construction `Tools/Pending` batch (70 at session start) — continuous development until Pending=0.
+- [x] 2026-12-07 Ladder Angle Calculator (`LadderAngleCalculator`, `ladder-angle-calculator`, `6af46f16a27d8d1d4e990a6e`) — α=atan(R/B); 4:1 rule; tests 2/2; active; indexable false.
 - [x] 2026-12-07 Hoop House Calculator (`HoopHouseCalculator`, `hoop-house-calculator`, `6af46f16a27d8d1d4e990a6d`) — cover area + heat loss; tests 2/2; active; indexable false.
 - [x] 2026-12-07 Heat Loss Calculator (`HeatLossCalculator`, `heat-loss-calculator`, `6af46f16a27d8d1d4e990a6c`) — H=Σ(U·A); tests 2/2; active; indexable false.
 - [x] 2026-12-07 Glass Weight Calculator (`GlassWeightCalculator`, `glass-weight-calculator`, `6af46f16a27d8d1d4e990a40`) — density×volume×qty; tests 2/2; active; indexable false.

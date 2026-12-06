@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Ladder Angle Calculator
+
+Implemented `/tools/ladder-angle-calculator` (`LadderAngleCalculator`, catalog `6af46f16a27d8d1d4e990a6e`): α=atan(R/B); L=√(R²+B²); 4:1 bottom R/4; tests 2/2; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Hoop House Calculator
 
 Implemented `/tools/hoop-house-calculator` (`HoopHouseCalculator`, catalog `6af46f16a27d8d1d4e990a6d`): gabled 384.34 m² Omni; Q=U·A·ΔT; poly 4 mm U=6.809; tests 2/2; active; **indexable false**. No FX.
