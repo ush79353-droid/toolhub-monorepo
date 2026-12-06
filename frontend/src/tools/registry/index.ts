@@ -824,6 +824,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PediatricDoseCalculator,
     })),
   ),
+  PediatricEpinephrineCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/pediatric-epinephrine/PediatricEpinephrineCalculator'
+    ).then((mod) => ({
+      default: mod.PediatricEpinephrineCalculator,
+    })),
+  ),
   PediatricGfrCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/pediatric-gfr/PediatricGfrCalculator'
