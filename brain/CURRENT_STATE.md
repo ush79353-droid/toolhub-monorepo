@@ -1,3 +1,4 @@
+﻿> **2026-12-07 Pace Calculator:** `PaceCalculator` / `pace-calculator` (`6af46f12a27d8d1d4e990386`). Riegel 1.06; fixture 5 km/25:00 → 10 km ~52:07; tests 7/7; active; indexable false.
 > **2026-12-07 Osteoporosis Risk Calculator:** `OsteoporosisRiskCalculator` / `osteoporosis-risk-calculator` (`6af46f12a27d8d1d4e990370`). OST=0.2×(kg−age); women PMC4301225 bands; men score-only; tests 14/14; active; indexable false.
 > **2026-12-07 Morse Fall Scale Calculator (Issued — Mongo DNS):** `MorseFallScaleCalculator`; tests 13/13. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-07 One Rep Max Calculator:** `OneRepMaxCalculator` / `one-rep-max-calculator` (`6af46f12a27d8d1d4e990385`). Epley + NSCA; tests 7/7; active; indexable false.
@@ -1698,3 +1699,4 @@
 - **Profitability Index Calculator (`/tools/profitability-index-calculator`):** Live client-side PI calculator (`componentKey: 'ProfitabilityIndexCalculator'`, catalog `6af46f0fa27d8d1d4e9900b2`). Initial investment + PV of future cash flow → PI = PV ÷ investment; compact interpretation (PI >, =, < 1). Optional “PV unknown” tip (no invented cash-flow schedule). Denomination currency (PKR). Omega UI. `isDeveloped`/`isActive`/`indexable` true; embed on.
 
 - **Rule of 72 Calculator (/tools/rule-of-72-calculator):** Live client-side doubling estimator (componentKey: 'RuleOf72Calculator', catalog 6af46f10a27d8d1d4e9901bc). Bidirectional Increase %/period ? Doubling time periods via Rule of 72; exact compound comparison; no FX. Activated; **`indexable` left false**. Example: **8%** ? **9** periods.
+

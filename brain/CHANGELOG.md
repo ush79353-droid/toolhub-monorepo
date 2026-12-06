@@ -10379,3 +10379,15 @@ A campaign turn held by a published or approved draft now starts the next queued
 - Module `morse-fall-scale/` + `MorseFallScaleCalculator`; Morse 1989; tests 13/13.
 - Mongo blocked ? Issued MODULE_READY.
 
+
+## 2026-12-07 â€” Osteoporosis Risk Calculator
+- OST screening tool (OsteoporosisRiskCalculator) on /tools/osteoporosis-risk-calculator.
+- Formula OST = 0.2Ã—(weight_kg âˆ’ age); female teaching bands per Ahmadzadeh/PMC4301225; male numeric only (USPSTF I statement).
+- Mongo 6af46f12a27d8d1d4e990370; isDeveloped/isActive true; indexable preserved false.
+- Commits: `9793ac854` UI, `55011efcc` engine, `ebbe414a3` tests, `085a7e493` register.
+
+## 2026-12-07 — Pace Calculator
+- Pace / speed / Riegel race predictor (`PaceCalculator`) on `/tools/pace-calculator`.
+- Fixture 5 km in 25:00 ? 10 km ˜ 52:07; educational six-level comparison bands.
+- Mongo `6af46f12a27d8d1d4e990386`; isDeveloped/isActive true; indexable preserved false.
+- Commits: `5a2ff8e34` UI, `08b5fd646` engine, `6513bbaf7` tests, `1c00bcf6f` register.

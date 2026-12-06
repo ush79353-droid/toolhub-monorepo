@@ -1,14 +1,15 @@
 ﻿# OMEGA Pending Continuous Development Checkpoint
 
-- **Updated:** 2026-12-07 (Osteoporosis Risk Completed)
-- **Initial Pending (this batch):** 13
-- **Pending:** 12
-- **Progress:** 0
-- **Completed (queue folder):** 41 (after Osteoporosis move)
+- **Updated:** 2026-12-07 (Pace Completed)
+- **Initial Pending (session):** 13
+- **Pending:** 10
+- **Progress:** 1
+- **Completed:** 42
 - **Issued:** 0
-- **Last completed:** Osteoporosis Risk Calculator
-- **Commits:** UI `9793ac854` · engine `55011efcc` · tests `ebbe414a3` · register `085a7e493` · Brain (this)
-- **Mongo read-back:** `6af46f12a27d8d1d4e990370` · `OsteoporosisRiskCalculator` · isDeveloped true · isActive true · indexable false · embedEnabled true
-- **Tests:** 14/14 OST fixtures passed
-- **Next:** Pace Calculator
+- **Last completed:** Pace Calculator (`1c00bcf6f` register; Mongo `6af46f12a27d8d1d4e990386`)
+- **Prior:** Osteoporosis Risk (`085a7e493`)
+- **Tests:** Pace 7/7; Osteoporosis 14/14
+- **Mongo:** connectDB SRV fallback OK; indexable preserved false
+- **Next:** Pediatric Dose → Pediatric Epi → Pokemon GO Weight Loss → Radiation Dose → SAAG → Snap → Target HR → TI-RADS → Time Of Death → Tinetti → VLDL
 - **GitHub sync:** none (local commits only)
+- **Note:** Untracked `pace/_omni_pace.html` + `_parse_omni.mjs` left (not created by this agent)
