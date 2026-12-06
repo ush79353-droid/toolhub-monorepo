@@ -1064,6 +1064,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/stamp-duty-land-tax-uk/detail'),
   SmokersCtcCalculator: () =>
     import('@/tools/calculators/smokers-ctc/detail'),
+  SnapScoreCalculator: () => import('@/tools/calculators/snap-score/detail'),
   TenureCalculator: () => import('@/tools/calculators/tenure/detail'),
   TestosteroneEstradiolRatioCalculator: () =>
     import('@/tools/calculators/testosterone-estradiol-ratio/detail'),

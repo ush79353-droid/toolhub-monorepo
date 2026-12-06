@@ -4301,6 +4301,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SmokersCtcCalculator,
     })),
   ),
+  SnapScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/snap-score/SnapScoreCalculator').then((mod) => ({
+      default: mod.SnapScoreCalculator,
+    })),
+  ),
   TenureCalculator: lazyTool(() =>
     import('@/tools/calculators/tenure/TenureCalculator').then((mod) => ({
       default: mod.TenureCalculator,

@@ -730,6 +730,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'SocialSecurityCalculator',
   'StampDutyLandTaxUkCalculator',
   'SmokersCtcCalculator',
+  'SnapScoreCalculator',
   'TenureCalculator',
   'TestosteroneEstradiolRatioCalculator',
   'TidalVolumeCalculator',
