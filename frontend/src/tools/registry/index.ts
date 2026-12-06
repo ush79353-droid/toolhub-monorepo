@@ -6313,6 +6313,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  MetalWeightCalculator: lazyTool(() =>
+    import('@/tools/calculators/metal-weight/MetalWeightCalculator').then(
+      (mod) => ({
+        default: mod.MetalWeightCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
