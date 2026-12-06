@@ -1,4 +1,5 @@
-﻿> **2026-12-07 Punch Force:** `PunchForceCalculator` / `punch-force-calculator` (`6af46f17a27d8d1d4e990a88`). F=P·t·S; Al6061-O 82.7 MPa default; tests 4/4; active; indexable false. Pending 65.
+﻿> **2026-12-07 Ramp Slope:** `RampSlopeCalculator` / `ramp-calculator` (`6af46f16a27d8d1d4e990a73`). ADA 1:12/15/20; dog-leg/switchback; tests 3/3; active; indexable false. Pending 64.
+> **2026-12-07 Punch Force:** `PunchForceCalculator` / `punch-force-calculator` (`6af46f17a27d8d1d4e990a88`). F=P·t·S; Al6061-O 82.7 MPa default; tests 4/4; active; indexable false. Pending 65.
 > **2026-12-07 Plywood:** `PlywoodCalculator` / `plywood-calculator` (`6af46f16a27d8d1d4e990a72`). ceil sheets with waste; dual PKR/m² cost; tests 3/3; active; indexable false. Pending 66.
 > **2026-12-07 Pitch Diameter:** `PitchDiameterCalculator` / `pitch-diameter-calculator` (`6af46f16a27d8d1d4e990a87`). ISO metric d₂ + es/EI/Td₂; tests 5/5; active; indexable false. Pending 67.
 > **2026-12-07 Board-on-Board Fence:** `BoardOnBoardFenceCalculator` / `board-on-board-fence-calculator` (`6af46f16a27d8d1d4e990a2a`, pillar Fence). Overlap pickets; Omni 24/38 fixtures; tests 4/4; active; indexable false. Pending 62.

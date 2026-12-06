@@ -41,3 +41,4 @@
 "Construction Plywood Calculator","Plywood Calculator","plywood-calculator","PlywoodCalculator","6af46f16a27d8d1d4e990a72",YES,YES,"ceil sheets+waste VERIFIED",DONE,allowlist+assign,DONE,"3/3 PASS","developed+active indexable=false","5e67aa6da;cc86d6379;f66a4b413;8bf7dbd12;brain",Tools/Completed,COMPLETED,
 "Construction Punch Force Calculator","Punch Force Calculator","punch-force-calculator","PunchForceCalculator","6af46f17a27d8d1d4e990a88",YES,YES,"F=P*t*S VERIFIED",DONE,allowlist+assign,DONE,"4/4 PASS","developed+active indexable=false","6d2fd0407;84ddc2192;90a6047e9;de231b3fd;10bc068c7",Tools/Completed,COMPLETED,
 
+"Construction Ramp Slope Calculator","Ramp Calculator","ramp-calculator","RampSlopeCalculator","6af46f16a27d8d1d4e990a73",YES,YES,"1:n geometry VERIFIED",DONE,allowlist+assign,DONE,"3/3 PASS","developed+active indexable=false","09d56279f;c6216f25b;695689016;380fcfcd6",Tools/Completed,COMPLETED,
