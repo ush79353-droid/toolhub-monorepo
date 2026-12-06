@@ -3,17 +3,16 @@
 - **Updated:** 2026-12-07
 - **Initial Issued count:** 36
 - **Current Issued count:** 0
-- **Current Pending count:** 15
-- **Current Progress count:** 1 (`Navy PRT Calculator`)
-- **Current Completed count:** 37 (36 Issued recoveries + Morse Fall Scale)
-- **Last resolved Issued tool:** NAFLD Fibrosis Score Calculator (batch end); Morse Fall Scale developed this session
+- **Current Pending count:** 14
+- **Current Progress count:** 1 (`Noise Pollution Calculator - Maximal Exposure Time`)
+- **Current Completed count:** 38
+- **Last resolved Issued tool:** batch of 36 (Mongo assign via connectDB fallback)
 - **Current Issued tool:** none
-- **Exact blocker status:** RESOLVED — Node `querySrv EBADRESP` bypassed via `connectDB` SRV fallback
-- **Resolution evidence:** `tool:assign` ×36 OK; Mongo read-back 37/37 developed+active; indexable false preserved
-- **MongoDB result:** PASS (fallback seedlist)
-- **Test result:** Morse Fall Scale 11/11 PASS this session; Issued modules used prior PASS fixtures
-- **Local commit hashes (Morse ADR-019):** `2f943b45d` UI · `97e5731b3` engine · `c73c369b1` tests · `015ea91e0` register · (Brain pending this write)
+- **Exact blocker status:** RESOLVED for prior Issued set
+- **MongoDB result:** PASS
+- **Test result:** Morse 11/11; Navy 10/10 this session
+- **Local commits (Morse):** `2f943b45d` `97e5731b3` `c73c369b1` `015ea91e0` `4abb69bf0`
+- **Local commits (Navy):** `58d3b8040` `1c4b4b228` `9619e7cff` `5a9b96be8` (+ Brain next)
 - **Next Issued task:** none
-- **Next Pending task:** Navy PRT Calculator (in Progress)
-- **Last verified Git HEAD:** see `git rev-parse HEAD` after Brain commit
-- **GitHub sync:** not performed (local only)
+- **Next Pending task:** Noise Pollution Calculator
+- **GitHub sync:** not performed

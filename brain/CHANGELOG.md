@@ -1,3 +1,7 @@
+## 2026-12-07 — Navy PRT Calculator
+
+Implemented `/tools/navy-prt-calculator` (`NavyPrtCalculator`, catalog `6af46f12a27d8d1d4e99037a`): Guide 5 JUN 2021 push-up / forearm plank / cardio (1.5-mi run, 500-yd swim, 450-m swim, 2-km row) with altitude tables; composite /300; tests 10/10; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Issued queue resolution (36 tools) + Morse Fall Scale
 
 Cleared `Tools/Issued` (36 MODULE_READY calculators) by re-running authorized `tool:assign` through `connectDB` Quad9/Cloudflare SRV→seedlist fallback (Node default `querySrv EBADRESP`). Fresh Mongo read-back 37/37 including Morse: `isDeveloped=true`, `isActive=true`, `indexable` preserved `false`. Reports: `OMEGA-ISSUED-RESOLUTION-INVENTORY.csv`, `…-LEDGER.csv`, `…-CHECKPOINT.md`, `…-UNRESOLVED-BLOCKERS.md`, `…-FINAL-REPORT.md`.
