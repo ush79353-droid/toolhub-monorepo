@@ -1,12 +1,11 @@
 ﻿# OMEGA Pending Continuous Development Checkpoint
 
-- **Updated:** 2026-12-07 (Pediatric Epinephrine Completed)
-- **Initial Pending (session):** 13
-- **Pending:** 9
+- **Updated:** 2026-12-07 (Pokémon GO Weight Loss Completed)
+- **Initial Pending:** 13
+- **Pending:** 7
 - **Progress:** 0
-- **Completed:** 44
-- **Issued:** 0
-- **Last completed:** Pediatric Epinephrine `afda5b99a`
-- **Also done this session:** Osteoporosis, Pace, Pediatric Dose (peer), Pediatric Epi
-- **Next:** Pokemon GO Weight Loss → Radiation Dose → SAAG → Snap → Target HR → TI-RADS → Time Of Death → Tinetti → VLDL
+- **Completed:** 46
+- **Last completed:** Pokémon GO Weight Loss `664978c38`
+- **Session completed so far:** Osteoporosis, Pace, Pediatric Dose, Pediatric Epi, Pokémon GO Weight Loss
+- **Next:** Radiation Dose → SAAG → Snap → Target HR → TI-RADS → Time Of Death → Tinetti → VLDL
 - **GitHub sync:** none

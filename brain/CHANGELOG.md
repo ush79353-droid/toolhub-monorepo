@@ -10402,3 +10402,7 @@ Screenshot-first Health tool (PediatricDoseCalculator, slug pediatric-dose-calcu
 - AHA PALS IV/IM/ET rates; neonatal IV/ET ranges; ET max 2.5 mg (AHA) vs Omni 10 mg documented.
 - Mongo `6af46f12a27d8d1d4e990383`; active; indexable false.
 - Commits: `9065e251b` UI, `169da2439` engine, `f10fdac4c` tests, `afda5b99a` register.
+
+## 2026-12-07 — Pokémon GO Weight Loss Calculator
+- `PokemonGoWeightLossCalculator` on `/tools/pokmon-go-weight-loss-calculator`; ShapeSense 0% grade; Mongo `6af46f12a27d8d1d4e99038f`; commits `9bab41131`…`664978c38`.
+
