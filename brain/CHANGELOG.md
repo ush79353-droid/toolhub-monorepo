@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Wainscoting Calculator
+
+Implemented `/tools/wainscoting-calculator` (`WainscotingCalculator`, catalog `6af46f16a27d8d1d4e990a78`): shadow-box/recessed panel layout; L=n·w+(n+1)·s(+2e); H=c+t+h+br+b; Omni recessed 62.5 cm fixture; tests 2/2; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Taper Calculator
 
 Implemented `/tools/taper-calculator` (`TaperCalculator`, catalog `6af46f17a27d8d1d4e990a8c`): T=(D₁−Dₛ)/Tₗ; half-angle θ; linked solves; tests 2/2; active; **indexable false**. No FX.
