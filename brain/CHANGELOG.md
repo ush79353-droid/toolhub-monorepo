@@ -1,3 +1,7 @@
+## 2026-12-06 — FIB-4 Calculator (module ready; Mongo assign blocked)
+
+Implemented `/tools/fib-4-calculator` (`Fib4Calculator`): Sterling FIB-4 + companion APRI (×100, ULN 40); platelet unit labels; 6/6 tests. **Issued:** Mongo Atlas SRV DNS blocks assign.
+
 ## 2026-12-06 — AST/ALT Ratio Calculator (module ready; Mongo assign blocked)
 
 Implemented `/tools/ast-alt-ratio-calculator` (`AstAltRatioCalculator`): AST÷ALT De Ritis ratio; U/L|IU/L labels; educational interpretation; 7/7 tests. Registry registered. **Issued:** Mongo Atlas SRV DNS `querySrv EBADRESP` blocks `_id` lookup/`tool:assign`.
