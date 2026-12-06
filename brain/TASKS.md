@@ -1,6 +1,7 @@
 ﻿
 - [ ] **Follow-up:** Interactive browser QA for 53 Completed tools → re-classify VERIFIED_PERFECT → archive to `Tools/Archive/Perfectly_Developed/` (see `OMEGA-COMPLETED-FINAL-AUDIT-REPORT.md`).
 - [ ] Drain construction `Tools/Pending` batch (70 at session start) — continuous development until Pending=0.
+- [x] 2026-12-07 Lumber Weight Calculator (`LumberWeightCalculator`, `lumber-weight-calculator`, `6af46f16a27d8d1d4e990a45`) — Alder 448.5; tests 2/2; active; indexable false.
 - [x] 2026-12-07 Lumber Calculator (`LumberCalculator`, `lumber-calculator`, `6af46f16a27d8d1d4e990a44`) — Omni 0.3 m³ FAQ; tests 2/2; active; indexable false.
 - [x] 2026-12-07 Log Weight Calculator (`LogWeightCalculator`, `log-weight-calculator`, `6af46f16a27d8d1d4e990a43`) — Huber; Alder 736.8; tests 3/3; active; indexable false.
 - [x] 2026-12-07 Limestone Calculator (`LimestoneCalculator`, `limestone-calculator`, `6af46f16a27d8d1d4e990a42`) — crushed 2410; Omni 7953 kg; tests 2/2; active; indexable false.

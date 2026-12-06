@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Lumber Weight Calculator
+
+Implemented `/tools/lumber-weight-calculator` (`LumberWeightCalculator`, catalog `6af46f16a27d8d1d4e990a45`): air-dry Alder 448.5 kg/m³; tests 2/2; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Lumber Calculator
 
 Implemented `/tools/lumber-calculator` (`LumberCalculator`, catalog `6af46f16a27d8d1d4e990a44`): V=L×W×T×n; Omni 10×2×0.3×0.05 → 0.3 m³; tests 2/2; active; **indexable false**. No FX.
