@@ -1552,6 +1552,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/man-hours/detail'),
   MarginInterestCalculator: () =>
     import('@/tools/calculators/margin-interest/detail'),
+  MaterialRemovalRateCalculator: () =>
+    import('@/tools/calculators/material-removal-rate/detail'),
   MarginalCostCalculator: () =>
     import('@/tools/calculators/marginal-cost/detail'),
   MarketCapitalizationCalculator: () =>

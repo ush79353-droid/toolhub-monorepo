@@ -1027,6 +1027,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'QuickRatioCalculator',
   'ManHoursCalculator',
   'MarginInterestCalculator',
+  'MaterialRemovalRateCalculator',
   'MarginalCostCalculator',
   'MarketCapitalizationCalculator',
   'MaturityValueCalculator',

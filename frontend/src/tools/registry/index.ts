@@ -5903,6 +5903,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MarginInterestCalculator,
     })),
   ),
+  MaterialRemovalRateCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/material-removal-rate/MaterialRemovalRateCalculator'
+    ).then((mod) => ({
+      default: mod.MaterialRemovalRateCalculator,
+    })),
+  ),
   MarginalCostCalculator: lazyTool(() =>
     import('@/tools/calculators/marginal-cost/MarginalCostCalculator').then((mod) => ({
       default: mod.MarginalCostCalculator,
