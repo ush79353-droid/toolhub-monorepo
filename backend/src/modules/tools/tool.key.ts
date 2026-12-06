@@ -31,6 +31,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'BloodSugarConverter',
   'CdaiCalculator',
   'CentorMcIsaacCalculator',
+  'CharlsonComorbidityIndexCalculator',
   'ChildPughCalculator',
   'CholesterolUnitsConverter',
   'CircadianRhythmCalculator',

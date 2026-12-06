@@ -213,6 +213,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CentorMcIsaacCalculator,
     })),
   ),
+  CharlsonComorbidityIndexCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/charlson/CharlsonComorbidityIndexCalculator'
+    ).then((mod) => ({
+      default: mod.CharlsonComorbidityIndexCalculator,
+    })),
+  ),
   ChildPughCalculator: lazyTool(() =>
     import('@/tools/calculators/child-pugh/ChildPughCalculator').then((mod) => ({
       default: mod.ChildPughCalculator,

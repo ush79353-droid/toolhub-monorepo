@@ -57,6 +57,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   CdaiCalculator: () => import('@/tools/calculators/cdai/detail'),
   CentorMcIsaacCalculator: () =>
     import('@/tools/calculators/centor-mcisaac/detail'),
+  CharlsonComorbidityIndexCalculator: () =>
+    import('@/tools/calculators/charlson/detail'),
   ChildPughCalculator: () => import('@/tools/calculators/child-pugh/detail'),
   CholesterolUnitsConverter: () =>
     import('@/tools/calculators/cholesterol-units/detail'),
