@@ -1,4 +1,6 @@
-﻿> **2026-12-07 TI-RADS Calculator:** `TiradsCalculator` / `ti-rads-calculator` (`6af46f12a27d8d1d4e990394`). ACR TI-RADS 2017 points; additive foci; TR1–TR5; tests 7/7; active; indexable false.
+﻿> **2026-12-07 VLDL Calculator:** `VldlCalculator` / `vldl-calculator` (`6af46f12a27d8d1d4e990381`). Friedewald TG/5 + Wilson 0.166×TG; NCBI 88.57/38.67; tests 4/4; active; indexable false.
+> **2026-12-07 Snap Score Calculator:** `SnapScoreCalculator` / `snap-score-calculator` (`6af46f12a27d8d1d4e99038c`). SNAP-IV 26; Swanson/CADDRA sum bands; tests 14/14; active; indexable false.
+> **2026-12-07 TI-RADS Calculator:** `TiradsCalculator` / `ti-rads-calculator` (`6af46f12a27d8d1d4e990394`). ACR TI-RADS 2017 points; additive foci; TR1–TR5; tests 7/7; active; indexable false.
 > **2026-12-07 SAAG Calculator:** `SaagCalculator` / `saag-calculator-serum-ascites-albumin-gradient` (`6af46f12a27d8d1d4e990380`). SAAG≥1.1 high; tests 6/6; active; indexable false.
 > **2026-12-07 Radiation Dose Calculator:** `RadiationDoseCalculator` / `radiation-dose-calculator` (`6af46f12a27d8d1d4e990393`). Annual mrem sum baseline 287; tests 6/6; active; indexable false.
 > **2026-12-07 Pokémon GO Weight Loss:** `PokemonGoWeightLossCalculator` / `pokmon-go-weight-loss-calculator` (`6af46f12a27d8d1d4e99038f`). ShapeSense flat kcal; 7700 kcal/kg; tests 4/4; active; indexable false.

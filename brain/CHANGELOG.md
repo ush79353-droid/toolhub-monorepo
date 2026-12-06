@@ -1,3 +1,11 @@
+## 2026-12-07 — VLDL Calculator
+
+Implemented `/tools/vldl-calculator` (`VldlCalculator`, catalog `6af46f12a27d8d1d4e990381`): Friedewald VLDL-C ≈ TG/5 (mg/dL) and Wilson hyperlipidemia ≈ 0.166×TG; mg/dL↔mmol/L via NCBI 88.57/38.67; cautions >400 / >1000 mg/dL; teaching range 2–30 mg/dL; tests 4/4; active; **indexable false**. No FX. Registry keys co-landed with concurrent TI-RADS register commit `f5a5309e9`; Mongo `tool:assign --set-active` verified this session.
+
+## 2026-12-07 — Snap Score Calculator
+
+Implemented `/tools/snap-score-calculator` (`SnapScoreCalculator`, catalog `6af46f12a27d8d1d4e99038c`): SNAP-IV 26 parent/teacher items; Swanson/CADDRA subscale sum severity + symptom-count screens; averages shown for Omni parity; tests 14/14; active; **indexable false**. No FX.
+
 ## 2026-12-07 — TI-RADS Calculator
 
 Implemented `/tools/ti-rads-calculator` (`TiradsCalculator`, catalog `6af46f12a27d8d1d4e990394`): ACR TI-RADS 2017 (Tessler) composition/echogenicity/shape/margin radios + additive echogenic foci; TR1–TR5 with ACR FNA size chart text; score 1→TR2; tests 7/7; active; **indexable false**. No FX.
