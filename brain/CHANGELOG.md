@@ -1,3 +1,9 @@
+## 2026-12-07 — Issued queue resolution (36 tools) + Morse Fall Scale
+
+Cleared `Tools/Issued` (36 MODULE_READY calculators) by re-running authorized `tool:assign` through `connectDB` Quad9/Cloudflare SRV→seedlist fallback (Node default `querySrv EBADRESP`). Fresh Mongo read-back 37/37 including Morse: `isDeveloped=true`, `isActive=true`, `indexable` preserved `false`. Reports: `OMEGA-ISSUED-RESOLUTION-INVENTORY.csv`, `…-LEDGER.csv`, `…-CHECKPOINT.md`, `…-UNRESOLVED-BLOCKERS.md`, `…-FINAL-REPORT.md`.
+
+Also delivered Morse Fall Scale (`MorseFallScaleCalculator`, slug `morse-fall-scale-calculator`, id `6af46f12a27d8d1d4e99036f`): six Morse weights; AHRQ educational bands 0–24 / 25–45 / >45; tests 11/11; ADR-019 five commits. No FX.
+
 ## 2026-12-06 — Braden Score Calculator (module ready; Mongo assign blocked)
 
 Implemented `/tools/braden-score-calculator` (`BradenScoreCalculator`): Braden Scale 6–23; tests 8/8. **Issued:** Mongo DNS. No FX.

@@ -1,6 +1,8 @@
 > **2026-12-07 Morse Fall Scale Calculator (Issued — Mongo DNS):** `MorseFallScaleCalculator`; tests 13/13. **Assign blocked:** Atlas SRV DNS.
-> **2026-12-07 Metabolic Syndrome Calculator (Issued — Mongo DNS):** `MetabolicSyndromeCalculator` ATP III ≥3/5; tests pass. **Assign blocked:** Atlas SRV DNS.
-> **2026-12-07 Medical Radiation Calculator (Issued — Mongo DNS):** `MedicalRadiationCalculator`; tests 6/6. **Assign blocked:** Atlas SRV DNS.
+> **2026-12-07 Issued queue cleared (36):** All MODULE_READY Issued tools assigned via `connectDB` SRV fallback (`tool:assign` + read-back 37/37 incl. Morse). `Tools/Issued` = 0. Indexable preserved false. Reports: `OMEGA-ISSUED-RESOLUTION-*`.
+> **2026-12-07 Morse Fall Scale Calculator:** `MorseFallScaleCalculator` / `morse-fall-scale-calculator` (`6af46f12a27d8d1d4e99036f`). AHRQ bands 0–24/25–45/>45; tests 11/11; active; indexable false.
+> **2026-12-07 Metabolic Syndrome Calculator:** `MetabolicSyndromeCalculator` / `metabolic-syndrome-calculator` (`6af46f12a27d8d1d4e99037f`). Assigned active; indexable false.
+> **2026-12-07 Medical Radiation Calculator:** `MedicalRadiationCalculator` / `medical-radiation-calculator` (`6af46f12a27d8d1d4e990392`). Assigned active; indexable false.
 > **2026-12-06 LDL Calculator (Issued — Mongo DNS):** `LdlCalculator` Friedewald/Martin-Hopkins; tests pass. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 IQ Percentile Calculator (Issued — Mongo DNS):** `IqPercentileCalculator`; Φ(z) μ=100; tests 16/16. **Assign blocked:** Atlas SRV DNS.
 > **2026-12-06 Hot Car Calculator (Issued — Mongo DNS):** `HotCarCalculator` McLaren/Null cabin model; tests 8/8. **Assign blocked:** Atlas SRV DNS.
