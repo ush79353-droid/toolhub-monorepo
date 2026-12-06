@@ -70,6 +70,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   DasiCalculator: () => import('@/tools/calculators/dasi/detail'),
   DiabetesRiskCalculator: () =>
     import('@/tools/calculators/diabetes-risk/detail'),
+  DogWalkingBenefitsCalculator: () =>
+    import('@/tools/calculators/dog-walking/detail'),
   EasiScoreCalculator: () =>
     import('@/tools/calculators/easi-score/detail'),
   EpworthSleepinessScaleCalculator: () =>

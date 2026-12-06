@@ -58,6 +58,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DebtSnowballCalculator',
   'DenverHivRiskScoreCalculator',
   'DiabetesRiskCalculator',
+  'DogWalkingBenefitsCalculator',
   'DuditCalculator',
   'EtgCalculator',
   'EasiScoreCalculator',
