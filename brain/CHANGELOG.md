@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Drywall Calculator
+
+Implemented `/tools/drywall-calculator` (`DrywallCalculator`, catalog `6af46f16a27d8d1d4e990a3c`): walls±ceiling±slopes−openings; panel Select; waste; tests 2/2; active; **indexable false**. No FX.
+
 ## 2026-12-07 — DIY Shed Cost Calculator
 
 Implemented `/tools/diy-shed-cost-calculator` (`DiyShedCostCalculator`, catalog `6af46f16a27d8d1d4e990a3b`): flat/slanted/gable Af/Aw/S/Ar; Omni slanted sample; tests 2/2; active; **indexable false**. No FX.

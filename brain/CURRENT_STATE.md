@@ -1,4 +1,5 @@
-﻿> **2026-12-07 DIY Shed Cost:** `DiyShedCostCalculator` / `diy-shed-cost-calculator` (`6af46f16a27d8d1d4e990a3b`). Omni Af/Aw/S/Ar; slanted sample; tests 2/2; active; indexable false. Pending 53 (Drywall next).
+﻿> **2026-12-07 Drywall:** `DrywallCalculator` / `drywall-calculator` (`6af46f16a27d8d1d4e990a3c`). Walls±ceiling±slopes−openings; ceil panels+waste; tests 2/2; active; indexable false. Pending 52 (Epoxy next).
+> **2026-12-07 DIY Shed Cost:** `DiyShedCostCalculator` / `diy-shed-cost-calculator` (`6af46f16a27d8d1d4e990a3b`). Omni Af/Aw/S/Ar; slanted sample; tests 2/2; active; indexable false. Pending 53 (Drywall next).
 > **2026-12-07 Wallpaper:** `WallpaperCalculator` / `wallpaper-calculator` (`6af46f16a27d8d1d4e990a79`). A=2(L+W)H; pattern h′; Omni 28 m²→4 rolls; tests 2/2; active; indexable false. Pending 54 (DIY Shed next).
 > **2026-12-07 Wainscoting:** `WainscotingCalculator` / `wainscoting-calculator` (`6af46f16a27d8d1d4e990a78`). Shadow-box/recessed L=n·w+(n+1)·s(+2e); H=c+t+h+br+b; Omni 62.5 cm; tests 2/2; active; indexable false. Pending 55 (Wallpaper in Progress).
 > **2026-12-07 Taper:** `TaperCalculator` / `taper-calculator` (`6af46f17a27d8d1d4e990a8c`). T=(D1−Ds)/Tl; half-angle; tests 2/2; active; indexable false. Pending 57.
