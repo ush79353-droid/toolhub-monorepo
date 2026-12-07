@@ -1,5 +1,5 @@
 
-- [x] **Acres Per Hour Calculator:** UI + engine/tests + registry (`AcresPerHourCalculator`). Mongo assign/activation **blocked** (Atlas SRV DNS). Re-run `tool:assign --set-active` when Mongo reachable; keep indexable false until then.
+- [x] **Acres Per Hour Calculator:** UI + engine/tests + registry + Mongo assign/activate (`6af46f16…099c`, indexable false). Direct-host Mongo workaround used for SRV DNS failure.
 - [x] **ADR-028:** Tool page copy & media parity — short reference-density guide/intro/FAQ; original figures when reference shows them (`tool-page-copy-standards` rules + Brain).
 - [x] **Completed final audit & archive:** 53/53 `VERIFIED_PERFECT` → `Tools/Archive/Perfectly_Developed/`; Completed=0. See `OMEGA-COMPLETED-FINAL-AUDIT-REPORT.md` / `OMEGA-COMPLETED-CLEANUP-CHECKPOINT.md`.
 - [ ] Optional: local commit for Thread `majorMax: number | null` typing repair (uncommitted working tree).

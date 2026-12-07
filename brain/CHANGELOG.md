@@ -1,6 +1,10 @@
+## 2026-12-08 — Acres Per Hour Calculator activated
+
+Mongo `tool:assign --set-active` succeeded via direct Atlas hosts workaround (Node `mongodb+srv` SRV still `querySrv EBADRESP`). Catalog `6af46f16a27d8d1d4e99099c`: `componentKey=AcresPerHourCalculator`, `isDeveloped/isActive true`, **indexable false**, embed on. Search/home should list the tool when frontend hits live catalog.
+
 ## 2026-12-08 — Acres Per Hour Calculator
 
-Implemented `/tools/acres-per-hour-calculator` (`AcresPerHourCalculator`): Omni width×speed×(1−overlap); defaults cm / km/h / ha/hr; collapsed Mowing time + Overlap (10%); short ADR-028 guide + original strip diagram; tests 3/3. Registry + `tool.key` landed. **Mongo `tool:assign` blocked** (Atlas SRV DNS `querySrv EBADRESP`) — activation pending; keep **indexable false**.
+Implemented `/tools/acres-per-hour-calculator` (`AcresPerHourCalculator`): Omni width×speed×(1−overlap); defaults cm / km/h / ha/hr; collapsed Mowing time + Overlap (10%); short ADR-028 guide + original strip diagram; tests 3/3. Registry + `tool.key` landed. Initial assign blocked on Atlas SRV DNS; activated same day via direct hosts.
 
 ## 2026-12-08 — ADR-028 tool page copy & media parity
 
