@@ -1119,6 +1119,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'SpindleSpacingCalculator',
   'SpiralStaircaseCalculator',
   'SquareMeterCalculator',
+  'SteelPlateWeightCalculator',
   'PartiallyAmortizedLoanCalculator',
   'ParacetamolDosageCalculator',
   'PaydayLoanCalculator',
