@@ -380,6 +380,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'CompostCalculator',
   'CornYieldCalculator',
   'CricketChirpThermometerCalculator',
+  'DailyLightIntegralCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',

@@ -1,4 +1,8 @@
-﻿## 2026-12-08 — Crickets Chirping Thermometer
+﻿## 2026-12-08 — Daily Light Integral Calculator
+
+DLI from PPFD (`DailyLightIntegralCalculator`, `6af46f16a27d8d1d4e9909a1`): DLI=PPFD×hours×3600/1e6; solve any missing. Tests 3/3; active; **indexable false**. Local commits only.
+
+## 2026-12-08 — Crickets Chirping Thermometer
 
 Dolbear chirp thermometer (`CricketChirpThermometerCalculator`, `6af46f16a27d8d1d4e9909f5`, slug `crickets-chirping-thermometer`): basic/field/snowy/katydid; default per 15 sec. Tests 3/3; active; **indexable false**. Local commits only.
 

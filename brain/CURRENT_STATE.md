@@ -1,4 +1,5 @@
-﻿> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: Crickets Chirping Thermometer (CricketChirpThermometerCalculator, 6af46f16a27d8d1d4e9909f5). Cat Age Quiz Issued. **Pending 115**. Local commits only — no push.
+﻿> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: Daily Light Integral (DailyLightIntegralCalculator, 6af46f16a27d8d1d4e9909a1). Cat Age Quiz Issued. **Pending 114**. Local commits only — no push.
+> **2026-12-08 Daily Light Integral:** /tools/daily-light-integral-calculator — DLI=PPFD×h×3600/1e6; tests 3/3; active; **indexable false**.
 > **2026-12-08 Crickets Chirping Thermometer:** /tools/crickets-chirping-thermometer — Dolbear + species; tests 3/3; active; **indexable false**.
 > **2026-12-08 Corn Yield:** /tools/corn-yield-calculator — 1/1000-ac sample; 120k/90k/80k; tests 3/3; active; **indexable false**.
 > **2026-12-08 Compost:** /tools/compost-calculator — area×depth presets; PKR cost; 40 lb/cu ft; tests 3/3; active; **indexable false**.

@@ -2502,6 +2502,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CricketChirpThermometerCalculator,
     })),
   ),
+  DailyLightIntegralCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/daily-light-integral/DailyLightIntegralCalculator'
+    ).then((mod) => ({
+      default: mod.DailyLightIntegralCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
