@@ -6809,6 +6809,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ThreadCalculator,
     })),
   ),
+  ThreadPitchCalculator: lazyTool(() =>
+    import('@/tools/calculators/thread-pitch/ThreadPitchCalculator').then(
+      (mod) => ({
+        default: mod.ThreadPitchCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
