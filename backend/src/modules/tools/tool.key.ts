@@ -1690,6 +1690,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ChordCalculator',
   'ChordFinder',
   'ChordInversionCalculator',
+  'ChordProgressionGenerator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

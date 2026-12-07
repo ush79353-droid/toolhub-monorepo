@@ -2770,6 +2770,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   ChordFinder: () => import('@/tools/calculators/chord-finder/detail'),
   ChordInversionCalculator: () =>
     import('@/tools/calculators/chord-inversion/detail'),
+  ChordProgressionGenerator: () =>
+    import('@/tools/calculators/chord-progression/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),
