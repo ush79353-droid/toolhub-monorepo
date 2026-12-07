@@ -1,14 +1,24 @@
 ﻿# OMEGA Pending Continuous Development Checkpoint
 
 - **Updated:** 2026-12-08
-- **Mission:** Biology/Ecology Pending continuous drain — **CONTINUE (Pending must reach 0)**
+- **Mission:** Biology/Ecology Pending continuous drain — **NOT DONE — CONTINUE**
 - **Initial Pending:** **141**
-- **Pending:** **133** (after Bulb Spacing)
+- **Pending:** **132** (after Cat Age)
 - **Progress:** **0**
-- **Issued:** **1** (Square Yards — pre-existing)
-- **Completed this session (8):** Allele Frequency · Animal Mortality · Annealing Temperature · Bacteria Growth/Generation Time · Basal Area · Benadryl Dogs · Bird Age · Bulb Spacing
-- **Last completed:** Bulb Spacing (`BulbSpacingCalculator`, `6af46f16a27d8d1d4e99099d`) — `f810b5318` / `299c7e24f` / _(reg)_
-- **Next Pending:** Biology Cat Age Calculator
-- **Git:** local only — **do not push**
-- **Resume instruction:** Rescan `Tools/Pending`, claim next alphabetically, ADR-019×3 + `tool:assign --set-active` (preserve indexable false), move Completed, update this checkpoint + ledger.
-- **Temp:** `backend/src/scripts/_tmp-lookup-tool.ts` — delete at mission end only
+- **Issued:** **1** (Square Yards — pre-existing; not in this drain)
+- **Completed this session (9):**
+  1. Allele Frequency — `AlleleFrequencyCalculator` — `6af46f16a27d8d1d4e9909ea` — `28b3ce75c`
+  2. Animal Mortality Rate — `AnimalMortalityRateCalculator` — `6af46f16a27d8d1d4e990a1e` — `688e874d3`
+  3. Annealing Temperature — `AnnealingTemperatureCalculator` — `6af46f16a27d8d1d4e990a08` — `87285b11a`
+  4. Bacteria Growth → Generation Time — `BacteriaGrowthCalculator` — `6af46f16a27d8d1d4e990a0c` — `294ed2f5c`
+  5. Basal Area — `BasalAreaCalculator` — `6af46f16a27d8d1d4e990a11` — `a508c5803`
+  6. Benadryl Dosage for Dogs — `BenadrylDosageDogsCalculator` — `6af46f16a27d8d1d4e9909b3` — `2424535f0`
+  7. Bird Age — `BirdAgeCalculator` — `6af46f16a27d8d1d4e9909f4` — `a7f26d4e3`
+  8. Bulb Spacing — `BulbSpacingCalculator` — `6af46f16a27d8d1d4e99099d` — `842b75a22`
+  9. Cat Age — `CatAgeCalculator` — `6af46f16a27d8d1d4e9909d4` — _(reg this commit)_
+- **Next Pending:** Biology Cat Age Quiz Calculator
+- **Branch:** `development`
+- **Git policy:** **local commits only — do not push / fetch / pull**
+- **Resume:** Claim next Pending folder → prompt+screenshots → Mongo lookup via `backend/src/scripts/_tmp-lookup-tool.ts` → ADR-019 3 commits → `npm run tool:assign -- … --set-active` (preserve indexable) → Progress→Completed → update this file + ledger
+- **Temp:** `backend/src/scripts/_tmp-lookup-tool.ts` — delete only at full mission end
+- **Stopping condition:** `Tools/Pending = 0` AND `Tools/Progress = 0`
