@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import { calculateAngleOfDepression } from './calculation';
+
+describe('angle-of-depression', () => {
+  it('Omni sample 1.5 m / 3.0 m → ≈26.565°', () => {
+    const r = calculateAngleOfDepression({
+      verticalM: 1.5,
+      horizontalM: 3,
+    });
+    assert.equal(r.solvedField, 'angleDeg');
+    assert.ok(Math.abs(r.angleDeg - 26.56505118) < 1e-5);
+  });
+
+  it('solves vertical from horizontal and angle', () => {
+    const angleDeg = (Math.atan(0.5) * 180) / Math.PI;
+    const r = calculateAngleOfDepression({ horizontalM: 3, angleDeg });
+    assert.equal(r.solvedField, 'verticalM');
+    assert.ok(Math.abs(r.verticalM - 1.5) < 1e-6);
+  });
+
+  it('solves horizontal from vertical and angle', () => {
+    const angleDeg = (Math.atan(0.5) * 180) / Math.PI;
+    const r = calculateAngleOfDepression({ verticalM: 1.5, angleDeg });
+    assert.equal(r.solvedField, 'horizontalM');
+    assert.ok(Math.abs(r.horizontalM - 3) < 1e-6);
+  });
+
+  it('rejects non-positive horizontal', () => {
+    assert.throws(() =>
+      calculateAngleOfDepression({ verticalM: 1, horizontalM: 0 }),
+    );
+  });
+});
