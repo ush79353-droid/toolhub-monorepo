@@ -1754,6 +1754,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/elevation-grade/detail'),
   FireFlowCalculator: () => import('@/tools/calculators/fire-flow/detail'),
   Ft2Yd3Calculator: () => import('@/tools/calculators/ft2-yd3/detail'),
+  GallonsPerMinuteCalculator: () =>
+    import('@/tools/calculators/gallons-per-minute/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
