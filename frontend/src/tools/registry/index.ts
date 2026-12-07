@@ -6611,6 +6611,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ConcreteWeightCalculator,
     })),
   ),
+  CountersinkDepthCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/countersink-depth/CountersinkDepthCalculator'
+    ).then((mod) => ({
+      default: mod.CountersinkDepthCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
