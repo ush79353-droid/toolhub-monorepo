@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MedicalRadiationGuideArticle } from './MedicalRadiationGuideArticle';
 import {
   MEDICAL_RADIATION_FAQS,
@@ -12,5 +12,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MEDICAL_RADIATION_TOC,
   GuideArticle: MedicalRadiationGuideArticle,
   faqs: MEDICAL_RADIATION_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

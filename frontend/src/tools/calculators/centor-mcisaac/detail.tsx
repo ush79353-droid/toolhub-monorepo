@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CentorGuideArticle } from './CentorGuideArticle';
 import { CENTOR_FAQS, CENTOR_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CENTOR_TOC_ITEMS,
   GuideArticle: CentorGuideArticle,
   faqs: CENTOR_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

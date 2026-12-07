@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ContinuousCompoundInterestGuideArticle } from './ContinuousCompoundInterestGuideArticle';
 import {
   CONTINUOUS_COMPOUND_INTEREST_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CONTINUOUS_COMPOUND_INTEREST_TOC_ITEMS,
   GuideArticle: ContinuousCompoundInterestGuideArticle,
   faqs: CONTINUOUS_COMPOUND_INTEREST_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

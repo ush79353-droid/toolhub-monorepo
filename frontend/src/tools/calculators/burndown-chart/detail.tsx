@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BurndownChartGuideArticle } from './BurndownChartGuideArticle';
 import { BURNDOWN_CHART_FAQS, BURNDOWN_CHART_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BURNDOWN_CHART_TOC_ITEMS,
   GuideArticle: BurndownChartGuideArticle,
   faqs: BURNDOWN_CHART_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

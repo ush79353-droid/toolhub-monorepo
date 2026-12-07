@@ -1,4 +1,4 @@
-export function AngleCutGuideArticle() {
+﻿export function AngleCutGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Knee Bracing Angle Cuts</h2>
@@ -13,8 +13,7 @@ export function AngleCutGuideArticle() {
         With thickness t: knee sides aₚ = t / sin(α), bₚ = t / cos(α); mark-offs
         Cₐ = t / tan(α), Cʙ = t · tan(α); inner length c = C − Cₐ − Cʙ.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the Omni 40 cm / 60 cm worked example.</p>
     </article>
   );
 }
+

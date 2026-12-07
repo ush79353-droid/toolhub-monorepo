@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AntipodeGuideArticle } from './AntipodeGuideArticle';
 import { AP_FAQS, AP_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: AP_TOC_ITEMS,
   GuideArticle: AntipodeGuideArticle,
   faqs: AP_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

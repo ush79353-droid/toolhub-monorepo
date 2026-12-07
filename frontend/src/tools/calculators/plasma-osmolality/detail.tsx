@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PlasmaOsmolalityGuideArticle } from './PlasmaOsmolalityGuideArticle';
 import {
   PLASMA_OSMOLALITY_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PLASMA_OSMOLALITY_TOC_ITEMS,
   GuideArticle: PlasmaOsmolalityGuideArticle,
   faqs: PLASMA_OSMOLALITY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

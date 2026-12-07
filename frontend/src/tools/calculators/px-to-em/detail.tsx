@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PxToEmGuideArticle } from './PxToEmGuideArticle';
 import { PX_TO_EM_FAQS, PX_TO_EM_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PX_TO_EM_TOC_ITEMS,
   GuideArticle: PxToEmGuideArticle,
   faqs: PX_TO_EM_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { StudentLoanPaymentGuideArticle } from './StudentLoanPaymentGuideArticle';
 import {
   STUDENT_LOAN_PAYMENT_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: STUDENT_LOAN_PAYMENT_TOC_ITEMS,
   GuideArticle: StudentLoanPaymentGuideArticle,
   faqs: STUDENT_LOAN_PAYMENT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

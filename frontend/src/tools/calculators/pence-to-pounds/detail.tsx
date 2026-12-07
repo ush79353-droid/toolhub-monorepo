@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PenceToPoundsGuideArticle } from './PenceToPoundsGuideArticle';
 import { PENCE_TO_POUNDS_FAQS, PENCE_TO_POUNDS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PENCE_TO_POUNDS_TOC_ITEMS,
   GuideArticle: PenceToPoundsGuideArticle,
   faqs: PENCE_TO_POUNDS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { RelativeStrengthIndexGuideArticle } from './RelativeStrengthIndexGuideArticle';
 import { RSI_FAQS, RSI_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: RSI_TOC_ITEMS,
   GuideArticle: RelativeStrengthIndexGuideArticle,
   faqs: RSI_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

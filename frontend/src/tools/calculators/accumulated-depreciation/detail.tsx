@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AccumulatedDepreciationGuideArticle } from './AccumulatedDepreciationGuideArticle';
 import {
   ACCUMULATED_DEPRECIATION_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ACCUMULATED_DEPRECIATION_TOC_ITEMS,
   GuideArticle: AccumulatedDepreciationGuideArticle,
   faqs: ACCUMULATED_DEPRECIATION_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

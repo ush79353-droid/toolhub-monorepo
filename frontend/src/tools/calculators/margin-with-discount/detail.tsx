@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MarginWithDiscountGuideArticle } from './MarginWithDiscountGuideArticle';
 import {
   MARGIN_WITH_DISCOUNT_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MARGIN_WITH_DISCOUNT_TOC_ITEMS,
   GuideArticle: MarginWithDiscountGuideArticle,
   faqs: MARGIN_WITH_DISCOUNT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

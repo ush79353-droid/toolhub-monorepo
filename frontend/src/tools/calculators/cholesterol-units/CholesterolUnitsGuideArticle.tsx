@@ -1,4 +1,4 @@
-export function CholesterolUnitsGuideArticle() {
+﻿export function CholesterolUnitsGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what-is">What Is This Converter?</h2>
@@ -11,8 +11,7 @@ export function CholesterolUnitsGuideArticle() {
         Cholesterol: mmol/L = mg/dL / 38.67. Triglycerides: mmol/L = mg/dL /
         88.57 (NCBI Bookshelf NBK83505).
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for factor details.</p>
     </article>
   );
 }
+

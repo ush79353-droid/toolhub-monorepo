@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { EventRiskCoronavirusGuideArticle } from './EventRiskCoronavirusGuideArticle';
 import {
   EVENT_RISK_CORONAVIRUS_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: EVENT_RISK_CORONAVIRUS_TOC_ITEMS,
   GuideArticle: EventRiskCoronavirusGuideArticle,
   faqs: EVENT_RISK_CORONAVIRUS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

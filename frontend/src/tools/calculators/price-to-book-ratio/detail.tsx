@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PriceToBookGuideArticle } from './PriceToBookGuideArticle';
 import { PTB_FAQS, PTB_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PTB_TOC_ITEMS,
   GuideArticle: PriceToBookGuideArticle,
   faqs: PTB_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

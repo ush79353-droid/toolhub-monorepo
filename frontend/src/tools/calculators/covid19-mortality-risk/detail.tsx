@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { Covid19MortalityRiskGuideArticle } from './Covid19MortalityRiskGuideArticle';
 import { COVID_MORT_FAQS, COVID_MORT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: COVID_MORT_TOC_ITEMS,
   GuideArticle: Covid19MortalityRiskGuideArticle,
   faqs: COVID_MORT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

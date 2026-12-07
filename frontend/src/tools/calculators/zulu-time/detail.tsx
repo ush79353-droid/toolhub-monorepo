@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ZuluTimeGuideArticle } from './ZuluTimeGuideArticle';
 import { ZULU_FAQS, ZULU_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ZULU_TOC_ITEMS,
   GuideArticle: ZuluTimeGuideArticle,
   faqs: ZULU_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

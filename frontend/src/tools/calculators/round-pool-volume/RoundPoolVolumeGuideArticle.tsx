@@ -1,4 +1,4 @@
-export function RoundPoolVolumeGuideArticle() {
+﻿export function RoundPoolVolumeGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Round pool volume</h2>
@@ -10,8 +10,7 @@ export function RoundPoolVolumeGuideArticle() {
       <p>
         Round: π(d/2)²×avg depth. Oval: (π×L×W/4)×avg depth. Litres = m³×1000.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the Omni 24 ft example.</p>
     </article>
   );
 }
+

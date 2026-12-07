@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { GramsInMlGuideArticle } from './GramsInMlGuideArticle';
 import { GRAMS_IN_ML_FAQS, GRAMS_IN_ML_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: GRAMS_IN_ML_TOC_ITEMS,
   GuideArticle: GramsInMlGuideArticle,
   faqs: GRAMS_IN_ML_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

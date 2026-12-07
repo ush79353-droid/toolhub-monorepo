@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { NsfrGuideArticle } from './NsfrGuideArticle';
 import { NSFR_FAQS, NSFR_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: NSFR_TOC_ITEMS,
   GuideArticle: NsfrGuideArticle,
   faqs: NSFR_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

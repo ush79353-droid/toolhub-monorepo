@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { FixedAssetTurnoverRatioGuideArticle } from './FixedAssetTurnoverRatioGuideArticle';
 import {
   FIXED_ASSET_TURNOVER_RATIO_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FIXED_ASSET_TURNOVER_RATIO_TOC_ITEMS,
   GuideArticle: FixedAssetTurnoverRatioGuideArticle,
   faqs: FIXED_ASSET_TURNOVER_RATIO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

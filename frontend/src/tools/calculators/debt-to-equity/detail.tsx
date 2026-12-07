@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DebtToEquityGuideArticle } from './DebtToEquityGuideArticle';
 import { DEBT_TO_EQUITY_FAQS, DEBT_TO_EQUITY_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DEBT_TO_EQUITY_TOC_ITEMS,
   GuideArticle: DebtToEquityGuideArticle,
   faqs: DEBT_TO_EQUITY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

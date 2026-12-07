@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { OpioidConversionGuideArticle } from './OpioidConversionGuideArticle';
 import { OPIOID_CONVERSION_FAQS, OPIOID_CONVERSION_TOC } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: OPIOID_CONVERSION_TOC,
   GuideArticle: OpioidConversionGuideArticle,
   faqs: OPIOID_CONVERSION_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SustainableGrowthRateGuideArticle } from './SustainableGrowthRateGuideArticle';
 import { SGR_FAQS, SGR_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SGR_TOC_ITEMS,
   GuideArticle: SustainableGrowthRateGuideArticle,
   faqs: SGR_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

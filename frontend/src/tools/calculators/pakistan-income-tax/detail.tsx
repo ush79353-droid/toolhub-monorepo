@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PakistanIncomeTaxGuideArticle } from './PakistanIncomeTaxGuideArticle';
 import {
   PAKISTAN_INCOME_TAX_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PAKISTAN_INCOME_TAX_TOC_ITEMS,
   GuideArticle: PakistanIncomeTaxGuideArticle,
   faqs: PAKISTAN_INCOME_TAX_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

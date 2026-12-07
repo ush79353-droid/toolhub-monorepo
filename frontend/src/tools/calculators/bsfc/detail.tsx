@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BsfcGuideArticle } from './BsfcGuideArticle';
 import { BSFC_FAQS, BSFC_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BSFC_TOC_ITEMS,
   GuideArticle: BsfcGuideArticle,
   faqs: BSFC_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

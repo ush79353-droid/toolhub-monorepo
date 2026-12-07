@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AiJobRiskGuideArticle } from './AiJobRiskGuideArticle';
 import { AJR_FAQS, AJR_TOC_ITEMS } from './content';
 
@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: AJR_TOC_ITEMS,
   GuideArticle: AiJobRiskGuideArticle,
   faqs: AJR_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

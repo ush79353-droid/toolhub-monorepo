@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CcToLiterGuideArticle } from './CcToLiterGuideArticle';
 import { CC_TO_LITER_FAQS, CC_TO_LITER_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CC_TO_LITER_TOC_ITEMS,
   GuideArticle: CcToLiterGuideArticle,
   faqs: CC_TO_LITER_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

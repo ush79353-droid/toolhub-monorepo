@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { LutealPhaseGuideArticle } from './LutealPhaseGuideArticle';
 import { LUTEAL_PHASE_FAQS, LUTEAL_PHASE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: LUTEAL_PHASE_TOC_ITEMS,
   GuideArticle: LutealPhaseGuideArticle,
   faqs: LUTEAL_PHASE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

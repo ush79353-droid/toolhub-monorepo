@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { RgbToHexGuideArticle } from './RgbToHexGuideArticle';
 import { RGB_HEX_FAQS, RGB_HEX_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: RGB_HEX_TOC_ITEMS,
   GuideArticle: RgbToHexGuideArticle,
   faqs: RGB_HEX_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

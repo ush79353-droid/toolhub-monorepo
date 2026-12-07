@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { GRAD_FAQS, GRAD_TOC_ITEMS } from './content';
 import { GraduationByBirthdayGuideArticle } from './GraduationByBirthdayGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: GRAD_TOC_ITEMS,
   GuideArticle: GraduationByBirthdayGuideArticle,
   faqs: GRAD_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

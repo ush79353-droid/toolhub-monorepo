@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { UnixTimeGuideArticle } from './UnixTimeGuideArticle';
 import { UNIX_FAQS, UNIX_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: UNIX_TOC_ITEMS,
   GuideArticle: UnixTimeGuideArticle,
   faqs: UNIX_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

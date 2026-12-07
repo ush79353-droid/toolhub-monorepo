@@ -1,4 +1,4 @@
-export function VinylFenceCostGuideArticle() {
+﻿export function VinylFenceCostGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Vinyl Fence Material Cost</h2>
@@ -12,8 +12,7 @@ export function VinylFenceCostGuideArticle() {
         tie beams × tie-beam price. Labor, tax, waste, and footings are not
         included.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the Omni cost summation example.</p>
     </article>
   );
 }
+

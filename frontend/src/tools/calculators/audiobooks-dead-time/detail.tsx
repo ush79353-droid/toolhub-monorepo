@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AudiobooksDeadTimeGuideArticle } from './AudiobooksDeadTimeGuideArticle';
 import { AUDIOBOOKS_FAQS, AUDIOBOOKS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: AUDIOBOOKS_TOC_ITEMS,
   GuideArticle: AudiobooksDeadTimeGuideArticle,
   faqs: AUDIOBOOKS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

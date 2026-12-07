@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ChurnRateGuideArticle } from './ChurnRateGuideArticle';
 import { CHURN_RATE_FAQS, CHURN_RATE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CHURN_RATE_TOC_ITEMS,
   GuideArticle: ChurnRateGuideArticle,
   faqs: CHURN_RATE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

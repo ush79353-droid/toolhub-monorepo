@@ -1,4 +1,4 @@
-export function HotCarGuideArticle() {
+﻿export function HotCarGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="greenhouse">Why parked cars heat up</h2>
@@ -33,9 +33,6 @@ export function HotCarGuideArticle() {
         color, or window gap makes it safe to leave a child or pet alone in a parked
         vehicle. If you see a child in a hot car, call emergency services.
       </p>
-
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for model limits and citations.</p>
     </article>
   );
 }

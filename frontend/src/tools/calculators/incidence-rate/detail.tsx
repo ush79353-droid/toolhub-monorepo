@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { IncidenceRateGuideArticle } from './IncidenceRateGuideArticle';
 import { INCIDENCE_FAQS, INCIDENCE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: INCIDENCE_TOC_ITEMS,
   GuideArticle: IncidenceRateGuideArticle,
   faqs: INCIDENCE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

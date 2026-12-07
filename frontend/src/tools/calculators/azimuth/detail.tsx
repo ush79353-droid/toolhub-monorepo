@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AzimuthGuideArticle } from './AzimuthGuideArticle';
 import { AZ_FAQS, AZ_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: AZ_TOC_ITEMS,
   GuideArticle: AzimuthGuideArticle,
   faqs: AZ_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

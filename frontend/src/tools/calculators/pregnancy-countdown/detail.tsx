@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PregnancyCountdownGuideArticle } from './PregnancyCountdownGuideArticle';
 import { PC_FAQS, PC_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PC_TOC_ITEMS,
   GuideArticle: PregnancyCountdownGuideArticle,
   faqs: PC_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

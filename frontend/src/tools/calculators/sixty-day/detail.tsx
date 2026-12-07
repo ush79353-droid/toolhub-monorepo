@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SIXTY_DAY_TOC_ITEMS,
   GuideArticle: SixtyDayGuideArticle,
   faqs: SIXTY_DAY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

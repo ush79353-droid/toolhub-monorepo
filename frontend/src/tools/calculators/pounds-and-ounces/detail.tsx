@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { POUNDS_AND_OUNCES_FAQS, POUNDS_AND_OUNCES_TOC_ITEMS } from './content';
 import { PoundsAndOuncesGuideArticle } from './PoundsAndOuncesGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: POUNDS_AND_OUNCES_TOC_ITEMS,
   GuideArticle: PoundsAndOuncesGuideArticle,
   faqs: POUNDS_AND_OUNCES_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

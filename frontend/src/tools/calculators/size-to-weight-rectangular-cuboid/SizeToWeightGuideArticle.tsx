@@ -1,4 +1,4 @@
-export function SizeToWeightGuideArticle() {
+﻿export function SizeToWeightGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Size to weight</h2>
@@ -10,8 +10,7 @@ export function SizeToWeightGuideArticle() {
       <p>
         Volume (cm³) = L×W×H. Mass (kg) = density × (volume ÷ 1,000,000).
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the Omni iron-cube example.</p>
     </article>
   );
 }
+

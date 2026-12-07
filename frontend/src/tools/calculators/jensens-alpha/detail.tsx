@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { JensensAlphaGuideArticle } from './JensensAlphaGuideArticle';
 import { JENSENS_ALPHA_FAQS, JENSENS_ALPHA_TOC_ITEMS } from './content';
 
@@ -8,5 +8,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: JENSENS_ALPHA_TOC_ITEMS,
   GuideArticle: JensensAlphaGuideArticle,
   faqs: JENSENS_ALPHA_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

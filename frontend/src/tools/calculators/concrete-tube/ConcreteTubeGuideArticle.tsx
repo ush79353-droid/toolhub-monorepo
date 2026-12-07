@@ -1,4 +1,4 @@
-export function ConcreteTubeGuideArticle() {
+﻿export function ConcreteTubeGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Concrete Tubes</h2>
@@ -12,8 +12,7 @@ export function ConcreteTubeGuideArticle() {
         = ceil(weight / bag size). Prefer bag price over volume price when both
         are set.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the hollow-tube volume formula.</p>
     </article>
   );
 }
+

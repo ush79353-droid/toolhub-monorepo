@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { WhiteChristmasGuideArticle } from './WhiteChristmasGuideArticle';
 import {
   WHITE_CHRISTMAS_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: WHITE_CHRISTMAS_TOC_ITEMS,
   GuideArticle: WhiteChristmasGuideArticle,
   faqs: WHITE_CHRISTMAS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

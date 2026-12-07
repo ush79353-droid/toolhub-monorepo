@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { NetOperatingWorkingCapitalGuideArticle } from './NetOperatingWorkingCapitalGuideArticle';
 import {
   NET_OPERATING_WORKING_CAPITAL_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: NET_OPERATING_WORKING_CAPITAL_TOC_ITEMS,
   GuideArticle: NetOperatingWorkingCapitalGuideArticle,
   faqs: NET_OPERATING_WORKING_CAPITAL_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

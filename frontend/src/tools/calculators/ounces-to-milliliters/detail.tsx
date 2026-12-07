@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { OuncesToMillilitersGuideArticle } from './OuncesToMillilitersGuideArticle';
 import {
   OUNCES_TO_MILLILITERS_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: OUNCES_TO_MILLILITERS_TOC_ITEMS,
   GuideArticle: OuncesToMillilitersGuideArticle,
   faqs: OUNCES_TO_MILLILITERS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { WlpGuideArticle } from './WlpGuideArticle';
 import { WLP_FAQS, WLP_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: WLP_TOC_ITEMS,
   GuideArticle: WlpGuideArticle,
   faqs: WLP_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

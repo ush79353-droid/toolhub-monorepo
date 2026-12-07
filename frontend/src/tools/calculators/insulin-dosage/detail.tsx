@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { InsulinDosageGuideArticle } from './InsulinDosageGuideArticle';
 import { INSULIN_DOSAGE_FAQS, INSULIN_DOSAGE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: INSULIN_DOSAGE_TOC_ITEMS,
   GuideArticle: InsulinDosageGuideArticle,
   faqs: INSULIN_DOSAGE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

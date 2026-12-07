@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DasiGuideArticle } from './DasiGuideArticle';
 import { DASI_FAQS, DASI_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DASI_TOC_ITEMS,
   GuideArticle: DasiGuideArticle,
   faqs: DASI_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

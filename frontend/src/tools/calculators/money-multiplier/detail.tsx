@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MoneyMultiplierGuideArticle } from './MoneyMultiplierGuideArticle';
 import {
   MONEY_MULTIPLIER_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MONEY_MULTIPLIER_TOC_ITEMS,
   GuideArticle: MoneyMultiplierGuideArticle,
   faqs: MONEY_MULTIPLIER_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

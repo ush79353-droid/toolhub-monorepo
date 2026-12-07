@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { GramsToFlOzGuideArticle } from './GramsToFlOzGuideArticle';
 import { GRAMS_TO_FL_OZ_FAQS, GRAMS_TO_FL_OZ_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: GRAMS_TO_FL_OZ_TOC_ITEMS,
   GuideArticle: GramsToFlOzGuideArticle,
   faqs: GRAMS_TO_FL_OZ_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

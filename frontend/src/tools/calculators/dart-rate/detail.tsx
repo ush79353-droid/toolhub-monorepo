@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DART_FAQS, DART_TOC_ITEMS } from './content';
 import { DartRateGuideArticle } from './DartRateGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DART_TOC_ITEMS,
   GuideArticle: DartRateGuideArticle,
   faqs: DART_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

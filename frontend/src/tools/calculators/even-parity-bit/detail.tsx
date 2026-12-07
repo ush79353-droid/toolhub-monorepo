@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { EvenParityBitGuideArticle } from './EvenParityBitGuideArticle';
 import { EVEN_PARITY_BIT_FAQS, EVEN_PARITY_BIT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: EVEN_PARITY_BIT_TOC_ITEMS,
   GuideArticle: EvenParityBitGuideArticle,
   faqs: EVEN_PARITY_BIT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

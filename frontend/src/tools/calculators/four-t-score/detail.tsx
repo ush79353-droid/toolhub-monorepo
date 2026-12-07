@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { FourTScoreGuideArticle } from './FourTScoreGuideArticle';
 import { FOUR_T_SCORE_FAQS, FOUR_T_SCORE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FOUR_T_SCORE_TOC_ITEMS,
   GuideArticle: FourTScoreGuideArticle,
   faqs: FOUR_T_SCORE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

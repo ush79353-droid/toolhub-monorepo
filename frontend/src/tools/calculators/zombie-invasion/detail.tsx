@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ZombieInvasionGuideArticle } from './ZombieInvasionGuideArticle';
 import { ZOMBIE_FAQS, ZOMBIE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ZOMBIE_TOC_ITEMS,
   GuideArticle: ZombieInvasionGuideArticle,
   faqs: ZOMBIE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

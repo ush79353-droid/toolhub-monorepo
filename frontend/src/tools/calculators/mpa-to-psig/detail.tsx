@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MpaToPsigGuideArticle } from './MpaToPsigGuideArticle';
 import { MPA_TO_PSIG_FAQS, MPA_TO_PSIG_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MPA_TO_PSIG_TOC_ITEMS,
   GuideArticle: MpaToPsigGuideArticle,
   faqs: MPA_TO_PSIG_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

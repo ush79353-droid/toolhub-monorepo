@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { RealRateOfReturnGuideArticle } from './RealRateOfReturnGuideArticle';
 import { REAL_RATE_OF_RETURN_FAQS, REAL_RATE_OF_RETURN_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: REAL_RATE_OF_RETURN_TOC_ITEMS,
   GuideArticle: RealRateOfReturnGuideArticle,
   faqs: REAL_RATE_OF_RETURN_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

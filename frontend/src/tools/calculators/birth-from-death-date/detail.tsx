@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BirthFromDeathDateGuideArticle } from './BirthFromDeathDateGuideArticle';
 import {
   BIRTH_FROM_DEATH_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BIRTH_FROM_DEATH_TOC_ITEMS,
   GuideArticle: BirthFromDeathDateGuideArticle,
   faqs: BIRTH_FROM_DEATH_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

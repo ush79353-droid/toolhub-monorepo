@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { EarnestMoneyGuideArticle } from './EarnestMoneyGuideArticle';
 import { EARNEST_MONEY_FAQS, EARNEST_MONEY_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: EARNEST_MONEY_TOC_ITEMS,
   GuideArticle: EarnestMoneyGuideArticle,
   faqs: EARNEST_MONEY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

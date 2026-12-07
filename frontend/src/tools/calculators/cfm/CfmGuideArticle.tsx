@@ -1,4 +1,4 @@
-export function CfmGuideArticle() {
+﻿export function CfmGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">What CFM Means</h2>
@@ -13,8 +13,7 @@ export function CfmGuideArticle() {
         CFM = volume_ft³ × ACH / 60. In SI, airflow (m³/s) = volume_m³ × ACH /
         3600, with 1 CFM = 0.00047194745 m³/s.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

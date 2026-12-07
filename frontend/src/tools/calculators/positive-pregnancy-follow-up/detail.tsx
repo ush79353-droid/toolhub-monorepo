@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PositivePregnancyFollowUpGuideArticle } from './PositivePregnancyFollowUpGuideArticle';
 import {
   POSITIVE_PREGNANCY_FOLLOW_UP_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: POSITIVE_PREGNANCY_FOLLOW_UP_TOC_ITEMS,
   GuideArticle: PositivePregnancyFollowUpGuideArticle,
   faqs: POSITIVE_PREGNANCY_FOLLOW_UP_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

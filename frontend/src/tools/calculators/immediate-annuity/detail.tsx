@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ImmediateAnnuityGuideArticle } from './ImmediateAnnuityGuideArticle';
 import { IMMEDIATE_ANNUITY_FAQS, IMMEDIATE_ANNUITY_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: IMMEDIATE_ANNUITY_TOC_ITEMS,
   GuideArticle: ImmediateAnnuityGuideArticle,
   faqs: IMMEDIATE_ANNUITY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-export function RadiationDoseGuideArticle() {
+﻿export function RadiationDoseGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what-is">What Is Annual Dose?</h2>
@@ -26,8 +26,7 @@ export function RadiationDoseGuideArticle() {
         Therapeutic radioiodine is an order-of-magnitude educational placeholder
         — actual administered activity is clinician-specific.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

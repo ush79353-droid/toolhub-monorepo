@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SquareYardConverterGuideArticle } from './SquareYardConverterGuideArticle';
 import { YD2_CONVERTER_FAQS, YD2_CONVERTER_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: YD2_CONVERTER_TOC_ITEMS,
   GuideArticle: SquareYardConverterGuideArticle,
   faqs: YD2_CONVERTER_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

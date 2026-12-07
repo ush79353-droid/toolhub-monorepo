@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ILLINOIS_TAX_TOC_ITEMS,
   GuideArticle: IllinoisTaxGuideArticle,
   faqs: ILLINOIS_TAX_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

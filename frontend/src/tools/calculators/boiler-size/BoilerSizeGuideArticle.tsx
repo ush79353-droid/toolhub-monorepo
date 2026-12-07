@@ -1,4 +1,4 @@
-export function BoilerSizeGuideArticle() {
+﻿export function BoilerSizeGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="need">What Size Do I Need?</h2>
@@ -13,8 +13,7 @@ export function BoilerSizeGuideArticle() {
         system boilers usually pair with a hot-water cylinder, so this estimate
         focuses on heating load plus a small cylinder allowance.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

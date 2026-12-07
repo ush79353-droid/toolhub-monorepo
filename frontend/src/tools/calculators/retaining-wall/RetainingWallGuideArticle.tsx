@@ -1,4 +1,4 @@
-export function RetainingWallGuideArticle() {
+﻿export function RetainingWallGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">How Many Retaining Wall Blocks?</h2>
@@ -14,8 +14,7 @@ export function RetainingWallGuideArticle() {
         wall blocks = columns × (rows − 1) and caps = columns. Backfill volume
         = thickness × length × height; mass uses gravel density 1346 kg/m³.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the Omni metric worked example.</p>
     </article>
   );
 }
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MoneyPerHourGuideArticle } from './MoneyPerHourGuideArticle';
 import { MONEY_PER_HOUR_FAQS, MONEY_PER_HOUR_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MONEY_PER_HOUR_TOC_ITEMS,
   GuideArticle: MoneyPerHourGuideArticle,
   faqs: MONEY_PER_HOUR_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

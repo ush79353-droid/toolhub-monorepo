@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { RentSplitGuideArticle } from './RentSplitGuideArticle';
 import { RENT_SPLIT_FAQS, RENT_SPLIT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: RENT_SPLIT_TOC_ITEMS,
   GuideArticle: RentSplitGuideArticle,
   faqs: RENT_SPLIT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { FhaLoanGuideArticle } from './FhaLoanGuideArticle';
 import { FHA_LOAN_FAQS, FHA_LOAN_TOC_ITEMS } from './content';
 
@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FHA_LOAN_TOC_ITEMS,
   GuideArticle: FhaLoanGuideArticle,
   faqs: FHA_LOAN_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

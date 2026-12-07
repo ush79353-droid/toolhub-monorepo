@@ -1,4 +1,4 @@
-export function EpoxyGuideArticle() {
+﻿export function EpoxyGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">How Much Epoxy Do You Need?</h2>
@@ -11,8 +11,7 @@ export function EpoxyGuideArticle() {
         Rectangular: V = L × W × t. Circular: V = π × (D/2)² × t. With thickness
         in mm and plan dimensions in cm, t_cm = thickness_mm / 10.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for unit conversion tips.</p>
     </article>
   );
 }
+

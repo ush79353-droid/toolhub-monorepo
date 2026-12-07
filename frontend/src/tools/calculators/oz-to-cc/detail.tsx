@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { OzToCcGuideArticle } from './OzToCcGuideArticle';
 import { OZ_TO_CC_FAQS, OZ_TO_CC_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: OZ_TO_CC_TOC_ITEMS,
   GuideArticle: OzToCcGuideArticle,
   faqs: OZ_TO_CC_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

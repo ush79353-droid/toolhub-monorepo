@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CanadianMortgageGuideArticle } from './CanadianMortgageGuideArticle';
 import { CANADIAN_MORTGAGE_FAQS, CANADIAN_MORTGAGE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CANADIAN_MORTGAGE_TOC_ITEMS,
   GuideArticle: CanadianMortgageGuideArticle,
   faqs: CANADIAN_MORTGAGE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { FEET_TO_INCHES_FAQS, FEET_TO_INCHES_TOC_ITEMS } from './content';
 import { FeetToInchesGuideArticle } from './FeetToInchesGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FEET_TO_INCHES_TOC_ITEMS,
   GuideArticle: FeetToInchesGuideArticle,
   faqs: FEET_TO_INCHES_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

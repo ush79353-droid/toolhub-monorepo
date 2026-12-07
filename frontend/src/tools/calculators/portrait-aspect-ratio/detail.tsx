@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PortraitAspectRatioGuideArticle } from './PortraitAspectRatioGuideArticle';
 import { PORTRAIT_AR_FAQS, PORTRAIT_AR_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PORTRAIT_AR_TOC_ITEMS,
   GuideArticle: PortraitAspectRatioGuideArticle,
   faqs: PORTRAIT_AR_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

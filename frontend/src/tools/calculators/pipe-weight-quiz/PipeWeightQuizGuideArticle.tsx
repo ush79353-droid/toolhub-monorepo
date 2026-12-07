@@ -1,4 +1,4 @@
-export function PipeWeightQuizGuideArticle() {
+﻿export function PipeWeightQuizGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">About This Quiz</h2>
@@ -7,8 +7,7 @@ export function PipeWeightQuizGuideArticle() {
         volume, and linear density. Pair with the Pipe Weight Calculator for
         practice.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for scoring rules.</p>
     </article>
   );
 }
+

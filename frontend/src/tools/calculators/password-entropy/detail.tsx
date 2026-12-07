@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PasswordEntropyGuideArticle } from './PasswordEntropyGuideArticle';
 import { PE_FAQS, PE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PE_TOC_ITEMS,
   GuideArticle: PasswordEntropyGuideArticle,
   faqs: PE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

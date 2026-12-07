@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CouponPaymentGuideArticle } from './CouponPaymentGuideArticle';
 import { COUPON_PAYMENT_FAQS, COUPON_PAYMENT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: COUPON_PAYMENT_TOC_ITEMS,
   GuideArticle: CouponPaymentGuideArticle,
   faqs: COUPON_PAYMENT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

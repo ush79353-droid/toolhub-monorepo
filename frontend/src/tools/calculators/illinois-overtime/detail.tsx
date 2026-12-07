@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { IllinoisOvertimeGuideArticle } from './IllinoisOvertimeGuideArticle';
 import { ILLINOIS_OVERTIME_FAQS, ILLINOIS_OVERTIME_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ILLINOIS_OVERTIME_TOC_ITEMS,
   GuideArticle: IllinoisOvertimeGuideArticle,
   faqs: ILLINOIS_OVERTIME_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

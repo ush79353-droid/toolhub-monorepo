@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BinaryToTextGuideArticle } from './BinaryToTextGuideArticle';
 import { BTT_FAQS, BTT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BTT_TOC_ITEMS,
   GuideArticle: BinaryToTextGuideArticle,
   faqs: BTT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

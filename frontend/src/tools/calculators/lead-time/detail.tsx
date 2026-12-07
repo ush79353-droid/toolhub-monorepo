@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { LeadTimeGuideArticle } from './LeadTimeGuideArticle';
 import { LEAD_TIME_FAQS, LEAD_TIME_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: LEAD_TIME_TOC_ITEMS,
   GuideArticle: LeadTimeGuideArticle,
   faqs: LEAD_TIME_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

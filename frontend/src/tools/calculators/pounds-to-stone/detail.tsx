@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PoundsToStoneGuideArticle } from './PoundsToStoneGuideArticle';
 import { POUNDS_TO_STONE_FAQS, POUNDS_TO_STONE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: POUNDS_TO_STONE_TOC_ITEMS,
   GuideArticle: PoundsToStoneGuideArticle,
   faqs: POUNDS_TO_STONE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

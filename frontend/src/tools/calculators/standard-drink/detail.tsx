@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { StandardDrinkGuideArticle } from './StandardDrinkGuideArticle';
 import {
   STANDARD_DRINK_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: STANDARD_DRINK_TOC_ITEMS,
   GuideArticle: StandardDrinkGuideArticle,
   faqs: STANDARD_DRINK_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

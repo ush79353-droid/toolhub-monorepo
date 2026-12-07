@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SatScoreGuideArticle } from './SatScoreGuideArticle';
 import { SAT_SCORE_FAQS, SAT_SCORE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SAT_SCORE_TOC_ITEMS,
   GuideArticle: SatScoreGuideArticle,
   faqs: SAT_SCORE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { OperatingCashFlowGuideArticle } from './OperatingCashFlowGuideArticle';
 import { OCF_FAQS, OCF_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: OCF_TOC_ITEMS,
   GuideArticle: OperatingCashFlowGuideArticle,
   faqs: OCF_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

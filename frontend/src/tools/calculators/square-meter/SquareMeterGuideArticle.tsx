@@ -1,4 +1,4 @@
-export function SquareMeterGuideArticle() {
+﻿export function SquareMeterGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">What Is a Square Meter?</h2>
@@ -13,8 +13,7 @@ export function SquareMeterGuideArticle() {
         octagon areas use their standard side-length formulas. Custom mode
         accepts an area you already know.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for garden and UFC octagon examples.</p>
     </article>
   );
 }
+

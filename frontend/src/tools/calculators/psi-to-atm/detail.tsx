@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PsiToAtmGuideArticle } from './PsiToAtmGuideArticle';
 import { PSI_TO_ATM_FAQS, PSI_TO_ATM_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PSI_TO_ATM_TOC_ITEMS,
   GuideArticle: PsiToAtmGuideArticle,
   faqs: PSI_TO_ATM_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

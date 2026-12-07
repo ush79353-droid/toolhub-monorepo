@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { StarWarsMarathonGuideArticle } from './StarWarsMarathonGuideArticle';
 import {
   STAR_WARS_MARATHON_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: STAR_WARS_MARATHON_TOC_ITEMS,
   GuideArticle: StarWarsMarathonGuideArticle,
   faqs: STAR_WARS_MARATHON_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

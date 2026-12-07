@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DECIMETER_TO_METER_FAQS, DECIMETER_TO_METER_TOC_ITEMS } from './content';
 import { DecimeterToMeterGuideArticle } from './DecimeterToMeterGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DECIMETER_TO_METER_TOC_ITEMS,
   GuideArticle: DecimeterToMeterGuideArticle,
   faqs: DECIMETER_TO_METER_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

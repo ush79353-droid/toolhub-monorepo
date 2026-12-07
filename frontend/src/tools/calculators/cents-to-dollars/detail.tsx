@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CentsToDollarsGuideArticle } from './CentsToDollarsGuideArticle';
 import { CENTS_TO_DOLLARS_FAQS, CENTS_TO_DOLLARS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CENTS_TO_DOLLARS_TOC_ITEMS,
   GuideArticle: CentsToDollarsGuideArticle,
   faqs: CENTS_TO_DOLLARS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

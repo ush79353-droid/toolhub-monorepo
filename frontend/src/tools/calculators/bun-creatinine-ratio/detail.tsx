@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BunCreatinineRatioGuideArticle } from './BunCreatinineRatioGuideArticle';
 import {
   BUN_CREATININE_RATIO_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BUN_CREATININE_RATIO_TOC_ITEMS,
   GuideArticle: BunCreatinineRatioGuideArticle,
   faqs: BUN_CREATININE_RATIO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { HighLowMethodGuideArticle } from './HighLowMethodGuideArticle';
 import { HIGH_LOW_METHOD_FAQS, HIGH_LOW_METHOD_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: HIGH_LOW_METHOD_TOC_ITEMS,
   GuideArticle: HighLowMethodGuideArticle,
   faqs: HIGH_LOW_METHOD_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

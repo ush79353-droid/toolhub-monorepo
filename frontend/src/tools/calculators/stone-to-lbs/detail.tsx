@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { StoneToLbsGuideArticle } from './StoneToLbsGuideArticle';
 import { ST_TO_LB_FAQS, ST_TO_LB_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ST_TO_LB_TOC_ITEMS,
   GuideArticle: StoneToLbsGuideArticle,
   faqs: ST_TO_LB_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

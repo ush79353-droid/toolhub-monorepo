@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CreditCardMinimumPaymentGuideArticle } from './CreditCardMinimumPaymentGuideArticle';
 import {
   CREDIT_CARD_MINIMUM_PAYMENT_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CREDIT_CARD_MINIMUM_PAYMENT_TOC_ITEMS,
   GuideArticle: CreditCardMinimumPaymentGuideArticle,
   faqs: CREDIT_CARD_MINIMUM_PAYMENT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

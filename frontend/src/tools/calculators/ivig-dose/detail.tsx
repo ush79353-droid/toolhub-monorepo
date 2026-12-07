@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { IvigDoseGuideArticle } from './IvigDoseGuideArticle';
 import { IVIG_DOSE_FAQS, IVIG_DOSE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: IVIG_DOSE_TOC_ITEMS,
   GuideArticle: IvigDoseGuideArticle,
   faqs: IVIG_DOSE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

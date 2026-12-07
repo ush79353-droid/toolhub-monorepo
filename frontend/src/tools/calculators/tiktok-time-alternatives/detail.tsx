@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { TikTokTimeAlternativesGuideArticle } from './TikTokTimeAlternativesGuideArticle';
 import { TIKTOK_FAQS, TIKTOK_TOC_ITEMS } from './content';
 
@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: TIKTOK_TOC_ITEMS,
   GuideArticle: TikTokTimeAlternativesGuideArticle,
   faqs: TIKTOK_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

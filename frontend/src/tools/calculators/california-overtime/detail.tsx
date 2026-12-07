@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CaliforniaOvertimeGuideArticle } from './CaliforniaOvertimeGuideArticle';
 import {
   CALIFORNIA_OVERTIME_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CALIFORNIA_OVERTIME_TOC_ITEMS,
   GuideArticle: CaliforniaOvertimeGuideArticle,
   faqs: CALIFORNIA_OVERTIME_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

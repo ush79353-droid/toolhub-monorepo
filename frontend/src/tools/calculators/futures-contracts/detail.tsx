@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { FuturesContractsGuideArticle } from './FuturesContractsGuideArticle';
 import { FUTURES_CONTRACTS_FAQS, FUTURES_CONTRACTS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FUTURES_CONTRACTS_TOC_ITEMS,
   GuideArticle: FuturesContractsGuideArticle,
   faqs: FUTURES_CONTRACTS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

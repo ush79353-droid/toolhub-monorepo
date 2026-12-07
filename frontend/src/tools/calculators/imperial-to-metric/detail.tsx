@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ImperialToMetricGuideArticle } from './ImperialToMetricGuideArticle';
 import { IMPERIAL_TO_METRIC_FAQS, IMPERIAL_TO_METRIC_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: IMPERIAL_TO_METRIC_TOC_ITEMS,
   GuideArticle: ImperialToMetricGuideArticle,
   faqs: IMPERIAL_TO_METRIC_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

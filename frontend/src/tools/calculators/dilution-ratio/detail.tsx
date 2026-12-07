@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DilutionRatioGuideArticle } from './DilutionRatioGuideArticle';
 import { DILUTION_RATIO_FAQS, DILUTION_RATIO_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DILUTION_RATIO_TOC_ITEMS,
   GuideArticle: DilutionRatioGuideArticle,
   faqs: DILUTION_RATIO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

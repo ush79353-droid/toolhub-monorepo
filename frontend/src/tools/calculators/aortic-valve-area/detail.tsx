@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AorticValveAreaGuideArticle } from './AorticValveAreaGuideArticle';
 import {
   AORTIC_VALVE_AREA_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: AORTIC_VALVE_AREA_TOC_ITEMS,
   GuideArticle: AorticValveAreaGuideArticle,
   faqs: AORTIC_VALVE_AREA_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

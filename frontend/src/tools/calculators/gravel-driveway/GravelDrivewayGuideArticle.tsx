@@ -1,4 +1,4 @@
-export function GravelDrivewayGuideArticle() {
+﻿export function GravelDrivewayGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Gravel driveway</h2>
@@ -12,8 +12,7 @@ export function GravelDrivewayGuideArticle() {
         × density (Omni default 1.25 t/m³). Cost = volume × price per cubic
         metre.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the 100 m × 3 m × 15 cm example.</p>
     </article>
   );
 }
+

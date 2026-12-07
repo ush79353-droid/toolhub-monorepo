@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { FahrenheitToCelsiusGuideArticle } from './FahrenheitToCelsiusGuideArticle';
 import {
   FAHRENHEIT_TO_CELSIUS_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FAHRENHEIT_TO_CELSIUS_TOC_ITEMS,
   GuideArticle: FahrenheitToCelsiusGuideArticle,
   faqs: FAHRENHEIT_TO_CELSIUS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

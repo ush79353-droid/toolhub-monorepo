@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PulsePerMileGuideArticle } from './PulsePerMileGuideArticle';
 import { PPM_FAQS, PPM_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PPM_TOC_ITEMS,
   GuideArticle: PulsePerMileGuideArticle,
   faqs: PPM_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

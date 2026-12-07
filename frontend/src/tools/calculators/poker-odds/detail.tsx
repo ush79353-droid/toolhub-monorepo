@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PokerOddsGuideArticle } from './PokerOddsGuideArticle';
 import { PO_FAQS, PO_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PO_TOC_ITEMS,
   GuideArticle: PokerOddsGuideArticle,
   faqs: PO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

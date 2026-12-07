@@ -1,4 +1,4 @@
-export function HeatLossGuideArticle() {
+﻿export function HeatLossGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">How to Compute Heat Loss</h2>
@@ -13,8 +13,7 @@ export function HeatLossGuideArticle() {
         (externalWalls/4). Omni wall U presets: 2.2 / 1.0 / 0.6 W/(m²·K). Power =
         H × ΔT.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the W/K interpretation.</p>
     </article>
   );
 }
+

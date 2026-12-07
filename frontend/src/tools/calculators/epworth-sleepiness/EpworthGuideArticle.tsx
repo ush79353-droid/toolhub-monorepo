@@ -60,14 +60,6 @@ export function EpworthGuideArticle() {
           <li>Use Reload calculator to start again.</li>
         </ol>
       </section>
-
-      <section id="faq" className="scroll-mt-24 space-y-3">
-        <h2 className="text-xl font-semibold tracking-tight">FAQ</h2>
-        <p className="text-muted-foreground">
-          Common questions about normal ranges and the adult vs pediatric
-          instrument are listed in the FAQ section below the calculator.
-        </p>
-      </section>
     </div>
   );
 }

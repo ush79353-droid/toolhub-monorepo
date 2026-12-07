@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { McgToMlGuideArticle } from './McgToMlGuideArticle';
 import { MCG_TO_ML_FAQS, MCG_TO_ML_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MCG_TO_ML_TOC_ITEMS,
   GuideArticle: McgToMlGuideArticle,
   faqs: MCG_TO_ML_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

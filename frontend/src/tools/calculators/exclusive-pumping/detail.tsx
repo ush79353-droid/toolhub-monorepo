@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ExclusivePumpingGuideArticle } from './ExclusivePumpingGuideArticle';
 import {
   EXCLUSIVE_PUMPING_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: EXCLUSIVE_PUMPING_TOC_ITEMS,
   GuideArticle: ExclusivePumpingGuideArticle,
   faqs: EXCLUSIVE_PUMPING_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

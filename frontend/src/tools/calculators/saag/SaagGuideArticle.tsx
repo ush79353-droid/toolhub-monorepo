@@ -1,4 +1,4 @@
-export function SaagGuideArticle() {
+﻿export function SaagGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what-is">What Is SAAG?</h2>
@@ -18,8 +18,7 @@ export function SaagGuideArticle() {
         values below 1.1 g/dL are low gradient. Always interpret with the
         clinical picture and sample timing.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

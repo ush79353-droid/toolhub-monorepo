@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BicarbonateDeficitGuideArticle } from './BicarbonateDeficitGuideArticle';
 import {
   BICARBONATE_DEFICIT_FAQS,
@@ -12,5 +12,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BICARBONATE_DEFICIT_TOC_ITEMS,
   GuideArticle: BicarbonateDeficitGuideArticle,
   faqs: BICARBONATE_DEFICIT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

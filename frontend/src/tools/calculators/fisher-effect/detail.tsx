@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { FisherEffectGuideArticle } from './FisherEffectGuideArticle';
 import { FISHER_EFFECT_FAQS, FISHER_EFFECT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FISHER_EFFECT_TOC_ITEMS,
   GuideArticle: FisherEffectGuideArticle,
   faqs: FISHER_EFFECT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

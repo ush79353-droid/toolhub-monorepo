@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DcfGuideArticle } from './DcfGuideArticle';
 import { DCF_FAQS, DCF_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DCF_TOC_ITEMS,
   GuideArticle: DcfGuideArticle,
   faqs: DCF_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

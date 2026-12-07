@@ -1,4 +1,4 @@
-export function WallSquareFootageGuideArticle() {
+﻿export function WallSquareFootageGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Wall Square Footage</h2>
@@ -12,8 +12,7 @@ export function WallSquareFootageGuideArticle() {
         length. Multiply by ceiling height, then subtract door and window areas
         (defaults 1.95 m² and 1.11 m²).
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the Omni wall-area steps.</p>
     </article>
   );
 }
+

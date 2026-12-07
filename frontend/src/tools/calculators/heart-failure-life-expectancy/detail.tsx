@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { HeartFailureLifeExpectancyGuideArticle } from './HeartFailureLifeExpectancyGuideArticle';
 import {
   HEART_FAILURE_LIFE_EXPECTANCY_FAQS,
@@ -12,5 +12,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: HEART_FAILURE_LIFE_EXPECTANCY_TOC_ITEMS,
   GuideArticle: HeartFailureLifeExpectancyGuideArticle,
   faqs: HEART_FAILURE_LIFE_EXPECTANCY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

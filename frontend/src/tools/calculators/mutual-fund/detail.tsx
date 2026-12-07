@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MutualFundGuideArticle } from './MutualFundGuideArticle';
 import { MUTUAL_FUND_FAQS, MUTUAL_FUND_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MUTUAL_FUND_TOC_ITEMS,
   GuideArticle: MutualFundGuideArticle,
   faqs: MUTUAL_FUND_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

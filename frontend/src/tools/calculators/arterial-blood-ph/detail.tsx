@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ArterialBloodPhGuideArticle } from './ArterialBloodPhGuideArticle';
 import {
   ARTERIAL_BLOOD_PH_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ARTERIAL_BLOOD_PH_TOC_ITEMS,
   GuideArticle: ArterialBloodPhGuideArticle,
   faqs: ARTERIAL_BLOOD_PH_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

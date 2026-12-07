@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { HotTubCostGuideArticle } from './HotTubCostGuideArticle';
 import { HOT_TUB_FAQS, HOT_TUB_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: HOT_TUB_TOC_ITEMS,
   GuideArticle: HotTubCostGuideArticle,
   faqs: HOT_TUB_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

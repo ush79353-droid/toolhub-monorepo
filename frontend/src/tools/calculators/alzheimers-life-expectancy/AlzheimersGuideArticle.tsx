@@ -1,4 +1,4 @@
-export function AlzheimersGuideArticle() {
+﻿export function AlzheimersGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what-is">What Is This Lookup?</h2>
@@ -23,9 +23,7 @@ export function AlzheimersGuideArticle() {
         older GDS-based representation is not a biomarker staging system and is
         not medical advice.
       </p>
-
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for method notes and clinical limits.</p>
     </article>
   );
 }
+

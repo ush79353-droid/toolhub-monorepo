@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DripRateGuideArticle } from './DripRateGuideArticle';
 import { DRIP_RATE_FAQS, DRIP_RATE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DRIP_RATE_TOC_ITEMS,
   GuideArticle: DripRateGuideArticle,
   faqs: DRIP_RATE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

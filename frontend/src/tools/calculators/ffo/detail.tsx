@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { FfoGuideArticle } from './FfoGuideArticle';
 import { FFO_FAQS, FFO_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FFO_TOC_ITEMS,
   GuideArticle: FfoGuideArticle,
   faqs: FFO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

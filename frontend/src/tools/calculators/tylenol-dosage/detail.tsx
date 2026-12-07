@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { TylenolDosageGuideArticle } from './TylenolDosageGuideArticle';
 import { TYLENOL_DOSAGE_FAQS, TYLENOL_DOSAGE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: TYLENOL_DOSAGE_TOC_ITEMS,
   GuideArticle: TylenolDosageGuideArticle,
   faqs: TYLENOL_DOSAGE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

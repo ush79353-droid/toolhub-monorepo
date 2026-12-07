@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { JacketSizeGuideArticle } from './JacketSizeGuideArticle';
 import { JACKET_SIZE_FAQS, JACKET_SIZE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: JACKET_SIZE_TOC_ITEMS,
   GuideArticle: JacketSizeGuideArticle,
   faqs: JACKET_SIZE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

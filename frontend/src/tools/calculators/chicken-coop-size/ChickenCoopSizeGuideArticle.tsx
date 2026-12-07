@@ -1,4 +1,4 @@
-export function ChickenCoopSizeGuideArticle() {
+﻿export function ChickenCoopSizeGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">What This Coop Size Calculator Does</h2>
@@ -12,8 +12,7 @@ export function ChickenCoopSizeGuideArticle() {
         for regular / bantam. Total = sum of count × rate. Example: 10 regular +
         12 bantam with a daytime run → 64 ft².
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

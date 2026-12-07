@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ReverseDueDateGuideArticle } from './ReverseDueDateGuideArticle';
 import {
   REVERSE_DUE_DATE_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: REVERSE_DUE_DATE_TOC_ITEMS,
   GuideArticle: ReverseDueDateGuideArticle,
   faqs: REVERSE_DUE_DATE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

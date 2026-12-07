@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SiderealTimeGuideArticle } from './SiderealTimeGuideArticle';
 import { ST_FAQS, ST_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ST_TOC_ITEMS,
   GuideArticle: SiderealTimeGuideArticle,
   faqs: ST_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { InchLbsToNmGuideArticle } from './InchLbsToNmGuideArticle';
 import { INCH_LBS_TO_NM_FAQS, INCH_LBS_TO_NM_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: INCH_LBS_TO_NM_TOC_ITEMS,
   GuideArticle: InchLbsToNmGuideArticle,
   faqs: INCH_LBS_TO_NM_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

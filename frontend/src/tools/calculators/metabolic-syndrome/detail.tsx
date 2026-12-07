@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MetabolicSyndromeGuideArticle } from './MetabolicSyndromeGuideArticle';
 import {
   METABOLIC_SYNDROME_FAQS,
@@ -12,5 +12,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: METABOLIC_SYNDROME_TOC_ITEMS,
   GuideArticle: MetabolicSyndromeGuideArticle,
   faqs: METABOLIC_SYNDROME_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

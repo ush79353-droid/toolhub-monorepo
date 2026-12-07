@@ -8,6 +8,7 @@ import { ToolWorkspace } from '@/components/shared/ToolWorkspace';
 import { ToolDetailSidebar } from '@/components/shared/ToolDetailSidebar';
 import { AdSlot } from '@/components/ads/AdSlot';
 import { CalculatorEmbedDialog } from '@/components/tools/CalculatorEmbedDialog';
+import { FAQAccordion } from '@/components/shared/FAQAccordion';
 import { PublishedGuideArticle } from '@/components/tools/PublishedGuideArticle';
 import { stripInlineMarks } from '@/components/tools/inline-text';
 import { markdownHeadingToc } from '@/components/tools/markdown-blocks';
@@ -735,6 +736,7 @@ export default async function ToolDetailPage({ params }: ToolDetailPageProps) {
 
   const publishedGuide = dbTool.publishedGuide;
   const GuideArticleComponent = pageDetail.GuideArticle;
+  const visibleFaqs = publishedGuide ? publishedGuide.faqs : pageDetail.faqs;
   const tocItems = publishedGuide
     ? [
         ...(publishedGuide.articleMarkdown?.trim()
@@ -743,8 +745,18 @@ export default async function ToolDetailPage({ params }: ToolDetailPageProps) {
         ...(publishedGuide.faqs.length > 0 ? [{ id: 'published-faq', label: 'FAQ' }] : []),
         { id: 'published-related', label: 'Related calculators' },
       ]
-    : pageDetail.tocItems;
-  const visibleFaqs = publishedGuide ? publishedGuide.faqs : pageDetail.faqs;
+    : pageDetail.tocItems.filter((item) => {
+        // Never link TOC FAQ entries when there is no FAQ content to land on.
+        if (item.id === 'faq' || item.id === 'frequently-asked-questions') {
+          return visibleFaqs.length > 0;
+        }
+        return true;
+      });
+  const renderShellFaqs =
+    !publishedGuide &&
+    !pageDetail.faqsOwnedByGuide &&
+    visibleFaqs.length > 0 &&
+    tocItems.some((item) => item.id === 'faq');
   const credits = creditsForTool(dbTool);
   const sidebarGroupLabel = dbTool.pillar?.name || categoryName;
   const relatedToolsList = dbTool.relatedTools ?? [];
@@ -878,7 +890,20 @@ export default async function ToolDetailPage({ params }: ToolDetailPageProps) {
                     categoryName={categoryName}
                   />
                 ) : (
-                  <GuideArticleComponent />
+                  <>
+                    <GuideArticleComponent />
+                    {renderShellFaqs ? (
+                      <section
+                        id="faq"
+                        className="scroll-mt-24 mt-8 border-t border-border pt-7"
+                      >
+                        <h2 className="mb-5 text-[21px] font-semibold leading-snug tracking-tight text-accent sm:text-2xl">
+                          FAQ
+                        </h2>
+                        <FAQAccordion items={[...visibleFaqs]} />
+                      </section>
+                    ) : null}
+                  </>
                 )}
               </div>
 

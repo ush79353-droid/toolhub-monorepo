@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DimensionalAnalysisGuideArticle } from './DimensionalAnalysisGuideArticle';
 import { DA_FAQS, DA_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DA_TOC_ITEMS,
   GuideArticle: DimensionalAnalysisGuideArticle,
   faqs: DA_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { LedSavingsGuideArticle } from './LedSavingsGuideArticle';
 import { LED_SAVINGS_FAQS, LED_SAVINGS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: LED_SAVINGS_TOC_ITEMS,
   GuideArticle: LedSavingsGuideArticle,
   faqs: LED_SAVINGS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

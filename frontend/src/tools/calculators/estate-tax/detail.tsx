@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { EstateTaxGuideArticle } from './EstateTaxGuideArticle';
 import { ESTATE_TAX_FAQS, ESTATE_TAX_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ESTATE_TAX_TOC_ITEMS,
   GuideArticle: EstateTaxGuideArticle,
   faqs: ESTATE_TAX_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

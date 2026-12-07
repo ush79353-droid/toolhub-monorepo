@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { FraminghamRiskGuideArticle } from './FraminghamRiskGuideArticle';
 import {
   FRAMINGHAM_RISK_FAQS,
@@ -12,5 +12,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FRAMINGHAM_RISK_TOC_ITEMS,
   GuideArticle: FraminghamRiskGuideArticle,
   faqs: FRAMINGHAM_RISK_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

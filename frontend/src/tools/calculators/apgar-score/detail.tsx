@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ApgarScoreGuideArticle } from './ApgarScoreGuideArticle';
 import { APGAR_FAQS, APGAR_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: APGAR_TOC_ITEMS,
   GuideArticle: ApgarScoreGuideArticle,
   faqs: APGAR_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CommuteGuideArticle } from './CommuteGuideArticle';
 import { COMMUTE_FAQS, COMMUTE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: COMMUTE_TOC_ITEMS,
   GuideArticle: CommuteGuideArticle,
   faqs: COMMUTE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { OxygenationIndexGuideArticle } from './OxygenationIndexGuideArticle';
 import {
   OXYGENATION_INDEX_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: OXYGENATION_INDEX_TOC_ITEMS,
   GuideArticle: OxygenationIndexGuideArticle,
   faqs: OXYGENATION_INDEX_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

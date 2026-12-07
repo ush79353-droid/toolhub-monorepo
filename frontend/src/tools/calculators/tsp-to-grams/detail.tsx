@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { TspToGramsGuideArticle } from './TspToGramsGuideArticle';
 import { TSPG_FAQS, TSPG_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: TSPG_TOC_ITEMS,
   GuideArticle: TspToGramsGuideArticle,
   faqs: TSPG_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

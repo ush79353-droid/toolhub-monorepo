@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CrossExchangeRateGuideArticle } from './CrossExchangeRateGuideArticle';
 import {
   CROSS_EXCHANGE_RATE_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CROSS_EXCHANGE_RATE_TOC_ITEMS,
   GuideArticle: CrossExchangeRateGuideArticle,
   faqs: CROSS_EXCHANGE_RATE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

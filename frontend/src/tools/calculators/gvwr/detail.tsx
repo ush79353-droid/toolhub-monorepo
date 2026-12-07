@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { GvwrGuideArticle } from './GvwrGuideArticle';
 import { GVWR_FAQS, GVWR_TOC_ITEMS } from './content';
 
@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: GVWR_TOC_ITEMS,
   GuideArticle: GvwrGuideArticle,
   faqs: GVWR_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

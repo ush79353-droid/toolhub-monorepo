@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PigLatinGuideArticle } from './PigLatinGuideArticle';
 import { PIG_LATIN_FAQS, PIG_LATIN_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PIG_LATIN_TOC_ITEMS,
   GuideArticle: PigLatinGuideArticle,
   faqs: PIG_LATIN_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AcresToSquareMilesGuideArticle } from './AcresToSquareMilesGuideArticle';
 import { ACRES_TO_MI2_FAQS, ACRES_TO_MI2_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ACRES_TO_MI2_TOC_ITEMS,
   GuideArticle: AcresToSquareMilesGuideArticle,
   faqs: ACRES_TO_MI2_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

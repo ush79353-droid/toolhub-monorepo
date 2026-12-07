@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { OvulationGuideArticle } from './OvulationGuideArticle';
 import { OVULATION_FAQS, OVULATION_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: OVULATION_TOC_ITEMS,
   GuideArticle: OvulationGuideArticle,
   faqs: OVULATION_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

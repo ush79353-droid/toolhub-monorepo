@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { NmToFtLbsGuideArticle } from './NmToFtLbsGuideArticle';
 import { NM_TO_FT_LBS_FAQS, NM_TO_FT_LBS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: NM_TO_FT_LBS_TOC_ITEMS,
   GuideArticle: NmToFtLbsGuideArticle,
   faqs: NM_TO_FT_LBS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

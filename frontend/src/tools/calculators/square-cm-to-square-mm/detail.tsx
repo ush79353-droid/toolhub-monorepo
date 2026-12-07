@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SquareCmToSquareMmGuideArticle } from './SquareCmToSquareMmGuideArticle';
 import { CM2_MM2_FAQS, CM2_MM2_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CM2_MM2_TOC_ITEMS,
   GuideArticle: SquareCmToSquareMmGuideArticle,
   faqs: CM2_MM2_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

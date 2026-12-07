@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { GematriaGuideArticle } from './GematriaGuideArticle';
 import { GEMATRIA_FAQS, GEMATRIA_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: GEMATRIA_TOC_ITEMS,
   GuideArticle: GematriaGuideArticle,
   faqs: GEMATRIA_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

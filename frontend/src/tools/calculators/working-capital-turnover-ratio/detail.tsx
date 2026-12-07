@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { WorkingCapitalTurnoverRatioGuideArticle } from './WorkingCapitalTurnoverRatioGuideArticle';
 import {
   WORKING_CAPITAL_TURNOVER_RATIO_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: WORKING_CAPITAL_TURNOVER_RATIO_TOC_ITEMS,
   GuideArticle: WorkingCapitalTurnoverRatioGuideArticle,
   faqs: WORKING_CAPITAL_TURNOVER_RATIO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

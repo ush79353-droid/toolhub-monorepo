@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { NinetyMinuteSleepCycleGuideArticle } from './NinetyMinuteSleepCycleGuideArticle';
 import {
   NINETY_MINUTE_SLEEP_CYCLE_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: NINETY_MINUTE_SLEEP_CYCLE_TOC_ITEMS,
   GuideArticle: NinetyMinuteSleepCycleGuideArticle,
   faqs: NINETY_MINUTE_SLEEP_CYCLE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

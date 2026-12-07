@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CupsToQuartsGuideArticle } from './CupsToQuartsGuideArticle';
 import { CUPS_TO_QUARTS_FAQS, CUPS_TO_QUARTS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CUPS_TO_QUARTS_TOC_ITEMS,
   GuideArticle: CupsToQuartsGuideArticle,
   faqs: CUPS_TO_QUARTS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

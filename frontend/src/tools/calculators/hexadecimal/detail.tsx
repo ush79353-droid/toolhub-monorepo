@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { HexadecimalGuideArticle } from './HexadecimalGuideArticle';
 import { HEX_FAQS, HEX_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: HEX_TOC_ITEMS,
   GuideArticle: HexadecimalGuideArticle,
   faqs: HEX_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

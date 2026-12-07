@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PressureUnitConversionGuideArticle } from './PressureUnitConversionGuideArticle';
 import { PRESSURE_UNIT_FAQS, PRESSURE_UNIT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PRESSURE_UNIT_TOC_ITEMS,
   GuideArticle: PressureUnitConversionGuideArticle,
   faqs: PRESSURE_UNIT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

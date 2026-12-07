@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SpeakingTimeGuideArticle } from './SpeakingTimeGuideArticle';
 import { SPEAKING_TIME_FAQS, SPEAKING_TIME_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SPEAKING_TIME_TOC_ITEMS,
   GuideArticle: SpeakingTimeGuideArticle,
   faqs: SPEAKING_TIME_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

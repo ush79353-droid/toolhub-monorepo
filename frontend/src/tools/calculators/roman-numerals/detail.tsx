@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { RomanNumeralsGuideArticle } from './RomanNumeralsGuideArticle';
 import { ROMAN_FAQS, ROMAN_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ROMAN_TOC_ITEMS,
   GuideArticle: RomanNumeralsGuideArticle,
   faqs: ROMAN_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

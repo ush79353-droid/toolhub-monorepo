@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CrownRumpLengthGuideArticle } from './CrownRumpLengthGuideArticle';
 import { CRL_FAQS, CRL_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CRL_TOC_ITEMS,
   GuideArticle: CrownRumpLengthGuideArticle,
   faqs: CRL_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

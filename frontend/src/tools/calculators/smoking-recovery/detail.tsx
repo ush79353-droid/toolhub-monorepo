@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SmokingRecoveryGuideArticle } from './SmokingRecoveryGuideArticle';
 import {
   SMOKING_RECOVERY_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SMOKING_RECOVERY_TOC_ITEMS,
   GuideArticle: SmokingRecoveryGuideArticle,
   faqs: SMOKING_RECOVERY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

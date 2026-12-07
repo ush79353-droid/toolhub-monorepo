@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { HourlyWageGuideArticle } from './HourlyWageGuideArticle';
 import { HOURLY_WAGE_FAQS, HOURLY_WAGE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: HOURLY_WAGE_TOC_ITEMS,
   GuideArticle: HourlyWageGuideArticle,
   faqs: HOURLY_WAGE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

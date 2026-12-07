@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { GRAMS_TO_OUNCES_FAQS, GRAMS_TO_OUNCES_TOC_ITEMS } from './content';
 import { GramsToOuncesGuideArticle } from './GramsToOuncesGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: GRAMS_TO_OUNCES_TOC_ITEMS,
   GuideArticle: GramsToOuncesGuideArticle,
   faqs: GRAMS_TO_OUNCES_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

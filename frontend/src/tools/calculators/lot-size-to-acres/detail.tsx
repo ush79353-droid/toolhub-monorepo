@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { LotSizeToAcresGuideArticle } from './LotSizeToAcresGuideArticle';
 import { LOT_SIZE_TO_ACRES_FAQS, LOT_SIZE_TO_ACRES_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: LOT_SIZE_TO_ACRES_TOC_ITEMS,
   GuideArticle: LotSizeToAcresGuideArticle,
   faqs: LOT_SIZE_TO_ACRES_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

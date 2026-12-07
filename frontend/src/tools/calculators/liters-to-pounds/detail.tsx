@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { LitersToPoundsGuideArticle } from './LitersToPoundsGuideArticle';
 import { LITERS_TO_POUNDS_FAQS, LITERS_TO_POUNDS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: LITERS_TO_POUNDS_TOC_ITEMS,
   GuideArticle: LitersToPoundsGuideArticle,
   faqs: LITERS_TO_POUNDS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

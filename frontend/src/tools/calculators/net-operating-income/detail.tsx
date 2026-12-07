@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { NoiGuideArticle } from './NoiGuideArticle';
 import { NOI_FAQS, NOI_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: NOI_TOC_ITEMS,
   GuideArticle: NoiGuideArticle,
   faqs: NOI_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

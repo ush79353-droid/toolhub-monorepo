@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { APC_FAQS, APC_TOC_ITEMS } from './content';
 import { ApcGuideArticle } from './ApcGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: APC_TOC_ITEMS,
   GuideArticle: ApcGuideArticle,
   faqs: APC_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

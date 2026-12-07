@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MilConversionGuideArticle } from './MilConversionGuideArticle';
 import { MIL_FAQS, MIL_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MIL_TOC_ITEMS,
   GuideArticle: MilConversionGuideArticle,
   faqs: MIL_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

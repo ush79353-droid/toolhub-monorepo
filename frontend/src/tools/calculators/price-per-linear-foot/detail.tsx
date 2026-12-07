@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PricePerLinearFootGuideArticle } from './PricePerLinearFootGuideArticle';
 import { PPLF_FAQS, PPLF_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PPLF_TOC_ITEMS,
   GuideArticle: PricePerLinearFootGuideArticle,
   faqs: PPLF_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

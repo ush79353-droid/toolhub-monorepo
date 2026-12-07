@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { GdpGrowthGuideArticle } from './GdpGrowthGuideArticle';
 import { GDP_GROWTH_FAQS, GDP_GROWTH_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: GDP_GROWTH_TOC_ITEMS,
   GuideArticle: GdpGrowthGuideArticle,
   faqs: GDP_GROWTH_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

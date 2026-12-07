@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { QuartersToDollarsGuideArticle } from './QuartersToDollarsGuideArticle';
 import { QUARTERS_TO_DOLLARS_FAQS, QUARTERS_TO_DOLLARS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: QUARTERS_TO_DOLLARS_TOC_ITEMS,
   GuideArticle: QuartersToDollarsGuideArticle,
   faqs: QUARTERS_TO_DOLLARS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

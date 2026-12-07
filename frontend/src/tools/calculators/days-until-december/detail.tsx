@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DaysUntilDecemberGuideArticle } from './DaysUntilDecemberGuideArticle';
 import {
   DAYS_UNTIL_DECEMBER_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DAYS_UNTIL_DECEMBER_TOC_ITEMS,
   GuideArticle: DaysUntilDecemberGuideArticle,
   faqs: DAYS_UNTIL_DECEMBER_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

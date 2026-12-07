@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BlackFridayGuideArticle } from './BlackFridayGuideArticle';
 import { BLACK_FRIDAY_FAQS, BLACK_FRIDAY_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BLACK_FRIDAY_TOC_ITEMS,
   GuideArticle: BlackFridayGuideArticle,
   faqs: BLACK_FRIDAY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

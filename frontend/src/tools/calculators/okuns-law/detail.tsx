@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { OkunsLawGuideArticle } from './OkunsLawGuideArticle';
 import { OKUNS_LAW_FAQS, OKUNS_LAW_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: OKUNS_LAW_TOC_ITEMS,
   GuideArticle: OkunsLawGuideArticle,
   faqs: OKUNS_LAW_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

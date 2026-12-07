@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { FuelCostGuideArticle } from './FuelCostGuideArticle';
 import { FUEL_COST_FAQS, FUEL_COST_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FUEL_COST_TOC_ITEMS,
   GuideArticle: FuelCostGuideArticle,
   faqs: FUEL_COST_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

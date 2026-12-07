@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DaysUntilValentinesDayGuideArticle } from './DaysUntilValentinesDayGuideArticle';
 import {
   DAYS_UNTIL_VALENTINES_DAY_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DAYS_UNTIL_VALENTINES_DAY_TOC_ITEMS,
   GuideArticle: DaysUntilValentinesDayGuideArticle,
   faqs: DAYS_UNTIL_VALENTINES_DAY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

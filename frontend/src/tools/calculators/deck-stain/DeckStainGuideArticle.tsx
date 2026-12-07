@@ -1,4 +1,4 @@
-export function DeckStainGuideArticle() {
+﻿export function DeckStainGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">What This Deck Stain Calculator Does</h2>
@@ -12,8 +12,7 @@ export function DeckStainGuideArticle() {
         count × width × 1 ft tread depth. Stain gallons = total area × coats ÷
         coverage (default 175 ft²/gal), matching Omni Calculator.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

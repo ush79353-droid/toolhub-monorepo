@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { InchConverterGuideArticle } from './InchConverterGuideArticle';
 import { INCH_FAQS, INCH_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: INCH_TOC_ITEMS,
   GuideArticle: InchConverterGuideArticle,
   faqs: INCH_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

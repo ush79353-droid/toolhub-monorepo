@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { FeetToMilesGuideArticle } from './FeetToMilesGuideArticle';
 import { FEET_TO_MILES_FAQS, FEET_TO_MILES_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FEET_TO_MILES_TOC_ITEMS,
   GuideArticle: FeetToMilesGuideArticle,
   faqs: FEET_TO_MILES_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

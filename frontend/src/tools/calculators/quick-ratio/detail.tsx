@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { QuickRatioGuideArticle } from './QuickRatioGuideArticle';
 import { QUICK_RATIO_FAQS, QUICK_RATIO_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: QUICK_RATIO_TOC_ITEMS,
   GuideArticle: QuickRatioGuideArticle,
   faqs: QUICK_RATIO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { RetirementGuideArticle } from './RetirementGuideArticle';
 import { RETIREMENT_FAQS, RETIREMENT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: RETIREMENT_TOC_ITEMS,
   GuideArticle: RetirementGuideArticle,
   faqs: RETIREMENT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

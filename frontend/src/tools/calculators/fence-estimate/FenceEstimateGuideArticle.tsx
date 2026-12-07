@@ -1,4 +1,4 @@
-export function FenceEstimateGuideArticle() {
+﻿export function FenceEstimateGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Fence Material Estimate</h2>
@@ -12,8 +12,7 @@ export function FenceEstimateGuideArticle() {
         follow the Fence Calculator. Cuboid concrete per post =
         8×width×thickness×(post length/3).
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the 300 ft worked example.</p>
     </article>
   );
 }
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { EoqGuideArticle } from './EoqGuideArticle';
 import { EOQ_FAQS, EOQ_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: EOQ_TOC_ITEMS,
   GuideArticle: EoqGuideArticle,
   faqs: EOQ_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

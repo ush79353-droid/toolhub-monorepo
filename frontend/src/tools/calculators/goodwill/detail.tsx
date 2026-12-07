@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { GoodwillGuideArticle } from './GoodwillGuideArticle';
 import { GOODWILL_FAQS, GOODWILL_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: GOODWILL_TOC_ITEMS,
   GuideArticle: GoodwillGuideArticle,
   faqs: GOODWILL_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

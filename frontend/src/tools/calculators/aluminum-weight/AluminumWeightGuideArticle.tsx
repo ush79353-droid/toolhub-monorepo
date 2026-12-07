@@ -1,4 +1,4 @@
-export function AluminumWeightGuideArticle() {
+﻿export function AluminumWeightGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="how">How It Works</h2>
@@ -16,8 +16,6 @@ export function AluminumWeightGuideArticle() {
         Average aluminum is 2,700 kg/m³. Common alloys range roughly from 2,660
         kg/m³ (5083/5086) to 2,830 kg/m³ (7050) in the Omni alloy chart used here.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }

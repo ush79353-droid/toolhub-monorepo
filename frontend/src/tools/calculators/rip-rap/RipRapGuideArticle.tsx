@@ -1,4 +1,4 @@
-export function RipRapGuideArticle() {
+﻿export function RipRapGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">What Is Rip Rap?</h2>
@@ -13,8 +13,7 @@ export function RipRapGuideArticle() {
         1.2 (low turbulence). Volume = area × depth × (1 + waste%). Weight =
         volume × density (default 1680 kg/m³).
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the Omni 2 m/s worked example.</p>
     </article>
   );
 }
+

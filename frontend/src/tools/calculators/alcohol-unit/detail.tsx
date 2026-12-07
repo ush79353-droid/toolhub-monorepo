@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AlcoholUnitGuideArticle } from './AlcoholUnitGuideArticle';
 import { ALCOHOL_UNIT_FAQS, ALCOHOL_UNIT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ALCOHOL_UNIT_TOC_ITEMS,
   GuideArticle: AlcoholUnitGuideArticle,
   faqs: ALCOHOL_UNIT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

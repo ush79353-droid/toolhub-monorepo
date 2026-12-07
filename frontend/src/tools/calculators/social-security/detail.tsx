@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SocialSecurityGuideArticle } from './SocialSecurityGuideArticle';
 import {
   SOCIAL_SECURITY_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SOCIAL_SECURITY_TOC_ITEMS,
   GuideArticle: SocialSecurityGuideArticle,
   faqs: SOCIAL_SECURITY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

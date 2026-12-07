@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { InterestCoverageRatioGuideArticle } from './InterestCoverageRatioGuideArticle';
 import {
   INTEREST_COVERAGE_RATIO_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: INTEREST_COVERAGE_RATIO_TOC_ITEMS,
   GuideArticle: InterestCoverageRatioGuideArticle,
   faqs: INTEREST_COVERAGE_RATIO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

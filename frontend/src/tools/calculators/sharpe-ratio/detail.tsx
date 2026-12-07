@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SharpeRatioGuideArticle } from './SharpeRatioGuideArticle';
 import { SHARPE_RATIO_FAQS, SHARPE_RATIO_TOC_ITEMS } from './content';
 
@@ -8,5 +8,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SHARPE_RATIO_TOC_ITEMS,
   GuideArticle: SharpeRatioGuideArticle,
   faqs: SHARPE_RATIO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { InformationRatioGuideArticle } from './InformationRatioGuideArticle';
 import { INFORMATION_RATIO_FAQS, INFORMATION_RATIO_TOC_ITEMS } from './content';
 
@@ -8,5 +8,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: INFORMATION_RATIO_TOC_ITEMS,
   GuideArticle: InformationRatioGuideArticle,
   faqs: INFORMATION_RATIO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

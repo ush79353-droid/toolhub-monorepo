@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { LrinecGuideArticle } from './LrinecGuideArticle';
 import { LRINEC_FAQS, LRINEC_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: LRINEC_TOC_ITEMS,
   GuideArticle: LrinecGuideArticle,
   faqs: LRINEC_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

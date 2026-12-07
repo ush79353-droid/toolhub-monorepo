@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { QpQsGuideArticle } from './QpQsGuideArticle';
 import { QPQS_FAQS, QPQS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: QPQS_TOC_ITEMS,
   GuideArticle: QpQsGuideArticle,
   faqs: QPQS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

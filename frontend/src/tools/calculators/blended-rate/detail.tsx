@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BlendedRateGuideArticle } from './BlendedRateGuideArticle';
 import { BLENDED_RATE_FAQS, BLENDED_RATE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BLENDED_RATE_TOC_ITEMS,
   GuideArticle: BlendedRateGuideArticle,
   faqs: BLENDED_RATE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

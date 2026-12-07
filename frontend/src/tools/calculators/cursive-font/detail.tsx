@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CursiveFontGuideArticle } from './CursiveFontGuideArticle';
 import { CURSIVE_FONT_FAQS, CURSIVE_FONT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CURSIVE_FONT_TOC_ITEMS,
   GuideArticle: CursiveFontGuideArticle,
   faqs: CURSIVE_FONT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

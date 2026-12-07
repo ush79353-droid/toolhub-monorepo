@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PsiToGpmGuideArticle } from './PsiToGpmGuideArticle';
 import { PSI_TO_GPM_FAQS, PSI_TO_GPM_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PSI_TO_GPM_TOC_ITEMS,
   GuideArticle: PsiToGpmGuideArticle,
   faqs: PSI_TO_GPM_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

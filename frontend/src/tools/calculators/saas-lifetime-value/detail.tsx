@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SaasLifetimeValueGuideArticle } from './SaasLifetimeValueGuideArticle';
 import { SAAS_LTV_FAQS, SAAS_LTV_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SAAS_LTV_TOC_ITEMS,
   GuideArticle: SaasLifetimeValueGuideArticle,
   faqs: SAAS_LTV_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

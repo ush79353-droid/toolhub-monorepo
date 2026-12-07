@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MmeGuideArticle } from './MmeGuideArticle';
 import { MME_FAQS, MME_TOC } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MME_TOC,
   GuideArticle: MmeGuideArticle,
   faqs: MME_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

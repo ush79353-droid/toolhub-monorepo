@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MaturityValueGuideArticle } from './MaturityValueGuideArticle';
 import { MV_FAQS, MV_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MV_TOC_ITEMS,
   GuideArticle: MaturityValueGuideArticle,
   faqs: MV_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

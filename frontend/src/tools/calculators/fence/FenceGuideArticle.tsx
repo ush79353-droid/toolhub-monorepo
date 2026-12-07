@@ -1,4 +1,4 @@
-export function FenceGuideArticle() {
+﻿export function FenceGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">How Many Fence Materials?</h2>
@@ -12,8 +12,7 @@ export function FenceGuideArticle() {
         1.5 × fence height. Rails = rails per section × sections. Pickets =
         ceil(L / (picket width + spacing)).
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the 8 m worked example.</p>
     </article>
   );
 }
+

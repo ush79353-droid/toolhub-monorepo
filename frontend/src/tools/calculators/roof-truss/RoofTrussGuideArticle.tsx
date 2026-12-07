@@ -1,4 +1,4 @@
-export function RoofTrussGuideArticle() {
+﻿export function RoofTrussGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Roof truss</h2>
@@ -11,8 +11,7 @@ export function RoofTrussGuideArticle() {
         Truss count = ceil(roof length ÷ OC spacing + 1). Optional total =
         count×price + rate×duration. Rafter = √(rise² + run²).
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the Omni 40 ft example.</p>
     </article>
   );
 }
+

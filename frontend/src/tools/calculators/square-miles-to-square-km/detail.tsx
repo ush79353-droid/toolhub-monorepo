@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SquareMilesToSquareKmGuideArticle } from './SquareMilesToSquareKmGuideArticle';
 import { MI2_TO_KM2_FAQS, MI2_TO_KM2_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MI2_TO_KM2_TOC_ITEMS,
   GuideArticle: SquareMilesToSquareKmGuideArticle,
   faqs: MI2_TO_KM2_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

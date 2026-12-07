@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PaToPsiGuideArticle } from './PaToPsiGuideArticle';
 import { PA_TO_PSI_FAQS, PA_TO_PSI_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PA_TO_PSI_TOC_ITEMS,
   GuideArticle: PaToPsiGuideArticle,
   faqs: PA_TO_PSI_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

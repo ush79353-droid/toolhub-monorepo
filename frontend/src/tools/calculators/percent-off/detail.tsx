@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PercentOffGuideArticle } from './PercentOffGuideArticle';
 import { PERCENT_OFF_FAQS, PERCENT_OFF_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PERCENT_OFF_TOC_ITEMS,
   GuideArticle: PercentOffGuideArticle,
   faqs: PERCENT_OFF_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

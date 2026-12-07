@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PeriodProductsCostGuideArticle } from './PeriodProductsCostGuideArticle';
 import { PERIOD_PRODUCTS_FAQS, PERIOD_PRODUCTS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PERIOD_PRODUCTS_TOC_ITEMS,
   GuideArticle: PeriodProductsCostGuideArticle,
   faqs: PERIOD_PRODUCTS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

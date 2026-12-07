@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PictureFrameGuideArticle } from './PictureFrameGuideArticle';
 import { PICTURE_FRAME_FAQS, PICTURE_FRAME_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PICTURE_FRAME_TOC_ITEMS,
   GuideArticle: PictureFrameGuideArticle,
   faqs: PICTURE_FRAME_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

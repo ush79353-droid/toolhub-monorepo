@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AngleOfImpactGuideArticle } from './AngleOfImpactGuideArticle';
 import { AOI_FAQS, AOI_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: AOI_TOC_ITEMS,
   GuideArticle: AngleOfImpactGuideArticle,
   faqs: AOI_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

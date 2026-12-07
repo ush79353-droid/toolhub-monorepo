@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import {
   CELL_PHONE_PLAN_FAQS,
   CELL_PHONE_PLAN_TOC_ITEMS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CELL_PHONE_PLAN_TOC_ITEMS,
   GuideArticle: CellPhonePlanGuideArticle,
   faqs: CELL_PHONE_PLAN_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

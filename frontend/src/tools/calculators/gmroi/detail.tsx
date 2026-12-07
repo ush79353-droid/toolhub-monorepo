@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { GmroiGuideArticle } from './GmroiGuideArticle';
 import { GMROI_FAQS, GMROI_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: GMROI_TOC_ITEMS,
   GuideArticle: GmroiGuideArticle,
   faqs: GMROI_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

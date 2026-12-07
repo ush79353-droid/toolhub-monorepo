@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BabyEyeColorGuideArticle } from './BabyEyeColorGuideArticle';
 import { BABY_EYE_FAQS, BABY_EYE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BABY_EYE_TOC_ITEMS,
   GuideArticle: BabyEyeColorGuideArticle,
   faqs: BABY_EYE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

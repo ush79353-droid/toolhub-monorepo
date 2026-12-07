@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { WeirdUnitsGuideArticle } from './WeirdUnitsGuideArticle';
 import { WEIRD_UNITS_FAQS, WEIRD_UNITS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: WEIRD_UNITS_TOC_ITEMS,
   GuideArticle: WeirdUnitsGuideArticle,
   faqs: WEIRD_UNITS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

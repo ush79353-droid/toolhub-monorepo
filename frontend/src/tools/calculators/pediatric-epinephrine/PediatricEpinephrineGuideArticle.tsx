@@ -1,4 +1,4 @@
-export function PediatricEpinephrineGuideArticle() {
+﻿export function PediatricEpinephrineGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what-is">What This Tool Covers</h2>
@@ -31,8 +31,7 @@ export function PediatricEpinephrineGuideArticle() {
         epinephrine products are out of scope. This is not an emergency
         substitute.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

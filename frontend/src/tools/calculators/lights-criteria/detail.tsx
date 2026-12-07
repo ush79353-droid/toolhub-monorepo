@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { LightsCriteriaGuideArticle } from './LightsCriteriaGuideArticle';
 import { LIGHTS_CRITERIA_FAQS, LIGHTS_CRITERIA_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: LIGHTS_CRITERIA_TOC_ITEMS,
   GuideArticle: LightsCriteriaGuideArticle,
   faqs: LIGHTS_CRITERIA_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

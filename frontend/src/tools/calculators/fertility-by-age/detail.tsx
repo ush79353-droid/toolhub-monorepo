@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { FertilityByAgeGuideArticle } from './FertilityByAgeGuideArticle';
 import {
   FERTILITY_BY_AGE_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FERTILITY_BY_AGE_TOC_ITEMS,
   GuideArticle: FertilityByAgeGuideArticle,
   faqs: FERTILITY_BY_AGE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

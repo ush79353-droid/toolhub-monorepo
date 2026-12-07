@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { VaccineEfficacyGuideArticle } from './VaccineEfficacyGuideArticle';
 import {
   VACCINE_EFFICACY_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: VACCINE_EFFICACY_TOC_ITEMS,
   GuideArticle: VaccineEfficacyGuideArticle,
   faqs: VACCINE_EFFICACY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

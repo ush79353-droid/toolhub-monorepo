@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ScreenRatioGuideArticle } from './ScreenRatioGuideArticle';
 import { SCREEN_RATIO_FAQS, SCREEN_RATIO_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SCREEN_RATIO_TOC_ITEMS,
   GuideArticle: ScreenRatioGuideArticle,
   faqs: SCREEN_RATIO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

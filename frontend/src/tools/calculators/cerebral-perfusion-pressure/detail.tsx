@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CerebralPerfusionPressureGuideArticle } from './CerebralPerfusionPressureGuideArticle';
 import { CPP_FAQS, CPP_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CPP_TOC_ITEMS,
   GuideArticle: CerebralPerfusionPressureGuideArticle,
   faqs: CPP_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { NaNoWriMoGuideArticle } from './NaNoWriMoGuideArticle';
 import { NANO_FAQS, NANO_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: NANO_TOC_ITEMS,
   GuideArticle: NaNoWriMoGuideArticle,
   faqs: NANO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

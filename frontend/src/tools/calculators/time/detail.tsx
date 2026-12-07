@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { TimeGuideArticle } from './TimeGuideArticle';
 import { TC_FAQS, TC_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: TC_TOC_ITEMS,
   GuideArticle: TimeGuideArticle,
   faqs: TC_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AmoxicillinPediatricDosageGuideArticle } from './AmoxicillinPediatricDosageGuideArticle';
 import {
   AMOXICILLIN_PEDIATRIC_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: AMOXICILLIN_PEDIATRIC_TOC_ITEMS,
   GuideArticle: AmoxicillinPediatricDosageGuideArticle,
   faqs: AMOXICILLIN_PEDIATRIC_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

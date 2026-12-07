@@ -1,4 +1,4 @@
-export function BedGuideArticle() {
+﻿export function BedGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what-is">What Is BED?</h2>
@@ -18,12 +18,7 @@ export function BedGuideArticle() {
         α/β). Typical teaching α/β values: late-reacting tissue ≈ 3 Gy,
         early-reacting ≈ 10 Gy, CNS/kidney ≈ 2 Gy.
       </p>
-
-      <h2 id="faq">FAQ</h2>
-      <p>
-        See the FAQ accordion for BED meaning, when to use g, and how EQD2 is
-        derived.
-      </p>
     </article>
   );
 }
+

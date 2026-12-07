@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DrawLengthGuideArticle } from './DrawLengthGuideArticle';
 import { DRAW_LENGTH_FAQS, DRAW_LENGTH_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DRAW_LENGTH_TOC_ITEMS,
   GuideArticle: DrawLengthGuideArticle,
   faqs: DRAW_LENGTH_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

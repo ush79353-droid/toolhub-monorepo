@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ComparativeAdvantageGuideArticle } from './ComparativeAdvantageGuideArticle';
 import {
   COMPARATIVE_ADVANTAGE_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: COMPARATIVE_ADVANTAGE_TOC_ITEMS,
   GuideArticle: ComparativeAdvantageGuideArticle,
   faqs: COMPARATIVE_ADVANTAGE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

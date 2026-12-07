@@ -1,4 +1,4 @@
-export function FlooringGuideArticle() {
+﻿export function FlooringGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">How Much Flooring Do I Need?</h2>
@@ -11,8 +11,7 @@ export function FlooringGuideArticle() {
         Material area = room area × (1 + waste%). Total material cost = material
         area × price per square meter. Labor and underlayment are excluded.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for waste guidance and PKR pricing notes.</p>
     </article>
   );
 }
+

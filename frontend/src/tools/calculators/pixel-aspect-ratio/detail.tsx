@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PixelAspectRatioGuideArticle } from './PixelAspectRatioGuideArticle';
 import { PIXEL_AR_FAQS, PIXEL_AR_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PIXEL_AR_TOC_ITEMS,
   GuideArticle: PixelAspectRatioGuideArticle,
   faqs: PIXEL_AR_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

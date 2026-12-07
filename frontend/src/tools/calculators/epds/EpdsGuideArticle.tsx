@@ -1,4 +1,4 @@
-export function EpdsGuideArticle() {
+﻿export function EpdsGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what-is">What Is the EPDS?</h2>
@@ -39,8 +39,6 @@ export function EpdsGuideArticle() {
         mood changes deserve professional support when they are persistent or
         distressing.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }

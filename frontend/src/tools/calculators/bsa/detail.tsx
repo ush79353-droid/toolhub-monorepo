@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BsaGuideArticle } from './BsaGuideArticle';
 import { BSA_FAQS, BSA_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BSA_TOC_ITEMS,
   GuideArticle: BsaGuideArticle,
   faqs: BSA_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

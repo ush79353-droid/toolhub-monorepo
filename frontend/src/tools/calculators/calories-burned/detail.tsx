@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CaloriesBurnedGuideArticle } from './CaloriesBurnedGuideArticle';
 import {
   CALORIES_BURNED_FAQS,
@@ -12,5 +12,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CALORIES_BURNED_TOC_ITEMS,
   GuideArticle: CaloriesBurnedGuideArticle,
   faqs: CALORIES_BURNED_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

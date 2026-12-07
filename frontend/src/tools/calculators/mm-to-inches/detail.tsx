@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MmToInchesGuideArticle } from './MmToInchesGuideArticle';
 import { MM_TO_INCHES_FAQS, MM_TO_INCHES_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MM_TO_INCHES_TOC_ITEMS,
   GuideArticle: MmToInchesGuideArticle,
   faqs: MM_TO_INCHES_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

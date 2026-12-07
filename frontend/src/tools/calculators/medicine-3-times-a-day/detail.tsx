@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { Medicine3TimesADayGuideArticle } from './Medicine3TimesADayGuideArticle';
 import {
   MEDICINE_3_TIMES_A_DAY_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MEDICINE_3_TIMES_A_DAY_TOC_ITEMS,
   GuideArticle: Medicine3TimesADayGuideArticle,
   faqs: MEDICINE_3_TIMES_A_DAY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

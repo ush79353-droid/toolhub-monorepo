@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { IchVolumeGuideArticle } from './IchVolumeGuideArticle';
 import { ICH_VOLUME_FAQS, ICH_VOLUME_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ICH_VOLUME_TOC_ITEMS,
   GuideArticle: IchVolumeGuideArticle,
   faqs: ICH_VOLUME_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

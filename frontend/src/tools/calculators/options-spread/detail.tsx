@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { OptionsSpreadGuideArticle } from './OptionsSpreadGuideArticle';
 import { OPTIONS_SPREAD_FAQS, OPTIONS_SPREAD_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: OPTIONS_SPREAD_TOC_ITEMS,
   GuideArticle: OptionsSpreadGuideArticle,
   faqs: OPTIONS_SPREAD_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

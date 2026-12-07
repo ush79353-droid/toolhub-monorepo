@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { NmConverterGuideArticle } from './NmConverterGuideArticle';
 import { NM_FAQS, NM_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: NM_TOC_ITEMS,
   GuideArticle: NmConverterGuideArticle,
   faqs: NM_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

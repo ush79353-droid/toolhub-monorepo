@@ -1,4 +1,4 @@
-export function DeckingGuideArticle() {
+﻿export function DeckingGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">What This Decking Calculator Does</h2>
@@ -13,8 +13,7 @@ export function DeckingGuideArticle() {
         × deck ft²). Hidden clips = ceil(1.75 × deck ft²). Matches the Omni
         Calculator decking worksheet example (20×13 ft → 72 boards, 910 screws).
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

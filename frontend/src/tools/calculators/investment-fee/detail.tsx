@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { InvestmentFeeGuideArticle } from './InvestmentFeeGuideArticle';
 import { INVESTMENT_FEE_FAQS, INVESTMENT_FEE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: INVESTMENT_FEE_TOC_ITEMS,
   GuideArticle: InvestmentFeeGuideArticle,
   faqs: INVESTMENT_FEE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

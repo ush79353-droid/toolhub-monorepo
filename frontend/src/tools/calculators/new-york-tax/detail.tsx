@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { NewYorkTaxGuideArticle } from './NewYorkTaxGuideArticle';
 import { NEW_YORK_TAX_FAQS, NEW_YORK_TAX_TOC_ITEMS } from './content';
 
@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: NEW_YORK_TAX_TOC_ITEMS,
   GuideArticle: NewYorkTaxGuideArticle,
   faqs: NEW_YORK_TAX_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { IncomeElasticityOfDemandGuideArticle } from './IncomeElasticityOfDemandGuideArticle';
 import {
   INCOME_ELASTICITY_OF_DEMAND_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: INCOME_ELASTICITY_OF_DEMAND_TOC_ITEMS,
   GuideArticle: IncomeElasticityOfDemandGuideArticle,
   faqs: INCOME_ELASTICITY_OF_DEMAND_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

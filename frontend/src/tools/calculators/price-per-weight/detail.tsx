@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PPW_TOC_ITEMS,
   GuideArticle: PricePerWeightGuideArticle,
   faqs: PPW_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

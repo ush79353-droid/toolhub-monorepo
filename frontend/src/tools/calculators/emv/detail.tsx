@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { EmvGuideArticle } from './EmvGuideArticle';
 import { EMV_FAQS, EMV_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: EMV_TOC_ITEMS,
   GuideArticle: EmvGuideArticle,
   faqs: EMV_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

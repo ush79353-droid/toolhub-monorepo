@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { COMBINED_RATIO_FAQS, COMBINED_RATIO_TOC_ITEMS } from './content';
 import { CombinedRatioGuideArticle } from './CombinedRatioGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: COMBINED_RATIO_TOC_ITEMS,
   GuideArticle: CombinedRatioGuideArticle,
   faqs: COMBINED_RATIO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MbpsToGbpsGuideArticle } from './MbpsToGbpsGuideArticle';
 import { MBPS_FAQS, MBPS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MBPS_TOC_ITEMS,
   GuideArticle: MbpsToGbpsGuideArticle,
   faqs: MBPS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

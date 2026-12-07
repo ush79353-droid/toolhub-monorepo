@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { HoursToDecimalGuideArticle } from './HoursToDecimalGuideArticle';
 import { HTD_FAQS, HTD_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: HTD_TOC_ITEMS,
   GuideArticle: HoursToDecimalGuideArticle,
   faqs: HTD_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

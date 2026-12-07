@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { GiniGuideArticle } from './GiniGuideArticle';
 import { GINI_FAQS, GINI_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: GINI_TOC_ITEMS,
   GuideArticle: GiniGuideArticle,
   faqs: GINI_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

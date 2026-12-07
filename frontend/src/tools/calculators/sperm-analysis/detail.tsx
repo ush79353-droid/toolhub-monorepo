@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SpermAnalysisGuideArticle } from './SpermAnalysisGuideArticle';
 import { SPERM_ANALYSIS_FAQS, SPERM_ANALYSIS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SPERM_ANALYSIS_TOC_ITEMS,
   GuideArticle: SpermAnalysisGuideArticle,
   faqs: SPERM_ANALYSIS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

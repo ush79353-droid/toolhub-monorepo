@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AmericanRescuePlanStimulusGuideArticle } from './AmericanRescuePlanStimulusGuideArticle';
 import { ARP_STIMULUS_FAQS, ARP_STIMULUS_TOC_ITEMS } from './content';
 
@@ -9,4 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ARP_STIMULUS_TOC_ITEMS,
   GuideArticle: AmericanRescuePlanStimulusGuideArticle,
   faqs: ARP_STIMULUS_FAQS,
+  faqsOwnedByGuide: true,
 };
+

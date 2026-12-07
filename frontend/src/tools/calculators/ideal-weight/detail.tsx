@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { IdealWeightGuideArticle } from './IdealWeightGuideArticle';
 import { IDEAL_WEIGHT_FAQS, IDEAL_WEIGHT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: IDEAL_WEIGHT_TOC_ITEMS,
   GuideArticle: IdealWeightGuideArticle,
   faqs: IDEAL_WEIGHT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

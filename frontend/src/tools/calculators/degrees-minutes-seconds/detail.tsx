@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DegreesMinutesSecondsGuideArticle } from './DegreesMinutesSecondsGuideArticle';
 import { DMS_FAQS, DMS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DMS_TOC_ITEMS,
   GuideArticle: DegreesMinutesSecondsGuideArticle,
   faqs: DMS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

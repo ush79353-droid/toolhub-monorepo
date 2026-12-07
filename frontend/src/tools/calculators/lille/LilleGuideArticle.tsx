@@ -1,4 +1,4 @@
-export function LilleGuideArticle() {
+﻿export function LilleGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what-is">What Is the Lille Score?</h2>
@@ -24,12 +24,7 @@ export function LilleGuideArticle() {
         response in the study population. Do not use this number alone to start,
         stop, or change therapy.
       </p>
-
-      <h2 id="faq">FAQ</h2>
-      <p>
-        See the FAQ accordion for calculation details, the 0.45 cutoff, and
-        population limits.
-      </p>
     </article>
   );
 }
+

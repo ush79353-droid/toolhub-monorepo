@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SortinoRatioGuideArticle } from './SortinoRatioGuideArticle';
 import { SORTINO_RATIO_FAQS, SORTINO_RATIO_TOC_ITEMS } from './content';
 
@@ -8,5 +8,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SORTINO_RATIO_TOC_ITEMS,
   GuideArticle: SortinoRatioGuideArticle,
   faqs: SORTINO_RATIO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

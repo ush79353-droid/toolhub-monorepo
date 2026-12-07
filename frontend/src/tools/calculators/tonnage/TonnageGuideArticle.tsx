@@ -1,4 +1,4 @@
-export function TonnageGuideArticle() {
+﻿export function TonnageGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Aggregate Tonnage</h2>
@@ -12,8 +12,7 @@ export function TonnageGuideArticle() {
         multiply by 0.001 for tonnes. Aggregate base course defaults to 2,242.6
         kg/m³.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the Omni tonnage formula.</p>
     </article>
   );
 }
+

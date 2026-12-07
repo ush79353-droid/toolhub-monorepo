@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { UrineOutputGuideArticle } from './UrineOutputGuideArticle';
 import { URINE_OUTPUT_FAQS, URINE_OUTPUT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: URINE_OUTPUT_TOC_ITEMS,
   GuideArticle: UrineOutputGuideArticle,
   faqs: URINE_OUTPUT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

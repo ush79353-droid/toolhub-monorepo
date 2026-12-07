@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ApyGuideArticle } from './ApyGuideArticle';
 import { APY_FAQS, APY_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: APY_TOC_ITEMS,
   GuideArticle: ApyGuideArticle,
   faqs: APY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

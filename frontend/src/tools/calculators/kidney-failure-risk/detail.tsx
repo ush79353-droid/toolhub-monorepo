@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { KidneyFailureRiskGuideArticle } from './KidneyFailureRiskGuideArticle';
 import {
   KIDNEY_FAILURE_RISK_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: KIDNEY_FAILURE_RISK_TOC_ITEMS,
   GuideArticle: KidneyFailureRiskGuideArticle,
   faqs: KIDNEY_FAILURE_RISK_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

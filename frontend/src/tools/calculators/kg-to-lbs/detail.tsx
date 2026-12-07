@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { KgToLbsGuideArticle } from './KgToLbsGuideArticle';
 import { KG_TO_LBS_FAQS, KG_TO_LBS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: KG_TO_LBS_TOC_ITEMS,
   GuideArticle: KgToLbsGuideArticle,
   faqs: KG_TO_LBS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { KidneyStonePcnlGuideArticle } from './KidneyStonePcnlGuideArticle';
 import {
   KIDNEY_STONE_PCNL_FAQS,
@@ -13,5 +13,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: KIDNEY_STONE_PCNL_TOC_ITEMS,
   GuideArticle: KidneyStonePcnlGuideArticle,
   faqs: KIDNEY_STONE_PCNL_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

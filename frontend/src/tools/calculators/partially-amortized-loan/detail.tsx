@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PartiallyAmortizedLoanGuideArticle } from './PartiallyAmortizedLoanGuideArticle';
 import {
   PARTIALLY_AMORTIZED_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PARTIALLY_AMORTIZED_TOC_ITEMS,
   GuideArticle: PartiallyAmortizedLoanGuideArticle,
   faqs: PARTIALLY_AMORTIZED_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

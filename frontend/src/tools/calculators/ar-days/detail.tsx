@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ARDaysGuideArticle } from './ARDaysGuideArticle';
 import { AR_DAYS_FAQS, AR_DAYS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: AR_DAYS_TOC_ITEMS,
   GuideArticle: ARDaysGuideArticle,
   faqs: AR_DAYS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

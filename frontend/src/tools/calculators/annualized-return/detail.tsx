@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AnnualizedReturnGuideArticle } from './AnnualizedReturnGuideArticle';
 import { ANNUALIZED_RETURN_FAQS, ANNUALIZED_RETURN_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ANNUALIZED_RETURN_TOC_ITEMS,
   GuideArticle: AnnualizedReturnGuideArticle,
   faqs: ANNUALIZED_RETURN_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

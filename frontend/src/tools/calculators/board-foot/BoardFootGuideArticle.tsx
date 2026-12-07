@@ -1,4 +1,4 @@
-export function BoardFootGuideArticle() {
+﻿export function BoardFootGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Board Feet</h2>
@@ -12,8 +12,7 @@ export function BoardFootGuideArticle() {
         thickness × width × length(in) / 144. Multiply by the number of boards
         for the total, then by PKR per BF for cost.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the Omni 41.67 BF hardwood example.</p>
     </article>
   );
 }
+

@@ -1,4 +1,4 @@
-export function DogWalkingBenefitsGuideArticle() {
+﻿export function DogWalkingBenefitsGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="benefits">Health Benefits of Dog Walking</h2>
@@ -17,9 +17,6 @@ export function DogWalkingBenefitsGuideArticle() {
         separate MET block for the minutes you enter. Weekly and yearly totals
         project one walk per day; annual hours outside count walk time only.
       </p>
-
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for formula details and limits.</p>
     </article>
   );
 }

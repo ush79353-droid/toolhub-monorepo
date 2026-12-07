@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { IronDeficiencyGuideArticle } from './IronDeficiencyGuideArticle';
 import { IRON_DEFICIENCY_FAQS, IRON_DEFICIENCY_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: IRON_DEFICIENCY_TOC_ITEMS,
   GuideArticle: IronDeficiencyGuideArticle,
   faqs: IRON_DEFICIENCY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

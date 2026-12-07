@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CardiacIndexGuideArticle } from './CardiacIndexGuideArticle';
 import { CARDIAC_INDEX_FAQS, CARDIAC_INDEX_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CARDIAC_INDEX_TOC_ITEMS,
   GuideArticle: CardiacIndexGuideArticle,
   faqs: CARDIAC_INDEX_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

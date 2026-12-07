@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BalloonPaymentGuideArticle } from './BalloonPaymentGuideArticle';
 import { BALLOON_PAYMENT_FAQS, BALLOON_PAYMENT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BALLOON_PAYMENT_TOC_ITEMS,
   GuideArticle: BalloonPaymentGuideArticle,
   faqs: BALLOON_PAYMENT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

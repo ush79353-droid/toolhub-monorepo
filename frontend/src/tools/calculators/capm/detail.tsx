@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CapmGuideArticle } from './CapmGuideArticle';
 import { CAPM_FAQS, CAPM_TOC_ITEMS } from './content';
 
@@ -8,5 +8,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CAPM_TOC_ITEMS,
   GuideArticle: CapmGuideArticle,
   faqs: CAPM_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

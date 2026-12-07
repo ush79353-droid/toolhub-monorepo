@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import {
   SQUARE_KILOMETERS_TO_ACRES_FAQS,
   SQUARE_KILOMETERS_TO_ACRES_TOC_ITEMS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SQUARE_KILOMETERS_TO_ACRES_TOC_ITEMS,
   GuideArticle: SquareKilometersToAcresGuideArticle,
   faqs: SQUARE_KILOMETERS_TO_ACRES_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

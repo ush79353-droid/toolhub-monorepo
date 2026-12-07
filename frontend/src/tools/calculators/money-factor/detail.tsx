@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MoneyFactorGuideArticle } from './MoneyFactorGuideArticle';
 import { MONEY_FACTOR_FAQS, MONEY_FACTOR_TOC_ITEMS } from './content';
 
@@ -8,5 +8,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MONEY_FACTOR_TOC_ITEMS,
   GuideArticle: MoneyFactorGuideArticle,
   faqs: MONEY_FACTOR_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

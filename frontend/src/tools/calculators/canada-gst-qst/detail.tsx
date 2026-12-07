@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CanadaGstQstGuideArticle } from './CanadaGstQstGuideArticle';
 import { CANADA_GST_QST_FAQS, CANADA_GST_QST_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CANADA_GST_QST_TOC_ITEMS,
   GuideArticle: CanadaGstQstGuideArticle,
   faqs: CANADA_GST_QST_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

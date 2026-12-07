@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AldreteGuideArticle } from './AldreteGuideArticle';
 import { ALDRETE_FAQS, ALDRETE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ALDRETE_TOC_ITEMS,
   GuideArticle: AldreteGuideArticle,
   faqs: ALDRETE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

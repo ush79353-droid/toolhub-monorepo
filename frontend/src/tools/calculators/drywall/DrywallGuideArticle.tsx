@@ -1,4 +1,4 @@
-export function DrywallGuideArticle() {
+﻿export function DrywallGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">How Much Drywall Do You Need?</h2>
@@ -13,8 +13,7 @@ export function DrywallGuideArticle() {
         n×(b×h/2) for sloped triangles. Subtract openings. Panels =
         ceil(net×(1+waste%)/panel area).
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for waste guidance.</p>
     </article>
   );
 }
+

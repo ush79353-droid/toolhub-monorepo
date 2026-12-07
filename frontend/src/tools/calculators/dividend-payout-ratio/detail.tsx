@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DividendPayoutRatioGuideArticle } from './DividendPayoutRatioGuideArticle';
 import {
   DIVIDEND_PAYOUT_RATIO_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DIVIDEND_PAYOUT_RATIO_TOC_ITEMS,
   GuideArticle: DividendPayoutRatioGuideArticle,
   faqs: DIVIDEND_PAYOUT_RATIO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

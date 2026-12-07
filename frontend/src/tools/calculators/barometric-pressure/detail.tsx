@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BarometricPressureGuideArticle } from './BarometricPressureGuideArticle';
 import { BAROMETRIC_PRESSURE_FAQS, BAROMETRIC_PRESSURE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BAROMETRIC_PRESSURE_TOC_ITEMS,
   GuideArticle: BarometricPressureGuideArticle,
   faqs: BAROMETRIC_PRESSURE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

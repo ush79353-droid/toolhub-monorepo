@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CrosstalkGuideArticle } from './CrosstalkGuideArticle';
 import { XT_FAQS, XT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: XT_TOC_ITEMS,
   GuideArticle: CrosstalkGuideArticle,
   faqs: XT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

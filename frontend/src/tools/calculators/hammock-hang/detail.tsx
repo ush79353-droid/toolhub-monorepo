@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { HammockHangGuideArticle } from './HammockHangGuideArticle';
 import { HAMMOCK_HANG_FAQS, HAMMOCK_HANG_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: HAMMOCK_HANG_TOC_ITEMS,
   GuideArticle: HammockHangGuideArticle,
   faqs: HAMMOCK_HANG_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

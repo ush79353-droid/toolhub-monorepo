@@ -1,4 +1,4 @@
-export function Ft2Yd3GuideArticle() {
+﻿export function Ft2Yd3GuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">ft² to yd³</h2>
@@ -8,8 +8,7 @@ export function Ft2Yd3GuideArticle() {
       </p>
       <h2 id="formula">Formula</h2>
       <p>Volume (cu yd) = area (ft²) × depth (in) / 324.</p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the 54 ft² × 6 in example.</p>
     </article>
   );
 }
+

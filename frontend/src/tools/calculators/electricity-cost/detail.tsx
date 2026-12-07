@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ElectricityCostGuideArticle } from './ElectricityCostGuideArticle';
 import { ELECTRICITY_COST_FAQS, ELECTRICITY_COST_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ELECTRICITY_COST_TOC_ITEMS,
   GuideArticle: ElectricityCostGuideArticle,
   faqs: ELECTRICITY_COST_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

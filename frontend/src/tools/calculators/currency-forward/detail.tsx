@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CurrencyForwardGuideArticle } from './CurrencyForwardGuideArticle';
 import {
   CURRENCY_FORWARD_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CURRENCY_FORWARD_TOC_ITEMS,
   GuideArticle: CurrencyForwardGuideArticle,
   faqs: CURRENCY_FORWARD_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

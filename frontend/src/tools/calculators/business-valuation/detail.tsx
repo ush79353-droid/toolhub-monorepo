@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BusinessValuationGuideArticle } from './BusinessValuationGuideArticle';
 import { BUSINESS_VALUATION_FAQS, BUSINESS_VALUATION_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BUSINESS_VALUATION_TOC_ITEMS,
   GuideArticle: BusinessValuationGuideArticle,
   faqs: BUSINESS_VALUATION_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

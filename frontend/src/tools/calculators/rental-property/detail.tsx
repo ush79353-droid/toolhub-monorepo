@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { RentalPropertyGuideArticle } from './RentalPropertyGuideArticle';
 import { RENTAL_PROPERTY_FAQS, RENTAL_PROPERTY_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: RENTAL_PROPERTY_TOC_ITEMS,
   GuideArticle: RentalPropertyGuideArticle,
   faqs: RENTAL_PROPERTY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

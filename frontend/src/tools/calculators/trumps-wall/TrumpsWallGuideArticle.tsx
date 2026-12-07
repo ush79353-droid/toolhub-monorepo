@@ -1,4 +1,4 @@
-export function TrumpsWallGuideArticle() {
+﻿export function TrumpsWallGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">About this estimate</h2>
@@ -13,18 +13,7 @@ export function TrumpsWallGuideArticle() {
         per-panel assembly, optional guards, and 15%/year maintenance on
         construction cost.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>
-        Source:{' '}
-        <a
-          href="https://www.omnicalculator.com/construction/trump"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Omni Trump&apos;s Wall Calculator
-        </a>
-        .
-      </p>
     </article>
   );
 }
+

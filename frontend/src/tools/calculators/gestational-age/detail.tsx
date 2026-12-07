@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { GestationalAgeGuideArticle } from './GestationalAgeGuideArticle';
 import {
   GESTATIONAL_AGE_FAQS,
@@ -12,5 +12,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: GESTATIONAL_AGE_TOC_ITEMS,
   GuideArticle: GestationalAgeGuideArticle,
   faqs: GESTATIONAL_AGE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

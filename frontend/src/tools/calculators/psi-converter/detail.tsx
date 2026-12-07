@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PsiConverterGuideArticle } from './PsiConverterGuideArticle';
 import { PSI_CONVERTER_FAQS, PSI_CONVERTER_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PSI_CONVERTER_TOC_ITEMS,
   GuideArticle: PsiConverterGuideArticle,
   faqs: PSI_CONVERTER_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

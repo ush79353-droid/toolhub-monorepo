@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { YieldToMaturityGuideArticle } from './YieldToMaturityGuideArticle';
 import {
   YIELD_TO_MATURITY_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: YIELD_TO_MATURITY_TOC_ITEMS,
   GuideArticle: YieldToMaturityGuideArticle,
   faqs: YIELD_TO_MATURITY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

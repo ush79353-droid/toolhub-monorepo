@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AhiGuideArticle } from './AhiGuideArticle';
 import { AHI_FAQS, AHI_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: AHI_TOC_ITEMS,
   GuideArticle: AhiGuideArticle,
   faqs: AHI_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

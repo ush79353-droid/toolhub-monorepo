@@ -1,4 +1,4 @@
-export function FloorAreaRatioGuideArticle() {
+﻿export function FloorAreaRatioGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">What Is Floor Area Ratio?</h2>
@@ -14,8 +14,7 @@ export function FloorAreaRatioGuideArticle() {
         built-up + common/units. Loading factor = super/carpet − 1. OSR = open
         space / land. FAR = (built-up × units) / land.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for FAR and loading-factor details.</p>
     </article>
   );
 }
+

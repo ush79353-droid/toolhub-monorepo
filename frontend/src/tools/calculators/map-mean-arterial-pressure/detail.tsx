@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MapGuideArticle } from './MapGuideArticle';
 import { MAP_FAQS, MAP_TOC_ITEMS } from './content';
 
@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MAP_TOC_ITEMS,
   GuideArticle: MapGuideArticle,
   faqs: MAP_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

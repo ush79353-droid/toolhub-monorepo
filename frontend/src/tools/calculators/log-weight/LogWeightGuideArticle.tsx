@@ -1,4 +1,4 @@
-export function LogWeightGuideArticle() {
+﻿export function LogWeightGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">How to Calculate Log Weight</h2>
@@ -11,8 +11,7 @@ export function LogWeightGuideArticle() {
         dm = (ds + dl) / 2 when mid diameter is unknown. V = L × π × dm² / 4.
         Mass = ρ × V × piece count.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for green-weight notes.</p>
     </article>
   );
 }
+

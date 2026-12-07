@@ -1,4 +1,4 @@
-export function HoopHouseGuideArticle() {
+﻿export function HoopHouseGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">What Is a Hoop House?</h2>
@@ -13,8 +13,7 @@ export function HoopHouseGuideArticle() {
         roof planes. Quonset uses a half-cylinder. Heat loss = U × area × ΔT;
         heater capacity divides by efficiency.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the conductive heat-loss formula.</p>
     </article>
   );
 }
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { RainToSnowGuideArticle } from './RainToSnowGuideArticle';
 import { RTS_FAQS, RTS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: RTS_TOC_ITEMS,
   GuideArticle: RainToSnowGuideArticle,
   faqs: RTS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

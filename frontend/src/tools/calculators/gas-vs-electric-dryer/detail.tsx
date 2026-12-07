@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { GasVsElectricDryerGuideArticle } from './GasVsElectricDryerGuideArticle';
 import { DRYER_FAQS, DRYER_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DRYER_TOC_ITEMS,
   GuideArticle: GasVsElectricDryerGuideArticle,
   faqs: DRYER_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

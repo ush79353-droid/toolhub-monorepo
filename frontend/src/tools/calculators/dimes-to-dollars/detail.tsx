@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DimesToDollarsGuideArticle } from './DimesToDollarsGuideArticle';
 import { DIMES_TO_DOLLARS_FAQS, DIMES_TO_DOLLARS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DIMES_TO_DOLLARS_TOC_ITEMS,
   GuideArticle: DimesToDollarsGuideArticle,
   faqs: DIMES_TO_DOLLARS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

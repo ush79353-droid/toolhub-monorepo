@@ -1,4 +1,4 @@
-export function BoardOnBoardFenceGuideArticle() {
+﻿export function BoardOnBoardFenceGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Board-on-Board vs Conventional</h2>
@@ -12,8 +12,7 @@ export function BoardOnBoardFenceGuideArticle() {
         = sections × rails per section. Pickets = ceil((L − w)/(w − overlap) +
         1).
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

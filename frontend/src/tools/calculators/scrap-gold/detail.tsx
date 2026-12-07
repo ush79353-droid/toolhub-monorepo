@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ScrapGoldGuideArticle } from './ScrapGoldGuideArticle';
 import { SCRAP_GOLD_FAQS, SCRAP_GOLD_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SCRAP_GOLD_TOC_ITEMS,
   GuideArticle: ScrapGoldGuideArticle,
   faqs: SCRAP_GOLD_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

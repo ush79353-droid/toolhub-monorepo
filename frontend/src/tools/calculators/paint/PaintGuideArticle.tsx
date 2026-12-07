@@ -1,4 +1,4 @@
-export function PaintGuideArticle() {
+﻿export function PaintGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">How Much Paint Do You Need?</h2>
@@ -11,8 +11,7 @@ export function PaintGuideArticle() {
         Gross walls = 2(L+W)H. Net = gross − doors − windows. Litres =
         net×coats/efficiency.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

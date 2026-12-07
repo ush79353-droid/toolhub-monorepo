@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { GcsGuideArticle } from './GcsGuideArticle';
 import { GCS_FAQS, GCS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: GCS_TOC_ITEMS,
   GuideArticle: GcsGuideArticle,
   faqs: GCS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

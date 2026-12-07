@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CordOfWoodGuideArticle } from './CordOfWoodGuideArticle';
 import { CORD_OF_WOOD_FAQS, CORD_OF_WOOD_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CORD_OF_WOOD_TOC_ITEMS,
   GuideArticle: CordOfWoodGuideArticle,
   faqs: CORD_OF_WOOD_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

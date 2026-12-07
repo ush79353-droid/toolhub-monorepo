@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MpaConversionGuideArticle } from './MpaConversionGuideArticle';
 import { MPA_FAQS, MPA_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MPA_TOC_ITEMS,
   GuideArticle: MpaConversionGuideArticle,
   faqs: MPA_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

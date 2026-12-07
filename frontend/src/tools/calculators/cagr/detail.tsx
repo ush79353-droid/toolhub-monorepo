@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CagrGuideArticle } from './CagrGuideArticle';
 import { CAGR_FAQS, CAGR_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CAGR_TOC_ITEMS,
   GuideArticle: CagrGuideArticle,
   faqs: CAGR_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

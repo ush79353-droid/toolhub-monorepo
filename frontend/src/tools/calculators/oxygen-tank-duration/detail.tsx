@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { OxygenTankDurationGuideArticle } from './OxygenTankDurationGuideArticle';
 import { O2_FAQS, O2_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: O2_TOC_ITEMS,
   GuideArticle: OxygenTankDurationGuideArticle,
   faqs: O2_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

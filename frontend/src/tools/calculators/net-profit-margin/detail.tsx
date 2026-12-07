@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { NetProfitMarginGuideArticle } from './NetProfitMarginGuideArticle';
 import { NET_PROFIT_MARGIN_FAQS, NET_PROFIT_MARGIN_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: NET_PROFIT_MARGIN_TOC_ITEMS,
   GuideArticle: NetProfitMarginGuideArticle,
   faqs: NET_PROFIT_MARGIN_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CbmGuideArticle } from './CbmGuideArticle';
 import { CBM_FAQS, CBM_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CBM_TOC_ITEMS,
   GuideArticle: CbmGuideArticle,
   faqs: CBM_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

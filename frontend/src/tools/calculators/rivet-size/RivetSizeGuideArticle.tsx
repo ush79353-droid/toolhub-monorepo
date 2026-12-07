@@ -1,4 +1,4 @@
-export function RivetSizeGuideArticle() {
+﻿export function RivetSizeGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Rivet Sizing</h2>
@@ -13,8 +13,7 @@ export function RivetSizeGuideArticle() {
         clamping thickness + A. Hole min/max come from the matched rivet chart
         row.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

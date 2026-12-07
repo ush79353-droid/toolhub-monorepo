@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { RealGdpGuideArticle } from './RealGdpGuideArticle';
 import { REAL_GDP_FAQS, REAL_GDP_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: REAL_GDP_TOC_ITEMS,
   GuideArticle: RealGdpGuideArticle,
   faqs: REAL_GDP_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { IpAddressGuideArticle } from './IpAddressGuideArticle';
 import { IP_FAQS, IP_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: IP_TOC_ITEMS,
   GuideArticle: IpAddressGuideArticle,
   faqs: IP_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

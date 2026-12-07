@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { UnleveredBetaGuideArticle } from './UnleveredBetaGuideArticle';
 import { UB_FAQS, UB_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: UB_TOC_ITEMS,
   GuideArticle: UnleveredBetaGuideArticle,
   faqs: UB_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

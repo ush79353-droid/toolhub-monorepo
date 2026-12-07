@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DividendDiscountModelGuideArticle } from './DividendDiscountModelGuideArticle';
 import { DDM_FAQS, DDM_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DDM_TOC_ITEMS,
   GuideArticle: DividendDiscountModelGuideArticle,
   faqs: DDM_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

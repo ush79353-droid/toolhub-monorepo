@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { NationalInsuranceGuideArticle } from './NationalInsuranceGuideArticle';
 import { NI_FAQS, NI_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: NI_TOC_ITEMS,
   GuideArticle: NationalInsuranceGuideArticle,
   faqs: NI_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MarketCapitalizationGuideArticle } from './MarketCapitalizationGuideArticle';
 import { MCAP_FAQS, MCAP_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MCAP_TOC_ITEMS,
   GuideArticle: MarketCapitalizationGuideArticle,
   faqs: MCAP_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

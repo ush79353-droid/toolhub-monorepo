@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { IssGuideArticle } from './IssGuideArticle';
 import { ISS_FAQS, ISS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ISS_TOC_ITEMS,
   GuideArticle: IssGuideArticle,
   faqs: ISS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

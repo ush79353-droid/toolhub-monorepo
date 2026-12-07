@@ -1,4 +1,4 @@
-export function AcTonnageGuideArticle() {
+﻿export function AcTonnageGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="why-tonnage">Why Tonnage Matters</h2>
@@ -33,9 +33,7 @@ export function AcTonnageGuideArticle() {
         The same room with simplified Manual J, 2 windows and 1 exterior door:
         200×8 + 3×100 + 2×1,000 + 1×1,000 = 4,900 BTU/h ≈ 0.41 TR.
       </p>
-
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

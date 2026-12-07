@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ZakatGuideArticle } from './ZakatGuideArticle';
 import { ZAKAT_FAQS, ZAKAT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ZAKAT_TOC_ITEMS,
   GuideArticle: ZakatGuideArticle,
   faqs: ZAKAT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { EggFreezingGuideArticle } from './EggFreezingGuideArticle';
 import { EGG_FREEZING_FAQS, EGG_FREEZING_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: EGG_FREEZING_TOC_ITEMS,
   GuideArticle: EggFreezingGuideArticle,
   faqs: EGG_FREEZING_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

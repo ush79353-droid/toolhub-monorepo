@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { LunarAgeGuideArticle } from './LunarAgeGuideArticle';
 import { LA_FAQS, LA_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: LA_TOC_ITEMS,
   GuideArticle: LunarAgeGuideArticle,
   faqs: LA_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

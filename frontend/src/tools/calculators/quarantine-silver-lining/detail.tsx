@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { QuarantineSilverLiningGuideArticle } from './QuarantineSilverLiningGuideArticle';
 import { QUARANTINE_FAQS, QUARANTINE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: QUARANTINE_TOC_ITEMS,
   GuideArticle: QuarantineSilverLiningGuideArticle,
   faqs: QUARANTINE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

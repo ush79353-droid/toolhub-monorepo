@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { LandLoanGuideArticle } from './LandLoanGuideArticle';
 import { LAND_LOAN_FAQS, LAND_LOAN_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: LAND_LOAN_TOC_ITEMS,
   GuideArticle: LandLoanGuideArticle,
   faqs: LAND_LOAN_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

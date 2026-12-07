@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BathVsShowerGuideArticle } from './BathVsShowerGuideArticle';
 import { BVS_FAQS, BVS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BVS_TOC_ITEMS,
   GuideArticle: BathVsShowerGuideArticle,
   faqs: BVS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

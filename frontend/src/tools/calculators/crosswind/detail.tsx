@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CrosswindGuideArticle } from './CrosswindGuideArticle';
 import { CROSSWIND_FAQS, CROSSWIND_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CROSSWIND_TOC_ITEMS,
   GuideArticle: CrosswindGuideArticle,
   faqs: CROSSWIND_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

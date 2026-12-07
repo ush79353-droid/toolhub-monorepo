@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CharlsonComorbidityIndexGuideArticle } from './CharlsonComorbidityIndexGuideArticle';
 import { CHARLSON_FAQS, CHARLSON_TOC_ITEMS } from './content';
 
@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CHARLSON_TOC_ITEMS,
   GuideArticle: CharlsonComorbidityIndexGuideArticle,
   faqs: CHARLSON_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MM_TO_CARAT_FAQS, MM_TO_CARAT_TOC_ITEMS } from './content';
 import { MmToCaratGuideArticle } from './MmToCaratGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MM_TO_CARAT_TOC_ITEMS,
   GuideArticle: MmToCaratGuideArticle,
   faqs: MM_TO_CARAT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

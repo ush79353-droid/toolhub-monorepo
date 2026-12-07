@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SocialDistancingCoronavirusGuideArticle } from './SocialDistancingCoronavirusGuideArticle';
 import {
   SOCIAL_DISTANCING_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SOCIAL_DISTANCING_TOC_ITEMS,
   GuideArticle: SocialDistancingCoronavirusGuideArticle,
   faqs: SOCIAL_DISTANCING_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

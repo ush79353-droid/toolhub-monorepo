@@ -12,9 +12,8 @@
         follow the Fence Calculator. Cuboid concrete per post =
         8×width×thickness×(post length/3).
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the 300 ft worked example.</p>
     </article>
   );
 }
+
 

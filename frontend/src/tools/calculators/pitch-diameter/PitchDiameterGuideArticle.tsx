@@ -1,4 +1,4 @@
-export function PitchDiameterGuideArticle() {
+﻿export function PitchDiameterGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">What Is Pitch Diameter?</h2>
@@ -14,8 +14,7 @@ export function PitchDiameterGuideArticle() {
         k·(90·P⁰·⁴·d⁰·¹)/1000. Internal threads use EI (G/H) with the same
         Td₂ model and opposite zone direction.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

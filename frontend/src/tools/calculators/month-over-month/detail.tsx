@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MonthOverMonthGuideArticle } from './MonthOverMonthGuideArticle';
 import { MONTH_OVER_MONTH_FAQS, MONTH_OVER_MONTH_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MONTH_OVER_MONTH_TOC_ITEMS,
   GuideArticle: MonthOverMonthGuideArticle,
   faqs: MONTH_OVER_MONTH_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

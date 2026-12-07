@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SipGuideArticle } from './SipGuideArticle';
 import { SIP_FAQS, SIP_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SIP_TOC_ITEMS,
   GuideArticle: SipGuideArticle,
   faqs: SIP_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

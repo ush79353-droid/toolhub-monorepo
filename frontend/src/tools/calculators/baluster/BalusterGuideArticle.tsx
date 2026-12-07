@@ -1,4 +1,4 @@
-export function BalusterGuideArticle() {
+﻿export function BalusterGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="how">How To Use</h2>
@@ -13,8 +13,7 @@ export function BalusterGuideArticle() {
         (baluster width + spacing)). Example: 20 ft railing, 5 posts × 2 in, 2
         in balusters, 3 in spacing → 46 balusters.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

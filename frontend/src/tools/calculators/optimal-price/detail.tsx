@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { OptimalPriceGuideArticle } from './OptimalPriceGuideArticle';
 import { OPTIMAL_PRICE_FAQS, OPTIMAL_PRICE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: OPTIMAL_PRICE_TOC_ITEMS,
   GuideArticle: OptimalPriceGuideArticle,
   faqs: OPTIMAL_PRICE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

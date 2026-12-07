@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ModifiedAdjustedGrossIncomeGuideArticle } from './ModifiedAdjustedGrossIncomeGuideArticle';
 import { MAGI_FAQS, MAGI_TOC_ITEMS } from './content';
 
@@ -10,5 +10,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MAGI_TOC_ITEMS,
   GuideArticle: ModifiedAdjustedGrossIncomeGuideArticle,
   faqs: MAGI_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

@@ -1,4 +1,4 @@
-export function AchGuideArticle() {
+﻿export function AchGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what-is-ach">What Is ACH?</h2>
@@ -19,8 +19,7 @@ export function AchGuideArticle() {
         volume unit and time base. The calculator converts airflow to m³/h and
         volume to m³ before dividing.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

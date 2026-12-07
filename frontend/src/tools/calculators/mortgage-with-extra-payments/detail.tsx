@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MortgageWithExtraPaymentsGuideArticle } from './MortgageWithExtraPaymentsGuideArticle';
 import {
   MORTGAGE_WITH_EXTRA_PAYMENTS_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MORTGAGE_WITH_EXTRA_PAYMENTS_TOC_ITEMS,
   GuideArticle: MortgageWithExtraPaymentsGuideArticle,
   faqs: MORTGAGE_WITH_EXTRA_PAYMENTS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

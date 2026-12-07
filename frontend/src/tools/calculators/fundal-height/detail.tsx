@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { FundalHeightGuideArticle } from './FundalHeightGuideArticle';
 import { FUNDAL_HEIGHT_FAQS, FUNDAL_HEIGHT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FUNDAL_HEIGHT_TOC_ITEMS,
   GuideArticle: FundalHeightGuideArticle,
   faqs: FUNDAL_HEIGHT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

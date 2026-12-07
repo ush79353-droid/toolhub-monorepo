@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AtmConversionGuideArticle } from './AtmConversionGuideArticle';
 import { ATM_CONVERSION_FAQS, ATM_CONVERSION_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ATM_CONVERSION_TOC_ITEMS,
   GuideArticle: AtmConversionGuideArticle,
   faqs: ATM_CONVERSION_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

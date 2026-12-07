@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BitcoinEtfGuideArticle } from './BitcoinEtfGuideArticle';
 import { BITCOIN_ETF_FAQS, BITCOIN_ETF_TOC_ITEMS } from './content';
 
@@ -8,5 +8,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BITCOIN_ETF_TOC_ITEMS,
   GuideArticle: BitcoinEtfGuideArticle,
   faqs: BITCOIN_ETF_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { LumpsumGuideArticle } from './LumpsumGuideArticle';
 import { LUMPSUM_FAQS, LUMPSUM_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: LUMPSUM_TOC_ITEMS,
   GuideArticle: LumpsumGuideArticle,
   faqs: LUMPSUM_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

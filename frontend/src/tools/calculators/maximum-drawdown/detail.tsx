@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import {
   MAXIMUM_DRAWDOWN_FAQS,
   MAXIMUM_DRAWDOWN_TOC_ITEMS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MAXIMUM_DRAWDOWN_TOC_ITEMS,
   GuideArticle: MaximumDrawdownGuideArticle,
   faqs: MAXIMUM_DRAWDOWN_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

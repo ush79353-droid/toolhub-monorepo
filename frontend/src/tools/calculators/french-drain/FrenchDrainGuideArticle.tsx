@@ -1,4 +1,4 @@
-export function FrenchDrainGuideArticle() {
+﻿export function FrenchDrainGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">What Is a French Drain?</h2>
@@ -14,8 +14,7 @@ export function FrenchDrainGuideArticle() {
         standard stick length). Fabric area depends on wrap mode (none, entire
         trench, around pipe, or top of gravel).
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for gravel and slope details.</p>
     </article>
   );
 }
+

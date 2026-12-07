@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { LcrGuideArticle } from './LcrGuideArticle';
 import { LCR_FAQS, LCR_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: LCR_TOC_ITEMS,
   GuideArticle: LcrGuideArticle,
   faqs: LCR_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-export function BradenScoreGuideArticle() {
+﻿export function BradenScoreGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what-is">What Is the Braden Scale?</h2>
@@ -21,8 +21,6 @@ export function BradenScoreGuideArticle() {
         differ between hospitals and evidence reviews — treat bands as orientation,
         not universal policy.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }

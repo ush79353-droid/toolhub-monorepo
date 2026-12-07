@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { LidocaineDoseGuideArticle } from './LidocaineDoseGuideArticle';
 import { LIDOCAINE_DOSE_FAQS, LIDOCAINE_DOSE_TOC } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: LIDOCAINE_DOSE_TOC,
   GuideArticle: LidocaineDoseGuideArticle,
   faqs: LIDOCAINE_DOSE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

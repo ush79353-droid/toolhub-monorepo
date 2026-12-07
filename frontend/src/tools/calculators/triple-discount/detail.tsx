@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { TripleDiscountGuideArticle } from './TripleDiscountGuideArticle';
 import { TRIPLE_DISCOUNT_FAQS, TRIPLE_DISCOUNT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: TRIPLE_DISCOUNT_TOC_ITEMS,
   GuideArticle: TripleDiscountGuideArticle,
   faqs: TRIPLE_DISCOUNT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

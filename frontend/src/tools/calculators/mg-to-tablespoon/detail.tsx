@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MgToTablespoonGuideArticle } from './MgToTablespoonGuideArticle';
 import { MG_TO_TABLESPOON_FAQS, MG_TO_TABLESPOON_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MG_TO_TABLESPOON_TOC_ITEMS,
   GuideArticle: MgToTablespoonGuideArticle,
   faqs: MG_TO_TABLESPOON_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { GlitchTextGuideArticle } from './GlitchTextGuideArticle';
 import { GLITCH_TEXT_FAQS, GLITCH_TEXT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: GLITCH_TEXT_TOC_ITEMS,
   GuideArticle: GlitchTextGuideArticle,
   faqs: GLITCH_TEXT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

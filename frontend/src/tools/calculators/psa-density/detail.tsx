@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PsaDensityGuideArticle } from './PsaDensityGuideArticle';
 import { PSA_DENSITY_FAQS, PSA_DENSITY_TOC_ITEMS } from './content';
 
@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PSA_DENSITY_TOC_ITEMS,
   GuideArticle: PsaDensityGuideArticle,
   faqs: PSA_DENSITY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

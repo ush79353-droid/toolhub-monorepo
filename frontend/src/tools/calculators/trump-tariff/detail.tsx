@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { TrumpTariffGuideArticle } from './TrumpTariffGuideArticle';
 import { TRUMP_TARIFF_FAQS, TRUMP_TARIFF_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: TRUMP_TARIFF_TOC_ITEMS,
   GuideArticle: TrumpTariffGuideArticle,
   faqs: TRUMP_TARIFF_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

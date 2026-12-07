@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { Base64GuideArticle } from './Base64GuideArticle';
 import { B64_FAQS, B64_TOC_ITEMS } from './content';
 
@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: B64_TOC_ITEMS,
   GuideArticle: Base64GuideArticle,
   faqs: B64_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

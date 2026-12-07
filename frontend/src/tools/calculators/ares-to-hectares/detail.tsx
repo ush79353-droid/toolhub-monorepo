@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AresToHectaresGuideArticle } from './AresToHectaresGuideArticle';
 import { ARES_TO_HECTARES_FAQS, ARES_TO_HECTARES_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ARES_TO_HECTARES_TOC_ITEMS,
   GuideArticle: AresToHectaresGuideArticle,
   faqs: ARES_TO_HECTARES_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

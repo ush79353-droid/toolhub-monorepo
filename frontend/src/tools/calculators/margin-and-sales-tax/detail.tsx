@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MarginAndSalesTaxGuideArticle } from './MarginAndSalesTaxGuideArticle';
 import { MARGIN_SALES_TAX_FAQS, MARGIN_SALES_TAX_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MARGIN_SALES_TAX_TOC_ITEMS,
   GuideArticle: MarginAndSalesTaxGuideArticle,
   faqs: MARGIN_SALES_TAX_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

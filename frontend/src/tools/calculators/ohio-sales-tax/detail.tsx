@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { OhioSalesTaxGuideArticle } from './OhioSalesTaxGuideArticle';
 import { OHIO_SALES_TAX_FAQS, OHIO_SALES_TAX_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: OHIO_SALES_TAX_TOC_ITEMS,
   GuideArticle: OhioSalesTaxGuideArticle,
   faqs: OHIO_SALES_TAX_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

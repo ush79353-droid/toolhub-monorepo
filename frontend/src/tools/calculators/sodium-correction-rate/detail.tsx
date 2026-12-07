@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SodiumCorrectionRateGuideArticle } from './SodiumCorrectionRateGuideArticle';
 import {
   SODIUM_CORRECTION_RATE_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SODIUM_CORRECTION_RATE_TOC_ITEMS,
   GuideArticle: SodiumCorrectionRateGuideArticle,
   faqs: SODIUM_CORRECTION_RATE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

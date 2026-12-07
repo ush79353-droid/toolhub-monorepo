@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { KdGuideArticle } from './KdGuideArticle';
 import { KD_FAQS, KD_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: KD_TOC_ITEMS,
   GuideArticle: KdGuideArticle,
   faqs: KD_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

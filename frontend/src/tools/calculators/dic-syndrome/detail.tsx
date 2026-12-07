@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DicSyndromeGuideArticle } from './DicSyndromeGuideArticle';
 import { DIC_SYNDROME_FAQS, DIC_SYNDROME_TOC } from './content';
 
@@ -8,5 +8,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DIC_SYNDROME_TOC,
   GuideArticle: DicSyndromeGuideArticle,
   faqs: DIC_SYNDROME_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

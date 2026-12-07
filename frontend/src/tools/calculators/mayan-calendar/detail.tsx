@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MayanCalendarGuideArticle } from './MayanCalendarGuideArticle';
 import { MAYAN_FAQS, MAYAN_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MAYAN_TOC_ITEMS,
   GuideArticle: MayanCalendarGuideArticle,
   faqs: MAYAN_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

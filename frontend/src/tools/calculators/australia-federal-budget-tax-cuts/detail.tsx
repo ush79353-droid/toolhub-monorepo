@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AustraliaTaxCutsGuideArticle } from './AustraliaTaxCutsGuideArticle';
 import {
   AUSTRALIA_TAX_CUTS_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: AUSTRALIA_TAX_CUTS_TOC_ITEMS,
   GuideArticle: AustraliaTaxCutsGuideArticle,
   faqs: AUSTRALIA_TAX_CUTS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { TreynorRatioGuideArticle } from './TreynorRatioGuideArticle';
 import { TREYNOR_RATIO_FAQS, TREYNOR_RATIO_TOC_ITEMS } from './content';
 
@@ -8,5 +8,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: TREYNOR_RATIO_TOC_ITEMS,
   GuideArticle: TreynorRatioGuideArticle,
   faqs: TREYNOR_RATIO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-export function ThreadGuideArticle() {
+﻿export function ThreadGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Metric threads</h2>
@@ -12,18 +12,7 @@ export function ThreadGuideArticle() {
         = d − (5/4)H. Limits apply fundamental deviations es/EI and grade
         tolerances T_d, T_d₂, T_D₁, T_D₂.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>
-        Traceability:{' '}
-        <a
-          href="https://www.omnicalculator.com/construction/thread"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Omni Thread Calculator
-        </a>
-        . Verify critical fits against ISO 965.
-      </p>
     </article>
   );
 }
+

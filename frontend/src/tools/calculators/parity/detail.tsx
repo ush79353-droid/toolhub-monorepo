@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PARITY_FAQS, PARITY_TOC_ITEMS } from './content';
 import { ParityGuideArticle } from './ParityGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PARITY_TOC_ITEMS,
   GuideArticle: ParityGuideArticle,
   faqs: PARITY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

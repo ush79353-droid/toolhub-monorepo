@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SocialMediaBanImpactGuideArticle } from './SocialMediaBanImpactGuideArticle';
 import {
   SOCIAL_MEDIA_BAN_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SOCIAL_MEDIA_BAN_TOC_ITEMS,
   GuideArticle: SocialMediaBanImpactGuideArticle,
   faqs: SOCIAL_MEDIA_BAN_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

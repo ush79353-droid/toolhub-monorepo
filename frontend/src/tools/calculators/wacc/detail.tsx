@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { WaccGuideArticle } from './WaccGuideArticle';
 import { WACC_FAQS, WACC_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: WACC_TOC_ITEMS,
   GuideArticle: WaccGuideArticle,
   faqs: WACC_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

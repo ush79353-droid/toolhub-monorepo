@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { LightingGuideArticle } from './LightingGuideArticle';
 import { LIGHTING_FAQS, LIGHTING_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: LIGHTING_TOC_ITEMS,
   GuideArticle: LightingGuideArticle,
   faqs: LIGHTING_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

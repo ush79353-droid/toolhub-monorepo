@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BidensTaxPlanGuideArticle } from './BidensTaxPlanGuideArticle';
 import { BIDENS_TAX_PLAN_FAQS, BIDENS_TAX_PLAN_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BIDENS_TAX_PLAN_TOC_ITEMS,
   GuideArticle: BidensTaxPlanGuideArticle,
   faqs: BIDENS_TAX_PLAN_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

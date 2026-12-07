@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DecimalTimeGuideArticle } from './DecimalTimeGuideArticle';
 import { DTC_FAQS, DTC_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DTC_TOC_ITEMS,
   GuideArticle: DecimalTimeGuideArticle,
   faqs: DTC_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

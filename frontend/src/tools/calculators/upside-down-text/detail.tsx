@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { UpsideDownTextGuideArticle } from './UpsideDownTextGuideArticle';
 import { UPSIDE_FAQS, UPSIDE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: UPSIDE_TOC_ITEMS,
   GuideArticle: UpsideDownTextGuideArticle,
   faqs: UPSIDE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

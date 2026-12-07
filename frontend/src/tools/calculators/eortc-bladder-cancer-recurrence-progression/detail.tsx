@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { EortcBladderGuideArticle } from './EortcBladderGuideArticle';
 import { EORTC_BLADDER_FAQS, EORTC_BLADDER_TOC_ITEMS } from './content';
 
@@ -10,5 +10,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: EORTC_BLADDER_TOC_ITEMS,
   GuideArticle: EortcBladderGuideArticle,
   faqs: EORTC_BLADDER_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

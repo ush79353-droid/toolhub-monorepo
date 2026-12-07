@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { LettersToNumbersGuideArticle } from './LettersToNumbersGuideArticle';
 import { LTN_FAQS, LTN_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: LTN_TOC_ITEMS,
   GuideArticle: LettersToNumbersGuideArticle,
   faqs: LTN_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

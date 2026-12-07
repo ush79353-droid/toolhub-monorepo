@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { TicketOptimizerGuideArticle } from './TicketOptimizerGuideArticle';
 import { TO_FAQS, TO_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: TO_TOC_ITEMS,
   GuideArticle: TicketOptimizerGuideArticle,
   faqs: TO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

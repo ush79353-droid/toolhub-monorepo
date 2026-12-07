@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { VenousBloodPhGuideArticle } from './VenousBloodPhGuideArticle';
 import {
   VENOUS_BLOOD_PH_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: VENOUS_BLOOD_PH_TOC_ITEMS,
   GuideArticle: VenousBloodPhGuideArticle,
   faqs: VENOUS_BLOOD_PH_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-export function PokemonGoWeightLossGuideArticle() {
+﻿export function PokemonGoWeightLossGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="how">How It Works</h2>
@@ -13,8 +13,7 @@ export function PokemonGoWeightLossGuideArticle() {
         km/h, body weight in kg, and time in hours. Weight lost applies 7,700
         kcal per kg — a rule of thumb, not a clinical prediction.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

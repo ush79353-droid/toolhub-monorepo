@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SpeedometerGearGuideArticle } from './SpeedometerGearGuideArticle';
 import { SG_FAQS, SG_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SG_TOC_ITEMS,
   GuideArticle: SpeedometerGearGuideArticle,
   faqs: SG_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

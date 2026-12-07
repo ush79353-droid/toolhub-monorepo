@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { EndingInventoryGuideArticle } from './EndingInventoryGuideArticle';
 import {
   ENDING_INVENTORY_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ENDING_INVENTORY_TOC_ITEMS,
   GuideArticle: EndingInventoryGuideArticle,
   faqs: ENDING_INVENTORY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

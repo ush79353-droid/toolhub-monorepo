@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { NumbersToWordsGuideArticle } from './NumbersToWordsGuideArticle';
 import {
   NUMBERS_TO_WORDS_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: NUMBERS_TO_WORDS_TOC_ITEMS,
   GuideArticle: NumbersToWordsGuideArticle,
   faqs: NUMBERS_TO_WORDS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

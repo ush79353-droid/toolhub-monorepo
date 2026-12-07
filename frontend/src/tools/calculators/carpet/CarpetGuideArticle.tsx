@@ -1,4 +1,4 @@
-export function CarpetGuideArticle() {
+﻿export function CarpetGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">What This Carpet Calculator Does</h2>
@@ -13,8 +13,7 @@ export function CarpetGuideArticle() {
         area formulas. Cost = area × price per unit area. Formulas match the
         Omni Calculator carpet worksheet.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ParkingRatioGuideArticle } from './ParkingRatioGuideArticle';
 import { PARKING_RATIO_FAQS, PARKING_RATIO_TOC_ITEMS } from './content';
 
@@ -8,5 +8,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PARKING_RATIO_TOC_ITEMS,
   GuideArticle: ParkingRatioGuideArticle,
   faqs: PARKING_RATIO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

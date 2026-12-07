@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AltmanZScoreGuideArticle } from './AltmanZScoreGuideArticle';
 import { ALTMAN_Z_SCORE_FAQS, ALTMAN_Z_SCORE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ALTMAN_Z_SCORE_TOC_ITEMS,
   GuideArticle: AltmanZScoreGuideArticle,
   faqs: ALTMAN_Z_SCORE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

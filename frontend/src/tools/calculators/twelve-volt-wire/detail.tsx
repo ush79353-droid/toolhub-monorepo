@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { TWELVE_VOLT_FAQS, TWELVE_VOLT_TOC_ITEMS } from './content';
 import { TwelveVoltWireGuideArticle } from './TwelveVoltWireGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: TWELVE_VOLT_TOC_ITEMS,
   GuideArticle: TwelveVoltWireGuideArticle,
   faqs: TWELVE_VOLT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

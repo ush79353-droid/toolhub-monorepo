@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DroneMotorGuideArticle } from './DroneMotorGuideArticle';
 import { DM_FAQS, DM_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DM_TOC_ITEMS,
   GuideArticle: DroneMotorGuideArticle,
   faqs: DM_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

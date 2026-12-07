@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CefdinirDoseGuideArticle } from './CefdinirDoseGuideArticle';
 import {
   CEFDINIR_DOSE_FAQS,
@@ -12,5 +12,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CEFDINIR_DOSE_TOC_ITEMS,
   GuideArticle: CefdinirDoseGuideArticle,
   faqs: CEFDINIR_DOSE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

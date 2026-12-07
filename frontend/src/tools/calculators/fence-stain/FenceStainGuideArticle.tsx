@@ -1,4 +1,4 @@
-export function FenceStainGuideArticle() {
+﻿export function FenceStainGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">How Much Fence Stain?</h2>
@@ -12,8 +12,7 @@ export function FenceStainGuideArticle() {
         stain area / coverage (default 8 m²/L). Optional cost = liters ×
         price/L.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for box-fence guidance.</p>
     </article>
   );
 }
+

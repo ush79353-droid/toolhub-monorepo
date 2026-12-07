@@ -1,4 +1,4 @@
-export function PlywoodGuideArticle() {
+﻿export function PlywoodGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Plywood Coverage</h2>
@@ -12,8 +12,7 @@ export function PlywoodGuideArticle() {
         ceil(total area × (1 + waste%/100) / sheet area). Cost can use
         purchased whole-sheet area or needed area × PKR/m².
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

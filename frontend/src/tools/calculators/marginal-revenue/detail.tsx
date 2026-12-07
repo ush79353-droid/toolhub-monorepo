@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MarginalRevenueGuideArticle } from './MarginalRevenueGuideArticle';
 import { MARGINAL_REVENUE_FAQS, MARGINAL_REVENUE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MARGINAL_REVENUE_TOC_ITEMS,
   GuideArticle: MarginalRevenueGuideArticle,
   faqs: MARGINAL_REVENUE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

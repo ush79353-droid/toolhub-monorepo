@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { Curb65GuideArticle } from './Curb65GuideArticle';
 import { CURB65_FAQS, CURB65_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CURB65_TOC_ITEMS,
   GuideArticle: Curb65GuideArticle,
   faqs: CURB65_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

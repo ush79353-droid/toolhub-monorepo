@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CurtainPanelGuideArticle } from './CurtainPanelGuideArticle';
 import { CURTAIN_PANEL_FAQS, CURTAIN_PANEL_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CURTAIN_PANEL_TOC_ITEMS,
   GuideArticle: CurtainPanelGuideArticle,
   faqs: CURTAIN_PANEL_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

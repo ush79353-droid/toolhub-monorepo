@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: TRAMADOL_DOSAGE_TOC_ITEMS,
   GuideArticle: TramadolDosageGuideArticle,
   faqs: TRAMADOL_DOSAGE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

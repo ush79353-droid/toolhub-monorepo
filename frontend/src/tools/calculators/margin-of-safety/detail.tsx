@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MarginOfSafetyGuideArticle } from './MarginOfSafetyGuideArticle';
 import { MARGIN_OF_SAFETY_FAQS, MARGIN_OF_SAFETY_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MARGIN_OF_SAFETY_TOC_ITEMS,
   GuideArticle: MarginOfSafetyGuideArticle,
   faqs: MARGIN_OF_SAFETY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

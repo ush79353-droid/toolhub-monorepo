@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { EffectiveDurationGuideArticle } from './EffectiveDurationGuideArticle';
 import {
   EFFECTIVE_DURATION_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: EFFECTIVE_DURATION_TOC_ITEMS,
   GuideArticle: EffectiveDurationGuideArticle,
   faqs: EFFECTIVE_DURATION_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

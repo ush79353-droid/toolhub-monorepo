@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CaratWeightGuideArticle } from './CaratWeightGuideArticle';
 import { CW_FAQS, CW_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CW_TOC_ITEMS,
   GuideArticle: CaratWeightGuideArticle,
   faqs: CW_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

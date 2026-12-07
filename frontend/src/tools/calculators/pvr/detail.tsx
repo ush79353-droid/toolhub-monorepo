@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PvrGuideArticle } from './PvrGuideArticle';
 import { PVR_FAQS, PVR_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PVR_TOC_ITEMS,
   GuideArticle: PvrGuideArticle,
   faqs: PVR_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

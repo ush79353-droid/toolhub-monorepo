@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { RateOfPayGuideArticle } from './RateOfPayGuideArticle';
 import { RATE_OF_PAY_FAQS, RATE_OF_PAY_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: RATE_OF_PAY_TOC_ITEMS,
   GuideArticle: RateOfPayGuideArticle,
   faqs: RATE_OF_PAY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

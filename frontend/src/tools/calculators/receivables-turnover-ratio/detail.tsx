@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ReceivablesTurnoverRatioGuideArticle } from './ReceivablesTurnoverRatioGuideArticle';
 import {
   RECEIVABLES_TURNOVER_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: RECEIVABLES_TURNOVER_TOC_ITEMS,
   GuideArticle: ReceivablesTurnoverRatioGuideArticle,
   faqs: RECEIVABLES_TURNOVER_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

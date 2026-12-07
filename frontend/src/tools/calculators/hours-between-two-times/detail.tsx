@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { HoursBetweenTwoTimesGuideArticle } from './HoursBetweenTwoTimesGuideArticle';
 import { HBTT_FAQS, HBTT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: HBTT_TOC_ITEMS,
   GuideArticle: HoursBetweenTwoTimesGuideArticle,
   faqs: HBTT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

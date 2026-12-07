@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DaptGuideArticle } from './DaptGuideArticle';
 import { DAPT_FAQS, DAPT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DAPT_TOC_ITEMS,
   GuideArticle: DaptGuideArticle,
   faqs: DAPT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

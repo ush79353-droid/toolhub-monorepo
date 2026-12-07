@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { GenderPayGapGuideArticle } from './GenderPayGapGuideArticle';
 import { GPG_FAQS, GPG_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: GPG_TOC_ITEMS,
   GuideArticle: GenderPayGapGuideArticle,
   faqs: GPG_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

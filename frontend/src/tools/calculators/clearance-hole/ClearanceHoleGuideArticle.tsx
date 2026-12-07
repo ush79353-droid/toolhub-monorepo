@@ -1,4 +1,4 @@
-export function ClearanceHoleGuideArticle() {
+﻿export function ClearanceHoleGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">What Is a Clearance Hole?</h2>
@@ -14,8 +14,7 @@ export function ClearanceHoleGuideArticle() {
         For a custom diameter it uses Omni&apos;s average formula CH = (fastener
         + head) / 2. Example: M3 Normal → 3.4 mm.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

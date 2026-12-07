@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PiAttenuatorGuideArticle } from './PiAttenuatorGuideArticle';
 import { PIA_FAQS, PIA_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PIA_TOC_ITEMS,
   GuideArticle: PiAttenuatorGuideArticle,
   faqs: PIA_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

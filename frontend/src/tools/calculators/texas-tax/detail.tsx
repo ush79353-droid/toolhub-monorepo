@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: TEXAS_TAX_TOC_ITEMS,
   GuideArticle: TexasTaxGuideArticle,
   faqs: TEXAS_TAX_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

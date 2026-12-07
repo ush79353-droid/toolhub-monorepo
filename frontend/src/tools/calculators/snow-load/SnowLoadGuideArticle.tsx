@@ -1,4 +1,4 @@
-export function SnowLoadGuideArticle() {
+﻿export function SnowLoadGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Snow load</h2>
@@ -12,11 +12,7 @@ export function SnowLoadGuideArticle() {
         Snow load (kPa) = thickness(m)×density×g/1000. Roof area =
         L×W/cos(pitch). Part 9 max ≈ max(0.55×Ss×Cw×Cs×Is + Sr, 1 kPa).
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>
-        Densities follow Omni; Ss/Sr follow NBC Table C-2 curated city values
-        (including BCBC for 100 Mile House).
-      </p>
     </article>
   );
 }
+

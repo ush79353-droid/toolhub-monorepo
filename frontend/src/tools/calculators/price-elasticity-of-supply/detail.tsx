@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PriceElasticityOfSupplyGuideArticle } from './PriceElasticityOfSupplyGuideArticle';
 import { PES_FAQS, PES_TOC_ITEMS } from './content';
 
@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PES_TOC_ITEMS,
   GuideArticle: PriceElasticityOfSupplyGuideArticle,
   faqs: PES_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

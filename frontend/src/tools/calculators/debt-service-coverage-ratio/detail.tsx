@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DebtServiceCoverageRatioGuideArticle } from './DebtServiceCoverageRatioGuideArticle';
 import {
   DEBT_SERVICE_COVERAGE_RATIO_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DEBT_SERVICE_COVERAGE_RATIO_TOC_ITEMS,
   GuideArticle: DebtServiceCoverageRatioGuideArticle,
   faqs: DEBT_SERVICE_COVERAGE_RATIO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

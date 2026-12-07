@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { GuptaRiskGuideArticle } from './GuptaRiskGuideArticle';
 import { GUPTA_RISK_FAQS, GUPTA_RISK_TOC_ITEMS } from './content';
 
@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: GUPTA_RISK_TOC_ITEMS,
   GuideArticle: GuptaRiskGuideArticle,
   faqs: GUPTA_RISK_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

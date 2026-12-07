@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { FagerstromGuideArticle } from './FagerstromGuideArticle';
 import { FAGERSTROM_FAQS, FAGERSTROM_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FAGERSTROM_TOC_ITEMS,
   GuideArticle: FagerstromGuideArticle,
   faqs: FAGERSTROM_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

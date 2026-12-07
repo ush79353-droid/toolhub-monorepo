@@ -1,4 +1,4 @@
-export function BrickGuideArticle() {
+﻿export function BrickGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">What This Brick Calculator Does</h2>
@@ -14,8 +14,7 @@ export function BrickGuideArticle() {
         ceil(bricks needed × (1 + waste%)). Double walls use two layers. Formula
         matches the Omni Calculator brick worksheet.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

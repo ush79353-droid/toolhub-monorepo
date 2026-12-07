@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { THREE_X_RENT_FAQS, THREE_X_RENT_TOC_ITEMS } from './content';
 import { ThreeXRentGuideArticle } from './ThreeXRentGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: THREE_X_RENT_TOC_ITEMS,
   GuideArticle: ThreeXRentGuideArticle,
   faqs: THREE_X_RENT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

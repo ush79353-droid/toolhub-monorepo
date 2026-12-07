@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SofaScoreGuideArticle } from './SofaScoreGuideArticle';
 import { SOFA_FAQS, SOFA_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SOFA_TOC_ITEMS,
   GuideArticle: SofaScoreGuideArticle,
   faqs: SOFA_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

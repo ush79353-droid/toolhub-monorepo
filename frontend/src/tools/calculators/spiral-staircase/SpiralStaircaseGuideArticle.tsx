@@ -1,4 +1,4 @@
-export function SpiralStaircaseGuideArticle() {
+﻿export function SpiralStaircaseGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Spiral Staircase Dimensions</h2>
@@ -18,8 +18,7 @@ export function SpiralStaircaseGuideArticle() {
         Pythagorean theorem and multiply by the number of steps. Headroom uses
         the actual riser times the number of treads that fit in 360°.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for Omni step-count and tread-angle examples.</p>
     </article>
   );
 }
+

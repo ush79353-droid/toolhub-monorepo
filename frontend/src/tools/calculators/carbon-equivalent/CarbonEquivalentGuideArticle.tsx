@@ -1,4 +1,4 @@
-export function CarbonEquivalentGuideArticle() {
+﻿export function CarbonEquivalentGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">What Carbon Equivalent Means</h2>
@@ -14,8 +14,7 @@ export function CarbonEquivalentGuideArticle() {
         V/14. Pcm = C + Si/30 + (Mn+Cu+Cr)/20 + Ni/60 + Mo/15 + V/10 + 5B. All
         inputs are weight percent.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

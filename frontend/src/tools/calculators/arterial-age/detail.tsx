@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ArterialAgeGuideArticle } from './ArterialAgeGuideArticle';
 import { ARTERIAL_AGE_FAQS, ARTERIAL_AGE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ARTERIAL_AGE_TOC_ITEMS,
   GuideArticle: ArterialAgeGuideArticle,
   faqs: ARTERIAL_AGE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

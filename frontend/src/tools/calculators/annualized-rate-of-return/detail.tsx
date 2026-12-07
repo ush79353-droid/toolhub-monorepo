@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AnnualizedRateOfReturnGuideArticle } from './AnnualizedRateOfReturnGuideArticle';
 import {
   ANNUALIZED_RATE_OF_RETURN_FAQS,
@@ -11,5 +11,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ANNUALIZED_RATE_OF_RETURN_TOC_ITEMS,
   GuideArticle: AnnualizedRateOfReturnGuideArticle,
   faqs: ANNUALIZED_RATE_OF_RETURN_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

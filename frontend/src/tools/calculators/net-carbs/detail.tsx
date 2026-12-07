@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { NetCarbsGuideArticle } from './NetCarbsGuideArticle';
 import { NET_CARBS_FAQS, NET_CARBS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: NET_CARBS_TOC_ITEMS,
   GuideArticle: NetCarbsGuideArticle,
   faqs: NET_CARBS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

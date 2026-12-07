@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BusinessLoanGuideArticle } from './BusinessLoanGuideArticle';
 import { BUSINESS_LOAN_FAQS, BUSINESS_LOAN_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BUSINESS_LOAN_TOC_ITEMS,
   GuideArticle: BusinessLoanGuideArticle,
   faqs: BUSINESS_LOAN_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

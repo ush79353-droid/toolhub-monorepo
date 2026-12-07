@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AccountingProfitGuideArticle } from './AccountingProfitGuideArticle';
 import {
   ACCOUNTING_PROFIT_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ACCOUNTING_PROFIT_TOC_ITEMS,
   GuideArticle: AccountingProfitGuideArticle,
   faqs: ACCOUNTING_PROFIT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

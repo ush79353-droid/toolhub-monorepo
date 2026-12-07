@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { NickelsToDollarsGuideArticle } from './NickelsToDollarsGuideArticle';
 import { NICKELS_TO_DOLLARS_FAQS, NICKELS_TO_DOLLARS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: NICKELS_TO_DOLLARS_TOC_ITEMS,
   GuideArticle: NickelsToDollarsGuideArticle,
   faqs: NICKELS_TO_DOLLARS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

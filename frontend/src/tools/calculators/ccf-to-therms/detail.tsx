@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CcfToThermsGuideArticle } from './CcfToThermsGuideArticle';
 import { CCF_TO_THERMS_FAQS, CCF_TO_THERMS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CCF_TO_THERMS_TOC_ITEMS,
   GuideArticle: CcfToThermsGuideArticle,
   faqs: CCF_TO_THERMS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

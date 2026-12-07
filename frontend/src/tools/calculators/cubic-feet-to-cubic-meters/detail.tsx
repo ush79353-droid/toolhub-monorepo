@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CuFtToCuMGuideArticle } from './CuFtToCuMGuideArticle';
 import { CU_FT_TO_CU_M_FAQS, CU_FT_TO_CU_M_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CU_FT_TO_CU_M_TOC_ITEMS,
   GuideArticle: CuFtToCuMGuideArticle,
   faqs: CU_FT_TO_CU_M_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

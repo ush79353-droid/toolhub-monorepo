@@ -1,4 +1,4 @@
-export function SpindleSpacingGuideArticle() {
+﻿export function SpindleSpacingGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">How to Space Spindles</h2>
@@ -13,8 +13,7 @@ export function SpindleSpacingGuideArticle() {
         end spacing = (inside − count × unit + max spacing) / 2 with gaps at the
         maximum.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the Omni 75 cm worked example.</p>
     </article>
   );
 }
+

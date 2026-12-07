@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SquareFeetConverterGuideArticle } from './SquareFeetConverterGuideArticle';
 import { SQFT_CONVERTER_FAQS, SQFT_CONVERTER_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SQFT_CONVERTER_TOC_ITEMS,
   GuideArticle: SquareFeetConverterGuideArticle,
   faqs: SQFT_CONVERTER_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

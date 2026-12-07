@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { InchesToFractionGuideArticle } from './InchesToFractionGuideArticle';
 import { INCHES_TO_FRACTION_FAQS, INCHES_TO_FRACTION_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: INCHES_TO_FRACTION_TOC_ITEMS,
   GuideArticle: InchesToFractionGuideArticle,
   faqs: INCHES_TO_FRACTION_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

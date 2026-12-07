@@ -1,4 +1,4 @@
-export function RampSlopeGuideArticle() {
+﻿export function RampSlopeGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Ramp Slope Basics</h2>
@@ -13,8 +13,7 @@ export function RampSlopeGuideArticle() {
         ramp length = √(run² + rise²). Turning layouts split the total rise
         across two runs and need level landings.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

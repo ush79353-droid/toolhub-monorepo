@@ -1,4 +1,4 @@
-export function FencePicketGuideArticle() {
+﻿export function FencePicketGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">How Many Pickets?</h2>
@@ -11,8 +11,7 @@ export function FencePicketGuideArticle() {
         Pickets = ceil(fence length / (picket width + picket spacing)). Round up
         to the next whole picket.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the 200 ft worked example.</p>
     </article>
   );
 }
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CmToMmRingSizeGuideArticle } from './CmToMmRingSizeGuideArticle';
 import { CM_MM_RING_FAQS, CM_MM_RING_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CM_MM_RING_TOC_ITEMS,
   GuideArticle: CmToMmRingSizeGuideArticle,
   faqs: CM_MM_RING_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

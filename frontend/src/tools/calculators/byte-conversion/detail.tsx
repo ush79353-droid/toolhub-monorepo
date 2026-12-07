@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ByteConversionGuideArticle } from './ByteConversionGuideArticle';
 import { BYTE_FAQS, BYTE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BYTE_TOC_ITEMS,
   GuideArticle: ByteConversionGuideArticle,
   faqs: BYTE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

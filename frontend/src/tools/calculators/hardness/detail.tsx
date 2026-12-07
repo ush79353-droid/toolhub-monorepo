@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { HardnessGuideArticle } from './HardnessGuideArticle';
 import { HARDNESS_FAQS, HARDNESS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: HARDNESS_TOC_ITEMS,
   GuideArticle: HardnessGuideArticle,
   faqs: HARDNESS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

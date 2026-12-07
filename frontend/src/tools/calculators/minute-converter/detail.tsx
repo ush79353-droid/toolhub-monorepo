@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MinuteConverterGuideArticle } from './MinuteConverterGuideArticle';
 import { MINUTE_FAQS, MINUTE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MINUTE_TOC_ITEMS,
   GuideArticle: MinuteConverterGuideArticle,
   faqs: MINUTE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

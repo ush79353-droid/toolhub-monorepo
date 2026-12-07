@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AcreageGuideArticle } from './AcreageGuideArticle';
 import { ACREAGE_FAQS, ACREAGE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ACREAGE_TOC_ITEMS,
   GuideArticle: AcreageGuideArticle,
   faqs: ACREAGE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

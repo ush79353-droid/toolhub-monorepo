@@ -1,4 +1,4 @@
-export function CdaiGuideArticle() {
+﻿export function CdaiGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what-is">What Is CDAI?</h2>
@@ -22,9 +22,7 @@ export function CdaiGuideArticle() {
         above 450 severe. Response is typically a drop of more than 70 points
         between assessments.
       </p>
-
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for calculation details and clinical limits.</p>
     </article>
   );
 }
+

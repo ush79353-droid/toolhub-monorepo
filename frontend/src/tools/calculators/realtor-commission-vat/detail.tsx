@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { RealtorCommissionVatGuideArticle } from './RealtorCommissionVatGuideArticle';
 import {
   REALTOR_COMMISSION_VAT_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: REALTOR_COMMISSION_VAT_TOC_ITEMS,
   GuideArticle: RealtorCommissionVatGuideArticle,
   faqs: REALTOR_COMMISSION_VAT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BodeIndexGuideArticle } from './BodeIndexGuideArticle';
 import { BODE_FAQS, BODE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BODE_TOC_ITEMS,
   GuideArticle: BodeIndexGuideArticle,
   faqs: BODE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

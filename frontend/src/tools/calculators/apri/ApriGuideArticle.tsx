@@ -1,4 +1,4 @@
-export function ApriGuideArticle() {
+﻿export function ApriGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what-is">What Is APRI?</h2>
@@ -25,12 +25,7 @@ export function ApriGuideArticle() {
         different sensitivity/specificity pairs. Treat them as reference
         context, not universal cutoffs for clinical action.
       </p>
-
-      <h2 id="faq">FAQ</h2>
-      <p>
-        See the FAQ accordion for calculation details, threshold caveats, and
-        biopsy-related limits.
-      </p>
     </article>
   );
 }
+

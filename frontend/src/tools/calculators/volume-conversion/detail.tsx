@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { VOLUME_CONVERSION_FAQS, VOLUME_CONVERSION_TOC_ITEMS } from './content';
 import { VolumeConversionGuideArticle } from './VolumeConversionGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: VOLUME_CONVERSION_TOC_ITEMS,
   GuideArticle: VolumeConversionGuideArticle,
   faqs: VOLUME_CONVERSION_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

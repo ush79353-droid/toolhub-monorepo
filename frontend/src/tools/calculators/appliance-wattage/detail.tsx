@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ApplianceWattageGuideArticle } from './ApplianceWattageGuideArticle';
 import {
   APPLIANCE_WATTAGE_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: APPLIANCE_WATTAGE_TOC_ITEMS,
   GuideArticle: ApplianceWattageGuideArticle,
   faqs: APPLIANCE_WATTAGE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

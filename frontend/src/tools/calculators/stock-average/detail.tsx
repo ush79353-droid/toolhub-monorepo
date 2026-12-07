@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { StockAverageGuideArticle } from './StockAverageGuideArticle';
 import { STOCK_AVERAGE_FAQS, STOCK_AVERAGE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: STOCK_AVERAGE_TOC_ITEMS,
   GuideArticle: StockAverageGuideArticle,
   faqs: STOCK_AVERAGE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

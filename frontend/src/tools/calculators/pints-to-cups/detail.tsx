@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PintsToCupsGuideArticle } from './PintsToCupsGuideArticle';
 import { PINTS_TO_CUPS_FAQS, PINTS_TO_CUPS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PINTS_TO_CUPS_TOC_ITEMS,
   GuideArticle: PintsToCupsGuideArticle,
   faqs: PINTS_TO_CUPS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

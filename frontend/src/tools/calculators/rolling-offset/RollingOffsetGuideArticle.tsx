@@ -1,4 +1,4 @@
-export function RollingOffsetGuideArticle() {
+﻿export function RollingOffsetGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">What Is a Rolling Offset?</h2>
@@ -11,8 +11,7 @@ export function RollingOffsetGuideArticle() {
         True offset c = √(h² + v²). Travel T = c / sin(θ). Run R = c / tan(θ).
         Distances are entered in centimetres.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the Omni 45° worked example.</p>
     </article>
   );
 }
+

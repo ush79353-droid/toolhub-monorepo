@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SecondStimulus900BillionGuideArticle } from './SecondStimulus900BillionGuideArticle';
 import {
   SECOND_STIMULUS_900B_FAQS,
@@ -12,4 +12,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SECOND_STIMULUS_900B_TOC_ITEMS,
   GuideArticle: SecondStimulus900BillionGuideArticle,
   faqs: SECOND_STIMULUS_900B_FAQS,
+  faqsOwnedByGuide: true,
 };
+

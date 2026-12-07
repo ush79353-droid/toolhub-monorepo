@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MoneyMarketAccountGuideArticle } from './MoneyMarketAccountGuideArticle';
 import { MONEY_MARKET_FAQS, MONEY_MARKET_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MONEY_MARKET_TOC_ITEMS,
   GuideArticle: MoneyMarketAccountGuideArticle,
   faqs: MONEY_MARKET_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

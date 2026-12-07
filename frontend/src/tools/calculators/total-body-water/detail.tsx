@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { TotalBodyWaterGuideArticle } from './TotalBodyWaterGuideArticle';
 import {
   TOTAL_BODY_WATER_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: TOTAL_BODY_WATER_TOC_ITEMS,
   GuideArticle: TotalBodyWaterGuideArticle,
   faqs: TOTAL_BODY_WATER_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

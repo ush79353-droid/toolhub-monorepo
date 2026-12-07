@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { NatoPhoneticGuideArticle } from './NatoPhoneticGuideArticle';
 import { NATO_PHONETIC_FAQS, NATO_PHONETIC_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: NATO_PHONETIC_TOC_ITEMS,
   GuideArticle: NatoPhoneticGuideArticle,
   faqs: NATO_PHONETIC_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

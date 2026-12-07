@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { GoutDiagnosisGuideArticle } from './GoutDiagnosisGuideArticle';
 import { GOUT_DIAGNOSIS_FAQS, GOUT_DIAGNOSIS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: GOUT_DIAGNOSIS_TOC_ITEMS,
   GuideArticle: GoutDiagnosisGuideArticle,
   faqs: GOUT_DIAGNOSIS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

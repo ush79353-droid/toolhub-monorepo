@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PertGuideArticle } from './PertGuideArticle';
 import { PERT_FAQS, PERT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PERT_TOC_ITEMS,
   GuideArticle: PertGuideArticle,
   faqs: PERT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

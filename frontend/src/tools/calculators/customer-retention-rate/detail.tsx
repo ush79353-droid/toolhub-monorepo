@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CustomerRetentionRateGuideArticle } from './CustomerRetentionRateGuideArticle';
 import { CUSTOMER_RETENTION_FAQS, CUSTOMER_RETENTION_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CUSTOMER_RETENTION_TOC_ITEMS,
   GuideArticle: CustomerRetentionRateGuideArticle,
   faqs: CUSTOMER_RETENTION_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

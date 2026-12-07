@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SaltDoughGuideArticle } from './SaltDoughGuideArticle';
 import { SD_FAQS, SD_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SD_TOC_ITEMS,
   GuideArticle: SaltDoughGuideArticle,
   faqs: SD_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

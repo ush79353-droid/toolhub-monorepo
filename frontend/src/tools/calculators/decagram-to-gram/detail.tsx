@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DECAGRAM_TO_GRAM_FAQS, DECAGRAM_TO_GRAM_TOC_ITEMS } from './content';
 import { DecagramToGramGuideArticle } from './DecagramToGramGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DECAGRAM_TO_GRAM_TOC_ITEMS,
   GuideArticle: DecagramToGramGuideArticle,
   faqs: DECAGRAM_TO_GRAM_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

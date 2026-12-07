@@ -12,5 +12,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PARACETAMOL_DOSAGE_TOC_ITEMS,
   GuideArticle: ParacetamolDosageGuideArticle,
   faqs: PARACETAMOL_DOSAGE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

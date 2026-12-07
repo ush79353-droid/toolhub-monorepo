@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { COLLEGE_COST_FAQS, COLLEGE_COST_TOC_ITEMS } from './content';
 import { CollegeCostGuideArticle } from './CollegeCostGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: COLLEGE_COST_TOC_ITEMS,
   GuideArticle: CollegeCostGuideArticle,
   faqs: COLLEGE_COST_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { GrossMarginGuideArticle } from './GrossMarginGuideArticle';
 import { GROSS_MARGIN_FAQS, GROSS_MARGIN_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: GROSS_MARGIN_TOC_ITEMS,
   GuideArticle: GrossMarginGuideArticle,
   faqs: GROSS_MARGIN_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

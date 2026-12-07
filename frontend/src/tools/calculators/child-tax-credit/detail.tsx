@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ChildTaxCreditGuideArticle } from './ChildTaxCreditGuideArticle';
 import { CHILD_TAX_CREDIT_FAQS, CHILD_TAX_CREDIT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CHILD_TAX_CREDIT_TOC_ITEMS,
   GuideArticle: ChildTaxCreditGuideArticle,
   faqs: CHILD_TAX_CREDIT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

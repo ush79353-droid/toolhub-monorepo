@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { GwamGuideArticle } from './GwamGuideArticle';
 import { GWAM_FAQS, GWAM_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: GWAM_TOC_ITEMS,
   GuideArticle: GwamGuideArticle,
   faqs: GWAM_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

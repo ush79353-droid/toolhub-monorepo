@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BounceRateGuideArticle } from './BounceRateGuideArticle';
 import { BOUNCE_RATE_FAQS, BOUNCE_RATE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BOUNCE_RATE_TOC_ITEMS,
   GuideArticle: BounceRateGuideArticle,
   faqs: BOUNCE_RATE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

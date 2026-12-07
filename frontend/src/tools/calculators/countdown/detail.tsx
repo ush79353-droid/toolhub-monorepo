@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CountdownGuideArticle } from './CountdownGuideArticle';
 import { COUNTDOWN_FAQS, COUNTDOWN_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: COUNTDOWN_TOC_ITEMS,
   GuideArticle: CountdownGuideArticle,
   faqs: COUNTDOWN_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

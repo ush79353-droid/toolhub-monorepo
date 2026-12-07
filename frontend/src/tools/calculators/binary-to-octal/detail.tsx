@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BinaryToOctalGuideArticle } from './BinaryToOctalGuideArticle';
 import { BINARY_OCTAL_FAQS, BINARY_OCTAL_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BINARY_OCTAL_TOC_ITEMS,
   GuideArticle: BinaryToOctalGuideArticle,
   faqs: BINARY_OCTAL_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

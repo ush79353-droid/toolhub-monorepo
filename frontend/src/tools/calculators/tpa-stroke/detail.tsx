@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { TpaStrokeGuideArticle } from './TpaStrokeGuideArticle';
 import { TPA_STROKE_FAQS, TPA_STROKE_TOC } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: TPA_STROKE_TOC,
   GuideArticle: TpaStrokeGuideArticle,
   faqs: TPA_STROKE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

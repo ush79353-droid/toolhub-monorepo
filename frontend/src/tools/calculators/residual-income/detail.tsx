@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ResidualIncomeGuideArticle } from './ResidualIncomeGuideArticle';
 import { RI_FAQS, RI_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: RI_TOC_ITEMS,
   GuideArticle: ResidualIncomeGuideArticle,
   faqs: RI_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

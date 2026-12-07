@@ -1,4 +1,4 @@
-export function SquareYardsGuideArticle() {
+﻿export function SquareYardsGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Square yards</h2>
@@ -11,8 +11,7 @@ export function SquareYardsGuideArticle() {
         Area (m²) = L×W. Yardage (yd²) = area ÷ 0.83612736. Price = yardage ×
         PKR/yd².
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>This is the simple rectangle calculator — not the multi-shape area tool.</p>
     </article>
   );
 }
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { NumberToBillionGuideArticle } from './NumberToBillionGuideArticle';
 import { NUMBER_BILLION_FAQS, NUMBER_BILLION_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: NUMBER_BILLION_TOC_ITEMS,
   GuideArticle: NumberToBillionGuideArticle,
   faqs: NUMBER_BILLION_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

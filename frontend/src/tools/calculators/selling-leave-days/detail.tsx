@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SellingLeaveDaysGuideArticle } from './SellingLeaveDaysGuideArticle';
 import {
   SELLING_LEAVE_DAYS_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SELLING_LEAVE_DAYS_TOC_ITEMS,
   GuideArticle: SellingLeaveDaysGuideArticle,
   faqs: SELLING_LEAVE_DAYS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

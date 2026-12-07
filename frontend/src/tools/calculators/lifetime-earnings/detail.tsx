@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import {
   LIFETIME_EARNINGS_FAQS,
   LIFETIME_EARNINGS_TOC_ITEMS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: LIFETIME_EARNINGS_TOC_ITEMS,
   GuideArticle: LifetimeEarningsGuideArticle,
   faqs: LIFETIME_EARNINGS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

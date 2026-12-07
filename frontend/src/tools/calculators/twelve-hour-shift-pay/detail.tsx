@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SHIFT_PAY_FAQS, SHIFT_PAY_TOC_ITEMS } from './content';
 import { TwelveHourShiftPayGuideArticle } from './TwelveHourShiftPayGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SHIFT_PAY_TOC_ITEMS,
   GuideArticle: TwelveHourShiftPayGuideArticle,
   faqs: SHIFT_PAY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: HOURLY_TO_SALARY_WITH_OVERTIME_TOC_ITEMS,
   GuideArticle: HourlyToSalaryWithOvertimeGuideArticle,
   faqs: HOURLY_TO_SALARY_WITH_OVERTIME_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

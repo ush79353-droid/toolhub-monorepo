@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { IraGuideArticle } from './IraGuideArticle';
 import { IRA_FAQS, IRA_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: IRA_TOC_ITEMS,
   GuideArticle: IraGuideArticle,
   faqs: IRA_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

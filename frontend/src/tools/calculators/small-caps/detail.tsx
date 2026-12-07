@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SmallCapsGuideArticle } from './SmallCapsGuideArticle';
 import { SMC_FAQS, SMC_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SMC_TOC_ITEMS,
   GuideArticle: SmallCapsGuideArticle,
   faqs: SMC_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

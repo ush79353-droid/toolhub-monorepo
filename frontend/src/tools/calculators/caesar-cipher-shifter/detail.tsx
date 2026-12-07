@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CaesarCipherGuideArticle } from './CaesarCipherGuideArticle';
 import { CCS_FAQS, CCS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CCS_TOC_ITEMS,
   GuideArticle: CaesarCipherGuideArticle,
   faqs: CCS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

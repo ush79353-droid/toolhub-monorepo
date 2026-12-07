@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { StreamingRoyaltiesGuideArticle } from './StreamingRoyaltiesGuideArticle';
 import { SR_FAQS, SR_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SR_TOC_ITEMS,
   GuideArticle: StreamingRoyaltiesGuideArticle,
   faqs: SR_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

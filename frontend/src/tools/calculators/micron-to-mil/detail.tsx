@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MicronToMilGuideArticle } from './MicronToMilGuideArticle';
 import { MICRON_TO_MIL_FAQS, MICRON_TO_MIL_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MICRON_TO_MIL_TOC_ITEMS,
   GuideArticle: MicronToMilGuideArticle,
   faqs: MICRON_TO_MIL_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { WeightedBlanketGuideArticle } from './WeightedBlanketGuideArticle';
 import {
   WEIGHTED_BLANKET_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: WEIGHTED_BLANKET_TOC_ITEMS,
   GuideArticle: WeightedBlanketGuideArticle,
   faqs: WEIGHTED_BLANKET_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

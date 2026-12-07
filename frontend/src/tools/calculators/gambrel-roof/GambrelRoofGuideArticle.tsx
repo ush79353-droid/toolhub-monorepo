@@ -1,4 +1,4 @@
-export function GambrelRoofGuideArticle() {
+﻿export function GambrelRoofGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Gambrel roof</h2>
@@ -15,8 +15,7 @@ export function GambrelRoofGuideArticle() {
         and A₁ = (L + 2g)(R₁ + e), then Aₜ = 2(A₁ + A₂). Half-circle also locks
         H = W/2 and θ = Φ + 45°.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for half-circle and attic volume notes.</p>
     </article>
   );
 }
+

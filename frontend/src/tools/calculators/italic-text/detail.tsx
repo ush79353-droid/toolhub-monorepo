@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ItalicTextGuideArticle } from './ItalicTextGuideArticle';
 import { ITALIC_TEXT_FAQS, ITALIC_TEXT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ITALIC_TEXT_TOC_ITEMS,
   GuideArticle: ItalicTextGuideArticle,
   faqs: ITALIC_TEXT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

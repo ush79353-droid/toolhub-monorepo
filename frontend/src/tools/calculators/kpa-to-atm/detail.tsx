@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { KpaToAtmGuideArticle } from './KpaToAtmGuideArticle';
 import { KPA_TO_ATM_FAQS, KPA_TO_ATM_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: KPA_TO_ATM_TOC_ITEMS,
   GuideArticle: KpaToAtmGuideArticle,
   faqs: KPA_TO_ATM_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

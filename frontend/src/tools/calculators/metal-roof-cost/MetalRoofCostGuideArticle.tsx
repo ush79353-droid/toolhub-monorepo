@@ -1,4 +1,4 @@
-export function MetalRoofCostGuideArticle() {
+﻿export function MetalRoofCostGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Metal roof cost</h2>
@@ -12,8 +12,7 @@ export function MetalRoofCostGuideArticle() {
         multiplier. Panels = ceil((roof area ÷ panel area) × (1 + waste%)).
         Total = panels × cost per panel.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the 10×12 m worked example.</p>
     </article>
   );
 }
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MilesPerYearGuideArticle } from './MilesPerYearGuideArticle';
 import { MPY_FAQS, MPY_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MPY_TOC_ITEMS,
   GuideArticle: MilesPerYearGuideArticle,
   faqs: MPY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

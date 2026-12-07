@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SimpleSavingsGuideArticle } from './SimpleSavingsGuideArticle';
 import { SIMPLE_SAVINGS_FAQS, SIMPLE_SAVINGS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SIMPLE_SAVINGS_TOC_ITEMS,
   GuideArticle: SimpleSavingsGuideArticle,
   faqs: SIMPLE_SAVINGS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

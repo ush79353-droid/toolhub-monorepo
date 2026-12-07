@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MillionToLakhGuideArticle } from './MillionToLakhGuideArticle';
 import { MILLION_LAKH_FAQS, MILLION_LAKH_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MILLION_LAKH_TOC_ITEMS,
   GuideArticle: MillionToLakhGuideArticle,
   faqs: MILLION_LAKH_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

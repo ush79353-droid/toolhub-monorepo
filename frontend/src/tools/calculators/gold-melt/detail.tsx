@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { GOLD_MELT_FAQS, GOLD_MELT_TOC_ITEMS } from './content';
 import { GoldMeltGuideArticle } from './GoldMeltGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: GOLD_MELT_TOC_ITEMS,
   GuideArticle: GoldMeltGuideArticle,
   faqs: GOLD_MELT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { TVSeriesDurationGuideArticle } from './TVSeriesDurationGuideArticle';
 import { TVS_FAQS, TVS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: TVS_TOC_ITEMS,
   GuideArticle: TVSeriesDurationGuideArticle,
   faqs: TVS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

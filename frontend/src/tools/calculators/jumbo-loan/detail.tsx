@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { JumboLoanGuideArticle } from './JumboLoanGuideArticle';
 import { JUMBO_LOAN_FAQS, JUMBO_LOAN_TOC_ITEMS } from './content';
 
@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: JUMBO_LOAN_TOC_ITEMS,
   GuideArticle: JumboLoanGuideArticle,
   faqs: JUMBO_LOAN_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

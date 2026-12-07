@@ -1,4 +1,4 @@
-export function WoodFenceGuideArticle() {
+﻿export function WoodFenceGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Wood Fence Materials</h2>
@@ -12,8 +12,7 @@ export function WoodFenceGuideArticle() {
         length ≈ 1.5 × fence height. Rails = rails per section × sections.
         Pickets = ceil(length ÷ (picket width + spacing)).
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the Omni 17-picket example.</p>
     </article>
   );
 }
+

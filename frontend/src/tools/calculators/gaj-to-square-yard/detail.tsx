@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { GajToSqYdGuideArticle } from './GajToSqYdGuideArticle';
 import { GAJ_TO_SQ_YD_FAQS, GAJ_TO_SQ_YD_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: GAJ_TO_SQ_YD_TOC_ITEMS,
   GuideArticle: GajToSqYdGuideArticle,
   faqs: GAJ_TO_SQ_YD_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AlbuminGlobulinRatioGuideArticle } from './AlbuminGlobulinRatioGuideArticle';
 import {
   ALBUMIN_GLOBULIN_RATIO_FAQS,
@@ -12,5 +12,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ALBUMIN_GLOBULIN_RATIO_TOC_ITEMS,
   GuideArticle: AlbuminGlobulinRatioGuideArticle,
   faqs: ALBUMIN_GLOBULIN_RATIO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

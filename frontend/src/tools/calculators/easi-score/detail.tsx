@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { EasiGuideArticle } from './EasiGuideArticle';
 import { EASI_FAQS, EASI_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: EASI_TOC_ITEMS,
   GuideArticle: EasiGuideArticle,
   faqs: EASI_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

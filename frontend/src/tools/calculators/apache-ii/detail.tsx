@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ApacheIiGuideArticle } from './ApacheIiGuideArticle';
 import { APACHE_II_FAQS, APACHE_II_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: APACHE_II_TOC_ITEMS,
   GuideArticle: ApacheIiGuideArticle,
   faqs: APACHE_II_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

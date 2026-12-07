@@ -1,4 +1,4 @@
-export function WoodBeamSpanGuideArticle() {
+﻿export function WoodBeamSpanGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Wood beam span</h2>
@@ -12,11 +12,7 @@ export function WoodBeamSpanGuideArticle() {
         Allowables use reference Fb, Fv, Emin with adjustment factors (default
         1.0 for dry normal use).
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>
-        Sources: Omni Wood Beam Span Calculator; AWC NDS 2018 Supplement Table
-        4A (subset).
-      </p>
     </article>
   );
 }
+

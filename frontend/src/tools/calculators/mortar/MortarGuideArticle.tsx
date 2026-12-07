@@ -1,4 +1,4 @@
-export function MortarGuideArticle() {
+﻿export function MortarGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Mortar</h2>
@@ -11,8 +11,7 @@ export function MortarGuideArticle() {
         Bags = ceil(count ÷ yield). Total weight = bags × single bag weight.
         Omni suggests buying about 10% extra.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the 5000-brick worked example.</p>
     </article>
   );
 }
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AbsoluteEosinophilCountGuideArticle } from './AbsoluteEosinophilCountGuideArticle';
 import {
   ABSOLUTE_EOSINOPHIL_COUNT_FAQS,
@@ -12,5 +12,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ABSOLUTE_EOSINOPHIL_COUNT_TOC_ITEMS,
   GuideArticle: AbsoluteEosinophilCountGuideArticle,
   faqs: ABSOLUTE_EOSINOPHIL_COUNT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

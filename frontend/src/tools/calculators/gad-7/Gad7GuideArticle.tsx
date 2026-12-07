@@ -1,4 +1,4 @@
-export function Gad7GuideArticle() {
+﻿export function Gad7GuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what-is">What Is the GAD-7?</h2>
@@ -49,8 +49,6 @@ export function Gad7GuideArticle() {
         daily life, talk with a qualified mental health professional or your
         clinician. This page is not emergency care.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }

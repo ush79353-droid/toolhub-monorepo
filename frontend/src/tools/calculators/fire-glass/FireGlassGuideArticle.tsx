@@ -1,4 +1,4 @@
-export function FireGlassGuideArticle() {
+﻿export function FireGlassGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">How Much Fire Glass Do You Need?</h2>
@@ -15,8 +15,7 @@ export function FireGlassGuideArticle() {
         1,000 for kilograms. Rectangular area is L×W, square is side², circular
         is π(D/2)².
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for density presets and lava-rock mixing tips.</p>
     </article>
   );
 }
+

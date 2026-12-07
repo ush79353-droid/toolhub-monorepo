@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { LungNoduleGrowthRateGuideArticle } from './LungNoduleGrowthRateGuideArticle';
 import { LUNG_NODULE_FAQS, LUNG_NODULE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: LUNG_NODULE_TOC_ITEMS,
   GuideArticle: LungNoduleGrowthRateGuideArticle,
   faqs: LUNG_NODULE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

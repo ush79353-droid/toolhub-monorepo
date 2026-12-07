@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { LumensToWattsGuideArticle } from './LumensToWattsGuideArticle';
 import { LUMENS_TO_WATTS_FAQS, LUMENS_TO_WATTS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: LUMENS_TO_WATTS_TOC_ITEMS,
   GuideArticle: LumensToWattsGuideArticle,
   faqs: LUMENS_TO_WATTS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

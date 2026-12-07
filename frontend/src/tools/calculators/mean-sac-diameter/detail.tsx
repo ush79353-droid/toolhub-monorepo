@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MeanSacDiameterGuideArticle } from './MeanSacDiameterGuideArticle';
 import { MSD_FAQS, MSD_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MSD_TOC_ITEMS,
   GuideArticle: MeanSacDiameterGuideArticle,
   faqs: MSD_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

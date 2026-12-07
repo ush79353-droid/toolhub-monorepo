@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import {
   CUBIC_YARDS_TO_TONS_FAQS,
   CUBIC_YARDS_TO_TONS_TOC_ITEMS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CUBIC_YARDS_TO_TONS_TOC_ITEMS,
   GuideArticle: CubicYardsToTonsGuideArticle,
   faqs: CUBIC_YARDS_TO_TONS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

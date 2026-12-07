@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CCF_TO_GALLONS_FAQS, CCF_TO_GALLONS_TOC_ITEMS } from './content';
 import { CcfToGallonsGuideArticle } from './CcfToGallonsGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CCF_TO_GALLONS_TOC_ITEMS,
   GuideArticle: CcfToGallonsGuideArticle,
   faqs: CCF_TO_GALLONS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

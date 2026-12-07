@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AfterTaxCostOfDebtGuideArticle } from './AfterTaxCostOfDebtGuideArticle';
 import {
   AFTER_TAX_COST_OF_DEBT_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: AFTER_TAX_COST_OF_DEBT_TOC_ITEMS,
   GuideArticle: AfterTaxCostOfDebtGuideArticle,
   faqs: AFTER_TAX_COST_OF_DEBT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

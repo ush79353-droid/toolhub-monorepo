@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SubscriptionWasteGuideArticle } from './SubscriptionWasteGuideArticle';
 import {
   SUBSCRIPTION_WASTE_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SUBSCRIPTION_WASTE_TOC_ITEMS,
   GuideArticle: SubscriptionWasteGuideArticle,
   faqs: SUBSCRIPTION_WASTE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

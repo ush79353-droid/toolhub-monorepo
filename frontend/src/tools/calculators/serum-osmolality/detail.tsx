@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SerumOsmolalityGuideArticle } from './SerumOsmolalityGuideArticle';
 import {
   SERUM_OSMOLALITY_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SERUM_OSMOLALITY_TOC_ITEMS,
   GuideArticle: SerumOsmolalityGuideArticle,
   faqs: SERUM_OSMOLALITY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

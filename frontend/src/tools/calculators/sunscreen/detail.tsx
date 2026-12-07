@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SunscreenGuideArticle } from './SunscreenGuideArticle';
 import { SS_FAQS, SS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SS_TOC_ITEMS,
   GuideArticle: SunscreenGuideArticle,
   faqs: SS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

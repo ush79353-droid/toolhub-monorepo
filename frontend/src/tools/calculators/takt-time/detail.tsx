@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { TaktTimeGuideArticle } from './TaktTimeGuideArticle';
 import { TAKT_FAQS, TAKT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: TAKT_TOC_ITEMS,
   GuideArticle: TaktTimeGuideArticle,
   faqs: TAKT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

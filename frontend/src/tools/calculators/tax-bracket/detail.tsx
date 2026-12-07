@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { TaxBracketGuideArticle } from './TaxBracketGuideArticle';
 import { TAX_BRACKET_FAQS, TAX_BRACKET_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: TAX_BRACKET_TOC_ITEMS,
   GuideArticle: TaxBracketGuideArticle,
   faqs: TAX_BRACKET_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

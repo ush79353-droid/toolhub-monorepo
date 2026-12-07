@@ -1,4 +1,4 @@
-export function SteelWeightGuideArticle() {
+﻿export function SteelWeightGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Steel Weight</h2>
@@ -12,8 +12,7 @@ export function SteelWeightGuideArticle() {
         m³ (÷ 1e9), then multiply by density and quantity. Carbon steel defaults
         to 7,840 kg/m³.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for Omni 12 mm rod and square-bar examples.</p>
     </article>
   );
 }
+

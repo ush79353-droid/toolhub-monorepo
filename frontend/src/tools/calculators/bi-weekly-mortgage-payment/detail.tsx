@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BiWeeklyMortgagePaymentGuideArticle } from './BiWeeklyMortgagePaymentGuideArticle';
 import {
   BI_WEEKLY_MORTGAGE_PAYMENT_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BI_WEEKLY_MORTGAGE_PAYMENT_TOC_ITEMS,
   GuideArticle: BiWeeklyMortgagePaymentGuideArticle,
   faqs: BI_WEEKLY_MORTGAGE_PAYMENT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

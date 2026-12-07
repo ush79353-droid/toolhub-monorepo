@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CrossPriceElasticityGuideArticle } from './CrossPriceElasticityGuideArticle';
 import { CPE_FAQS, CPE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CPE_TOC_ITEMS,
   GuideArticle: CrossPriceElasticityGuideArticle,
   faqs: CPE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

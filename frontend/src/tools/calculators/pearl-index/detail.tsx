@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PearlIndexGuideArticle } from './PearlIndexGuideArticle';
 import { PEARL_INDEX_FAQS, PEARL_INDEX_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PEARL_INDEX_TOC_ITEMS,
   GuideArticle: PearlIndexGuideArticle,
   faqs: PEARL_INDEX_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

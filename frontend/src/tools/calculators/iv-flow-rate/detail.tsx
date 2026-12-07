@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { IvFlowGuideArticle } from './IvFlowGuideArticle';
 import { IV_FLOW_FAQS, IV_FLOW_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: IV_FLOW_TOC_ITEMS,
   GuideArticle: IvFlowGuideArticle,
   faqs: IV_FLOW_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

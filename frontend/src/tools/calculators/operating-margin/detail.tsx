@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { OperatingMarginGuideArticle } from './OperatingMarginGuideArticle';
 import { OPERATING_MARGIN_FAQS, OPERATING_MARGIN_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: OPERATING_MARGIN_TOC_ITEMS,
   GuideArticle: OperatingMarginGuideArticle,
   faqs: OPERATING_MARGIN_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

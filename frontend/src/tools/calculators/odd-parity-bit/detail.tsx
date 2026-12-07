@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ODD_PARITY_BIT_FAQS, ODD_PARITY_BIT_TOC_ITEMS } from './content';
 import { OddParityBitGuideArticle } from './OddParityBitGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ODD_PARITY_BIT_TOC_ITEMS,
   GuideArticle: OddParityBitGuideArticle,
   faqs: ODD_PARITY_BIT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

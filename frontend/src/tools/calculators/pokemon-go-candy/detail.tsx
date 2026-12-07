@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PokemonGoCandyGuideArticle } from './PokemonGoCandyGuideArticle';
 import { PGC_FAQS, PGC_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PGC_TOC_ITEMS,
   GuideArticle: PokemonGoCandyGuideArticle,
   faqs: PGC_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

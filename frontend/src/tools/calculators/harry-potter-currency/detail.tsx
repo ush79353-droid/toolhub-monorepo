@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { HarryPotterCurrencyGuideArticle } from './HarryPotterCurrencyGuideArticle';
 import {
   HARRY_POTTER_CURRENCY_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: HARRY_POTTER_CURRENCY_TOC_ITEMS,
   GuideArticle: HarryPotterCurrencyGuideArticle,
   faqs: HARRY_POTTER_CURRENCY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

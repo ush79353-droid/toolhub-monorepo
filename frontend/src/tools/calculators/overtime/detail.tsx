@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { OvertimeGuideArticle } from './OvertimeGuideArticle';
 import { OVERTIME_FAQS, OVERTIME_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: OVERTIME_TOC_ITEMS,
   GuideArticle: OvertimeGuideArticle,
   faqs: OVERTIME_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

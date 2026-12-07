@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DeferredAnnuityGuideArticle } from './DeferredAnnuityGuideArticle';
 import { DEFERRED_ANNUITY_FAQS, DEFERRED_ANNUITY_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DEFERRED_ANNUITY_TOC_ITEMS,
   GuideArticle: DeferredAnnuityGuideArticle,
   faqs: DEFERRED_ANNUITY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

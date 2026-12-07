@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MentzerIndexGuideArticle } from './MentzerIndexGuideArticle';
 import { MENTZER_INDEX_FAQS, MENTZER_INDEX_TOC } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MENTZER_INDEX_TOC,
   GuideArticle: MentzerIndexGuideArticle,
   faqs: MENTZER_INDEX_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

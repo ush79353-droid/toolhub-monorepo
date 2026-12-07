@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { GmatScoreGuideArticle } from './GmatScoreGuideArticle';
 import { GMAT_SCORE_FAQS, GMAT_SCORE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: GMAT_SCORE_TOC_ITEMS,
   GuideArticle: GmatScoreGuideArticle,
   faqs: GMAT_SCORE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AnionGapGuideArticle } from './AnionGapGuideArticle';
 import { ANION_GAP_FAQS, ANION_GAP_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ANION_GAP_TOC_ITEMS,
   GuideArticle: AnionGapGuideArticle,
   faqs: ANION_GAP_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

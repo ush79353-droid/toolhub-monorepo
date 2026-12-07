@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SabbaticalGuideArticle } from './SabbaticalGuideArticle';
 import { SABBATICAL_FAQS, SABBATICAL_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SABBATICAL_TOC_ITEMS,
   GuideArticle: SabbaticalGuideArticle,
   faqs: SABBATICAL_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

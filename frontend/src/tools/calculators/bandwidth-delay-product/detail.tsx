@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BdpGuideArticle } from './BdpGuideArticle';
 import { BDP_FAQS, BDP_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BDP_TOC_ITEMS,
   GuideArticle: BdpGuideArticle,
   faqs: BDP_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

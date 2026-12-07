@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DupontAnalysisGuideArticle } from './DupontAnalysisGuideArticle';
 import { DUPONT_FAQS, DUPONT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DUPONT_TOC_ITEMS,
   GuideArticle: DupontAnalysisGuideArticle,
   faqs: DUPONT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

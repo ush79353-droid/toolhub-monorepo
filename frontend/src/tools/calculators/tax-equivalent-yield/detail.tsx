@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { TaxEquivalentYieldGuideArticle } from './TaxEquivalentYieldGuideArticle';
 import {
   TAX_EQUIVALENT_YIELD_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: TAX_EQUIVALENT_YIELD_TOC_ITEMS,
   GuideArticle: TaxEquivalentYieldGuideArticle,
   faqs: TAX_EQUIVALENT_YIELD_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

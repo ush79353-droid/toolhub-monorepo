@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CaresActUnemploymentBenefitGuideArticle } from './CaresActUnemploymentBenefitGuideArticle';
 import {
   CARES_ACT_UNEMPLOYMENT_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CARES_ACT_UNEMPLOYMENT_TOC_ITEMS,
   GuideArticle: CaresActUnemploymentBenefitGuideArticle,
   faqs: CARES_ACT_UNEMPLOYMENT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

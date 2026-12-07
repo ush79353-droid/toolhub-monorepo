@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { QuizProteinCreatinineRatioGuideArticle } from './QuizProteinCreatinineRatioGuideArticle';
 import { QUIZ_PCR_FAQS, QUIZ_PCR_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: QUIZ_PCR_TOC_ITEMS,
   GuideArticle: QuizProteinCreatinineRatioGuideArticle,
   faqs: QUIZ_PCR_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

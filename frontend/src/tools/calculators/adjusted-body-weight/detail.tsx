@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AdjustedBodyWeightGuideArticle } from './AdjustedBodyWeightGuideArticle';
 import {
   ADJUSTED_BODY_WEIGHT_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ADJUSTED_BODY_WEIGHT_TOC_ITEMS,
   GuideArticle: AdjustedBodyWeightGuideArticle,
   faqs: ADJUSTED_BODY_WEIGHT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

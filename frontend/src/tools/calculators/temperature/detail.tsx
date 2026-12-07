@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { TemperatureGuideArticle } from './TemperatureGuideArticle';
 import { TEMP_FAQS, TEMP_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: TEMP_TOC_ITEMS,
   GuideArticle: TemperatureGuideArticle,
   faqs: TEMP_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { LocalAnestheticGuideArticle } from './LocalAnestheticGuideArticle';
 import { LOCAL_ANESTHETIC_FAQS, LOCAL_ANESTHETIC_TOC } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: LOCAL_ANESTHETIC_TOC,
   GuideArticle: LocalAnestheticGuideArticle,
   faqs: LOCAL_ANESTHETIC_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

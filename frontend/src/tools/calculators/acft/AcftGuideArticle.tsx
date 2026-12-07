@@ -1,4 +1,4 @@
-export function AcftGuideArticle() {
+﻿export function AcftGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what-is">What Is ACFT?</h2>
@@ -22,9 +22,7 @@ export function AcftGuideArticle() {
         documented Omni MOS anchors is linearly interpolated for educational
         use.
       </p>
-
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for current-test status and scoring notes.</p>
     </article>
   );
 }
+

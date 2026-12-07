@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PostJudgmentInterestGuideArticle } from './PostJudgmentInterestGuideArticle';
 import {
   POST_JUDGMENT_INTEREST_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: POST_JUDGMENT_INTEREST_TOC_ITEMS,
   GuideArticle: PostJudgmentInterestGuideArticle,
   faqs: POST_JUDGMENT_INTEREST_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

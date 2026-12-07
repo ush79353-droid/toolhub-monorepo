@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { FreightClassGuideArticle } from './FreightClassGuideArticle';
 import { FREIGHT_CLASS_FAQS, FREIGHT_CLASS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FREIGHT_CLASS_TOC_ITEMS,
   GuideArticle: FreightClassGuideArticle,
   faqs: FREIGHT_CLASS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PercentageReturnGuideArticle } from './PercentageReturnGuideArticle';
 import { PERCENTAGE_RETURN_FAQS, PERCENTAGE_RETURN_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PERCENTAGE_RETURN_TOC_ITEMS,
   GuideArticle: PercentageReturnGuideArticle,
   faqs: PERCENTAGE_RETURN_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AddedSugarIntakeGuideArticle } from './AddedSugarIntakeGuideArticle';
 import { ADDED_SUGAR_INTAKE_FAQS, ADDED_SUGAR_INTAKE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ADDED_SUGAR_INTAKE_TOC_ITEMS,
   GuideArticle: AddedSugarIntakeGuideArticle,
   faqs: ADDED_SUGAR_INTAKE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

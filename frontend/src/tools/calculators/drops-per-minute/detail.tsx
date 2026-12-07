@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DropsPerMinuteGuideArticle } from './DropsPerMinuteGuideArticle';
 import {
   DROPS_PER_MINUTE_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DROPS_PER_MINUTE_TOC_ITEMS,
   GuideArticle: DropsPerMinuteGuideArticle,
   faqs: DROPS_PER_MINUTE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DpoGuideArticle } from './DpoGuideArticle';
 import { DPO_FAQS, DPO_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DPO_TOC_ITEMS,
   GuideArticle: DpoGuideArticle,
   faqs: DPO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CidrGuideArticle } from './CidrGuideArticle';
 import { CIDR_FAQS, CIDR_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CIDR_TOC_ITEMS,
   GuideArticle: CidrGuideArticle,
   faqs: CIDR_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

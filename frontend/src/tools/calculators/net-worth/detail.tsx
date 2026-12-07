@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { NET_WORTH_FAQS, NET_WORTH_TOC_ITEMS } from './content';
 import { NetWorthGuideArticle } from './NetWorthGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: NET_WORTH_TOC_ITEMS,
   GuideArticle: NetWorthGuideArticle,
   faqs: NET_WORTH_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { RollLengthGuideArticle } from './RollLengthGuideArticle';
 import { ROLL_LENGTH_FAQS, ROLL_LENGTH_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ROLL_LENGTH_TOC_ITEMS,
   GuideArticle: RollLengthGuideArticle,
   faqs: ROLL_LENGTH_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

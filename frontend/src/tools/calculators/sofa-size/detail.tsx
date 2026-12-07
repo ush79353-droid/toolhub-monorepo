@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SofaSizeGuideArticle } from './SofaSizeGuideArticle';
 import { SOFA_SIZE_FAQS, SOFA_SIZE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SOFA_SIZE_TOC_ITEMS,
   GuideArticle: SofaSizeGuideArticle,
   faqs: SOFA_SIZE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

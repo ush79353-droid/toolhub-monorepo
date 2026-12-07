@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BabysMilkIntakeGuideArticle } from './BabysMilkIntakeGuideArticle';
 import { BABYS_MILK_FAQS, BABYS_MILK_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BABYS_MILK_TOC_ITEMS,
   GuideArticle: BabysMilkIntakeGuideArticle,
   faqs: BABYS_MILK_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

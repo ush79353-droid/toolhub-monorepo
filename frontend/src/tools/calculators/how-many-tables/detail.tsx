@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { HowManyTablesGuideArticle } from './HowManyTablesGuideArticle';
 import { HOW_MANY_TABLES_FAQS, HOW_MANY_TABLES_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: HOW_MANY_TABLES_TOC_ITEMS,
   GuideArticle: HowManyTablesGuideArticle,
   faqs: HOW_MANY_TABLES_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { Hp5eGuideArticle } from './Hp5eGuideArticle';
 import { HP5E_FAQS, HP5E_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: HP5E_TOC_ITEMS,
   GuideArticle: Hp5eGuideArticle,
   faqs: HP5E_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

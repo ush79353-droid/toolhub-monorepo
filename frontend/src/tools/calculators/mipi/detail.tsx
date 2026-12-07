@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MipiGuideArticle } from './MipiGuideArticle';
 import { MIPI_FAQS, MIPI_TOC } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MIPI_TOC,
   GuideArticle: MipiGuideArticle,
   faqs: MIPI_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

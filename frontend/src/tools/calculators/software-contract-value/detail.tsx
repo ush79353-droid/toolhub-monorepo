@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SoftwareContractValueGuideArticle } from './SoftwareContractValueGuideArticle';
 import { SCV_FAQS, SCV_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SCV_TOC_ITEMS,
   GuideArticle: SoftwareContractValueGuideArticle,
   faqs: SCV_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

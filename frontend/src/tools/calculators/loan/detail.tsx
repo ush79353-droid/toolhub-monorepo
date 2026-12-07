@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SIDEBAR_COUNTRIES } from '@/tools/shared/sidebar-countries';
 import { LOAN_FAQS, LOAN_TOC_ITEMS } from './content';
 import { LoanGuideArticle } from './LoanGuideArticle';
@@ -10,8 +10,10 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: LOAN_TOC_ITEMS,
   GuideArticle: LoanGuideArticle,
   faqs: LOAN_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: {
     title: 'Loan rules by country',
     countries: SIDEBAR_COUNTRIES,
   },
 };
+

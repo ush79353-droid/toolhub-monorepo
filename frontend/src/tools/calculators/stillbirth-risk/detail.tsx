@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { StillbirthRiskGuideArticle } from './GuideArticle';
 import {
   STILLBIRTH_RISK_FAQS,
@@ -12,5 +12,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: STILLBIRTH_RISK_TOC_ITEMS,
   GuideArticle: StillbirthRiskGuideArticle,
   faqs: STILLBIRTH_RISK_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

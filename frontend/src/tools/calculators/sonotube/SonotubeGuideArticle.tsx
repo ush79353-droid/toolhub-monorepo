@@ -1,4 +1,4 @@
-export function SonotubeGuideArticle() {
+﻿export function SonotubeGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">How Much Concrete for Sonotubes?</h2>
@@ -11,8 +11,7 @@ export function SonotubeGuideArticle() {
         Volume = π × (d/2)² × height × quantity. Apply wastage to volume. For
         premixed bags, mass = volume × density and bags = ceil(mass / bag size).
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the 12″ worked example.</p>
     </article>
   );
 }
+

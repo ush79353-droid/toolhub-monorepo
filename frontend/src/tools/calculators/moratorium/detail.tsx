@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MoratoriumGuideArticle } from './MoratoriumGuideArticle';
 import { MORATORIUM_FAQS, MORATORIUM_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MORATORIUM_TOC_ITEMS,
   GuideArticle: MoratoriumGuideArticle,
   faqs: MORATORIUM_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

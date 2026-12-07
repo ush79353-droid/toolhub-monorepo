@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { UkCoinWeightGuideArticle } from './UkCoinWeightGuideArticle';
 import { UK_COIN_WEIGHT_FAQS, UK_COIN_WEIGHT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: UK_COIN_WEIGHT_TOC_ITEMS,
   GuideArticle: UkCoinWeightGuideArticle,
   faqs: UK_COIN_WEIGHT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MinutesBetweenTwoTimesGuideArticle } from './MinutesBetweenTwoTimesGuideArticle';
 import { MBTT_FAQS, MBTT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MBTT_TOC_ITEMS,
   GuideArticle: MinutesBetweenTwoTimesGuideArticle,
   faqs: MBTT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

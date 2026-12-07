@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { TrafficDensityGuideArticle } from './TrafficDensityGuideArticle';
 import { TD_FAQS, TD_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: TD_TOC_ITEMS,
   GuideArticle: TrafficDensityGuideArticle,
   faqs: TD_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

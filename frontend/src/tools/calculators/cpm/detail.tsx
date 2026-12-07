@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CpmGuideArticle } from './CpmGuideArticle';
 import { CPM_FAQS, CPM_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CPM_TOC_ITEMS,
   GuideArticle: CpmGuideArticle,
   faqs: CPM_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

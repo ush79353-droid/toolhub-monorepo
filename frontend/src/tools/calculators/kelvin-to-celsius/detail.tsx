@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { KelvinToCelsiusGuideArticle } from './KelvinToCelsiusGuideArticle';
 import { KELVIN_TO_CELSIUS_FAQS, KELVIN_TO_CELSIUS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: KELVIN_TO_CELSIUS_TOC_ITEMS,
   GuideArticle: KelvinToCelsiusGuideArticle,
   faqs: KELVIN_TO_CELSIUS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

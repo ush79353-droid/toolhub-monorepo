@@ -1,4 +1,4 @@
-export function BoltCircleGuideArticle() {
+﻿export function BoltCircleGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Bolt Circle</h2>
@@ -12,8 +12,7 @@ export function BoltCircleGuideArticle() {
         R·cos(θᵢ) and yᵢ = yₑ + R·sin(θᵢ), using standard mathematical angles
         from the positive x-axis, counterclockwise.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the Omni 5×50 mm example table.</p>
     </article>
   );
 }
+

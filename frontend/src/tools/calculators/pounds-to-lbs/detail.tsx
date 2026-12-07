@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PoundsToLbsGuideArticle } from './PoundsToLbsGuideArticle';
 import { POUNDS_TO_LBS_FAQS, POUNDS_TO_LBS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: POUNDS_TO_LBS_TOC_ITEMS,
   GuideArticle: PoundsToLbsGuideArticle,
   faqs: POUNDS_TO_LBS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

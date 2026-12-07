@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { WeightWatchersPointsGuideArticle } from './WeightWatchersPointsGuideArticle';
 import { WW_POINTS_FAQS, WW_POINTS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: WW_POINTS_TOC_ITEMS,
   GuideArticle: WeightWatchersPointsGuideArticle,
   faqs: WW_POINTS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

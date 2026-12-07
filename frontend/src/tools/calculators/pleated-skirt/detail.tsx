@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PleatedSkirtGuideArticle } from './PleatedSkirtGuideArticle';
 import { PLEATED_SKIRT_FAQS, PLEATED_SKIRT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PLEATED_SKIRT_TOC_ITEMS,
   GuideArticle: PleatedSkirtGuideArticle,
   faqs: PLEATED_SKIRT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

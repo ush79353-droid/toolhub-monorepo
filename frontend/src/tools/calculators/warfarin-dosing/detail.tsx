@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { WarfarinDosingGuideArticle } from './WarfarinDosingGuideArticle';
 import { WARFARIN_DOSING_FAQS, WARFARIN_DOSING_TOC } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: WARFARIN_DOSING_TOC,
   GuideArticle: WarfarinDosingGuideArticle,
   faqs: WARFARIN_DOSING_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

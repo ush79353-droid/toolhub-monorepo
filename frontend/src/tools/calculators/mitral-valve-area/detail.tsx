@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MitralValveAreaGuideArticle } from './MitralValveAreaGuideArticle';
 import {
   MITRAL_VALVE_AREA_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MITRAL_VALVE_AREA_TOC_ITEMS,
   GuideArticle: MitralValveAreaGuideArticle,
   faqs: MITRAL_VALVE_AREA_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

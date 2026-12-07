@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { EroaMitralRegurgitationGuideArticle } from './EroaMitralRegurgitationGuideArticle';
 import { EROA_FAQS, EROA_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: EROA_TOC_ITEMS,
   GuideArticle: EroaMitralRegurgitationGuideArticle,
   faqs: EROA_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

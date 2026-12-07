@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AnnualSalaryPerHourGuideArticle } from './AnnualSalaryPerHourGuideArticle';
 import {
   ANNUAL_SALARY_PER_HOUR_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ANNUAL_SALARY_PER_HOUR_TOC_ITEMS,
   GuideArticle: AnnualSalaryPerHourGuideArticle,
   faqs: ANNUAL_SALARY_PER_HOUR_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

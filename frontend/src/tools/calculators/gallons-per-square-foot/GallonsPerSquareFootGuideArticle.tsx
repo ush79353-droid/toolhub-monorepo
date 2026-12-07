@@ -1,4 +1,4 @@
-export function GallonsPerSquareFootGuideArticle() {
+﻿export function GallonsPerSquareFootGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Gallons / ft²</h2>
@@ -11,8 +11,7 @@ export function GallonsPerSquareFootGuideArticle() {
         Volume = area × height × 7.48051948 US gal/ft³. Gallons per square foot =
         volume / area.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the 100 ft² × 1 ft example.</p>
     </article>
   );
 }
+

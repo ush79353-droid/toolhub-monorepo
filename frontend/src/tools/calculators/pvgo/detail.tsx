@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PvgoGuideArticle } from './PvgoGuideArticle';
 import { PVGO_FAQS, PVGO_TOC_ITEMS } from './content';
 
@@ -8,5 +8,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PVGO_TOC_ITEMS,
   GuideArticle: PvgoGuideArticle,
   faqs: PVGO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

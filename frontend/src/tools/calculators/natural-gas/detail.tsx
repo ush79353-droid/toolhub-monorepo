@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { NaturalGasGuideArticle } from './NaturalGasGuideArticle';
 import { NATURAL_GAS_FAQS, NATURAL_GAS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: NATURAL_GAS_TOC_ITEMS,
   GuideArticle: NaturalGasGuideArticle,
   faqs: NATURAL_GAS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

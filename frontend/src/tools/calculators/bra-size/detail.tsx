@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BraSizeGuideArticle } from './BraSizeGuideArticle';
 import { BRA_SIZE_FAQS, BRA_SIZE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BRA_SIZE_TOC_ITEMS,
   GuideArticle: BraSizeGuideArticle,
   faqs: BRA_SIZE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

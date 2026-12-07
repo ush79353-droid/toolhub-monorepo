@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MileageReimbursementGuideArticle } from './MileageReimbursementGuideArticle';
 import {
   MILEAGE_REIMBURSEMENT_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MILEAGE_REIMBURSEMENT_TOC_ITEMS,
   GuideArticle: MileageReimbursementGuideArticle,
   faqs: MILEAGE_REIMBURSEMENT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

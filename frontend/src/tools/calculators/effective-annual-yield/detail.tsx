@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { EffectiveAnnualYieldGuideArticle } from './EffectiveAnnualYieldGuideArticle';
 import {
   EFFECTIVE_ANNUAL_YIELD_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: EFFECTIVE_ANNUAL_YIELD_TOC_ITEMS,
   GuideArticle: EffectiveAnnualYieldGuideArticle,
   faqs: EFFECTIVE_ANNUAL_YIELD_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

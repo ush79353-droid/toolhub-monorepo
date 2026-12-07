@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PvifaGuideArticle } from './PvifaGuideArticle';
 import { PVIFA_FAQS, PVIFA_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PVIFA_TOC_ITEMS,
   GuideArticle: PvifaGuideArticle,
   faqs: PVIFA_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

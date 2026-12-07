@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ArvGuideArticle } from './ArvGuideArticle';
 import { ARV_FAQS, ARV_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ARV_TOC_ITEMS,
   GuideArticle: ArvGuideArticle,
   faqs: ARV_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

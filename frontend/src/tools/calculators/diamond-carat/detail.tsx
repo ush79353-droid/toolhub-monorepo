@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DiamondCaratGuideArticle } from './DiamondCaratGuideArticle';
 import { DIAMOND_CARAT_FAQS, DIAMOND_CARAT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DIAMOND_CARAT_TOC_ITEMS,
   GuideArticle: DiamondCaratGuideArticle,
   faqs: DIAMOND_CARAT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

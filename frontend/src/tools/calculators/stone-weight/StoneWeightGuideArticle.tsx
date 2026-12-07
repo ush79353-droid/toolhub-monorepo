@@ -1,4 +1,4 @@
-export function StoneWeightGuideArticle() {
+﻿export function StoneWeightGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Stone Volume and Weight</h2>
@@ -12,8 +12,7 @@ export function StoneWeightGuideArticle() {
         area × thickness. Weight = density × volume × quantity, reported in
         tonnes. Optional cost multiplies tonnes by price per tonne.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for Omni volume and granite slab examples.</p>
     </article>
   );
 }
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MILLIONAIRE_FAQS, MILLIONAIRE_TOC_ITEMS } from './content';
 import { MillionaireGuideArticle } from './MillionaireGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MILLIONAIRE_TOC_ITEMS,
   GuideArticle: MillionaireGuideArticle,
   faqs: MILLIONAIRE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

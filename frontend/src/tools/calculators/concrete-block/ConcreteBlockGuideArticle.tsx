@@ -1,4 +1,4 @@
-export function ConcreteBlockGuideArticle() {
+﻿export function ConcreteBlockGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Concrete Block Walls</h2>
@@ -13,8 +13,7 @@ export function ConcreteBlockGuideArticle() {
         Mortar bags ≈ ceil(blocks ÷ 33.3) using Omni&apos;s ~3 bags per 100
         blocks rule of thumb.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the Omni 563-block example.</p>
     </article>
   );
 }
+

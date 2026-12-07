@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BreakEvenGuideArticle } from './BreakEvenGuideArticle';
 import { BREAK_EVEN_FAQS, BREAK_EVEN_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BREAK_EVEN_TOC_ITEMS,
   GuideArticle: BreakEvenGuideArticle,
   faqs: BREAK_EVEN_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

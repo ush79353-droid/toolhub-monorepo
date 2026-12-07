@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import {
   BANK_RECONCILIATION_FAQS,
   BANK_RECONCILIATION_TOC_ITEMS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BANK_RECONCILIATION_TOC_ITEMS,
   GuideArticle: BankReconciliationGuideArticle,
   faqs: BANK_RECONCILIATION_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

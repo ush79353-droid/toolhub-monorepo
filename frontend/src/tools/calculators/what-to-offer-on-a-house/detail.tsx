@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { WhatToOfferGuideArticle } from './WhatToOfferGuideArticle';
 import { WHAT_TO_OFFER_FAQS, WHAT_TO_OFFER_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: WHAT_TO_OFFER_TOC_ITEMS,
   GuideArticle: WhatToOfferGuideArticle,
   faqs: WHAT_TO_OFFER_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

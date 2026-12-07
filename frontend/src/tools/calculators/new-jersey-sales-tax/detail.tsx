@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { NJ_SALES_TAX_FAQS, NJ_SALES_TAX_TOC_ITEMS } from './content';
 import { NewJerseySalesTaxGuideArticle } from './NewJerseySalesTaxGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: NJ_SALES_TAX_TOC_ITEMS,
   GuideArticle: NewJerseySalesTaxGuideArticle,
   faqs: NJ_SALES_TAX_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

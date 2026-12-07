@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PrivateSavingsGuideArticle } from './PrivateSavingsGuideArticle';
 import {
   PRIVATE_SAVINGS_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PRIVATE_SAVINGS_TOC_ITEMS,
   GuideArticle: PrivateSavingsGuideArticle,
   faqs: PRIVATE_SAVINGS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { POWERBALL_FAQS, POWERBALL_TOC_ITEMS } from './content';
 import { PowerballGuideArticle } from './PowerballGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: POWERBALL_TOC_ITEMS,
   GuideArticle: PowerballGuideArticle,
   faqs: POWERBALL_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

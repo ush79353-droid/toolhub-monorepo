@@ -1,3 +1,7 @@
+## 2026-12-07 — Tool guide FAQ / TOC anchor fix
+
+Shared `/tools/[slug]` shell now renders `pageDetail.faqs` under `#faq` when TOC includes FAQ and the guide does not already own FAQs (`faqsOwnedByGuide`). Stub empty `#faq` headings removed from thin GuideArticles; TOC FAQ links are dropped when FAQ content is empty. Verified Vertical Curve `#faq` shows real Q&A.
+
 ## 2026-12-07 — Completed tools final audit & archive cleanup
 
 Audited all **53** folders then in `Tools/Completed/` (construction Pending batch). Strict classification: **53 VERIFIED_PERFECT**, **0** remaining. Archived to `Tools/Archive/Perfectly_Developed/`. Evidence: module/registry/Mongo 53/53, tests 140/140, independent Omni fixtures 19/19, Playwright browser QA 53/53, backend + frontend production builds PASS. Audit repair: Thread `ThreadLimits.majorMax` → `number | null` (typing only). Reports under `brain/reports/OMEGA-COMPLETED-*`. No Mongo mutations; no GitHub sync.

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { KpaToMmhgGuideArticle } from './KpaToMmhgGuideArticle';
 import { KPA_TO_MMHG_FAQS, KPA_TO_MMHG_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: KPA_TO_MMHG_TOC_ITEMS,
   GuideArticle: KpaToMmhgGuideArticle,
   faqs: KPA_TO_MMHG_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

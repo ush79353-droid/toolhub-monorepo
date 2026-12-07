@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PoundsToOuncesGuideArticle } from './PoundsToOuncesGuideArticle';
 import { POUNDS_TO_OUNCES_FAQS, POUNDS_TO_OUNCES_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: POUNDS_TO_OUNCES_TOC_ITEMS,
   GuideArticle: PoundsToOuncesGuideArticle,
   faqs: POUNDS_TO_OUNCES_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

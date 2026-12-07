@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PricePerLiterToGallonGuideArticle } from './PricePerLiterToGallonGuideArticle';
 import {
   PRICE_PER_LITER_TO_GALLON_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PRICE_PER_LITER_TO_GALLON_TOC_ITEMS,
   GuideArticle: PricePerLiterToGallonGuideArticle,
   faqs: PRICE_PER_LITER_TO_GALLON_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

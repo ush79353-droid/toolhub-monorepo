@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SquareInchToSquareFootGuideArticle } from './SquareInchToSquareFootGuideArticle';
 import { IN2_FT2_FAQS, IN2_FT2_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: IN2_FT2_TOC_ITEMS,
   GuideArticle: SquareInchToSquareFootGuideArticle,
   faqs: IN2_FT2_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

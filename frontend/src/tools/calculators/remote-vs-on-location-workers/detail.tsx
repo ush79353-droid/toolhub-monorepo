@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import {
   REMOTE_VS_ON_LOCATION_FAQS,
   REMOTE_VS_ON_LOCATION_TOC_ITEMS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: REMOTE_VS_ON_LOCATION_TOC_ITEMS,
   GuideArticle: RemoteVsOnLocationGuideArticle,
   faqs: REMOTE_VS_ON_LOCATION_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

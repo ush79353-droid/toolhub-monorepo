@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { NuchalTranslucencyGuideArticle } from './NuchalTranslucencyGuideArticle';
 import { NT_FAQS, NT_TOC_ITEMS } from './content';
 
@@ -11,5 +11,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: NT_TOC_ITEMS,
   GuideArticle: NuchalTranslucencyGuideArticle,
   faqs: NT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

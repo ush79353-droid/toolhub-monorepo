@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AspectRatio169GuideArticle } from './AspectRatio169GuideArticle';
 import { AR169_FAQS, AR169_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: AR169_TOC_ITEMS,
   GuideArticle: AspectRatio169GuideArticle,
   faqs: AR169_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

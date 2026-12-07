@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { RpmGuideArticle } from './RpmGuideArticle';
 import { RPM_FAQS, RPM_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: RPM_TOC_ITEMS,
   GuideArticle: RpmGuideArticle,
   faqs: RPM_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { VitaminAGuideArticle } from './VitaminAGuideArticle';
 import { VITAMIN_A_FAQS, VITAMIN_A_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: VITAMIN_A_TOC_ITEMS,
   GuideArticle: VitaminAGuideArticle,
   faqs: VITAMIN_A_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

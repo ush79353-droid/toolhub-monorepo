@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PINT_TO_POUND_FAQS, PINT_TO_POUND_TOC_ITEMS } from './content';
 import { PintToPoundGuideArticle } from './PintToPoundGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PINT_TO_POUND_TOC_ITEMS,
   GuideArticle: PintToPoundGuideArticle,
   faqs: PINT_TO_POUND_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

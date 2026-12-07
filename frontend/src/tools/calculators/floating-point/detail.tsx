@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { FloatingPointGuideArticle } from './FloatingPointGuideArticle';
 import { FP_FAQS, FP_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FP_TOC_ITEMS,
   GuideArticle: FloatingPointGuideArticle,
   faqs: FP_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

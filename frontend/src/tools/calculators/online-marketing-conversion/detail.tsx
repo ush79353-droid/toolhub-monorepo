@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { OnlineMarketingConversionGuideArticle } from './OnlineMarketingConversionGuideArticle';
 import { OMC_FAQS, OMC_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: OMC_TOC_ITEMS,
   GuideArticle: OnlineMarketingConversionGuideArticle,
   faqs: OMC_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

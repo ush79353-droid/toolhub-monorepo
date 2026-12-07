@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { HorsepowerGuideArticle } from './HorsepowerGuideArticle';
 import { HP_FAQS, HP_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: HP_TOC_ITEMS,
   GuideArticle: HorsepowerGuideArticle,
   faqs: HP_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

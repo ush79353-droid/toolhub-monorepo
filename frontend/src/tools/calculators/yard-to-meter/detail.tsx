@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { YardToMeterGuideArticle } from './YardToMeterGuideArticle';
 import { YARD_TO_METER_FAQS, YARD_TO_METER_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: YARD_TO_METER_TOC_ITEMS,
   GuideArticle: YardToMeterGuideArticle,
   faqs: YARD_TO_METER_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

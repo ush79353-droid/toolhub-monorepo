@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PIXELS_TO_INCHES_FAQS, PIXELS_TO_INCHES_TOC_ITEMS } from './content';
 import { PixelsToInchesGuideArticle } from './PixelsToInchesGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PIXELS_TO_INCHES_TOC_ITEMS,
   GuideArticle: PixelsToInchesGuideArticle,
   faqs: PIXELS_TO_INCHES_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

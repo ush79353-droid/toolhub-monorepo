@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PresentValueOfAnnuityGuideArticle } from './PresentValueOfAnnuityGuideArticle';
 import {
   PRESENT_VALUE_OF_ANNUITY_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PRESENT_VALUE_OF_ANNUITY_TOC_ITEMS,
   GuideArticle: PresentValueOfAnnuityGuideArticle,
   faqs: PRESENT_VALUE_OF_ANNUITY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

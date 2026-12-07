@@ -1,4 +1,4 @@
-export function AcRoomSizeGuideArticle() {
+﻿export function AcRoomSizeGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="sizing">Room AC Sizing</h2>
@@ -19,8 +19,7 @@ export function AcRoomSizeGuideArticle() {
         beyond two, and 4,000 BTU/h for kitchens. Reduce 10% for shaded rooms or
         increase 10% for very sunny rooms. Watts = BTU/h ÷ 3.412142.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

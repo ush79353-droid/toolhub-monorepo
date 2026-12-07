@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CompoundInterestGuideArticle } from './CompoundInterestGuideArticle';
 import { COMPOUND_INTEREST_FAQS, COMPOUND_INTEREST_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: COMPOUND_INTEREST_TOC_ITEMS,
   GuideArticle: CompoundInterestGuideArticle,
   faqs: COMPOUND_INTEREST_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

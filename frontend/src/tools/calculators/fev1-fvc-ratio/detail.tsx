@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { Fev1FvcGuideArticle } from './Fev1FvcGuideArticle';
 import { FEV1_FVC_FAQS, FEV1_FVC_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FEV1_FVC_TOC_ITEMS,
   GuideArticle: Fev1FvcGuideArticle,
   faqs: FEV1_FVC_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

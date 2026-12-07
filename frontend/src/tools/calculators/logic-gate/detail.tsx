@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { LogicGateGuideArticle } from './LogicGateGuideArticle';
 import { LG_FAQS, LG_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: LG_TOC_ITEMS,
   GuideArticle: LogicGateGuideArticle,
   faqs: LG_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

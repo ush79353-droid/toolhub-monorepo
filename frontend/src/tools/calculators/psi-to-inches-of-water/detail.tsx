@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PsiToInchesOfWaterGuideArticle } from './PsiToInchesOfWaterGuideArticle';
 import {
   PSI_TO_INCHES_OF_WATER_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PSI_TO_INCHES_OF_WATER_TOC_ITEMS,
   GuideArticle: PsiToInchesOfWaterGuideArticle,
   faqs: PSI_TO_INCHES_OF_WATER_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

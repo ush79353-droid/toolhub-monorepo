@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CreatinineClearanceGuideArticle } from './CreatinineClearanceGuideArticle';
 import {
   CREATININE_CLEARANCE_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CREATININE_CLEARANCE_TOC,
   GuideArticle: CreatinineClearanceGuideArticle,
   faqs: CREATININE_CLEARANCE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

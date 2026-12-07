@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { RustDecayGuideArticle } from './RustDecayGuideArticle';
 import { RD_FAQS, RD_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: RD_TOC_ITEMS,
   GuideArticle: RustDecayGuideArticle,
   faqs: RD_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

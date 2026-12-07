@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { InchPoundsToFootPoundsGuideArticle } from './InchPoundsToFootPoundsGuideArticle';
 import {
   INCH_POUNDS_TO_FOOT_POUNDS_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: INCH_POUNDS_TO_FOOT_POUNDS_TOC_ITEMS,
   GuideArticle: InchPoundsToFootPoundsGuideArticle,
   faqs: INCH_POUNDS_TO_FOOT_POUNDS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

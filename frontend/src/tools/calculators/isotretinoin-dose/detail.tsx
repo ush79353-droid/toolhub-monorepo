@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { IsotretinoinDoseGuideArticle } from './IsotretinoinDoseGuideArticle';
 import { ISOTRETINOIN_FAQS, ISOTRETINOIN_TOC } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ISOTRETINOIN_TOC,
   GuideArticle: IsotretinoinDoseGuideArticle,
   faqs: ISOTRETINOIN_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

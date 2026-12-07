@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BondYtmGuideArticle } from './BondYtmGuideArticle';
 import { BOND_YTM_FAQS, BOND_YTM_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BOND_YTM_TOC_ITEMS,
   GuideArticle: BondYtmGuideArticle,
   faqs: BOND_YTM_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

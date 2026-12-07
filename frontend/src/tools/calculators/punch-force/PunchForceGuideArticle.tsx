@@ -1,4 +1,4 @@
-export function PunchForceGuideArticle() {
+﻿export function PunchForceGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Punching Force</h2>
@@ -13,8 +13,7 @@ export function PunchForceGuideArticle() {
         Al6061-O ≈ 82.7 MPa). This is not a press-capacity or die-clearance
         design.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

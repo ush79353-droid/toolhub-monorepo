@@ -1,4 +1,4 @@
-export function FloorJoistGuideArticle() {
+﻿export function FloorJoistGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">What This Floor Joist Calculator Does</h2>
@@ -12,8 +12,7 @@ export function FloorJoistGuideArticle() {
         Count: n = ceil(1 + (perpendicular dim − thickness)/spacing). Span: I =
         w h³/12, u = area load × spacing, δ = L/N = 5uL⁴/(384EI).
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

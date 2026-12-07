@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { TimiStemiGuideArticle } from './TimiStemiGuideArticle';
 import { TIMI_STEMI_FAQS, TIMI_STEMI_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: TIMI_STEMI_TOC_ITEMS,
   GuideArticle: TimiStemiGuideArticle,
   faqs: TIMI_STEMI_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

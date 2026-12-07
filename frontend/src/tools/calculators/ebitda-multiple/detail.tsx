@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { EbitdaMultipleGuideArticle } from './EbitdaMultipleGuideArticle';
 import { EBITDA_MULTIPLE_FAQS, EBITDA_MULTIPLE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: EBITDA_MULTIPLE_TOC_ITEMS,
   GuideArticle: EbitdaMultipleGuideArticle,
   faqs: EBITDA_MULTIPLE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

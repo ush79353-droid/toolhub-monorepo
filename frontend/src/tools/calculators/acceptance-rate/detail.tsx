@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AcceptanceRateGuideArticle } from './AcceptanceRateGuideArticle';
 import {
   ACCEPTANCE_RATE_FAQS,
@@ -12,5 +12,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ACCEPTANCE_RATE_TOC_ITEMS,
   GuideArticle: AcceptanceRateGuideArticle,
   faqs: ACCEPTANCE_RATE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { NaturalUnemploymentGuideArticle } from './NaturalUnemploymentGuideArticle';
 import {
   NATURAL_UNEMPLOYMENT_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: NATURAL_UNEMPLOYMENT_TOC_ITEMS,
   GuideArticle: NaturalUnemploymentGuideArticle,
   faqs: NATURAL_UNEMPLOYMENT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

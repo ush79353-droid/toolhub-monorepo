@@ -1,4 +1,4 @@
-export function HoleVolumeGuideArticle() {
+﻿export function HoleVolumeGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Hole volume</h2>
@@ -12,8 +12,7 @@ export function HoleVolumeGuideArticle() {
         waste%) × posts. Enter dimensions in centimetres; results are in cubic
         metres.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the Omni 10 cm × 50 cm example.</p>
     </article>
   );
 }
+

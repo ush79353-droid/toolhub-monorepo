@@ -1,4 +1,4 @@
-export function ConcreteBlockFillGuideArticle() {
+﻿export function ConcreteBlockFillGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Block Core Fill</h2>
@@ -13,8 +13,7 @@ export function ConcreteBlockFillGuideArticle() {
         block face). Fill = core × blocks; final fill adds wastage (default
         5%).
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the 3.0×2.4 m / 90-block example.</p>
     </article>
   );
 }
+

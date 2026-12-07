@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { FOUR_ZERO_ONE_K_FAQS, FOUR_ZERO_ONE_K_TOC_ITEMS } from './content';
 import { FourZeroOneKGuideArticle } from './FourZeroOneKGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FOUR_ZERO_ONE_K_TOC_ITEMS,
   GuideArticle: FourZeroOneKGuideArticle,
   faqs: FOUR_ZERO_ONE_K_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

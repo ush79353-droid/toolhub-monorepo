@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { FreeFloatGuideArticle } from './FreeFloatGuideArticle';
 import { FREE_FLOAT_FAQS, FREE_FLOAT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FREE_FLOAT_TOC_ITEMS,
   GuideArticle: FreeFloatGuideArticle,
   faqs: FREE_FLOAT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { KarvonenGuideArticle } from './KarvonenGuideArticle';
 import { KARVONEN_FAQS, KARVONEN_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: KARVONEN_TOC_ITEMS,
   GuideArticle: KarvonenGuideArticle,
   faqs: KARVONEN_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

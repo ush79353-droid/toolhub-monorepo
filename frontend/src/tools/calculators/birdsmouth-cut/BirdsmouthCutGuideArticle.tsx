@@ -1,4 +1,4 @@
-export function BirdsmouthCutGuideArticle() {
+﻿export function BirdsmouthCutGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Birdsmouth Cut</h2>
@@ -13,8 +13,7 @@ export function BirdsmouthCutGuideArticle() {
         tan(θ). Minimum rafter depth ≈ 4 · cₕ · cos(θ) (IRC-style educational
         check).
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the Omni 4-inch / 25° heel-cut example.</p>
     </article>
   );
 }
+

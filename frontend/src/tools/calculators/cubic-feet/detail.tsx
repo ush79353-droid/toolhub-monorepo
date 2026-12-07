@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CUBIC_FEET_FAQS, CUBIC_FEET_TOC_ITEMS } from './content';
 import { CubicFeetGuideArticle } from './CubicFeetGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CUBIC_FEET_TOC_ITEMS,
   GuideArticle: CubicFeetGuideArticle,
   faqs: CUBIC_FEET_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

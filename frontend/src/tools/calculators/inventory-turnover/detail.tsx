@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { InventoryTurnoverGuideArticle } from './InventoryTurnoverGuideArticle';
 import {
   INVENTORY_TURNOVER_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: INVENTORY_TURNOVER_TOC_ITEMS,
   GuideArticle: InventoryTurnoverGuideArticle,
   faqs: INVENTORY_TURNOVER_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

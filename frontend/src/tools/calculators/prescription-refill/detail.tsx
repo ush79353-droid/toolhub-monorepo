@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PrescriptionRefillGuideArticle } from './PrescriptionRefillGuideArticle';
 import {
   PRESCRIPTION_REFILL_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PRESCRIPTION_REFILL_TOC_ITEMS,
   GuideArticle: PrescriptionRefillGuideArticle,
   faqs: PRESCRIPTION_REFILL_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

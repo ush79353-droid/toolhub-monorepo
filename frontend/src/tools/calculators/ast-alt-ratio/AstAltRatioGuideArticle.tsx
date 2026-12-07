@@ -1,4 +1,4 @@
-export function AstAltRatioGuideArticle() {
+﻿export function AstAltRatioGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what-is">What Are AST and ALT?</h2>
@@ -22,9 +22,6 @@ export function AstAltRatioGuideArticle() {
         timeline, and clinical context always matter — this calculator does not
         diagnose disease.
       </p>
-
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for calculation and threshold caveats.</p>
     </article>
   );
 }

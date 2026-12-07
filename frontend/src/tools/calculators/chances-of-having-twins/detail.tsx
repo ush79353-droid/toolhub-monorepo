@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ChancesOfHavingTwinsGuideArticle } from './ChancesOfHavingTwinsGuideArticle';
 import { TWINS_FAQS, TWINS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: TWINS_TOC_ITEMS,
   GuideArticle: ChancesOfHavingTwinsGuideArticle,
   faqs: TWINS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

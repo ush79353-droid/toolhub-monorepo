@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { FreeCashFlowGuideArticle } from './FreeCashFlowGuideArticle';
 import { FREE_CASH_FLOW_FAQS, FREE_CASH_FLOW_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FREE_CASH_FLOW_TOC_ITEMS,
   GuideArticle: FreeCashFlowGuideArticle,
   faqs: FREE_CASH_FLOW_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

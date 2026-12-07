@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { FibonacciRetracementGuideArticle } from './FibonacciRetracementGuideArticle';
 import { FIB_FAQS, FIB_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FIB_TOC_ITEMS,
   GuideArticle: FibonacciRetracementGuideArticle,
   faqs: FIB_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

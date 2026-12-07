@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PenniesToDollarsGuideArticle } from './PenniesToDollarsGuideArticle';
 import { PENNIES_TO_DOLLARS_FAQS, PENNIES_TO_DOLLARS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PENNIES_TO_DOLLARS_TOC_ITEMS,
   GuideArticle: PenniesToDollarsGuideArticle,
   faqs: PENNIES_TO_DOLLARS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

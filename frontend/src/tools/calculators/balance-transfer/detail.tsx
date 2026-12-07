@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BalanceTransferGuideArticle } from './BalanceTransferGuideArticle';
 import {
   BALANCE_TRANSFER_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BALANCE_TRANSFER_TOC_ITEMS,
   GuideArticle: BalanceTransferGuideArticle,
   faqs: BALANCE_TRANSFER_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

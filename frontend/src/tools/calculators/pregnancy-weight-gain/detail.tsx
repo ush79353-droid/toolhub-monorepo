@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PregnancyWeightGainGuideArticle } from './PregnancyWeightGainGuideArticle';
 import {
   PREGNANCY_WEIGHT_GAIN_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PREGNANCY_WEIGHT_GAIN_TOC_ITEMS,
   GuideArticle: PregnancyWeightGainGuideArticle,
   faqs: PREGNANCY_WEIGHT_GAIN_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

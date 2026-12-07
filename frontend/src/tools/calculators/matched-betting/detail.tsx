@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MatchedBettingGuideArticle } from './MatchedBettingGuideArticle';
 import { MB_FAQS, MB_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MB_TOC_ITEMS,
   GuideArticle: MatchedBettingGuideArticle,
   faqs: MB_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

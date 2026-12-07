@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import {
   LITERS_TO_CENTILITERS_FAQS,
   LITERS_TO_CENTILITERS_TOC_ITEMS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: LITERS_TO_CENTILITERS_TOC_ITEMS,
   GuideArticle: LitersToCentilitersGuideArticle,
   faqs: LITERS_TO_CENTILITERS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

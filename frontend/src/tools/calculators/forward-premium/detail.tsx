@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ForwardPremiumGuideArticle } from './ForwardPremiumGuideArticle';
 import {
   FORWARD_PREMIUM_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FORWARD_PREMIUM_TOC_ITEMS,
   GuideArticle: ForwardPremiumGuideArticle,
   faqs: FORWARD_PREMIUM_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

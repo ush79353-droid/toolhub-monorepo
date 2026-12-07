@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { TrickOrTreatGuideArticle } from './TrickOrTreatGuideArticle';
 import { TOT_FAQS, TOT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: TOT_TOC_ITEMS,
   GuideArticle: TrickOrTreatGuideArticle,
   faqs: TOT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

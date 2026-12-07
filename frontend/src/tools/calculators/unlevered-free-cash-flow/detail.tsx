@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { UnleveredFreeCashFlowGuideArticle } from './UnleveredFreeCashFlowGuideArticle';
 import { UNLEVERED_FCF_FAQS, UNLEVERED_FCF_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: UNLEVERED_FCF_TOC_ITEMS,
   GuideArticle: UnleveredFreeCashFlowGuideArticle,
   faqs: UNLEVERED_FCF_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

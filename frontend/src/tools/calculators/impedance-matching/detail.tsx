@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ImpedanceMatchingGuideArticle } from './ImpedanceMatchingGuideArticle';
 import { IM_FAQS, IM_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: IM_TOC_ITEMS,
   GuideArticle: ImpedanceMatchingGuideArticle,
   faqs: IM_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

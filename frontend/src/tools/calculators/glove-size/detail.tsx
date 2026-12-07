@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { GloveSizeGuideArticle } from './GloveSizeGuideArticle';
 import { GLOVE_SIZE_FAQS, GLOVE_SIZE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: GLOVE_SIZE_TOC_ITEMS,
   GuideArticle: GloveSizeGuideArticle,
   faqs: GLOVE_SIZE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { FinanceChargeGuideArticle } from './FinanceChargeGuideArticle';
 import { FINANCE_CHARGE_FAQS, FINANCE_CHARGE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FINANCE_CHARGE_TOC_ITEMS,
   GuideArticle: FinanceChargeGuideArticle,
   faqs: FINANCE_CHARGE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

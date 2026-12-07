@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PriceToCashFlowGuideArticle } from './PriceToCashFlowGuideArticle';
 import {
   PRICE_TO_CASH_FLOW_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PRICE_TO_CASH_FLOW_TOC_ITEMS,
   GuideArticle: PriceToCashFlowGuideArticle,
   faqs: PRICE_TO_CASH_FLOW_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

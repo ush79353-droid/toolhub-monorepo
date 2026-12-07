@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { VbacGuideArticle } from './VbacGuideArticle';
 import { VBAC_FAQS, VBAC_TOC_ITEMS } from './content';
 
@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: VBAC_TOC_ITEMS,
   GuideArticle: VbacGuideArticle,
   faqs: VBAC_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

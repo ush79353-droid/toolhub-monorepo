@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CheckDigitGuideArticle } from './CheckDigitGuideArticle';
 import { CHECK_DIGIT_FAQS, CHECK_DIGIT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CHECK_DIGIT_TOC_ITEMS,
   GuideArticle: CheckDigitGuideArticle,
   faqs: CHECK_DIGIT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

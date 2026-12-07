@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MinecraftEndPortalGuideArticle } from './MinecraftEndPortalGuideArticle';
 import { EP_FAQS, EP_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: EP_TOC_ITEMS,
   GuideArticle: MinecraftEndPortalGuideArticle,
   faqs: EP_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

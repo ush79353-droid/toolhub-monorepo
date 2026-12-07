@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MaintainPregnancyWeightGuideArticle } from './MaintainPregnancyWeightGuideArticle';
 import { FAQS, TOC } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: TOC,
   GuideArticle: MaintainPregnancyWeightGuideArticle,
   faqs: FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

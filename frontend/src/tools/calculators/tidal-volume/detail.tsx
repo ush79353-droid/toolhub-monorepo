@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { TidalVolumeGuideArticle } from './TidalVolumeGuideArticle';
 import { TIDAL_VOLUME_FAQS, TIDAL_VOLUME_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: TIDAL_VOLUME_TOC_ITEMS,
   GuideArticle: TidalVolumeGuideArticle,
   faqs: TIDAL_VOLUME_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-export function WainscotingGuideArticle() {
+﻿export function WainscotingGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Wainscoting Layout</h2>
@@ -11,8 +11,7 @@ export function WainscotingGuideArticle() {
         Shadow box: L = n·w + (n+1)·s. Recessed: add 2·end margins. Vertical: H
         = c + t + h + br + b.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

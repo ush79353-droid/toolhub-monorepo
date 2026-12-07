@@ -1,4 +1,4 @@
-export function BarthelIndexGuideArticle() {
+﻿export function BarthelIndexGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what-is">What Is the Barthel Index?</h2>
@@ -19,8 +19,6 @@ export function BarthelIndexGuideArticle() {
         slightly, moderate, or severe dependence). Exact cutoffs differ between
         publications; always confirm against your clinical reference.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for calculation details.</p>
     </article>
   );
 }

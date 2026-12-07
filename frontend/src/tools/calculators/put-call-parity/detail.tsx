@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PutCallParityGuideArticle } from './PutCallParityGuideArticle';
 import { PUT_CALL_PARITY_FAQS, PUT_CALL_PARITY_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PUT_CALL_PARITY_TOC_ITEMS,
   GuideArticle: PutCallParityGuideArticle,
   faqs: PUT_CALL_PARITY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

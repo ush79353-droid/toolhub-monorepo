@@ -1,4 +1,4 @@
-export function ThinsetGuideArticle() {
+﻿export function ThinsetGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">What is thinset?</h2>
@@ -14,11 +14,7 @@ export function ThinsetGuideArticle() {
         cost = bags × price per bag. Default density 2162 kg/m³ and 50% dry
         follow Omni’s thinset guide.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>
-        Always verify coverage charts on your thinset packaging — site
-        conditions and notch technique change yield.
-      </p>
     </article>
   );
 }
+

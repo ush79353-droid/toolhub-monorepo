@@ -1,4 +1,4 @@
-export function OneRepMaxGuideArticle() {
+﻿export function OneRepMaxGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what-is">What Is One-Rep Max?</h2>
@@ -19,8 +19,7 @@ export function OneRepMaxGuideArticle() {
         load by NSCA exercise-specific coefficients for 1–10 reps. Fewer reps
         generally yield more reliable estimates.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PRINTER_FAQS, PRINTER_TOC_ITEMS } from './content';
 import { ThreeDPrinterBuyVsOutsourceGuideArticle } from './ThreeDPrinterBuyVsOutsourceGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PRINTER_TOC_ITEMS,
   GuideArticle: ThreeDPrinterBuyVsOutsourceGuideArticle,
   faqs: PRINTER_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { NPS_FAQS, NPS_TOC_ITEMS } from './content';
 import { NpsGuideArticle } from './NpsGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: NPS_TOC_ITEMS,
   GuideArticle: NpsGuideArticle,
   faqs: NPS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

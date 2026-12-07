@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CapitalGainsTaxUkGuideArticle } from './CapitalGainsTaxUkGuideArticle';
 import {
   CAPITAL_GAINS_TAX_UK_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CAPITAL_GAINS_TAX_UK_TOC_ITEMS,
   GuideArticle: CapitalGainsTaxUkGuideArticle,
   faqs: CAPITAL_GAINS_TAX_UK_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

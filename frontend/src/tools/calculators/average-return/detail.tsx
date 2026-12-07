@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AVERAGE_RETURN_FAQS, AVERAGE_RETURN_TOC_ITEMS } from './content';
 import { AverageReturnGuideArticle } from './AverageReturnGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: AVERAGE_RETURN_TOC_ITEMS,
   GuideArticle: AverageReturnGuideArticle,
   faqs: AVERAGE_RETURN_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

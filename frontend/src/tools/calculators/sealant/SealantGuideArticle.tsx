@@ -1,4 +1,4 @@
-export function SealantGuideArticle() {
+﻿export function SealantGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">How Much Sealant Do I Need?</h2>
@@ -12,8 +12,7 @@ export function SealantGuideArticle() {
         volume / (1 − waste%). Packages = ceil(actual / package size). Default
         cartridge is 310 mL.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the Omni window example.</p>
     </article>
   );
 }
+

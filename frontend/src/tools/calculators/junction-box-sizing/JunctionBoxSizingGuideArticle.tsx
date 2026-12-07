@@ -1,4 +1,4 @@
-export function JunctionBoxSizingGuideArticle() {
+﻿export function JunctionBoxSizingGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">What This Junction Box Sizer Does</h2>
@@ -12,8 +12,7 @@ export function JunctionBoxSizingGuideArticle() {
         other trade diameters in the same row. Use the maximum constraint for
         each dimension.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

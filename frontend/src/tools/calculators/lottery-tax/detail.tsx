@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { LotteryTaxGuideArticle } from './LotteryTaxGuideArticle';
 import { LOTTERY_TAX_FAQS, LOTTERY_TAX_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: LOTTERY_TAX_TOC_ITEMS,
   GuideArticle: LotteryTaxGuideArticle,
   faqs: LOTTERY_TAX_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

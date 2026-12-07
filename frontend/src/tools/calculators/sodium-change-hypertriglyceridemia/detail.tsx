@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SodiumChangeGuideArticle } from './SodiumChangeGuideArticle';
 import { SODIUM_CHANGE_FAQS, SODIUM_CHANGE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SODIUM_CHANGE_TOC_ITEMS,
   GuideArticle: SodiumChangeGuideArticle,
   faqs: SODIUM_CHANGE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

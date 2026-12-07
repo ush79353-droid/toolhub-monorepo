@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { FisherEquationGuideArticle } from './FisherEquationGuideArticle';
 import {
   FISHER_EQUATION_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FISHER_EQUATION_TOC_ITEMS,
   GuideArticle: FisherEquationGuideArticle,
   faqs: FISHER_EQUATION_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

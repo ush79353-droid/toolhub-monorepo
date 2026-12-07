@@ -1,4 +1,4 @@
-export function AngleOfDepressionGuideArticle() {
+﻿export function AngleOfDepressionGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Angle of Depression</h2>
@@ -13,8 +13,7 @@ export function AngleOfDepressionGuideArticle() {
         horizontal · tan(θ) and horizontal = vertical ÷ tan(θ). Angles must stay
         strictly between 0° and 90°.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the Omni 1.5 m / 3.0 m example.</p>
     </article>
   );
 }
+

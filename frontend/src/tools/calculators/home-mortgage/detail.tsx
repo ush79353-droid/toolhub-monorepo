@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { HomeMortgageGuideArticle } from './HomeMortgageGuideArticle';
 import { HOME_MORTGAGE_FAQS, HOME_MORTGAGE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: HOME_MORTGAGE_TOC_ITEMS,
   GuideArticle: HomeMortgageGuideArticle,
   faqs: HOME_MORTGAGE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

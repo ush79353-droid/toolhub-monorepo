@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { GraceGuideArticle } from './GraceGuideArticle';
 import { GRACE_FAQS, GRACE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: GRACE_TOC_ITEMS,
   GuideArticle: GraceGuideArticle,
   faqs: GRACE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

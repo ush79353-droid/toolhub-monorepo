@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { FrailtyIndexGuideArticle } from './FrailtyIndexGuideArticle';
 import { FRAILTY_INDEX_FAQS, FRAILTY_INDEX_TOC_ITEMS } from './content';
 
@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FRAILTY_INDEX_TOC_ITEMS,
   GuideArticle: FrailtyIndexGuideArticle,
   faqs: FRAILTY_INDEX_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

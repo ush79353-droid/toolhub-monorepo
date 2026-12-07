@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CarpoolingGuideArticle } from './CarpoolingGuideArticle';
 import { CARPOOLING_FAQS, CARPOOLING_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CARPOOLING_TOC_ITEMS,
   GuideArticle: CarpoolingGuideArticle,
   faqs: CARPOOLING_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

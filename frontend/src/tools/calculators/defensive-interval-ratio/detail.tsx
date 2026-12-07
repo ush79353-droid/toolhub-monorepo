@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DefensiveIntervalRatioGuideArticle } from './DefensiveIntervalRatioGuideArticle';
 import {
   DEFENSIVE_INTERVAL_RATIO_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DEFENSIVE_INTERVAL_RATIO_TOC_ITEMS,
   GuideArticle: DefensiveIntervalRatioGuideArticle,
   faqs: DEFENSIVE_INTERVAL_RATIO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

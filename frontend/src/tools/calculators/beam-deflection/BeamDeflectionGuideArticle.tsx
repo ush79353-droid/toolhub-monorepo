@@ -1,4 +1,4 @@
-export function BeamDeflectionGuideArticle() {
+﻿export function BeamDeflectionGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">What This Beam Deflection Calculator Does</h2>
@@ -14,8 +14,6 @@ export function BeamDeflectionGuideArticle() {
         and moment cases use the Omni-tabulated closed forms. Enter E and Ix, or
         EI alone.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }

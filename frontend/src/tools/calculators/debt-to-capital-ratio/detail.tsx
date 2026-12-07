@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DebtToCapitalRatioGuideArticle } from './DebtToCapitalRatioGuideArticle';
 import {
   DEBT_TO_CAPITAL_RATIO_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DEBT_TO_CAPITAL_RATIO_TOC_ITEMS,
   GuideArticle: DebtToCapitalRatioGuideArticle,
   faqs: DEBT_TO_CAPITAL_RATIO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

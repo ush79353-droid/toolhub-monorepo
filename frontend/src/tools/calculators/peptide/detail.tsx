@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PeptideGuideArticle } from './PeptideGuideArticle';
 import { PEPTIDE_FAQS, PEPTIDE_TOC } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PEPTIDE_TOC,
   GuideArticle: PeptideGuideArticle,
   faqs: PEPTIDE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

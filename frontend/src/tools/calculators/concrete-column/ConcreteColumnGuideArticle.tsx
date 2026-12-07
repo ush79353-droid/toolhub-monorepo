@@ -1,4 +1,4 @@
-export function ConcreteColumnGuideArticle() {
+﻿export function ConcreteColumnGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Concrete Columns</h2>
@@ -12,8 +12,7 @@ export function ConcreteColumnGuideArticle() {
         = side² × height. Multiply by quantity, apply waste, then bags =
         ceil(ρ·V / bag size) or split V by mix parts.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the 30 cm × 3 m round example.</p>
     </article>
   );
 }
+

@@ -1,4 +1,4 @@
-export function Phq2GuideArticle() {
+﻿export function Phq2GuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what-is">What Is the PHQ-2?</h2>
@@ -32,8 +32,6 @@ export function Phq2GuideArticle() {
         If you are in distress, talk with a qualified mental health professional
         or your clinician. This page is not emergency care.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }

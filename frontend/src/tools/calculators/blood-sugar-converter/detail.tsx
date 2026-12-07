@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BloodSugarGuideArticle } from './BloodSugarGuideArticle';
 import { BLOOD_SUGAR_FAQS, BLOOD_SUGAR_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BLOOD_SUGAR_TOC_ITEMS,
   GuideArticle: BloodSugarGuideArticle,
   faqs: BLOOD_SUGAR_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

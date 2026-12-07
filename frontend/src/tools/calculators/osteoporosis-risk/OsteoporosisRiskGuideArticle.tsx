@@ -1,4 +1,4 @@
-export function OsteoporosisRiskGuideArticle() {
+﻿export function OsteoporosisRiskGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what-is">What Is the OST Score?</h2>
@@ -23,8 +23,7 @@ export function OsteoporosisRiskGuideArticle() {
         concludes evidence is insufficient for routine screening in men. Always
         interpret results with a clinician and local guidelines.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

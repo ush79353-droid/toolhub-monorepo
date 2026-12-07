@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BinaryToHexGuideArticle } from './BinaryToHexGuideArticle';
 import { BINARY_HEX_FAQS, BINARY_HEX_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BINARY_HEX_TOC_ITEMS,
   GuideArticle: BinaryToHexGuideArticle,
   faqs: BINARY_HEX_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

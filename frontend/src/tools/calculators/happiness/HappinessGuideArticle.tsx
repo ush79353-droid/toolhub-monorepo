@@ -1,4 +1,4 @@
-export function HappinessGuideArticle() {
+﻿export function HappinessGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what-is">What Is the SHS?</h2>
@@ -31,8 +31,6 @@ export function HappinessGuideArticle() {
         genetics and circumstances also matter. Use your result as reflective
         context, not as medical advice.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }

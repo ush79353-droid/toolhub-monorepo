@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BatteryLifeGuideArticle } from './BatteryLifeGuideArticle';
 import { BL_FAQS, BL_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BL_TOC_ITEMS,
   GuideArticle: BatteryLifeGuideArticle,
   faqs: BL_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

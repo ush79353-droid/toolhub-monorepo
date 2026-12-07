@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { LowercaseToUppercaseGuideArticle } from './LowercaseToUppercaseGuideArticle';
 import {
   LOWERCASE_TO_UPPERCASE_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: LOWERCASE_TO_UPPERCASE_TOC_ITEMS,
   GuideArticle: LowercaseToUppercaseGuideArticle,
   faqs: LOWERCASE_TO_UPPERCASE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

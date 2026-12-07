@@ -1,4 +1,4 @@
-export function PaceGuideArticle() {
+﻿export function PaceGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="pace-vs-speed">Pace vs Speed</h2>
@@ -22,8 +22,7 @@ export function PaceGuideArticle() {
         km/h examples; remaining bands are illustrative. Use them for orientation,
         not selection or ranking decisions.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CreditCardInterestGuideArticle } from './CreditCardInterestGuideArticle';
 import {
   CREDIT_CARD_INTEREST_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CREDIT_CARD_INTEREST_TOC_ITEMS,
   GuideArticle: CreditCardInterestGuideArticle,
   faqs: CREDIT_CARD_INTEREST_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

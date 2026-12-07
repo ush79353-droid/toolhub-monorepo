@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SalaryInflationGuideArticle } from './SalaryInflationGuideArticle';
 import {
   SALARY_INFLATION_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SALARY_INFLATION_TOC_ITEMS,
   GuideArticle: SalaryInflationGuideArticle,
   faqs: SALARY_INFLATION_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

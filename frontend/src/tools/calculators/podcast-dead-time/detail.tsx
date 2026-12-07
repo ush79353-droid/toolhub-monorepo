@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PodcastDeadTimeGuideArticle } from './PodcastDeadTimeGuideArticle';
 import {
   PODCAST_DEAD_TIME_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PODCAST_DEAD_TIME_TOC_ITEMS,
   GuideArticle: PodcastDeadTimeGuideArticle,
   faqs: PODCAST_DEAD_TIME_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

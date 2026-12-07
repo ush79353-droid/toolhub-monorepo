@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DeferredPaymentLoanGuideArticle } from './DeferredPaymentLoanGuideArticle';
 import {
   DEFERRED_PAYMENT_LOAN_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DEFERRED_PAYMENT_LOAN_TOC_ITEMS,
   GuideArticle: DeferredPaymentLoanGuideArticle,
   faqs: DEFERRED_PAYMENT_LOAN_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

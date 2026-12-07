@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ClomidOvulationGuideArticle } from './ClomidOvulationGuideArticle';
 import { CLOMID_OVULATION_FAQS, CLOMID_OVULATION_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CLOMID_OVULATION_TOC_ITEMS,
   GuideArticle: ClomidOvulationGuideArticle,
   faqs: CLOMID_OVULATION_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { HexagonQuiltGuideArticle } from './HexagonQuiltGuideArticle';
 import { HEX_QUILT_FAQS, HEX_QUILT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: HEX_QUILT_TOC_ITEMS,
   GuideArticle: HexagonQuiltGuideArticle,
   faqs: HEX_QUILT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

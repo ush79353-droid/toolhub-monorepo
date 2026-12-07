@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { TipFromNetPriceGuideArticle } from './TipFromNetPriceGuideArticle';
 import { TN_FAQS, TN_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: TN_TOC_ITEMS,
   GuideArticle: TipFromNetPriceGuideArticle,
   faqs: TN_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AgeAdjustedDDimerGuideArticle } from './AgeAdjustedDDimerGuideArticle';
 import {
   AGE_ADJUSTED_D_DIMER_FAQS,
@@ -12,5 +12,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: AGE_ADJUSTED_D_DIMER_TOC_ITEMS,
   GuideArticle: AgeAdjustedDDimerGuideArticle,
   faqs: AGE_ADJUSTED_D_DIMER_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CroreToMillionGuideArticle } from './CroreToMillionGuideArticle';
 import { CRORE_MILLION_FAQS, CRORE_MILLION_TOC_ITEMS } from './content';
 
@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CRORE_MILLION_TOC_ITEMS,
   GuideArticle: CroreToMillionGuideArticle,
   faqs: CRORE_MILLION_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DbmToWattsGuideArticle } from './DbmToWattsGuideArticle';
 import { DBM_TO_WATTS_FAQS, DBM_TO_WATTS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DBM_TO_WATTS_TOC_ITEMS,
   GuideArticle: DbmToWattsGuideArticle,
   faqs: DBM_TO_WATTS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

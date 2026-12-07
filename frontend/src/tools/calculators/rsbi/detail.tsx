@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { RsbiGuideArticle } from './RsbiGuideArticle';
 import { RSBI_FAQS, RSBI_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: RSBI_TOC_ITEMS,
   GuideArticle: RsbiGuideArticle,
   faqs: RSBI_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

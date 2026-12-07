@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ProteinCreatinineRatioGuideArticle } from './ProteinCreatinineRatioGuideArticle';
 import { PROTEIN_CREATININE_FAQS, PROTEIN_CREATININE_TOC } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PROTEIN_CREATININE_TOC,
   GuideArticle: ProteinCreatinineRatioGuideArticle,
   faqs: PROTEIN_CREATININE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

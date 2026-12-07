@@ -1,4 +1,4 @@
-export function LadderAngleGuideArticle() {
+﻿export function LadderAngleGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">How to Calculate Ladder Angle</h2>
@@ -12,8 +12,7 @@ export function LadderAngleGuideArticle() {
         α = atan(R/B), L = √(R² + B²), R = L·sin(α), B = L·cos(α). Enter any two
         values to solve the others.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the 4:1 rule.</p>
     </article>
   );
 }
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { KnotsToKphGuideArticle } from './KnotsToKphGuideArticle';
 import { KNOTS_KPH_FAQS, KNOTS_KPH_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: KNOTS_KPH_TOC_ITEMS,
   GuideArticle: KnotsToKphGuideArticle,
   faqs: KNOTS_KPH_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

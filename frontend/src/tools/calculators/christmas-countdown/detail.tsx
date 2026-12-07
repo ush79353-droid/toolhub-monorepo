@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ChristmasCountdownGuideArticle } from './ChristmasCountdownGuideArticle';
 import { CCD_FAQS, CCD_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CCD_TOC_ITEMS,
   GuideArticle: ChristmasCountdownGuideArticle,
   faqs: CCD_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

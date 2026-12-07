@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CrossStitchGuideArticle } from './CrossStitchGuideArticle';
 import { CROSS_STITCH_FAQS, CROSS_STITCH_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CROSS_STITCH_TOC_ITEMS,
   GuideArticle: CrossStitchGuideArticle,
   faqs: CROSS_STITCH_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

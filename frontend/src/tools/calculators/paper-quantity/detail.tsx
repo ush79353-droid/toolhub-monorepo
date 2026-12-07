@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PaperQuantityGuideArticle } from './PaperQuantityGuideArticle';
 import { PAPER_QUANTITY_FAQS, PAPER_QUANTITY_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PAPER_QUANTITY_TOC_ITEMS,
   GuideArticle: PaperQuantityGuideArticle,
   faqs: PAPER_QUANTITY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

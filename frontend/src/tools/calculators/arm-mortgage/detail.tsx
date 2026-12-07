@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SIDEBAR_COUNTRIES } from '@/tools/shared/sidebar-countries';
 import { ArmMortgageGuideArticle } from './ArmMortgageGuideArticle';
 import { ARM_FAQS, ARM_TOC_ITEMS } from './content';
@@ -10,8 +10,10 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ARM_TOC_ITEMS,
   GuideArticle: ArmMortgageGuideArticle,
   faqs: ARM_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: {
     title: 'Mortgage rules by country',
     countries: SIDEBAR_COUNTRIES,
   },
 };
+

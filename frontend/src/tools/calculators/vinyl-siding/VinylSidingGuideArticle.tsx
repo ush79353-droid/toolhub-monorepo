@@ -1,4 +1,4 @@
-export function VinylSidingGuideArticle() {
+﻿export function VinylSidingGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Vinyl Siding Materials</h2>
@@ -12,8 +12,7 @@ export function VinylSidingGuideArticle() {
         panels. Undersill = wall width + window widths; starter = wall width;
         J-channel follows Omni edge formulas around the wall and openings.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the waste-and-ceil panel rule.</p>
     </article>
   );
 }
+

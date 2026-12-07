@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { RuleOf72GuideArticle } from './RuleOf72GuideArticle';
 import { RULE_OF_72_FAQS, RULE_OF_72_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: RULE_OF_72_TOC_ITEMS,
   GuideArticle: RuleOf72GuideArticle,
   faqs: RULE_OF_72_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

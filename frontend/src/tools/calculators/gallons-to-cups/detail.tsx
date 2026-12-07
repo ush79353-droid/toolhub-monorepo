@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { GalToCupsGuideArticle } from './GalToCupsGuideArticle';
 import { GAL_TO_CUPS_FAQS, GAL_TO_CUPS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: GAL_TO_CUPS_TOC_ITEMS,
   GuideArticle: GalToCupsGuideArticle,
   faqs: GAL_TO_CUPS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

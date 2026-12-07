@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AgeOnOtherPlanetsGuideArticle } from './AgeOnOtherPlanetsGuideArticle';
 import { AOP_FAQS, AOP_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: AOP_TOC_ITEMS,
   GuideArticle: AgeOnOtherPlanetsGuideArticle,
   faqs: AOP_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

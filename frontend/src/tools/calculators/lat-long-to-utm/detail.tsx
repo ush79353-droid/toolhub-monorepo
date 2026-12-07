@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { LatLongToUtmGuideArticle } from './LatLongToUtmGuideArticle';
 import { LAT_LONG_TO_UTM_FAQS, LAT_LONG_TO_UTM_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: LAT_LONG_TO_UTM_TOC_ITEMS,
   GuideArticle: LatLongToUtmGuideArticle,
   faqs: LAT_LONG_TO_UTM_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { HeliumBalloonsGuideArticle } from './HeliumBalloonsGuideArticle';
 import { HELIUM_BALLOONS_FAQS, HELIUM_BALLOONS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: HELIUM_BALLOONS_TOC_ITEMS,
   GuideArticle: HeliumBalloonsGuideArticle,
   faqs: HELIUM_BALLOONS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

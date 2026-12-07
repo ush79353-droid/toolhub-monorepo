@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { LeetSpeakGuideArticle } from './LeetSpeakGuideArticle';
 import { LEET_SPEAK_FAQS, LEET_SPEAK_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: LEET_SPEAK_TOC_ITEMS,
   GuideArticle: LeetSpeakGuideArticle,
   faqs: LEET_SPEAK_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

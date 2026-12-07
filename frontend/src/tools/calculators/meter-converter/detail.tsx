@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MeterConverterGuideArticle } from './MeterConverterGuideArticle';
 import { METER_CONVERTER_FAQS, METER_CONVERTER_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: METER_CONVERTER_TOC_ITEMS,
   GuideArticle: MeterConverterGuideArticle,
   faqs: METER_CONVERTER_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

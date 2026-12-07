@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AllowableBloodLossGuideArticle } from './AllowableBloodLossGuideArticle';
 import {
   ALLOWABLE_BLOOD_LOSS_FAQS,
@@ -12,5 +12,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ALLOWABLE_BLOOD_LOSS_TOC_ITEMS,
   GuideArticle: AllowableBloodLossGuideArticle,
   faqs: ALLOWABLE_BLOOD_LOSS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

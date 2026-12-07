@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MinecraftCircleGuideArticle } from './MinecraftCircleGuideArticle';
 import { MC_FAQS, MC_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MC_TOC_ITEMS,
   GuideArticle: MinecraftCircleGuideArticle,
   faqs: MC_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

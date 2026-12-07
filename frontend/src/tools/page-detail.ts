@@ -29,6 +29,12 @@ export interface ToolPageDetail {
   tocItems: readonly TableOfContentsItem[];
   GuideArticle: ComponentType;
   faqs: readonly FAQItem[];
+  /**
+   * When true, `GuideArticle` already renders the FAQ block (with matching TOC id).
+   * When false/omitted, the shared `/tools/[slug]` shell renders `faqs` under `#faq`
+   * whenever TOC includes `{ id: 'faq' }` and `faqs` is non-empty.
+   */
+  faqsOwnedByGuide?: boolean;
   /** Optional; omitted tools render with no country-rules sidebar block. */
   countryRules?: ToolDetailSidebarCountryRules | null;
   /** Optional; only tools that pass credits show the creator and reviewer block. */

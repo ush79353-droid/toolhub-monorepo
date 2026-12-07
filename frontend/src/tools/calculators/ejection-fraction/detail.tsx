@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { EjectionFractionGuideArticle } from './EjectionFractionGuideArticle';
 import {
   EJECTION_FRACTION_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: EJECTION_FRACTION_TOC_ITEMS,
   GuideArticle: EjectionFractionGuideArticle,
   faqs: EJECTION_FRACTION_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AcresToSquareFeetGuideArticle } from './AcresToSquareFeetGuideArticle';
 import { ACRES_TO_SQUARE_FEET_FAQS, ACRES_TO_SQUARE_FEET_TOC_ITEMS } from './content';
 
@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ACRES_TO_SQUARE_FEET_TOC_ITEMS,
   GuideArticle: AcresToSquareFeetGuideArticle,
   faqs: ACRES_TO_SQUARE_FEET_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

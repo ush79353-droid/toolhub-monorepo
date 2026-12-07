@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { WordsPerMinuteGuideArticle } from './WordsPerMinuteGuideArticle';
 import { WPM_FAQS, WPM_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: WPM_TOC_ITEMS,
   GuideArticle: WordsPerMinuteGuideArticle,
   faqs: WPM_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

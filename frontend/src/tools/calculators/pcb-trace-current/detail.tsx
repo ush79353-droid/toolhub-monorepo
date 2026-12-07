@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PcbTraceCurrentGuideArticle } from './PcbTraceCurrentGuideArticle';
 import { PTC_FAQS, PTC_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PTC_TOC_ITEMS,
   GuideArticle: PcbTraceCurrentGuideArticle,
   faqs: PTC_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

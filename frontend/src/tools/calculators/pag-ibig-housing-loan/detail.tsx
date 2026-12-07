@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PagIbigHousingLoanGuideArticle } from './PagIbigHousingLoanGuideArticle';
 import { PAG_IBIG_FAQS, PAG_IBIG_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PAG_IBIG_TOC_ITEMS,
   GuideArticle: PagIbigHousingLoanGuideArticle,
   faqs: PAG_IBIG_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CpiInflationGuideArticle } from './CpiInflationGuideArticle';
 import { CPI_INFLATION_FAQS, CPI_INFLATION_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CPI_INFLATION_TOC_ITEMS,
   GuideArticle: CpiInflationGuideArticle,
   faqs: CPI_INFLATION_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

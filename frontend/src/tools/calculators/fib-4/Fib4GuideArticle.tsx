@@ -1,4 +1,4 @@
-export function Fib4GuideArticle() {
+﻿export function Fib4GuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what-is">What Is FIB-4?</h2>
@@ -18,8 +18,7 @@ export function Fib4GuideArticle() {
         discussions, with an indeterminate middle range. Performance is often
         described as strongest between ages ~35–65.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for calculation details.</p>
     </article>
   );
 }
+

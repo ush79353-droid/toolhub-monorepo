@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { TRIR_FAQS, TRIR_TOC_ITEMS } from './content';
 import { TrirGuideArticle } from './TrirGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: TRIR_TOC_ITEMS,
   GuideArticle: TrirGuideArticle,
   faqs: TRIR_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

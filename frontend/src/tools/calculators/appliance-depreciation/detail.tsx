@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ApplianceDepreciationGuideArticle } from './ApplianceDepreciationGuideArticle';
 import { APPLIANCE_DEP_FAQS, APPLIANCE_DEP_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: APPLIANCE_DEP_TOC_ITEMS,
   GuideArticle: ApplianceDepreciationGuideArticle,
   faqs: APPLIANCE_DEP_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

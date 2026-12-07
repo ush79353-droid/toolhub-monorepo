@@ -1,4 +1,4 @@
-export function ChildPughGuideArticle() {
+﻿export function ChildPughGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what-is">What Is Child–Pugh?</h2>
@@ -17,8 +17,7 @@ export function ChildPughGuideArticle() {
         survival percentages on educational pages are cohort estimates, not
         predictions for an individual patient.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for calculation details.</p>
     </article>
   );
 }
+

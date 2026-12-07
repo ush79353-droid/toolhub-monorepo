@@ -1,4 +1,4 @@
-export function TaperGuideArticle() {
+﻿export function TaperGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Taper Geometry</h2>
@@ -10,8 +10,7 @@ export function TaperGuideArticle() {
       <p>
         Taper ratio T = (D₁ − Dₛ) / Tₗ. Half-angle θ = arctan((D₁ − Dₛ)/(2·Tₗ)).
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { FlagGuideArticle } from './FlagGuideArticle';
 import { FLAG_FAQS, FLAG_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FLAG_TOC_ITEMS,
   GuideArticle: FlagGuideArticle,
   faqs: FLAG_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

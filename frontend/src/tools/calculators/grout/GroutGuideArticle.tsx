@@ -1,4 +1,4 @@
-export function GroutGuideArticle() {
+﻿export function GroutGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Grout</h2>
@@ -13,8 +13,7 @@ export function GroutGuideArticle() {
         weight = volume × density × dry material %. Bags = ceil(dry weight /
         bag weight).
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the Omni ratio method.</p>
     </article>
   );
 }
+

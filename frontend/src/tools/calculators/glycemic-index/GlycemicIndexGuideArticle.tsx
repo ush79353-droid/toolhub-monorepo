@@ -36,13 +36,6 @@ export function GlycemicIndexGuideArticle() {
           <li>Reload calculator to clear selections.</li>
         </ol>
       </section>
-
-      <section id="faq" className="scroll-mt-24 space-y-3">
-        <h2 className="text-xl font-semibold tracking-tight">FAQ</h2>
-        <p className="text-muted-foreground">
-          Coverage limits and GI vs GL are covered in the FAQ below.
-        </p>
-      </section>
     </div>
   );
 }

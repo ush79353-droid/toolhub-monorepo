@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { QuiltGuideArticle } from './QuiltGuideArticle';
 import { QUILT_FAQS, QUILT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: QUILT_TOC_ITEMS,
   GuideArticle: QuiltGuideArticle,
   faqs: QUILT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PegRatioGuideArticle } from './PegRatioGuideArticle';
 import { PEG_FAQS, PEG_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PEG_TOC_ITEMS,
   GuideArticle: PegRatioGuideArticle,
   faqs: PEG_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

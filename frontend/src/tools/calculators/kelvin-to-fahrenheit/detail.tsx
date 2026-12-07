@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { KelvinToFahrenheitGuideArticle } from './KelvinToFahrenheitGuideArticle';
 import {
   KELVIN_TO_FAHRENHEIT_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: KELVIN_TO_FAHRENHEIT_TOC_ITEMS,
   GuideArticle: KelvinToFahrenheitGuideArticle,
   faqs: KELVIN_TO_FAHRENHEIT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

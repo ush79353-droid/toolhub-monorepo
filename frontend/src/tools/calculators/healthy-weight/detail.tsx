@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { HealthyWeightGuideArticle } from './HealthyWeightGuideArticle';
 import { HEALTHY_WEIGHT_FAQS, HEALTHY_WEIGHT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: HEALTHY_WEIGHT_TOC_ITEMS,
   GuideArticle: HealthyWeightGuideArticle,
   faqs: HEALTHY_WEIGHT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MacroGuideArticle } from './MacroGuideArticle';
 import { MACRO_FAQS, MACRO_TOC } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MACRO_TOC,
   GuideArticle: MacroGuideArticle,
   faqs: MACRO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

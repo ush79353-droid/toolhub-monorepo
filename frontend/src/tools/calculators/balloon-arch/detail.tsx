@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BalloonArchGuideArticle } from './BalloonArchGuideArticle';
 import { BALLOON_ARCH_FAQS, BALLOON_ARCH_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BALLOON_ARCH_TOC_ITEMS,
   GuideArticle: BalloonArchGuideArticle,
   faqs: BALLOON_ARCH_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

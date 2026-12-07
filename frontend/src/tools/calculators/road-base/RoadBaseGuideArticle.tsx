@@ -1,4 +1,4 @@
-export function RoadBaseGuideArticle() {
+﻿export function RoadBaseGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Road base</h2>
@@ -11,8 +11,7 @@ export function RoadBaseGuideArticle() {
         Area = L×W. Volume = area×depth. Tonnes = volume×density/1000. Add
         compression % to the tonnage. Cost uses the selected price basis only.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the Omni cubic-yard weight example.</p>
     </article>
   );
 }
+

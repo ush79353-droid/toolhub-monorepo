@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { HashIdentifierGuideArticle } from './HashIdentifierGuideArticle';
 import { HI_FAQS, HI_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: HI_TOC_ITEMS,
   GuideArticle: HashIdentifierGuideArticle,
   faqs: HI_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

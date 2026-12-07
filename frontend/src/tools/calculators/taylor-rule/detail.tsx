@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { TaylorRuleGuideArticle } from './TaylorRuleGuideArticle';
 import { TAYLOR_RULE_FAQS, TAYLOR_RULE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: TAYLOR_RULE_TOC_ITEMS,
   GuideArticle: TaylorRuleGuideArticle,
   faqs: TAYLOR_RULE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

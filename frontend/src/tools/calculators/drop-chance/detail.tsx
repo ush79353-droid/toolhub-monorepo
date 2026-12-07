@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DropChanceGuideArticle } from './DropChanceGuideArticle';
 import { DROP_FAQS, DROP_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DROP_TOC_ITEMS,
   GuideArticle: DropChanceGuideArticle,
   faqs: DROP_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DsoGuideArticle } from './DsoGuideArticle';
 import { DSO_FAQS, DSO_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DSO_TOC_ITEMS,
   GuideArticle: DsoGuideArticle,
   faqs: DSO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

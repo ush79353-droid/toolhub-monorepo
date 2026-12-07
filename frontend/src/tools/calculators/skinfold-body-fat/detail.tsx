@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SkinfoldBodyFatGuideArticle } from './SkinfoldBodyFatGuideArticle';
 import { SKINFOLD_FAQS, SKINFOLD_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SKINFOLD_TOC_ITEMS,
   GuideArticle: SkinfoldBodyFatGuideArticle,
   faqs: SKINFOLD_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

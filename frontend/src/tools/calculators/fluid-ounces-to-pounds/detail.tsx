@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { FlOzToLbGuideArticle } from './FlOzToLbGuideArticle';
 import { FL_OZ_TO_LB_FAQS, FL_OZ_TO_LB_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FL_OZ_TO_LB_TOC_ITEMS,
   GuideArticle: FlOzToLbGuideArticle,
   faqs: FL_OZ_TO_LB_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

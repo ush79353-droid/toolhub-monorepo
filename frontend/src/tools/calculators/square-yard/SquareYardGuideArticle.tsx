@@ -1,4 +1,4 @@
-export function SquareYardGuideArticle() {
+﻿export function SquareYardGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Square Yards</h2>
@@ -12,8 +12,7 @@ export function SquareYardGuideArticle() {
         area×(area material + area labor) + perimeter×(border material + border
         labor).
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

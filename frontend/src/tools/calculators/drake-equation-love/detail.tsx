@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DrakeLoveGuideArticle } from './DrakeLoveGuideArticle';
 import { DRAKE_LOVE_FAQS, DRAKE_LOVE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DRAKE_LOVE_TOC_ITEMS,
   GuideArticle: DrakeLoveGuideArticle,
   faqs: DRAKE_LOVE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

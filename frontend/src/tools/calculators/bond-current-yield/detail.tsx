@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BondCurrentYieldGuideArticle } from './BondCurrentYieldGuideArticle';
 import {
   BOND_CURRENT_YIELD_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BOND_CURRENT_YIELD_TOC_ITEMS,
   GuideArticle: BondCurrentYieldGuideArticle,
   faqs: BOND_CURRENT_YIELD_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

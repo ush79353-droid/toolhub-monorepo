@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CapRateGuideArticle } from './CapRateGuideArticle';
 import { CAP_RATE_FAQS, CAP_RATE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CAP_RATE_TOC_ITEMS,
   GuideArticle: CapRateGuideArticle,
   faqs: CAP_RATE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

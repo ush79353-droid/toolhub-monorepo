@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { StimulusCheck40kGuideArticle } from './StimulusCheck40kGuideArticle';
 import { STIMULUS_40K_FAQS, STIMULUS_40K_TOC_ITEMS } from './content';
 
@@ -9,4 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: STIMULUS_40K_TOC_ITEMS,
   GuideArticle: StimulusCheck40kGuideArticle,
   faqs: STIMULUS_40K_FAQS,
+  faqsOwnedByGuide: true,
 };
+

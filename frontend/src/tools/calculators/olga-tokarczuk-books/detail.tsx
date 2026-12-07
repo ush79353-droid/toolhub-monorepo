@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { OlgaTokarczukBooksGuideArticle } from './OlgaTokarczukBooksGuideArticle';
 import { OT_FAQS, OT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: OT_TOC_ITEMS,
   GuideArticle: OlgaTokarczukBooksGuideArticle,
   faqs: OT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

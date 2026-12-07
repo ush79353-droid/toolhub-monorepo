@@ -1,4 +1,4 @@
-export function NoisePollutionGuideArticle() {
+﻿export function NoisePollutionGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what-is">What Is Maximal Noise Exposure Time?</h2>
@@ -21,8 +21,7 @@ export function NoisePollutionGuideArticle() {
         frameworks (including OSHA) require separate assessment. The estimate
         does not guarantee that hearing injury will not occur.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

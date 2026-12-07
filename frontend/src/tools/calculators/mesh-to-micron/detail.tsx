@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MeshToMicronGuideArticle } from './MeshToMicronGuideArticle';
 import { MESH_TO_MICRON_FAQS, MESH_TO_MICRON_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MESH_TO_MICRON_TOC_ITEMS,
   GuideArticle: MeshToMicronGuideArticle,
   faqs: MESH_TO_MICRON_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

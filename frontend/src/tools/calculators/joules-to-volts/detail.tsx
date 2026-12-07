@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { JoulesToVoltsGuideArticle } from './JoulesToVoltsGuideArticle';
 import { JOULES_TO_VOLTS_FAQS, JOULES_TO_VOLTS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: JOULES_TO_VOLTS_TOC_ITEMS,
   GuideArticle: JoulesToVoltsGuideArticle,
   faqs: JOULES_TO_VOLTS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

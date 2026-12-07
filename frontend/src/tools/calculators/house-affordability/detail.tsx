@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { HouseAffordabilityGuideArticle } from './HouseAffordabilityGuideArticle';
 import {
   HOUSE_AFFORDABILITY_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: HOUSE_AFFORDABILITY_TOC_ITEMS,
   GuideArticle: HouseAffordabilityGuideArticle,
   faqs: HOUSE_AFFORDABILITY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

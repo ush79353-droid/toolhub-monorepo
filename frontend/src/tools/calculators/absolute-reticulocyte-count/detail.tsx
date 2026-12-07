@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AbsoluteReticulocyteCountGuideArticle } from './AbsoluteReticulocyteCountGuideArticle';
 import {
   ABSOLUTE_RETICULOCYTE_COUNT_FAQS,
@@ -12,5 +12,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ABSOLUTE_RETICULOCYTE_COUNT_TOC_ITEMS,
   GuideArticle: AbsoluteReticulocyteCountGuideArticle,
   faqs: ABSOLUTE_RETICULOCYTE_COUNT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

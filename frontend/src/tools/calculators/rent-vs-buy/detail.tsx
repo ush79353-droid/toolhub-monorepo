@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { RentVsBuyGuideArticle } from './RentVsBuyGuideArticle';
 import { RENT_VS_BUY_FAQS, RENT_VS_BUY_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: RENT_VS_BUY_TOC_ITEMS,
   GuideArticle: RentVsBuyGuideArticle,
   faqs: RENT_VS_BUY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

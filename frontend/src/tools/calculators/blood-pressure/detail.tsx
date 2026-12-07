@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BloodPressureGuideArticle } from './BloodPressureGuideArticle';
 import { BLOOD_PRESSURE_FAQS, BLOOD_PRESSURE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BLOOD_PRESSURE_TOC_ITEMS,
   GuideArticle: BloodPressureGuideArticle,
   faqs: BLOOD_PRESSURE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

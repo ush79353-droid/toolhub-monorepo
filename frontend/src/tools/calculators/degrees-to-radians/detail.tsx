@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DegreesToRadiansGuideArticle } from './DegreesToRadiansGuideArticle';
 import { DEGREES_TO_RADIANS_FAQS, DEGREES_TO_RADIANS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DEGREES_TO_RADIANS_TOC_ITEMS,
   GuideArticle: DegreesToRadiansGuideArticle,
   faqs: DEGREES_TO_RADIANS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

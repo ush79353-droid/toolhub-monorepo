@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { TorqueToHpGuideArticle } from './TorqueToHpGuideArticle';
 import { TORQUE_TO_HP_FAQS, TORQUE_TO_HP_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: TORQUE_TO_HP_TOC_ITEMS,
   GuideArticle: TorqueToHpGuideArticle,
   faqs: TORQUE_TO_HP_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

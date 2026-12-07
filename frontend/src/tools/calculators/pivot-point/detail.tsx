@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PivotPointGuideArticle } from './PivotPointGuideArticle';
 import { PP_FAQS, PP_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PP_TOC_ITEMS,
   GuideArticle: PivotPointGuideArticle,
   faqs: PP_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { UsIncomePercentileGuideArticle } from './UsIncomePercentileGuideArticle';
 import {
   US_INCOME_PERCENTILE_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: US_INCOME_PERCENTILE_TOC_ITEMS,
   GuideArticle: UsIncomePercentileGuideArticle,
   faqs: US_INCOME_PERCENTILE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

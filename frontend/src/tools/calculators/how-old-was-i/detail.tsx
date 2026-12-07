@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { HowOldWasIGuideArticle } from './HowOldWasIGuideArticle';
 import { HOWI_FAQS, HOWI_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: HOWI_TOC_ITEMS,
   GuideArticle: HowOldWasIGuideArticle,
   faqs: HOWI_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

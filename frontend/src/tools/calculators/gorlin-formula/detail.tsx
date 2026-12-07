@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { GorlinFormulaGuideArticle } from './GorlinFormulaGuideArticle';
 import { GORLIN_FAQS, GORLIN_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: GORLIN_TOC_ITEMS,
   GuideArticle: GorlinFormulaGuideArticle,
   faqs: GORLIN_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

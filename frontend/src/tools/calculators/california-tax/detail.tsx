@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CaliforniaTaxGuideArticle } from './CaliforniaTaxGuideArticle';
 import { CALIFORNIA_TAX_FAQS, CALIFORNIA_TAX_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CALIFORNIA_TAX_TOC_ITEMS,
   GuideArticle: CaliforniaTaxGuideArticle,
   faqs: CALIFORNIA_TAX_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

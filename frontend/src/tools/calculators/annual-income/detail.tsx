@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AnnualIncomeGuideArticle } from './AnnualIncomeGuideArticle';
 import { ANNUAL_INCOME_FAQS, ANNUAL_INCOME_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ANNUAL_INCOME_TOC_ITEMS,
   GuideArticle: AnnualIncomeGuideArticle,
   faqs: ANNUAL_INCOME_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

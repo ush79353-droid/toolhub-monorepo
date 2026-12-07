@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AverageVariableCostGuideArticle } from './AverageVariableCostGuideArticle';
 import { AVC_FAQS, AVC_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: AVC_TOC_ITEMS,
   GuideArticle: AverageVariableCostGuideArticle,
   faqs: AVC_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

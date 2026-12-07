@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { FicaTaxGuideArticle } from './FicaTaxGuideArticle';
 import { FICA_FAQS, FICA_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FICA_TOC_ITEMS,
   GuideArticle: FicaTaxGuideArticle,
   faqs: FICA_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

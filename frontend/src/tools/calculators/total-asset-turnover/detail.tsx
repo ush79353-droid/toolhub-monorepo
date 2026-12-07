@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { TotalAssetTurnoverGuideArticle } from './TotalAssetTurnoverGuideArticle';
 import {
   TOTAL_ASSET_TURNOVER_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: TOTAL_ASSET_TURNOVER_TOC_ITEMS,
   GuideArticle: TotalAssetTurnoverGuideArticle,
   faqs: TOTAL_ASSET_TURNOVER_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

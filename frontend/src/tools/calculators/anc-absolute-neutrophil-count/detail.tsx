@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AncAbsoluteNeutrophilCountGuideArticle } from './AncAbsoluteNeutrophilCountGuideArticle';
 import {
   ANC_ABSOLUTE_NEUTROPHIL_COUNT_FAQS,
@@ -12,5 +12,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ANC_ABSOLUTE_NEUTROPHIL_COUNT_TOC_ITEMS,
   GuideArticle: AncAbsoluteNeutrophilCountGuideArticle,
   faqs: ANC_ABSOLUTE_NEUTROPHIL_COUNT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

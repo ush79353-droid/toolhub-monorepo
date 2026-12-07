@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { WheelHorsepowerGuideArticle } from './WheelHorsepowerGuideArticle';
 import { WHP_FAQS, WHP_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: WHP_TOC_ITEMS,
   GuideArticle: WheelHorsepowerGuideArticle,
   faqs: WHP_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

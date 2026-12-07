@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PriceElasticityOfDemandGuideArticle } from './PriceElasticityOfDemandGuideArticle';
 import {
   PRICE_ELASTICITY_OF_DEMAND_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PRICE_ELASTICITY_OF_DEMAND_TOC_ITEMS,
   GuideArticle: PriceElasticityOfDemandGuideArticle,
   faqs: PRICE_ELASTICITY_OF_DEMAND_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

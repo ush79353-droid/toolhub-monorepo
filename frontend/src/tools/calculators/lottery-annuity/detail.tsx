@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { LotteryAnnuityGuideArticle } from './LotteryAnnuityGuideArticle';
 import { LOTTERY_ANNUITY_FAQS, LOTTERY_ANNUITY_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: LOTTERY_ANNUITY_TOC_ITEMS,
   GuideArticle: LotteryAnnuityGuideArticle,
   faqs: LOTTERY_ANNUITY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

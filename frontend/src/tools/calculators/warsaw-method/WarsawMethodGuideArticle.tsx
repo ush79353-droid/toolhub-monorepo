@@ -25,10 +25,6 @@ export function WarsawMethodGuideArticle() {
           materials; Omni Warsaw Method calculator.
         </p>
       </section>
-      <section id="faq" className="scroll-mt-24 space-y-3">
-        <h2 className="text-xl font-semibold tracking-tight">FAQ</h2>
-        <p className="text-muted-foreground">See the FAQ list below.</p>
-      </section>
     </div>
   );
 }

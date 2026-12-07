@@ -1,4 +1,4 @@
-export function ShiplapGuideArticle() {
+﻿export function ShiplapGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Shiplap Coverage</h2>
@@ -11,8 +11,7 @@ export function ShiplapGuideArticle() {
         Project area = wall area − openings. Board area = board width × length.
         Boards = ceil(project area / board area), with optional waste.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

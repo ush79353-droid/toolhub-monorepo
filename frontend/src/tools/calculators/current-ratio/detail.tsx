@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CurrentRatioGuideArticle } from './CurrentRatioGuideArticle';
 import { CR_FAQS, CR_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CR_TOC_ITEMS,
   GuideArticle: CurrentRatioGuideArticle,
   faqs: CR_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CashFlowToDebtRatioGuideArticle } from './CashFlowToDebtRatioGuideArticle';
 import {
   CASH_FLOW_TO_DEBT_RATIO_FAQS,
@@ -12,5 +12,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CASH_FLOW_TO_DEBT_RATIO_TOC_ITEMS,
   GuideArticle: CashFlowToDebtRatioGuideArticle,
   faqs: CASH_FLOW_TO_DEBT_RATIO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

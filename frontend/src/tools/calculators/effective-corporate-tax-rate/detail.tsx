@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { EffectiveCorporateTaxRateGuideArticle } from './EffectiveCorporateTaxRateGuideArticle';
 import {
   EFFECTIVE_CORPORATE_TAX_RATE_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: EFFECTIVE_CORPORATE_TAX_RATE_TOC_ITEMS,
   GuideArticle: EffectiveCorporateTaxRateGuideArticle,
   faqs: EFFECTIVE_CORPORATE_TAX_RATE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

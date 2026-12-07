@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { EbtGuideArticle } from './EbtGuideArticle';
 import { EBT_FAQS, EBT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: EBT_TOC_ITEMS,
   GuideArticle: EbtGuideArticle,
   faqs: EBT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { RatePressureProductGuideArticle } from './RatePressureProductGuideArticle';
 import {
   RATE_PRESSURE_PRODUCT_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: RATE_PRESSURE_PRODUCT_TOC_ITEMS,
   GuideArticle: RatePressureProductGuideArticle,
   faqs: RATE_PRESSURE_PRODUCT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

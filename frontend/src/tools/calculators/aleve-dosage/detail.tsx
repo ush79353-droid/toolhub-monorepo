@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AleveDosageGuideArticle } from './AleveDosageGuideArticle';
 import { ALEVE_DOSAGE_FAQS, ALEVE_DOSAGE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ALEVE_DOSAGE_TOC_ITEMS,
   GuideArticle: AleveDosageGuideArticle,
   faqs: ALEVE_DOSAGE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

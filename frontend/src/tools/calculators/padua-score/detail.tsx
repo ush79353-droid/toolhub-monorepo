@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PaduaScoreGuideArticle } from './PaduaScoreGuideArticle';
 import { PADUA_FAQS, PADUA_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PADUA_TOC_ITEMS,
   GuideArticle: PaduaScoreGuideArticle,
   faqs: PADUA_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

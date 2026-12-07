@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { GALLONS_TO_POUNDS_FAQS, GALLONS_TO_POUNDS_TOC_ITEMS } from './content';
 import { GallonsToPoundsGuideArticle } from './GallonsToPoundsGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: GALLONS_TO_POUNDS_TOC_ITEMS,
   GuideArticle: GallonsToPoundsGuideArticle,
   faqs: GALLONS_TO_POUNDS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

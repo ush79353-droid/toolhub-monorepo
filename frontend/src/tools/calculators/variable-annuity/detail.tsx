@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { VariableAnnuityGuideArticle } from './VariableAnnuityGuideArticle';
 import { VARIABLE_ANNUITY_FAQS, VARIABLE_ANNUITY_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: VARIABLE_ANNUITY_TOC_ITEMS,
   GuideArticle: VariableAnnuityGuideArticle,
   faqs: VARIABLE_ANNUITY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

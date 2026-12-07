@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CltvGuideArticle } from './CltvGuideArticle';
 import { CLTV_FAQS, CLTV_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CLTV_TOC_ITEMS,
   GuideArticle: CltvGuideArticle,
   faqs: CLTV_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

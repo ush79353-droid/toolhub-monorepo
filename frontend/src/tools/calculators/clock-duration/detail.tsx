@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ClockDurationGuideArticle } from './ClockDurationGuideArticle';
 import { CLOCK_DURATION_FAQS, CLOCK_DURATION_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CLOCK_DURATION_TOC_ITEMS,
   GuideArticle: ClockDurationGuideArticle,
   faqs: CLOCK_DURATION_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

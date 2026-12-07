@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { InterestOnlyMortgageGuideArticle } from './InterestOnlyMortgageGuideArticle';
 import {
   INTEREST_ONLY_MORTGAGE_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: INTEREST_ONLY_MORTGAGE_TOC_ITEMS,
   GuideArticle: InterestOnlyMortgageGuideArticle,
   faqs: INTEREST_ONLY_MORTGAGE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

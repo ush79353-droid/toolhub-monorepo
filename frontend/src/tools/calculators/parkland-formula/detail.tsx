@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ParklandFormulaGuideArticle } from './ParklandFormulaGuideArticle';
 import { PARKLAND_FAQS, PARKLAND_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PARKLAND_TOC_ITEMS,
   GuideArticle: ParklandFormulaGuideArticle,
   faqs: PARKLAND_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

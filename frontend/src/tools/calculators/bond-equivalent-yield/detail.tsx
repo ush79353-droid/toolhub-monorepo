@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BondEquivalentYieldGuideArticle } from './BondEquivalentYieldGuideArticle';
 import {
   BOND_EQUIVALENT_YIELD_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BOND_EQUIVALENT_YIELD_TOC_ITEMS,
   GuideArticle: BondEquivalentYieldGuideArticle,
   faqs: BOND_EQUIVALENT_YIELD_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BeachPriceIndexGuideArticle } from './BeachPriceIndexGuideArticle';
 import { BEACH_PRICE_FAQS, BEACH_PRICE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BEACH_PRICE_TOC_ITEMS,
   GuideArticle: BeachPriceIndexGuideArticle,
   faqs: BEACH_PRICE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

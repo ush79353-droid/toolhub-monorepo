@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AngstromToNmGuideArticle } from './AngstromToNmGuideArticle';
 import { ANGSTROM_TO_NM_FAQS, ANGSTROM_TO_NM_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ANGSTROM_TO_NM_TOC_ITEMS,
   GuideArticle: AngstromToNmGuideArticle,
   faqs: ANGSTROM_TO_NM_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

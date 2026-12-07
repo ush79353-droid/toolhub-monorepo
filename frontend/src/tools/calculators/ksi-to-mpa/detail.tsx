@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { KsiToMpaGuideArticle } from './KsiToMpaGuideArticle';
 import { KSI_TO_MPA_FAQS, KSI_TO_MPA_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: KSI_TO_MPA_TOC_ITEMS,
   GuideArticle: KsiToMpaGuideArticle,
   faqs: KSI_TO_MPA_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

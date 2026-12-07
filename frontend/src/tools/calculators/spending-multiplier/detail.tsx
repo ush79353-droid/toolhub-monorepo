@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SpendingMultiplierGuideArticle } from './SpendingMultiplierGuideArticle';
 import {
   SPENDING_MULTIPLIER_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SPENDING_MULTIPLIER_TOC_ITEMS,
   GuideArticle: SpendingMultiplierGuideArticle,
   faqs: SPENDING_MULTIPLIER_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

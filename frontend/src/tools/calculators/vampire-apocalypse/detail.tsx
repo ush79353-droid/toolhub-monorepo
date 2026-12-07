@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { VampireApocalypseGuideArticle } from './VampireApocalypseGuideArticle';
 import { VAMPIRE_FAQS, VAMPIRE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: VAMPIRE_TOC_ITEMS,
   GuideArticle: VampireApocalypseGuideArticle,
   faqs: VAMPIRE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

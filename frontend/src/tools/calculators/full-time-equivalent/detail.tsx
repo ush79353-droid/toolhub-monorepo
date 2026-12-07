@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { FullTimeEquivalentGuideArticle } from './FullTimeEquivalentGuideArticle';
 import { FTE_FAQS, FTE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FTE_TOC_ITEMS,
   GuideArticle: FullTimeEquivalentGuideArticle,
   faqs: FTE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

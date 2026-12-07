@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BodySurfaceAreaGuideArticle } from './BodySurfaceAreaGuideArticle';
 import {
   BODY_SURFACE_AREA_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BODY_SURFACE_AREA_TOC_ITEMS,
   GuideArticle: BodySurfaceAreaGuideArticle,
   faqs: BODY_SURFACE_AREA_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

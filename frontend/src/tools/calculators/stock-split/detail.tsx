@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { StockSplitGuideArticle } from './StockSplitGuideArticle';
 import { STOCK_SPLIT_FAQS, STOCK_SPLIT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: STOCK_SPLIT_TOC_ITEMS,
   GuideArticle: StockSplitGuideArticle,
   faqs: STOCK_SPLIT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

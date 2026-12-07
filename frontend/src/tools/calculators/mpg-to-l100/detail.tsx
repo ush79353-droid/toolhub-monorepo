@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MpgToL100GuideArticle } from './MpgToL100GuideArticle';
 import { MPG_FAQS, MPG_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MPG_TOC_ITEMS,
   GuideArticle: MpgToL100GuideArticle,
   faqs: MPG_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

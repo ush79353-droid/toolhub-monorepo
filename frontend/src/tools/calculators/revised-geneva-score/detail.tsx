@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { RevisedGenevaGuideArticle } from './RevisedGenevaGuideArticle';
 import { REVISED_GENEVA_FAQS, REVISED_GENEVA_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: REVISED_GENEVA_TOC_ITEMS,
   GuideArticle: RevisedGenevaGuideArticle,
   faqs: REVISED_GENEVA_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

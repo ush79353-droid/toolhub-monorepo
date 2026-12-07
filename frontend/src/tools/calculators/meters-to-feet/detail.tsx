@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MetersToFeetGuideArticle } from './MetersToFeetGuideArticle';
 import { METERS_TO_FEET_FAQS, METERS_TO_FEET_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: METERS_TO_FEET_TOC_ITEMS,
   GuideArticle: MetersToFeetGuideArticle,
   faqs: METERS_TO_FEET_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

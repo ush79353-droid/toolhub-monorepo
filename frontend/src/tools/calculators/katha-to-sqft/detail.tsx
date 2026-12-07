@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { KathaToSqftGuideArticle } from './KathaToSqftGuideArticle';
 import { KATHA_TO_SQFT_FAQS, KATHA_TO_SQFT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: KATHA_TO_SQFT_TOC_ITEMS,
   GuideArticle: KathaToSqftGuideArticle,
   faqs: KATHA_TO_SQFT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

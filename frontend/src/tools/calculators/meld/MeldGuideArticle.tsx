@@ -1,4 +1,4 @@
-export function MeldGuideArticle() {
+﻿export function MeldGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what-is">What Is MELD?</h2>
@@ -17,8 +17,7 @@ export function MeldGuideArticle() {
         Current US OPTN allocation uses MELD 3.0 with additional variables and
         policy rules. Do not use this page for listing priority decisions.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for allocation and mortality caveats.</p>
     </article>
   );
 }
+

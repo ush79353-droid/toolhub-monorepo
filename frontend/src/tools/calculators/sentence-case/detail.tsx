@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SentenceCaseGuideArticle } from './SentenceCaseGuideArticle';
 import { SC_FAQS, SC_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SC_TOC_ITEMS,
   GuideArticle: SentenceCaseGuideArticle,
   faqs: SC_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

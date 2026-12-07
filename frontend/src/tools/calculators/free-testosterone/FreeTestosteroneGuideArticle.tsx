@@ -35,14 +35,6 @@ export function FreeTestosteroneGuideArticle() {
           <li>Reload calculator to restore defaults.</li>
         </ol>
       </section>
-
-      <section id="faq" className="scroll-mt-24 space-y-3">
-        <h2 className="text-xl font-semibold tracking-tight">FAQ</h2>
-        <p className="text-muted-foreground">
-          Assay vs calculation and bioavailable definitions are covered in the
-          FAQ below.
-        </p>
-      </section>
     </div>
   );
 }

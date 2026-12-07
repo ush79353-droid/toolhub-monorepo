@@ -1,4 +1,4 @@
-export function StairCarpetGuideArticle() {
+﻿export function StairCarpetGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Stair Carpet</h2>
@@ -12,8 +12,7 @@ export function StairCarpetGuideArticle() {
         nosing, replace rise with the per-step nosing path V. Width = stair
         width + extra width. Area uses centimetres converted to m².
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

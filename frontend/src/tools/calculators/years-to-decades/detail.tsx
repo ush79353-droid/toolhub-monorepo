@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { YearsToDecadesGuideArticle } from './YearsToDecadesGuideArticle';
 import { YEARS_DECADES_FAQS, YEARS_DECADES_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: YEARS_DECADES_TOC_ITEMS,
   GuideArticle: YearsToDecadesGuideArticle,
   faqs: YEARS_DECADES_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

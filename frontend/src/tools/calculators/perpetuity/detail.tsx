@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PerpetuityGuideArticle } from './PerpetuityGuideArticle';
 import { PERPETUITY_FAQS, PERPETUITY_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PERPETUITY_TOC_ITEMS,
   GuideArticle: PerpetuityGuideArticle,
   faqs: PERPETUITY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

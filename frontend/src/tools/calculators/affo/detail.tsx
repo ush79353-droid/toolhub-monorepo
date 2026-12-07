@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AFFOGuideArticle } from './AFFOGuideArticle';
 import { AFFO_FAQS, AFFO_TOC_ITEMS } from './content';
 
@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: AFFO_TOC_ITEMS,
   GuideArticle: AFFOGuideArticle,
   faqs: AFFO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

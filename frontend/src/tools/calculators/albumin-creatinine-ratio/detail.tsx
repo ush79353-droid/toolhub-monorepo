@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AlbuminCreatinineRatioGuideArticle } from './AlbuminCreatinineRatioGuideArticle';
 import {
   ALBUMIN_CREATININE_RATIO_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ALBUMIN_CREATININE_RATIO_TOC_ITEMS,
   GuideArticle: AlbuminCreatinineRatioGuideArticle,
   faqs: ALBUMIN_CREATININE_RATIO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

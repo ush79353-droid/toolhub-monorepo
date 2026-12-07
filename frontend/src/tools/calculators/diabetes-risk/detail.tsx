@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DiabetesRiskGuideArticle } from './DiabetesRiskGuideArticle';
 import { DIABETES_RISK_FAQS, DIABETES_RISK_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DIABETES_RISK_TOC_ITEMS,
   GuideArticle: DiabetesRiskGuideArticle,
   faqs: DIABETES_RISK_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

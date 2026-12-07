@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { EcgHeartRateGuideArticle } from './EcgHeartRateGuideArticle';
 import { ECG_HR_FAQS, ECG_HR_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ECG_HR_TOC_ITEMS,
   GuideArticle: EcgHeartRateGuideArticle,
   faqs: ECG_HR_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

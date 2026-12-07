@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DiaperGuideArticle } from './DiaperGuideArticle';
 import { DIAPER_FAQS, DIAPER_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DIAPER_TOC_ITEMS,
   GuideArticle: DiaperGuideArticle,
   faqs: DIAPER_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DeskHeightGuideArticle } from './DeskHeightGuideArticle';
 import { DESK_HEIGHT_FAQS, DESK_HEIGHT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DESK_HEIGHT_TOC_ITEMS,
   GuideArticle: DeskHeightGuideArticle,
   faqs: DESK_HEIGHT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

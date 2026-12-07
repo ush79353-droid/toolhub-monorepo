@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { GramToLiterGuideArticle } from './GramToLiterGuideArticle';
 import { GRAM_TO_LITER_FAQS, GRAM_TO_LITER_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: GRAM_TO_LITER_TOC_ITEMS,
   GuideArticle: GramToLiterGuideArticle,
   faqs: GRAM_TO_LITER_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

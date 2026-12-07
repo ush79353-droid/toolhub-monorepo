@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { LeapYearGuideArticle } from './LeapYearGuideArticle';
 import { LY_FAQS, LY_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: LY_TOC_ITEMS,
   GuideArticle: LeapYearGuideArticle,
   faqs: LY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

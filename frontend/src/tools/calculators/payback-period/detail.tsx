@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PaybackPeriodGuideArticle } from './PaybackPeriodGuideArticle';
 import { PAYBACK_FAQS, PAYBACK_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PAYBACK_TOC_ITEMS,
   GuideArticle: PaybackPeriodGuideArticle,
   faqs: PAYBACK_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

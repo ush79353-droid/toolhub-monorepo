@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BoldTextGuideArticle } from './BoldTextGuideArticle';
 import { BOLD_TEXT_FAQS, BOLD_TEXT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BOLD_TEXT_TOC_ITEMS,
   GuideArticle: BoldTextGuideArticle,
   faqs: BOLD_TEXT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

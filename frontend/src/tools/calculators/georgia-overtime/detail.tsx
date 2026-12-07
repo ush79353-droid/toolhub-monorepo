@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { GeorgiaOvertimeGuideArticle } from './GeorgiaOvertimeGuideArticle';
 import {
   GEORGIA_OVERTIME_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: GEORGIA_OVERTIME_TOC_ITEMS,
   GuideArticle: GeorgiaOvertimeGuideArticle,
   faqs: GEORGIA_OVERTIME_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

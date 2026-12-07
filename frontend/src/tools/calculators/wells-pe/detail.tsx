@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { WellsPeGuideArticle } from './WellsPeGuideArticle';
 import { WELLS_PE_FAQS, WELLS_PE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: WELLS_PE_TOC_ITEMS,
   GuideArticle: WellsPeGuideArticle,
   faqs: WELLS_PE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

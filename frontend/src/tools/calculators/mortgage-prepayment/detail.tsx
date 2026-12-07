@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MortgagePrepaymentGuideArticle } from './MortgagePrepaymentGuideArticle';
 import {
   MORTGAGE_PREPAYMENT_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MORTGAGE_PREPAYMENT_TOC_ITEMS,
   GuideArticle: MortgagePrepaymentGuideArticle,
   faqs: MORTGAGE_PREPAYMENT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

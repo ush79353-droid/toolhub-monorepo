@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AccrualRatioGuideArticle } from './AccrualRatioGuideArticle';
 import { ACCRUAL_RATIO_FAQS, ACCRUAL_RATIO_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ACCRUAL_RATIO_TOC_ITEMS,
   GuideArticle: AccrualRatioGuideArticle,
   faqs: ACCRUAL_RATIO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

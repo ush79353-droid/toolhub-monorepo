@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { EconomicProfitGuideArticle } from './EconomicProfitGuideArticle';
 import { ECONOMIC_PROFIT_FAQS, ECONOMIC_PROFIT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ECONOMIC_PROFIT_TOC_ITEMS,
   GuideArticle: EconomicProfitGuideArticle,
   faqs: ECONOMIC_PROFIT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

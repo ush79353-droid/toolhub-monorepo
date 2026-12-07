@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { WhtrGuideArticle } from './WhtrGuideArticle';
 import { WHTR_FAQS, WHTR_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: WHTR_TOC_ITEMS,
   GuideArticle: WhtrGuideArticle,
   faqs: WHTR_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CustomerAcquisitionCostGuideArticle } from './CustomerAcquisitionCostGuideArticle';
 import { CAC_FAQS, CAC_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CAC_TOC_ITEMS,
   GuideArticle: CustomerAcquisitionCostGuideArticle,
   faqs: CAC_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

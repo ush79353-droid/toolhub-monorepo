@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ProratedSalaryGuideArticle } from './ProratedSalaryGuideArticle';
 import { PRORATED_SALARY_FAQS, PRORATED_SALARY_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PRORATED_SALARY_TOC_ITEMS,
   GuideArticle: ProratedSalaryGuideArticle,
   faqs: PRORATED_SALARY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

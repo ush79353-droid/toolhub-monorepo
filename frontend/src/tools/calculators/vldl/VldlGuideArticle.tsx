@@ -1,4 +1,4 @@
-export function VldlGuideArticle() {
+﻿export function VldlGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">What Is VLDL?</h2>
@@ -13,8 +13,7 @@ export function VldlGuideArticle() {
         ≈ 0.166×TG (mg/dL). Teaching normal range is commonly 2–30 mg/dL
         (0.05–0.8 mmol/L).
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

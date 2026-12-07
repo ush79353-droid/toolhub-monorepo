@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { HR_SOFTWARE_ROI_FAQS, HR_SOFTWARE_ROI_TOC_ITEMS } from './content';
 import { HrSoftwareRoiGuideArticle } from './HrSoftwareRoiGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: HR_SOFTWARE_ROI_TOC_ITEMS,
   GuideArticle: HrSoftwareRoiGuideArticle,
   faqs: HR_SOFTWARE_ROI_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

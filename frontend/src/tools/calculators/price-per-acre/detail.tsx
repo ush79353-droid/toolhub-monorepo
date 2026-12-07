@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PricePerAcreGuideArticle } from './PricePerAcreGuideArticle';
 import { PPA_FAQS, PPA_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PPA_TOC_ITEMS,
   GuideArticle: PricePerAcreGuideArticle,
   faqs: PPA_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

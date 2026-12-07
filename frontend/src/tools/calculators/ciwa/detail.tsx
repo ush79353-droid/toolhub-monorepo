@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CiwaGuideArticle } from './CiwaGuideArticle';
 import { CIWA_FAQS, CIWA_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CIWA_TOC_ITEMS,
   GuideArticle: CiwaGuideArticle,
   faqs: CIWA_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

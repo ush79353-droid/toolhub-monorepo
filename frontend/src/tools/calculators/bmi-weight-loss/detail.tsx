@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BMI_WEIGHT_LOSS_TOC_ITEMS,
   GuideArticle: BmiWeightLossGuideArticle,
   faqs: BMI_WEIGHT_LOSS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

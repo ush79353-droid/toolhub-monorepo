@@ -1,4 +1,4 @@
-import { SOURCE_NOTE, DISCLAIMER, ZONE_META } from './calculation';
+﻿import { SOURCE_NOTE, DISCLAIMER, ZONE_META } from './calculation';
 
 export function TargetHeartRateGuideArticle() {
   return (
@@ -21,8 +21,7 @@ export function TargetHeartRateGuideArticle() {
       </ul>
       <h2 id="limits">Limits</h2>
       <p>{DISCLAIMER}</p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

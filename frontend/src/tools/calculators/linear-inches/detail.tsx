@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { LinearInchesGuideArticle } from './LinearInchesGuideArticle';
 import { LI_FAQS, LI_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: LI_TOC_ITEMS,
   GuideArticle: LinearInchesGuideArticle,
   faqs: LI_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { RefinanceGuideArticle } from './RefinanceGuideArticle';
 import { REFINANCE_FAQS, REFINANCE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: REFINANCE_TOC_ITEMS,
   GuideArticle: RefinanceGuideArticle,
   faqs: REFINANCE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

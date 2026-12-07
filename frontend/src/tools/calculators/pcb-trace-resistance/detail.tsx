@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PcbTraceResistanceGuideArticle } from './PcbTraceResistanceGuideArticle';
 import { PTR_FAQS, PTR_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PTR_TOC_ITEMS,
   GuideArticle: PcbTraceResistanceGuideArticle,
   faqs: PTR_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

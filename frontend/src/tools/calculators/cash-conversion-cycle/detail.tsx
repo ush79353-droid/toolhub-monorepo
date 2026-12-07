@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CashConversionCycleGuideArticle } from './CashConversionCycleGuideArticle';
 import { CCC_FAQS, CCC_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CCC_TOC_ITEMS,
   GuideArticle: CashConversionCycleGuideArticle,
   faqs: CCC_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

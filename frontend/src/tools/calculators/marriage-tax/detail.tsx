@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MarriageTaxGuideArticle } from './MarriageTaxGuideArticle';
 import { MARRIAGE_TAX_FAQS, MARRIAGE_TAX_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MARRIAGE_TAX_TOC_ITEMS,
   GuideArticle: MarriageTaxGuideArticle,
   faqs: MARRIAGE_TAX_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

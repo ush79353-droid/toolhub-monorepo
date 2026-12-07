@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CorrectedMagnesiumGuideArticle } from './CorrectedMagnesiumGuideArticle';
 import {
   CORRECTED_MAGNESIUM_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CORRECTED_MAGNESIUM_TOC_ITEMS,
   GuideArticle: CorrectedMagnesiumGuideArticle,
   faqs: CORRECTED_MAGNESIUM_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

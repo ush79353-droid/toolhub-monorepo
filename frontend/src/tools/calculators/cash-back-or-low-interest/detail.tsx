@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CashBackOrLowInterestGuideArticle } from './CashBackOrLowInterestGuideArticle';
 import {
   CASH_BACK_OR_LOW_INTEREST_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CASH_BACK_OR_LOW_INTEREST_TOC_ITEMS,
   GuideArticle: CashBackOrLowInterestGuideArticle,
   faqs: CASH_BACK_OR_LOW_INTEREST_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

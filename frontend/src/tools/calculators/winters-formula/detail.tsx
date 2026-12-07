@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { WintersFormulaGuideArticle } from './WintersFormulaGuideArticle';
 import { WINTERS_FORMULA_FAQS, WINTERS_FORMULA_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: WINTERS_FORMULA_TOC_ITEMS,
   GuideArticle: WintersFormulaGuideArticle,
   faqs: WINTERS_FORMULA_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

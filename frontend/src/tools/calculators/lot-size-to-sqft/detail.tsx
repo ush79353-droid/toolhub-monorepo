@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { LotSizeToSqftGuideArticle } from './LotSizeToSqftGuideArticle';
 import { LOT_SIZE_TO_SQFT_FAQS, LOT_SIZE_TO_SQFT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: LOT_SIZE_TO_SQFT_TOC_ITEMS,
   GuideArticle: LotSizeToSqftGuideArticle,
   faqs: LOT_SIZE_TO_SQFT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

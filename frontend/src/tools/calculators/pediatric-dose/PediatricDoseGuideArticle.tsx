@@ -1,4 +1,4 @@
-export function PediatricDoseGuideArticle() {
+﻿export function PediatricDoseGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what-is">What Is This Calculator?</h2>
@@ -28,8 +28,7 @@ export function PediatricDoseGuideArticle() {
         applied. Always re-check the leaflet and clinical order before giving
         medicine.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DiscretionaryIncomeGuideArticle } from './DiscretionaryIncomeGuideArticle';
 import {
   DISCRETIONARY_INCOME_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DISCRETIONARY_INCOME_TOC_ITEMS,
   GuideArticle: DiscretionaryIncomeGuideArticle,
   faqs: DISCRETIONARY_INCOME_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ClayShrinkageGuideArticle } from './ClayShrinkageGuideArticle';
 import { CLAY_SHRINKAGE_FAQS, CLAY_SHRINKAGE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CLAY_SHRINKAGE_TOC_ITEMS,
   GuideArticle: ClayShrinkageGuideArticle,
   faqs: CLAY_SHRINKAGE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-export function DiyShedCostGuideArticle() {
+﻿export function DiyShedCostGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">DIY Shed Cost Estimate</h2>
@@ -13,8 +13,7 @@ export function DiyShedCostGuideArticle() {
         overhang; roof Ar = S×t×(L+2O) where t=2 for gable roofs and t=1
         otherwise. Total cost = Af·Pf + Aw·Pw + Ar·Pr.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the worked slanted-roof sample.</p>
     </article>
   );
 }
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { FreeWaterDeficitGuideArticle } from './FreeWaterDeficitGuideArticle';
 import {
   FREE_WATER_DEFICIT_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FREE_WATER_DEFICIT_TOC_ITEMS,
   GuideArticle: FreeWaterDeficitGuideArticle,
   faqs: FREE_WATER_DEFICIT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

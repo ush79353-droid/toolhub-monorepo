@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { TimeSpentOnEmailGuideArticle } from './TimeSpentOnEmailGuideArticle';
 import {
   TIME_SPENT_ON_EMAIL_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: TIME_SPENT_ON_EMAIL_TOC_ITEMS,
   GuideArticle: TimeSpentOnEmailGuideArticle,
   faqs: TIME_SPENT_ON_EMAIL_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

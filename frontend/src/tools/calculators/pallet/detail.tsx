@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PalletGuideArticle } from './PalletGuideArticle';
 import { PALLET_FAQS, PALLET_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PALLET_TOC_ITEMS,
   GuideArticle: PalletGuideArticle,
   faqs: PALLET_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

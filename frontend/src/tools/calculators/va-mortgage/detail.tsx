@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { VaMortgageGuideArticle } from './VaMortgageGuideArticle';
 import { VA_MORTGAGE_FAQS, VA_MORTGAGE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: VA_MORTGAGE_TOC_ITEMS,
   GuideArticle: VaMortgageGuideArticle,
   faqs: VA_MORTGAGE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

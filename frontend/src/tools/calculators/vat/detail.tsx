@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { VAT_FAQS, VAT_TOC_ITEMS } from './content';
 import { VatGuideArticle } from './VatGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: VAT_TOC_ITEMS,
   GuideArticle: VatGuideArticle,
   faqs: VAT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SquareFeetToAcresGuideArticle } from './SquareFeetToAcresGuideArticle';
 import { SQFT_TO_ACRES_FAQS, SQFT_TO_ACRES_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SQFT_TO_ACRES_TOC_ITEMS,
   GuideArticle: SquareFeetToAcresGuideArticle,
   faqs: SQFT_TO_ACRES_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

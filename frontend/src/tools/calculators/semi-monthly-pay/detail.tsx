@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SemiMonthlyPayGuideArticle } from './SemiMonthlyPayGuideArticle';
 import { SEMI_MONTHLY_PAY_FAQS, SEMI_MONTHLY_PAY_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SEMI_MONTHLY_PAY_TOC_ITEMS,
   GuideArticle: SemiMonthlyPayGuideArticle,
   faqs: SEMI_MONTHLY_PAY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

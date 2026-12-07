@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SandboxGuideArticle } from './SandboxGuideArticle';
 import { SB_FAQS, SB_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SB_TOC_ITEMS,
   GuideArticle: SandboxGuideArticle,
   faqs: SB_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

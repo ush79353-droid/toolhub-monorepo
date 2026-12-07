@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ReverseTextGuideArticle } from './ReverseTextGuideArticle';
 import { REVERSE_TEXT_FAQS, REVERSE_TEXT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: REVERSE_TEXT_TOC_ITEMS,
   GuideArticle: ReverseTextGuideArticle,
   faqs: REVERSE_TEXT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

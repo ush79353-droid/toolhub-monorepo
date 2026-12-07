@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AdjustedAgeGuideArticle } from './AdjustedAgeGuideArticle';
 import { ADJUSTED_AGE_FAQS, ADJUSTED_AGE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ADJUSTED_AGE_TOC_ITEMS,
   GuideArticle: AdjustedAgeGuideArticle,
   faqs: ADJUSTED_AGE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

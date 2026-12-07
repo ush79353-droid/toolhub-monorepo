@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { HouseCleaningCostGuideArticle } from './HouseCleaningCostGuideArticle';
 import { HOUSE_CLEANING_FAQS, HOUSE_CLEANING_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: HOUSE_CLEANING_TOC_ITEMS,
   GuideArticle: HouseCleaningCostGuideArticle,
   faqs: HOUSE_CLEANING_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

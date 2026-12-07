@@ -1,4 +1,4 @@
-export function VinylFenceGuideArticle() {
+﻿export function VinylFenceGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Prefab Vinyl Fence Parts</h2>
@@ -13,8 +13,7 @@ export function VinylFenceGuideArticle() {
         height). Columns = spans + 1, panels = spans × layers, tie beams =
         spans.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for a 10 m worked example.</p>
     </article>
   );
 }
+

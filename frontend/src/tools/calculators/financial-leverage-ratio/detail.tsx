@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { FinancialLeverageRatioGuideArticle } from './FinancialLeverageRatioGuideArticle';
 import {
   FINANCIAL_LEVERAGE_RATIO_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FINANCIAL_LEVERAGE_RATIO_TOC_ITEMS,
   GuideArticle: FinancialLeverageRatioGuideArticle,
   faqs: FINANCIAL_LEVERAGE_RATIO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

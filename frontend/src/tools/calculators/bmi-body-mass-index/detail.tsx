@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BmiBodyMassIndexGuideArticle } from './BmiBodyMassIndexGuideArticle';
 import {
   BMI_BODY_MASS_INDEX_FAQS,
@@ -12,5 +12,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BMI_BODY_MASS_INDEX_TOC_ITEMS,
   GuideArticle: BmiBodyMassIndexGuideArticle,
   faqs: BMI_BODY_MASS_INDEX_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

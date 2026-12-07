@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AlabamaTaxGuideArticle } from './AlabamaTaxGuideArticle';
 import { ALABAMA_TAX_FAQS, ALABAMA_TAX_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ALABAMA_TAX_TOC_ITEMS,
   GuideArticle: AlabamaTaxGuideArticle,
   faqs: ALABAMA_TAX_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

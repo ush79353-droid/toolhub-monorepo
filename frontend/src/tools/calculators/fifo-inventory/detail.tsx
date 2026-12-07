@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { FifoInventoryGuideArticle } from './FifoInventoryGuideArticle';
 import { FIFO_INVENTORY_FAQS, FIFO_INVENTORY_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FIFO_INVENTORY_TOC_ITEMS,
   GuideArticle: FifoInventoryGuideArticle,
   faqs: FIFO_INVENTORY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

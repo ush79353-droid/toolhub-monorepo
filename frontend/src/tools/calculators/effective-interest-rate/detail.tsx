@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { EffectiveInterestRateGuideArticle } from './EffectiveInterestRateGuideArticle';
 import { EFFECTIVE_INTEREST_RATE_FAQS, EFFECTIVE_INTEREST_RATE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: EFFECTIVE_INTEREST_RATE_TOC_ITEMS,
   GuideArticle: EffectiveInterestRateGuideArticle,
   faqs: EFFECTIVE_INTEREST_RATE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

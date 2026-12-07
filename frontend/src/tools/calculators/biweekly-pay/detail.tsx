@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BiweeklyPayGuideArticle } from './BiweeklyPayGuideArticle';
 import { BIWEEKLY_PAY_FAQS, BIWEEKLY_PAY_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BIWEEKLY_PAY_TOC_ITEMS,
   GuideArticle: BiweeklyPayGuideArticle,
   faqs: BIWEEKLY_PAY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

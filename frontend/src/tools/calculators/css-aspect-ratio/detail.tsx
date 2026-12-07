@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CssAspectRatioGuideArticle } from './CssAspectRatioGuideArticle';
 import { CSS_AR_FAQS, CSS_AR_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CSS_AR_TOC_ITEMS,
   GuideArticle: CssAspectRatioGuideArticle,
   faqs: CSS_AR_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

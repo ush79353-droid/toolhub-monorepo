@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AngleConversionGuideArticle } from './AngleConversionGuideArticle';
 import { ANGLE_FAQS, ANGLE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ANGLE_TOC_ITEMS,
   GuideArticle: AngleConversionGuideArticle,
   faqs: ANGLE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

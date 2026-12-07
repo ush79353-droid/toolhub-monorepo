@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DollarsInWordsGuideArticle } from './DollarsInWordsGuideArticle';
 import { DOLLARS_IN_WORDS_FAQS, DOLLARS_IN_WORDS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DOLLARS_IN_WORDS_TOC_ITEMS,
   GuideArticle: DollarsInWordsGuideArticle,
   faqs: DOLLARS_IN_WORDS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

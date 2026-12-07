@@ -1,4 +1,4 @@
-export function FramingGuideArticle() {
+﻿export function FramingGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">How Many Studs Do I Need?</h2>
@@ -12,8 +12,7 @@ export function FramingGuideArticle() {
         applies the waste factor, then multiplies by price per stud for total
         cost.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for endpoint and waste details.</p>
     </article>
   );
 }
+

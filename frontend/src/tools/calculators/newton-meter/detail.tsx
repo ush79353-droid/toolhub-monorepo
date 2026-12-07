@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { NewtonMeterGuideArticle } from './NewtonMeterGuideArticle';
 import { NEWTON_METER_FAQS, NEWTON_METER_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: NEWTON_METER_TOC_ITEMS,
   GuideArticle: NewtonMeterGuideArticle,
   faqs: NEWTON_METER_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

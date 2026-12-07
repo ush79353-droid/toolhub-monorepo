@@ -1,4 +1,4 @@
-export function RebarGuideArticle() {
+﻿export function RebarGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">How Much Rebar for a Slab?</h2>
@@ -14,8 +14,7 @@ export function RebarGuideArticle() {
         bars × opposite grid size. Pieces = ceil(total / stock length). Cost =
         pieces × price each (PKR denomination only).
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the Omni 6 × 4 m worked example.</p>
     </article>
   );
 }
+

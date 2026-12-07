@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { TurnoverRateGuideArticle } from './TurnoverRateGuideArticle';
 import { TURNOVER_RATE_FAQS, TURNOVER_RATE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: TURNOVER_RATE_TOC_ITEMS,
   GuideArticle: TurnoverRateGuideArticle,
   faqs: TURNOVER_RATE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

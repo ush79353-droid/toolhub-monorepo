@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DukeTreadmillScoreGuideArticle } from './DukeTreadmillScoreGuideArticle';
 import { DUKE_TREADMILL_FAQS, DUKE_TREADMILL_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DUKE_TREADMILL_TOC_ITEMS,
   GuideArticle: DukeTreadmillScoreGuideArticle,
   faqs: DUKE_TREADMILL_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

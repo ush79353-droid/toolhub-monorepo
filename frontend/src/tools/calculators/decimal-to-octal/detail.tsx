@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DecimalToOctalGuideArticle } from './DecimalToOctalGuideArticle';
 import { DECIMAL_OCTAL_FAQS, DECIMAL_OCTAL_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DECIMAL_OCTAL_TOC_ITEMS,
   GuideArticle: DecimalToOctalGuideArticle,
   faqs: DECIMAL_OCTAL_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

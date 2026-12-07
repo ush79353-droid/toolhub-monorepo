@@ -1,4 +1,4 @@
-export function InsulationGuideArticle() {
+﻿export function InsulationGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">What R-Value Means</h2>
@@ -12,8 +12,7 @@ export function InsulationGuideArticle() {
         thickness in inches, then sum the layers. Convert to RSI by dividing by
         5.6785917.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

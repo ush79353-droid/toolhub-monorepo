@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { HcgLevelsGuideArticle } from './HcgLevelsGuideArticle';
 import { HCG_LEVELS_FAQS, HCG_LEVELS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: HCG_LEVELS_TOC_ITEMS,
   GuideArticle: HcgLevelsGuideArticle,
   faqs: HCG_LEVELS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

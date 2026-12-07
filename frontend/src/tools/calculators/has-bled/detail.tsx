@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { HasBledGuideArticle } from './HasBledGuideArticle';
 import { HAS_BLED_FAQS, HAS_BLED_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: HAS_BLED_TOC_ITEMS,
   GuideArticle: HasBledGuideArticle,
   faqs: HAS_BLED_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

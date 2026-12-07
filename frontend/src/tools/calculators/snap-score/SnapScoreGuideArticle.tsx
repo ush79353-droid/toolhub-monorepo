@@ -1,4 +1,4 @@
-export function SnapScoreGuideArticle() {
+﻿export function SnapScoreGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what-is-adhd">
@@ -67,8 +67,6 @@ export function SnapScoreGuideArticle() {
         relationships, discuss findings with a pediatrician, psychologist, or
         other qualified clinician. This page is not emergency care.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }

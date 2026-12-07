@@ -1,4 +1,4 @@
-export function NafldFibrosisGuideArticle() {
+﻿export function NafldFibrosisGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what-is">What Is NFS?</h2>
@@ -22,11 +22,7 @@ export function NafldFibrosisGuideArticle() {
         indeterminate; &gt; 0.676: high probability. Confirm with clinical
         evaluation.
       </p>
-
-      <h2 id="faq">FAQ</h2>
-      <p>
-        See the FAQ accordion for calculation details, bands, and MASLD naming.
-      </p>
     </article>
   );
 }
+

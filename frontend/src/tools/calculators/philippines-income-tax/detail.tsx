@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PhilippinesIncomeTaxGuideArticle } from './PhilippinesIncomeTaxGuideArticle';
 import { PH_INCOME_TAX_FAQS, PH_INCOME_TAX_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PH_INCOME_TAX_TOC_ITEMS,
   GuideArticle: PhilippinesIncomeTaxGuideArticle,
   faqs: PH_INCOME_TAX_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

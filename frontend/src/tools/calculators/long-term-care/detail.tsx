@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { LONG_TERM_CARE_FAQS, LONG_TERM_CARE_TOC_ITEMS } from './content';
 import { LongTermCareGuideArticle } from './LongTermCareGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: LONG_TERM_CARE_TOC_ITEMS,
   GuideArticle: LongTermCareGuideArticle,
   faqs: LONG_TERM_CARE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

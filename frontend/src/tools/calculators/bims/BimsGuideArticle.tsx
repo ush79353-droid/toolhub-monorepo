@@ -1,4 +1,4 @@
-export function BimsGuideArticle() {
+﻿export function BimsGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what-is">What Is the BIMS?</h2>
@@ -20,8 +20,6 @@ export function BimsGuideArticle() {
         moderate impairment, and 13–15 as intact cognitive response. Follow your
         facility&apos;s MDS manual and clinical protocols.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }

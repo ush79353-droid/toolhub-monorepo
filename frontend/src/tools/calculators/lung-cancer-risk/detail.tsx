@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { LungCancerRiskGuideArticle } from './LungCancerRiskGuideArticle';
 import {
   LUNG_CANCER_RISK_FAQS,
@@ -12,5 +12,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: LUNG_CANCER_RISK_TOC_ITEMS,
   GuideArticle: LungCancerRiskGuideArticle,
   faqs: LUNG_CANCER_RISK_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

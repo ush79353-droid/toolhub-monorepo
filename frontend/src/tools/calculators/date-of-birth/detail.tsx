@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DateOfBirthGuideArticle } from './DateOfBirthGuideArticle';
 import { DATE_OF_BIRTH_FAQS, DATE_OF_BIRTH_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DATE_OF_BIRTH_TOC_ITEMS,
   GuideArticle: DateOfBirthGuideArticle,
   faqs: DATE_OF_BIRTH_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

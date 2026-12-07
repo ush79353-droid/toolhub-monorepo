@@ -1,4 +1,4 @@
-export function BoardAndBattenGuideArticle() {
+﻿export function BoardAndBattenGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">What Is Board and Batten?</h2>
@@ -14,8 +14,7 @@ export function BoardAndBattenGuideArticle() {
         ÷ on-center) + 1. Trim length = trim count × wall width. Omni example:
         3×5 m wall with 5 cm boards and 8 cm spacing → 24 boards / 23 battens.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

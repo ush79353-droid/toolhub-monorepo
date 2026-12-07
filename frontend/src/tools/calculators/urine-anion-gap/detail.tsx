@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { UagGuideArticle } from './UagGuideArticle';
 import { UAG_FAQS, UAG_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: UAG_TOC_ITEMS,
   GuideArticle: UagGuideArticle,
   faqs: UAG_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

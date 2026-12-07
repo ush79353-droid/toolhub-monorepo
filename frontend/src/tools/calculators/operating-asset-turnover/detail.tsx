@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { OperatingAssetTurnoverGuideArticle } from './OperatingAssetTurnoverGuideArticle';
 import { OAT_FAQS, OAT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: OAT_TOC_ITEMS,
   GuideArticle: OperatingAssetTurnoverGuideArticle,
   faqs: OAT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { HealsHeroesUnemploymentBenefitGuideArticle } from './HealsHeroesUnemploymentBenefitGuideArticle';
 import {
   HEALS_HEROES_UNEMPLOYMENT_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: HEALS_HEROES_UNEMPLOYMENT_TOC_ITEMS,
   GuideArticle: HealsHeroesUnemploymentBenefitGuideArticle,
   faqs: HEALS_HEROES_UNEMPLOYMENT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

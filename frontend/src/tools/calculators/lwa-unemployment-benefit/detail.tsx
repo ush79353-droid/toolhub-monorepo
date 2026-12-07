@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { LwaUnemploymentBenefitGuideArticle } from './LwaUnemploymentBenefitGuideArticle';
 import { LWA_UNEMPLOYMENT_FAQS, LWA_UNEMPLOYMENT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: LWA_UNEMPLOYMENT_TOC_ITEMS,
   GuideArticle: LwaUnemploymentBenefitGuideArticle,
   faqs: LWA_UNEMPLOYMENT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

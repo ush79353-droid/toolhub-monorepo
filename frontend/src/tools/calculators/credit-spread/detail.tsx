@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CreditSpreadGuideArticle } from './CreditSpreadGuideArticle';
 import { CREDIT_SPREAD_FAQS, CREDIT_SPREAD_TOC_ITEMS } from './content';
 
@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CREDIT_SPREAD_TOC_ITEMS,
   GuideArticle: CreditSpreadGuideArticle,
   faqs: CREDIT_SPREAD_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

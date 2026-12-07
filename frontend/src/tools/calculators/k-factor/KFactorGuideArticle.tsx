@@ -1,4 +1,4 @@
-export function KFactorGuideArticle() {
+﻿export function KFactorGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">What the K-Factor Is</h2>
@@ -11,8 +11,7 @@ export function KFactorGuideArticle() {
       <p>
         BA = (πθ/180)(Ri + K T); K = 180·BA/(πθT) − Ri/T; t = K T (θ in degrees).
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

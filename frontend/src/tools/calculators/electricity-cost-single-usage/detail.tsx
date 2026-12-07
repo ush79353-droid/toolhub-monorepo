@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { SingleUsageGuideArticle } from './SingleUsageGuideArticle';
 import { SINGLE_USAGE_FAQS, SINGLE_USAGE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: SINGLE_USAGE_TOC_ITEMS,
   GuideArticle: SingleUsageGuideArticle,
   faqs: SINGLE_USAGE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

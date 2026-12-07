@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DuditGuideArticle } from './DuditGuideArticle';
 import { DUDIT_FAQS, DUDIT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DUDIT_TOC_ITEMS,
   GuideArticle: DuditGuideArticle,
   faqs: DUDIT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

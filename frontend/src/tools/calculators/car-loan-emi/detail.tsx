@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CarLoanEmiGuideArticle } from './CarLoanEmiGuideArticle';
 import { CAR_LOAN_EMI_FAQS, CAR_LOAN_EMI_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CAR_LOAN_EMI_TOC_ITEMS,
   GuideArticle: CarLoanEmiGuideArticle,
   faqs: CAR_LOAN_EMI_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

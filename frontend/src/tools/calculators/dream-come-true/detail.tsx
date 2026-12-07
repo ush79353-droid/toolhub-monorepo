@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import {
   DREAM_COME_TRUE_FAQS,
   DREAM_COME_TRUE_TOC_ITEMS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DREAM_COME_TRUE_TOC_ITEMS,
   GuideArticle: DreamComeTrueGuideArticle,
   faqs: DREAM_COME_TRUE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-export function MaddreyGuideArticle() {
+﻿export function MaddreyGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what-is">What Is Maddrey DF?</h2>
@@ -24,12 +24,7 @@ export function MaddreyGuideArticle() {
         32&quot; wording for display. Never treat the number as a standalone
         diagnosis or as steroid/transplant advice.
       </p>
-
-      <h2 id="faq">FAQ</h2>
-      <p>
-        See the FAQ accordion for calculation details, the &gt;32 threshold, and
-        clinical limits.
-      </p>
     </article>
   );
 }
+

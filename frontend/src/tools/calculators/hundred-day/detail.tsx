@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { HUNDRED_DAY_FAQS, HUNDRED_DAY_TOC_ITEMS } from './content';
 import { HundredDayGuideArticle } from './HundredDayGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: HUNDRED_DAY_TOC_ITEMS,
   GuideArticle: HundredDayGuideArticle,
   faqs: HUNDRED_DAY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

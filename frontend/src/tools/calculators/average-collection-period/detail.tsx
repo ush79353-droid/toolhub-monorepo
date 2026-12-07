@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AverageCollectionPeriodGuideArticle } from './AverageCollectionPeriodGuideArticle';
 import {
   AVERAGE_COLLECTION_PERIOD_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: AVERAGE_COLLECTION_PERIOD_TOC_ITEMS,
   GuideArticle: AverageCollectionPeriodGuideArticle,
   faqs: AVERAGE_COLLECTION_PERIOD_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

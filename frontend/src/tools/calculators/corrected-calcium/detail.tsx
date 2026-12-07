@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CorrectedCalciumGuideArticle } from './CorrectedCalciumGuideArticle';
 import { CORRECTED_CALCIUM_FAQS, CORRECTED_CALCIUM_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CORRECTED_CALCIUM_TOC_ITEMS,
   GuideArticle: CorrectedCalciumGuideArticle,
   faqs: CORRECTED_CALCIUM_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

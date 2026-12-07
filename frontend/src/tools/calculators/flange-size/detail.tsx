@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { FlangeSizeGuideArticle } from './FlangeSizeGuideArticle';
 import { FLANGE_SIZE_FAQS, FLANGE_SIZE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FLANGE_SIZE_TOC_ITEMS,
   GuideArticle: FlangeSizeGuideArticle,
   faqs: FLANGE_SIZE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

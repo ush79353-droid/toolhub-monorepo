@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AresToCentGuideArticle } from './AresToCentGuideArticle';
 import { ARES_TO_CENT_FAQS, ARES_TO_CENT_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ARES_TO_CENT_TOC_ITEMS,
   GuideArticle: AresToCentGuideArticle,
   faqs: ARES_TO_CENT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

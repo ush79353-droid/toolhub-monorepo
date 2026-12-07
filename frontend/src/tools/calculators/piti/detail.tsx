@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PitiGuideArticle } from './PitiGuideArticle';
 import { PITI_FAQS, PITI_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PITI_TOC_ITEMS,
   GuideArticle: PitiGuideArticle,
   faqs: PITI_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

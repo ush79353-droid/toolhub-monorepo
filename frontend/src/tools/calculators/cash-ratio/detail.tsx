@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CashRatioGuideArticle } from './CashRatioGuideArticle';
 import { CASH_RATIO_FAQS, CASH_RATIO_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CASH_RATIO_TOC_ITEMS,
   GuideArticle: CashRatioGuideArticle,
   faqs: CASH_RATIO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

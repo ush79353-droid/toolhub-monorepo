@@ -1,4 +1,4 @@
-export function WallpaperGuideArticle() {
+﻿export function WallpaperGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">How Much Wallpaper Do You Need?</h2>
@@ -14,8 +14,7 @@ export function WallpaperGuideArticle() {
         ceil(H / p) × p. Adjusted area = net × (h′ / H). Rolls = ceil(adjusted
         area / (roll length × roll width)).
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for Omni-style worked examples.</p>
     </article>
   );
 }
+

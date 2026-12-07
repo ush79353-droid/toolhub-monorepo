@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { YesOrNoGuideArticle } from './YesOrNoGuideArticle';
 import { YESNO_FAQS, YESNO_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: YESNO_TOC_ITEMS,
   GuideArticle: YesOrNoGuideArticle,
   faqs: YESNO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

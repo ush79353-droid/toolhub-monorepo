@@ -1,4 +1,4 @@
-export function BoxFillGuideArticle() {
+﻿export function BoxFillGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">What This Box Fill Calculator Does</h2>
@@ -14,8 +14,7 @@ export function BoxFillGuideArticle() {
         +¼ rule. Multiply by Table 314.16(B) free-space values for the largest
         applicable conductor.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for common questions.</p>
     </article>
   );
 }
+

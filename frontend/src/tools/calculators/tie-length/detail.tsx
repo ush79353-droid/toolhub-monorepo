@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { TieLengthGuideArticle } from './TieLengthGuideArticle';
 import { TIE_LENGTH_FAQS, TIE_LENGTH_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: TIE_LENGTH_TOC_ITEMS,
   GuideArticle: TieLengthGuideArticle,
   faqs: TIE_LENGTH_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

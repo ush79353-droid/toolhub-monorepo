@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { MarginAndMarkupGuideArticle } from './MarginAndMarkupGuideArticle';
 import { MARGIN_AND_MARKUP_FAQS, MARGIN_AND_MARKUP_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: MARGIN_AND_MARKUP_TOC_ITEMS,
   GuideArticle: MarginAndMarkupGuideArticle,
   faqs: MARGIN_AND_MARKUP_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

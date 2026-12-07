@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { QUARTS_TO_POUNDS_FAQS, QUARTS_TO_POUNDS_TOC_ITEMS } from './content';
 import { QuartsToPoundsGuideArticle } from './QuartsToPoundsGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: QUARTS_TO_POUNDS_TOC_ITEMS,
   GuideArticle: QuartsToPoundsGuideArticle,
   faqs: QUARTS_TO_POUNDS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

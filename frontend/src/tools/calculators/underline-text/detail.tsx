@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { UnderlineTextGuideArticle } from './UnderlineTextGuideArticle';
 import { UNDERLINE_FAQS, UNDERLINE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: UNDERLINE_TOC_ITEMS,
   GuideArticle: UnderlineTextGuideArticle,
   faqs: UNDERLINE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

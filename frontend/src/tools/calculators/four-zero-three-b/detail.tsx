@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { FOUR_ZERO_THREE_B_FAQS, FOUR_ZERO_THREE_B_TOC_ITEMS } from './content';
 import { FourZeroThreeBGuideArticle } from './FourZeroThreeBGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: FOUR_ZERO_THREE_B_TOC_ITEMS,
   GuideArticle: FourZeroThreeBGuideArticle,
   faqs: FOUR_ZERO_THREE_B_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

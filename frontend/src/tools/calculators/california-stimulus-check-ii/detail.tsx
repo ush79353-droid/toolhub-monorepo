@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CaliforniaStimulusCheckIiGuideArticle } from './CaliforniaStimulusCheckIiGuideArticle';
 import {
   CALIFORNIA_STIMULUS_CHECK_II_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CALIFORNIA_STIMULUS_CHECK_II_TOC_ITEMS,
   GuideArticle: CaliforniaStimulusCheckIiGuideArticle,
   faqs: CALIFORNIA_STIMULUS_CHECK_II_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

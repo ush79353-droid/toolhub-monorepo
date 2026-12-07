@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { A1cHemoglobinGuideArticle } from './A1cHemoglobinGuideArticle';
 import { A1C_HEMOGLOBIN_FAQS, A1C_HEMOGLOBIN_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: A1C_HEMOGLOBIN_TOC_ITEMS,
   GuideArticle: A1cHemoglobinGuideArticle,
   faqs: A1C_HEMOGLOBIN_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

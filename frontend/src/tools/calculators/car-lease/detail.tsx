@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CarLeaseGuideArticle } from './CarLeaseGuideArticle';
 import { CAR_LEASE_FAQS, CAR_LEASE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CAR_LEASE_TOC_ITEMS,
   GuideArticle: CarLeaseGuideArticle,
   faqs: CAR_LEASE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

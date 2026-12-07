@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { HydroxychloroquineDoseGuideArticle } from './HydroxychloroquineDoseGuideArticle';
 import {
   HYDROXYCHLOROQUINE_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: HYDROXYCHLOROQUINE_TOC,
   GuideArticle: HydroxychloroquineDoseGuideArticle,
   faqs: HYDROXYCHLOROQUINE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { CalorieIntakeSimpleGuideArticle } from './CalorieIntakeSimpleGuideArticle';
 import {
   CALORIE_INTAKE_SIMPLE_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CALORIE_INTAKE_SIMPLE_TOC_ITEMS,
   GuideArticle: CalorieIntakeSimpleGuideArticle,
   faqs: CALORIE_INTAKE_SIMPLE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

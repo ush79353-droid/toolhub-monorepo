@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { EdpiGuideArticle } from './EdpiGuideArticle';
 import { EDPI_FAQS, EDPI_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: EDPI_TOC_ITEMS,
   GuideArticle: EdpiGuideArticle,
   faqs: EDPI_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

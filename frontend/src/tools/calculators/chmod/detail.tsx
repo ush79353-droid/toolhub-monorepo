@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ChmodGuideArticle } from './ChmodGuideArticle';
 import { CHMOD_FAQS, CHMOD_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: CHMOD_TOC_ITEMS,
   GuideArticle: ChmodGuideArticle,
   faqs: CHMOD_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

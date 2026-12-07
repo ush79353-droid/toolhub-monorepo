@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BasisPointGuideArticle } from './BasisPointGuideArticle';
 import { BASIS_POINT_FAQS, BASIS_POINT_TOC_ITEMS } from './content';
 
@@ -8,5 +8,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BASIS_POINT_TOC_ITEMS,
   GuideArticle: BasisPointGuideArticle,
   faqs: BASIS_POINT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

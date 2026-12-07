@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { HeartScoreGuideArticle } from './HeartScoreGuideArticle';
 import { HEART_SCORE_FAQS, HEART_SCORE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: HEART_SCORE_TOC_ITEMS,
   GuideArticle: HeartScoreGuideArticle,
   faqs: HEART_SCORE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };

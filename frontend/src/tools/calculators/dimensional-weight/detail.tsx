@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { DimensionalWeightGuideArticle } from './DimensionalWeightGuideArticle';
 import { DW_FAQS, DW_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: DW_TOC_ITEMS,
   GuideArticle: DimensionalWeightGuideArticle,
   faqs: DW_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { ExpertVsFresherGuideArticle } from './ExpertVsFresherGuideArticle';
 import { EVF_FAQS, EVF_TOC_ITEMS } from './content';
 
@@ -10,5 +10,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: EVF_TOC_ITEMS,
   GuideArticle: ExpertVsFresherGuideArticle,
   faqs: EVF_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { BasdaiGuideArticle } from './BasdaiGuideArticle';
 import { BASDAI_FAQS, BASDAI_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: BASDAI_TOC_ITEMS,
   GuideArticle: BasdaiGuideArticle,
   faqs: BASDAI_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { EnglishLearningTimeGuideArticle } from './EnglishLearningTimeGuideArticle';
 import {
   ENGLISH_LEARNING_TIME_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ENGLISH_LEARNING_TIME_TOC_ITEMS,
   GuideArticle: EnglishLearningTimeGuideArticle,
   faqs: ENGLISH_LEARNING_TIME_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

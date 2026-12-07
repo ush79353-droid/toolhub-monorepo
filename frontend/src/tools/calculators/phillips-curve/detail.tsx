@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { PhillipsCurveGuideArticle } from './PhillipsCurveGuideArticle';
 import { PHILLIPS_CURVE_FAQS, PHILLIPS_CURVE_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: PHILLIPS_CURVE_TOC_ITEMS,
   GuideArticle: PhillipsCurveGuideArticle,
   faqs: PHILLIPS_CURVE_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

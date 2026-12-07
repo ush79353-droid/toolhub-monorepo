@@ -1,4 +1,4 @@
-export function LumberGuideArticle() {
+﻿export function LumberGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">How to Calculate Lumber</h2>
@@ -11,8 +11,7 @@ export function LumberGuideArticle() {
         V_piece = L × W × T; V_total = V_piece × n; length_total = L × n.
         Optional cost = price per piece × n.
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the Omni board example.</p>
     </article>
   );
 }
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { OptimalHedgeRatioGuideArticle } from './OptimalHedgeRatioGuideArticle';
 import {
   OPTIMAL_HEDGE_RATIO_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: OPTIMAL_HEDGE_RATIO_TOC_ITEMS,
   GuideArticle: OptimalHedgeRatioGuideArticle,
   faqs: OPTIMAL_HEDGE_RATIO_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

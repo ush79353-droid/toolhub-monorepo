@@ -1,4 +1,4 @@
-export function CementGuideArticle() {
+﻿export function CementGuideArticle() {
   return (
     <article className="prose prose-sm max-w-none text-accent">
       <h2 id="what">Cement Batching</h2>
@@ -14,8 +14,7 @@ export function CementGuideArticle() {
         (default). Bags = ceil(mass ÷ bag size). Water mass = cement mass ×
         water-cement ratio (editable; default 0.5).
       </p>
-      <h2 id="faq">FAQ</h2>
-      <p>See the FAQ accordion for the Omni 0.008 m³ / 1:5:10 sample.</p>
     </article>
   );
 }
+

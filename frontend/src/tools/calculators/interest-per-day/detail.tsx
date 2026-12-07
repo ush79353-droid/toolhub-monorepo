@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { InterestPerDayGuideArticle } from './InterestPerDayGuideArticle';
 import { INTEREST_PER_DAY_FAQS, INTEREST_PER_DAY_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: INTEREST_PER_DAY_TOC_ITEMS,
   GuideArticle: InterestPerDayGuideArticle,
   faqs: INTEREST_PER_DAY_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

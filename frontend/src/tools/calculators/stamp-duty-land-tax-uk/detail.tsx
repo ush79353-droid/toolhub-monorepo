@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { StampDutyLandTaxUkGuideArticle } from './StampDutyLandTaxUkGuideArticle';
 import {
   STAMP_DUTY_LAND_TAX_UK_FAQS,
@@ -12,5 +12,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: STAMP_DUTY_LAND_TAX_UK_TOC_ITEMS,
   GuideArticle: StampDutyLandTaxUkGuideArticle,
   faqs: STAMP_DUTY_LAND_TAX_UK_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

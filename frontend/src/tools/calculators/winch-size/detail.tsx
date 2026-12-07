@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { WinchSizeGuideArticle } from './WinchSizeGuideArticle';
 import { WS_FAQS, WS_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: WS_TOC_ITEMS,
   GuideArticle: WinchSizeGuideArticle,
   faqs: WS_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AuditCGuideArticle } from './AuditCGuideArticle';
 import { AUDITC_FAQS, AUDITC_TOC_ITEMS } from './content';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: AUDITC_TOC_ITEMS,
   GuideArticle: AuditCGuideArticle,
   faqs: AUDITC_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

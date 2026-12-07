@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { NEW_YEAR_FAQS, NEW_YEAR_TOC_ITEMS } from './content';
 import { NewYearCountdownGuideArticle } from './NewYearCountdownGuideArticle';
 
@@ -9,5 +9,7 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: NEW_YEAR_TOC_ITEMS,
   GuideArticle: NewYearCountdownGuideArticle,
   faqs: NEW_YEAR_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
+

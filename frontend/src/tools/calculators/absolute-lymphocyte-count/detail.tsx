@@ -1,4 +1,4 @@
-import type { ToolPageDetail } from '@/tools/page-detail';
+﻿import type { ToolPageDetail } from '@/tools/page-detail';
 import { AbsoluteLymphocyteCountGuideArticle } from './AbsoluteLymphocyteCountGuideArticle';
 import {
   ABSOLUTE_LYMPHOCYTE_COUNT_FAQS,
@@ -12,5 +12,6 @@ export const toolPageDetail: ToolPageDetail = {
   tocItems: ABSOLUTE_LYMPHOCYTE_COUNT_TOC_ITEMS,
   GuideArticle: AbsoluteLymphocyteCountGuideArticle,
   faqs: ABSOLUTE_LYMPHOCYTE_COUNT_FAQS,
+  faqsOwnedByGuide: true,
   countryRules: null,
 };
