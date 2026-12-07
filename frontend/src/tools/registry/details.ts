@@ -1758,6 +1758,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/gallons-per-minute/detail'),
   GallonsPerSquareFootCalculator: () =>
     import('@/tools/calculators/gallons-per-square-foot/detail'),
+  GambrelRoofCalculator: () =>
+    import('@/tools/calculators/gambrel-roof/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>

@@ -1153,6 +1153,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'Ft2Yd3Calculator',
   'GallonsPerMinuteCalculator',
   'GallonsPerSquareFootCalculator',
+  'GambrelRoofCalculator',
   'PartiallyAmortizedLoanCalculator',
   'ParacetamolDosageCalculator',
   'PaydayLoanCalculator',

@@ -6663,6 +6663,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GallonsPerSquareFootCalculator,
     })),
   ),
+  GambrelRoofCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/gambrel-roof/GambrelRoofCalculator'
+    ).then((mod) => ({
+      default: mod.GambrelRoofCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
