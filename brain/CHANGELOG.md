@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Frames to Timecode Calculator
+
+Screenshot-first Everyday Life tool (FramesToTimecodeCalculator, slug frames-to-timecode-calculator, catalog 6af46f19a27d8d1d4e990e0f, pillar null). Rational fps; NDF/DF (29.97/59.94); reverse conversion; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Focal Length Calculator
 
 Screenshot-first Everyday Life tool (FocalLengthCalculator, slug focal-length-calculator, catalog 6af46f19a27d8d1d4e990e0e, pillar null). Thin-lens magnification/focal length; AOV H/V/D; sensor presets; multi-mode; unit fixtures; no full Next build. Mongo assign; **indexable false**.

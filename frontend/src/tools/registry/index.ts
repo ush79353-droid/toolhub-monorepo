@@ -7034,6 +7034,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.FocalLengthCalculator,
     })),
   ),
+  FramesToTimecodeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/frames-to-timecode/FramesToTimecodeCalculator'
+    ).then((mod) => ({
+      default: mod.FramesToTimecodeCalculator,
+    })),
+  ),
   CdCalculator: lazyTool(() =>
     import('@/tools/calculators/cd/CdCalculator').then((mod) => ({
       default: mod.CdCalculator,

@@ -1204,6 +1204,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ExposureCalculator',
   'FilmCalculator',
   'FocalLengthCalculator',
+  'FramesToTimecodeCalculator',
   'CdCalculator',
   'CompoundInterestCalculator',
   'DiscountedCashFlowCalculator',

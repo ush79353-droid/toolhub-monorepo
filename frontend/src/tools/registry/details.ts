@@ -1890,6 +1890,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   FilmCalculator: () => import('@/tools/calculators/film/detail'),
   FocalLengthCalculator: () =>
     import('@/tools/calculators/focal-length/detail'),
+  FramesToTimecodeCalculator: () =>
+    import('@/tools/calculators/frames-to-timecode/detail'),
   CdCalculator: () => import('@/tools/calculators/cd/detail'),
   CapitalGainsYieldCalculator: () =>
     import('@/tools/calculators/capital-gains-yield/detail'),
