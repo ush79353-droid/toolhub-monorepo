@@ -1688,6 +1688,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'AudioFileSizeCalculator',
   'BpmCalculator',
   'ChordCalculator',
+  'ChordFinder',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',
