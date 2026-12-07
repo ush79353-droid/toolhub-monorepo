@@ -1,3 +1,7 @@
+## 2026-12-07 — Vinyl Fence Calculator
+
+Implemented `/tools/vinyl-fence-calculator` (`VinylFenceCalculator`, `6af46f16a27d8d1d4e990a33`); tests 2/2; active; **indexable false**.
+
 ## 2026-12-07 — Tonnage Calculator
 
 Implemented `/tools/tonnage-calculator` (`TonnageCalculator`, `6af46f16a27d8d1d4e990a5c`); tests 2/2; active; **indexable false**.
