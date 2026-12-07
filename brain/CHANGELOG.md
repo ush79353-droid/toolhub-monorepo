@@ -1,3 +1,7 @@
+## 2026-12-07 — Pond Calculator
+
+Implemented `/tools/pond-calculator` (`PondCalculator`, `6af46f17a27d8d1d4e990ab5`); Omni volume/liner; tests 3/3; active; **indexable false**. Pending continuous batch 34/54.
+
 ## 2026-12-07 — Pipe Volume Calculator
 
 Implemented `/tools/pipe-volume-calculator` (`PipeVolumeCalculator`, `6af46f17a27d8d1d4e990ab4`); Omni cylinder + 997 kg/m³; tests 2/2; active; **indexable false**. Pending continuous batch 33/54.
