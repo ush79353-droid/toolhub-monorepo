@@ -1,4 +1,8 @@
-﻿## 2026-12-07 — Rebar Calculator
+﻿## 2026-12-07 — Rectangle Fence Perimeter Calculator
+
+Implemented `/tools/rectangle-fence-perimeter-calculator` (`RectangleFencePerimeterCalculator`, catalog `6af46f16a27d8d1d4e990a32`): P=2(L+W)−gate; area ha; tests 2/2; Fence pillar; active; **indexable false**. No FX.
+
+## 2026-12-07 — Rebar Calculator
 
 Implemented `/tools/rebar-calculator` (`RebarCalculator`, catalog `6af46f16a27d8d1d4e990a4c`): Omni ceil(grid/spacing)+1 mesh; 6×4 m → 125.68 m / 21 pcs / 252 PKR; tests 2/2; active; **indexable false**. No FX.
 
