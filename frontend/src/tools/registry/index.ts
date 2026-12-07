@@ -2648,6 +2648,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DogWaterIntakeCalculator,
     })),
   ),
+  DryMatterCalculator: lazyTool(() =>
+    import('@/tools/calculators/dry-matter/DryMatterCalculator').then(
+      (mod) => ({
+        default: mod.DryMatterCalculator,
+      }),
+    ),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
