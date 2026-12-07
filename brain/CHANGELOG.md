@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Music Scale Calculator
+
+Screenshot-first Everyday Life tool (MusicScaleCalculator, slug music-scale-calculator, catalog 6af46f19a27d8d1d4e990e6d, pillar null). Letter-aware scale spelling; major/minor/modes/pentatonic/blues/symmetric; display filters; piano; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Music Interval Calculator
 
 Screenshot-first Everyday Life tool (MusicIntervalCalculator, slug music-interval-calculator, catalog 6af46f19a27d8d1d4e990e6c, pillar null). Diatonic number + semitone quality; enharmonic A1/m2 and A4/d5; compound intervals; piano keyboard; unit fixtures; no full Next build. Mongo assign; **indexable false**.
