@@ -2580,6 +2580,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DogHarnessSizeCalculator,
     })),
   ),
+  DogHeatCycleCalculator: lazyTool(() =>
+    import('@/tools/calculators/dog-heat-cycle/DogHeatCycleCalculator').then(
+      (mod) => ({
+        default: mod.DogHeatCycleCalculator,
+      }),
+    ),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
