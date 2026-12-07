@@ -1,6 +1,7 @@
 
 - [ ] **Follow-up:** Interactive browser QA for 53 Completed tools → re-classify VERIFIED_PERFECT → archive to `Tools/Archive/Perfectly_Developed/` (see `OMEGA-COMPLETED-FINAL-AUDIT-REPORT.md`).
-- [ ] Drain construction `Tools/Pending` batch (54 at session start; 11 remain after Round Pen; Round Pool Volume in Progress) — continuous development until Pending=0.
+- [ ] Drain construction `Tools/Pending` batch (54 at session start; 10 remain after Round Pool Volume; Size To Weight Rectangular Cuboid in Progress) — continuous development until Pending=0.
+- [x] 2026-12-07 Round Pool Volume Calculator (`RoundPoolVolumeCalculator`, `round-pool-volume-calculator`, `6af46f17a27d8d1d4e990ab7`) — Omni round/oval fill L; tests 3/3; active; indexable false.
 - [x] 2026-12-07 Round Pen Calculator (`RoundPenCalculator`, `round-pen-calculator`, `6af46f17a27d8d1d4e990aa6`) — Omni πD ceil panels; tests 3/3; active; indexable false.
 - [x] 2026-12-07 Roof Truss Calculator (`RoofTrussCalculator`, `roof-truss-calculator`, `6af46f17a27d8d1d4e990aaf`) — Omni count+install/rafter; tests 3/3; active; indexable false.
 - [x] 2026-12-07 Roof Shingle Calculator (`RoofShingleCalculator`, `roof-shingle-calculator`, `6af46f17a27d8d1d4e990aae`) — Omni pitch×area bundles; tests 3/3; active; indexable false.
