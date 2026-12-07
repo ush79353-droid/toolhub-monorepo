@@ -1,4 +1,6 @@
-﻿> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: Dog Harness Size. Dog Calorie Issued. Issued=3. **Pending 103**. Local commits only — no push.
+﻿> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: Dog Life Expectancy. Dog Calorie Issued. Issued=3. **Pending ~100**. Local commits only — no push.
+> **2026-12-08 Dog Life Expectancy:** /tools/dog-life-expectancy-calculator — Omni 201-breed chart; Great Dane 7–10; tests 3/3; active; **indexable false**.
+> **2026-12-08 Dog Heat Cycle:** /tools/dog-heat-cycle-calculator — Omni +18/+21, +152/+244, months×30.44; tests 3/3; active; **indexable false**.
 > **2026-12-08 Dog Harness Size:** /tools/dog-harness-size-calculator — Omni lb/in chart via kg/cm; tests 3/3; active; **indexable false**.
 > **2026-12-08 Dog Food:** /tools/dog-food-calculator — RER×Omni factors; optional cups; tests 3/3; active; **indexable false**.
 > **2026-12-08 Dog Crate Size:** /tools/dog-crate-size-calculator — dim+clearance 5.1/7.6/10.2; pillar Dog Size; tests 3/3; active; **indexable false**.

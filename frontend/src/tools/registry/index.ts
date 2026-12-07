@@ -2594,6 +2594,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DogLifeExpectancyCalculator,
     })),
   ),
+  DogMetacamCalculator: lazyTool(() =>
+    import('@/tools/calculators/dog-metacam/DogMetacamCalculator').then(
+      (mod) => ({
+        default: mod.DogMetacamCalculator,
+      }),
+    ),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
