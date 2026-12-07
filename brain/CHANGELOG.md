@@ -1,3 +1,7 @@
+## 2026-12-07 — Hole Volume Calculator
+
+Implemented `/tools/hole-volume-calculator` (`HoleVolumeCalculator`, `6af46f17a27d8d1d4e990a9b`); Omni cylinder/prism + post concrete; tests 3/3; active; **indexable false**. Pending continuous batch 28/54.
+
 ## 2026-12-07 — Grout Calculator
 
 Implemented `/tools/grout-calculator` (`GroutCalculator`, `6af46f17a27d8d1d4e990a9a`); Omni joint ratio; tests 3/3; active; **indexable false**. Pending continuous batch 27/54.
