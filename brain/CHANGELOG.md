@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — 3D Render Calculator
+
+Screenshot-first Everyday Life tool (ThreeDRenderCalculator, slug 3d-render-calculator, catalog 6af46f19a27d8d1d4e990e06, pillar null). Dual mode total-time / machines-needed; integer frame distribution; electricity estimate; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Vocal Range Calculator
 
 Screenshot-first Everyday Life tool (VocalRangeCalculator, slug vocal-range-calculator, catalog 6af46f19a27d8d1d4e990e74, pillar null). MIDI span + configurable voice overlap matching; piano + chart; unit fixtures; no full Next build. Mongo assign; **indexable false**.
