@@ -6491,6 +6491,20 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  WallSquareFootageCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/wall-square-footage/WallSquareFootageCalculator'
+    ).then((mod) => ({
+      default: mod.WallSquareFootageCalculator,
+    })),
+  ),
+  WoodFenceCalculator: lazyTool(() =>
+    import('@/tools/calculators/wood-fence/WoodFenceCalculator').then(
+      (mod) => ({
+        default: mod.WoodFenceCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
