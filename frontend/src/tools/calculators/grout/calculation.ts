@@ -83,7 +83,7 @@ export function calculateGrout(input: {
     tileAreaCm2: round(tileAreaCm2, 4),
     ratioR: round(ratioR, 8),
     groutAreaM2: round(groutAreaM2, 8),
-    volumeCm3: round(volumeCm3, 4),
+    volumeCm3: Object.is(round(volumeCm3, 4), -0) ? 0 : round(volumeCm3, 4),
     densityKgM3: round(density, 4),
     dryMaterialPct: round(dryPct, 4),
     wetWeightKg: round(wetWeightKg, 4),
