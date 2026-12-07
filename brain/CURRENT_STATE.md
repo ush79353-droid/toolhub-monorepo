@@ -1,4 +1,5 @@
-﻿> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: Cephalexin For Cats (CephalexinForCatsCalculator, 6af46f16a27d8d1d4e9909db). Cat Age Quiz Issued. **Pending 120**. Next: Cephalexin For Dogs. Local commits only — no push.
+﻿> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: Cephalexin For Dogs (CephalexinForDogsCalculator, 6af46f16a27d8d1d4e9909b4). Cat Age Quiz Issued. **Pending 119**. Next: CO2 Grow Room. Local commits only — no push.
+> **2026-12-08 Cephalexin For Dogs:** /tools/cephalexin-for-dogs-dosage-calculator — NOAH 15 mg/kg ×2/day; tests 3/3; active; **indexable false**.
 > **2026-12-08 Cephalexin For Cats:** /tools/cephalexin-for-cats-dosage-calculator — 15–35 mg/kg teaching; ×2/day; liquid 25 mg/mL; tests 4/4; active; **indexable false**.
 > **2026-12-08 Cell Doubling Time:** /tools/cell-doubling-time-calculator — continuous r=ln(Nt/N0)/t, Td=ln(2)/r; tests 4/4; active; **indexable false**.
 > **2026-12-08 Cell Dilution:** /tools/cell-dilution-calculator — C1V1=C2V2; tests 3/3; active; **indexable false**.

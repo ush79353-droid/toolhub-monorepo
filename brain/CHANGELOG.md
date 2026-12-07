@@ -1,4 +1,8 @@
-﻿## 2026-12-08 — Cephalexin For Cats Dosage Calculator
+﻿## 2026-12-08 — Cephalexin For Dogs Dosage Calculator
+
+Educational cephalexin by weight (`CephalexinForDogsCalculator`, `6af46f16a27d8d1d4e9909b4`): fixed NOAH/Omni 15 mg/kg ×2/day; default chewable 150 mg. Tests 3/3; active; **indexable false**. Local commits only.
+
+## 2026-12-08 — Cephalexin For Cats Dosage Calculator
 
 Educational cephalexin by weight (`CephalexinForCatsCalculator`, `6af46f16a27d8d1d4e9909db`): default 15 mg/kg (15–35 range), ×2/day; liquid 125/250 mg/5 mL and tablet strengths. Tests 4/4; active; **indexable false**. Local commits only.
 
