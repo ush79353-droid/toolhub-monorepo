@@ -2332,6 +2332,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AcreageCalculator,
     })),
   ),
+  AcresPerHourCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/acres-per-hour/AcresPerHourCalculator'
+    ).then((mod) => ({
+      default: mod.AcresPerHourCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,

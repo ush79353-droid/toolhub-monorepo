@@ -1,3 +1,11 @@
+## 2026-12-08 — Acres Per Hour Calculator
+
+Implemented `/tools/acres-per-hour-calculator` (`AcresPerHourCalculator`): Omni width×speed×(1−overlap); defaults cm / km/h / ha/hr; collapsed Mowing time + Overlap (10%); short ADR-028 guide + original strip diagram; tests 3/3. Registry + `tool.key` landed. **Mongo `tool:assign` blocked** (Atlas SRV DNS `querySrv EBADRESP`) — activation pending; keep **indexable false**.
+
+## 2026-12-08 — ADR-028 tool page copy & media parity
+
+Locked short, tool-related intro/guide/FAQ copy at reference density; require original diagrams/images when the reference shows them (never scrape copyrighted art). Rules: `.cursor/rules/tool-page-copy-standards.mdc`, `.agents/rules/tool-page-copy-standards.md`; `CALCULATOR_STANDARDS` §1c; playbook checklist; `AGENTS.md`.
+
 ## 2026-12-07 — Tool guide FAQ / TOC anchor fix
 
 Shared `/tools/[slug]` shell now renders `pageDetail.faqs` under `#faq` when TOC includes FAQ and the guide does not already own FAQs (`faqsOwnedByGuide`). Stub empty `#faq` headings removed from thin GuideArticles; TOC FAQ links are dropped when FAQ content is empty. Verified Vertical Curve `#faq` shows real Q&A.

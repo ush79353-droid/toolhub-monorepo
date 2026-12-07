@@ -14,6 +14,7 @@ Module layout is locked in `ARCHITECTURE.md` §7 (ADR-018). Page design is locke
 A new calculator is not done until every gate below is true, in this order. Details are in the steps that follow.
 
 1. **Screenshot-First functional scope (ADR-023)** — Screenshot inputs and outputs identified. Only necessary fields included. No unnecessary advanced settings or unrequested modes. Currency selector included only when justified. Results appropriately compact. Auto Loan is the **visual master, NOT the functional master**.
+1b. **Page copy & media (ADR-028)** — Intro/guide/FAQ stay short and tool-related at reference density (no long essays). If the reference shows an explanatory image/diagram, include an original equivalent; never scrape copyrighted art.
 2. **Architecture** — Folder matches `ARCHITECTURE.md` §7.2. Registered in `keys.ts`, `registry/index.ts`, `registry/details.ts`, and `backend/.../tool.key.ts`. No new `page.tsx`. Unregistered keys 404.
 3. **Reusable components** — Page shell, `ToolWorkspace`, `StickyCalculatorAside`, `TableOfContents`, `ToolDetailSidebar`, clipboard, and download are reused. Nothing copied into the new folder.
 4. **Pure calculation engine** — Formulas live in `calculation.ts` with no React, DOM, or Next imports.
@@ -295,7 +296,7 @@ A new calculator is **not** done when the form merely renders. The first items a
 - [ ] Calculate CTA matches locked compact primary (or live auto-calc with no Calculate); no form Clear/Reset — reload via shared `CalculatorActionsBar` only
 - [ ] Guide/article content relies on the page-owned white card (no plain page text; do not double-wrap)
 - [ ] Results spot-checked against the engine and kept compact
-- [ ] Topic-specific guide, FAQ, and related links
+- [ ] Topic-specific guide, FAQ, and related links — short, tool-related, reference density (ADR-028); original figures when the reference shows them
 - [ ] Shared ad placements inherited (none inside the calculator)
 - [ ] Accessibility basics (labels, focus, FAQ, table headers)
 - [ ] `type-check` and `lint` passing

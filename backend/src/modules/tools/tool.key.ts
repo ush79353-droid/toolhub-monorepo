@@ -354,6 +354,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'AccrualRatioCalculator',
   'ActualCashValueCalculator',
   'AcreageCalculator',
+  'AcresPerHourCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',

@@ -35,6 +35,17 @@ Authoritative layout: `ARCHITECTURE.md` §7 (ADR-018). Visual shell stays `TOOL_
   8. Conditional field visibility
 - **Conditional settings:** Complex or secondary assumptions (e.g., compounding, upfront fees, advanced scenarios) must remain hidden behind checkboxes or collapsible disclosures until explicitly enabled by the user.
 
+## 1c. Tool page copy & media parity (ADR-028)
+
+Reference screenshot / Omni page also owns **visible copy density** and **explanatory figures** on `/tools/[slug]` (intro, `GuideArticle`, FAQs). Does not change ADR-016 shell, ADR-023 fields/results, or ADR-027 published SEO drafts.
+
+- **Short, tool-related text:** Match reference length. Prefer 1–2 short paragraphs per section; intro = 1–2 sentences; FAQ answers = 1–3 short sentences. No long essays, filler history, or generic blog sections the reference does not show.
+- **On-topic only:** Copy must help use this tool (inputs, formula, units, example, limits). Never paste unrelated calculator explanations.
+- **Thin file guide at delivery:** Ship a short file `GuideArticle`; do not pre-write campaign-length SEO into source. Published drafts may replace it later (ADR-027).
+- **Images when the reference has them:** If the reference shows a diagram, chart, or explanatory figure, include an **original** equivalent (SVG / simple figure / approved asset). If the reference has none, do not force decorative images.
+- **Never scrape** copyrighted photos, logos, ads, or article art from the reference (ADR-023).
+- Agents: `.cursor/rules/tool-page-copy-standards.mdc`, `.agents/rules/tool-page-copy-standards.md`.
+
 ### Required files
 
 ```text

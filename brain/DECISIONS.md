@@ -210,3 +210,10 @@
 - **Amendment (2026-11-26, calculator source):** Content generation reads the tool's `types.ts` and `calculation.ts` from the frontend module mapped by `componentKey` and sends that text to OpenAI. The article may describe only inputs, formulas, and results in that source. A missing module leaves the source empty and the old “do not invent” rule applies.
 - **Status:** Accepted
 
+## ADR-028: Screenshot-first short page copy and media parity
+- **Date:** 2026-12-08
+- **Decision:** Reference screenshots / Omni pages govern not only calculator fields (ADR-023) but also **visible page copy density** and **explanatory figures** on `/tools/[slug]`. Intro, `GuideArticle`, FAQs, and helper text must stay short and tool-related (roughly reference length — prefer 1–2 short paragraphs per section; no filler essays). If the reference shows a diagram, chart, or explanatory image, ship an **original** equivalent (SVG / simple figure / approved asset). Do not invent decorative images when the reference has none. Never copy copyrighted art from the reference. File guides at delivery stay thin; ADR-027 published SEO drafts may replace them later without requiring campaign-length source copy.
+- **Reason:** Agents were shipping overly long tool-page text unlike reference pages, and sometimes omitted diagrams the reference used to explain the tool.
+- **Consequences:** Does not supersede ADR-016 (shell), ADR-023 (functional fields/results), ADR-019 (commits), or ADR-027 (published drafts). Extends screenshot-first delivery to copy and media. Enforced by `.cursor/rules/tool-page-copy-standards.mdc`, `.agents/rules/tool-page-copy-standards.md`, `brain/CALCULATOR_STANDARDS.md` §1c, and the New Tool playbook checklist.
+- **Status:** Accepted
+

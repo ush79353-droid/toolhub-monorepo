@@ -183,6 +183,7 @@ Source: `StickyCalculatorAside.tsx` (name kept for registry continuity)
 - FAQ: visible accordion; FAQPage JSON-LD when FAQs are on-page
 - Related: implemented → “Open” link; else “Coming soon” (no empty-shell links)
 - Topic copy must be original to the tool — never paste Loan explanations into unrelated calculators
+- **ADR-028:** Keep intro/guide/FAQ short and tool-related at reference density (no long essays). If the reference shows an explanatory diagram/image, include an original equivalent; never scrape copyrighted art (`tool-page-copy-standards`)
 
 ---
 
