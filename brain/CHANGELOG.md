@@ -1,4 +1,8 @@
-﻿## 2026-12-08 — Cattle per Acre Calculator
+﻿## 2026-12-08 — Cell Dilution Calculator
+
+C1×V1=C2×V2 (CellDilutionCalculator, 6af46f16a27d8d1d4e990a09). Tests 3/3; active; **indexable false**. Local commits only.
+
+## 2026-12-08 — Cattle per Acre Calculator
 
 Stocking rate (CattlePerAcreCalculator, 6af46f16a27d8d1d4e990a1f). Alberta AUM table; tests 3/3; active; **indexable false**. Local commits only.
 
@@ -11118,6 +11122,7 @@ Screenshot-first Health tool (RadiationDoseCalculator, slug radiation-dose-calcu
 
 - Module `time-of-death/` + `TimeOfDeathCalculator`; Glaister f=1.5/0.75; tests 6/6.
 - Mongo assign `6af46f12a27d8d1d4e990390`; isDeveloped/isActive true; indexable false preserved.
+
 
 
 

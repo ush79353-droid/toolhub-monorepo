@@ -646,6 +646,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   CatculatorCalculator: () => import('@/tools/calculators/catculator/detail'),
   CattlePerAcreCalculator: () =>
     import('@/tools/calculators/cattle-per-acre/detail'),
+  CellDilutionCalculator: () =>
+    import('@/tools/calculators/cell-dilution/detail'),
   FeetToInchesCalculator: () => import('@/tools/calculators/feet-to-inches/detail'),
   AcresToSquareMilesCalculator: () => import('@/tools/calculators/acres-to-square-miles/detail'),
   HeightInInchesCalculator: () => import('@/tools/calculators/height-in-inches/detail'),

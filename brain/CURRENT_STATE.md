@@ -1,4 +1,6 @@
-﻿> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141** → developing serially. Last completed: Cattle Per Acre (`CattlePerAcreCalculator`, `6af46f16a27d8d1d4e990a1f`, indexable false). Cat Age Quiz → **Issued**. **Pending 123**. Local commits only — no push.`n> **2026-12-08 Cattle Per Acre:** `/tools/cattle-per-acre-calculator` — Alberta AUM table; tests 3/3; active; **indexable false**.`n> **2026-12-08 Catculator
+﻿> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: Cell Dilution (CellDilutionCalculator, 6af46f16a27d8d1d4e990a09). Cat Age Quiz Issued. **Pending 122**. Next: Cell Doubling Time. Local commits only — no push.
+> **2026-12-08 Cell Dilution:** /tools/cell-dilution-calculator — C1V1=C2V2; tests 3/3; active; **indexable false**.
+> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141** → developing serially. Last completed: Cattle Per Acre (`CattlePerAcreCalculator`, `6af46f16a27d8d1d4e990a1f`, indexable false). Cat Age Quiz → **Issued**. **Pending 123**. Local commits only — no push.`n> **2026-12-08 Cattle Per Acre:** `/tools/cattle-per-acre-calculator` — Alberta AUM table; tests 3/3; active; **indexable false**.`n> **2026-12-08 Catculator
 > **2026-12-08 Catculator:** `/tools/catculator` — playful 5-trait quiz; tests 3/3; active; **indexable false**.
 > **2026-12-08 Cat Quality of Life:** `/tools/cat-quality-of-life-calculator` — Villalobos HHHHHMM; tests 3/3; active; **indexable false**.
 
@@ -1862,6 +1864,7 @@
 - **Profitability Index Calculator (`/tools/profitability-index-calculator`):** Live client-side PI calculator (`componentKey: 'ProfitabilityIndexCalculator'`, catalog `6af46f0fa27d8d1d4e9900b2`). Initial investment + PV of future cash flow → PI = PV ÷ investment; compact interpretation (PI >, =, < 1). Optional “PV unknown” tip (no invented cash-flow schedule). Denomination currency (PKR). Omega UI. `isDeveloped`/`isActive`/`indexable` true; embed on.
 
 - **Rule of 72 Calculator (/tools/rule-of-72-calculator):** Live client-side doubling estimator (componentKey: 'RuleOf72Calculator', catalog 6af46f10a27d8d1d4e9901bc). Bidirectional Increase %/period ? Doubling time periods via Rule of 72; exact compound comparison; no FX. Activated; **`indexable` left false**. Example: **8%** ? **9** periods.
+
 
 
 

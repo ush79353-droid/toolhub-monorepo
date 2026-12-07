@@ -2450,6 +2450,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CattlePerAcreCalculator,
     })),
   ),
+  CellDilutionCalculator: lazyTool(() =>
+    import('@/tools/calculators/cell-dilution/CellDilutionCalculator').then(
+      (mod) => ({
+        default: mod.CellDilutionCalculator,
+      }),
+    ),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
