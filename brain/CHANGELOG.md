@@ -1,3 +1,7 @@
+## 2026-12-07 — Mortar Calculator
+
+Implemented `/tools/mortar-calculator` (`MortarCalculator`, `6af46f17a27d8d1d4e990a9c`); Omni ceil yield; tests 3/3; active; **indexable false**. Pending continuous batch 32/54.
+
 ## 2026-12-07 — Miter Angle Calculator
 
 Implemented `/tools/miter-angle-calculator` (`MiterAngleCalculator`, `6af46f17a27d8d1d4e990aa5`); Omni unequal-width; tests 3/3; active; **indexable false**. Pending continuous batch 31/54.

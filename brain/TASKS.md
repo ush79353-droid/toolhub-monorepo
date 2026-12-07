@@ -1,6 +1,7 @@
 
 - [ ] **Follow-up:** Interactive browser QA for 53 Completed tools → re-classify VERIFIED_PERFECT → archive to `Tools/Archive/Perfectly_Developed/` (see `OMEGA-COMPLETED-FINAL-AUDIT-REPORT.md`).
-- [ ] Drain construction `Tools/Pending` batch (54 at session start; 22 remain after Miter Angle; Mortar in Progress) — continuous development until Pending=0.
+- [ ] Drain construction `Tools/Pending` batch (54 at session start; 21 remain after Mortar; Pipe Volume in Progress) — continuous development until Pending=0.
+- [x] 2026-12-07 Mortar Calculator (`MortarCalculator`, `mortar-calculator`, `6af46f17a27d8d1d4e990a9c`) — Omni ceil yield; tests 3/3; active; indexable false.
 - [x] 2026-12-07 Miter Angle Calculator (`MiterAngleCalculator`, `miter-angle-calculator`, `6af46f17a27d8d1d4e990aa5`) — Omni unequal-width; tests 3/3; active; indexable false.
 - [x] 2026-12-07 Metal Roof Cost Calculator (`MetalRoofCostCalculator`, `metal-roof-cost-calculator`, `6af46f17a27d8d1d4e990aab`) — Omni panel takeoff + PKR; tests 3/3; active; indexable false.
 - [x] 2026-12-07 Liters Per Minute Calculator (`LitersPerMinuteCalculator`, `liters-per-minute-calculator`, `6af46f17a27d8d1d4e990ab3`) — Omni V/t + A×v; tests 4/4; active; indexable false.
