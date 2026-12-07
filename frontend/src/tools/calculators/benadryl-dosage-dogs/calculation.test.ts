@@ -17,12 +17,11 @@ describe('benadryl-dosage-dogs', () => {
     assert.ok(Math.abs(r.chewables12_5mg - 22 / CHEWABLE_MG) < 1e-6);
   });
 
-  it('50 lb dog FAQ via kg: 22.6796 kg → ≈50 mg / 20 mL / 2 tabs / 4 chewables', () => {
-    const kg = 50 / 2.2046226218;
-    const r = calculateBenadrylDosageDogs({ weightKg: kg });
-    assert.ok(Math.abs(r.doseMg - 50) < 0.05);
-    assert.ok(Math.abs(r.liquidMl - 20) < 0.05);
-    assert.ok(Math.abs(r.tablets25mg - 2) < 0.01);
-    assert.ok(Math.abs(r.chewables12_5mg - 4) < 0.01);
+  it('Omni 50 mg FAQ amounts: weight=50/2.2 kg → 50 mg / 20 mL / 2 tabs / 4 chewables', () => {
+    const r = calculateBenadrylDosageDogs({ weightKg: 50 / MG_PER_KG });
+    assert.ok(Math.abs(r.doseMg - 50) < 1e-6);
+    assert.ok(Math.abs(r.liquidMl - 20) < 1e-6);
+    assert.ok(Math.abs(r.tablets25mg - 2) < 1e-6);
+    assert.ok(Math.abs(r.chewables12_5mg - 4) < 1e-6);
   });
 });

@@ -2372,6 +2372,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BasalAreaCalculator,
     })),
   ),
+  BenadrylDosageDogsCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/benadryl-dosage-dogs/BenadrylDosageDogsCalculator'
+    ).then((mod) => ({
+      default: mod.BenadrylDosageDogsCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,

@@ -1,3 +1,7 @@
+## 2026-12-08 — Benadryl Dosage Calculator for Dogs
+
+Implemented `/tools/benadryl-dosage-calculator-for-dogs` (`BenadrylDosageDogsCalculator`, `6af46f16a27d8d1d4e9909b3`): 2.2 mg/kg teaching dose; liquid 12.5 mg/5 mL + 25/12.5 mg tablet equivalents; vet warning; tests 2/2; active; **indexable false**. Local commits only — no push.
+
 ## 2026-12-08 — Basal Area Calculator
 
 Implemented `/tools/basal-area-calculator` (`BasalAreaCalculator`, `6af46f16a27d8d1d4e990a11`): BA=π(DBH_m/2)² from cm; one/many trees; tests 3/3; active; **indexable false**. Local commits only — no push.

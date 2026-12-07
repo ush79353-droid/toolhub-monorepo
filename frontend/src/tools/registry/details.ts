@@ -626,6 +626,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   BacteriaGrowthCalculator: () =>
     import('@/tools/calculators/bacteria-growth/detail'),
   BasalAreaCalculator: () => import('@/tools/calculators/basal-area/detail'),
+  BenadrylDosageDogsCalculator: () =>
+    import('@/tools/calculators/benadryl-dosage-dogs/detail'),
   FeetToInchesCalculator: () => import('@/tools/calculators/feet-to-inches/detail'),
   AcresToSquareMilesCalculator: () => import('@/tools/calculators/acres-to-square-miles/detail'),
   HeightInInchesCalculator: () => import('@/tools/calculators/height-in-inches/detail'),
