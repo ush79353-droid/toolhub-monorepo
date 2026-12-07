@@ -1801,6 +1801,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/true-position/detail'),
   TrumpsWallCalculator: () =>
     import('@/tools/calculators/trumps-wall/detail'),
+  VerticalCurveCalculator: () =>
+    import('@/tools/calculators/vertical-curve/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>

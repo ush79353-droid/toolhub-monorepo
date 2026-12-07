@@ -6830,6 +6830,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  VerticalCurveCalculator: lazyTool(() =>
+    import('@/tools/calculators/vertical-curve/VerticalCurveCalculator').then(
+      (mod) => ({
+        default: mod.VerticalCurveCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
