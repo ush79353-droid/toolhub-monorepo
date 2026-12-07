@@ -1,4 +1,5 @@
-﻿> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: Compost (CompostCalculator, 6af46f16a27d8d1d4e99099e). Cat Age Quiz Issued. **Pending 117**. Local commits only — no push.
+﻿> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: Corn Yield (CornYieldCalculator, 6af46f16a27d8d1d4e99099f). Cat Age Quiz Issued. **Pending 116**. Local commits only — no push.
+> **2026-12-08 Corn Yield:** /tools/corn-yield-calculator — 1/1000-ac sample; 120k/90k/80k; tests 3/3; active; **indexable false**.
 > **2026-12-08 Compost:** /tools/compost-calculator — area×depth presets; PKR cost; 40 lb/cu ft; tests 3/3; active; **indexable false**.
 > **2026-12-08 CO₂ Grow Room:** /tools/co-grow-room-calculator — (Δppm/1e6)×V; flow=needed/time; tests 3/3; active; **indexable false**.
 > **2026-12-08 Cephalexin For Dogs:** /tools/cephalexin-for-dogs-dosage-calculator — NOAH 15 mg/kg ×2/day; tests 3/3; active; **indexable false**.

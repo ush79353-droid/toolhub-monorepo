@@ -378,6 +378,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'CephalexinForDogsCalculator',
   'Co2GrowRoomCalculator',
   'CompostCalculator',
+  'CornYieldCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',

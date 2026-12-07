@@ -2490,6 +2490,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CompostCalculator,
     })),
   ),
+  CornYieldCalculator: lazyTool(() =>
+    import('@/tools/calculators/corn-yield/CornYieldCalculator').then((mod) => ({
+      default: mod.CornYieldCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
