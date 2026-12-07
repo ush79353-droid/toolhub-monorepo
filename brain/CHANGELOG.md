@@ -1,3 +1,7 @@
+## 2026-12-07 — Tonnage Calculator
+
+Implemented `/tools/tonnage-calculator` (`TonnageCalculator`, `6af46f16a27d8d1d4e990a5c`); tests 2/2; active; **indexable false**.
+
 ## 2026-12-07 — Quiz: Stone Calculator
 
 Implemented `/tools/quiz-stone-calculator` (`QuizStoneCalculator`, `6af46f16a27d8d1d4e990a4b`); tests 3/3; active; **indexable false**.
