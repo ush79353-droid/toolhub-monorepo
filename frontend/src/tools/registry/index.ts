@@ -2339,6 +2339,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AcresPerHourCalculator,
     })),
   ),
+  AlleleFrequencyCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/allele-frequency/AlleleFrequencyCalculator'
+    ).then((mod) => ({
+      default: mod.AlleleFrequencyCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,

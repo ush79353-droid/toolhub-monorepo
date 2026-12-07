@@ -1,3 +1,7 @@
+## 2026-12-08 — Allele Frequency Calculator
+
+Implemented `/tools/allele-frequency-calculator` (`AlleleFrequencyCalculator`, `6af46f16a27d8d1d4e9909ea`): autosomal recessive HWE from proportion (1 in N) or percentage; q=√f, p=1−q, carrier 2pq; tests 3/3; active; **indexable false**. Continuous Biology/Ecology Pending batch started (141). Local commits only — no push.
+
 ## 2026-12-08 — Acres Per Hour Calculator activated
 
 Mongo `tool:assign --set-active` succeeded via direct Atlas hosts workaround (Node `mongodb+srv` SRV still `querySrv EBADRESP`). Catalog `6af46f16a27d8d1d4e99099c`: `componentKey=AcresPerHourCalculator`, `isDeveloped/isActive true`, **indexable false**, embed on. Search/home should list the tool when frontend hits live catalog.
