@@ -3,18 +3,19 @@
 - **Updated:** 2026-12-08
 - **Mission:** Biology/Ecology Pending continuous drain — **NOT DONE — CONTINUE**
 - **Initial Pending:** **141**
-- **Pending:** **113**
-- **Progress:** **0**
+- **Pending:** **111** (after DNA Concentration Completed + next claim)
+- **Progress:** **0** (will claim next)
 - **Issued:** **2** (Square Yards; Cat Age Quiz)
-- **Last completed:** Dihybrid Cross (`DihybridCrossCalculator`, `6af46f16a27d8d1d4e9909eb`)
-- **Next Pending:** Biology Dna Concentration Calculator
+- **Last completed:** DNA Concentration (`DnaConcentrationCalculator`, `6af46f16a27d8d1d4e990a0b`)
+- **Commits:** `922e06b4c` | `ab35569ba` | _(reg pending)_
+- **Next Pending:** Biology Dna Copy Number Calculator
 - **Branch:** development
 - **Git policy:** **local commits only — do not push / fetch / pull**
 - **Temp:** `backend/src/scripts/_tmp-lookup-tool.ts` — keep until mission end
 
 ## Recent deliveries (this session window)
 
-Cell Doubling → Cephalexin Cats/Dogs → CO₂ Grow Room → Compost → Corn Yield → Cricket Chirp → DLI → Dihybrid Cross
+… → DLI → Dihybrid Cross → DNA Concentration
 
 ## Resume
 

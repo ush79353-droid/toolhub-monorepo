@@ -382,6 +382,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'CricketChirpThermometerCalculator',
   'DailyLightIntegralCalculator',
   'DihybridCrossCalculator',
+  'DnaConcentrationCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',

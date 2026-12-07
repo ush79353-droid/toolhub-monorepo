@@ -1,4 +1,5 @@
-﻿> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: Dihybrid Cross (DihybridCrossCalculator, 6af46f16a27d8d1d4e9909eb). Cat Age Quiz Issued. **Pending 113**. Local commits only — no push.
+﻿> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: DNA Concentration (DnaConcentrationCalculator, 6af46f16a27d8d1d4e990a0b). Cat Age Quiz Issued. **Pending 112**. Local commits only — no push.
+> **2026-12-08 DNA Concentration:** /tools/dna-concentration-calculator — C=(A260/l)×CF×DF; CF ss33/ds50/RNA40; tests 3/3; active; **indexable false**.
 > **2026-12-08 Dihybrid Cross:** /tools/dihybrid-cross-calculator-punnett-square — 4×4 Punnett; tests 2/2; active; **indexable false**.
 > **2026-12-08 Daily Light Integral:** /tools/daily-light-integral-calculator — DLI=PPFD×h×3600/1e6; tests 3/3; active; **indexable false**.
 > **2026-12-08 Crickets Chirping Thermometer:** /tools/crickets-chirping-thermometer — Dolbear + species; tests 3/3; active; **indexable false**.
