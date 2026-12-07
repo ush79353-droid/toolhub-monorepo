@@ -381,6 +381,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'CornYieldCalculator',
   'CricketChirpThermometerCalculator',
   'DailyLightIntegralCalculator',
+  'DihybridCrossCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',

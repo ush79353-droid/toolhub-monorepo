@@ -1,5 +1,6 @@
 ﻿
-- [ ] **Biology/Ecology Pending continuous (141):** Drain `Tools/Pending` → Completed; local commits only; no push. (~114 left; Cat Age Quiz Issued)
+- [ ] **Biology/Ecology Pending continuous (141):** Drain `Tools/Pending` → Completed; local commits only; no push. (~113 left; Cat Age Quiz Issued)
+- [x] **Dihybrid Cross:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e9909eb`, indexable false).
 - [x] **Daily Light Integral:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e9909a1`, indexable false).
 - [x] **Crickets Chirping Thermometer:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e9909f5`, indexable false).
 - [x] **Corn Yield:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e99099f`, indexable false).

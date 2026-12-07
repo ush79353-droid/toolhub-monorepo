@@ -1,4 +1,8 @@
-﻿## 2026-12-08 — Daily Light Integral Calculator
+﻿## 2026-12-08 — Dihybrid Cross Calculator - Punnett Square
+
+Two-gene Punnett (`DihybridCrossCalculator`, `6af46f16a27d8d1d4e9909eb`): AaBb×AaBb classic percents; 4×4 square. Tests 2/2; active; **indexable false**. Local commits only.
+
+## 2026-12-08 — Daily Light Integral Calculator
 
 DLI from PPFD (`DailyLightIntegralCalculator`, `6af46f16a27d8d1d4e9909a1`): DLI=PPFD×hours×3600/1e6; solve any missing. Tests 3/3; active; **indexable false**. Local commits only.
 

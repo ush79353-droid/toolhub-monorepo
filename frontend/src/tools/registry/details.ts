@@ -662,6 +662,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/cricket-chirp-thermometer/detail'),
   DailyLightIntegralCalculator: () =>
     import('@/tools/calculators/daily-light-integral/detail'),
+  DihybridCrossCalculator: () =>
+    import('@/tools/calculators/dihybrid-cross/detail'),
   FeetToInchesCalculator: () => import('@/tools/calculators/feet-to-inches/detail'),
   AcresToSquareMilesCalculator: () => import('@/tools/calculators/acres-to-square-miles/detail'),
   HeightInInchesCalculator: () => import('@/tools/calculators/height-in-inches/detail'),
