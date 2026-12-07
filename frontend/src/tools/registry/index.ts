@@ -6959,6 +6959,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  VocalRangeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/vocal-range/VocalRangeCalculator'
+    ).then((mod) => ({
+      default: mod.VocalRangeCalculator,
+    })),
+  ),
   CdCalculator: lazyTool(() =>
     import('@/tools/calculators/cd/CdCalculator').then((mod) => ({
       default: mod.CdCalculator,

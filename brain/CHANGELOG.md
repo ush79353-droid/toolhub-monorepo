@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Vocal Range Calculator
+
+Screenshot-first Everyday Life tool (VocalRangeCalculator, slug vocal-range-calculator, catalog 6af46f19a27d8d1d4e990e74, pillar null). MIDI span + configurable voice overlap matching; piano + chart; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Speaker Box Calculator
 
 Screenshot-first Everyday Life tool (SpeakerBoxCalculator, slug speaker-box-calculator, catalog 6af46f19a27d8d1d4e990e73, pillar null). Rectangular enclosure volume + assembly-aware panels; unit fixtures; no full Next build. Mongo assign; **indexable false**.

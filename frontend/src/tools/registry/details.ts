@@ -1869,6 +1869,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/vision-2020/detail'),
   VitalCapacityCalculator: () =>
     import('@/tools/calculators/vital-capacity/detail'),
+  VocalRangeCalculator: () =>
+    import('@/tools/calculators/vocal-range/detail'),
   CdCalculator: () => import('@/tools/calculators/cd/detail'),
   CapitalGainsYieldCalculator: () =>
     import('@/tools/calculators/capital-gains-yield/detail'),

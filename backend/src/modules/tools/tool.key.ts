@@ -1193,6 +1193,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'LungNoduleGrowthRateCalculator',
   'Vision2020Calculator',
   'VitalCapacityCalculator',
+  'VocalRangeCalculator',
   'CdCalculator',
   'CompoundInterestCalculator',
   'DiscountedCashFlowCalculator',
