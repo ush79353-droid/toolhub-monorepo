@@ -2765,6 +2765,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/wingdings/detail'),
   AudioFileSizeCalculator: () =>
     import('@/tools/calculators/audio-file-size/detail'),
+  BpmCalculator: () => import('@/tools/calculators/bpm/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

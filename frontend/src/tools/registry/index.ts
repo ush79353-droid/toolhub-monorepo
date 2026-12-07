@@ -10300,6 +10300,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AudioFileSizeCalculator,
     })),
   ),
+  BpmCalculator: lazyTool(() =>
+    import('@/tools/calculators/bpm/BpmCalculator').then((mod) => ({
+      default: mod.BpmCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
