@@ -1,5 +1,5 @@
 
-- [ ] **Biology/Ecology Pending continuous (141):** Drain `Tools/Pending` → Completed; local commits only; no push. (~125 left; Cat Age Quiz Issued)
+- [ ] **Biology/Ecology Pending continuous (141):** Drain `Tools/Pending` → Completed; local commits only; no push. (~124 left; Cat Age Quiz Issued)
 - [x] **Cat Age Calculator:** UI + engine/tests + registry + Mongo assign/activate (`6af46f16a27d8d1d4e9909d4`, indexable false).
 - [x] **Cat Age Quiz:** UI + engine/tests + registry (`QuizCatAgeCalculator`); **Issued** — no Mongo catalog row (`OWNER_APPROVAL_REQUIRED`).
 - [x] **Cat Benadryl Dosage:** UI + engine/tests + registry + Mongo assign/activate (`6af46f16a27d8d1d4e9909d5`, indexable false).
@@ -8,6 +8,8 @@
 - [x] **Cat Chocolate Toxicity:** UI + engine/tests + registry + Mongo assign/activate (`6af46f16a27d8d1d4e9909d8`, indexable false).
 - [x] **Cat Pregnancy:** UI + engine/tests + registry + Mongo assign/activate (`6af46f16a27d8d1d4e9909e0`, indexable false).
 - [x] **Cat Quality of Life:** UI + engine/tests + registry + Mongo assign/activate (`6af46f16a27d8d1d4e9909d9`, indexable false).
+- [x] **Catculator:** UI + engine/tests + registry + Mongo assign/activate (`6af46f16a27d8d1d4e9909da`, indexable false).
+
 
 
 

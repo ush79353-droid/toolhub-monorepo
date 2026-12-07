@@ -1,3 +1,7 @@
+## 2026-12-08 — Catculator
+
+Playful five-question cat personality quiz (`CatculatorCalculator`, `6af46f16a27d8d1d4e9909da`). Omni option→trait mapping verified live. Tests 3/3; active; **indexable false**. Local commits only.
+
 ## 2026-12-08 — Cat Quality of Life Calculator
 
 Villalobos HHHHHMM scale (`CatQualityOfLifeCalculator`, `6af46f16a27d8d1d4e9909d9`). Tests 3/3; active; **indexable false**. Local commits only.

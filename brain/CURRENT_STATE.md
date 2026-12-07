@@ -1,5 +1,7 @@
-> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141** → developing serially. Last completed: Cat Quality of Life (`CatQualityOfLifeCalculator`, `6af46f16a27d8d1d4e9909d9`, indexable false). Cat Age Quiz → **Issued**. **Pending 125**. Next: Catculator. Local commits only — no push.
+> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141** → developing serially. Last completed: Catculator (`CatculatorCalculator`, `6af46f16a27d8d1d4e9909da`, indexable false). Cat Age Quiz → **Issued**. **Pending 124**. Next: Cattle Per Acre. Local commits only — no push.
+> **2026-12-08 Catculator:** `/tools/catculator` — playful 5-trait quiz; tests 3/3; active; **indexable false**.
 > **2026-12-08 Cat Quality of Life:** `/tools/cat-quality-of-life-calculator` — Villalobos HHHHHMM; tests 3/3; active; **indexable false**.
+
 > **2026-12-08 Cat Pregnancy:** `/tools/cat-pregnancy-calculator` — mating+63 / 58–71 window; tests 3/3; active; **indexable false**.
 
 > **2026-12-08 Cat Chocolate Toxicity:** `/tools/cat-chocolate-toxicity-calculator` — Omni bands + Merck mg/g; tests 4/4; active; **indexable false**.
