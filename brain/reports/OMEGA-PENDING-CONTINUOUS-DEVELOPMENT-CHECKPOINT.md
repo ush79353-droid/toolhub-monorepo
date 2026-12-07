@@ -2,12 +2,12 @@
 
 - **Updated:** 2026-12-07 (**CONTINUE** — Pending must reach 0)
 - **Initial Pending:** **54**
-- **Pending:** **30**
+- **Pending:** **29**
 - **Progress:** **0**
 - **Issued:** **0**
-- **Completed:** **24**
-- **Last completed:** Gallons Per Square Foot (GallonsPerSquareFootCalculator, 6af46f17a27d8d1d4e990abb)
-- **This session after Concrete Block Fill (14 tools):**
+- **Completed:** **25**
+- **Last completed:** Gambrel Roof (GambrelRoofCalculator, 6af46f17a27d8d1d4e990aaa)
+- **This session after Concrete Block Fill (15 tools):**
   1. Concrete Column (`…a95`)
   2. Concrete Cylinder (`…a96`)
   3. Concrete Driveway Cost (`…ac0`)
@@ -22,9 +22,10 @@
   12. Ft2 Yd3 → slug `square-feet-to-cubic-yards-calculator` (`…abd`)
   13. Gallons Per Minute → slug `gallons-per-minute-calculator-gpm` (`…ab2`)
   14. Gallons Per Square Foot (`…abb`)
-- **Next:** Gambrel Roof Calculator
-- **Remaining Pending (30):** Gambrel Roof · Gravel Driveway · Grout · Hole Volume · Liters Per Minute · Metal Roof Cost · Miter Angle · Mortar · Pipe Volume · Pond · Pool · Post Hole Concrete · Rafter Length · Road Base · Roof Pitch · Roof Shingle · Roof Truss · Round Pen · Round Pool Volume · Size To Weight Rectangular Cuboid · Snow Load · Square Yards · Thinset · Thread · Thread Pitch · True Position · Trump · Vertical Curve · Welding · Wood Beam Span
-- **Git HEAD:** 50a48f3cc; brain commit pending
+  15. Gambrel Roof (`…aaa`)
+- **Next:** Gravel Driveway Calculator
+- **Remaining Pending (29):** Gravel Driveway · Grout · Hole Volume · Liters Per Minute · Metal Roof Cost · Miter Angle · Mortar · Pipe Volume · Pond · Pool · Post Hole Concrete · Rafter Length · Road Base · Roof Pitch · Roof Shingle · Roof Truss · Round Pen · Round Pool Volume · Size To Weight Rectangular Cuboid · Snow Load · Square Yards · Thinset · Thread · Thread Pitch · True Position · Trump · Vertical Curve · Welding · Wood Beam Span
+- **Git HEAD:** f134b6187; brain commit pending
 - **Branch:** development (local ahead; **do not push**)
 - **Mission:** Empty `Tools/Pending` and `Tools/Progress`. Never stop voluntarily.
 - **Resume protocol:** claim → prompt/screenshots → ADR-018 → register → `tool:assign --set-active` (preserve indexable) → `npx tsx --test` → 5 ADR-019 commits → Completed → update this checkpoint + ledger

@@ -1,6 +1,7 @@
 
 - [ ] **Follow-up:** Interactive browser QA for 53 Completed tools → re-classify VERIFIED_PERFECT → archive to `Tools/Archive/Perfectly_Developed/` (see `OMEGA-COMPLETED-FINAL-AUDIT-REPORT.md`).
-- [ ] Drain construction `Tools/Pending` batch (70 at session start) — continuous development until Pending=0.
+- [ ] Drain construction `Tools/Pending` batch (54 at session start; 29 remain after Gambrel Roof) — continuous development until Pending=0.
+- [x] 2026-12-07 Gambrel Roof Calculator (`GambrelRoofCalculator`, `gambrel-roof-calculator`, `6af46f17a27d8d1d4e990aaa`) — Omni half-circle/two-pitch; tests 5/5; active; indexable false.
 - [x] 2026-12-07 Quiz: Stone Calculator (`QuizStoneCalculator`, `quiz-stone-calculator`, `6af46f16a27d8d1d4e990a4b`) — five MCQs; tests 3/3; active; indexable false.
 - [x] 2026-12-07 Stone Weight Calculator (`StoneWeightCalculator`, `stone-weight-calculator`, `6af46f16a27d8d1d4e990a5b`) — Omni; tests 2/2; active; indexable false.
 - [x] 2026-12-07 Steel Weight Calculator (`SteelWeightCalculator`, `steel-weight-calculator`, `6af46f16a27d8d1d4e990a5a`) — Omni shapes; tests 2/2; active; indexable false.

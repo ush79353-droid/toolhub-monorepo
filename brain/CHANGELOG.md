@@ -1,3 +1,7 @@
+## 2026-12-07 — Gambrel Roof Calculator
+
+Implemented `/tools/gambrel-roof-calculator` (`GambrelRoofCalculator`, `6af46f17a27d8d1d4e990aaa`); Omni half-circle/two-pitch; tests 5/5; active; **indexable false**. Pending continuous batch 25/54.
+
 ## 2026-12-07 — Completed+Issued master audit
 
 Full audit of 98 Completed + 2 Issued. Floor Joist Form type import fixed; frontend/backend production builds PASS; Playwright browser QA 98/98; Completed classified VERIFIED_COMPLETE. Issued quizzes remain blocked on missing Mongo catalog rows. Reports under `brain/reports/OMEGA-COMPLETED-*` and `OMEGA-ISSUED-*` / master report.
