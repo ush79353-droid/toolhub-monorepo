@@ -1,3 +1,7 @@
+## 2026-12-07 — Steel Weight Calculator
+
+Implemented `/tools/steel-weight-calculator` (`SteelWeightCalculator`, `6af46f16a27d8d1d4e990a5a`); tests 2/2; active; **indexable false**.
+
 ## 2026-12-07 — Steel Plate Weight Calculator
 
 Implemented `/tools/steel-plate-weight-calculator` (`SteelPlateWeightCalculator`, `6af46f16a27d8d1d4e990a59`); tests 2/2; active; **indexable false**.
