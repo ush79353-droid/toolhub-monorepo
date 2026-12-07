@@ -6430,6 +6430,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SpiralStaircaseCalculator,
     })),
   ),
+  SquareMeterCalculator: lazyTool(() =>
+    import('@/tools/calculators/square-meter/SquareMeterCalculator').then(
+      (mod) => ({
+        default: mod.SquareMeterCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'

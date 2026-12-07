@@ -1698,6 +1698,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/spindle-spacing/detail'),
   SpiralStaircaseCalculator: () =>
     import('@/tools/calculators/spiral-staircase/detail'),
+  SquareMeterCalculator: () =>
+    import('@/tools/calculators/square-meter/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
