@@ -1683,6 +1683,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'T9ToTextConverter',
   'TitleCaseConverter',
   'TotalHarmonicDistortionCalculator',
+  'VigenereCipherCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

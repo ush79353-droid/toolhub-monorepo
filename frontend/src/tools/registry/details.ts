@@ -2759,6 +2759,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/title-case/detail'),
   TotalHarmonicDistortionCalculator: () =>
     import('@/tools/calculators/total-harmonic-distortion/detail'),
+  VigenereCipherCalculator: () =>
+    import('@/tools/calculators/vigenere-cipher/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

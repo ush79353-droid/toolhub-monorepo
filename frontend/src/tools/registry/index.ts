@@ -10279,6 +10279,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TotalHarmonicDistortionCalculator,
     })),
   ),
+  VigenereCipherCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/vigenere-cipher/VigenereCipherCalculator'
+    ).then((mod) => ({
+      default: mod.VigenereCipherCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
