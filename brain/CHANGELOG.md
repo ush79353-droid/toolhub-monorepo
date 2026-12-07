@@ -1,3 +1,7 @@
+## 2026-12-07 — Gravel Driveway Calculator
+
+Implemented `/tools/gravel-driveway-calculator` (`GravelDrivewayCalculator`, `6af46f17a27d8d1d4e990ac2`); Omni 1.25 t/m³; tests 3/3; active; **indexable false**. Pending continuous batch 26/54.
+
 ## 2026-12-07 — Gambrel Roof Calculator
 
 Implemented `/tools/gambrel-roof-calculator` (`GambrelRoofCalculator`, `6af46f17a27d8d1d4e990aaa`); Omni half-circle/two-pitch; tests 5/5; active; **indexable false**. Pending continuous batch 25/54.
