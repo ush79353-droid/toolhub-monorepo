@@ -2753,6 +2753,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/subscript/detail'),
   SuperscriptGenerator: () =>
     import('@/tools/calculators/superscript/detail'),
+  T9ToTextConverter: () =>
+    import('@/tools/calculators/t9-to-text/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

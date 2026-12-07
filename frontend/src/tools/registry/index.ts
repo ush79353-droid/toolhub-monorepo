@@ -10258,6 +10258,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SuperscriptGenerator,
     })),
   ),
+  T9ToTextConverter: lazyTool(() =>
+    import(
+      '@/tools/calculators/t9-to-text/T9ToTextConverter'
+    ).then((mod) => ({
+      default: mod.T9ToTextConverter,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

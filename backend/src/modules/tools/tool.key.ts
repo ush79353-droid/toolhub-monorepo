@@ -1680,6 +1680,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'StrikethroughTextGenerator',
   'SubscriptGenerator',
   'SuperscriptGenerator',
+  'T9ToTextConverter',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',
