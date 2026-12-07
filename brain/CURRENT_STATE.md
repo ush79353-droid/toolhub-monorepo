@@ -1,4 +1,5 @@
-﻿> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: DNA to mRNA (DnaToMrnaCalculator, 6af46f16a27d8d1d4e9909ed). Cat Age Quiz Issued. **Pending 110**. Local commits only — no push.
+﻿> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: Dog Age (DogAgeCalculator, 6af46f16a27d8d1d4e9909b6). Cat Age Quiz Issued. **Pending 109**. Local commits only — no push.
+> **2026-12-08 Dog Age:** /tools/dog-age-calculator — Labrador 16ln+31 + Omni size chart; tests 3/3; active; **indexable false**.
 > **2026-12-08 DNA to mRNA:** /tools/dna-to-mrna-converter — template pairing + codon table; tests 3/3; active; **indexable false**.
 > **2026-12-08 DNA Copy Number:** /tools/dna-copy-number-calculator — (C×N_A)/(L×1e9×w); PCR ×2ⁿ; tests 3/3; active; **indexable false**.
 > **2026-12-08 DNA Concentration:** /tools/dna-concentration-calculator — C=(A260/l)×CF×DF; CF ss33/ds50/RNA40; tests 3/3; active; **indexable false**.

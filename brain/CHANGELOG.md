@@ -1,4 +1,8 @@
-﻿## 2026-12-08 — DNA to mRNA Converter
+﻿## 2026-12-08 — Dog Age Calculator
+
+Dog↔human age (`DogAgeCalculator`, `6af46f16a27d8d1d4e9909b6`): Labrador 16×ln(age)+31; Other Omni size chart 0–19y. Tests 3/3; active; **indexable false**. Local commits only.
+
+## 2026-12-08 — DNA to mRNA Converter
 
 Transcription/translation (`DnaToMrnaCalculator`, `6af46f16a27d8d1d4e9909ed`): DNA↔mRNA pairing; standard codon → 3-letter AA. Tests 3/3; active; **indexable false**. Local commits only.
 
