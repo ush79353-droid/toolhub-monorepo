@@ -1799,6 +1799,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/thread-pitch/detail'),
   TruePositionCalculator: () =>
     import('@/tools/calculators/true-position/detail'),
+  TrumpsWallCalculator: () =>
+    import('@/tools/calculators/trumps-wall/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>

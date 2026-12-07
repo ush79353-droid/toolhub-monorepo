@@ -6823,6 +6823,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  TrumpsWallCalculator: lazyTool(() =>
+    import('@/tools/calculators/trumps-wall/TrumpsWallCalculator').then(
+      (mod) => ({
+        default: mod.TrumpsWallCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
