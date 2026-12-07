@@ -10293,6 +10293,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.WingdingsTranslator,
     })),
   ),
+  AudioFileSizeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/audio-file-size/AudioFileSizeCalculator'
+    ).then((mod) => ({
+      default: mod.AudioFileSizeCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
