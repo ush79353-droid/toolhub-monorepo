@@ -1109,6 +1109,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'RectangleFencePerimeterCalculator',
   'RetainingWallCalculator',
   'RipRapCalculator',
+  'RiverRockCalculator',
   'PartiallyAmortizedLoanCalculator',
   'ParacetamolDosageCalculator',
   'PaydayLoanCalculator',

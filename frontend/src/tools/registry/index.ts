@@ -6377,6 +6377,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.RipRapCalculator,
     })),
   ),
+  RiverRockCalculator: lazyTool(() =>
+    import('@/tools/calculators/river-rock/RiverRockCalculator').then(
+      (mod) => ({
+        default: mod.RiverRockCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
