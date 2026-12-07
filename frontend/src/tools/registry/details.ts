@@ -689,6 +689,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/dog-onion-toxicity/detail'),
   DogPregnancyCalculator: () =>
     import('@/tools/calculators/dog-pregnancy/detail'),
+  DogQualityOfLifeCalculator: () =>
+    import('@/tools/calculators/dog-quality-of-life/detail'),
   FeetToInchesCalculator: () => import('@/tools/calculators/feet-to-inches/detail'),
   AcresToSquareMilesCalculator: () => import('@/tools/calculators/acres-to-square-miles/detail'),
   HeightInInchesCalculator: () => import('@/tools/calculators/height-in-inches/detail'),
