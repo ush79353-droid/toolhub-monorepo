@@ -10286,6 +10286,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.VigenereCipherCalculator,
     })),
   ),
+  WingdingsTranslator: lazyTool(() =>
+    import(
+      '@/tools/calculators/wingdings/WingdingsTranslator'
+    ).then((mod) => ({
+      default: mod.WingdingsTranslator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,

@@ -1684,6 +1684,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'TitleCaseConverter',
   'TotalHarmonicDistortionCalculator',
   'VigenereCipherCalculator',
+  'WingdingsTranslator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',
