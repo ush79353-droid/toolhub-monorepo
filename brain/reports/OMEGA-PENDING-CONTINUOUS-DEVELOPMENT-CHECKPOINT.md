@@ -2,13 +2,15 @@
 
 - **Updated:** 2026-12-07
 - **Initial Pending:** **54**
-- **Pending:** **51**
+- **Pending:** **50**
 - **Progress:** **0**
 - **Issued:** **0**
-- **Completed:** **3**
-- **Last completed:** Asphalt Calculator (`AsphaltCalculator`, `6af46f17a27d8d1d4e990abf`)
-- **Tests:** 3/3 PASS (Omni 7×6×5 cm @2300 → 4.83 t)
-- **Next:** Birdsmouth Cut Calculator
-- **Mission status:** Continuous development — continue until Pending=0.
+- **Completed:** **4**
+- **Last completed:** Birdsmouth Cut Calculator (`BirdsmouthCutCalculator`, `6af46f17a27d8d1d4e990aa9`)
+- **Completed so far:** Angle Cut · Angle of Depression · Asphalt · Birdsmouth Cut
+- **Next:** Board Foot Calculator (`board-foot-calculator`, `6af46f17a27d8d1d4e990ab9`)
+- **Mission status:** Continuous development — continue until Pending=0. Do not stop.
+- **Git HEAD:** see `git log -1`
 - **GitHub:** NONE (local commits only)
 - **Temporary files cleaned:** YES
+- **Note:** Some later slugs need fuzzy Mongo lookup (concrete-tube, gpm, ft2-yd3, square-yards, trump, size-to-weight).
