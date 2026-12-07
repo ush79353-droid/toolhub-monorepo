@@ -6458,6 +6458,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  QuizStoneCalculator: lazyTool(() =>
+    import('@/tools/calculators/quiz-stone/QuizStoneCalculator').then(
+      (mod) => ({
+        default: mod.QuizStoneCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
