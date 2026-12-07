@@ -10265,6 +10265,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.T9ToTextConverter,
     })),
   ),
+  TitleCaseConverter: lazyTool(() =>
+    import(
+      '@/tools/calculators/title-case/TitleCaseConverter'
+    ).then((mod) => ({
+      default: mod.TitleCaseConverter,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
