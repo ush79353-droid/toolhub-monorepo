@@ -3,25 +3,22 @@
 - **Updated:** 2026-12-08
 - **Mission:** Biology/Ecology Pending continuous drain — **NOT DONE — CONTINUE**
 - **Initial Pending:** **141**
-- **Pending:** **111** (after DNA Concentration Completed + next claim)
-- **Progress:** **0** (will claim next)
+- **Pending:** **111**
+- **Progress:** **0**
 - **Issued:** **2** (Square Yards; Cat Age Quiz)
-- **Last completed:** DNA Concentration (`DnaConcentrationCalculator`, `6af46f16a27d8d1d4e990a0b`)
-- **Commits:** `922e06b4c` | `ab35569ba` | _(reg pending)_
-- **Next Pending:** Biology Dna Copy Number Calculator
+- **Last completed:** DNA Copy Number (`DnaCopyNumberCalculator`, `6af46f16a27d8d1d4e9909ec`)
+- **Commits:** `530d439fe` | `76a8d5c61` | _(reg pending)_
+- **Prior:** DNA Concentration `922e06b4c` | `ab35569ba` | `2a2d3380e`
+- **Next Pending:** Biology Dna To Mrna Calculator
 - **Branch:** development
 - **Git policy:** **local commits only — do not push / fetch / pull**
 - **Temp:** `backend/src/scripts/_tmp-lookup-tool.ts` — keep until mission end
 
-## Recent deliveries (this session window)
-
-… → DLI → Dihybrid Cross → DNA Concentration
-
 ## Resume
 
-1. Claim next `Tools/Pending` folder → Progress  
-2. Prompt + screenshots + Omni formula verify  
-3. Implement ADR-018 module; tests; three ADR-019 commits  
+1. Claim next Pending → Progress  
+2. Prompt + screenshots + formula  
+3. ADR-018 + three ADR-019 commits  
 4. `tool:assign --set-active` (preserve indexable)  
 5. Progress → Completed; update ledger + this file  
-6. **Do not ask owner to continue** until Pending=0 and Progress=0
+6. Continue until Pending=0 and Progress=0

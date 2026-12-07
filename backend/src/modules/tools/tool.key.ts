@@ -383,6 +383,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DailyLightIntegralCalculator',
   'DihybridCrossCalculator',
   'DnaConcentrationCalculator',
+  'DnaCopyNumberCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',

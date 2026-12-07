@@ -2523,6 +2523,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DnaConcentrationCalculator,
     })),
   ),
+  DnaCopyNumberCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/dna-copy-number/DnaCopyNumberCalculator'
+    ).then((mod) => ({
+      default: mod.DnaCopyNumberCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
