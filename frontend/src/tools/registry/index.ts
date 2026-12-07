@@ -6816,6 +6816,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  TruePositionCalculator: lazyTool(() =>
+    import('@/tools/calculators/true-position/TruePositionCalculator').then(
+      (mod) => ({
+        default: mod.TruePositionCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'

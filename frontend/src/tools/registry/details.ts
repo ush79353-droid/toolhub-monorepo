@@ -1797,6 +1797,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   ThreadCalculator: () => import('@/tools/calculators/thread/detail'),
   ThreadPitchCalculator: () =>
     import('@/tools/calculators/thread-pitch/detail'),
+  TruePositionCalculator: () =>
+    import('@/tools/calculators/true-position/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
