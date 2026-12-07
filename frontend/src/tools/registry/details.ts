@@ -1902,6 +1902,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/magnification-of-a-lens/detail'),
   PixelsToPrintSizeCalculator: () =>
     import('@/tools/calculators/pixels-to-print-size/detail'),
+  PpiCalculator: () => import('@/tools/calculators/ppi/detail'),
   CdCalculator: () => import('@/tools/calculators/cd/detail'),
   CapitalGainsYieldCalculator: () =>
     import('@/tools/calculators/capital-gains-yield/detail'),

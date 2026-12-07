@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — PPI Calculator (Pixels Per Inch)
+
+Screenshot-first Everyday Life tool (PpiCalculator, slug ppi-calculator-pixels-per-inch, catalog 6af46f19a27d8d1d4e990e16, pillar null). Image PPIₓ/PPIᵧ without silent average; reverse physical/pixel solves; screen diagonal PPI; presets; reuses pixels-to-print conversions; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Pixels to Print Size Calculator
 
 Screenshot-first Everyday Life tool (PixelsToPrintSizeCalculator, slug pixels-to-print-size-calculator, catalog 6af46f19a27d8d1d4e990e14, pillar null). pixels/PPI → print size; reverse PPI/pixels; in/cm/mm; PPI≠DPI; unit fixtures; no full Next build. Mongo assign; **indexable false**.

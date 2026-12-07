@@ -7076,6 +7076,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PixelsToPrintSizeCalculator,
     })),
   ),
+  PpiCalculator: lazyTool(() =>
+    import('@/tools/calculators/ppi/PpiCalculator').then((mod) => ({
+      default: mod.PpiCalculator,
+    })),
+  ),
   CdCalculator: lazyTool(() =>
     import('@/tools/calculators/cd/CdCalculator').then((mod) => ({
       default: mod.CdCalculator,

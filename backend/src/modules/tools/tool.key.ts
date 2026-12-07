@@ -1210,6 +1210,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ImageRatioCalculator',
   'MagnificationOfALensCalculator',
   'PixelsToPrintSizeCalculator',
+  'PpiCalculator',
   'CdCalculator',
   'CompoundInterestCalculator',
   'DiscountedCashFlowCalculator',
