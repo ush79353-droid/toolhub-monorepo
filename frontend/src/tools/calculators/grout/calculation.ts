@@ -71,7 +71,8 @@ export function calculateGrout(input: {
   if (!(denom > 0)) throw new Error('Invalid tile/gap geometry.');
   const ratioR = tileAreaCm2 / denom;
   const groutAreaM2 = areaM2 * (1 - ratioR);
-  const volumeCm3 = groutAreaM2 * 10_000 * depthCm;
+  // Clamp float noise so zero-gap stays 0 (not -0).
+  const volumeCm3 = Math.max(0, groutAreaM2 * 10_000 * depthCm);
   const volumeM3 = volumeCm3 / 1_000_000;
   const wetWeightKg = volumeM3 * density;
   const dryWeightKg = wetWeightKg * (dryPct / 100);
