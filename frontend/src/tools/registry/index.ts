@@ -7015,6 +7015,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DepthOfFieldCalculator,
     })),
   ),
+  ExposureCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/exposure/ExposureCalculator'
+    ).then((mod) => ({
+      default: mod.ExposureCalculator,
+    })),
+  ),
   CdCalculator: lazyTool(() =>
     import('@/tools/calculators/cd/CdCalculator').then((mod) => ({
       default: mod.CdCalculator,

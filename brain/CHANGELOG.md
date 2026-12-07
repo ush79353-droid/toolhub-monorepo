@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Exposure Calculator
+
+Screenshot-first Everyday Life tool (ExposureCalculator, slug exposure-calculator, catalog 6af46f19a27d8d1d4e990e0c, pillar null). EV₁₀₀ / ISO-adjusted EV; aperture/shutter/ISO stops; ND OD; compensation; exposure triangle; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Depth of Field Calculator
 
 Screenshot-first Everyday Life tool (DepthOfFieldCalculator, slug depth-of-field-calculator, catalog 6af46f19a27d8d1d4e990e0b, pillar null). Sensor CoC presets/custom; hyperfocal + near/far/total DoF; Infinity handling; distance units; SVG diagram; unit fixtures; no full Next build. Mongo assign; **indexable false**.

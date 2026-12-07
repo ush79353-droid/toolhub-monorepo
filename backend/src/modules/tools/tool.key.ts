@@ -1201,6 +1201,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ContrastRatioCalculator',
   'CropFactorCalculator',
   'DepthOfFieldCalculator',
+  'ExposureCalculator',
   'CdCalculator',
   'CompoundInterestCalculator',
   'DiscountedCashFlowCalculator',
