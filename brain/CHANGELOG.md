@@ -1,3 +1,7 @@
+## 2026-12-08 — Basal Area Calculator
+
+Implemented `/tools/basal-area-calculator` (`BasalAreaCalculator`, `6af46f16a27d8d1d4e990a11`): BA=π(DBH_m/2)² from cm; one/many trees; tests 3/3; active; **indexable false**. Local commits only — no push.
+
 ## 2026-12-08 — Bacteria Growth / Generation Time Calculator
 
 Implemented `/tools/generation-time-calculator` (`BacteriaGrowthCalculator`, `6af46f16a27d8d1d4e990a0c`): continuous exponential N=N₀e^(rt) with multi-field solve + Td=ln2/r; Pending folder “Bacteria Growth” maps to Omni/catalog Generation Time; tests 3/3; active; **indexable false**. Local commits only — no push.

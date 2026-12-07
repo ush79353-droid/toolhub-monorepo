@@ -1,5 +1,6 @@
 
 - [ ] **Biology/Ecology Pending continuous (141):** Drain `Tools/Pending` → Completed; local commits only; no push.
+- [x] **Basal Area Calculator:** UI + engine/tests + registry + Mongo assign/activate (`6af46f16a27d8d1d4e990a11`, indexable false).
 - [x] **Bacteria Growth / Generation Time:** UI + engine/tests + registry + Mongo assign/activate (`6af46f16a27d8d1d4e990a0c`, slug `generation-time-calculator`, indexable false).
 - [x] **Annealing Temperature Calculator:** UI + engine/tests + registry + Mongo assign/activate (`6af46f16a27d8d1d4e990a08`, indexable false).
 - [x] **Animal Mortality Rate Calculator:** UI + engine/tests + registry + Mongo assign/activate (`6af46f16a27d8d1d4e990a1e`, indexable false).

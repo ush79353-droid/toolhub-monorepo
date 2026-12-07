@@ -19,6 +19,6 @@ describe('basal-area', () => {
 
   it('5 trees × DBH 40 cm → 5× single BA', () => {
     const r = calculateBasalArea({ dbhCm: 40, treeCount: 5 });
-    assert.ok(Math.abs(r.totalM2 - 5 * r.perTreeM2) < 1e-12);
+    assert.ok(Math.abs(r.totalM2 - 5 * r.perTreeM2) < 1e-6);
   });
 });

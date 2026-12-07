@@ -2367,6 +2367,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BacteriaGrowthCalculator,
     })),
   ),
+  BasalAreaCalculator: lazyTool(() =>
+    import('@/tools/calculators/basal-area/BasalAreaCalculator').then((mod) => ({
+      default: mod.BasalAreaCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,

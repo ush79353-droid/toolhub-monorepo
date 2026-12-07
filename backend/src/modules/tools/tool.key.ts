@@ -359,6 +359,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'AnimalMortalityRateCalculator',
   'AnnealingTemperatureCalculator',
   'BacteriaGrowthCalculator',
+  'BasalAreaCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',
