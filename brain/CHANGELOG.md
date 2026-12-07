@@ -1,4 +1,8 @@
-﻿## 2026-12-08 — Cephalexin For Dogs Dosage Calculator
+﻿## 2026-12-08 — CO₂ Grow Room Calculator
+
+Grow-room CO₂ enrichment (`Co2GrowRoomCalculator`, `6af46f16a27d8d1d4e9909a0`, slug `co-grow-room-calculator`): needed=(Δppm/10⁶)×V; flow=needed/time. Tests 3/3; active; **indexable false**. Local commits only.
+
+## 2026-12-08 — Cephalexin For Dogs Dosage Calculator
 
 Educational cephalexin by weight (`CephalexinForDogsCalculator`, `6af46f16a27d8d1d4e9909b4`): fixed NOAH/Omni 15 mg/kg ×2/day; default chewable 150 mg. Tests 3/3; active; **indexable false**. Local commits only.
 

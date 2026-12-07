@@ -2478,6 +2478,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CephalexinForDogsCalculator,
     })),
   ),
+  Co2GrowRoomCalculator: lazyTool(() =>
+    import('@/tools/calculators/co2-grow-room/Co2GrowRoomCalculator').then(
+      (mod) => ({
+        default: mod.Co2GrowRoomCalculator,
+      }),
+    ),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
