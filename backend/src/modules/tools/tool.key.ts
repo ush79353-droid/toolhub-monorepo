@@ -1682,6 +1682,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'SuperscriptGenerator',
   'T9ToTextConverter',
   'TitleCaseConverter',
+  'TotalHarmonicDistortionCalculator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

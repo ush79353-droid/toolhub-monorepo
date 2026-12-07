@@ -10272,6 +10272,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TitleCaseConverter,
     })),
   ),
+  TotalHarmonicDistortionCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/total-harmonic-distortion/ThdCalculator'
+    ).then((mod) => ({
+      default: mod.TotalHarmonicDistortionCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
