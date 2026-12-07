@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Title Case Converter
+
+Screenshot-first Everyday Life tool (TitleCaseConverter, slug title-case-converter, catalog 6af46f19a27d8d1d4e990d8c). AP/APA/Chicago/MLA/custom minor-word engines; sentence/lower/UPPER/each-word; reuses sentence-case engine; Lint+unit (14); no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — T9 to Text Converter
 
 Screenshot-first Everyday Life tool (T9ToTextConverter, slug t9-to-text-converter, catalog 6af46f19a27d8d1d4e990d89). Bidirectional T9↔text; local predictive dictionary with textonym alternatives; comma multi-tap; interactive 3×3 keypad; Lint+unit (16); no full Next build. Mongo assign; **indexable false**.
