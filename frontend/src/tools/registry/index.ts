@@ -6477,6 +6477,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  VinylFenceCostCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/vinyl-fence-cost/VinylFenceCostCalculator'
+    ).then((mod) => ({
+      default: mod.VinylFenceCostCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
