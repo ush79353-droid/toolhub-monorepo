@@ -1,3 +1,7 @@
+## 2026-12-07 — Pending queue emptied
+
+Delivered remaining Pending construction tools through Wood Fence. Queues: Pending 0, Progress 0, Issued 2, Completed 98. Local ADR-019 commits only; no GitHub push.
+
 ## 2026-12-07 — Vinyl Siding Calculator
 
 Implemented `/tools/vinyl-siding-calculator` (`VinylSidingCalculator`, `6af46f16a27d8d1d4e990a5d`); tests 2/2; active; **indexable false**.

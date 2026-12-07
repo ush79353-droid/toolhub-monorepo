@@ -1,3 +1,4 @@
+> **2026-12-07 Pending queue empty:** Wall Square Footage (`WallSquareFootageCalculator`, `6af46f16…a5e`) + Wood Fence (`WoodFenceCalculator`, `6af46f16…a35`) delivered. Pending 0 · Progress 0 · Issued 2 · Completed 98. Local commits only.
 > **2026-12-07 Vinyl Siding:** `VinylSidingCalculator` (`6af46f16a27d8d1d4e990a5d`). Omni panels/trim; tests 2/2; active; indexable false. Pending 2.
 > **2026-12-07 Vinyl Fence Cost:** `VinylFenceCostCalculator` (`6af46f16a27d8d1d4e990a34`). PKR material cost; tests 2/2; active; indexable false. Pending 3.
 > **2026-12-07 Vinyl Fence:** `VinylFenceCalculator` (`6af46f16a27d8d1d4e990a33`). Omni spans/layers; tests 2/2; active; indexable false. Pending 4.
