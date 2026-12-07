@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Hyperfocal Distance Calculator
+
+Screenshot-first Everyday Life tool (HyperfocalDistanceCalculator, slug hyperfocal-distance-calculator, catalog 6af46f19a27d8d1d4e990e10, pillar null). H=f²/(N·c)+f; sensor CoC presets; near/far at H; custom focus advanced; reuses DoF optics; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Frames to Timecode Calculator
 
 Screenshot-first Everyday Life tool (FramesToTimecodeCalculator, slug frames-to-timecode-calculator, catalog 6af46f19a27d8d1d4e990e0f, pillar null). Rational fps; NDF/DF (29.97/59.94); reverse conversion; unit fixtures; no full Next build. Mongo assign; **indexable false**.

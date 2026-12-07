@@ -7041,6 +7041,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.FramesToTimecodeCalculator,
     })),
   ),
+  HyperfocalDistanceCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/hyperfocal-distance/HyperfocalDistanceCalculator'
+    ).then((mod) => ({
+      default: mod.HyperfocalDistanceCalculator,
+    })),
+  ),
   CdCalculator: lazyTool(() =>
     import('@/tools/calculators/cd/CdCalculator').then((mod) => ({
       default: mod.CdCalculator,

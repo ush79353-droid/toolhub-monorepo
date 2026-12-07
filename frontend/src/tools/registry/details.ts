@@ -1892,6 +1892,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/focal-length/detail'),
   FramesToTimecodeCalculator: () =>
     import('@/tools/calculators/frames-to-timecode/detail'),
+  HyperfocalDistanceCalculator: () =>
+    import('@/tools/calculators/hyperfocal-distance/detail'),
   CdCalculator: () => import('@/tools/calculators/cd/detail'),
   CapitalGainsYieldCalculator: () =>
     import('@/tools/calculators/capital-gains-yield/detail'),
