@@ -6070,6 +6070,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PivotPointCalculator,
     })),
   ),
+  PortLengthCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/port-length/PortLengthCalculator'
+    ).then((mod) => ({
+      default: mod.PortLengthCalculator,
+    })),
+  ),
   PortfolioBetaCalculator: lazyTool(() =>
     import('@/tools/calculators/portfolio-beta/PortfolioBetaCalculator').then((mod) => ({
       default: mod.PortfolioBetaCalculator,

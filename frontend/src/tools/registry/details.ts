@@ -1616,6 +1616,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   PitiCalculator: () => import('@/tools/calculators/piti/detail'),
   PivotPointCalculator: () =>
     import('@/tools/calculators/pivot-point/detail'),
+  PortLengthCalculator: () =>
+    import('@/tools/calculators/port-length/detail'),
   PortfolioBetaCalculator: () =>
     import('@/tools/calculators/portfolio-beta/detail'),
   PositivePregnancyFollowUpCalculator: () =>

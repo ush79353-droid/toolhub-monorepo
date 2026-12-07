@@ -1059,6 +1059,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PisaCalculator',
   'PitiCalculator',
   'PivotPointCalculator',
+  'PortLengthCalculator',
   'PortfolioBetaCalculator',
   'PositivePregnancyFollowUpCalculator',
   'PositivePregnancyTestAt3WeeksCalculator',
