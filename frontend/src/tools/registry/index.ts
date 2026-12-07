@@ -6571,6 +6571,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  QuizCatAgeCalculator: lazyTool(() =>
+    import('@/tools/calculators/quiz-cat-age/QuizCatAgeCalculator').then(
+      (mod) => ({
+        default: mod.QuizCatAgeCalculator,
+      }),
+    ),
+  ),
   QuizStoneCalculator: lazyTool(() =>
     import('@/tools/calculators/quiz-stone/QuizStoneCalculator').then(
       (mod) => ({

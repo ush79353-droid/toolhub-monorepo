@@ -1,6 +1,8 @@
 
-- [ ] **Biology/Ecology Pending continuous (141):** Drain `Tools/Pending` → Completed; local commits only; no push. (~132 left after Cat Age)
+- [ ] **Biology/Ecology Pending continuous (141):** Drain `Tools/Pending` → Completed; local commits only; no push. (~131 left; Cat Age Quiz Issued)
 - [x] **Cat Age Calculator:** UI + engine/tests + registry + Mongo assign/activate (`6af46f16a27d8d1d4e9909d4`, indexable false).
+- [x] **Cat Age Quiz:** UI + engine/tests + registry (`QuizCatAgeCalculator`); **Issued** — no Mongo catalog row (`OWNER_APPROVAL_REQUIRED`).
+
 - [x] **Bulb Spacing Calculator:** UI + engine/tests + registry + Mongo assign/activate (`6af46f16a27d8d1d4e99099d`, indexable false).
 - [x] **Bird Age Calculator:** UI + engine/tests + registry + Mongo assign/activate (`6af46f16a27d8d1d4e9909f4`, indexable false).
 - [x] **Benadryl Dosage for Dogs:** UI + engine/tests + registry + Mongo assign/activate (`6af46f16a27d8d1d4e9909b3`, indexable false).

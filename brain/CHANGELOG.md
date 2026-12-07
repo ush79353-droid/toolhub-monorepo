@@ -1,3 +1,7 @@
+## 2026-12-08 — Cat Age Quiz Calculator (Issued)
+
+Five-question educational quiz (`QuizCatAgeCalculator`). Module + registry + tests 3/3. No Mongo catalog row → `Tools/Issued` (`OWNER_APPROVAL_REQUIRED`). Local commits only.
+
 ## 2026-12-08 — Cat Age Calculator
 
 Implemented `/tools/cat-age-calculator` (`CatAgeCalculator`, `6af46f16a27d8d1d4e9909d4`): Omni piecewise 1→15, 2→24, then +4; bidirectional; tests 2/2; active; **indexable false**. Local commits only — no push.
