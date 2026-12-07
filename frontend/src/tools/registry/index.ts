@@ -6773,6 +6773,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.RoundPenCalculator,
     })),
   ),
+  RoundPoolVolumeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/round-pool-volume/RoundPoolVolumeCalculator'
+    ).then((mod) => ({
+      default: mod.RoundPoolVolumeCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
