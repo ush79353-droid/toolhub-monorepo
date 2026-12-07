@@ -6510,6 +6510,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AngleCutCalculator,
     })),
   ),
+  AngleOfDepressionCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/angle-of-depression/AngleOfDepressionCalculator'
+    ).then((mod) => ({
+      default: mod.AngleOfDepressionCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
