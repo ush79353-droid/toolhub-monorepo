@@ -2655,6 +2655,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  FcrCalculator: lazyTool(() =>
+    import('@/tools/calculators/fcr/FcrCalculator').then((mod) => ({
+      default: mod.FcrCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
