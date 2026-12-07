@@ -6689,6 +6689,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  LitersPerMinuteCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/liters-per-minute/LitersPerMinuteCalculator'
+    ).then((mod) => ({
+      default: mod.LitersPerMinuteCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
