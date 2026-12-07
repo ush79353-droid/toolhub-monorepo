@@ -1,3 +1,7 @@
+## 2026-12-07 — Round Pen Calculator
+
+Implemented `/tools/round-pen-calculator` (`RoundPenCalculator`, `6af46f17a27d8d1d4e990aa6`); Omni πD + ceil panels; tests 3/3; active; **indexable false**. Pending continuous batch 42/54.
+
 ## 2026-12-07 — Roof Truss Calculator
 
 Implemented `/tools/roof-truss-calculator` (`RoofTrussCalculator`, `6af46f17a27d8d1d4e990aaf`); Omni truss count + optional install + rafter; tests 3/3; active; **indexable false**. Pending continuous batch 41/54.
