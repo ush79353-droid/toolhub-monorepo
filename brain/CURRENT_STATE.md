@@ -1,3 +1,4 @@
+> **2026-12-07 Stone Weight:** `StoneWeightCalculator` (`6af46f16a27d8d1d4e990a5b`). Omni circular/rectangular; tests 2/2; active; indexable false. Pending 7.
 > **2026-12-07 Steel Weight:** `SteelWeightCalculator` (`6af46f16a27d8d1d4e990a5a`). Omni shapes; tests 2/2; active; indexable false. Pending 8.
 > **2026-12-07 Steel Plate Weight:** `SteelPlateWeightCalculator` (`6af46f16a27d8d1d4e990a59`). Omni density×volume; tests 2/2; active; indexable false. Pending 9.
 > **2026-12-07 Spiral Staircase:** `SpiralStaircaseCalculator` / `spiral-staircase-calculator` (`6af46f16a27d8d1d4e990a57`). Omni ceil steps, arcs, walk-line depth, helix lengths; tests 3/3; active; indexable false. Pending 11 (Square Meter next).

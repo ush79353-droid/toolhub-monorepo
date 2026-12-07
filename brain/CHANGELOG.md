@@ -1,3 +1,7 @@
+## 2026-12-07 — Stone Weight Calculator
+
+Implemented `/tools/stone-weight-calculator` (`StoneWeightCalculator`, `6af46f16a27d8d1d4e990a5b`); tests 2/2; active; **indexable false**.
+
 ## 2026-12-07 — Steel Weight Calculator
 
 Implemented `/tools/steel-weight-calculator` (`SteelWeightCalculator`, `6af46f16a27d8d1d4e990a5a`); tests 2/2; active; **indexable false**.
