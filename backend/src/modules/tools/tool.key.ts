@@ -1697,6 +1697,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DayCounterCalculator',
   'DayOfTheWeekCalculator',
   'DayOfTheYearCalculator',
+  'DelayAndReverbCalculator',
   'EverySecondCalculator',
   'OneTwentyDayCalculator',
   'OneEightyDayCalculator',

@@ -2781,6 +2781,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/day-of-the-week/detail'),
   DayOfTheYearCalculator: () =>
     import('@/tools/calculators/day-of-the-year/detail'),
+  DelayAndReverbCalculator: () =>
+    import('@/tools/calculators/delay-reverb/detail'),
   EverySecondCalculator: () => import('@/tools/calculators/every-second/detail'),
   OneTwentyDayCalculator: () =>
     import('@/tools/calculators/one-twenty-day/detail'),

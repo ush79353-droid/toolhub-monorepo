@@ -10369,6 +10369,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DayOfTheYearCalculator,
     })),
   ),
+  DelayAndReverbCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/delay-reverb/DelayReverbCalculator'
+    ).then((mod) => ({
+      default: mod.DelayAndReverbCalculator,
+    })),
+  ),
   EverySecondCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/every-second/EverySecondCalculator'
