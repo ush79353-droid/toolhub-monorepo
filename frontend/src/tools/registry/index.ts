@@ -5810,6 +5810,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MovingAverageCalculator,
     })),
   ),
+  MusicDurationCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/music-duration/MusicDurationCalculator'
+    ).then((mod) => ({
+      default: mod.MusicDurationCalculator,
+    })),
+  ),
   MutualFundCalculator: lazyTool(() =>
     import('@/tools/calculators/mutual-fund/MutualFundCalculator').then((mod) => ({
       default: mod.MutualFundCalculator,

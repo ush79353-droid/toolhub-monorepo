@@ -1530,6 +1530,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/month-over-month/detail'),
   MovingAverageCalculator: () =>
     import('@/tools/calculators/moving-average/detail'),
+  MusicDurationCalculator: () =>
+    import('@/tools/calculators/music-duration/detail'),
   MutualFundCalculator: () =>
     import('@/tools/calculators/mutual-fund/detail'),
   MvaCalculator: () =>

@@ -1010,6 +1010,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'MoneyMarketAccountCalculator',
   'MonthOverMonthCalculator',
   'MovingAverageCalculator',
+  'MusicDurationCalculator',
   'MutualFundCalculator',
   'MvaCalculator',
   'NationalInsuranceCalculator',
