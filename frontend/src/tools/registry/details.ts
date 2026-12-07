@@ -1679,6 +1679,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/plate-weight/detail'),
   PrivacyFenceCalculator: () =>
     import('@/tools/calculators/privacy-fence/detail'),
+  RebarCalculator: () => import('@/tools/calculators/rebar/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
