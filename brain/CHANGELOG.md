@@ -1,4 +1,8 @@
-﻿## 2026-12-08 — Dog BMI Calculator
+﻿## 2026-12-08 — Dog Calorie Calculator (Issued)
+
+Omni activity calories (`DogCalorieCalculator`): factor×kg^0.75 (95/110/125/175) + food g. Tests 3/3; registered. **Issued** — no Mongo catalog `_id` (`OWNER_APPROVAL_REQUIRED`). Local commits only.
+
+## 2026-12-08 — Dog BMI Calculator
 
 Breed BMI screening (`DogBmiCalculator`, `6af46f16a27d8d1d4e9909b7`): BMI=(kg/0.45)/(cm/2.54); 161 Omni breed ranges. Tests 3/3; active; **indexable false**. Local commits only.
 

@@ -387,6 +387,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DnaToMrnaCalculator',
   'DogAgeCalculator',
   'DogBmiCalculator',
+  'DogCalorieCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',

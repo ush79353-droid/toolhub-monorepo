@@ -1,4 +1,5 @@
-﻿> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: Dog BMI (DogBmiCalculator, 6af46f16a27d8d1d4e9909b7). Cat Age Quiz Issued. **Pending 108**. Local commits only — no push.
+﻿> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last Completed: Dog BMI. Dog Calorie → **Issued** (no Mongo). Issued=3. **Pending 107**. Local commits only — no push.
+> **2026-12-08 Dog Calorie:** Module `DogCalorieCalculator` registered; Mongo `[]` → Issued `OWNER_APPROVAL_REQUIRED`. Tests 3/3.
 > **2026-12-08 Dog BMI:** /tools/dog-bmi-calculator — (kg/0.45)/(cm/2.54) + 161 breed ranges; tests 3/3; active; **indexable false**.
 > **2026-12-08 Dog Age:** /tools/dog-age-calculator — Labrador 16ln+31 + Omni size chart; tests 3/3; active; **indexable false**.
 > **2026-12-08 DNA to mRNA:** /tools/dna-to-mrna-converter — template pairing + codon table; tests 3/3; active; **indexable false**.
