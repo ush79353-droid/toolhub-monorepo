@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Fret Calculator
+
+Screenshot-first Everyday Life tool (FretCalculator, slug fret-calculator, catalog 6af46f19a27d8d1d4e990e67, pillar null). Equal-tempered fret placement; in/mm/cm; spacing + remaining length; Lint+unit (6); no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Delay and Reverb Calculator
 
 Screenshot-first Everyday Life tool (DelayAndReverbCalculator, slug delay-and-reverb-calculator, catalog 6af46f19a27d8d1d4e990e66, pillar null). Tempo-synced note/pre-delay/decay; dotted/triplet; compound pulse; presets as creative starts; Lint+unit (9); no full Next build. Mongo assign; **indexable false**.
