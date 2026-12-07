@@ -1794,6 +1794,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   SquareYardsCalculator: () =>
     import('@/tools/calculators/square-yards/detail'),
   ThinsetCalculator: () => import('@/tools/calculators/thinset/detail'),
+  ThreadCalculator: () => import('@/tools/calculators/thread/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
