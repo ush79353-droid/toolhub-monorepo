@@ -400,6 +400,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DogQualityOfLifeCalculator',
   'DogRaisinToxicityCalculator',
   'DogSizeCalculator',
+  'DogSizeQuizCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',

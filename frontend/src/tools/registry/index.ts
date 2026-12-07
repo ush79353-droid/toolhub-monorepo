@@ -2634,6 +2634,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DogSizeCalculator,
     })),
   ),
+  DogSizeQuizCalculator: lazyTool(() =>
+    import('@/tools/calculators/dog-size-quiz/DogSizeQuizCalculator').then(
+      (mod) => ({
+        default: mod.DogSizeQuizCalculator,
+      }),
+    ),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
