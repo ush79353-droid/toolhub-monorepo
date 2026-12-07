@@ -1696,6 +1696,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   SonotubeCalculator: () => import('@/tools/calculators/sonotube/detail'),
   SpindleSpacingCalculator: () =>
     import('@/tools/calculators/spindle-spacing/detail'),
+  SpiralStaircaseCalculator: () =>
+    import('@/tools/calculators/spiral-staircase/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
