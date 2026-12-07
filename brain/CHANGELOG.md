@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Semitone Calculator
+
+Screenshot-first Everyday Life tool (SemitoneCalculator, slug semitone-calculator, catalog 6af46f19a27d8d1d4e990e72, pillar null). Equal-temperament Hz→semitones/cents; signed intervals; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Port Length Calculator
 
 Screenshot-first Everyday Life tool (PortLengthCalculator, slug port-length-calculator, catalog 6af46f19a27d8d1d4e990e70, pillar null). Bass-reflex Helmholtz port length with end correction K; unit fixtures; no full Next build. Mongo assign; **indexable false**.

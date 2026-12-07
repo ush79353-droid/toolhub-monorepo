@@ -1158,6 +1158,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'BiWeeklyMortgagePaymentCalculator',
   'BiweeklyPayCalculator',
   'SemiMonthlyPayCalculator',
+  'SemitoneCalculator',
   'BlackFridayCalculator',
   'BlackScholesCalculator',
   'BloodDonationDueDateCalculator',

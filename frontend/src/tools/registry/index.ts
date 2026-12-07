@@ -6716,6 +6716,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SemiMonthlyPayCalculator,
     })),
   ),
+  SemitoneCalculator: lazyTool(() =>
+    import('@/tools/calculators/semitone/SemitoneCalculator').then((mod) => ({
+      default: mod.SemitoneCalculator,
+    })),
+  ),
   BlackFridayCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/black-friday/BlackFridayCalculator'
