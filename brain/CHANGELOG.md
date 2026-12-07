@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Focal Length Calculator
+
+Screenshot-first Everyday Life tool (FocalLengthCalculator, slug focal-length-calculator, catalog 6af46f19a27d8d1d4e990e0e, pillar null). Thin-lens magnification/focal length; AOV H/V/D; sensor presets; multi-mode; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Film Calculator
 
 Screenshot-first Everyday Life tool (FilmCalculator, slug film-calculator, catalog 6af46f19a27d8d1d4e990e0d, pillar null). Centralized FPF formats; runtime/length/frames modes; ft↔m; ceiling 400/1000 ft rolls; unit fixtures; no full Next build. Mongo assign; **indexable false**.

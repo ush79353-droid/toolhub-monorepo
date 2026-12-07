@@ -7027,6 +7027,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.FilmCalculator,
     })),
   ),
+  FocalLengthCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/focal-length/FocalLengthCalculator'
+    ).then((mod) => ({
+      default: mod.FocalLengthCalculator,
+    })),
+  ),
   CdCalculator: lazyTool(() =>
     import('@/tools/calculators/cd/CdCalculator').then((mod) => ({
       default: mod.CdCalculator,

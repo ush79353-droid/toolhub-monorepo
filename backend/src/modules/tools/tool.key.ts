@@ -1203,6 +1203,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DepthOfFieldCalculator',
   'ExposureCalculator',
   'FilmCalculator',
+  'FocalLengthCalculator',
   'CdCalculator',
   'CompoundInterestCalculator',
   'DiscountedCashFlowCalculator',
