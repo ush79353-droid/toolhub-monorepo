@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Small Text Generator
+
+Screenshot-first Everyday Life tool (SmallTextGenerator, slug small-text-generator, catalog 6af46f19a27d8d1d4e990d85, pillar null). Three Unicode styles; character tables; Lint+unit (10); no full Next build. Registry landed; **Mongo `tool:assign` blocked** (Atlas IP whitelist) — `isDeveloped` still false until re-run; keep **indexable false**.
+
 ## 2026-12-07 — Completed tools final audit (no archive)
 
 - Audited all **53** `Tools/Completed` task folders (strict `VERIFIED_PERFECT` bar).
