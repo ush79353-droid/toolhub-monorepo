@@ -127,23 +127,16 @@ export function intervalLabelFor(semitones: number): string {
 export function preferFlatsForTranspose(
   originalRoot: RootNoteId,
   direction: TransposeDirection,
-  newPc: number,
+  _newPc: number,
   destinationRoot?: RootNoteId
 ): boolean {
   if (destinationRoot) {
     return parseRoot(destinationRoot).preferFlats;
   }
+  // Descending moves usually read better with flats (C−2 → Bb, not A#).
   if (direction === 'down') return true;
-  // Upward motion: inherit original preference, but bias flats when landing
-  // on flat-friendly pitch classes after downward-leaning roots.
   const orig = parseRoot(originalRoot);
-  if (orig.preferFlats) return true;
-  // Common readable flats: Bb Eb Ab Db Gb
-  const flatFriendly = new Set([1, 3, 6, 8, 10]);
-  // When moving up into a black key from a natural that often uses sharps,
-  // keep sharps (C→C#, D→D#). When original was F or flats, prefer flats.
-  if (orig.label === 'F' || orig.preferFlats) return true;
-  return flatFriendly.has(newPc) && direction === 'down';
+  return orig.preferFlats;
 }
 
 export function transposeRoot(

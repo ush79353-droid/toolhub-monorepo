@@ -10329,6 +10329,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ChordProgressionGenerator,
     })),
   ),
+  ChordTransposer: lazyTool(() =>
+    import('@/tools/calculators/chord-transposer/ChordTransposer').then(
+      (mod) => ({
+        default: mod.ChordTransposer,
+      }),
+    ),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
