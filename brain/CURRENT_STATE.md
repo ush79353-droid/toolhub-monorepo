@@ -1,4 +1,5 @@
-﻿> **2026-12-07 Spiral Staircase:** `SpiralStaircaseCalculator` / `spiral-staircase-calculator` (`6af46f16a27d8d1d4e990a57`). Omni ceil steps, arcs, walk-line depth, helix lengths; tests 3/3; active; indexable false. Pending 11 (Square Meter next).
+> **2026-12-07 Steel Plate Weight:** `SteelPlateWeightCalculator` (`6af46f16a27d8d1d4e990a59`). Omni density×volume; tests 2/2; active; indexable false. Pending 9.
+> **2026-12-07 Spiral Staircase:** `SpiralStaircaseCalculator` / `spiral-staircase-calculator` (`6af46f16a27d8d1d4e990a57`). Omni ceil steps, arcs, walk-line depth, helix lengths; tests 3/3; active; indexable false. Pending 11 (Square Meter next).
 > **2026-12-07 Spindle Spacing:** `SpindleSpacingCalculator` / `spindle-spacing-calculator` (`6af46f16a27d8d1d4e990a56`). Omni 6 spindles / 9 cm even / 6.5 cm ends; tests 2/2; active; indexable false. Pending 12 (Spiral Staircase next).
 > **2026-12-07 Sonotube:** `SonotubeCalculator` / `sonotube-calculator` (`6af46f16a27d8d1d4e990a55`). 12in×1m → 8 bags @5% waste; tests 2/2; active; indexable false. Pending 13 (Spindle Spacing next).
 > **2026-12-07 Sealant:** `SealantCalculator` / `sealant-calculator` (`6af46f16a27d8d1d4e990a54`). Omni 600→631.6 mL / 3 tubes; tests 2/2; active; indexable false. Pending 13 (Sonotube next).

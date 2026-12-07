@@ -1,17 +1,11 @@
 ﻿# OMEGA Pending Continuous Development Checkpoint
 
 - **Updated:** 2026-12-07
-- **Pending:** **10** (Steel Plate Weight next)
-- **Progress:** **0**
-- **Issued:** **2**
-- **Completed:** **88**
-- **Last completed:** Square Meter Calculator
-- **Commits:** `6a4945bf2` UI · `45233566e` engine · `b49dfb564` tests · `2c6341f57` register · brain (this)
-- **Mongo:** `6af46f16a27d8d1d4e990a58` · SquareMeterCalculator · developed+active · indexable=false
-- **GitHub:** NONE (local only)
-- **Next:** Steel Plate Weight Calculator
-
-## Remaining Pending (10)
-Steel Plate Weight · Steel Weight · Stone · Stone Quiz · Tonnage · Vinyl Fence · Vinyl Fence Cost · Vinyl Siding · Wall Square Footage · Wood Fence
-
-## Temporary files cleaned: YES
+- **Pending:** **9** (Steel Weight next)
+- **Progress:** **0** · **Issued:** **2** · **Completed:** **89**
+- **Last completed:** Steel Plate Weight Calculator
+- **Commits:** `29b27b924` UI · `2e6cad119` engine · `28894590a` tests · `459973702` register · brain (this)
+- **Mongo:** `6af46f16a27d8d1d4e990a59` · developed+active · indexable=false
+- **Next:** Steel Weight Calculator
+- **Remaining:** Steel Weight · Stone · Stone Quiz · Tonnage · Vinyl Fence · Vinyl Fence Cost · Vinyl Siding · Wall Square Footage · Wood Fence
+- **Temporary files cleaned:** YES
