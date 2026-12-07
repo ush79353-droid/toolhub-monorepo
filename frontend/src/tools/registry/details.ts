@@ -1688,6 +1688,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   RiverRockCalculator: () =>
     import('@/tools/calculators/river-rock/detail'),
   RockCalculator: () => import('@/tools/calculators/rock/detail'),
+  RollingOffsetCalculator: () =>
+    import('@/tools/calculators/rolling-offset/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
