@@ -1,4 +1,8 @@
-﻿## 2026-12-08 — Cell Dilution Calculator
+﻿## 2026-12-08 — Cell Doubling Time Calculator
+
+Continuous exponential cell culture growth (`CellDoublingTimeCalculator`, `6af46f16a27d8d1d4e990a0a`): r=ln(Nt/N0)/t; Td=ln(2)/r; solve any missing. Omni fixture 10400→27600 @72h. Tests 4/4; active; **indexable false**. Local commits only.
+
+## 2026-12-08 — Cell Dilution Calculator
 
 C1×V1=C2×V2 (CellDilutionCalculator, 6af46f16a27d8d1d4e990a09). Tests 3/3; active; **indexable false**. Local commits only.
 

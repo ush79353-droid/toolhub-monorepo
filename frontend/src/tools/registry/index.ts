@@ -2457,6 +2457,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  CellDoublingTimeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/cell-doubling-time/CellDoublingTimeCalculator'
+    ).then((mod) => ({
+      default: mod.CellDoublingTimeCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,

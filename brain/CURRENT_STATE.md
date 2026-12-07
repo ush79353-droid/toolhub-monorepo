@@ -1,4 +1,5 @@
-﻿> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: Cell Dilution (CellDilutionCalculator, 6af46f16a27d8d1d4e990a09). Cat Age Quiz Issued. **Pending 122**. Next: Cell Doubling Time. Local commits only — no push.
+﻿> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: Cell Doubling Time (CellDoublingTimeCalculator, 6af46f16a27d8d1d4e990a0a). Cat Age Quiz Issued. **Pending 121**. Next: Cephalexin For Cats. Local commits only — no push.
+> **2026-12-08 Cell Doubling Time:** /tools/cell-doubling-time-calculator — continuous r=ln(Nt/N0)/t, Td=ln(2)/r; tests 4/4; active; **indexable false**.
 > **2026-12-08 Cell Dilution:** /tools/cell-dilution-calculator — C1V1=C2V2; tests 3/3; active; **indexable false**.
 > **2026-12-08 Biology/Ecology Pending continuous:** Initial **141** → developing serially. Last completed: Cattle Per Acre (`CattlePerAcreCalculator`, `6af46f16a27d8d1d4e990a1f`, indexable false). Cat Age Quiz → **Issued**. **Pending 123**. Local commits only — no push.`n> **2026-12-08 Cattle Per Acre:** `/tools/cattle-per-acre-calculator` — Alberta AUM table; tests 3/3; active; **indexable false**.`n> **2026-12-08 Catculator
 > **2026-12-08 Catculator:** `/tools/catculator` — playful 5-trait quiz; tests 3/3; active; **indexable false**.

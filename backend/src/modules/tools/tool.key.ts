@@ -373,6 +373,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'CatculatorCalculator',
   'CattlePerAcreCalculator',
   'CellDilutionCalculator',
+  'CellDoublingTimeCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',
