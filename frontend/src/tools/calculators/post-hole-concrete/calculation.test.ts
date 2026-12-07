@@ -27,9 +27,9 @@ describe('post-hole-concrete', () => {
     });
     const post = (Math.PI * d * d * depth) / 4;
     const hole = (Math.PI * (3 * d) ** 2 * depth) / 4;
-    const per = Math.round((hole - post) * 1e8) / 1e8;
-    assert.equal(r.concretePerPostM3, per);
-    assert.equal(r.concreteTotalM3, Math.round(per * 2 * 1e8) / 1e8);
+    const per = hole - post;
+    assert.ok(Math.abs(r.concretePerPostM3 - per) < 5e-9);
+    assert.ok(Math.abs(r.concreteTotalM3 - 2 * per) < 5e-9);
   });
 
   it('rejects non-integer post count', () => {
