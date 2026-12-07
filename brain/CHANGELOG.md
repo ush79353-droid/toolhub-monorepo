@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Subscript Generator
+
+Screenshot-first Everyday Life tool (SubscriptGenerator, slug subscript-generator, catalog 6af46f19a27d8d1d4e990d87). Unicode subscript + complementary superscript; Lint+unit (12); no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Strikethrough Text Generator
 
 Screenshot-first Everyday Life tool (StrikethroughTextGenerator, slug strikethrough-text-generator, catalog expected 6af46f19a27d8d1d4e990d86). U+0336/0335/0338 + censored; Lint+unit (9); no full Next build. Registry landed; **Mongo assign pending** (Atlas); keep **indexable false**.
