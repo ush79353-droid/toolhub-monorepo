@@ -1,4 +1,8 @@
-﻿## 2026-12-07 — Sealant Calculator
+﻿## 2026-12-07 — Sonotube Calculator
+
+Implemented `/tools/sonotube-calculator` (`SonotubeCalculator`, catalog `6af46f16a27d8d1d4e990a55`): cylinder volume + premixed bags / 1:2:3 mix; tests 2/2; active; **indexable false**. No FX.
+
+## 2026-12-07 — Sealant Calculator
 
 Implemented `/tools/sealant-calculator` (`SealantCalculator`, catalog `6af46f16a27d8d1d4e990a54`): Omni Va=Vn/(1−waste%); 310 mL cartridges; tests 2/2; active; **indexable false**. No FX.
 
