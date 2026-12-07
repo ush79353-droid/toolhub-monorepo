@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Note Frequency Calculator
+
+Screenshot-first Everyday Life tool (NoteFrequencyCalculator, slug note-frequency-calculator, catalog 6af46f19a27d8d1d4e990e6f, pillar null). Equal-temperament Hz + wavelength (343 m/s); programmatic octave chart; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Music Transposition Calculator
 
 Screenshot-first Everyday Life tool (MusicTranspositionCalculator, slug music-transposition-calculator, catalog 6af46f19a27d8d1d4e990e6e, pillar null). By-interval and to-key multi-note transpose; compound intervals; octave crossing; unit fixtures; no full Next build. Mongo assign; **indexable false**.
