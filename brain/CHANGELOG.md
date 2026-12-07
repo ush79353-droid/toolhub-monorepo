@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Vigenère Cipher Calculator
+
+Screenshot-first Everyday Life tool (VigenereCipherCalculator, slug **vigenre-cipher-calculator** catalog spelling, `6af46f19a27d8d1d4e990d8e`). Classical Vigenère encode/decode; case/punct preserve; tabula recta; Lint+unit (13); no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Total Harmonic Distortion Calculator
 
 Screenshot-first Everyday Life tool (TotalHarmonicDistortionCalculator, slug total-harmonic-distortion-calculator, catalog 6af46f19a27d8d1d4e990d8d). THD%↔dB via 20·log₁₀; lastEdited two-way sync; zero THD state (no Infinity); Lint+unit (15); no full Next build. Mongo assign; **indexable false**.
