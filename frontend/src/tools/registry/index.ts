@@ -2608,6 +2608,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DogOnionToxicityCalculator,
     })),
   ),
+  DogPregnancyCalculator: lazyTool(() =>
+    import('@/tools/calculators/dog-pregnancy/DogPregnancyCalculator').then(
+      (mod) => ({
+        default: mod.DogPregnancyCalculator,
+      }),
+    ),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
