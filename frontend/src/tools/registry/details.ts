@@ -1781,6 +1781,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   RafterLengthCalculator: () =>
     import('@/tools/calculators/rafter-length/detail'),
   RoadBaseCalculator: () => import('@/tools/calculators/road-base/detail'),
+  RoofPitchCalculator: () => import('@/tools/calculators/roof-pitch/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
