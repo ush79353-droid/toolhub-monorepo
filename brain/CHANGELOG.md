@@ -1,4 +1,8 @@
-﻿## 2026-12-08 — Dog Crate Size Calculator
+﻿## 2026-12-08 — Dog Food Calculator
+
+RER/MER feeding (`DogFoodCalculator`, `6af46f16a27d8d1d4e9909b9`): 70×kg^0.75 × Omni factors; optional cups/day. Tests 3/3; active; **indexable false**. Local commits only.
+
+## 2026-12-08 — Dog Crate Size Calculator
 
 Crate sizing (`DogCrateSizeCalculator`, `6af46f16a27d8d1d4e990999`): height/length + 5.1/7.6/10.2 cm clearance; original measurement SVG. Tests 3/3; active; **indexable false**. Local commits only.
 

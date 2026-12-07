@@ -2568,6 +2568,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  DogFoodCalculator: lazyTool(() =>
+    import('@/tools/calculators/dog-food/DogFoodCalculator').then((mod) => ({
+      default: mod.DogFoodCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
