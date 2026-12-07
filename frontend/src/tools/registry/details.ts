@@ -2768,6 +2768,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   BpmCalculator: () => import('@/tools/calculators/bpm/detail'),
   ChordCalculator: () => import('@/tools/calculators/chord/detail'),
   ChordFinder: () => import('@/tools/calculators/chord-finder/detail'),
+  ChordInversionCalculator: () =>
+    import('@/tools/calculators/chord-inversion/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

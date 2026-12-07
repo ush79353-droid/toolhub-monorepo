@@ -10315,6 +10315,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ChordFinder,
     })),
   ),
+  ChordInversionCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/chord-inversion/ChordInversionCalculator'
+    ).then((mod) => ({
+      default: mod.ChordInversionCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
