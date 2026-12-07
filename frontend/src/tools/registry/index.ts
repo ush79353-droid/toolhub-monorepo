@@ -5824,6 +5824,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MusicIntervalCalculator,
     })),
   ),
+  MusicScaleCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/music-scale/MusicScaleCalculator'
+    ).then((mod) => ({
+      default: mod.MusicScaleCalculator,
+    })),
+  ),
   MutualFundCalculator: lazyTool(() =>
     import('@/tools/calculators/mutual-fund/MutualFundCalculator').then((mod) => ({
       default: mod.MutualFundCalculator,
