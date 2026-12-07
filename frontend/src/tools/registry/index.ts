@@ -6715,6 +6715,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MortarCalculator,
     })),
   ),
+  PipeVolumeCalculator: lazyTool(() =>
+    import('@/tools/calculators/pipe-volume/PipeVolumeCalculator').then(
+      (mod) => ({
+        default: mod.PipeVolumeCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
