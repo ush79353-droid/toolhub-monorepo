@@ -6451,6 +6451,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  StoneWeightCalculator: lazyTool(() =>
+    import('@/tools/calculators/stone-weight/StoneWeightCalculator').then(
+      (mod) => ({
+        default: mod.StoneWeightCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
