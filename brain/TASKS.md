@@ -1,6 +1,7 @@
 
 - [ ] **Follow-up:** Interactive browser QA for 53 Completed tools → re-classify VERIFIED_PERFECT → archive to `Tools/Archive/Perfectly_Developed/` (see `OMEGA-COMPLETED-FINAL-AUDIT-REPORT.md`).
 - [ ] Drain construction `Tools/Pending` batch (70 at session start) — continuous development until Pending=0.
+- [x] 2026-12-07 Quiz: Stone Calculator (`QuizStoneCalculator`, `quiz-stone-calculator`, `6af46f16a27d8d1d4e990a4b`) — five MCQs; tests 3/3; active; indexable false.
 - [x] 2026-12-07 Stone Weight Calculator (`StoneWeightCalculator`, `stone-weight-calculator`, `6af46f16a27d8d1d4e990a5b`) — Omni; tests 2/2; active; indexable false.
 - [x] 2026-12-07 Steel Weight Calculator (`SteelWeightCalculator`, `steel-weight-calculator`, `6af46f16a27d8d1d4e990a5a`) — Omni shapes; tests 2/2; active; indexable false.
 - [x] 2026-12-07 Steel Plate Weight Calculator (`SteelPlateWeightCalculator`, `steel-plate-weight-calculator`, `6af46f16a27d8d1d4e990a59`) — Omni density×volume; tests 2/2; active; indexable false.

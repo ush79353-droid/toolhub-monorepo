@@ -1,3 +1,7 @@
+## 2026-12-07 — Quiz: Stone Calculator
+
+Implemented `/tools/quiz-stone-calculator` (`QuizStoneCalculator`, `6af46f16a27d8d1d4e990a4b`); tests 3/3; active; **indexable false**.
+
 ## 2026-12-07 — Stone Weight Calculator
 
 Implemented `/tools/stone-weight-calculator` (`StoneWeightCalculator`, `6af46f16a27d8d1d4e990a5b`); tests 2/2; active; **indexable false**.
