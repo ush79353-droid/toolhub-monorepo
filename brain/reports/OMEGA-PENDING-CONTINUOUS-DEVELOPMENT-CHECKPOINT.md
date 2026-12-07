@@ -1,22 +1,23 @@
 ﻿# OMEGA Pending Continuous Development Checkpoint
 
 - **Updated:** 2026-12-08
-- **Mission:** Biology/Ecology Pending continuous drain — **NOT DONE — CONTINUE**
+- **Mission:** Biology/Ecology Pending continuous drain — **NOT DONE — CONTINUE IMMEDIATELY**
 - **Initial Pending:** **141**
-- **Pending:** **116** (after Corn Yield → Completed)
-- **Progress:** **0**
+- **Pending:** **115**
+- **Progress:** **0** (Cricket Chirp should be Completed)
 - **Issued:** **2** (Square Yards; Cat Age Quiz)
-- **Completed this session arc (~24):** through Corn Yield (CornYieldCalculator, 6af46f16a27d8d1d4e99099f)
-- **This compaction-window deliveries:**
-  - Cell Doubling Time — `7e6a96ea5` | `fff26f79a` | `433184a33`
-  - Cephalexin For Cats — `a3a12e15c` | `b0c092403` | `77e7dad21`
-  - Cephalexin For Dogs — `7d3760974` | `33c47d459` | `6ea985514`
-  - CO₂ Grow Room — `59e9b884e` | `5ef57ec08` | `61bc26e2d`
-  - Compost — `460e9ebd1` | `b41a0be41` | `6fdc21f31`
-  - Corn Yield — `0cf333566` | `54f9fb525` | *(reg pending)*
-- **Next Pending:** Biology Cricket Chirp Thermometer Calculator (rescan `Tools/Pending`)
+- **Completed this arc through:** Crickets Chirping Thermometer (`CricketChirpThermometerCalculator`, `6af46f16a27d8d1d4e9909f5`)
+- **Recent local commits (this window):**
+  - Cell Doubling: `7e6a96ea5` | `fff26f79a` | `433184a33`
+  - Cephalexin Cats: `a3a12e15c` | `b0c092403` | `77e7dad21`
+  - Cephalexin Dogs: `7d3760974` | `33c47d459` | `6ea985514`
+  - CO₂ Grow Room: `59e9b884e` | `5ef57ec08` | `61bc26e2d`
+  - Compost: `460e9ebd1` | `b41a0be41` | `6fdc21f31`
+  - Corn Yield: `0cf333566` | `54f9fb525` | `a72e8d0fa` (+ `74706b82e` test fix)
+  - Cricket Chirp: `cf134921c` | `5cbfff5f8` | *(reg next)*
+- **Next Pending:** Biology Daily Light Integral Dli Calculator
 - **Branch:** development
 - **Git policy:** **local commits only — do not push / fetch / pull**
-- **Temp:** `backend/src/scripts/_tmp-lookup-tool.ts` — delete only at full mission end
-- **Stopping condition:** `Tools/Pending = 0` AND `Tools/Progress = 0`
-- **Resume:** Claim next Pending → prompt/screenshots → ADR-019 ×3 → `tool:assign --set-active` (preserve indexable) → Completed → continue. Never ask owner to say continue.
+- **Temp keep:** `backend/src/scripts/_tmp-lookup-tool.ts` until mission end
+- **Stop only when:** `Tools/Pending = 0` AND `Tools/Progress = 0`
+- **Resume:** claim next Pending → screenshots/prompt → ADR-019 ×3 → `tool:assign --set-active` preserve indexable → Completed → next. Do not ask owner to continue.

@@ -1,4 +1,8 @@
-﻿## 2026-12-08 — Corn Yield Calculator
+﻿## 2026-12-08 — Crickets Chirping Thermometer
+
+Dolbear chirp thermometer (`CricketChirpThermometerCalculator`, `6af46f16a27d8d1d4e9909f5`, slug `crickets-chirping-thermometer`): basic/field/snowy/katydid; default per 15 sec. Tests 3/3; active; **indexable false**. Local commits only.
+
+## 2026-12-08 — Corn Yield Calculator
 
 1/1000-acre sample yield (`CornYieldCalculator`, `6af46f16a27d8d1d4e99099f`): bu/ac=(KPE×ears×1000)/kernels_per_bu; medium 90k default; profit=price×total. Tests 3/3; active; **indexable false**. Local commits only.
 

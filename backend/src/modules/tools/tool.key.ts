@@ -379,6 +379,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'Co2GrowRoomCalculator',
   'CompostCalculator',
   'CornYieldCalculator',
+  'CricketChirpThermometerCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',

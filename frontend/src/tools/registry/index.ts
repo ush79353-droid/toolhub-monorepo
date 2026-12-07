@@ -2495,6 +2495,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CornYieldCalculator,
     })),
   ),
+  CricketChirpThermometerCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/cricket-chirp-thermometer/CricketChirpThermometerCalculator'
+    ).then((mod) => ({
+      default: mod.CricketChirpThermometerCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
