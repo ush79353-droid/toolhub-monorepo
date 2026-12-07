@@ -1,3 +1,7 @@
+## 2026-12-08 — Cat BMI Calculator
+
+Feline body mass index (`CatBmiCalculator`, `6af46f16a27d8d1d4e9909d6`): FBMI = ((rib/0.7062)−leg)/0.9156−leg (cm). Tests 4/4; active; **indexable false**. Local commits only.
+
 ## 2026-12-08 — Cat Benadryl Dosage Calculator
 
 Educational 1 mg/lb diphenhydramine estimate for cats (`BenadrylDosageCatsCalculator`, `6af46f16a27d8d1d4e9909d5`). Liquid 12.4 mg/5 mL; 25 mg / 12.5 mg tablet equivalents. Tests 4/4; active; **indexable false**. Local commits only.

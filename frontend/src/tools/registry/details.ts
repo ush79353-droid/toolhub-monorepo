@@ -634,6 +634,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   BulbSpacingCalculator: () =>
     import('@/tools/calculators/bulb-spacing/detail'),
   CatAgeCalculator: () => import('@/tools/calculators/cat-age/detail'),
+  CatBmiCalculator: () => import('@/tools/calculators/cat-bmi/detail'),
   FeetToInchesCalculator: () => import('@/tools/calculators/feet-to-inches/detail'),
   AcresToSquareMilesCalculator: () => import('@/tools/calculators/acres-to-square-miles/detail'),
   HeightInInchesCalculator: () => import('@/tools/calculators/height-in-inches/detail'),

@@ -1,5 +1,7 @@
-> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141** → developing serially. Last completed: Cat Benadryl (`BenadrylDosageCatsCalculator`, `6af46f16a27d8d1d4e9909d5`, indexable false). Cat Age Quiz → **Issued**. **Pending 130**. Next: Cat BMI. Local commits only — no push.
+> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141** → developing serially. Last completed: Cat BMI (`CatBmiCalculator`, `6af46f16a27d8d1d4e9909d6`, indexable false). Cat Age Quiz → **Issued**. **Pending 129**. Next: Cat Calorie. Local commits only — no push.
+> **2026-12-08 Cat BMI:** `/tools/cat-bmi-calculator` — FBMI Butterwick; tests 4/4; active; **indexable false**.
 > **2026-12-08 Cat Benadryl Dosage:** `/tools/cat-benadryl-dosage-calculator` — 1 mg/lb; liquid 12.4 mg/5 mL; tests 4/4; active; **indexable false**.
+
 > **2026-12-08 Cat Age Quiz:** Module `QuizCatAgeCalculator` registered; Mongo `[]` → Issued `OWNER_APPROVAL_REQUIRED`. Tests 3/3.
 
 > **2026-12-08 Cat Age:** `/tools/cat-age-calculator` (`CatAgeCalculator`, `6af46f16a27d8d1d4e9909d4`). Piecewise chart; tests 2/2; active; **indexable false**.

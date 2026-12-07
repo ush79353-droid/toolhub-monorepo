@@ -2403,6 +2403,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CatAgeCalculator,
     })),
   ),
+  CatBmiCalculator: lazyTool(() =>
+    import('@/tools/calculators/cat-bmi/CatBmiCalculator').then((mod) => ({
+      default: mod.CatBmiCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
