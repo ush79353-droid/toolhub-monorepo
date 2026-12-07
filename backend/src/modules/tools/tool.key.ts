@@ -384,6 +384,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DihybridCrossCalculator',
   'DnaConcentrationCalculator',
   'DnaCopyNumberCalculator',
+  'DnaToMrnaCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',

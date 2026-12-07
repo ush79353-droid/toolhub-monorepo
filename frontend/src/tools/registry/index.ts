@@ -2530,6 +2530,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DnaCopyNumberCalculator,
     })),
   ),
+  DnaToMrnaCalculator: lazyTool(() =>
+    import('@/tools/calculators/dna-to-mrna/DnaToMrnaCalculator').then(
+      (mod) => ({
+        default: mod.DnaToMrnaCalculator,
+      }),
+    ),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,

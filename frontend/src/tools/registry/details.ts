@@ -668,6 +668,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/dna-concentration/detail'),
   DnaCopyNumberCalculator: () =>
     import('@/tools/calculators/dna-copy-number/detail'),
+  DnaToMrnaCalculator: () => import('@/tools/calculators/dna-to-mrna/detail'),
   FeetToInchesCalculator: () => import('@/tools/calculators/feet-to-inches/detail'),
   AcresToSquareMilesCalculator: () => import('@/tools/calculators/acres-to-square-miles/detail'),
   HeightInInchesCalculator: () => import('@/tools/calculators/height-in-inches/detail'),

@@ -1,4 +1,8 @@
-﻿## 2026-12-08 — DNA Copy Number Calculator
+﻿## 2026-12-08 — DNA to mRNA Converter
+
+Transcription/translation (`DnaToMrnaCalculator`, `6af46f16a27d8d1d4e9909ed`): DNA↔mRNA pairing; standard codon → 3-letter AA. Tests 3/3; active; **indexable false**. Local commits only.
+
+## 2026-12-08 — DNA Copy Number Calculator
 
 Copies from concentration (`DnaCopyNumberCalculator`, `6af46f16a27d8d1d4e9909ec`): (C×N_A)/(L×1e9×w); w 660/330/340; PCR ×2ⁿ. Tests 3/3; active; **indexable false**. Local commits only.
 
