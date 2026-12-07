@@ -1687,6 +1687,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   RipRapCalculator: () => import('@/tools/calculators/rip-rap/detail'),
   RiverRockCalculator: () =>
     import('@/tools/calculators/river-rock/detail'),
+  RockCalculator: () => import('@/tools/calculators/rock/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
