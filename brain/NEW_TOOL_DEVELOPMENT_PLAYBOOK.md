@@ -26,7 +26,7 @@ A new calculator is not done until every gate below is true, in this order. Deta
 11. **Activation** — Follow Step 19c (ADR-022 + ADR-023 verified activation). After module, registry, tests, and `/tools/{slug}` succeed: set `isDeveloped`, `isActive`, and `indexable` when eligible. Report admin-disabled/noindex blockers instead of overriding them. Do not activate a placeholder. A calculator is not delivered until the public route works for testing.
 12. **Temporary file cleanup (ADR-025)** — Prefer existing utilities; keep any temps outside the repo when possible; delete only this task’s temps after `git status --short`; never `git clean -fd` / project `rm -rf` / Git reset. Final report must include `Temporary files cleaned: YES/NO`.
 
-Then finish accessibility, type-check, lint, and the Brain update (steps 16–19). Under ADR-019, land the delivery as five commits: UI, engine, tests (+ FX when applicable), registration/SEO/activation, then Brain/cleanup last.
+Then finish accessibility, type-check, lint, and the Brain update (steps 16–19). Under ADR-019, land the delivery as three commits: UI; engine + tests (+ FX when applicable); registration/SEO/activation + Brain/cleanup last — then one auto-push (no network retry).
 
 ---
 
@@ -221,33 +221,29 @@ ADR-016 (Auto Loan visual shell) and ADR-018 (calculator module) stay in force. 
 
 ---
 
-## Step 19 — Five commits and push
+## Step 19 — Three commits and single-try push
 
-ADR-019. After the calculator is complete and verified, create exactly five meaningful commits. Cursor keeps them local-only (operator syncs GitHub). Antigravity may push once after `git fetch` only if `origin/development` can take a fast-forward. Never force-push. If development is skipped or blocked, create no unnecessary commits.
+ADR-019. After the calculator is complete and verified, create exactly three meaningful commits, then run **one** `git push`. If that push fails for network/connectivity reasons, report the error and do not retry. Never force-push. If development is skipped or blocked, create no unnecessary commits.
 
 Example, using the tool name in place of `calculator`:
 
 1. `feat(calculator): add calculator UI fields and layout`
-2. `feat(calculator): add calculation validation and results`
-3. `feat(calculator): add calculation tests and FX`
-4. `feat(calculator): register activate and SEO`
-5. `docs(calculator): Brain cleanup and delivery notes`
+2. `feat(calculator): add calculation engine tests and results`
+3. `feat(calculator): register activate SEO and Brain cleanup`
 
 | Commit | Includes |
 | :--- | :--- |
 | 1 — UI | Calculator UI, components, fields, and layout (`detail.tsx` shell, form/results presentation). No registry, sitemap, or Mongo activation. |
-| 2 — Engine | `calculation.ts`, `validation.ts`, and results wiring. No tests, registry, Mongo, or Brain docs. |
-| 3 — Tests & FX | `calculation.test.ts` and Phase 2 FX where applicable. When FX is not used, ship tests alone — do not invent an empty FX-only commit. |
-| 4 — Registration & activation | Frontend/backend registration, sitemap eligibility path, authorized MongoDB `tool:assign` / activation, and SEO. No Brain docs. |
-| 5 — Brain & cleanup | Brain docs (`CURRENT_STATE.md`, `TASKS.md`, `CHANGELOG.md`, ADRs), temporary-file cleanup, and final delivery cleanup — always last. |
+| 2 — Engine & tests | `calculation.ts`, `validation.ts`, results wiring, `calculation.test.ts`, and Phase 2 FX where applicable. When FX is not used, ship tests with the engine — do not invent an empty FX-only commit. No registry, Mongo, or Brain docs. |
+| 3 — Registration, activation & Brain | Frontend/backend registration, sitemap eligibility path, authorized MongoDB `tool:assign` / activation, SEO, Brain docs (`CURRENT_STATE.md`, `TASKS.md`, `CHANGELOG.md`, ADRs), temporary-file cleanup, and final delivery cleanup — always last. |
 
 Rules:
 
-- Exactly five meaningful commits. No empty, duplicate, padded, or artificial commits.
-- Do not register or activate Mongo before the UI, engine, and tests commits exist for that tool.
-- Run engine tests before or with the tests commit; run route/activation checks before or with the registration commit.
+- Exactly three meaningful commits. No empty, duplicate, padded, or artificial commits.
+- Do not register or activate Mongo before the UI and engine/tests commits exist for that tool.
+- Run engine tests before or with commit 2; run route/activation checks before or with commit 3.
 - Use Conventional Commit subjects. Stage only this calculator/task's files. Never include colleague or unrelated files.
-- The delivery report lists all five commit hashes separately and the checks run.
+- After commit 3 succeeds, auto-push once. The delivery report lists all three commit hashes separately, the checks run, and the push outcome.
 
 ---
 

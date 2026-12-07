@@ -24,7 +24,7 @@ Whenever a calculator is requested with a reference screenshot or specification:
    - [ ] Tests and responsive QA completed
    - [ ] Tool registered and automatically activated after successful verification
    - [ ] Public calculator route verified
-   - [ ] Five Git commits created (UI, engine, tests/+FX, registration/SEO, Brain/cleanup)
+   - [ ] Three Git commits created (UI; engine+tests/+FX; registration/SEO+Brain/cleanup) + one auto-push attempt
 4. **Currency Selector Rule:** Include a currency selector ONLY when:
    - The reference screenshot explicitly provides currency selection; OR
    - The user explicitly requests currency selection; OR

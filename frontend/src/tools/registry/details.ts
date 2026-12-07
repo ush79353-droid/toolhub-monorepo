@@ -170,6 +170,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   HandSanitizerCoronavirusCalculator: () =>
     import('@/tools/calculators/hand-sanitizer-coronavirus/detail'),
   HappinessCalculator: () => import('@/tools/calculators/happiness/detail'),
+  HarmonicSeriesCalculator: () =>
+    import('@/tools/calculators/harmonic-series/detail'),
   HeadCircumferencePercentileCalculator: () =>
     import('@/tools/calculators/head-circumference-percentile/detail'),
   HeightPercentileCalculator: () =>
@@ -206,6 +208,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   NafldFibrosisScoreCalculator: () =>
     import('@/tools/calculators/nafld-fibrosis/detail'),
   NavyPrtCalculator: () => import('@/tools/calculators/navy-prt/detail'),
+  NoteFrequencyCalculator: () =>
+    import('@/tools/calculators/note-frequency/detail'),
   NedocsCalculator: () => import('@/tools/calculators/nedocs/detail'),
   NewbornHyperbilirubinemiaCalculator: () =>
     import('@/tools/calculators/newborn-hyperbilirubinemia/detail'),
@@ -920,6 +924,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   KelvinConverter: () => import('@/tools/calculators/kelvin-converter/detail'),
   KelvinToCelsiusConverter: () => import('@/tools/calculators/kelvin-to-celsius/detail'),
   KelvinToFahrenheitConverter: () => import('@/tools/calculators/kelvin-to-fahrenheit/detail'),
+  KeySignatureCalculator: () => import('@/tools/calculators/key-signature/detail'),
   KgCmToPsiConverter: () => import('@/tools/calculators/kgcm-to-psi/detail'),
   KgToLbsConverter: () => import('@/tools/calculators/kg-to-lbs/detail'),
   KgToLiterConverter: () => import('@/tools/calculators/kg-to-liter/detail'),
@@ -1574,6 +1579,14 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/month-over-month/detail'),
   MovingAverageCalculator: () =>
     import('@/tools/calculators/moving-average/detail'),
+  MusicDurationCalculator: () =>
+    import('@/tools/calculators/music-duration/detail'),
+  MusicIntervalCalculator: () =>
+    import('@/tools/calculators/music-interval/detail'),
+  MusicScaleCalculator: () =>
+    import('@/tools/calculators/music-scale/detail'),
+  MusicTranspositionCalculator: () =>
+    import('@/tools/calculators/music-transposition/detail'),
   MutualFundCalculator: () =>
     import('@/tools/calculators/mutual-fund/detail'),
   MvaCalculator: () =>
@@ -1850,6 +1863,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   PitiCalculator: () => import('@/tools/calculators/piti/detail'),
   PivotPointCalculator: () =>
     import('@/tools/calculators/pivot-point/detail'),
+  PortLengthCalculator: () =>
+    import('@/tools/calculators/port-length/detail'),
   PortfolioBetaCalculator: () =>
     import('@/tools/calculators/portfolio-beta/detail'),
   PositivePregnancyFollowUpCalculator: () =>
@@ -2037,6 +2052,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/biweekly-pay/detail'),
   SemiMonthlyPayCalculator: () =>
     import('@/tools/calculators/semi-monthly-pay/detail'),
+  SemitoneCalculator: () =>
+    import('@/tools/calculators/semitone/detail'),
   BlackFridayCalculator: () =>
     import('@/tools/calculators/black-friday/detail'),
   BlackScholesCalculator: () =>
@@ -2099,6 +2116,40 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/vision-2020/detail'),
   VitalCapacityCalculator: () =>
     import('@/tools/calculators/vital-capacity/detail'),
+  VocalRangeCalculator: () =>
+    import('@/tools/calculators/vocal-range/detail'),
+  ThreeDRenderCalculator: () =>
+    import('@/tools/calculators/three-d-render/detail'),
+  AspectRatioCalculator: () =>
+    import('@/tools/calculators/aspect-ratio/detail'),
+  BlinkFreePhotoCalculator: () =>
+    import('@/tools/calculators/blink-free-photo/detail'),
+  CameraFieldOfViewCalculator: () =>
+    import('@/tools/calculators/camera-fov/detail'),
+  ContrastRatioCalculator: () =>
+    import('@/tools/calculators/contrast-ratio/detail'),
+  CropFactorCalculator: () =>
+    import('@/tools/calculators/crop-factor/detail'),
+  DepthOfFieldCalculator: () =>
+    import('@/tools/calculators/depth-of-field/detail'),
+  ExposureCalculator: () =>
+    import('@/tools/calculators/exposure/detail'),
+  FilmCalculator: () => import('@/tools/calculators/film/detail'),
+  FocalLengthCalculator: () =>
+    import('@/tools/calculators/focal-length/detail'),
+  FramesToTimecodeCalculator: () =>
+    import('@/tools/calculators/frames-to-timecode/detail'),
+  HyperfocalDistanceCalculator: () =>
+    import('@/tools/calculators/hyperfocal-distance/detail'),
+  ImageFileSizeCalculator: () =>
+    import('@/tools/calculators/image-file-size/detail'),
+  ImageRatioCalculator: () =>
+    import('@/tools/calculators/image-ratio/detail'),
+  MagnificationOfALensCalculator: () =>
+    import('@/tools/calculators/magnification-of-a-lens/detail'),
+  PixelsToPrintSizeCalculator: () =>
+    import('@/tools/calculators/pixels-to-print-size/detail'),
+  PpiCalculator: () => import('@/tools/calculators/ppi/detail'),
   CdCalculator: () => import('@/tools/calculators/cd/detail'),
   CapitalGainsYieldCalculator: () =>
     import('@/tools/calculators/capital-gains-yield/detail'),
@@ -2156,6 +2207,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/engine-hours-to-miles/detail'),
   FlightRadiationCalculator: () =>
     import('@/tools/calculators/flight-radiation/detail'),
+  FretCalculator: () => import('@/tools/calculators/fret/detail'),
   FuelConsumptionCalculator: () =>
     import('@/tools/calculators/fuel-consumption/detail'),
   FuelCostCalculator: () =>
@@ -2171,6 +2223,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   GasCalculator: () => import('@/tools/calculators/gas/detail'),
   GasOilRatioCalculator: () =>
     import('@/tools/calculators/gas-oil-ratio/detail'),
+  GuitarStringTensionCalculator: () =>
+    import('@/tools/calculators/guitar-string-tension/detail'),
   GvwrCalculator: () => import('@/tools/calculators/gvwr/detail'),
   IdlingFuelConsumptionCalculator: () =>
     import('@/tools/calculators/idling-fuel-consumption/detail'),
@@ -2186,6 +2240,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   PulsePerMileCalculator: () =>
     import('@/tools/calculators/pulse-per-mile/detail'),
   RpmCalculator: () => import('@/tools/calculators/rpm/detail'),
+  SpeakerBoxCalculator: () =>
+    import('@/tools/calculators/speaker-box/detail'),
   SpeedCalculator: () => import('@/tools/calculators/speed/detail'),
   SpeedometerGearCalculator: () =>
     import('@/tools/calculators/speedometer-gear/detail'),
@@ -2992,6 +3048,35 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/sentence-case/detail'),
   SmallCapsGenerator: () =>
     import('@/tools/calculators/small-caps/detail'),
+  SmallTextGenerator: () =>
+    import('@/tools/calculators/small-text/detail'),
+  StrikethroughTextGenerator: () =>
+    import('@/tools/calculators/strikethrough-text/detail'),
+  SubscriptGenerator: () =>
+    import('@/tools/calculators/subscript/detail'),
+  SuperscriptGenerator: () =>
+    import('@/tools/calculators/superscript/detail'),
+  T9ToTextConverter: () =>
+    import('@/tools/calculators/t9-to-text/detail'),
+  TitleCaseConverter: () =>
+    import('@/tools/calculators/title-case/detail'),
+  TotalHarmonicDistortionCalculator: () =>
+    import('@/tools/calculators/total-harmonic-distortion/detail'),
+  VigenereCipherCalculator: () =>
+    import('@/tools/calculators/vigenere-cipher/detail'),
+  WingdingsTranslator: () =>
+    import('@/tools/calculators/wingdings/detail'),
+  AudioFileSizeCalculator: () =>
+    import('@/tools/calculators/audio-file-size/detail'),
+  BpmCalculator: () => import('@/tools/calculators/bpm/detail'),
+  ChordCalculator: () => import('@/tools/calculators/chord/detail'),
+  ChordFinder: () => import('@/tools/calculators/chord-finder/detail'),
+  ChordInversionCalculator: () =>
+    import('@/tools/calculators/chord-inversion/detail'),
+  ChordProgressionGenerator: () =>
+    import('@/tools/calculators/chord-progression/detail'),
+  ChordTransposer: () =>
+    import('@/tools/calculators/chord-transposer/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),
@@ -2999,6 +3084,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/day-of-the-week/detail'),
   DayOfTheYearCalculator: () =>
     import('@/tools/calculators/day-of-the-year/detail'),
+  DelayAndReverbCalculator: () =>
+    import('@/tools/calculators/delay-reverb/detail'),
   EverySecondCalculator: () => import('@/tools/calculators/every-second/detail'),
   OneTwentyDayCalculator: () =>
     import('@/tools/calculators/one-twenty-day/detail'),

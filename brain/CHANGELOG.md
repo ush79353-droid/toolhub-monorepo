@@ -393,6 +393,198 @@ Implemented `/tools/air-changes-per-hour-calculator` (`AirChangesPerHourCalculat
 
 Implemented `/tools/ac-tonnage-calculator` (`AcTonnageCalculator`, catalog `6af46f16a27d8d1d4e990a5f`): Quick ENERGY STAR room-AC chart + occupant/kitchen/sun/ceiling/insulation adjustments; simplified Manual J `area×height + people×100 + windows/doors×1000`; 1 TR = 12,000 BTU/h; Omni fixtures 0.97 / 0.41 TR; tests 10/10; active; **indexable false**. No FX. Construction Pending continuous batch started (70).
 
+## 2026-12-07 — PPI Calculator (Pixels Per Inch)
+
+Screenshot-first Everyday Life tool (PpiCalculator, slug ppi-calculator-pixels-per-inch, catalog 6af46f19a27d8d1d4e990e16, pillar null). Image PPIₓ/PPIᵧ without silent average; reverse physical/pixel solves; screen diagonal PPI; presets; reuses pixels-to-print conversions; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Pixels to Print Size Calculator
+
+Screenshot-first Everyday Life tool (PixelsToPrintSizeCalculator, slug pixels-to-print-size-calculator, catalog 6af46f19a27d8d1d4e990e14, pillar null). pixels/PPI → print size; reverse PPI/pixels; in/cm/mm; PPI≠DPI; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Magnification of a Lens Calculator
+
+Screenshot-first Everyday Life tool (MagnificationOfALensCalculator, slug magnification-of-a-lens-calculator, catalog 6af46f19a27d8d1d4e990e13, pillar null). Real-is-positive thin lens; m=−v/u; heights; diverging/virtual cases; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Image Ratio Calculator
+
+Screenshot-first Everyday Life tool (ImageRatioCalculator, slug image-ratio-calculator, catalog 6af46f19a27d8d1d4e990e12, pillar null). Proportional resize W2/H2/A; GCD simplify; presets; drive-field sync; reuses aspect-ratio GCD; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Image File Size Calculator
+
+Screenshot-first Everyday Life tool (ImageFileSizeCalculator, slug image-file-size-calculator, catalog 6af46f19a27d8d1d4e990e11, pillar null). Uncompressed W×H×B; binary/decimal units; channel modes without double-count; PPI print context; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Hyperfocal Distance Calculator
+
+Screenshot-first Everyday Life tool (HyperfocalDistanceCalculator, slug hyperfocal-distance-calculator, catalog 6af46f19a27d8d1d4e990e10, pillar null). H=f²/(N·c)+f; sensor CoC presets; near/far at H; custom focus advanced; reuses DoF optics; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Frames to Timecode Calculator
+
+Screenshot-first Everyday Life tool (FramesToTimecodeCalculator, slug frames-to-timecode-calculator, catalog 6af46f19a27d8d1d4e990e0f, pillar null). Rational fps; NDF/DF (29.97/59.94); reverse conversion; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Focal Length Calculator
+
+Screenshot-first Everyday Life tool (FocalLengthCalculator, slug focal-length-calculator, catalog 6af46f19a27d8d1d4e990e0e, pillar null). Thin-lens magnification/focal length; AOV H/V/D; sensor presets; multi-mode; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Film Calculator
+
+Screenshot-first Everyday Life tool (FilmCalculator, slug film-calculator, catalog 6af46f19a27d8d1d4e990e0d, pillar null). Centralized FPF formats; runtime/length/frames modes; ft↔m; ceiling 400/1000 ft rolls; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Exposure Calculator
+
+Screenshot-first Everyday Life tool (ExposureCalculator, slug exposure-calculator, catalog 6af46f19a27d8d1d4e990e0c, pillar null). EV₁₀₀ / ISO-adjusted EV; aperture/shutter/ISO stops; ND OD; compensation; exposure triangle; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Depth of Field Calculator
+
+Screenshot-first Everyday Life tool (DepthOfFieldCalculator, slug depth-of-field-calculator, catalog 6af46f19a27d8d1d4e990e0b, pillar null). Sensor CoC presets/custom; hyperfocal + near/far/total DoF; Infinity handling; distance units; SVG diagram; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Crop Factor Calculator
+
+Screenshot-first Everyday Life tool (CropFactorCalculator, slug crop-factor-calculator, catalog 6af46f19a27d8d1d4e990e0a, pillar null). Sensor presets/custom; diagonal CF; equivalent FL + reverse; H/V crop; DOF-eq aperture; SVG sensor overlay; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Contrast Ratio Calculator
+
+Screenshot-first Everyday Life tool (ContrastRatioCalculator, slug contrast-ratio-calculator, catalog 6af46f19a27d8d1d4e990e09, pillar null). WCAG relative luminance + CR; AA/AAA text & 1.4.11 UI; HEX/RGB sync; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Camera Field of View Calculator
+
+Screenshot-first Everyday Life tool (CameraFieldOfViewCalculator, slug camera-field-of-view-calculator, catalog 6af46f19a27d8d1d4e990e08, pillar null). Rectilinear AOV/FOV; distance & focal solve modes; sensor presets; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Blink-free Photo Calculator
+
+Screenshot-first Everyday Life tool (BlinkFreePhotoCalculator, slug blink-free-photo-calculator, catalog 6af46f19a27d8d1d4e990e07, pillar null). Svenson–Barnes P=1−x·t; PS=P^N; T=⌈ln(1−C)/ln(PF)⌉; dual-light chart; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Aspect Ratio Calculator
+
+Screenshot-first Everyday Life tool (AspectRatioCalculator, slug aspect-ratio-calculator, catalog 6af46f18a27d8d1d4e990cdb, pillar 6af451d4a27d8d1d4e98f9f9). Dual mode simplify AR / solve W×H; GCD + presets; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — 3D Render Calculator
+
+Screenshot-first Everyday Life tool (ThreeDRenderCalculator, slug 3d-render-calculator, catalog 6af46f19a27d8d1d4e990e06, pillar null). Dual mode total-time / machines-needed; integer frame distribution; electricity estimate; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Vocal Range Calculator
+
+Screenshot-first Everyday Life tool (VocalRangeCalculator, slug vocal-range-calculator, catalog 6af46f19a27d8d1d4e990e74, pillar null). MIDI span + configurable voice overlap matching; piano + chart; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Speaker Box Calculator
+
+Screenshot-first Everyday Life tool (SpeakerBoxCalculator, slug speaker-box-calculator, catalog 6af46f19a27d8d1d4e990e73, pillar null). Rectangular enclosure volume + assembly-aware panels; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Semitone Calculator
+
+Screenshot-first Everyday Life tool (SemitoneCalculator, slug semitone-calculator, catalog 6af46f19a27d8d1d4e990e72, pillar null). Equal-temperament Hz→semitones/cents; signed intervals; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Port Length Calculator
+
+Screenshot-first Everyday Life tool (PortLengthCalculator, slug port-length-calculator, catalog 6af46f19a27d8d1d4e990e70, pillar null). Bass-reflex Helmholtz port length with end correction K; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — ADR-019 return to three commits + single-try auto-push
+
+Amended ADR-019 from five commits back to exactly **three** per calculator: (1) UI, (2) engine+tests/+FX, (3) registration/SEO/activation+Brain/cleanup. Cursor auto-pushes once after delivery; network failures are reported with **no retry**. Synced `AGENTS.md`, playbook Step 19, `CALCULATOR_STANDARDS.md` §9, `brain/README.md`, and Cursor/Antigravity git rules.
+
+## 2026-12-07 — Note Frequency Calculator
+
+Screenshot-first Everyday Life tool (NoteFrequencyCalculator, slug note-frequency-calculator, catalog 6af46f19a27d8d1d4e990e6f, pillar null). Equal-temperament Hz + wavelength (343 m/s); programmatic octave chart; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Music Transposition Calculator
+
+Screenshot-first Everyday Life tool (MusicTranspositionCalculator, slug music-transposition-calculator, catalog 6af46f19a27d8d1d4e990e6e, pillar null). By-interval and to-key multi-note transpose; compound intervals; octave crossing; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Music Scale Calculator
+
+Screenshot-first Everyday Life tool (MusicScaleCalculator, slug music-scale-calculator, catalog 6af46f19a27d8d1d4e990e6d, pillar null). Letter-aware scale spelling; major/minor/modes/pentatonic/blues/symmetric; display filters; piano; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Music Interval Calculator
+
+Screenshot-first Everyday Life tool (MusicIntervalCalculator, slug music-interval-calculator, catalog 6af46f19a27d8d1d4e990e6c, pillar null). Diatonic number + semitone quality; enharmonic A1/m2 and A4/d5; compound intervals; piano keyboard; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Music Duration Calculator
+
+Screenshot-first Everyday Life tool (MusicDurationCalculator, slug music-duration-calculator, catalog 6af46f19a27d8d1d4e990e6b, pillar null). D=M×B×60/T with beat-unit-aware meters; tempo presets; staff diagram; session stored durations; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Key Signature Calculator
+
+Screenshot-first Everyday Life tool (KeySignatureCalculator, slug key-signature-calculator, catalog 6af46f19a27d8d1d4e990e6a, pillar null). 15 major/minor spellings; accidental order; relative/parallel/enharmonic modes; treble staff SVG + interactive circle of fifths; tables + FAQs; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Harmonic Series Calculator
+
+Screenshot-first Everyday Life tool (HarmonicSeriesCalculator, slug harmonic-series-calculator, catalog 6af46f19a27d8d1d4e990e69, pillar null). Standard/generalized/alternating partial sums; Kahan; convergence labels; Lint+unit (10); no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Guitar String Tension Calculator
+
+Screenshot-first Everyday Life tool (GuitarStringTensionCalculator, slug guitar-string-tension-calculator, catalog 6af46f19a27d8d1d4e990e68, pillar null). Ideal-string T=4μL²f²; MIDI pitch; plain-wire μ estimate vs wound user input; Lint+unit (10); no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Fret Calculator
+
+Screenshot-first Everyday Life tool (FretCalculator, slug fret-calculator, catalog 6af46f19a27d8d1d4e990e67, pillar null). Equal-tempered fret placement; in/mm/cm; spacing + remaining length; Lint+unit (6); no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Delay and Reverb Calculator
+
+Screenshot-first Everyday Life tool (DelayAndReverbCalculator, slug delay-and-reverb-calculator, catalog 6af46f19a27d8d1d4e990e66, pillar null). Tempo-synced note/pre-delay/decay; dotted/triplet; compound pulse; presets as creative starts; Lint+unit (9); no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Chord Transposer
+
+Screenshot-first Everyday Life tool (ChordTransposer, slug chord-transposer, catalog 6af46f18a27d8d1d4e990cf1, pillar 6af451d5a27d8d1d4e98f9fc). Interval (0–12) or destination-key distance; up/down; reuses Chord Calculator formulas/spelling; Lint+unit (16); no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Chord Progression Generator
+
+Screenshot-first Everyday Life tool (ChordProgressionGenerator, slug chord-progression-generator, catalog 6af46f18a27d8d1d4e990cf0, pillar 6af451d5a27d8d1d4e98f9fc). Preset/custom Roman progressions; major/natural/harmonic minor; Lint+unit (17); no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Chord Inversion Calculator
+
+Screenshot-first Everyday Life tool (ChordInversionCalculator, slug chord-inversion-calculator, catalog 6af46f18a27d8d1d4e990cef, pillar 6af451d5a27d8d1d4e98f9fc). Octave-aware inversions; slash + figured bass; Lint+unit (18); no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Chord Finder
+
+Screenshot-first Everyday Life tool (ChordFinder, slug chord-finder, catalog 6af46f18a27d8d1d4e990cee, pillar 6af451d5a27d8d1d4e98f9fc). Notes→name via shared Chord Calculator formulas; inversions/exact/partial; Lint+unit (31); no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Chord Calculator
+
+Screenshot-first Everyday Life tool (ChordCalculator, slug chord-calculator, catalog 6af46f18a27d8d1d4e990ced, pillar 6af451d5a27d8d1d4e98f9fc). Degree-aware spelling; triads→13ths + add9/power/sus7; optional key + keyboard; Lint+unit (31); no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — BPM Calculator
+
+Screenshot-first Everyday Life tool (BpmCalculator, slug bpm-calculator, catalog 6af46f19a27d8d1d4e990e65). Tap tempo + beat-count; bar/beat/note durations; time signatures + beat units; Lint+unit (21); no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Audio File Size Calculator
+
+Screenshot-first Everyday Life tool (AudioFileSizeCalculator, slug audio-file-size-calculator, catalog 6af46f19a27d8d1d4e990e64). Uncompressed PCM bits/bytes/bitrate; bit depth/sample rate/duration/channels; SI vs IEC units; quality presets; Lint+unit (11); no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Wingdings Translator
+
+Screenshot-first Everyday Life tool (WingdingsTranslator, slug wingdings-translator, catalog 6af46f19a27d8d1d4e990d8f). Verified Wingdings 1→Unicode table (Alan Wood / Unicode 7.0); bidirectional; unsupported markers; no proprietary font redistributed; Lint+unit (8); no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Vigenère Cipher Calculator
+
+Screenshot-first Everyday Life tool (VigenereCipherCalculator, slug **vigenre-cipher-calculator** catalog spelling, `6af46f19a27d8d1d4e990d8e`). Classical Vigenère encode/decode; case/punct preserve; tabula recta; Lint+unit (13); no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Total Harmonic Distortion Calculator
+
+Screenshot-first Everyday Life tool (TotalHarmonicDistortionCalculator, slug total-harmonic-distortion-calculator, catalog 6af46f19a27d8d1d4e990d8d). THD%↔dB via 20·log₁₀; lastEdited two-way sync; zero THD state (no Infinity); Lint+unit (15); no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Title Case Converter
+
+Screenshot-first Everyday Life tool (TitleCaseConverter, slug title-case-converter, catalog 6af46f19a27d8d1d4e990d8c). AP/APA/Chicago/MLA/custom minor-word engines; sentence/lower/UPPER/each-word; reuses sentence-case engine; Lint+unit (14); no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — T9 to Text Converter
+
+Screenshot-first Everyday Life tool (T9ToTextConverter, slug t9-to-text-converter, catalog 6af46f19a27d8d1d4e990d89). Bidirectional T9↔text; local predictive dictionary with textonym alternatives; comma multi-tap; interactive 3×3 keypad; Lint+unit (16); no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Superscript Generator
+
+Screenshot-first Everyday Life tool (SuperscriptGenerator, slug superscript-generator, catalog 6af46f19a27d8d1d4e990d88). Unicode superscript + expandable subscript; reuses subscript engines; Lint+unit (14); no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Subscript Generator
+
+Screenshot-first Everyday Life tool (SubscriptGenerator, slug subscript-generator, catalog 6af46f19a27d8d1d4e990d87). Unicode subscript + complementary superscript; Lint+unit (12); no full Next build. Mongo assign; **indexable false**.
+
+## 2026-12-07 — Strikethrough Text Generator
+
+Screenshot-first Everyday Life tool (StrikethroughTextGenerator, slug strikethrough-text-generator, catalog expected 6af46f19a27d8d1d4e990d86). U+0336/0335/0338 + censored; Lint+unit (9); no full Next build. Registry landed; **Mongo assign pending** (Atlas); keep **indexable false**.
+
+## 2026-12-07 — Small Text Generator
+
+Screenshot-first Everyday Life tool (SmallTextGenerator, slug small-text-generator, catalog 6af46f19a27d8d1d4e990d85, pillar null). Three Unicode styles; character tables; Lint+unit (10); no full Next build. Registry landed; **Mongo `tool:assign` blocked** (Atlas IP whitelist) — `isDeveloped` still false until re-run; keep **indexable false**.
+
 ## 2026-12-07 — Completed tools final audit (no archive)
 
 - Audited all **53** `Tools/Completed` task folders (strict `VERIFIED_PERFECT` bar).

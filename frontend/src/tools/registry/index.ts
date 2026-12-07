@@ -648,6 +648,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HappinessCalculator,
     })),
   ),
+  HarmonicSeriesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/harmonic-series/HarmonicSeriesCalculator'
+    ).then((mod) => ({
+      default: mod.HarmonicSeriesCalculator,
+    })),
+  ),
   HeadCircumferencePercentileCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/head-circumference-percentile/HeadCircumferencePercentileCalculator'
@@ -784,6 +791,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
   NavyPrtCalculator: lazyTool(() =>
     import('@/tools/calculators/navy-prt/NavyPrtCalculator').then((mod) => ({
       default: mod.NavyPrtCalculator,
+    })),
+  ),
+  NoteFrequencyCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/note-frequency/NoteFrequencyCalculator'
+    ).then((mod) => ({
+      default: mod.NoteFrequencyCalculator,
     })),
   ),
   NedocsCalculator: lazyTool(() =>
@@ -3733,6 +3747,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.KelvinToFahrenheitConverter,
     })),
   ),
+  KeySignatureCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/key-signature/KeySignatureCalculator'
+    ).then((mod) => ({
+      default: mod.KeySignatureCalculator,
+    })),
+  ),
   KgCmToPsiConverter: lazyTool(() =>
     import('@/tools/calculators/kgcm-to-psi/KgCmToPsiConverter').then((mod) => ({
       default: mod.KgCmToPsiConverter,
@@ -5970,6 +5991,34 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MovingAverageCalculator,
     })),
   ),
+  MusicDurationCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/music-duration/MusicDurationCalculator'
+    ).then((mod) => ({
+      default: mod.MusicDurationCalculator,
+    })),
+  ),
+  MusicIntervalCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/music-interval/MusicIntervalCalculator'
+    ).then((mod) => ({
+      default: mod.MusicIntervalCalculator,
+    })),
+  ),
+  MusicScaleCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/music-scale/MusicScaleCalculator'
+    ).then((mod) => ({
+      default: mod.MusicScaleCalculator,
+    })),
+  ),
+  MusicTranspositionCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/music-transposition/MusicTranspositionCalculator'
+    ).then((mod) => ({
+      default: mod.MusicTranspositionCalculator,
+    })),
+  ),
   MutualFundCalculator: lazyTool(() =>
     import('@/tools/calculators/mutual-fund/MutualFundCalculator').then((mod) => ({
       default: mod.MutualFundCalculator,
@@ -6982,6 +7031,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PivotPointCalculator,
     })),
   ),
+  PortLengthCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/port-length/PortLengthCalculator'
+    ).then((mod) => ({
+      default: mod.PortLengthCalculator,
+    })),
+  ),
   PortfolioBetaCalculator: lazyTool(() =>
     import('@/tools/calculators/portfolio-beta/PortfolioBetaCalculator').then((mod) => ({
       default: mod.PortfolioBetaCalculator,
@@ -7621,6 +7677,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SemiMonthlyPayCalculator,
     })),
   ),
+  SemitoneCalculator: lazyTool(() =>
+    import('@/tools/calculators/semitone/SemitoneCalculator').then((mod) => ({
+      default: mod.SemitoneCalculator,
+    })),
+  ),
   BlackFridayCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/black-friday/BlackFridayCalculator'
@@ -7866,6 +7927,128 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  VocalRangeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/vocal-range/VocalRangeCalculator'
+    ).then((mod) => ({
+      default: mod.VocalRangeCalculator,
+    })),
+  ),
+  ThreeDRenderCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/three-d-render/ThreeDRenderCalculator'
+    ).then((mod) => ({
+      default: mod.ThreeDRenderCalculator,
+    })),
+  ),
+  AspectRatioCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/aspect-ratio/AspectRatioCalculator'
+    ).then((mod) => ({
+      default: mod.AspectRatioCalculator,
+    })),
+  ),
+  BlinkFreePhotoCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/blink-free-photo/BlinkFreePhotoCalculator'
+    ).then((mod) => ({
+      default: mod.BlinkFreePhotoCalculator,
+    })),
+  ),
+  CameraFieldOfViewCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/camera-fov/CameraFovCalculator'
+    ).then((mod) => ({
+      default: mod.CameraFovCalculator,
+    })),
+  ),
+  ContrastRatioCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/contrast-ratio/ContrastRatioCalculator'
+    ).then((mod) => ({
+      default: mod.ContrastRatioCalculator,
+    })),
+  ),
+  CropFactorCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/crop-factor/CropFactorCalculator'
+    ).then((mod) => ({
+      default: mod.CropFactorCalculator,
+    })),
+  ),
+  DepthOfFieldCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/depth-of-field/DepthOfFieldCalculator'
+    ).then((mod) => ({
+      default: mod.DepthOfFieldCalculator,
+    })),
+  ),
+  ExposureCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/exposure/ExposureCalculator'
+    ).then((mod) => ({
+      default: mod.ExposureCalculator,
+    })),
+  ),
+  FilmCalculator: lazyTool(() =>
+    import('@/tools/calculators/film/FilmCalculator').then((mod) => ({
+      default: mod.FilmCalculator,
+    })),
+  ),
+  FocalLengthCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/focal-length/FocalLengthCalculator'
+    ).then((mod) => ({
+      default: mod.FocalLengthCalculator,
+    })),
+  ),
+  FramesToTimecodeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/frames-to-timecode/FramesToTimecodeCalculator'
+    ).then((mod) => ({
+      default: mod.FramesToTimecodeCalculator,
+    })),
+  ),
+  HyperfocalDistanceCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/hyperfocal-distance/HyperfocalDistanceCalculator'
+    ).then((mod) => ({
+      default: mod.HyperfocalDistanceCalculator,
+    })),
+  ),
+  ImageFileSizeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/image-file-size/ImageFileSizeCalculator'
+    ).then((mod) => ({
+      default: mod.ImageFileSizeCalculator,
+    })),
+  ),
+  ImageRatioCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/image-ratio/ImageRatioCalculator'
+    ).then((mod) => ({
+      default: mod.ImageRatioCalculator,
+    })),
+  ),
+  MagnificationOfALensCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/magnification-of-a-lens/MagnificationOfALensCalculator'
+    ).then((mod) => ({
+      default: mod.MagnificationOfALensCalculator,
+    })),
+  ),
+  PixelsToPrintSizeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/pixels-to-print-size/PixelsToPrintSizeCalculator'
+    ).then((mod) => ({
+      default: mod.PixelsToPrintSizeCalculator,
+    })),
+  ),
+  PpiCalculator: lazyTool(() =>
+    import('@/tools/calculators/ppi/PpiCalculator').then((mod) => ({
+      default: mod.PpiCalculator,
+    })),
+  ),
   CdCalculator: lazyTool(() =>
     import('@/tools/calculators/cd/CdCalculator').then((mod) => ({
       default: mod.CdCalculator,
@@ -8057,6 +8240,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.FlightRadiationCalculator,
     })),
   ),
+  FretCalculator: lazyTool(() =>
+    import('@/tools/calculators/fret/FretCalculator').then((mod) => ({
+      default: mod.FretCalculator,
+    })),
+  ),
   FuelConsumptionCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/fuel-consumption/FuelConsumptionCalculator'
@@ -8105,6 +8293,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       '@/tools/calculators/gas-oil-ratio/GasOilRatioCalculator'
     ).then((mod) => ({
       default: mod.GasOilRatioCalculator,
+    })),
+  ),
+  GuitarStringTensionCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/guitar-string-tension/GuitarStringTensionCalculator'
+    ).then((mod) => ({
+      default: mod.GuitarStringTensionCalculator,
     })),
   ),
   GvwrCalculator: lazyTool(() =>
@@ -8162,6 +8357,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
   RpmCalculator: lazyTool(() =>
     import('@/tools/calculators/rpm/RpmCalculator').then((mod) => ({
       default: mod.RpmCalculator,
+    })),
+  ),
+  SpeakerBoxCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/speaker-box/SpeakerBoxCalculator'
+    ).then((mod) => ({
+      default: mod.SpeakerBoxCalculator,
     })),
   ),
   SpeedCalculator: lazyTool(() =>
@@ -11198,6 +11400,112 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SmallCapsGenerator,
     })),
   ),
+  SmallTextGenerator: lazyTool(() =>
+    import(
+      '@/tools/calculators/small-text/SmallTextGenerator'
+    ).then((mod) => ({
+      default: mod.SmallTextGenerator,
+    })),
+  ),
+  StrikethroughTextGenerator: lazyTool(() =>
+    import(
+      '@/tools/calculators/strikethrough-text/StrikethroughTextGenerator'
+    ).then((mod) => ({
+      default: mod.StrikethroughTextGenerator,
+    })),
+  ),
+  SubscriptGenerator: lazyTool(() =>
+    import(
+      '@/tools/calculators/subscript/SubscriptGenerator'
+    ).then((mod) => ({
+      default: mod.SubscriptGenerator,
+    })),
+  ),
+  SuperscriptGenerator: lazyTool(() =>
+    import(
+      '@/tools/calculators/superscript/SuperscriptGenerator'
+    ).then((mod) => ({
+      default: mod.SuperscriptGenerator,
+    })),
+  ),
+  T9ToTextConverter: lazyTool(() =>
+    import(
+      '@/tools/calculators/t9-to-text/T9ToTextConverter'
+    ).then((mod) => ({
+      default: mod.T9ToTextConverter,
+    })),
+  ),
+  TitleCaseConverter: lazyTool(() =>
+    import(
+      '@/tools/calculators/title-case/TitleCaseConverter'
+    ).then((mod) => ({
+      default: mod.TitleCaseConverter,
+    })),
+  ),
+  TotalHarmonicDistortionCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/total-harmonic-distortion/ThdCalculator'
+    ).then((mod) => ({
+      default: mod.TotalHarmonicDistortionCalculator,
+    })),
+  ),
+  VigenereCipherCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/vigenere-cipher/VigenereCipherCalculator'
+    ).then((mod) => ({
+      default: mod.VigenereCipherCalculator,
+    })),
+  ),
+  WingdingsTranslator: lazyTool(() =>
+    import(
+      '@/tools/calculators/wingdings/WingdingsTranslator'
+    ).then((mod) => ({
+      default: mod.WingdingsTranslator,
+    })),
+  ),
+  AudioFileSizeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/audio-file-size/AudioFileSizeCalculator'
+    ).then((mod) => ({
+      default: mod.AudioFileSizeCalculator,
+    })),
+  ),
+  BpmCalculator: lazyTool(() =>
+    import('@/tools/calculators/bpm/BpmCalculator').then((mod) => ({
+      default: mod.BpmCalculator,
+    })),
+  ),
+  ChordCalculator: lazyTool(() =>
+    import('@/tools/calculators/chord/ChordCalculator').then((mod) => ({
+      default: mod.ChordCalculator,
+    })),
+  ),
+  ChordFinder: lazyTool(() =>
+    import('@/tools/calculators/chord-finder/ChordFinder').then((mod) => ({
+      default: mod.ChordFinder,
+    })),
+  ),
+  ChordInversionCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/chord-inversion/ChordInversionCalculator'
+    ).then((mod) => ({
+      default: mod.ChordInversionCalculator,
+    })),
+  ),
+  ChordProgressionGenerator: lazyTool(() =>
+    import(
+      '@/tools/calculators/chord-progression/ChordProgressionGenerator'
+    ).then((mod) => ({
+      default: mod.ChordProgressionGenerator,
+    })),
+  ),
+  ChordTransposer: lazyTool(() =>
+    import('@/tools/calculators/chord-transposer/ChordTransposer').then(
+      (mod) => ({
+        default: mod.ChordTransposer,
+      }),
+    ),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
@@ -11229,6 +11537,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       '@/tools/calculators/day-of-the-year/DayOfTheYearCalculator'
     ).then((mod) => ({
       default: mod.DayOfTheYearCalculator,
+    })),
+  ),
+  DelayAndReverbCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/delay-reverb/DelayReverbCalculator'
+    ).then((mod) => ({
+      default: mod.DelayAndReverbCalculator,
     })),
   ),
   EverySecondCalculator: lazyTool(() =>
