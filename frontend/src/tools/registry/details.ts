@@ -1707,6 +1707,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   StoneWeightCalculator: () =>
     import('@/tools/calculators/stone-weight/detail'),
   QuizStoneCalculator: () => import('@/tools/calculators/quiz-stone/detail'),
+  TonnageCalculator: () => import('@/tools/calculators/tonnage/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>

@@ -6465,6 +6465,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  TonnageCalculator: lazyTool(() =>
+    import('@/tools/calculators/tonnage/TonnageCalculator').then((mod) => ({
+      default: mod.TonnageCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
