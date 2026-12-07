@@ -1013,6 +1013,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'MusicDurationCalculator',
   'MusicIntervalCalculator',
   'MusicScaleCalculator',
+  'MusicTranspositionCalculator',
   'MutualFundCalculator',
   'MvaCalculator',
   'NationalInsuranceCalculator',

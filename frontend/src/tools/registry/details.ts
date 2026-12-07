@@ -1536,6 +1536,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/music-interval/detail'),
   MusicScaleCalculator: () =>
     import('@/tools/calculators/music-scale/detail'),
+  MusicTranspositionCalculator: () =>
+    import('@/tools/calculators/music-transposition/detail'),
   MutualFundCalculator: () =>
     import('@/tools/calculators/mutual-fund/detail'),
   MvaCalculator: () =>
