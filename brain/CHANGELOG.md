@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Pixels to Print Size Calculator
+
+Screenshot-first Everyday Life tool (PixelsToPrintSizeCalculator, slug pixels-to-print-size-calculator, catalog 6af46f19a27d8d1d4e990e14, pillar null). pixels/PPI → print size; reverse PPI/pixels; in/cm/mm; PPI≠DPI; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Magnification of a Lens Calculator
 
 Screenshot-first Everyday Life tool (MagnificationOfALensCalculator, slug magnification-of-a-lens-calculator, catalog 6af46f19a27d8d1d4e990e13, pillar null). Real-is-positive thin lens; m=−v/u; heights; diverging/virtual cases; unit fixtures; no full Next build. Mongo assign; **indexable false**.
