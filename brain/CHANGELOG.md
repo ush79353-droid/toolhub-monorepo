@@ -1,4 +1,8 @@
-﻿## 2026-12-07 — Spindle Spacing Calculator
+﻿## 2026-12-07 — Spiral Staircase Calculator
+
+Implemented `/tools/spiral-staircase-calculator` (`SpiralStaircaseCalculator`, catalog `6af46f16a27d8d1d4e990a57`): Omni steps/treads/arcs/helix; tests 3/3; active; **indexable false**. No FX.
+
+## 2026-12-07 — Spindle Spacing Calculator
 
 Implemented `/tools/spindle-spacing-calculator` (`SpindleSpacingCalculator`, catalog `6af46f16a27d8d1d4e990a56`): Omni even/centered layouts; tests 2/2; active; **indexable false**. No FX.
 
