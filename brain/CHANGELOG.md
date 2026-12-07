@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Contrast Ratio Calculator
+
+Screenshot-first Everyday Life tool (ContrastRatioCalculator, slug contrast-ratio-calculator, catalog 6af46f19a27d8d1d4e990e09, pillar null). WCAG relative luminance + CR; AA/AAA text & 1.4.11 UI; HEX/RGB sync; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Camera Field of View Calculator
 
 Screenshot-first Everyday Life tool (CameraFieldOfViewCalculator, slug camera-field-of-view-calculator, catalog 6af46f19a27d8d1d4e990e08, pillar null). Rectilinear AOV/FOV; distance & focal solve modes; sensor presets; unit fixtures; no full Next build. Mongo assign; **indexable false**.

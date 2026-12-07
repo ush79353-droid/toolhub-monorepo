@@ -6994,6 +6994,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CameraFovCalculator,
     })),
   ),
+  ContrastRatioCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/contrast-ratio/ContrastRatioCalculator'
+    ).then((mod) => ({
+      default: mod.ContrastRatioCalculator,
+    })),
+  ),
   CdCalculator: lazyTool(() =>
     import('@/tools/calculators/cd/CdCalculator').then((mod) => ({
       default: mod.CdCalculator,
