@@ -1,3 +1,7 @@
+## 2026-12-07 — Vinyl Fence Cost Calculator
+
+Implemented `/tools/vinyl-fence-cost-calculator` (`VinylFenceCostCalculator`, `6af46f16a27d8d1d4e990a34`); tests 2/2; active; **indexable false**.
+
 ## 2026-12-07 — Vinyl Fence Calculator
 
 Implemented `/tools/vinyl-fence-calculator` (`VinylFenceCalculator`, `6af46f16a27d8d1d4e990a33`); tests 2/2; active; **indexable false**.
