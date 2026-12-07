@@ -1788,6 +1788,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   RoundPenCalculator: () => import('@/tools/calculators/round-pen/detail'),
   RoundPoolVolumeCalculator: () =>
     import('@/tools/calculators/round-pool-volume/detail'),
+  SizeToWeightRectangularCuboidCalculator: () =>
+    import('@/tools/calculators/size-to-weight-rectangular-cuboid/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>

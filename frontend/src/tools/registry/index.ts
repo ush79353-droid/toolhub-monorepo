@@ -6780,6 +6780,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.RoundPoolVolumeCalculator,
     })),
   ),
+  SizeToWeightRectangularCuboidCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/size-to-weight-rectangular-cuboid/SizeToWeightCalculator'
+    ).then((mod) => ({
+      default: mod.SizeToWeightRectangularCuboidCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
