@@ -1,3 +1,7 @@
+## 2026-12-08 — Cat Calorie Calculator
+
+Daily MER (`CatCalorieCalculator`, `6af46f16a27d8d1d4e9909d7`): RER = 70×kg^0.75 × Omni life-stage coefficients. Tests 4/4; active; **indexable false**. Local commits only.
+
 ## 2026-12-08 — Cat BMI Calculator
 
 Feline body mass index (`CatBmiCalculator`, `6af46f16a27d8d1d4e9909d6`): FBMI = ((rib/0.7062)−leg)/0.9156−leg (cm). Tests 4/4; active; **indexable false**. Local commits only.

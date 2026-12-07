@@ -2408,6 +2408,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CatBmiCalculator,
     })),
   ),
+  CatCalorieCalculator: lazyTool(() =>
+    import('@/tools/calculators/cat-calorie/CatCalorieCalculator').then(
+      (mod) => ({
+        default: mod.CatCalorieCalculator,
+      }),
+    ),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
