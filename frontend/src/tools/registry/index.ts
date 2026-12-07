@@ -6980,6 +6980,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AspectRatioCalculator,
     })),
   ),
+  BlinkFreePhotoCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/blink-free-photo/BlinkFreePhotoCalculator'
+    ).then((mod) => ({
+      default: mod.BlinkFreePhotoCalculator,
+    })),
+  ),
   CdCalculator: lazyTool(() =>
     import('@/tools/calculators/cd/CdCalculator').then((mod) => ({
       default: mod.CdCalculator,

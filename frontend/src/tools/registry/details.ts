@@ -1875,6 +1875,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/three-d-render/detail'),
   AspectRatioCalculator: () =>
     import('@/tools/calculators/aspect-ratio/detail'),
+  BlinkFreePhotoCalculator: () =>
+    import('@/tools/calculators/blink-free-photo/detail'),
   CdCalculator: () => import('@/tools/calculators/cd/detail'),
   CapitalGainsYieldCalculator: () =>
     import('@/tools/calculators/capital-gains-yield/detail'),

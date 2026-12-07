@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Blink-free Photo Calculator
+
+Screenshot-first Everyday Life tool (BlinkFreePhotoCalculator, slug blink-free-photo-calculator, catalog 6af46f19a27d8d1d4e990e07, pillar null). Svenson–Barnes P=1−x·t; PS=P^N; T=⌈ln(1−C)/ln(PF)⌉; dual-light chart; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Aspect Ratio Calculator
 
 Screenshot-first Everyday Life tool (AspectRatioCalculator, slug aspect-ratio-calculator, catalog 6af46f18a27d8d1d4e990cdb, pillar 6af451d4a27d8d1d4e98f9f9). Dual mode simplify AR / solve W×H; GCD + presets; unit fixtures; no full Next build. Mongo assign; **indexable false**.
