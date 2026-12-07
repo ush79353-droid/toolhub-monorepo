@@ -1,27 +1,22 @@
 ﻿# OMEGA Pending Continuous Development Checkpoint
 
-- **Updated:** 2026-12-07 (CONTINUE — Pending must reach 0)
+- **Updated:** 2026-12-07 (**CONTINUE** — do not stop while Pending &gt; 0)
 - **Initial Pending:** **54**
-- **Pending:** **33**
+- **Pending:** **32**
 - **Progress:** **0**
 - **Issued:** **0**
-- **Completed:** **21**
-- **Last completed:** Fire Flow (FireFlowCalculator, 6af46f17a27d8d1d4e990ab1)
-- **This session after Concrete Block Fill (11 tools):**
-  Concrete Column · Cylinder · Driveway Cost · Stairs · Tube(`concrete-estimator-tube`) · Weight · Countersink Depth · Crushed Stone · Cubic Yard · Elevation Grade · Fire Flow
-- **Next:** Ft2 Yd3 Calculator
-- **Next 5:** Ft2 Yd3 | Gallons Per Minute | Gallons Per Square Foot | Gambrel Roof | Gravel Driveway
-- **Git HEAD:** 7e64a2025; brain commit pending
+- **Completed:** **22**
+- **Last completed:** Ft2 Yd3 (Ft2Yd3Calculator, slug `square-feet-to-cubic-yards-calculator`, 6af46f17a27d8d1d4e990abd)
+- **This session after Concrete Block Fill (12 tools):**
+  Column · Cylinder · Driveway Cost · Stairs · Tube(`concrete-estimator-tube`) · Weight · Countersink · Crushed Stone · Cubic Yard · Elevation Grade · Fire Flow · Ft2 Yd3
+- **Next:** Gallons Per Minute Calculator
+- **Next 5:** Gallons Per Minute | Gallons Per Square Foot | Gambrel Roof | Gravel Driveway | Grout
+- **Git HEAD:** cf1d8759c; brain commit pending
 - **Branch:** development (local ahead; **do not push**)
-- **Mission:** Empty `Tools/Pending` and `Tools/Progress`. Never stop voluntarily.
-- **Resume protocol:**
-  1. Read this checkpoint + ledger CSV
-  2. Claim next Pending → Progress
-  3. prompt.txt + screenshots; Omni/reference formula
-  4. ADR-018 under `frontend/src/tools/calculators/<id>/`
-  5. Register keys.ts×2, index.ts, details.ts, tool.key.ts
-  6. `npm run tool:assign … --set-active` (preserve indexable)
-  7. `npx tsx --test …/calculation.test.ts`
-  8. Five ADR-019 commits; move Completed; update checkpoint/ledger
-- **Mongo notes:** Tube slug=`concrete-estimator-tube`; fuzzy: gallons-per-minute, ft2-yd3, square-yards, trump, size-to-weight
+- **Mission:** Empty `Tools/Pending` and `Tools/Progress`.
+- **Resume protocol:** claim → prompt/screenshots → ADR-018 → register → `tool:assign --set-active` → tests → 5 commits → Completed → checkpoint
+- **Mongo slug aliases:**
+  - Tube → `concrete-estimator-tube`
+  - Ft2 Yd3 → `square-feet-to-cubic-yards-calculator`
+  - Watchlist: gallons-per-minute, square-yards, trump, size-to-weight
 - **Temporary files cleaned:** YES
