@@ -6682,6 +6682,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GroutCalculator,
     })),
   ),
+  HoleVolumeCalculator: lazyTool(() =>
+    import('@/tools/calculators/hole-volume/HoleVolumeCalculator').then(
+      (mod) => ({
+        default: mod.HoleVolumeCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'

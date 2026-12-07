@@ -1763,6 +1763,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   GravelDrivewayCalculator: () =>
     import('@/tools/calculators/gravel-driveway/detail'),
   GroutCalculator: () => import('@/tools/calculators/grout/detail'),
+  HoleVolumeCalculator: () =>
+    import('@/tools/calculators/hole-volume/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
