@@ -1,3 +1,7 @@
+## 2026-12-07 — Roof Shingle Calculator
+
+Implemented `/tools/roof-shingle-calculator` (`RoofShingleCalculator`, `6af46f17a27d8d1d4e990aae`); Omni pitch multiplier + squares/bundles; tests 3/3; active; **indexable false**. Pending continuous batch 40/54.
+
 ## 2026-12-07 — Roof Pitch Calculator
 
 Implemented `/tools/roof-pitch-calculator` (`RoofPitchCalculator`, `6af46f17a27d8d1d4e990aad`); Omni linked rise/run/rafter/deg/%/x:12; tests 3/3; active; **indexable false**. Pending continuous batch 39/54.

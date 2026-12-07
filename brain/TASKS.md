@@ -1,6 +1,7 @@
 
 - [ ] **Follow-up:** Interactive browser QA for 53 Completed tools → re-classify VERIFIED_PERFECT → archive to `Tools/Archive/Perfectly_Developed/` (see `OMEGA-COMPLETED-FINAL-AUDIT-REPORT.md`).
-- [ ] Drain construction `Tools/Pending` batch (54 at session start; 14 remain after Roof Pitch; Roof Shingle in Progress) — continuous development until Pending=0.
+- [ ] Drain construction `Tools/Pending` batch (54 at session start; 13 remain after Roof Shingle; Roof Truss in Progress) — continuous development until Pending=0.
+- [x] 2026-12-07 Roof Shingle Calculator (`RoofShingleCalculator`, `roof-shingle-calculator`, `6af46f17a27d8d1d4e990aae`) — Omni pitch×area bundles; tests 3/3; active; indexable false.
 - [x] 2026-12-07 Roof Pitch Calculator (`RoofPitchCalculator`, `roof-pitch-calculator`, `6af46f17a27d8d1d4e990aad`) — Omni linked pitch suite; tests 3/3; active; indexable false.
 - [x] 2026-12-07 Road Base Calculator (`RoadBaseCalculator`, `road-base-calculator`, `6af46f17a27d8d1d4e990ac3`) — Omni 1430 kg/m³ + compression; tests 3/3; active; indexable false.
 - [x] 2026-12-07 Rafter Length Calculator (`RafterLengthCalculator`, `rafter-length-calculator`, `6af46f17a27d8d1d4e990aac`) — Omni √(rise²+run²)+truss count; tests 3/3; active; indexable false.
