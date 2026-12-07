@@ -6710,6 +6710,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  MortarCalculator: lazyTool(() =>
+    import('@/tools/calculators/mortar/MortarCalculator').then((mod) => ({
+      default: mod.MortarCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'

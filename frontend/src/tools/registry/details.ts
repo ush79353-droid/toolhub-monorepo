@@ -1771,6 +1771,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/metal-roof-cost/detail'),
   MiterAngleCalculator: () =>
     import('@/tools/calculators/miter-angle/detail'),
+  MortarCalculator: () => import('@/tools/calculators/mortar/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
