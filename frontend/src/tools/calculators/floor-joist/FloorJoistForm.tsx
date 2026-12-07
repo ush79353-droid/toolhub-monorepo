@@ -1,11 +1,9 @@
 'use client';
 
-import {
-  applyNominalDefaults,
-  type FloorJoistFieldErrors,
-} from './validation';
+import { applyNominalDefaults } from './validation';
 import type {
   DeflectionLimit,
+  FloorJoistFieldErrors,
   FloorJoistInput,
   FloorJoistResult,
   LumberGrade,

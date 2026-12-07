@@ -1,31 +1,26 @@
 # OMEGA Issued — Unresolved Blockers
 
-**Updated:** 2026-12-07  
-**Issued folders remaining:** **0**
+**Date:** 2026-12-07  
+**Issued folders remaining:** **2**
 
-## Summary
+## 1. Construction Beam Load Quiz Calculator
 
-The 36 Issued calculators present at session start were **MODULE_READY** modules blocked only by MongoDB `tool:assign` failures (`querySrv EBADRESP` on Node’s default DNS for `mongodb+srv`).
+- **Classification:** `OWNER_APPROVAL_REQUIRED`
+- **Root cause:** No MongoDB catalog row (`QUIZ_SEARCH=[]` for beam-load / beam-balance patterns).
+- **Code status:** Module + registry + tests (3/3) complete.
+- **Why not Completed:** Cannot invent `_id`/slug; `tool:assign` requires an existing catalog document.
+- **Unblock:** Owner creates or identifies the catalog row → authorized `tool:assign --set-active` → verify `/tools/{slug}` → move folder `Issued → Progress → Completed`.
 
-Root cause rechecked live:
+## 2. Pipe Weight Quiz
 
-- Windows / Google DNS resolves Atlas SRV + TXT successfully.
-- Node `dns.promises` returns `EBADRESP` for the same records.
-- Backend `connectDB()` already retries via process-local resolvers (`9.9.9.9` / `1.1.1.1`) and builds a direct seedlist URI.
+- **Classification:** `OWNER_APPROVAL_REQUIRED`
+- **Root cause:** No MongoDB catalog row for pipe-weight-quiz.
+- **Code status:** Module + registry + tests (3/3) complete.
+- **Why not Completed:** Same catalog-identity gate as above.
+- **Unblock:** Owner catalog row → `tool:assign` → route verify → queue move.
 
-Using `npm run tool:assign` (which calls `connectDB`) succeeded for all 36 Issued rows plus Morse Fall Scale. Fresh read-back: **37/37** `isDeveloped=true`, `isActive=true`, `indexable=false` preserved, `componentKey` set.
+## Explicit non-actions
 
-## Genuine unresolved Issued blockers
-
-**None in `Tools/Issued`.**
-
-Historical evidence-blocked tools (Addiction; Metastatic Prostate Cancer Prognosis) from older reports are **not present** in the current `Tools/Issued` directory and were not part of this queue.
-
-## Residual non-blocking note
-
-- Node default SRV lookup still fails on this workstation; production assign path remains healthy because of `connectDB` fallback.
-- Optional owner hardening: set system DNS / Node resolver so primary `mongodb+srv` succeeds without fallback (not required for catalog completion).
-
-## Owner action required
-
-**None** for the resolved Issued batch. Optional: GitHub sync of local commits; SEO/`indexable` review later if desired (currently preserved `false`).
+- Did **not** fabricate Mongo documents.
+- Did **not** move Issued → Completed without activation evidence.
+- Did **not** change `indexable` policy.

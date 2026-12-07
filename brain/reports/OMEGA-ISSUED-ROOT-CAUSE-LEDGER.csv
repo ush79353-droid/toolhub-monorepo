@@ -1,0 +1,3 @@
+folder_name,root_cause,evidence,code_complete,resolvable_without_owner,required_action
+Construction Beam Load Quiz Calculator,No MongoDB Tool document for beam load / beam balance quiz,Read-only Tool.find quiz+beam patterns → [],YES,NO,Owner create/identify catalog _id+slug then tool:assign
+Pipe Weight Quiz,No MongoDB Tool document for pipe-weight-quiz,Read-only Tool.find pipe-weight-quiz → [],YES,NO,Owner create/identify catalog _id+slug then tool:assign

@@ -1,0 +1,3 @@
+folder_name,component_key,module,registry,tests,browser_qa,mongo_assign,moved_to_completed,notes
+Construction Beam Load Quiz Calculator,BeamLoadQuizCalculator,COMPLETE,PASS,PASS,NOT_RUN_no_public_slug,BLOCKED_no_id,NO,Public /tools route requires catalog slug
+Pipe Weight Quiz,PipeWeightQuizCalculator,COMPLETE,PASS,PASS,NOT_RUN_no_public_slug,BLOCKED_no_id,NO,Public /tools route requires catalog slug
