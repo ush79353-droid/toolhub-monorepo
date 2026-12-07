@@ -1721,6 +1721,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   AngleCutCalculator: () => import('@/tools/calculators/angle-cut/detail'),
   AngleOfDepressionCalculator: () =>
     import('@/tools/calculators/angle-of-depression/detail'),
+  AsphaltCalculator: () => import('@/tools/calculators/asphalt/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
