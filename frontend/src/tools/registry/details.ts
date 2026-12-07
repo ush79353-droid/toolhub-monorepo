@@ -1896,6 +1896,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/hyperfocal-distance/detail'),
   ImageFileSizeCalculator: () =>
     import('@/tools/calculators/image-file-size/detail'),
+  ImageRatioCalculator: () =>
+    import('@/tools/calculators/image-ratio/detail'),
   CdCalculator: () => import('@/tools/calculators/cd/detail'),
   CapitalGainsYieldCalculator: () =>
     import('@/tools/calculators/capital-gains-yield/detail'),

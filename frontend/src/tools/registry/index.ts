@@ -7055,6 +7055,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ImageFileSizeCalculator,
     })),
   ),
+  ImageRatioCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/image-ratio/ImageRatioCalculator'
+    ).then((mod) => ({
+      default: mod.ImageRatioCalculator,
+    })),
+  ),
   CdCalculator: lazyTool(() =>
     import('@/tools/calculators/cd/CdCalculator').then((mod) => ({
       default: mod.CdCalculator,

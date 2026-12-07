@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Image Ratio Calculator
+
+Screenshot-first Everyday Life tool (ImageRatioCalculator, slug image-ratio-calculator, catalog 6af46f19a27d8d1d4e990e12, pillar null). Proportional resize W2/H2/A; GCD simplify; presets; drive-field sync; reuses aspect-ratio GCD; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Image File Size Calculator
 
 Screenshot-first Everyday Life tool (ImageFileSizeCalculator, slug image-file-size-calculator, catalog 6af46f19a27d8d1d4e990e11, pillar null). Uncompressed W×H×B; binary/decimal units; channel modes without double-count; PPI print context; unit fixtures; no full Next build. Mongo assign; **indexable false**.
