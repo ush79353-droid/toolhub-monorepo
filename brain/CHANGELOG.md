@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Audio File Size Calculator
+
+Screenshot-first Everyday Life tool (AudioFileSizeCalculator, slug audio-file-size-calculator, catalog 6af46f19a27d8d1d4e990e64). Uncompressed PCM bits/bytes/bitrate; bit depth/sample rate/duration/channels; SI vs IEC units; quality presets; Lint+unit (11); no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Wingdings Translator
 
 Screenshot-first Everyday Life tool (WingdingsTranslator, slug wingdings-translator, catalog 6af46f19a27d8d1d4e990d8f). Verified Wingdings 1→Unicode table (Alan Wood / Unicode 7.0); bidirectional; unsupported markers; no proprietary font redistributed; Lint+unit (8); no full Next build. Mongo assign; **indexable false**.
