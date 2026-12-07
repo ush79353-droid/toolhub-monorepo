@@ -610,6 +610,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HappinessCalculator,
     })),
   ),
+  HarmonicSeriesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/harmonic-series/HarmonicSeriesCalculator'
+    ).then((mod) => ({
+      default: mod.HarmonicSeriesCalculator,
+    })),
+  ),
   HeadCircumferencePercentileCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/head-circumference-percentile/HeadCircumferencePercentileCalculator'
