@@ -6739,6 +6739,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PostHoleConcreteCalculator,
     })),
   ),
+  RafterLengthCalculator: lazyTool(() =>
+    import('@/tools/calculators/rafter-length/RafterLengthCalculator').then(
+      (mod) => ({
+        default: mod.RafterLengthCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'

@@ -1778,6 +1778,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   PoolCalculator: () => import('@/tools/calculators/pool/detail'),
   PostHoleConcreteCalculator: () =>
     import('@/tools/calculators/post-hole-concrete/detail'),
+  RafterLengthCalculator: () =>
+    import('@/tools/calculators/rafter-length/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
