@@ -1124,6 +1124,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'StoneWeightCalculator',
   'QuizStoneCalculator',
   'TonnageCalculator',
+  'VinylFenceCalculator',
   'PartiallyAmortizedLoanCalculator',
   'ParacetamolDosageCalculator',
   'PaydayLoanCalculator',

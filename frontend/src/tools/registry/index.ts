@@ -6470,6 +6470,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TonnageCalculator,
     })),
   ),
+  VinylFenceCalculator: lazyTool(() =>
+    import('@/tools/calculators/vinyl-fence/VinylFenceCalculator').then(
+      (mod) => ({
+        default: mod.VinylFenceCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
