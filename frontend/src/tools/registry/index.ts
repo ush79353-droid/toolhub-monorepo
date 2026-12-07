@@ -2554,6 +2554,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  DogChocolateToxicityCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/dog-chocolate-toxicity/DogChocolateToxicityCalculator'
+    ).then((mod) => ({
+      default: mod.DogChocolateToxicityCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,

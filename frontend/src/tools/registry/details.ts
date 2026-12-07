@@ -672,6 +672,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   DogAgeCalculator: () => import('@/tools/calculators/dog-age/detail'),
   DogBmiCalculator: () => import('@/tools/calculators/dog-bmi/detail'),
   DogCalorieCalculator: () => import('@/tools/calculators/dog-calorie/detail'),
+  DogChocolateToxicityCalculator: () =>
+    import('@/tools/calculators/dog-chocolate-toxicity/detail'),
   FeetToInchesCalculator: () => import('@/tools/calculators/feet-to-inches/detail'),
   AcresToSquareMilesCalculator: () => import('@/tools/calculators/acres-to-square-miles/detail'),
   HeightInInchesCalculator: () => import('@/tools/calculators/height-in-inches/detail'),

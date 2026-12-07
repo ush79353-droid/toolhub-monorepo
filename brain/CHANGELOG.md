@@ -1,4 +1,8 @@
-﻿## 2026-12-08 — Dog Calorie Calculator (Issued)
+﻿## 2026-12-08 — Dog Chocolate Toxicity Calculator
+
+Methylxanthine screen (`DogChocolateToxicityCalculator`, `6af46f16a27d8d1d4e9909b8`): Omni mg/g×g/kg; bands 15.01/34.02/45/55.01. Tests 3/3; active; **indexable false**. Local commits only.
+
+## 2026-12-08 — Dog Calorie Calculator (Issued)
 
 Omni activity calories (`DogCalorieCalculator`): factor×kg^0.75 (95/110/125/175) + food g. Tests 3/3; registered. **Issued** — no Mongo catalog `_id` (`OWNER_APPROVAL_REQUIRED`). Local commits only.
 

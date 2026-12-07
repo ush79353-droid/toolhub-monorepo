@@ -1,5 +1,6 @@
 ﻿
-- [ ] **Biology/Ecology Pending continuous (141):** Drain `Tools/Pending` → Completed; local commits only; no push. (~107 left; Issued: Cat Age Quiz + Dog Calorie)
+- [ ] **Biology/Ecology Pending continuous (141):** Drain `Tools/Pending` → Completed; local commits only; no push. (~106 left; Issued: Cat Age Quiz + Dog Calorie)
+- [x] **Dog Chocolate Toxicity:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e9909b8`, indexable false).
 - [x] **Dog Calorie:** UI + engine/tests + registry (`DogCalorieCalculator`); **Issued** — no Mongo catalog row (`OWNER_APPROVAL_REQUIRED`).
 - [x] **Dog BMI:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e9909b7`, indexable false).
 - [x] **Dog Age:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e9909b6`, indexable false).

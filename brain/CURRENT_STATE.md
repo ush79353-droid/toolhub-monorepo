@@ -1,4 +1,5 @@
-﻿> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last Completed: Dog BMI. Dog Calorie → **Issued** (no Mongo). Issued=3. **Pending 107**. Local commits only — no push.
+﻿> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: Dog Chocolate Toxicity. Dog Calorie Issued. Issued=3. **Pending 106**. Local commits only — no push.
+> **2026-12-08 Dog Chocolate Toxicity:** /tools/dog-chocolate-toxicity-calculator — Omni mg/g×g/kg; bands 15.01/34.02/45/55.01; tests 3/3; active; **indexable false**.
 > **2026-12-08 Dog Calorie:** Module `DogCalorieCalculator` registered; Mongo `[]` → Issued `OWNER_APPROVAL_REQUIRED`. Tests 3/3.
 > **2026-12-08 Dog BMI:** /tools/dog-bmi-calculator — (kg/0.45)/(cm/2.54) + 161 breed ranges; tests 3/3; active; **indexable false**.
 > **2026-12-08 Dog Age:** /tools/dog-age-calculator — Labrador 16ln+31 + Omni size chart; tests 3/3; active; **indexable false**.
