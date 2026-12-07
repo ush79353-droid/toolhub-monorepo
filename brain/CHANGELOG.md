@@ -1,4 +1,8 @@
-﻿## 2026-12-07 — Rip Rap Calculator
+﻿## 2026-12-07 — River Rock Calculator
+
+Implemented `/tools/river-rock-calculator` (`RiverRockCalculator`, catalog `6af46f16a27d8d1d4e990a4f`): waste-adjusted volume × 1,425 kg/m³; tests 2/2; active; **indexable false**. No FX.
+
+## 2026-12-07 — Rip Rap Calculator
 
 Implemented `/tools/rip-rap-calculator` (`RipRapCalculator`, catalog `6af46f16a27d8d1d4e990a4e`): Isbash D50 + volume; Omni 9.442 cm; tests 3/3; active; **indexable false**. No FX.
 
