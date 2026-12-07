@@ -6837,6 +6837,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  WeldingCalculator: lazyTool(() =>
+    import('@/tools/calculators/welding/WeldingCalculator').then((mod) => ({
+      default: mod.WeldingCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
