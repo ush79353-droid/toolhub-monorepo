@@ -198,6 +198,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   NafldFibrosisScoreCalculator: () =>
     import('@/tools/calculators/nafld-fibrosis/detail'),
   NavyPrtCalculator: () => import('@/tools/calculators/navy-prt/detail'),
+  NoteFrequencyCalculator: () =>
+    import('@/tools/calculators/note-frequency/detail'),
   NedocsCalculator: () => import('@/tools/calculators/nedocs/detail'),
   NewbornHyperbilirubinemiaCalculator: () =>
     import('@/tools/calculators/newborn-hyperbilirubinemia/detail'),

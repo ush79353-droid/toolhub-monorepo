@@ -755,6 +755,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.NavyPrtCalculator,
     })),
   ),
+  NoteFrequencyCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/note-frequency/NoteFrequencyCalculator'
+    ).then((mod) => ({
+      default: mod.NoteFrequencyCalculator,
+    })),
+  ),
   NedocsCalculator: lazyTool(() =>
     import('@/tools/calculators/nedocs/NedocsCalculator').then((mod) => ({
       default: mod.NedocsCalculator,

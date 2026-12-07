@@ -1020,6 +1020,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'NavCalculator',
   'NavyBodyFatCalculator',
   'NavyPrtCalculator',
+  'NoteFrequencyCalculator',
   'NuchalTranslucencyCalculator',
   'SkinfoldBodyFatCalculator',
   'NopatCalculator',
