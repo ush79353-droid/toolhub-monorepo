@@ -1,6 +1,7 @@
 
 - [ ] **Follow-up:** Interactive browser QA for 53 Completed tools → re-classify VERIFIED_PERFECT → archive to `Tools/Archive/Perfectly_Developed/` (see `OMEGA-COMPLETED-FINAL-AUDIT-REPORT.md`).
-- [ ] Drain construction `Tools/Pending` batch (54 at session start; 19 remain after Pond; Pool in Progress) — continuous development until Pending=0.
+- [ ] Drain construction `Tools/Pending` batch (54 at session start; 18 remain after Pool; Post Hole Concrete in Progress) — continuous development until Pending=0.
+- [x] 2026-12-07 Pool Calculator (`PoolCalculator`, `pool-calculator`, `6af46f17a27d8d1d4e990ab6`) — Omni avg-depth fill L; tests 3/3; active; indexable false.
 - [x] 2026-12-07 Pond Calculator (`PondCalculator`, `pond-calculator`, `6af46f17a27d8d1d4e990ab5`) — Omni volume/liner; tests 3/3; active; indexable false.
 - [x] 2026-12-07 Pipe Volume Calculator (`PipeVolumeCalculator`, `pipe-volume-calculator`, `6af46f17a27d8d1d4e990ab4`) — Omni cylinder + water density; tests 2/2; active; indexable false.
 - [x] 2026-12-07 Mortar Calculator (`MortarCalculator`, `mortar-calculator`, `6af46f17a27d8d1d4e990a9c`) — Omni ceil yield; tests 3/3; active; indexable false.

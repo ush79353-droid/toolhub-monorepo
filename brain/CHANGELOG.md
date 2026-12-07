@@ -1,3 +1,7 @@
+## 2026-12-07 — Pool Calculator
+
+Implemented `/tools/pool-calculator` (`PoolCalculator`, `6af46f17a27d8d1d4e990ab6`); Omni avg-depth rectangle/oval fill litres + optional water cost; tests 3/3; active; **indexable false**. Pending continuous batch 35/54.
+
 ## 2026-12-07 — Pond Calculator
 
 Implemented `/tools/pond-calculator` (`PondCalculator`, `6af46f17a27d8d1d4e990ab5`); Omni volume/liner; tests 3/3; active; **indexable false**. Pending continuous batch 34/54.
