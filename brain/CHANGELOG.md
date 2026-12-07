@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Strikethrough Text Generator
+
+Screenshot-first Everyday Life tool (StrikethroughTextGenerator, slug strikethrough-text-generator, catalog expected 6af46f19a27d8d1d4e990d86). U+0336/0335/0338 + censored; Lint+unit (9); no full Next build. Registry landed; **Mongo assign pending** (Atlas); keep **indexable false**.
+
 ## 2026-12-07 — Small Text Generator
 
 Screenshot-first Everyday Life tool (SmallTextGenerator, slug small-text-generator, catalog 6af46f19a27d8d1d4e990d85, pillar null). Three Unicode styles; character tables; Lint+unit (10); no full Next build. Registry landed; **Mongo `tool:assign` blocked** (Atlas IP whitelist) — `isDeveloped` still false until re-run; keep **indexable false**.
