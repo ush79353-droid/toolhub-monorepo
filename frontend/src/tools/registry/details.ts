@@ -1718,6 +1718,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/wall-square-footage/detail'),
   WoodFenceCalculator: () =>
     import('@/tools/calculators/wood-fence/detail'),
+  AngleCutCalculator: () => import('@/tools/calculators/angle-cut/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
