@@ -1756,6 +1756,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   Ft2Yd3Calculator: () => import('@/tools/calculators/ft2-yd3/detail'),
   GallonsPerMinuteCalculator: () =>
     import('@/tools/calculators/gallons-per-minute/detail'),
+  GallonsPerSquareFootCalculator: () =>
+    import('@/tools/calculators/gallons-per-square-foot/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>

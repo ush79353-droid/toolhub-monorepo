@@ -6656,6 +6656,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GallonsPerMinuteCalculator,
     })),
   ),
+  GallonsPerSquareFootCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/gallons-per-square-foot/GallonsPerSquareFootCalculator'
+    ).then((mod) => ({
+      default: mod.GallonsPerSquareFootCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
