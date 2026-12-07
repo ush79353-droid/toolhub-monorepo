@@ -1,6 +1,7 @@
 
 - [ ] **Follow-up:** Interactive browser QA for 53 Completed tools → re-classify VERIFIED_PERFECT → archive to `Tools/Archive/Perfectly_Developed/` (see `OMEGA-COMPLETED-FINAL-AUDIT-REPORT.md`).
-- [ ] Drain construction `Tools/Pending` batch (54 at session start; 25 remain after Hole Volume; Liters Per Minute in Progress) — continuous development until Pending=0.
+- [ ] Drain construction `Tools/Pending` batch (54 at session start; 24 remain after LPM; Metal Roof Cost in Progress) — continuous development until Pending=0.
+- [x] 2026-12-07 Liters Per Minute Calculator (`LitersPerMinuteCalculator`, `liters-per-minute-calculator`, `6af46f17a27d8d1d4e990ab3`) — Omni V/t + A×v; tests 4/4; active; indexable false.
 - [x] 2026-12-07 Hole Volume Calculator (`HoleVolumeCalculator`, `hole-volume-calculator`, `6af46f17a27d8d1d4e990a9b`) — Omni cylinder/prism; tests 3/3; active; indexable false.
 - [x] 2026-12-07 Grout Calculator (`GroutCalculator`, `grout-calculator`, `6af46f17a27d8d1d4e990a9a`) — Omni joint ratio; tests 3/3; active; indexable false.
 - [x] 2026-12-07 Gravel Driveway Calculator (`GravelDrivewayCalculator`, `gravel-driveway-calculator`, `6af46f17a27d8d1d4e990ac2`) — Omni 1.25 t/m³; tests 3/3; active; indexable false.

@@ -1,3 +1,7 @@
+## 2026-12-07 — Liters Per Minute Calculator
+
+Implemented `/tools/liters-per-minute-calculator` (`LitersPerMinuteCalculator`, `6af46f17a27d8d1d4e990ab3`); Omni V/t + A×v; tests 4/4; active; **indexable false**. Pending continuous batch 29/54.
+
 ## 2026-12-07 — Hole Volume Calculator
 
 Implemented `/tools/hole-volume-calculator` (`HoleVolumeCalculator`, `6af46f17a27d8d1d4e990a9b`); Omni cylinder/prism + post concrete; tests 3/3; active; **indexable false**. Pending continuous batch 28/54.
