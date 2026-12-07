@@ -1,4 +1,8 @@
-﻿## 2026-12-07 — Rolling Offset Calculator
+﻿## 2026-12-07 — SAG Calculator
+
+Implemented `/tools/sag-calculator` (`SagCalculator`, catalog `6af46f16a27d8d1d4e990a52`): sagitta solve any-two; Omni ≈2.4007 m; tests 3/3; active; **indexable false**. No FX.
+
+## 2026-12-07 — Rolling Offset Calculator
 
 Implemented `/tools/rolling-offset-calculator` (`RollingOffsetCalculator`, catalog `6af46f16a27d8d1d4e990a51`): c=√(h²+v²); T=c/sinθ; R=c/tanθ; tests 2/2; active; **indexable false**. No FX.
 
