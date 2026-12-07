@@ -1925,6 +1925,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   GasCalculator: () => import('@/tools/calculators/gas/detail'),
   GasOilRatioCalculator: () =>
     import('@/tools/calculators/gas-oil-ratio/detail'),
+  GuitarStringTensionCalculator: () =>
+    import('@/tools/calculators/guitar-string-tension/detail'),
   GvwrCalculator: () => import('@/tools/calculators/gvwr/detail'),
   IdlingFuelConsumptionCalculator: () =>
     import('@/tools/calculators/idling-fuel-consumption/detail'),

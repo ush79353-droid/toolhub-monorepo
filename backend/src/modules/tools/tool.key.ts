@@ -1202,6 +1202,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'FuelPumpCalculator',
   'GasCalculator',
   'GasOilRatioCalculator',
+  'GuitarStringTensionCalculator',
   'GvwrCalculator',
   'IdlingFuelConsumptionCalculator',
   'MilesPerYearCalculator',

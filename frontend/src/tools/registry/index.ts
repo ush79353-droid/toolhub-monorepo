@@ -7144,6 +7144,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GasOilRatioCalculator,
     })),
   ),
+  GuitarStringTensionCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/guitar-string-tension/GuitarStringTensionCalculator'
+    ).then((mod) => ({
+      default: mod.GuitarStringTensionCalculator,
+    })),
+  ),
   GvwrCalculator: lazyTool(() =>
     import('@/tools/calculators/gvwr/GvwrCalculator').then((mod) => ({
       default: mod.GvwrCalculator,
