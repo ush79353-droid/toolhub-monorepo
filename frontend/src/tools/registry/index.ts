@@ -6703,6 +6703,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MetalRoofCostCalculator,
     })),
   ),
+  MiterAngleCalculator: lazyTool(() =>
+    import('@/tools/calculators/miter-angle/MiterAngleCalculator').then(
+      (mod) => ({
+        default: mod.MiterAngleCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'

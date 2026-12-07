@@ -1159,6 +1159,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'HoleVolumeCalculator',
   'LitersPerMinuteCalculator',
   'MetalRoofCostCalculator',
+  'MiterAngleCalculator',
   'PartiallyAmortizedLoanCalculator',
   'ParacetamolDosageCalculator',
   'PaydayLoanCalculator',
