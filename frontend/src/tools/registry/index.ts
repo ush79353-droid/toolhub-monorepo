@@ -6696,6 +6696,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.LitersPerMinuteCalculator,
     })),
   ),
+  MetalRoofCostCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/metal-roof-cost/MetalRoofCostCalculator'
+    ).then((mod) => ({
+      default: mod.MetalRoofCostCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'

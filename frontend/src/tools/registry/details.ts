@@ -1767,6 +1767,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/hole-volume/detail'),
   LitersPerMinuteCalculator: () =>
     import('@/tools/calculators/liters-per-minute/detail'),
+  MetalRoofCostCalculator: () =>
+    import('@/tools/calculators/metal-roof-cost/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
