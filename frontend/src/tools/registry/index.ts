@@ -6365,6 +6365,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.RectangleFencePerimeterCalculator,
     })),
   ),
+  RetainingWallCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/retaining-wall/RetainingWallCalculator'
+    ).then((mod) => ({
+      default: mod.RetainingWallCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
