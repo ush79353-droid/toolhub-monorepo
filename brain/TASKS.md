@@ -1,5 +1,6 @@
 ﻿
-- [ ] **Biology/Ecology Pending continuous (141):** Drain `Tools/Pending` → Completed; local commits only; no push. (~104 left; Issued: Cat Age Quiz + Dog Calorie)
+- [ ] **Biology/Ecology Pending continuous (141):** Drain `Tools/Pending` → Completed; local commits only; no push. (~103 left; Issued: Cat Age Quiz + Dog Calorie)
+- [x] **Dog Harness Size:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e99099a`, pillar Dog Size, indexable false).
 - [x] **Dog Food:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e9909b9`, indexable false).
 - [x] **Dog Crate Size:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e990999`, pillar Dog Size, indexable false).
 - [x] **Dog Chocolate Toxicity:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e9909b8`, indexable false).

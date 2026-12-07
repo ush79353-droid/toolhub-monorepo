@@ -1,4 +1,8 @@
-﻿## 2026-12-08 — Dog Food Calculator
+﻿## 2026-12-08 — Dog Harness Size Calculator
+
+Harness chart (`DogHarnessSizeCalculator`, `6af46f16a27d8d1d4e99099a`): Omni lb↔in piecewise via kg/cm I/O. Tests 3/3; active; **indexable false**. Local commits only.
+
+## 2026-12-08 — Dog Food Calculator
 
 RER/MER feeding (`DogFoodCalculator`, `6af46f16a27d8d1d4e9909b9`): 70×kg^0.75 × Omni factors; optional cups/day. Tests 3/3; active; **indexable false**. Local commits only.
 
