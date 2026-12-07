@@ -1728,6 +1728,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   BoltCircleCalculator: () => import('@/tools/calculators/bolt-circle/detail'),
   BowlSegmentCalculator: () =>
     import('@/tools/calculators/bowl-segment/detail'),
+  CementCalculator: () => import('@/tools/calculators/cement/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
