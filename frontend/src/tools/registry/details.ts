@@ -1693,6 +1693,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   SagCalculator: () => import('@/tools/calculators/sag/detail'),
   SandCalculator: () => import('@/tools/calculators/sand/detail'),
   SealantCalculator: () => import('@/tools/calculators/sealant/detail'),
+  SonotubeCalculator: () => import('@/tools/calculators/sonotube/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
