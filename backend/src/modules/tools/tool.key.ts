@@ -1195,6 +1195,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'VitalCapacityCalculator',
   'VocalRangeCalculator',
   'ThreeDRenderCalculator',
+  'AspectRatioCalculator',
   'CdCalculator',
   'CompoundInterestCalculator',
   'DiscountedCashFlowCalculator',

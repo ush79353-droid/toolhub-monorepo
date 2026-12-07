@@ -6973,6 +6973,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ThreeDRenderCalculator,
     })),
   ),
+  AspectRatioCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/aspect-ratio/AspectRatioCalculator'
+    ).then((mod) => ({
+      default: mod.AspectRatioCalculator,
+    })),
+  ),
   CdCalculator: lazyTool(() =>
     import('@/tools/calculators/cd/CdCalculator').then((mod) => ({
       default: mod.CdCalculator,

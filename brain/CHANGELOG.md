@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Aspect Ratio Calculator
+
+Screenshot-first Everyday Life tool (AspectRatioCalculator, slug aspect-ratio-calculator, catalog 6af46f18a27d8d1d4e990cdb, pillar 6af451d4a27d8d1d4e98f9f9). Dual mode simplify AR / solve W×H; GCD + presets; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — 3D Render Calculator
 
 Screenshot-first Everyday Life tool (ThreeDRenderCalculator, slug 3d-render-calculator, catalog 6af46f19a27d8d1d4e990e06, pillar null). Dual mode total-time / machines-needed; integer frame distribution; electricity estimate; unit fixtures; no full Next build. Mongo assign; **indexable false**.
