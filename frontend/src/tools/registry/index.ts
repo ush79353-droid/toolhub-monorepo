@@ -6987,6 +6987,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BlinkFreePhotoCalculator,
     })),
   ),
+  CameraFieldOfViewCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/camera-fov/CameraFovCalculator'
+    ).then((mod) => ({
+      default: mod.CameraFovCalculator,
+    })),
+  ),
   CdCalculator: lazyTool(() =>
     import('@/tools/calculators/cd/CdCalculator').then((mod) => ({
       default: mod.CdCalculator,
