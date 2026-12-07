@@ -650,6 +650,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/cell-dilution/detail'),
   CellDoublingTimeCalculator: () =>
     import('@/tools/calculators/cell-doubling-time/detail'),
+  CephalexinForCatsCalculator: () =>
+    import('@/tools/calculators/cephalexin-for-cats/detail'),
   FeetToInchesCalculator: () => import('@/tools/calculators/feet-to-inches/detail'),
   AcresToSquareMilesCalculator: () => import('@/tools/calculators/acres-to-square-miles/detail'),
   HeightInInchesCalculator: () => import('@/tools/calculators/height-in-inches/detail'),

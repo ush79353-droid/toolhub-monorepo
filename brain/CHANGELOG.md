@@ -1,4 +1,8 @@
-﻿## 2026-12-08 — Cell Doubling Time Calculator
+﻿## 2026-12-08 — Cephalexin For Cats Dosage Calculator
+
+Educational cephalexin by weight (`CephalexinForCatsCalculator`, `6af46f16a27d8d1d4e9909db`): default 15 mg/kg (15–35 range), ×2/day; liquid 125/250 mg/5 mL and tablet strengths. Tests 4/4; active; **indexable false**. Local commits only.
+
+## 2026-12-08 — Cell Doubling Time Calculator
 
 Continuous exponential cell culture growth (`CellDoublingTimeCalculator`, `6af46f16a27d8d1d4e990a0a`): r=ln(Nt/N0)/t; Td=ln(2)/r; solve any missing. Omni fixture 10400→27600 @72h. Tests 4/4; active; **indexable false**. Local commits only.
 

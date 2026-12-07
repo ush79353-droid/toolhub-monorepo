@@ -2464,6 +2464,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CellDoublingTimeCalculator,
     })),
   ),
+  CephalexinForCatsCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/cephalexin-for-cats/CephalexinForCatsCalculator'
+    ).then((mod) => ({
+      default: mod.CephalexinForCatsCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
