@@ -26,8 +26,8 @@ describe('pond', () => {
       depthM: 0.6,
       overlapM: 0.5,
     });
-    assert.ok(Math.abs(r.pondAreaM2 - Math.PI) < 1e-9);
-    assert.ok(Math.abs(r.volumeL - Math.PI * 0.6 * 1000) < 1e-6);
+    assert.ok(Math.abs(r.pondAreaM2 - Math.round(Math.PI * 1e6) / 1e6) < 1e-12);
+    assert.ok(Math.abs(r.volumeL - Math.round(Math.PI * 0.6 * 1000 * 1e4) / 1e4) < 1e-9);
   });
 
   it('rejects negative overlap', () => {
