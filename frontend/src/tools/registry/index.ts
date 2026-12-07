@@ -6768,6 +6768,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.RoofTrussCalculator,
     })),
   ),
+  RoundPenCalculator: lazyTool(() =>
+    import('@/tools/calculators/round-pen/RoundPenCalculator').then((mod) => ({
+      default: mod.RoundPenCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'

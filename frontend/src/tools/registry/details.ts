@@ -1785,6 +1785,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   RoofShingleCalculator: () =>
     import('@/tools/calculators/roof-shingle/detail'),
   RoofTrussCalculator: () => import('@/tools/calculators/roof-truss/detail'),
+  RoundPenCalculator: () => import('@/tools/calculators/round-pen/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
