@@ -1175,6 +1175,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'SizeToWeightRectangularCuboidCalculator',
   'SnowLoadCalculator',
   'SquareYardsCalculator',
+  'ThinsetCalculator',
   'PartiallyAmortizedLoanCalculator',
   'ParacetamolDosageCalculator',
   'PaydayLoanCalculator',
