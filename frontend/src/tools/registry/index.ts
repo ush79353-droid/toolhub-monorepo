@@ -2443,6 +2443,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  CattlePerAcreCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/cattle-per-acre/CattlePerAcreCalculator'
+    ).then((mod) => ({
+      default: mod.CattlePerAcreCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,

@@ -644,6 +644,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   CatQualityOfLifeCalculator: () =>
     import('@/tools/calculators/cat-quality-of-life/detail'),
   CatculatorCalculator: () => import('@/tools/calculators/catculator/detail'),
+  CattlePerAcreCalculator: () =>
+    import('@/tools/calculators/cattle-per-acre/detail'),
   FeetToInchesCalculator: () => import('@/tools/calculators/feet-to-inches/detail'),
   AcresToSquareMilesCalculator: () => import('@/tools/calculators/acres-to-square-miles/detail'),
   HeightInInchesCalculator: () => import('@/tools/calculators/height-in-inches/detail'),

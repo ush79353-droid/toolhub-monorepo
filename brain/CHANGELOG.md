@@ -1,3 +1,7 @@
+﻿## 2026-12-08 — Cattle per Acre Calculator
+
+Stocking rate (CattlePerAcreCalculator, 6af46f16a27d8d1d4e990a1f). Alberta AUM table; tests 3/3; active; **indexable false**. Local commits only.
+
 ## 2026-12-08 — Catculator
 
 Playful five-question cat personality quiz (`CatculatorCalculator`, `6af46f16a27d8d1d4e9909da`). Omni option→trait mapping verified live. Tests 3/3; active; **indexable false**. Local commits only.
@@ -11114,5 +11118,6 @@ Screenshot-first Health tool (RadiationDoseCalculator, slug radiation-dose-calcu
 
 - Module `time-of-death/` + `TimeOfDeathCalculator`; Glaister f=1.5/0.75; tests 6/6.
 - Mongo assign `6af46f12a27d8d1d4e990390`; isDeveloped/isActive true; indexable false preserved.
+
 
 
