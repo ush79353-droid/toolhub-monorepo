@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Chord Transposer
+
+Screenshot-first Everyday Life tool (ChordTransposer, slug chord-transposer, catalog 6af46f18a27d8d1d4e990cf1, pillar 6af451d5a27d8d1d4e98f9fc). Interval (0–12) or destination-key distance; up/down; reuses Chord Calculator formulas/spelling; Lint+unit (16); no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Chord Progression Generator
 
 Screenshot-first Everyday Life tool (ChordProgressionGenerator, slug chord-progression-generator, catalog 6af46f18a27d8d1d4e990cf0, pillar 6af451d5a27d8d1d4e98f9fc). Preset/custom Roman progressions; major/natural/harmonic minor; Lint+unit (17); no full Next build. Mongo assign; **indexable false**.
