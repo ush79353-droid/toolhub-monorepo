@@ -1,5 +1,6 @@
 ﻿
-- [ ] **Biology/Ecology Pending continuous (141):** Drain `Tools/Pending` → Completed; local commits only; no push. (~109 left; Cat Age Quiz Issued)
+- [ ] **Biology/Ecology Pending continuous (141):** Drain `Tools/Pending` → Completed; local commits only; no push. (~108 left; Cat Age Quiz Issued)
+- [x] **Dog BMI:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e9909b7`, indexable false).
 - [x] **Dog Age:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e9909b6`, indexable false).
 - [x] **DNA to mRNA:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e9909ed`, indexable false).
 - [x] **DNA Copy Number:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e9909ec`, indexable false).

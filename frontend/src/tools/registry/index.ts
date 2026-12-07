@@ -2542,6 +2542,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DogAgeCalculator,
     })),
   ),
+  DogBmiCalculator: lazyTool(() =>
+    import('@/tools/calculators/dog-bmi/DogBmiCalculator').then((mod) => ({
+      default: mod.DogBmiCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
