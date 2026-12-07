@@ -1,4 +1,8 @@
-﻿## 2026-12-07 — Retaining Wall Calculator
+﻿## 2026-12-07 — Rip Rap Calculator
+
+Implemented `/tools/rip-rap-calculator` (`RipRapCalculator`, catalog `6af46f16a27d8d1d4e990a4e`): Isbash D50 + volume; Omni 9.442 cm; tests 3/3; active; **indexable false**. No FX.
+
+## 2026-12-07 — Retaining Wall Calculator
 
 Implemented `/tools/retaining-wall-calculator` (`RetainingWallCalculator`, catalog `6af46f16a27d8d1d4e990a4d`): Omni ceil rows/cols + cap; gravel ρ=1346; tests 2/2; active; **indexable false**. No FX.
 
