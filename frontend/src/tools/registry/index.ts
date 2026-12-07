@@ -2360,6 +2360,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AnnealingTemperatureCalculator,
     })),
   ),
+  BacteriaGrowthCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/bacteria-growth/BacteriaGrowthCalculator'
+    ).then((mod) => ({
+      default: mod.BacteriaGrowthCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,

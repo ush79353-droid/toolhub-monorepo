@@ -1,4 +1,5 @@
-> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141** → developing serially. Last completed: Annealing Temperature (`AnnealingTemperatureCalculator`, `6af46f16a27d8d1d4e990a08`, indexable false). Local commits only — no push.
+> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141** → developing serially. Last completed: Bacteria Growth / Generation Time (`BacteriaGrowthCalculator`, `6af46f16a27d8d1d4e990a0c`, indexable false). Local commits only — no push.
+> **2026-12-08 Bacteria Growth:** `/tools/generation-time-calculator` (`BacteriaGrowthCalculator`, `6af46f16a27d8d1d4e990a0c`). Continuous N=N0e^(rt); tests 3/3; active; **indexable false**. Catalog title Generation Time (Omni alias).
 > **2026-12-08 Annealing Temperature:** `/tools/annealing-temperature-calculator` (`AnnealingTemperatureCalculator`, `6af46f16a27d8d1d4e990a08`). Rychlik Ta*; tests 2/2; active; **indexable false**.
 > **2026-12-08 Animal Mortality Rate:** `/tools/animal-mortality-rate-calculator` (`AnimalMortalityRateCalculator`, `6af46f16a27d8d1d4e990a1e`). Omni stock-balance deaths + case fatality; tests 3/3; active; **indexable false**.
 > **2026-12-08 Allele Frequency:** `/tools/allele-frequency-calculator` (`AlleleFrequencyCalculator`, `6af46f16a27d8d1d4e9909ea`). HWE q=√f, p=1−q; tests 3/3; active; **indexable false**.
