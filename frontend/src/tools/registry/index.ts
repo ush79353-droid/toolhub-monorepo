@@ -6536,6 +6536,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  BoltCircleCalculator: lazyTool(() =>
+    import('@/tools/calculators/bolt-circle/BoltCircleCalculator').then(
+      (mod) => ({
+        default: mod.BoltCircleCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
