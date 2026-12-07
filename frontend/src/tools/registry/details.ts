@@ -1898,6 +1898,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/image-file-size/detail'),
   ImageRatioCalculator: () =>
     import('@/tools/calculators/image-ratio/detail'),
+  MagnificationOfALensCalculator: () =>
+    import('@/tools/calculators/magnification-of-a-lens/detail'),
   CdCalculator: () => import('@/tools/calculators/cd/detail'),
   CapitalGainsYieldCalculator: () =>
     import('@/tools/calculators/capital-gains-yield/detail'),

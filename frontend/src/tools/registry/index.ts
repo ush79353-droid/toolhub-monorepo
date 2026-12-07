@@ -7062,6 +7062,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ImageRatioCalculator,
     })),
   ),
+  MagnificationOfALensCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/magnification-of-a-lens/MagnificationOfALensCalculator'
+    ).then((mod) => ({
+      default: mod.MagnificationOfALensCalculator,
+    })),
+  ),
   CdCalculator: lazyTool(() =>
     import('@/tools/calculators/cd/CdCalculator').then((mod) => ({
       default: mod.CdCalculator,

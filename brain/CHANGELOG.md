@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Magnification of a Lens Calculator
+
+Screenshot-first Everyday Life tool (MagnificationOfALensCalculator, slug magnification-of-a-lens-calculator, catalog 6af46f19a27d8d1d4e990e13, pillar null). Real-is-positive thin lens; m=−v/u; heights; diverging/virtual cases; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Image Ratio Calculator
 
 Screenshot-first Everyday Life tool (ImageRatioCalculator, slug image-ratio-calculator, catalog 6af46f19a27d8d1d4e990e12, pillar null). Proportional resize W2/H2/A; GCD simplify; presets; drive-field sync; reuses aspect-ratio GCD; unit fixtures; no full Next build. Mongo assign; **indexable false**.
