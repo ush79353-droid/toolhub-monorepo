@@ -6756,6 +6756,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.RoofPitchCalculator,
     })),
   ),
+  RoofShingleCalculator: lazyTool(() =>
+    import('@/tools/calculators/roof-shingle/RoofShingleCalculator').then(
+      (mod) => ({
+        default: mod.RoofShingleCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
