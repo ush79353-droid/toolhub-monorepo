@@ -1,4 +1,8 @@
-﻿## 2026-12-08 — CO₂ Grow Room Calculator
+﻿## 2026-12-08 — Compost Calculator
+
+Garden/lawn compost volume (`CompostCalculator`, `6af46f16a27d8d1d4e99099e`): Omni depth presets; volume=area×depth; PKR cost; ≈40 lb/cu ft weight. Tests 3/3; active; **indexable false**. Local commits only.
+
+## 2026-12-08 — CO₂ Grow Room Calculator
 
 Grow-room CO₂ enrichment (`Co2GrowRoomCalculator`, `6af46f16a27d8d1d4e9909a0`, slug `co-grow-room-calculator`): needed=(Δppm/10⁶)×V; flow=needed/time. Tests 3/3; active; **indexable false**. Local commits only.
 

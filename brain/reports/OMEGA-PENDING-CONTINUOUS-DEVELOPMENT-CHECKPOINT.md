@@ -3,13 +3,20 @@
 - **Updated:** 2026-12-08
 - **Mission:** Biology/Ecology Pending continuous drain — **NOT DONE — CONTINUE**
 - **Initial Pending:** **141**
-- **Pending:** **118**
+- **Pending:** **117**
 - **Progress:** **0**
 - **Issued:** **2** (Square Yards; Cat Age Quiz)
-- **Completed this session (22):** through CO₂ Grow Room (Co2GrowRoomCalculator, 6af46f16a27d8d1d4e9909a0)
-- **Recent commits:** Cell Doubling `7e6a96ea5|fff26f79a|433184a33`; Cephalexin Cats `a3a12e15c|b0c092403|77e7dad21`; Cephalexin Dogs `7d3760974|33c47d459|6ea985514`; CO₂ Grow Room UI `59e9b884e` engine `5ef57ec08`
-- **Next:** continue alphabetically in `Tools/Pending`
+- **Completed this session arc (~23):** through Compost (CompostCalculator, 6af46f16a27d8d1d4e99099e)
+- **Last completed this turn batch:**
+  - Cell Doubling Time — `7e6a96ea5` | `fff26f79a` | `433184a33`
+  - Cephalexin For Cats — `a3a12e15c` | `b0c092403` | `77e7dad21`
+  - Cephalexin For Dogs — `7d3760974` | `33c47d459` | `6ea985514`
+  - CO₂ Grow Room — `59e9b884e` | `5ef57ec08` | `61bc26e2d`
+  - Compost — `460e9ebd1` | `b41a0be41` | *(reg commit next)*
+- **Next Pending:** first folder in `Tools/Pending` (rescan)
 - **Branch:** development
+- **Git HEAD:** see `git log -1`
 - **Git policy:** **local commits only — do not push / fetch / pull**
 - **Temp:** `backend/src/scripts/_tmp-lookup-tool.ts` — delete only at full mission end
 - **Stopping condition:** `Tools/Pending = 0` AND `Tools/Progress = 0`
+- **Resume instruction:** Claim next Pending folder → prompt + screenshots → implement → three ADR-019 commits → `tool:assign --set-active` preserve indexable → Completed → continue.

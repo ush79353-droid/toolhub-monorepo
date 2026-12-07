@@ -2485,6 +2485,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  CompostCalculator: lazyTool(() =>
+    import('@/tools/calculators/compost/CompostCalculator').then((mod) => ({
+      default: mod.CompostCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,

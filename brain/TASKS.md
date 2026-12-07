@@ -1,5 +1,6 @@
 ﻿
-- [ ] **Biology/Ecology Pending continuous (141):** Drain `Tools/Pending` → Completed; local commits only; no push. (~118 left; Cat Age Quiz Issued)
+- [ ] **Biology/Ecology Pending continuous (141):** Drain `Tools/Pending` → Completed; local commits only; no push. (~117 left; Cat Age Quiz Issued)
+- [x] **Compost:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e99099e`, indexable false).
 - [x] **CO₂ Grow Room:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e9909a0`, indexable false).
 - [x] **Cephalexin For Dogs:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e9909b4`, indexable false).
 - [x] **Cephalexin For Cats:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e9909db`, indexable false).
