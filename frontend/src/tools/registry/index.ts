@@ -6416,6 +6416,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SonotubeCalculator,
     })),
   ),
+  SpindleSpacingCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/spindle-spacing/SpindleSpacingCalculator'
+    ).then((mod) => ({
+      default: mod.SpindleSpacingCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'

@@ -1694,6 +1694,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   SandCalculator: () => import('@/tools/calculators/sand/detail'),
   SealantCalculator: () => import('@/tools/calculators/sealant/detail'),
   SonotubeCalculator: () => import('@/tools/calculators/sonotube/detail'),
+  SpindleSpacingCalculator: () =>
+    import('@/tools/calculators/spindle-spacing/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
