@@ -1774,6 +1774,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   MortarCalculator: () => import('@/tools/calculators/mortar/detail'),
   PipeVolumeCalculator: () =>
     import('@/tools/calculators/pipe-volume/detail'),
+  PondCalculator: () => import('@/tools/calculators/pond/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
