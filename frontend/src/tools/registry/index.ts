@@ -7022,6 +7022,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ExposureCalculator,
     })),
   ),
+  FilmCalculator: lazyTool(() =>
+    import('@/tools/calculators/film/FilmCalculator').then((mod) => ({
+      default: mod.FilmCalculator,
+    })),
+  ),
   CdCalculator: lazyTool(() =>
     import('@/tools/calculators/cd/CdCalculator').then((mod) => ({
       default: mod.CdCalculator,

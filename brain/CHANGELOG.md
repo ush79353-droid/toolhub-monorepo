@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Film Calculator
+
+Screenshot-first Everyday Life tool (FilmCalculator, slug film-calculator, catalog 6af46f19a27d8d1d4e990e0d, pillar null). Centralized FPF formats; runtime/length/frames modes; ft↔m; ceiling 400/1000 ft rolls; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Exposure Calculator
 
 Screenshot-first Everyday Life tool (ExposureCalculator, slug exposure-calculator, catalog 6af46f19a27d8d1d4e990e0c, pillar null). EV₁₀₀ / ISO-adjusted EV; aperture/shutter/ISO stops; ND OD; compensation; exposure triangle; unit fixtures; no full Next build. Mongo assign; **indexable false**.

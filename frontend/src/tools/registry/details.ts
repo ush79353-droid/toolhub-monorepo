@@ -1887,6 +1887,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/depth-of-field/detail'),
   ExposureCalculator: () =>
     import('@/tools/calculators/exposure/detail'),
+  FilmCalculator: () => import('@/tools/calculators/film/detail'),
   CdCalculator: () => import('@/tools/calculators/cd/detail'),
   CapitalGainsYieldCalculator: () =>
     import('@/tools/calculators/capital-gains-yield/detail'),
