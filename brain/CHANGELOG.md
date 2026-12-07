@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Total Harmonic Distortion Calculator
+
+Screenshot-first Everyday Life tool (TotalHarmonicDistortionCalculator, slug total-harmonic-distortion-calculator, catalog 6af46f19a27d8d1d4e990d8d). THD%↔dB via 20·log₁₀; lastEdited two-way sync; zero THD state (no Infinity); Lint+unit (15); no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Title Case Converter
 
 Screenshot-first Everyday Life tool (TitleCaseConverter, slug title-case-converter, catalog 6af46f19a27d8d1d4e990d8c). AP/APA/Chicago/MLA/custom minor-word engines; sentence/lower/UPPER/each-word; reuses sentence-case engine; Lint+unit (14); no full Next build. Mongo assign; **indexable false**.
