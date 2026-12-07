@@ -1,0 +1,44 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import { calculatePond } from './calculation';
+
+describe('pond', () => {
+  it('rectangle 4×3×0.6 m with 0.5 m overlap', () => {
+    const r = calculatePond({
+      shape: 'rectangle',
+      lengthM: 4,
+      widthM: 3,
+      depthM: 0.6,
+      overlapM: 0.5,
+    });
+    assert.equal(r.pondAreaM2, 12);
+    assert.equal(r.volumeL, 7200);
+    // liner = 4+2(0.6+0.5)=6.2 ; 3+2(1.1)=5.2
+    assert.equal(r.linerLengthM, 6.2);
+    assert.equal(r.linerWidthM, 5.2);
+    assert.ok(Math.abs(r.linerAreaM2 - 32.24) < 1e-9);
+  });
+
+  it('Omni FAQ circle diameter 2 m depth 0.6 m', () => {
+    const r = calculatePond({
+      shape: 'circle',
+      diameterM: 2,
+      depthM: 0.6,
+      overlapM: 0.5,
+    });
+    assert.ok(Math.abs(r.pondAreaM2 - Math.PI) < 1e-9);
+    assert.ok(Math.abs(r.volumeL - Math.PI * 0.6 * 1000) < 1e-6);
+  });
+
+  it('rejects negative overlap', () => {
+    assert.throws(() =>
+      calculatePond({
+        shape: 'rectangle',
+        lengthM: 2,
+        widthM: 2,
+        depthM: 1,
+        overlapM: -0.1,
+      }),
+    );
+  });
+});
