@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Wingdings Translator
+
+Screenshot-first Everyday Life tool (WingdingsTranslator, slug wingdings-translator, catalog 6af46f19a27d8d1d4e990d8f). Verified Wingdings 1→Unicode table (Alan Wood / Unicode 7.0); bidirectional; unsupported markers; no proprietary font redistributed; Lint+unit (8); no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Vigenère Cipher Calculator
 
 Screenshot-first Everyday Life tool (VigenereCipherCalculator, slug **vigenre-cipher-calculator** catalog spelling, `6af46f19a27d8d1d4e990d8e`). Classical Vigenère encode/decode; case/punct preserve; tabula recta; Lint+unit (13); no full Next build. Mongo assign; **indexable false**.
