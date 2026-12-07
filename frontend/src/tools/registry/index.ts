@@ -2346,6 +2346,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AlleleFrequencyCalculator,
     })),
   ),
+  AnimalMortalityRateCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/animal-mortality-rate/AnimalMortalityRateCalculator'
+    ).then((mod) => ({
+      default: mod.AnimalMortalityRateCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,

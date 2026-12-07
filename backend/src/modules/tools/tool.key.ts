@@ -356,6 +356,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'AcreageCalculator',
   'AcresPerHourCalculator',
   'AlleleFrequencyCalculator',
+  'AnimalMortalityRateCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',

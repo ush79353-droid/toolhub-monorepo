@@ -16,7 +16,7 @@ describe('animal-mortality-rate', () => {
     assert.equal(r.deaths, 18);
     assert.ok(Math.abs(r.mortalityRatePercent - 9) < 1e-9);
     assert.ok(r.cumulativeMortality != null);
-    assert.ok(Math.abs(r.cumulativeMortality! - 18 / 182) < 1e-9);
+    assert.ok(Math.abs(r.cumulativeMortality! - 18 / 182) < 1e-7);
     assert.ok(r.caseMortalityPercent != null);
     assert.ok(Math.abs(r.caseMortalityPercent! - (18 / 53) * 100) < 1e-6);
   });

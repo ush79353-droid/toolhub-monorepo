@@ -1,3 +1,7 @@
+## 2026-12-08 — Animal Mortality Rate Calculator
+
+Implemented `/tools/animal-mortality-rate-calculator` (`AnimalMortalityRateCalculator`, `6af46f16a27d8d1d4e990a1e`): Omni deaths = opening+newborns−sold−closing; mortality%; cumulative deaths/closing; case fatality%; tests 3/3; active; **indexable false**. Local commits only — no push.
+
 ## 2026-12-08 — Allele Frequency Calculator
 
 Implemented `/tools/allele-frequency-calculator` (`AlleleFrequencyCalculator`, `6af46f16a27d8d1d4e9909ea`): autosomal recessive HWE from proportion (1 in N) or percentage; q=√f, p=1−q, carrier 2pq; tests 3/3; active; **indexable false**. Continuous Biology/Ecology Pending batch started (141). Local commits only — no push.

@@ -1,5 +1,6 @@
 
 - [ ] **Biology/Ecology Pending continuous (141):** Drain `Tools/Pending` → Completed; local commits only; no push.
+- [x] **Animal Mortality Rate Calculator:** UI + engine/tests + registry + Mongo assign/activate (`6af46f16a27d8d1d4e990a1e`, indexable false).
 - [x] **Allele Frequency Calculator:** UI + engine/tests + registry + Mongo assign/activate (`6af46f16a27d8d1d4e9909ea`, indexable false).
 - [x] **Acres Per Hour Calculator:** UI + engine/tests + registry + Mongo assign/activate (`6af46f16…099c`, indexable false). Direct-host Mongo workaround used for SRV DNS failure.
 - [x] **ADR-028:** Tool page copy & media parity — short reference-density guide/intro/FAQ; original figures when reference shows them (`tool-page-copy-standards` rules + Brain).
