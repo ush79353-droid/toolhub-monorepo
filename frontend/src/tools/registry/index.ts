@@ -6644,6 +6644,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.FireFlowCalculator,
     })),
   ),
+  Ft2Yd3Calculator: lazyTool(() =>
+    import('@/tools/calculators/ft2-yd3/Ft2Yd3Calculator').then((mod) => ({
+      default: mod.Ft2Yd3Calculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
