@@ -1,3 +1,7 @@
+## 2026-12-07 — Rafter Length Calculator
+
+Implemented `/tools/rafter-length-calculator` (`RafterLengthCalculator`, `6af46f17a27d8d1d4e990aac`); Omni Pythagorean rafter + truss count; tests 3/3; active; **indexable false**. Pending continuous batch 37/54.
+
 ## 2026-12-07 — Post Hole Concrete Calculator
 
 Implemented `/tools/post-hole-concrete-calculator` (`PostHoleConcreteCalculator`, `6af46f17a27d8d1d4e990a9d`); Omni hole−post with 3× section; tests 3/3; active; **indexable false**. Pending continuous batch 36/54.
