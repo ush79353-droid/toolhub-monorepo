@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Privacy Fence Calculator
+
+Implemented `/tools/privacy-fence-calculator` (`PrivacyFenceCalculator`, catalog `6af46f16a27d8d1d4e990a31`): Omni posts=ceil(L/s)+1, post length=1.5H, rails×sections, pickets=ceil(L/(w+g)); FAQ 8 m/2 m → 5 posts; tests 2/2; Fence pillar; active; **indexable false**. No FX.
+
 ## 2026-12-07 — Plate Weight Calculator
 
 Implemented `/tools/plate-weight-calculator` (`PlateWeightCalculator`, catalog `6af46f16a27d8d1d4e990a49`): silver 10,500 kg/m³; Omni lead 108.864 kg; tests 2/2; active; **indexable false**. No FX.
