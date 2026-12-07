@@ -2629,6 +2629,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DogRaisinToxicityCalculator,
     })),
   ),
+  DogSizeCalculator: lazyTool(() =>
+    import('@/tools/calculators/dog-size/DogSizeCalculator').then((mod) => ({
+      default: mod.DogSizeCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
