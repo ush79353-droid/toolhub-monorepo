@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Guitar String Tension Calculator
+
+Screenshot-first Everyday Life tool (GuitarStringTensionCalculator, slug guitar-string-tension-calculator, catalog 6af46f19a27d8d1d4e990e68, pillar null). Ideal-string T=4μL²f²; MIDI pitch; plain-wire μ estimate vs wound user input; Lint+unit (10); no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Fret Calculator
 
 Screenshot-first Everyday Life tool (FretCalculator, slug fret-calculator, catalog 6af46f19a27d8d1d4e990e67, pillar null). Equal-tempered fret placement; in/mm/cm; spacing + remaining length; Lint+unit (6); no full Next build. Mongo assign; **indexable false**.
