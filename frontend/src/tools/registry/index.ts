@@ -6396,6 +6396,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.RollingOffsetCalculator,
     })),
   ),
+  SagCalculator: lazyTool(() =>
+    import('@/tools/calculators/sag/SagCalculator').then((mod) => ({
+      default: mod.SagCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'

@@ -1690,6 +1690,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   RockCalculator: () => import('@/tools/calculators/rock/detail'),
   RollingOffsetCalculator: () =>
     import('@/tools/calculators/rolling-offset/detail'),
+  SagCalculator: () => import('@/tools/calculators/sag/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
