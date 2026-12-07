@@ -1132,6 +1132,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'AngleCutCalculator',
   'AngleOfDepressionCalculator',
   'AsphaltCalculator',
+  'BirdsmouthCutCalculator',
   'PartiallyAmortizedLoanCalculator',
   'ParacetamolDosageCalculator',
   'PaydayLoanCalculator',

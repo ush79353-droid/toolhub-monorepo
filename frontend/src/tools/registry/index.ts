@@ -6522,6 +6522,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AsphaltCalculator,
     })),
   ),
+  BirdsmouthCutCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/birdsmouth-cut/BirdsmouthCutCalculator'
+    ).then((mod) => ({
+      default: mod.BirdsmouthCutCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
