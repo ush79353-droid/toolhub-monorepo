@@ -2749,6 +2749,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/small-text/detail'),
   StrikethroughTextGenerator: () =>
     import('@/tools/calculators/strikethrough-text/detail'),
+  SubscriptGenerator: () =>
+    import('@/tools/calculators/subscript/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

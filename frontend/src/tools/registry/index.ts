@@ -10244,6 +10244,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.StrikethroughTextGenerator,
     })),
   ),
+  SubscriptGenerator: lazyTool(() =>
+    import(
+      '@/tools/calculators/subscript/SubscriptGenerator'
+    ).then((mod) => ({
+      default: mod.SubscriptGenerator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
