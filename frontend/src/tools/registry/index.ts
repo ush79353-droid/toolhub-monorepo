@@ -7089,6 +7089,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.FlightRadiationCalculator,
     })),
   ),
+  FretCalculator: lazyTool(() =>
+    import('@/tools/calculators/fret/FretCalculator').then((mod) => ({
+      default: mod.FretCalculator,
+    })),
+  ),
   FuelConsumptionCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/fuel-consumption/FuelConsumptionCalculator'

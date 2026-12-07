@@ -1193,6 +1193,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DriveTimeCalculator',
   'EngineHoursToMilesConverter',
   'FlightRadiationCalculator',
+  'FretCalculator',
   'FuelConsumptionCalculator',
   'FuelCostCalculator',
   'FuelDistanceCalculator',
