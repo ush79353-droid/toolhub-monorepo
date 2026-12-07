@@ -17,7 +17,7 @@ export const SOURCE_NOTE =
   'Villalobos HHHHHMM Scale via Omni Cat Quality of Life Calculator.';
 
 export const DISCLAIMER =
-  'Educational screening only — must not replace a veterinarian’s professional recommendation about hospice or end-of-life care.';
+  'Educational screening only — must not replace a veterinarian\'s professional recommendation about hospice or end-of-life care.';
 
 export function sumQolScores(input: CatQualityOfLifeInput): number {
   return QOL_DOMAINS.reduce((sum, d) => sum + input[d.id], 0);

@@ -2429,6 +2429,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  CatQualityOfLifeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/cat-quality-of-life/CatQualityOfLifeCalculator'
+    ).then((mod) => ({
+      default: mod.CatQualityOfLifeCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
