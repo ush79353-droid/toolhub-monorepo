@@ -611,6 +611,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'KelvinConverter',
   'KelvinToCelsiusConverter',
   'KelvinToFahrenheitConverter',
+  'KeySignatureCalculator',
   'KgCmToPsiConverter',
   'KgToLbsConverter',
   'KgToLiterConverter',

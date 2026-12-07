@@ -3666,6 +3666,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.KelvinToFahrenheitConverter,
     })),
   ),
+  KeySignatureCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/key-signature/KeySignatureCalculator'
+    ).then((mod) => ({
+      default: mod.KeySignatureCalculator,
+    })),
+  ),
   KgCmToPsiConverter: lazyTool(() =>
     import('@/tools/calculators/kgcm-to-psi/KgCmToPsiConverter').then((mod) => ({
       default: mod.KgCmToPsiConverter,
