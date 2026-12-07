@@ -6632,6 +6632,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  ElevationGradeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/elevation-grade/ElevationGradeCalculator'
+    ).then((mod) => ({
+      default: mod.ElevationGradeCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
