@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Chord Finder
+
+Screenshot-first Everyday Life tool (ChordFinder, slug chord-finder, catalog 6af46f18a27d8d1d4e990cee, pillar 6af451d5a27d8d1d4e98f9fc). Notes→name via shared Chord Calculator formulas; inversions/exact/partial; Lint+unit (31); no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Chord Calculator
 
 Screenshot-first Everyday Life tool (ChordCalculator, slug chord-calculator, catalog 6af46f18a27d8d1d4e990ced, pillar 6af451d5a27d8d1d4e98f9fc). Degree-aware spelling; triads→13ths + add9/power/sus7; optional key + keyboard; Lint+unit (31); no full Next build. Mongo assign; **indexable false**.
