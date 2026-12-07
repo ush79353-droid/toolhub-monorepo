@@ -10305,6 +10305,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BpmCalculator,
     })),
   ),
+  ChordCalculator: lazyTool(() =>
+    import('@/tools/calculators/chord/ChordCalculator').then((mod) => ({
+      default: mod.ChordCalculator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
