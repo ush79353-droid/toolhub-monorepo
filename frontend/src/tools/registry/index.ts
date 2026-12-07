@@ -6444,6 +6444,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SteelPlateWeightCalculator,
     })),
   ),
+  SteelWeightCalculator: lazyTool(() =>
+    import('@/tools/calculators/steel-weight/SteelWeightCalculator').then(
+      (mod) => ({
+        default: mod.SteelWeightCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
