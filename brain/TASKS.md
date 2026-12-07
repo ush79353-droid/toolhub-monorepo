@@ -1,6 +1,7 @@
 
 - [ ] **Follow-up:** Interactive browser QA for 53 Completed tools → re-classify VERIFIED_PERFECT → archive to `Tools/Archive/Perfectly_Developed/` (see `OMEGA-COMPLETED-FINAL-AUDIT-REPORT.md`).
-- [ ] Drain construction `Tools/Pending` batch (54 at session start; 28 remain after Gravel Driveway; Grout in Progress) — continuous development until Pending=0.
+- [ ] Drain construction `Tools/Pending` batch (54 at session start; 26 remain after Grout; Hole Volume in Progress) — continuous development until Pending=0.
+- [x] 2026-12-07 Grout Calculator (`GroutCalculator`, `grout-calculator`, `6af46f17a27d8d1d4e990a9a`) — Omni joint ratio; tests 3/3; active; indexable false.
 - [x] 2026-12-07 Gravel Driveway Calculator (`GravelDrivewayCalculator`, `gravel-driveway-calculator`, `6af46f17a27d8d1d4e990ac2`) — Omni 1.25 t/m³; tests 3/3; active; indexable false.
 - [x] 2026-12-07 Gambrel Roof Calculator (`GambrelRoofCalculator`, `gambrel-roof-calculator`, `6af46f17a27d8d1d4e990aaa`) — Omni half-circle/two-pitch; tests 5/5; active; indexable false.
 - [x] 2026-12-07 Quiz: Stone Calculator (`QuizStoneCalculator`, `quiz-stone-calculator`, `6af46f16a27d8d1d4e990a4b`) — five MCQs; tests 3/3; active; indexable false.

@@ -1,3 +1,7 @@
+## 2026-12-07 — Grout Calculator
+
+Implemented `/tools/grout-calculator` (`GroutCalculator`, `6af46f17a27d8d1d4e990a9a`); Omni joint ratio; tests 3/3; active; **indexable false**. Pending continuous batch 27/54.
+
 ## 2026-12-07 — Gravel Driveway Calculator
 
 Implemented `/tools/gravel-driveway-calculator` (`GravelDrivewayCalculator`, `6af46f17a27d8d1d4e990ac2`); Omni 1.25 t/m³; tests 3/3; active; **indexable false**. Pending continuous batch 26/54.
