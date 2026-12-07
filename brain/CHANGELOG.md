@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — BPM Calculator
+
+Screenshot-first Everyday Life tool (BpmCalculator, slug bpm-calculator, catalog 6af46f19a27d8d1d4e990e65). Tap tempo + beat-count; bar/beat/note durations; time signatures + beat units; Lint+unit (21); no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Audio File Size Calculator
 
 Screenshot-first Everyday Life tool (AudioFileSizeCalculator, slug audio-file-size-calculator, catalog 6af46f19a27d8d1d4e990e64). Uncompressed PCM bits/bytes/bitrate; bit depth/sample rate/duration/channels; SI vs IEC units; quality presets; Lint+unit (11); no full Next build. Mongo assign; **indexable false**.
