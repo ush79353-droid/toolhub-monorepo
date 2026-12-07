@@ -1200,6 +1200,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'CameraFieldOfViewCalculator',
   'ContrastRatioCalculator',
   'CropFactorCalculator',
+  'DepthOfFieldCalculator',
   'CdCalculator',
   'CompoundInterestCalculator',
   'DiscountedCashFlowCalculator',

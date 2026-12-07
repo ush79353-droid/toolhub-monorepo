@@ -7008,6 +7008,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CropFactorCalculator,
     })),
   ),
+  DepthOfFieldCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/depth-of-field/DepthOfFieldCalculator'
+    ).then((mod) => ({
+      default: mod.DepthOfFieldCalculator,
+    })),
+  ),
   CdCalculator: lazyTool(() =>
     import('@/tools/calculators/cd/CdCalculator').then((mod) => ({
       default: mod.CdCalculator,

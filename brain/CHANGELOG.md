@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Depth of Field Calculator
+
+Screenshot-first Everyday Life tool (DepthOfFieldCalculator, slug depth-of-field-calculator, catalog 6af46f19a27d8d1d4e990e0b, pillar null). Sensor CoC presets/custom; hyperfocal + near/far/total DoF; Infinity handling; distance units; SVG diagram; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Crop Factor Calculator
 
 Screenshot-first Everyday Life tool (CropFactorCalculator, slug crop-factor-calculator, catalog 6af46f19a27d8d1d4e990e0a, pillar null). Sensor presets/custom; diagonal CF; equivalent FL + reverse; H/V crop; DOF-eq aperture; SVG sensor overlay; unit fixtures; no full Next build. Mongo assign; **indexable false**.
