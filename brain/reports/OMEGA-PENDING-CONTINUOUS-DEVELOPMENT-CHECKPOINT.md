@@ -1,21 +1,16 @@
 ﻿# OMEGA Pending Continuous Development Checkpoint
 
-- **Updated:** 2026-12-07 (continuous session)
+- **Updated:** 2026-12-07
 - **Initial Pending:** **54**
-- **Pending:** **49**
+- **Pending:** **48**
 - **Progress:** **0**
 - **Issued:** **0**
-- **Completed:** **5**
-- **Completed list:**
-  1. Angle Cut — `AngleCutCalculator` / `6af46f17a27d8d1d4e990a9f`
-  2. Angle of Depression — `AngleOfDepressionCalculator` / `6af46f17a27d8d1d4e990aa0`
-  3. Asphalt — `AsphaltCalculator` / `6af46f17a27d8d1d4e990abf`
-  4. Birdsmouth Cut — `BirdsmouthCutCalculator` / `6af46f17a27d8d1d4e990aa9`
-  5. Board Foot — `BoardFootCalculator` / `6af46f17a27d8d1d4e990ab9`
-- **Next Pending (alphabetical):** Bolt Circle Calculator (`bolt-circle-calculator`, `6af46f17a27d8d1d4e990aa1`)
-- **Then:** Bowl Segment, Cement, Concrete Block, …
-- **Policy:** indexable preserved false; `--set-active` on assign; ADR-019 five local commits; no push
-- **Mission status:** CONTINUE until Pending=0 and Progress=0. Do not stop after batch.
-- **GitHub:** NONE (local commits only — operator syncs)
+- **Completed:** **6**
+- **Last completed:** Bolt Circle Calculator (BoltCircleCalculator, 6af46f17a27d8d1d4e990aa1) — Omni 5×50 mm fixture PASS
+- **Completed (6):** Angle Cut · Angle of Depression · Asphalt · Birdsmouth Cut · Board Foot · Bolt Circle
+- **Next:** Bowl Segment Calculator
+- **HEAD:** c5c8c94eb (before brain commit)
+- **Mission:** CONTINUE until Pending=0. No voluntary stop. Local commits only (no push).
+- **Patterns locked:** ADR-018 module; ADR-019 five commits; tool:assign --set-active; preserve indexable=false; pillar null
+- **Mongo known IDs:** see ledger CSV + prior batch lookup
 - **Temporary files cleaned:** YES
-- **Mongo slug watchlist (resolve at claim):** concrete-tube, gallons-per-minute, ft2-yd3, square-yards, trump, size-to-weight rectangular
