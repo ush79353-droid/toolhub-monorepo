@@ -7048,6 +7048,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HyperfocalDistanceCalculator,
     })),
   ),
+  ImageFileSizeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/image-file-size/ImageFileSizeCalculator'
+    ).then((mod) => ({
+      default: mod.ImageFileSizeCalculator,
+    })),
+  ),
   CdCalculator: lazyTool(() =>
     import('@/tools/calculators/cd/CdCalculator').then((mod) => ({
       default: mod.CdCalculator,
