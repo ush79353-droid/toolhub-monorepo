@@ -1,4 +1,5 @@
-﻿> **2026-12-07 Sand:** `SandCalculator` / `sand-calculator` (`6af46f16a27d8d1d4e990a53`). ρ=1601.948; tests 2/2; active; indexable false. Pending 14 (Sealant next).
+﻿> **2026-12-07 Sealant:** `SealantCalculator` / `sealant-calculator` (`6af46f16a27d8d1d4e990a54`). Omni 600→631.6 mL / 3 tubes; tests 2/2; active; indexable false. Pending 13 (Sonotube next).
+> **2026-12-07 Sand:** `SandCalculator` / `sand-calculator` (`6af46f16a27d8d1d4e990a53`). ρ=1601.948; tests 2/2; active; indexable false. Pending 14 (Sealant next).
 > **2026-12-07 SAG:** `SagCalculator` / `sag-calculator` (`6af46f16a27d8d1d4e990a52`). Omni R=10 D=13 → ≈2.4007 m; tests 3/3; active; indexable false. Pending 15 (Sand next).
 > **2026-12-07 Rock:** `RockCalculator` / `rock-calculator` (`6af46f16a27d8d1d4e990a50`). ρ=1800; 0.8 m³ / 1.44 t; tests 2/2; active; indexable false. Pending 17 (Rolling Offset next).
 > **2026-12-07 River Rock:** `RiverRockCalculator` / `river-rock-calculator` (`6af46f16a27d8d1d4e990a4f`). ρ=1425; 0.63 m³ / 0.898 t; tests 2/2; active; indexable false. Pending 18 (Rock next).

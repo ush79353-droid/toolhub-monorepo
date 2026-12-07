@@ -1,4 +1,8 @@
-﻿## 2026-12-07 — Sand Calculator
+﻿## 2026-12-07 — Sealant Calculator
+
+Implemented `/tools/sealant-calculator` (`SealantCalculator`, catalog `6af46f16a27d8d1d4e990a54`): Omni Va=Vn/(1−waste%); 310 mL cartridges; tests 2/2; active; **indexable false**. No FX.
+
+## 2026-12-07 — Sand Calculator
 
 Implemented `/tools/sand-calculator` (`SandCalculator`, catalog `6af46f16a27d8d1d4e990a53`): Omni density 1,601.948 kg/m³; tests 2/2; active; **indexable false**. No FX.
 
