@@ -1804,6 +1804,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   VerticalCurveCalculator: () =>
     import('@/tools/calculators/vertical-curve/detail'),
   WeldingCalculator: () => import('@/tools/calculators/welding/detail'),
+  WoodBeamSpanCalculator: () =>
+    import('@/tools/calculators/wood-beam-span/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>

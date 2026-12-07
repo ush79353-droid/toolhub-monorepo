@@ -6842,6 +6842,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.WeldingCalculator,
     })),
   ),
+  WoodBeamSpanCalculator: lazyTool(() =>
+    import('@/tools/calculators/wood-beam-span/WoodBeamSpanCalculator').then(
+      (mod) => ({
+        default: mod.WoodBeamSpanCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
