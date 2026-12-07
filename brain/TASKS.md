@@ -1,6 +1,7 @@
 
 - [ ] **Follow-up:** Interactive browser QA for 53 Completed tools → re-classify VERIFIED_PERFECT → archive to `Tools/Archive/Perfectly_Developed/` (see `OMEGA-COMPLETED-FINAL-AUDIT-REPORT.md`).
-- [ ] Drain construction `Tools/Pending` batch (54 at session start; 16 remain after Rafter Length; Road Base in Progress) — continuous development until Pending=0.
+- [ ] Drain construction `Tools/Pending` batch (54 at session start; 15 remain after Road Base; Roof Pitch in Progress) — continuous development until Pending=0.
+- [x] 2026-12-07 Road Base Calculator (`RoadBaseCalculator`, `road-base-calculator`, `6af46f17a27d8d1d4e990ac3`) — Omni 1430 kg/m³ + compression; tests 3/3; active; indexable false.
 - [x] 2026-12-07 Rafter Length Calculator (`RafterLengthCalculator`, `rafter-length-calculator`, `6af46f17a27d8d1d4e990aac`) — Omni √(rise²+run²)+truss count; tests 3/3; active; indexable false.
 - [x] 2026-12-07 Post Hole Concrete Calculator (`PostHoleConcreteCalculator`, `post-hole-concrete-calculator`, `6af46f17a27d8d1d4e990a9d`) — Omni hole−post 3×; tests 3/3; active; indexable false.
 - [x] 2026-12-07 Pool Calculator (`PoolCalculator`, `pool-calculator`, `6af46f17a27d8d1d4e990ab6`) — Omni avg-depth fill L; tests 3/3; active; indexable false.
