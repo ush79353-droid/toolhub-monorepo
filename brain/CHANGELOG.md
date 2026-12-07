@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Chord Progression Generator
+
+Screenshot-first Everyday Life tool (ChordProgressionGenerator, slug chord-progression-generator, catalog 6af46f18a27d8d1d4e990cf0, pillar 6af451d5a27d8d1d4e98f9fc). Preset/custom Roman progressions; major/natural/harmonic minor; Lint+unit (17); no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Chord Inversion Calculator
 
 Screenshot-first Everyday Life tool (ChordInversionCalculator, slug chord-inversion-calculator, catalog 6af46f18a27d8d1d4e990cef, pillar 6af451d5a27d8d1d4e98f9fc). Octave-aware inversions; slash + figured bass; Lint+unit (18); no full Next build. Mongo assign; **indexable false**.
