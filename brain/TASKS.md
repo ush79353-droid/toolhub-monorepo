@@ -1,6 +1,7 @@
 ﻿
 - [ ] **Follow-up:** Interactive browser QA for 53 Completed tools → re-classify VERIFIED_PERFECT → archive to `Tools/Archive/Perfectly_Developed/` (see `OMEGA-COMPLETED-FINAL-AUDIT-REPORT.md`).
 - [ ] Drain construction `Tools/Pending` batch (70 at session start) — continuous development until Pending=0.
+- [x] 2026-12-07 Spindle Spacing Calculator (`SpindleSpacingCalculator`, `spindle-spacing-calculator`, `6af46f16a27d8d1d4e990a56`) — Omni even/centered; tests 2/2; active; indexable false.
 - [x] 2026-12-07 Sonotube Calculator (`SonotubeCalculator`, `sonotube-calculator`, `6af46f16a27d8d1d4e990a55`) — bags/mix; tests 2/2; active; indexable false.
 - [x] 2026-12-07 Sealant Calculator (`SealantCalculator`, `sealant-calculator`, `6af46f16a27d8d1d4e990a54`) — Omni waste/packages; tests 2/2; active; indexable false.
 - [x] 2026-12-07 Sand Calculator (`SandCalculator`, `sand-calculator`, `6af46f16a27d8d1d4e990a53`) — ρ=1601.948; tests 2/2; active; indexable false.

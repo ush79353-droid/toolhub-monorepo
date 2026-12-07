@@ -1,4 +1,5 @@
-﻿> **2026-12-07 Sonotube:** `SonotubeCalculator` / `sonotube-calculator` (`6af46f16a27d8d1d4e990a55`). 12in×1m → 8 bags @5% waste; tests 2/2; active; indexable false. Pending 13 (Spindle Spacing next).
+﻿> **2026-12-07 Spindle Spacing:** `SpindleSpacingCalculator` / `spindle-spacing-calculator` (`6af46f16a27d8d1d4e990a56`). Omni 6 spindles / 9 cm even / 6.5 cm ends; tests 2/2; active; indexable false. Pending 12 (Spiral Staircase next).
+> **2026-12-07 Sonotube:** `SonotubeCalculator` / `sonotube-calculator` (`6af46f16a27d8d1d4e990a55`). 12in×1m → 8 bags @5% waste; tests 2/2; active; indexable false. Pending 13 (Spindle Spacing next).
 > **2026-12-07 Sealant:** `SealantCalculator` / `sealant-calculator` (`6af46f16a27d8d1d4e990a54`). Omni 600→631.6 mL / 3 tubes; tests 2/2; active; indexable false. Pending 13 (Sonotube next).
 > **2026-12-07 Sand:** `SandCalculator` / `sand-calculator` (`6af46f16a27d8d1d4e990a53`). ρ=1601.948; tests 2/2; active; indexable false. Pending 14 (Sealant next).
 > **2026-12-07 SAG:** `SagCalculator` / `sag-calculator` (`6af46f16a27d8d1d4e990a52`). Omni R=10 D=13 → ≈2.4007 m; tests 3/3; active; indexable false. Pending 15 (Sand next).

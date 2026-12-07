@@ -1,4 +1,8 @@
-﻿## 2026-12-07 — Sonotube Calculator
+﻿## 2026-12-07 — Spindle Spacing Calculator
+
+Implemented `/tools/spindle-spacing-calculator` (`SpindleSpacingCalculator`, catalog `6af46f16a27d8d1d4e990a56`): Omni even/centered layouts; tests 2/2; active; **indexable false**. No FX.
+
+## 2026-12-07 — Sonotube Calculator
 
 Implemented `/tools/sonotube-calculator` (`SonotubeCalculator`, catalog `6af46f16a27d8d1d4e990a55`): cylinder volume + premixed bags / 1:2:3 mix; tests 2/2; active; **indexable false**. No FX.
 
