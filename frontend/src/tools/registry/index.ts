@@ -6406,6 +6406,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SandCalculator,
     })),
   ),
+  SealantCalculator: lazyTool(() =>
+    import('@/tools/calculators/sealant/SealantCalculator').then((mod) => ({
+      default: mod.SealantCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'

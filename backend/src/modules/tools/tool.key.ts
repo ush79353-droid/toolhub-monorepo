@@ -1114,6 +1114,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'RollingOffsetCalculator',
   'SagCalculator',
   'SandCalculator',
+  'SealantCalculator',
   'PartiallyAmortizedLoanCalculator',
   'ParacetamolDosageCalculator',
   'PaydayLoanCalculator',
