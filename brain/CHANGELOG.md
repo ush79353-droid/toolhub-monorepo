@@ -1,3 +1,7 @@
+## 2026-12-08 — Cat Pregnancy Calculator
+
+Mating + 63 days due date (`CatPregnancyCalculator`, `6af46f16a27d8d1d4e9909e0`) with 58–71 day window. Tests 3/3; active; **indexable false**. Local commits only.
+
 ## 2026-12-08 — Cat Chocolate Toxicity Calculator
 
 Methylxanthine dose screen (`CatChocolateToxicityCalculator`, `6af46f16a27d8d1d4e9909d8`): Omni prognosis bands + Merck concentrations. Tests 4/4; active; **indexable false**. Local commits only.

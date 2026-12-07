@@ -639,6 +639,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/cat-calorie/detail'),
   CatChocolateToxicityCalculator: () =>
     import('@/tools/calculators/cat-chocolate-toxicity/detail'),
+  CatPregnancyCalculator: () =>
+    import('@/tools/calculators/cat-pregnancy/detail'),
   FeetToInchesCalculator: () => import('@/tools/calculators/feet-to-inches/detail'),
   AcresToSquareMilesCalculator: () => import('@/tools/calculators/acres-to-square-miles/detail'),
   HeightInInchesCalculator: () => import('@/tools/calculators/height-in-inches/detail'),

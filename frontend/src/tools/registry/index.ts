@@ -2422,6 +2422,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CatChocolateToxicityCalculator,
     })),
   ),
+  CatPregnancyCalculator: lazyTool(() =>
+    import('@/tools/calculators/cat-pregnancy/CatPregnancyCalculator').then(
+      (mod) => ({
+        default: mod.CatPregnancyCalculator,
+      }),
+    ),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
