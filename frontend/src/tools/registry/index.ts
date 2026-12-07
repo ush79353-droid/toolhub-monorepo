@@ -6372,6 +6372,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.RetainingWallCalculator,
     })),
   ),
+  RipRapCalculator: lazyTool(() =>
+    import('@/tools/calculators/rip-rap/RipRapCalculator').then((mod) => ({
+      default: mod.RipRapCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'

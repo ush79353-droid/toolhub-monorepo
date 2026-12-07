@@ -1684,6 +1684,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/rectangle-fence-perimeter/detail'),
   RetainingWallCalculator: () =>
     import('@/tools/calculators/retaining-wall/detail'),
+  RipRapCalculator: () => import('@/tools/calculators/rip-rap/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
