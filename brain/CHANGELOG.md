@@ -1,4 +1,8 @@
-﻿## 2026-12-07 — Rectangle Fence Perimeter Calculator
+﻿## 2026-12-07 — Retaining Wall Calculator
+
+Implemented `/tools/retaining-wall-calculator` (`RetainingWallCalculator`, catalog `6af46f16a27d8d1d4e990a4d`): Omni ceil rows/cols + cap; gravel ρ=1346; tests 2/2; active; **indexable false**. No FX.
+
+## 2026-12-07 — Rectangle Fence Perimeter Calculator
 
 Implemented `/tools/rectangle-fence-perimeter-calculator` (`RectangleFencePerimeterCalculator`, catalog `6af46f16a27d8d1d4e990a32`): P=2(L+W)−gate; area ha; tests 2/2; Fence pillar; active; **indexable false**. No FX.
 
