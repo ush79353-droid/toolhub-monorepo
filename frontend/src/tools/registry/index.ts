@@ -6639,6 +6639,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ElevationGradeCalculator,
     })),
   ),
+  FireFlowCalculator: lazyTool(() =>
+    import('@/tools/calculators/fire-flow/FireFlowCalculator').then((mod) => ({
+      default: mod.FireFlowCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
