@@ -404,6 +404,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DogWaterIntakeCalculator',
   'DryMatterCalculator',
   'FcrCalculator',
+  'FertilizerCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',

@@ -2660,6 +2660,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.FcrCalculator,
     })),
   ),
+  FertilizerCalculator: lazyTool(() =>
+    import('@/tools/calculators/fertilizer/FertilizerCalculator').then(
+      (mod) => ({
+        default: mod.FertilizerCalculator,
+      }),
+    ),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
