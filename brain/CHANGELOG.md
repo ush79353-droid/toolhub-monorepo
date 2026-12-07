@@ -1,3 +1,7 @@
+## 2026-12-08 — Cat Chocolate Toxicity Calculator
+
+Methylxanthine dose screen (`CatChocolateToxicityCalculator`, `6af46f16a27d8d1d4e9909d8`): Omni prognosis bands + Merck concentrations. Tests 4/4; active; **indexable false**. Local commits only.
+
 ## 2026-12-08 — Cat Calorie Calculator
 
 Daily MER (`CatCalorieCalculator`, `6af46f16a27d8d1d4e9909d7`): RER = 70×kg^0.75 × Omni life-stage coefficients. Tests 4/4; active; **indexable false**. Local commits only.

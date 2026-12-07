@@ -367,6 +367,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'CatAgeCalculator',
   'CatBmiCalculator',
   'CatCalorieCalculator',
+  'CatChocolateToxicityCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',

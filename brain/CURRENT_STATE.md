@@ -1,5 +1,7 @@
-> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141** → developing serially. Last completed: Cat Calorie (`CatCalorieCalculator`, `6af46f16a27d8d1d4e9909d7`, indexable false). Cat Age Quiz → **Issued**. **Pending 128**. Next: Cat Chocolate Toxicity. Local commits only — no push.
+> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141** → developing serially. Last completed: Cat Chocolate Toxicity (`CatChocolateToxicityCalculator`, `6af46f16a27d8d1d4e9909d8`, indexable false). Cat Age Quiz → **Issued**. **Pending 127**. Next: Cat Pregnancy. Local commits only — no push.
+> **2026-12-08 Cat Chocolate Toxicity:** `/tools/cat-chocolate-toxicity-calculator` — Omni bands + Merck mg/g; tests 4/4; active; **indexable false**.
 > **2026-12-08 Cat Calorie:** `/tools/cat-calorie-calculator` — RER×Omni coefficients; tests 4/4; active; **indexable false**.
+
 > **2026-12-08 Cat BMI:** `/tools/cat-bmi-calculator` — FBMI Butterwick; tests 4/4; active; **indexable false**.
 
 > **2026-12-08 Cat Benadryl Dosage:** `/tools/cat-benadryl-dosage-calculator` — 1 mg/lb; liquid 12.4 mg/5 mL; tests 4/4; active; **indexable false**.
