@@ -6597,6 +6597,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ConcreteStairsCalculator,
     })),
   ),
+  ConcreteTubeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/concrete-tube/ConcreteTubeCalculator'
+    ).then((mod) => ({
+      default: mod.ConcreteTubeCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
