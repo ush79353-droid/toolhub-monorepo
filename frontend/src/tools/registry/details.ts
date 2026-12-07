@@ -2745,6 +2745,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/sentence-case/detail'),
   SmallCapsGenerator: () =>
     import('@/tools/calculators/small-caps/detail'),
+  SmallTextGenerator: () =>
+    import('@/tools/calculators/small-text/detail'),
   DateCalculator: () => import('@/tools/calculators/date/detail'),
   DateToDateCalculator: () => import('@/tools/calculators/date-to-date/detail'),
   DayCounterCalculator: () => import('@/tools/calculators/day-counter/detail'),

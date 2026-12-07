@@ -1676,6 +1676,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'RfUnitConverter',
   'SentenceCaseConverter',
   'SmallCapsGenerator',
+  'SmallTextGenerator',
   'DateCalculator',
   'DateToDateCalculator',
   'DayCounterCalculator',

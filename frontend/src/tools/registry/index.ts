@@ -10230,6 +10230,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SmallCapsGenerator,
     })),
   ),
+  SmallTextGenerator: lazyTool(() =>
+    import(
+      '@/tools/calculators/small-text/SmallTextGenerator'
+    ).then((mod) => ({
+      default: mod.SmallTextGenerator,
+    })),
+  ),
   DateCalculator: lazyTool(() =>
     import('@/tools/calculators/date/DateCalculator').then((mod) => ({
       default: mod.DateCalculator,
