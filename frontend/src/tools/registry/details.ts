@@ -621,6 +621,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/allele-frequency/detail'),
   AnimalMortalityRateCalculator: () =>
     import('@/tools/calculators/animal-mortality-rate/detail'),
+  AnnealingTemperatureCalculator: () =>
+    import('@/tools/calculators/annealing-temperature/detail'),
   FeetToInchesCalculator: () => import('@/tools/calculators/feet-to-inches/detail'),
   AcresToSquareMilesCalculator: () => import('@/tools/calculators/acres-to-square-miles/detail'),
   HeightInInchesCalculator: () => import('@/tools/calculators/height-in-inches/detail'),

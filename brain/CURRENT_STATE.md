@@ -1,4 +1,5 @@
-> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141** → developing serially. Last completed: Animal Mortality Rate (`AnimalMortalityRateCalculator`, `6af46f16a27d8d1d4e990a1e`, indexable false). Local commits only — no push.
+> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141** → developing serially. Last completed: Annealing Temperature (`AnnealingTemperatureCalculator`, `6af46f16a27d8d1d4e990a08`, indexable false). Local commits only — no push.
+> **2026-12-08 Annealing Temperature:** `/tools/annealing-temperature-calculator` (`AnnealingTemperatureCalculator`, `6af46f16a27d8d1d4e990a08`). Rychlik Ta*; tests 2/2; active; **indexable false**.
 > **2026-12-08 Animal Mortality Rate:** `/tools/animal-mortality-rate-calculator` (`AnimalMortalityRateCalculator`, `6af46f16a27d8d1d4e990a1e`). Omni stock-balance deaths + case fatality; tests 3/3; active; **indexable false**.
 > **2026-12-08 Allele Frequency:** `/tools/allele-frequency-calculator` (`AlleleFrequencyCalculator`, `6af46f16a27d8d1d4e9909ea`). HWE q=√f, p=1−q; tests 3/3; active; **indexable false**.
 > **2026-12-08 Acres Per Hour:** `AcresPerHourCalculator` / `acres-per-hour-calculator` (`6af46f16…099c`) active + developed; **indexable false**; tests 3/3; short guide + diagram (ADR-028). Assign used direct Atlas hosts (SRV DNS still broken in Node).

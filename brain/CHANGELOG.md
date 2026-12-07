@@ -1,3 +1,7 @@
+## 2026-12-08 — Annealing Temperature Calculator
+
+Implemented `/tools/annealing-temperature-calculator` (`AnnealingTemperatureCalculator`, `6af46f16a27d8d1d4e990a08`): Rychlik/Omni Ta*=0.3·Tmᵖ+0.7·Tmᵗ−14.9; tests 2/2; active; **indexable false**. Local commits only — no push.
+
 ## 2026-12-08 — Animal Mortality Rate Calculator
 
 Implemented `/tools/animal-mortality-rate-calculator` (`AnimalMortalityRateCalculator`, `6af46f16a27d8d1d4e990a1e`): Omni deaths = opening+newborns−sold−closing; mortality%; cumulative deaths/closing; case fatality%; tests 3/3; active; **indexable false**. Local commits only — no push.
