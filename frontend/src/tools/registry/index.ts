@@ -2384,6 +2384,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BirdAgeCalculator,
     })),
   ),
+  BulbSpacingCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/bulb-spacing/BulbSpacingCalculator'
+    ).then((mod) => ({
+      default: mod.BulbSpacingCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,

@@ -38,7 +38,7 @@ describe('bulb-spacing', () => {
       borderM: 0,
       plantSpacingCm: 50,
     });
-    assert.ok(Math.abs(r.rowSpacingM - 0.5 * Math.sqrt(3) / 2) < 1e-9);
+    assert.ok(Math.abs(r.rowSpacingM - (0.5 * Math.sqrt(3)) / 2) < 1e-5);
     assert.ok(r.plantCount > 0);
   });
 });

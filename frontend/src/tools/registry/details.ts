@@ -629,6 +629,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   BenadrylDosageDogsCalculator: () =>
     import('@/tools/calculators/benadryl-dosage-dogs/detail'),
   BirdAgeCalculator: () => import('@/tools/calculators/bird-age/detail'),
+  BulbSpacingCalculator: () =>
+    import('@/tools/calculators/bulb-spacing/detail'),
   FeetToInchesCalculator: () => import('@/tools/calculators/feet-to-inches/detail'),
   AcresToSquareMilesCalculator: () => import('@/tools/calculators/acres-to-square-miles/detail'),
   HeightInInchesCalculator: () => import('@/tools/calculators/height-in-inches/detail'),

@@ -1,3 +1,7 @@
+## 2026-12-08 — Bulb Spacing Calculator
+
+Implemented `/tools/bulb-spacing-calculator` (`BulbSpacingCalculator`, `6af46f16a27d8d1d4e99099d`): rectangular/triangular grids with borders; Allium 10.16 cm default + fact card; tests 3/3; active; **indexable false**. Local commits only — no push.
+
 ## 2026-12-08 — Bird Age Calculator
 
 Implemented `/tools/bird-age-calculator` (`BirdAgeCalculator`, `6af46f16a27d8d1d4e9909f4`): Omni species lifespan averages vs 72.6 human years; bidirectional; tests 2/2; active; **indexable false**. Local commits only — no push.

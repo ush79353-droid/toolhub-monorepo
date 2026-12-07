@@ -1,4 +1,5 @@
-> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141** → developing serially. Last completed: Bird Age (`BirdAgeCalculator`, `6af46f16a27d8d1d4e9909f4`, indexable false). Local commits only — no push.
+> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141** → developing serially. Last completed: Bulb Spacing (`BulbSpacingCalculator`, `6af46f16a27d8d1d4e99099d`, indexable false). Local commits only — no push.
+> **2026-12-08 Bulb Spacing:** `/tools/bulb-spacing-calculator` (`BulbSpacingCalculator`, `6af46f16a27d8d1d4e99099d`). Rect/tri grids; tests 3/3; active; **indexable false**.
 > **2026-12-08 Bird Age:** `/tools/bird-age-calculator` (`BirdAgeCalculator`, `6af46f16a27d8d1d4e9909f4`). Lifespan proportion; tests 2/2; active; **indexable false**.
 > **2026-12-08 Benadryl Dosage for Dogs:** `/tools/benadryl-dosage-calculator-for-dogs` (`BenadrylDosageDogsCalculator`, `6af46f16a27d8d1d4e9909b3`). 2.2 mg/kg teaching dose; tests 2/2; active; **indexable false**.
 > **2026-12-08 Basal Area:** `/tools/basal-area-calculator` (`BasalAreaCalculator`, `6af46f16a27d8d1d4e990a11`). DBH cm→m²; tests 3/3; active; **indexable false**.

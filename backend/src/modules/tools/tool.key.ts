@@ -362,6 +362,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'BasalAreaCalculator',
   'BenadrylDosageDogsCalculator',
   'BirdAgeCalculator',
+  'BulbSpacingCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',
