@@ -6543,6 +6543,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  BowlSegmentCalculator: lazyTool(() =>
+    import('@/tools/calculators/bowl-segment/BowlSegmentCalculator').then(
+      (mod) => ({
+        default: mod.BowlSegmentCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'

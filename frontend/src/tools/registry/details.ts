@@ -1726,6 +1726,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/birdsmouth-cut/detail'),
   BoardFootCalculator: () => import('@/tools/calculators/board-foot/detail'),
   BoltCircleCalculator: () => import('@/tools/calculators/bolt-circle/detail'),
+  BowlSegmentCalculator: () =>
+    import('@/tools/calculators/bowl-segment/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
