@@ -1790,6 +1790,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/round-pool-volume/detail'),
   SizeToWeightRectangularCuboidCalculator: () =>
     import('@/tools/calculators/size-to-weight-rectangular-cuboid/detail'),
+  SnowLoadCalculator: () => import('@/tools/calculators/snow-load/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>

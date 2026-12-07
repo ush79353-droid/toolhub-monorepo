@@ -6787,6 +6787,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SizeToWeightRectangularCuboidCalculator,
     })),
   ),
+  SnowLoadCalculator: lazyTool(() =>
+    import('@/tools/calculators/snow-load/SnowLoadCalculator').then((mod) => ({
+      default: mod.SnowLoadCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
