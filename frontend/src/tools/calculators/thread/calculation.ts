@@ -236,7 +236,7 @@ export function calculateThread(input: {
   }
 
   const interpretation = needExt && external
-    ? `External d ${round(external.majorMin!, 3)}–${round(external.majorMax, 3)} mm · d₂ ${round(external.pitchMin, 3)}–${round(external.pitchMax, 3)} mm.`
+    ? `External d ${round(external.majorMin!, 3)}–${round(external.majorMax!, 3)} mm · d₂ ${round(external.pitchMin, 3)}–${round(external.pitchMax, 3)} mm.`
     : needInt && internal
       ? `Internal Dₘᵢₙ ${round(internal.majorMin!, 3)} mm · D₂ ${round(internal.pitchMin, 3)}–${round(internal.pitchMax, 3)} mm.`
       : 'Thread dimensions calculated.';
@@ -257,7 +257,8 @@ export function calculateThread(input: {
     Rmin: round(Rmin, 6),
     external: external
       ? {
-          majorMax: round(external.majorMax, 6),
+          majorMax:
+            external.majorMax === null ? null : round(external.majorMax, 6),
           majorMin:
             external.majorMin === null ? null : round(external.majorMin, 6),
           pitchMax: round(external.pitchMax, 6),

@@ -1,6 +1,7 @@
 
-- [ ] **Follow-up:** Interactive browser QA for 53 Completed tools → re-classify VERIFIED_PERFECT → archive to `Tools/Archive/Perfectly_Developed/` (see `OMEGA-COMPLETED-FINAL-AUDIT-REPORT.md`).
-- [ ] Drain construction `Tools/Pending` batch (54 at session start; 8 remain after Snow Load; Square Yards in Progress) — continuous development until Pending=0.
+- [x] **Completed final audit & archive:** 53/53 `VERIFIED_PERFECT` → `Tools/Archive/Perfectly_Developed/`; Completed=0. See `OMEGA-COMPLETED-FINAL-AUDIT-REPORT.md` / `OMEGA-COMPLETED-CLEANUP-CHECKPOINT.md`.
+- [ ] Optional: local commit for Thread `majorMax: number | null` typing repair (uncommitted working tree).
+- [x] Drain construction `Tools/Pending` batch — Pending=0 / Progress=0 (Issued: Square Yards).
 - [x] 2026-12-07 Snow Load Calculator (`SnowLoadCalculator`, `snow-load-calculator`, `6af46f17a27d8d1d4e990ab0`) — Omni densities + NBC Part 9; tests 3/3; active; indexable false.
 - [x] 2026-12-07 Size To Weight Rectangular Cuboid (`SizeToWeightRectangularCuboidCalculator`, `size-to-weight-calculator-rectangular-box`, `6af46f17a27d8d1d4e990abc`) — Omni ρV; tests 3/3; active; indexable false.
 - [x] 2026-12-07 Round Pool Volume Calculator (`RoundPoolVolumeCalculator`, `round-pool-volume-calculator`, `6af46f17a27d8d1d4e990ab7`) — Omni round/oval fill L; tests 3/3; active; indexable false.

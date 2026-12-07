@@ -28,7 +28,8 @@ export interface ThreadInput {
 }
 
 export interface ThreadLimits {
-  majorMax: number;
+  /** Internal ISO threads leave major max open (Omni). */
+  majorMax: number | null;
   majorMin: number | null;
   pitchMax: number;
   pitchMin: number;
