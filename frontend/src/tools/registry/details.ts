@@ -1739,6 +1739,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/concrete-cylinder/detail'),
   ConcreteDrivewayCostCalculator: () =>
     import('@/tools/calculators/concrete-driveway-cost/detail'),
+  ConcreteStairsCalculator: () =>
+    import('@/tools/calculators/concrete-stairs/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
