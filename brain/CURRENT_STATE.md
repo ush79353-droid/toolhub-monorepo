@@ -1,3 +1,4 @@
+> **2026-12-07 Vinyl Siding:** `VinylSidingCalculator` (`6af46f16a27d8d1d4e990a5d`). Omni panels/trim; tests 2/2; active; indexable false. Pending 2.
 > **2026-12-07 Vinyl Fence Cost:** `VinylFenceCostCalculator` (`6af46f16a27d8d1d4e990a34`). PKR material cost; tests 2/2; active; indexable false. Pending 3.
 > **2026-12-07 Vinyl Fence:** `VinylFenceCalculator` (`6af46f16a27d8d1d4e990a33`). Omni spans/layers; tests 2/2; active; indexable false. Pending 4.
 > **2026-12-07 Quiz Stone:** `QuizStoneCalculator` (`6af46f16a27d8d1d4e990a4b`). Five MCQs; tests 3/3; active; indexable false. Pending 6.

@@ -1,3 +1,7 @@
+## 2026-12-07 — Vinyl Siding Calculator
+
+Implemented `/tools/vinyl-siding-calculator` (`VinylSidingCalculator`, `6af46f16a27d8d1d4e990a5d`); tests 2/2; active; **indexable false**.
+
 ## 2026-12-07 — Vinyl Fence Cost Calculator
 
 Implemented `/tools/vinyl-fence-cost-calculator` (`VinylFenceCostCalculator`, `6af46f16a27d8d1d4e990a34`); tests 2/2; active; **indexable false**.
