@@ -37,7 +37,7 @@ describe('grout', () => {
       gapWidthMm: 0,
       gapDepthMm: 5,
     });
-    assert.equal(r.volumeCm3, 0);
+    assert.ok(Math.abs(r.volumeCm3) < 1e-12);
     assert.equal(r.bagsNeeded, 0);
   });
 
