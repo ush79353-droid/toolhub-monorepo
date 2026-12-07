@@ -76,7 +76,7 @@ export function calculateGrout(input: {
   const volumeM3 = volumeCm3 / 1_000_000;
   const wetWeightKg = volumeM3 * density;
   const dryWeightKg = wetWeightKg * (dryPct / 100);
-  const bagsNeeded = Math.ceil(dryWeightKg / bagKg - 1e-12);
+  const bagsNeeded = Math.max(0, Math.ceil(dryWeightKg / bagKg - 1e-12)) + 0;
 
   return {
     areaM2: round(areaM2, 6),
