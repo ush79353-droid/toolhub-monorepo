@@ -1532,6 +1532,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/moving-average/detail'),
   MusicDurationCalculator: () =>
     import('@/tools/calculators/music-duration/detail'),
+  MusicIntervalCalculator: () =>
+    import('@/tools/calculators/music-interval/detail'),
   MutualFundCalculator: () =>
     import('@/tools/calculators/mutual-fund/detail'),
   MvaCalculator: () =>

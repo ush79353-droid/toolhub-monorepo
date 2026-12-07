@@ -1011,6 +1011,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'MonthOverMonthCalculator',
   'MovingAverageCalculator',
   'MusicDurationCalculator',
+  'MusicIntervalCalculator',
   'MutualFundCalculator',
   'MvaCalculator',
   'NationalInsuranceCalculator',
