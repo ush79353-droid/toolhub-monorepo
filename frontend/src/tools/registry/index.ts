@@ -6529,6 +6529,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BirdsmouthCutCalculator,
     })),
   ),
+  BoardFootCalculator: lazyTool(() =>
+    import('@/tools/calculators/board-foot/BoardFootCalculator').then(
+      (mod) => ({
+        default: mod.BoardFootCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
