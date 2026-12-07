@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — ADR-019 return to three commits + single-try auto-push
+
+Amended ADR-019 from five commits back to exactly **three** per calculator: (1) UI, (2) engine+tests/+FX, (3) registration/SEO/activation+Brain/cleanup. Cursor auto-pushes once after delivery; network failures are reported with **no retry**. Synced `AGENTS.md`, playbook Step 19, `CALCULATOR_STANDARDS.md` §9, `brain/README.md`, and Cursor/Antigravity git rules.
+
 ## 2026-12-07 — Note Frequency Calculator
 
 Screenshot-first Everyday Life tool (NoteFrequencyCalculator, slug note-frequency-calculator, catalog 6af46f19a27d8d1d4e990e6f, pillar null). Equal-temperament Hz + wavelength (343 m/s); programmatic octave chart; unit fixtures; no full Next build. Mongo assign; **indexable false**.

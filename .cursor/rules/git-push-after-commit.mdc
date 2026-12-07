@@ -1,34 +1,28 @@
 ---
-description: Cursor commits locally only — user syncs GitHub manually (no auto-push)
+description: Cursor auto-pushes once after delivery commits — single try, no network retry
 alwaysApply: true
 ---
 
-# Local commits only — no GitHub sync (Cursor)
+# Auto-push after commits (Cursor) — one try only
 
-Cursor **creates git commits** when the task requires delivery commits. Cursor does **not** push, fetch-for-push, or otherwise sync those commits to GitHub. The human operator publishes to the remote manually.
+Cursor **creates git commits** when the task requires delivery commits, then **pushes once** to the tracked remote branch.
 
 ## Mandatory sequence
 
-Whenever you run `git commit` (single commit, merge commit, or any of the five ADR-019 calculator commits):
+Whenever you finish the delivery commits for a task (including the three ADR-019 calculator commits, or a single non-calculator commit):
 
-1. Confirm the commit succeeded (`git status` / `git log -1`).
-2. **Stop.** Do **not** run `git push`, `git push -u`, or any equivalent.
-3. Report the local commit hash(es) and branch name so the user can sync manually.
-4. Optional read-only: you may note whether the branch is ahead of the local tracking ref (`git status -sb`). Do **not** `git fetch` solely to prepare a push.
+1. Confirm the commit(s) succeeded (`git status` / `git log -1`).
+2. Run **one** push: `git push` (or `git push -u origin HEAD` only when upstream is missing).
+3. Report the commit hash(es), branch name, and push outcome.
+4. If that single push fails for network / connectivity / timeout / DNS / auth-transient reasons: **stop**. Report the error. **Do not retry.** Leave sync to the user.
 
 ## Locked
 
-- **Do not** push to GitHub after Cursor-created commits (including ADR-019 five-commit calculators).
-- **Do not** treat push as part of finishing a commit.
+- **One push attempt only** after a delivery. No second `git push`, no backoff loop, no “try again” for internet failures.
 - **Do not** force-push (`--force`, `--force-with-lease`) or rewrite shared history.
-- **Do not** stack “I’ll push for you” follow-ups unless the user **explicitly** asks to push in that request.
-- If the user explicitly asks to push in a message, then and only then: `git fetch`, fast-forward push only, never force-push, and report the result.
-
-## If the user asks about sync
-
-- Tell them the local commit hash(es) remain on the current branch until they push manually.
-- Do not invent remote delivery; local-only commits are expected under this rule.
+- Prefer a fast-forward push onto the existing upstream. Do not invent rebase/reset to force a publish.
+- Pushing secrets or unrelated files remains forbidden.
 
 ## Scope
 
-Applies to every Cursor-created commit on this repo (feature work, Brain docs, merges, fixes, calculator ADR-019 sequences). Does not authorize committing secrets or unrelated files.
+Applies to every Cursor-created delivery on this repo (feature work, Brain docs, merges, fixes, calculator ADR-019 sequences). Does not authorize committing secrets or unrelated files.
