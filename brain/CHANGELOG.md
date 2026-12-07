@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Music Interval Calculator
+
+Screenshot-first Everyday Life tool (MusicIntervalCalculator, slug music-interval-calculator, catalog 6af46f19a27d8d1d4e990e6c, pillar null). Diatonic number + semitone quality; enharmonic A1/m2 and A4/d5; compound intervals; piano keyboard; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Music Duration Calculator
 
 Screenshot-first Everyday Life tool (MusicDurationCalculator, slug music-duration-calculator, catalog 6af46f19a27d8d1d4e990e6b, pillar null). D=M×B×60/T with beat-unit-aware meters; tempo presets; staff diagram; session stored durations; unit fixtures; no full Next build. Mongo assign; **indexable false**.
