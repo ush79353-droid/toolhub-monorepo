@@ -1,4 +1,8 @@
-﻿## 2026-12-08 — Dog Chocolate Toxicity Calculator
+﻿## 2026-12-08 — Dog Crate Size Calculator
+
+Crate sizing (`DogCrateSizeCalculator`, `6af46f16a27d8d1d4e990999`): height/length + 5.1/7.6/10.2 cm clearance; original measurement SVG. Tests 3/3; active; **indexable false**. Local commits only.
+
+## 2026-12-08 — Dog Chocolate Toxicity Calculator
 
 Methylxanthine screen (`DogChocolateToxicityCalculator`, `6af46f16a27d8d1d4e9909b8`): Omni mg/g×g/kg; bands 15.01/34.02/45/55.01. Tests 3/3; active; **indexable false**. Local commits only.
 

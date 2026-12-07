@@ -1,4 +1,5 @@
-﻿> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: Dog Chocolate Toxicity. Dog Calorie Issued. Issued=3. **Pending 106**. Local commits only — no push.
+﻿> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: Dog Crate Size. Dog Calorie Issued. Issued=3. **Pending 105**. Local commits only — no push.
+> **2026-12-08 Dog Crate Size:** /tools/dog-crate-size-calculator — dim+clearance 5.1/7.6/10.2; pillar Dog Size; tests 3/3; active; **indexable false**.
 > **2026-12-08 Dog Chocolate Toxicity:** /tools/dog-chocolate-toxicity-calculator — Omni mg/g×g/kg; bands 15.01/34.02/45/55.01; tests 3/3; active; **indexable false**.
 > **2026-12-08 Dog Calorie:** Module `DogCalorieCalculator` registered; Mongo `[]` → Issued `OWNER_APPROVAL_REQUIRED`. Tests 3/3.
 > **2026-12-08 Dog BMI:** /tools/dog-bmi-calculator — (kg/0.45)/(cm/2.54) + 161 breed ranges; tests 3/3; active; **indexable false**.
