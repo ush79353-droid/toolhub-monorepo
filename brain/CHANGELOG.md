@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Delay and Reverb Calculator
+
+Screenshot-first Everyday Life tool (DelayAndReverbCalculator, slug delay-and-reverb-calculator, catalog 6af46f19a27d8d1d4e990e66, pillar null). Tempo-synced note/pre-delay/decay; dotted/triplet; compound pulse; presets as creative starts; Lint+unit (9); no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Chord Transposer
 
 Screenshot-first Everyday Life tool (ChordTransposer, slug chord-transposer, catalog 6af46f18a27d8d1d4e990cf1, pillar 6af451d5a27d8d1d4e98f9fc). Interval (0–12) or destination-key distance; up/down; reuses Chord Calculator formulas/spelling; Lint+unit (16); no full Next build. Mongo assign; **indexable false**.
