@@ -2379,6 +2379,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BenadrylDosageDogsCalculator,
     })),
   ),
+  BirdAgeCalculator: lazyTool(() =>
+    import('@/tools/calculators/bird-age/BirdAgeCalculator').then((mod) => ({
+      default: mod.BirdAgeCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,

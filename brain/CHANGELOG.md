@@ -1,3 +1,7 @@
+## 2026-12-08 — Bird Age Calculator
+
+Implemented `/tools/bird-age-calculator` (`BirdAgeCalculator`, `6af46f16a27d8d1d4e9909f4`): Omni species lifespan averages vs 72.6 human years; bidirectional; tests 2/2; active; **indexable false**. Local commits only — no push.
+
 ## 2026-12-08 — Benadryl Dosage Calculator for Dogs
 
 Implemented `/tools/benadryl-dosage-calculator-for-dogs` (`BenadrylDosageDogsCalculator`, `6af46f16a27d8d1d4e9909b3`): 2.2 mg/kg teaching dose; liquid 12.5 mg/5 mL + 25/12.5 mg tablet equivalents; vet warning; tests 2/2; active; **indexable false**. Local commits only — no push.

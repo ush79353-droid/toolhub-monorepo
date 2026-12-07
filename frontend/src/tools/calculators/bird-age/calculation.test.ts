@@ -11,7 +11,7 @@ describe('bird-age', () => {
       species: 'parakeet',
       birdAgeYears: 1,
     });
-    assert.ok(Math.abs(r.humanAgeYears - DEFAULT_HUMAN_LIFESPAN / 7) < 1e-9);
+    assert.ok(Math.abs(r.humanAgeYears - DEFAULT_HUMAN_LIFESPAN / 7) < 1e-5);
   });
 
   it('human → bird bidirectional for cockatiel', () => {

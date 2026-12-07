@@ -1,19 +1,14 @@
 ﻿# OMEGA Pending Continuous Development Checkpoint
 
 - **Updated:** 2026-12-08
-- **Mission:** Biology/Ecology Pending continuous drain — **CONTINUE; do not stop**
+- **Mission:** Biology/Ecology Pending continuous drain — **CONTINUE UNTIL Pending=0 & Progress=0**
 - **Initial Pending:** **141**
-- **Pending:** **135** (after Benadryl Dogs)
+- **Pending:** **134** (after Bird Age)
 - **Progress:** **0**
 - **Issued:** **1** (Square Yards — pre-existing)
-- **Completed this session (6):**
-  1. Allele Frequency — `AlleleFrequencyCalculator` — `6af46f16…09ea`
-  2. Animal Mortality Rate — `AnimalMortalityRateCalculator` — `6af46f16…0a1e`
-  3. Annealing Temperature — `AnnealingTemperatureCalculator` — `6af46f16…0a08`
-  4. Bacteria Growth → `generation-time-calculator` / `BacteriaGrowthCalculator` — `6af46f16…0a0c`
-  5. Basal Area — `BasalAreaCalculator` — `6af46f16…0a11`
-  6. Benadryl Dosage for Dogs — `BenadrylDosageDogsCalculator` — `6af46f16…09b3`
-- **Next Pending:** Biology Bird Age Calculator
-- **Git HEAD:** (after this reg commit)
-- **Policy:** local commits only — **no push / no fetch / no pull**
-- **Temp to delete at end:** `backend/src/scripts/_tmp-lookup-tool.ts`
+- **Completed this session (7):** Allele Frequency · Animal Mortality · Annealing Temperature · Bacteria Growth/Generation Time · Basal Area · Benadryl Dogs · Bird Age
+- **Last completed:** Bird Age (`BirdAgeCalculator`, `bird-age-calculator`, `6af46f16a27d8d1d4e9909f4`)
+- **Next Pending:** Biology Bulb Spacing Calculator
+- **Git policy:** local commits only — **do not push**
+- **Resume:** rescan Pending, claim next folder, continue ADR-019 triple commits + `tool:assign --set-active` (preserve indexable)
+- **Temp:** `backend/src/scripts/_tmp-lookup-tool.ts` — delete at mission end
