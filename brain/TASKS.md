@@ -1,6 +1,7 @@
 ﻿
 - [ ] **Follow-up:** Interactive browser QA for 53 Completed tools → re-classify VERIFIED_PERFECT → archive to `Tools/Archive/Perfectly_Developed/` (see `OMEGA-COMPLETED-FINAL-AUDIT-REPORT.md`).
 - [ ] Drain construction `Tools/Pending` batch (70 at session start) — continuous development until Pending=0.
+- [x] 2026-12-07 Rebar Calculator (`RebarCalculator`, `rebar-calculator`, `6af46f16a27d8d1d4e990a4c`) — Omni 125.68/21/252; tests 2/2; active; indexable false.
 - [x] 2026-12-07 Privacy Fence Calculator (`PrivacyFenceCalculator`, `privacy-fence-calculator`, `6af46f16a27d8d1d4e990a31`) — Omni posts/rails/pickets; tests 2/2; Fence pillar; active; indexable false.
 - [x] 2026-12-07 Plate Weight Calculator (`PlateWeightCalculator`, `plate-weight-calculator`, `6af46f16a27d8d1d4e990a49`) — silver 10500; lead 108.864; tests 2/2; active; indexable false.
 - [x] 2026-12-07 Pipe Weight Quiz (`PipeWeightQuizCalculator`) — module+registry done; **ISSUED** no Mongo catalog ID.

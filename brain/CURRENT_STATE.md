@@ -1,4 +1,5 @@
-﻿> **2026-12-07 Privacy Fence:** `PrivacyFenceCalculator` / `privacy-fence-calculator` (`6af46f16a27d8d1d4e990a31`). Omni posts=ceil(L/s)+1; FAQ 8 m/2 m → 5 posts; tests 2/2; Fence pillar; active; indexable false. Pending 24 (Rebar next).
+﻿> **2026-12-07 Rebar:** `RebarCalculator` / `rebar-calculator` (`6af46f16a27d8d1d4e990a4c`). Omni 6×4→125.68 m / 21 pcs / 252 PKR; tests 2/2; active; indexable false. Pending 22 (Rectangle Fence Perimeter next).
+> **2026-12-07 Privacy Fence:** `PrivacyFenceCalculator` / `privacy-fence-calculator` (`6af46f16a27d8d1d4e990a31`). Omni posts=ceil(L/s)+1; FAQ 8 m/2 m → 5 posts; tests 2/2; Fence pillar; active; indexable false. Pending 24 (Rebar next).
 > **2026-12-07 Plate Weight:** `PlateWeightCalculator` / `plate-weight-calculator` (`6af46f16a27d8d1d4e990a49`). silver 10500; lead 108.864; tests 2/2; active; indexable false.
 > **2026-12-07 Pipe Weight Quiz:** `PipeWeightQuizCalculator` implemented+registered; **ISSUED** — no Mongo catalog row for assign. Pending 25 (Plate Weight next). Issued=2.
 > **2026-12-07 Pipe Weight:** `PipeWeightCalculator` / `pipe-weight-calculator` (`6af46f16a27d8d1d4e990a48`). mild steel 7.88; Omni 221.95; tests 2/2; active; indexable false. Pending 26 (Pipe Weight Quiz next).
