@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Music Duration Calculator
+
+Screenshot-first Everyday Life tool (MusicDurationCalculator, slug music-duration-calculator, catalog 6af46f19a27d8d1d4e990e6b, pillar null). D=M×B×60/T with beat-unit-aware meters; tempo presets; staff diagram; session stored durations; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Key Signature Calculator
 
 Screenshot-first Everyday Life tool (KeySignatureCalculator, slug key-signature-calculator, catalog 6af46f19a27d8d1d4e990e6a, pillar null). 15 major/minor spellings; accidental order; relative/parallel/enharmonic modes; treble staff SVG + interactive circle of fifths; tables + FAQs; unit fixtures; no full Next build. Mongo assign; **indexable false**.
