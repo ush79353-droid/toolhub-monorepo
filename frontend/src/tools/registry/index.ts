@@ -6618,6 +6618,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CountersinkDepthCalculator,
     })),
   ),
+  CrushedStoneCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/crushed-stone/CrushedStoneCalculator'
+    ).then((mod) => ({
+      default: mod.CrushedStoneCalculator,
+    })),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'

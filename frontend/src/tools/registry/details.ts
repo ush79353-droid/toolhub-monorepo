@@ -1747,6 +1747,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/concrete-weight/detail'),
   CountersinkDepthCalculator: () =>
     import('@/tools/calculators/countersink-depth/detail'),
+  CrushedStoneCalculator: () =>
+    import('@/tools/calculators/crushed-stone/detail'),
   PartiallyAmortizedLoanCalculator: () =>
     import('@/tools/calculators/partially-amortized-loan/detail'),
   PaydayLoanCalculator: () =>
