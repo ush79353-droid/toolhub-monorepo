@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Crop Factor Calculator
+
+Screenshot-first Everyday Life tool (CropFactorCalculator, slug crop-factor-calculator, catalog 6af46f19a27d8d1d4e990e0a, pillar null). Sensor presets/custom; diagonal CF; equivalent FL + reverse; H/V crop; DOF-eq aperture; SVG sensor overlay; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Contrast Ratio Calculator
 
 Screenshot-first Everyday Life tool (ContrastRatioCalculator, slug contrast-ratio-calculator, catalog 6af46f19a27d8d1d4e990e09, pillar null). WCAG relative luminance + CR; AA/AAA text & 1.4.11 UI; HEX/RGB sync; unit fixtures; no full Next build. Mongo assign; **indexable false**.

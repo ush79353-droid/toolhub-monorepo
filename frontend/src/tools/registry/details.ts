@@ -1881,6 +1881,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/camera-fov/detail'),
   ContrastRatioCalculator: () =>
     import('@/tools/calculators/contrast-ratio/detail'),
+  CropFactorCalculator: () =>
+    import('@/tools/calculators/crop-factor/detail'),
   CdCalculator: () => import('@/tools/calculators/cd/detail'),
   CapitalGainsYieldCalculator: () =>
     import('@/tools/calculators/capital-gains-yield/detail'),

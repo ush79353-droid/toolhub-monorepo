@@ -1199,6 +1199,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'BlinkFreePhotoCalculator',
   'CameraFieldOfViewCalculator',
   'ContrastRatioCalculator',
+  'CropFactorCalculator',
   'CdCalculator',
   'CompoundInterestCalculator',
   'DiscountedCashFlowCalculator',

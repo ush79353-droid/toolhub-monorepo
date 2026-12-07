@@ -7001,6 +7001,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ContrastRatioCalculator,
     })),
   ),
+  CropFactorCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/crop-factor/CropFactorCalculator'
+    ).then((mod) => ({
+      default: mod.CropFactorCalculator,
+    })),
+  ),
   CdCalculator: lazyTool(() =>
     import('@/tools/calculators/cd/CdCalculator').then((mod) => ({
       default: mod.CdCalculator,
