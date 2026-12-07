@@ -1,3 +1,7 @@
+## 2026-12-07 — Size To Weight Rectangular Cuboid
+
+Implemented `/tools/size-to-weight-calculator-rectangular-box` (`SizeToWeightRectangularCuboidCalculator`, `6af46f17a27d8d1d4e990abc`); Omni ρV cuboid mass; tests 3/3; active; **indexable false**. Pending continuous batch 44/54.
+
 ## 2026-12-07 — Round Pool Volume Calculator
 
 Implemented `/tools/round-pool-volume-calculator` (`RoundPoolVolumeCalculator`, `6af46f17a27d8d1d4e990ab7`); Omni round/oval fill litres; tests 3/3; active; **indexable false**. Pending continuous batch 43/54.
