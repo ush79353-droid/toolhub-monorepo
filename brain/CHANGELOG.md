@@ -1,4 +1,8 @@
-﻿## 2026-12-07 — Rock Calculator
+﻿## 2026-12-07 — Rolling Offset Calculator
+
+Implemented `/tools/rolling-offset-calculator` (`RollingOffsetCalculator`, catalog `6af46f16a27d8d1d4e990a51`): c=√(h²+v²); T=c/sinθ; R=c/tanθ; tests 2/2; active; **indexable false**. No FX.
+
+## 2026-12-07 — Rock Calculator
 
 Implemented `/tools/rock-calculator` (`RockCalculator`, catalog `6af46f16a27d8d1d4e990a50`): rectangular rock gravel ρ=1,800; optional waste; tests 2/2; active; **indexable false**. No FX.
 

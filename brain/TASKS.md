@@ -1,6 +1,7 @@
 ﻿
 - [ ] **Follow-up:** Interactive browser QA for 53 Completed tools → re-classify VERIFIED_PERFECT → archive to `Tools/Archive/Perfectly_Developed/` (see `OMEGA-COMPLETED-FINAL-AUDIT-REPORT.md`).
 - [ ] Drain construction `Tools/Pending` batch (70 at session start) — continuous development until Pending=0.
+- [x] 2026-12-07 Rolling Offset Calculator (`RollingOffsetCalculator`, `rolling-offset-calculator`, `6af46f16a27d8d1d4e990a51`) — Omni 45° sample; tests 2/2; active; indexable false.
 - [x] 2026-12-07 River Rock Calculator (`RiverRockCalculator`, `river-rock-calculator`, `6af46f16a27d8d1d4e990a4f`) — ρ=1425 + 5% waste; tests 2/2; active; indexable false.
 - [x] 2026-12-07 Rip Rap Calculator (`RipRapCalculator`, `rip-rap-calculator`, `6af46f16a27d8d1d4e990a4e`) — Isbash 9.442 cm; tests 3/3; active; indexable false.
 - [x] 2026-12-07 Retaining Wall Calculator (`RetainingWallCalculator`, `retaining-wall-calculator`, `6af46f16a27d8d1d4e990a4d`) — Omni 288/8.1; tests 2/2; active; indexable false.
