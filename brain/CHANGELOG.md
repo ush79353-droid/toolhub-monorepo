@@ -1,4 +1,8 @@
 ﻿
+## 2026-12-07 — Speaker Box Calculator
+
+Screenshot-first Everyday Life tool (SpeakerBoxCalculator, slug speaker-box-calculator, catalog 6af46f19a27d8d1d4e990e73, pillar null). Rectangular enclosure volume + assembly-aware panels; unit fixtures; no full Next build. Mongo assign; **indexable false**.
+
 ## 2026-12-07 — Semitone Calculator
 
 Screenshot-first Everyday Life tool (SemitoneCalculator, slug semitone-calculator, catalog 6af46f19a27d8d1d4e990e72, pillar null). Equal-temperament Hz→semitones/cents; signed intervals; unit fixtures; no full Next build. Mongo assign; **indexable false**.

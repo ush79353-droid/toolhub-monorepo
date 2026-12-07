@@ -1959,6 +1959,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   PulsePerMileCalculator: () =>
     import('@/tools/calculators/pulse-per-mile/detail'),
   RpmCalculator: () => import('@/tools/calculators/rpm/detail'),
+  SpeakerBoxCalculator: () =>
+    import('@/tools/calculators/speaker-box/detail'),
   SpeedCalculator: () => import('@/tools/calculators/speed/detail'),
   SpeedometerGearCalculator: () =>
     import('@/tools/calculators/speedometer-gear/detail'),

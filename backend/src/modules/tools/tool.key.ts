@@ -1221,6 +1221,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'NauticalMileCalculator',
   'PulsePerMileCalculator',
   'RpmCalculator',
+  'SpeakerBoxCalculator',
   'SpeedCalculator',
   'SpeedometerGearCalculator',
   'TeslaChargingCostCalculator',

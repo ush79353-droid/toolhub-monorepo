@@ -7269,6 +7269,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.RpmCalculator,
     })),
   ),
+  SpeakerBoxCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/speaker-box/SpeakerBoxCalculator'
+    ).then((mod) => ({
+      default: mod.SpeakerBoxCalculator,
+    })),
+  ),
   SpeedCalculator: lazyTool(() =>
     import('@/tools/calculators/speed/SpeedCalculator').then((mod) => ({
       default: mod.SpeedCalculator,
