@@ -1,3 +1,7 @@
+## 2026-12-07 — Roof Pitch Calculator
+
+Implemented `/tools/roof-pitch-calculator` (`RoofPitchCalculator`, `6af46f17a27d8d1d4e990aad`); Omni linked rise/run/rafter/deg/%/x:12; tests 3/3; active; **indexable false**. Pending continuous batch 39/54.
+
 ## 2026-12-07 — Road Base Calculator
 
 Implemented `/tools/road-base-calculator` (`RoadBaseCalculator`, `6af46f17a27d8d1d4e990ac3`); Omni 1430 kg/m³ gravel + compression + PKR; tests 3/3; active; **indexable false**. Pending continuous batch 38/54.
