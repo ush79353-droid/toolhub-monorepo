@@ -2587,6 +2587,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  DogLifeExpectancyCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/dog-life-expectancy/DogLifeExpectancyCalculator'
+    ).then((mod) => ({
+      default: mod.DogLifeExpectancyCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
