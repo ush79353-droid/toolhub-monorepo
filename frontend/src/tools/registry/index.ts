@@ -6625,6 +6625,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CrushedStoneCalculator,
     })),
   ),
+  CubicYardCalculator: lazyTool(() =>
+    import('@/tools/calculators/cubic-yard/CubicYardCalculator').then(
+      (mod) => ({
+        default: mod.CubicYardCalculator,
+      }),
+    ),
+  ),
   PartiallyAmortizedLoanCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/partially-amortized-loan/PartiallyAmortizedLoanCalculator'
