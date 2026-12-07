@@ -4,6 +4,8 @@
  * https://www.omnicalculator.com/biology/dog-harness-size
  */
 
+import type { DogHarnessSizeResult } from './types';
+
 export const SOURCE_NOTE =
   'Omni harness chart (weight lb ↔ chest girth in); displayed in kg/cm.';
 
@@ -83,8 +85,6 @@ export function getMaxGirthIn(weightLb: number): number {
   if (weightLb > 75) return 48;
   return 0;
 }
-
-import type { DogHarnessSizeResult } from './types';
 
 export function calculateDogHarnessSize(input: {
   weightKg: number;
