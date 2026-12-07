@@ -696,6 +696,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   DogSizeCalculator: () => import('@/tools/calculators/dog-size/detail'),
   DogSizeQuizCalculator: () =>
     import('@/tools/calculators/dog-size-quiz/detail'),
+  DogWaterIntakeCalculator: () =>
+    import('@/tools/calculators/dog-water-intake/detail'),
   FeetToInchesCalculator: () => import('@/tools/calculators/feet-to-inches/detail'),
   AcresToSquareMilesCalculator: () => import('@/tools/calculators/acres-to-square-miles/detail'),
   HeightInInchesCalculator: () => import('@/tools/calculators/height-in-inches/detail'),
