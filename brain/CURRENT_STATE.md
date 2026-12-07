@@ -1,4 +1,5 @@
-﻿> **2026-12-07 River Rock:** `RiverRockCalculator` / `river-rock-calculator` (`6af46f16a27d8d1d4e990a4f`). ρ=1425; 0.63 m³ / 0.898 t; tests 2/2; active; indexable false. Pending 18 (Rock next).
+﻿> **2026-12-07 Rock:** `RockCalculator` / `rock-calculator` (`6af46f16a27d8d1d4e990a50`). ρ=1800; 0.8 m³ / 1.44 t; tests 2/2; active; indexable false. Pending 17 (Rolling Offset next).
+> **2026-12-07 River Rock:** `RiverRockCalculator` / `river-rock-calculator` (`6af46f16a27d8d1d4e990a4f`). ρ=1425; 0.63 m³ / 0.898 t; tests 2/2; active; indexable false. Pending 18 (Rock next).
 > **2026-12-07 Rip Rap:** `RipRapCalculator` / `rip-rap-calculator` (`6af46f16a27d8d1d4e990a4e`). Isbash D50≈9.442 cm; tests 3/3; active; indexable false. Pending 19 (River Rock next).
 > **2026-12-07 Retaining Wall:** `RetainingWallCalculator` / `retaining-wall-calculator` (`6af46f16a27d8d1d4e990a4d`). Omni 288 blocks / 8.1 m³; tests 2/2; active; indexable false. Pending 20 (Rip Rap next).
 > **2026-12-07 Rebar:** `RebarCalculator` / `rebar-calculator` (`6af46f16a27d8d1d4e990a4c`). Omni 6×4→125.68 m / 21 pcs / 252 PKR; tests 2/2; active; indexable false. Pending 22 (Rectangle Fence Perimeter next).

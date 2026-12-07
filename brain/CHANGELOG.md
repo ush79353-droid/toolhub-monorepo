@@ -1,4 +1,8 @@
-﻿## 2026-12-07 — River Rock Calculator
+﻿## 2026-12-07 — Rock Calculator
+
+Implemented `/tools/rock-calculator` (`RockCalculator`, catalog `6af46f16a27d8d1d4e990a50`): rectangular rock gravel ρ=1,800; optional waste; tests 2/2; active; **indexable false**. No FX.
+
+## 2026-12-07 — River Rock Calculator
 
 Implemented `/tools/river-rock-calculator` (`RiverRockCalculator`, catalog `6af46f16a27d8d1d4e990a4f`): waste-adjusted volume × 1,425 kg/m³; tests 2/2; active; **indexable false**. No FX.
 
