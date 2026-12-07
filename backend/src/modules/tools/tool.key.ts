@@ -360,6 +360,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'AnnealingTemperatureCalculator',
   'BacteriaGrowthCalculator',
   'BasalAreaCalculator',
+  'BenadrylDosageCatsCalculator',
   'BenadrylDosageDogsCalculator',
   'BirdAgeCalculator',
   'BulbSpacingCalculator',

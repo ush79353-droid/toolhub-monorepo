@@ -1,5 +1,7 @@
-> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141** → developing serially. Last completed: Cat Age (`CatAgeCalculator`). Cat Age Quiz → **Issued** (no Mongo). **Pending 131**. Next: Cat Benadryl Dosage. Local commits only — no push.
+> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141** → developing serially. Last completed: Cat Benadryl (`BenadrylDosageCatsCalculator`, `6af46f16a27d8d1d4e9909d5`, indexable false). Cat Age Quiz → **Issued**. **Pending 130**. Next: Cat BMI. Local commits only — no push.
+> **2026-12-08 Cat Benadryl Dosage:** `/tools/cat-benadryl-dosage-calculator` — 1 mg/lb; liquid 12.4 mg/5 mL; tests 4/4; active; **indexable false**.
 > **2026-12-08 Cat Age Quiz:** Module `QuizCatAgeCalculator` registered; Mongo `[]` → Issued `OWNER_APPROVAL_REQUIRED`. Tests 3/3.
+
 > **2026-12-08 Cat Age:** `/tools/cat-age-calculator` (`CatAgeCalculator`, `6af46f16a27d8d1d4e9909d4`). Piecewise chart; tests 2/2; active; **indexable false**.
 > **2026-12-08 Bulb Spacing:** `/tools/bulb-spacing-calculator` (`BulbSpacingCalculator`, `6af46f16a27d8d1d4e99099d`). Rect/tri grids; tests 3/3; active; **indexable false**.
 > **2026-12-08 Bird Age:** `/tools/bird-age-calculator` (`BirdAgeCalculator`, `6af46f16a27d8d1d4e9909f4`). Lifespan proportion; tests 2/2; active; **indexable false**.

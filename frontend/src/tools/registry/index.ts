@@ -2372,6 +2372,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BasalAreaCalculator,
     })),
   ),
+  BenadrylDosageCatsCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/benadryl-dosage-cats/BenadrylDosageCatsCalculator'
+    ).then((mod) => ({
+      default: mod.BenadrylDosageCatsCalculator,
+    })),
+  ),
   BenadrylDosageDogsCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/benadryl-dosage-dogs/BenadrylDosageDogsCalculator'

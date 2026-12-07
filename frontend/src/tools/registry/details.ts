@@ -626,6 +626,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   BacteriaGrowthCalculator: () =>
     import('@/tools/calculators/bacteria-growth/detail'),
   BasalAreaCalculator: () => import('@/tools/calculators/basal-area/detail'),
+  BenadrylDosageCatsCalculator: () =>
+    import('@/tools/calculators/benadryl-dosage-cats/detail'),
   BenadrylDosageDogsCalculator: () =>
     import('@/tools/calculators/benadryl-dosage-dogs/detail'),
   BirdAgeCalculator: () => import('@/tools/calculators/bird-age/detail'),
