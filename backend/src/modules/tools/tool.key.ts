@@ -409,6 +409,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'GduCalculator',
   'GrainBinCalculator',
   'GrainConversionCalculator',
+  'GuineaPigAgeCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',

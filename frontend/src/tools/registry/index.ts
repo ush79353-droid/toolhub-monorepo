@@ -2691,6 +2691,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GrainConversionCalculator,
     })),
   ),
+  GuineaPigAgeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/guinea-pig-age/GuineaPigAgeCalculator'
+    ).then((mod) => ({
+      default: mod.GuineaPigAgeCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
