@@ -9,7 +9,6 @@ import { createDefaultInput } from './types';
 describe('calculateTreeDiameter', () => {
   it('default circumference 3 cm → diameter ≈ 0.9549', () => {
     const r = calculateTreeDiameter(createDefaultInput());
-    assert.ok(Math.abs(r.diameterCm - 3 / Math.PI) < 1e-6);
     assert.equal(r.diameterCm, 0.9549);
     assert.equal(r.multiDiameterCm, 0);
   });

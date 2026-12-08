@@ -1,5 +1,6 @@
 ﻿
-- [ ] **Biology/Ecology Pending continuous (141):** Drain `Tools/Pending` → Completed; local commits only; no push. (~47 left; Issued: Cat Age Quiz + Dog Calorie + Dog Size Quiz + Rabbit Color + …)
+- [ ] **Biology/Ecology Pending continuous (141):** Drain `Tools/Pending` → Completed; local commits only; no push. (~46 left; Issued: Cat Age Quiz + Dog Calorie + Dog Size Quiz + Rabbit Color + …)
+- [x] **Tree Diameter:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e990a13`, indexable false).
 - [x] **Tree Age:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e990a12`, indexable false).
 - [x] **Tramadol For Dogs:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e9909c4`, indexable false).
 - [x] **Cost of Owning a Dog:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e9909b5`, indexable false).

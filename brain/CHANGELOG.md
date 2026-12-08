@@ -1,4 +1,8 @@
-﻿## 2026-12-08 — Tree Age Calculator
+﻿## 2026-12-08 — Tree Diameter Calculator
+
+DBH from circumference (`TreeDiameterCalculator`, `6af46f16a27d8d1d4e990a13`): Omni c/π, multi √Σdi², DUB. Tests 4/4; active; **indexable false**. Local commits only.
+
+## 2026-12-08 — Tree Age Calculator
 
 Tree age estimate (`TreeAgeCalculator`, `6af46f16a27d8d1d4e990a12`): Omni DBH(inches)×species growth factor; C/π. Tests 4/4; active; **indexable false**. Local commits only.
 

@@ -9027,6 +9027,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TreeAgeCalculator,
     })),
   ),
+  TreeDiameterCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/tree-diameter/TreeDiameterCalculator'
+    ).then((mod) => ({
+      default: mod.TreeDiameterCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'
