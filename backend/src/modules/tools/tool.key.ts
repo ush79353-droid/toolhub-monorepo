@@ -414,6 +414,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'HamsterAgeCalculator',
   'HardyWeinbergEquilibriumCalculator',
   'HorseGestationCalculator',
+  'HorseWeightCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',

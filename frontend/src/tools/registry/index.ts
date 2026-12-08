@@ -2726,6 +2726,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HorseGestationCalculator,
     })),
   ),
+  HorseWeightCalculator: lazyTool(() =>
+    import('@/tools/calculators/horse-weight/HorseWeightCalculator').then(
+      (mod) => ({
+        default: mod.HorseWeightCalculator,
+      }),
+    ),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
