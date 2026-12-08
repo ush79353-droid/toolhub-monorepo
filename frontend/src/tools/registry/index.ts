@@ -405,6 +405,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GradeCalculator,
     })),
   ),
+  GradeCurveCalculator: lazyTool(() =>
+    import('@/tools/calculators/grade-curve/GradeCurveCalculator').then(
+      (mod) => ({
+        default: mod.GradeCurveCalculator,
+      }),
+    ),
+  ),
   FreeTestosteroneCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/free-testosterone/FreeTestosteroneCalculator'

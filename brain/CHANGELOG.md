@@ -1,3 +1,7 @@
+## 2026-12-08 — Grade Curve Calculator
+
+Implemented `/tools/grade-curve-calculator` (`GradeCurveCalculator`, `6af46f18a27d8d1d4e990ce4`, pillar `6af451d4a27d8d1d4e98f9fa`): linear/ratios/bell/square-root methods; highest/fixed/target-mean rescale; ≤30 students; no silent clamp over max; fixtures linear 33.33/66.67, ratio 80, √80; active; **indexable false**.
+
 ## 2026-12-08 — Grade Calculator
 
 Implemented `/tools/grade-calculator` (`GradeCalculator`, `6af46f18a27d8d1d4e990ce2`, pillar `6af451d4a27d8d1d4e98f9fa`): percentage/weighted/points/letter/grade-points/target modes; custom letter bands & GP map; no silent weight renormalization; fixtures 85%, 88.25%, target 105%; active; **indexable false**.
