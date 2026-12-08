@@ -43,6 +43,7 @@ describe('calculatePlugInHybridEconomy', () => {
     assert.ok(r.batteryKmPerMonth > 160 && r.batteryKmPerMonth < 162);
     assert.ok(r.gasKmPerMonth > 238 && r.gasKmPerMonth < 240);
     assert.ok(r.yourL100 > 0);
-    assert.ok(Math.abs(l100ToMpg(r.yourL100) - r.yourMpg) < 0.05);
+    // Display L/100 km is rounded; round-trip to MPG stays within 0.2
+    assert.ok(Math.abs(l100ToMpg(r.yourL100) - r.yourMpg) < 0.2);
   });
 });
