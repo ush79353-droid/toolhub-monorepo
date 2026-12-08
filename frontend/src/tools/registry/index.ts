@@ -448,6 +448,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.OhmsLawCalculator,
     })),
   ),
+  ElectricityCalculator: lazyTool(() =>
+    import('@/tools/calculators/electricity/ElectricityCalculator').then(
+      (mod) => ({
+        default: mod.ElectricityCalculator,
+      }),
+    ),
+  ),
   GpaCalculator: lazyTool(() =>
     import('@/tools/calculators/gpa/GpaCalculator').then((mod) => ({
       default: mod.GpaCalculator,

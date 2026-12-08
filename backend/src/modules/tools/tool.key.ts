@@ -94,6 +94,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DewPointCalculator',
   'ResistorCalculator',
   'OhmsLawCalculator',
+  'ElectricityCalculator',
   'GraduationYearCalculator',
   'GwaCalculator',
   'HighSchoolGpaCalculator',

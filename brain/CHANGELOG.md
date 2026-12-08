@@ -1,3 +1,7 @@
+## 2026-12-08 — Electricity Calculator
+
+Implemented `/tools/electricity-calculator` (`ElectricityCalculator`, `6af46f19a27d8d1d4e990ec9`, pillar null): appliance presets + custom power (W/kW/mW); capacity %; usage periods; tariff × kWh costs (day/week/30-day month/365-day year); optional multi-appliance compare; denomination-only `CurrencySelect`; fixture 1000W·24h·$0.15→$108/mo; active; **indexable false**.
+
 ## 2026-12-08 — Ohms Law Calculator
 
 Implemented `/tools/ohms-law-calculator` (`OhmsLawCalculator`, `6af46f19a27d8d1d4e990ecb`, pillar null): enter any two of V/I/R/P; six combinations; SI unit conversion; circuit SVG + interactive formula wheel; fixtures 110V·0.2A→550Ω·22W and five other pairs; related Resistor Calculator link; active; **indexable false**.
