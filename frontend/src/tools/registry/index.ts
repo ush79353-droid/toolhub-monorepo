@@ -9223,6 +9223,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HandDryingFootprintCalculator,
     })),
   ),
+  HydroelectricPowerCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/hydroelectric-power/HydroelectricPowerCalculator'
+    ).then((mod) => ({
+      default: mod.HydroelectricPowerCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'

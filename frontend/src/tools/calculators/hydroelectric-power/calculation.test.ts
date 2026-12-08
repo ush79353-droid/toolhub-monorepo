@@ -1,0 +1,29 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import { calculateHydroelectricPower } from './calculation';
+import { createDefaultInput, GRAVITY, WATER_DENSITY } from './types';
+
+describe('calculateHydroelectricPower', () => {
+  it('default dam: P=ηρgHQ matches independent fixture', () => {
+    const eta = 0.4;
+    const Q = 20;
+    const H = 20;
+    const expectedKw =
+      Math.round(((eta * WATER_DENSITY * GRAVITY * H * Q) / 1000) * 1000) /
+      1000;
+    const r = calculateHydroelectricPower(createDefaultInput());
+    assert.equal(r.powerKw, expectedKw);
+    assert.equal(r.revenuePkrPerYear, Math.round(25 * expectedKw * 365 * 24));
+  });
+
+  it('links discharge from area × velocity when discharge empty', () => {
+    const r = calculateHydroelectricPower({
+      ...createDefaultInput(),
+      dischargeM3s: '',
+      areaM2: '5',
+      velocityMs: '2',
+      headM: '10',
+    });
+    assert.equal(r.dischargeM3s, 10);
+  });
+});

@@ -1523,6 +1523,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'FlightCarbonFootprintCalculator',
   'GlobalPlasticPolicyCalculator',
   'HandDryingFootprintCalculator',
+  'HydroelectricPowerCalculator',
   'TripleDiscountCalculator',
   'TurboSizeCalculator',
   'WheelHorsepowerCalculator',

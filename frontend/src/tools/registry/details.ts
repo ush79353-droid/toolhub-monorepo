@@ -2464,6 +2464,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/global-plastic-policy/detail'),
   HandDryingFootprintCalculator: () =>
     import('@/tools/calculators/hand-drying-footprint/detail'),
+  HydroelectricPowerCalculator: () =>
+    import('@/tools/calculators/hydroelectric-power/detail'),
   TripleDiscountCalculator: () =>
     import('@/tools/calculators/triple-discount/detail'),
   TurboSizeCalculator: () => import('@/tools/calculators/turbo-size/detail'),
