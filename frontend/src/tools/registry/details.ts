@@ -2295,6 +2295,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   FuelPumpCalculator: () =>
     import('@/tools/calculators/fuel-pump/detail'),
   GasCalculator: () => import('@/tools/calculators/gas/detail'),
+  GasMileageCalculator: () => import('@/tools/calculators/gas-mileage/detail'),
   GasOilRatioCalculator: () =>
     import('@/tools/calculators/gas-oil-ratio/detail'),
   GuitarStringTensionCalculator: () =>

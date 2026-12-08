@@ -8592,6 +8592,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GasCalculator,
     })),
   ),
+  GasMileageCalculator: lazyTool(() =>
+    import('@/tools/calculators/gas-mileage/GasMileageCalculator').then(
+      (mod) => ({
+        default: mod.GasMileageCalculator,
+      }),
+    ),
+  ),
   GasOilRatioCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/gas-oil-ratio/GasOilRatioCalculator'

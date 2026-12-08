@@ -1,3 +1,7 @@
+## 2026-12-08 — Gas Mileage Calculator
+
+Implemented `/tools/gas-mileage-calculator` (`GasMileageCalculator`, `6af46f18a27d8d1d4e990d07`, Gas pillar `6af451d5a27d8d1d4e98fa01`): US / Metric / Other unit tabs; odometer distance ÷ fuel; optional fuel cost; MPG ↔ L/100km conversions; improve-mileage tips; related Fuel Cost / Mileage / MPG / Gas links; fixtures 300 mi / 10 US gal → 30 MPG, 600 km / 50 L → 8.333 L/100km; active; **indexable false**.
+
 ## 2026-12-08 — Engine Horsepower Calculator
 
 Implemented `/tools/engine-horsepower-calculator` (`EngineHorsepowerCalculator`, `6af46f18a27d8d1d4e990d0c`, Horsepower pillar `6af451d6a27d8d1d4e98fa02`): independent ET + trap-speed panels; weight/time/speed unit conversion to lb·s·mph; formulas HP=W/(ET/5.825)³ and HP=W×(V/234)³; precautions + HP education; fixtures 5000 lb / 20 s → ≈123 HP, 5000 lb / 70 mph → ≈134 HP; active; **indexable false**.
