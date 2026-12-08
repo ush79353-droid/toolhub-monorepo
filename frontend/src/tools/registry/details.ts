@@ -318,6 +318,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   FfmiCalculator: () => import('@/tools/calculators/ffmi/detail'),
   FiberCalculator: () => import('@/tools/calculators/fiber/detail'),
   FishOilCalculator: () => import('@/tools/calculators/fish-oil/detail'),
+  FishOilDosageForCatsCalculator: () =>
+    import('@/tools/calculators/fish-oil-dosage-for-cats/detail'),
   FloridaOvertimeCalculator: () =>
     import('@/tools/calculators/florida-overtime/detail'),
   FreeWaterDeficitCalculator: () =>

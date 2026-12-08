@@ -1181,6 +1181,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.FishOilCalculator,
     })),
   ),
+  FishOilDosageForCatsCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/fish-oil-dosage-for-cats/FishOilDosageForCatsCalculator'
+    ).then((mod) => ({
+      default: mod.FishOilDosageForCatsCalculator,
+    })),
+  ),
   FloridaOvertimeCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/florida-overtime/FloridaOvertimeCalculator'

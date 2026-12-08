@@ -181,6 +181,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'FfmiCalculator',
   'FiberCalculator',
   'FishOilCalculator',
+  'FishOilDosageForCatsCalculator',
   'FloridaOvertimeCalculator',
   'FreeWaterDeficitCalculator',
   'FreshFrozenPlasmaDoseCalculator',
