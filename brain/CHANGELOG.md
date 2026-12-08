@@ -1,3 +1,7 @@
+## 2026-12-08 — Weight Calculator
+
+Implemented `/tools/weight-calculator` (`WeightCalculator`, `6af46f19a27d8d1d4e990ee6`, pillar null): from/to mass conversion via kg base; metric + imperial/US-UK + grain/dram/cwt + atomic mass unit + solar mass; swap + presets; Common Weight reference table; short history + metric examples; reuses Weight Converter kg factors; fixture 1 lb → 0.45359237 kg; active; **indexable false**.
+
 ## 2026-12-08 — Age to Birthday Calculator
 
 Implemented `/tools/age-to-birthday-calculator` (`AgeToBirthdayCalculator`, `6af46f18a27d8d1d4e990ce9`, Birthday pillar `6af451d4a27d8d1d4e98f9fb`): Age → Birthday and Birthday → Age modes; reference date (default today); optional hours/minutes; reuses Age Calculator calendar Y/M/D (Feb 29 → Mar 1 non-leap; month-end clamp); next birthday + totals; related Birthday / DOB / Birth Year / Birth from Death Date links; fixtures Dec 7 2026 − 25y6m15d → May 22 2001, DOB Jan 15 2000 → 26y10m22d; active; **indexable false**.

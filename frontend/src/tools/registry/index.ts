@@ -2854,6 +2854,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GramsToOuncesCalculator,
     })),
   ),
+  WeightCalculator: lazyTool(() =>
+    import('@/tools/calculators/weight-calculator/WeightCalculator').then((mod) => ({
+      default: mod.WeightCalculator,
+    })),
+  ),
   WeightConverter: lazyTool(() =>
     import('@/tools/calculators/weight-converter/WeightConverterCalculator').then((mod) => ({
       default: mod.WeightConverter,

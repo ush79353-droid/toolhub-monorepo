@@ -1,4 +1,5 @@
 
+- [x] **Weight Calculator:** UI + kg-base conversion engine/tests + registry + Mongo assign/activate (`6af46f19…0ee6`, pillar null, indexable false). Metric/imperial/scientific + solar mass; Common Weight table; fixture 1 lb → 0.45359237 kg.
 - [x] **Age to Birthday Calculator:** UI + two-way calendar engine/tests + registry + Mongo assign/activate (`6af46f18…0ce9`, Birthday pillar `…f9fb`, indexable false). Age↔Birthday; optional hours/minutes; fixtures 25y6m15d→2001-05-22 / 2000-01-15→26y10m22d.
 - [x] **Gas Mileage Calculator:** UI + US/Metric/Other engine/tests + registry + Mongo assign/activate (`6af46f18…0d07`, Gas pillar `…fa01`, indexable false). Odometer MPG/L/100km + optional cost; fixtures 30 MPG / 8.333 L/100km.
 - [x] **Engine Horsepower Calculator:** UI + ET/trap engines/tests + registry + Mongo assign/activate (`6af46f18…0d0c`, Horsepower pillar `…fa02`, indexable false). Dual panels; ≈123 HP / ≈134 HP fixtures.

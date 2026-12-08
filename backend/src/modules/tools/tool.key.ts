@@ -446,6 +446,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'GallonsToPoundsConverter',
   'VolumeConversion',
   'GramsToOuncesCalculator',
+  'WeightCalculator',
   'WeightConverter',
   'WeightGainCalculator',
   'WeightPercentileCalculator',
