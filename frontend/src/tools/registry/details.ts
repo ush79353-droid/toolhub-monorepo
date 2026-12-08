@@ -137,6 +137,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   MassCalculator: () => import('@/tools/calculators/mass/detail'),
   DensityCalculator: () =>
     import('@/tools/calculators/density-calculator/detail'),
+  DiceRoller: () => import('@/tools/calculators/dice-roller/detail'),
   GraduationYearCalculator: () =>
     import('@/tools/calculators/graduation-year/detail'),
   GwaCalculator: () => import('@/tools/calculators/gwa/detail'),

@@ -1,4 +1,5 @@
 
+- [x] **Dice Roller:** UI + crypto roll engine/tests + registry + Mongo assign/activate (`6af46f19…0d98`, pillar null, indexable false). Standard D6 + custom sides; animation; history/stats; shapes/FAQ; share/reset.
 - [x] **Golf Handicap Calculator:** UI + Course/Index WHS-subset engines/tests + registry + Mongo assign/activate (`6af46f19…0d9e`, pillar null, indexable false). Up to 20 rounds; pair 9-hole; PCC; differentials table; educational disclaimer (no soft/hard caps/ESR/NDB).
 - [x] **Love Calculator:** UI + deterministic name-hash engine/tests + registry + Mongo assign/activate (`6af46f19…0da4`, pillar null, indexable false). Progress ring; band messages; example table; share/copy/reset; entertainment-only.
 - [x] **Oscar Marathon Calculator:** UI + winners catalog + schedule engine/tests + registry + Mongo assign/activate (`6af46f19…0da7`, pillar null, indexable false). Accordion prefs; search/filter; breaks/meals; day packing; related Star Wars Marathon/Time/Hours/Sleep.

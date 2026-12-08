@@ -103,6 +103,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'MolarityCalculator',
   'MassCalculator',
   'DensityCalculator',
+  'DiceRoller',
   'GraduationYearCalculator',
   'GwaCalculator',
   'HighSchoolGpaCalculator',

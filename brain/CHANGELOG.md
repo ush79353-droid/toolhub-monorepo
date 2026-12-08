@@ -1,3 +1,7 @@
+## 2026-12-08 — Dice Roller
+
+Implemented `/tools/dice-roller` (`DiceRoller`, `6af46f19a27d8d1d4e990d98`, pillar null): standard virtual D6 (1–100, slider sync) with pip faces + shake animation (respects reduced motion); non-conventional sides 2–1000 with numbered result cards; unbiased ints via `crypto.getRandomValues` rejection sampling (injectable for tests; Math.random fallback only if crypto missing); totals/averages/min–max; session roll history; D6 + custom face statistics with bar chart; original SVG dice-shape cards; guide/FAQs; related Yes/No + Percentage; active; **indexable false**.
+
 ## 2026-12-08 — Golf Handicap Calculator
 
 Implemented `/tools/golf-handicap-calculator` (`GolfHandicapCalculator`, `6af46f19a27d8d1d4e990d9e`, pillar null): Course Handicap = HI×(Slope/113)+(CR−Par); Index via WHS score differentials + lowest-N table (3–20) with initial adjustments; up to 20 rounds; 18/9-hole (pair consecutive 9s); PCC; differential breakdown; educational article/FAQs; explicit non-support for soft/hard caps, ESR, NDB, expected second-nine; related Percentage/Average; fixture HI 10×121/113+(70−72)→9; SD (113/126)×(85−70.3)→13.2; active; **indexable false**.
