@@ -2472,6 +2472,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/meat-footprint/detail'),
   OlympicGamesSustainabilityCalculator: () =>
     import('@/tools/calculators/olympic-games-sustainability/detail'),
+  PassiveHouseSavingsCalculator: () =>
+    import('@/tools/calculators/passive-house-savings/detail'),
   TripleDiscountCalculator: () =>
     import('@/tools/calculators/triple-discount/detail'),
   TurboSizeCalculator: () => import('@/tools/calculators/turbo-size/detail'),

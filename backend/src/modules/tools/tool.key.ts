@@ -1527,6 +1527,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'KayaIdentityCalculator',
   'MeatFootprintCalculator',
   'OlympicGamesSustainabilityCalculator',
+  'PassiveHouseSavingsCalculator',
   'TripleDiscountCalculator',
   'TurboSizeCalculator',
   'WheelHorsepowerCalculator',

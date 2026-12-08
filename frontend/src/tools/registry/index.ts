@@ -9251,6 +9251,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.OlympicGamesSustainabilityCalculator,
     })),
   ),
+  PassiveHouseSavingsCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/passive-house-savings/PassiveHouseSavingsCalculator'
+    ).then((mod) => ({
+      default: mod.PassiveHouseSavingsCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'
