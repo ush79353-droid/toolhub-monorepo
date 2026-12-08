@@ -1,3 +1,7 @@
+## 2026-12-08 — Dew Point Calculator
+
+Implemented `/tools/dew-point-calculator` (`DewPointCalculator`, `6af46f19a27d8d1d4e990ea4`, pillar null): Magnus–Tetens three-variable solve (T+RH→Td, T+Td→RH, RH+Td→T); °C/°F; exactly-two-fields detection; fixture 20°C/65%→≈13.2°C; active; **indexable false**.
+
 ## 2026-12-08 — Heat Index Calculator
 
 Implemented `/tools/heat-index-calculator` (`HeatIndexCalculator`, `6af46f19a27d8d1d4e990ea6`, pillar null): NOAA/NWS Steadman + Rothfusz with humidity adjustments; RH mode and dew-point→Magnus RH mode; °C/°F; Caution–Extreme Danger bands; dynamic heat-index chart; active; **indexable false**.

@@ -91,6 +91,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'MorseCodeTranslator',
   'BtuCalculator',
   'HeatIndexCalculator',
+  'DewPointCalculator',
   'GraduationYearCalculator',
   'GwaCalculator',
   'HighSchoolGpaCalculator',

@@ -1,3 +1,4 @@
+> **2026-12-08 Dew Point Calculator:** `DewPointCalculator` / `dew-point-calculator` (`6af46f19…0ea4`) active + developed; **indexable false**; Magnus three-variable T/RH/Td; pillar null.
 > **2026-12-08 Heat Index Calculator:** `HeatIndexCalculator` / `heat-index-calculator` (`6af46f19…0ea6`) active + developed; **indexable false**; NOAA Rothfusz + Magnus dew-point RH; pillar null.
 > **2026-12-08 BTU Calculator:** `BtuCalculator` / `btu-calculator` (`6af46f19…0ec8`) active + developed; **indexable false**; AC + general BTU estimators; pillar null.
 > **2026-12-08 Roman Numeral Converter:** `/tools/roman-numeral-converter` (`6af46f19…0d82`) active + developed; **indexable false**; componentKey `RomanNumeralsConverter` (shared with `roman-numerals-converter`); pillar null.
