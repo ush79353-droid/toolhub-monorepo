@@ -1,3 +1,7 @@
+## 2026-12-08 — Hamming Distance Calculator
+
+Implemented `/tools/hamming-distance-calculator` (`HammingDistanceCalculator`, `6af46f19a27d8d1d4e990d6d`, pillar null): binary equal-length (≤16 bits, no pad) + decimal→binary equal-width pad; fixtures 1011101/1001001→2, 25/30→3, unequal length rejected; SVG diagrams; active; **indexable false**.
+
 ## 2026-12-08 — Volunteer Engagement Profile Calculator
 
 Implemented `/tools/volunteer-engagement-profile-calculator` (`VolunteerEngagementProfileCalculator`, `6af46f19a27d8d1d4e990e4a`, pillar null): five-question self-assessment; weighted score (exp 20% / act 25% / hours 25% / comm 10% / int 20%); profiles Emerging/Active/Engaged/Ambassador at 0–25/26–50/51–75/76–100; Other interest non-scoring; fixtures empty, all four bands, boundaries 25/26/50/51/75/76; active; **indexable false**.

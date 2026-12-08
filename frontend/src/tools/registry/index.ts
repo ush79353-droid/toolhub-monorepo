@@ -407,6 +407,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.VolunteerEngagementProfileCalculator,
     })),
   ),
+  HammingDistanceCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/hamming-distance/HammingDistanceCalculator'
+    ).then((mod) => ({
+      default: mod.HammingDistanceCalculator,
+    })),
+  ),
   GpaCalculator: lazyTool(() =>
     import('@/tools/calculators/gpa/GpaCalculator').then((mod) => ({
       default: mod.GpaCalculator,
