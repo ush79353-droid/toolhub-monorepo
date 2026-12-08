@@ -2488,6 +2488,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/solar-panel-wattage/detail'),
   TapWaterCalculator: () =>
     import('@/tools/calculators/tap-water/detail'),
+  TreeBenefitsCalculator: () =>
+    import('@/tools/calculators/tree-benefits/detail'),
   TripleDiscountCalculator: () =>
     import('@/tools/calculators/triple-discount/detail'),
   TurboSizeCalculator: () => import('@/tools/calculators/turbo-size/detail'),

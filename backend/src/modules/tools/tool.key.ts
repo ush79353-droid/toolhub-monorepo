@@ -1535,6 +1535,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'SolarPanelCalculator',
   'SolarPanelWattageCalculator',
   'TapWaterCalculator',
+  'TreeBenefitsCalculator',
   'TripleDiscountCalculator',
   'TurboSizeCalculator',
   'WheelHorsepowerCalculator',

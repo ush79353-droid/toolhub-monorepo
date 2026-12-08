@@ -9307,6 +9307,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TapWaterCalculator,
     })),
   ),
+  TreeBenefitsCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/tree-benefits/TreeBenefitsCalculator'
+    ).then((mod) => ({
+      default: mod.TreeBenefitsCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'
