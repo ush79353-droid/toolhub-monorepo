@@ -3,11 +3,11 @@
 - **Updated:** 2026-12-08
 - **Mission:** Biology/Ecology Pending continuous drain — NOT DONE — CONTINUE
 - **Initial Pending:** 141
-- **Pending:** 31
-- **Progress:** 1 — Ecology Books Vs Ebooks Calculator
-- **Completed:** 105
+- **Pending:** 30
+- **Progress:** 1 — Ecology Car Vs Bike Calculator
+- **Completed:** 106
 - **Issued:** 6
-- **Last completed/issued:** Benzoapyrene → Issued OWNER_APPROVAL_REQUIRED (no Mongo)
+- **Last completed:** Books vs e-Books (BooksVsEbooksCalculator, 6af46f16a27d8d1d4e9909fe)
 - **Git HEAD:** pending
 - **Branch:** development
 - **Temp keep until mission end:** backend/src/scripts/_tmp-lookup-tool.ts
@@ -15,7 +15,7 @@
 
 ## Resume NOW
 
-1. Finish Books Vs Ebooks in Progress, then continue until Pending=0 and Progress=0.
+1. Finish Car Vs Bike in Progress, then continue until Pending=0 and Progress=0.
 2. Do not ask the owner to say continue.
 3. Local commits only — never push/pull/fetch.
 

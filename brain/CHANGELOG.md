@@ -1,4 +1,7 @@
-﻿## 2026-12-08 — Benzoapyrene Calculator (Issued)
+﻿## 2026-12-08 — Books vs e-Books Calculator
+
+Books vs e-Books (BooksVsEbooksCalculator, `6af46f16a27d8d1d4e9909fe`): Omni LCA device/paper factors. Tests 2/2; active; **indexable false**. Local commits only.
+## 2026-12-08 — Benzoapyrene Calculator (Issued)
 
 Benzoapyrene (BenzoapyreneCalculator): Omni city table + exposure; tests 2/2. **Issued** — no Mongo catalog row (OWNER_APPROVAL_REQUIRED). Local commits only.
 ## 2026-12-08 — AI Water Footprint Calculator

@@ -9132,6 +9132,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BenzoapyreneCalculator,
     })),
   ),
+  BooksVsEbooksCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/books-vs-ebooks/BooksVsEbooksCalculator'
+    ).then((mod) => ({
+      default: mod.BooksVsEbooksCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'
