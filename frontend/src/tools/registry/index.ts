@@ -9202,6 +9202,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.FishMercuryCalculator,
     })),
   ),
+  FlightCarbonFootprintCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/flight-carbon-footprint/FlightCarbonFootprintCalculator'
+    ).then((mod) => ({
+      default: mod.FlightCarbonFootprintCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'

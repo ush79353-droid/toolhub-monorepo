@@ -1520,6 +1520,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DripFaucetCalculator',
   'EcoFriendlyBagsCalculator',
   'FishMercuryCalculator',
+  'FlightCarbonFootprintCalculator',
   'TripleDiscountCalculator',
   'TurboSizeCalculator',
   'WheelHorsepowerCalculator',
