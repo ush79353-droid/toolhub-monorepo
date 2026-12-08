@@ -2416,6 +2416,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   TreeAgeCalculator: () => import('@/tools/calculators/tree-age/detail'),
   TreeDiameterCalculator: () =>
     import('@/tools/calculators/tree-diameter/detail'),
+  TreeHeightCalculator: () => import('@/tools/calculators/tree-height/detail'),
   TripleDiscountCalculator: () =>
     import('@/tools/calculators/triple-discount/detail'),
   TurboSizeCalculator: () => import('@/tools/calculators/turbo-size/detail'),

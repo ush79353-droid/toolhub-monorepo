@@ -3,23 +3,23 @@
 - **Updated:** 2026-12-08
 - **Mission:** Biology/Ecology Pending continuous drain — NOT DONE — CONTINUE
 - **Initial Pending:** 141
-- **Pending:** 46
+- **Pending:** 45
 - **Progress:** 0
-- **Completed:** 92
+- **Completed:** 93
 - **Issued:** 5
-- **Last completed:** Tree Diameter (TreeDiameterCalculator, 6af46f16a27d8d1d4e990a13)
-- **Git HEAD:** see `git log -1` (local only — no push)
+- **Last completed:** Tree Height (TreeHeightCalculator, 6af46f16a27d8d1d4e990a14)
+- **Recent commits (local only — no push):** CostOfOwningADog · TramadolForDogs · TreeAge · TreeDiameter · TreeHeight
 - **Branch:** development
 - **Temp keep until mission end:** backend/src/scripts/_tmp-lookup-tool.ts
 - **Temporary files cleaned:** YES (repo); Omni scrapes in %TEMP%
 
 ## Next Pending
 
-**Biology Tree Height Calculator**
+**Biology Tree Leaves Calculator**
 
 ## Resume NOW
 
-1. Claim Tree Height and continue serially.
+1. Claim Tree Leaves and continue serially.
 2. Do not stop until Pending=0 and Progress=0.
 3. Do not ask the owner to say continue.
 

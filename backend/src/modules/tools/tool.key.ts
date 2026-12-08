@@ -1496,6 +1496,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'TramadolForDogsCalculator',
   'TreeAgeCalculator',
   'TreeDiameterCalculator',
+  'TreeHeightCalculator',
   'TripleDiscountCalculator',
   'TurboSizeCalculator',
   'WheelHorsepowerCalculator',
