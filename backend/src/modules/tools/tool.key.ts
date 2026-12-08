@@ -421,6 +421,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'LlamaCalculator',
   'LogReductionCalculator',
   'CatMetacamCalculator',
+  'MlvssCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',

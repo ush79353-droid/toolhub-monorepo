@@ -2771,6 +2771,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CatMetacamCalculator,
     })),
   ),
+  MlvssCalculator: lazyTool(() =>
+    import('@/tools/calculators/mlvss/MlvssCalculator').then((mod) => ({
+      default: mod.MlvssCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
