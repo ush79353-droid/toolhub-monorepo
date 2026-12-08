@@ -1,4 +1,5 @@
-﻿> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: Dog Life Expectancy. Dog Calorie Issued. Issued=3. **Pending ~100**. Local commits only — no push.
+﻿> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: Cost of Owning a Dog. Issued=5. **Pending ~49**. Local commits only — no push.
+> **2026-12-08 Cost of Owning a Dog:** /tools/cost-of-owning-a-dog-calculator — Omni size presets; medical+food+groom+equipment PKR; tests 5/5; active; **indexable false**.
 > **2026-12-08 Dog Life Expectancy:** /tools/dog-life-expectancy-calculator — Omni 201-breed chart; Great Dane 7–10; tests 3/3; active; **indexable false**.
 > **2026-12-08 Dog Heat Cycle:** /tools/dog-heat-cycle-calculator — Omni +18/+21, +152/+244, months×30.44; tests 3/3; active; **indexable false**.
 > **2026-12-08 Dog Harness Size:** /tools/dog-harness-size-calculator — Omni lb/in chart via kg/cm; tests 3/3; active; **indexable false**.

@@ -2502,6 +2502,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CornYieldCalculator,
     })),
   ),
+  CostOfOwningADogCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/cost-of-owning-a-dog/CostOfOwningADogCalculator'
+    ).then((mod) => ({
+      default: mod.CostOfOwningADogCalculator,
+    })),
+  ),
   CricketChirpThermometerCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/cricket-chirp-thermometer/CricketChirpThermometerCalculator'

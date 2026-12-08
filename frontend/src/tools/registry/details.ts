@@ -660,6 +660,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/co2-grow-room/detail'),
   CompostCalculator: () => import('@/tools/calculators/compost/detail'),
   CornYieldCalculator: () => import('@/tools/calculators/corn-yield/detail'),
+  CostOfOwningADogCalculator: () =>
+    import('@/tools/calculators/cost-of-owning-a-dog/detail'),
   CricketChirpThermometerCalculator: () =>
     import('@/tools/calculators/cricket-chirp-thermometer/detail'),
   DailyLightIntegralCalculator: () =>

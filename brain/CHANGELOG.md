@@ -1,4 +1,8 @@
-﻿## 2026-12-08 — Dog Harness Size Calculator
+﻿## 2026-12-08 — Cost of Owning a Dog Calculator
+
+Ownership cost estimate (`CostOfOwningADogCalculator`, `6af46f16a27d8d1d4e9909b5`): Omni size presets; medical+food+groom×visits+equipment in PKR. Tests 5/5; active; **indexable false**. Local commits only.
+
+## 2026-12-08 — Dog Harness Size Calculator
 
 Harness chart (`DogHarnessSizeCalculator`, `6af46f16a27d8d1d4e99099a`): Omni lb↔in piecewise via kg/cm I/O. Tests 3/3; active; **indexable false**. Local commits only.
 
