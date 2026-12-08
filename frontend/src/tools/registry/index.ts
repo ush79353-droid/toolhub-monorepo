@@ -414,6 +414,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HammingDistanceCalculator,
     })),
   ),
+  MorseCodeTranslator: lazyTool(() =>
+    import(
+      '@/tools/calculators/morse-code/MorseCodeTranslator'
+    ).then((mod) => ({
+      default: mod.MorseCodeTranslator,
+    })),
+  ),
   GpaCalculator: lazyTool(() =>
     import('@/tools/calculators/gpa/GpaCalculator').then((mod) => ({
       default: mod.GpaCalculator,

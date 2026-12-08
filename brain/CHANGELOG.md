@@ -1,3 +1,7 @@
+## 2026-12-08 — Morse Code Translator
+
+Implemented `/tools/morse-code-translator` (`MorseCodeTranslator`, `6af46f19a27d8d1d4e990d75`, pillar null): International Morse English↔Morse; letters/digits/punctuation; live translation; Web Audio play/pause/stop with Slow/Normal/Fast unit timing; fixtures SOS, HELLO WORLD round-trip, numbers, punctuation, invalid rejection; active; **indexable false**.
+
 ## 2026-12-08 — Hamming Distance Calculator
 
 Implemented `/tools/hamming-distance-calculator` (`HammingDistanceCalculator`, `6af46f19a27d8d1d4e990d6d`, pillar null): binary equal-length (≤16 bits, no pad) + decimal→binary equal-width pad; fixtures 1011101/1001001→2, 25/30→3, unequal length rejected; SVG diagrams; active; **indexable false**.

@@ -1,4 +1,5 @@
 
+- [x] **Morse Code Translator:** UI + engine/audio/tests + registry + Mongo assign/activate (`6af46f19…0d75`, pillar null, indexable false). International Morse English↔Morse + Web Audio playback.
 - [x] **Hamming Distance Calculator:** UI + engine/tests + registry + Mongo assign/activate (`6af46f19…0d6d`, pillar null, indexable false). Binary/decimal Hamming distance.
 - [x] **Volunteer Engagement Profile Calculator:** UI + engine/tests + registry + Mongo assign/activate (`6af46f19…0e4a`, pillar null, indexable false). Five-question weighted 0–100 self-assessment.
 - [x] **Test Grade Calculator:** UI + engine/tests + registry + Mongo assign/activate (`6af46f18…0ce6`, Grade pillar, indexable false). Total/wrong → % + configurable letter scale.
