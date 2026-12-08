@@ -2155,6 +2155,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   ProjectorCalculator: () => import('@/tools/calculators/projector/detail'),
   ResolutionScaleCalculator: () =>
     import('@/tools/calculators/resolution-scale/detail'),
+  ScreenSizeCalculator: () => import('@/tools/calculators/screen-size/detail'),
   CdCalculator: () => import('@/tools/calculators/cd/detail'),
   CapitalGainsYieldCalculator: () =>
     import('@/tools/calculators/capital-gains-yield/detail'),
