@@ -9174,6 +9174,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.Covid19WasteCalculator,
     })),
   ),
+  CryptocurrencyFootprintCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/cryptocurrency-footprint/CryptocurrencyFootprintCalculator'
+    ).then((mod) => ({
+      default: mod.CryptocurrencyFootprintCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'

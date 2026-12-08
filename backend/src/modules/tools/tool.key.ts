@@ -1516,6 +1516,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'CigaretteButtsCalculator',
   'Co2BreathingEmissionCalculator',
   'Covid19WasteCalculator',
+  'CryptocurrencyFootprintCalculator',
   'TripleDiscountCalculator',
   'TurboSizeCalculator',
   'WheelHorsepowerCalculator',
