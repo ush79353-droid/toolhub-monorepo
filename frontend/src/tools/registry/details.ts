@@ -2456,6 +2456,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/drip-faucet/detail'),
   EcoFriendlyBagsCalculator: () =>
     import('@/tools/calculators/eco-friendly-bags/detail'),
+  FishMercuryCalculator: () =>
+    import('@/tools/calculators/fish-mercury/detail'),
   TripleDiscountCalculator: () =>
     import('@/tools/calculators/triple-discount/detail'),
   TurboSizeCalculator: () => import('@/tools/calculators/turbo-size/detail'),

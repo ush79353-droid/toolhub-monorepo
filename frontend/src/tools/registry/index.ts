@@ -9195,6 +9195,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.EcoFriendlyBagsCalculator,
     })),
   ),
+  FishMercuryCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/fish-mercury/FishMercuryCalculator'
+    ).then((mod) => ({
+      default: mod.FishMercuryCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'
