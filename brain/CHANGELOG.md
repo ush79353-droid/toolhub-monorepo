@@ -1,3 +1,7 @@
+## 2026-12-08 — High School GPA Calculator
+
+Implemented `/tools/high-school-gpa-calculator` (`HighSchoolGpaCalculator`, `6af46f18a27d8d1d4e990cfa`, pillar `6af451d5a27d8d1d4e98f9fe`): unweighted/weighted/custom methods; 4.0/4.3/percent/custom scales; Regular/Honors/AP/IB/Custom types with configurable bonuses (defaults +0.5/+1.0); never applies bonuses in unweighted mode; fixtures A/B/C→3.00, credits 3.75, weighted AP 4.00; active; **indexable false**.
+
 ## 2026-12-08 — GWA Calculator – General Weighted Average
 
 Implemented `/tools/gwa-calculator-general-weighted-average` (`GwaCalculator`, `6af46f19a27d8d1d4e990e45`, pillar null): GWA = Σ(grade × units) / Σ(units); grading systems 1.00–5.00, percentage, letter A–F, plus/minus letters (illustrative maps); dynamic courses ≤30; breakdown panel; fixtures 14/8→1.75, equal units 2.00, 4+2→1.33; active; **indexable false**.

@@ -424,6 +424,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GwaCalculator,
     })),
   ),
+  HighSchoolGpaCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/high-school-gpa/HighSchoolGpaCalculator'
+    ).then((mod) => ({
+      default: mod.HighSchoolGpaCalculator,
+    })),
+  ),
   FreeTestosteroneCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/free-testosterone/FreeTestosteroneCalculator'

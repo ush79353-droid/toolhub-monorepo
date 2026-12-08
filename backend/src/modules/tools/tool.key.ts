@@ -86,6 +86,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'GradeCurveCalculator',
   'GraduationYearCalculator',
   'GwaCalculator',
+  'HighSchoolGpaCalculator',
   'GlycemicIndexCalculator',
   'GlycemicLoadCalculator',
   'HomaIrCalculator',
