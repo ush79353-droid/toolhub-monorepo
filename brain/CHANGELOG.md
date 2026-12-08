@@ -1,4 +1,7 @@
-﻿## 2026-12-08 — Water Potential Calculator
+﻿## 2026-12-08 — Water Soluble Fertilizer Calculator
+
+Water-soluble fertilizer (WaterSolubleFertilizerCalculator, `6af46f16a27d8d1d4e9909b2`): Omni presets + P₂O₅/K₂O conversion + ppm rate. Tests 3/3; active; **indexable false**. Local commits only.
+## 2026-12-08 — Water Potential Calculator
 
 Water potential (WaterPotentialCalculator, `6af46f16a27d8d1d4e9909b1`): Omni Ψ sum; negatives allowed. Tests 2/2; active; **indexable false**. Local commits only.
 ## 2026-12-08 — Wastewater Calculator

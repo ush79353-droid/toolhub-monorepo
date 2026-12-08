@@ -9111,6 +9111,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.WaterPotentialCalculator,
     })),
   ),
+  WaterSolubleFertilizerCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/water-soluble-fertilizer/WaterSolubleFertilizerCalculator'
+    ).then((mod) => ({
+      default: mod.WaterSolubleFertilizerCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'

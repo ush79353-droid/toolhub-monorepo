@@ -3,11 +3,11 @@
 - **Updated:** 2026-12-08
 - **Mission:** Biology/Ecology Pending continuous drain — NOT DONE — CONTINUE
 - **Initial Pending:** 141
-- **Pending:** 34
-- **Progress:** 1 — Biology Water Soluble Fertilizer Calculator
-- **Completed:** 103
+- **Pending:** 33
+- **Progress:** 1 — Ecology Ai Water Footprint Calculator
+- **Completed:** 104
 - **Issued:** 5
-- **Last completed:** Water Potential (WaterPotentialCalculator, 6af46f16a27d8d1d4e9909b1)
+- **Last completed:** Water Soluble Fertilizer (WaterSolubleFertilizerCalculator, 6af46f16a27d8d1d4e9909b2)
 - **Git HEAD:** pending
 - **Branch:** development
 - **Temp keep until mission end:** backend/src/scripts/_tmp-lookup-tool.ts
@@ -15,7 +15,7 @@
 
 ## Resume NOW
 
-1. Finish Water Soluble Fertilizer in Progress, then continue until Pending=0 and Progress=0.
+1. Finish AI Water Footprint in Progress, then continue until Pending=0 and Progress=0.
 2. Do not ask the owner to say continue.
 3. Local commits only — never push/pull/fetch.
 

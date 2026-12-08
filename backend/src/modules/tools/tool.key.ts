@@ -1507,6 +1507,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'VegetableYieldCalculator',
   'WastewaterCalculator',
   'WaterPotentialCalculator',
+  'WaterSolubleFertilizerCalculator',
   'TripleDiscountCalculator',
   'TurboSizeCalculator',
   'WheelHorsepowerCalculator',
