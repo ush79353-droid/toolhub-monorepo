@@ -3,13 +3,13 @@
 - **Updated:** 2026-12-08 (continuous session)
 - **Mission:** Biology/Ecology Pending continuous drain — **NOT DONE — CONTINUE**
 - **Initial Pending:** **141**
-- **Pending:** **68**
-- **Progress:** **1** — **Biology Pet Sitter Rates Calculator**
-- **Completed:** **70**
+- **Pending:** **67**
+- **Progress:** **1** — **Biology Pine Straw Calculator**
+- **Completed:** **71**
 - **Issued:** **4**
-- **Last completed:** Omega-3 For Dogs (Omega3ForDogsCalculator, 6af46f16a27d8d1d4e9909c2) — 527ab3808 | 0a11ee844 | 5fde9c536
-- **This window Completed (~9):** Livestock Fence, Llama, Log Reduction, Cat Metacam, MLVSS, Lawn Mowing, Mutation Frequency, Mutation Rate, Omega-3 Dogs (+ Ligation assign at start)
-- **Git HEAD:** 5fde9c536
+- **Last completed:** Pet Sitter Rates (PetSitterRatesCalculator, 6af46f16a27d8d1d4e9909f9) — bfcd259d5 | fe03cda78 | 4273ee922
+- **This window Completed (~10):** Livestock Fence through Pet Sitter Rates (+ Ligation assign at start)
+- **Git HEAD:** 4273ee922
 - **Branch:** development
 - **Git policy:** local commits only — do not push / fetch / pull
 - **Temp keep until mission end:** backend/src/scripts/_tmp-lookup-tool.ts
@@ -17,6 +17,6 @@
 
 ## Resume NOW
 
-1. Finish **Biology Pet Sitter Rates Calculator** in Tools/Progress.
+1. Finish **Biology Pine Straw Calculator** in Tools/Progress.
 2. Continue until Tools/Pending=0 and Tools/Progress=0.
 3. **Do not ask the owner to say continue.**
