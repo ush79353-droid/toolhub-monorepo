@@ -424,6 +424,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'MlvssCalculator',
   'LawnMowingCostCalculator',
   'MutationFrequencyCalculator',
+  'MutationRateCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',
