@@ -1,3 +1,7 @@
+## 2026-12-08 — Tile Calculator
+
+Implemented `/tools/tile-calculator` (`TileCalculator`, `6af46f19a27d8d1d4e990ea0`, pillar null): tile × surface (dimensions or total area); grout gap / negative overlap; wastage; boxes; material cost (tile/box/m²/ft²); advanced layout estimate; fixtures 12cm tile·20×15m·0.25cm gap→19,992 base tiles; 30cm·50m²·10%→612; active; **indexable false**.
+
 ## 2026-12-08 — Electricity Calculator
 
 Implemented `/tools/electricity-calculator` (`ElectricityCalculator`, `6af46f19a27d8d1d4e990ec9`, pillar null): appliance presets + custom power (W/kW/mW); capacity %; usage periods; tariff × kWh costs (day/week/30-day month/365-day year); optional multi-appliance compare; denomination-only `CurrencySelect`; fixture 1000W·24h·$0.15→$108/mo; active; **indexable false**.

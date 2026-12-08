@@ -126,6 +126,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   OhmsLawCalculator: () => import('@/tools/calculators/ohms-law/detail'),
   ElectricityCalculator: () =>
     import('@/tools/calculators/electricity/detail'),
+  TileCalculator: () => import('@/tools/calculators/tile/detail'),
   GraduationYearCalculator: () =>
     import('@/tools/calculators/graduation-year/detail'),
   GwaCalculator: () => import('@/tools/calculators/gwa/detail'),

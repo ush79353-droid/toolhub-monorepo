@@ -455,6 +455,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  TileCalculator: lazyTool(() =>
+    import('@/tools/calculators/tile/TileCalculator').then((mod) => ({
+      default: mod.TileCalculator,
+    })),
+  ),
   GpaCalculator: lazyTool(() =>
     import('@/tools/calculators/gpa/GpaCalculator').then((mod) => ({
       default: mod.GpaCalculator,

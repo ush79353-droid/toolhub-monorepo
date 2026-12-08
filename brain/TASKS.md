@@ -1,4 +1,5 @@
 
+- [x] **Tile Calculator:** UI + gap/wastage/box/cost engines/tests + registry + Mongo assign/activate (`6af46f19…0ea0`, pillar null, indexable false). Dimensions or total area; negative gap overlap.
 - [x] **Electricity Calculator:** UI + kWh/cost engine/tests + multi-appliance + registry + Mongo assign/activate (`6af46f19…0ec9`, pillar null, indexable false). Appliance presets; 30-day month / 365-day year.
 - [x] **Ohms Law Calculator:** UI + six-pair SI engine/tests + formula wheel + registry + Mongo assign/activate (`6af46f19…0ecb`, pillar null, indexable false). Any two of V/I/R/P.
 - [x] **Resistor Calculator:** UI + color-code/series/parallel/conductor engines/tests + registry + Mongo assign/activate (`6af46f19…0ecc`, pillar null, indexable false). IEC bands 3–6; R=L/(σ·A).
