@@ -137,6 +137,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'HappinessCalculator',
   'HarmonicSeriesCalculator',
   'HeadCircumferencePercentileCalculator',
+  'HeightCalculator',
   'HeightPercentileCalculator',
   'HotCarCalculator',
   'HsiCalculator',

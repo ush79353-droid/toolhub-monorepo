@@ -228,6 +228,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/harmonic-series/detail'),
   HeadCircumferencePercentileCalculator: () =>
     import('@/tools/calculators/head-circumference-percentile/detail'),
+  HeightCalculator: () => import('@/tools/calculators/height/detail'),
   HeightPercentileCalculator: () =>
     import('@/tools/calculators/height-percentile/detail'),
   HotCarCalculator: () => import('@/tools/calculators/hot-car/detail'),
