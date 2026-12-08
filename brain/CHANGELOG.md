@@ -1,3 +1,7 @@
+## 2026-12-08 — Timecode to Frames Calculator
+
+Implemented `/tools/timecode-to-frames-calculator` (`TimecodeToFramesCalculator`, `6af46f19a27d8d1d4e990e1d`): HH:MM:SS:FF → frames; rational fps; NDF/DF; three-card UI; reuses frames-to-timecode `ndfToFrames`/`dfToFrames`; fixtures pass; active; **indexable false**.
+
 ## 2026-12-08 — Shutter Speed Calculator
 
 Implemented `/tools/shutter-speed-calculator` (`ShutterSpeedCalculator`, `6af46f19a27d8d1d4e990e1b`): scene EV₁₀₀ lighting presets; solve shutter/aperture/ISO; compensation; nearest standard marking + scale; reuses exposure EV helpers; fixtures pass; active; **indexable false**.
