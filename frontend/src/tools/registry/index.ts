@@ -9167,6 +9167,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.Co2BreathingEmissionCalculator,
     })),
   ),
+  Covid19WasteCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/covid-19-waste/Covid19WasteCalculator'
+    ).then((mod) => ({
+      default: mod.Covid19WasteCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'

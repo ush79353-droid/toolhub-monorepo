@@ -2448,6 +2448,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/cigarette-butts/detail'),
   Co2BreathingEmissionCalculator: () =>
     import('@/tools/calculators/co2-breathing-emission/detail'),
+  Covid19WasteCalculator: () =>
+    import('@/tools/calculators/covid-19-waste/detail'),
   TripleDiscountCalculator: () =>
     import('@/tools/calculators/triple-discount/detail'),
   TurboSizeCalculator: () => import('@/tools/calculators/turbo-size/detail'),
