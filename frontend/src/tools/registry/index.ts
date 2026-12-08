@@ -2830,6 +2830,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PlantSpacingCalculator,
     })),
   ),
+  PottingSoilCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/potting-soil/PottingSoilCalculator'
+    ).then((mod) => ({
+      default: mod.PottingSoilCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,

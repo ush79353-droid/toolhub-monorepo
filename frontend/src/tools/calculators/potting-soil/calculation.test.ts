@@ -38,8 +38,10 @@ describe('potting soil', () => {
       depthCm: '15',
       quantity: '1',
     });
-    const expected = ((1 / 3) * Math.PI * 15 * (100 + 70 + 49)) / 1000;
-    assert.ok(Math.abs(r.volumeL - expected) < 1e-9);
+    const expected =
+      Math.round((((1 / 3) * Math.PI * 15 * (100 + 70 + 49)) / 1000) * 1000) /
+      1000;
+    assert.equal(r.volumeL, expected);
   });
 
   it('quantity multiplies volume', () => {

@@ -430,6 +430,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PineStrawCalculator',
   'PlantPopulationCalculator',
   'PlantSpacingCalculator',
+  'PottingSoilCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',
