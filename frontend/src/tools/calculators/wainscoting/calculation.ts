@@ -50,7 +50,7 @@ export function calculateWainscoting(input: {
   panelHeightCm: number | null;
 }): WainscotingResult {
   let Lcm = input.wallLengthM === null ? null : input.wallLengthM * 100;
-  let n = input.panels;
+  const n = input.panels;
   let s = input.spacingCm;
   let w = input.panelWidthCm;
   const e = input.endMarginCm;

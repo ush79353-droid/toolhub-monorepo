@@ -169,7 +169,7 @@ export function parseMoneyAmount(
     };
   }
 
-  let negative = false;
+  const negative = false;
   let body = t;
   if (body.startsWith('-')) {
     return {
@@ -413,7 +413,7 @@ export function convertAmountToWords(input: {
   let numbering = input.numbering;
   if (!meta.supportsSouthAsian) numbering = 'international';
 
-  let format = input.format;
+  const format = input.format;
   if (format === 'fractional' && !meta.supportsFractional) {
     return {
       result: null,

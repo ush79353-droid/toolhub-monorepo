@@ -121,7 +121,7 @@ export function validateDataUsageInputs(
       'videoHours',
       'videoDays',
     );
-    let rate =
+    const rate =
       input.videoQuality === 'custom'
         ? requireNonNeg(
             input.videoCustomGbH,

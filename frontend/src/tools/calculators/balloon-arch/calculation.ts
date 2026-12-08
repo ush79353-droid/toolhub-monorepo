@@ -193,7 +193,7 @@ export function allocateBalloonColors(
     count: Math.floor(r.exact),
     frac: r.exact - Math.floor(r.exact),
   }));
-  let assigned = floors.reduce((s, f) => s + f.count, 0);
+  const assigned = floors.reduce((s, f) => s + f.count, 0);
   let remaining = total - assigned;
   const order = [...floors].sort((a, b) => b.frac - a.frac);
   const bump = new Map<string, number>();

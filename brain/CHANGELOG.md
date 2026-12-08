@@ -243,6 +243,300 @@ Implemented `/tools/animal-mortality-rate-calculator` (`AnimalMortalityRateCalcu
 
 Implemented `/tools/allele-frequency-calculator` (`AlleleFrequencyCalculator`, `6af46f16a27d8d1d4e9909ea`): autosomal recessive HWE from proportion (1 in N) or percentage; q=√f, p=1−q, carrier 2pq; tests 3/3; active; **indexable false**. Continuous Biology/Ecology Pending batch started (141). Local commits only — no push.
 
+## 2026-12-08 — Text to Binary Converter
+
+Implemented `/tools/text-to-binary-converter` (`TextToBinaryConverter`, `6af46f19a27d8d1d4e990d8a`, pillar null): live text→binary reusing text-to-hexadecimal encoders (UTF-8/16/LE/BE/Windows-1252, no BOM); each byte as eight bits; separators space/none/comma/hyphen/custom; Copy Binary; ASCII sample table; guide/FAQs; related Binary-to-Text / Hex / ASCII; fixtures Hello→01001000…, é/€/😊 UTF-8 bit patterns; active; **indexable false**.
+
+## 2026-12-08 — Text-to-Hexadecimal Converter
+
+Implemented `/tools/text-to-hexadecimal-converter` (`TextToHexadecimalConverter`, `6af46f19a27d8d1d4e990d8b`, pillar null): live text→hex with UTF-8, UTF-16 (=LE), UTF-16LE, UTF-16BE (no BOM), Windows-1252 (explicit map; unsupported chars error); separators space/none/comma/hyphen/colon/custom; Unicode grapheme counts; Copy Hex; A–Z/a–z ASCII reference; guide/FAQs; related Hex-to-Text / ASCII / Binary tools; fixtures Hello→48 65 6C 6C 6F, é→C3 A9, 😊→F0 9F 98 8A; active; **indexable false**.
+
+## 2026-12-08 — Aquarium Glass Thickness Calculator
+
+Implemented `/tools/aquarium-glass-thickness-calculator` (`AquariumGlassThicknessCalculator`, `6af46f19a27d8d1d4e990d91`, pillar null): L×W×H with unit selectors; optional water depth; safety factor; annealed/tempered/laminated/custom strength; full vs perimeter bottom support; Roark-style simply-supported plate thickness (walls q=ρgH/2) + deflection; stock round-up; volume L/m³/US gal; glass/water/total weight; density overrides; expandable deflection/density; engineering disclaimer; related Aquarium/Volume/Concrete; fixtures 48×18×24 in volume ~89.8 US gal; active; **indexable false**.
+
+## 2026-12-08 — Dice Roller
+
+Implemented `/tools/dice-roller` (`DiceRoller`, `6af46f19a27d8d1d4e990d98`, pillar null): standard virtual D6 (1–100, slider sync) with pip faces + shake animation (respects reduced motion); non-conventional sides 2–1000 with numbered result cards; unbiased ints via `crypto.getRandomValues` rejection sampling (injectable for tests; Math.random fallback only if crypto missing); totals/averages/min–max; session roll history; D6 + custom face statistics with bar chart; original SVG dice-shape cards; guide/FAQs; related Yes/No + Percentage; active; **indexable false**.
+
+## 2026-12-08 — Golf Handicap Calculator
+
+Implemented `/tools/golf-handicap-calculator` (`GolfHandicapCalculator`, `6af46f19a27d8d1d4e990d9e`, pillar null): Course Handicap = HI×(Slope/113)+(CR−Par); Index via WHS score differentials + lowest-N table (3–20) with initial adjustments; up to 20 rounds; 18/9-hole (pair consecutive 9s); PCC; differential breakdown; educational article/FAQs; explicit non-support for soft/hard caps, ESR, NDB, expected second-nine; related Percentage/Average; fixture HI 10×121/113+(70−72)→9; SD (113/126)×(85−70.3)→13.2; active; **indexable false**.
+
+## 2026-12-08 — Love Calculator
+
+Implemented `/tools/love-calculator` (`LoveCalculator`, `6af46f19a27d8d1d4e990da4`, pillar null): two-name entertainment compatibility; deterministic order-independent name hash → 0–100%; animated progress ring (respects reduced motion); dynamic band messages; fictional example scores table; copy/share/reset; educational article + FAQs; related Drake-for-Love / Age / Percentage / Dating Theory; active; **indexable false**.
+
+## 2026-12-08 — Oscar Marathon Calculator
+
+Implemented `/tools/oscar-marathon-calculator` (`OscarMarathonCalculator`, `6af46f19a27d8d1d4e990da7`, pillar null): accordion marathon/viewing preferences; curated Academy Award–winning film catalog with commonly cited theatrical runtimes; search/category filter; between-movie + meal breaks; whole-film day packing schedule; share/reset; Star Wars marathon UX pattern adapted without SW content; fixture 360 min films + 30 min breaks → 390 min / 2 days @ 195; active; **indexable false**.
+
+## 2026-12-08 — Mileage Calculator
+
+Implemented `/tools/mileage-calculator` (`MileageCalculator`, `6af46f19a27d8d1d4e990dd0`, pillar null): From/To Nominatim autocomplete + OSRM driving routes through server-only Next routes `/api/mileage/geocode` and `/api/mileage/route` (optional `OSRM_BASE_URL`); meters→mi/km and duration formatting; swap/clear; alternative routes; SVG route geometry (no new map SDK); related Gas Mileage / Fuel Cost; conversion fixtures 1609.344 m = 1 mi; active; **indexable false**.
+
+## 2026-12-08 — Height Calculator
+
+Implemented `/tools/height-calculator` (`HeightCalculator`, `6af46f19a27d8d1d4e990df5`, pillar null): independent Child Adult Height Predictor (mid-parental; age/height/weight contextual; no unverified Khamis–Roche), Parents’ Heights Only (boy+girl), and US↔metric Height Converter; US/Metric/Other unit tabs with value-preserving switches; ±8.5 cm indicative range; educational growth sections + CDC link; related Ideal Weight / Weight Converter / Age / Height Percentile / BMI Kids / Percentage; fixtures mother 164 + father 178 → ♂177.5 / ♀164.5 cm; 5′5″ = 165.10 cm; active; **indexable false**.
+
+## 2026-12-08 — AP® World Calculator
+
+Implemented `/tools/ap-world-calculator` (`ApWorldCalculator`, `6af46f19a27d8d1d4e990e42`, pillar null): Section I MCQ 0–55 + SAQ×3 (0–3) and Section II DBQ 0–7 + LEQ 0–6; weights 40/20/25/15 → composite 0–100 (display 2 dp) → illustrative configurable AP 1–5 boundaries; score distribution / conversion / nine-unit tables + FAQs; related AP Lang/Bio + GPA/grade/percentage; fixture MCQ 42 + SAQ 7 + DBQ 5 + LEQ 4 → 73.96 → AP 3; active; **indexable false**.
+
+## 2026-12-08 — Paper Weight Calculator
+
+Implemented `/tools/paper-weight-calculator` (`PaperWeightCalculator`, `6af46f19a27d8d1d4e990e59`, pillar null): GSM presets / custom GSM / grade-specific basis-weight→GSM; ISO A0–A6 + Letter/Legal/Tabloid + custom dims with unit conversion; quantity presets; output g/kg/mg/lb/oz; sheet = GSM×area; total × qty; SVG grammage chart + reference/basis tables + worked A4 example; related Density / Weight / Measurement / Hole Volume; fixture A4 80 GSM × 500 = 2494.8 g (2.4948 kg); active; **indexable false**.
+
+## 2026-12-08 — Tip Calculator
+
+Implemented `/tools/tip-calculator` (`TipCalculator`, `6af46f19a27d8d1d4e990e80`, pillar null): dual independent Standard Tip + Shared Bill modules; tip presets 5–30% + custom; denomination CurrencySelect (USD default, no FX); shared-bill last-person rounding so shares sum to total; schematic world tipping map (general guide) + Typical Tips by Service table; related Percentage / Discount / Sales Tax / VAT; fixtures 55@15%→$8.25/$63.25 and 4 people→$15.81 each; active; **indexable false**.
+
+## 2026-12-08 — GDP Calculator
+
+Implemented `/tools/gdp-calculator` (`GdpCalculator`, `6af46f19a27d8d1d4e990e91`, pillar null): expenditure approach GDP = C + I + G + (X − M); shared CurrencySelect denomination (PKR default, no FX); per-field magnitudes units→trillions with normalization; live net exports + GDP; formula breakdown + trade surplus/deficit note; related GDP Deflator / Sales Tax / Phillips Curve / Money Supply; fixture 500+200+150+(100−80)=870 million PKR; active; **indexable false**.
+
+## 2026-12-08 — Concrete Calculator
+
+Implemented `/tools/concrete-calculator` (`ConcreteCalculator`, `6af46f19a27d8d1d4e990e98`, pillar null): five independent stacked modules — Slabs/Walls (L×W×h), Hole/Column (πr²h), Circular Slab/Tube (πh(R²−r²), solid when d2=0), Curb & Gutter non-overlapping L-section, Stairs (N(N+1)/2 stepped + platformDepth slab); quantity; m³/ft³/yd³/L; optional density weight + bag yield ceil; original SVG diagrams; related Hole Volume; fixtures 5×2.5×0.05→0.625 m³, Ø2.5×6→≈29.45 m³, tube 5/4×6→≈42.41 m³; active; **indexable false**.
+
+## 2026-12-08 — Gravel Calculator
+
+Implemented `/tools/gravel-calculator` (`GravelCalculator`, `6af46f19a27d8d1d4e990e99`, pillar null): Use Total Area / Rectangle / Circle modes with independent state; gravel depth; documented density profiles (default Gravel 0.2–2″ @ 1680 kg/m³) + custom kg/m³; volume m³/ft³/yd³/L; weight kg/tonne/short-ton/lb; optional price per kg/metric ton/US short ton/m³/yd³; related Hole Volume + Square Footage + Area; gravel types education; fixture 200 m² × 3 cm = 6 m³ (9600 kg @ 1600 kg/m³); active; **indexable false**.
+
+## 2026-12-08 — Mulch Calculator
+
+Implemented `/tools/mulch-calculator` (`MulchCalculator`, `6af46f19a27d8d1d4e990e9b`, pillar null): Use Total Area / Use Dimensions modes with independent state; mulch depth; volume in m³/ft³/yd³/L; optional price per volume unit; related Square Footage + Area; organic/synthetic mulch education; fixture 200 m² × 2 cm = 4 m³ (≈5.23 yd³, 4000 L); active; **indexable false**.
+
+## 2026-12-08 — Roofing Calculator
+
+Implemented `/tools/roofing-calculator` (`RoofingCalculator`, `6af46f19a27d8d1d4e990e9d`, pillar null): Roof Pitch / Roof Angle area tabs (slope √(1+(P/12)²) or 1/cos θ); eaves with optional square-footprint estimate (no invented L×W); material waste/cost/packages + “Use calculated roof area”; SVG pitch + structure diagrams; 1/12–24/12 slope table; related Area / Roof Pitch / Shingle / Square Footage; fixture 200 m² × 6/12 ≈ 223.61 m²; active; **indexable false**.
+
+## 2026-12-08 — Time in Between Calculator
+
+Implemented `/tools/time-in-between-calculator` (`TimeInBetweenCalculator`, `6af46f18a27d8d1d4e990d12`, Time pillar `6af451d6a27d8d1d4e98fa04`): dual Elapsed Time Duration (HMS, hours may exceed 24, no overnight wrap) + Clock Time Duration (12/24-hour, AM/PM, overnight +86400); collapsible cards + options menu; related Time Duration / Elapsed / Clock / Minutes & Hours Between; fixtures 08→17=9h, 02:16→20:10=17:54, 9AM→5:30PM=8:30, 10PM→6AM=8h overnight; active; **indexable false**.
+
+## 2026-12-08 — Sleep Calculator
+
+Implemented `/tools/sleep-calculator` (`SleepCalculator`, `6af46f18a27d8d1d4e990d4a`, pillar null): independent Sleep Cycle (wake/bed + Settings for cycle length/latency/cycle range) and Sleep Length (duration hours/minutes) panels; midnight day indicators; CDC-style age sleep table; related Hours/Time/Age; fixtures 6:00 AM → 8:45/10:15/11:45 PM and 7h30 → 10:30 PM; active; **indexable false**.
+
+## 2026-12-08 — Time Zone Calculator
+
+Implemented `/tools/time-zone-calculator` (`TimeZoneCalculator`, `6af46f18a27d8d1d4e990d54`, pillar null): date/time From→To IANA conversion via shared `time-zones` Intl engine; date-specific UTC offsets; DST spring gap + fall fold (Earlier/Later); searchable zone list (`Intl.supportedValuesOf`); swap/clear; world/US/DST schematic SVG maps; accurate DST disclaimer; related Time + Date calculators; active; **indexable false**.
+
+## 2026-12-08 — Square Footage Calculator
+
+Implemented `/tools/square-footage-calculator` (`SquareFootageCalculator`, `6af46f19a27d8d1d4e990e9e`, pillar null): nine independent shape panels (rectangle, border, circle, ring, Heron triangle, base×height triangle, trapezoid, sector, parallelogram); length/area unit conversion; quantity + optional price; SVG diagrams; reference + cost education; fixtures 30×20→600 m², border 184 m², triangle 300 m², trapezoid 750 m²; active; **indexable false**.
+
+## 2026-12-08 — Voltage Drop Calculator
+
+Implemented `/tools/voltage-drop-calculator` (`VoltageDropCalculator`, `6af46f19a27d8d1d4e990ecd`, pillar null): NEC data (Ch.9 Tables 8/9 R/X), Estimated resistance (IEC 60228 × ASTM B258, X=0), Other custom R/X; DC / single-phase / three-phase formulas; parallel sets; AWG reference table; related Ohms Law + 12V Wire; active; **indexable false**.
+
+## 2026-12-08 — Weight Calculator
+
+Implemented `/tools/weight-calculator` (`WeightCalculator`, `6af46f19a27d8d1d4e990ee6`, pillar null): from/to mass conversion via kg base; metric + imperial/US-UK + grain/dram/cwt + atomic mass unit + solar mass; swap + presets; Common Weight reference table; short history + metric examples; reuses Weight Converter kg factors; fixture 1 lb → 0.45359237 kg; active; **indexable false**.
+
+## 2026-12-08 — Age to Birthday Calculator
+
+Implemented `/tools/age-to-birthday-calculator` (`AgeToBirthdayCalculator`, `6af46f18a27d8d1d4e990ce9`, Birthday pillar `6af451d4a27d8d1d4e98f9fb`): Age → Birthday and Birthday → Age modes; reference date (default today); optional hours/minutes; reuses Age Calculator calendar Y/M/D (Feb 29 → Mar 1 non-leap; month-end clamp); next birthday + totals; related Birthday / DOB / Birth Year / Birth from Death Date links; fixtures Dec 7 2026 − 25y6m15d → May 22 2001, DOB Jan 15 2000 → 26y10m22d; active; **indexable false**.
+
+## 2026-12-08 — Gas Mileage Calculator
+
+Implemented `/tools/gas-mileage-calculator` (`GasMileageCalculator`, `6af46f18a27d8d1d4e990d07`, Gas pillar `6af451d5a27d8d1d4e98fa01`): US / Metric / Other unit tabs; odometer distance ÷ fuel; optional fuel cost; MPG ↔ L/100km conversions; improve-mileage tips; related Fuel Cost / Mileage / MPG / Gas links; fixtures 300 mi / 10 US gal → 30 MPG, 600 km / 50 L → 8.333 L/100km; active; **indexable false**.
+
+## 2026-12-08 — Engine Horsepower Calculator
+
+Implemented `/tools/engine-horsepower-calculator` (`EngineHorsepowerCalculator`, `6af46f18a27d8d1d4e990d0c`, Horsepower pillar `6af451d6a27d8d1d4e98fa02`): independent ET + trap-speed panels; weight/time/speed unit conversion to lb·s·mph; formulas HP=W/(ET/5.825)³ and HP=W×(V/234)³; precautions + HP education; fixtures 5000 lb / 20 s → ≈123 HP, 5000 lb / 70 mph → ≈134 HP; active; **indexable false**.
+
+## 2026-12-08 — Density Calculator
+
+Implemented `/tools/density-calculator` (`DensityCalculator`, `6af46f19a27d8d1d4e990ee2`, pillar null): Find Density / Volume / Mass tabs; SI normalize kg·m³·kg/m³; common density units + materials reference tables; Mass Calculator related link; fixtures 8900 kg / 1 m³ → 8900 kg/m³, 1000 g / 1 L → 1000 kg/m³, 1 g/cm³ × 1 L → 1 kg; active; **indexable false**.
+
+## 2026-12-08 — Mass Calculator
+
+Implemented `/tools/mass-calculator` (`MassCalculator`, `6af46f19a27d8d1d4e990ee3`, pillar null): m = ρ × V with density/volume/mass unit conversion (SI normalize to kg/m³·m³·kg); output-unit switch; mass vs weight guide; Density Calculator + Density Conversion related links; fixtures 8900×1→8900 kg, 1 g/cm³×1 m³→1000 kg; active; **indexable false**.
+
+## 2026-12-08 — Molarity Calculator
+
+Implemented `/tools/molarity-calculator` (`MolarityCalculator`, `6af46f19a27d8d1d4e990ee4`, pillar null): four-variable solve (mass / MW / volume / concentration); unit conversion to g·g/mol·L·mol/L; common-chemical MW fill via Molecular Weight engine + related link; fixtures 100 g / 58.44 / 2 L → ≈0.8556 M; active; **indexable false**.
+
+## 2026-12-08 — Molecular Weight Calculator
+
+Implemented `/tools/molecular-weight-calculator` (`MolecularWeightCalculator`, `6af46f19a27d8d1d4e990ee5`, pillar null): chemical formula parser (groups, hydrates, leading coefficients); 118-element abridged atomic weights; common compounds; contribution table; fixtures H2O→18.015, CO2→44.009, C6H12O6→180.156, Ca(OH)2→74.092; active; **indexable false**.
+
+## 2026-12-08 — Stair Calculator
+
+Implemented `/tools/stair-calculator` (`StairCalculator`, `6af46f19a27d8d1d4e990e9f`, pillar null): Basic + Comprehensive panels; one-run / total-run; fixed rise or fixed steps; tread/headroom/mount options; stringer √(R²+T²); angle atan; tread count = risers−1; fraction table; fixtures 3-4-5→500 / 36.87° and 350 cm÷20→18 risers; active; **indexable false**.
+
+## 2026-12-08 — Tile Calculator
+
+Implemented `/tools/tile-calculator` (`TileCalculator`, `6af46f19a27d8d1d4e990ea0`, pillar null): tile × surface (dimensions or total area); grout gap / negative overlap; wastage; boxes; material cost (tile/box/m²/ft²); advanced layout estimate; fixtures 12cm tile·20×15m·0.25cm gap→19,992 base tiles; 30cm·50m²·10%→612; active; **indexable false**.
+
+## 2026-12-08 — Electricity Calculator
+
+Implemented `/tools/electricity-calculator` (`ElectricityCalculator`, `6af46f19a27d8d1d4e990ec9`, pillar null): appliance presets + custom power (W/kW/mW); capacity %; usage periods; tariff × kWh costs (day/week/30-day month/365-day year); optional multi-appliance compare; denomination-only `CurrencySelect`; fixture 1000W·24h·$0.15→$108/mo; active; **indexable false**.
+
+## 2026-12-08 — Ohms Law Calculator
+
+Implemented `/tools/ohms-law-calculator` (`OhmsLawCalculator`, `6af46f19a27d8d1d4e990ecb`, pillar null): enter any two of V/I/R/P; six combinations; SI unit conversion; circuit SVG + interactive formula wheel; fixtures 110V·0.2A→550Ω·22W and five other pairs; related Resistor Calculator link; active; **indexable false**.
+
+## 2026-12-08 — Resistor Calculator
+
+Implemented `/tools/resistor-calculator` (`ResistorCalculator`, `6af46f19a27d8d1d4e990ecc`, pillar null): IEC color code (3–6 band) with live band illustration; parallel reciprocal + series sum networks; round-conductor R=L/(σ·A) with material σ presets; independent clear state; fixtures brown-black-red-gold→1kΩ±5%, parallel 10/20/30→≈5.4545Ω, series→60Ω; active; **indexable false**.
+
+## 2026-12-08 — Dew Point Calculator
+
+Implemented `/tools/dew-point-calculator` (`DewPointCalculator`, `6af46f19a27d8d1d4e990ea4`, pillar null): Magnus–Tetens three-variable solve (T+RH→Td, T+Td→RH, RH+Td→T); °C/°F; exactly-two-fields detection; fixture 20°C/65%→≈13.2°C; active; **indexable false**.
+
+## 2026-12-08 — Heat Index Calculator
+
+Implemented `/tools/heat-index-calculator` (`HeatIndexCalculator`, `6af46f19a27d8d1d4e990ea6`, pillar null): NOAA/NWS Steadman + Rothfusz with humidity adjustments; RH mode and dew-point→Magnus RH mode; °C/°F; Caution–Extreme Danger bands; dynamic heat-index chart; active; **indexable false**.
+
+## 2026-12-08 — BTU Calculator
+
+Implemented `/tools/btu-calculator` (`BtuCalculator`, `6af46f19a27d8d1d4e990ec8`, pillar null): dual estimators — AC BTU (area×20×height/8×insulation/sun/climate/room + occupancy, round 500) and general volume×ΔT×thermal coeff → W→BTU/hr; unit-preserving converters; active; **indexable false**.
+
+## 2026-12-08 — Roman Numeral Converter (catalog link)
+
+Activated `/tools/roman-numeral-converter` on existing catalog `6af46f19a27d8d1d4e990d82` (pillar null) by assigning shared `RomanNumeralsConverter` (already implements Arabic↔Roman 1–3999, canonical validation, charts/FAQs). SEO/slug preserved; **indexable false**. No duplicate engine module (ponytail reuse of `roman-numerals/`).
+
+## 2026-12-08 — Morse Code Translator
+
+Implemented `/tools/morse-code-translator` (`MorseCodeTranslator`, `6af46f19a27d8d1d4e990d75`, pillar null): International Morse English↔Morse; letters/digits/punctuation; live translation; Web Audio play/pause/stop with Slow/Normal/Fast unit timing; fixtures SOS, HELLO WORLD round-trip, numbers, punctuation, invalid rejection; active; **indexable false**.
+
+## 2026-12-08 — Hamming Distance Calculator
+
+Implemented `/tools/hamming-distance-calculator` (`HammingDistanceCalculator`, `6af46f19a27d8d1d4e990d6d`, pillar null): binary equal-length (≤16 bits, no pad) + decimal→binary equal-width pad; fixtures 1011101/1001001→2, 25/30→3, unequal length rejected; SVG diagrams; active; **indexable false**.
+
+## 2026-12-08 — Volunteer Engagement Profile Calculator
+
+Implemented `/tools/volunteer-engagement-profile-calculator` (`VolunteerEngagementProfileCalculator`, `6af46f19a27d8d1d4e990e4a`, pillar null): five-question self-assessment; weighted score (exp 20% / act 25% / hours 25% / comm 10% / int 20%); profiles Emerging/Active/Engaged/Ambassador at 0–25/26–50/51–75/76–100; Other interest non-scoring; fixtures empty, all four bands, boundaries 25/26/50/51/75/76; active; **indexable false**.
+
+## 2026-12-08 — Test Grade Calculator
+
+Implemented `/tools/test-grade-calculator` (`TestGradeCalculator`, `6af46f18a27d8d1d4e990ce6`, pillar `6af451d4a27d8d1d4e98f9fa`): total/wrong → correct + percentage; configurable A+–F letter scale; fixtures 40/7→82.5% B-, 40/0→100% A+, 40/40→0% F, custom B- min 85 → C+; active; **indexable false**.
+
+## 2026-12-08 — Semester Grade Calculator
+
+Implemented `/tools/semester-grade-calculator` (`SemesterGradeCalculator`, `6af46f18a27d8d1d4e990ce5`, pillar `6af451d4a27d8d1d4e98f9fa`): weighted Q1+Q2+final with custom weights totaling 100%; required-final estimator; unachievable/already-secured messaging; fixtures 85/90/80→86%, 80/85/90→84%, weights 110% rejected; active; **indexable false**.
+
+## 2026-12-08 — PTE Score Calculator
+
+Implemented `/tools/pte-score-calculator` (`PteScoreCalculator`, `6af46f19a27d8d1d4e990e49`, pillar null): interpret official PTE Academic overall 10–90; Pearson July 2025 IELTS concordance; CEFR Score Guide alignment; TOEFL iBT only via CEFR-bridged 2017 appendix (no invented direct conversion); Academic≠Core; fixtures 10/90 bounds, 65→B2/IELTS 7.0, decimals, reset/share; active; **indexable false**.
+
+## 2026-12-08 — Middle School GPA Calculator
+
+Implemented `/tools/middle-school-gpa-calculator` (`MiddleSchoolGpaCalculator`, `6af46f18a27d8d1d4e990cfb`, pillar `6af451d5a27d8d1d4e98f9fe`): default A+=4.3 scale + 4.0/custom; unweighted ΣGP/n and credit-weighted Σ(GP×CR)/ΣCR; optional cumulative; advanced accordion; dynamic courses ≤20; fixtures unweighted/weighted 3.40, cumulative 3.10; active; **indexable false**.
+
+## 2026-12-08 — Impact Factor Calculator
+
+Implemented `/tools/impact-factor-calculator` (`ImpactFactorCalculator`, `6af46f19a27d8d1d4e990e47`, pillar null): two-year IF = C/(P1+P2); integer citation/publication inputs; 3-decimal display; zero-denominator validation; Clarivate disclaimer; fixtures 98/74→1.324, 100/100→1.000, 67/75→0.893; active; **indexable false**.
+
+## 2026-12-08 — IELTS Score Calculator
+
+Implemented `/tools/ielts-score-calculator` (`IeltsScoreCalculator`, `6af46f19a27d8d1d4e990e46`, pillar null): Academic/General Training; Listening + Academic/GT Reading raw→band tables; Writing/Speaking direct or criteria (Task 2 = 2/3); overall (L+R+W+S)/4 with official .25/.75 rounding; band descriptors; fixtures 7.5/7/6.5/7→7.0, 6.125→6.0, 6.25→6.5, 6.75→7.0; active; **indexable false**.
+
+## 2026-12-08 — High School GPA Calculator
+
+Implemented `/tools/high-school-gpa-calculator` (`HighSchoolGpaCalculator`, `6af46f18a27d8d1d4e990cfa`, pillar `6af451d5a27d8d1d4e98f9fe`): unweighted/weighted/custom methods; 4.0/4.3/percent/custom scales; Regular/Honors/AP/IB/Custom types with configurable bonuses (defaults +0.5/+1.0); never applies bonuses in unweighted mode; fixtures A/B/C→3.00, credits 3.75, weighted AP 4.00; active; **indexable false**.
+
+## 2026-12-08 — GWA Calculator – General Weighted Average
+
+Implemented `/tools/gwa-calculator-general-weighted-average` (`GwaCalculator`, `6af46f19a27d8d1d4e990e45`, pillar null): GWA = Σ(grade × units) / Σ(units); grading systems 1.00–5.00, percentage, letter A–F, plus/minus letters (illustrative maps); dynamic courses ≤30; breakdown panel; fixtures 14/8→1.75, equal units 2.00, 4+2→1.33; active; **indexable false**.
+
+## 2026-12-08 — Graduation Year Calculator
+
+Implemented `/tools/graduation-year-calculator` (`GraduationYearCalculator`, `6af46f19a27d8d1d4e990e44`, pillar null): US K–12 graduation year = start + (13 − gradeIndex); Kindergarten–12th + dynamic school years; Class of YYYY callout; fixtures K/2026→2039, 9th→2030, 12th→2027; active; **indexable false**.
+
+## 2026-12-08 — Grade Curve Calculator
+
+Implemented `/tools/grade-curve-calculator` (`GradeCurveCalculator`, `6af46f18a27d8d1d4e990ce4`, pillar `6af451d4a27d8d1d4e98f9fa`): linear/ratios/bell/square-root methods; highest/fixed/target-mean rescale; ≤30 students; no silent clamp over max; fixtures linear 33.33/66.67, ratio 80, √80; active; **indexable false**.
+
+## 2026-12-08 — Grade Calculator
+
+Implemented `/tools/grade-calculator` (`GradeCalculator`, `6af46f18a27d8d1d4e990ce2`, pillar `6af451d4a27d8d1d4e98f9fa`): percentage/weighted/points/letter/grade-points/target modes; custom letter bands & GP map; no silent weight renormalization; fixtures 85%, 88.25%, target 105%; active; **indexable false**.
+
+## 2026-12-08 — GPA Calculator Pakistan
+
+Implemented `/tools/gpa-calculator-pakistan` (`GpaCalculatorPakistan`, `6af46f18a27d8d1d4e990cf9`, pillar `6af451d5a27d8d1d4e98f9fe`): illustrative 4.0/5.0/university maps; semester GPA + CGPA; compact course grid; proportional % estimate (not HEC); fixtures 42.7/12→3.56, CGPA 3.32; active; **indexable false**.
+
+## 2026-12-08 — GPA Calculator
+
+Implemented `/tools/gpa-calculator` (`GpaCalculator`, `6af46f18a27d8d1d4e990cf7`, pillar `6af451d5a27d8d1d4e98f9fe`): semester/cumulative/course/percent/points modes; 4.0/4.3/5.0/percent/custom maps; dynamic courses; fixtures 45/12→3.75 engine check, letter sample 3.48, cumulative 3.48; active; **indexable false**.
+
+## 2026-12-08 — Final Grade Calculator
+
+Implemented `/tools/final-grade-calculator` (`FinalGradeCalculator`, `6af46f18a27d8d1d4e990ce3`, pillar `6af451d4a27d8d1d4e98f9fa`): final-course / required-exam / weighted / points modes; F=C(1−W)+EW; E=(T−C(1−W))/W with unachievable & already-secured; letter bands; fixtures 86.50% / 101.67%; active; **indexable false**.
+
+## 2026-12-08 — College GPA Calculator
+
+Implemented `/tools/college-gpa-calculator` (`CollegeGpaCalculator`, `6af46f18a27d8d1d4e990cf8`, pillar `6af451d5a27d8d1d4e98f9fe`): semester/cumulative credit-weighted GPA; 4.0/4.3/5.0/percent maps; add/remove up to 20 courses; fixtures 42.3/12 → 3.53 and cumulative 3.31; active; **indexable false**.
+
+## 2026-12-08 — Classroom Spacing Calculator – Coronavirus
+
+Implemented `/tools/classroom-spacing-calculator-coronavirus` (`ClassroomSpacingCoronavirusCalculator`, `6af46f19a27d8d1d4e990e43`): rectangular + staggered triangular desk packing; social distancing as center-to-center with effective edge gap = max(user gap, social − desk); orientation search; live SVG seating diagram; fixtures 8×6 → 12 desks; planning disclaimer; active; **indexable false**.
+
+## 2026-12-08 — AP® Lang Score Calculator
+
+Implemented `/tools/ap-lang-score-calculator` (`ApLangScoreCalculator`, `6af46f19a27d8d1d4e990e41`): Reading MC 0–45 (45%) + Synthesis/Rhetorical/Argument essays 0–6 each (55%); composite (MC/45)×45+(FRQ/18)×55; mutually exclusive AP cutoffs 75/65/53/35; May 2025 College Board distribution; estimate disclaimer; fixtures pass; active; **indexable false**.
+
+## 2026-12-08 — AP® Chem Score Calculator
+
+Implemented `/tools/ap-chem-score-calculator` (`ApChemScoreCalculator`, `6af46f19a27d8d1d4e990e40`): CED-aligned MC 0–60 + 3 long×10 + 4 short×4; 50/50 weighted composite onto 0–100 (MC×50/60 + FRQ×50/46); illustrative AP cutoffs 72/58/42/27; May 2025 College Board distribution; estimate disclaimer; fixtures pass; active; **indexable false**.
+
+## 2026-12-08 — AP® Bio Score Calculator
+
+Implemented `/tools/ap-bio-score-calculator` (`ApBioScoreCalculator`, `6af46f19a27d8d1d4e990e3f`): MC 0–60 + five FRQ (10/10/4/4/4); 50/50 weighted composite onto 0–120 (MC×1 + FRQ×60/32); illustrative AP cutoffs 92/72/52/31; May 2024 College Board distribution; estimate disclaimer (official CED uses six FRQs); fixtures pass; active; **indexable false**.
+
+## 2026-12-08 — ACT Score Calculator
+
+Implemented `/tools/act-score-calculator` (`ActScoreCalculator`, `6af46f19a27d8d1d4e990e3e`): four classic raw dropdowns (E0–75, M0–60, R0–40, S0–40); section-specific illustrative raw→scaled tables; composite = round((E+M+R+S)/4); estimate disclaimer; English raw 45 → 21; scaled 30/28/32/30 → 30; active; **indexable false**.
+
+## 2026-12-08 — Video Frame Size Calculator
+
+Implemented `/tools/video-frame-size-calculator` (`VideoFrameSizeCalculator`, `6af46f19a27d8d1d4e990e22`): uncompressed FrameBytes=W×H×CD/8; VideoBytes=Frame×FPS×Duration; expandable resolution/characteristics; KB/KiB/MB/MiB + GB/GiB; fixtures 1920×1080×24 → 6,220,800 B / 1 min @24 → 8,957,952,000 B; active; **indexable false**.
+
+## 2026-12-08 — Video File Size Calculator (by format)
+
+Implemented `/tools/video-file-size-calculator-by-format` (`VideoFileSizeByFormatCalculator`, `6af46f19a27d8d1d4e990e21`): codec/resolution profiles (H.264–AV1/ProRes); H:M:S duration; FPS-scaled bitrate; audio + mux overhead; MB/MiB; frame-time diagram; fixtures 8 Mbps×60s → 60 MB; active; **indexable false**.
+
+## 2026-12-08 — Vertical Exaggeration Calculator
+
+Implemented `/tools/vertical-exaggeration-calculator` (`VerticalExaggerationCalculator`, `6af46f19a27d8d1d4e990e20`): parse 1/N · decimal · denominator; VE=VS/HS; exaggeration/equal/compression; optional scale details; terrain/scale/VE SVGs; fixture 1/200÷1/4000 → 20×; active; **indexable false**.
+
+## 2026-12-08 — TV Size Calculator
+
+Implemented `/tools/tv-size-calculator` (`TvSizeCalculator`, `6af46f19a27d8d1d4e990e1f`): resolution presets 480p–8K; aspect 4:3/16:9/21:9/32:9; W/H; Dopt; Dmin at 1′ acuity; PPI; optional width/angle panel; original SVGs; fixture 45″ 1080p → W≈99.6 cm · Dopt≈1.86 m · PPI≈48.9; active; **indexable false**.
+
+## 2026-12-08 — TV Mounting Height Calculator
+
+Implemented `/tools/tv-mounting-height-calculator` (`TvMountingHeightCalculator`, `6af46f19a27d8d1d4e990e1e`): 16:9 W/H from diagonal; D=W/(2 tan(θ/2)); TVH=WH+D·tan(θ); Hv=H·cos(β); optimal/custom distance; original SVG diagram; fixtures ~2.315 m / ~1.972 m; active; **indexable false**.
+
+## 2026-12-08 — Time Lapse Calculator
+
+Implemented `/tools/time-lapse-calculator` (`TimeLapseCalculator`, `6af46f19a27d8d1d4e990e1c`): clip/recording/FPS/image size → P=⌈D×FPS⌉, I=R/P, memory P×size (binary 1024); six-field UI; short ADR-028 guide; fixtures 720/2.5 s/~3.52 GB; active; **indexable false**.
+
+## 2026-12-08 — Timecode to Frames Calculator
+
+Implemented `/tools/timecode-to-frames-calculator` (`TimecodeToFramesCalculator`, `6af46f19a27d8d1d4e990e1d`): HH:MM:SS:FF → frames; rational fps; NDF/DF; three-card UI; reuses frames-to-timecode 
+dfToFrames`/`dfToFrames`; fixtures pass; active; **indexable false**.
+
+## 2026-12-08 — Shutter Speed Calculator
+
+Implemented `/tools/shutter-speed-calculator` (`ShutterSpeedCalculator`, `6af46f19a27d8d1d4e990e1b`): scene EV₁₀₀ lighting presets; solve shutter/aperture/ISO; compensation; nearest standard marking + scale; reuses exposure EV helpers; fixtures pass; active; **indexable false**.
+
+## 2026-12-08 — Screen Size Calculator
+
+Implemented `/tools/screen-size-calculator` (`ScreenSizeCalculator`, `6af46f19a27d8d1d4e990e1a`): diagonal↔W×H with AR presets; in/cm/mm; flat/curved with chord/arc/sagitta; live diagram; comparison table/FAQs; fixtures pass; active; **indexable false**.
+
+## 2026-12-08 — Resolution Scale Calculator
+
+Implemented `/tools/resolution-scale-calculator` (`ResolutionScaleCalculator`, `6af46f19a27d8d1d4e990e18`): percentage/multiplier/target/custom scaling with aspect lock; pixel count & MP; standard + ultrawide presets; guide/table/FAQs; fixtures pass; active; **indexable false**.
+
+## 2026-12-08 — Projector Calculator
+
+Implemented `/tools/projector-calculator` (`ProjectorCalculator`, `6af46f19a27d8d1d4e990e17`): screen dims from diagonal/AR/resolution; THX≈36° / SMPTE≈30° / custom seating; brightness fL & cd/m²; throw ratio↔distance↔width; offset %; collapsible UI + guide/FAQs; fixtures pass; active; **indexable false**.
+
+
 ## 2026-12-08 — Acres Per Hour Calculator activated
 
 Mongo `tool:assign --set-active` succeeded via direct Atlas hosts workaround (Node `mongodb+srv` SRV still `querySrv EBADRESP`). Catalog `6af46f16a27d8d1d4e99099c`: `componentKey=AcresPerHourCalculator`, `isDeveloped/isActive true`, **indexable false**, embed on. Search/home should list the tool when frontend hits live catalog.
@@ -261,7 +555,8 @@ Shared `/tools/[slug]` shell now renders `pageDetail.faqs` under `#faq` when TOC
 
 ## 2026-12-07 — Completed tools final audit & archive cleanup
 
-Audited all **53** folders then in `Tools/Completed/` (construction Pending batch). Strict classification: **53 VERIFIED_PERFECT**, **0** remaining. Archived to `Tools/Archive/Perfectly_Developed/`. Evidence: module/registry/Mongo 53/53, tests 140/140, independent Omni fixtures 19/19, Playwright browser QA 53/53, backend + frontend production builds PASS. Audit repair: Thread `ThreadLimits.majorMax` → `number | null` (typing only). Reports under `brain/reports/OMEGA-COMPLETED-*`. No Mongo mutations; no GitHub sync.
+Audited all **53** folders then in `Tools/Completed/` (construction Pending batch). Strict classification: **53 VERIFIED_PERFECT**, **0** remaining. Archived to `Tools/Archive/Perfectly_Developed/`. Evidence: module/registry/Mongo 53/53, tests 140/140, independent Omni fixtures 19/19, Playwright browser QA 53/53, backend + frontend production builds PASS. Audit repair: Thread `ThreadLimits.majorMax` → 
+umber | null` (typing only). Reports under `brain/reports/OMEGA-COMPLETED-*`. No Mongo mutations; no GitHub sync.
 
 ## 2026-12-07 — Snow Load Calculator
 
@@ -1594,7 +1889,8 @@ Screenshot-first Everyday Life tool (`OddParityBitCalculator`, slug `odd-parity-
 
 ## 2026-12-04 — New Year Countdown Calculator
 
-Screenshot-first Everyday Life tool (`NewYearCountdownCalculator`, slug `new-year-countdown-calculator`, catalog `6af46f18a27d8d1d4e990cd6`, Countdown Calculator pillar `6af451d4a27d8d1d4e98f9f8`). From datetime-local (live sync default); dynamic next January 1 00:00:00 local; D/H/M/S from absolute ms; visibility refresh; Happy New Year at last second; guide/TOC/FAQs; related countdown links only to existing routes. Fixture Dec 4 2026 00:00 → Jan 1 2027 = 28d; Jan 1 midnight advances to next year. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
+Screenshot-first Everyday Life tool (`NewYearCountdownCalculator`, slug 
+ew-year-countdown-calculator`, catalog `6af46f18a27d8d1d4e990cd6`, Countdown Calculator pillar `6af451d4a27d8d1d4e98f9f8`). From datetime-local (live sync default); dynamic next January 1 00:00:00 local; D/H/M/S from absolute ms; visibility refresh; Happy New Year at last second; guide/TOC/FAQs; related countdown links only to existing routes. Fixture Dec 4 2026 00:00 → Jan 1 2027 = 28d; Jan 1 midnight advances to next year. Lint+unit+eslint; no full Next build. Mongo assign; **indexable false**.
 
 ## 2026-12-04 — mm to carat conversion
 
@@ -1726,7 +2022,8 @@ Screenshot-first Everyday Life tool (`PregnancyCountdownCalculator`, slug `pregn
 
 ## 2026-12-04 — Number of Days Calculator
 
-Screenshot-first Everyday Life tool (`NumberOfDaysCalculator`, slug `number-of-days-calculator`, catalog `6af46f18a27d8d1d4e990d45` (brief truncated `…14e990d45`), pillar null). From/To + include-end; Business Days accordion + Custom Time exclusions; wraps Day Counter UTC calendar/business math; weekdays/weekend/business metrics. Fixture Apr4→Apr7 2022 = 3 exclusive / 4 inclusive; Jan1 2024→2025 = 366. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
+Screenshot-first Everyday Life tool (`NumberOfDaysCalculator`, slug 
+umber-of-days-calculator`, catalog `6af46f18a27d8d1d4e990d45` (brief truncated `…14e990d45`), pillar null). From/To + include-end; Business Days accordion + Custom Time exclusions; wraps Day Counter UTC calendar/business math; weekdays/weekend/business metrics. Fixture Apr4→Apr7 2022 = 3 exclusive / 4 inclusive; Jan1 2024→2025 = 366. Lint+unit+tsc; no full Next build. Mongo assign; **indexable false**.
 
 ## 2026-12-04 — Months Between Two Dates Calculator
 
@@ -2206,11 +2503,13 @@ Screenshot-first Everyday Life tool (`StarWarsMarathonCalculator`, slug `star-wa
 
 ## 2026-12-03 — NATO Phonetic Alphabet Translator
 
-Screenshot-first Everyday Life tool (`NatoPhoneticAlphabetTranslator`, slug `nato-phonetic-alphabet-translator`, catalog `6af46f19a27d8d1d4e990da6`, pillar null). Text↔NATO; official Alfa/Juliett output with Alpha/Juliet/Xray aliases; aviation vs ordinary digits; slash/newline/double-space word separators; punctuation as `[.]`; strict/lenient unknown tokens; interactive A–Z chart; optional Web Speech; guide/25 FAQs; non-affiliation notice. Fixtures: HELLO→Hotel Echo Lima Lima Oscar; HELLO WORLD round-trip. Mongo assign attempted after checks.
+Screenshot-first Everyday Life tool (`NatoPhoneticAlphabetTranslator`, slug 
+ato-phonetic-alphabet-translator`, catalog `6af46f19a27d8d1d4e990da6`, pillar null). Text↔NATO; official Alfa/Juliett output with Alpha/Juliet/Xray aliases; aviation vs ordinary digits; slash/newline/double-space word separators; punctuation as `[.]`; strict/lenient unknown tokens; interactive A–Z chart; optional Web Speech; guide/25 FAQs; non-affiliation notice. Fixtures: HELLO→Hotel Echo Lima Lima Oscar; HELLO WORLD round-trip. Mongo assign attempted after checks.
 
 ## 2026-12-03 — The Lord of the Rings Calculator
 
-Screenshot-first Everyday Life tool (`LordOfTheRingsCalculator`, slug `the-lord-of-the-rings-calculator`, catalog `6af46f19a27d8d1d4e990db6`, pillar null). Books / Movies / Both modes; editable illustrative page counts; theatrical/extended movie defaults with overrides; break-after-each-except-last; weekday scheduling; sequential/parallel/custom combined plans; reading-order presets + custom reorder; guide/25 FAQs; independent fan disclaimer. Fixture: 1,200 pages @ 0.5 ppm / 60 min/day → 40 days. Frontend/backend registered. **Activation blocker:** `npm run tool:assign` failed (MongoDB Atlas connection timeout)—re-run assign when Mongo is reachable before treating the public route as activated (`isDeveloped` remains false until then).
+Screenshot-first Everyday Life tool (`LordOfTheRingsCalculator`, slug `the-lord-of-the-rings-calculator`, catalog `6af46f19a27d8d1d4e990db6`, pillar null). Books / Movies / Both modes; editable illustrative page counts; theatrical/extended movie defaults with overrides; break-after-each-except-last; weekday scheduling; sequential/parallel/custom combined plans; reading-order presets + custom reorder; guide/25 FAQs; independent fan disclaimer. Fixture: 1,200 pages @ 0.5 ppm / 60 min/day → 40 days. Frontend/backend registered. **Activation blocker:** 
+pm run tool:assign` failed (MongoDB Atlas connection timeout)—re-run assign when Mongo is reachable before treating the public route as activated (`isDeveloped` remains false until then).
 
 ## 2026-12-03 — Italic Text Generator
 
@@ -2338,7 +2637,8 @@ Catalog-wide: stripped standalone form `Reset` buttons (including Loan/Auto Loan
 
 ## 2026-12-01 — Fix double Header/Footer on website 404
 
-`notFound()` under `(website)` was rendering root `app/not-found.tsx` (which includes Header/Footer) inside `(website)/layout.tsx` (also Header/Footer). Added `app/(website)/not-found.tsx` with shared `NotFoundContent` only; root not-found keeps chrome for global unmatched URLs.
+
+otFound()` under `(website)` was rendering root `app/not-found.tsx` (which includes Header/Footer) inside `(website)/layout.tsx` (also Header/Footer). Added `app/(website)/not-found.tsx` with shared `NotFoundContent` only; root not-found keeps chrome for global unmatched URLs.
 
 ## 2026-12-01 — Restore Calculator header beside Embed
 
@@ -2494,7 +2794,8 @@ Screenshot-first Everyday Life tool (`SlackTimeCalculator`, slug `slack-time-cal
 
 ## 2026-11-30 — SAT® Score Calculator
 
-Screenshot-first Everyday Life tool (`SatScoreCalculator`, slug `sat-score-calculator`, catalog `6af46f19a27d8d1d4e990e5c`, pillar null). Practice mode: RW modules 0–27, Math 0–22, raw accuracies /54 /44 /98; adaptive route notes (unknown default) without invented routing thresholds; scaled estimates withheld (no verified College Board conversion table). Official mode: section scores 200–800 step 10 → exact total 400–1600. Bars, examples, copy/share; guide/25 FAQs; College Board non-affiliation notice. Fixtures: 24+22/20+18→84/98 (85.71%); 650+700=1350; 800+800=1600; 200+200=400. Meta title trimmed to ≤70. **Activation blocker:** `npm run tool:assign` failed (Atlas timeout)—re-run assign when Mongo is reachable before treating the public route as activated (`isDeveloped` remains false until then).
+Screenshot-first Everyday Life tool (`SatScoreCalculator`, slug `sat-score-calculator`, catalog `6af46f19a27d8d1d4e990e5c`, pillar null). Practice mode: RW modules 0–27, Math 0–22, raw accuracies /54 /44 /98; adaptive route notes (unknown default) without invented routing thresholds; scaled estimates withheld (no verified College Board conversion table). Official mode: section scores 200–800 step 10 → exact total 400–1600. Bars, examples, copy/share; guide/25 FAQs; College Board non-affiliation notice. Fixtures: 24+22/20+18→84/98 (85.71%); 650+700=1350; 800+800=1600; 200+200=400. Meta title trimmed to ≤70. **Activation blocker:** 
+pm run tool:assign` failed (Atlas timeout)—re-run assign when Mongo is reachable before treating the public route as activated (`isDeveloped` remains false until then).
 
 ## 2026-11-30 — Reverse Text Generator
 
@@ -2506,11 +2807,13 @@ Screenshot-first Everyday Life tool (`PaperThicknessCalculator`, slug `paper-thi
 
 ## 2026-11-30 — Numbers to Words Converter
 
-Screenshot-first Everyday Life tool (`NumbersToWordsConverter`, slug `numbers-to-words-converter`, catalog `6af46f19a27d8d1d4e990e57`, pillar null). Words + check writing; American/British “and”; international/Indian (lakh/crore/arab/kharab); digit/fractional decimals; hyphen toggle; letter cases; multi-currency check lines; BigInt short-scale through vigintillion groups; guide/25 FAQs. Fixtures: 45→forty-five; 125 British→one hundred and twenty-five; Indian 1,23,45,678 words; quintillion; check 125.45→…45/100. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
+Screenshot-first Everyday Life tool (`NumbersToWordsConverter`, slug 
+umbers-to-words-converter`, catalog `6af46f19a27d8d1d4e990e57`, pillar null). Words + check writing; American/British “and”; international/Indian (lakh/crore/arab/kharab); digit/fractional decimals; hyphen toggle; letter cases; multi-currency check lines; BigInt short-scale through vigintillion groups; guide/25 FAQs. Fixtures: 45→forty-five; 125 British→one hundred and twenty-five; Indian 1,23,45,678 words; quintillion; check 125.45→…45/100. Mongo assigned: `isDeveloped: true`, `indexable: false`, `isActive: true`.
 
 ## 2026-11-30 — Money Weight Calculator
 
-Screenshot-first Everyday Life tool (`MoneyWeightCalculator`, slug `money-weight-calculator`, catalog `6af46f19a27d8d1d4e990e56`, pillar null). US Mint coin masses (zinc/copper penny choice) + ~1 g/note banknotes; denomination qty, amount→weight (exact/max/min fit), weight→value estimate; mg/g/kg/oz/lb/t; denomination compare; integer cents; SVG; guide/25 FAQs. Fixtures: 100 zinc pennies=250 g; mixed 704.12 g/$12.50; $1M@$100→10 kg; 500 g pennies→$2. **Activation blocker:** `npm run tool:assign` failed (Atlas IP whitelist / timeout)—re-run assign when Mongo is reachable before treating the public route as activated.
+Screenshot-first Everyday Life tool (`MoneyWeightCalculator`, slug `money-weight-calculator`, catalog `6af46f19a27d8d1d4e990e56`, pillar null). US Mint coin masses (zinc/copper penny choice) + ~1 g/note banknotes; denomination qty, amount→weight (exact/max/min fit), weight→value estimate; mg/g/kg/oz/lb/t; denomination compare; integer cents; SVG; guide/25 FAQs. Fixtures: 100 zinc pennies=250 g; mixed 704.12 g/$12.50; $1M@$100→10 kg; 500 g pennies→$2. **Activation blocker:** 
+pm run tool:assign` failed (Atlas IP whitelist / timeout)—re-run assign when Mongo is reachable before treating the public route as activated.
 
 ## 2026-11-30 — Meeting Cost Calculator
 
@@ -2730,7 +3033,8 @@ Screenshot-first sewing tool (`PleatedSkirtCalculator`, slug `pleated-skirt-calc
 
 ## 2026-11-28 — Lost Socks Calculator
 
-Screenshot-first everyday-life tool (`LostSocksCalculator`, slug `lost-socks-calculator`, catalog `6af46f19a27d8d1d4e990e33`, pillar null). Original Omega heuristic: p=clamp(p₀·Fp·Fw·Fa·Fl); SLI=100p; weekly/monthly/annual expected losses; optional money + replacement strategy; risk tips; 40 FAQs. Mongo `isDeveloped: true`; **indexable** false. Tests ok (`npx tsx …/calculation.test.ts`).
+Screenshot-first everyday-life tool (`LostSocksCalculator`, slug `lost-socks-calculator`, catalog `6af46f19a27d8d1d4e990e33`, pillar null). Original Omega heuristic: p=clamp(p₀·Fp·Fw·Fa·Fl); SLI=100p; weekly/monthly/annual expected losses; optional money + replacement strategy; risk tips; 40 FAQs. Mongo `isDeveloped: true`; **indexable** false. Tests ok (
+px tsx …/calculation.test.ts`).
 
 ## 2026-11-28 — SEO draft paragraph overflow no longer fails generation
 
@@ -2854,7 +3158,8 @@ Screenshot-first VSS PPM tool (`PulsePerMileCalculator`, slug `pulse-per-mile-ca
 
 ## 2026-11-28 — Nautical Mile Calculator
 
-Screenshot-first nmi converter + travel tool (`NauticalMileCalculator`, slug `nautical-mile-calculator`, catalog `6af46f19a27d8d1d4e990dd5`, pillar null). Bidirectional nmi↔mi/km (+ cable/ft/yd/in/m/cm/mm); distance/speed/time modes with kn; optional speed convert + haversine. Fixture: 10 nmi → 18.52 km; 15 kn × 4 h → 60 nmi. Mongo `isDeveloped: true`; **indexable** false. Tests 30/30.
+Screenshot-first nmi converter + travel tool (`NauticalMileCalculator`, slug 
+autical-mile-calculator`, catalog `6af46f19a27d8d1d4e990dd5`, pillar null). Bidirectional nmi↔mi/km (+ cable/ft/yd/in/m/cm/mm); distance/speed/time modes with kn; optional speed convert + haversine. Fixture: 10 nmi → 18.52 km; 15 kn × 4 h → 60 nmi. Mongo `isDeveloped: true`; **indexable** false. Tests 30/30.
 
 ## 2026-11-28 — MPG Calculator
 
@@ -2998,19 +3303,23 @@ Screenshot-first pack-years (`PackYearCalculator`, slug `pack-year-calculator`, 
 
 ## 2026-11-28 — NNT Calculator
 
-Screenshot-first NNT/NNH (`NntCalculator`, slug `nnt-calculator`, catalog `6af46f12a27d8d1d4e99033d`). Percent or counts; ARR; ceil(1/ARR); equal risks undefined; 20% vs 10% → NNT 10; **No FX**. Mongo active; **indexable** false. Commits `3b690867` / `91df4ae6` / integration.
+Screenshot-first NNT/NNH (`NntCalculator`, slug 
+nt-calculator`, catalog `6af46f12a27d8d1d4e99033d`). Percent or counts; ARR; ceil(1/ARR); equal risks undefined; 20% vs 10% → NNT 10; **No FX**. Mongo active; **indexable** false. Commits `3b690867` / `91df4ae6` / integration.
 
 ## 2026-11-28 — NIH Stroke Scale Calculator
 
-Screenshot-first NIHSS (`NihStrokeScaleCalculator`, slug `nih-stroke-scale-calculator`, catalog `6af46f12a27d8d1d4e99031d`). 15 items; Select defaults; all-normal 0; max 42; UN excluded; bands 0/1–4/5–15/16–20/21–42; **No FX**. Mongo active; **indexable** false. Commits `aed893d9` / `65c6d89e` / integration.
+Screenshot-first NIHSS (`NihStrokeScaleCalculator`, slug 
+ih-stroke-scale-calculator`, catalog `6af46f12a27d8d1d4e99031d`). 15 items; Select defaults; all-normal 0; max 42; UN excluded; bands 0/1–4/5–15/16–20/21–42; **No FX**. Mongo active; **indexable** false. Commits `aed893d9` / `65c6d89e` / integration.
 
 ## 2026-11-28 — Newborn Hyperbilirubinemia Assessment Calculator
 
-Screenshot-first historical AAP 2004 thresholds (`NewbornHyperbilirubinemiaCalculator`, slug `newborn-hyperbilirubinemia-assessment-calculator`, catalog `6af46f12a27d8d1d4e99032d`). Biligram knots; lower/medium/higher tiers; graph toggle; not AAP 2022; 45 h fixture within 0.2 of Omni 14.61/21.66; **No FX**. Mongo active; **indexable** false. Commits `7c8d2251` / `660f60a6` / integration.
+Screenshot-first historical AAP 2004 thresholds (`NewbornHyperbilirubinemiaCalculator`, slug 
+ewborn-hyperbilirubinemia-assessment-calculator`, catalog `6af46f12a27d8d1d4e99032d`). Biligram knots; lower/medium/higher tiers; graph toggle; not AAP 2022; 45 h fixture within 0.2 of Omni 14.61/21.66; **No FX**. Mongo active; **indexable** false. Commits `7c8d2251` / `660f60a6` / integration.
 
 ## 2026-11-28 — NEDOCS Calculator
 
-Screenshot-first Weiss NEDOCS (`NedocsCalculator`, slug `nedocs-calculator`, catalog `6af46f12a27d8d1d4e99031c`). Seven inputs; 0.93 admit boarding / 5.64 WR wait (Weiss binding); zero beds undefined; hrs|min; **No FX**. Mongo active; **indexable** false. Commits `7f74b6a4` / `338f79a6` / integration.
+Screenshot-first Weiss NEDOCS (`NedocsCalculator`, slug 
+edocs-calculator`, catalog `6af46f12a27d8d1d4e99031c`). Seven inputs; 0.93 admit boarding / 5.64 WR wait (Weiss binding); zero beds undefined; hrs|min; **No FX**. Mongo active; **indexable** false. Commits `7f74b6a4` / `338f79a6` / integration.
 
 ## 2026-11-28 — Mortality Rate Calculator
 
@@ -3056,7 +3365,8 @@ Screenshot-first educational RSBI (`RsbiCalculator`, slug `rsbi-calculator-rapid
 
 - **Quiz FFMI:** unique catalog `_id` `6b09e0f92c40547bdc543c2e` created+assigned; ordinary FFMI untouched; `indexable` false.
 - **Build:** Fixed `KetoCalculator` missing `),`, five `details.ts` loaders, ponderal apostrophe lint, BSA test typing (`dac877bd`). Frontend+backend type-check/build PASS.
-- **Smoke:** Production `next start` — homepage + **56/56** Completed `/tools/{slug}` HTTP 200; priority fixture tests OK.
+- **Smoke:** Production 
+ext start` — homepage + **56/56** Completed `/tools/{slug}` HTTP 200; priority fixture tests OK.
 - **DNS:** Default SRV still EBADRESP; Quad9/app seedlist fallback OK.
 - **Issued:** Addiction + Metastatic remain blocked (evidence/MODEL_APPROVAL).
 - **Reports:** `OMEGA-ULTIMATE-FINAL-COMPLETION-REPORT.md`, runtime CSV, Mongo readback, git readiness, issued evidence.
@@ -3121,42 +3431,48 @@ Public pages show a thin primary bar at the top when a link or search opens anot
 - **Summary:** Screenshot-first hyperglycemia sodium correction (`SodiumCorrectionCalculator`, slug `sodium-correction-calculator`). Blank Na mEq/L; glucose mg/dL|mmol/L; Hillier 0.024 primary; collapsed Katz 0.016; **No FX**; share URL only.
 - **Mongo:** assign blocked (Atlas DNS); `_id` not verified this session; activation pending; **indexable** false when assign retries.
 - **Commits:** UI `4950ec16` / ENG `c3332339` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/sodium-correction/calculation.test.ts` → ok (140/500 → 149.6 / 146.4; glu 100 → identity).
+- **Checks:** 
+px tsx …/sodium-correction/calculation.test.ts` → ok (140/500 → 149.6 / 146.4; glu 100 → identity).
 
 ## 2026-11-27 — Parkland Formula Calculator (TOOL-845)
 
 - **Summary:** Screenshot-first burn TBSA + Parkland fluids (`ParklandFormulaCalculator`, slug `parkland-formula-calculator`). Adult|Child Rule of Nines; weight kg|lb; region dropdowns; 4×kg×%TBSA; half in 8 h / half in 16 h; **No FX**; share URL only.
 - **Mongo:** assign blocked/deferred (Atlas DNS); `_id` not verified this session; activation pending; **indexable** false when assign retries.
 - **Commits:** UI `1b1c10a2` / ENG `cebc6dd5` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/parkland-formula/calculation.test.ts` → ok (70 kg · 36% → 10080 mL; 630/315 mL/h).
+- **Checks:** 
+px tsx …/parkland-formula/calculation.test.ts` → ok (70 kg · 36% → 10080 mL; 630/315 mL/h).
 
 ## 2026-11-27 — Body Type Calculator (TOOL-844)
 
 - **Summary:** Screenshot-first apparel body type (`BodyTypeCalculator`, slug `body-type-calculator`). Bust/waist/high hip/hip; per-field cm|in; Calculate/Clear; Lee/Istook / calculator.net 7-shape rules (inches); high-hip/waist **1.193**; WHR; **No FX**; share URL only.
 - **Mongo:** assign blocked (Atlas DNS); `_id` not verified; activation pending; **indexable** false when assign retries.
 - **Commits:** UI `a83a2b82` / ENG `6dcf88f9` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/body-type/calculation.test.ts` → ok (90/60/80/90 → hourglass · WHR 0.667; 1.193 boundary).
+- **Checks:** 
+px tsx …/body-type/calculation.test.ts` → ok (90/60/80/90 → hourglass · WHR 0.667; 1.193 boundary).
 
 ## 2026-11-27 — Body Surface Area Calculator (TOOL-842)
 
 - **Summary:** Screenshot-first multi-formula BSA (`BodySurfaceAreaCalculator`, slug `body-surface-area-calculator`). Gender; pounds/kg; ft+in OR cm (last-edited clears the other); Calculate/Clear; Du Bois/Mosteller/Haycock/Gehan & George/Boyd/Fujimoto/Takahira/Schlich; **No FX**; share URL only. Distinct from Omni-style `BsaCalculator`.
 - **Mongo:** assign blocked (Atlas DNS); `_id` not verified this session; activation pending; **indexable** false when assign retries.
 - **Commits:** UI `e3a6a6ab` / ENG `bff483b3` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/body-surface-area/calculation.test.ts` → ok (155 lb · 5′9″ → Mosteller 1.85).
+- **Checks:** 
+px tsx …/body-surface-area/calculation.test.ts` → ok (155 lb · 5′9″ → Mosteller 1.85).
 
 ## 2026-11-27 — Quiz FFMI Calculator (Fat-Free Mass Index) (TOOL-843)
 
 - **Summary:** Screenshot-first sequential FFMI quiz (`QuizFfmiCalculator`, slug `quiz-ffmi-calculator-fat-free-mass-index`). Eight unlock-in-order questions; Q1 screenshot key Fat-Free Mass Index; Q2–Q8 original educational items; score out of 8; **No FX**; share URL only.
 - **Mongo:** assign blocked (Atlas DNS `querySrv EBADRESP`); `_id` not verified this session; activation pending; **indexable** false when assign retries.
 - **Commits:** UI `14b20e43` / ENG `4988f648` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/quiz-ffmi/calculation.test.ts` → ok (0/8, 8/8, unlock, FFM fixture).
+- **Checks:** 
+px tsx …/quiz-ffmi/calculation.test.ts` → ok (0/8, 8/8, unlock, FFM fixture).
 
 ## 2026-11-27 — Overweight Calculator (TOOL-841)
 
 - **Summary:** Screenshot-first overweight/BMI (`OverweightCalculator`, slug `overweight-calculator`). Adult BMI=W/H² + ponderal=W/H³ with WHO bands; optional child ≤19 uses CDC BMI-for-age LMS via `bmi-kids`; **No FX**; share URL only.
 - **Mongo:** assign blocked (Atlas DNS); `_id` not verified this session; activation pending; **indexable** false when assign retries.
 - **Commits:** UI `e51d90c4` / ENG `8ccd2f22` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/overweight/calculation.test.ts` → ok (80 kg / 1.75 m → overweight; pediatric LMS path).
+- **Checks:** 
+px tsx …/overweight/calculation.test.ts` → ok (80 kg / 1.75 m → overweight; pediatric LMS path).
 
 ## 2026-11-27 — Plasma Volume Calculator (TOOL-839)
 
@@ -3164,140 +3480,160 @@ Public pages show a thin primary bar at the top when a link or search opens anot
 - **Mongo:** assign blocked (Atlas DNS); `_id` not verified; activation pending; **indexable** false when assign retries.
 - **Commits:** UI `505d5c45` / ENG `ed871b07` / REG (this commit). Local only — user syncs GitHub.
 - **Notes:** Frontend/backend allowlist + lazy registry already present on HEAD (concurrent peer integrate commits); this REG documents Brain + cleanup.
-- **Checks:** `npx tsx …/plasma-volume/calculation.test.ts` → ok (Hct 40% → 60% of TBV).
+- **Checks:** 
+px tsx …/plasma-volume/calculation.test.ts` → ok (Hct 40% → 60% of TBV).
 
 ## 2026-11-27 — FFMI Calculator (Fat-Free Mass Index) (TOOL-838)
 
 - **Summary:** Screenshot-first FFMI (`FfmiCalculator`, slug `ffmi-calculator-fat-free-mass-index`). FFM/FFMI/normalized FFMI + fat mass; female default; **No FX**; share URL only.
 - **Mongo:** assign blocked (Atlas DNS); `_id` not verified; activation pending; **indexable** false when assign retries.
 - **Commits:** UI `65a8e00e` / ENG `3bf6636e` / REG (this commit). Local only.
-- **Checks:** `npx tsx …/ffmi/calculation.test.ts` → ok (80 kg / 25% / 2 m → FFM 60 · FFMI 15 · norm 13.78).
+- **Checks:** 
+px tsx …/ffmi/calculation.test.ts` → ok (80 kg / 25% / 2 m → FFM 60 · FFMI 15 · norm 13.78).
 
 ## 2026-11-27 — BRI Calculator — Body Roundness Index (TOOL-838)
 
 - **Summary:** Screenshot-first Thomas BRI (`BriCalculator`, slug `bri-calculator-body-roundness-index`). Blank height/waist cm; BRI=364.2−365.5×√(1−(waist/(π×height))²); out-of-domain not clamped; **No FX**; share URL only.
 - **Mongo:** assign blocked (Atlas DNS); `_id` not verified; activation pending; **indexable** false when assign retries.
 - **Commits:** UI `3b54d44a` / ENG `da833a39` / REG (this commit; keys/index/details/tool.key also present via concurrent `fdecd5ee` BSA race). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/bri-body-roundness/calculation.test.ts` → ok (scale invariance; domain guard).
+- **Checks:** 
+px tsx …/bri-body-roundness/calculation.test.ts` → ok (scale invariance; domain guard).
 
 ## 2026-11-27 — Sodium Correction Rate Calculator (TOOL-840)
 
 - **Summary:** Screenshot-first Adrogué–Madias rate (`SodiumCorrectionRateCalculator`, slug `sodium-correction-rate-calculator-for-hypo-and-hypernatremia`). Age/sex radios; weight; serum Na; conditional fluid + aimed ΔNa/h; TBW + ΔNa/L + mL/h; **No FX**; share URL only.
 - **Mongo:** assign blocked (Atlas DNS); `_id` not verified; activation pending; **indexable** false when assign retries.
 - **Commits:** UI `4fd90985` / ENG `a51ddba0` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/sodium-correction-rate/calculation.test.ts` → ok (70 kg · 120 · 2% · 0.5 → ≈97 mL/h).
+- **Checks:** 
+px tsx …/sodium-correction-rate/calculation.test.ts` → ok (70 kg · 120 · 2% · 0.5 → ≈97 mL/h).
 
 ## 2026-11-27 — IV Flow Rate Calculator (TOOL-837)
 
 - **Summary:** Screenshot-first IV volume/time flow (`IvFlowRateCalculator`, slug `iv-flow-rate-calculator`). Drop factor + volume + time; volume flow + gtts/min; **No FX**; share URL only.
 - **Mongo:** assign blocked (Atlas DNS); `_id` not verified; activation pending; **indexable** false when assign retries.
 - **Commits:** UI `caa5151e` / ENG `a4fbf384` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/iv-flow-rate/calculation.test.ts` → ok (500 mL / 4 h @ 20 → 125 mL/h · ≈41.67 gtts/min).
+- **Checks:** 
+px tsx …/iv-flow-rate/calculation.test.ts` → ok (500 mL / 4 h @ 20 → 125 mL/h · ≈41.67 gtts/min).
 
 ## 2026-11-27 — BSA Calculator – Body Surface Area (TOOL-837)
 
 - **Summary:** Screenshot-first Du Bois BSA (`BsaCalculator`, slug `bsa-calculator-body-surface-area`). Weight kg|lb; height cm|m|in|ft; primary Du Bois m²|ft²; collapsed Mosteller/Fujimoto/Gehan-George/Haycock; **No FX**; share URL only.
 - **Mongo:** assign blocked (Atlas DNS); `_id` not verified; activation pending; **indexable** false when assign retries.
 - **Commits:** UI `814ad7f9` / ENG `f8426333` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/bsa/calculation.test.ts` → ok (180 cm · 80 kg Mosteller **2.00** m²).
+- **Checks:** 
+px tsx …/bsa/calculation.test.ts` → ok (180 cm · 80 kg Mosteller **2.00** m²).
 
 ## 2026-11-27 — RBC Indices Calculator What is MCHC (TOOL-836)
 
 - **Summary:** Screenshot-first CBC indices (`RbcIndicesCalculator`, slug `rbc-indices-calculator-what-is-mchc`). Female default; blank Hb/Hct/RBC; MCH=10Hb/RBC, MCHC=100Hb/Hct, MCV=10Hct/RBC; **No FX**; share URL only.
 - **Mongo:** assign blocked (Atlas DNS); `_id` not verified; activation pending; **indexable** false when assign retries.
 - **Commits:** UI `3e41f920` / ENG `264e7dd0` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/rbc-indices/calculation.test.ts` → ok (15/45/5 → 30 pg · 33.33 g/dL · 90 fL).
+- **Checks:** 
+px tsx …/rbc-indices/calculation.test.ts` → ok (15/45/5 → 30 pg · 33.33 g/dL · 90 fL).
 
 ## 2026-11-27 — Total Body Water Calculator (TOOL-835)
 
 - **Summary:** Screenshot-first Watson 1980 TBW (`TotalBodyWaterCalculator`, slug `total-body-water-calculator`). Female default; age/height/weight; volume L|mL, mass kg|lb, % body weight; female equation age-invariant; **No FX**; share URL only.
 - **Mongo:** assign blocked (Atlas DNS `querySrv EBADRESP`); `_id` not verified; activation pending; **indexable** false when assign retries.
 - **Commits:** UI `856006bb` / ENG `df7c8675` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/total-body-water/calculation.test.ts` → ok (♀ 30/170/65 → ≈32.11 L; age invariant).
+- **Checks:** 
+px tsx …/total-body-water/calculation.test.ts` → ok (♀ 30/170/65 → ≈32.11 L; age invariant).
 
 ## 2026-11-27 — Sodium Change Calculator in Hypertriglyceridemia (TOOL-836)
 
 - **Summary:** Screenshot-first TG-related ΔNa (`SodiumChangeHypertriglyceridemiaCalculator`, slug `sodium-change-calculator-in-hypertriglyceridemia`). ΔNa=TG_mg/dL×0.002; corrected=measured+ΔNa; TG mg/dL|mmol/L; **No FX**; share URL only.
 - **Mongo:** assign blocked (Atlas DNS); `_id` not verified; activation pending; **indexable** false when assign retries.
 - **Commits:** UI `9696f411` / ENG `b924a81a` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/sodium-change-hypertriglyceridemia/calculation.test.ts` → ok (130/5000 → Δ10 / 140).
+- **Checks:** 
+px tsx …/sodium-change-hypertriglyceridemia/calculation.test.ts` → ok (130/5000 → Δ10 / 140).
 
 ## 2026-11-27 — Drip Rate Calculator (TOOL-834)
 
 - **Summary:** Screenshot-first weight-based IV drip worksheet (`DripRateCalculator`, slug `drip-rate-calculator`). Dose/weight/concentration or bag+drug → mL/h, gtts/min, bag duration; **No FX**; share URL only.
 - **Mongo:** assign blocked (Atlas DNS `querySrv EBADRESP`); `_id` not verified; activation pending; **indexable** false when assign retries.
 - **Commits:** UI landed in concurrent `aa56a2c3` (venous-blood-ph integrate race) / ENG `f8fc17ae` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/drip-rate/calculation.test.ts` → ok (0.02 mg/kg/min · 85 kg · 10 mg/40 mL · DF 10 → 408 mL/h · 68 gtts/min).
+- **Checks:** 
+px tsx …/drip-rate/calculation.test.ts` → ok (0.02 mg/kg/min · 85 kg · 10 mg/40 mL · DF 10 → 408 mL/h · 68 gtts/min).
 
 ## 2026-11-27 — Healthy Weight Calculator (TOOL-833)
 
 - **Summary:** Screenshot-first adult healthy weight range (`HealthyWeightCalculator`, slug `healthy-weight-calculator`). US/Metric tabs; height; Calculate/Clear; BMI band **18.5 ≤ BMI < 25** (upper exclusive); **No FX**; share URL only.
 - **Mongo:** assign blocked (Atlas DNS); `_id` not verified; activation pending; **indexable** false when assign retries.
 - **Commits:** UI `03822a86` / ENG `f75dd8be` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/healthy-weight/calculation.test.ts` → ok (180 cm → 59.94 kg to &lt;81.00 kg).
+- **Checks:** 
+px tsx …/healthy-weight/calculation.test.ts` → ok (180 cm → 59.94 kg to &lt;81.00 kg).
 
 ## 2026-11-27 — Sodium Deficit Calculator (TOOL-834)
 
 - **Summary:** Screenshot-first sodium deficit (`SodiumDeficitCalculator`, slug `sodium-deficit-calculator`). Age/sex dropdown TBW fractions; blank weight + serum Na; desired 140; deficit=TBW×(desired−serum) mmol; **No FX**; share URL only.
 - **Mongo:** assign blocked (Atlas DNS); `_id` not verified; activation pending; **indexable** false when assign retries.
 - **Commits:** UI `047db4d4` / ENG `b0ba1a93` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/sodium-deficit/calculation.test.ts` → ok (55 kg · 125 → 412.5 mmol; equality 0; hypernatremia out-of-scope).
+- **Checks:** 
+px tsx …/sodium-deficit/calculation.test.ts` → ok (55 kg · 125 → 412.5 mmol; equality 0; hypernatremia out-of-scope).
 
 ## 2026-11-27 — Free Water Deficit Calculator (TOOL-832)
 
 - **Summary:** Screenshot-first free water deficit (`FreeWaterDeficitCalculator`, slug `free-water-deficit-calculator`). Age/sex TBW fractions; blank weight + Na; desired 140 mEq/L; FWD=TBW×((Na/desired)−1); L|mL; **No FX**; share URL only.
 - **Mongo:** assign blocked (Atlas DNS `querySrv EBADRESP`); `_id` not verified; activation pending; **indexable** false when assign retries.
 - **Commits:** UI `7b9b3b2a` / ENG `69d1705a` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/free-water-deficit/calculation.test.ts` → ok (70 kg · 147 → 2.1 L; equality 0; low Na negative; elderly♀ 0.45).
+- **Checks:** 
+px tsx …/free-water-deficit/calculation.test.ts` → ok (70 kg · 147 → 2.1 L; equality 0; low Na negative; elderly♀ 0.45).
 
 ## 2026-11-27 — Venous Blood pH Calculator (TOOL-831)
 
 - **Summary:** Screenshot-first Henderson–Hasselbalch estimated venous pH (`VenousBloodPhCalculator`, slug `venous-blood-ph-calculator`). Blank HCO₃ mEq/L + PaCO₂ mmHg|kPa; pH=6.1+log10(HCO₃/(0.0308×PaCO₂_mmHg)); estimated (not measured) wording; mEq/L≡mmol/L and mmHg≡torr note; **No FX**; share URL only.
 - **Mongo:** assign blocked (Atlas DNS `querySrv EBADRESP`); `_id` not verified; activation pending; **indexable** false when assign retries.
 - **Commits:** UI `b63ea80e` / ENG `a3ee2b2f` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/venous-blood-ph/calculation.test.ts` → ok (24/40 → ≈7.39; kPa parity; reject nonpositive).
+- **Checks:** 
+px tsx …/venous-blood-ph/calculation.test.ts` → ok (24/40 → ≈7.39; kPa parity; reject nonpositive).
 
 ## 2026-11-27 — Serum Osmolality Calculator (TOOL-832)
 
 - **Summary:** Screenshot-first improved serum osmolality (`SerumOsmolalityCalculator`, slug `serum-osmolality-calculator`). 2×Na + BUN/2.8 + Glu/18 + EtOH/3.7; ethanol mmol×4.607; measured 0 = empty; osmotic gap; **No FX**.
 - **Mongo:** assign blocked (Atlas DNS); activation pending; **indexable** false when assign retries.
 - **Commits:** UI `ec2bb5a9` / ENG `392ca086` / REG (this commit). Local only.
-- **Checks:** `npx tsx …/serum-osmolality/calculation.test.ts` → ok (140/14/90/37 → 300; gap 310−300=10).
+- **Checks:** 
+px tsx …/serum-osmolality/calculation.test.ts` → ok (140/14/90/37 → 300; gap 310−300=10).
 
 ## 2026-11-27 — Plasma Osmolality Calculator (TOOL-830)
 
 - **Summary:** Screenshot-first calculated plasma osmolality (`PlasmaOsmolalityCalculator`, slug `plasma-osmolality-calculator`). Worthley-style 2×Na + Glu/18 + BUN/2.8; glucose mmol/L + urea unit menus; **No FX**; share URL only.
 - **Mongo:** assign blocked (Atlas DNS `querySrv EBADRESP`); `_id` not verified; activation pending; **indexable** false when assign retries.
 - **Commits:** UI first landed in concurrent `859766af` (bedridden integrate race) / ENG `fd7e0830` / REG (this commit; keys/index/details/tool.key also via concurrent `fc1cf081` RFM race). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/plasma-osmolality/calculation.test.ts` → ok (140/90/14 → 290; mmol glucose + urea mmol parity).
+- **Checks:** 
+px tsx …/plasma-osmolality/calculation.test.ts` → ok (140/90/14 → 290; mmol glucose + urea mmol parity).
 
 ## 2026-11-27 — Lean Body Mass Calculator (TOOL-830)
 
 - **Summary:** Screenshot-first Boer LBM (`LeanBodyMassCalculator`, slug `lean-body-mass-calculator`). Male/female equations; **No FX**.
 - **Mongo:** assign deferred/blocked; activation pending; **indexable** false when assign retries.
 - **Commits:** UI `15cca717` / ENG `84832ef4` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/lean-body-mass/calculation.test.ts` → ok (75 kg / 180 cm → 59.385 kg).
+- **Checks:** 
+px tsx …/lean-body-mass/calculation.test.ts` → ok (75 kg / 180 cm → 59.385 kg).
 
 ## 2026-11-27 — RFM Calculator (Relative Fat Mass) (TOOL-828)
 
 - **Summary:** Screenshot-first RFM (`RfmCalculator`, slug `rfm-calculator-relative-fat-mass`). Woolcott–Bergman; **No FX**.
 - **Mongo:** assign deferred/blocked; activation pending; **indexable** false when assign retries.
 - **Commits:** UI `7b67afe3` / ENG `cba287b5` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/rfm/calculation.test.ts` → ok (180/90 → 24%/36%).
+- **Checks:** 
+px tsx …/rfm/calculation.test.ts` → ok (180/90 → 24%/36%).
 
 ## 2026-11-27 — Water Intake Calculator (TOOL-829)
 
 - **Summary:** Screenshot-first water AI (`WaterIntakeCalculator`, slug `water-intake-calculator`). IOM 2005; adult male 3.7 L / 3.0 L (~13 cups); **No FX**.
 - **Mongo:** assign deferred/blocked; activation pending; **indexable** false when assign retries.
 - **Commits:** UI `5565662a` / ENG `9958301f` / REG `224421ac` (+ registry via concurrent commits). Local only.
-- **Checks:** `npx tsx …/water-intake/calculation.test.ts` → ok.
+- **Checks:** 
+px tsx …/water-intake/calculation.test.ts` → ok.
 
 ## 2026-11-27 — Winters' Formula Calculator (TOOL-827)
 
 - **Summary:** Screenshot-first Winters expected pCO₂ (`WintersFormulaCalculator`, slug `winters-formula-calculator`). HCO₃ mmol/L; expected pCO₂ kPa default; range ±2 mmHg disclosure; **No FX**; share URL only.
 - **Mongo:** assign blocked (Atlas DNS); activation pending; **indexable** false when assign retries.
 - **Commits:** UI+ENG first landed in concurrent `859766af` (bedridden integrate race) / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/winters-formula/calculation.test.ts` → ok (HCO₃ **12** → **26** mmHg · range **24–28**).
+- **Checks:** 
+px tsx …/winters-formula/calculation.test.ts` → ok (HCO₃ **12** → **26** mmHg · range **24–28**).
 
 ## 2026-11-27 — Drops Per Minute Calculator (TOOL-826)
 
@@ -3311,28 +3647,32 @@ Public pages show a thin primary bar at the top when a link or search opens anot
 - **Summary:** Screenshot-first bicarbonate deficit amount (`BicarbonateDeficitCalculator`, slug `bicarbonate-deficit-calculator`). Weight kg|lb; actual/desired HCO₃ mmol/L (desired default 24); deficit = 0.5 × kg × (desired − actual) labeled **mmol** (resolves reference mmol/L mislabel); **No FX**; share URL only.
 - **Mongo:** assign blocked (Atlas DNS `querySrv EBADRESP`); `_id` not verified; activation pending; **indexable** false when assign retries.
 - **Commits:** UI `5ef1b965` / ENG `4da415fb` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/bicarbonate-deficit/calculation.test.ts` → ok (72/19/24 → 180 mmol; equal → 0; lb parity).
+- **Checks:** 
+px tsx …/bicarbonate-deficit/calculation.test.ts` → ok (72/19/24 → 180 mmol; equal → 0; lb parity).
 
 ## 2026-11-27 — Bedridden Patient Height Calculator (TOOL-825)
 
 - **Summary:** Screenshot-first bedridden stature/weight (`BedriddenPatientHeightCalculator`, slug `bedridden-patient-height-calculator`). Height studies (Mitchell 2×semi-span, WHO, Rabito, Gray, Chumlea, Cereda, knee-height, demi-span, ulna chart); weight Chumlea/Rabito/Ross with conditional covariates; **No FX**.
 - **Mongo:** assign blocked (Atlas DNS); activation pending; **indexable** false when assign retries.
 - **Commits:** UI `e388a4e5` / ENG `53494815` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/bedridden-patient-height/calculation.test.ts` → ok (85→170; Ross white male fixture).
+- **Checks:** 
+px tsx …/bedridden-patient-height/calculation.test.ts` → ok (85→170; Ross white male fixture).
 
 ## 2026-11-27 — Corrected Magnesium Calculator (TOOL-826)
 
 - **Summary:** Screenshot-first Kroll & Elin corrected Mg (`CorrectedMagnesiumCalculator`, slug `corrected-magnesium-calculator`). Mg mEq/L|mmol/L|mg/dL; albumin g/L|g/dL; corrected = Mg_mmol + 0.005×(40−alb_g/L); **No FX**; share URL only.
 - **Mongo:** assign blocked (Atlas DNS); activation pending; **indexable** false when assign retries.
 - **Commits:** UI `5945a69f` / ENG `a39ba154` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/corrected-magnesium/calculation.test.ts` → ok (alb 40 unchanged; 0.70 mmol @ 30 g/L → 0.75 mmol / 1.50 mEq).
+- **Checks:** 
+px tsx …/corrected-magnesium/calculation.test.ts` → ok (alb 40 unchanged; 0.70 mmol @ 30 g/L → 0.75 mmol / 1.50 mEq).
 
 ## 2026-11-27 — Body Frame Size Calculator (TOOL-825)
 
 - **Summary:** Screenshot-first body frame index (`BodyFrameSizeCalculator`, slug `body-frame-size-calculator`). Female default; height m + wrist cm; index=height÷wrist; Omni/Grant sex bands; **No FX**; share URL only.
 - **Mongo:** assign blocked (Atlas DNS `querySrv EBADRESP`); `_id` not verified; activation pending; **indexable** false when assign retries.
 - **Commits:** UI `639b5326` / ENG `d70213be` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/body-frame-size/calculation.test.ts` → ok (♀ 1.7 m / 16 cm → 10.63 medium; boundary bands).
+- **Checks:** 
+px tsx …/body-frame-size/calculation.test.ts` → ok (♀ 1.7 m / 16 cm → 10.63 medium; boundary bands).
 
 ## 2026-11-27 — Draw Length Calculator (TOOL-824)
 
@@ -3347,21 +3687,24 @@ Public pages show a thin primary bar at the top when a link or search opens anot
 - **Summary:** Screenshot-first Henderson–Hasselbalch arterial pH (`ArterialBloodPhCalculator`, slug `arterial-blood-ph-calculator`). Blank HCO₃ mEq/L + PaCO₂ mmHg|kPa; pH=6.1+log10(HCO₃/(0.0308×PaCO₂_mmHg)); **No FX**; share URL only.
 - **Mongo:** assign blocked (Atlas DNS); activation pending; **indexable** false when assign retries.
 - **Commits:** UI `9b50f2f1` / ENG `2f25e3f8` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/arterial-blood-ph/calculation.test.ts` → ok (24/40 → ≈7.39).
+- **Checks:** 
+px tsx …/arterial-blood-ph/calculation.test.ts` → ok (24/40 → ≈7.39).
 
 ## 2026-11-27 — Corrected Calcium Calculator (TOOL-823)
 
 - **Summary:** Screenshot-first Payne corrected calcium (`CorrectedCalciumCalculator`, slug `corrected-calcium-calculator`). Serum Ca mg/dL|mmol/L; albumin g/dL|g/L; corrected Ca = measured + 0.8×(4−albumin); **No FX**; share URL only.
 - **Mongo:** assign blocked (Atlas DNS `querySrv EBADRESP`); `_id` not verified this session; activation pending; **indexable** false when assign retries.
 - **Commits:** UI first landed in concurrent `64e5b397` (acid-base engine race) / ENG `1cdaffbc` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/corrected-calcium/calculation.test.ts` → ok (alb 4 → equals measured; 10/3 → 10.8 mg/dL; SI 2.5 mmol + 30 g/L → 2.7).
+- **Checks:** 
+px tsx …/corrected-calcium/calculation.test.ts` → ok (alb 4 → equals measured; 10/3 → 10.8 mg/dL; SI 2.5 mmol + 30 g/L → 2.7).
 
 ## 2026-11-27 — Karvonen Formula Calculator (TOOL-823)
 
 - **Summary:** Screenshot-first Karvonen (`KarvonenFormulaCalculator`, slug `karvonen-formula-calculator`). RHR; known-max Yes/No; MHR or Fox 220−age; intensity %; THR + HRR; **No FX**; share URL only.
 - **Mongo:** assign blocked (Atlas DNS `querySrv EBADRESP`); activation pending; **indexable** false when assign retries.
 - **Commits:** UI `64688c49` / ENG `9be93e0c` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/karvonen-formula/calculation.test.ts` → ok (60/180/70% → 120 / 144; age 40 → MHR 180).
+- **Checks:** 
+px tsx …/karvonen-formula/calculation.test.ts` → ok (60/180/70% → 120 / 144; age 40 → MHR 180).
 
 ## 2026-11-27 — Acid Base Calculator (TOOL-822)
 
@@ -3369,42 +3712,49 @@ Public pages show a thin primary bar at the top when a link or search opens anot
 - **Mongo:** assign blocked (Atlas DNS `querySrv EBADRESP`); `_id` not verified this session; activation pending; **indexable** false when assign retries.
 - **Commits:** UI `a50bc9db` / ENG `64e5b397` / REG (this commit). Local only — user syncs GitHub.
 - **Note:** Engine commit `64e5b397` also introduced Corrected Calcium UI files from a concurrent index race; peer agent owns that tool.
-- **Checks:** `npx tsx …/acid-base/calculation.test.ts` → ok (140/104/24 → AG 12; alb 2 → cAG 17).
+- **Checks:** 
+px tsx …/acid-base/calculation.test.ts` → ok (140/104/24 → AG 12; alb 2 → cAG 17).
 
 ## 2026-11-27 — Urine Anion Gap Calculator (TOOL-823)
 
 - **Summary:** Screenshot-first UAG (`UrineAnionGapCalculator`, slug `urine-anion-gap-calculator`). Urinary Na/K/Cl mEq/L; UAG=(Na+K)−Cl; negatives kept; **No FX**.
 - **Mongo:** assign blocked (Atlas DNS expected); activation pending; **indexable** false when assign retries.
 - **Commits:** UI `57adf03d` / ENG `2c396df6` / REG (this commit). Note: `df356d93` was a git-race mislabel (peer waist-to-hip UI). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/urine-anion-gap/calculation.test.ts` → ok (40+20−80 → −20).
+- **Checks:** 
+px tsx …/urine-anion-gap/calculation.test.ts` → ok (40+20−80 → −20).
 
 ## 2026-11-27 — Transferrin Saturation Calculator (TOOL-822)
 
 - **Summary:** Screenshot-first TSAT (`TransferrinSaturationCalculator`, slug `transferrin-saturation-calculator`). Dual panels: 100×Fe/TIBC and 70.9×Fe/TF; unit menus; **No FX**.
 - **Mongo:** assign blocked (Atlas DNS); activation pending; **indexable** false when assign retries.
 - **Commits:** UI `22ffd150` / ENG `a798213d` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/transferrin-saturation/calculation.test.ts` → ok (100/400 → 25%).
+- **Checks:** 
+px tsx …/transferrin-saturation/calculation.test.ts` → ok (100/400 → 25%).
 
 ## 2026-11-27 — NLR Calculator (TOOL-821)
 
-- **Summary:** Screenshot-first NLR (`NlrCalculator`, slug `nlr-calculator`). Absolute ANC/ALC ×10³/µL or matching differential %; NLR = neutrophils÷lymphocytes; zero lymphocytes invalid; **No FX**; share URL only.
+- **Summary:** Screenshot-first NLR (`NlrCalculator`, slug 
+lr-calculator`). Absolute ANC/ALC ×10³/µL or matching differential %; NLR = neutrophils÷lymphocytes; zero lymphocytes invalid; **No FX**; share URL only.
 - **Mongo:** assign blocked (Atlas DNS `querySrv EBADRESP`); activation pending; **indexable** false when assign retries.
 - **Commits:** UI `5e3dc4db` / ENG `4311c0c0` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/nlr/calculation.test.ts` → ok (4/2 → 2; percent 70/20 → 3.5).
+- **Checks:** 
+px tsx …/nlr/calculation.test.ts` → ok (4/2 → 2; percent 70/20 → 3.5).
 
 ## 2026-11-27 — RFM Calculator (Relative Fat Mass) (TOOL-823)
 
 - **Summary:** Screenshot-first RFM (`RfmCalculator`, slug `rfm-calculator-relative-fat-mass`). Woolcott–Bergman; **No FX**.
 - **Mongo:** assign deferred/blocked; activation pending; **indexable** false when assign retries.
 - **Commits:** UI `7b67afe3` / ENG `cba287b5` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/rfm/calculation.test.ts` → ok (180/90 → 24%/36%).
+- **Checks:** 
+px tsx …/rfm/calculation.test.ts` → ok (180/90 → 24%/36%).
 
 ## 2026-11-27 — Water Intake Calculator (TOOL-822)
 
 - **Summary:** Screenshot-first water AI (`WaterIntakeCalculator`, slug `water-intake-calculator`). IOM 2005 tables; adult male 3.7 L / 3.0 L (~13 cups); child age bands; **No FX**.
 - **Mongo:** assign blocked or deferred (Atlas DNS historically); activation pending; **indexable** false when assign retries.
 - **Commits:** UI `5565662a` / ENG `9958301f` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/water-intake/calculation.test.ts` → ok.
+- **Checks:** 
+px tsx …/water-intake/calculation.test.ts` → ok.
 
 ## 2026-11-26 — Parenthetical acronyms stay off the keyword seed
 
@@ -3439,56 +3789,64 @@ DataForSEO still drops calculator and converter from names such as 3x Rent Calcu
 - **Summary:** Screenshot-first WLP (`WeightLossPercentageCalculator`, slug `weight-loss-percentage-calculator`). past−current; % = 100×loss/past; **No FX**; outputs read-only.
 - **Mongo:** assign blocked (Atlas DNS); activation pending; **indexable** false when assign retries.
 - **Commits:** UI `82d049da` / ENG `394707f4` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/weight-loss-percentage/calculation.test.ts` → ok (80→72 → 8 kg / 10%).
+- **Checks:** 
+px tsx …/weight-loss-percentage/calculation.test.ts` → ok (80→72 → 8 kg / 10%).
 
 ## 2026-11-26 — Ponderal Index Calculator (TOOL-819)
 
 - **Summary:** Screenshot-first PI (`PonderalIndexCalculator`, slug `ponderal-index-calculator`). Adult kg/m³; neonate 100×g/cm³; **No FX**.
 - **Mongo:** assign blocked (Atlas DNS); activation pending; **indexable** false when assign retries.
 - **Commits:** UI `4bb0e932` / ENG `8ac0b166` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/ponderal-index/calculation.test.ts` → ok (80 kg / 2 m → 10).
+- **Checks:** 
+px tsx …/ponderal-index/calculation.test.ts` → ok (80 kg / 2 m → 10).
 
 ## 2026-11-26 — Waist to Height Ratio Calculator (TOOL-818)
 
 - **Summary:** Screenshot-first WHtR (`WaistToHeightRatioCalculator`, slug `waist-to-height-ratio-calculator`). waist÷height same unit; **No FX**; ratio not percent.
 - **Mongo:** assign blocked (Atlas DNS); activation pending; **indexable** false when assign retries.
 - **Commits:** UI `e40b8132` / ENG `73c57b46` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/waist-to-height/calculation.test.ts` → ok (80/160 → 0.5).
+- **Checks:** 
+px tsx …/waist-to-height/calculation.test.ts` → ok (80/160 → 0.5).
 
 ## 2026-11-26 — BAI Calculator - Body Adiposity Index (TOOL-817)
 
 - **Summary:** Screenshot-first BAI (`BaiCalculator`, slug `bai-calculator-body-adiposity-index`). Bergman hip_cm/height_m^1.5−18; unit menus; share URL only; **No FX**.
 - **Mongo:** assign blocked (Atlas DNS); activation pending; **indexable** false when assign retries.
 - **Commits:** UI `ebe68b98` / ENG `e42a8669` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/bai/calculation.test.ts` → ok.
+- **Checks:** 
+px tsx …/bai/calculation.test.ts` → ok.
 
 ## 2026-11-26 — Anion Gap Calculator (TOOL-816)
 
 - **Summary:** Screenshot-first AG (AnionGapCalculator, slug nion-gap-calculator). Primary AG without K; Figge albumin correction on AG_K; **No FX**.
 - **Mongo:** assign blocked (Atlas DNS); activation pending; **indexable** false when assign retries.
 - **Commits:** UI `990d9048` / ENG `37874ebf` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/anion-gap/calculation.test.ts` → ok.
+- **Checks:** 
+px tsx …/anion-gap/calculation.test.ts` → ok.
 
 ## 2026-11-26 — Adjusted Body Weight Calculator (TOOL-815)
 
 - **Summary:** Screenshot-first AjBW (AdjustedBodyWeightCalculator, slug djusted-body-weight-calculator). Robinson IBW + 0.4 factor; **No FX**.
 - **Mongo:** assign blocked (Atlas DNS); activation pending; **indexable** false when assign retries.
 - **Commits:** UI `17e9fd96` / ENG `d797f534` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/adjusted-body-weight/calculation.test.ts` → ok.
+- **Checks:** 
+px tsx …/adjusted-body-weight/calculation.test.ts` → ok.
 
 ## 2026-11-26 — Ideal Weight Calculator (TOOL-814)
 
 - **Summary:** Screenshot-first IBW (IdealWeightCalculator, slug ideal-weight-calculator). Devine/Robinson/Miller/Hamwi; weight comparison-only; **No FX**.
 - **Mongo:** assign blocked (Atlas DNS); activation pending; **indexable** false when assign retries.
 - **Commits:** UI `4f1f8535` / ENG `49b5b376` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/ideal-weight/calculation.test.ts` → ok.
+- **Checks:** 
+px tsx …/ideal-weight/calculation.test.ts` → ok.
 
 ## 2026-11-26 — ABSI Calculator (TOOL-813)
 
 - **Summary:** Screenshot-first ABSI (AbsiCalculator, slug bsi-calculator). Krakauer ABSI + NHANES 1999–2004 Table S1 z-score; unit menus; share URL only; **No FX**.
 - **Mongo:** assign blocked (Atlas DNS querySrv EBADRESP); activation pending; **indexable** false when assign retries.
 - **Commits:** UI `9e1e16d1` / ENG `de42b865` / REG (this commit). Local only — user syncs GitHub.
-- **Checks:** `npx tsx …/absi/calculation.test.ts` → ok. No project-wide build/lint.
+- **Checks:** 
+px tsx …/absi/calculation.test.ts` → ok. No project-wide build/lint.
 
 ## 2026-11-26 — URR Calculator - Urea Reduction Ratio (TOOL-812)
 
@@ -3510,7 +3868,8 @@ DataForSEO still drops calculator and converter from names such as 3x Rent Calcu
 - **Summary:** Screenshot-first WHO AUDIT 10-item (`AuditScoreCalculator`, slug `audit-score-calculator`). Domains 1–3 / 4–6 / 7–10; items 9–10 score 0/2/4; educational bands; Share/Reload/Clear/feedback; **No FX**.
 - **Mongo:** `6af46f12a27d8d1d4e9902f5`; `tool:assign --set-active` blocked (querySrv EBADRESP / direct host selection timeout). `indexable` unchanged (false).
 - **Commits:** 91701e85 / 48dd451a / (integration this commit)
-- **Verify:** `npx tsx …/audit-score/calculation.test.ts` → ok (fixture total 2).
+- **Verify:** 
+px tsx …/audit-score/calculation.test.ts` → ok (fixture total 2).
   ## 2026-11-25 — Mean Airway Pressure Calculator
 
 Screenshot-first educational Pmean (`MeanAirwayPressureCalculator`, slug `mean-airway-pressure-calculator`, catalog `6af46f12a27d8d1d4e9902ea`). Pmean = PEEP + k(PIP−PEEP)(Ti/Ttot); frequency Ttot=60/f; reject Ti>Ttot; **No FX**. Fixture PEEP **5** · PIP **25** · k **1** · duty **0.25** → **10**.
@@ -3542,7 +3901,8 @@ Registered existing Bohr dead-space module as `DeadSpaceCalculator` (keys/index/
 
 ## 2026-11-25 — Caffeine Calculator Issued recovery
 
-Issued recovery completed registration for existing UI/engine: `CaffeineCalculator` in keys/index/details/tool.key; `npm run tool:assign -- --set-active` on `6af46f12a27d8d1d4e9902f8` (indexable false preserved). Daily intake = sum(count × documented mg/serving); population caps are upper limits not goals.
+Issued recovery completed registration for existing UI/engine: `CaffeineCalculator` in keys/index/details/tool.key; 
+pm run tool:assign -- --set-active` on `6af46f12a27d8d1d4e9902f8` (indexable false preserved). Daily intake = sum(count × documented mg/serving); population caps are upper limits not goals.
 
 ## 2026-11-25 — Category sitemap lists tool URLs
 
@@ -3629,7 +3989,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 - **Summary:** Screenshot-first urine ACR (`AlbuminCreatinineRatioCalculator`, slug `albumin-creatinine-ratio-calculator`). Albumin mg/dL + creatinine mg/dL|mmol/L → ACR mg/g (NIDDK/Omni); KDIGO A1–A3 status label; Share/Reload/Clear/feedback; **No FX**.
 - **Commits:** UI `67954e30` / ENG `a06a16c7` / REG (this).
 - **Mongo:** `tool:assign` `_id` `6af46f12a27d8d1d4e9902cb`; `isDeveloped`/`isActive` true; **`indexable` preserved false**.
-- **Verify:** `npx tsx …/albumin-creatinine-ratio/calculation.test.ts` → ok (8/110 → 72.7 A2).
+- **Verify:** 
+px tsx …/albumin-creatinine-ratio/calculation.test.ts` → ok (8/110 → 72.7 A2).
 
 ### 2026-11-24 — 136 Health tools audit remediation (registry + formulas + Mongo IDs)
 
@@ -3695,7 +4056,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-24 — Net Carbs Calculator
 
-- Educational net carbs (`NetCarbsCalculator`, slug `net-carbs-calculator`). Fiber/sugar-alcohol rules by region. **No FX**. Mongo blocked. Commits `6b6dd78a` / `9ae18579` / (reg this).
+- Educational net carbs (`NetCarbsCalculator`, slug 
+et-carbs-calculator`). Fiber/sugar-alcohol rules by region. **No FX**. Mongo blocked. Commits `6b6dd78a` / `9ae18579` / (reg this).
 
 ### 2026-11-24 — Batch: mcg→IU, Micronutrient, MME, Peptide
 
@@ -3877,10 +4239,12 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-23 — Nuchal Translucency Calculator
 
-- **Summary:** Shipped educational NT estimate/centile chart on existing catalog slug `nuchal-translucency-calculator` (`NuchalTranslucencyCalculator`, catalog `6af46f10a27d8d1d4e99021f`, pillar/subPillar null). Screenshot-first (ADR-023): Estimate (CRL → Robinson–Fleming GA + Chung expected NT) and Assess (measured NT vs CRL centile table + SVG NT-vs-GA chart). Documented GA 78 vs screenshot 79 and ~82nd vs screenshot 75th; no curve fitting. Privacy-safe share URL only. **No FX**. Activated via `tool:assign` `--set-active`; **`indexable` preserved false**. Registry/sitemap/keys absorbed into concurrent `d14eeaab` / `8a486d64`. TASKS `TOOL-749`.
+- **Summary:** Shipped educational NT estimate/centile chart on existing catalog slug 
+uchal-translucency-calculator` (`NuchalTranslucencyCalculator`, catalog `6af46f10a27d8d1d4e99021f`, pillar/subPillar null). Screenshot-first (ADR-023): Estimate (CRL → Robinson–Fleming GA + Chung expected NT) and Assess (measured NT vs CRL centile table + SVG NT-vs-GA chart). Documented GA 78 vs screenshot 79 and ~82nd vs screenshot 75th; no curve fitting. Privacy-safe share URL only. **No FX**. Activated via `tool:assign` `--set-active`; **`indexable` preserved false**. Registry/sitemap/keys absorbed into concurrent `d14eeaab` / `8a486d64`. TASKS `TOOL-749`.
 - **Commits:** `c6a28881` (UI) / `77fdafe0` (engine) / (reg/Brain this commit).
 - **Example:** CRL **45** mm → expected NT **1.32** mm · GA **78** d; measured NT **1.34** mm → ~82nd centile band on published table.
-- **Verification:** Focused `nuchal-translucency/calculation.test.ts` in engine commit. Full tsc/lint/build/Playwright not run (continuous-mission §11). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
+- **Verification:** Focused 
+uchal-translucency/calculation.test.ts` in engine commit. Full tsc/lint/build/Playwright not run (continuous-mission §11). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-23 — Sperm Analysis Calculator
 
@@ -4254,7 +4618,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-24 — Sync category declaredToolCount
 
-- **Summary:** `declaredToolCount` on each category, pillar, and sub-pillar is the number of tools with `isActive: true` assigned to that node. `npm run categories:sync-counts` rewrites it.
+- **Summary:** `declaredToolCount` on each category, pillar, and sub-pillar is the number of tools with `isActive: true` assigned to that node. 
+pm run categories:sync-counts` rewrites it.
 
 ### 2026-11-24 — Remove 42 merged duplicate tools
 
@@ -4264,7 +4629,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 ### 2026-11-24 — Finance SEO campaign pipeline
 
 - **Summary:** Added an admin-approved SEO pipeline for active, developed Finance & Business calculators (ADR-027). DataForSEO supplies keyword and SERP facts. OpenAI drafts a structured guide of 1,500–1,700 words. Publish writes meta fields and shows `PublishedGuideArticle` on `/tools/[slug]` only after approval. `isActive` and `indexable` are not changed. `/admin/seo` stays a preview. Workers start only when `SEO_WORKERS_ENABLED=true` and `REDIS_HOST` is set (`REDIS_PORT`, `REDIS_PASSWORD`).
-- **Verification:** `backend` `npm run test:seo` (7 passing). `backend` and `frontend` `tsc --noEmit` passed. No live provider calls. Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
+- **Verification:** `backend` 
+pm run test:seo` (7 passing). `backend` and `frontend` `tsc --noEmit` passed. No live provider calls. Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-22 — Adderall + Levothyroxine verified-reference recovery
 
@@ -4305,28 +4671,32 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-22 — Urine Home Pregnancy Test
 
-- **Summary:** Shipped Urine Home Pregnancy Test on existing catalog slug `urine-home-pregnancy-test` (`UrineHomePregnancyTestCalculator`, catalog `6af46f10a27d8d1d4e9901fc`, pillar `6af451c1a27d8d1d4e98f984`, subPillar `6af451c2a27d8d1d4e98f985`). Screenshot-first (ADR-023): Natural + IVF; cycle 28; blank dates; independent “Show the urine test sensitivity threshold” toggles; reuses blood-pregnancy-hcg calendar helpers; no strip/lab interpretation; share URL only. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-700`.
+- **Summary:** Shipped Urine Home Pregnancy Test on existing catalog slug `urine-home-pregnancy-test` (`UrineHomePregnancyTestCalculator`, catalog `6af46f10a27d8d1d4e9901fc`, pillar `6af451c1a27d8d1d4e98f984`, subPillar `6af451c2a27d8d1d4e98f985`). Screenshot-first (ADR-023): Natural + IVF; cycle 28; blank dates; independent “Show the urine test sensitivity threshold” toggles; reuses blood-pregnancy-hcg calendar helpers; no strip/lab interpretation; share URL only. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-700`.
 - **Commits:** `8130bf97` (UI absorb concurrent twin-weight-gain) / `4f353b2d` (engine) / (registration/Brain/tracker — this commit).
 - **Example:** LMP **2026-01-01** · cycle **28** → ovulation **2026-01-15** · urine **2026-01-29**; IVF transfer **2026-03-01** day-5 → urine **2026-03-15**.
 - **Verification:** Focused `calculation.test.ts` ok. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-22 — Weight Percentile Calculator
 
-- **Summary:** Shipped Weight Percentile Calculator on existing catalog slug `weight-percentile-calculator` (`WeightPercentileCalculator`, catalog `6af46f10a27d8d1d4e990207`, pillar `6af451c2a27d8d1d4e98f988`, subPillar null). Screenshot-first (ADR-023): blank age mos; Girl default; blank weight kg; Results with WHO attribution. WHO weight-for-age LMS 0–60 months; z=((W/M)^L−1)/(L×S); WHO ±3 SD tails; percentile=100Φ(z); no extrapolation. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-701`.
+- **Summary:** Shipped Weight Percentile Calculator on existing catalog slug `weight-percentile-calculator` (`WeightPercentileCalculator`, catalog `6af46f10a27d8d1d4e990207`, pillar `6af451c2a27d8d1d4e98f988`, subPillar null). Screenshot-first (ADR-023): blank age mos; Girl default; blank weight kg; Results with WHO attribution. WHO weight-for-age LMS 0–60 months; z=((W/M)^L−1)/(L×S); WHO ±3 SD tails; percentile=100Φ(z); no extrapolation. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-701`.
 - **Commits:** `5e815d4a` (UI) / `01702a90` (engine) / (registration/Brain/tracker — this commit).
 - **Example:** **24** mos girl · median **11.4775** kg → ≈ **50th** percentile.
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-22 — Excessive Weight Gain in Pregnancy
 
-- **Summary:** Shipped Excessive Weight Gain in Pregnancy on existing catalog slug `excessive-weight-gain-in-pregnancy` (`ExcessiveWeightGainInPregnancyCalculator`, catalog `6af46f10a27d8d1d4e9901f0`, pillar `6af451c1a27d8d1d4e98f983`, subPillar null). Screenshot-first (ADR-023): blank pre-pregnancy height/weight → BMI; week 40; twins **No/Yes radios**; min/max weight and gain; no current-weight input or excess classification; reuses shared `pregnancy-weight-gain` IOM engine; share = page URL only. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-702`.
+- **Summary:** Shipped Excessive Weight Gain in Pregnancy on existing catalog slug `excessive-weight-gain-in-pregnancy` (`ExcessiveWeightGainInPregnancyCalculator`, catalog `6af46f10a27d8d1d4e9901f0`, pillar `6af451c1a27d8d1d4e98f983`, subPillar null). Screenshot-first (ADR-023): blank pre-pregnancy height/weight → BMI; week 40; twins **No/Yes radios**; min/max weight and gain; no current-weight input or excess classification; reuses shared `pregnancy-weight-gain` IOM engine; share = page URL only. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-702`.
 - **Commits:** `fd6907a2` (UI absorb into concurrent Tylenol) / `6f60ab3c` (engine) / (registration/Brain/tracker — this commit). Note: guide CDC link polish landed as `26b846be`.
 - **Example:** **165** cm · **60** kg · week **40** singleton → BMI ≈ **22.04** · gain **11.5–16** kg · weight **71.5–76** kg.
 - **Verification:** Focused `calculation.test.ts` + pregnancy-weight-gain identity ok. Mongo read-back: `isActive` true, `isDeveloped` true, `indexable` false. Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-22 — Tylenol Dosage Calculator
 
-- **Summary:** Shipped Tylenol Dosage Calculator on existing catalog slug `tylenol-dosage-calculator` (`TylenolDosageCalculator`, catalog `6af46f10a27d8d1d4e9901dd`, pillar `6af451c1a27d8d1d4e98f980`, subPillar null). Screenshot-first (ADR-023): symptom radios + product dropdown; DailyMed Drug Facts for Regular Strength 325, Extra Strength 500 (every 6 hours — not legacy 4–6), Sinus Severe, Cold + Flu Severe, PM; 24-hour unit/mg ceilings; combo acetaminophen warning; symptom/product mismatch; share URL only. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-699`.
+- **Summary:** Shipped Tylenol Dosage Calculator on existing catalog slug `tylenol-dosage-calculator` (`TylenolDosageCalculator`, catalog `6af46f10a27d8d1d4e9901dd`, pillar `6af451c1a27d8d1d4e98f980`, subPillar null). Screenshot-first (ADR-023): symptom radios + product dropdown; DailyMed Drug Facts for Regular Strength 325, Extra Strength 500 (every 6 hours — not legacy 4–6), Sinus Severe, Cold + Flu Severe, PM; 24-hour unit/mg ceilings; combo acetaminophen warning; symptom/product mismatch; share URL only. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-699`.
 - **Commits:** `2ee8163f` (UI) / `f2962cf0` (engine) / (registration/Brain/tracker — this commit).
 - **Example:** Headache · Regular Strength → **2 tablets** every 4 to 6 hours · max **10**/24 h (**3,250** mg APAP).
 - **Verification:** Focused `calculation.test.ts` ok. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
@@ -4340,14 +4710,16 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-22 — VTE Risk Score Calculator in Pregnancy
 
-- **Summary:** Shipped VTE Risk Score Calculator in Pregnancy on existing catalog slug `vte-risk-score-calculator-in-pregnancy` (`VteRiskScorePregnancyCalculator`, catalog `6af46f10a27d8d1d4e9901f8`, pillar `6af451c1a27d8d1d4e98f984`, subPillar null). Screenshot-first (ADR-023): pregnant/postpartum radios; optional height/weight→BMI; RCOG GTG 37a Appendix III pre-existing/obstetric/transient points; mutual exclusion prior VTE categories; ART/OHSS antenatal-only; educational bands only — no prophylaxis orders; share score URL only. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-698`.
+- **Summary:** Shipped VTE Risk Score Calculator in Pregnancy on existing catalog slug `vte-risk-score-calculator-in-pregnancy` (`VteRiskScorePregnancyCalculator`, catalog `6af46f10a27d8d1d4e9901f8`, pillar `6af451c1a27d8d1d4e98f984`, subPillar null). Screenshot-first (ADR-023): pregnant/postpartum radios; optional height/weight→BMI; RCOG GTG 37a Appendix III pre-existing/obstetric/transient points; mutual exclusion prior VTE categories; ART/OHSS antenatal-only; educational bands only — no prophylaxis orders; share score URL only. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-698`.
 - **Commits:** `10a22b42` (UI absorb via concurrent skinfold) / `b235a214` (engine) / (registration/Brain/tracker — this commit).
 - **Example:** Age >35 + smoker → score **2**; prior VTE + surgery-provoked both ticked → scores **4** only.
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-22 — Skinfold Body Fat Calculator
 
-- **Summary:** Shipped Skinfold Body Fat Calculator on existing catalog slug `skinfold-body-fat-calculator` (`SkinfoldBodyFatCalculator`, catalog `6af46f10a27d8d1d4e990202`, pillar `6af451c2a27d8d1d4e98f986`, subPillar null). Screenshot-first (ADR-023): sex; age band including gated `<17`; four skinfolds (biceps/subscapular/suprailiac/triceps) mm|in; body fat % via Durnin–Womersley density + Siri; male/female examples; share URL only. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-697`.
+- **Summary:** Shipped Skinfold Body Fat Calculator on existing catalog slug `skinfold-body-fat-calculator` (`SkinfoldBodyFatCalculator`, catalog `6af46f10a27d8d1d4e990202`, pillar `6af451c2a27d8d1d4e98f986`, subPillar null). Screenshot-first (ADR-023): sex; age band including gated `<17`; four skinfolds (biceps/subscapular/suprailiac/triceps) mm|in; body fat % via Durnin–Womersley density + Siri; male/female examples; share URL only. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-697`.
 - **Commits:** `10a22b42` (UI; absorbed concurrent twin/VTE staging) / `5d939b5b` (engine) / (registration/Brain/tracker — this commit).
 - **Example:** Male · 20–29 · Σ **38** mm → density ≈ **1.063** · Siri ≈ **15.5%**.
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
@@ -4386,7 +4758,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-23 — Finance contributor seed
 
-- **Summary:** Each Finance & Business tool now stores one creator and one or two reviewers. The fields are `name`, `linkedInUrl`, `designation`, and `about`. `npm run tools:seed-contributors` reads `Finance & Business Linkedin Profile.ods` and matches people to tools by designation. The public tool detail includes `creator` and `reviewers`.
+- **Summary:** Each Finance & Business tool now stores one creator and one or two reviewers. The fields are 
+ame`, `linkedInUrl`, `designation`, and `about`. 
+pm run tools:seed-contributors` reads `Finance & Business Linkedin Profile.ods` and matches people to tools by designation. The public tool detail includes `creator` and `reviewers`.
 - **Important Files:** `backend/src/modules/tools/tool.model.ts`, `backend/src/scripts/seed-finance-contributors.ts`, `backend/src/modules/catalog/catalog.service.ts`.
 - **Verification:** Self-check passed. The seed updated 644 Finance & Business tools (335 with one reviewer, 309 with two). Auto Loan’s creator is Brianna Cervantes, a mortgage loan officer. Income Tax’s creator is Larosh Khan, a tax consultant. Temporary files cleaned: YES.
 
@@ -4447,7 +4821,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-22 — Meal Calorie Calculator
 
-- **Summary:** Shipped Meal Calorie Calculator on existing catalog slug `meal-calorie-calculator` (`MealCalorieCalculator`, catalog `6af46f10a27d8d1d4e9901ee`, pillar `6af451c1a27d8d1d4e98f982`, subPillar null). Screenshot-first (ADR-023): 2,000 kcal/day; optional Calculate required calories (Mifflin–St Jeor via maintenance engine); meals Three/Four/Five with center+range allocations; share URL only. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-693`.
+- **Summary:** Shipped Meal Calorie Calculator on existing catalog slug `meal-calorie-calculator` (`MealCalorieCalculator`, catalog `6af46f10a27d8d1d4e9901ee`, pillar `6af451c1a27d8d1d4e98f982`, subPillar null). Screenshot-first (ADR-023): 2,000 kcal/day; optional Calculate required calories (Mifflin–St Jeor via maintenance engine); meals Three/Four/Five with center+range allocations; share URL only. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-693`.
 - **Commits:** `2e0c5380` (UI) / `a49ed20b` (engine) / (registration/Brain/tracker — this commit).
 - **Example:** **2,000** kcal · Three → Breakfast **650** (600–700) · Lunch **750** (700–800) · Dinner **600** (500–700).
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
@@ -4461,7 +4836,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-22 — Navy Body Fat Calculator
 
-- **Summary:** Shipped Navy Body Fat Calculator on existing catalog slug `navy-body-fat-calculator` (`NavyBodyFatCalculator`, catalog `6af46f10a27d8d1d4e990201`, pillar `6af451c2a27d8d1d4e98f986`, subPillar null). Screenshot-first (ADR-023): blank age; Male default; height/neck/waist cm; Female reveals hip; body fat %. Hodgdon/NHRC Navy equations reused from Body Fat module; educational vs official BCA; privacy-safe share URL. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-690`.
+- **Summary:** Shipped Navy Body Fat Calculator on existing catalog slug 
+avy-body-fat-calculator` (`NavyBodyFatCalculator`, catalog `6af46f10a27d8d1d4e990201`, pillar `6af451c2a27d8d1d4e98f986`, subPillar null). Screenshot-first (ADR-023): blank age; Male default; height/neck/waist cm; Female reveals hip; body fat %. Hodgdon/NHRC Navy equations reused from Body Fat module; educational vs official BCA; privacy-safe share URL. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-690`.
 - **Commits:** `9c4c4a7f` (UI) / `2c8824a9` (engine absorbed into concurrent maintenance-calorie commit) / (registration/Brain/tracker — this commit).
 - **Example:** Male · **180** cm · waist **85** · neck **38** → Navy male %BF from shared equation.
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
@@ -4503,252 +4880,289 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-22 — Pregnancy Weight Gain Calculator
 
-- **Summary:** Shipped Pregnancy Weight Gain Calculator on existing catalog slug `pregnancy-weight-gain-calculator` (`PregnancyWeightGainCalculator`, catalog `6af46f10a27d8d1d4e9901f2`, pillar `6af451c1a27d8d1d4e98f983`, subPillar null). Screenshot-first (ADR-023): Before pregnancy (blank cm/kg → BMI) + Weight during pregnancy (week 40, Twins checkbox, min/max weight & gain with kg/lb); share = page URL only. IOM 2009 singleton totals/rates + first-trimester 0.5–2.0 kg model; twin provisional totals only week ≥37; underweight twins unavailable. Exports `computeGestationalGainBounds` for Excessive Weight Gain. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-688`.
+- **Summary:** Shipped Pregnancy Weight Gain Calculator on existing catalog slug `pregnancy-weight-gain-calculator` (`PregnancyWeightGainCalculator`, catalog `6af46f10a27d8d1d4e9901f2`, pillar `6af451c1a27d8d1d4e98f983`, subPillar null). Screenshot-first (ADR-023): Before pregnancy (blank cm/kg → BMI) + Weight during pregnancy (week 40, Twins checkbox, min/max weight & gain with kg/lb); share = page URL only. IOM 2009 singleton totals/rates + first-trimester 0.5–2.0 kg model; twin provisional totals only week ≥37; underweight twins unavailable. Exports `computeGestationalGainBounds` for Excessive Weight Gain. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-688`.
 - **Commits:** `c7ce7a51` (UI absorbed into concurrent Infant Tylenol commit) / `6510f141` (engine absorbed as shared IOM for Is-BMI sibling) / (registration/Brain/tracker — this commit).
 - **Example:** **165** cm · **60** kg · week **40** singleton → BMI ≈ **22.04** · gain **11.5–16** kg · weight **71.5–76** kg.
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-22 — Ibuprofen Dosage Calculator
 
-- **Summary:** Shipped Ibuprofen Dosage Calculator on existing catalog slug `ibuprofen-dosage-calculator` (`IbuprofenDosageCalculator`, catalog `6af46f10a27d8d1d4e9901d6`, pillar `6af451c1a27d8d1d4e98f980`, subPillar null). Screenshot-first (ADR-023): 6+ months checkbox; blank kg/lb weight; safety note; examples 9.6/31.8 kg; Infants’ MOTRIN drops + Children’s suspension FDA/DailyMed weight bands; checkbox alone never doses; share = page URL only. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-687`.
+- **Summary:** Shipped Ibuprofen Dosage Calculator on existing catalog slug `ibuprofen-dosage-calculator` (`IbuprofenDosageCalculator`, catalog `6af46f10a27d8d1d4e9901d6`, pillar `6af451c1a27d8d1d4e98f980`, subPillar null). Screenshot-first (ADR-023): 6+ months checkbox; blank kg/lb weight; safety note; examples 9.6/31.8 kg; Infants’ MOTRIN drops + Children’s suspension FDA/DailyMed weight bands; checkbox alone never doses; share = page URL only. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-687`.
 - **Commits:** `d2d04130` (UI; absorbed unrelated calorie-intake-simple staging) / `546e5d65` (engine absorbed into concurrent pregnancy-weight-gain commit) / (registration/Brain/tracker — this commit).
 - **Example:** **9.6** kg → Infants’ **1.875 mL (75 mg)**; **31.8** kg → Children’s **12.5 mL (250 mg)**.
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-22 — Is BMI a Weight Gain Indicator in Pregnancy?
 
-- **Summary:** Shipped article-context widget on existing catalog slug `is-bmi-body-mass-index-a-weight-gain-indicator-in-pregnancy` (`IsBmiPregnancyWeightIndicatorCalculator`, catalog `6af46f10a27d8d1d4e9901f1`, pillar `6af451c1a27d8d1d4e98f983`). Screenshot-first (ADR-023): pre-pregnancy height/weight → BMI; week 40; twins No/Yes; min/max weight and gain via shared IOM engine (numerical identity with Pregnancy Weight Gain). Explains BMI selects guideline bands and does not measure gestational gain. Share = page URL only. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-687`.
+- **Summary:** Shipped article-context widget on existing catalog slug `is-bmi-body-mass-index-a-weight-gain-indicator-in-pregnancy` (`IsBmiPregnancyWeightIndicatorCalculator`, catalog `6af46f10a27d8d1d4e9901f1`, pillar `6af451c1a27d8d1d4e98f983`). Screenshot-first (ADR-023): pre-pregnancy height/weight → BMI; week 40; twins No/Yes; min/max weight and gain via shared IOM engine (numerical identity with Pregnancy Weight Gain). Explains BMI selects guideline bands and does not measure gestational gain. Share = page URL only. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-687`.
 - **Commits:** `6837feba` (UI) / `b59eb4fb` (engine absorb) + `6510f141` (shared pregnancy-weight-gain IOM engine) / (registration/Brain/tracker — this commit).
 - **Example:** **165** cm · **60** kg · week **40** singleton → normal BMI ≈ **22.04** · gain **11.5–16** kg.
 - **Verification:** Focused identity `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run. Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-22 — Infant Tylenol Dosage Calculator
 
-- **Summary:** Shipped Infant Tylenol Dosage Calculator on existing catalog slug `infant-tylenol-dosage-calculator` (`InfantTylenolDosageCalculator`, catalog `6af46f10a27d8d1d4e9901d7`, pillar `6af451c1a27d8d1d4e98f980`, subPillar null). Screenshot-first (ADR-023): blank age/weight; unselected radios for Infant/Children's suspension 160 mg/5 mL, chewable 160 mg, dissolve pack 160 mg; weight-first DailyMed/Tylenol.com bands; acetaminophen duplicate warning; share = page URL only. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-677`.
+- **Summary:** Shipped Infant Tylenol Dosage Calculator on existing catalog slug `infant-tylenol-dosage-calculator` (`InfantTylenolDosageCalculator`, catalog `6af46f10a27d8d1d4e9901d7`, pillar `6af451c1a27d8d1d4e98f980`, subPillar null). Screenshot-first (ADR-023): blank age/weight; unselected radios for Infant/Children's suspension 160 mg/5 mL, chewable 160 mg, dissolve pack 160 mg; weight-first DailyMed/Tylenol.com bands; acetaminophen duplicate warning; share = page URL only. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-677`.
 - **Commits:** `c7ce7a51` (UI) / `c8fb7a80` (engine) / (registration/Brain/tracker — this commit).
 - **Example:** Infant suspension · **30** lb → **5 mL (160 mg)**; dissolve pack · **40** lb → do not use.
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-22 — Calorie Deficit Calculator
 
-- **Summary:** Shipped Calorie Deficit Calculator on existing catalog slug `calorie-deficit-calculator` (`CalorieDeficitCalculator`, catalog `6af46f10a27d8d1d4e9901ea`, pillar `6af451c1a27d8d1d4e98f982`, subPillar null). Screenshot-first (ADR-023): sex/age/height/weights/target date; live daily deficit; sedentary Mifflin intake plan; blocks unsafe timelines. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. Registry absorbed via concurrent `c9c44e05`. TASKS `TOOL-662`.
+- **Summary:** Shipped Calorie Deficit Calculator on existing catalog slug `calorie-deficit-calculator` (`CalorieDeficitCalculator`, catalog `6af46f10a27d8d1d4e9901ea`, pillar `6af451c1a27d8d1d4e98f982`, subPillar null). Screenshot-first (ADR-023): sex/age/height/weights/target date; live daily deficit; sedentary Mifflin intake plan; blocks unsafe timelines. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. Registry absorbed via concurrent `c9c44e05`. TASKS `TOOL-662`.
 - **Commits:** `26683baa` (UI+engine combined under git lock race) / registry absorbed `c9c44e05` / (Brain/tracker — this commit).
 - **Example:** 1 kg in 7 days → ≈1,100 kcal/day deficit.
 - **Verification:** Focused `calculation.test.ts` asserts executed. Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-22 — Breastfeeding Calorie Calculator
 
-- **Summary:** Shipped Breastfeeding Calorie Calculator on existing catalog slug `breastfeeding-calorie-calculator` (`BreastfeedingCalorieCalculator`, catalog `6af46f10a27d8d1d4e9901e9`, pillar `6af451c1a27d8d1d4e98f982`, subPillar null). Screenshot-first (ADR-023): lactation 0–6 / >6 + pregnancy T1–T3 radios; blank age/height/weight (cm/kg); activity default Little/no exercise; daily energy needs kcal. IOM/NAS DRI 2002/2005 female EER + pregnancy/lactation additions; privacy-safe share URL. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-682`.
+- **Summary:** Shipped Breastfeeding Calorie Calculator on existing catalog slug `breastfeeding-calorie-calculator` (`BreastfeedingCalorieCalculator`, catalog `6af46f10a27d8d1d4e9901e9`, pillar `6af451c1a27d8d1d4e98f982`, subPillar null). Screenshot-first (ADR-023): lactation 0–6 / >6 + pregnancy T1–T3 radios; blank age/height/weight (cm/kg); activity default Little/no exercise; daily energy needs kcal. IOM/NAS DRI 2002/2005 female EER + pregnancy/lactation additions; privacy-safe share URL. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-682`.
 - **Commits:** `a9a107df` (UI absorbed into concurrent calorie-intake-simple commit) / `dfe61271` (engine) / (registration/Brain/tracker — this commit; index/details also absorbed into concurrent registry commits).
 - **Example:** **30**y · **165** cm · **65** kg · sedentary · lactation 0–6 → ≈ **2,283** kcal/day.
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-22 — BMI Weight Loss Calculator
 
-- **Summary:** Shipped BMI Weight Loss Calculator on existing catalog slug `bmi-weight-loss-calculator` (`BmiWeightLossCalculator`, catalog `6af46f10a27d8d1d4e9901e6`, pillar `6af451c1a27d8d1d4e98f981`, subPillar null). Screenshot-first (ADR-023): Current BMI (height/weight → BMI + Prime); Target BMI / Prime / weight bidirectional; weight to lose or gain; collapsed CDC BMI-for-age percentile panel (reuses bmi-kids LMS); reject target BMI &lt; 16; privacy-safe share URL. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-685`.
+- **Summary:** Shipped BMI Weight Loss Calculator on existing catalog slug `bmi-weight-loss-calculator` (`BmiWeightLossCalculator`, catalog `6af46f10a27d8d1d4e9901e6`, pillar `6af451c1a27d8d1d4e98f981`, subPillar null). Screenshot-first (ADR-023): Current BMI (height/weight → BMI + Prime); Target BMI / Prime / weight bidirectional; weight to lose or gain; collapsed CDC BMI-for-age percentile panel (reuses bmi-kids LMS); reject target BMI &lt; 16; privacy-safe share URL. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-685`.
 - **Commits:** `f8c829dd` (UI) / `c51c49e6` (engine body absorbed) + `00fc6967` (target-weight sync coverage) / `a2c6ebdb` + registry restore (this commit).
 - **Example:** **175** cm · **85** kg · target BMI **22** → target ≈ **67.38** kg · ≈ **17.62** kg to lose.
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-22 — Body Fat Calculator
 
-- **Summary:** Shipped Body Fat Calculator on existing catalog slug `body-fat-calculator` (`BodyFatCalculator`, catalog `6af46f10a27d8d1d4e9901ff`, pillar `6af451c2a27d8d1d4e98f986`, subPillar null). Screenshot-first (ADR-023): Female/Male; ADA CUN-BAE (default) / U.S. Navy / Deurenberg BMI; blank age/height/weight; Navy neck/waist/(hip); body fat % + fat mass; collapsed BMI + lean mass; privacy-safe share. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-683`.
+- **Summary:** Shipped Body Fat Calculator on existing catalog slug `body-fat-calculator` (`BodyFatCalculator`, catalog `6af46f10a27d8d1d4e9901ff`, pillar `6af451c2a27d8d1d4e98f986`, subPillar null). Screenshot-first (ADR-023): Female/Male; ADA CUN-BAE (default) / U.S. Navy / Deurenberg BMI; blank age/height/weight; Navy neck/waist/(hip); body fat % + fat mass; collapsed BMI + lean mass; privacy-safe share. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-683`.
 - **Commits:** `3d318c4a` (UI) / `4dbb2ea9` (engine) / (registration/Brain/tracker — this commit).
 - **Example:** Female · ADA · **30**y · **180** cm · **60** kg → BF% ≈ **23.30** · fat ≈ **13.98** kg.
 - **Verification:** Focused `calculation.test.ts` ok. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-22 — Due Date Calculator
 
-- **Summary:** Shipped Due Date Calculator on existing catalog slug `due-date-calculator` (`DueDateCalculator`, catalog `6af46f10a27d8d1d4e990203`, pillar `6af451c2a27d8d1d4e98f987`, subPillar null). Screenshot-first (ADR-023): LMP (default) vs conception; cycle default 28 days (21–45); EDD = LMP+280+(cycle−28) or conception+266; date-only UTC; share = page URL only. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-682`.
+- **Summary:** Shipped Due Date Calculator on existing catalog slug `due-date-calculator` (`DueDateCalculator`, catalog `6af46f10a27d8d1d4e990203`, pillar `6af451c2a27d8d1d4e98f987`, subPillar null). Screenshot-first (ADR-023): LMP (default) vs conception; cycle default 28 days (21–45); EDD = LMP+280+(cycle−28) or conception+266; date-only UTC; share = page URL only. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-682`.
 - **Commits:** module absorbed into concurrent `9b27eee7` / registration `f255440d`.
 - **Example:** LMP **2024-01-01** · cycle **28** → **2024-10-07**; conception **2024-01-15** → **2024-10-07**.
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-22 — Calories Burned Calculator
 
-- **Summary:** Shipped Calories Burned Calculator on existing catalog slug `calories-burned-calculator` (`CaloriesBurnedCalculator`, catalog `6af46f10a27d8d1d4e9901ec`, pillar `6af451c1a27d8d1d4e98f982`, subPillar null). Screenshot-first (ADR-023): activity select; duration hours+minutes (default 45 min); body weight 70 kg (35–160 kg / 80–350 lb); Calculate/Clear; distance mode for walk/run/cycle only. Gross kcal = MET × 3.5 × kg × min / 200 (2011 Adult Compendium). **No FX**. Share = page URL only. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-684`.
+- **Summary:** Shipped Calories Burned Calculator on existing catalog slug `calories-burned-calculator` (`CaloriesBurnedCalculator`, catalog `6af46f10a27d8d1d4e9901ec`, pillar `6af451c1a27d8d1d4e98f982`, subPillar null). Screenshot-first (ADR-023): activity select; duration hours+minutes (default 45 min); body weight 70 kg (35–160 kg / 80–350 lb); Calculate/Clear; distance mode for walk/run/cycle only. Gross kcal = MET × 3.5 × kg × min / 200 (2011 Adult Compendium). **No FX**. Share = page URL only. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-684`.
 - **Commits:** `cce30d93` (UI) / `c92ef836` (engine) / (registration/Brain/tracker — this commit).
 - **Example:** MET **9.5** · **90** kg · **7** h → **6284.25** kcal.
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-22 — BMI Calculator for Teens
 
-- **Summary:** Shipped BMI Calculator for Teens on existing catalog slug `bmi-calculator-for-teens` (`BmiCalculatorForTeens`, catalog `6af46f10a27d8d1d4e9901e2`, pillar `6af451c1a27d8d1d4e98f981`, subPillar null). Screenshot-first (ADR-023): blank height/weight (cm/kg); BMI + BMI Prime; expanded “How healthy is your BMI?” with unselected Female/Male + age 10–20 → CDC 2000 BMI-for-age LMS percentiles; teen categories never derived from Prime; share = page URL only. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-681`.
+- **Summary:** Shipped BMI Calculator for Teens on existing catalog slug `bmi-calculator-for-teens` (`BmiCalculatorForTeens`, catalog `6af46f10a27d8d1d4e9901e2`, pillar `6af451c1a27d8d1d4e98f981`, subPillar null). Screenshot-first (ADR-023): blank height/weight (cm/kg); BMI + BMI Prime; expanded “How healthy is your BMI?” with unselected Female/Male + age 10–20 → CDC 2000 BMI-for-age LMS percentiles; teen categories never derived from Prime; share = page URL only. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-681`.
 - **Commits:** `f7f52249` (UI absorbed into concurrent Calorie engine commit) / `02851545` (engine) / (registration/Brain/tracker — this commit; registry/sitemap/`tool.key` also absorbed into concurrent `8ae8d44b`).
 - **Example:** **15**y male · **170** cm · **60** kg → BMI ≈ **20.76** · Prime ≈ **0.83**.
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-22 — BMI Calculator for Women
 
-- **Summary:** Shipped BMI Calculator for Women on existing catalog slug `bmi-calculator-for-women` (`BmiForWomenCalculator`, catalog `6af46f10a27d8d1d4e9901e3`, pillar `6af451c1a27d8d1d4e98f981`, subPillar null). Screenshot-first (ADR-023): height/weight units, BMI, BMI Prime, age yrs, no sex switch; WHO adult categories with under-20 guard; pregnancy caution against adult weight-status labels; share = page URL only. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-678`.
+- **Summary:** Shipped BMI Calculator for Women on existing catalog slug `bmi-calculator-for-women` (`BmiForWomenCalculator`, catalog `6af46f10a27d8d1d4e9901e3`, pillar `6af451c1a27d8d1d4e98f981`, subPillar null). Screenshot-first (ADR-023): height/weight units, BMI, BMI Prime, age yrs, no sex switch; WHO adult categories with under-20 guard; pregnancy caution against adult weight-status labels; share = page URL only. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-678`.
 - **Commits:** `696d0c0d` (UI) / `f4e01c2e` (engine absorbed into concurrent BMI Kids engine commit) / (registration/Brain/tracker — this commit).
 - **Example:** **80** kg · **2** m → BMI **20.00** · Prime **0.80** (normal).
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-22 — Dosage Calculator
 
-- **Summary:** Shipped Dosage Calculator on existing catalog slug `dosage-calculator` (`DosageCalculator`, catalog `6af46f10a27d8d1d4e9901d0`, pillar `6af451c1a27d8d1d4e98f980`, subPillar null). Screenshot-first (ADR-023): weight; dosage mg|mcg|g per kg; per-day vs per-administration basis; frequency; dose; expanded liquid concentration → mL; educational conversion only (no drug recommendations); share = page URL only. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-680`.
+- **Summary:** Shipped Dosage Calculator on existing catalog slug `dosage-calculator` (`DosageCalculator`, catalog `6af46f10a27d8d1d4e9901d0`, pillar `6af451c1a27d8d1d4e98f980`, subPillar null). Screenshot-first (ADR-023): weight; dosage mg|mcg|g per kg; per-day vs per-administration basis; frequency; dose; expanded liquid concentration → mL; educational conversion only (no drug recommendations); share = page URL only. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-680`.
 - **Commits:** `3c99c424` (UI) / `c51c49e6` (engine; also absorbed concurrent staged `bmi-weight-loss` engine files) / (registration/Brain/tracker — this commit).
 - **Example:** **10** kg · **15** mg/kg/day · once · **25** mg/mL → **150** mg · **6** mL.
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-22 — Insulin Dosage Calculator
 
-- **Summary:** Shipped Insulin Dosage Calculator on existing catalog slug `insulin-dosage-calculator` (`InsulinDosageCalculator`, catalog `6af46f10a27d8d1d4e9901d8`, pillar `6af451c1a27d8d1d4e98f980`, subPillar null). Screenshot-first (ADR-023): educational carb coverage + correction + total; sample ICR 15 / target 100 / ISF 50; TDD checkbox shows Rule of 500/1800 labels only (never auto-fills); mg/dL↔mmol/L; below-target correction clamped to 0; share = page URL only. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-679`.
+- **Summary:** Shipped Insulin Dosage Calculator on existing catalog slug `insulin-dosage-calculator` (`InsulinDosageCalculator`, catalog `6af46f10a27d8d1d4e9901d8`, pillar `6af451c1a27d8d1d4e98f980`, subPillar null). Screenshot-first (ADR-023): educational carb coverage + correction + total; sample ICR 15 / target 100 / ISF 50; TDD checkbox shows Rule of 500/1800 labels only (never auto-fills); mg/dL↔mmol/L; below-target correction clamped to 0; share = page URL only. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-679`.
 - **Commits:** `b59eb4fb` (UI; multi-agent race also absorbed unrelated is-bmi-pregnancy engine files) / `db5e0416` (engine) / (registration absorbed into concurrent HEAD; Brain finalize this commit).
 - **Example:** **60** g · ICR **15** · glucose **200**→**100** / ISF **50** → **4** + **2** = **6** units.
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-22 — BMI Calculator for Kids
 
-- **Summary:** Shipped BMI Calculator for Kids on existing catalog slug `bmi-calculator-for-kids` (`BmiCalculatorForKids`, catalog `6af46f10a27d8d1d4e9901e0`, pillar `6af451c1a27d8d1d4e98f981`, subPillar null). Screenshot-first (ADR-023): blank height/weight (cm/kg); BMI + BMI Prime; collapsed “How healthy is this BMI?” with exact age + sex → CDC 2000 BMI-for-age LMS percentiles; child categories never derived from Prime; ages &lt;2 / ≥20 gated (no adult WHO path). Share = page URL only. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-677`.
+- **Summary:** Shipped BMI Calculator for Kids on existing catalog slug `bmi-calculator-for-kids` (`BmiCalculatorForKids`, catalog `6af46f10a27d8d1d4e9901e0`, pillar `6af451c1a27d8d1d4e98f981`, subPillar null). Screenshot-first (ADR-023): blank height/weight (cm/kg); BMI + BMI Prime; collapsed “How healthy is this BMI?” with exact age + sex → CDC 2000 BMI-for-age LMS percentiles; child categories never derived from Prime; ages &lt;2 / ≥20 gated (no adult WHO path). Share = page URL only. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-677`.
 - **Commits:** `bc66e8f2` (UI) / `f4e01c2e` (engine; multi-agent race also absorbed concurrent `bmi-for-women` engine files already staged) / `27ae7116` (Brain/tracker; registry already on HEAD via concurrent commits).
 - **Example:** **10**y male · **140** cm · **32.7** kg → BMI ≈ **16.68** · ~50th percentile (healthy weight).
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-22 — BMI Calculator for Men
 
-- **Summary:** Shipped BMI Calculator for Men on existing catalog slug `bmi-calculator-for-men` (`BmiForMenCalculator`, catalog `6af46f10a27d8d1d4e9901e1`, pillar `6af451c1a27d8d1d4e98f981`, subPillar null). Screenshot-first (ADR-023): height/weight units, BMI, BMI Prime, age yrs, no sex switch; WHO adult categories with under-20 guard; share = page URL only. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-676`.
+- **Summary:** Shipped BMI Calculator for Men on existing catalog slug `bmi-calculator-for-men` (`BmiForMenCalculator`, catalog `6af46f10a27d8d1d4e9901e1`, pillar `6af451c1a27d8d1d4e98f981`, subPillar null). Screenshot-first (ADR-023): height/weight units, BMI, BMI Prime, age yrs, no sex switch; WHO adult categories with under-20 guard; share = page URL only. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-676`.
 - **Commits:** `42124581` (UI; also absorbed concurrent tracker staging) / `fc0c8178` (engine; multi-agent race also absorbed Birth Control/Birth Weight registry staging) / (registration/Brain/tracker — this commit).
 - **Example:** **80** kg · **2** m → BMI **20.00** · Prime **0.80** (normal).
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-22 — Blood Pregnancy Test: What Do HCG Results Mean?
 
-- **Summary:** Shipped Blood Pregnancy Test: What Do HCG Results Mean? on existing catalog slug `blood-pregnancy-test-what-do-hcg-results-mean` (`BloodPregnancyHcgCalculator`, catalog `6af46f10a27d8d1d4e9901fa`, pillar `6af451c1a27d8d1d4e98f984`, subPillar `6af451c2a27d8d1d4e98f985`). Screenshot-first (ADR-023): Natural Conception (cycle 28 default, blank LMP/ovulation/urine/blood) + IVF (blank transfer, embryo age default 5-day blastocyst, blank urine/blood, Select test sensitivity unchecked); educational timing only — **no lab hCG interpretation or viability judgment**; share = page URL only. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-675`.
+- **Summary:** Shipped Blood Pregnancy Test: What Do HCG Results Mean? on existing catalog slug `blood-pregnancy-test-what-do-hcg-results-mean` (`BloodPregnancyHcgCalculator`, catalog `6af46f10a27d8d1d4e9901fa`, pillar `6af451c1a27d8d1d4e98f984`, subPillar `6af451c2a27d8d1d4e98f985`). Screenshot-first (ADR-023): Natural Conception (cycle 28 default, blank LMP/ovulation/urine/blood) + IVF (blank transfer, embryo age default 5-day blastocyst, blank urine/blood, Select test sensitivity unchecked); educational timing only — **no lab hCG interpretation or viability judgment**; share = page URL only. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-675`.
 - **Commits:** `b0664dfb` (UI) / `1769e550` (engine) / (registration/Brain/tracker — this commit).
 - **Example:** LMP **2026-01-01** · cycle **28** → ovulation **2026-01-15** · blood **2026-01-25** · urine **2026-01-29**; IVF transfer **2026-03-01** day-5 → blood **2026-03-10** · urine **2026-03-15**.
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-22 — Birth Control Calculator
 
-- **Summary:** Shipped Birth Control Calculator on existing catalog slug `birth-control-calculator` (`BirthControlCalculator`, catalog `6af46f10a27d8d1d4e99020c`, pillar/subPillar null). Screenshot-first (ADR-023): Females/Males method menus; pill/patch/ring 28-day cycle costs; IUD/injection/implant price÷longevity; sterilization/vasectomy one-time procedure; optional condom packs; horizon days/wks/mos/yrs; independent input/result currencies via Phase 2 FX; share = page URL only. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-673`.
+- **Summary:** Shipped Birth Control Calculator on existing catalog slug `birth-control-calculator` (`BirthControlCalculator`, catalog `6af46f10a27d8d1d4e99020c`, pillar/subPillar null). Screenshot-first (ADR-023): Females/Males method menus; pill/patch/ring 28-day cycle costs; IUD/injection/implant price÷longevity; sterilization/vasectomy one-time procedure; optional condom packs; horizon days/wks/mos/yrs; independent input/result currencies via Phase 2 FX; share = page URL only. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-673`.
 - **Commits:** `0ed3d01d` (UI; multi-agent race also absorbed unrelated Birth Weight / BMI registry staging) / `82b68724` (engine) / `48b792fd` (registration/Brain/tracker).
 - **Example:** Pill · **20** PKR / 28-day cycle · **1** year · no condoms → **260.89** PKR.
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-22 — Birth Weight Percentile Calculator
 
-- **Summary:** Shipped Birth Weight Percentile Calculator on existing catalog slug `birth-weight-percentile-calculator` (`BirthWeightPercentileCalculator`, catalog `6af46f10a27d8d1d4e990208`, pillar `6af451c2a27d8d1d4e98f988`, subPillar null). Screenshot-first (ADR-023): gestational age weeks+days; weight g/kg/lb; FMF Nicolaides 2018 Table 1 **birth-weight** centiles (unisex; not EFW columns); band headline + 5/10/50/75/95 chart; share = page URL only. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-674`.
+- **Summary:** Shipped Birth Weight Percentile Calculator on existing catalog slug `birth-weight-percentile-calculator` (`BirthWeightPercentileCalculator`, catalog `6af46f10a27d8d1d4e990208`, pillar `6af451c2a27d8d1d4e98f988`, subPillar null). Screenshot-first (ADR-023): gestational age weeks+days; weight g/kg/lb; FMF Nicolaides 2018 Table 1 **birth-weight** centiles (unisex; not EFW columns); band headline + 5/10/50/75/95 chart; share = page URL only. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-674`.
 - **Commits:** `ac69d310` (UI) / `b2255feb` (engine) / (registration/Brain/tracker — this commit). Note: concurrent `f166eeaf` absorbed unrelated staged registry lines under a mislabeled engine message during multi-agent index race.
 - **Example:** **35**w **4**d · **2360** g → between **10th** and **25th** percentile (FMF BW).
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-22 — Blood Donation Due Date Calculator
 
-- **Summary:** Shipped Blood Donation Due Date Calculator on existing catalog slug `blood-donation-due-date-calculator` (`BloodDonationDueDateCalculator`, catalog `6af46f10a27d8d1d4e990204`, pillar `6af451c2a27d8d1d4e98f987`, subPillar null). Screenshot-first (ADR-023): Sex Male/Female/Custom period; locked NHS/WHO-style 12-week male / 16-week female waits; custom editable days/weeks/months; last donation → next donation via date-only math; share copies page URL only. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-672`.
+- **Summary:** Shipped Blood Donation Due Date Calculator on existing catalog slug `blood-donation-due-date-calculator` (`BloodDonationDueDateCalculator`, catalog `6af46f10a27d8d1d4e990204`, pillar `6af451c2a27d8d1d4e98f987`, subPillar null). Screenshot-first (ADR-023): Sex Male/Female/Custom period; locked NHS/WHO-style 12-week male / 16-week female waits; custom editable days/weeks/months; last donation → next donation via date-only math; share copies page URL only. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-672`.
 - **Commits:** `3bcb9dbb` (UI; multi-agent race also absorbed army-body-fat engine files) / `52916887` (engine) / `bf4ca7a5` (registry).
 - **Example:** Male · **12** weeks · last **2026-11-21** → next **2027-02-13**.
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-22 — Army Body Fat Calculator
 
-- **Summary:** Shipped Army Body Fat Calculator on existing catalog slug `army-body-fat-calculator` (`ArmyBodyFatCalculator`, catalog `6af46f10a27d8d1d4e990200`, pillar `6af451c2a27d8d1d4e98f986`, subPillar null). Screenshot-first (ADR-023): active-duty toggle (default on) uses authorized one-site abdomen + weight equations (ALARACT 032/2025 / AD 2023-11, effective 9 June 2023); unchecked uses labeled legacy DoDI 1308.3 / AR 600-9 multi-site log10 math with hip only for females; optional age vs Table B–2 maxima; cm/in and lb/kg; share = page URL only. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-671`.
+- **Summary:** Shipped Army Body Fat Calculator on existing catalog slug `army-body-fat-calculator` (`ArmyBodyFatCalculator`, catalog `6af46f10a27d8d1d4e990200`, pillar `6af451c2a27d8d1d4e98f986`, subPillar null). Screenshot-first (ADR-023): active-duty toggle (default on) uses authorized one-site abdomen + weight equations (ALARACT 032/2025 / AD 2023-11, effective 9 June 2023); unchecked uses labeled legacy DoDI 1308.3 / AR 600-9 multi-site log10 math with hip only for females; optional age vs Table B–2 maxima; cm/in and lb/kg; share = page URL only. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-671`.
 - **Commits:** `320e8b2a` (UI) / engine absorbed into concurrent `3bcb9dbb` (plus mislabeled sibling `9e6771a4` from multi-agent race) / (registration/Brain/tracker — this commit).
 - **Example:** Female · **165** lb · abdomen **30** in → **26%**; Male · **210** lb · **35** in → **17%**.
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-22 — BMI Calculator – Body Mass Index
 
-- **Summary:** Shipped BMI Calculator – Body Mass Index on existing catalog slug `bmi-calculator-body-mass-index` (`BmiBodyMassIndexCalculator`, catalog `6af46f10a27d8d1d4e9901e4`, pillar `6af451c1a27d8d1d4e98f981`, subPillar null). Screenshot-first (ADR-023): Female/Male; height (cm/m/in/ft) + weight (kg/lb/st); BMI + BMI Prime; WHO adult categories; collapsed “BMI percentile and athletes” (age path notes; CDC LMS not bundled so childhood numeric percentile gated; athlete caution); proprietary promo omitted; share/copy = public page URL only. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-670`.
+- **Summary:** Shipped BMI Calculator – Body Mass Index on existing catalog slug `bmi-calculator-body-mass-index` (`BmiBodyMassIndexCalculator`, catalog `6af46f10a27d8d1d4e9901e4`, pillar `6af451c1a27d8d1d4e98f981`, subPillar null). Screenshot-first (ADR-023): Female/Male; height (cm/m/in/ft) + weight (kg/lb/st); BMI + BMI Prime; WHO adult categories; collapsed “BMI percentile and athletes” (age path notes; CDC LMS not bundled so childhood numeric percentile gated; athlete caution); proprietary promo omitted; share/copy = public page URL only. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-670`.
 - **Commits:** `83374631` (UI) / `4b381324` (engine) / (registration/Brain/tracker — this commit).
 - **Example:** **80** kg · **2** m → BMI **20.00** · Prime **0.80** (normal).
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-22 — Benadryl Dosage Calculator
 
-- **Summary:** Shipped Benadryl Dosage Calculator on existing catalog slug `benadryl-dosage-calculator` (`BenadrylDosageCalculator`, catalog `6af46f10a27d8d1d4e9901d4`, pillar `6af451c1a27d8d1d4e98f980`, subPillar null). Screenshot-first (ADR-023): blank age (yrs); medication type default Benadryl® Allergy ULTRATAB; product indication + max 6 doses/24h callout; age-gated DailyMed/Drug Facts bands for ULTRATAB, Extra Strength 50 mg, Children's Allergy Liquid, Dye-Free Liquid; under-6 / doctor-directed / not-labeled gates; share copies page URL only (no age/dose payload). **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-664`.
+- **Summary:** Shipped Benadryl Dosage Calculator on existing catalog slug `benadryl-dosage-calculator` (`BenadrylDosageCalculator`, catalog `6af46f10a27d8d1d4e9901d4`, pillar `6af451c1a27d8d1d4e98f980`, subPillar null). Screenshot-first (ADR-023): blank age (yrs); medication type default Benadryl® Allergy ULTRATAB; product indication + max 6 doses/24h callout; age-gated DailyMed/Drug Facts bands for ULTRATAB, Extra Strength 50 mg, Children's Allergy Liquid, Dye-Free Liquid; under-6 / doctor-directed / not-labeled gates; share copies page URL only (no age/dose payload). **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-664`.
 - **Commits:** UI absorbed into concurrent `62b94d07` / engine absorbed into concurrent `9e6771a4` / (registration/Brain/tracker — this commit).
 - **Example:** ULTRATAB · age **30** → **1 to 2 tablets** every 4–6 hours · max **6**/24 h; age **4** → do not use.
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-22 — BBT Calculator | Basal Body Temperature
 
-- **Summary:** Shipped BBT Calculator on existing catalog slug `bbt-calculator-basal-body-temperature` (`BbtCalculator`, catalog `6af46f10a27d8d1d4e99020b`, pillar/subPillar null). Screenshot-first (ADR-023): blank usual/actual hrs·min; measured temperature with °C/°F; read-only adjusted temperature and temperature difference; 0.05 °C per 30 minutes (0.1 °C/h); overnight-wrapped signed minutes; ±6 hour validation window; absolute °F uses +32 while deltas scale by 9/5 only; share copies page URL only (no measured values). **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-665`.
+- **Summary:** Shipped BBT Calculator on existing catalog slug `bbt-calculator-basal-body-temperature` (`BbtCalculator`, catalog `6af46f10a27d8d1d4e99020b`, pillar/subPillar null). Screenshot-first (ADR-023): blank usual/actual hrs·min; measured temperature with °C/°F; read-only adjusted temperature and temperature difference; 0.05 °C per 30 minutes (0.1 °C/h); overnight-wrapped signed minutes; ±6 hour validation window; absolute °F uses +32 while deltas scale by 9/5 only; share copies page URL only (no measured values). **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-665`.
 - **Commits:** `11bc303f` (UI) / `f6fd6840` (engine) / (registration/Brain/tracker — this commit).
 - **Example:** usual **6:30** · actual **7:00** · **36.60 °C** → adjusted **36.55 °C** (Δ **−0.05 °C**).
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-22 — Amoxicillin Pediatric Dosage Calculator
 
-- **Summary:** Shipped Amoxicillin Pediatric Dosage Calculator on existing catalog slug `amoxicillin-pediatric-dosage-calculator` (`AmoxicillinPediatricDosageCalculator`, catalog `6af46f10a27d8d1d4e9901d3`, pillar `6af451c1a27d8d1d4e98f980`, subPillar null). Screenshot-first (ADR-023): Recommended dosage (age mos/yrs, weight kg/lb, strengths 125/200/250/400 mg/5 mL, General/Strep A/Endocarditis, Oral/IV) + Check your dosage (mg/kg/dose ↔ mg/mL); WHO-style general ranges; CDC/IDSA strep oral; AHA IE oral 50 mg/kg max 2 g; IV blocked for strep/IE (AHA uses ampicillin). **No FX**. Share copies page URL only (no clinical payload). Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-663`.
+- **Summary:** Shipped Amoxicillin Pediatric Dosage Calculator on existing catalog slug `amoxicillin-pediatric-dosage-calculator` (`AmoxicillinPediatricDosageCalculator`, catalog `6af46f10a27d8d1d4e9901d3`, pillar `6af451c1a27d8d1d4e98f980`, subPillar null). Screenshot-first (ADR-023): Recommended dosage (age mos/yrs, weight kg/lb, strengths 125/200/250/400 mg/5 mL, General/Strep A/Endocarditis, Oral/IV) + Check your dosage (mg/kg/dose ↔ mg/mL); WHO-style general ranges; CDC/IDSA strep oral; AHA IE oral 50 mg/kg max 2 g; IV blocked for strep/IE (AHA uses ampicillin). **No FX**. Share copies page URL only (no clinical payload). Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-663`.
 - **Commits:** UI absorbed into concurrent `32b59b94` / engine `e445278b` / (registration/Brain/tracker — this commit).
 - **Example:** **10** kg · **125** mg/5 mL · general oral **15** mg/kg/dose → **150** mg · **6** mL.
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE. TASKS `TOOL-663`.
 
 ### 2026-11-22 — Aleve Dosage Calculator
 
-- **Summary:** Shipped Aleve Dosage Calculator on existing catalog slug `aleve-dosage-calculator` (`AleveDosageCalculator`, catalog `6af46f10a27d8d1d4e9901d2`, pillar `6af451c1a27d8d1d4e98f980`, subPillar null). Screenshot-first layout (ADR-023) with Indication + Drug type; clinical text follows FDA OTC Aleve Drug Facts and prescription naproxen labels (rejects specimen “500 mg/day” / “2.3 tablets”). Whole-unit tablet counts only; share = page URL only. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-666`.
+- **Summary:** Shipped Aleve Dosage Calculator on existing catalog slug `aleve-dosage-calculator` (`AleveDosageCalculator`, catalog `6af46f10a27d8d1d4e9901d2`, pillar `6af451c1a27d8d1d4e98f980`, subPillar null). Screenshot-first layout (ADR-023) with Indication + Drug type; clinical text follows FDA OTC Aleve Drug Facts and prescription naproxen labels (rejects specimen “500 mg/day” / “2.3 tablets”). Whole-unit tablet counts only; share = page URL only. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-666`.
 - **Commits:** `a810aef8` (UI) / `62b94d07` (engine; also absorbed concurrent Benadryl UI staging) / `bf4ca7a5` (registration absorbed with Blood Donation Due Date registry commit).
 - **Example:** Pain · Tablet 220 mg OTC → 1 tablet every 8–12 h; max 3 tablets/24 h (660 mg naproxen sodium).
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-22 — Anorexic BMI Calculator
 
-- **Summary:** Shipped Anorexic BMI Calculator on existing catalog slug `anorexic-bmi-calculator` (`AnorexicBmiCalculator`, catalog `6af46f10a27d8d1d4e9901df`, pillar `6af451c1a27d8d1d4e98f981`, subPillar null). Screenshot-first (ADR-023): US/Metric/Other unit tabs; age; female/male; height/weight; Calculate/Clear; BMI kg/m²; WHO adult healthy range 18.5–24.9 for ages 20–120; omits diagnostic reassurance and anorexia severity labels per prompt. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-661`.
+- **Summary:** Shipped Anorexic BMI Calculator on existing catalog slug `anorexic-bmi-calculator` (`AnorexicBmiCalculator`, catalog `6af46f10a27d8d1d4e9901df`, pillar `6af451c1a27d8d1d4e98f981`, subPillar null). Screenshot-first (ADR-023): US/Metric/Other unit tabs; age; female/male; height/weight; Calculate/Clear; BMI kg/m²; WHO adult healthy range 18.5–24.9 for ages 20–120; omits diagnostic reassurance and anorexia severity labels per prompt. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-661`.
 - **Commits:** `6e4f2d09` (UI) / `2097348d` (engine) / (registration/Brain/tracker — this commit).
 - **Example:** age **20** · female · **180** cm · **60** kg → BMI **18.52** kg/m².
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-21 — Social Security Calculator
 
-- **Summary:** Shipped Social Security Calculator on existing catalog slug `social-security-calculator` (`SocialSecurityCalculator`, catalog `6af46f10a27d8d1d4e9901bd`, pillar/subPillar null). Screenshot-first (ADR-023): birth year, life expectancy, investment return, COLA, required FRA monthly benefit (PIA); Calculate/Clear; ideal claim age 62–70 via invested terminal value; optional comparison table; nominal break-even vs 62. Versioned SSA FRA / early reduction / DRC. **Fixed USD** (**no FX**). Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-660`.
+- **Summary:** Shipped Social Security Calculator on existing catalog slug `social-security-calculator` (`SocialSecurityCalculator`, catalog `6af46f10a27d8d1d4e9901bd`, pillar/subPillar null). Screenshot-first (ADR-023): birth year, life expectancy, investment return, COLA, required FRA monthly benefit (PIA); Calculate/Clear; ideal claim age 62–70 via invested terminal value; optional comparison table; nominal break-even vs 62. Versioned SSA FRA / early reduction / DRC. **Fixed USD** (**no FX**). Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-660`.
 - **Commits:** `4ff935ec` (UI) / `500247db` (engine) / (registration/Brain/tracker — this commit).
 - **Example:** birth **1970** · LE **83** · return **5%** · COLA **3%** · PIA **$1,922**/mo → ideal age among 62–70 by invested FV.
 - **Verification:** Focused `calculation.test.ts` asserts executed (FRA/early/DRC factors). Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-21 — SIP Calculator + Lumpsum
 
-- **Summary:** Shipped SIP Calculator + Lumpsum on existing catalog slug `sip-calculator-lumpsum` (`SipLumpsumCalculator`, catalog `6af46f10a27d8d1d4e9901b1`, pillar/subPillar null). Screenshot-first (ADR-023): solve-for final balance/deposit/lumpsum/return/term; initial lumpsum; expected return; term; start date; inflation; compounding; SIP deposit/frequency/begin-end timing; opening/final/total deposits/return/transactions/end date + optional schedule. Denomination CurrencySelect (PKR default, **no FX**). Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-659`.
+- **Summary:** Shipped SIP Calculator + Lumpsum on existing catalog slug `sip-calculator-lumpsum` (`SipLumpsumCalculator`, catalog `6af46f10a27d8d1d4e9901b1`, pillar/subPillar null). Screenshot-first (ADR-023): solve-for final balance/deposit/lumpsum/return/term; initial lumpsum; expected return; term; start date; inflation; compounding; SIP deposit/frequency/begin-end timing; opening/final/total deposits/return/transactions/end date + optional schedule. Denomination CurrencySelect (PKR default, **no FX**). Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-659`.
 - **Commits:** `b2f35dd5` (UI) / `647d0dc5` (engine) / `96724020` (Brain/tracker finalize; prior absorb `6773e05d`; registry via `997b7f1c`).
 - **Example:** lumpsum **1,000** · **10%** · **10**y · monthly compound · PMT **0** → final ≈ **2,707.04**.
 - **Verification:** Static screenshot FV check + authored `calculation.test.ts` (not executed per queue Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-21 — Stamp Duty Land Tax Calculator UK
 
-- **Summary:** Shipped Stamp Duty Land Tax Calculator UK on existing catalog slug `stamp-duty-land-tax-calculator-uk` (`StampDutyLandTaxUkCalculator`, catalog `6af46f10a27d8d1d4e9901cd`, pillar/subPillar null). Screenshot-first (ADR-023): buyer scenario (FTB / moving home / additional / let-or-flip); UK vs non-UK residency; property price → stamp duty; collapsible band breakdown. GOV.UK residential rates from 1 April 2025; FTB relief; +5 pp higher rates; +2 pp non-resident surcharge. Fixed GBP (**no FX**). England & NI only. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-658`.
+- **Summary:** Shipped Stamp Duty Land Tax Calculator UK on existing catalog slug `stamp-duty-land-tax-calculator-uk` (`StampDutyLandTaxUkCalculator`, catalog `6af46f10a27d8d1d4e9901cd`, pillar/subPillar null). Screenshot-first (ADR-023): buyer scenario (FTB / moving home / additional / let-or-flip); UK vs non-UK residency; property price → stamp duty; collapsible band breakdown. GOV.UK residential rates from 1 April 2025; FTB relief; +5 pp higher rates; +2 pp non-resident surcharge. Fixed GBP (**no FX**). England & NI only. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-658`.
 - **Commits:** `e459127d` (UI) / `9acbf115` (engine) / (registration/Brain/tracker — this commit).
 - **Example:** FTB · UK · **£500,000** → **£10,000**; moving home · **£295,000** → **£4,750**.
 - **Verification:** Static GOV.UK example review + authored `calculation.test.ts` (not executed per queue Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-21 — Take Home Pay Calculator UK
 
-- **Summary:** Shipped Take Home Pay Calculator UK on existing catalog slug `take-home-pay-calculator-uk` (`TakeHomePayUkCalculator`, catalog `6af46f10a27d8d1d4e9901ce`, pillar/subPillar null). Screenshot-first (ADR-023): UK nations; HMRC-supported tax years 2024/25–2026/27; employment/SE/rental; PA taper; RUK/Scottish Income Tax; Class 1/4 NI via existing NI module; **fixed GBP**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-658`.
+- **Summary:** Shipped Take Home Pay Calculator UK on existing catalog slug `take-home-pay-calculator-uk` (`TakeHomePayUkCalculator`, catalog `6af46f10a27d8d1d4e9901ce`, pillar/subPillar null). Screenshot-first (ADR-023): UK nations; HMRC-supported tax years 2024/25–2026/27; employment/SE/rental; PA taper; RUK/Scottish Income Tax; Class 1/4 NI via existing NI module; **fixed GBP**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-658`.
 - **Commits:** `e4f36ebd` (UI) / `b8aa325b` (engine) / (registration/Brain/tracker — this commit).
 - **Example:** England **2026/27** · **£40,000** employment → tax **£5,486** · NI **£2,194.40** · take-home **£32,319.60**.
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-21 — SWP Calculator — Systematic Withdrawal Plan
 
-- **Summary:** Shipped SWP Calculator on existing catalog slug `swp-calculator-systematic-withdrawal-plan` (`SwpCalculator`, catalog `6af46f10a27d8d1d4e9901b3`, pillar/subPillar null). Screenshot-first (ADR-023): five solve modes; nominal period rates; beginning withdrawals; inflation growing annuity; denomination CurrencySelect (PKR default, **no FX**). Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-657`.
+- **Summary:** Shipped SWP Calculator on existing catalog slug `swp-calculator-systematic-withdrawal-plan` (`SwpCalculator`, catalog `6af46f10a27d8d1d4e9901b3`, pillar/subPillar null). Screenshot-first (ADR-023): five solve modes; nominal period rates; beginning withdrawals; inflation growing annuity; denomination CurrencySelect (PKR default, **no FX**). Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-657`.
 - **Commits:** `47c125d0` (UI) / `1baf1073` (engine) / (registration/Brain/tracker — this commit).
 - **Example:** **1,000**/mo · **10**y · **5%** · first **2026-11-21** → PV ≈ **94,674.19** · last **Oct 21, 2036**.
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-21 — Roth IRA Calculator
 
-- **Summary:** Shipped Roth IRA Calculator on existing catalog slug `roth-ira-calculator` (`RothIraCalculator`, catalog `6af46f10a27d8d1d4e9901bb`, pillar/subPillar null). Screenshot-first (ADR-023): MAGI, ages, filing status, tax rate, return → max/eligible/after-tax contribution and retirement FV; denomination CurrencySelect (MXN default, **no FX**). IRS Notice 2025-67 / Pub 590-A 2026 limits and phase-outs. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-656`.
+- **Summary:** Shipped Roth IRA Calculator on existing catalog slug `roth-ira-calculator` (`RothIraCalculator`, catalog `6af46f10a27d8d1d4e9901bb`, pillar/subPillar null). Screenshot-first (ADR-023): MAGI, ages, filing status, tax rate, return → max/eligible/after-tax contribution and retirement FV; denomination CurrencySelect (MXN default, **no FX**). IRS Notice 2025-67 / Pub 590-A 2026 limits and phase-outs. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-656`.
 - **Commits:** `1231a89a` (UI) / `ff01c080` (engine) / (registration/Brain/tracker — this commit).
 - **Example:** MAGI **195,000** MFJ · **32→60** · tax **24%** · return **7%** → eligible **7,500** · FV ≈ **605,233**.
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-21 — Retirement Withdrawal Calculator
 
-- **Summary:** Shipped Retirement Withdrawal Calculator on existing catalog slug `retirement-withdrawal-calculator` (`RetirementWithdrawalCalculator`, catalog `6af46f10a27d8d1d4e9901b9`, pillar/subPillar null). Screenshot-first (ADR-023): solve for withdrawal or duration; balance/ages/years; interest; inflation before/after; advanced frequency/compounding/timing/end balance; yearly principal chart+table; denomination CurrencySelect (PKR default, **no FX**). Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-655`.
+- **Summary:** Shipped Retirement Withdrawal Calculator on existing catalog slug `retirement-withdrawal-calculator` (`RetirementWithdrawalCalculator`, catalog `6af46f10a27d8d1d4e9901b9`, pillar/subPillar null). Screenshot-first (ADR-023): solve for withdrawal or duration; balance/ages/years; interest; inflation before/after; advanced frequency/compounding/timing/end balance; yearly principal chart+table; denomination CurrencySelect (PKR default, **no FX**). Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-655`.
 - **Commits:** `94f217f1` (UI) / `865ce259` (engine) / (registration/Brain/tracker — this commit).
 - **Example:** **100,000** · **4%** yearly compound · monthly begin · **20**y · end **0** → ≈ **600.25**/period.
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-21 — Retirement Calculator
 
-- **Summary:** Shipped Retirement Calculator on existing catalog slug `retirement-calculator` (`RetirementCalculator`, catalog `6af46f10a27d8d1d4e9901b8`, pillar/subPillar null). Screenshot-first (ADR-023): About you / Your savings / Your retirement money collapsible sections; sex + country LE defaults (UN WPP 2024 e0); US government-pension default from SSA Dec 2024 average retired-worker benefit; end-of-year accumulation; amortized withdrawals through life expectancy with continued returns; budget coverage and money left; denomination CurrencySelect (**no FX** — prompt forbids FX for display currency). Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-654`.
+- **Summary:** Shipped Retirement Calculator on existing catalog slug `retirement-calculator` (`RetirementCalculator`, catalog `6af46f10a27d8d1d4e9901b8`, pillar/subPillar null). Screenshot-first (ADR-023): About you / Your savings / Your retirement money collapsible sections; sex + country LE defaults (UN WPP 2024 e0); US government-pension default from SSA Dec 2024 average retired-worker benefit; end-of-year accumulation; amortized withdrawals through life expectancy with continued returns; budget coverage and money left; denomination CurrencySelect (**no FX** — prompt forbids FX for display currency). Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-654`.
 - **Commits:** `0e5eae7d` (UI) / `08b8a92c` (engine) / (registration/Brain/tracker — this commit).
 - **Example:** age **40** · retire **67** · LE **81.4** · **$500**/mo + **$50,000** · **7%** · SS **$1,922**/mo · COL **$4,000**/mo.
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-21 — RD Calculator - Recurring Deposit
 
-- **Summary:** Shipped RD Calculator - Recurring Deposit on existing catalog slug `rd-calculator-recurring-deposit` (`RdCalculator`, catalog `6af46f10a27d8d1d4e9901b0`, preserved `nameKey` `rd calculator - recurring deposit`, pillar/subPillar null). Screenshot-first (ADR-023): monthly deposit; term yrs|mos; annual rate %; total deposits / interest / maturity; independent FX on money fields (PKR default). Bank-style quarterly compounding `i=r/400`. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. Dual `CURRENCY_CONVERSION_SLUGS`. TASKS `TOOL-653`.
+- **Summary:** Shipped RD Calculator - Recurring Deposit on existing catalog slug `rd-calculator-recurring-deposit` (`RdCalculator`, catalog `6af46f10a27d8d1d4e9901b0`, preserved 
+ameKey` `rd calculator - recurring deposit`, pillar/subPillar null). Screenshot-first (ADR-023): monthly deposit; term yrs|mos; annual rate %; total deposits / interest / maturity; independent FX on money fields (PKR default). Bank-style quarterly compounding `i=r/400`. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. Dual `CURRENCY_CONVERSION_SLUGS`. TASKS `TOOL-653`.
 - **Commits:** `c0468d02` (UI) / `fa82f263` (engine) / `66ef9598` (registration/Brain/tracker).
 - **Example:** **5,000**/mo · **5**y · **6%** → deposits **300,000** · maturity ≈ **350,318**.
 - **Verification:** Static formula review + authored `calculation.test.ts` (not executed per queue Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
@@ -4769,28 +5183,36 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-21 — Options Spread Calculator
 
-- **Summary:** Shipped Options Spread Calculator on existing catalog slug `options-spread-calculator` (`OptionsSpreadCalculator`, catalog `6af46f10a27d8d1d4e9901c3`, preserved `nameKey` `options spread calculator`, pillar/subPillar null). Screenshot-first (ADR-023): bull/bear call & put; long/short legs; net debit/credit, max loss/profit, breakeven, potential P/L at target; dynamic buy/sell labels; Phase 2 FX on money fields; equity ×100. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-649`.
+- **Summary:** Shipped Options Spread Calculator on existing catalog slug `options-spread-calculator` (`OptionsSpreadCalculator`, catalog `6af46f10a27d8d1d4e9901c3`, preserved 
+ameKey` `options spread calculator`, pillar/subPillar null). Screenshot-first (ADR-023): bull/bear call & put; long/short legs; net debit/credit, max loss/profit, breakeven, potential P/L at target; dynamic buy/sell labels; Phase 2 FX on money fields; equity ×100. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-649`.
 - **Commits:** `2716e398` (UI) / engine via `2e7a6766` (absorbed concurrent) + contaminated staging `99bdee62` (pension UI race) / (registration/Brain/tracker — this commit).
 - **Example:** bull call buy **100**@**5** · sell **110**@**2** · S**108** → max loss **300** · max profit **700** · BE **103** · P/L **500**.
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build not run (Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-21 — UK Coin Weight Calculator
 
-- **Summary:** Shipped UK Coin Weight Calculator on existing catalog slug `uk-coin-weight-calculator` (`UkCoinWeightCalculator`, catalog `6af46f10a27d8d1d4e9901cf`, preserved `nameKey` `uk coin weight calculator`, pillar/subPillar null). Screenshot-first (ADR-023): 1p–£2 counts; total weight g/kg (display conversion only); Royal Mint circulating standard masses; share/reload/clear/feedback. No FX. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-652`.
+- **Summary:** Shipped UK Coin Weight Calculator on existing catalog slug `uk-coin-weight-calculator` (`UkCoinWeightCalculator`, catalog `6af46f10a27d8d1d4e9901cf`, preserved 
+ameKey` `uk coin weight calculator`, pillar/subPillar null). Screenshot-first (ADR-023): 1p–£2 counts; total weight g/kg (display conversion only); Royal Mint circulating standard masses; share/reload/clear/feedback. No FX. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-652`.
 - **Commits:** `9efd2eb2` (UI) / `c2748981` (engine; note: that commit also absorbed concurrent Futures Contracts registry/Brain staging) / (registration/Brain/tracker — this commit).
 - **Example:** **100** of each denomination → **5,418 g**.
 - **Verification:** Static Royal Mint mass review + authored `calculation.test.ts` (not executed per queue Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-21 — National Insurance Calculator
 
-- **Summary:** Shipped UK National Insurance Calculator on existing catalog slug `national-insurance-calculator` (`NationalInsuranceCalculator`, catalog `6af46f10a27d8d1d4e9901cc`, pillar/subPillar null). Screenshot-first (ADR-023): employment + self-employment incomes; tax years 2024/25–2026/27; employee Class 1 (cat A) and Class 4 on separate bases then totalled; Class 2 £0; **fixed GBP** (no FX). Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-648`.
+- **Summary:** Shipped UK National Insurance Calculator on existing catalog slug 
+ational-insurance-calculator` (`NationalInsuranceCalculator`, catalog `6af46f10a27d8d1d4e9901cc`, pillar/subPillar null). Screenshot-first (ADR-023): employment + self-employment incomes; tax years 2024/25–2026/27; employee Class 1 (cat A) and Class 4 on separate bases then totalled; Class 2 £0; **fixed GBP** (no FX). Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-648`.
 - **Commits:** `e1e53272` (UI) / `dbd8f2ef` (engine) / `5a2b0c38` (guide/detail/registry/Brain absorbed into concurrent pension registration) + docs finalize (this commit).
 - **Example:** employment **£40,000** · 2026/27 → Class 1 **£2,194.40**.
 - **Verification:** Static HMRC threshold/rate review + authored `calculation.test.ts` (not executed per queue Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-21 — Capital Gains Tax UK Calculator
 
-- **Summary:** Shipped Capital Gains Tax UK Calculator on existing catalog slug `capital-gains-tax-uk-calculator` (`CapitalGainsTaxUkCalculator`, catalog `6af46f10a27d8d1d4e9901cb`, preserved `nameKey` `capital gains tax uk calculator`, pillar/subPillar null). Screenshot-first (ADR-023): tax year 2025/26|2026/27; gains £; Shares/Property/Crypto/Other; trust Yes/No; taxable annual + other income → total; CGT. HMRC 18%/24% band method; trustees 24% + half AEA; fixed GBP (no FX). Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-651`.
+- **Summary:** Shipped Capital Gains Tax UK Calculator on existing catalog slug `capital-gains-tax-uk-calculator` (`CapitalGainsTaxUkCalculator`, catalog `6af46f10a27d8d1d4e9901cb`, preserved 
+ameKey` `capital gains tax uk calculator`, pillar/subPillar null). Screenshot-first (ADR-023): tax year 2025/26|2026/27; gains £; Shares/Property/Crypto/Other; trust Yes/No; taxable annual + other income → total; CGT. HMRC 18%/24% band method; trustees 24% + half AEA; fixed GBP (no FX). Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-651`.
 - **Commits:** `d6b444ca` (UI) / `d41583b8` (engine) / (registration/Brain/tracker — this commit).
 - **Example:** GOV.UK 2026/27 · gains **£12,600** · taxable income **£20,000** → CGT **£1,728**.
 - **Verification:** Focused `calculation.test.ts` self-check executed (`ok`). Full tsc/lint/build/Playwright not run (Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
@@ -4803,21 +5225,27 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-21 — Money Counter Calculator
 
-- **Summary:** Shipped Money Counter Calculator on existing catalog slug `money-counter-calculator` (`MoneyCounterCalculator`, catalog `6af46f10a27d8d1d4e9901c9`, preserved `nameKey` `money counter calculator`, pillar/subPillar null). Screenshot-first (ADR-023): currency denomination sets + include-coins + banknote/coin counts → total; **no FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-646`.
+- **Summary:** Shipped Money Counter Calculator on existing catalog slug `money-counter-calculator` (`MoneyCounterCalculator`, catalog `6af46f10a27d8d1d4e9901c9`, preserved 
+ameKey` `money counter calculator`, pillar/subPillar null). Screenshot-first (ADR-023): currency denomination sets + include-coins + banknote/coin counts → total; **no FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-646`.
 - **Commits:** `e6af2f2b` (UI) / `ae1b9c1b` (engine) / (registration/Brain/tracker — this commit).
 - **Example:** Candy USD drawer → **$2,640**.
 - **Verification:** Focused `calculation.test.ts` self-check executed (`ok`). Full tsc/lint/build not run (Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-21 — Pence to Pounds Converter
 
-- **Summary:** Shipped Pence to Pounds Converter on existing catalog slug `pence-to-pounds-converter` (`PenceToPoundsConverter`, catalog `6af46f10a27d8d1d4e9901ca`, preserved `nameKey` `pence to pounds converter`, pillar/subPillar null). Screenshot-first (ADR-023): bidirectional GBX↔GBP at fixed 100 pence = 1 pound; last-edited field authoritative; no live FX. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**.
+- **Summary:** Shipped Pence to Pounds Converter on existing catalog slug `pence-to-pounds-converter` (`PenceToPoundsConverter`, catalog `6af46f10a27d8d1d4e9901ca`, preserved 
+ameKey` `pence to pounds converter`, pillar/subPillar null). Screenshot-first (ADR-023): bidirectional GBX↔GBP at fixed 100 pence = 1 pound; last-edited field authoritative; no live FX. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**.
 - **Commits:** `270bbd2c` (UI) / `93fc88de` (engine) / `7f4d8b82` (registration).
 - **Example:** **250**p → **£2.50**; **£3.75** → **375**p.
 - **Verification:** Static formula review + authored `calculation.test.ts` (not executed per queue Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-21 — Futures Contracts Calculator
 
-- **Summary:** Shipped Futures Contracts Calculator on existing catalog slug `futures-contracts-calculator` (`FuturesContractsCalculator`, catalog `6af46f10a27d8d1d4e9901c2`, preserved `nameKey` `futures contracts calculator`, pillar/subPillar null). Screenshot-first (ADR-023): long/short; shared CME-style contract presets; tick/point/P/L Phase 2 FX; buy/sell points → P/L. Reuses margin-call point/P/L helpers. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**.
+- **Summary:** Shipped Futures Contracts Calculator on existing catalog slug `futures-contracts-calculator` (`FuturesContractsCalculator`, catalog `6af46f10a27d8d1d4e9901c2`, preserved 
+ameKey` `futures contracts calculator`, pillar/subPillar null). Screenshot-first (ADR-023): long/short; shared CME-style contract presets; tick/point/P/L Phase 2 FX; buy/sell points → P/L. Reuses margin-call point/P/L helpers. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**.
 - **Commits:** `5d42bb55` (UI) / `7c06d250` (engine+FX) / (registration/Brain/tracker — this commit).
 - **Example:** tick **1.25** · **4** ticks/pt · buy **4500** · sell **4510** · **2** contracts → long P/L **100**.
 - **Verification:** Static formula review + authored `calculation.test.ts` (not executed per queue Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
@@ -4830,27 +5258,35 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-21 — Black Scholes Calculator
 
-- **Summary:** Shipped Black Scholes Calculator on existing catalog slug `black-scholes-calculator` (`BlackScholesCalculator`, catalog `6af46f10a27d8d1d4e9901be`, preserved `nameKey` `black scholes calculator`, pillar/subPillar null). Screenshot-first (ADR-023): stock/strike/call/put independent Phase 2 FX; maturity yrs/mos/days; dividend yield/vol/risk-free % → European BSM call/put. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**. Keys/sitemap/tool.key/FX slugs already on HEAD via concurrent registry traffic; this commit completes `registry/index.ts` + `details.ts` + Brain/tracker.
+- **Summary:** Shipped Black Scholes Calculator on existing catalog slug `black-scholes-calculator` (`BlackScholesCalculator`, catalog `6af46f10a27d8d1d4e9901be`, preserved 
+ameKey` `black scholes calculator`, pillar/subPillar null). Screenshot-first (ADR-023): stock/strike/call/put independent Phase 2 FX; maturity yrs/mos/days; dividend yield/vol/risk-free % → European BSM call/put. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**. Keys/sitemap/tool.key/FX slugs already on HEAD via concurrent registry traffic; this commit completes `registry/index.ts` + `details.ts` + Brain/tracker.
 - **Commits:** `57409d05` (UI; also absorbed concurrent Cross Exchange Rate UI files) / `ed35667f` (engine+FX validation) / (registration/Brain/tracker — this commit).
 - **Example:** S=K **100** · T **1**y · q **0%** · σ **20%** · r **5%** → call ≈ **10.45** · put ≈ **5.57**.
 - **Verification:** Static formula/parity review + authored `calculation.test.ts` (not executed per queue Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-21 — Currency Calculator
 
-- **Summary:** Shipped Currency Calculator on existing catalog slug `currency-calculator` (`CurrencyCalculator`, catalog `6af46f10a27d8d1d4e9901c8`, preserved `nameKey` `currency calculator`, pillar/subPillar null). Screenshot-first (ADR-023): Amount/From/To; popular-only toggle; Calculate/Clear; timestamped result with both quote directions. Real FX via ADR-021 `convertCurrency` + dual `CURRENCY_CONVERSION_SLUGS`; ExchangeRate-API upstream attribution via stored snapshot `fetchedAt`. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**. Extended `CurrencySelect` with `allowedCodes` + `showDenominationNote`.
+- **Summary:** Shipped Currency Calculator on existing catalog slug `currency-calculator` (`CurrencyCalculator`, catalog `6af46f10a27d8d1d4e9901c8`, preserved 
+ameKey` `currency calculator`, pillar/subPillar null). Screenshot-first (ADR-023): Amount/From/To; popular-only toggle; Calculate/Clear; timestamped result with both quote directions. Real FX via ADR-021 `convertCurrency` + dual `CURRENCY_CONVERSION_SLUGS`; ExchangeRate-API upstream attribution via stored snapshot `fetchedAt`. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**. Extended `CurrencySelect` with `allowedCodes` + `showDenominationNote`.
 - **Commits:** `49a238a3` (UI) / `81492c88` (engine; also absorbed concurrent call-option guide files + briefly emptied `registry/index.ts`, later restored by concurrent agents) / (registration/Brain/tracker — this commit).
 - **Example:** **100** USD · EUR **0.85** → **85** EUR · 1 EUR ≈ **1.176471** USD.
 - **Verification:** Static formula review + focused `calculation.test.ts` asserts executed. Full frontend tsc/lint/build not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-21 — Brexit Calculator
 
-- **Summary:** Shipped Brexit Calculator on existing catalog slug `brexit-calculator` (`BrexitCalculator`, catalog `6af46f10a27d8d1d4e9901c6`, preserved `nameKey` `brexit calculator`, pillar/subPillar null). Screenshot-first (ADR-023): dual-rate illustrative GDP-loss running total + government add-on + opportunity-cost counts; fixed GBP; share/reload/clear/feedback. Prompt narrative (alive-2064 / personal assets / solar-stadiums) mismatched screenshot — screenshot authority applied. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**. Keys/sitemap/tool.key lines also landed via concurrent early-retirement registration `0445e0dc`; this commit restores lazy `registry/index.ts` + `details.ts` + Brain/tracker.
+- **Summary:** Shipped Brexit Calculator on existing catalog slug `brexit-calculator` (`BrexitCalculator`, catalog `6af46f10a27d8d1d4e9901c6`, preserved 
+ameKey` `brexit calculator`, pillar/subPillar null). Screenshot-first (ADR-023): dual-rate illustrative GDP-loss running total + government add-on + opportunity-cost counts; fixed GBP; share/reload/clear/feedback. Prompt narrative (alive-2064 / personal assets / solar-stadiums) mismatched screenshot — screenshot authority applied. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**. Keys/sitemap/tool.key lines also landed via concurrent early-retirement registration `0445e0dc`; this commit restores lazy `registry/index.ts` + `details.ts` + Brain/tracker.
 - **Commits:** `19e671b9` (UI) / `22e78f69` (engine) / (registration/Brain/tracker — this commit). TASKS `TOOL-643`.
 - **Verification:** Focused `calculation.test.ts` self-check executed (`ok`). Full frontend tsc/lint/build not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-21 — Yield to Call Calculator
 
-- **Summary:** Shipped Yield to Call Calculator on existing catalog slug `yield-to-call-calculator` (`YieldToCallCalculator`, catalog `6af46f10a27d8d1d4e9901c5`, preserved `nameKey` `yield to call calculator`, pillar/subPillar null). Screenshot-first (ADR-023): annual interest, call price, market price, whole years until call → YTC; P=ΣC/(1+y)^t+Call/(1+y)^N via bisection (closed form when C=0); not approximate YTC; denomination CurrencySelect (no FX / not in `CURRENCY_CONVERSION_SLUGS`). Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**. Registry/sitemap/tool.key lines also present via concurrent forward-premium registration commit `106c6326`.
+- **Summary:** Shipped Yield to Call Calculator on existing catalog slug `yield-to-call-calculator` (`YieldToCallCalculator`, catalog `6af46f10a27d8d1d4e9901c5`, preserved 
+ameKey` `yield to call calculator`, pillar/subPillar null). Screenshot-first (ADR-023): annual interest, call price, market price, whole years until call → YTC; P=ΣC/(1+y)^t+Call/(1+y)^N via bisection (closed form when C=0); not approximate YTC; denomination CurrencySelect (no FX / not in `CURRENCY_CONVERSION_SLUGS`). Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**. Registry/sitemap/tool.key lines also present via concurrent forward-premium registration commit `106c6326`.
 - **Commits:** `0506bc0d` (UI) / `fdcffc4b` (engine) / (registration/Brain/tracker — this commit).
 - **Example:** C **80** · Call **1,000** · P **950** · **5**y → YTC ≈ **9.30%**.
 - **Verification:** Static formula review + focused `calculation.test.ts` asserts (not executed per queue Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
@@ -4871,23 +5307,30 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-21 — Cross Exchange Rate Calculator
 
-- **Summary:** Shipped Cross Exchange Rate Calculator on existing catalog slug `cross-exchange-rate-calculator` (`CrossExchangeRateCalculator`, catalog `6af46f10a27d8d1d4e9901c7`, preserved `nameKey` `cross exchange rate calculator`, pillar/subPillar null). Screenshot-first (ADR-023): A/C|C/A and B/C|C/B reciprocal pairs → A/B and B/A; A/B=(A/C)÷(B/C); entered rates only (no FX). Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**. Also restored `frontend/src/tools/registry/index.ts` after a concurrent commit emptied it.
+- **Summary:** Shipped Cross Exchange Rate Calculator on existing catalog slug `cross-exchange-rate-calculator` (`CrossExchangeRateCalculator`, catalog `6af46f10a27d8d1d4e9901c7`, preserved 
+ameKey` `cross exchange rate calculator`, pillar/subPillar null). Screenshot-first (ADR-023): A/C|C/A and B/C|C/B reciprocal pairs → A/B and B/A; A/B=(A/C)÷(B/C); entered rates only (no FX). Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**. Also restored `frontend/src/tools/registry/index.ts` after a concurrent commit emptied it.
 - **Commits:** `57409d05` (UI via concurrent black-scholes commit) / `f86ab4e1` (engine) / `66203a99` (registration + registry restore).
 - **Example:** A/C **1.10** · B/C **1.25** → A/B **0.88**.
 - **Verification:** Static formula review + focused `calculation.test.ts` (8 asserts). Full frontend tsc / lint / build not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-21 — Call Option Calculator
 
-- **Summary:** Shipped Call Option Calculator on existing catalog slug `call-option-calculator` (`CallOptionCalculator`, catalog `6af46f10a27d8d1d4e9901bf`, preserved `nameKey` `call option calculator`, pillar/subPillar null). Screenshot-first (ADR-023): call/put radios; asset/target; strike; premium per share; whole contracts; total premium = quote × 100 × contracts; break-even, intrinsic, time value, P/L at asset/target; denomination CurrencySelect (no FX / not in `CURRENCY_CONVERSION_SLUGS`). Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped Call Option Calculator on existing catalog slug `call-option-calculator` (`CallOptionCalculator`, catalog `6af46f10a27d8d1d4e9901bf`, preserved 
+ameKey` `call option calculator`, pillar/subPillar null). Screenshot-first (ADR-023): call/put radios; asset/target; strike; premium per share; whole contracts; total premium = quote × 100 × contracts; break-even, intrinsic, time value, P/L at asset/target; denomination CurrencySelect (no FX / not in `CURRENCY_CONVERSION_SLUGS`). Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Commits:** `5eecfbf6` (UI) / `db64a460` (engine) / (this Brain/tracker commit; registry/sitemap/tool.key/guide also present on HEAD via concurrent registration commits including `81492c88`).
 - **Example:** call · S/K **100** · premium **5** · **1** contract → total **500** · BE **105**.
 - **Verification:** Static formula review + focused `calculation.test.ts` asserts (call/put/zero/fractional contracts). Full frontend tsc / lint / build not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-22 — Frontend production build green
 
-- **Summary:** Cleared ESLint and TypeScript blockers that stopped `next build`: retirement related links use `Link`, categories empty copy escapes quotes, `prefer-const` cleanups, Options Spread tooltips use `text`, Put–call parity rates status object, registry adds `YieldToCallCalculator` and drops a duplicate `ForwardRateCalculator`, CurrencySelect allow-set typing.
+- **Summary:** Cleared ESLint and TypeScript blockers that stopped 
+ext build`: retirement related links use `Link`, categories empty copy escapes quotes, `prefer-const` cleanups, Options Spread tooltips use `text`, Put–call parity rates status object, registry adds `YieldToCallCalculator` and drops a duplicate `ForwardRateCalculator`, CurrencySelect allow-set typing.
 - **Important Files:** `frontend/src/tools/calculators/retirement/RetirementGuideArticle.tsx`, `frontend/src/tools/registry/index.ts`, `frontend/src/tools/shared/CurrencySelect.tsx`, and related lint/type fix files.
-- **Verification:** `npm run type-check` and `npm run build` in `frontend/` both succeed. Temporary files cleaned: YES.
+- **Verification:** 
+pm run type-check` and 
+pm run build` in `frontend/` both succeed. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Contact form restored
 
@@ -5023,15 +5466,28 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-24 — Fix missing GuideSectionHeading + leftover build blockers
 
-- **Summary:** Added missing `frontend/src/tools/shared/GuideSectionHeading.tsx` (imported by breastfeeding-calorie / navy-body-fat / weight-percentile guides). Also fixed CaloriesBurned internal `Link`, Birth Control share URL/`title`, chart color typing, ArmyBodyFat `REGISTERED_COMPONENT_KEYS` entry, and a few metadata/`assert` type mismatches so `npm run build` passes.
+- **Summary:** Added missing `frontend/src/tools/shared/GuideSectionHeading.tsx` (imported by breastfeeding-calorie / navy-body-fat / weight-percentile guides). Also fixed CaloriesBurned internal `Link`, Birth Control share URL/`title`, chart color typing, ArmyBodyFat `REGISTERED_COMPONENT_KEYS` entry, and a few metadata/`assert` type mismatches so 
+pm run build` passes.
 - **Important Files:** `frontend/src/tools/shared/GuideSectionHeading.tsx`, `calories-burned/CaloriesBurnedGuideArticle.tsx`, `birth-control/BirthControlCalculator.tsx`, `birth-weight-percentile/BirthWeightPercentileChart.tsx`, `registry/keys.ts`, assorted small TS fixes.
-- **Verification:** `npx tsc --noEmit` exit 0; `npm run build` exit 0. Temporary files cleaned: YES.
+- **Verification:** 
+px tsc --noEmit` exit 0; 
+pm run build` exit 0. Temporary files cleaned: YES.
 
-### 2026-11-21 — Soften unused-vars + unblock frontend `next build`
+### 2026-11-21 — Soften unused-vars + unblock frontend 
+ext build`
 
-- **Summary:** Turned off ESLint `no-unused-vars` / `@typescript-eslint/no-unused-vars` (tsconfig already had `noUnusedLocals`/`noUnusedParameters` false). Converted ~68 calculator guide/results files from raw `<a href="/tools/…">` to `next/link` `Link` (fixes `@next/next/no-html-link-for-pages` Errors). Softened shared props (`FAQAccordion` `faqs` alias, optional `CurrencySelect` `id`, `InfoTooltip` `content` alias) and fixed remaining typecheck blockers so `npx tsc --noEmit` and `npm run build` succeed.
+- **Summary:** Turned off ESLint 
+o-unused-vars` / `@typescript-eslint/no-unused-vars` (tsconfig already had 
+oUnusedLocals`/
+oUnusedParameters` false). Converted ~68 calculator guide/results files from raw `<a href="/tools/…">` to 
+ext/link` `Link` (fixes `@next/next/no-html-link-for-pages` Errors). Softened shared props (`FAQAccordion` `faqs` alias, optional `CurrencySelect` `id`, `InfoTooltip` `content` alias) and fixed remaining typecheck blockers so 
+px tsc --noEmit` and 
+pm run build` succeed.
 - **Important Files:** `frontend/eslint.config.mjs`, `frontend/tsconfig.json`, `frontend/src/components/shared/FAQAccordion.tsx`, `frontend/src/tools/shared/CurrencySelect.tsx`, `frontend/src/tools/calculators/auto-loan/InfoTooltip.tsx`, calculator guide/results Link conversions, assorted validation/form type fixes.
-- **Verification:** `npx eslint … --quiet` clean; `npx tsc --noEmit` exit 0; `npm run build` exit 0. Temporary files cleaned: YES.
+- **Verification:** 
+px eslint … --quiet` clean; 
+px tsc --noEmit` exit 0; 
+pm run build` exit 0. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Lock tool.key.ts allowlist self-check as a loop (ADR-026)
 
@@ -5041,452 +5497,582 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-21 — Add PPF Calculator
 
-- **Summary:** Shipped PPF Calculator on existing catalog slug `ppf-calculator` (`PpfCalculator`, catalog `6af46f10a27d8d1d4e9901af`, preserved `nameKey` `ppf calculator`). Screenshot-first (ADR-023): fixed/custom deposits; FY Apr–Mar maturity; 5th-day eligible balance; FY-end interest credit; optional +5y extension; inflation-adjusted value; growth chart + FY CSV; INR fixed. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped PPF Calculator on existing catalog slug `ppf-calculator` (`PpfCalculator`, catalog `6af46f10a27d8d1d4e9901af`, preserved 
+ameKey` `ppf calculator`). Screenshot-first (ADR-023): fixed/custom deposits; FY Apr–Mar maturity; 5th-day eligible balance; FY-end interest credit; optional +5y extension; inflation-adjusted value; growth chart + FY CSV; INR fixed. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Open **2026-04-05** · **₹50,000**/yr · **7.1%** illustrative → maturity **2042-03-31**; Final Balance ≈ Total Contributions + Credited Interest.
 - **Important Files:** `frontend/src/tools/calculators/ppf/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` ppf tests 23/23 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` ppf tests 23/23 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Post Office Monthly Income Scheme (POMIS) Calculator
 
-- **Summary:** Shipped POMIS Calculator on existing catalog slug `post-office-monthly-income-scheme-calculator` (`PomisCalculator`, catalog `6af46f10a27d8d1d4e9901ae`, preserved `nameKey` `post office monthly income scheme calculator`). Screenshot-first (ADR-023): Individual/Joint limits; editable illustrative rate (default 6.6% example); monthly=P×R/1200; maturity + schedule; INR fixed. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped POMIS Calculator on existing catalog slug `post-office-monthly-income-scheme-calculator` (`PomisCalculator`, catalog `6af46f10a27d8d1d4e9901ae`, preserved 
+ameKey` `post office monthly income scheme calculator`). Screenshot-first (ADR-023): Individual/Joint limits; editable illustrative rate (default 6.6% example); monthly=P×R/1200; maturity + schedule; INR fixed. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** **₹4,50,000** · **6.6%** · **5y** → **₹2,475**/mo · total interest **₹1,48,500** · total cash **₹5,98,500**.
 - **Important Files:** `frontend/src/tools/calculators/pomis/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` pomis tests 19/19 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` pomis tests 19/19 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Moratorium Calculator
 
-- **Summary:** Shipped Moratorium Calculator on existing catalog slug `moratorium-calculator` (`MoratoriumCalculator`, catalog `6af46f10a27d8d1d4e9901ac`, preserved `nameKey` `moratorium calculator`). Screenshot-first (ADR-023): loan-term vs EMI modes; capitalized vs interest-only moratorium; three repayment plans; optional compounding; balance chart + schedule; denomination CurrencySelect (INR). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Moratorium Calculator on existing catalog slug `moratorium-calculator` (`MoratoriumCalculator`, catalog `6af46f10a27d8d1d4e9901ac`, preserved 
+ameKey` `moratorium calculator`). Screenshot-first (ADR-023): loan-term vs EMI modes; capitalized vs interest-only moratorium; three repayment plans; optional compounding; balance chart + schedule; denomination CurrencySelect (INR). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** **₹300,000** · **8%** · **10y** · **12mo** capitalized same-term → accrued ≈ **₹24,900**; revised EMI above original.
 - **Important Files:** `frontend/src/tools/calculators/moratorium/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` moratorium tests 18/18 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` moratorium tests 18/18 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Lumpsum Calculator
 
-- **Summary:** Shipped Lumpsum Calculator on existing catalog slug `lumpsum-calculator` (`LumpsumCalculator`, catalog `6af46f10a27d8d1d4e9901ab`, preserved `nameKey` `lumpsum calculator`). Screenshot-first (ADR-023): four modes (PV/FV/rate/term); periodic + continuous compounding; inflation-adjusted FV; EAR; growth chart/schedule; denomination CurrencySelect (INR). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Lumpsum Calculator on existing catalog slug `lumpsum-calculator` (`LumpsumCalculator`, catalog `6af46f10a27d8d1d4e9901ab`, preserved 
+ameKey` `lumpsum calculator`). Screenshot-first (ADR-023): four modes (PV/FV/rate/term); periodic + continuous compounding; inflation-adjusted FV; EAR; growth chart/schedule; denomination CurrencySelect (INR). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Goal **₹100,000** · **10%** · **10y** · monthly → required PV ≈ **₹36,940.70**; **₹100,000** · **10%** · **10y** · annually → FV ≈ **₹259,374.25**.
 - **Important Files:** `frontend/src/tools/calculators/lumpsum/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` lumpsum tests 20/20 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` lumpsum tests 20/20 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add HRA Exemption Calculator
 
-- **Summary:** Shipped HRA Exemption Calculator on existing catalog slug `hra-exemption-calculator` (`HraExemptionCalculator`, catalog `6af46f10a27d8d1d4e9901aa`, preserved `nameKey` `hra exemption calculator`). Screenshot-first (ADR-023): three-limb HRA exemption with versioned tax-year city rules; old/new regime; monthly/annual inputs; partial-year months; donut + breakdown; denomination CurrencySelect (INR). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped HRA Exemption Calculator on existing catalog slug `hra-exemption-calculator` (`HraExemptionCalculator`, catalog `6af46f10a27d8d1d4e9901aa`, preserved 
+ameKey` `hra exemption calculator`). Screenshot-first (ADR-023): three-limb HRA exemption with versioned tax-year city rules; old/new regime; monthly/annual inputs; partial-year months; donut + breakdown; denomination CurrencySelect (INR). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Basic **₹50,000** + DA **₹5,000** · HRA **₹20,000** · rent **₹18,000** · Delhi · old regime → exempt **₹12,500**/mo · annual **₹150,000** · taxable annual **₹90,000**.
 - **Important Files:** `frontend/src/tools/calculators/hra-exemption/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` hra-exemption tests 20/20 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` hra-exemption tests 20/20 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add EPF Calculator
 
-- **Summary:** Shipped EPF Calculator on existing catalog slug `epf-calculator` (`EpfCalculator`, catalog `6af46f10a27d8d1d4e9901a9`, preserved `nameKey` `epf calculator`). Screenshot-first (ADR-023): Indian EPF/EPS educational projection; employee/employer split with EPS wage ceiling; monthly running-balance interest credited yearly; growth chart + yearly CSV; optional VPF + scenario compare; denomination CurrencySelect (INR). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped EPF Calculator on existing catalog slug `epf-calculator` (`EpfCalculator`, catalog `6af46f10a27d8d1d4e9901a9`, preserved 
+ameKey` `epf calculator`). Screenshot-first (ADR-023): Indian EPF/EPS educational projection; employee/employer split with EPS wage ceiling; monthly running-balance interest credited yearly; growth chart + yearly CSV; optional VPF + scenario compare; denomination CurrencySelect (INR). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Basic **₹15,000** · **12%/12%** · EPS-eligible · ceiling **₹15,000** → employee **₹1,800** · EPS ≈ **₹1,249.50** · employer EPF ≈ **₹550.50** · monthly EPF ≈ **₹2,350.50**.
 - **Important Files:** `frontend/src/tools/calculators/epf/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` epf tests 20/20 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` epf tests 20/20 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add EMI Calculator – Equated Monthly Installment
 
-- **Summary:** Shipped EMI Calculator on existing catalog slug `emi-calculator-equated-monthly-installment` (`EmiCalculator`, catalog `6af46f10a27d8d1d4e9901a8`, preserved `nameKey` `emi calculator - equated monthly installment`). Screenshot-first (ADR-023): fixed-rate reducing-balance EMI; years/months term; principal-vs-interest chart; amortization + yearly + CSV; optional outstanding balance, extra payments, loan compare; denomination CurrencySelect. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped EMI Calculator on existing catalog slug `emi-calculator-equated-monthly-installment` (`EmiCalculator`, catalog `6af46f10a27d8d1d4e9901a8`, preserved 
+ameKey` `emi calculator - equated monthly installment`). Screenshot-first (ADR-023): fixed-rate reducing-balance EMI; years/months term; principal-vs-interest chart; amortization + yearly + CSV; optional outstanding balance, extra payments, loan compare; denomination CurrencySelect. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Principal **PKR 500,000** · **10%** · **5 years** → EMI ≈ **PKR 10,623.52** · total interest ≈ **PKR 137,411**.
 - **Important Files:** `frontend/src/tools/calculators/emi/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` emi tests 15/15 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` emi tests 15/15 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Percent Off Calculator
 
-- **Summary:** Shipped Percent Off Calculator on existing catalog slug `percent-off-calculator` (`PercentOffCalculator`, catalog `6af46f10a27d8d1d4e9901a5`, preserved `nameKey` `percent off calculator`). Screenshot-first (ADR-023): final/original/discount% modes; optional sequential second discount; effective %; optional sales tax on discounted price; savings bar; denomination CurrencySelect; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Percent Off Calculator on existing catalog slug `percent-off-calculator` (`PercentOffCalculator`, catalog `6af46f10a27d8d1d4e9901a5`, preserved 
+ameKey` `percent off calculator`). Screenshot-first (ADR-023): final/original/discount% modes; optional sequential second discount; effective %; optional sales tax on discounted price; savings bar; denomination CurrencySelect; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** **$200** · **25%** → save **$50** · final **$150**; **$100** · **20%** then **10%** → **$72** (effective **28%**); tax example **$150** + **8%** → **$162**.
 - **Important Files:** `frontend/src/tools/calculators/percent-off/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` percent-off tests 18/18 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` percent-off tests 18/18 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add PayPal Fee Calculator
 
-- **Summary:** Shipped PayPal Fee Calculator on existing catalog slug `paypal-fee-calculator` (`PayPalFeeCalculator`, catalog `6af46f10a27d8d1d4e9901a4`, preserved `nameKey` `paypal fee calculator`). Screenshot-first (ADR-023): maintainable US/UK presets with sources/effective dates + custom mode; domestic/international; forward/reverse; fee breakdown; FX excluded. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped PayPal Fee Calculator on existing catalog slug `paypal-fee-calculator` (`PayPalFeeCalculator`, catalog `6af46f10a27d8d1d4e9901a4`, preserved 
+ameKey` `paypal fee calculator`). Screenshot-first (ADR-023): maintainable US/UK presets with sources/effective dates + custom mode; domestic/international; forward/reverse; fee breakdown; FX excluded. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Gross **$100** · US Checkout **3.49% + $0.49** → fee **$3.98** · net **$96.02**; reverse net **$100** → gross ≈ **$104.12**.
 - **Important Files:** `frontend/src/tools/calculators/paypal-fee/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` paypal-fee tests 19/19 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` paypal-fee tests 19/19 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Markup Calculator
 
-- **Summary:** Shipped Markup Calculator on existing catalog slug `markup-calculator` (`MarkupCalculator`, catalog `6af46f10a27d8d1d4e9901a2`, preserved `nameKey` `markup calculator`). Screenshot-first (ADR-023): bidirectional cost/markup%/revenue/profit with last-two-edited priority (prefer cost anchor); denomination CurrencySelect; markup vs margin education; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Markup Calculator on existing catalog slug `markup-calculator` (`MarkupCalculator`, catalog `6af46f10a27d8d1d4e9901a2`, preserved 
+ameKey` `markup calculator`). Screenshot-first (ADR-023): bidirectional cost/markup%/revenue/profit with last-two-edited priority (prefer cost anchor); denomination CurrencySelect; markup vs margin education; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Cost **$50** · markup **40%** → revenue **$70** · profit **$20**; cost **$100** · markup **25%** → revenue **$125**.
 - **Important Files:** `frontend/src/tools/calculators/markup/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` markup tests 19/19 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` markup tests 19/19 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Markdown Calculator
 
-- **Summary:** Shipped Markdown Calculator on existing catalog slug `markdown-calculator` (`MarkdownCalculator`, catalog `6af46f10a27d8d1d4e9901a1`, preserved `nameKey` `markdown calculator`). Screenshot-first (ADR-023): bidirectional original/actual/markdown amount/% with last-two-edited priority (prefer original anchor); denomination CurrencySelect; retail markdown only (not text Markdown); guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Markdown Calculator on existing catalog slug `markdown-calculator` (`MarkdownCalculator`, catalog `6af46f10a27d8d1d4e9901a1`, preserved 
+ameKey` `markdown calculator`). Screenshot-first (ADR-023): bidirectional original/actual/markdown amount/% with last-two-edited priority (prefer original anchor); denomination CurrencySelect; retail markdown only (not text Markdown); guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Original **$100** · actual **$75** → markdown **$25** · **25%**; original **$200** · **30%** → actual **$140**.
 - **Important Files:** `frontend/src/tools/calculators/markdown/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` markdown tests 16/16 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` markdown tests 16/16 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Cyber Monday Calculator
 
-- **Summary:** Shipped Cyber Monday Calculator on existing catalog slug `cyber-monday-calculator` (`CyberMondayCalculator`, catalog `6af46f10a27d8d1d4e9901a0`, preserved `nameKey` `cyber monday calculator`). Screenshot-first (ADR-023): percentage/fixed/double/triple discounts, BOGO, Buy X Get Y, percent+coupon; sales tax exclusive/included; shipping + free-ship threshold; optional Black Friday total compare; dynamic Cyber Monday date; denomination CurrencySelect; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Cyber Monday Calculator on existing catalog slug `cyber-monday-calculator` (`CyberMondayCalculator`, catalog `6af46f10a27d8d1d4e9901a0`, preserved 
+ameKey` `cyber monday calculator`). Screenshot-first (ADR-023): percentage/fixed/double/triple discounts, BOGO, Buy X Get Y, percent+coupon; sales tax exclusive/included; shipping + free-ship threshold; optional Black Friday total compare; dynamic Cyber Monday date; denomination CurrencySelect; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** **$200** · **25%** · tax **8%** · ship **$10** → merchandise **$150** · final **$172**.
 - **Important Files:** `frontend/src/tools/calculators/cyber-monday/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` cyber-monday tests 16/16 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` cyber-monday tests 16/16 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add CLTV Calculator – Customer Lifetime Value
 
-- **Summary:** Shipped CLTV Calculator on existing catalog slug `cltv-calculator-customer-lifetime-value` (`CltvCalculator`, catalog `6af46f10a27d8d1d4e99019f`, preserved `nameKey` `cltv calculator – customer lifetime value`). Screenshot-first (ADR-023): APV×APF×L; business-data mode with annualization; optional gross margin, CAC ratio, discounted CLTV, churn lifespan; denomination CurrencySelect; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped CLTV Calculator on existing catalog slug `cltv-calculator-customer-lifetime-value` (`CltvCalculator`, catalog `6af46f10a27d8d1d4e99019f`, preserved 
+ameKey` `cltv calculator – customer lifetime value`). Screenshot-first (ADR-023): APV×APF×L; business-data mode with annualization; optional gross margin, CAC ratio, discounted CLTV, churn lifespan; denomination CurrencySelect; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** APV **$50** · APF **5** · L **3** → revenue CLTV **$750**; margin **40%** → gross-profit CLTV **$300**; CAC **$100** → **3:1**.
 - **Important Files:** `frontend/src/tools/calculators/cltv/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` cltv tests 12/12 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` cltv tests 12/12 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Check Digit Calculator
 
-- **Summary:** Shipped Check Digit Calculator on existing catalog slug `check-digit-calculator` (`CheckDigitCalculator`, catalog `6af46f10a27d8d1d4e99019e`, preserved `nameKey` `check digit calculator`). Screenshot-first (ADR-023): GS1 Modulo 10 for GTIN-8/12/13/14; leading-zero padding; generate + validate; step breakdown; string-safe digit handling. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Check Digit Calculator on existing catalog slug `check-digit-calculator` (`CheckDigitCalculator`, catalog `6af46f10a27d8d1d4e99019e`, preserved 
+ameKey` `check digit calculator`). Screenshot-first (ADR-023): GS1 Modulo 10 for GTIN-8/12/13/14; leading-zero padding; generate + validate; step breakdown; string-safe digit handling. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Payload **400638133393** → check digit **1** → GTIN **4006381333931**; UPC-A **03600029145** → **2**.
 - **Important Files:** `frontend/src/tools/calculators/check-digit/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` check-digit tests 12/12 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` check-digit tests 12/12 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Cash Back Calculator
 
-- **Summary:** Shipped Cash Back Calculator on existing catalog slug `cash-back-calculator` (`CashBackCalculator`, catalog `6af46f10a27d8d1d4e99019d`, preserved `nameKey` `cash back calculator`). Screenshot-first (ADR-023): percentage/fixed cashback; optional limit checkbox; break-even spend to reach cap; effective purchase cost and effective rate; denomination CurrencySelect; guide/FAQ. Distinct from `CashBackOrLowInterestCalculator`. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Cash Back Calculator on existing catalog slug `cash-back-calculator` (`CashBackCalculator`, catalog `6af46f10a27d8d1d4e99019d`, preserved 
+ameKey` `cash back calculator`). Screenshot-first (ADR-023): percentage/fixed cashback; optional limit checkbox; break-even spend to reach cap; effective purchase cost and effective rate; denomination CurrencySelect; guide/FAQ. Distinct from `CashBackOrLowInterestCalculator`. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** **$500** · **5%** → cashback **$25** · effective cost **$475**; capped **$1,500** · **5%** · limit **$50** → actual **$50**.
 - **Important Files:** `frontend/src/tools/calculators/cash-back/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` cash-back tests 12/12 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` cash-back tests 12/12 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Black Friday Calculator
 
-- **Summary:** Shipped Black Friday Calculator on existing catalog slug `black-friday-calculator` (`BlackFridayCalculator`, catalog `6af46f10a27d8d1d4e99019c`, preserved `nameKey` `black friday calculator`). Screenshot-first (ADR-023): original price + %/fixed discount; Yes/No sales tax on discounted price; optional successive second %; reverse original/rate/savings; denomination CurrencySelect; dynamic Black Friday date helper; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Black Friday Calculator on existing catalog slug `black-friday-calculator` (`BlackFridayCalculator`, catalog `6af46f10a27d8d1d4e99019c`, preserved 
+ameKey` `black friday calculator`). Screenshot-first (ADR-023): original price + %/fixed discount; Yes/No sales tax on discounted price; optional successive second %; reverse original/rate/savings; denomination CurrencySelect; dynamic Black Friday date helper; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** **$200** · **35%** off · **8%** tax → final **$140.40** · save **$70** before tax.
 - **Important Files:** `frontend/src/tools/calculators/black-friday/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` black-friday tests 11/11 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` black-friday tests 11/11 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Yield to Maturity Calculator
 
-- **Summary:** Shipped Yield to Maturity Calculator on existing catalog slug `yield-to-maturity-calculator` (`YieldToMaturityCalculator`, catalog `6af46f10a27d8d1d4e99019b`, preserved `nameKey` `yield to maturity calculator`). Screenshot-first (ADR-023): full PV equation with bounded bisection; annual/semi/quarterly/monthly; zero-coupon closed form; negative YTM where valid; reverse price/face/coupon; whole coupon periods required; denomination CurrencySelect; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Yield to Maturity Calculator on existing catalog slug `yield-to-maturity-calculator` (`YieldToMaturityCalculator`, catalog `6af46f10a27d8d1d4e99019b`, preserved 
+ameKey` `yield to maturity calculator`). Screenshot-first (ADR-023): full PV equation with bounded bisection; annual/semi/quarterly/monthly; zero-coupon closed form; negative YTM where valid; reverse price/face/coupon; whole coupon periods required; denomination CurrencySelect; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Face **$1,000** · price **$950** · coupon **5%** · annual · **10**y → YTM ≈ **5.67%**.
 - **Important Files:** `frontend/src/tools/calculators/yield-to-maturity/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` yield-to-maturity tests 11/11 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` yield-to-maturity tests 11/11 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Tax Equivalent Yield Calculator
 
-- **Summary:** Shipped Tax Equivalent Yield Calculator on existing catalog slug `tax-equivalent-yield-calculator` (`TaxEquivalentYieldCalculator`, catalog `6af46f10a27d8d1d4e99019a`, preserved `nameKey` `tax equivalent yield calculator`). Screenshot-first (ADR-023): TEY=Y/(1−t); reverse tax-exempt yield and implied tax rate; optional taxable after-tax comparison; 100% tax rate blocked; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Tax Equivalent Yield Calculator on existing catalog slug `tax-equivalent-yield-calculator` (`TaxEquivalentYieldCalculator`, catalog `6af46f10a27d8d1d4e99019a`, preserved 
+ameKey` `tax equivalent yield calculator`). Screenshot-first (ADR-023): TEY=Y/(1−t); reverse tax-exempt yield and implied tax rate; optional taxable after-tax comparison; 100% tax rate blocked; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Tax-exempt **6%** · marginal tax **30%** → TEY **8.57%**.
 - **Important Files:** `frontend/src/tools/calculators/tax-equivalent-yield/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` tax-equivalent-yield tests 10/10 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` tax-equivalent-yield tests 10/10 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Quick Ratio Calculator (Acid-Test Ratio)
 
-- **Summary:** Shipped Quick Ratio Calculator on existing catalog slug `quick-ratio-calculator` (`QuickRatioCalculator`, catalog `6af46f10a27d8d1d4e990199`, preserved `nameKey` `quick ratio calculator`). Screenshot-first (ADR-023): direct QR=(C+MS+AR)/CL; adjusted (CA−I−PE−O)/CL; reverse required QA/CL/cash; CL=0 undefined; denomination CurrencySelect; QA vs CL bars; guide/FAQ distinguishing quick vs current vs cash ratio. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Quick Ratio Calculator on existing catalog slug `quick-ratio-calculator` (`QuickRatioCalculator`, catalog `6af46f10a27d8d1d4e990199`, preserved 
+ameKey` `quick ratio calculator`). Screenshot-first (ADR-023): direct QR=(C+MS+AR)/CL; adjusted (CA−I−PE−O)/CL; reverse required QA/CL/cash; CL=0 undefined; denomination CurrencySelect; QA vs CL bars; guide/FAQ distinguishing quick vs current vs cash ratio. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Cash **PKR 150,000** · securities **50,000** · AR **100,000** · CL **200,000** → QR **1.50x**.
 - **Important Files:** `frontend/src/tools/calculators/quick-ratio/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` quick-ratio tests 10/10 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` quick-ratio tests 10/10 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add LGD Calculator – Loss Given Default
 
-- **Summary:** Shipped LGD Calculator on existing catalog slug `lgd-calculator-loss-given-default` (`LgdCalculator`, catalog `6af46f10a27d8d1d4e990198`, preserved `nameKey` `lgd calculator - loss given default`). Screenshot-first (ADR-023): recovery rate ↔ loss severity; LGD=EAD×(1−RR); recovery amount; advanced reverse EAD / rates-from-amounts + optional EL=PD×LGD×EAD (distinct from LGD); denomination CurrencySelect; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped LGD Calculator on existing catalog slug `lgd-calculator-loss-given-default` (`LgdCalculator`, catalog `6af46f10a27d8d1d4e990198`, preserved 
+ameKey` `lgd calculator - loss given default`). Screenshot-first (ADR-023): recovery rate ↔ loss severity; LGD=EAD×(1−RR); recovery amount; advanced reverse EAD / rates-from-amounts + optional EL=PD×LGD×EAD (distinct from LGD); denomination CurrencySelect; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** EAD **PKR 100,000** · RR **80%** → severity **20%** · LGD **PKR 20,000** · recovery **PKR 80,000**; PD **5%** → EL **PKR 1,000**.
 - **Important Files:** `frontend/src/tools/calculators/lgd/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` lgd tests 12/12 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` lgd tests 12/12 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Effective Duration Calculator
 
-- **Summary:** Shipped Effective Duration Calculator on existing catalog slug `effective-duration-calculator` (`EffectiveDurationCalculator`, catalog `6af46f10a27d8d1d4e990197`, preserved `nameKey` `effective duration calculator`). Screenshot-first (ADR-023): Standard Bond fixed-cash-flow central-difference duration + Scenario mode for option-aware prices; whole coupon periods required; DV01/convexity secondary; clear option-limitation copy; denomination CurrencySelect; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Effective Duration Calculator on existing catalog slug `effective-duration-calculator` (`EffectiveDurationCalculator`, catalog `6af46f10a27d8d1d4e990197`, preserved 
+ameKey` `effective duration calculator`). Screenshot-first (ADR-023): Standard Bond fixed-cash-flow central-difference duration + Scenario mode for option-aware prices; whole coupon periods required; DV01/convexity secondary; clear option-limitation copy; denomination CurrencySelect; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Face **$10,000** · coupon **8%** · 3y · YTM **8%** · Δy **1 pp** → D ≈ **2.58 years** (P0 **$10,000**, P+ ≈ **$9,746.87**, P− ≈ **$10,262.43**).
 - **Important Files:** `frontend/src/tools/calculators/effective-duration/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` effective-duration tests 11/11 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` effective-duration tests 11/11 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Defensive Interval Ratio Calculator
 
-- **Summary:** Shipped Defensive Interval Ratio Calculator on existing catalog slug `defensive-interval-ratio-calculator` (`DefensiveIntervalRatioCalculator`, catalog `6af46f10a27d8d1d4e990196`, preserved `nameKey` `defensive interval ratio calculator`). Screenshot-first (ADR-023): DA=C+MS+AR; DCE=(OE−NCE)/365; DIR=DA/DCE; reverse required assets / max daily; zero DCE blocked; denomination CurrencySelect; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Defensive Interval Ratio Calculator on existing catalog slug `defensive-interval-ratio-calculator` (`DefensiveIntervalRatioCalculator`, catalog `6af46f10a27d8d1d4e990196`, preserved 
+ameKey` `defensive interval ratio calculator`). Screenshot-first (ADR-023): DA=C+MS+AR; DCE=(OE−NCE)/365; DIR=DA/DCE; reverse required assets / max daily; zero DCE blocked; denomination CurrencySelect; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Cash **$10M** · securities **$5M** · AR **$17M** · OE **$110M** · NCE **$37M** → DIR **160 days**.
 - **Important Files:** `frontend/src/tools/calculators/defensive-interval-ratio/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` defensive-interval-ratio tests 8/8 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` defensive-interval-ratio tests 8/8 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Credit Spread Calculator
 
-- **Summary:** Shipped Credit Spread Calculator on existing catalog slug `credit-spread-calculator` (`CreditSpreadCalculator`, catalog `6af46f10a27d8d1d4e990195`, preserved `nameKey` `credit spread calculator`). Screenshot-first (ADR-023): CS=Yc−Yg; percentage points ↔ basis points; reverse solves for corporate/government yields; positive/zero/negative spreads; not labeled OAS/Z-spread/CDS; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Credit Spread Calculator on existing catalog slug `credit-spread-calculator` (`CreditSpreadCalculator`, catalog `6af46f10a27d8d1d4e990195`, preserved 
+ameKey` `credit spread calculator`). Screenshot-first (ADR-023): CS=Yc−Yg; percentage points ↔ basis points; reverse solves for corporate/government yields; positive/zero/negative spreads; not labeled OAS/Z-spread/CDS; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Corporate **5.30%** · government **1.80%** → **3.50 percentage points** / **350 bps**.
 - **Important Files:** `frontend/src/tools/calculators/credit-spread/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` credit-spread tests 10/10 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` credit-spread tests 10/10 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Coupon Rate Calculator
 
-- **Summary:** Shipped Coupon Rate Calculator on existing catalog slug `coupon-rate-calculator` (`CouponRateCalculator`, catalog `6af46f10a27d8d1d4e990194`, preserved `nameKey` `coupon rate calculator`). Screenshot-first (ADR-023): face/period/frequency; annual coupon; coupon rate; reverse modes; zero-coupon; guide/FAQ distinguishing current yield and YTM. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Coupon Rate Calculator on existing catalog slug `coupon-rate-calculator` (`CouponRateCalculator`, catalog `6af46f10a27d8d1d4e990194`, preserved 
+ameKey` `coupon rate calculator`). Screenshot-first (ADR-023): face/period/frequency; annual coupon; coupon rate; reverse modes; zero-coupon; guide/FAQ distinguishing current yield and YTM. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Face **$1,000** · coupon/period **$25** · semiannual → annual **$50** · rate **5%**.
 - **Important Files:** `frontend/src/tools/calculators/coupon-rate/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` coupon-rate tests 12/12 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` coupon-rate tests 12/12 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Altman Z-Score Calculator
 
-- **Summary:** Shipped Altman Z-Score Calculator on existing catalog slug `altman-z-score-calculator` (`AltmanZScoreCalculator`, catalog `6af46f10a27d8d1d4e990193`, preserved `nameKey` `altman z-score calculator`). Screenshot-first (ADR-023): original five-factor model only; NWC/MVE/RE helpers; distress/grey/safer zones; zone scale; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Altman Z-Score Calculator on existing catalog slug `altman-z-score-calculator` (`AltmanZScoreCalculator`, catalog `6af46f10a27d8d1d4e990193`, preserved 
+ameKey` `altman z-score calculator`). Screenshot-first (ADR-023): original five-factor model only; NWC/MVE/RE helpers; distress/grey/safer zones; zone scale; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** NWC **$800,000** · RE **$1,000,000** · EBIT **$500,000** · MVE **$3,000,000** · TA **$5,000,000** · TL **$2,000,000** · Sales **$6,000,000** → Z **2.902** (grey).
 - **Important Files:** `frontend/src/tools/calculators/altman-z-score/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` altman-z-score tests 13/13 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` altman-z-score tests 13/13 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Velocity of Money Calculator
 
-- **Summary:** Shipped Velocity of Money Calculator on existing catalog slug `velocity-of-money-calculator` (`VelocityOfMoneyCalculator`, catalog `6af46f10a27d8d1d4e990192`, preserved `nameKey` `velocity of money calculator`). Screenshot-first (ADR-023): transaction/GDP modes; reverse solves; derived PT requires base basket price (index not treated as currency); period units; magnitude; chart; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Velocity of Money Calculator on existing catalog slug `velocity-of-money-calculator` (`VelocityOfMoneyCalculator`, catalog `6af46f10a27d8d1d4e990192`, preserved 
+ameKey` `velocity of money calculator`). Screenshot-first (ADR-023): transaction/GDP modes; reverse solves; derived PT requires base basket price (index not treated as currency); period units; magnitude; chart; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** T **$1,500,000** / M **$500,000** → V **3**/year; GDP **$25T** / M **$20T** → V **1.25**.
 - **Important Files:** `frontend/src/tools/calculators/velocity-of-money/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` velocity-of-money tests 16/16 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` velocity-of-money tests 16/16 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Trump Tariff Calculator
 
-- **Summary:** Shipped Trump Tariff Calculator on existing catalog slug `trump-tariff-calculator` (`TrumpTariffCalculator`, catalog `6af46f10a27d8d1d4e990191`, preserved `nameKey` `trump tariff calculator`). Screenshot-first (ADR-023): product/country modes; illustrative product presets; origin; customs value × quantity; base + additional ad valorem with additive-stacking guard; landed cost; optional HTSUS format + pass-through; breakdown chart; educational guide/FAQ; no fabricated official rates. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Trump Tariff Calculator on existing catalog slug `trump-tariff-calculator` (`TrumpTariffCalculator`, catalog `6af46f10a27d8d1d4e990191`, preserved 
+ameKey` `trump tariff calculator`). Screenshot-first (ADR-023): product/country modes; illustrative product presets; origin; customs value × quantity; base + additional ad valorem with additive-stacking guard; landed cost; optional HTSUS format + pass-through; breakdown chart; educational guide/FAQ; no fabricated official rates. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** **$800** × **10** · **5%** + **20%** · ship **$250** · insure **$50** → duties **$2,000** · landed **$10,300**.
 - **Important Files:** `frontend/src/tools/calculators/trump-tariff/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` trump-tariff tests 15/15 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` trump-tariff tests 15/15 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Taylor Rule Calculator
 
-- **Summary:** Shipped Taylor Rule Calculator on existing catalog slug `taylor-rule-calculator` (`TaylorRuleCalculator`, catalog `6af46f10a27d8d1d4e990190`, preserved `nameKey` `taylor rule calculator`). Screenshot-first (ADR-023): inflation gap; GDP output gap; i=r*+π+a(π−π*)+by; custom a/b; optional πᵉ and floor comparison; component chart; negative rates allowed. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Taylor Rule Calculator on existing catalog slug `taylor-rule-calculator` (`TaylorRuleCalculator`, catalog `6af46f10a27d8d1d4e990190`, preserved 
+ameKey` `taylor rule calculator`). Screenshot-first (ADR-023): inflation gap; GDP output gap; i=r*+π+a(π−π*)+by; custom a/b; optional πᵉ and floor comparison; component chart; negative rates allowed. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** π **4%** · π* **2%** · Y **21T** · Y* **20T** · r\* **2%** → i **9.5%**.
 - **Important Files:** `frontend/src/tools/calculators/taylor-rule/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` taylor-rule tests 14/14 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` taylor-rule tests 14/14 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Spending Multiplier Calculator
 
-- **Summary:** Shipped Spending Multiplier Calculator on existing catalog slug `spending-multiplier-calculator` (`SpendingMultiplierCalculator`, catalog `6af46f10a27d8d1d4e99018f`, preserved `nameKey` `spending multiplier calculator`). Screenshot-first (ADR-023): From MPC/MPS/k; ΔY=k×ΔA and required ΔA; optional observed GDP comparison; finite spending rounds + chart; undefined at MPC=1 (no Infinity); denomination CurrencySelect. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Spending Multiplier Calculator on existing catalog slug `spending-multiplier-calculator` (`SpendingMultiplierCalculator`, catalog `6af46f10a27d8d1d4e99018f`, preserved 
+ameKey` `spending multiplier calculator`). Screenshot-first (ADR-023): From MPC/MPS/k; ΔY=k×ΔA and required ΔA; optional observed GDP comparison; finite spending rounds + chart; undefined at MPC=1 (no Infinity); denomination CurrencySelect. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** MPC **0.6** → k **2.5×** · ΔA **$1,000,000** → ΔY **$2,500,000**.
 - **Important Files:** `frontend/src/tools/calculators/spending-multiplier/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` spending-multiplier tests 15/15 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` spending-multiplier tests 15/15 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Reserve Ratio Calculator
 
-- **Summary:** Shipped Reserve Ratio Calculator on existing catalog slug `reserve-ratio-calculator` (`ReserveRatioCalculator`, catalog `6af46f10a27d8d1d4e99018e`, preserved `nameKey` `reserve ratio calculator`). Screenshot-first (ADR-023): ratio/required/excess/deposits/reserves modes; RR=(R/D)×100; L=D−R when applicable; surplus vs shortfall; simple m=100/RR without Infinity; magnitude + denomination CurrencySelect; composition bar; original guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Reserve Ratio Calculator on existing catalog slug `reserve-ratio-calculator` (`ReserveRatioCalculator`, catalog `6af46f10a27d8d1d4e99018e`, preserved 
+ameKey` `reserve ratio calculator`). Screenshot-first (ADR-023): ratio/required/excess/deposits/reserves modes; RR=(R/D)×100; L=D−R when applicable; surplus vs shortfall; simple m=100/RR without Infinity; magnitude + denomination CurrencySelect; composition bar; original guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Deposits **1,000** million · Reserves **100** million → RR **10%** · unreserved **900** · m **10**.
 - **Important Files:** `frontend/src/tools/calculators/reserve-ratio/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` reserve-ratio tests 15/15 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` reserve-ratio tests 15/15 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Real GDP Calculator
 
-- **Summary:** Shipped Real GDP Calculator on existing catalog slug `real-gdp-calculator` (`RealGdpCalculator`, catalog `6af46f10a27d8d1d4e99018d`, preserved `nameKey` `real gdp calculator`). Screenshot-first (ADR-023): Calculate Real/Nominal/GDP Deflator modes; R=(N/D)×100; shared magnitude; denomination CurrencySelect (no FX); optional real GDP growth; nominal-vs-real SVG bars; original guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Real GDP Calculator on existing catalog slug `real-gdp-calculator` (`RealGdpCalculator`, catalog `6af46f10a27d8d1d4e99018d`, preserved 
+ameKey` `real gdp calculator`). Screenshot-first (ADR-023): Calculate Real/Nominal/GDP Deflator modes; R=(N/D)×100; shared magnitude; denomination CurrencySelect (no FX); optional real GDP growth; nominal-vs-real SVG bars; original guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Nominal **25,000** billion · Deflator **125** → Real **20,000** billion; growth 20k→21k → **5%**.
 - **Important Files:** `frontend/src/tools/calculators/real-gdp/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` real-gdp tests 14/14 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` real-gdp tests 14/14 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Price Elasticity of Supply Calculator
 
-- **Summary:** Shipped Price Elasticity of Supply Calculator on existing catalog slug `price-elasticity-of-supply-calculator` (`PriceElasticityOfSupplyCalculator`, catalog `6af46f10a27d8d1d4e99018c`, preserved `nameKey` `price elasticity of supply calculator`). Screenshot-first (ADR-023): standard + midpoint PES; auto % changes; elastic/inelastic/unit/perfectly inelastic/negative/undefined classifications; observation SVG; denomination CurrencySelect. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Price Elasticity of Supply Calculator on existing catalog slug `price-elasticity-of-supply-calculator` (`PriceElasticityOfSupplyCalculator`, catalog `6af46f10a27d8d1d4e99018c`, preserved 
+ameKey` `price elasticity of supply calculator`). Screenshot-first (ADR-023): standard + midpoint PES; auto % changes; elastic/inelastic/unit/perfectly inelastic/negative/undefined classifications; observation SVG; denomination CurrencySelect. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** P **100→120** · Qs **500→600** → PES **1.00** (unit elastic); ΔP=0 → undefined (no Infinity).
 - **Important Files:** `frontend/src/tools/calculators/price-elasticity-of-supply/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` PES tests 13/13 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` PES tests 13/13 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add PPP Calculator — Purchasing Power Parity
 
-- **Summary:** Shipped PPP Calculator on existing catalog slug `ppp-calculator-purchasing-power-parity` (`PppCalculator`, catalog `6af46f10a27d8d1d4e99018b`, preserved `nameKey` `ppp calculator - purchasing power parity`). Screenshot-first (ADR-023): curated World Bank WDI table 4.16 GDP PPP (PA.NUS.PPP) for 2023/2024 + same-year official FX; S_B=S_A×(PPP_B/PPP_A); manual mode; period toggle; market-vs-PPP chart; attributed PLI table; no fabricated live API. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped PPP Calculator on existing catalog slug `ppp-calculator-purchasing-power-parity` (`PppCalculator`, catalog `6af46f10a27d8d1d4e99018b`, preserved 
+ameKey` `ppp calculator - purchasing power parity`). Screenshot-first (ADR-023): curated World Bank WDI table 4.16 GDP PPP (PA.NUS.PPP) for 2023/2024 + same-year official FX; S_B=S_A×(PPP_B/PPP_A); manual mode; period toggle; market-vs-PPP chart; attributed PLI table; no fabricated live API. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Manual PPP 1→2 · salary **50,000** → **100,000**; market **1.35** → **67,500**; R for 2/2.5 = **80%**.
 - **Important Files:** `frontend/src/tools/calculators/ppp/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` ppp tests 12/12 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` ppp tests 12/12 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Phillips Curve Calculator
 
-- **Summary:** Shipped Phillips Curve Calculator on existing catalog slug `phillips-curve-calculator` (`PhillipsCurveCalculator`, catalog `6af46f10a27d8d1d4e99018a`, preserved `nameKey` `phillips curve calculator`). Screenshot-first (ADR-023): Traditional w=w_T−βΔu; New Classical π=πᵉ−α(u−uₙ)+s; simplified NKPC πₜ=βE[πₜ₊₁]+κxₜ+sₜ; inverse solves; SVG charts; original guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Phillips Curve Calculator on existing catalog slug `phillips-curve-calculator` (`PhillipsCurveCalculator`, catalog `6af46f10a27d8d1d4e99018a`, preserved 
+ameKey` `phillips curve calculator`). Screenshot-first (ADR-023): Traditional w=w_T−βΔu; New Classical π=πᵉ−α(u−uₙ)+s; simplified NKPC πₜ=βE[πₜ₊₁]+κxₜ+sₜ; inverse solves; SVG charts; original guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** w_T **4%** · Δu **1** · β **0.5** → w **3.5%**; πᵉ **3%** · u **6%** · uₙ **5%** · α **0.5** → π **2.5%**; NK → πₜ **3.97%**.
 - **Important Files:** `frontend/src/tools/calculators/phillips-curve/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` phillips-curve tests 15/15 pass. Mongo `tool:assign` without `--set-indexable` (meta title shortened to ≤70 chars). Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` phillips-curve tests 15/15 pass. Mongo `tool:assign` without `--set-indexable` (meta title shortened to ≤70 chars). Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Okun's Law Calculator
 
-- **Summary:** Shipped Okun's Law Calculator on existing catalog slug `okuns-law-calculator` (`OkunsLawCalculator`, catalog `6af46f10a27d8d1d4e990189`, preserved `nameKey` `okun's law calculator`). Screenshot-first (ADR-023): four modes — output gap OutputGap=−β(u−u*), unemployment change Δu=−α(g−g*), required GDP growth g=g\*−Δu/α, GDP growth gap=−Δu/α; positive β/α with explicit minus signs; SVG modeled relationship charts; original guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Okun's Law Calculator on existing catalog slug `okuns-law-calculator` (`OkunsLawCalculator`, catalog `6af46f10a27d8d1d4e990189`, preserved 
+ameKey` `okun's law calculator`). Screenshot-first (ADR-023): four modes — output gap OutputGap=−β(u−u*), unemployment change Δu=−α(g−g*), required GDP growth g=g\*−Δu/α, GDP growth gap=−Δu/α; positive β/α with explicit minus signs; SVG modeled relationship charts; original guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** u **7%** · u* **5%** · β **2** → output gap **−4%**; g **4.5%** · g* **2.5%** · α **0.4** → Δu **−0.8 pp**.
 - **Important Files:** `frontend/src/tools/calculators/okuns-law/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` okuns-law tests 15/15 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` okuns-law tests 15/15 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add NSFR Calculator (Net Stable Funding Ratio)
 
-- **Summary:** Shipped NSFR Calculator on existing catalog slug `nsfr-calculator` (`NsfrCalculator`, catalog `6af46f10a27d8d1d4e990188`, preserved `nameKey` `nsfr calculator`). Screenshot-first (ADR-023): ASF ÷ RSF × 100; expandable illustrative ASF helper (100/95/90/50/0%); optional RSF helper; funding gap/surplus/shortfall; ±5% sensitivity; bar+gauge SVG; educational disclaimer (not regulatory compliance). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped NSFR Calculator on existing catalog slug 
+sfr-calculator` (`NsfrCalculator`, catalog `6af46f10a27d8d1d4e990188`, preserved 
+ameKey` 
+sfr calculator`). Screenshot-first (ADR-023): ASF ÷ RSF × 100; expandable illustrative ASF helper (100/95/90/50/0%); optional RSF helper; funding gap/surplus/shortfall; ±5% sensitivity; bar+gauge SVG; educational disclaimer (not regulatory compliance). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** ASF **$170,000,000** · RSF **$150,000,000** → NSFR ≈ **113.33%**.
 - **Important Files:** `frontend/src/tools/calculators/nsfr/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` nsfr tests 12/12 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` nsfr tests 12/12 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add MPC Calculator (Marginal Propensity to Consume)
 
-- **Summary:** Shipped MPC Calculator on existing catalog slug `mpc-calculator` (`MpcCalculator`, catalog `6af46f10a27d8d1d4e990186`, preserved `nameKey` `mpc calculator`). Screenshot-first (ADR-023): MPC=ΔC/ΔYd (or direct MPC); C=a+MPC×Yd; MPS; simplified k=1/(1−MPC) without Infinity at MPC=1; break-even Yd=a/(1−MPC); SVG consumption function + optional C=Yd line; out-of-range MPC warned not clamped. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped MPC Calculator on existing catalog slug `mpc-calculator` (`MpcCalculator`, catalog `6af46f10a27d8d1d4e990186`, preserved 
+ameKey` `mpc calculator`). Screenshot-first (ADR-023): MPC=ΔC/ΔYd (or direct MPC); C=a+MPC×Yd; MPS; simplified k=1/(1−MPC) without Infinity at MPC=1; break-even Yd=a/(1−MPC); SVG consumption function + optional C=Yd line; out-of-range MPC warned not clamped. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** ΔC **$600** · ΔYd **$1,000** → MPC **0.60**; a **$18,000** · Yd **$40,000** → C **$42,000** · MPS **0.40** · k **2.50** · break-even **$45,000**.
 - **Important Files:** `frontend/src/tools/calculators/mpc/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` mpc tests 13/13 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` mpc tests 13/13 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Money Supply Calculator
 
-- **Summary:** Shipped Money Supply Calculator on existing catalog slug `money-supply-calculator` (`MoneySupplyCalculator`, catalog `6af46f10a27d8d1d4e990185`, preserved `nameKey` `money supply calculator`). Screenshot-first (ADR-023): monetary definition selector (U.S. Fed-style / textbook / custom); collapsible M0, MB, M1, M2, MZM, M3, M4; nonoverlapping components (savings in M1 only); M3/M4 unavailable under Fed-style; shared magnitude; SVG charts; educational guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Money Supply Calculator on existing catalog slug `money-supply-calculator` (`MoneySupplyCalculator`, catalog `6af46f10a27d8d1d4e990185`, preserved 
+ameKey` `money supply calculator`). Screenshot-first (ADR-023): monetary definition selector (U.S. Fed-style / textbook / custom); collapsible M0, MB, M1, M2, MZM, M3, M4; nonoverlapping components (savings in M1 only); M3/M4 unavailable under Fed-style; shared magnitude; SVG charts; educational guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Notes **$2,050,000** · Coins **$50,000** → M0 **$2,100,000**; Circulation **$2,100,000** · Reserves **$4,050,000** → MB **$6,150,000**; M1 **$21,501,000**; M2 **$22,641,000**.
 - **Important Files:** `frontend/src/tools/calculators/money-supply/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` money-supply tests 11/11 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` money-supply tests 11/11 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Money Multiplier Calculator
 
-- **Summary:** Shipped Money Multiplier Calculator on existing catalog slug `money-multiplier-calculator` (`MoneyMultiplierCalculator`, catalog `6af46f10a27d8d1d4e990184`, preserved `nameKey` `money multiplier calculator`). Screenshot-first (ADR-023): checkable deposits + reserve ratio or bank reserves + currency → bank reserves, monetary base, money supply, m=M/B; separate simple deposit multiplier 1/r and c/r; dual reserveSource avoids circular edits; SVG charts; educational guide/FAQ on fractional reserves and model limits. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Money Multiplier Calculator on existing catalog slug `money-multiplier-calculator` (`MoneyMultiplierCalculator`, catalog `6af46f10a27d8d1d4e990184`, preserved 
+ameKey` `money multiplier calculator`). Screenshot-first (ADR-023): checkable deposits + reserve ratio or bank reserves + currency → bank reserves, monetary base, money supply, m=M/B; separate simple deposit multiplier 1/r and c/r; dual reserveSource avoids circular edits; SVG charts; educational guide/FAQ on fractional reserves and model limits. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Deposits **$1,000,000** · Reserve ratio **10%** · Currency **$200,000** → Reserves **$100,000** · B **$300,000** · M **$1,200,000** · m **4.00×** · m_d **10×**.
 - **Important Files:** `frontend/src/tools/calculators/money-multiplier/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` money-multiplier tests 8/8 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` money-multiplier tests 8/8 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add LCR Calculator (Liquidity Coverage Ratio)
 
-- **Summary:** Shipped LCR Calculator on existing catalog slug `lcr-calculator` (`LcrCalculator`, catalog `6af46f10a27d8d1d4e990183`, preserved `nameKey` `lcr calculator`). Screenshot-first (ADR-023): HQLA ÷ 30-day net outflows × 100; expandable simplified HQLA helper (L1/L2A/L2B25/L2B50 + illustrative caps); optional 75% inflow-cap net outflows helper; surplus/shortfall; bar+gauge SVG; educational disclaimer (not regulatory compliance). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped LCR Calculator on existing catalog slug `lcr-calculator` (`LcrCalculator`, catalog `6af46f10a27d8d1d4e990183`, preserved 
+ameKey` `lcr calculator`). Screenshot-first (ADR-023): HQLA ÷ 30-day net outflows × 100; expandable simplified HQLA helper (L1/L2A/L2B25/L2B50 + illustrative caps); optional 75% inflow-cap net outflows helper; surplus/shortfall; bar+gauge SVG; educational disclaimer (not regulatory compliance). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** HQLA **$1,750,000** · Outflows **$1,500,000** → LCR ≈ **116.67%**.
 - **Important Files:** `frontend/src/tools/calculators/lcr/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` LCR tests 11/11 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` LCR tests 11/11 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Labor Force Participation Rate Calculator
 
-- **Summary:** Shipped Labor Force Participation Rate Calculator on existing catalog slug `labor-force-participation-rate-calculator` (`LaborForceParticipationRateCalculator`, catalog `6af46f10a27d8d1d4e990182`, preserved `nameKey` `labor force participation rate calculator`). Screenshot-first (ADR-023): employed + unemployed → labor force & unemployment rate; working-age → LFPR, not-in-LF, EPR; population definition label; donut composition SVG; guide/FAQ without invented country ranks. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Labor Force Participation Rate Calculator on existing catalog slug `labor-force-participation-rate-calculator` (`LaborForceParticipationRateCalculator`, catalog `6af46f10a27d8d1d4e990182`, preserved 
+ameKey` `labor force participation rate calculator`). Screenshot-first (ADR-023): employed + unemployed → labor force & unemployment rate; working-age → LFPR, not-in-LF, EPR; population definition label; donut composition SVG; guide/FAQ without invented country ranks. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Employed **5,500,000** · Unemployed **700,000** · Working-age **7,200,000** → LF **6,200,000** · UR ≈ **11.29%** · LFPR ≈ **86.11%**.
 - **Important Files:** `frontend/src/tools/calculators/labor-force-participation/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` LFPR tests 10/10 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` LFPR tests 10/10 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Inflation Calculator
 
-- **Summary:** Shipped Inflation Calculator on existing catalog slug `inflation-calculator` (`InflationCalculator`, catalog `6af46f10a27d8d1d4e990181`, preserved `nameKey` `inflation calculator`). Screenshot-first (ADR-023): US historical CPI-U annual (reuse Buying Power `CUUR0000SA0`) + custom compound FV=PV(1+r)^t; yearly frequency active; quarterly blocked with explicit no-monthly-data message (no invented CPI); purchasing-power factor; SVG charts; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Inflation Calculator on existing catalog slug `inflation-calculator` (`InflationCalculator`, catalog `6af46f10a27d8d1d4e990181`, preserved 
+ameKey` `inflation calculator`). Screenshot-first (ADR-023): US historical CPI-U annual (reuse Buying Power `CUUR0000SA0`) + custom compound FV=PV(1+r)^t; yearly frequency active; quarterly blocked with explicit no-monthly-data message (no invented CPI); purchasing-power factor; SVG charts; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Custom **$1,000** · **3%** · **5** years → ≈ **$1,159.27**.
 - **Important Files:** `frontend/src/tools/calculators/inflation/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` inflation tests 18/18 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` inflation tests 18/18 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Gini Coefficient Calculator
 
-- **Summary:** Shipped Gini Coefficient Calculator on existing catalog slug `gini-coefficient-calculator` (`GiniCoefficientCalculator`, catalog `6af46f10a27d8d1d4e990180`, preserved `nameKey` `gini coefficient calculator`). Screenshot-first (ADR-023): default Areas A & B with G = A/(A+B); Gini index = G×100; optional unweighted income mode; illustrative/modeled Lorenz SVG (not unique reconstruction from A/B); step-by-step; guide/FAQ without invented country ranks. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Gini Coefficient Calculator on existing catalog slug `gini-coefficient-calculator` (`GiniCoefficientCalculator`, catalog `6af46f10a27d8d1d4e990180`, preserved 
+ameKey` `gini coefficient calculator`). Screenshot-first (ADR-023): default Areas A & B with G = A/(A+B); Gini index = G×100; optional unweighted income mode; illustrative/modeled Lorenz SVG (not unique reconstruction from A/B); step-by-step; guide/FAQ without invented country ranks. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Area A **1,200** · Area B **3,800** → G **0.24** · index **24**.
 - **Important Files:** `frontend/src/tools/calculators/gini-coefficient/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` gini-coefficient tests 13/13 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` gini-coefficient tests 13/13 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add GDP per Capita Calculator
 
-- **Summary:** Shipped GDP per Capita Calculator on existing catalog slug `gdp-per-capita-calculator` (`GdpPerCapitaCalculator`, catalog `6af46f10a27d8d1d4e99017f`, preserved `nameKey` `gdp per capita calculator`). Screenshot-first (ADR-023): GDPpc=GDP/Population with modes for per-capita/GDP/population; real/nominal/PPP labels (no auto-conversion); shared CurrencySelect denomination (PKR default); GDP and population magnitudes; guide/FAQ without invented country rankings. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped GDP per Capita Calculator on existing catalog slug `gdp-per-capita-calculator` (`GdpPerCapitaCalculator`, catalog `6af46f10a27d8d1d4e99017f`, preserved 
+ameKey` `gdp per capita calculator`). Screenshot-first (ADR-023): GDPpc=GDP/Population with modes for per-capita/GDP/population; real/nominal/PPP labels (no auto-conversion); shared CurrencySelect denomination (PKR default); GDP and population magnitudes; guide/FAQ without invented country rankings. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** GDP **$2** trillion · Population **50** million → **$40,000** per person.
 - **Important Files:** `frontend/src/tools/calculators/gdp-per-capita/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` gdp-per-capita tests 12/12 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` gdp-per-capita tests 12/12 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add GDP Growth Rate Calculator
 
-- **Summary:** Shipped GDP Growth Rate Calculator on existing catalog slug `gdp-growth-rate-calculator` (`GdpGrowthRateCalculator`, catalog `6af46f10a27d8d1d4e99017e`, preserved `nameKey` `gdp growth rate calculator`). Screenshot-first (ADR-023): g=((Current−Previous)/Previous)×100 with modes for growth/current/previous; absolute change; real/nominal measure; period selector; optional labeled annualized QoQ; shared CurrencySelect denomination (PKR default); magnitudes; g &gt; −100% reverse guards; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped GDP Growth Rate Calculator on existing catalog slug `gdp-growth-rate-calculator` (`GdpGrowthRateCalculator`, catalog `6af46f10a27d8d1d4e99017e`, preserved 
+ameKey` `gdp growth rate calculator`). Screenshot-first (ADR-023): g=((Current−Previous)/Previous)×100 with modes for growth/current/previous; absolute change; real/nominal measure; period selector; optional labeled annualized QoQ; shared CurrencySelect denomination (PKR default); magnitudes; g &gt; −100% reverse guards; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Current **21** trillion · Previous **20** trillion → Growth **+5%** · change **+1** trillion.
 - **Important Files:** `frontend/src/tools/calculators/gdp-growth-rate/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` gdp-growth-rate tests 15/15 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` gdp-growth-rate tests 15/15 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add GDP Gap Calculator
 
-- **Summary:** Shipped GDP Gap Calculator on existing catalog slug `gdp-gap-calculator` (`GdpGapCalculator`, catalog `6af46f10a27d8d1d4e99017d`, preserved `nameKey` `gdp gap calculator`). Screenshot-first (ADR-023): Gap%=((Y−Y*)/Y*)×100 with modes for gap/actual/potential; absolute monetary gap; shared CurrencySelect denomination (PKR default); magnitudes; gap &gt; −100% reverse guards; interpretation card; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped GDP Gap Calculator on existing catalog slug `gdp-gap-calculator` (`GdpGapCalculator`, catalog `6af46f10a27d8d1d4e99017d`, preserved 
+ameKey` `gdp gap calculator`). Screenshot-first (ADR-023): Gap%=((Y−Y*)/Y*)×100 with modes for gap/actual/potential; absolute monetary gap; shared CurrencySelect denomination (PKR default); magnitudes; gap &gt; −100% reverse guards; interpretation card; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Y **18** trillion · Y\* **20** trillion → Gap **−10%** · absolute **−2** trillion.
 - **Important Files:** `frontend/src/tools/calculators/gdp-gap/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` gdp-gap tests 17/17 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` gdp-gap tests 17/17 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add GDP Deflator Formula Calculator
 
-- **Summary:** Shipped GDP Deflator Formula Calculator on existing catalog slug `gdp-deflator-formula-calculator` (`GdpDeflatorFormulaCalculator`, catalog `6af46f10a27d8d1d4e99017c`, preserved `nameKey` `gdp deflator formula calculator`). Screenshot-first (ADR-023): D=(N/R)×100 with bidirectional modes; shared CurrencySelect denomination (PKR default); magnitude units→trillions; optional two-period inflation; index interpretation; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped GDP Deflator Formula Calculator on existing catalog slug `gdp-deflator-formula-calculator` (`GdpDeflatorFormulaCalculator`, catalog `6af46f10a27d8d1d4e99017c`, preserved 
+ameKey` `gdp deflator formula calculator`). Screenshot-first (ADR-023): D=(N/R)×100 with bidirectional modes; shared CurrencySelect denomination (PKR default); magnitude units→trillions; optional two-period inflation; index interpretation; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** N **25** trillion · R **20** trillion → D **125**; inflation 120→126 → **5%**.
 - **Important Files:** `frontend/src/tools/calculators/gdp-deflator-formula/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` gdp-deflator-formula tests 18/18 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` gdp-deflator-formula tests 18/18 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Comparative Advantage Calculator
 
-- **Summary:** Shipped Comparative Advantage Calculator on existing catalog slug `comparative-advantage-calculator` (`ComparativeAdvantageCalculator`, catalog `6af46f10a27d8d1d4e990174`, preserved `nameKey` `comparative advantage calculator`). Screenshot-first (ADR-023): Country X/Y output per labor for Good A/B; OC_A=B/A, OC_B=A/B; comparative = lower OC; absolute = higher productivity; ties; specialization + terms-of-trade interval; optional linear PPF with disclosed labor H; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Comparative Advantage Calculator on existing catalog slug `comparative-advantage-calculator` (`ComparativeAdvantageCalculator`, catalog `6af46f10a27d8d1d4e990174`, preserved 
+ameKey` `comparative advantage calculator`). Screenshot-first (ADR-023): Country X/Y output per labor for Good A/B; OC_A=B/A, OC_B=A/B; comparative = lower OC; absolute = higher productivity; ties; specialization + terms-of-trade interval; optional linear PPF with disclosed labor H; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** X **100/80** · Y **90/90** → OC_X,A **0.8** · OC_Y,A **1** → X CA Good A · Y CA Good B.
 - **Important Files:** `frontend/src/tools/calculators/comparative-advantage/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` comparative-advantage tests 16/16 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` comparative-advantage tests 16/16 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Fisher Equation Calculator
 
-- **Summary:** Shipped Fisher Equation Calculator on existing catalog slug `fisher-equation-calculator` (`FisherEquationCalculator`, catalog `6af46f10a27d8d1d4e99017b`, preserved `nameKey` `fisher equation calculator`). Screenshot-first (ADR-023): four-field exact/approximate layout; bidirectional modes; equation-focused guide distinguishing Fisher Effect. Extracted shared math to `frontend/src/tools/shared/fisher-equation.ts` and rewired Fisher Effect to import it. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Fisher Equation Calculator on existing catalog slug `fisher-equation-calculator` (`FisherEquationCalculator`, catalog `6af46f10a27d8d1d4e99017b`, preserved 
+ameKey` `fisher equation calculator`). Screenshot-first (ADR-023): four-field exact/approximate layout; bidirectional modes; equation-focused guide distinguishing Fisher Effect. Extracted shared math to `frontend/src/tools/shared/fisher-equation.ts` and rewired Fisher Effect to import it. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** i **8%** · πᵉ **3%** → exact r ≈ **4.8544%** (display **4.85%**) · approx **5.00%** · Δ ≈ **0.15** pp.
 - **Important Files:** `frontend/src/tools/calculators/fisher-equation/*`, `frontend/src/tools/shared/fisher-equation.ts`, `fisher-effect/calculation.ts` re-export, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Fisher Equation + Effect tests 31/31 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Fisher Equation + Effect tests 31/31 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Fisher Effect Calculator
 
-- **Summary:** Shipped Fisher Effect Calculator on existing catalog slug `fisher-effect-calculator` (`FisherEffectCalculator`, catalog `6af46f10a27d8d1d4e99017a`, preserved `nameKey` `fisher effect calculator`). Screenshot-first (ADR-023): bidirectional modes for real/nominal/expected inflation; exact Fisher equation default with approximate comparison; domain guards for −100%; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Fisher Effect Calculator on existing catalog slug `fisher-effect-calculator` (`FisherEffectCalculator`, catalog `6af46f10a27d8d1d4e99017a`, preserved 
+ameKey` `fisher effect calculator`). Screenshot-first (ADR-023): bidirectional modes for real/nominal/expected inflation; exact Fisher equation default with approximate comparison; domain guards for −100%; guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** i **5%** · πᵉ **2%** → exact r ≈ **2.9412%** (display **2.94%**) · approx **3.00%**.
 - **Important Files:** `frontend/src/tools/calculators/fisher-effect/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Fisher Effect tests 17/17 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Fisher Effect tests 17/17 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Discretionary Income Calculator
 
-- **Summary:** Shipped Discretionary Income Calculator on existing catalog slug `discretionary-income-calculator` (`DiscretionaryIncomeCalculator`, catalog `6af46f10a27d8d1d4e990178`, preserved `nameKey` `discretionary income calculator`). Screenshot-first (ADR-023): student-loan DI = max(0, AGI−kP) with marital status, searchable state, dependents, named repayment standards, verified HHS 2024–2025 poverty guidelines (contiguous/Alaska/Hawaii); budgeting mode take-home − necessary (negative allowed); fixed USD; IDR payment estimate with servicer disclaimer. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Discretionary Income Calculator on existing catalog slug `discretionary-income-calculator` (`DiscretionaryIncomeCalculator`, catalog `6af46f10a27d8d1d4e990178`, preserved 
+ameKey` `discretionary income calculator`). Screenshot-first (ADR-023): student-loan DI = max(0, AGI−kP) with marital status, searchable state, dependents, named repayment standards, verified HHS 2024–2025 poverty guidelines (contiguous/Alaska/Hawaii); budgeting mode take-home − necessary (negative allowed); fixed USD; IDR payment estimate with servicer disclaimer. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Sources:** HHS Federal Register poverty guidelines 2024 & 2025.
 - **Example (fixture):** AGI **$60,000** · P **$20,000** · k **1.5** → DI **$30,000** · monthly **$2,500** · 10% est. payment **$250**.
 - **Important Files:** `frontend/src/tools/calculators/discretionary-income/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Discretionary Income tests 24/24 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Discretionary Income tests 24/24 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Deadweight Loss Calculator
 
-- **Summary:** Shipped Deadweight Loss Calculator on existing catalog slug `deadweight-loss-calculator` (`DeadweightLossCalculator`, catalog `6af46f10a27d8d1d4e990177`, preserved `nameKey` `deadweight loss calculator`). Screenshot-first (ADR-023): triangle DWL = ½|ΔP||ΔQ|; per-unit tax and linear S&D modes; denomination CurrencySelect; SVG DWL graph (illustrative triangle or model curves); guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**. Monopoly/externality modes not shipped (insufficient unique curve inputs without inventing assumptions).
+- **Summary:** Shipped Deadweight Loss Calculator on existing catalog slug `deadweight-loss-calculator` (`DeadweightLossCalculator`, catalog `6af46f10a27d8d1d4e990177`, preserved 
+ameKey` `deadweight loss calculator`). Screenshot-first (ADR-023): triangle DWL = ½|ΔP||ΔQ|; per-unit tax and linear S&D modes; denomination CurrencySelect; SVG DWL graph (illustrative triangle or model curves); guide/FAQ. Activated with existing `isActive: true`. **`indexable` preserved false**. Monopoly/externality modes not shipped (insufficient unique curve inputs without inventing assumptions).
 - **Example:** P **$10→$14** · Q **1,000→800** → DWL **$400**; tax t**=4** · Qt**=800** → revenue **$3,200**.
 - **Important Files:** `frontend/src/tools/calculators/deadweight-loss/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Deadweight Loss tests 19/19 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Deadweight Loss tests 19/19 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Currency Forward Calculator
 
-- **Summary:** Shipped Currency Forward Calculator on existing catalog slug `currency-forward-calculator` (`CurrencyForwardCalculator`, catalog `6af46f10a27d8d1d4e990176`, preserved `nameKey` `currency forward calculator`). Screenshot-first (ADR-023): covered interest parity F = S × Aq/Ab; simple/annual/continuous; Actual/360|365; period rates; forward points/premium; optional notional + settlement; CurrencySelect for ISO pair codes (manual inputs, no live FX); no charts. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Currency Forward Calculator on existing catalog slug `currency-forward-calculator` (`CurrencyForwardCalculator`, catalog `6af46f10a27d8d1d4e990176`, preserved 
+ameKey` `currency forward calculator`). Screenshot-first (ADR-023): covered interest parity F = S × Aq/Ab; simple/annual/continuous; Actual/360|365; period rates; forward points/premium; optional notional + settlement; CurrencySelect for ISO pair codes (manual inputs, no live FX); no charts. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** EUR/USD · S **1.1000** · USD **5%** · EUR **3%** · **90**/365 · simple → F ≈ **1.1054** USD per EUR.
 - **Important Files:** `frontend/src/tools/calculators/currency-forward/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Currency Forward tests 19/19 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Currency Forward tests 19/19 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add CPI Inflation Calculator – Consumer Price Index
 
-- **Summary:** Shipped CPI Inflation Calculator on existing catalog slug `cpi-inflation-calculator-consumer-price-index` (`CpiInflationCalculator`, catalog `6af46f10a27d8d1d4e990175`, preserved `nameKey` `cpi inflation calculator - consumer price index`). Screenshot-first (ADR-023): Amount × (CPI_target/CPI_base); cumulative + compound annualized inflation; purchasing-power change; historical BLS CUUR0000SA0 years via shared buying-power dataset; custom CPI mode; fixed USD; no charts. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped CPI Inflation Calculator on existing catalog slug `cpi-inflation-calculator-consumer-price-index` (`CpiInflationCalculator`, catalog `6af46f10a27d8d1d4e990175`, preserved 
+ameKey` `cpi inflation calculator - consumer price index`). Screenshot-first (ADR-023): Amount × (CPI_target/CPI_base); cumulative + compound annualized inflation; purchasing-power change; historical BLS CUUR0000SA0 years via shared buying-power dataset; custom CPI mode; fixed USD; no charts. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example (illustrative CPI 220→260):** **$1,000** · 10y → ≈ **$1,181.82** · cumulative **+18.18%** · annualized ≈ **+1.68%** · PP ≈ **−15.38%**.
 - **Important Files:** `frontend/src/tools/calculators/cpi-inflation/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` CPI Inflation tests 13/13 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` CPI Inflation tests 13/13 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Cobb-Douglas Production Function Calculator
 
-- **Summary:** Shipped Cobb-Douglas Production Function Calculator on existing catalog slug `cobb-douglas-production-function-calculator` (`CobbDouglasCalculator`, catalog `6af46f10a27d8d1d4e990173`, preserved `nameKey` `cobb-douglas production function calculator`). Screenshot-first (ADR-023): Y = A L^α K^β; six fields; RTS classification; expandable MPL/MPK/APL/APK; no currency; no charts. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Cobb-Douglas Production Function Calculator on existing catalog slug `cobb-douglas-production-function-calculator` (`CobbDouglasCalculator`, catalog `6af46f10a27d8d1d4e990173`, preserved 
+ameKey` `cobb-douglas production function calculator`). Screenshot-first (ADR-023): Y = A L^α K^β; six fields; RTS classification; expandable MPL/MPK/APL/APK; no currency; no charts. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** A **2** · L **100** · K **50** · α **0.6** · β **0.4** → Y ≈ **151.57** · constant RTS.
 - **Important Files:** `frontend/src/tools/calculators/cobb-douglas/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Cobb-Douglas tests 20/20 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Cobb-Douglas tests 20/20 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Carry Trade Calculator
 
-- **Summary:** Shipped Carry Trade Calculator on existing catalog slug `carry-trade-calculator` (`CarryTradeCalculator`, catalog `6af46f10a27d8d1d4e990172`, preserved `nameKey` `carry trade calculator`). Screenshot-first (ADR-023): Profit = P×[(S₀/S₁)(1+Rl)−(1+Rb)]; spot differential; 360/365 simple interest; three sections; approximate return labeled separately; denomination-only CurrencySelect (PKR default, manual FX rates, no live FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Carry Trade Calculator on existing catalog slug `carry-trade-calculator` (`CarryTradeCalculator`, catalog `6af46f10a27d8d1d4e990172`, preserved 
+ameKey` `carry trade calculator`). Screenshot-first (ADR-023): Profit = P×[(S₀/S₁)(1+Rl)−(1+Rb)]; spot differential; 360/365 simple interest; three sections; approximate return labeled separately; denomination-only CurrencySelect (PKR default, manual FX rates, no live FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** P **5,000** · S₀ **0.85** · S₁ **0.83** · rl **6%** · rb **2%** · **180**/365 → profit ≈ **+222.68** · total return ≈ **+4.45%**.
 - **Important Files:** `frontend/src/tools/calculators/carry-trade/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Carry Trade tests 19/19 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Carry Trade tests 19/19 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Buying Power Calculator
 
-- **Summary:** Shipped Buying Power Calculator on existing catalog slug `buying-power-calculator` (`BuyingPowerCalculator`, catalog `6af46f10a27d8d1d4e990171`, preserved `nameKey` `buying power calculator`). Screenshot-first (ADR-023): Amount × (CPI_target/CPI_reference); four fields; year swap; collapsible CPI details; embedded BLS CPI-U CUUR0000SA0 annual averages **1913–2025**; fixed USD (no CurrencySelect / no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Buying Power Calculator on existing catalog slug `buying-power-calculator` (`BuyingPowerCalculator`, catalog `6af46f10a27d8d1d4e990171`, preserved 
+ameKey` `buying power calculator`). Screenshot-first (ADR-023): Amount × (CPI_target/CPI_reference); four fields; year swap; collapsible CPI details; embedded BLS CPI-U CUUR0000SA0 annual averages **1913–2025**; fixed USD (no CurrencySelect / no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** **$1,000** · **2010** → **2020** (CPI 218.056 → 258.811) → ≈ **$1,186.90**.
 - **Important Files:** `frontend/src/tools/calculators/buying-power/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Buying Power tests 22/22 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Buying Power tests 22/22 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add WACC Calculator (Weighted Average Cost of Capital)
 
-- **Summary:** Shipped WACC Calculator on existing catalog slug `wacc-calculator-weighted-average-cost-of-capital` (`WaccCalculator`, catalog `6af46f10a27d8d1d4e990170`, preserved `nameKey` `wacc calculator (weighted average cost of capital)`). Screenshot-first (ADR-023): WACC = (E/(E+D))×Re + (D/(E+D))×Rd×(1−T); six fields; weights/after-tax debt breakdown; zero total capital blocked. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped WACC Calculator on existing catalog slug `wacc-calculator-weighted-average-cost-of-capital` (`WaccCalculator`, catalog `6af46f10a27d8d1d4e990170`, preserved 
+ameKey` `wacc calculator (weighted average cost of capital)`). Screenshot-first (ADR-023): WACC = (E/(E+D))×Re + (D/(E+D))×Rd×(1−T); six fields; weights/after-tax debt breakdown; zero total capital blocked. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** E **700,000** · D **500,000** · Re **15%** · Rd **8%** · T **20%** → WACC **11.42%**.
 - **Important Files:** `frontend/src/tools/calculators/wacc/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` WACC tests 14/14 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` WACC tests 14/14 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Unlevered Beta Calculator
 
-- **Summary:** Shipped Unlevered Beta Calculator on existing catalog slug `unlevered-beta-calculator` (`UnleveredBetaCalculator`, catalog `6af46f10a27d8d1d4e99016f`, preserved `nameKey` `unlevered beta calculator`). Screenshot-first (ADR-023): Hamada βU = βL/[1+(1−T)(D/E)]; effective tax from NI/pre-tax or manual T; D/E; zero-debt identity; negative beta allowed. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Unlevered Beta Calculator on existing catalog slug `unlevered-beta-calculator` (`UnleveredBetaCalculator`, catalog `6af46f10a27d8d1d4e99016f`, preserved 
+ameKey` `unlevered beta calculator`). Screenshot-first (ADR-023): Hamada βU = βL/[1+(1−T)(D/E)]; effective tax from NI/pre-tax or manual T; D/E; zero-debt identity; negative beta allowed. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** NI **80,000** · Pre-tax **100,000** · Debt **2,000,000** · Equity **1,000,000** · βL **1.20** → βU **0.4615**.
 - **Important Files:** `frontend/src/tools/calculators/unlevered-beta/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Unlevered Beta tests 21/21 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Unlevered Beta tests 21/21 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Sustainable Growth Rate Calculator
 
-- **Summary:** Shipped Sustainable Growth Rate Calculator on existing catalog slug `sustainable-growth-rate-calculator` (`SustainableGrowthRateCalculator`, catalog `6af46f10a27d8d1d4e99016e`, preserved `nameKey` `sustainable growth rate calculator`). Screenshot-first (ADR-023): SGR = ROE × retention; build from NI/dividends/equity; optional average equity; direct ROE×retention mode; zero-NI undefined; equity ≤0 blocked. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Sustainable Growth Rate Calculator on existing catalog slug `sustainable-growth-rate-calculator` (`SustainableGrowthRateCalculator`, catalog `6af46f10a27d8d1d4e99016e`, preserved 
+ameKey` `sustainable growth rate calculator`). Screenshot-first (ADR-023): SGR = ROE × retention; build from NI/dividends/equity; optional average equity; direct ROE×retention mode; zero-NI undefined; equity ≤0 blocked. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** NI **2,000,000** · Div **1,000,000** · Equity **10,000,000** → retention **50%** · ROE **20%** → SGR **10.00%**.
 - **Important Files:** `frontend/src/tools/calculators/sustainable-growth-rate/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` SGR tests 19/19 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` SGR tests 19/19 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add ROIC Calculator – Return on Invested Capital
 
-- **Summary:** Shipped ROIC Calculator on existing catalog slug `roic-calculator-return-on-invested-capital` (`RoicCalculator`, catalog `6af46f10a27d8d1d4e99016d`, preserved `nameKey` `roic calculator - return on invested capital`). Screenshot-first (ADR-023): NOPAT = EBIT×(1−t); invested capital = equity+debt; ROIC %; optional average capital; zero/negative capital blocked; negative-EBIT tax-shield note. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped ROIC Calculator on existing catalog slug `roic-calculator-return-on-invested-capital` (`RoicCalculator`, catalog `6af46f10a27d8d1d4e99016d`, preserved 
+ameKey` `roic calculator - return on invested capital`). Screenshot-first (ADR-023): NOPAT = EBIT×(1−t); invested capital = equity+debt; ROIC %; optional average capital; zero/negative capital blocked; negative-EBIT tax-shield note. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** EBIT **500,000** · tax **25%** · equity **1,200,000** · debt **800,000** → NOPAT **375,000** · IC **2,000,000** → ROIC **18.75%**.
 - **Important Files:** `frontend/src/tools/calculators/roic/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` ROIC tests 18/18 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` ROIC tests 18/18 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Return on Equity Calculator
 
-- **Summary:** Shipped Return on Equity Calculator on existing catalog slug `return-on-equity-calculator` (`ReturnOnEquityCalculator`, catalog `6af46f10a27d8d1d4e99016c`, preserved `nameKey` `return on equity calculator`). Screenshot-first (ADR-023): ROE = net profit/equity×100; optional average equity; zero-denominator protection; negative equity with warning; negative ROE supported. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Return on Equity Calculator on existing catalog slug `return-on-equity-calculator` (`ReturnOnEquityCalculator`, catalog `6af46f10a27d8d1d4e99016c`, preserved 
+ameKey` `return on equity calculator`). Screenshot-first (ADR-023): ROE = net profit/equity×100; optional average equity; zero-denominator protection; negative equity with warning; negative ROE supported. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** NP **35,000** · Equity **450,000** → ROE **7.78%**; average path beginning **400,000** + ending **500,000** · NP **90,000** → **20.00%**.
 - **Important Files:** `frontend/src/tools/calculators/return-on-equity/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` ROE tests 15/15 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` ROE tests 15/15 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Return on Assets Calculator
 
-- **Summary:** Shipped Return on Assets Calculator on existing catalog slug `return-on-assets-calculator` (`ReturnOnAssetsCalculator`, catalog `6af46f10a27d8d1d4e99016b`, preserved `nameKey` `return on assets calculator`). Screenshot-first (ADR-023): ROA = NI/assets×100; optional average assets; zero-denominator protection; negative ROA supported. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Return on Assets Calculator on existing catalog slug `return-on-assets-calculator` (`ReturnOnAssetsCalculator`, catalog `6af46f10a27d8d1d4e99016b`, preserved 
+ameKey` `return on assets calculator`). Screenshot-first (ADR-023): ROA = NI/assets×100; optional average assets; zero-denominator protection; negative ROA supported. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** NI **150,000** · Assets **1,000,000** → ROA **15.00%**; average path beginning **900,000** + ending **1,100,000** → same **15%**.
 - **Important Files:** `frontend/src/tools/calculators/return-on-assets/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` ROA tests 16/16 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` ROA tests 16/16 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Retention Ratio Calculator
 
-- **Summary:** Shipped Retention Ratio Calculator on existing catalog slug `retention-ratio-calculator` (`RetentionRatioCalculator`, catalog `6af46f10a27d8d1d4e99016a`, preserved `nameKey` `retention ratio calculator`). Screenshot-first (ADR-023): NI − dividends → period retained earnings; retention % = RE/NI×100 (also 1 − payout); zero NI → undefined; negative retention allowed when dividends exceed NI. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Retention Ratio Calculator on existing catalog slug `retention-ratio-calculator` (`RetentionRatioCalculator`, catalog `6af46f10a27d8d1d4e99016a`, preserved 
+ameKey` `retention ratio calculator`). Screenshot-first (ADR-023): NI − dividends → period retained earnings; retention % = RE/NI×100 (also 1 − payout); zero NI → undefined; negative retention allowed when dividends exceed NI. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** NI **1,000,000** · Div **350,000** → RE **650,000** · retention **65.00%**.
 - **Important Files:** `frontend/src/tools/calculators/retention-ratio/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Retention Ratio tests 12/12 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Retention Ratio tests 12/12 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-21 — Add Biden's Tax Plan Calculator
 
@@ -5497,10 +6083,12 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-21 — Add Quiz: Annual Income Calculator
 
-- **Summary:** Completed Quiz: Annual Income Calculator on existing catalog slug `quiz-annual-income-calculator` (`QuizAnnualIncomeCalculator`, catalog `6af46f0fa27d8d1d4e99006e`, preserved `nameKey` `quiz: annual income calculator`). Screenshot-first (ADR-023): progressive 7-question MCQ; score out of 7 after completion; Share/Reload/Clear/feedback. Full question bank recovered from Omni reference page matching the task screenshot (not invented). Fixed USD examples; no FX. Annual Income Calculator sibling untouched. **`indexable` preserved false**.
+- **Summary:** Completed Quiz: Annual Income Calculator on existing catalog slug `quiz-annual-income-calculator` (`QuizAnnualIncomeCalculator`, catalog `6af46f0fa27d8d1d4e99006e`, preserved 
+ameKey` `quiz: annual income calculator`). Screenshot-first (ADR-023): progressive 7-question MCQ; score out of 7 after completion; Share/Reload/Clear/feedback. Full question bank recovered from Omni reference page matching the task screenshot (not invented). Fixed USD examples; no FX. Annual Income Calculator sibling untouched. **`indexable` preserved false**.
 - **Example:** Correct answers B/C/A/B/B/A/A → **7 / 7**. Incomplete quiz shows “Please answer all questions to see your score!”
 - **Important Files:** `frontend/src/tools/calculators/quiz-annual-income/*`, registry, sitemap, `tool.key.ts`, brain docs, tracker.
-- **Verification:** `npx tsx` quiz-annual-income calculation self-check passed. Mongo `tool:assign --set-active` (`indexable` false). Three ADR-019 local commits. Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
+- **Verification:** 
+px tsx` quiz-annual-income calculation self-check passed. Mongo `tool:assign --set-active` (`indexable` false). Three ADR-019 local commits. Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-21 — Add Rate of Pay Calculator
 
@@ -5511,106 +6099,136 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-21 — Add Net to Gross Calculator + audit infrastructure repairs
 
-- **Summary:** Completed Net to Gross Calculator on existing catalog slug `net-to-gross-calculator` (`NetToGrossCalculator`, catalog `6af46f0fa27d8d1d4e99006b`). Screenshot-first five-field rN/rG model with Phase 2 FX. Also restored Canada GST/QST registration (`CanadaGstQstCalculator`), added `monthly-income-calculator` to both FX slug lists, linked NY/TX in State Tax navigator, added `alabama-tax-calculator` to sitemap, and clarified multiple calculator limitation disclosures (MAGI/AGI/RMD/AMT/etc.).
+- **Summary:** Completed Net to Gross Calculator on existing catalog slug 
+et-to-gross-calculator` (`NetToGrossCalculator`, catalog `6af46f0fa27d8d1d4e99006b`). Screenshot-first five-field rN/rG model with Phase 2 FX. Also restored Canada GST/QST registration (`CanadaGstQstCalculator`), added `monthly-income-calculator` to both FX slug lists, linked NY/TX in State Tax navigator, added `alabama-tax-calculator` to sitemap, and clarified multiple calculator limitation disclosures (MAGI/AGI/RMD/AMT/etc.).
 - **Example:** Net **100** · rN **20%** → tax **20** · gross **120** · rG ≈ **16.6667%**.
 - **Important Files:** `frontend/src/tools/calculators/net-to-gross/*`, registry, sitemap, FX lists, `tool.key.ts`, `state-tax/states.ts`, disclosure content across MAGI/AGI/RMD/AMT/GST/etc., brain docs.
 - **Verification:** `tsx` net-to-gross + canada-gst-qst + state-tax calculation checks passed. Mongo `tool:assign --set-active` (`indexable` false). Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Residual Income Calculator
 
-- **Summary:** Shipped Residual Income Calculator on existing catalog slug `residual-income-calculator` (`ResidualIncomeCalculator`, catalog `6af46f10a27d8d1d4e990169`, preserved `nameKey` `residual income calculator`). Screenshot-first (ADR-023): equity charge = EC × (r%÷100); RI = NI − charge; positive/zero/negative interpretation. Denomination-only CurrencySelect (PKR default, no FX). **`indexable` preserved false**.
+- **Summary:** Shipped Residual Income Calculator on existing catalog slug `residual-income-calculator` (`ResidualIncomeCalculator`, catalog `6af46f10a27d8d1d4e990169`, preserved 
+ameKey` `residual income calculator`). Screenshot-first (ADR-023): equity charge = EC × (r%÷100); RI = NI − charge; positive/zero/negative interpretation. Denomination-only CurrencySelect (PKR default, no FX). **`indexable` preserved false**.
 - **Example:** EC **800,000** · r **10%** · NI **140,000** → charge **80,000** · RI **60,000**; Company Alpha EC **500,000,000** · 12% · NI **17,000,000** → RI **−43,000,000**.
 - **Important Files:** `frontend/src/tools/calculators/residual-income/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Residual Income tests 15/15 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Also completed pending RSI `tool:assign` for `6af46f10a27d8d1d4e990168`. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Residual Income tests 15/15 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Also completed pending RSI `tool:assign` for `6af46f10a27d8d1d4e990168`. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Relative Strength Index Calculator (RSI)
 
-- **Summary:** Shipped Relative Strength Index Calculator (RSI) on existing catalog slug `relative-strength-index-calculator-rsi` (`RelativeStrengthIndexCalculator`, catalog `6af46f10a27d8d1d4e990168`, preserved `nameKey` `relative strength index calculator (rsi)`). Screenshot-first (ADR-023): dynamic closing prices; period default 14; Wilder smoothing (default) + simple-average mode; AvgGain/AvgLoss/RS/RSI; zero-gain→100, zero-loss→0, flat→50; insufficient-data messaging; minimal SVG RSI sparkline (no new chart dependency). No CurrencySelect. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Relative Strength Index Calculator (RSI) on existing catalog slug `relative-strength-index-calculator-rsi` (`RelativeStrengthIndexCalculator`, catalog `6af46f10a27d8d1d4e990168`, preserved 
+ameKey` `relative strength index calculator (rsi)`). Screenshot-first (ADR-023): dynamic closing prices; period default 14; Wilder smoothing (default) + simple-average mode; AvgGain/AvgLoss/RS/RSI; zero-gain→100, zero-loss→0, flat→50; insufficient-data messaging; minimal SVG RSI sparkline (no new chart dependency). No CurrencySelect. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Period **5** · prices **100, 102, 101, 104, 103, 106** → AvgGain **1.60** · AvgLoss **0.40** · RS **4.00** · RSI **80.00**.
 - **Important Files:** `frontend/src/tools/calculators/relative-strength-index/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` RSI tests 21/21 pass. Three ADR-019 commits. Mongo `tool:assign` completed on retry (2026-11-20) — `isDeveloped: true`, `indexable` false. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` RSI tests 21/21 pass. Three ADR-019 commits. Mongo `tool:assign` completed on retry (2026-11-20) — `isDeveloped: true`, `indexable` false. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Price to Earnings Ratio Calculator
 
-- **Summary:** Shipped Price to Earnings Ratio Calculator on existing catalog slug `price-to-earnings-ratio-calculator` (`PriceToEarningsRatioCalculator`, catalog `6af46f10a27d8d1d4e990167`, preserved `nameKey` `price to earnings ratio calculator`). Screenshot-first (ADR-023): price ÷ EPS → P/E; optional EPS from net income − preferred ÷ weighted shares; zero EPS → Not defined; negative EPS → N/M; interpretation bands. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Price to Earnings Ratio Calculator on existing catalog slug `price-to-earnings-ratio-calculator` (`PriceToEarningsRatioCalculator`, catalog `6af46f10a27d8d1d4e990167`, preserved 
+ameKey` `price to earnings ratio calculator`). Screenshot-first (ADR-023): price ÷ EPS → P/E; optional EPS from net income − preferred ÷ weighted shares; zero EPS → Not defined; negative EPS → N/M; interpretation bands. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Price **120** · EPS **10** → P/E **12.00×**; NI **1,000,000** − pref **100,000** ÷ shares **100,000** → EPS **9** · price **135** → P/E **15.00×**.
 - **Important Files:** `frontend/src/tools/calculators/price-to-earnings-ratio/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` P/E tests 15/15 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` P/E tests 15/15 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Price to Book Ratio Calculator
 
-- **Summary:** Shipped Price to Book Ratio Calculator on existing catalog slug `price-to-book-ratio-calculator` (`PriceToBookRatioCalculator`, catalog `6af46f10a27d8d1d4e990166`, preserved `nameKey` `price to book ratio calculator`). Screenshot-first (ADR-023): equity − preferred → BVPS → P/B; collapsible tangible book (goodwill/intangibles); negative BVPS keeps P/B unavailable. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Price to Book Ratio Calculator on existing catalog slug `price-to-book-ratio-calculator` (`PriceToBookRatioCalculator`, catalog `6af46f10a27d8d1d4e990166`, preserved 
+ameKey` `price to book ratio calculator`). Screenshot-first (ADR-023): equity − preferred → BVPS → P/B; collapsible tangible book (goodwill/intangibles); negative BVPS keeps P/B unavailable. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Equity **500,000** − Pref **50,000** · Shares **10,000** · Price **90** → BVPS **45** · P/B **2.00×**; tangible → TBVPS **35** · P/TBV ≈ **2.57×**.
 - **Important Files:** `frontend/src/tools/calculators/price-to-book-ratio/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` P/B tests 12/12 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` P/B tests 12/12 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Portfolio Beta Calculator
 
-- **Summary:** Shipped Portfolio Beta Calculator on existing catalog slug `portfolio-beta-calculator` (`PortfolioBetaCalculator`, catalog `6af46f10a27d8d1d4e990164`, preserved `nameKey` `portfolio beta calculator`). Screenshot-first (ADR-023): dynamic stock beta × weight rows; βp = Σ(w%/100×β); portfolio beta only when weights ≈ 100%; add/remove stocks; no CurrencySelect. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Portfolio Beta Calculator on existing catalog slug `portfolio-beta-calculator` (`PortfolioBetaCalculator`, catalog `6af46f10a27d8d1d4e990164`, preserved 
+ameKey` `portfolio beta calculator`). Screenshot-first (ADR-023): dynamic stock beta × weight rows; βp = Σ(w%/100×β); portfolio beta only when weights ≈ 100%; add/remove stocks; no CurrencySelect. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** 1.20@50% + 0.80@30% + 1.50@20% → βp **1.14**.
 - **Important Files:** `frontend/src/tools/calculators/portfolio-beta/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Portfolio Beta tests 13/13 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Portfolio Beta tests 13/13 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Pivot Point Calculator
 
-- **Summary:** Shipped Pivot Point Calculator on existing catalog slug `pivot-point-calculator` (`PivotPointCalculator`, catalog `6af46f10a27d8d1d4e990163`, preserved `nameKey` `pivot point calculator`). Screenshot-first (ADR-023): Classic / Woodie / Camarilla / Fibonacci / DeMark; H/L/C (+ open for DeMark); method-specific R/S levels. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Pivot Point Calculator on existing catalog slug `pivot-point-calculator` (`PivotPointCalculator`, catalog `6af46f10a27d8d1d4e990163`, preserved 
+ameKey` `pivot point calculator`). Screenshot-first (ADR-023): Classic / Woodie / Camarilla / Fibonacci / DeMark; H/L/C (+ open for DeMark); method-specific R/S levels. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Classic H **110** · L **90** · C **100** → PP **100** · R1–R3 **110/120/130** · S1–S3 **90/80/70**.
 - **Important Files:** `frontend/src/tools/calculators/pivot-point/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Pivot Point tests 17/17 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Pivot Point tests 17/17 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add PEG Ratio Calculator
 
-- **Summary:** Shipped PEG Ratio Calculator on existing catalog slug `peg-ratio-calculator` (`PegRatioCalculator`, catalog `6af46f10a27d8d1d4e990162`, preserved `nameKey` `peg ratio calculator`). Screenshot-first (ADR-023): P/E from price/EPS (optional EPS from net earnings÷shares); growth = (b%×ROE%)/100; PEG = P/E÷g%; undefined for ≤0 EPS or ≤0 growth. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped PEG Ratio Calculator on existing catalog slug `peg-ratio-calculator` (`PegRatioCalculator`, catalog `6af46f10a27d8d1d4e990162`, preserved 
+ameKey` `peg ratio calculator`). Screenshot-first (ADR-023): P/E from price/EPS (optional EPS from net earnings÷shares); growth = (b%×ROE%)/100; PEG = P/E÷g%; undefined for ≤0 EPS or ≤0 growth. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Price **$250** · EPS **$15.50** · b **60%** · ROE **8%** → P/E ≈ **16.13×** · g **4.80%** · PEG ≈ **3.36**.
 - **Important Files:** `frontend/src/tools/calculators/peg-ratio/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` PEG tests 21/21 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` PEG tests 21/21 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add NAV Calculator – Net Asset Value
 
-- **Summary:** Shipped NAV Calculator on existing catalog slug `nav-calculator-net-asset-value` (`NavCalculator`, catalog `6af46f10a27d8d1d4e990161`, preserved `nameKey` `nav calculator – net asset value`). Screenshot-first (ADR-023): fund assets (IV+cash+AR), liabilities (STL+LTL), NAV = FA−FL, NAV/share; blank/zero shares keep NAV. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped NAV Calculator on existing catalog slug 
+av-calculator-net-asset-value` (`NavCalculator`, catalog `6af46f10a27d8d1d4e990161`, preserved 
+ameKey` 
+av calculator – net asset value`). Screenshot-first (ADR-023): fund assets (IV+cash+AR), liabilities (STL+LTL), NAV = FA−FL, NAV/share; blank/zero shares keep NAV. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** FA **$1,800,000** − FL **$70,000** → NAV **$1,730,000** · 100,000 shares → **$17.30**/share.
 - **Important Files:** `frontend/src/tools/calculators/nav/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` NAV tests 15/15 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` NAV tests 15/15 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Export tool content templates by category
 
-- **Summary:** Added `backend/src/scripts/export-tool-content.ts` (`npm run tools:export-content`). Reads the MongoDB `tools` collection and writes one JSON file per category under `backend/data/tool-content/` using the client content template. Catalog fields (name, slug, category, subcategory, keywords, short description, SEO, robots, dates) are filled. Article, FAQ, formula, and reference copy stay empty. Localhost canonicals are omitted unless `--domain` is passed. Generated files are gitignored.
+- **Summary:** Added `backend/src/scripts/export-tool-content.ts` (
+pm run tools:export-content`). Reads the MongoDB `tools` collection and writes one JSON file per category under `backend/data/tool-content/` using the client content template. Catalog fields (name, slug, category, subcategory, keywords, short description, SEO, robots, dates) are filled. Article, FAQ, formula, and reference copy stay empty. Localhost canonicals are omitted unless `--domain` is passed. Generated files are gitignored.
 - **Verification:** Export wrote 19 category files for 4,351 tools. Zakat sample carries catalog SEO and blank FAQ/formula slots.
 
 ### 2026-11-20 — Add Maturity Value Calculator
 
-- **Summary:** Shipped Maturity Value Calculator on existing catalog slug `maturity-value-calculator` (`MaturityValueCalculator`, catalog `6af46f10a27d8d1d4e990160`, preserved `nameKey` `maturity value calculator`). Screenshot-first (ADR-023): principal × (1+r)^t annual compounding; years/months duration; interest earned summary. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Maturity Value Calculator on existing catalog slug `maturity-value-calculator` (`MaturityValueCalculator`, catalog `6af46f10a27d8d1d4e990160`, preserved 
+ameKey` `maturity value calculator`). Screenshot-first (ADR-023): principal × (1+r)^t annual compounding; years/months duration; interest earned summary. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** **$2,000** · **3%** · **2 years** → MV **$2,121.80** · interest **$121.80**.
 - **Important Files:** `frontend/src/tools/calculators/maturity-value/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Maturity Value tests 17/17 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Maturity Value tests 17/17 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Market Capitalization Calculator
 
-- **Summary:** Shipped Market Capitalization Calculator on existing catalog slug `market-capitalization-calculator` (`MarketCapitalizationCalculator`, catalog `6af46f10a27d8d1d4e99015f`, preserved `nameKey` `market capitalization calculator`). Screenshot-first (ADR-023): share price × outstanding shares → market cap + compact display. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Market Capitalization Calculator on existing catalog slug `market-capitalization-calculator` (`MarketCapitalizationCalculator`, catalog `6af46f10a27d8d1d4e99015f`, preserved 
+ameKey` `market capitalization calculator`). Screenshot-first (ADR-023): share price × outstanding shares → market cap + compact display. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** **$100** × **10,000,000** → **$1,000,000,000** (**$1B**).
 - **Important Files:** `frontend/src/tools/calculators/market-capitalization/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Market Cap tests 13/13 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Market Cap tests 13/13 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Intrinsic Value Calculator
 
-- **Summary:** Shipped Intrinsic Value Calculator on existing catalog slug `intrinsic-value-calculator` (`IntrinsicValueCalculator`, catalog `6af46f10a27d8d1d4e99015e`, preserved `nameKey` `intrinsic value calculator`). Screenshot-first (ADR-023): EPS / g / Y / optional CMP → V = EPS(8.5+2g)×4.4/Y + margin of safety. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Intrinsic Value Calculator on existing catalog slug `intrinsic-value-calculator` (`IntrinsicValueCalculator`, catalog `6af46f10a27d8d1d4e99015e`, preserved 
+ameKey` `intrinsic value calculator`). Screenshot-first (ADR-023): EPS / g / Y / optional CMP → V = EPS(8.5+2g)×4.4/Y + margin of safety. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** EPS **$5** · g **6%** · Y **4.4%** · CMP **$80** → V **$102.50** · MS ≈ **21.95%**.
 - **Important Files:** `frontend/src/tools/calculators/intrinsic-value/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Intrinsic Value tests 15/15 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Intrinsic Value tests 15/15 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Graham Number Calculator
 
-- **Summary:** Shipped Graham Number Calculator on existing catalog slug `graham-number-calculator` (`GrahamNumberCalculator`, catalog `6af46f10a27d8d1d4e99015d`, preserved `nameKey` `graham number calculator`). Screenshot-first (ADR-023): BVPS/EPS → √(22.5×EPS×BVPS); optional price comparison; expandable derived EPS/BVPS with Apply. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Graham Number Calculator on existing catalog slug `graham-number-calculator` (`GrahamNumberCalculator`, catalog `6af46f10a27d8d1d4e99015d`, preserved 
+ameKey` `graham number calculator`). Screenshot-first (ADR-023): BVPS/EPS → √(22.5×EPS×BVPS); optional price comparison; expandable derived EPS/BVPS with Apply. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** EPS **$5** · BVPS **$20** → GN ≈ **$47.43**; price **$40** → below · ≈ **15.67%**.
 - **Important Files:** `frontend/src/tools/calculators/graham-number/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Graham Number tests 16/16 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Graham Number tests 16/16 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Free Float Calculator
 
-- **Summary:** Shipped Free Float Calculator on existing catalog slug `free-float-calculator` (`FreeFloatCalculator`, catalog `6af46f10a27d8d1d4e99015c`, preserved `nameKey` `free float calculator`). Screenshot-first (ADR-023): outstanding / restricted / closely held → free float + percentage; whole-share validation; no CurrencySelect. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Free Float Calculator on existing catalog slug `free-float-calculator` (`FreeFloatCalculator`, catalog `6af46f10a27d8d1d4e99015c`, preserved 
+ameKey` `free float calculator`). Screenshot-first (ADR-023): outstanding / restricted / closely held → free float + percentage; whole-share validation; no CurrencySelect. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** **10,000** − **2,000** − **1,000** → free float **7,000** shares (**70%**).
 - **Important Files:** `frontend/src/tools/calculators/free-float/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Free Float tests 18/18 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Free Float tests 18/18 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add RMD Calculator (Required Minimum Distributions)
 
@@ -5648,7 +6266,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-20 — Add New York Tax Calculator
 
-- **Summary:** Shipped New York Tax Calculator on existing catalog slug `new-york-tax-calculator` (`NewYorkTaxCalculator`, catalog `6af46f0fa27d8d1d4e99006c`, pillar/subPillar null). Screenshot-first (ADR-023): AGI + period; pay frequency; TY **2025**; filing status; NYC resident Yes/No; dependents; itemized; post-tax. Results: federal + NYS + NYC (when resident) income tax estimates and per-period averages. **No FICA** (AGI ≠ wages). Fixed USD (no FX). Sources: Rev. Proc. 2024-40; NYS IT-201 (2025) standard deductions / dependent exemption $1,000; Tax Law §601 / IT-201 rate schedules; NYC IT-201/IT-360.1 resident schedules. Activated via `tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped New York Tax Calculator on existing catalog slug 
+ew-york-tax-calculator` (`NewYorkTaxCalculator`, catalog `6af46f0fa27d8d1d4e99006c`, pillar/subPillar null). Screenshot-first (ADR-023): AGI + period; pay frequency; TY **2025**; filing status; NYC resident Yes/No; dependents; itemized; post-tax. Results: federal + NYS + NYC (when resident) income tax estimates and per-period averages. **No FICA** (AGI ≠ wages). Fixed USD (no FX). Sources: Rev. Proc. 2024-40; NYS IT-201 (2025) standard deductions / dependent exemption $1,000; Tax Law §601 / IT-201 rate schedules; NYC IT-201/IT-360.1 resident schedules. Activated via `tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Example:** Single · NYC yes · AGI $80,000 · 0 deps → federal ≈ **$9,049** · NY ≈ **$3,795** · NYC ≈ **$2,666**.
 - **Important Files:** `frontend/src/tools/calculators/new-york-tax/*`, registry, sitemap, `tool.key.ts`.
 - **Verification:** `calculation.test.ts` passed. Commits `4abebdfc` / `0f441eca` / `44d12361`. Temporary files cleaned: YES.
@@ -5826,14 +6445,17 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-20 — Add Florida Sales Tax Calculator
 
-- **Summary:** Shipped Florida Sales Tax Calculator on existing catalog slug `florida-sales-tax-calculator` (`FloridaSalesTaxCalculator`, catalog `6af46f0fa27d8d1d4e990028`). Screenshot-first (ADR-023): purchase amount (fixed USD) + ZIP; county picker when Census ZCTA is multi-county. State tax 6%; county discretionary surtax from FL DOR DR-15DSS CY 2026; ZIP→county from Census 2020 ZCTA→county (FL). Surtax base capped at $5,000 (single-item assumption). No FX. Sales Tax / NJ / Ohio / CA / MO siblings untouched. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped Florida Sales Tax Calculator on existing catalog slug `florida-sales-tax-calculator` (`FloridaSalesTaxCalculator`, catalog `6af46f0fa27d8d1d4e990028`). Screenshot-first (ADR-023): purchase amount (fixed USD) + ZIP; county picker when Census ZCTA is multi-county. State tax 6%; county discretionary surtax from FL DOR DR-15DSS CY 2026; ZIP→county from Census 2020 ZCTA→county (FL). Surtax base capped at $5,000 (single-item assumption). No FX. Sales Tax / NJ / Ohio / CA / MO siblings untouched. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Example:** $100 · ZIP 33101 (Miami-Dade, 1% surtax) → state **$6.00** · surtax **$1.00** · total tax **$7.00** · total **$107.00**.
 - **Important Files:** `frontend/src/tools/calculators/florida-sales-tax/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check in `calculation.test.ts`. Mongo activation via `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Accounting Profit Calculator
 
-- **Summary:** Shipped Accounting Profit Calculator on existing catalog slug `accounting-profit-calculator` (`AccountingProfitCalculator`, catalog `6af46f0fa27d8d1d4e990044`, preserved `nameKey` `accounting profit calculator`, pillar `6af451c0a27d8d1d4e98f97b`, subPillar null). Screenshot-first (ADR-023): total revenue FX; operation expenses FX; interest FX; depreciation FX; taxes FX; total explicit costs FX; accounting profit FX. Formulas: Explicit = OpEx + Interest + Depreciation + Taxes; Profit = Revenue − Explicit. OpEx must exclude separately entered interest/depreciation/taxes. Independent Phase 2 FX; dual `CURRENCY_CONVERSION_SLUGS`. Profit / Economic Profit siblings untouched. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped Accounting Profit Calculator on existing catalog slug `accounting-profit-calculator` (`AccountingProfitCalculator`, catalog `6af46f0fa27d8d1d4e990044`, preserved 
+ameKey` `accounting profit calculator`, pillar `6af451c0a27d8d1d4e98f97b`, subPillar null). Screenshot-first (ADR-023): total revenue FX; operation expenses FX; interest FX; depreciation FX; taxes FX; total explicit costs FX; accounting profit FX. Formulas: Explicit = OpEx + Interest + Depreciation + Taxes; Profit = Revenue − Explicit. OpEx must exclude separately entered interest/depreciation/taxes. Independent Phase 2 FX; dual `CURRENCY_CONVERSION_SLUGS`. Profit / Economic Profit siblings untouched. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Example:** Revenue 100,000 · OpEx 25,000 · Interest 12,000 · Depreciation 10,000 · Taxes 15,000 → explicit **62,000** · profit **38,000**.
 - **Important Files:** `frontend/src/tools/calculators/accounting-profit/*`, registry, sitemap, both `CURRENCY_CONVERSION_SLUGS`, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check in `calculation.test.ts`. Mongo activation via `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
@@ -5867,7 +6489,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Mortgage Refinance Calculator
 
-- **Summary:** Shipped Mortgage Refinance Calculator on existing catalog slug `mortgage-refinance-calculator` (`MortgageRefinanceCalculator`, catalog `6af46f0fa27d8d1d4e99001b`, preserved `nameKey` `mortgage refinance calculator`, pillar `6af451bfa27d8d1d4e98f972`). Screenshot-first (ADR-023): current mortgage (original amount, due date, term, rate, compounding) and refinance (new due date, term, rate, compounding, points, closing costs, cash in/out) with a current-vs-new payment summary, refinancing cost, monthly savings, and break-even. Nominal rates convert to an effective monthly rate; zero rate uses principal/months. Points and closing costs stay upfront (included in new total payments, not in principal). Positive cash out is extra principal; negative cash in reduces it. Break-even uses monthly payment savings versus upfront cost and reports when it never arrives. Independent Phase 2 FX on the three money fields; rates, points, dates, and terms never convert. Refinance / Car Refinance / Cash-Out Refinance siblings untouched. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped Mortgage Refinance Calculator on existing catalog slug `mortgage-refinance-calculator` (`MortgageRefinanceCalculator`, catalog `6af46f0fa27d8d1d4e99001b`, preserved 
+ameKey` `mortgage refinance calculator`, pillar `6af451bfa27d8d1d4e98f972`). Screenshot-first (ADR-023): current mortgage (original amount, due date, term, rate, compounding) and refinance (new due date, term, rate, compounding, points, closing costs, cash in/out) with a current-vs-new payment summary, refinancing cost, monthly savings, and break-even. Nominal rates convert to an effective monthly rate; zero rate uses principal/months. Points and closing costs stay upfront (included in new total payments, not in principal). Positive cash out is extra principal; negative cash in reduces it. Break-even uses monthly payment savings versus upfront cost and reports when it never arrives. Independent Phase 2 FX on the three money fields; rates, points, dates, and terms never convert. Refinance / Car Refinance / Cash-Out Refinance siblings untouched. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Example:** 300,000 · due 2021-09-02 · 30 years · 3.5% monthly vs due 2026-11-16 · 25 years · 2.5% · 1 point · costs 1,500 · cash out 2,500 → remaining ≈ **267,965.01** · new principal ≈ **270,465.01** · payments ≈ **1,347.13** vs **1,213.35** · refinancing cost ≈ **4,204.65** · break-even **32** months (2029-07-16).
 - **Important Files:** `frontend/src/tools/calculators/mortgage-refinance/*`, registry, sitemap, both FX slug lists, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check in `calculation.test.ts`. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits `749a9467` / `60a84848` / registration. Temporary files cleaned: YES.
@@ -5915,7 +6539,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Lease Calculator
 
-- **Summary:** Shipped Lease Calculator on existing catalog slug `lease-calculator` (`LeaseCalculator`, catalog `6af46f0fa27d8d1d4e99000e`, preserved `nameKey` `lease calculator`, pillar `6af451bea27d8d1d4e98f970`). Screenshot-first (ADR-023): product value FX; residual money or %; lease term yrs/mos; interest %/yr; optional down payment FX; results monthly payment / total payments / total interest / total cost to own with independent FX. Formulas: PMT from PV lease equation with residual; zero-rate `(P−D−R)/n`; total payments = D + PMT×n; interest = payments + R − P; cost to own = payments + R. Dual `CURRENCY_CONVERSION_SLUGS`; term/rate/percent never convert. Auto / Car / Commercial Lease siblings untouched. Activated via `tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped Lease Calculator on existing catalog slug `lease-calculator` (`LeaseCalculator`, catalog `6af46f0fa27d8d1d4e99000e`, preserved 
+ameKey` `lease calculator`, pillar `6af451bea27d8d1d4e98f970`). Screenshot-first (ADR-023): product value FX; residual money or %; lease term yrs/mos; interest %/yr; optional down payment FX; results monthly payment / total payments / total interest / total cost to own with independent FX. Formulas: PMT from PV lease equation with residual; zero-rate `(P−D−R)/n`; total payments = D + PMT×n; interest = payments + R − P; cost to own = payments + R. Dual `CURRENCY_CONVERSION_SLUGS`; term/rate/percent never convert. Auto / Car / Commercial Lease siblings untouched. Activated via `tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Example:** P 100,000 · R 40,000 · 3 yrs · 6% · no down → monthly ≈ **1,936.68** · cost to own ≈ **109,720.55**.
 - **Important Files:** `frontend/src/tools/calculators/lease/*`, registry, sitemap, both FX lists, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check in `calculation.test.ts`. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
@@ -5936,21 +6561,26 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add EV to Sales Calculator
 
-- **Summary:** Shipped EV to Sales Calculator on existing catalog slug `ev-to-sales-calculator-enterprise-value-to-sales` (`EvToSalesCalculator`, catalog `6af46f0fa27d8d1d4e990023`, preserved `nameKey`, pillar `6af451bfa27d8d1d4e98f974`, subPillar null). Screenshot-first (ADR-023): cash FX; market cap FX; total debt FX; minority interest FX (default 0); preferred shares FX (default 0); EV FX output; sales FX; EV/Sales dimensionless. Formulas: EV = Market Cap + Debt + Minority + Preferred − Cash; EV/Sales = EV ÷ Sales (sales > 0; zero sales → undefined). Dual `CURRENCY_CONVERSION_SLUGS`; ratio never converts. Enterprise Value / Price to Sales siblings untouched. Activated via `tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped EV to Sales Calculator on existing catalog slug `ev-to-sales-calculator-enterprise-value-to-sales` (`EvToSalesCalculator`, catalog `6af46f0fa27d8d1d4e990023`, preserved 
+ameKey`, pillar `6af451bfa27d8d1d4e98f974`, subPillar null). Screenshot-first (ADR-023): cash FX; market cap FX; total debt FX; minority interest FX (default 0); preferred shares FX (default 0); EV FX output; sales FX; EV/Sales dimensionless. Formulas: EV = Market Cap + Debt + Minority + Preferred − Cash; EV/Sales = EV ÷ Sales (sales > 0; zero sales → undefined). Dual `CURRENCY_CONVERSION_SLUGS`; ratio never converts. Enterprise Value / Price to Sales siblings untouched. Activated via `tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Example:** Cap 1,000,000 · Debt 200,000 · Cash 50,000 · Sales 500,000 → EV **1,150,000** · EV/Sales **2.3**.
 - **Important Files:** `frontend/src/tools/calculators/ev-to-sales/*`, registry, sitemap, both FX lists, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check in `calculation.test.ts`. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-19 — Add Annual Pay Calculator
 
-- **Summary:** Shipped Annual Pay Calculator on existing catalog slug `annual-pay-calculator` (`AnnualPayCalculator`, catalog `6af46f0fa27d8d1d4e990054`, preserved `nameKey` `annual pay calculator`, pillar/subPillar null). Screenshot-first (ADR-023): hours/week (40); weeks/year (0–52, default 52); hourly wage FX; annual pay FX; Net Salary flat tax % (default 12) → net hourly / net annual pay FX. Formulas reuse Yearly Wage engine: Annual Pay = Hourly × Hours × Weeks; Net Hourly = Hourly × (1 − Tax/100); Net Annual = Annual Pay × (1 − Tax/100). Flat tax simplified — not jurisdiction payroll. Dual `CURRENCY_CONVERSION_SLUGS`; hours/weeks/tax never convert. Annual Income / Annual Salary / Yearly Wage siblings untouched. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped Annual Pay Calculator on existing catalog slug `annual-pay-calculator` (`AnnualPayCalculator`, catalog `6af46f0fa27d8d1d4e990054`, preserved 
+ameKey` `annual pay calculator`, pillar/subPillar null). Screenshot-first (ADR-023): hours/week (40); weeks/year (0–52, default 52); hourly wage FX; annual pay FX; Net Salary flat tax % (default 12) → net hourly / net annual pay FX. Formulas reuse Yearly Wage engine: Annual Pay = Hourly × Hours × Weeks; Net Hourly = Hourly × (1 − Tax/100); Net Annual = Annual Pay × (1 − Tax/100). Flat tax simplified — not jurisdiction payroll. Dual `CURRENCY_CONVERSION_SLUGS`; hours/weeks/tax never convert. Annual Income / Annual Salary / Yearly Wage siblings untouched. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Example:** 500 PKR/hr · 40h · 52w · 12% → annual pay **1,040,000** · net hourly **440** · net annual **915,200**.
 - **Important Files:** `frontend/src/tools/calculators/annual-pay/*`, registry, sitemap, both FX slug lists, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed in `calculation.test.ts`. Mongo activation via `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-19 — Add AMT Calculator
 
-- **Summary:** Shipped AMT Calculator on existing catalog slug `amt-calculator` (`AmtCalculator`, catalog `6af46f0fa27d8d1d4e990052`, preserved `nameKey` `amt calculator`, pillar/subPillar null). Screenshot-first (ADR-023): Year 2022 (default) / 2023; AGI; non-deductible taxes; AMTI (suggested from AGI+non-deductible taxes or manual Form 6251 line-4 style override); filing status Single / Married jointly / Married separately; read-only taxable excess after exemption; tax credits default $0; results show tentative AMT after credits with supporting exemption / TMT figures. Fixed USD (no FX / not in `CURRENCY_CONVERSION_SLUGS`). Sources: Instructions for Form 6251 (2022) and (2023); Rev. Proc. 2021-45; Rev. Proc. 2022-38. Explicitly labels tentative AMT estimate — does not invent regular tax or claim additional AMT owed. Income Tax sibling untouched. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped AMT Calculator on existing catalog slug `amt-calculator` (`AmtCalculator`, catalog `6af46f0fa27d8d1d4e990052`, preserved 
+ameKey` `amt calculator`, pillar/subPillar null). Screenshot-first (ADR-023): Year 2022 (default) / 2023; AGI; non-deductible taxes; AMTI (suggested from AGI+non-deductible taxes or manual Form 6251 line-4 style override); filing status Single / Married jointly / Married separately; read-only taxable excess after exemption; tax credits default $0; results show tentative AMT after credits with supporting exemption / TMT figures. Fixed USD (no FX / not in `CURRENCY_CONVERSION_SLUGS`). Sources: Instructions for Form 6251 (2022) and (2023); Rev. Proc. 2021-45; Rev. Proc. 2022-38. Explicitly labels tentative AMT estimate — does not invent regular tax or claim additional AMT owed. Income Tax sibling untouched. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Example:** 2022 single · AMTI 200,000 · credits 0 → taxable excess **124,100** · tentative AMT **32,266**.
 - **Important Files:** `frontend/src/tools/calculators/amt/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed in `calculation.test.ts`. Mongo activation via `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
@@ -5964,28 +6594,36 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Wedding Budget Calculator
 
-- **Summary:** Shipped Wedding Budget Calculator on existing catalog slug `wedding-budget-calculator` (`WeddingBudgetCalculator`, catalog `6af46f0fa27d8d1d4e99004d`, preserved `nameKey` `wedding budget calculator`, pillar `6af451c0a27d8d1d4e98f97d`). Screenshot-first (ADR-023): planned budget FX; guests (default 100); bride & groom; subcontractors; venue/food/drinks; ceremony; transportation/accommodation; add/remove custom expenses; section totals; total average cost per guest; wedding budget balance with under/balanced/over messaging. Formulas: section sum; grand total = section totals + custom; per guest = total/guests; balance = planned − total. Independent Phase 2 FX on every money field (normalize into planned-budget currency); guests never convert. Dual `CURRENCY_CONVERSION_SLUGS`. Budget Calculator / Business Budget siblings untouched. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped Wedding Budget Calculator on existing catalog slug `wedding-budget-calculator` (`WeddingBudgetCalculator`, catalog `6af46f0fa27d8d1d4e99004d`, preserved 
+ameKey` `wedding budget calculator`, pillar `6af451c0a27d8d1d4e98f97d`). Screenshot-first (ADR-023): planned budget FX; guests (default 100); bride & groom; subcontractors; venue/food/drinks; ceremony; transportation/accommodation; add/remove custom expenses; section totals; total average cost per guest; wedding budget balance with under/balanced/over messaging. Formulas: section sum; grand total = section totals + custom; per guest = total/guests; balance = planned − total. Independent Phase 2 FX on every money field (normalize into planned-budget currency); guests never convert. Dual `CURRENCY_CONVERSION_SLUGS`. Budget Calculator / Business Budget siblings untouched. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Example:** Planned 100,000 · 100 guests · total expenses 120,000 → per guest **1,200** · balance **−20,000** (over budget).
 - **Important Files:** `frontend/src/tools/calculators/wedding-budget/*`, registry, sitemap, both `CURRENCY_CONVERSION_SLUGS`, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed in `calculation.test.ts`. Mongo activation via `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-19 — Add Stimulus Check Calculator (EIP1 / CARES)
 
-- **Summary:** Shipped Stimulus Check Calculator on existing catalog slug `stimulus-check-calculator` (`StimulusCheckCalculator`, catalog `6af46f0fa27d8d1d4e99004e`, preserved `nameKey` `stimulus check calculator`, pillar `6af451c1a27d8d1d4e98f97e`). Screenshot-first (ADR-023): US residency/SSN eligibility copy; filed 2019 taxes Yes/No; filing status Single/Married/HoH; kids; 2019 AGI USD; estimated historical payment. Fixed USD (no FX / not in `CURRENCY_CONVERSION_SLUGS`). Identified as first Economic Impact Payment (EIP1) under CARES Act / I.R.C. §6428: $1,200 / $2,400 + $500×kids under 17; 5% phase-out above $75k / $112.5k / $150k. Sources: 26 U.S.C. §6428, CRS IN11355, IRS EIP overview, P.L. 116-136. Second/third/proposal stimulus siblings untouched. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped Stimulus Check Calculator on existing catalog slug `stimulus-check-calculator` (`StimulusCheckCalculator`, catalog `6af46f0fa27d8d1d4e99004e`, preserved 
+ameKey` `stimulus check calculator`, pillar `6af451c1a27d8d1d4e98f97e`). Screenshot-first (ADR-023): US residency/SSN eligibility copy; filed 2019 taxes Yes/No; filing status Single/Married/HoH; kids; 2019 AGI USD; estimated historical payment. Fixed USD (no FX / not in `CURRENCY_CONVERSION_SLUGS`). Identified as first Economic Impact Payment (EIP1) under CARES Act / I.R.C. §6428: $1,200 / $2,400 + $500×kids under 17; 5% phase-out above $75k / $112.5k / $150k. Sources: 26 U.S.C. §6428, CRS IN11355, IRS EIP overview, P.L. 116-136. Second/third/proposal stimulus siblings untouched. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Example:** Single · 0 kids · AGI 75,000 → **$1,200**; AGI 87,000 → **$600**; married · 2 kids · AGI 150,000 → **$3,400**.
 - **Important Files:** `frontend/src/tools/calculators/stimulus-check/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check in `calculation.test.ts`. Mongo activation via `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-19 — Add Yearly Wage Calculator
 
-- **Summary:** Shipped Yearly Wage Calculator on existing catalog slug `yearly-wage-calculator` (`YearlyWageCalculator`, catalog `6af46f0fa27d8d1d4e99004a`, preserved `nameKey` `yearly wage calculator`, pillar `6af451c0a27d8d1d4e98f97c`, subPillar null). Screenshot-first (ADR-023): hours/week (40); weeks/year (0–52, default 52); hourly wage FX; yearly wage FX output; Net Salary flat tax % (default 12), net hourly FX, net yearly FX. Formulas: Yearly = Hourly × Hours × Weeks; Net Hourly = Hourly × (1 − Tax/100); Net Yearly = Yearly × (1 − Tax/100). Flat tax labeled simplified — not jurisdiction payroll. Dual `CURRENCY_CONVERSION_SLUGS`; hours/weeks/tax never convert. Annual Salary / Hourly Wage / Wage to Salary siblings untouched. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped Yearly Wage Calculator on existing catalog slug `yearly-wage-calculator` (`YearlyWageCalculator`, catalog `6af46f0fa27d8d1d4e99004a`, preserved 
+ameKey` `yearly wage calculator`, pillar `6af451c0a27d8d1d4e98f97c`, subPillar null). Screenshot-first (ADR-023): hours/week (40); weeks/year (0–52, default 52); hourly wage FX; yearly wage FX output; Net Salary flat tax % (default 12), net hourly FX, net yearly FX. Formulas: Yearly = Hourly × Hours × Weeks; Net Hourly = Hourly × (1 − Tax/100); Net Yearly = Yearly × (1 − Tax/100). Flat tax labeled simplified — not jurisdiction payroll. Dual `CURRENCY_CONVERSION_SLUGS`; hours/weeks/tax never convert. Annual Salary / Hourly Wage / Wage to Salary siblings untouched. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Example:** 500 PKR/hr · 40h · 52w · 12% tax → yearly **1,040,000** · net hourly **440** · net yearly **915,200**.
 - **Important Files:** `frontend/src/tools/calculators/yearly-wage/*`, registry, sitemap, both FX slug lists, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed in `calculation.test.ts`. Mongo activation via `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-19 — Add Adjusted Gross Income (AGI) Calculator
 
-- **Summary:** Shipped AGI Calculator on existing catalog slug `adjusted-gross-income-agi-calculator` (`AdjustedGrossIncomeCalculator`, catalog `6af46f0fa27d8d1d4e990050`, preserved `nameKey` `adjusted gross income (agi) calculator`, pillar null). Screenshot-first (ADR-023): Gross income + Deductions (show-more) + Results; independent FX. Tax Year **2025** Schedule 1 adjustments with IRS caps/phaseouts (Pub. 590-A, 969, 970). Dual `CURRENCY_CONVERSION_SLUGS`. Income Tax / MAGI siblings untouched. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped AGI Calculator on existing catalog slug `adjusted-gross-income-agi-calculator` (`AdjustedGrossIncomeCalculator`, catalog `6af46f0fa27d8d1d4e990050`, preserved 
+ameKey` `adjusted gross income (agi) calculator`, pillar null). Screenshot-first (ADR-023): Gross income + Deductions (show-more) + Results; independent FX. Tax Year **2025** Schedule 1 adjustments with IRS caps/phaseouts (Pub. 590-A, 969, 970). Dual `CURRENCY_CONVERSION_SLUGS`. Income Tax / MAGI siblings untouched. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Formulas:** Gross = sum of income (capital loss limited); Adjustments = eligible Schedule 1 items; AGI = Gross − Adjustments. Thresholds applied in USD after FX.
 - **Example:** Single · wages $80,000 · IRA $7,000 → AGI **$73,000**.
 - **Important Files:** `frontend/src/tools/calculators/adjusted-gross-income/*`, registry, sitemap, FX slug lists, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -5993,83 +6631,105 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Hourly Wage Calculator
 
-- **Summary:** Shipped Hourly Wage Calculator on existing catalog slug `hourly-wage-calculator` (`HourlyWageCalculator`, catalog `6af46f0fa27d8d1d4e990048`, pillar `6af451c0a27d8d1d4e98f97c`). Screenshot-first (ADR-023): Hourly wage FX + Hours/week (default 40); Salary for time frames — Per second, Per minute, Daily, Weekly, Biweekly, Monthly, Annual (each independent FX). Formulas: Per second = H/3600; Per minute = H/60; Daily = H×W/5; Weekly = H×W; Biweekly = H×W×2; Monthly = H×W×52/12; Annual = H×W×52. Assumptions: 5 working days/week, 52 paid weeks/year. H≥0, W>0; zero hourly allowed. Hours never FX-convert. Wage / Hourly to Annual / Hourly to Salary - Wage siblings untouched. Activated via `npm run tool:assign` with `--set-active` (**indexable** preserved false).
+- **Summary:** Shipped Hourly Wage Calculator on existing catalog slug `hourly-wage-calculator` (`HourlyWageCalculator`, catalog `6af46f0fa27d8d1d4e990048`, pillar `6af451c0a27d8d1d4e98f97c`). Screenshot-first (ADR-023): Hourly wage FX + Hours/week (default 40); Salary for time frames — Per second, Per minute, Daily, Weekly, Biweekly, Monthly, Annual (each independent FX). Formulas: Per second = H/3600; Per minute = H/60; Daily = H×W/5; Weekly = H×W; Biweekly = H×W×2; Monthly = H×W×52/12; Annual = H×W×52. Assumptions: 5 working days/week, 52 paid weeks/year. H≥0, W>0; zero hourly allowed. Hours never FX-convert. Wage / Hourly to Annual / Hourly to Salary - Wage siblings untouched. Activated via 
+pm run tool:assign` with `--set-active` (**indexable** preserved false).
 - **Example:** Hourly 500 · 40h → weekly **20,000** · annual **1,040,000** · daily **4,000** · biweekly **40,000**.
 - **Important Files:** `frontend/src/tools/calculators/hourly-wage/*`, registry, sitemap, both `CURRENCY_CONVERSION_SLUGS`, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed in `calculation.test.ts`. Mongo activation via `tool:assign`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-19 — Add Wage to Salary Calculator
 
-- **Summary:** Shipped Wage to Salary Calculator on existing catalog slug `wage-to-salary-calculator` (`WageToSalaryCalculator`, catalog `6af46f0fa27d8d1d4e990049`, preserved `nameKey` `wage to salary calculator`, pillar `6af451c0a27d8d1d4e98f97c`). Screenshot-first (ADR-023): hourly/daily/weekly wage FX (last-edited authoritative); hours/week (40); days/week (5); monthly + yearly salary FX. Formulas: Weekly from source; Yearly = Weekly×52; Monthly = Weekly×52/12. Dual `CURRENCY_CONVERSION_SLUGS`; hours/days never convert. Wage / Hourly Wage / Yearly Wage / Salary to Hourly / Hourly to Salary siblings untouched. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped Wage to Salary Calculator on existing catalog slug `wage-to-salary-calculator` (`WageToSalaryCalculator`, catalog `6af46f0fa27d8d1d4e990049`, preserved 
+ameKey` `wage to salary calculator`, pillar `6af451c0a27d8d1d4e98f97c`). Screenshot-first (ADR-023): hourly/daily/weekly wage FX (last-edited authoritative); hours/week (40); days/week (5); monthly + yearly salary FX. Formulas: Weekly from source; Yearly = Weekly×52; Monthly = Weekly×52/12. Dual `CURRENCY_CONVERSION_SLUGS`; hours/days never convert. Wage / Hourly Wage / Yearly Wage / Salary to Hourly / Hourly to Salary siblings untouched. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Example:** 500 PKR/hr · 40h · 5d → weekly **20,000** · yearly **1,040,000** · monthly ≈ **86,666.67**.
 - **Important Files:** `frontend/src/tools/calculators/wage-to-salary/*`, registry, sitemap, both FX slug lists, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed in `calculation.test.ts`. Mongo activation via `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-19 — Add Net Profit Margin Calculator
 
-- **Summary:** Shipped Net Profit Margin Calculator on existing catalog slug `net-profit-margin-calculator` (`NetProfitMarginCalculator`, catalog `6af46f0fa27d8d1d4e990046`, preserved `nameKey` `net profit margin calculator`, pillar `6af451c0a27d8d1d4e98f97b`). Screenshot-first (ADR-023): Net profit FX; Total revenues FX; Net profit margin % output. Formula (Net Profit / Total Revenues) × 100. Independent Phase 2 FX; normalize net profit into revenues currency before dividing; margin % never converts. Allow negative profit/margin and zero profit → 0%; require revenues > 0. Distinct from Gross / Operating Margin / Profit Calculator. Dual `CURRENCY_CONVERSION_SLUGS`. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped Net Profit Margin Calculator on existing catalog slug 
+et-profit-margin-calculator` (`NetProfitMarginCalculator`, catalog `6af46f0fa27d8d1d4e990046`, preserved 
+ameKey` 
+et profit margin calculator`, pillar `6af451c0a27d8d1d4e98f97b`). Screenshot-first (ADR-023): Net profit FX; Total revenues FX; Net profit margin % output. Formula (Net Profit / Total Revenues) × 100. Independent Phase 2 FX; normalize net profit into revenues currency before dividing; margin % never converts. Allow negative profit/margin and zero profit → 0%; require revenues > 0. Distinct from Gross / Operating Margin / Profit Calculator. Dual `CURRENCY_CONVERSION_SLUGS`. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Example:** Net profit 25,000 · revenues 100,000 → margin **25.00%**.
 - **Important Files:** `frontend/src/tools/calculators/net-profit-margin/*`, registry, sitemap, both FX slug lists, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed in `calculation.test.ts`. Mongo activation via `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-19 — Add Income Tax Calculator (US federal)
 
-- **Summary:** Shipped US federal Income Tax Calculator on existing catalog slug `income-tax-calculator` (`IncomeTaxCalculator`, catalog `6af46f0fa27d8d1d4e99003f`, preserved `nameKey` `income tax calculator`, pillar `6af451c0a27d8d1d4e98f97a`). Screenshot-first (ADR-023): filing status; young/other dependents; tax year 2025/2026; age; W-2 wages + federal/state/local withheld; SE yes/no (no SE amount); SS/interest/ordinary+qualified dividends/passive/STCG/LTCG/other; state+local rate %; tips/OT/car interest/IRA/RE tax/mortgage/charity/student loan/childcare/college×4/other deductibles; Calculate/Clear. Results: total income, AGI, deductions (std vs itemized), taxable income, tax before credits, applied credits, final federal tax, federal withholding, refund/owed, effective rate. Fixed USD (no FX / not in `CURRENCY_CONVERSION_SLUGS`). Year-specific parameters from Rev. Proc. 2024-40, Rev. Proc. 2025-32 / IR-2025-103, OBBBA (P.L. 119-21) CTC $2,200 / SALT $40k / Schedule 1-A tips·OT·car, Pub. 915 SS worksheet, Sch. 8812 / Form 2441 / Form 8863. Educational estimate with disclosed exclusions (AMT, NIIT, SE tax, QBI, etc.). Pakistan / Philippines / Australia siblings untouched. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped US federal Income Tax Calculator on existing catalog slug `income-tax-calculator` (`IncomeTaxCalculator`, catalog `6af46f0fa27d8d1d4e99003f`, preserved 
+ameKey` `income tax calculator`, pillar `6af451c0a27d8d1d4e98f97a`). Screenshot-first (ADR-023): filing status; young/other dependents; tax year 2025/2026; age; W-2 wages + federal/state/local withheld; SE yes/no (no SE amount); SS/interest/ordinary+qualified dividends/passive/STCG/LTCG/other; state+local rate %; tips/OT/car interest/IRA/RE tax/mortgage/charity/student loan/childcare/college×4/other deductibles; Calculate/Clear. Results: total income, AGI, deductions (std vs itemized), taxable income, tax before credits, applied credits, final federal tax, federal withholding, refund/owed, effective rate. Fixed USD (no FX / not in `CURRENCY_CONVERSION_SLUGS`). Year-specific parameters from Rev. Proc. 2024-40, Rev. Proc. 2025-32 / IR-2025-103, OBBBA (P.L. 119-21) CTC $2,200 / SALT $40k / Schedule 1-A tips·OT·car, Pub. 915 SS worksheet, Sch. 8812 / Form 2441 / Form 8863. Educational estimate with disclosed exclusions (AMT, NIIT, SE tax, QBI, etc.). Pakistan / Philippines / Australia siblings untouched. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Example:** Single · TY 2025 · $80,000 wages · $9,000 federal withheld → std ded **$15,750** · taxable **$64,250** · tax ≈ **$9,049** → small tax owed.
 - **Important Files:** `frontend/src/tools/calculators/income-tax/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed in `calculation.test.ts`. Mongo activation via `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-19 — Add Wage Calculator
 
-- **Summary:** Shipped Wage Calculator on existing catalog slug `wage-calculator` (`WageCalculator`, catalog `6af46f0fa27d8d1d4e990047`, pillar `6af451c0a27d8d1d4e98f97c`). Screenshot-first (ADR-023): Hourly wage FX + Hours/week (default 40); Salary for time frames — Per second, Per minute, Daily, Weekly, Biweekly, Monthly, Annual (each independent FX). Any one wage field is last-edited authoritative. Formulas: Weekly = Hourly × Hours; Annual = Weekly × 52; Monthly = Annual/12; Biweekly = Weekly × 2; Daily = Weekly/5; Per minute = Hourly/60; Per second = Hourly/3600. Hours never FX-convert. Salary to Hourly / Hourly to Salary - Wage / Annual Salary per Hour siblings untouched. Activated via `npm run tool:assign` with `--set-active --set-indexable`.
+- **Summary:** Shipped Wage Calculator on existing catalog slug `wage-calculator` (`WageCalculator`, catalog `6af46f0fa27d8d1d4e990047`, pillar `6af451c0a27d8d1d4e98f97c`). Screenshot-first (ADR-023): Hourly wage FX + Hours/week (default 40); Salary for time frames — Per second, Per minute, Daily, Weekly, Biweekly, Monthly, Annual (each independent FX). Any one wage field is last-edited authoritative. Formulas: Weekly = Hourly × Hours; Annual = Weekly × 52; Monthly = Annual/12; Biweekly = Weekly × 2; Daily = Weekly/5; Per minute = Hourly/60; Per second = Hourly/3600. Hours never FX-convert. Salary to Hourly / Hourly to Salary - Wage / Annual Salary per Hour siblings untouched. Activated via 
+pm run tool:assign` with `--set-active --set-indexable`.
 - **Example:** Hourly 500 · 40h → weekly **20,000** · annual **1,040,000** · daily **4,000** · biweekly **40,000**.
 - **Important Files:** `frontend/src/tools/calculators/wage/*`, registry, sitemap, both `CURRENCY_CONVERSION_SLUGS`, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed in `calculation.test.ts`. Mongo activation via `tool:assign`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-19 — Add Accounting Profit Calculator
 
-- **Summary:** Shipped Accounting Profit Calculator on existing catalog slug `accounting-profit-calculator` (`AccountingProfitCalculator`, catalog `6af46f0fa27d8d1d4e990044`, preserved `nameKey` `accounting profit calculator`, pillar `6af451c0a27d8d1d4e98f97b`, subPillar null). Screenshot-first (ADR-023): total revenue FX; operation expenses FX; interest FX; depreciation FX; taxes FX; total explicit costs FX; accounting profit FX. Formulas: Explicit = OpEx + Interest + Depreciation + Taxes; Profit = Revenue − Explicit. OpEx must exclude separately entered interest/depreciation/taxes. Independent Phase 2 FX; dual `CURRENCY_CONVERSION_SLUGS`. Profit / Economic Profit siblings untouched. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped Accounting Profit Calculator on existing catalog slug `accounting-profit-calculator` (`AccountingProfitCalculator`, catalog `6af46f0fa27d8d1d4e990044`, preserved 
+ameKey` `accounting profit calculator`, pillar `6af451c0a27d8d1d4e98f97b`, subPillar null). Screenshot-first (ADR-023): total revenue FX; operation expenses FX; interest FX; depreciation FX; taxes FX; total explicit costs FX; accounting profit FX. Formulas: Explicit = OpEx + Interest + Depreciation + Taxes; Profit = Revenue − Explicit. OpEx must exclude separately entered interest/depreciation/taxes. Independent Phase 2 FX; dual `CURRENCY_CONVERSION_SLUGS`. Profit / Economic Profit siblings untouched. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Example:** Revenue 100,000 · OpEx 25,000 · Interest 12,000 · Depreciation 10,000 · Taxes 15,000 → explicit **62,000** · profit **38,000**.
 - **Important Files:** `frontend/src/tools/calculators/accounting-profit/*`, registry, sitemap, both `CURRENCY_CONVERSION_SLUGS`, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check in `calculation.test.ts`. Mongo activation via `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-19 — Add Income Tax Philippines Calculator
 
-- **Summary:** Shipped Income Tax Philippines Calculator on existing catalog slug `income-tax-philippines-calculator` (`IncomeTaxCalculatorPhilippines`, catalog `6af46f0fa27d8d1d4e990042`, preserved pillar `6af451c0a27d8d1d4e98f97a`). Screenshot-first (ADR-023): Salary overview (Employed/Self-employed + monthly ₱); employed/self-employed contribution section (SSS, PhilHealth, Pag-IBIG, total); deductions (taxable income, withholding/estimated tax, net after tax, total deductions, net after deductions). Fixed PHP — no currency dropdown / no FX. CY 2025 sources: BIR TRAIN 2023+ monthly withholding + annual graduated (RMC 34-2025); SSS CI 2024-006/008; PhilHealth PA 2025-0002; Pag-IBIG Circular 460. Employer shares excluded. Self-employed uses member-paid contributions + graduated÷12 (not payroll withholding). Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped Income Tax Philippines Calculator on existing catalog slug `income-tax-philippines-calculator` (`IncomeTaxCalculatorPhilippines`, catalog `6af46f0fa27d8d1d4e990042`, preserved pillar `6af451c0a27d8d1d4e98f97a`). Screenshot-first (ADR-023): Salary overview (Employed/Self-employed + monthly ₱); employed/self-employed contribution section (SSS, PhilHealth, Pag-IBIG, total); deductions (taxable income, withholding/estimated tax, net after tax, total deductions, net after deductions). Fixed PHP — no currency dropdown / no FX. CY 2025 sources: BIR TRAIN 2023+ monthly withholding + annual graduated (RMC 34-2025); SSS CI 2024-006/008; PhilHealth PA 2025-0002; Pag-IBIG Circular 460. Employer shares excluded. Self-employed uses member-paid contributions + graduated÷12 (not payroll withholding). Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Example:** Employed ₱25,000/mo → SSS **1,250** · PhilHealth **625** · Pag-IBIG **200** · contributions **2,075** · taxable **22,925** · withholding ≈ **313.80**.
 - **Important Files:** `frontend/src/tools/calculators/philippines-income-tax/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed in `calculation.test.ts`. Mongo activation via `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-19 — Add Economic Profit Calculator
 
-- **Summary:** Shipped Economic Profit Calculator on existing catalog slug `economic-profit-calculator` (`EconomicProfitCalculator`, catalog `6af46f0fa27d8d1d4e990045`, preserved `nameKey` `economic profit calculator`, pillar `6af451c0a27d8d1d4e98f97b`, subPillar null). Screenshot-first (ADR-023): total revenue FX; explicit costs FX; implicit costs FX; economic profit FX. Formula: Economic Profit = Total Revenue − Explicit Costs − Implicit Costs. Independent Phase 2 FX; dual `CURRENCY_CONVERSION_SLUGS`. Distinguishes economic vs accounting profit. Profit / Accounting Profit siblings untouched. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped Economic Profit Calculator on existing catalog slug `economic-profit-calculator` (`EconomicProfitCalculator`, catalog `6af46f0fa27d8d1d4e990045`, preserved 
+ameKey` `economic profit calculator`, pillar `6af451c0a27d8d1d4e98f97b`, subPillar null). Screenshot-first (ADR-023): total revenue FX; explicit costs FX; implicit costs FX; economic profit FX. Formula: Economic Profit = Total Revenue − Explicit Costs − Implicit Costs. Independent Phase 2 FX; dual `CURRENCY_CONVERSION_SLUGS`. Distinguishes economic vs accounting profit. Profit / Accounting Profit siblings untouched. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Example:** Revenue 100,000 · Explicit 40,000 · Implicit 25,000 → economic profit **35,000**.
 - **Important Files:** `frontend/src/tools/calculators/economic-profit/*`, registry, sitemap, both `CURRENCY_CONVERSION_SLUGS`, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check in `calculation.test.ts`. Mongo activation via `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-19 — Add Profit Calculator
 
-- **Summary:** Shipped Profit Calculator on existing catalog slug `profit-calculator` (`ProfitCalculator`, catalog `6af46f0fa27d8d1d4e990043`, preserved `nameKey` `profit calculator`). Screenshot-first (ADR-023): Buying cost (cost FX + per units) + Selling price (price FX + per units) + Profit (quantity, discount %, total cost / revenue / total profit FX outputs). Formulas: UnitCost=C/Cq; UnitPrice=P/Pq; TotalCost=UnitCost×Q; Revenue=UnitPrice×Q×(1−D/100); Profit=Revenue−TotalCost. Independent Phase 2 FX; unit counts and discount % never convert. Margin / Contribution Margin / Gross Profit siblings untouched. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped Profit Calculator on existing catalog slug `profit-calculator` (`ProfitCalculator`, catalog `6af46f0fa27d8d1d4e990043`, preserved 
+ameKey` `profit calculator`). Screenshot-first (ADR-023): Buying cost (cost FX + per units) + Selling price (price FX + per units) + Profit (quantity, discount %, total cost / revenue / total profit FX outputs). Formulas: UnitCost=C/Cq; UnitPrice=P/Pq; TotalCost=UnitCost×Q; Revenue=UnitPrice×Q×(1−D/100); Profit=Revenue−TotalCost. Independent Phase 2 FX; unit counts and discount % never convert. Margin / Contribution Margin / Gross Profit siblings untouched. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Example:** Cost 100/1 · Price 150/1 · Qty 10 · Discount 10% → total cost **1,000** · revenue **1,350** · profit **350**.
 - **Important Files:** `frontend/src/tools/calculators/profit/*`, registry, sitemap, both `CURRENCY_CONVERSION_SLUGS`, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check in `calculation.test.ts` (not run this session per queue rules). Mongo activation via `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-19 — Add Income Tax Cuts Calculator - Australia Federal Budget 2020/21
 
-- **Summary:** Shipped historical unavailable notice on existing catalog slug `income-tax-cuts-calculator-australia-federal-budget-202021` (`AustraliaFederalBudgetTaxCutsCalculator`, catalog `6af46f0fa27d8d1d4e990041`, preserved `nameKey` `income tax cuts calculator - australia federal budget 2020/21`, pillar `6af451c0a27d8d1d4e98f97a`). Screenshot-first (ADR-023): unavailable card; GST Calculator link to verified slug `gst-calculator` (GST module still undeveloped/inactive); Share/Reload/Clear(disabled)/feedback. No tax brackets, refunds, or FX. Distinguishes Budget 2020/21 proposals from enacted ATO-administered legislation. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped historical unavailable notice on existing catalog slug `income-tax-cuts-calculator-australia-federal-budget-202021` (`AustraliaFederalBudgetTaxCutsCalculator`, catalog `6af46f0fa27d8d1d4e990041`, preserved 
+ameKey` `income tax cuts calculator - australia federal budget 2020/21`, pillar `6af451c0a27d8d1d4e98f97a`). Screenshot-first (ADR-023): unavailable card; GST Calculator link to verified slug `gst-calculator` (GST module still undeveloped/inactive); Share/Reload/Clear(disabled)/feedback. No tax brackets, refunds, or FX. Distinguishes Budget 2020/21 proposals from enacted ATO-administered legislation. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Important Files:** `frontend/src/tools/calculators/australia-federal-budget-tax-cuts/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed in `calculation.test.ts`. Mongo activation via `tool:assign` without `--set-indexable`. Three ADR-019 commits (`be353d43` UI, `a4f07045` GST nav/actions, registration/Brain cleanup). Temporary files cleaned: YES.
 
 ### 2026-11-19 — Add Price to Cash Flow Ratio Calculator
 
-- **Summary:** Shipped Price to Cash Flow Ratio Calculator on existing catalog slug `price-to-cash-flow-ratio-calculator` (`PriceToCashFlowRatioCalculator`, catalog `6af46f0fa27d8d1d4e99003a`, pillar `6af451c0a27d8d1d4e98f978`). Screenshot-first (ADR-023): Cash flow FX; shares outstanding; cash flow per share FX; price per share FX; P/CF ratio as dimensionless `x`. Formulas CFPS = CF/Shares; P/CF = Price/CFPS. Zero CFPS → undefined (not Infinity); negative CF allowed with valuation note. Independent Phase 2 FX; shares and ratio never convert. OCF / Cash Flow to Debt / Cash Ratio siblings untouched. Activated via `npm run tool:assign` with `--set-active --set-indexable`.
+- **Summary:** Shipped Price to Cash Flow Ratio Calculator on existing catalog slug `price-to-cash-flow-ratio-calculator` (`PriceToCashFlowRatioCalculator`, catalog `6af46f0fa27d8d1d4e99003a`, pillar `6af451c0a27d8d1d4e98f978`). Screenshot-first (ADR-023): Cash flow FX; shares outstanding; cash flow per share FX; price per share FX; P/CF ratio as dimensionless `x`. Formulas CFPS = CF/Shares; P/CF = Price/CFPS. Zero CFPS → undefined (not Infinity); negative CF allowed with valuation note. Independent Phase 2 FX; shares and ratio never convert. OCF / Cash Flow to Debt / Cash Ratio siblings untouched. Activated via 
+pm run tool:assign` with `--set-active --set-indexable`.
 - **Example:** CF 10,000,000 · 1,000,000 shares · price 150 → CFPS **10** · P/CF **15×**.
 - **Important Files:** `frontend/src/tools/calculators/price-to-cash-flow-ratio/*`, registry, sitemap, both `CURRENCY_CONVERSION_SLUGS`, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed in `calculation.test.ts`. Mongo activation via `tool:assign`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-19 — Add Income Tax Calculator Pakistan
 
-- **Summary:** Shipped Income Tax Calculator Pakistan on existing catalog slug `income-tax-calculator-pakistan` (`IncomeTaxCalculatorPakistan`, catalog `6af46f0fa27d8d1d4e990040`, preserved `nameKey` `income tax calculator pakistan`, pillar `6af451c0a27d8d1d4e98f97a`). Screenshot-first (ADR-023): Monthly income Rs. (default 0) → Monthly tax, Monthly income after tax, Yearly income, Yearly tax with alternating result rows; Share/Reload/Clear/feedback. Fixed PKR (no FX / not in `CURRENCY_CONVERSION_SLUGS`). Verified FBR Tax Year **2027** salaried progressive slabs from Finance Act, 2026 (First Schedule Part I Division I clause (2); Gazette Extra. 26 June 2026) and FBR Circular No. 02 of 2026-27; salaried section 4AB surcharge withdrawn. Income Tax / Philippines / Australia siblings untouched. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped Income Tax Calculator Pakistan on existing catalog slug `income-tax-calculator-pakistan` (`IncomeTaxCalculatorPakistan`, catalog `6af46f0fa27d8d1d4e990040`, preserved 
+ameKey` `income tax calculator pakistan`, pillar `6af451c0a27d8d1d4e98f97a`). Screenshot-first (ADR-023): Monthly income Rs. (default 0) → Monthly tax, Monthly income after tax, Yearly income, Yearly tax with alternating result rows; Share/Reload/Clear/feedback. Fixed PKR (no FX / not in `CURRENCY_CONVERSION_SLUGS`). Verified FBR Tax Year **2027** salaried progressive slabs from Finance Act, 2026 (First Schedule Part I Division I clause (2); Gazette Extra. 26 June 2026) and FBR Circular No. 02 of 2026-27; salaried section 4AB surcharge withdrawn. Income Tax / Philippines / Australia siblings untouched. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Formulas:** Annual = Monthly × 12; Yearly Tax = progressive FBR salary table; Monthly Tax = Yearly Tax ÷ 12; After-tax = Monthly − Monthly Tax.
 - **Example:** 100,000 Rs./mo → annual 1,200,000 → yearly tax **6,000** → monthly tax **500** → after-tax **99,500**.
 - **Important Files:** `frontend/src/tools/calculators/pakistan-income-tax/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6077,20 +6737,26 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Unemployment Benefit Calculator - HEALS Act vs. HEROES Act
 
-- **Summary:** Shipped historical informational page on existing catalog slug `unemployment-benefit-calculator-heals-act-vs-heroes-act` (`HealsHeroesUnemploymentBenefitCalculator`, catalog `6af46f0fa27d8d1d4e990035`, preserved `nameKey` `unemployment benefit calculator - heals act vs. heroes act`). Screenshot-first (ADR-023): no benefit inputs or payout estimates. Clarifies HEALS and HEROES were 2020 legislative proposals — not active claim programs. Links to live Annual Salary Calculator (`/tools/annual-salary-calculator`) because catalog `annual-income-calculator` is undeveloped. No FX / not in `CURRENCY_CONVERSION_SLUGS`. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped historical informational page on existing catalog slug `unemployment-benefit-calculator-heals-act-vs-heroes-act` (`HealsHeroesUnemploymentBenefitCalculator`, catalog `6af46f0fa27d8d1d4e990035`, preserved 
+ameKey` `unemployment benefit calculator - heals act vs. heroes act`). Screenshot-first (ADR-023): no benefit inputs or payout estimates. Clarifies HEALS and HEROES were 2020 legislative proposals — not active claim programs. Links to live Annual Salary Calculator (`/tools/annual-salary-calculator`) because catalog `annual-income-calculator` is undeveloped. No FX / not in `CURRENCY_CONVERSION_SLUGS`. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Important Files:** `frontend/src/tools/calculators/heals-heroes-unemployment-benefit/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed in `calculation.test.ts`. Mongo activation via `tool:assign` without `--set-indexable`. Local commits only (no push). Temporary files cleaned: YES.
 
 ### 2026-11-19 — Add Quiz: Car Depreciation Calculator
 
-- **Summary:** Shipped Quiz: Car Depreciation Calculator on existing catalog slug `quiz-car-depreciation-calculator` (`QuizCarDepreciationCalculator`, catalog `6af46f0fa27d8d1d4e99003e`, preserved `nameKey` `quiz: car depreciation calculator`, pillar `6af451c0a27d8d1d4e98f979`). Screenshot-first (ADR-023): “Quiz: The Downward Drive” — five MCQs; “Show answers and explanations as I go” progressive reveal; score `/5` after all answered; Share/Reload/Clear/feedback. Correct answers: 9% · 5 years · False · Depreciation · $12,000 (40%). Fixed USD teaching model; no FX; not in `CURRENCY_CONVERSION_SLUGS`. Reused Dividend Quiz patterns; Car Depreciation Calculator linked from guide. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped Quiz: Car Depreciation Calculator on existing catalog slug `quiz-car-depreciation-calculator` (`QuizCarDepreciationCalculator`, catalog `6af46f0fa27d8d1d4e99003e`, preserved 
+ameKey` `quiz: car depreciation calculator`, pillar `6af451c0a27d8d1d4e98f979`). Screenshot-first (ADR-023): “Quiz: The Downward Drive” — five MCQs; “Show answers and explanations as I go” progressive reveal; score `/5` after all answered; Share/Reload/Clear/feedback. Correct answers: 9% · 5 years · False · Depreciation · $12,000 (40%). Fixed USD teaching model; no FX; not in `CURRENCY_CONVERSION_SLUGS`. Reused Dividend Quiz patterns; Car Depreciation Calculator linked from guide. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Scoring:** 1 point per correct radio; max 5; incomplete quizzes hide the numeric score; progressive explanations only when checkbox on and the question is answered.
 - **Important Files:** `frontend/src/tools/calculators/quiz-car-depreciation/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed in `calculation.test.ts`. Mongo activation via `tool:assign`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-19 — Add Depreciation Calculator
 
-- **Summary:** Shipped Depreciation Calculator on existing catalog slug `depreciation-calculator` (`DepreciationCalculator`, catalog `6af46f0fa27d8d1d4e99003b`, preserved `nameKey` `depreciation calculator`, pillar `6af451c0a27d8d1d4e98f979`, subPillar null). Screenshot-first (ADR-023): three methods (straight line default, declining balance with editable rate defaulting to double-declining 200%/life, SYD); original cost / salvage / expense / end-book independent FX; lifetime default 5; end book after default 2; whole years only; expense = selected year (not cumulative); book floored at salvage. Accumulated / Car / Quiz siblings untouched. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped Depreciation Calculator on existing catalog slug `depreciation-calculator` (`DepreciationCalculator`, catalog `6af46f0fa27d8d1d4e99003b`, preserved 
+ameKey` `depreciation calculator`, pillar `6af451c0a27d8d1d4e98f979`, subPillar null). Screenshot-first (ADR-023): three methods (straight line default, declining balance with editable rate defaulting to double-declining 200%/life, SYD); original cost / salvage / expense / end-book independent FX; lifetime default 5; end book after default 2; whole years only; expense = selected year (not cumulative); book floored at salvage. Accumulated / Car / Quiz siblings untouched. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Formulas:** SL annual=(C−S)/n; DB dep=min(Begin×rate, Begin−S); SYD=n(n+1)/2; year k=(C−S)×(n−k+1)/SYD.
 - **Example:** SL · 10,000 · 0 · 5y · after 2 → expense **2,000** · book **6,000**.
 - **Important Files:** `frontend/src/tools/calculators/depreciation/*`, registry, sitemap, both `CURRENCY_CONVERSION_SLUGS`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6098,7 +6764,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Car Depreciation Calculator
 
-- **Summary:** Shipped Car Depreciation Calculator on existing catalog slug `car-depreciation-calculator` (`CarDepreciationCalculator`, catalog `6af46f0fa27d8d1d4e99003d`, preserved `nameKey` `car depreciation calculator`, pillar `6af451c0a27d8d1d4e98f979`). Screenshot-first (ADR-023): initial car value FX; car age (yrs); reduced car value FX; Car value after 1 minute and 1–5 years (independent FX); verified Car Lease link; educational note (no undeveloped quiz deep-link). Disclosed illustrative constant annual rate **15%** declining balance — not a market forecast. Depreciation / Accumulated Depreciation / Quiz siblings untouched. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped Car Depreciation Calculator on existing catalog slug `car-depreciation-calculator` (`CarDepreciationCalculator`, catalog `6af46f0fa27d8d1d4e99003d`, preserved 
+ameKey` `car depreciation calculator`, pillar `6af451c0a27d8d1d4e98f979`). Screenshot-first (ADR-023): initial car value FX; car age (yrs); reduced car value FX; Car value after 1 minute and 1–5 years (independent FX); verified Car Lease link; educational note (no undeveloped quiz deep-link). Disclosed illustrative constant annual rate **15%** declining balance — not a market forecast. Depreciation / Accumulated Depreciation / Quiz siblings untouched. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Formulas:** V(t)=Initial×(1−r)^t; Reduced=V(age); After Δt=Reduced×(1−r)^Δt; 1 minute years=1/(365.25×24×60); floor at 0.
 - **Example:** 1,000,000 · age 2 → reduced **722,500**; +1y **614,125**; +5y ≈ **320,161.72**.
 - **Important Files:** `frontend/src/tools/calculators/car-depreciation/*`, registry, sitemap, both `CURRENCY_CONVERSION_SLUGS`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6113,7 +6781,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Stock Split Calculator
 
-- **Summary:** Shipped Stock Split Calculator on existing catalog slug `stock-split-calculator` (`StockSplitCalculator`, catalog `6af46f0fa27d8d1d4e990031`, preserved `nameKey` `stock split calculator`, pillar `6af451bfa27d8d1d4e98f976`). Screenshot-first (ADR-023): Before stock split (shares + price FX); Stock split ratio A-for-B with explanation (forward and reverse); After stock split (shares + price FX) plus portfolio value before/after. Independent Phase 2 FX on share prices and portfolio values; share counts and ratio never convert. Fractional shares kept mathematically with cash-in-lieu note. No taxes/fees/dividends. Stock / Stock Average / Beta Stock / Safety Stock siblings untouched. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped Stock Split Calculator on existing catalog slug `stock-split-calculator` (`StockSplitCalculator`, catalog `6af46f0fa27d8d1d4e990031`, preserved 
+ameKey` `stock split calculator`, pillar `6af451bfa27d8d1d4e98f976`). Screenshot-first (ADR-023): Before stock split (shares + price FX); Stock split ratio A-for-B with explanation (forward and reverse); After stock split (shares + price FX) plus portfolio value before/after. Independent Phase 2 FX on share prices and portfolio values; share counts and ratio never convert. Fractional shares kept mathematically with cash-in-lieu note. No taxes/fees/dividends. Stock / Stock Average / Beta Stock / Safety Stock siblings untouched. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Formulas:** New Shares = Original Shares × A / B; New Share Price = Original Share Price × B / A; Portfolio Before = Shares × Price; Portfolio After = New Shares × New Price.
 - **Example:** 100 shares @ 50 PKR · 2-for-1 → 200 @ 25 PKR · portfolio **5,000** before and after.
 - **Important Files:** `frontend/src/tools/calculators/stock-split/*`, registry, sitemap, both `CURRENCY_CONVERSION_SLUGS`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6121,7 +6791,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Unemployment Calculator (Unemployment Rate)
 
-- **Summary:** Shipped Unemployment Calculator on existing catalog slug `unemployment-calculator-unemployment-rate` (`UnemploymentCalculator`, catalog `6af46f0fa27d8d1d4e990032`, preserved `nameKey` `unemployment calculator (unemployment rate)`, pillar `6af451bfa27d8d1d4e98f977`). Screenshot-first (ADR-023): employed / unemployed / labor force with people·thousand·million selectors (default thousand); unemployment rate %; collapsible labor-force participation (working-age population → participation %). Any two of E/U/LF derive the third; zero labor force → undefined rate; nonnegative validation; unit changes preserve people; percentages never unit-converted. No FX / not in `CURRENCY_CONVERSION_SLUGS`. Natural Rate / CARES / HEALS–HEROES / LWA / dedicated LFPR siblings untouched. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped Unemployment Calculator on existing catalog slug `unemployment-calculator-unemployment-rate` (`UnemploymentCalculator`, catalog `6af46f0fa27d8d1d4e990032`, preserved 
+ameKey` `unemployment calculator (unemployment rate)`, pillar `6af451bfa27d8d1d4e98f977`). Screenshot-first (ADR-023): employed / unemployed / labor force with people·thousand·million selectors (default thousand); unemployment rate %; collapsible labor-force participation (working-age population → participation %). Any two of E/U/LF derive the third; zero labor force → undefined rate; nonnegative validation; unit changes preserve people; percentages never unit-converted. No FX / not in `CURRENCY_CONVERSION_SLUGS`. Natural Rate / CARES / HEALS–HEROES / LWA / dedicated LFPR siblings untouched. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Formulas:** Labor Force = Employed + Unemployed; Unemployment Rate (%) = Unemployed / Labor Force × 100; LFPR (%) = Labor Force / Working-Age Population × 100.
 - **Example:** 150 thousand employed + 10 thousand unemployed → LF **160** thousand · rate **6.25%**; WAP 250 thousand → LFPR **64%**.
 - **Important Files:** `frontend/src/tools/calculators/unemployment/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6129,19 +6801,25 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Unemployment Benefit Calculator - Lost Wages Assistance (LWA)
 
-- **Summary:** Shipped historical informational page on existing catalog slug `unemployment-benefit-calculator-lost-wages-assistance-lwa` (`LwaUnemploymentBenefitCalculator`, catalog `6af46f0fa27d8d1d4e990036`, preserved `nameKey` `unemployment benefit calculator - lost wages assistance (lwa)`). Screenshot-first (ADR-023): no benefit inputs or payout estimates. Explains LWA was a temporary 2020 FEMA Other Needs Assistance program authorized by presidential memorandum (not an “LWA Act”), related to earlier CARES Act FPUC, and ended (FEMA: Dec 27, 2020). Links to live Loan Calculator (`/tools/loan-calculator`) for installment/interest estimates — Personal Loan catalog slug exists but is undeveloped. No FX / not in `CURRENCY_CONVERSION_SLUGS`. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped historical informational page on existing catalog slug `unemployment-benefit-calculator-lost-wages-assistance-lwa` (`LwaUnemploymentBenefitCalculator`, catalog `6af46f0fa27d8d1d4e990036`, preserved 
+ameKey` `unemployment benefit calculator - lost wages assistance (lwa)`). Screenshot-first (ADR-023): no benefit inputs or payout estimates. Explains LWA was a temporary 2020 FEMA Other Needs Assistance program authorized by presidential memorandum (not an “LWA Act”), related to earlier CARES Act FPUC, and ended (FEMA: Dec 27, 2020). Links to live Loan Calculator (`/tools/loan-calculator`) for installment/interest estimates — Personal Loan catalog slug exists but is undeveloped. No FX / not in `CURRENCY_CONVERSION_SLUGS`. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Important Files:** `frontend/src/tools/calculators/lwa-unemployment-benefit/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check in `calculation.test.ts` (not run this session per queue rules). Mongo activation via `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-19 — Add Unemployment Benefit Calculator - CARES Act
 
-- **Summary:** Shipped historical informational page on existing catalog slug `unemployment-benefit-calculator-cares-act` (`CaresActUnemploymentBenefitCalculator`, catalog `6af46f0fa27d8d1d4e990034`, preserved `nameKey` `unemployment benefit calculator - cares act`). Screenshot-first (ADR-023): no benefit inputs, payout estimates, or eligibility forms. Explains CARES Act (Pub. L. 116-136) pandemic unemployment relief is not available for current claims; links to Unemployment Calculator (`/tools/unemployment-calculator-unemployment-rate`) for unemployment-rate math. Official Act wording uses “Relief” (not screenshot “Response”). No FX / not in `CURRENCY_CONVERSION_SLUGS`. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped historical informational page on existing catalog slug `unemployment-benefit-calculator-cares-act` (`CaresActUnemploymentBenefitCalculator`, catalog `6af46f0fa27d8d1d4e990034`, preserved 
+ameKey` `unemployment benefit calculator - cares act`). Screenshot-first (ADR-023): no benefit inputs, payout estimates, or eligibility forms. Explains CARES Act (Pub. L. 116-136) pandemic unemployment relief is not available for current claims; links to Unemployment Calculator (`/tools/unemployment-calculator-unemployment-rate`) for unemployment-rate math. Official Act wording uses “Relief” (not screenshot “Response”). No FX / not in `CURRENCY_CONVERSION_SLUGS`. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Important Files:** `frontend/src/tools/calculators/cares-act-unemployment-benefit/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check in `calculation.test.ts`. Mongo activation via `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-19 — Add Stock Average Calculator
 
-- **Summary:** Shipped Stock Average Calculator on existing catalog slug `stock-average-calculator` (`StockAverageCalculator`, catalog `6af46f0fa27d8d1d4e990030`, preserved `nameKey` `stock average calculator`, pillar `6af451bfa27d8d1d4e98f976`). Screenshot-first (ADR-023): optional current stock price FX; two purchases (1st/2nd buy # + buy price FX) → total shares, total investment cost, weighted average buying price; with current price → market value, unrealized P/L, return % (undefined when total cost is 0). Independent Phase 2 FX; normalize 2nd buy + current into 1st buy currency; share counts and return % never convert. No commissions/dividends/taxes. Stock / Beta Stock / Safety Stock / Stock Split siblings untouched. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped Stock Average Calculator on existing catalog slug `stock-average-calculator` (`StockAverageCalculator`, catalog `6af46f0fa27d8d1d4e990030`, preserved 
+ameKey` `stock average calculator`, pillar `6af451bfa27d8d1d4e98f976`). Screenshot-first (ADR-023): optional current stock price FX; two purchases (1st/2nd buy # + buy price FX) → total shares, total investment cost, weighted average buying price; with current price → market value, unrealized P/L, return % (undefined when total cost is 0). Independent Phase 2 FX; normalize 2nd buy + current into 1st buy currency; share counts and return % never convert. No commissions/dividends/taxes. Stock / Beta Stock / Safety Stock / Stock Split siblings untouched. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Formulas:** Total Shares = Q1+Q2; Total Cost = Q1×P1+Q2×P2; Avg = Total Cost/Total Shares; Market Value = Shares×M; P/L = MV−Cost; Return% = P/L/Cost×100.
 - **Example:** 100@50 + 50@60 → avg ≈ **53.3333**; M=55 → MV **8,250** · P/L **250** · return **3.125%**.
 - **Important Files:** `frontend/src/tools/calculators/stock-average/*`, registry, sitemap, both `CURRENCY_CONVERSION_SLUGS`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6149,7 +6827,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Stock Calculator
 
-- **Summary:** Shipped Stock Calculator on existing catalog slug `stock-calculator` (`StockCalculator`, catalog `6af46f0fa27d8d1d4e99002d`, preserved `nameKey` `stock calculator`, pillar `6af451bfa27d8d1d4e98f976`). Screenshot-first (ADR-023): number of shares; purchase (buying price/share FX, buy commission %, commission amount FX, net buying cost FX); selling (selling price/share FX, sell commission %, commission amount FX, net selling proceeds FX); performance (profit FX, ROI %, break-even selling price/share FX). Independent Phase 2 FX; shares/commission %/ROI never convert. No taxes/dividends. Distinct from Beta Stock / Safety Stock / Stock Average / Stock Split / ROI Calculator. Activated via `npm run tool:assign` with `--set-active --set-indexable`.
+- **Summary:** Shipped Stock Calculator on existing catalog slug `stock-calculator` (`StockCalculator`, catalog `6af46f0fa27d8d1d4e99002d`, preserved 
+ameKey` `stock calculator`, pillar `6af451bfa27d8d1d4e98f976`). Screenshot-first (ADR-023): number of shares; purchase (buying price/share FX, buy commission %, commission amount FX, net buying cost FX); selling (selling price/share FX, sell commission %, commission amount FX, net selling proceeds FX); performance (profit FX, ROI %, break-even selling price/share FX). Independent Phase 2 FX; shares/commission %/ROI never convert. No taxes/dividends. Distinct from Beta Stock / Safety Stock / Stock Average / Stock Split / ROI Calculator. Activated via 
+pm run tool:assign` with `--set-active --set-indexable`.
 - **Formulas:** Gross buy = N×B; Buy comm = Gross×b/100; Net buy = Gross+Comm; Gross sell = N×S; Sell comm = Gross×s/100; Net sell = Gross−Comm; Profit = Net sell − Net buy; ROI% = Profit/Net buy×100; Break-even/share = Net buy/[N×(1−s/100)] (undefined at s=100%).
 - **Example:** 100 · buy 50 @ 1% · sell 60 @ 1% → profit **890** · ROI ≈ **17.6238%** · break-even ≈ **51.0101**.
 - **Important Files:** `frontend/src/tools/calculators/stock/*`, registry, sitemap, both `CURRENCY_CONVERSION_SLUGS`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6157,7 +6837,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Sales Tax Calculator New Jersey
 
-- **Summary:** Shipped Sales Tax Calculator New Jersey on existing catalog slug `sales-tax-calculator-new-jersey` (`NewJerseySalesTaxCalculator`, catalog `6af46f0fa27d8d1d4e99002c`, preserved `nameKey` `sales tax calculator new jersey`). Screenshot-first (ADR-023): purchase amount (fixed USD) + five-digit NJ ZIP → applicable statewide rate, sales tax, total with tax. Rate source: NJ Division of Taxation Rates and Boundaries — single statewide **6.625%** since 2018-01-01; ZIP range **07001–08989**. UEZ reduced rates and product exemptions are not auto-applied from ZIP. Sales Tax / California / Ohio / Florida / Missouri / Margin siblings untouched. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped Sales Tax Calculator New Jersey on existing catalog slug `sales-tax-calculator-new-jersey` (`NewJerseySalesTaxCalculator`, catalog `6af46f0fa27d8d1d4e99002c`, preserved 
+ameKey` `sales tax calculator new jersey`). Screenshot-first (ADR-023): purchase amount (fixed USD) + five-digit NJ ZIP → applicable statewide rate, sales tax, total with tax. Rate source: NJ Division of Taxation Rates and Boundaries — single statewide **6.625%** since 2018-01-01; ZIP range **07001–08989**. UEZ reduced rates and product exemptions are not auto-applied from ZIP. Sales Tax / California / Ohio / Florida / Missouri / Margin siblings untouched. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Formulas:** Sales Tax = Purchase × 6.625 / 100; Total = Purchase + Sales Tax (cent-rounded).
 - **Example:** $100 · ZIP 07102 → tax **$6.63** · total **$106.63**.
 - **Important Files:** `frontend/src/tools/calculators/new-jersey-sales-tax/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6165,7 +6847,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Car Refinance Calculator
 
-- **Summary:** Shipped Car Refinance Calculator on existing catalog slug `car-refinance-calculator` (`CarRefinanceCalculator`, catalog `6af46f0fa27d8d1d4e990019`, preserved `nameKey` `car refinance calculator`). Screenshot-first (ADR-023): Current loan (estimate by remaining term or monthly payment; balance; rate; optional due date/monthly compounding) + Loan refinancing (new term/rate; cash in/out; optional fees upfront or financed) → comparison table (loan amount, monthly payment, rate, term, total interest, total payments) plus savings/cost explanation. Independent Phase 2 FX on money fields; rates/terms/dates never convert. Refinance / Mortgage Refinance / Cash-Out Refinance siblings untouched. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped Car Refinance Calculator on existing catalog slug `car-refinance-calculator` (`CarRefinanceCalculator`, catalog `6af46f0fa27d8d1d4e990019`, preserved 
+ameKey` `car refinance calculator`). Screenshot-first (ADR-023): Current loan (estimate by remaining term or monthly payment; balance; rate; optional due date/monthly compounding) + Loan refinancing (new term/rate; cash in/out; optional fees upfront or financed) → comparison table (loan amount, monthly payment, rate, term, total interest, total payments) plus savings/cost explanation. Independent Phase 2 FX on money fields; rates/terms/dates never convert. Refinance / Mortgage Refinance / Cash-Out Refinance siblings untouched. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Formulas:** Monthly Rate = APR/1200; Payment = P×r/(1−(1+r)^(-n)); 0% → P/n. Cash out adds to new principal; cash in reduces it. Financed fees add to principal; upfront fees add to new total payments only.
 - **Example:** 32,000 · 6 yrs · 8.5% vs 5 yrs · 4.5% → current pay ≈ **568.91** · interest ≈ **8,961.40**; new pay ≈ **596.58** · interest ≈ **3,794.60**.
 - **Important Files:** `frontend/src/tools/calculators/car-refinance/*`, registry, sitemap, FX slug lists, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6173,7 +6857,11 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Natural Rate of Unemployment Calculator
 
-- **Summary:** Shipped Natural Rate of Unemployment Calculator on existing catalog slug `natural-rate-of-unemployment-calculator` (`NaturalRateOfUnemploymentCalculator`, catalog `6af46f0fa27d8d1d4e990033`, preserved `nameKey` `natural rate of unemployment calculator`). Screenshot-first (ADR-023): frictional + structural + labor force with people/thousand/million selectors → natural rate %. No FX. Cyclical unemployment excluded. Unemployment Rate sibling untouched. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**.
+- **Summary:** Shipped Natural Rate of Unemployment Calculator on existing catalog slug 
+atural-rate-of-unemployment-calculator` (`NaturalRateOfUnemploymentCalculator`, catalog `6af46f0fa27d8d1d4e990033`, preserved 
+ameKey` 
+atural rate of unemployment calculator`). Screenshot-first (ADR-023): frictional + structural + labor force with people/thousand/million selectors → natural rate %. No FX. Cyclical unemployment excluded. Unemployment Rate sibling untouched. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**.
 - **Formulas:** Natural rate (%) = (Frictionally unemployed + Structurally unemployed) / Total labor force × 100 after normalizing each count to people (×1 / ×1,000 / ×1,000,000).
 - **Example:** 2M + 3M / 100M → **5%**.
 - **Important Files:** `frontend/src/tools/calculators/natural-rate-of-unemployment/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6181,7 +6869,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Commercial Lease Calculator
 
-- **Summary:** Shipped Commercial Lease Calculator on existing catalog slug `commercial-lease-calculator` (`CommercialLeaseCalculator`, catalog `6af46f0fa27d8d1d4e990011`, preserved `nameKey` `commercial lease calculator`). Screenshot-first (ADR-023): area m²/ft²; base rate + operating expenses (FX + area unit + yr/mo); total rental rate; rent (FX + yr/mo); agent fee % of N years of annual rent. Independent Phase 2 FX on money fields; area/period/% never convert. Lease / Auto Lease / Car Lease siblings untouched. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**.
+- **Summary:** Shipped Commercial Lease Calculator on existing catalog slug `commercial-lease-calculator` (`CommercialLeaseCalculator`, catalog `6af46f0fa27d8d1d4e990011`, preserved 
+ameKey` `commercial lease calculator`). Screenshot-first (ADR-023): area m²/ft²; base rate + operating expenses (FX + area unit + yr/mo); total rental rate; rent (FX + yr/mo); agent fee % of N years of annual rent. Independent Phase 2 FX on money fields; area/period/% never convert. Lease / Auto Lease / Car Lease siblings untouched. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**.
 - **Formulas:** Total rate = Base + OpEx (normalized to currency / m² / year); Annual rent = Total rate × area m²; Fee = Annual × years × % / 100. 1 ft² = 0.09290304 m².
 - **Example:** 100 m² · 1,000 + 200 /m²/yr · 6% × 2 yrs → rent **120,000** · fee **14,400**.
 - **Important Files:** `frontend/src/tools/calculators/commercial-lease/*`, registry, sitemap, FX slug lists, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6189,7 +6879,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Car Lease Calculator
 
-- **Summary:** Shipped Car Lease Calculator on existing catalog slug `car-lease-calculator` (`CarLeaseCalculator`, catalog `6af46f0fa27d8d1d4e990010`, preserved `nameKey` `car lease calculator`). Screenshot-first (ADR-023): Basic (MSRP, negotiated price, term, sales tax %, residual factor %, money factor) + Additional (dealer/registration fees, down, trade-in, other reductions) → Results (net cap, residual, monthly depreciation/lease fee/base/tax/payment). Fees financed into cap cost; sales tax monthly on base. Independent Phase 2 FX; %/MF/term never convert. Auto Lease / Lease siblings untouched. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped Car Lease Calculator on existing catalog slug `car-lease-calculator` (`CarLeaseCalculator`, catalog `6af46f0fa27d8d1d4e990010`, preserved 
+ameKey` `car lease calculator`). Screenshot-first (ADR-023): Basic (MSRP, negotiated price, term, sales tax %, residual factor %, money factor) + Additional (dealer/registration fees, down, trade-in, other reductions) → Results (net cap, residual, monthly depreciation/lease fee/base/tax/payment). Fees financed into cap cost; sales tax monthly on base. Independent Phase 2 FX; %/MF/term never convert. Auto Lease / Lease siblings untouched. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Formulas:** Residual = MSRP×RF/100; Net Cap = Negotiated + Fees − Down − Trade-in − Other; Dep/mo = (Net Cap − Residual)/n; Lease fee/mo = (Net Cap + Residual)×MF; Base = Dep + Fee; Tax = Base×tax%; Payment = Base + Tax.
 - **Example:** MSRP 50,000 · negotiated 48,000 · 36 mo · 5% · RF 58% · MF 0.001 → residual 29,000 · payment ≈ **635.02**.
 - **Important Files:** `frontend/src/tools/calculators/car-lease/*`, registry, sitemap, FX slug lists, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6197,7 +6889,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Auto Lease Calculator
 
-- **Summary:** Shipped Auto Lease Calculator on existing catalog slug `auto-lease-calculator` (`AutoLeaseCalculator`, catalog `6af46f0fa27d8d1d4e99000f`, preserved `nameKey` `auto lease calculator`). Screenshot-first (ADR-023): Total Price / Monthly Payment tabs; auto price; term months; Money Factor or APR (MF ≈ APR%/2400); down payment; trade-in; sales tax %; residual value. Money-factor lease model with tax applied to the monthly payment. Fixed USD (no currency selector / no FX). Lease Calculator and Car Lease Calculator siblings untouched. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped Auto Lease Calculator on existing catalog slug `auto-lease-calculator` (`AutoLeaseCalculator`, catalog `6af46f0fa27d8d1d4e99000f`, preserved 
+ameKey` `auto lease calculator`). Screenshot-first (ADR-023): Total Price / Monthly Payment tabs; auto price; term months; Money Factor or APR (MF ≈ APR%/2400); down payment; trade-in; sales tax %; residual value. Money-factor lease model with tax applied to the monthly payment. Fixed USD (no currency selector / no FX). Lease Calculator and Car Lease Calculator siblings untouched. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Formulas:** Cap = Price − Down − Trade-in; Dep/mo = (Cap − Residual)/n; Finance/mo = (Cap + Residual)×MF; Base = Dep + Finance; Payment = Base×(1+tax/100); Total cost = payments + down.
 - **Example:** $50,000 · 36 mo · MF 0.00208 · down $10,000 · tax 7% · residual $24,000 → payment ≈ **$617.99**/mo.
 - **Important Files:** `frontend/src/tools/calculators/auto-lease/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6205,225 +6899,293 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-20 — Add Fibonacci Retracement Calculator
 
-- **Summary:** Shipped Fibonacci Retracement Calculator on existing catalog slug `fibonacci-retracement-calculator` (`FibonacciRetracementCalculator`, catalog `6af46f10a27d8d1d4e99015b`, preserved `nameKey` `fibonacci retracement calculator`). Screenshot-first (ADR-023): uptrend/downtrend × retracement/extension; low/high → difference + levels; no CurrencySelect. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Fibonacci Retracement Calculator on existing catalog slug `fibonacci-retracement-calculator` (`FibonacciRetracementCalculator`, catalog `6af46f10a27d8d1d4e99015b`, preserved 
+ameKey` `fibonacci retracement calculator`). Screenshot-first (ADR-023): uptrend/downtrend × retracement/extension; low/high → difference + levels; no CurrencySelect. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Low **100** · High **200** → uptrend 61.8% retrace **138.2** · downtrend 61.8% **161.8** · uptrend 161.8% extension **261.8**.
 - **Important Files:** `frontend/src/tools/calculators/fibonacci-retracement/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Fibonacci tests 9/9 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Fibonacci tests 9/9 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Enterprise Value Calculator
 
-- **Summary:** Shipped Enterprise Value Calculator on existing catalog slug `enterprise-value-calculator` (`EnterpriseValueCalculator`, catalog `6af46f10a27d8d1d4e99015a`, preserved `nameKey` `enterprise value calculator`). Screenshot-first (ADR-023): market cap/MI/preferred/debt/cash → EV. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Enterprise Value Calculator on existing catalog slug `enterprise-value-calculator` (`EnterpriseValueCalculator`, catalog `6af46f10a27d8d1d4e99015a`, preserved 
+ameKey` `enterprise value calculator`). Screenshot-first (ADR-023): market cap/MI/preferred/debt/cash → EV. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** **$500M** + **$20M** + **$15M** + **$100M** − **$50M** → EV **$585M**.
 - **Important Files:** `frontend/src/tools/calculators/enterprise-value/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Enterprise Value tests 12/12 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Enterprise Value tests 12/12 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Economic Value Added Calculator
 
-- **Summary:** Shipped Economic Value Added Calculator on existing catalog slug `economic-value-added-calculator` (`EconomicValueAddedCalculator`, catalog `6af46f10a27d8d1d4e990159`, preserved `nameKey` `economic value added calculator`). Screenshot-first (ADR-023): NOPAT / IC / WACC% → EVA; OA−OL invested-capital helper with explicit apply. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Economic Value Added Calculator on existing catalog slug `economic-value-added-calculator` (`EconomicValueAddedCalculator`, catalog `6af46f10a27d8d1d4e990159`, preserved 
+ameKey` `economic value added calculator`). Screenshot-first (ADR-023): NOPAT / IC / WACC% → EVA; OA−OL invested-capital helper with explicit apply. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** NOPAT **$750,000** · IC **$1,000,000** · WACC **10%** → charge **$100,000** · EVA **$650,000**.
 - **Important Files:** `frontend/src/tools/calculators/economic-value-added/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` EVA tests 14/14 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` EVA tests 14/14 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add EBITDA Multiple Calculator
 
-- **Summary:** Shipped EBITDA Multiple Calculator on existing catalog slug `ebitda-multiple-calculator` (`EbitdaMultipleCalculator`, catalog `6af46f10a27d8d1d4e990158`, preserved `nameKey` `ebitda multiple calculator`). Screenshot-first (ADR-023): cash/market cap/MI/preferred/debt → EV; ÷ EBITDA → multiple. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped EBITDA Multiple Calculator on existing catalog slug `ebitda-multiple-calculator` (`EbitdaMultipleCalculator`, catalog `6af46f10a27d8d1d4e990158`, preserved 
+ameKey` `ebitda multiple calculator`). Screenshot-first (ADR-023): cash/market cap/MI/preferred/debt → EV; ÷ EBITDA → multiple. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** **$450M** + **$100M** + **$5M** + **$10M** − **$20M** → EV **$545M** · EBITDA **$50M** → **10.90×**.
 - **Important Files:** `frontend/src/tools/calculators/ebitda-multiple/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` EBITDA Multiple tests 14/14 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` EBITDA Multiple tests 14/14 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Earnings Per Share Growth Calculator
 
-- **Summary:** Shipped Earnings Per Share Growth Calculator on existing catalog slug `earnings-per-share-growth-calculator` (`EarningsPerShareGrowthCalculator`, catalog `6af46f10a27d8d1d4e990157`, preserved `nameKey` `earnings per share growth calculator`). Screenshot-first (ADR-023): initial/final EPS + periods → total growth % and CAGR. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Earnings Per Share Growth Calculator on existing catalog slug `earnings-per-share-growth-calculator` (`EarningsPerShareGrowthCalculator`, catalog `6af46f10a27d8d1d4e990157`, preserved 
+ameKey` `earnings per share growth calculator`). Screenshot-first (ADR-023): initial/final EPS + periods → total growth % and CAGR. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** **$2.50** → **$4.00** · **3** periods → total **60%** · CAGR ≈ **16.99%**.
 - **Important Files:** `frontend/src/tools/calculators/earnings-per-share-growth/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` EPS Growth tests 12/12 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` EPS Growth tests 12/12 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Earnings per Share Calculator
 
-- **Summary:** Shipped Earnings per Share Calculator on existing catalog slug `earnings-per-share-calculator` (`EarningsPerShareCalculator`, catalog `6af46f10a27d8d1d4e990156`, preserved `nameKey` `earnings per share calculator`). Screenshot-first (ADR-023): NI / preferred dividends / weighted-average shares → basic EPS. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Earnings per Share Calculator on existing catalog slug `earnings-per-share-calculator` (`EarningsPerShareCalculator`, catalog `6af46f10a27d8d1d4e990156`, preserved 
+ameKey` `earnings per share calculator`). Screenshot-first (ADR-023): NI / preferred dividends / weighted-average shares → basic EPS. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** **$13,120,000,000** · pref **$200,000,000** · shares **333,400,000** → EPS ≈ **$38.75**/share.
 - **Important Files:** `frontend/src/tools/calculators/earnings-per-share/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` EPS calculation tests 14/14 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` EPS calculation tests 14/14 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add DuPont Analysis Calculator
 
-- **Summary:** Shipped DuPont Analysis Calculator on existing catalog slug `dupont-analysis-calculator` (`DupontAnalysisCalculator`, catalog `6af46f10a27d8d1d4e990155`, preserved `nameKey` `dupont analysis calculator`). Screenshot-first (ADR-023): sales/NI/assets/equity → NPM, TAT, FL, ROE. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped DuPont Analysis Calculator on existing catalog slug `dupont-analysis-calculator` (`DupontAnalysisCalculator`, catalog `6af46f10a27d8d1d4e990155`, preserved 
+ameKey` `dupont analysis calculator`). Screenshot-first (ADR-023): sales/NI/assets/equity → NPM, TAT, FL, ROE. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** **$1,000,000** · **$120,000** · **$800,000** · **$400,000** → NPM **12%** · TAT **1.25×** · FL **2×** · ROE **30%**.
 - **Important Files:** `frontend/src/tools/calculators/dupont-analysis/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` DuPont calculation tests. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` DuPont calculation tests. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Repayment Calculator
 
-- **Summary:** Shipped Repayment Calculator on existing catalog slug `repayment-calculator` (`RepaymentCalculator`, catalog `6af46f10a27d8d1d4e990151`, preserved `nameKey` `repayment calculator`). Screenshot-first (ADR-023): fixed-term and fixed-installment modes; compounding/payment frequencies; effective periodic rate; amortization schedule; principal/interest chart. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Repayment Calculator on existing catalog slug `repayment-calculator` (`RepaymentCalculator`, catalog `6af46f10a27d8d1d4e990151`, preserved 
+ameKey` `repayment calculator`). Screenshot-first (ADR-023): fixed-term and fixed-installment modes; compounding/payment frequencies; effective periodic rate; amortization schedule; principal/interest chart. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** **$10,000** @ **10%** · monthly · **5 years** → payment ≈ **$212.47** · total ≈ **$12,748.23** · interest ≈ **$2,748.23**.
 - **Important Files:** `frontend/src/tools/calculators/repayment/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Repayment calculation tests 16/16 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Repayment calculation tests 16/16 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add PITI Calculator
 
-- **Summary:** Shipped PITI Calculator on existing catalog slug `piti-calculator` (`PitiCalculator`, catalog `6af46f10a27d8d1d4e990150`, preserved `nameKey` `piti calculator`). Screenshot-first (ADR-023): principal, term years+months, rate, annual tax/insurance; amortizing M + T/12 + I/12; zero-rate P/n; breakdown. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped PITI Calculator on existing catalog slug `piti-calculator` (`PitiCalculator`, catalog `6af46f10a27d8d1d4e990150`, preserved 
+ameKey` `piti calculator`). Screenshot-first (ADR-023): principal, term years+months, rate, annual tax/insurance; amortizing M + T/12 + I/12; zero-rate P/n; breakdown. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** **$200,000** · **30y** · **7%** · tax **$3,600** · insurance **$1,200** → PITI ≈ **$1,730.60**/month.
 - **Important Files:** `frontend/src/tools/calculators/piti/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` PITI calculation tests 20/20 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` PITI calculation tests 20/20 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Finance Charge Calculator
 
-- **Summary:** Shipped Finance Charge Calculator on existing catalog slug `finance-charge-calculator` (`FinanceChargeCalculator`, catalog `6af46f10a27d8d1d4e99014e`, preserved `nameKey` `finance charge calculator`). Screenshot-first (ADR-023): balance + APR; Billing cycle or Given term; FC = B×(APR/100)×(Days/365); daily rate/charge; total due; optional daily breakdown. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Finance Charge Calculator on existing catalog slug `finance-charge-calculator` (`FinanceChargeCalculator`, catalog `6af46f10a27d8d1d4e99014e`, preserved 
+ameKey` `finance charge calculator`). Screenshot-first (ADR-023): balance + APR; Billing cycle or Given term; FC = B×(APR/100)×(Days/365); daily rate/charge; total due; optional daily breakdown. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** **$1,000** @ **18%** × **30** days → finance charge ≈ **$14.79** · total ≈ **$1,014.79**.
 - **Important Files:** `frontend/src/tools/calculators/finance-charge/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Finance Charge calculation tests 22/22 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Finance Charge calculation tests 22/22 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Credit Utilization Calculator
 
-- **Summary:** Shipped Credit Utilization Calculator on existing catalog slug `credit-utilization-calculator` (`CreditUtilizationCalculator`, catalog `6af46f10a27d8d1d4e99014d`, preserved `nameKey` `credit utilization calculator`). Screenshot-first (ADR-023): credit lines with money used + limit; add/remove (max 20); CU = ΣU/ΣL×100; available/over-limit; target utilization → reduction + additional limit; per-card breakdown. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Credit Utilization Calculator on existing catalog slug `credit-utilization-calculator` (`CreditUtilizationCalculator`, catalog `6af46f10a27d8d1d4e99014d`, preserved 
+ameKey` `credit utilization calculator`). Screenshot-first (ADR-023): credit lines with money used + limit; add/remove (max 20); CU = ΣU/ΣL×100; available/over-limit; target utilization → reduction + additional limit; per-card breakdown. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** **$500** / **$2,000** → **25%**; **$9,400** / **$25,000** → **37.60%**.
 - **Important Files:** `frontend/src/tools/calculators/credit-utilization/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Credit Utilization calculation tests 18/18 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Credit Utilization calculation tests 18/18 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Blended Rate Calculator
 
-- **Summary:** Shipped Blended Rate Calculator on existing catalog slug `blended-rate-calculator` (`BlendedRateCalculator`, catalog `6af46f10a27d8d1d4e99014c`, preserved `nameKey` `blended rate calculator`). Screenshot-first (ADR-023): Amortization sections with balance + rate; add/remove loans (max 20); balance-weighted R = Σ(B×R)/Σ(B); total balance; annual/monthly interest estimates; contribution breakdown; partial-entry validation. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Blended Rate Calculator on existing catalog slug `blended-rate-calculator` (`BlendedRateCalculator`, catalog `6af46f10a27d8d1d4e99014c`, preserved 
+ameKey` `blended rate calculator`). Screenshot-first (ADR-023): Amortization sections with balance + rate; add/remove loans (max 20); balance-weighted R = Σ(B×R)/Σ(B); total balance; annual/monthly interest estimates; contribution breakdown; partial-entry validation. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** **$10,000** @ **10%** + **$200** @ **5%** → total **$10,200** · blended ≈ **9.90%** · annual interest **$1,010**.
 - **Important Files:** `frontend/src/tools/calculators/blended-rate/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Blended Rate calculation tests 13/13 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Blended Rate calculation tests 13/13 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Balance Transfer Calculator
 
-- **Summary:** Shipped Balance Transfer Calculator on existing catalog slug `balance-transfer-calculator` (`BalanceTransferCalculator`, catalog `6af46f10a27d8d1d4e99014b`, preserved `nameKey` `balance transfer calculator`). Screenshot-first (ADR-023): promotional vs long-term; old/new card costs; %|fixed transfer fee; financed|upfront; promo + post-promo APR; fixed payment or pay-during-promo; monthly simulation; savings; break-even; non-amortizing payment warning. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Balance Transfer Calculator on existing catalog slug `balance-transfer-calculator` (`BalanceTransferCalculator`, catalog `6af46f10a27d8d1d4e99014b`, preserved 
+ameKey` `balance transfer calculator`). Screenshot-first (ADR-023): promotional vs long-term; old/new card costs; %|fixed transfer fee; financed|upfront; promo + post-promo APR; fixed payment or pay-during-promo; monthly simulation; savings; break-even; non-amortizing payment warning. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Balance **$10,000** · Old **24%** · Pay **$500** · Fee **3%** financed · Promo **0%** × **18** mo · Regular **22%** → start **$10,300** · after promo ≈ **$1,300**.
 - **Important Files:** `frontend/src/tools/calculators/balance-transfer/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Balance Transfer calculation tests 13/13 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Balance Transfer calculation tests 13/13 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add APR Calculator
 
-- **Summary:** Shipped APR Calculator on existing catalog slug `apr-calculator` (`AprCalculator`, catalog `6af46f10a27d8d1d4e99014a`, preserved `nameKey` `apr calculator`). Screenshot-first (ADR-023): loan amount / term / nominal rate / payment frequency; origination (fixed|%) + other finance charges; fee treatment deducted|financed|paid-upfront; amortizing PMT; bisection APR from PV(payments)=net proceeds; EAR; schedule; estimated (non-regulatory) disclosure. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped APR Calculator on existing catalog slug `apr-calculator` (`AprCalculator`, catalog `6af46f10a27d8d1d4e99014a`, preserved 
+ameKey` `apr calculator`). Screenshot-first (ADR-023): loan amount / term / nominal rate / payment frequency; origination (fixed|%) + other finance charges; fee treatment deducted|financed|paid-upfront; amortizing PMT; bisection APR from PV(payments)=net proceeds; EAR; schedule; estimated (non-regulatory) disclosure. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Principal **$10,000** · Rate **10%** · Term **2 years** monthly · Fee **$200** deducted → PMT ≈ **$461.45** · Proceeds **$9,800** · APR ≈ **12.1%**.
 - **Important Files:** `frontend/src/tools/calculators/apr/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` APR calculation tests 20/20 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` APR calculation tests 20/20 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add 28/36 Rule Calculator
 
-- **Summary:** Shipped 28/36 Rule Calculator on existing catalog slug `2836-rule-calculator` (`Rule2836Calculator`, catalog `6af46f10a27d8d1d4e990148`, preserved `nameKey` `28/36 rule calculator`). Screenshot-first (ADR-023): Front-end (28%) — gross income, combined or itemized housing, FER; Back-end (36%) — other debts, total debt, BER; guideline limits + housing capacity; overall pass only when both ≤ limits; zero income → ratios unavailable. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped 28/36 Rule Calculator on existing catalog slug `2836-rule-calculator` (`Rule2836Calculator`, catalog `6af46f10a27d8d1d4e990148`, preserved 
+ameKey` `28/36 rule calculator`). Screenshot-first (ADR-023): Front-end (28%) — gross income, combined or itemized housing, FER; Back-end (36%) — other debts, total debt, BER; guideline limits + housing capacity; overall pass only when both ≤ limits; zero income → ratios unavailable. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Income **$5,000** · Housing **$1,200** · Other debts **$400** → FER **24.00%** · total debt **$1,600** · BER **32.00%** · max housing **$1,400** · max debt **$1,800**.
 - **Important Files:** `frontend/src/tools/calculators/rule-2836/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` 28/36 calculation tests 15/15 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` 28/36 calculation tests 15/15 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Working Capital Turnover Ratio Calculator
 
-- **Summary:** Shipped Working Capital Turnover Ratio Calculator on existing catalog slug `working-capital-turnover-ratio-calculator` (`WorkingCapitalTurnoverRatioCalculator`, catalog `6af46f10a27d8d1d4e990146`, preserved `nameKey` `working capital turnover ratio calculator`). Screenshot-first (ADR-023): Average CA + Average CL + WCT (AWC = ACA − ACL; Revenue / AWC); zero AWC unavailable; negative AWC signed with warning; expandable breakdown. Denomination-only CurrencySelect (PKR default, no FX). Reuses WC turnover helper. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Working Capital Turnover Ratio Calculator on existing catalog slug `working-capital-turnover-ratio-calculator` (`WorkingCapitalTurnoverRatioCalculator`, catalog `6af46f10a27d8d1d4e990146`, preserved 
+ameKey` `working capital turnover ratio calculator`). Screenshot-first (ADR-023): Average CA + Average CL + WCT (AWC = ACA − ACL; Revenue / AWC); zero AWC unavailable; negative AWC signed with warning; expandable breakdown. Denomination-only CurrencySelect (PKR default, no FX). Reuses WC turnover helper. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Opening/Closing CA **$500k/$700k** · CL **$200k/$300k** · Revenue **$3.5M** → ACA **$600k** · ACL **$250k** · AWC **$350k** · WCT **10.00x**.
 - **Important Files:** `frontend/src/tools/calculators/working-capital-turnover-ratio/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` WCT ratio calculation tests 14/14 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` WCT ratio calculation tests 14/14 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Working Capital Calculator
 
-- **Summary:** Shipped Working Capital Calculator on existing catalog slug `working-capital-calculator` (`WorkingCapitalCalculator`, catalog `6af46f10a27d8d1d4e990145`, preserved `nameKey` `working capital calculator`). Screenshot-first (ADR-023): basic WC (CA − CL) + working capital ratio (current ratio); optional turnover section (beg/end CA·CL → beg/end/avg WC, ΔWC, Revenue/Avg WC); negative WC preserved; zero CL / zero avg WC unavailable. Denomination-only CurrencySelect (PKR default, no FX). Reuses current-ratio WC/ratio helpers. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Working Capital Calculator on existing catalog slug `working-capital-calculator` (`WorkingCapitalCalculator`, catalog `6af46f10a27d8d1d4e990145`, preserved 
+ameKey` `working capital calculator`). Screenshot-first (ADR-023): basic WC (CA − CL) + working capital ratio (current ratio); optional turnover section (beg/end CA·CL → beg/end/avg WC, ΔWC, Revenue/Avg WC); negative WC preserved; zero CL / zero avg WC unavailable. Denomination-only CurrencySelect (PKR default, no FX). Reuses current-ratio WC/ratio helpers. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** CA **$300,000** · CL **$150,000** → WC **$150,000** · ratio **2.00**. Company Alpha: Avg WC **$175,000** · turnover ≈ **8.57x** · ΔWC **+$50,000**.
 - **Important Files:** `frontend/src/tools/calculators/working-capital/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Working Capital calculation tests 17/17 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Working Capital calculation tests 17/17 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Total Asset Turnover Calculator
 
-- **Summary:** Shipped Total Asset Turnover Calculator on existing catalog slug `total-asset-turnover-calculator` (`TotalAssetTurnoverCalculator`, catalog `6af46f10a27d8d1d4e990144`, preserved `nameKey` `total asset turnover calculator`). Screenshot-first (ADR-023): Average asset (beginning / ending → average) + Total asset turnover (revenue → TAT with `x`); empty ≠ zero; zero average unavailable; zero revenue → 0.00x; expandable breakdown. Denomination-only CurrencySelect (PKR default, no FX). No intensity / reverse UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Total Asset Turnover Calculator on existing catalog slug `total-asset-turnover-calculator` (`TotalAssetTurnoverCalculator`, catalog `6af46f10a27d8d1d4e990144`, preserved 
+ameKey` `total asset turnover calculator`). Screenshot-first (ADR-023): Average asset (beginning / ending → average) + Total asset turnover (revenue → TAT with `x`); empty ≠ zero; zero average unavailable; zero revenue → 0.00x; expandable breakdown. Denomination-only CurrencySelect (PKR default, no FX). No intensity / reverse UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Beginning **$8,000,000** · Ending **$10,000,000** · Revenue **$10,000,000** → Average **$9,000,000** · TAT ≈ **1.11x**.
 - **Important Files:** `frontend/src/tools/calculators/total-asset-turnover/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Total Asset Turnover calculation tests 24/24 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Total Asset Turnover calculation tests 24/24 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add HELOC Calculator
 
-- **Summary:** Shipped HELOC Calculator on existing catalog slug `heloc-calculator` (`HelocCalculator`, catalog `6af46f10a27d8d1d4e99014f`, preserved `nameKey` `heloc calculator`). Screenshot-first (ADR-023): HELOC details + interest-rate adjustments; interest-only draw then amortizing repayment with rate-change payment recalculation; full monthly schedule; SVG balance/interest/principal chart; upfront % + fixed + annual fees (not financed into principal). Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped HELOC Calculator on existing catalog slug `heloc-calculator` (`HelocCalculator`, catalog `6af46f10a27d8d1d4e99014f`, preserved 
+ameKey` `heloc calculator`). Screenshot-first (ADR-023): HELOC details + interest-rate adjustments; interest-only draw then amortizing repayment with rate-change payment recalculation; full monthly schedule; SVG balance/interest/principal chart; upfront % + fixed + annual fees (not financed into principal). Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Balance **50,000** · Draw **10y** · Repay **20y** · Rate **6%** · Fee **1% + 500** · Annual **200** → Draw pay **250**/mo · Repay ≈ **358.22**/mo · Draw interest **30,000** · Upfront **1,000** · Annual fees **6,000**.
 - **Important Files:** `frontend/src/tools/calculators/heloc/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` HELOC calculation tests 10/10 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` HELOC calculation tests 10/10 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Retained Earnings Calculator
 
-- **Summary:** Shipped Retained Earnings Calculator on existing catalog slug `retained-earnings-calculator` (`RetainedEarningsCalculator`, catalog `6af46f10a27d8d1d4e990143`, preserved `nameKey` `retained earnings calculator`). Screenshot-first (ADR-023): two sections — Dividends distributed (earnings / payout % → dividends) and Retained earnings (RE / shares → REPS); payout &gt;100% with warning; zero/negative earnings block payout inference; period RE ≠ cumulative. Denomination-only CurrencySelect (PKR default, no FX). No beginning-RE / direct-dividend UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Retained Earnings Calculator on existing catalog slug `retained-earnings-calculator` (`RetainedEarningsCalculator`, catalog `6af46f10a27d8d1d4e990143`, preserved 
+ameKey` `retained earnings calculator`). Screenshot-first (ADR-023): two sections — Dividends distributed (earnings / payout % → dividends) and Retained earnings (RE / shares → REPS); payout &gt;100% with warning; zero/negative earnings block payout inference; period RE ≠ cumulative. Denomination-only CurrencySelect (PKR default, no FX). No beginning-RE / direct-dividend UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Earnings **$1,000,000** · Payout **30%** · Shares **50,000** → Dividends **$300,000** · RE **$700,000** · REPS **$14**.
 - **Important Files:** `frontend/src/tools/calculators/retained-earnings/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Retained Earnings calculation tests 16/16 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Retained Earnings calculation tests 16/16 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Receivables Turnover Ratio Calculator
 
-- **Summary:** Shipped Receivables Turnover Ratio Calculator on existing catalog slug `receivables-turnover-ratio-calculator` (`ReceivablesTurnoverRatioCalculator`, catalog `6af46f10a27d8d1d4e990142`, preserved `nameKey` `receivables turnover ratio calculator`). Screenshot-first (ADR-023): net credit sales / opening AR / closing AR → average AR / turnover (times); independent average when sales missing; zero average AR → undefined; zero sales → 0×; breakdown. Denomination-only CurrencySelect (PKR default, no FX). No DSO field in primary UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Receivables Turnover Ratio Calculator on existing catalog slug `receivables-turnover-ratio-calculator` (`ReceivablesTurnoverRatioCalculator`, catalog `6af46f10a27d8d1d4e990142`, preserved 
+ameKey` `receivables turnover ratio calculator`). Screenshot-first (ADR-023): net credit sales / opening AR / closing AR → average AR / turnover (times); independent average when sales missing; zero average AR → undefined; zero sales → 0×; breakdown. Denomination-only CurrencySelect (PKR default, no FX). No DSO field in primary UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Net credit sales **$120,000** · Opening **$20,000** · Closing **$30,000** → Avg AR **$25,000** · RTR **4.8 times**.
 - **Important Files:** `frontend/src/tools/calculators/receivables-turnover-ratio/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Receivables Turnover calculation tests 14/14 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Receivables Turnover calculation tests 14/14 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Productivity Calculator
 
-- **Summary:** Shipped Productivity Calculator on existing catalog slug `productivity-calculator` (`ProductivityCalculator`, catalog `6af46f10a27d8d1d4e990141`, preserved `nameKey` `productivity calculator`). Screenshot-first (ADR-023): revenue; productivity per employee (RPE); productivity per hour (RPH) with seconds/minutes/hours conversion to hours; independent calculation branches; breakdown. Denomination-only CurrencySelect (PKR default, no FX). No ambiguous workday/week units; no advanced output/profit metrics UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Productivity Calculator on existing catalog slug `productivity-calculator` (`ProductivityCalculator`, catalog `6af46f10a27d8d1d4e990141`, preserved 
+ameKey` `productivity calculator`). Screenshot-first (ADR-023): revenue; productivity per employee (RPE); productivity per hour (RPH) with seconds/minutes/hours conversion to hours; independent calculation branches; breakdown. Denomination-only CurrencySelect (PKR default, no FX). No ambiguous workday/week units; no advanced output/profit metrics UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Revenue **$500,000** · Employees **25** · Hours **4,000** → RPE **$20,000** · RPH **$125/hour**.
 - **Important Files:** `frontend/src/tools/calculators/productivity/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Productivity calculation tests 17/17 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Productivity calculation tests 17/17 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Net Operating Working Capital Calculator
 
-- **Summary:** Shipped Net Operating Working Capital Calculator on existing catalog slug `net-operating-working-capital-calculator` (`NetOperatingWorkingCapitalCalculator`, catalog `6af46f10a27d8d1d4e99013e`, preserved `nameKey` `net operating working capital calculator`). Screenshot-first (ADR-023): three expanded accordions — COA (cash + AR + inventories), COL (AP + accrued expenses), NOWC = COA − COL; positive/zero/negative NOWC; calculation breakdown. Denomination-only CurrencySelect (PKR default, no FX). No ΔNOWC / NOWC-to-revenue UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Net Operating Working Capital Calculator on existing catalog slug 
+et-operating-working-capital-calculator` (`NetOperatingWorkingCapitalCalculator`, catalog `6af46f10a27d8d1d4e99013e`, preserved 
+ameKey` 
+et operating working capital calculator`). Screenshot-first (ADR-023): three expanded accordions — COA (cash + AR + inventories), COL (AP + accrued expenses), NOWC = COA − COL; positive/zero/negative NOWC; calculation breakdown. Denomination-only CurrencySelect (PKR default, no FX). No ΔNOWC / NOWC-to-revenue UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Cash **$1,000** + AR **$15,000** + Inventories **$5,000** − AP **$18,000** − Accrued **$2,000** → COA **$21,000** · COL **$20,000** · NOWC **$1,000**.
 - **Important Files:** `frontend/src/tools/calculators/net-operating-working-capital/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` NOWC calculation tests 10/10 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` NOWC calculation tests 10/10 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Net Income Calculator
 
-- **Summary:** Shipped Net Income Calculator on existing catalog slug `net-income-calculator` (`NetIncomeCalculator`, catalog `6af46f10a27d8d1d4e99013c`, preserved `nameKey` `net income calculator`). Screenshot-first (ADR-023): pretax section (revenue/COGS/GP/OpEx/OpInc/interest/EBT) + taxes section (rate/taxes/NI); estimated taxes = max(EBT,0)×rate; net profit margin; income-statement breakdown. Denomination-only CurrencySelect (PKR default, no FX). No manual-tax / other-income UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Net Income Calculator on existing catalog slug 
+et-income-calculator` (`NetIncomeCalculator`, catalog `6af46f10a27d8d1d4e99013c`, preserved 
+ameKey` 
+et income calculator`). Screenshot-first (ADR-023): pretax section (revenue/COGS/GP/OpEx/OpInc/interest/EBT) + taxes section (rate/taxes/NI); estimated taxes = max(EBT,0)×rate; net profit margin; income-statement breakdown. Denomination-only CurrencySelect (PKR default, no FX). No manual-tax / other-income UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Rev **$500,000** · COGS **$200,000** · OpEx **$100,000** · Int **$20,000** · tax **25%** → NI **$135,000** · margin **27%**.
 - **Important Files:** `frontend/src/tools/calculators/net-income/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Net Income calculation tests 12/12 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Net Income calculation tests 12/12 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Marginal Cost Calculator
 
-- **Summary:** Shipped Marginal Cost Calculator on existing catalog slug `marginal-cost-calculator` (`MarginalCostCalculator`, catalog `6af46f10a27d8d1d4e99013a`, preserved `nameKey` `marginal cost calculator`). Screenshot-first (ADR-023): three fields ΔTC / ΔQ / MC; signed cost and quantity changes; zero MC when ΔTC=0; undefined when ΔQ=0; indeterminate when both zero; currency-per-unit formatting; quantity unit label (no conversion). Denomination-only CurrencySelect (PKR default, no FX). No reverse / initial-final mode UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Marginal Cost Calculator on existing catalog slug `marginal-cost-calculator` (`MarginalCostCalculator`, catalog `6af46f10a27d8d1d4e99013a`, preserved 
+ameKey` `marginal cost calculator`). Screenshot-first (ADR-023): three fields ΔTC / ΔQ / MC; signed cost and quantity changes; zero MC when ΔTC=0; undefined when ΔQ=0; indeterminate when both zero; currency-per-unit formatting; quantity unit label (no conversion). Denomination-only CurrencySelect (PKR default, no FX). No reverse / initial-final mode UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** ΔTC **$15,000** ÷ ΔQ **200** → MC **$75/unit**.
 - **Important Files:** `frontend/src/tools/calculators/marginal-cost/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Marginal Cost calculation tests 17/17 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Marginal Cost calculation tests 17/17 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Price Elasticity of Demand Calculator
 
-- **Summary:** Shipped Price Elasticity of Demand Calculator on existing catalog slug `price-elasticity-of-demand-calculator` (`PriceElasticityOfDemandCalculator`, catalog `6af46f10a27d8d1d4e990140`, preserved `nameKey` `price elasticity of demand calculator`). Screenshot-first (ADR-023): midpoint (arc) PED from two observations; signed PED + classification; initial/final revenue; revenue % change with zero-R₁ guard; equal-price / zero-avg-Q undefined PED. Reuses Optimal Price midpoint utility. Denomination-only CurrencySelect (PKR default, no FX). No charts / alternate-method selector. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Price Elasticity of Demand Calculator on existing catalog slug `price-elasticity-of-demand-calculator` (`PriceElasticityOfDemandCalculator`, catalog `6af46f10a27d8d1d4e990140`, preserved 
+ameKey` `price elasticity of demand calculator`). Screenshot-first (ADR-023): midpoint (arc) PED from two observations; signed PED + classification; initial/final revenue; revenue % change with zero-R₁ guard; equal-price / zero-avg-Q undefined PED. Reuses Optimal Price midpoint utility. Denomination-only CurrencySelect (PKR default, no FX). No charts / alternate-method selector. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** $50→$60 · 200→150 → PED **−1.5714** (elastic) · revenue **$10,000→$9,000 (−10%)**.
 - **Important Files:** `frontend/src/tools/calculators/price-elasticity-of-demand/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` PED calculation tests 18/18 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` PED calculation tests 18/18 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Optimal Price Calculator
 
-- **Summary:** Shipped Optimal Price Calculator on existing catalog slug `optimal-price-calculator` (`OptimalPriceCalculator`, catalog `6af46f10a27d8d1d4e99013f`, preserved `nameKey` `optimal price calculator`). Screenshot-first (ADR-023): MC / optional MR / initial·final price·quantity → constant-elasticity calibration; P* only when MC>0 and ε&lt;−1; Q* from demand curve; profits at three prices (zero FC); midpoint PED descriptive; MR diagnostic; no finite optimum for unit/inelastic/positive ε or MC=0. Denomination-only CurrencySelect (PKR default, no FX). No linear-demand / constraints / chart UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Optimal Price Calculator on existing catalog slug `optimal-price-calculator` (`OptimalPriceCalculator`, catalog `6af46f10a27d8d1d4e99013f`, preserved 
+ameKey` `optimal price calculator`). Screenshot-first (ADR-023): MC / optional MR / initial·final price·quantity → constant-elasticity calibration; P* only when MC>0 and ε&lt;−1; Q* from demand curve; profits at three prices (zero FC); midpoint PED descriptive; MR diagnostic; no finite optimum for unit/inelastic/positive ε or MC=0. Denomination-only CurrencySelect (PKR default, no FX). No linear-demand / constraints / chart UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** MC **$40** · 100@$100 → 64@$125 → ε **−2** · P* **$80** · Q* **156.25** · π\* **$6,250**.
 - **Important Files:** `frontend/src/tools/calculators/optimal-price/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` Optimal Price calculation tests 14/14 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` Optimal Price calculation tests 14/14 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Net Operating Assets Calculator
 
-- **Summary:** Shipped Net Operating Assets Calculator on existing catalog slug `net-operating-assets-calculator` (`NetOperatingAssetsCalculator`, catalog `6af46f10a27d8d1d4e99013d`, preserved `nameKey` `net operating assets calculator`). Screenshot-first (ADR-023): Operating assets (cash/AR/inventory/prepaid/fixed) + Operating liabilities (AP/accruals) → OA, OL, NOA; positive/zero/negative NOA; expandable breakdown. Denomination-only CurrencySelect (PKR default, no FX). No RNOA / ΔNOA / detailed BS mode. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Net Operating Assets Calculator on existing catalog slug 
+et-operating-assets-calculator` (`NetOperatingAssetsCalculator`, catalog `6af46f10a27d8d1d4e99013d`, preserved 
+ameKey` 
+et operating assets calculator`). Screenshot-first (ADR-023): Operating assets (cash/AR/inventory/prepaid/fixed) + Operating liabilities (AP/accruals) → OA, OL, NOA; positive/zero/negative NOA; expandable breakdown. Denomination-only CurrencySelect (PKR default, no FX). No RNOA / ΔNOA / detailed BS mode. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** OA **$1,550,000** − OL **$600,000** → NOA **$950,000**.
 - **Important Files:** `frontend/src/tools/calculators/net-operating-assets/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` NOA calculation tests 13/13 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` NOA calculation tests 13/13 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Month-Over-Month Calculator
 
-- **Summary:** Shipped Month-Over-Month Calculator on existing catalog slug `month-over-month-calculator` (`MonthOverMonthCalculator`, catalog `6af46f10a27d8d1d4e99013b`, preserved `nameKey` `month-over-month calculator`). Screenshot-first (ADR-023): MoM + CMGR expanded; QoQ + YoY collapsed; percentage-change MoM/QoQ/YoY; compounded CMGR with months|years duration; zero-baseline / indeterminate / negative-baseline handling; independent sections. No currency selector. No reverse/chart UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Month-Over-Month Calculator on existing catalog slug `month-over-month-calculator` (`MonthOverMonthCalculator`, catalog `6af46f10a27d8d1d4e99013b`, preserved 
+ameKey` `month-over-month calculator`). Screenshot-first (ADR-023): MoM + CMGR expanded; QoQ + YoY collapsed; percentage-change MoM/QoQ/YoY; compounded CMGR with months|years duration; zero-baseline / indeterminate / negative-baseline handling; independent sections. No currency selector. No reverse/chart UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** 50,000 → 60,000 MoM **+20%**; CMGR 50,000 → 100,000 / 12 months ≈ **+5.95%**.
 - **Important Files:** `frontend/src/tools/calculators/month-over-month/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` MoM calculation tests 25/25 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` MoM calculation tests 25/25 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add LIFO Calculator for Inventory
 
-- **Summary:** Shipped LIFO Calculator for Inventory on existing catalog slug `lifo-calculator-for-inventory` (`LifoInventoryCalculator`, catalog `6af46f10a27d8d1d4e990139`, preserved `nameKey` `lifo calculator for inventory`). Screenshot-first (ADR-023): Inventories bought (2 batches) / Units sold / Revenue and margin; LIFO newest-first COGS; ending inventory; revenue/GP/margin; expandable layer breakdown; insufficient-inventory guard. Denomination-only CurrencySelect (PKR default, no FX). Two-batch reference only (no dynamic add-batch UI). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped LIFO Calculator for Inventory on existing catalog slug `lifo-calculator-for-inventory` (`LifoInventoryCalculator`, catalog `6af46f10a27d8d1d4e990139`, preserved 
+ameKey` `lifo calculator for inventory`). Screenshot-first (ADR-023): Inventories bought (2 batches) / Units sold / Revenue and margin; LIFO newest-first COGS; ending inventory; revenue/GP/margin; expandable layer breakdown; insufficient-inventory guard. Denomination-only CurrencySelect (PKR default, no FX). Two-batch reference only (no dynamic add-batch UI). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** 10 units @ $10 + 15 @ $15 · sell 18 @ $20 → COGS **$255** · ending **$70** · revenue **$360** · GP **$105** · margin ≈ **29.17%**.
 - **Important Files:** `frontend/src/tools/calculators/lifo-inventory/*`, registry, sitemap, `tool.key.ts`, brain docs.
-- **Verification:** `npx tsx --test` LIFO calculation tests 14/14 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
+- **Verification:** 
+px tsx --test` LIFO calculation tests 14/14 pass. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 - **Also:** Confirmed Inventory Turnover `tool:assign` after Atlas recovery — `isDeveloped: true`, `indexable: false`.
 
 ### 2026-11-20 — Add Inventory Turnover Calculator
 
-- **Summary:** Shipped Inventory Turnover Calculator on existing catalog slug `inventory-turnover-calculator` (`InventoryTurnoverCalculator`, catalog `6af46f10a27d8d1d4e990138`, preserved `nameKey` `inventory turnover calculator`). Screenshot-first (ADR-023): COGS / beginning / ending / days → average inventory, turnover = COGS/Avg, inventory days = (Avg/COGS)×Days; zero-avg and zero-COGS edge handling. Denomination-only CurrencySelect (PKR default, no FX). No reverse-mode UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Inventory Turnover Calculator on existing catalog slug `inventory-turnover-calculator` (`InventoryTurnoverCalculator`, catalog `6af46f10a27d8d1d4e990138`, preserved 
+ameKey` `inventory turnover calculator`). Screenshot-first (ADR-023): COGS / beginning / ending / days → average inventory, turnover = COGS/Avg, inventory days = (Avg/COGS)×Days; zero-avg and zero-COGS edge handling. Denomination-only CurrencySelect (PKR default, no FX). No reverse-mode UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** COGS $600,000 · Beginning $100,000 · Ending $140,000 · 365 days → avg **$120,000** · turnover **5.00×** · days **73**.
 - **Important Files:** `frontend/src/tools/calculators/inventory-turnover/*`, registry, sitemap, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed. Initial Mongo `tool:assign` blocked (Atlas timeout); retried successfully on 2026-11-20. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Income Elasticity of Demand Calculator
 
-- **Summary:** Shipped Income Elasticity of Demand Calculator on existing catalog slug `income-elasticity-of-demand-calculator` (`IncomeElasticityOfDemandCalculator`, catalog `6af46f10a27d8d1d4e990137`, preserved `nameKey` `income elasticity of demand calculator`). Screenshot-first (ADR-023): Method Standard/Midpoint; Income Y1/Y2/%ΔY; Demand Q1/Q2/%ΔQ; YED = %ΔQd/%ΔY with inferior/necessity/luxury classification; zero income change undefined. Denomination-only CurrencySelect for income (PKR default, no FX). No direct-% mode UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Income Elasticity of Demand Calculator on existing catalog slug `income-elasticity-of-demand-calculator` (`IncomeElasticityOfDemandCalculator`, catalog `6af46f10a27d8d1d4e990137`, preserved 
+ameKey` `income elasticity of demand calculator`). Screenshot-first (ADR-023): Method Standard/Midpoint; Income Y1/Y2/%ΔY; Demand Q1/Q2/%ΔQ; YED = %ΔQd/%ΔY with inferior/necessity/luxury classification; zero income change undefined. Denomination-only CurrencySelect for income (PKR default, no FX). No direct-% mode UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Income $1,000→$1,200 · Quantity 100→130 → Standard YED **1.50** · Midpoint ≈ **1.43**.
 - **Important Files:** `frontend/src/tools/calculators/income-elasticity-of-demand/*`, registry, sitemap, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
@@ -6431,273 +7193,315 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-20 — Add Goodwill Calculator
 
-- **Summary:** Shipped Goodwill Calculator on existing catalog slug `goodwill-calculator` (`GoodwillCalculator`, catalog `6af46f10a27d8d1d4e990136`, preserved `nameKey` `goodwill calculator`). Screenshot-first (ADR-023): purchase price / FV assets / FV liabilities / goodwill = max(0, P−(A−L)); negative residual → potential bargain purchase (not negative goodwill); net identifiable assets in summary. Denomination-only CurrencySelect (PKR default, no FX). No reverse/advanced NCI UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Goodwill Calculator on existing catalog slug `goodwill-calculator` (`GoodwillCalculator`, catalog `6af46f10a27d8d1d4e990136`, preserved 
+ameKey` `goodwill calculator`). Screenshot-first (ADR-023): purchase price / FV assets / FV liabilities / goodwill = max(0, P−(A−L)); negative residual → potential bargain purchase (not negative goodwill); net identifiable assets in summary. Denomination-only CurrencySelect (PKR default, no FX). No reverse/advanced NCI UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Purchase $1,000,000 · Assets $450,000 · Liabilities $400,000 → goodwill **$950,000**.
 - **Important Files:** `frontend/src/tools/calculators/goodwill/*`, registry, sitemap, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed. Initial Mongo `tool:assign` blocked (Atlas timeout); retried successfully on 2026-11-20. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Fixed Asset Turnover Ratio Calculator
 
-- **Summary:** Shipped Fixed Asset Turnover Ratio Calculator on existing catalog slug `fixed-asset-turnover-ratio-calculator` (`FixedAssetTurnoverRatioCalculator`, catalog `6af46f10a27d8d1d4e990135`, preserved `nameKey` `fixed asset turnover ratio calculator`). Screenshot-first (ADR-023): starting + final → average fixed assets; revenue → FAT = Revenue/Average; zero-average undefined; zero/negative revenue handling; derived fixed asset intensity. Denomination-only CurrencySelect (PKR default, no FX). No reverse-mode UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Fixed Asset Turnover Ratio Calculator on existing catalog slug `fixed-asset-turnover-ratio-calculator` (`FixedAssetTurnoverRatioCalculator`, catalog `6af46f10a27d8d1d4e990135`, preserved 
+ameKey` `fixed asset turnover ratio calculator`). Screenshot-first (ADR-023): starting + final → average fixed assets; revenue → FAT = Revenue/Average; zero-average undefined; zero/negative revenue handling; derived fixed asset intensity. Denomination-only CurrencySelect (PKR default, no FX). No reverse-mode UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Start $15,000,000 · Final $18,000,000 · Revenue $7,500,000 → avg **$16,500,000** · FAT ≈ **0.45×**.
 - **Important Files:** `frontend/src/tools/calculators/fixed-asset-turnover-ratio/*`, registry, sitemap, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Financial Leverage Ratio Calculator
 
-- **Summary:** Shipped Financial Leverage Ratio Calculator on existing catalog slug `financial-leverage-ratio-calculator` (`FinancialLeverageRatioCalculator`, catalog `6af46f10a27d8d1d4e990134`, preserved `nameKey` `financial leverage ratio calculator`). Screenshot-first (ADR-023): current + non-current → total assets; equity → FL = Assets/Equity (equity multiplier); zero/negative equity handling; derived liabilities, equity ratio, L/E. Denomination-only CurrencySelect (PKR default, no FX). No reverse-mode UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Financial Leverage Ratio Calculator on existing catalog slug `financial-leverage-ratio-calculator` (`FinancialLeverageRatioCalculator`, catalog `6af46f10a27d8d1d4e990134`, preserved 
+ameKey` `financial leverage ratio calculator`). Screenshot-first (ADR-023): current + non-current → total assets; equity → FL = Assets/Equity (equity multiplier); zero/negative equity handling; derived liabilities, equity ratio, L/E. Denomination-only CurrencySelect (PKR default, no FX). No reverse-mode UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Current $300,000 + Non-current $1,000,000 · Equity $500,000 → FL **2.60×**.
 - **Important Files:** `frontend/src/tools/calculators/financial-leverage-ratio/*`, registry, sitemap, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add FFO Calculator
 
-- **Summary:** Shipped FFO Calculator on existing catalog slug `ffo-calculator` (`FfoCalculator`, catalog `6af46f10a27d8d1d4e990133`, preserved `nameKey` `ffo calculator`). Screenshot-first (ADR-023): NI / D&A / gains / losses / interest income / FFO; standard FFO = NI + D&A − Gains + Losses; optional adjusted convention excludes interest income once. Denomination-only CurrencySelect (PKR default, no FX). No FFO-per-share UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped FFO Calculator on existing catalog slug `ffo-calculator` (`FfoCalculator`, catalog `6af46f10a27d8d1d4e990133`, preserved 
+ameKey` `ffo calculator`). Screenshot-first (ADR-023): NI / D&A / gains / losses / interest income / FFO; standard FFO = NI + D&A − Gains + Losses; optional adjusted convention excludes interest income once. Denomination-only CurrencySelect (PKR default, no FX). No FFO-per-share UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** NI $500,000 + D&A $150,000 − Gains $125,000 + Losses $50,000 → FFO **$575,000**.
 - **Important Files:** `frontend/src/tools/calculators/ffo/*`, registry, sitemap, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add FCFE Calculator
 
-- **Summary:** Shipped FCFE Calculator on existing catalog slug `fcfe-calculator` (`FcfeCalculator`, catalog `6af46f10a27d8d1d4e990132`, preserved `nameKey` `fcfe calculator`). Screenshot-first (ADR-023): five methods (NI / EBITDA / EBIT / CFO / FCFF); net borrowing from debt balances or direct; method-specific D&A/CapEx/ΔNWC; signed FCFE; simplified tax without loss refunds. Denomination-only CurrencySelect (PKR default, no FX). No FCFE-per-share UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped FCFE Calculator on existing catalog slug `fcfe-calculator` (`FcfeCalculator`, catalog `6af46f10a27d8d1d4e990132`, preserved 
+ameKey` `fcfe calculator`). Screenshot-first (ADR-023): five methods (NI / EBITDA / EBIT / CFO / FCFF); net borrowing from debt balances or direct; method-specific D&A/CapEx/ΔNWC; signed FCFE; simplified tax without loss refunds. Denomination-only CurrencySelect (PKR default, no FX). No FCFE-per-share UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** NI $500,000 + D&A $80,000 − CapEx $150,000 − WC $40,000 + NB $60,000 → FCFE **$450,000**.
 - **Important Files:** `frontend/src/tools/calculators/fcfe/*`, registry, sitemap, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add EOQ Calculator (Economic Order Quantity)
 
-- **Summary:** Shipped EOQ Calculator on existing catalog slug `eoq-calculator-economic-order-quantity` (`EoqCalculator`, catalog `6af46f10a27d8d1d4e990131`, preserved `nameKey` `eoq calculator (economic order quantity)`). Screenshot-first (ADR-023): yearly demand / order cost / yearly holding cost / EOQ; EOQ = √(2DS/H); derived ordering/holding/total costs, orders/year, days between orders, practical integer EOQ. Denomination-only CurrencySelect (PKR default, no FX). No reorder-point UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped EOQ Calculator on existing catalog slug `eoq-calculator-economic-order-quantity` (`EoqCalculator`, catalog `6af46f10a27d8d1d4e990131`, preserved 
+ameKey` `eoq calculator (economic order quantity)`). Screenshot-first (ADR-023): yearly demand / order cost / yearly holding cost / EOQ; EOQ = √(2DS/H); derived ordering/holding/total costs, orders/year, days between orders, practical integer EOQ. Denomination-only CurrencySelect (PKR default, no FX). No reorder-point UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** D 50,000 · S $10 · H $4 → EOQ **500** units; TC **$2,000**.
 - **Important Files:** `frontend/src/tools/calculators/eoq/*`, registry, sitemap, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Ending Inventory Calculator
 
-- **Summary:** Shipped Ending Inventory Calculator on existing catalog slug `ending-inventory-calculator` (`EndingInventoryCalculator`, catalog `6af46f10a27d8d1d4e990130`, preserved `nameKey` `ending inventory calculator`). Screenshot-first (ADR-023): COGS known Yes/No; Ending = Starting + Purchases − COGS; turnover = COGS / avg inventory; COGS-unknown uses T(2B+P)/(T+2). Negative ending inventory warned. Denomination-only CurrencySelect (PKR default, no FX). No reverse/purchase-breakdown UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Ending Inventory Calculator on existing catalog slug `ending-inventory-calculator` (`EndingInventoryCalculator`, catalog `6af46f10a27d8d1d4e990130`, preserved 
+ameKey` `ending inventory calculator`). Screenshot-first (ADR-023): COGS known Yes/No; Ending = Starting + Purchases − COGS; turnover = COGS / avg inventory; COGS-unknown uses T(2B+P)/(T+2). Negative ending inventory warned. Denomination-only CurrencySelect (PKR default, no FX). No reverse/purchase-breakdown UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Start $25,000 + Purchases $35,000 − COGS $45,000 → Ending **$15,000**, turnover **2.25**.
 - **Important Files:** `frontend/src/tools/calculators/ending-inventory/*`, registry, sitemap, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add EBT Calculator – Earnings Before Tax
 
-- **Summary:** Shipped EBT Calculator on existing catalog slug `ebt-calculator-earnings-before-tax` (`EbtCalculator`, catalog `6af46f10a27d8d1d4e99012f`, preserved `nameKey` `ebt calculator – earnings before tax`). Screenshot-first (ADR-023): Gross profit / Operating expenses / Other / EBT; GP = Rev − COGS; OpEx = SG&A + D&A; EBT = GP − OpEx − Interest + Other income; EBT margin; signed other income & EBT. Denomination-only CurrencySelect (PKR default, no FX). No reverse/tax UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped EBT Calculator on existing catalog slug `ebt-calculator-earnings-before-tax` (`EbtCalculator`, catalog `6af46f10a27d8d1d4e99012f`, preserved 
+ameKey` `ebt calculator – earnings before tax`). Screenshot-first (ADR-023): Gross profit / Operating expenses / Other / EBT; GP = Rev − COGS; OpEx = SG&A + D&A; EBT = GP − OpEx − Interest + Other income; EBT margin; signed other income & EBT. Denomination-only CurrencySelect (PKR default, no FX). No reverse/tax UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Rev $1,000,000 · COGS $300,000 · SG&A $150,000 · D&A $50,000 · Interest $20,000 · Other $10,000 → EBT **$490,000**.
 - **Important Files:** `frontend/src/tools/calculators/ebt/*`, registry, sitemap, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add EBITDA Calculator
 
-- **Summary:** Shipped EBITDA Calculator on existing catalog slug `ebitda-calculator` (`EbitdaCalculator`, catalog `6af46f10a27d8d1d4e99012e`, preserved `nameKey` `ebitda calculator`). Screenshot-first (ADR-023): operating profit / amortization / depreciation / EBITDA with reverse modes; signed OP and EBITDA; optional revenue → EBITDA margin. Denomination-only CurrencySelect (PKR default, no FX). No EV/EBITDA or net-income UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped EBITDA Calculator on existing catalog slug `ebitda-calculator` (`EbitdaCalculator`, catalog `6af46f10a27d8d1d4e99012e`, preserved 
+ameKey` `ebitda calculator`). Screenshot-first (ADR-023): operating profit / amortization / depreciation / EBITDA with reverse modes; signed OP and EBITDA; optional revenue → EBITDA margin. Denomination-only CurrencySelect (PKR default, no FX). No EV/EBITDA or net-income UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** OP $100,000 + A $10,000 + D $20,000 → EBITDA **$130,000**; OP −$20k + A $10k + D $30k → EBITDA **$20,000**.
 - **Important Files:** `frontend/src/tools/calculators/ebitda/*`, registry, sitemap, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add EBIT Calculator
 
-- **Summary:** Shipped EBIT Calculator on existing catalog slug `ebit-calculator` (`EbitCalculator`, catalog `6af46f10a27d8d1d4e99012d`, preserved `nameKey` `ebit calculator`). Screenshot-first (ADR-023): revenue / operating expenses / EBIT with reverse modes; signed EBIT; EBIT margin when revenue &gt; 0. Denomination-only CurrencySelect (PKR default, no FX). No expense-breakdown or EBITDA UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped EBIT Calculator on existing catalog slug `ebit-calculator` (`EbitCalculator`, catalog `6af46f10a27d8d1d4e99012d`, preserved 
+ameKey` `ebit calculator`). Screenshot-first (ADR-023): revenue / operating expenses / EBIT with reverse modes; signed EBIT; EBIT margin when revenue &gt; 0. Denomination-only CurrencySelect (PKR default, no FX). No expense-breakdown or EBITDA UI. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** revenue $50,000 − OE $24,000 → EBIT **$26,000**; OE $100k on $80k revenue → EBIT **−$20,000**.
 - **Important Files:** `frontend/src/tools/calculators/ebit/*`, registry, sitemap, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add DSO Calculator
 
-- **Summary:** Shipped DSO (Days Sales Outstanding) Calculator on existing catalog slug `dso-calculator` (`DsoCalculator`, catalog `6af46f10a27d8d1d4e99012c`, preserved `nameKey` `dso calculator`). Screenshot-first (ADR-023): Receivables + Sales accordions; avg AR from beg/end or direct; total sales (default) or net credit sales; period days → DSO; AR turnover; zero sales undefined. Denomination-only CurrencySelect (PKR default, no FX). No reverse modes / no returns breakdown. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped DSO (Days Sales Outstanding) Calculator on existing catalog slug `dso-calculator` (`DsoCalculator`, catalog `6af46f10a27d8d1d4e99012c`, preserved 
+ameKey` `dso calculator`). Screenshot-first (ADR-023): Receivables + Sales accordions; avg AR from beg/end or direct; total sales (default) or net credit sales; period days → DSO; AR turnover; zero sales undefined. Denomination-only CurrencySelect (PKR default, no FX). No reverse modes / no returns breakdown. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** AR 20,000/35,000 · sales 500,000 · 365 days → avg **27,500** · DSO **20.08 days**.
 - **Important Files:** `frontend/src/tools/calculators/dso/*`, registry, sitemap, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add DPO Calculator – Days Payable Outstanding
 
-- **Summary:** Shipped DPO Calculator on existing catalog slug `dpo-calculator-days-payable-outstanding` (`DpoCalculator`, catalog `6af46f10a27d8d1d4e99012b`, preserved `nameKey` `dpo calculator – days payable outstanding`). Screenshot-first (ADR-023): Average Payables / Purchases / DPO accordions; purchases = COGS + end inv − beg inv (or direct); zero/negative purchases guards; AP turnover supplementary. Denomination-only CurrencySelect (PKR default, no FX). No reverse solve modes. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped DPO Calculator on existing catalog slug `dpo-calculator-days-payable-outstanding` (`DpoCalculator`, catalog `6af46f10a27d8d1d4e99012b`, preserved 
+ameKey` `dpo calculator – days payable outstanding`). Screenshot-first (ADR-023): Average Payables / Purchases / DPO accordions; purchases = COGS + end inv − beg inv (or direct); zero/negative purchases guards; AP turnover supplementary. Denomination-only CurrencySelect (PKR default, no FX). No reverse solve modes. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** AP 150k/200k · inv 500k/400k · COGS 1.5M · 365d → avg AP **175,000** · purchases **1,400,000** · DPO **45.63 days**.
 - **Important Files:** `frontend/src/tools/calculators/dpo/*`, registry, sitemap, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add DIO Calculator
 
-- **Summary:** Shipped DIO (Days Inventory Outstanding) Calculator on existing catalog slug `dio-calculator` (`DioCalculator`, catalog `6af46f10a27d8d1d4e99012a`, preserved `nameKey` `dio calculator`). Screenshot-first (ADR-023): average inventory (starting/ending or direct) + COGS + period days → DIO; inventory turnover supplementary; zero COGS undefined; zero inventory → DIO 0. Denomination-only CurrencySelect (PKR default, no FX). No reverse solve modes. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped DIO (Days Inventory Outstanding) Calculator on existing catalog slug `dio-calculator` (`DioCalculator`, catalog `6af46f10a27d8d1d4e99012a`, preserved 
+ameKey` `dio calculator`). Screenshot-first (ADR-023): average inventory (starting/ending or direct) + COGS + period days → DIO; inventory turnover supplementary; zero COGS undefined; zero inventory → DIO 0. Denomination-only CurrencySelect (PKR default, no FX). No reverse solve modes. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** start $500,000 · end $750,000 · COGS $6,000,000 · 365 days → avg **$625,000** · DIO ≈ **38.02 days** · turnover **9.60×**.
 - **Important Files:** `frontend/src/tools/calculators/dio/*`, registry, sitemap, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Degree of Operating Leverage Calculator
 
-- **Summary:** Shipped Degree of Operating Leverage Calculator on existing catalog slug `degree-of-operating-leverage-calculator` (`DegreeOfOperatingLeverageCalculator`, catalog `6af46f10a27d8d1d4e990129`, preserved `nameKey` `degree of operating leverage calculator`). Screenshot-first (ADR-023): period-to-period %Δ sales/EBIT → DOL with reverse modes; optional contribution-margin CVP method; zero sales-change undefined; negative DOL preserved. Denomination-only CurrencySelect for CM mode (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Degree of Operating Leverage Calculator on existing catalog slug `degree-of-operating-leverage-calculator` (`DegreeOfOperatingLeverageCalculator`, catalog `6af46f10a27d8d1d4e990129`, preserved 
+ameKey` `degree of operating leverage calculator`). Screenshot-first (ADR-023): period-to-period %Δ sales/EBIT → DOL with reverse modes; optional contribution-margin CVP method; zero sales-change undefined; negative DOL preserved. Denomination-only CurrencySelect for CM mode (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** sales +10% · EBIT +30% → DOL **3.00**; CM path $500k − $300k VC − $100k FC → DOL **2.00**.
 - **Important Files:** `frontend/src/tools/calculators/degree-of-operating-leverage/*`, registry, sitemap, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Current Ratio Calculator
 
-- **Summary:** Shipped Current Ratio Calculator on existing catalog slug `current-ratio-calculator` (`CurrentRatioCalculator`, catalog `6af46f10a27d8d1d4e990128`, preserved `nameKey` `current ratio calculator`). Screenshot-first (ADR-023): current assets / current liabilities / current ratio with reverse modes; working capital; zero liabilities undefined; contextual interpretation without universal ideal. Denomination-only CurrencySelect (PKR default, no FX). No balance-sheet breakdown. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Current Ratio Calculator on existing catalog slug `current-ratio-calculator` (`CurrentRatioCalculator`, catalog `6af46f10a27d8d1d4e990128`, preserved 
+ameKey` `current ratio calculator`). Screenshot-first (ADR-023): current assets / current liabilities / current ratio with reverse modes; working capital; zero liabilities undefined; contextual interpretation without universal ideal. Denomination-only CurrencySelect (PKR default, no FX). No balance-sheet breakdown. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** CA $400,000 · CL $200,000 → CR **2.00** · WC **$200,000**.
 - **Important Files:** `frontend/src/tools/calculators/current-ratio/*`, registry, sitemap, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Cross Price Elasticity Calculator
 
-- **Summary:** Shipped Cross Price Elasticity Calculator on existing catalog slug `cross-price-elasticity-calculator` (`CrossPriceElasticityCalculator`, catalog `6af46f10a27d8d1d4e990127`, preserved `nameKey` `cross price elasticity calculator`). Screenshot-first (ADR-023): time-point-1 / time-point-2 / elasticity accordions; initial-value (default) and midpoint methods; substitute/complement/zero guidance + magnitude; zero price-change undefined. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Cross Price Elasticity Calculator on existing catalog slug `cross-price-elasticity-calculator` (`CrossPriceElasticityCalculator`, catalog `6af46f10a27d8d1d4e990127`, preserved 
+ameKey` `cross price elasticity calculator`). Screenshot-first (ADR-023): time-point-1 / time-point-2 / elasticity accordions; initial-value (default) and midpoint methods; substitute/complement/zero guidance + magnitude; zero price-change undefined. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** PA $10→$12 · QB 1,000→1,200 → E **+1.00** (substitutes, unit magnitude).
 - **Important Files:** `frontend/src/tools/calculators/cross-price-elasticity/*`, registry, sitemap, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Consumer Surplus Calculator
 
-- **Summary:** Shipped Consumer Surplus Calculator on existing catalog slug `consumer-surplus-calculator` (`ConsumerSurplusCalculator`, catalog `6af46f10a27d8d1d4e990126`, preserved `nameKey` `consumer surplus calculator`). Screenshot-first (ADR-023): actual price / willing price / CS with reverse modes; signed difference when price exceeds WTP; savings % vs WTP; Related information accordion. Denomination-only CurrencySelect (PKR default, no FX). No market triangle/graph. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Consumer Surplus Calculator on existing catalog slug `consumer-surplus-calculator` (`ConsumerSurplusCalculator`, catalog `6af46f10a27d8d1d4e990126`, preserved 
+ameKey` `consumer surplus calculator`). Screenshot-first (ADR-023): actual price / willing price / CS with reverse modes; signed difference when price exceeds WTP; savings % vs WTP; Related information accordion. Denomination-only CurrencySelect (PKR default, no FX). No market triangle/graph. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** WTP $150 · P $100 → CS **$50**; P $150 · WTP $100 → difference −$50 (realized surplus N/A).
 - **Important Files:** `frontend/src/tools/calculators/consumer-surplus/*`, registry, sitemap, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Cash Conversion Cycle Calculator
 
-- **Summary:** Shipped Cash Conversion Cycle Calculator on existing catalog slug `cash-conversion-cycle-calculator` (`CashConversionCycleCalculator`, catalog `6af46f10a27d8d1d4e990125`, preserved `nameKey` `cash conversion cycle calculator`). Screenshot-first (ADR-023): period/revenue/COGS/averages → DSO/DIO/DPO/CCC; manual or beginning/ending average modes; operating cycle; zero revenue/COGS undefined; negative CCC preserved. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Cash Conversion Cycle Calculator on existing catalog slug `cash-conversion-cycle-calculator` (`CashConversionCycleCalculator`, catalog `6af46f10a27d8d1d4e990125`, preserved 
+ameKey` `cash conversion cycle calculator`). Screenshot-first (ADR-023): period/revenue/COGS/averages → DSO/DIO/DPO/CCC; manual or beginning/ending average modes; operating cycle; zero revenue/COGS undefined; negative CCC preserved. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** $1,000,000 revenue · $800,000 COGS · inv $100k · AR $80k · AP $70k → CCC ≈ **42.89 days**.
 - **Important Files:** `frontend/src/tools/calculators/cash-conversion-cycle/*`, registry, sitemap, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Average Variable Cost Calculator
 
-- **Summary:** Shipped Average Variable Cost Calculator on existing catalog slug `average-variable-cost-calculator` (`AverageVariableCostCalculator`, catalog `6af46f10a27d8d1d4e990124`, preserved `nameKey` `average variable cost calculator`). Screenshot-first (ADR-023): three fields VC / Q / AVC with explicit reverse modes; zero-output and zero-AVC undefined; VC=AVC=0 nonunique. Denomination-only CurrencySelect (PKR default, no FX). No optional cost breakdown. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Average Variable Cost Calculator on existing catalog slug `average-variable-cost-calculator` (`AverageVariableCostCalculator`, catalog `6af46f10a27d8d1d4e990124`, preserved 
+ameKey` `average variable cost calculator`). Screenshot-first (ADR-023): three fields VC / Q / AVC with explicit reverse modes; zero-output and zero-AVC undefined; VC=AVC=0 nonunique. Denomination-only CurrencySelect (PKR default, no FX). No optional cost breakdown. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** $60,000 / 240 → AVC **$250/unit**; reverse AVC $25 · Q 400 → VC **$10,000**.
 - **Important Files:** `frontend/src/tools/calculators/average-variable-cost/*`, registry, sitemap, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Actual Cash Value Calculator
 
-- **Summary:** Shipped Actual Cash Value Calculator on existing catalog slug `actual-cash-value-calculator` (`ActualCashValueCalculator`, catalog `6af46f10a27d8d1d4e990123`, preserved `nameKey` `actual cash value calculator`). Screenshot-first (ADR-023): purchase price, expected life, current age → ACV with zero-salvage straight-line formula; years/months conversion; depreciation breakdown. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Actual Cash Value Calculator on existing catalog slug `actual-cash-value-calculator` (`ActualCashValueCalculator`, catalog `6af46f10a27d8d1d4e990123`, preserved 
+ameKey` `actual cash value calculator`). Screenshot-first (ADR-023): purchase price, expected life, current age → ACV with zero-salvage straight-line formula; years/months conversion; depreciation breakdown. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** $25,000 · 10 years · 3 years → ACV **$17,500** · accumulated depreciation **$7,500** · **30%** depreciated.
 - **Important Files:** `frontend/src/tools/calculators/actual-cash-value/*`, registry, sitemap, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Accrual Ratio Calculator
 
-- **Summary:** Shipped Accrual Ratio Calculator on existing catalog slug `accrual-ratio-calculator` (`AccrualRatioCalculator`, catalog `6af46f10a27d8d1d4e990122`, preserved `nameKey` `accrual ratio calculator`). Screenshot-first (ADR-023): balance-sheet vs cash-flow methods; operating assets/liabilities → beginning/ending NOA; average NOA; zero/negative denominator handling; contextual interpretation without universal thresholds. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Accrual Ratio Calculator on existing catalog slug `accrual-ratio-calculator` (`AccrualRatioCalculator`, catalog `6af46f10a27d8d1d4e990122`, preserved 
+ameKey` `accrual ratio calculator`). Screenshot-first (ADR-023): balance-sheet vs cash-flow methods; operating assets/liabilities → beginning/ending NOA; average NOA; zero/negative denominator handling; contextual interpretation without universal thresholds. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Beg assets $5M − liab $2M; end $5.8M − $2.3M → average NOA **$3.25M** · balance-sheet ratio ≈ **15.38%**; NI $800k − OCF $600k → ≈ **6.15%**.
 - **Important Files:** `frontend/src/tools/calculators/accrual-ratio/*`, registry, sitemap, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add What To Offer On A House Calculator
 
-- **Summary:** Shipped What To Offer On A House Calculator on existing catalog slug `what-to-offer-on-a-house-calculator` (`WhatToOfferOnAHouseCalculator`, catalog `6af46f10a27d8d1d4e990121`, preserved `nameKey` `what to offer on a house calculator`). Screenshot-first (ADR-023): FMV − CoR − DD − DP; discount amount or % of FMV; breakdown + offer-to-value; zero/negative offer warnings without inventing a positive actionable offer. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped What To Offer On A House Calculator on existing catalog slug `what-to-offer-on-a-house-calculator` (`WhatToOfferOnAHouseCalculator`, catalog `6af46f10a27d8d1d4e990121`, preserved 
+ameKey` `what to offer on a house calculator`). Screenshot-first (ADR-023): FMV − CoR − DD − DP; discount amount or % of FMV; breakdown + offer-to-value; zero/negative offer warnings without inventing a positive actionable offer. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** $300,000 − $20,000 − $10,000 − $30,000 → offer **$240,000**; 5% discount path → **$235,000**.
 - **Important Files:** `frontend/src/tools/calculators/what-to-offer-on-a-house/*`, registry, sitemap, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Rental Property Calculator
 
-- **Summary:** Shipped Rental Property Calculator on existing catalog slug `rental-property-calculator` (`RentalPropertyCalculator`, catalog `6af46f10a27d8d1d4e990120`, preserved `nameKey` `rental property calculator`). Screenshot-first (ADR-023): Purchase / Income / Recurring expenses / Selling / Cash flow & ROI; amortizing mortgage + outstanding balance; vacancy/management; NOI; CoC; cap rate; holding-period ROI. Shared `frontend/src/tools/shared/mortgage.ts`; reuses CoC/cap-rate/PMI pure helpers (sibling calculators unchanged). Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Rental Property Calculator on existing catalog slug `rental-property-calculator` (`RentalPropertyCalculator`, catalog `6af46f10a27d8d1d4e990120`, preserved 
+ameKey` `rental property calculator`). Screenshot-first (ADR-023): Purchase / Income / Recurring expenses / Selling / Cash flow & ROI; amortizing mortgage + outstanding balance; vacancy/management; NOI; CoC; cap rate; holding-period ROI. Shared `frontend/src/tools/shared/mortgage.ts`; reuses CoC/cap-rate/PMI pure helpers (sibling calculators unchanged). Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** $300,000 · 20% down · 6% · 30y · $2,500/mo rent · 5% vacancy · 8% management → NOI **$17,820** · payment ≈ **$1,438.92** · annual cash flow ≈ **$553** · cap ≈ **5.94%**.
 - **Important Files:** `frontend/src/tools/calculators/rental-property/*`, `frontend/src/tools/shared/mortgage.ts`, registry, sitemap, `tool.key.ts`, brain docs.
 - **Verification:** Rental + CoC + cap-rate + PMI + home-affordability assert self-checks passed. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Price Per Square Meter Calculator
 
-- **Summary:** Shipped Price Per Square Meter Calculator on existing catalog slug `price-per-square-meter-calculator` (`PricePerSquareMeterCalculator`, catalog `6af46f10a27d8d1d4e99011e`, preserved `nameKey` `price per square meter calculator`). Screenshot-first (ADR-023): price/rent + floor space → unit price (**m² default**); reverse modes; purchase/rent; optional second-property comparison. Extracted shared `frontend/src/tools/shared/price-per-area.ts` used by both PPSM and PPSF (independent routes). Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Price Per Square Meter Calculator on existing catalog slug `price-per-square-meter-calculator` (`PricePerSquareMeterCalculator`, catalog `6af46f10a27d8d1d4e99011e`, preserved 
+ameKey` `price per square meter calculator`). Screenshot-first (ADR-023): price/rent + floor space → unit price (**m² default**); reverse modes; purchase/rent; optional second-property comparison. Extracted shared `frontend/src/tools/shared/price-per-area.ts` used by both PPSM and PPSF (independent routes). Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** $500,000 / 250 m² → **$2,000/m²**; A $2,000 vs B $2,500 → **+$500/m²** / **+25%**.
 - **Important Files:** `frontend/src/tools/calculators/price-per-square-meter/*`, `frontend/src/tools/shared/price-per-area.ts`, PPSF `calculation.ts` re-export, registry, sitemap, `tool.key.ts`, brain docs.
 - **Verification:** PPSM + PPSF assert self-checks passed. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Price Per Square Foot Calculator
 
-- **Summary:** Shipped Price Per Square Foot Calculator on existing catalog slug `price-per-square-foot-calculator` (`PricePerSquareFootCalculator`, catalog `6af46f10a27d8d1d4e99011d`, preserved `nameKey` `price per square foot calculator`). Screenshot-first (ADR-023): price/rent + area → unit price; reverse total-price and area modes; ft²|m² conversion; purchase/rent with period; optional second-property comparison with normalized difference/%. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Price Per Square Foot Calculator on existing catalog slug `price-per-square-foot-calculator` (`PricePerSquareFootCalculator`, catalog `6af46f10a27d8d1d4e99011d`, preserved 
+ameKey` `price per square foot calculator`). Screenshot-first (ADR-023): price/rent + area → unit price; reverse total-price and area modes; ft²|m² conversion; purchase/rent with period; optional second-property comparison with normalized difference/%. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** $500,000 / 2,500 ft² → **$200/ft²**; compare A $200 vs B $250 → **+$50/ft²** / **+25%**.
 - **Important Files:** `frontend/src/tools/calculators/price-per-square-foot/*`, registry, sitemap, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed in `calculation.test.ts`. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add PMI Calculator
 
-- **Summary:** Shipped PMI Calculator on existing catalog slug `pmi-calculator` (`PmiCalculator`, catalog `6af46f10a27d8d1d4e99011c`, preserved `nameKey` `pmi calculator`). Screenshot-first (ADR-023): Mortgage specification (home price, down payment amount/percent, mortgage amount, LTV) + PMI calculations (annual rate → annual/monthly PMI); simplified conventional applicability guidance (LTV &gt; 80%). Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped PMI Calculator on existing catalog slug `pmi-calculator` (`PmiCalculator`, catalog `6af46f10a27d8d1d4e99011c`, preserved 
+ameKey` `pmi calculator`). Screenshot-first (ADR-023): Mortgage specification (home price, down payment amount/percent, mortgage amount, LTV) + PMI calculations (annual rate → annual/monthly PMI); simplified conventional applicability guidance (LTV &gt; 80%). Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** $400,000 · 10% down · 0.5% rate → loan **$360,000** · LTV **90%** · annual PMI **$1,800** · monthly PMI **$150**.
 - **Important Files:** `frontend/src/tools/calculators/pmi/*`, registry, sitemap, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed in `calculation.test.ts`. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Net Operating Income Calculator
 
-- **Summary:** Shipped Net Operating Income Calculator on existing catalog slug `net-operating-income-calculator` (`NetOperatingIncomeCalculator`, catalog `6af46f10a27d8d1d4e99011a`, preserved `nameKey` `net operating income calculator`). Screenshot-first (ADR-023): PGI from area × rent/area (ft²|m²) + other income; occupancy → vacancy on rental income only; manual or breakdown OpEx; NOI = EGI − OpEx (negative preserved); debt service excluded. USD default. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Net Operating Income Calculator on existing catalog slug 
+et-operating-income-calculator` (`NetOperatingIncomeCalculator`, catalog `6af46f10a27d8d1d4e99011a`, preserved 
+ameKey` 
+et operating income calculator`). Screenshot-first (ADR-023): PGI from area × rent/area (ft²|m²) + other income; occupancy → vacancy on rental income only; manual or breakdown OpEx; NOI = EGI − OpEx (negative preserved); debt service excluded. USD default. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** 2,000 ft² · $25/ft²/yr · $5k other · 92% occupancy · $22k OpEx → PGI **$55,000** · EGI **$51,000** · NOI **$29,000**.
 - **Important Files:** `frontend/src/tools/calculators/net-operating-income/*`, registry, sitemap, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed in `calculation.test.ts`. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add House Affordability Calculator
 
-- **Summary:** Shipped House Affordability Calculator on existing catalog slug `house-affordability-calculator` (`HouseAffordabilityCalculator`, catalog `6af46f10a27d8d1d4e990119`, preserved `nameKey` `house affordability calculator`). Screenshot-first (ADR-023): dual independent cards — income/DTI (conventional 28/36, FHA-style, VA-style, custom) and fixed monthly budget with include-taxes + maintenance; explicit Calculate/Clear; price-dependent expense solver. Distinct from `home-affordability-calculator`. USD default. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped House Affordability Calculator on existing catalog slug `house-affordability-calculator` (`HouseAffordabilityCalculator`, catalog `6af46f10a27d8d1d4e990119`, preserved 
+ameKey` `house affordability calculator`). Screenshot-first (ADR-023): dual independent cards — income/DTI (conventional 28/36, FHA-style, VA-style, custom) and fixed monthly budget with include-taxes + maintenance; explicit Calculate/Clear; price-dependent expense solver. Distinct from `home-affordability-calculator`. USD default. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** $120k income · 28/36 · 7.3% · 30y · 20% down · 1.5% tax · 0.5% insurance → finite max price with housing ≤ DTI budget; $3,500/mo fixed budget with fees included stays within budget.
 - **Important Files:** `frontend/src/tools/calculators/house-affordability/*`, registry, sitemap, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed in `calculation.test.ts`. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Home Value Calculator (US)
 
-- **Summary:** Shipped Home Value Calculator (US) on existing catalog slug `home-value-calculator-us` (`HomeValueUsCalculator`, catalog `6af46f10a27d8d1d4e990118`, preserved `nameKey` `home value calculator (us)`). Screenshot-first (ADR-023): Your home + Home valuation accordions; 20 Case-Shiller metros from FRED CSV (no fabricated indices); present/past modes; CPI-U NSA real appreciation; Express `/api/v1/home-value` with Mongo cache (7-day TTL). Fixed USD. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Home Value Calculator (US) on existing catalog slug `home-value-calculator-us` (`HomeValueUsCalculator`, catalog `6af46f10a27d8d1d4e990118`, preserved 
+ameKey` `home value calculator (us)`). Screenshot-first (ADR-023): Your home + Home valuation accordions; 20 Case-Shiller metros from FRED CSV (no fabricated indices); present/past modes; CPI-U NSA real appreciation; Express `/api/v1/home-value` with Mongo cache (7-day TTL). Fixed USD. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Miami (MIXRNSA) · Jan 2005 · $300,000 → Aug 2026 indexed ≈ **$664,036**; real ≈ **+26%** vs CPIAUCNS.
 - **Important Files:** `frontend/src/tools/calculators/home-value-us/*`, `frontend/src/server/home-value/actions.ts`, `backend/src/modules/home-value/*`, registry, sitemap, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed; live FRED CSV + Mongo cache verified for Miami/CPI. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Home Affordability Calculator
 
-- **Summary:** Shipped Home Affordability Calculator on existing catalog slug `home-affordability-calculator` (`HomeAffordabilityCalculator`, catalog `6af46f10a27d8d1d4e990117`, preserved `nameKey` `home affordability calculator`). Screenshot-first (ADR-023): Loan specification + Additional information accordions; payment vs income/DTI modes; algebraic + binary price solver for tax/MI; down payment amount/percent; closing-cost display. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Home Affordability Calculator on existing catalog slug `home-affordability-calculator` (`HomeAffordabilityCalculator`, catalog `6af46f10a27d8d1d4e990117`, preserved 
+ameKey` `home affordability calculator`). Screenshot-first (ADR-023): Loan specification + Additional information accordions; payment vs income/DTI modes; algebraic + binary price solver for tax/MI; down payment amount/percent; closing-cost display. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** $2,000 P&I · 6% · 30y → loan ≈ **$333,583**; +$50k down → ≈ **$383,583**; $120k income · $800 debts · 28/36 → budget **$2,800**.
 - **Important Files:** `frontend/src/tools/calculators/home-affordability/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed in `calculation.test.ts`. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Gift of Equity Calculator
 
-- **Summary:** Shipped Gift of Equity Calculator on existing catalog slug `gift-of-equity-calculator` (`GiftOfEquityCalculator`, catalog `6af46f10a27d8d1d4e990116`, preserved `nameKey` `gift of equity calculator`). Screenshot-first (ADR-023): three compact fields with explicit modes for gift, sales price, and market value. Negative MV−SP differences preserved with warning. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Gift of Equity Calculator on existing catalog slug `gift-of-equity-calculator` (`GiftOfEquityCalculator`, catalog `6af46f10a27d8d1d4e990116`, preserved 
+ameKey` `gift of equity calculator`). Screenshot-first (ADR-023): three compact fields with explicit modes for gift, sales price, and market value. Negative MV−SP differences preserved with warning. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** $600,000 − $500,000 → **$100,000**; $600,000 − $550,000 → **$50,000**; reverse MV $600k · gift $100k → sales **$500,000**.
 - **Important Files:** `frontend/src/tools/calculators/gift-of-equity/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed in `calculation.test.ts`. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Earnest Money Calculator
 
-- **Summary:** Shipped Earnest Money Calculator on existing catalog slug `earnest-money-calculator` (`EarnestMoneyCalculator`, catalog `6af46f10a27d8d1d4e990115`, preserved `nameKey` `earnest money calculator`). Screenshot-first (ADR-023): three compact fields with explicit modes for deposit, percentage, and property price. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Earnest Money Calculator on existing catalog slug `earnest-money-calculator` (`EarnestMoneyCalculator`, catalog `6af46f10a27d8d1d4e990115`, preserved 
+ameKey` `earnest money calculator`). Screenshot-first (ADR-023): three compact fields with explicit modes for deposit, percentage, and property price. Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** $300,000 × 3% → **$9,000**; reverse $12,000 / $400,000 → **3%**; $15,000 / 3% → price **$500,000**.
 - **Important Files:** `frontend/src/tools/calculators/earnest-money/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed in `calculation.test.ts`. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Cash On Cash Return Calculator
 
-- **Summary:** Shipped Cash On Cash Return Calculator on existing catalog slug `cash-on-cash-return-calculator` (`CashOnCashReturnCalculator`, catalog `6af46f10a27d8d1d4e990114`, preserved `nameKey` `cash on cash return calculator`). Screenshot-first (ADR-023): five inputs (cash invested, gross rent, vacancy, OpEx, monthly loan) and four results (CoC %, NOI, annual debt service, annual cash flow). Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Cash On Cash Return Calculator on existing catalog slug `cash-on-cash-return-calculator` (`CashOnCashReturnCalculator`, catalog `6af46f10a27d8d1d4e990114`, preserved 
+ameKey` `cash on cash return calculator`). Screenshot-first (ADR-023): five inputs (cash invested, gross rent, vacancy, OpEx, monthly loan) and four results (CoC %, NOI, annual debt service, annual cash flow). Denomination-only CurrencySelect (PKR default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** 80,000 invest · 60,000 rent · 5% vacancy · 15,000 OpEx · 1,500/mo loan → NOI **42,000** · debt **18,000** · cash flow **24,000** · CoC **30%**.
 - **Important Files:** `frontend/src/tools/calculators/cash-on-cash-return/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed in `calculation.test.ts`. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add Cap Rate Calculator
 
-- **Summary:** Shipped Cap Rate Calculator on existing catalog slug `cap-rate-calculator` (`CapRateCalculator`, catalog `6af46f10a27d8d1d4e990113`, preserved `nameKey` `cap rate calculator`). Screenshot-first (ADR-023): Property information → NOI and cap rate; independent reverse property value from NOI + rate; independent required NOI; vacancy and OpEx; monthly/annual income conversion preserving annual value. Denomination-only CurrencySelect (USD default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Cap Rate Calculator on existing catalog slug `cap-rate-calculator` (`CapRateCalculator`, catalog `6af46f10a27d8d1d4e990113`, preserved 
+ameKey` `cap rate calculator`). Screenshot-first (ADR-023): Property information → NOI and cap rate; independent reverse property value from NOI + rate; independent required NOI; vacancy and OpEx; monthly/annual income conversion preserving annual value. Denomination-only CurrencySelect (USD default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** $72,000 rent + $3,000 other − 5% vacancy − $25,000 OpEx → NOI **$46,250**; $600,000 value → cap ≈ **7.71%**; reverse $50,000 @ 8% → **$625,000**.
 - **Important Files:** `frontend/src/tools/calculators/cap-rate/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed in `calculation.test.ts`. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-20 — Add ARV Calculator – After Repair Value
 
-- **Summary:** Shipped ARV Calculator on existing catalog slug `arv-calculator-after-repair-value` (`ArvCalculator`, catalog `6af46f10a27d8d1d4e990112`, preserved `nameKey` `arv calculator – after repair value`). Screenshot-first (ADR-023): Property value accordion (direct value or average price × area with ft²/m² conversion); ARV = PV + renovation value; Property best purchase price (renovation cost + investor rule → maximum bid, negative bids warned); Potential ROI (gross ROI using custom purchase price or assumed max bid; optional target-ROI reverse purchase price kept separate); Additional settings for custom purchase price. Denomination-only CurrencySelect (USD default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped ARV Calculator on existing catalog slug `arv-calculator-after-repair-value` (`ArvCalculator`, catalog `6af46f10a27d8d1d4e990112`, preserved 
+ameKey` `arv calculator – after repair value`). Screenshot-first (ADR-023): Property value accordion (direct value or average price × area with ft²/m² conversion); ARV = PV + renovation value; Property best purchase price (renovation cost + investor rule → maximum bid, negative bids warned); Potential ROI (gross ROI using custom purchase price or assumed max bid; optional target-ROI reverse purchase price kept separate); Additional settings for custom purchase price. Denomination-only CurrencySelect (USD default, no FX). Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** PV $300,000 + VR $50,000 → ARV **$350,000**; 70% rule − $50,000 cost → max bid **$195,000**; ROI ≈ **42.86%**.
 - **Important Files:** `frontend/src/tools/calculators/arv/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed in `calculation.test.ts`. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-19 — Add Zakat Calculator
 
-- **Summary:** Shipped Zakat Calculator on existing catalog slug `zakat-calculator` (`ZakatCalculator`, catalog `6af46f10a27d8d1d4e99010f`, preserved `nameKey` `zakat calculator`). Screenshot-first (ADR-023): gold Nisab 87.48 g, silver Nisab 612.36 g, or a custom threshold; cash, investments, metal weight × purity × price, trade assets; immediate liabilities only; 2.5% of net wealth when Nisab is met. Hawl is explained and does not hide the estimate. Metal prices are a dated 19 Nov 2026 USD reference (not a live feed) converted with stored ADR-021 rates, or a manual price per gram. Activated with existing `isActive: true`. **`indexable` preserved false**.
+- **Summary:** Shipped Zakat Calculator on existing catalog slug `zakat-calculator` (`ZakatCalculator`, catalog `6af46f10a27d8d1d4e99010f`, preserved 
+ameKey` `zakat calculator`). Screenshot-first (ADR-023): gold Nisab 87.48 g, silver Nisab 612.36 g, or a custom threshold; cash, investments, metal weight × purity × price, trade assets; immediate liabilities only; 2.5% of net wealth when Nisab is met. Hawl is explained and does not hide the estimate. Metal prices are a dated 19 Nov 2026 USD reference (not a live feed) converted with stored ADR-021 rates, or a manual price per gram. Activated with existing `isActive: true`. **`indexable` preserved false**.
 - **Example:** Assets 500,000 − liabilities 100,000 = net 400,000. Custom Nisab 150,000. Zakat **10,000**.
 - **Important Files:** `frontend/src/tools/calculators/zakat/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed in `calculation.test.ts`. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-19 — Add VA Disability Calculator
 
-- **Summary:** Shipped VA Disability Calculator on existing catalog slug `va-disability-calculator` (`VaDisabilityCalculator`, catalog `6af46f10a27d8d1d4e99010e`, preserved `nameKey` `va disability calculator`). Screenshot-first (ADR-023): multiple 10% steps; 38 CFR 4.25 remaining-efficiency combine and nearest-10 rounding; 38 CFR 4.26 bilateral factor only for both arms, both legs, or an arm with a leg. Monthly estimate uses VA.gov rates effective **2025-12-01** (2026 pay). Dependents do not change the percentage. 10% and 20% ignore dependents. Activated with existing `isActive: true`. **`indexable` preserved false**. Fixed USD.
+- **Summary:** Shipped VA Disability Calculator on existing catalog slug `va-disability-calculator` (`VaDisabilityCalculator`, catalog `6af46f10a27d8d1d4e99010e`, preserved 
+ameKey` `va disability calculator`). Screenshot-first (ADR-023): multiple 10% steps; 38 CFR 4.25 remaining-efficiency combine and nearest-10 rounding; 38 CFR 4.26 bilateral factor only for both arms, both legs, or an arm with a leg. Monthly estimate uses VA.gov rates effective **2025-12-01** (2026 pay). Dependents do not change the percentage. 10% and 20% ignore dependents. Activated with existing `isActive: true`. **`indexable` preserved false**. Fixed USD.
 - **Example:** 50% + 30% + 20% → exact **72** → rounded **70%** → veteran alone **$1,808.45**/month.
 - **Important Files:** `frontend/src/tools/calculators/va-disability/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed in `calculation.test.ts`. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-19 — Add US Income Percentile Calculator
 
-- **Summary:** Shipped US Income Percentile Calculator on existing catalog slug `us-income-percentile-calculator` (`UsIncomePercentileCalculator`, catalog `6af46f10a27d8d1d4e99010d`, preserved `nameKey` `us income percentile calculator`). Screenshot-first (ADR-023): individual vs household; 2024 CPS ASEC money income. Household ranks interpolate Table A-4a thresholds (10th–95th) only. Person ranks use PINC-01 $2,500 bins for people 15+ with income and stop at the $100,000 open interval. **`isActive` left false** (admin-off row; no `--set-active`). **`indexable` preserved false**. Fixed USD.
+- **Summary:** Shipped US Income Percentile Calculator on existing catalog slug `us-income-percentile-calculator` (`UsIncomePercentileCalculator`, catalog `6af46f10a27d8d1d4e99010d`, preserved 
+ameKey` `us income percentile calculator`). Screenshot-first (ADR-023): individual vs household; 2024 CPS ASEC money income. Household ranks interpolate Table A-4a thresholds (10th–95th) only. Person ranks use PINC-01 $2,500 bins for people 15+ with income and stop at the $100,000 open interval. **`isActive` left false** (admin-off row; no `--set-active`). **`indexable` preserved false**. Fixed USD.
 - **Sources:** P60-286 Table A-4a / A-2 (household median $83,730, mean $121,000). PINC-01 both sexes, all races (person median $46,440, mean $69,360).
 - **Important Files:** `frontend/src/tools/calculators/us-income-percentile/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed in `calculation.test.ts`. Mongo `tool:assign` without `--set-active` or `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES. Activation blocker: catalog `isActive` remains false.
 
 ### 2026-11-19 — Add Unpaid Work Calculator
 
-- **Summary:** Shipped Unpaid Work Calculator on existing catalog slug `unpaid-work-calculator` (`UnpaidWorkCalculator`, catalog `6af46f10a27d8d1d4e99010c`, preserved `nameKey` `unpaid work calculator`). Screenshot-first (ADR-023): professional pay → hourly (40 h/week); ten household activities; illustrative editable outsourcing rates; weekly/monthly/annual replacement value kept separate from opportunity cost; family hours + outsourcing budget. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**. Country sets display currency only (no FX).
+- **Summary:** Shipped Unpaid Work Calculator on existing catalog slug `unpaid-work-calculator` (`UnpaidWorkCalculator`, catalog `6af46f10a27d8d1d4e99010c`, preserved 
+ameKey` `unpaid work calculator`). Screenshot-first (ADR-023): professional pay → hourly (40 h/week); ten household activities; illustrative editable outsourcing rates; weekly/monthly/annual replacement value kept separate from opportunity cost; family hours + outsourcing budget. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**. Country sets display currency only (no FX).
 - **Formulas:** Weekly=Σ(H×R); Monthly=Weekly×52/12; Annual=Weekly×52; Average=Weekly/ΣH; Opportunity=ΣH×hourly wage.
 - **Example:** 10×$15 + 5×$20 + 4×$12 + 15×$18 + 2×$16 → **36 h** · **$600/wk** · **$2,600/mo** · **$31,200/yr** · average **$16.67/hr**.
 - **Important Files:** `frontend/src/tools/calculators/unpaid-work/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6705,7 +7509,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Trump Accounts Calculator
 
-- **Summary:** Shipped Trump Accounts Calculator on existing catalog slug `trump-accounts-calculator` (`TrumpAccountsCalculator`, catalog `6af46f10a27d8d1d4e99010b`, preserved `nameKey` `trump accounts calculator`). Screenshot-first (ADR-023): starting age / target age / starting balance / annual contribution; optimistic 10% / conservative 6% / pessimistic 4% scenarios; optional inflation; contributions-vs-growth pie; guide + 529/brokerage comparison. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**. Denomination-only CurrencySelect (no FX).
+- **Summary:** Shipped Trump Accounts Calculator on existing catalog slug `trump-accounts-calculator` (`TrumpAccountsCalculator`, catalog `6af46f10a27d8d1d4e99010b`, preserved 
+ameKey` `trump accounts calculator`). Screenshot-first (ADR-023): starting age / target age / starting balance / annual contribution; optimistic 10% / conservative 6% / pessimistic 4% scenarios; optional inflation; contributions-vs-growth pie; guide + 529/brokerage comparison. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**. Denomination-only CurrencySelect (no FX).
 - **Formulas:** N=E−S; FV_initial=P(1+r)^N; FV_contrib=C×((1+r)^N−1)/r (or C×N if r=0); TotalContrib=P+C×N; Growth=FV−TotalContrib; Real=FV/(1+i)^N.
 - **Example:** age 0→18 · $1,000 · $5,000/yr · 6% · inflation 2.5% → final ≈ **$157,382.60** · contributions **$91,000** · real ≈ **$100,908.36**.
 - **Important Files:** `frontend/src/tools/calculators/trump-accounts/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6713,7 +7519,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Subscription Waste Calculator
 
-- **Summary:** Shipped Subscription Waste Calculator on existing catalog slug `subscription-waste-calculator` (`SubscriptionWasteCalculator`, catalog `6af46f10a27d8d1d4e99010a`, preserved `nameKey` `subscription waste calculator`). Screenshot-first (ADR-023): eight categories; dynamic add/remove; billing normalization; cancel → potential savings; monthly/annual totals. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**. Denomination-only CurrencySelect (no FX).
+- **Summary:** Shipped Subscription Waste Calculator on existing catalog slug `subscription-waste-calculator` (`SubscriptionWasteCalculator`, catalog `6af46f10a27d8d1d4e99010a`, preserved 
+ameKey` `subscription waste calculator`). Screenshot-first (ADR-023): eight categories; dynamic add/remove; billing normalization; cancel → potential savings; monthly/annual totals. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**. Denomination-only CurrencySelect (no FX).
 - **Formulas:** monthly=amount|amount/12|(amount×52)/12|amount/3; TotalMonthly=Σ; Annual=Monthly×12; Savings=Σ cancelled monthly.
 - **Example:** Netflix $20 + Prime Video $45 + Spotify $10 + cloud $120/yr → **$85/mo** · **$1,020/yr**; cancel Spotify → savings **$10/mo** · **$120/yr**.
 - **Important Files:** `frontend/src/tools/calculators/subscription-waste/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6721,7 +7529,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Silver Melt Calculator
 
-- **Summary:** Shipped Silver Melt Calculator on existing catalog slug `silver-melt-calculator` (`SilverMeltCalculator`, catalog `6af46f10a27d8d1d4e990109`, preserved `nameKey` `silver melt calculator`). Screenshot-first (ADR-023): weight units incl. troy + avoirdupois oz; purity presets/custom; pure silver mass; melt value; expandable alloy (remainder or manual other-metal weight + price). Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**. Denomination-only CurrencySelect (manual spot; no FX).
+- **Summary:** Shipped Silver Melt Calculator on existing catalog slug `silver-melt-calculator` (`SilverMeltCalculator`, catalog `6af46f10a27d8d1d4e990109`, preserved 
+ameKey` `silver melt calculator`). Screenshot-first (ADR-023): weight units incl. troy + avoirdupois oz; purity presets/custom; pure silver mass; melt value; expandable alloy (remainder or manual other-metal weight + price). Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**. Denomination-only CurrencySelect (manual spot; no FX).
 - **Formulas:** g=w×unit; pure=g×purity%/100; melt=pure×(price/GRAMS_PER[unit]); other=other_g×other_price/g; combined=melt+other. Troy ozt=31.1034768g; oz=28.349523125g.
 - **Example:** 225g · 92.5% · $0.90/g → pure **208.125g** · melt **$187.31**.
 - **Important Files:** `frontend/src/tools/calculators/silver-melt/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6729,7 +7539,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Scrap Silver Calculator
 
-- **Summary:** Shipped Scrap Silver Calculator on existing catalog slug `scrap-silver-calculator` (`ScrapSilverCalculator`, catalog `6af46f10a27d8d1d4e990108`, preserved `nameKey` `scrap silver calculator`). Screenshot-first (ADR-023): weight units; purity presets/custom; pure silver weight; price/unit; melt value; optional buy/sell (dealer % + refining/transaction fees). Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**. Denomination-only CurrencySelect (manual spot; no FX).
+- **Summary:** Shipped Scrap Silver Calculator on existing catalog slug `scrap-silver-calculator` (`ScrapSilverCalculator`, catalog `6af46f10a27d8d1d4e990108`, preserved 
+ameKey` `scrap silver calculator`). Screenshot-first (ADR-023): weight units; purity presets/custom; pure silver weight; price/unit; melt value; optional buy/sell (dealer % + refining/transaction fees). Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**. Denomination-only CurrencySelect (manual spot; no FX).
 - **Formulas:** g=w×unit; pure=g×purity%/100; melt=pure×(price/GRAMS_PER[unit]); sell=melt−(melt×discount%)−fees.
 - **Example:** 100g · .925 · $0.85/g → pure **92.5g** · melt **$78.63**.
 - **Important Files:** `frontend/src/tools/calculators/scrap-silver/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6737,7 +7549,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Scrap Gold Calculator
 
-- **Summary:** Shipped Scrap Gold Calculator on existing catalog slug `scrap-gold-calculator` (`ScrapGoldCalculator`, catalog `6af46f10a27d8d1d4e990107`, preserved `nameKey` `scrap gold calculator`). Screenshot-first (ADR-023): scrap weight units; karat↔% sync; pure gold weight; price/unit; total value. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**. Denomination-only CurrencySelect (manual spot; no FX).
+- **Summary:** Shipped Scrap Gold Calculator on existing catalog slug `scrap-gold-calculator` (`ScrapGoldCalculator`, catalog `6af46f10a27d8d1d4e990107`, preserved 
+ameKey` `scrap gold calculator`). Screenshot-first (ADR-023): scrap weight units; karat↔% sync; pure gold weight; price/unit; total value. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**. Denomination-only CurrencySelect (manual spot; no FX).
 - **Formulas:** g = w×unit; purity%=K/24×100; pure_g = g×purity%/100; value = pure_g × (price/GRAMS_PER[unit]). Troy ounce = 31.1034768 g.
 - **Example:** 120g 18K @ $39/g → **90g** pure · **$3,510**; mixed 18K+9K guide → **$8,628.75**.
 - **Important Files:** `frontend/src/tools/calculators/scrap-gold/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6745,7 +7559,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Sabbatical Calculator
 
-- **Summary:** Shipped Sabbatical Calculator on existing catalog slug `sabbatical-calculator` (`SabbaticalCalculator`, catalog `6af46f10a27d8d1d4e990106`, preserved `nameKey` `sabbatical calculator`). Screenshot-first (ADR-023): Save + Financial Details; auto/manual monthly savings; duration yrs/mos/weeks; buffer; surplus/shortfall and affordable runway. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**. Denomination-only CurrencySelect (no FX).
+- **Summary:** Shipped Sabbatical Calculator on existing catalog slug `sabbatical-calculator` (`SabbaticalCalculator`, catalog `6af46f10a27d8d1d4e990106`, preserved 
+ameKey` `sabbatical calculator`). Screenshot-first (ADR-023): Save + Financial Details; auto/manual monthly savings; duration yrs/mos/weeks; buffer; surplus/shortfall and affordable runway. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**. Denomination-only CurrencySelect (no FX).
 - **Formulas:** MS=I×p/100; Accum=MS×Y×12; Available=Current+Accum; Required=Exp×Months; Buffer=Required×b/100; TotalReq=Required+Buffer; Affordable=Available/(Exp×(1+b/100)); Surplus=Available−TotalReq. Weeks→months via ×12/52.
 - **Example:** $5,000 · 50% · 1y save · 1y leave · $3,000 expenses · 10% buffer → available **$30,000** · required **$39,600** · shortfall **$9,600**.
 - **Important Files:** `frontend/src/tools/calculators/sabbatical/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6753,7 +7569,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Quiz: US Income Percentile Calculator
 
-- **Summary:** Shipped Quiz: US Income Percentile Calculator on existing catalog slug `quiz-us-income-percentile-calculator` (`QuizUsIncomePercentileCalculator`, catalog `6af46f10a27d8d1d4e990105`, preserved `nameKey` `quiz: us income percentile calculator`). Screenshot-first (ADR-023): eight MCQs; soft hints; Check answers → score/percentage/feedback bands; correct/incorrect/unanswered review. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**. Educational quiz (no FX).
+- **Summary:** Shipped Quiz: US Income Percentile Calculator on existing catalog slug `quiz-us-income-percentile-calculator` (`QuizUsIncomePercentileCalculator`, catalog `6af46f10a27d8d1d4e990105`, preserved 
+ameKey` `quiz: us income percentile calculator`). Screenshot-first (ADR-023): eight MCQs; soft hints; Check answers → score/percentage/feedback bands; correct/incorrect/unanswered review. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**. Educational quiz (no FX).
 - **Formulas:** Score = Σ CorrectAnswerᵢ (unanswered = 0); Percentage = (Correct/8)×100; feedback bands 0–2 / 3–4 / 5–6 / 7–8.
 - **Example:** All correct → **8 / 8 (100%)** · Excellent feedback.
 - **Important Files:** `frontend/src/tools/calculators/quiz-us-income-percentile/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6761,7 +7579,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Powerball Calculator
 
-- **Summary:** Shipped Powerball Calculator on existing catalog slug `powerball-calculator` (`PowerballCalculator`, catalog `6af46f10a27d8d1d4e990104`, preserved `nameKey` `powerball calculator`). Screenshot-first (ADR-023): jackpot, lump-sum %, filing status, state; lump vs 30×5% annuity; progressive federal + lottery state tax (CA exempt); 24% withholding vs liability. Reuses Mega Millions tax engine. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**. Fixed USD.
+- **Summary:** Shipped Powerball Calculator on existing catalog slug `powerball-calculator` (`PowerballCalculator`, catalog `6af46f10a27d8d1d4e990104`, preserved 
+ameKey` `powerball calculator`). Screenshot-first (ADR-023): jackpot, lump-sum %, filing status, state; lump vs 30×5% annuity; progressive federal + lottery state tax (CA exempt); 24% withholding vs liability. Reuses Mega Millions tax engine. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**. Fixed USD.
 - **Formulas:** L=J×P/100; P₁=J/Σ(1.05)^k; Pₙ=P₁(1.05)ⁿ⁻¹; progressive federal; state via shared tables + CA lottery exemption.
 - **Example:** $281,000,000 · 52% → lump **$146,120,000**.
 - **Important Files:** `frontend/src/tools/calculators/powerball/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6769,7 +7589,11 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Net Worth Calculator
 
-- **Summary:** Shipped Net Worth Calculator on existing catalog slug `net-worth-calculator` (`NetWorthCalculator`, catalog `6af46f10a27d8d1d4e990103`, preserved `nameKey` `net worth calculator`). Screenshot-first (ADR-023): 9 assets, 8 liabilities, results, SCF 2022 income/age/wealth comparison (mean + median). Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect (no FX); SCF figures remain 2022 USD household benchmarks.
+- **Summary:** Shipped Net Worth Calculator on existing catalog slug 
+et-worth-calculator` (`NetWorthCalculator`, catalog `6af46f10a27d8d1d4e990103`, preserved 
+ameKey` 
+et worth calculator`). Screenshot-first (ADR-023): 9 assets, 8 liabilities, results, SCF 2022 income/age/wealth comparison (mean + median). Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect (no FX); SCF figures remain 2022 USD household benchmarks.
 - **Formulas:** TotalAssets=ΣAᵢ; TotalLiabilities=ΣLⱼ; NetWorth=Assets−Liabilities.
 - **Example:** $480,000 − $200,000 → **$280,000**.
 - **Important Files:** `frontend/src/tools/calculators/net-worth/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6777,7 +7601,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Millionaire Calculator
 
-- **Summary:** Shipped Millionaire Calculator on existing catalog slug `millionaire-calculator` (`MillionaireCalculator`, catalog `6af46f10a27d8d1d4e990102`, preserved `nameKey` `millionaire calculator`). Screenshot-first (ADR-023): target/initial/rate/compound frequency/deposits/timing; solve periods to goal; growth chart; inflation-adjusted PV. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect (no FX).
+- **Summary:** Shipped Millionaire Calculator on existing catalog slug `millionaire-calculator` (`MillionaireCalculator`, catalog `6af46f10a27d8d1d4e990102`, preserved 
+ameKey` `millionaire calculator`). Screenshot-first (ADR-023): target/initial/rate/compound frequency/deposits/timing; solve periods to goal; growth chart; inflation-adjusted PV. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect (no FX).
 - **Formulas:** FV=PV(1+i)ⁿ+PMT×((1+i)ⁿ−1)/i (×(1+i) if beginning); i=r/m (continuous: e^(r/m)−1); n from closed form; PV_real=FV/(1+f)^t.
 - **Example:** $1,000,000 · $20,000 · 4% monthly · $1,000 end → ~**35 years**.
 - **Important Files:** `frontend/src/tools/calculators/millionaire/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6785,7 +7611,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Mega Millions Payout Calculator
 
-- **Summary:** Shipped Mega Millions Payout Calculator on existing catalog slug `mega-millions-payout-calculator` (`MegaMillionsPayoutCalculator`, catalog `6af46f10a27d8d1d4e990101`, preserved `nameKey` `mega millions payout calculator`). Screenshot-first (ADR-023): jackpot, annuity rate, filing status, state/DC, lump-sum %; lump vs annuity tax comparison; 30-payment graduated schedule with per-payment federal/state tax (TY 2025). Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Fixed USD (no FX / no denomination selector).
+- **Summary:** Shipped Mega Millions Payout Calculator on existing catalog slug `mega-millions-payout-calculator` (`MegaMillionsPayoutCalculator`, catalog `6af46f10a27d8d1d4e990101`, preserved 
+ameKey` `mega millions payout calculator`). Screenshot-first (ADR-023): jackpot, annuity rate, filing status, state/DC, lump-sum %; lump vs annuity tax comparison; 30-payment graduated schedule with per-payment federal/state tax (TY 2025). Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Fixed USD (no FX / no denomination selector).
 - **Formulas:** L=J×P/100; A₁=J×g/((1+g)³⁰−1) (or J/30 when g=0); Aₙ=A₁(1+g)ⁿ⁻¹; progressive federal + state none/flat/progressive.
 - **Example:** $201,000,000 · 52% → lump **$104,520,000**; annuity sum = jackpot.
 - **Important Files:** `frontend/src/tools/calculators/mega-millions-payout/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6793,7 +7621,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Long Term Care Calculator
 
-- **Summary:** Shipped Long Term Care Calculator on existing catalog slug `long-term-care-calculator` (`LongTermCareCalculator`, catalog `6af46f10a27d8d1d4e990100`, preserved `nameKey` `long term care calculator`). Screenshot-first (ADR-023): per-day/per-month; present-year annual baseline (synced, no double-count); inflation geometric total; annual projection. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect (no FX).
+- **Summary:** Shipped Long Term Care Calculator on existing catalog slug `long-term-care-calculator` (`LongTermCareCalculator`, catalog `6af46f10a27d8d1d4e990100`, preserved 
+ameKey` `long term care calculator`). Screenshot-first (ADR-023): per-day/per-month; present-year annual baseline (synced, no double-count); inflation geometric total; annual projection. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect (no FX).
 - **Formulas:** P=D×365 or M×12; TC=P×((1+i)^N−1)/i (or P×N when i=0); Year 1 = P.
 - **Example:** $7,500/mo · 4% · 5y → total ≈ **$487,469.03**.
 - **Important Files:** `frontend/src/tools/calculators/long-term-care/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6801,7 +7631,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Lifetime Earnings Calculator
 
-- **Summary:** Shipped Lifetime Earnings Calculator on existing catalog slug `lifetime-earnings-calculator` (`LifetimeEarningsCalculator`, catalog `6af46f10a27d8d1d4e9900ff`, preserved `nameKey` `lifetime earnings calculator`). Screenshot-first (ADR-023): years-left card; salary + raise % → geometric lifetime earnings; expandable annual projection. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect (no FX).
+- **Summary:** Shipped Lifetime Earnings Calculator on existing catalog slug `lifetime-earnings-calculator` (`LifetimeEarningsCalculator`, catalog `6af46f10a27d8d1d4e9900ff`, preserved 
+ameKey` `lifetime earnings calculator`). Screenshot-first (ADR-023): years-left card; salary + raise % → geometric lifetime earnings; expandable annual projection. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect (no FX).
 - **Formulas:** N=R−A; LE=S₀×((1+g)^N−1)/g (or S₀×N when g=0); Year 1 = S₀.
 - **Example:** age 25→65 · $100k · 5% → LE = **$100,000×((1.05)^40−1)/0.05**.
 - **Important Files:** `frontend/src/tools/calculators/lifetime-earnings/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6809,7 +7641,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Gold Melt Calculator
 
-- **Summary:** Shipped Gold Melt Calculator on existing catalog slug `gold-melt-calculator` (`GoldMeltCalculator`, catalog `6af46f10a27d8d1d4e9900fe`, preserved `nameKey` `gold melt calculator`). Screenshot-first (ADR-023): Quality / Value / Trade sections; karat table + custom purity; weight & price unit conversions; melt value; spread bid/ask with manual overrides. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect (no FX); manual spot price.
+- **Summary:** Shipped Gold Melt Calculator on existing catalog slug `gold-melt-calculator` (`GoldMeltCalculator`, catalog `6af46f10a27d8d1d4e9900fe`, preserved 
+ameKey` `gold melt calculator`). Screenshot-first (ADR-023): Quality / Value / Trade sections; karat table + custom purity; weight & price unit conversions; melt value; spread bid/ask with manual overrides. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect (no FX); manual spot price.
 - **Formulas:** Melt=Weight_g×(Purity/100)×Price_g; Bid=Spot×(1−Spread/100); Ask=Spot×(1+Spread/100).
 - **Example:** 10 g · 18K (75%) · $100/g → melt **$750**.
 - **Important Files:** `frontend/src/tools/calculators/gold-melt/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6817,7 +7651,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add FIRE Calculator
 
-- **Summary:** Shipped FIRE Calculator on existing catalog slug `fire-calculator-financial-independence-retire-early` (`FireCalculator`, catalog `6af46f10a27d8d1d4e9900fd`, preserved `nameKey` `fire calculator - financial independence retire early`). Screenshot-first (ADR-023): retirement inputs; 4%/custom/duration FIRE number; required annual/monthly savings + rate; projection chart; scenarios. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect (no FX).
+- **Summary:** Shipped FIRE Calculator on existing catalog slug `fire-calculator-financial-independence-retire-early` (`FireCalculator`, catalog `6af46f10a27d8d1d4e9900fd`, preserved 
+ameKey` `fire calculator - financial independence retire early`). Screenshot-first (ADR-023): retirement inputs; 4%/custom/duration FIRE number; required annual/monthly savings + rate; projection chart; scenarios. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect (no FX).
 - **Formulas:** E_R=E₀(1+g)^N; FIRE=E_R/SWR (or duration PV); C=(FIRE−S₀(1+r)^N)/(((1+r)^N−1)/r).
 - **Example:** age 30→45 · $40k expenses · 2.5% inflation · 4% → FIRE ≈ **$1,448,298**.
 - **Important Files:** `frontend/src/tools/calculators/fire/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6825,7 +7661,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Finance Calculator
 
-- **Summary:** Shipped Finance Calculator on existing catalog slug `finance-calculator` (`FinanceCalculator`, catalog `6af46f10a27d8d1d4e9900fc`, preserved `nameKey` `finance calculator`). Screenshot-first (ADR-023): FV/PMT/I/Y/N/PV tabs; payment + compounding frequencies; end/beginning timing; chart + schedule. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect (no FX).
+- **Summary:** Shipped Finance Calculator on existing catalog slug `finance-calculator` (`FinanceCalculator`, catalog `6af46f10a27d8d1d4e9900fc`, preserved 
+ameKey` `finance calculator`). Screenshot-first (ADR-023): FV/PMT/I/Y/N/PV tabs; payment + compounding frequencies; end/beginning timing; chart + schedule. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect (no FX).
 - **Formulas:** PV(1+r)^n + PMT(1+r·type)[((1+r)^n−1)/r] + FV = 0; r from nominal I/Y via compounding/payment frequencies; I/Y via Newton + bisection.
 - **Example:** PV $20,000 · PMT −$2,000 · 6% · N 10 → **FV ≈ −$9,455.36**.
 - **Important Files:** `frontend/src/tools/calculators/finance/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6833,7 +7671,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Emergency Fund Calculator
 
-- **Summary:** Shipped Emergency Fund Calculator on existing catalog slug `emergency-fund-calculator` (`EmergencyFundCalculator`, catalog `6af46f10a27d8d1d4e9900fb`, preserved `nameKey` `emergency fund calculator`). Screenshot-first (ADR-023): monthly expenses × months → fund target; annual/daily helpers; optional current-savings progress. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect (no FX).
+- **Summary:** Shipped Emergency Fund Calculator on existing catalog slug `emergency-fund-calculator` (`EmergencyFundCalculator`, catalog `6af46f10a27d8d1d4e9900fb`, preserved 
+ameKey` `emergency fund calculator`). Screenshot-first (ADR-023): monthly expenses × months → fund target; annual/daily helpers; optional current-savings progress. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect (no FX).
 - **Formulas:** EF=E×N; Annual=E×12; Daily=E/30; Progress=min(100,S/EF×100).
 - **Example:** $2,500 × 6 months → **$15,000**.
 - **Important Files:** `frontend/src/tools/calculators/emergency-fund/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6841,7 +7681,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Dream Come True Calculator
 
-- **Summary:** Shipped Dream Come True Calculator on existing catalog slug `dream-come-true-calculator` (`DreamComeTrueCalculator`, catalog `6af46f10a27d8d1d4e9900fa`, preserved `nameKey` `dream come true calculator`). Screenshot-first (ADR-023): dream price, initial savings, monthly savings, annual rate → months to goal; stacked growth chart; achieved/unreachable handling. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect (no FX).
+- **Summary:** Shipped Dream Come True Calculator on existing catalog slug `dream-come-true-calculator` (`DreamComeTrueCalculator`, catalog `6af46f10a27d8d1d4e9900fa`, preserved 
+ameKey` `dream come true calculator`). Screenshot-first (ADR-023): dream price, initial savings, monthly savings, annual rate → months to goal; stacked growth chart; achieved/unreachable handling. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect (no FX).
 - **Formulas:** r=R/12/100; n=ln((P r+M)/(I r+M))/ln(1+r) (ceil); zero-rate n=(P−I)/M; interest-only n=ln(P/I)/ln(1+r).
 - **Example:** $30,000 · $5,000 · $500/mo · 4% → **45 months** (3 years, 9 months).
 - **Important Files:** `frontend/src/tools/calculators/dream-come-true/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6849,7 +7691,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add College Cost Calculator
 
-- **Summary:** Shipped College Cost Calculator on existing catalog slug `college-cost-calculator` (`CollegeCostCalculator`, catalog `6af46f10a27d8d1d4e9900f9`, preserved `nameKey` `college cost calculator`). Screenshot-first (ADR-023): eight inputs with College Board 2025–26 presets; per-year inflated costs; savings target; after-tax savings growth; gap/surplus; monthly/annual contribution estimates; breakdown table + bar chart. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect (no FX).
+- **Summary:** Shipped College Cost Calculator on existing catalog slug `college-cost-calculator` (`CollegeCostCalculator`, catalog `6af46f10a27d8d1d4e9900f9`, preserved 
+ameKey` `college cost calculator`). Screenshot-first (ADR-023): eight inputs with College Board 2025–26 presets; per-year inflated costs; savings target; after-tax savings growth; gap/surplus; monthly/annual contribution estimates; breakdown table + bar chart. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect (no FX).
 - **Formulas:** Cₙ=C₀(1+i)^(Y+n); Total=ΣCₙ; Target=Total×P/100; r_net=r(1−t); FutureSavings=S₀(1+r_net)^Y; Monthly gap annuity with r_m=(1+r_net)^(1/12)−1.
 - **Example:** $30,990 · 5% · 4y · 35% · $0 · 5%/25% · 3y → first year ≈ $35,874.80 · total ≈ $154,624.87 · target ≈ $54,118.70.
 - **Important Files:** `frontend/src/tools/calculators/college-cost/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6857,7 +7701,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Cell Phone Plan Calculator
 
-- **Summary:** Shipped Cell Phone Plan Calculator on existing catalog slug `cell-phone-plan-calculator` (`CellPhonePlanCalculator`, catalog `6af46f10a27d8d1d4e9900f8`, preserved `nameKey` `cell phone plan calculator`). Screenshot-first (ADR-023): contract duration + savings APR; buy outright vs carrier phone plan; invest phone price with monthly withdraw-then-compound; interest, effective carrier cost, recommendation / infeasible. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect (no FX).
+- **Summary:** Shipped Cell Phone Plan Calculator on existing catalog slug `cell-phone-plan-calculator` (`CellPhonePlanCalculator`, catalog `6af46f10a27d8d1d4e9900f8`, preserved 
+ameKey` `cell phone plan calculator`). Screenshot-first (ADR-023): contract duration + savings APR; buy outright vs carrier phone plan; invest phone price with monthly withdraw-then-compound; interest, effective carrier cost, recommendation / infeasible. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect (no FX).
 - **Formulas:** C₁=P+B₁N; W=max(0,B₂−B₁); each month withdraw W then interest on remainder (matches Omni $35.73); C₂=B₂N−Interest; Difference=C₁−C₂.
 - **Example:** $800 · 24 mo · $20 / $50 · 4% → interest ≈ $35.73 · carrier $1,164.27 · cheaper by ≈ $115.73.
 - **Important Files:** `frontend/src/tools/calculators/cell-phone-plan/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6865,7 +7711,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Car Affordability Calculator
 
-- **Summary:** Shipped Car Affordability Calculator on existing catalog slug `car-affordability-calculator` (`CarAffordabilityCalculator`, catalog `6af46f10a27d8d1d4e9900f7`, preserved `nameKey` `car affordability calculator`). Screenshot-first (ADR-023): affordable monthly payment + cash + trade-in + APR + loan term → max loan / max car value / interest; Additional options for sales tax and fixed fees with mathematically correct sticker-price solve; down payment allocates available cash only. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect (no FX).
+- **Summary:** Shipped Car Affordability Calculator on existing catalog slug `car-affordability-calculator` (`CarAffordabilityCalculator`, catalog `6af46f10a27d8d1d4e9900f7`, preserved 
+ameKey` `car affordability calculator`). Screenshot-first (ADR-023): affordable monthly payment + cash + trade-in + APR + loan term → max loan / max car value / interest; Additional options for sales tax and fixed fees with mathematically correct sticker-price solve; down payment allocates available cash only. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect (no FX).
 - **Formulas:** L=P×(1−(1+r)^(−n))/r (r=APR/12); L=P×n when APR=0; MaxCar=L+cash+trade-in; with tax/fees: price=(budget−fees)/(1+tax); Interest=P×n−L.
 - **Example:** $500/mo · $5,000 cash · $3,000 trade-in · 6% · 60 mo → loan ≈ $25,862.78 · max car ≈ $33,862.78 · interest ≈ $4,137.22.
 - **Important Files:** `frontend/src/tools/calculators/car-affordability/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6873,7 +7721,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Bank Reconciliation Calculator
 
-- **Summary:** Shipped Bank Reconciliation Calculator on existing catalog slug `bank-reconciliation-calculator` (`BankReconciliationCalculator`, catalog `6af46f10a27d8d1d4e9900f6`, preserved `nameKey` `bank reconciliation calculator`). Screenshot-first (ADR-023): independent cashbook and bank-statement adjustments with fixed items + dynamic add/subtract rows; adjusted balances, absolute difference, reconciled/unreconciled/incomplete. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect (no FX).
+- **Summary:** Shipped Bank Reconciliation Calculator on existing catalog slug `bank-reconciliation-calculator` (`BankReconciliationCalculator`, catalog `6af46f10a27d8d1d4e9900f6`, preserved 
+ameKey` `bank reconciliation calculator`). Screenshot-first (ADR-023): independent cashbook and bank-statement adjustments with fixed items + dynamic add/subtract rows; adjusted balances, absolute difference, reconciled/unreconciled/incomplete. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect (no FX).
 - **Formulas:** AdjustedCashbook = CB + Interest − Charges − NSF − AutoPayments ± Extras; AdjustedBank = BS + DepositsInTransit − OutstandingChecks ± Extras; Difference = |AdjCash − AdjBank|; reconciled iff difference rounds to 0.
 - **Example:** Cashbook 10,000 +100 −50 −200 −150 +300 −100 → 9,900; Bank 8,500 +2,000 −600 +100 −100 → 9,900; difference 0.
 - **Important Files:** `frontend/src/tools/calculators/bank-reconciliation/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6881,7 +7731,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add APC Calculator
 
-- **Summary:** Shipped APC Calculator on existing catalog slug `apc-calculator` (`ApcCalculator`, catalog `6af46f10a27d8d1d4e9900f5`, preserved `nameKey` `apc calculator`). Screenshot-first (ADR-023): total consumption + disposable income → APC ratio/percentage, implied savings, APS, dynamic interpretation; APC&gt;1 allowed. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect (no FX).
+- **Summary:** Shipped APC Calculator on existing catalog slug `apc-calculator` (`ApcCalculator`, catalog `6af46f10a27d8d1d4e9900f5`, preserved 
+ameKey` `apc calculator`). Screenshot-first (ADR-023): total consumption + disposable income → APC ratio/percentage, implied savings, APS, dynamic interpretation; APC&gt;1 allowed. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect (no FX).
 - **Formulas:** APC=C/Yd; APC%=(C/Yd)×100; S=Yd−C; APS=(Yd−C)/Yd; APC+APS=1. Advanced guide-only: APC=C₀/Yd+c from C=C₀+cYd.
 - **Example:** C 8,400 · Yd 10,000 → APC 0.84 (84%) · savings 1,600 · APS 16%; C 11,000 → APC 1.1 (110%).
 - **Important Files:** `frontend/src/tools/calculators/apc/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6889,7 +7741,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add 50/30/20 Rule Calculator
 
-- **Summary:** Shipped 50/30/20 Rule Calculator on existing catalog slug `503020-rule-calculator` (`FiftyThirtyTwentyCalculator`, catalog `6af46f10a27d8d1d4e9900f2`, preserved `nameKey` `50/30/20 rule calculator`). Screenshot-first (ADR-023): monthly after-tax income → necessities/wants/savings; expandable distribution; monthly/annual views; donut + bar visualization. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect (no FX).
+- **Summary:** Shipped 50/30/20 Rule Calculator on existing catalog slug `503020-rule-calculator` (`FiftyThirtyTwentyCalculator`, catalog `6af46f10a27d8d1d4e9900f2`, preserved 
+ameKey` `50/30/20 rule calculator`). Screenshot-first (ADR-023): monthly after-tax income → necessities/wants/savings; expandable distribution; monthly/annual views; donut + bar visualization. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect (no FX).
 - **Formulas:** N=I×0.50; W=I×0.30; S=I×0.20 (currency-unit split so N+W+S equals rounded income); annual = monthly × 12.
 - **Example:** $4,500 → $2,250 / $1,350 / $900; annual $54,000 → $27,000 / $16,200 / $10,800.
 - **Important Files:** `frontend/src/tools/calculators/fifty-thirty-twenty-rule/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6897,7 +7751,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Maximum Drawdown Calculator
 
-- **Summary:** Shipped Maximum Drawdown Calculator on existing catalog slug `maximum-drawdown-calculator` (`MaximumDrawdownCalculator`, catalog `6af46f0fa27d8d1d4e9900d8`, preserved `nameKey` `maximum drawdown calculator`). Screenshot-first (ADR-023): peak/trough MDD %, absolute loss, required recovery gain; expandable Time for Recovery with assumed annual growth. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect (no FX).
+- **Summary:** Shipped Maximum Drawdown Calculator on existing catalog slug `maximum-drawdown-calculator` (`MaximumDrawdownCalculator`, catalog `6af46f0fa27d8d1d4e9900d8`, preserved 
+ameKey` `maximum drawdown calculator`). Screenshot-first (ADR-023): peak/trough MDD %, absolute loss, required recovery gain; expandable Time for Recovery with assumed annual growth. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect (no FX).
 - **Formulas:** MDD=(P−T)/P×100; AbsoluteLoss=P−T; RecoveryGain=D/(1−D)×100; t=−ln(1−D)/ln(1+g). Edge cases: 0% MDD → 0 time; 0% growth with D&gt;0 → undefined; 100% MDD → non-finite recovery.
 - **Example:** $15,000 → $12,500 → 16.67% MDD · $2,500 loss; 20% @ 10% growth ≈ 2.34 years; 50% @ 10% ≈ 7.27 years.
 - **Important Files:** `frontend/src/tools/calculators/maximum-drawdown/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6905,7 +7761,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Rebuild CD Calculator (screenshot-first)
 
-- **Summary:** Rebuilt CD Calculator on existing catalog slug `cd-calculator` (`CdCalculator`, catalog `6af46f0fa27d8d1d4e9900c7`, preserved `nameKey` `cd calculator`) to match Calculator.net-style scope: deposit, APR/APY, compounding frequencies, years/months, marginal tax estimate, donut + accumulation schedules/charts, full guide/FAQ. Activated via `npm run tool:assign` with `--set-active --set-indexable` — **`indexable` kept true**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect; removed `cd-calculator` from FX slug sets.
+- **Summary:** Rebuilt CD Calculator on existing catalog slug `cd-calculator` (`CdCalculator`, catalog `6af46f0fa27d8d1d4e9900c7`, preserved 
+ameKey` `cd calculator`) to match Calculator.net-style scope: deposit, APR/APY, compounding frequencies, years/months, marginal tax estimate, donut + accumulation schedules/charts, full guide/FAQ. Activated via 
+pm run tool:assign` with `--set-active --set-indexable` — **`indexable` kept true**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect; removed `cd-calculator` from FX slug sets.
 - **Formulas:** A=P(1+r/n)^(nt); I=A−P; APY=(1+r/n)^n−1; tax=I×m; after-tax=P+(I−tax). Schedules use the same balance-at-t path and reconcile final row to maturity.
 - **Example:** $10,000 · 5% nominal · annually · 3 years · 0% tax → end $11,576.25 · interest $1,576.25; 20% tax → after-tax $11,261.00.
 - **Important Files:** `frontend/src/tools/calculators/cd/*`, `frontend/src/app/(website)/tools/[slug]/page.tsx`, `frontend/src/app/embed/[slug]/page.tsx`, brain docs.
@@ -6913,7 +7771,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Average Return Calculator
 
-- **Summary:** Shipped Average Return Calculator on existing catalog slug `average-return-calculator` (`AverageReturnCalculator`, catalog `6af46f0fa27d8d1d4e9900c2`, preserved `nameKey` `average return calculator`). Screenshot-first (ADR-023): dual independent sections — cash-flow money-weighted XIRR (starting/ending balance + dated deposits/withdrawals) and average/cumulative period returns (return % + years/months). Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect on cash-flow section (no FX).
+- **Summary:** Shipped Average Return Calculator on existing catalog slug `average-return-calculator` (`AverageReturnCalculator`, catalog `6af46f0fa27d8d1d4e9900c2`, preserved 
+ameKey` `average return calculator`). Screenshot-first (ADR-023): dual independent sections — cash-flow money-weighted XIRR (starting/ending balance + dated deposits/withdrawals) and average/cumulative period returns (return % + years/months). Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false. Denomination-only CurrencySelect on cash-flow section (no FX).
 - **Formulas:** XIRR Σ CFᵢ/(1+r)^((Dᵢ−D₀)/365)=0 (Newton + bisection); annualize (1+R)^(12/M)−1; arithmetic avg of annualized; cumulative ∏(1+Rᵢ)−1; overall annualized (1+cum)^(12/totalMonths)−1. Signs: −start/−deposit/+withdrawal/+end.
 - **Example:** 10,000→12,100 over two years ≈ 10% XIRR; 10%/−2%/15% → cumulative 24.07%.
 - **Important Files:** `frontend/src/tools/calculators/average-return/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6921,7 +7781,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add TRIR Calculator
 
-- **Summary:** Shipped TRIR Calculator on existing catalog slug `trir-calculator` (`TrirCalculator`, catalog `6af46f0fa27d8d1d4e9900bc`, preserved `nameKey` `trir calculator`). Screenshot-first (ADR-023): hours worked, recordable injuries, TRIR; reverse hours/estimated cases; illustrative low/moderate/high bands with disclaimer. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false.
+- **Summary:** Shipped TRIR Calculator on existing catalog slug `trir-calculator` (`TrirCalculator`, catalog `6af46f0fa27d8d1d4e9900bc`, preserved 
+ameKey` `trir calculator`). Screenshot-first (ADR-023): hours worked, recordable injuries, TRIR; reverse hours/estimated cases; illustrative low/moderate/high bands with disclaimer. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false.
 - **Formulas:** TRIR = (I × 200,000) / H; Hours = (I × 200,000) / TRIR; Estimated I = TRIR × H / 200,000.
 - **Example:** 2 cases · 2,000,000 hours → 0.20; 20 / 1,000,000 → 4.00; 50 / 1,000,000 → 10.00; 0 cases → 0.00.
 - **Important Files:** `frontend/src/tools/calculators/trir/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6929,7 +7791,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Remote vs. On-Location Workers Calculator
 
-- **Summary:** Shipped Remote vs. On-Location Workers Calculator on existing catalog slug `remote-vs-on-location-workers-calculator` (`RemoteVsOnLocationWorkersCalculator`, catalog `6af46f0fa27d8d1d4e9900b4`, preserved `nameKey` `remote vs. on-location workers calculator`). Screenshot-first (ADR-023): period units; remote per-employee costs; on-location office-level costs with lease/own; extra expense rows; frequency→monthly normalization; denomination-only CurrencySelect. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false.
+- **Summary:** Shipped Remote vs. On-Location Workers Calculator on existing catalog slug `remote-vs-on-location-workers-calculator` (`RemoteVsOnLocationWorkersCalculator`, catalog `6af46f0fa27d8d1d4e9900b4`, preserved 
+ameKey` `remote vs. on-location workers calculator`). Screenshot-first (ADR-023): period units; remote per-employee costs; on-location office-level costs with lease/own; extra expense rows; frequency→monthly normalization; denomination-only CurrencySelect. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false.
 - **Formulas:** Remote = N×A + N×R_monthly×T; On-location = O + (lease_monthly? + R_office)×T; per-employee = total/N when N>0; difference = TC_on − TC_remote.
 - **Example:** 10 remote · 20k one-time · 5k/mo · 12 mo → 800k; own office 150k + 50k/mo → 750k.
 - **Important Files:** `frontend/src/tools/calculators/remote-vs-on-location-workers/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6937,7 +7801,11 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add NPS Calculator
 
-- **Summary:** Shipped NPS Calculator on existing catalog slug `nps-calculator` (`NpsCalculator`, catalog `6af46f0fa27d8d1d4e9900ab`, preserved `nameKey` `nps calculator`). Screenshot-first (ADR-023): scores 0–10 response counts; promoters/passives/detractors analysis; NPS with mix visualization. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false.
+- **Summary:** Shipped NPS Calculator on existing catalog slug 
+ps-calculator` (`NpsCalculator`, catalog `6af46f0fa27d8d1d4e9900ab`, preserved 
+ameKey` 
+ps calculator`). Screenshot-first (ADR-023): scores 0–10 response counts; promoters/passives/detractors analysis; NPS with mix visualization. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false.
 - **Formulas:** PR=S9+S10; PA=S7+S8; DR=S0…S6; NPS=((PR−DR)/TR)×100 = %PR−%DR. Average score optional, never replaces NPS.
 - **Example:** Spec Example A → promoters 50 · passives 25 · detractors 25 · NPS +25. Bounds ±100; all-passives → 0.
 - **Important Files:** `frontend/src/tools/calculators/nps/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6945,7 +7813,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Loss Ratio Calculator
 
-- **Summary:** Shipped Loss Ratio Calculator on existing catalog slug `loss-ratio-calculator` (`LossRatioCalculator`, catalog `6af46f0fa27d8d1d4e9900a9`, preserved `nameKey` `loss ratio calculator`). Screenshot-first (ADR-023): Financial results accordion (earned premiums, claims paid, LAE); loss ratio %; interpretation + compact summary; denomination-only CurrencySelect (default PKR). Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false.
+- **Summary:** Shipped Loss Ratio Calculator on existing catalog slug `loss-ratio-calculator` (`LossRatioCalculator`, catalog `6af46f0fa27d8d1d4e9900a9`, preserved 
+ameKey` `loss ratio calculator`). Screenshot-first (ADR-023): Financial results accordion (earned premiums, claims paid, LAE); loss ratio %; interpretation + compact summary; denomination-only CurrencySelect (default PKR). Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false.
 - **Formulas:** LR=((Claims Paid + Loss Adjustment Expenses) / Earned Premiums)×100; Total Loss-Related Costs = Claims + LAE; Premiums Remaining = Premiums − Total Costs (not net income).
 - **Example:** Premiums 10,000,000 · Claims 3,500,000 · LAE 1,800,000 → LR 53.00%. Zero claims/expenses → 0%; ratios above 100% supported; zero premiums blocked.
 - **Important Files:** `frontend/src/tools/calculators/loss-ratio/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6953,7 +7823,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add HR Software ROI Calculator
 
-- **Summary:** Shipped HR Software ROI Calculator on existing catalog slug `hr-software-roi-calculator` (`HrSoftwareRoiCalculator`, catalog `6af46f0fa27d8d1d4e9900a4`, preserved `nameKey` `hr software roi calculator`). Screenshot-first (ADR-023): simple cost/benefit/ROI%; optional advanced itemized costs & benefits; evaluation period; BCR; payback estimate. Denomination-only CurrencySelect (default PKR). Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false.
+- **Summary:** Shipped HR Software ROI Calculator on existing catalog slug `hr-software-roi-calculator` (`HrSoftwareRoiCalculator`, catalog `6af46f0fa27d8d1d4e9900a4`, preserved 
+ameKey` `hr software roi calculator`). Screenshot-first (ADR-023): simple cost/benefit/ROI%; optional advanced itemized costs & benefits; evaluation period; BCR; payback estimate. Denomination-only CurrencySelect (default PKR). Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false.
 - **Formulas:** ROI=((B−C)/C)×100; Net=B−C; BCR=B/C; recurring amounts scaled by billing frequency × period months; payback ≈ one-time / annual net recurring when positive.
 - **Example:** Cost 500,000 · Benefit 750,000 → ROI 50% · net 250,000 · BCR 1.50.
 - **Important Files:** `frontend/src/tools/calculators/hr-software-roi/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6961,7 +7833,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add DART Rate Calculator
 
-- **Summary:** Shipped DART Rate Calculator on existing catalog slug `dart-rate-calculator` (`DartRateCalculator`, catalog `6af46f0fa27d8d1d4e990097`, preserved `nameKey` `dart rate calculator`). Screenshot-first (ADR-023): total DART incidents, total hours worked, DART rate; OSHA formula; reverse hours/estimated cases via last-edited driver. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false.
+- **Summary:** Shipped DART Rate Calculator on existing catalog slug `dart-rate-calculator` (`DartRateCalculator`, catalog `6af46f0fa27d8d1d4e990097`, preserved 
+ameKey` `dart rate calculator`). Screenshot-first (ADR-023): total DART incidents, total hours worked, DART rate; OSHA formula; reverse hours/estimated cases via last-edited driver. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false.
 - **Formulas:** Rate = (N × 200,000) / EH; Hours = (N × 200,000) / Rate; Estimated N = Rate × EH / 200,000.
 - **Example:** 5 cases · 400,000 hours → 2.50; 0 cases · 200,000 hours → 0.00.
 - **Important Files:** `frontend/src/tools/calculators/dart-rate/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6969,7 +7843,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Customer Effort Score Calculator
 
-- **Summary:** Shipped Customer Effort Score Calculator on existing catalog slug `customer-effort-score-calculator` (`CustomerEffortScoreCalculator`, catalog `6af46f0fa27d8d1d4e990095`, preserved `nameKey` `customer effort score calculator`). Screenshot-first (ADR-023): 1–5/1–7 scale selector; dynamic response counts; weighted CES; low/neutral/high effort %; collapsible median/mode/distribution. Lower score = less effort. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false.
+- **Summary:** Shipped Customer Effort Score Calculator on existing catalog slug `customer-effort-score-calculator` (`CustomerEffortScoreCalculator`, catalog `6af46f0fa27d8d1d4e990095`, preserved 
+ameKey` `customer effort score calculator`). Screenshot-first (ADR-023): 1–5/1–7 scale selector; dynamic response counts; weighted CES; low/neutral/high effort %; collapsible median/mode/distribution. Lower score = less effort. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false.
 - **Formulas:** CES = Σ(score × count) / Σ(count). Scale 5 low=1–2 / neutral=3 / high=4–5; scale 7 low=1–3 / neutral=4 / high=5–7.
 - **Example:** Responses [10,5,3,5,5] → total 28 · weighted 74 · CES 2.64/5.
 - **Important Files:** `frontend/src/tools/calculators/customer-effort-score/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6977,7 +7853,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Combined Ratio Calculator
 
-- **Summary:** Shipped Combined Ratio Calculator on existing catalog slug `combined-ratio-calculator` (`CombinedRatioCalculator`, catalog `6af46f0fa27d8d1d4e99008a`, preserved `nameKey` `combined ratio calculator`). Screenshot-first (ADR-023): claim loss + loss adjustments + loss expense; premiums + underwriting expense + combined ratio %; reverse solve for UE/premiums/LE; loss/expense ratios, underwriting result & margin. Denomination-only CurrencySelect. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false.
+- **Summary:** Shipped Combined Ratio Calculator on existing catalog slug `combined-ratio-calculator` (`CombinedRatioCalculator`, catalog `6af46f0fa27d8d1d4e99008a`, preserved 
+ameKey` `combined ratio calculator`). Screenshot-first (ADR-023): claim loss + loss adjustments + loss expense; premiums + underwriting expense + combined ratio %; reverse solve for UE/premiums/LE; loss/expense ratios, underwriting result & margin. Denomination-only CurrencySelect. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false.
 - **Formulas:** LE=CL+LA; LR=(LE/P)×100; ER=(UE/P)×100; CR=LR+ER; UE=(CR/100)×P−LE; P=(LE+UE)/(CR/100); UW result=P−LE−UE; margin=100−CR.
 - **Example:** CL 40M · LA 5M · P 100M · UE 25M → LE 45M · CR 70% · UW result 30M. Reverse: CR 85% · P 80M · LE 50M → UE 18M.
 - **Important Files:** `frontend/src/tools/calculators/combined-ratio/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6985,7 +7863,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Weekly Pay Calculator
 
-- **Summary:** Shipped Weekly Pay Calculator on existing catalog slug `weekly-pay-calculator` (`WeeklyPayCalculator`, catalog `6af46f0fa27d8d1d4e99007a`, preserved `nameKey` `weekly pay calculator`). Screenshot-first (ADR-023): bidirectional hourly/daily/monthly/annual gross pay via weekly hub; schedule hours/day, days/week, hours/week sync, paid weeks ↔ unpaid weeks (sum 52); examples; denomination-only CurrencySelect. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false.
+- **Summary:** Shipped Weekly Pay Calculator on existing catalog slug `weekly-pay-calculator` (`WeeklyPayCalculator`, catalog `6af46f0fa27d8d1d4e99007a`, preserved 
+ameKey` `weekly pay calculator`). Screenshot-first (ADR-023): bidirectional hourly/daily/monthly/annual gross pay via weekly hub; schedule hours/day, days/week, hours/week sync, paid weeks ↔ unpaid weeks (sum 52); examples; denomination-only CurrencySelect. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**; pillar/subPillar null; isFeatured left false.
 - **Formulas:** Weekly from H×HPW, D×DPW, M×12/WPY, A/WPY; reverse via weekly hub. HPW = HPD×DPW; average weeks/month = WPY/12.
 - **Example:** Hourly 18 · 8h · 5d · 52 weeks → weekly 720 · monthly 3,120 · annual 37,440. Monthly 4,000 → weekly ≈ 923.08 · annual 48,000.
 - **Important Files:** `frontend/src/tools/calculators/weekly-pay/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -6993,7 +7873,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add VAT Calculator
 
-- **Summary:** Shipped VAT Calculator on existing catalog slug `vat-calculator` (`VatCalculator`, catalog `6af46f0fa27d8d1d4e990079`, preserved `nameKey` `vat calculator`). Screenshot-first (ADR-023): VAT excluded/included modes, custom rate (default 20% example), synchronized net/VAT/gross with last-edited driver, denomination-only CurrencySelect. Reverse VAT uses ÷(1+r/100). Activated via `npm run tool:assign` with `--set-active --set-indexable`; pillar/subPillar null; isFeatured left false.
+- **Summary:** Shipped VAT Calculator on existing catalog slug `vat-calculator` (`VatCalculator`, catalog `6af46f0fa27d8d1d4e990079`, preserved 
+ameKey` `vat calculator`). Screenshot-first (ADR-023): VAT excluded/included modes, custom rate (default 20% example), synchronized net/VAT/gross with last-edited driver, denomination-only CurrencySelect. Reverse VAT uses ÷(1+r/100). Activated via 
+pm run tool:assign` with `--set-active --set-indexable`; pillar/subPillar null; isFeatured left false.
 - **Formulas:** Add: VAT = Net×(Rate/100), Gross = Net+VAT. Remove: Net = Gross/(1+Rate/100), VAT = Gross−Net. Money rounded once at currency fraction digits.
 - **Example:** Net 100 · 20% → VAT 20 · Gross 120; Gross 120 · 20% → Net 100.
 - **Important Files:** `frontend/src/tools/calculators/vat/*`, registry, sitemap, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7001,7 +7883,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Trump's Taxes vs. Your Taxes Calculator
 
-- **Summary:** Shipped Trump's Taxes vs. Your Taxes Calculator on existing catalog slug `trumps-taxes-vs-your-taxes-calculator` (`TrumpsTaxesVsYourTaxesCalculator`, catalog `6af46f0fa27d8d1d4e990078`). Screenshot-first (ADR-023): your tax default $3,202; Trump tax default $750 with historical 2016/2017 labeling (not presented as 2019 liability); live ratio/difference/%; collapsible luxury and essentials lists; editable illustrative unit prices. Fixed USD (no FX). Activated via `npm run tool:assign` with `--set-active --set-indexable`; pillar/subPillar null preserved.
+- **Summary:** Shipped Trump's Taxes vs. Your Taxes Calculator on existing catalog slug `trumps-taxes-vs-your-taxes-calculator` (`TrumpsTaxesVsYourTaxesCalculator`, catalog `6af46f0fa27d8d1d4e990078`). Screenshot-first (ADR-023): your tax default $3,202; Trump tax default $750 with historical 2016/2017 labeling (not presented as 2019 liability); live ratio/difference/%; collapsible luxury and essentials lists; editable illustrative unit prices. Fixed USD (no FX). Activated via 
+pm run tool:assign` with `--set-active --set-indexable`; pillar/subPillar null preserved.
 - **Formulas:** ratio = user/trump; difference = user−trump; % = (difference/trump)×100; quantity = floor(max(difference,0)/unitPrice).
 - **Example:** 3,202 / 750 → ≈ 4.2693× · difference 2,452 · Dom Pérignon quantity 43 at default assumption prices.
 - **Important Files:** `frontend/src/tools/calculators/trumps-taxes-vs-your-taxes/*`, registry `keys`/`index`/`details`, `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7009,13 +7892,17 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Brain sync: frontend build green + Finance category dual-evidence audit
 
-- **Summary:** Documented verified frontend production build (`npm run build` exit 0) after ESLint soft-warns, `noUnusedLocals`/`noUnusedParameters` off, optional `ToolPageDetail.countryRules`, and structural TS fixes across calculators. Recorded Finance & Business category audit (`6af451bba27d8d1d4e98f959`): Mongo `isDeveloped` + `IMPLEMENTED_TOOL_SLUGS` dual evidence (644 / 299 / 298 / 298). Temp audit script + Desktop xlsx stay outside git (ADR-025).
+- **Summary:** Documented verified frontend production build (
+pm run build` exit 0) after ESLint soft-warns, 
+oUnusedLocals`/
+oUnusedParameters` off, optional `ToolPageDetail.countryRules`, and structural TS fixes across calculators. Recorded Finance & Business category audit (`6af451bba27d8d1d4e98f959`): Mongo `isDeveloped` + `IMPLEMENTED_TOOL_SLUGS` dual evidence (644 / 299 / 298 / 298). Temp audit script + Desktop xlsx stay outside git (ADR-025).
 - **Important Files:** `frontend/eslint.config.mjs`, `frontend/tsconfig.json`, `frontend/src/tools/page-detail.ts`, `brain/CURRENT_STATE.md`, `brain/TASKS.md`, `brain/CHANGELOG.md`.
 - **Verification:** `cd frontend && npm run build` passed. Temporary files cleaned: YES (repo); audit temps remain under `%TEMP%/omni-finance-audit` by design.
 
 ### 2026-11-19 — Add Unlevered Free Cash Flow Calculator
 
-- **Summary:** Shipped Unlevered Free Cash Flow Calculator on existing catalog slug `unlevered-free-cash-flow-calculator` (`UnleveredFreeCashFlowCalculator`, catalog `6af46f0fa27d8d1d4e98fff8`). Screenshot-first (ADR-023): EBIT FX; Effective tax rate %; Depreciation and amortization FX; CapEx FX; Change in working capital FX → Unlevered free cash flow FX. Share/Reload/Clear/feedback. Independent Phase 2 FX; ETR never converts. FreeCashFlowCalculator / FcffCalculator / LeveredFreeCashFlowCalculator siblings untouched. Activated via `npm run tool:assign` with `--set-active --set-indexable` and expected pillar `6af451bea27d8d1d4e98f96b` / subPillar null.
+- **Summary:** Shipped Unlevered Free Cash Flow Calculator on existing catalog slug `unlevered-free-cash-flow-calculator` (`UnleveredFreeCashFlowCalculator`, catalog `6af46f0fa27d8d1d4e98fff8`). Screenshot-first (ADR-023): EBIT FX; Effective tax rate %; Depreciation and amortization FX; CapEx FX; Change in working capital FX → Unlevered free cash flow FX. Share/Reload/Clear/feedback. Independent Phase 2 FX; ETR never converts. FreeCashFlowCalculator / FcffCalculator / LeveredFreeCashFlowCalculator siblings untouched. Activated via 
+pm run tool:assign` with `--set-active --set-indexable` and expected pillar `6af451bea27d8d1d4e98f96b` / subPillar null.
 - **Formulas:** NOPAT = EBIT × (1 − ETR / 100); UFCF = NOPAT + DA − CapEx − ΔWC. CapEx positive spending; negative ΔWC increases cash; no interest or debt repayments; ETR 0–100%; negative EBIT/UFCF allowed; full precision with display rounding only.
 - **Example:** EBIT 400,000 PKR · ETR 25% · DA 50,000 · CapEx 80,000 · ΔWC 20,000 → NOPAT 300,000 · UFCF 250,000 PKR.
 - **Important Files:** `frontend/src/tools/calculators/unlevered-free-cash-flow/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7023,7 +7910,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Triple Discount Calculator
 
-- **Summary:** Shipped Triple Discount Calculator on existing catalog slug `triple-discount-calculator` (`TripleDiscountCalculator`, catalog `6af46f0fa27d8d1d4e98fff2`). Screenshot-first (ADR-023): Original price FX; 1st discount %; 2nd discount % (default 0); 3rd discount % (default 0); Final price FX; Price difference FX; collapsible Effective discount %. Share/Reload/Clear/feedback. Reused Double Discount UI/FX patterns without modifying that sibling. Independent Phase 2 FX; discount percents and effective % never convert. Activated via `npm run tool:assign` with `--set-active --set-indexable`. Pillar `6af451bda27d8d1d4e98f96a` preserved; subPillar null.
+- **Summary:** Shipped Triple Discount Calculator on existing catalog slug `triple-discount-calculator` (`TripleDiscountCalculator`, catalog `6af46f0fa27d8d1d4e98fff2`). Screenshot-first (ADR-023): Original price FX; 1st discount %; 2nd discount % (default 0); 3rd discount % (default 0); Final price FX; Price difference FX; collapsible Effective discount %. Share/Reload/Clear/feedback. Reused Double Discount UI/FX patterns without modifying that sibling. Independent Phase 2 FX; discount percents and effective % never convert. Activated via 
+pm run tool:assign` with `--set-active --set-indexable`. Pillar `6af451bda27d8d1d4e98f96a` preserved; subPillar null.
 - **Formulas:** Final = P×(1−D1/100)×(1−D2/100)×(1−D3/100); Diff = P−Final; Effective = [1−(1−D1/100)(1−D2/100)(1−D3/100)]×100. Clamp each discount 0–100%; nonnegative price; full precision with display rounding only.
 - **Example:** 10,000 PKR · 20% · 20% · 20% → final 5,120 · difference 4,880 · effective 48.8%.
 - **Important Files:** `frontend/src/tools/calculators/triple-discount/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7031,7 +7919,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Salary to Hourly Calculator
 
-- **Summary:** Shipped Salary to Hourly Calculator on existing catalog slug `salary-to-hourly-calculator` (`SalaryToHourlyCalculator`, catalog `6af46f0fa27d8d1d4e990000`). Screenshot-first (ADR-023): Hourly wage FX ↔ Annual salary FX (last-edited authoritative; default annual); Hours/week default 40; Your wage as Daily/Monthly/Weekly/Biweekly FX; empty collapsed Other time intervals. Share/Reload/Clear/feedback. Independent Phase 2 FX; hours never convert. HourlyToSalaryWageCalculator patterns reused lightly (sibling untouched). Activated via `npm run tool:assign` with `--set-active --set-indexable` and expected pillar `6af451bea27d8d1d4e98f96c` / subPillar `6af46f0dae6d84bd3ef8f7cf`.
+- **Summary:** Shipped Salary to Hourly Calculator on existing catalog slug `salary-to-hourly-calculator` (`SalaryToHourlyCalculator`, catalog `6af46f0fa27d8d1d4e990000`). Screenshot-first (ADR-023): Hourly wage FX ↔ Annual salary FX (last-edited authoritative; default annual); Hours/week default 40; Your wage as Daily/Monthly/Weekly/Biweekly FX; empty collapsed Other time intervals. Share/Reload/Clear/feedback. Independent Phase 2 FX; hours never convert. HourlyToSalaryWageCalculator patterns reused lightly (sibling untouched). Activated via 
+pm run tool:assign` with `--set-active --set-indexable` and expected pillar `6af451bea27d8d1d4e98f96c` / subPillar `6af46f0dae6d84bd3ef8f7cf`.
 - **Formulas:** Annual hours = Hours × 52; Annual = Hourly × annualHours; Hourly = Annual / annualHours; Weekly = Hourly × Hours; Biweekly = Weekly × 2; Monthly = Annual / 12; Daily = Weekly / 5. Full precision with display rounding only.
 - **Example:** 1,040,000 PKR annual · 40h → hourly 500 · weekly 20,000 · biweekly 40,000 · monthly ≈ 86,666.67 · daily 4,000.
 - **Important Files:** `frontend/src/tools/calculators/salary-to-hourly/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7039,7 +7928,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Salary Inflation Calculator
 
-- **Summary:** Shipped Salary Inflation Calculator on existing catalog slug `salary-inflation-calculator` (`SalaryInflationCalculator`, catalog `6af46f0fa27d8d1d4e98fffc`). Screenshot-first (ADR-023): Reference salary FX; Inflation %; Inflation-adjusted salary FX; Current salary FX; Gain/Loss FX. Single-period only (no multi-year compounding). Share/Reload/Clear/feedback. Independent Phase 2 FX; normalize current into reference currency before comparison; inflation % never converts. FutureSalaryCalculator patterns reused lightly (sibling untouched). Activated via `npm run tool:assign` with `--set-active --set-indexable` and expected pillar `6af451bea27d8d1d4e98f96c` / subPillar null.
+- **Summary:** Shipped Salary Inflation Calculator on existing catalog slug `salary-inflation-calculator` (`SalaryInflationCalculator`, catalog `6af46f0fa27d8d1d4e98fffc`). Screenshot-first (ADR-023): Reference salary FX; Inflation %; Inflation-adjusted salary FX; Current salary FX; Gain/Loss FX. Single-period only (no multi-year compounding). Share/Reload/Clear/feedback. Independent Phase 2 FX; normalize current into reference currency before comparison; inflation % never converts. FutureSalaryCalculator patterns reused lightly (sibling untouched). Activated via 
+pm run tool:assign` with `--set-active --set-indexable` and expected pillar `6af451bea27d8d1d4e98f96c` / subPillar null.
 - **Formulas:** Adjusted = Reference × (1 + Inflation/100); Gain/Loss = Current − Adjusted. Inflation > −100%; salaries ≥ 0; full precision with display rounding only.
 - **Example:** 100,000 PKR · 5% · current 110,000 → adjusted 105,000 · gain 5,000; flat 100,000 vs 10% → adjusted 110,000 · loss −10,000.
 - **Important Files:** `frontend/src/tools/calculators/salary-inflation/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7047,7 +7937,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Salary Calculator
 
-- **Summary:** Shipped Salary Calculator on existing catalog slug `salary-calculator` (`SalaryCalculator`, catalog `6af46f0fa27d8d1d4e98fff9`). Screenshot-first (ADR-023): I get paid dropdown default Per hour (only verified mode); Pay per hour FX (label adapts); I work hours/day default 8; days/week default 5; Holidays/year 8; Paid vacation/year 15 → Hourly/Daily/Weekly/Monthly/Annual FX. Holidays and paid vacation are not subtracted from annual paid salary; 52-week convention disclosed. Share/Reload/Clear/feedback. Independent Phase 2 FX; hours/days/leave never convert. SalaryWithOvertimeCalculator and HourlyToAnnualSalaryCalculator siblings untouched. Activated via `npm run tool:assign` with `--set-active --set-indexable` and expected pillar `6af451bea27d8d1d4e98f96c` / subPillar null.
+- **Summary:** Shipped Salary Calculator on existing catalog slug `salary-calculator` (`SalaryCalculator`, catalog `6af46f0fa27d8d1d4e98fff9`). Screenshot-first (ADR-023): I get paid dropdown default Per hour (only verified mode); Pay per hour FX (label adapts); I work hours/day default 8; days/week default 5; Holidays/year 8; Paid vacation/year 15 → Hourly/Daily/Weekly/Monthly/Annual FX. Holidays and paid vacation are not subtracted from annual paid salary; 52-week convention disclosed. Share/Reload/Clear/feedback. Independent Phase 2 FX; hours/days/leave never convert. SalaryWithOvertimeCalculator and HourlyToAnnualSalaryCalculator siblings untouched. Activated via 
+pm run tool:assign` with `--set-active --set-indexable` and expected pillar `6af451bea27d8d1d4e98f96c` / subPillar null.
 - **Formulas:** Weekly hours = Hours/day × Days/week; Weekly = Hourly × Weekly hours; Annual scheduled days = Days/week × 52; Annual = Hourly × Hours/day × Annual scheduled days; Monthly = Annual ÷ 12; Daily = Hourly × Hours/day. Full precision with display rounding only.
 - **Example:** 500 PKR/hr · 8h/day · 5d/week → weekly 20,000 · annual 1,040,000 · monthly ≈ 86,666.67 · daily 4,000.
 - **Important Files:** `frontend/src/tools/calculators/salary/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7055,14 +7946,16 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Quiz: Dividend Calculator
 
-- **Summary:** Shipped educational Quiz: Dividend Calculator on existing catalog slug `quiz-dividend-calculator` (`QuizDividendCalculator`, catalog `6af46f0fa27d8d1d4e990008`). Screenshot-first (ADR-023) six-question quiz: dividend definition, why yield, yield formula, yield numeric (1%), reinvestment, compounding balance (≈ $2,593.74). Score `/6` + accuracy % after all answered; per-question correct/incorrect + explanations when checkbox checked and complete; Share/Reload/Clear/feedback; link to Dividend Yield Calculator. Fixed USD; no FX; not added to `CURRENCY_CONVERSION_SLUGS`. Activated via `npm run tool:assign` with `--set-active --set-indexable` and expected pillar `6af451bea27d8d1d4e98f96e` / subPillar null.
+- **Summary:** Shipped educational Quiz: Dividend Calculator on existing catalog slug `quiz-dividend-calculator` (`QuizDividendCalculator`, catalog `6af46f0fa27d8d1d4e990008`). Screenshot-first (ADR-023) six-question quiz: dividend definition, why yield, yield formula, yield numeric (1%), reinvestment, compounding balance (≈ $2,593.74). Score `/6` + accuracy % after all answered; per-question correct/incorrect + explanations when checkbox checked and complete; Share/Reload/Clear/feedback; link to Dividend Yield Calculator. Fixed USD; no FX; not added to `CURRENCY_CONVERSION_SLUGS`. Activated via 
+pm run tool:assign` with `--set-active --set-indexable` and expected pillar `6af451bea27d8d1d4e98f96e` / subPillar null.
 - **Answers:** Q1 B; Q2 C; Q3 A; Q4 1% (±0.05); Q5 B; Q6 `1000×(1.1)^10` ≈ 2593.74 (±1).
 - **Important Files:** `frontend/src/tools/calculators/quiz-dividend/*`, registry `keys`/`index`/`details`, `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed in `calculation.test.ts`. Mongo activated. Lint/type-check/build/Playwright omitted per task. Three local commits only — no push/pull/sync. Temporary files cleaned: YES.
 
 ### 2026-11-19 — Add Prorated Salary Calculator
 
-- **Summary:** Shipped Prorated Salary Calculator on existing catalog slug `prorated-salary-calculator` (`ProratedSalaryCalculator`, catalog `6af46f0fa27d8d1d4e98fffb`). Screenshot-first (ADR-023): Year/Month calendar; Gross salary FX + pay period; Days worked; Holidays; Approved leave; Days worked per week; Days off → eligible working days + Prorated salary FX. Payable-day convention verified from screenshot (worked + paid holidays + paid leave). Share/Reload/Clear/feedback. Independent Phase 2 FX; day counts never convert. ProratedRentCalculator sibling untouched. Activated via `npm run tool:assign` with `--set-active --set-indexable` and expected pillar `6af451bea27d8d1d4e98f96c` / subPillar null.
+- **Summary:** Shipped Prorated Salary Calculator on existing catalog slug `prorated-salary-calculator` (`ProratedSalaryCalculator`, catalog `6af46f0fa27d8d1d4e98fffb`). Screenshot-first (ADR-023): Year/Month calendar; Gross salary FX + pay period; Days worked; Holidays; Approved leave; Days worked per week; Days off → eligible working days + Prorated salary FX. Payable-day convention verified from screenshot (worked + paid holidays + paid leave). Share/Reload/Clear/feedback. Independent Phase 2 FX; day counts never convert. ProratedRentCalculator sibling untouched. Activated via 
+pm run tool:assign` with `--set-active --set-indexable` and expected pillar `6af451bea27d8d1d4e98f96c` / subPillar null.
 - **Formulas:** Scheduled = civil calendar days minus selected days off; Payable = Worked + Holidays + Leave; Monthly = month as-is / year÷12 / week×52/12 / day×scheduled; Prorated = Monthly × Payable / Scheduled. Zero scheduled blocked; payable cannot exceed scheduled; full precision with display rounding only.
 - **Example:** Jan 2025 · Five-day · Sun/Sat off · 2,000 PKR/mo · 10+1+1 → 23 working days · ≈ 1,043.48 PKR.
 - **Important Files:** `frontend/src/tools/calculators/prorated-salary/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7070,7 +7963,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Percentage Discount Calculator
 
-- **Summary:** Shipped Percentage Discount Calculator on existing catalog slug `percentage-discount-calculator` (`PercentageDiscountCalculator`, catalog `6af46f0fa27d8d1d4e98fff1`). Screenshot-first (ADR-023): Price before discount FX; Discount %; Price after discount FX; You save FX. Link to advanced Discount Calculator (`/tools/discount-calculator`). Examples: new dress 20%; new bed 15%. Share/Reload/Clear/feedback. Independent Phase 2 FX; percent never converts. DiscountCalculator sibling untouched. Activated via `npm run tool:assign` with `--set-active --set-indexable` and expected pillar `6af451bda27d8d1d4e98f96a` / subPillar null.
+- **Summary:** Shipped Percentage Discount Calculator on existing catalog slug `percentage-discount-calculator` (`PercentageDiscountCalculator`, catalog `6af46f0fa27d8d1d4e98fff1`). Screenshot-first (ADR-023): Price before discount FX; Discount %; Price after discount FX; You save FX. Link to advanced Discount Calculator (`/tools/discount-calculator`). Examples: new dress 20%; new bed 15%. Share/Reload/Clear/feedback. Independent Phase 2 FX; percent never converts. DiscountCalculator sibling untouched. Activated via 
+pm run tool:assign` with `--set-active --set-indexable` and expected pillar `6af451bda27d8d1d4e98f96a` / subPillar null.
 - **Formulas:** Discount Amount = Price × Discount / 100; Price After = Price − Amount; You Save = Amount. Price ≥ 0; discount 0–100 inclusive; full precision with display rounding only.
 - **Example:** 5,000 PKR × 20% → after 4,000 · save 1,000; 25,000 × 15% → after 21,250 · save 3,750.
 - **Important Files:** `frontend/src/tools/calculators/percentage-discount/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7078,7 +7972,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Operating Cash Flow Calculator
 
-- **Summary:** Shipped Operating Cash Flow Calculator on existing catalog slug `operating-cash-flow-calculator` (`OperatingCashFlowCalculator`, catalog `6af46f0fa27d8d1d4e98fff7`). Screenshot-first (ADR-023): Net income, Depreciation, Amortization, ΔInventories, ΔAR, ΔAP, Income tax payable (change), Net other cash flows → Change in operating WC (WC cash adj) + Operating cash flow; empty collapsed Balance changes. Share/Reload/Clear/feedback. Independent Phase 2 FX. FreeCashFlow / FCFF / Levered FCF siblings untouched. Activated via `npm run tool:assign` with `--set-active --set-indexable` and expected pillar `6af451bea27d8d1d4e98f96b` / subPillar null.
+- **Summary:** Shipped Operating Cash Flow Calculator on existing catalog slug `operating-cash-flow-calculator` (`OperatingCashFlowCalculator`, catalog `6af46f0fa27d8d1d4e98fff7`). Screenshot-first (ADR-023): Net income, Depreciation, Amortization, ΔInventories, ΔAR, ΔAP, Income tax payable (change), Net other cash flows → Change in operating WC (WC cash adj) + Operating cash flow; empty collapsed Balance changes. Share/Reload/Clear/feedback. Independent Phase 2 FX. FreeCashFlow / FCFF / Levered FCF siblings untouched. Activated via 
+pm run tool:assign` with `--set-active --set-indexable` and expected pillar `6af451bea27d8d1d4e98f96b` / subPillar null.
 - **Formulas:** WC cash adj = −ΔInv −ΔAR +ΔAP +ΔTaxPayable (ending − beginning); OCF = NI + Dep + Amort + WC adj + Other. Tax payable is a change, not a stock balance. Negative results allowed; full precision with display rounding only.
 - **Example:** NI 100,000 · Dep 20,000 · Amort 5,000 · ΔInv 8,000 · ΔAR 4,000 · ΔAP 6,000 · ΔTax 1,000 · Other 2,000 → WC adj −5,000 · OCF 122,000.
 - **Important Files:** `frontend/src/tools/calculators/operating-cash-flow/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7086,7 +7981,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Margin With Discount Calculator
 
-- **Summary:** Shipped Margin With Discount Calculator on existing catalog slug `margin-with-discount-calculator` (`MarginWithDiscountCalculator`, catalog `6af46f0fa27d8d1d4e98fff0`). Screenshot-first (ADR-023): Cost before discount FX; Base margin %; Base markup %; Base revenue FX (last-edited among margin/markup/revenue authoritative); Discount % → Price after discount FX, True margin %, True markup %, Profit FX. Share/Reload/Clear/feedback. Independent Phase 2 FX; percents never convert. Activated via `npm run tool:assign` with `--set-active --set-indexable` and expected pillar `6af451bda27d8d1d4e98f96a` / subPillar null.
+- **Summary:** Shipped Margin With Discount Calculator on existing catalog slug `margin-with-discount-calculator` (`MarginWithDiscountCalculator`, catalog `6af46f0fa27d8d1d4e98fff0`). Screenshot-first (ADR-023): Cost before discount FX; Base margin %; Base markup %; Base revenue FX (last-edited among margin/markup/revenue authoritative); Discount % → Price after discount FX, True margin %, True markup %, Profit FX. Share/Reload/Clear/feedback. Independent Phase 2 FX; percents never convert. Activated via 
+pm run tool:assign` with `--set-active --set-indexable` and expected pillar `6af451bda27d8d1d4e98f96a` / subPillar null.
 - **Formulas:** Base Revenue = Cost/(1−Margin/100) or Cost×(1+Markup/100); Price After Discount = Revenue×(1−Discount/100); Profit = Price−Cost; True Margin = Profit/Price×100; True Markup = Profit/Cost×100. Cost ≥ 0; discount 0–100; margin < 100 when deriving revenue; full precision with display rounding only.
 - **Example:** Cost 100 · margin 25% · discount 10% → revenue ≈ 133.33 · price 120 · profit 20 · true margin ≈ 16.67% · true markup 20%.
 - **Important Files:** `frontend/src/tools/calculators/margin-with-discount/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7094,7 +7990,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Levered Free Cash Flow Calculator
 
-- **Summary:** Shipped Levered Free Cash Flow Calculator on existing catalog slug `levered-free-cash-flow-calculator` (`LeveredFreeCashFlowCalculator`, catalog `6af46f0fa27d8d1d4e98fff6`). Screenshot-first (ADR-023): EBITDA FX, CapEx FX, Net change in WC FX, Mandatory debt repayments FX → Levered FCF FX. Simplified-estimate disclosure (not full FCFE; EBITDA excludes cash interest/taxes). Share/Reload/Clear/feedback. Independent Phase 2 FX. FreeCashFlowCalculator and FcffCalculator siblings untouched. Activated via `npm run tool:assign` with `--set-active --set-indexable` and expected pillar `6af451bea27d8d1d4e98f96b` / subPillar null.
+- **Summary:** Shipped Levered Free Cash Flow Calculator on existing catalog slug `levered-free-cash-flow-calculator` (`LeveredFreeCashFlowCalculator`, catalog `6af46f0fa27d8d1d4e98fff6`). Screenshot-first (ADR-023): EBITDA FX, CapEx FX, Net change in WC FX, Mandatory debt repayments FX → Levered FCF FX. Simplified-estimate disclosure (not full FCFE; EBITDA excludes cash interest/taxes). Share/Reload/Clear/feedback. Independent Phase 2 FX. FreeCashFlowCalculator and FcffCalculator siblings untouched. Activated via 
+pm run tool:assign` with `--set-active --set-indexable` and expected pillar `6af451bea27d8d1d4e98f96b` / subPillar null.
 - **Formulas:** Levered FCF = EBITDA − CapEx − ΔWC − Debt repayments. CapEx and debt repayments are positive outflows; negative ΔWC and negative results allowed; full precision with display rounding only.
 - **Example:** EBITDA 500,000 · CapEx 120,000 · ΔWC 30,000 · Debt 50,000 → Levered FCF 300,000.
 - **Important Files:** `frontend/src/tools/calculators/levered-free-cash-flow/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7102,7 +7999,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Hourly to Salary - Wage Calculator
 
-- **Summary:** Shipped Hourly to Salary - Wage Calculator on existing catalog slug `hourly-to-salary-wage-calculator` (`HourlyToSalaryWageCalculator`, catalog `6af46f0fa27d8d1d4e990002`). Screenshot-first (ADR-023): Hourly wage FX ↔ Annual salary FX (last-edited authoritative); Hours/week default 40; Your wage as Daily/Monthly/Weekly/Biweekly FX; empty collapsed Other time intervals. Share/Reload/Clear/feedback. Independent Phase 2 FX; hours never convert. Hourly to Annual / Annual Salary per Hour / Overtime siblings untouched. Activated via `npm run tool:assign` with `--set-active --set-indexable` and expected pillar `6af451bea27d8d1d4e98f96c` / subPillar `6af46f0dae6d84bd3ef8f7cf`. Prompt sourced from sibling Overtime folder (Wage Calculator section); Overtime tool not developed.
+- **Summary:** Shipped Hourly to Salary - Wage Calculator on existing catalog slug `hourly-to-salary-wage-calculator` (`HourlyToSalaryWageCalculator`, catalog `6af46f0fa27d8d1d4e990002`). Screenshot-first (ADR-023): Hourly wage FX ↔ Annual salary FX (last-edited authoritative); Hours/week default 40; Your wage as Daily/Monthly/Weekly/Biweekly FX; empty collapsed Other time intervals. Share/Reload/Clear/feedback. Independent Phase 2 FX; hours never convert. Hourly to Annual / Annual Salary per Hour / Overtime siblings untouched. Activated via 
+pm run tool:assign` with `--set-active --set-indexable` and expected pillar `6af451bea27d8d1d4e98f96c` / subPillar `6af46f0dae6d84bd3ef8f7cf`. Prompt sourced from sibling Overtime folder (Wage Calculator section); Overtime tool not developed.
 - **Formulas:** Annual = Hourly × Hours/week × 52; Hourly = Annual ÷ (Hours/week × 52); Weekly = Hourly × Hours/week; Biweekly = Weekly × 2; Monthly = Annual ÷ 12; Daily = Weekly ÷ 5. Wages ≥ 0; hours > 0; full precision with display rounding only.
 - **Example:** 500 PKR · 40h → weekly 20,000 · annual 1,040,000 · biweekly 40,000 · monthly ≈ 86,666.67 · daily 4,000.
 - **Important Files:** `frontend/src/tools/calculators/hourly-to-salary-wage/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7110,7 +8008,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Hourly to Annual Salary Calculator
 
-- **Summary:** Shipped Hourly to Annual Salary Calculator on existing catalog slug `hourly-to-annual-salary-calculator` (`HourlyToAnnualSalaryCalculator`, catalog `6af46f0fa27d8d1d4e990001`). Screenshot-first (ADR-023): Data — Hourly wage FX, Hours/week default 40, Days/week default 5; Results — Annual salary, Monthly pay, Per week, Per day (all FX). Share/Reload/Clear/feedback. Independent Phase 2 FX; hours/days never convert. Annual Salary / Annual to Monthly / Annual Salary per Hour siblings untouched. Activated via `npm run tool:assign` with `--set-active --set-indexable` and expected pillar `6af451bea27d8d1d4e98f96c` / subPillar `6af46f0dae6d84bd3ef8f7cf`.
+- **Summary:** Shipped Hourly to Annual Salary Calculator on existing catalog slug `hourly-to-annual-salary-calculator` (`HourlyToAnnualSalaryCalculator`, catalog `6af46f0fa27d8d1d4e990001`). Screenshot-first (ADR-023): Data — Hourly wage FX, Hours/week default 40, Days/week default 5; Results — Annual salary, Monthly pay, Per week, Per day (all FX). Share/Reload/Clear/feedback. Independent Phase 2 FX; hours/days never convert. Annual Salary / Annual to Monthly / Annual Salary per Hour siblings untouched. Activated via 
+pm run tool:assign` with `--set-active --set-indexable` and expected pillar `6af451bea27d8d1d4e98f96c` / subPillar `6af46f0dae6d84bd3ef8f7cf`.
 - **Formulas:** Weekly = Hourly × Hours/week; Annual = Weekly × 52; Monthly = Annual ÷ 12; Per day = Weekly ÷ Days/week. Hourly ≥ 0; hours/days > 0; full precision with display rounding only.
 - **Example:** 500 PKR · 40h · 5d → weekly 20,000 · annual 1,040,000 · monthly ≈ 86,666.67 · daily 4,000.
 - **Important Files:** `frontend/src/tools/calculators/hourly-to-annual-salary/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7118,7 +8017,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Future Salary Calculator
 
-- **Summary:** Shipped Future Salary Calculator on existing catalog slug `future-salary-calculator` (`FutureSalaryCalculator`, catalog `6af46f0fa27d8d1d4e98fffa`). Screenshot-first (ADR-023): Future salary — Current salary FX, Average salary change %/yr, Number of years, Expected future salary FX; Real future salary — Average inflation %, Real future salary FX; Example 1 Career growth / Example 2 Inflation check. Share/Reload/Clear/feedback. Independent Phase 2 FX; growth/inflation/years never convert. Annual salary siblings untouched. Activated via `npm run tool:assign` with `--set-active --set-indexable` and expected pillar/subPillar. Pillar `6af451bea27d8d1d4e98f96c` / subPillar null preserved.
+- **Summary:** Shipped Future Salary Calculator on existing catalog slug `future-salary-calculator` (`FutureSalaryCalculator`, catalog `6af46f0fa27d8d1d4e98fffa`). Screenshot-first (ADR-023): Future salary — Current salary FX, Average salary change %/yr, Number of years, Expected future salary FX; Real future salary — Average inflation %, Real future salary FX; Example 1 Career growth / Example 2 Inflation check. Share/Reload/Clear/feedback. Independent Phase 2 FX; growth/inflation/years never convert. Annual salary siblings untouched. Activated via 
+pm run tool:assign` with `--set-active --set-indexable` and expected pillar/subPillar. Pillar `6af451bea27d8d1d4e98f96c` / subPillar null preserved.
 - **Formulas:** Future = Current × (1 + Growth%/100)^Years; Real = Future ÷ (1 + Inflation%/100)^Years. Zero growth/inflation allowed; rates > −100%; years ≥ 0; full precision with display rounding only.
 - **Example:** 100,000 PKR · 5%/yr · 10 years · inflation 2% → future ≈ 162,889.46 · real ≈ 133,598.45.
 - **Important Files:** `frontend/src/tools/calculators/future-salary/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7126,7 +8026,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Free Cash Flow Calculator
 
-- **Summary:** Shipped Free Cash Flow Calculator on existing catalog slug `free-cash-flow-calculator` (`FreeCashFlowCalculator`, catalog `6af46f0fa27d8d1d4e98fff3`). Screenshot-first (ADR-023): FCF = OCF − CapEx (CapEx as positive spending); collapsible per-share (shares → FCF/share); yield via market cap; margin via revenue; stock price optional consistency only. Share/Reload/Clear/feedback; how-to-use → `#how-to-use`. Independent Phase 2 FX; shares/% never convert. FcffCalculator untouched. Activated via `npm run tool:assign` with `--set-active --set-indexable` and expected pillar/subPillar. Pillar `6af451bea27d8d1d4e98f96b` / subPillar null preserved.
+- **Summary:** Shipped Free Cash Flow Calculator on existing catalog slug `free-cash-flow-calculator` (`FreeCashFlowCalculator`, catalog `6af46f0fa27d8d1d4e98fff3`). Screenshot-first (ADR-023): FCF = OCF − CapEx (CapEx as positive spending); collapsible per-share (shares → FCF/share); yield via market cap; margin via revenue; stock price optional consistency only. Share/Reload/Clear/feedback; how-to-use → `#how-to-use`. Independent Phase 2 FX; shares/% never convert. FcffCalculator untouched. Activated via 
+pm run tool:assign` with `--set-active --set-indexable` and expected pillar/subPillar. Pillar `6af451bea27d8d1d4e98f96b` / subPillar null preserved.
 - **Formulas:** FCF = OCF − CapEx; FCF/Share = FCF ÷ shares (shares > 0); Yield (%) = FCF ÷ Market Cap × 100; Margin (%) = FCF ÷ Revenue × 100. Negative FCF/yield/margin allowed; stock price alone does not invent market cap.
 - **Example:** OCF 500,000 · CapEx 120,000 → FCF 380,000; shares 100,000 → 3.80/share; market cap 3,800,000 → yield 10%; revenue 2,000,000 → margin 19%.
 - **Important Files:** `frontend/src/tools/calculators/free-cash-flow/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7134,7 +8035,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add FCFF Calculator — Free Cash Flow to Firm
 
-- **Summary:** Shipped FCFF Calculator on existing catalog slug `fcff-calculator-free-cash-flow-to-firm` (`FcffCalculator`, catalog `6af46f0fa27d8d1d4e98fff5`). Screenshot-first (ADR-023): Source radios Net income (default) / EBITDA / EBIT / CFO with dynamic source-value FX; Adjustments D&A / Interest / Corporate tax % / CapEx / ΔNWC with source-aware show/hide; Result FCFF FX. Share/Reload/Clear/feedback; how-to-use → `#how-to-use`. Independent Phase 2 FX; tax % never converts. Activated via `npm run tool:assign` with `--set-active --set-indexable` and expected pillar/subPillar. Pillar `6af451bea27d8d1d4e98f96b` / subPillar null preserved.
+- **Summary:** Shipped FCFF Calculator on existing catalog slug `fcff-calculator-free-cash-flow-to-firm` (`FcffCalculator`, catalog `6af46f0fa27d8d1d4e98fff5`). Screenshot-first (ADR-023): Source radios Net income (default) / EBITDA / EBIT / CFO with dynamic source-value FX; Adjustments D&A / Interest / Corporate tax % / CapEx / ΔNWC with source-aware show/hide; Result FCFF FX. Share/Reload/Clear/feedback; how-to-use → `#how-to-use`. Independent Phase 2 FX; tax % never converts. Activated via 
+pm run tool:assign` with `--set-active --set-indexable` and expected pillar/subPillar. Pillar `6af451bea27d8d1d4e98f96b` / subPillar null preserved.
 - **Formulas:** NI: FCFF = NI + D&A + Interest×(1−T) − CapEx − ΔNWC; EBITDA: FCFF = EBITDA×(1−T) + D&A×T − CapEx − ΔNWC; EBIT: FCFF = EBIT×(1−T) + D&A − CapEx − ΔNWC; CFO: FCFF = CFO + Interest×(1−T) − CapEx (no ΔNWC). CapEx/ΔNWC positive outflows; negative FCFF allowed; tax 0–100%.
 - **Example:** NI 100,000 · D&A 20,000 · Interest 10,000 · T 25% · CapEx 30,000 · ΔNWC 5,000 → FCFF 92,500.
 - **Important Files:** `frontend/src/tools/calculators/fcff/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7142,7 +8044,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Dividend Yield Calculator
 
-- **Summary:** Shipped Dividend Yield Calculator on existing catalog slug `dividend-yield-calculator` (`DividendYieldCalculator`, catalog `6af46f0fa27d8d1d4e990007`). Screenshot-first (ADR-023): Annual dividends — Dividends per period FX, Dividend frequency (Annually/Semiannually/Quarterly/Monthly; selection required), Annual dividends FX output; Dividend yield — Share price FX, Dividend yield %. Share/Reload/Clear/feedback; how-to-use → `#how-to-use`. Independent Phase 2 FX; yield % and frequency never convert. DividendDiscountModelCalculator and DividendPayoutRatioCalculator untouched. Activated via `npm run tool:assign` with `--set-active --set-indexable` and expected pillar/subPillar. Pillar `6af451bea27d8d1d4e98f96e` / subPillar null preserved.
+- **Summary:** Shipped Dividend Yield Calculator on existing catalog slug `dividend-yield-calculator` (`DividendYieldCalculator`, catalog `6af46f0fa27d8d1d4e990007`). Screenshot-first (ADR-023): Annual dividends — Dividends per period FX, Dividend frequency (Annually/Semiannually/Quarterly/Monthly; selection required), Annual dividends FX output; Dividend yield — Share price FX, Dividend yield %. Share/Reload/Clear/feedback; how-to-use → `#how-to-use`. Independent Phase 2 FX; yield % and frequency never convert. DividendDiscountModelCalculator and DividendPayoutRatioCalculator untouched. Activated via 
+pm run tool:assign` with `--set-active --set-indexable` and expected pillar/subPillar. Pillar `6af451bea27d8d1d4e98f96e` / subPillar null preserved.
 - **Formulas:** Annual Dividends = Dividends per Period × Payments per Year; Dividend Yield (%) = Annual Dividends ÷ Share Price × 100. Full precision with display rounding only. Zero dividends allowed (0% yield); share price must be > 0; unselected frequency blocks results.
 - **Example:** 2.50 PKR quarterly / share price 100 PKR → annual 10.00 · yield 10%.
 - **Important Files:** `frontend/src/tools/calculators/dividend-yield/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7150,7 +8053,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Dividend Payout Ratio Calculator
 
-- **Summary:** Shipped Dividend Payout Ratio Calculator on existing catalog slug `dividend-payout-ratio-calculator` (`DividendPayoutRatioCalculator`, catalog `6af46f0fa27d8d1d4e990006`). Screenshot-first (ADR-023): Main — Total dividends FX, Net income FX, Dividend payout ratio %; Per share — Declared DPS FX, Diluted EPS FX, payout per share %; empty collapsed Diluted earnings per share (no invented fields; DDM sibling has no diluted-EPS builder). Share/Reload/Clear/feedback. Independent Phase 2 FX; payout % never converts. Zero NI/EPS → undefined (error), not 0%; >100% and negative ratios allowed with explanation. DividendDiscountModelCalculator untouched. Activated via `npm run tool:assign` with `--set-active --set-indexable` and expected pillar/subPillar. Pillar `6af451bea27d8d1d4e98f96e` / subPillar null preserved.
+- **Summary:** Shipped Dividend Payout Ratio Calculator on existing catalog slug `dividend-payout-ratio-calculator` (`DividendPayoutRatioCalculator`, catalog `6af46f0fa27d8d1d4e990006`). Screenshot-first (ADR-023): Main — Total dividends FX, Net income FX, Dividend payout ratio %; Per share — Declared DPS FX, Diluted EPS FX, payout per share %; empty collapsed Diluted earnings per share (no invented fields; DDM sibling has no diluted-EPS builder). Share/Reload/Clear/feedback. Independent Phase 2 FX; payout % never converts. Zero NI/EPS → undefined (error), not 0%; >100% and negative ratios allowed with explanation. DividendDiscountModelCalculator untouched. Activated via 
+pm run tool:assign` with `--set-active --set-indexable` and expected pillar/subPillar. Pillar `6af451bea27d8d1d4e98f96e` / subPillar null preserved.
 - **Formulas:** Company payout (%) = Total Dividends ÷ Net Income × 100; Per-share payout (%) = Declared DPS ÷ Diluted EPS × 100. Full precision with display rounding only.
 - **Example:** 40,000 / 100,000 → 40%; DPS 2 / diluted EPS 5 → 40%.
 - **Important Files:** `frontend/src/tools/calculators/dividend-payout-ratio/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7158,7 +8062,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Annual to Monthly Salary Calculator
 
-- **Summary:** Shipped Annual to Monthly Salary Calculator on existing catalog slug `annual-to-monthly-salary-calculator` (`AnnualToMonthlySalaryCalculator`, catalog `6af46f0fa27d8d1d4e98ffff`). Screenshot-first (ADR-023): Your salary — Annual salary FX + Hours/week default 40; Other wage measures — Monthly/Weekly/Daily/Hourly FX outputs; empty collapsed More wage measures (no invented fields). Assumptions disclosed: monthly = annual/12; weekly = annual/52; daily = annual/(52×5); hourly = annual/(52×hours). Share/Reload/Clear/feedback. Independent Phase 2 FX; hours never convert. Annual Salary and Annual Salary per Hour siblings untouched. Activated via `npm run tool:assign` with `--set-active --set-indexable` and expected pillar/subPillar. Pillar `6af451bea27d8d1d4e98f96c` / subPillar `6af451bea27d8d1d4e98f96d` preserved.
+- **Summary:** Shipped Annual to Monthly Salary Calculator on existing catalog slug `annual-to-monthly-salary-calculator` (`AnnualToMonthlySalaryCalculator`, catalog `6af46f0fa27d8d1d4e98ffff`). Screenshot-first (ADR-023): Your salary — Annual salary FX + Hours/week default 40; Other wage measures — Monthly/Weekly/Daily/Hourly FX outputs; empty collapsed More wage measures (no invented fields). Assumptions disclosed: monthly = annual/12; weekly = annual/52; daily = annual/(52×5); hourly = annual/(52×hours). Share/Reload/Clear/feedback. Independent Phase 2 FX; hours never convert. Annual Salary and Annual Salary per Hour siblings untouched. Activated via 
+pm run tool:assign` with `--set-active --set-indexable` and expected pillar/subPillar. Pillar `6af451bea27d8d1d4e98f96c` / subPillar `6af451bea27d8d1d4e98f96d` preserved.
 - **Formulas:** Monthly = Annual/12; Weekly = Annual/52; Daily = Annual/(52×5); Hourly = Annual/(52×Hours Per Week). Positive hours; nonnegative annual; full precision with display rounding only.
 - **Example:** 1,040,000 PKR annual · 40 h → monthly ≈ 86,666.67 · weekly 20,000 · daily 4,000 · hourly 500.
 - **Important Files:** `frontend/src/tools/calculators/annual-to-monthly-salary/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7166,7 +8071,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Annual Salary per Hour Calculator
 
-- **Summary:** Shipped Annual Salary per Hour Calculator on existing catalog slug `annual-salary-per-hour-calculator` (`AnnualSalaryPerHourCalculator`, catalog `6af46f0fa27d8d1d4e98fffe`). Screenshot-first (ADR-023): Hours/week default 40; enter any one of Hourly/Daily/Weekly/Monthly/Annual with independent FX — last-edited field authoritative; empty collapsed Other periods (no invented fields). Assumptions disclosed: annual hours = hours×52; weekly = annual/52; monthly = annual/12; daily = weekly/5. Share/Reload/Clear/feedback. Independent Phase 2 FX; hours never convert. Annual Salary Calculator sibling untouched. Activated via `npm run tool:assign` with `--set-active --set-indexable` and expected pillar/subPillar. Pillar `6af451bea27d8d1d4e98f96c` / subPillar `6af451bea27d8d1d4e98f96d` preserved.
+- **Summary:** Shipped Annual Salary per Hour Calculator on existing catalog slug `annual-salary-per-hour-calculator` (`AnnualSalaryPerHourCalculator`, catalog `6af46f0fa27d8d1d4e98fffe`). Screenshot-first (ADR-023): Hours/week default 40; enter any one of Hourly/Daily/Weekly/Monthly/Annual with independent FX — last-edited field authoritative; empty collapsed Other periods (no invented fields). Assumptions disclosed: annual hours = hours×52; weekly = annual/52; monthly = annual/12; daily = weekly/5. Share/Reload/Clear/feedback. Independent Phase 2 FX; hours never convert. Annual Salary Calculator sibling untouched. Activated via 
+pm run tool:assign` with `--set-active --set-indexable` and expected pillar/subPillar. Pillar `6af451bea27d8d1d4e98f96c` / subPillar `6af451bea27d8d1d4e98f96d` preserved.
 - **Formulas:** Annual Hours = Hours/Week × 52; Annual = Hourly × Annual Hours; Weekly = Annual/52; Monthly = Annual/12; Daily = Weekly/5. Reverse paths derive annual first from the authoritative field. Positive hours; nonnegative wages; full precision with display rounding only.
 - **Example:** 500 PKR hourly · 40 h → annual 1,040,000 · weekly 20,000 · daily 4,000 · monthly ≈ 86,666.67.
 - **Important Files:** `frontend/src/tools/calculators/annual-salary-per-hour/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7174,7 +8080,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Annual Salary Calculator
 
-- **Summary:** Shipped Annual Salary Calculator on existing catalog slug `annual-salary-calculator` (`AnnualSalaryCalculator`, catalog `6af46f0fa27d8d1d4e98fffd`). Screenshot-first (ADR-023): Working hours/week default 40; Working weeks/year default 52; Hourly wage FX; Annual salary FX; Net salary — Tax default 12% (simplified flat-rate label only), Net hourly FX, Net annual FX. Share/Reload/Clear/feedback. Reused Discount/Credit Card UI/FX patterns without modifying Salary With Overtime sibling. Independent Phase 2 FX; hours, weeks, and tax % never convert. Activated via `npm run tool:assign` with `--set-active --set-indexable` and expected pillar/subPillar. Pillar `6af451bea27d8d1d4e98f96c` / subPillar `6af451bea27d8d1d4e98f96d` preserved.
+- **Summary:** Shipped Annual Salary Calculator on existing catalog slug `annual-salary-calculator` (`AnnualSalaryCalculator`, catalog `6af46f0fa27d8d1d4e98fffd`). Screenshot-first (ADR-023): Working hours/week default 40; Working weeks/year default 52; Hourly wage FX; Annual salary FX; Net salary — Tax default 12% (simplified flat-rate label only), Net hourly FX, Net annual FX. Share/Reload/Clear/feedback. Reused Discount/Credit Card UI/FX patterns without modifying Salary With Overtime sibling. Independent Phase 2 FX; hours, weeks, and tax % never convert. Activated via 
+pm run tool:assign` with `--set-active --set-indexable` and expected pillar/subPillar. Pillar `6af451bea27d8d1d4e98f96c` / subPillar `6af451bea27d8d1d4e98f96d` preserved.
 - **Formulas:** Annual Salary = Hourly Wage × Hours Per Week × Weeks Per Year; Net Hourly = Hourly × (1 − Tax/100); Net Annual = Annual × (1 − Tax/100). Nonnegative hours/weeks/wage; tax 0–100%; full precision with display rounding only.
 - **Example:** 500 PKR · 40 h · 52 wk · 12% → annual 1,040,000 · net hourly 440 · net annual 915,200.
 - **Important Files:** `frontend/src/tools/calculators/annual-salary/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7182,7 +8089,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Double Discount Calculator
 
-- **Summary:** Shipped Double Discount Calculator on existing catalog slug `double-discount-calculator` (`DoubleDiscountCalculator`, catalog `6af46f0fa27d8d1d4e98ffef`). Screenshot-first (ADR-023): Original price FX; 1st discount %; 2nd discount %; Final price FX; Total savings FX; collapsible Effective discount %. Share/Reload/Clear/feedback. Reused Discount Calculator UI/FX patterns without modifying that sibling. Independent Phase 2 FX; discount percents and effective % never convert. Activated via `npm run tool:assign` with `--set-active --set-indexable`. Pillar `6af451bda27d8d1d4e98f96a` preserved; subPillar null.
+- **Summary:** Shipped Double Discount Calculator on existing catalog slug `double-discount-calculator` (`DoubleDiscountCalculator`, catalog `6af46f0fa27d8d1d4e98ffef`). Screenshot-first (ADR-023): Original price FX; 1st discount %; 2nd discount %; Final price FX; Total savings FX; collapsible Effective discount %. Share/Reload/Clear/feedback. Reused Discount Calculator UI/FX patterns without modifying that sibling. Independent Phase 2 FX; discount percents and effective % never convert. Activated via 
+pm run tool:assign` with `--set-active --set-indexable`. Pillar `6af451bda27d8d1d4e98f96a` preserved; subPillar null.
 - **Formulas:** Final Price = Original Price × (1 − D1/100) × (1 − D2/100); Total Savings = Original Price − Final Price; Effective Discount (%) = D1 + D2 − (D1 × D2 / 100). Clamp each discount 0–100%; nonnegative price; full precision with display rounding only.
 - **Example:** 10,000 PKR · 20% · 20% → final 6,400 · savings 3,600 · effective 36% (not 40%).
 - **Important Files:** `frontend/src/tools/calculators/double-discount/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7190,7 +8098,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Discount Calculator
 
-- **Summary:** Shipped Discount Calculator on existing catalog slug `discount-calculator` (`DiscountCalculator`, catalog `6af46f0fa27d8d1d4e98ffed`). Screenshot-first (ADR-023): What type of discount? default **% off** only (no BOGO/fixed-$ invented); Original price FX; Discount %; Tax included? Yes (default) / No as informational price labeling only — no tax rate applied (no Simple Discount / project tax specs found); After discount: You pay + You're saving with independent FX. Share/Reload/Clear/feedback. No Simple Discount Calculator route in repo — link omitted. Independent Phase 2 FX; percent and Yes/No never convert. Activated via `npm run tool:assign` with `--set-active --set-indexable`. Pillar `6af451bda27d8d1d4e98f96a` preserved; subPillar null.
+- **Summary:** Shipped Discount Calculator on existing catalog slug `discount-calculator` (`DiscountCalculator`, catalog `6af46f0fa27d8d1d4e98ffed`). Screenshot-first (ADR-023): What type of discount? default **% off** only (no BOGO/fixed-$ invented); Original price FX; Discount %; Tax included? Yes (default) / No as informational price labeling only — no tax rate applied (no Simple Discount / project tax specs found); After discount: You pay + You're saving with independent FX. Share/Reload/Clear/feedback. No Simple Discount Calculator route in repo — link omitted. Independent Phase 2 FX; percent and Yes/No never convert. Activated via 
+pm run tool:assign` with `--set-active --set-indexable`. Pillar `6af451bda27d8d1d4e98f96a` preserved; subPillar null.
 - **Formulas:** Discount Amount = Original Price × Discount Rate / 100; Final Price = Original Price − Discount Amount; Savings = Discount Amount. Clamp discount 0–100%; nonnegative price; full precision with display rounding only.
 - **Tax assumption:** Yes/No labels whether the entered original price already includes tax vs excludes tax; calculator does not add/remove/invent a tax percentage.
 - **Example:** 10,000 PKR · 20% → you pay 8,000 · you're saving 2,000 (identical for Tax Yes or No).
@@ -7199,7 +8108,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-18 — Add Credit Cards Payoff Calculator
 
-- **Summary:** Shipped Credit Cards Payoff Calculator on existing catalog slug `credit-cards-payoff-calculator` (`CreditCardsPayoffCalculator`, catalog `6af46f0fa27d8d1d4e98ffec`). Screenshot-first (ADR-023): monthly budget default $500 (fixed USD — no currency selectors / no FX / not in `CURRENCY_CONVERSION_SLUGS`); 6-row card table with Card 1/2/3 prefilled and blank rows 4–6; Show more input fields adds rows; Calculate/Clear + Share/Reload/feedback. Results: duration, total interest, total paid, optimal order, per-card payoff months, collapsible monthly schedule. New `credit-cards-payoff/` module; Debt Avalanche / Credit Card Payoff siblings untouched. Activated via `npm run tool:assign` with `--set-active --set-indexable`. Pillar `6af451bda27d8d1d4e98f969` preserved; subPillar null.
+- **Summary:** Shipped Credit Cards Payoff Calculator on existing catalog slug `credit-cards-payoff-calculator` (`CreditCardsPayoffCalculator`, catalog `6af46f0fa27d8d1d4e98ffec`). Screenshot-first (ADR-023): monthly budget default $500 (fixed USD — no currency selectors / no FX / not in `CURRENCY_CONVERSION_SLUGS`); 6-row card table with Card 1/2/3 prefilled and blank rows 4–6; Show more input fields adds rows; Calculate/Clear + Share/Reload/feedback. Results: duration, total interest, total paid, optimal order, per-card payoff months, collapsible monthly schedule. New `credit-cards-payoff/` module; Debt Avalanche / Credit Card Payoff siblings untouched. Activated via 
+pm run tool:assign` with `--set-active --set-indexable`. Pillar `6af451bda27d8d1d4e98f969` preserved; subPillar null.
 - **Formulas:** Monthly interest = balance × (APR/100/12); pay minimums on all active cards; apply surplus to highest APR; roll payment capacity when a card hits zero; never exceed monthly budget; stuck when budget cannot amortize within 1,200 months.
 - **Example:** $500 · Card 1 $4,600 @ 18.99% / $100 · Card 2 $3,900 @ 19.99% / $90 · Card 3 $6,000 @ 15.99% / $120 → order Card 2→1→3 · 3y 2m · interest ≈ $4,471.20 · paid ≈ $18,971.20 · payoffs months 16/28/38.
 - **Important Files:** `frontend/src/tools/calculators/credit-cards-payoff/*`, registry `keys`/`index`/`details`, `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7207,7 +8117,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-18 — Add Credit Card Payoff Calculator
 
-- **Summary:** Shipped Credit Card Payoff Calculator on existing catalog slug `credit-card-payoff-calculator` (`CreditCardPayoffCalculator`, catalog `6af46f0fa27d8d1d4e98ffeb`). Screenshot-simple (ADR-023): Credit card balance FX, Interest rate APR %/yr, Monthly payment FX; results Paid off after (yrs/mos/days) and Total paid FX. No min-payment drawers or repayment-mode radios. New `credit-card-payoff/` module (Credit Card / Interest / Minimum Payment / Payment siblings untouched). Independent Phase 2 FX. Share/Reload/Clear/feedback. Activated via `npm run tool:assign` with `--set-active --set-indexable`. Pillar `6af451bda27d8d1d4e98f969` preserved; subPillar null.
+- **Summary:** Shipped Credit Card Payoff Calculator on existing catalog slug `credit-card-payoff-calculator` (`CreditCardPayoffCalculator`, catalog `6af46f0fa27d8d1d4e98ffeb`). Screenshot-simple (ADR-023): Credit card balance FX, Interest rate APR %/yr, Monthly payment FX; results Paid off after (yrs/mos/days) and Total paid FX. No min-payment drawers or repayment-mode radios. New `credit-card-payoff/` module (Credit Card / Interest / Minimum Payment / Payment siblings untouched). Independent Phase 2 FX. Share/Reload/Clear/feedback. Activated via 
+pm run tool:assign` with `--set-active --set-indexable`. Pillar `6af451bda27d8d1d4e98f969` preserved; subPillar null.
 - **Formulas:** monthlyRate = APR/100/12; interest = balance × monthlyRate; newBalance = balance + interest − payment; payment ≤ interest → never pays off; final partial month days ≈ round((finalPayment / monthlyPayment) × 30); 0% APR → months = balance / payment with the same day proration.
 - **Example:** 2,000 PKR · 18% · 100/mo → ≈ 1y 11m 29d · total ≈ 2,395.65 PKR.
 - **Important Files:** `frontend/src/tools/calculators/credit-card-payoff/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7215,7 +8126,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-18 — Add Credit Card Payment Calculator
 
-- **Summary:** Shipped Credit Card Payment Calculator on existing catalog slug `credit-card-payment-calculator` (`CreditCardPaymentCalculator`, catalog `6af46f0fa27d8d1d4e98ffea`). Screenshot mode: Monthly payment with specified payback term only. Specs: balance FX (default 1,000 PKR), due date, APR 18%, payback yrs/mos (default 1y 0m); collapsible Minimum payment & compound settings (min % 3, floor FX 25, flat / % + interest, compounding default Daily 360). Results: required monthly payment, years/months, payoff date, total paid, interest. New `credit-card-payment/` module (Credit Card / Interest / Minimum Payment siblings untouched). Independent Phase 2 FX. Share/Reload/Clear/feedback. Activated via `npm run tool:assign` with `--set-active --set-indexable`. Pillar `6af451bda27d8d1d4e98f969` preserved; subPillar null.
+- **Summary:** Shipped Credit Card Payment Calculator on existing catalog slug `credit-card-payment-calculator` (`CreditCardPaymentCalculator`, catalog `6af46f0fa27d8d1d4e98ffea`). Screenshot mode: Monthly payment with specified payback term only. Specs: balance FX (default 1,000 PKR), due date, APR 18%, payback yrs/mos (default 1y 0m); collapsible Minimum payment & compound settings (min % 3, floor FX 25, flat / % + interest, compounding default Daily 360). Results: required monthly payment, years/months, payoff date, total paid, interest. New `credit-card-payment/` module (Credit Card / Interest / Minimum Payment siblings untouched). Independent Phase 2 FX. Share/Reload/Clear/feedback. Activated via 
+pm run tool:assign` with `--set-active --set-indexable`. Pillar `6af451bda27d8d1d4e98f969` preserved; subPillar null.
 - **Formulas:** n = years×12+months; period rate from compounding (Monthly APR/12; Daily 360/365); Payment = Balance×r/(1−(1+r)^(−n)); 0% APR → Balance/n; schedule with final-installment adjust; payment floored to card minimum; payoff date = due + n×28 days.
 - **Example:** 1,000 PKR · 18% · 1y 0m · Daily 360 · due 11/18/2026 → ≈ 91.74/mo · Oct 20, 2027 · total ≈ 1,100.91 · interest ≈ 100.91.
 - **Important Files:** `frontend/src/tools/calculators/credit-card-payment/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7223,7 +8135,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-18 — Add Credit Card Minimum Payment Calculator
 
-- **Summary:** Shipped Credit Card Minimum Payment Calculator on existing catalog slug `credit-card-minimum-payment-calculator` (`CreditCardMinimumPaymentCalculator`, catalog `6af46f0fa27d8d1d4e98ffe9`). Screenshot sections: Specifications (statement balance FX default 1,500 PKR, due date, APR 18%, unchecked capitalization checkbox — default Daily 360; frequency select only when checked); Payment setting (min floor FX 25, min % 3, flat / % + interest radios, monthly fix add-on FX 0). Results: years/months, payoff date, total paid, interest, summary. New `credit-card-minimum-payment/` module (Credit Card / Interest siblings untouched). Independent Phase 2 FX. Share/Reload/Clear/feedback. Activated via `npm run tool:assign` with `--set-active --set-indexable`. Pillar `6af451bda27d8d1d4e98f969` preserved; subPillar null.
+- **Summary:** Shipped Credit Card Minimum Payment Calculator on existing catalog slug `credit-card-minimum-payment-calculator` (`CreditCardMinimumPaymentCalculator`, catalog `6af46f0fa27d8d1d4e98ffe9`). Screenshot sections: Specifications (statement balance FX default 1,500 PKR, due date, APR 18%, unchecked capitalization checkbox — default Daily 360; frequency select only when checked); Payment setting (min floor FX 25, min % 3, flat / % + interest radios, monthly fix add-on FX 0). Results: years/months, payoff date, total paid, interest, summary. New `credit-card-minimum-payment/` module (Credit Card / Interest siblings untouched). Independent Phase 2 FX. Share/Reload/Clear/feedback. Activated via 
+pm run tool:assign` with `--set-active --set-indexable`. Pillar `6af451bda27d8d1d4e98f969` preserved; subPillar null.
 - **Formulas:** Default interest (Daily 360) = Balance × ((1 + APR/360)^30 − 1); Flat % = max(Floor, Balance × %); % + interest = max(Floor, Balance × % + Interest); Scheduled = Minimum + Monthly fixed (add-on); New Balance = Balance + Interest − capped payment; payoff date = due date + months.
 - **Example:** 1,500 PKR · 18% · min 25 / 3% flat · Daily 360 · due 11/18/2026 → 7y 2m on 01/18/2034 · total ≈ 2,510.83 · interest ≈ 1,010.83.
 - **Important Files:** `frontend/src/tools/calculators/credit-card-minimum-payment/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7231,7 +8144,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-18 — Add Credit Card Interest Calculator
 
-- **Summary:** Shipped Credit Card Interest Calculator on existing catalog slug `credit-card-interest-calculator` (`CreditCardInterestCalculator`, catalog `6af46f0fa27d8d1d4e98ffe8`). Screenshot sections: Specifications (balance FX, APR %, fixed/minimum radios, monthly fixed FX, additional FX); collapsible Minimum payment & compounding (min % default 3, floor FX default 25, flat or % + interest radios, Monthly compounding). Results: years/months, total paid, total interest, summary text. Reuses verified Credit Card Calculator payoff patterns in a new `credit-card-interest/` module (sibling left untouched). Independent Phase 2 FX. Share/Reload/Clear/feedback. Activated via `npm run tool:assign` with `--set-active --set-indexable`. Pillar `6af451bda27d8d1d4e98f969` preserved; subPillar null.
+- **Summary:** Shipped Credit Card Interest Calculator on existing catalog slug `credit-card-interest-calculator` (`CreditCardInterestCalculator`, catalog `6af46f0fa27d8d1d4e98ffe8`). Screenshot sections: Specifications (balance FX, APR %, fixed/minimum radios, monthly fixed FX, additional FX); collapsible Minimum payment & compounding (min % default 3, floor FX default 25, flat or % + interest radios, Monthly compounding). Results: years/months, total paid, total interest, summary text. Reuses verified Credit Card Calculator payoff patterns in a new `credit-card-interest/` module (sibling left untouched). Independent Phase 2 FX. Share/Reload/Clear/feedback. Activated via 
+pm run tool:assign` with `--set-active --set-indexable`. Pillar `6af451bda27d8d1d4e98f969` preserved; subPillar null.
 - **Formulas:** Monthly interest (default) = Balance × APR / 1200; payment = fixed+additional or max(floor, %×balance [+ interest])+additional; New Balance = Balance + Interest − capped payment; never-pays-off when payment ≤ interest.
 - **Example:** 2,000 PKR · 18% · fixed 100 · monthly → 2y 0m; total ≈ 2,395.65; interest ≈ 395.65.
 - **Important Files:** `frontend/src/tools/calculators/credit-card-interest/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7239,13 +8153,15 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-18 — Repair Simple Savings Calculator registration
 
-- **Summary:** Completed integration for existing Simple Savings Calculator module on catalog slug `simple-savings-calculator` (`SimpleSavingsCalculator`, catalog `6af46f0fa27d8d1d4e98ffe0`). Registered keys/lazy/details/`tool.key`, sitemap, and both `CURRENCY_CONVERSION_SLUGS` lists. Reuses verified Savings Calculator engine (`simple-savings/calculation.ts` → `savings/calculation.ts`). Independent Phase 2 FX already present in module; slug wiring completed. Activated via `npm run tool:assign` with `--set-active --set-indexable`. Savings Calculator pillar preserved; subPillar null. No formula rewrite.
+- **Summary:** Completed integration for existing Simple Savings Calculator module on catalog slug `simple-savings-calculator` (`SimpleSavingsCalculator`, catalog `6af46f0fa27d8d1d4e98ffe0`). Registered keys/lazy/details/`tool.key`, sitemap, and both `CURRENCY_CONVERSION_SLUGS` lists. Reuses verified Savings Calculator engine (`simple-savings/calculation.ts` → `savings/calculation.ts`). Independent Phase 2 FX already present in module; slug wiring completed. Activated via 
+pm run tool:assign` with `--set-active --set-indexable`. Savings Calculator pillar preserved; subPillar null. No formula rewrite.
 - **Important Files:** `frontend/src/tools/registry/{keys,index,details}.ts`, `frontend/src/app/sitemap.ts`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Mongo before: empty `componentKey`, A/D/I false. After assign: componentKey set, A/D/I true, embed on. Runtime FX/browser/lint/builds omitted per task. One local repair commit — no push/pull/sync. Temporary files cleaned: YES.
 
 ### 2026-11-18 — Add Bond YTM Calculator
 
-- **Summary:** Shipped Bond YTM Calculator on existing catalog slug `bond-ytm-calculator` (`BondYtmCalculator`, catalog `6af46f0fa27d8d1d4e98ffd9`). Screenshot fields: face value FX, bond price FX, annual coupon rate %, coupon frequency (default Annually), years to maturity, read-only Yield to maturity (YTM) %. Coupon-date price equation solved with bounded bisection (zero-coupon closed form); same numerical approach as Bond Yield without modifying that module. Independent Phase 2 FX; normalize price into face currency; %/years never convert. Share/Reload/Clear/feedback. Activated via `npm run tool:assign` with `--set-active --set-indexable`. Bond Calculator pillar preserved; subPillar null. Left Bond Yield / Current Yield / Equivalent Yield / Bond Price peers untouched.
+- **Summary:** Shipped Bond YTM Calculator on existing catalog slug `bond-ytm-calculator` (`BondYtmCalculator`, catalog `6af46f0fa27d8d1d4e98ffd9`). Screenshot fields: face value FX, bond price FX, annual coupon rate %, coupon frequency (default Annually), years to maturity, read-only Yield to maturity (YTM) %. Coupon-date price equation solved with bounded bisection (zero-coupon closed form); same numerical approach as Bond Yield without modifying that module. Independent Phase 2 FX; normalize price into face currency; %/years never convert. Share/Reload/Clear/feedback. Activated via 
+pm run tool:assign` with `--set-active --set-indexable`. Bond Calculator pillar preserved; subPillar null. Left Bond Yield / Current Yield / Equivalent Yield / Bond Price peers untouched.
 - **Formula:** P = Σ C/(1+y/m)^t + F/(1+y/m)^N with C = F·(r/m), N = years·m; solve annual nominal y.
 - **Example:** 1,000 PKR · 950 PKR · 5% · Annually · 10 years → YTM ≈ 5.6687%.
 - **Important Files:** `frontend/src/tools/calculators/bond-ytm/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7253,7 +8169,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-18 — Add Rental Commission Calculator
 
-- **Summary:** Shipped Rental Commission Calculator on existing catalog slug `rental-commission-calculator` (`RentalCommissionCalculator`, catalog `6af46f0fa27d8d1d4e98ffe4`). Screenshot sections: Rental Details (annual/monthly rent FX sync); Commission (½ / 1 / 1½ month outputs FX); Custom commission (percent default 15%, amount FX). Preset fees use exact month fractions; custom = annual × % / 100. Independent Phase 2 FX; percent never converted. Share/Reload/Clear/feedback. Activated via `npm run tool:assign` with `--set-active --set-indexable`. Commission Calculator pillar preserved; subPillar null.
+- **Summary:** Shipped Rental Commission Calculator on existing catalog slug `rental-commission-calculator` (`RentalCommissionCalculator`, catalog `6af46f0fa27d8d1d4e98ffe4`). Screenshot sections: Rental Details (annual/monthly rent FX sync); Commission (½ / 1 / 1½ month outputs FX); Custom commission (percent default 15%, amount FX). Preset fees use exact month fractions; custom = annual × % / 100. Independent Phase 2 FX; percent never converted. Share/Reload/Clear/feedback. Activated via 
+pm run tool:assign` with `--set-active --set-indexable`. Commission Calculator pillar preserved; subPillar null.
 - **Formulas:** Annual = Monthly × 12; Monthly = Annual ÷ 12; Half = Monthly × 0.5; One = Monthly; 1½ = Monthly × 1.5; Custom = Annual × % / 100.
 - **Example:** monthly 10,000 → half 5,000 · one 10,000 · 1½ 15,000; annual 120,000 × 15% → custom 18,000.
 - **Important Files:** `frontend/src/tools/calculators/rental-commission/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7261,14 +8178,16 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-18 — Add Real Estate Commission Calculator
 
-- **Summary:** Shipped Real Estate Commission Calculator on existing catalog slug `real-estate-commission-calculator` (`RealEstateCommissionCalculator`, catalog `6af46f0fa27d8d1d4e98ffe2`). Screenshot fields: house price FX, commission %, commission amount FX, owner receives FX; how-to-use help; Share/Reload/Clear/feedback. Formulas: Commission = Price × Rate / 100; Owner = Price − Commission. Independent Phase 2 FX; percent never converted; no taxes/closing costs. Activated via `npm run tool:assign` with `--set-active --set-indexable`. Three local commits; no push. Left Commission / Rental / Realtor VAT / Sales / True Cost tools untouched.
+- **Summary:** Shipped Real Estate Commission Calculator on existing catalog slug `real-estate-commission-calculator` (`RealEstateCommissionCalculator`, catalog `6af46f0fa27d8d1d4e98ffe2`). Screenshot fields: house price FX, commission %, commission amount FX, owner receives FX; how-to-use help; Share/Reload/Clear/feedback. Formulas: Commission = Price × Rate / 100; Owner = Price − Commission. Independent Phase 2 FX; percent never converted; no taxes/closing costs. Activated via 
+pm run tool:assign` with `--set-active --set-indexable`. Three local commits; no push. Left Commission / Rental / Realtor VAT / Sales / True Cost tools untouched.
 - **Example:** 10,000,000 PKR · 2% → commission 200,000; owner 9,800,000.
 - **Important Files:** `frontend/src/tools/calculators/real-estate-commission/*`, registries, sitemap, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `backend/src/modules/tools/tool.key.ts`, `brain/*`.
 - **Verification:** Catalog undeveloped before coding. Assert self-check in `calculation.test.ts` (written; suite not run per task). Mongo activated (`isDeveloped`/`isActive`/`indexable` true, embed on, pillar `6af451bda27d8d1d4e98f968`). Temporary files cleaned: YES.
 
 ### 2026-11-18 — Add Credit Card Calculator
 
-- **Summary:** Shipped Credit Card Calculator on existing catalog slug `credit-card-calculator` (`CreditCardCalculator`, catalog `6af46f0fa27d8d1d4e98ffe7`). Screenshot sections: Specifications (balance FX, APR %, fixed/minimum repayment radios, monthly fixed FX, additional FX); collapsible Minimum payment & compounding (floor FX, min %, flat or % + interest, monthly/daily_365/daily_360 compounding). Results: years/months to payoff, total paid, total interest. Independent Phase 2 FX normalize money into balance currency. Share/Reload/Clear/feedback. Activated via `npm run tool:assign` with `--set-active --set-indexable`. Credit Card Calculator pillar preserved; subPillar null.
+- **Summary:** Shipped Credit Card Calculator on existing catalog slug `credit-card-calculator` (`CreditCardCalculator`, catalog `6af46f0fa27d8d1d4e98ffe7`). Screenshot sections: Specifications (balance FX, APR %, fixed/minimum repayment radios, monthly fixed FX, additional FX); collapsible Minimum payment & compounding (floor FX, min %, flat or % + interest, monthly/daily_365/daily_360 compounding). Results: years/months to payoff, total paid, total interest. Independent Phase 2 FX normalize money into balance currency. Share/Reload/Clear/feedback. Activated via 
+pm run tool:assign` with `--set-active --set-indexable`. Credit Card Calculator pillar preserved; subPillar null.
 - **Formulas:** Monthly interest (default) = Balance × APR / 1200; payment = fixed+additional or max(floor, %×balance [+ interest])+additional; New Balance = Balance + Interest − capped payment; never-pays-off when payment ≤ interest.
 - **Example:** 2,000 PKR · 18% · fixed 100 · monthly → 2y 0m; total ≈ 2,395.65; interest ≈ 395.65.
 - **Important Files:** `frontend/src/tools/calculators/credit-card/*`, registry, sitemap, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7276,7 +8195,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-18 — Add Savings Withdrawal Calculator
 
-- **Summary:** Shipped Savings Withdrawal Calculator on existing catalog slug `savings-withdrawal-calculator` (`SavingsWithdrawalCalculator`, catalog `6af46f0fa27d8d1d4e98ffdf`). Screenshot-first: how-long mode only, balance FX, first withdrawal date, withdrawal FX, annual rate, Advanced settings disclosure without invented fields. Monthly interest-first withdrawal simulation with partial final withdrawal and never-deplete guard. Independent Phase 2 FX normalize withdrawal into balance currency. Share/Reload/Clear/feedback. Activated via `npm run tool:assign` with `--set-active --set-indexable`. Savings Calculator pillar preserved; subPillar null.
+- **Summary:** Shipped Savings Withdrawal Calculator on existing catalog slug `savings-withdrawal-calculator` (`SavingsWithdrawalCalculator`, catalog `6af46f0fa27d8d1d4e98ffdf`). Screenshot-first: how-long mode only, balance FX, first withdrawal date, withdrawal FX, annual rate, Advanced settings disclosure without invented fields. Monthly interest-first withdrawal simulation with partial final withdrawal and never-deplete guard. Independent Phase 2 FX normalize withdrawal into balance currency. Share/Reload/Clear/feedback. Activated via 
+pm run tool:assign` with `--set-active --set-indexable`. Savings Calculator pillar preserved; subPillar null.
 - **Formulas:** r = (annual/100)/12; each period balance ← balance×(1+r) then withdraw min(PMT, balance); duration months = withdrawal count; last date = first + (n−1) months.
 - **Example:** 100,000 PKR · 500/mo · 2% · first 2026-11-18 → 20y 4m · 244 withdrawals · total ≈ 121,740.97 · interest ≈ 21,740.97 · last Feb 18, 2047.
 - **Important Files:** `frontend/src/tools/calculators/savings-withdrawal/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7284,7 +8204,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-18 — Add Bond Equivalent Yield Calculator
 
-- **Summary:** Shipped Bond Equivalent Yield Calculator on existing catalog slug `bond-equivalent-yield-calculator` (`BondEquivalentYieldCalculator`, catalog `6af46f0fa27d8d1d4e98ffd6`). Screenshot fields: bond price FX, face value FX, days to maturity, read-only BEY %. Investment-basis formula with 365-day year; discount/par only; not bank discount yield, YTM, or current yield. Independent Phase 2 FX; days and BEY % never convert. Share/Reload/Clear/feedback. Activated via `npm run tool:assign` with `--set-active --set-indexable`. Bond Calculator pillar preserved; subPillar null.
+- **Summary:** Shipped Bond Equivalent Yield Calculator on existing catalog slug `bond-equivalent-yield-calculator` (`BondEquivalentYieldCalculator`, catalog `6af46f0fa27d8d1d4e98ffd6`). Screenshot fields: bond price FX, face value FX, days to maturity, read-only BEY %. Investment-basis formula with 365-day year; discount/par only; not bank discount yield, YTM, or current yield. Independent Phase 2 FX; days and BEY % never convert. Share/Reload/Clear/feedback. Activated via 
+pm run tool:assign` with `--set-active --set-indexable`. Bond Calculator pillar preserved; subPillar null.
 - **Formula:** BEY (%) = ((Face Value − Bond Price) / Bond Price) × (365 / Days to Maturity) × 100.
 - **Example:** 980 PKR · 1,000 PKR · 180 days → ≈ 4.138322%.
 - **Important Files:** `frontend/src/tools/calculators/bond-equivalent-yield/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7292,7 +8213,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-18 — Add True Cost of Real Estate Commission Calculator
 
-- **Summary:** Shipped True Cost of Real Estate Commission Calculator on existing catalog slug `true-cost-of-real-estate-commission-calculator` (`TrueCostOfRealEstateCommissionCalculator`, catalog `6af46f0fa27d8d1d4e98ffe6`). Screenshot-first property + mortgage + commission-cost sections with independent Phase 2 FX on money fields. Activated via `npm run tool:assign` with `--set-active --set-indexable`. Commission Calculator pillar preserved; subPillar null.
+- **Summary:** Shipped True Cost of Real Estate Commission Calculator on existing catalog slug `true-cost-of-real-estate-commission-calculator` (`TrueCostOfRealEstateCommissionCalculator`, catalog `6af46f0fa27d8d1d4e98ffe6`). Screenshot-first property + mortgage + commission-cost sections with independent Phase 2 FX on money fields. Activated via 
+pm run tool:assign` with `--set-active --set-indexable`. Commission Calculator pillar preserved; subPillar null.
 - **Formulas:** Loan = Price − Down; Apparent = Price × Buyer%; Commission amount = Price × (Seller% + Buyer%); Loan commission = Amount × Loan/Price; monthly amortizing payments on loan and on loan-commission (r = annual/12); Real = (Amount − loan commission) + monthly commission × n.
 - **Example:** 300,000 · 60,000 down · 6% seller · 0% buyer · 30y · 7.83% → loan 240,000; commission 18,000; loan commission 14,400; monthly ≈ 1,732.68; real ≈ 41,025.81.
 - **Important Files:** `frontend/src/tools/calculators/true-cost-real-estate-commission/*`, registries, sitemap, `CURRENCY_CONVERSION_SLUGS`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7300,7 +8222,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-18 — Add Commission Calculator
 
-- **Summary:** Shipped Commission Calculator on existing catalog slug `commission-calculator` (`CommissionCalculator`, catalog `6af46f0fa27d8d1d4e98ffe1`). Screenshot-first bidirectional solve among Sales Price, Commission Rate %, and Commission $. Fixed USD (no FX). Leave exactly one field blank. Distinct from Sales Commission Calculator (untouched). Activated via `npm run tool:assign` with `--set-active --set-indexable`. Commission Calculator pillar preserved; subPillar null.
+- **Summary:** Shipped Commission Calculator on existing catalog slug `commission-calculator` (`CommissionCalculator`, catalog `6af46f0fa27d8d1d4e98ffe1`). Screenshot-first bidirectional solve among Sales Price, Commission Rate %, and Commission $. Fixed USD (no FX). Leave exactly one field blank. Distinct from Sales Commission Calculator (untouched). Activated via 
+pm run tool:assign` with `--set-active --set-indexable`. Commission Calculator pillar preserved; subPillar null.
 - **Formulas:** Commission = Sales Price × Rate / 100; Rate = Commission / Sales Price × 100; Sales Price = Commission / (Rate / 100). Zero is filled, not blank; zero denominators rejected; nonnegative inputs only.
 - **Example:** $200,000 · 3% · blank → $6,000.00 commission.
 - **Important Files:** `frontend/src/tools/calculators/commission/*`, registry `keys`/`index`/`details`, `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7308,14 +8231,16 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-18 — Add Realtor Commission Calculator with VAT
 
-- **Summary:** Shipped Realtor Commission Calculator with VAT on existing catalog slug `realtor-commission-calculator-with-vat` (`RealtorCommissionVatCalculator`, catalog `6af46f0fa27d8d1d4e98ffe3`). Screenshot fields: house price FX, commission %, VAT rate %, commission gross FX, owner receives FX; collapsible net commission + VAT amount. VAT-exclusive commission on house price only. Independent Phase 2 FX; percentages never converted. Share/Reload/Clear/feedback. Activated via `npm run tool:assign`. Separate from undeveloped Commission Calculator and Real Estate Commission Calculator.
+- **Summary:** Shipped Realtor Commission Calculator with VAT on existing catalog slug `realtor-commission-calculator-with-vat` (`RealtorCommissionVatCalculator`, catalog `6af46f0fa27d8d1d4e98ffe3`). Screenshot fields: house price FX, commission %, VAT rate %, commission gross FX, owner receives FX; collapsible net commission + VAT amount. VAT-exclusive commission on house price only. Independent Phase 2 FX; percentages never converted. Share/Reload/Clear/feedback. Activated via 
+pm run tool:assign`. Separate from undeveloped Commission Calculator and Real Estate Commission Calculator.
 - **Why:** TOOL-415 delivery for Finance & Business Commission Calculator pillar.
 - **Important Files:** `frontend/src/tools/calculators/realtor-commission-vat/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Catalog undeveloped before coding (`6af46f0fa27d8d1d4e98ffe3`). Formula self-check: 250,000 / 3% / 20% → 7,500 / 1,500 / 9,000 / 241,000. Mongo activated (`isDeveloped`/`isActive`/`indexable` true, embed on, pillar `6af451bda27d8d1d4e98f968`). Lint/builds/Playwright omitted per user. Three local commits — no push/pull/sync. Temporary files cleaned: YES.
 
 ### 2026-11-18 — Add Savings Plan Calculator
 
-- **Summary:** Shipped Savings Plan Calculator on existing catalog slug `savings-plan-calculator` (`SavingsPlanCalculator`, catalog `6af46f0fa27d8d1d4e98ffde`). Screenshot-first: plan frequency (weekly default), duration, fixed/growing deposit vs given final balance, put-aside FX, repeatedly-increased-by FX. Principal-only arithmetic series; no invented interest. Responsive principal bar chart + period balances table. Independent Phase 2 FX; durations never convert. Share/Reload/Clear/feedback. Activated via `npm run tool:assign` with `--set-active --set-indexable`. Savings Calculator pillar preserved; subPillar null.
+- **Summary:** Shipped Savings Plan Calculator on existing catalog slug `savings-plan-calculator` (`SavingsPlanCalculator`, catalog `6af46f0fa27d8d1d4e98ffde`). Screenshot-first: plan frequency (weekly default), duration, fixed/growing deposit vs given final balance, put-aside FX, repeatedly-increased-by FX. Principal-only arithmetic series; no invented interest. Responsive principal bar chart + period balances table. Independent Phase 2 FX; durations never convert. Share/Reload/Clear/feedback. Activated via 
+pm run tool:assign` with `--set-active --set-indexable`. Savings Calculator pillar preserved; subPillar null.
 - **Formulas:** Total = n × A + G × n × (n − 1) / 2; target mode A = (T − G × n × (n − 1) / 2) / n. Chart final balance matches closed form.
 - **Example:** weekly · 52 · A=100 · G=0 → 5,200 PKR; G=10 → 18,460 PKR.
 - **Important Files:** `frontend/src/tools/calculators/savings-plan/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7323,14 +8248,16 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-18 — Add Private Savings Calculator
 
-- **Summary:** Shipped Private Savings Calculator on existing catalog slug `private-savings-calculator` (`PrivateSavingsCalculator`, catalog `6af46f0fa27d8d1d4e98ffdc`). Screenshot fields: total income FX, taxes FX, consumption FX, include-additional-parameters checkbox (no invented extra fields), private savings FX. Formula Sp = Y − T − C; zero/negative (dissaving) supported. Independent Phase 2 FX normalize into result currency. Share/Reload/Clear/feedback. Activated via `npm run tool:assign` with `--set-active --set-indexable`. Savings Calculator pillar preserved; subPillar null.
+- **Summary:** Shipped Private Savings Calculator on existing catalog slug `private-savings-calculator` (`PrivateSavingsCalculator`, catalog `6af46f0fa27d8d1d4e98ffdc`). Screenshot fields: total income FX, taxes FX, consumption FX, include-additional-parameters checkbox (no invented extra fields), private savings FX. Formula Sp = Y − T − C; zero/negative (dissaving) supported. Independent Phase 2 FX normalize into result currency. Share/Reload/Clear/feedback. Activated via 
+pm run tool:assign` with `--set-active --set-indexable`. Savings Calculator pillar preserved; subPillar null.
 - **Why:** TOOL-412 delivery for Finance & Business private-savings identity calculator.
 - **Important Files:** `frontend/src/tools/calculators/private-savings/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Catalog undeveloped before coding. `calculation.test.ts` assert self-check (15,000 savings; −10,000 dissaving; mixed USD/PKR with rates → 11,200 PKR; missing rates block). Mongo activated (`isDeveloped`/`isActive`/`indexable` true, embed on, pillar `6af451bda27d8d1d4e98f967`). Lint/builds/Playwright omitted per user. Local commits only — no push/pull/sync. Temporary files cleaned: YES.
 
 ### 2026-11-18 — Add Savings Goal Calculator
 
-- **Summary:** Shipped Savings Goal Calculator on existing catalog slug `savings-goal-calculator` (`SavingsGoalCalculator`, catalog `6af46f0fa27d8d1d4e98ffdd`). Screenshot sections: Saving objectives (goal FX, reach-at-age / in-years, ages, starting savings FX); Saving conditions (interest %, compounding, inflation %); Periodic contribution (frequency, begin/end timing, annual XOR periodic growth). Results narrative: required periodic contribution, total contributions, total return. Independent Phase 2 FX normalize starting into goal currency. Share/Reload/Clear/feedback. Activated via `npm run tool:assign` with `--set-active --set-indexable`. Savings Calculator pillar preserved; subPillar null.
+- **Summary:** Shipped Savings Goal Calculator on existing catalog slug `savings-goal-calculator` (`SavingsGoalCalculator`, catalog `6af46f0fa27d8d1d4e98ffdd`). Screenshot sections: Saving objectives (goal FX, reach-at-age / in-years, ages, starting savings FX); Saving conditions (interest %, compounding, inflation %); Periodic contribution (frequency, begin/end timing, annual XOR periodic growth). Results narrative: required periodic contribution, total contributions, total return. Independent Phase 2 FX normalize starting into goal currency. Share/Reload/Clear/feedback. Activated via 
+pm run tool:assign` with `--set-active --set-indexable`. Savings Calculator pillar preserved; subPillar null.
 - **Formulas:** Years from ages or direct years; Nominal Target = Goal × (1+f)^years; i = (1+r/m)^(m/k)−1; Starting FV = Starting × (1+i)^n; growing annuity factor (end) ((1+i)^n−(1+g)^n)/(i−g), beginning ×(1+i); PMT = Gap / factor; Total Return = Final − Starting − Contributions. Annual and periodic growth are mutually exclusive.
 - **Example:** 1,000,000 PKR · ages 32→65 · 4% monthly · monthly end · no inflation/growth → ≈ 1,218.67 / month; contributions ≈ 482,594.94; return ≈ 517,405.06.
 - **Important Files:** `frontend/src/tools/calculators/savings-goal/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
@@ -7346,14 +8273,16 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-18 — Add Bond Calculator
 
-- **Summary:** Shipped Bond Calculator on existing catalog slug `bond-calculator` (`BondCalculator`, catalog `6af46f0fa27d8d1d4e98ffd3`). Coupon-date solver: leave exactly one of Price/Face/Yield/Maturity/Annual coupon blank; frequency annually–monthly; coupon % or USD. Fixed USD. Activated via `npm run tool:assign`.
+- **Summary:** Shipped Bond Calculator on existing catalog slug `bond-calculator` (`BondCalculator`, catalog `6af46f0fa27d8d1d4e98ffd3`). Coupon-date solver: leave exactly one of Price/Face/Yield/Maturity/Annual coupon blank; frequency annually–monthly; coupon % or USD. Fixed USD. Activated via 
+pm run tool:assign`.
 - **Why:** TOOL-410 delivery for Finance & Business Bond Calculator pillar.
 - **Important Files:** `frontend/src/tools/calculators/bond/*`, registries, `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, `brain/*`.
 - **Verification:** `calculation.test.ts` assert self-check (screenshot ≈ $97.3270; zero yield; zero-coupon YTM; round-trips; validation). Mongo `isDeveloped`/`isActive`/`indexable` true, embed on. Lint/type-check/build/Playwright omitted per task. Temporary files cleaned: YES.
 
 ### 2026-11-18 — Add Bond Price Calculator
 
-- **Summary:** Shipped Bond Price Calculator on existing catalog slug `bond-price-calculator` (`BondPriceCalculator`, catalog `6af46f0fa27d8d1d4e98ffd7`). Screenshot sections: Coupon per period (face FX, annual coupon rate %, frequency dropdown default Annually, coupon per period FX, annual coupon FX); Bond price (years to maturity, YTM %, bond price FX). Formulas: Annual Coupon = F×r; Coupon/period = F×r/m; P = Σ (F r/m)/(1+y/m)^t + F/(1+y/m)^N; zero-YTM limit P = C×N+F. Regular coupon-date (clean price) assumption; fractional periods rejected. Independent Phase 2 FX. Share/Reload/Clear/feedback. Activated via `npm run tool:assign`.
+- **Summary:** Shipped Bond Price Calculator on existing catalog slug `bond-price-calculator` (`BondPriceCalculator`, catalog `6af46f0fa27d8d1d4e98ffd7`). Screenshot sections: Coupon per period (face FX, annual coupon rate %, frequency dropdown default Annually, coupon per period FX, annual coupon FX); Bond price (years to maturity, YTM %, bond price FX). Formulas: Annual Coupon = F×r; Coupon/period = F×r/m; P = Σ (F r/m)/(1+y/m)^t + F/(1+y/m)^N; zero-YTM limit P = C×N+F. Regular coupon-date (clean price) assumption; fractional periods rejected. Independent Phase 2 FX. Share/Reload/Clear/feedback. Activated via 
+pm run tool:assign`.
 - **Why:** TOOL-408 delivery for Finance & Business Bond Calculator pillar.
 - **Important Files:** `frontend/src/tools/calculators/bond-price/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** `calculation.test.ts` assert self-check (par/semi-annual/zero coupon/zero YTM/premium/discount/fractional reject). Mongo activated (`isDeveloped`/`isActive`/`indexable` true, embed on, pillar `6af451bda27d8d1d4e98f966`). Module path landed in `c301e742` during a concurrent staging race (wrong title); this commit records TOOL-408 Bond Price delivery. Lint/builds/browser/automated tests omitted per user. Temporary files cleaned: YES.
@@ -7367,7 +8296,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-18 — Bond Convexity Calculator (Screenshot-First + FX)
 
-- **Summary:** Shipped Bond Convexity Calculator on existing catalog slug `bond-convexity-calculator` (`BondConvexityCalculator`, catalog `6af46f0fa27d8d1d4e98ffd4`). Screenshot sections: Coupon per period (face FX, rate %, frequency Annually default / Semi / Quarterly / Monthly, coupon per period FX, annual coupon FX); Bond price (years, YTM %, price FX); Bond convexity (yield differential %, dimensionless output). Independent Phase 2 FX. Share/Reload/Clear/feedback. Activated via `npm run tool:assign`.
+- **Summary:** Shipped Bond Convexity Calculator on existing catalog slug `bond-convexity-calculator` (`BondConvexityCalculator`, catalog `6af46f0fa27d8d1d4e98ffd4`). Screenshot sections: Coupon per period (face FX, rate %, frequency Annually default / Semi / Quarterly / Monthly, coupon per period FX, annual coupon FX); Bond price (years, YTM %, price FX); Bond convexity (yield differential %, dimensionless output). Independent Phase 2 FX. Share/Reload/Clear/feedback. Activated via 
+pm run tool:assign`.
 - **Formulas:** Coupon/Period = Face × Rate / m; Annual Coupon = Face × Rate; Bond Price = PV(coupons) + PV(face) at r = y/m; Finite-difference convexity = (P₋ + P₊ − 2P₀) / (P₀ (Δy)²) in annual-yield units (not analytic Macaulay). Zero coupon allowed; Δy=0 and 1+r≤0 rejected.
 - **Example:** 1,000 PKR · 5% · Annually · 10y · YTM 5% · Δy 0.01% → coupons 50/50, price 1,000, convexity ≈ 74.9977.
 - **Important Files:** `frontend/src/tools/calculators/bond-convexity/*`, registries, sitemap, `CURRENCY_CONVERSION_SLUGS`, `backend/src/modules/tools/tool.key.ts`, `brain/*`.
@@ -7375,14 +8305,16 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-18 — Add Third Stimulus Check Calculator – American Rescue Plan
 
-- **Summary:** Shipped Third Stimulus Check Calculator – American Rescue Plan on existing catalog slug `third-stimulus-check-calculator-american-rescue-plan` (`AmericanRescuePlanStimulusCalculator`, catalog `6af46f0fa27d8d1d4e98ffd2`). Screenshot fields: filed 2019 or 2020 taxes, filing status, dependents, 2019/2020 AGI USD, read-only “According to the bill, you could receive”; historical EIP3 notice; Share/Reload/Clear/feedback. Fixed USD (no FX). Activated via `npm run tool:assign` with `--set-active --set-indexable`.
+- **Summary:** Shipped Third Stimulus Check Calculator – American Rescue Plan on existing catalog slug `third-stimulus-check-calculator-american-rescue-plan` (`AmericanRescuePlanStimulusCalculator`, catalog `6af46f0fa27d8d1d4e98ffd2`). Screenshot fields: filed 2019 or 2020 taxes, filing status, dependents, 2019/2020 AGI USD, read-only “According to the bill, you could receive”; historical EIP3 notice; Share/Reload/Clear/feedback. Fixed USD (no FX). Activated via 
+pm run tool:assign` with `--set-active --set-indexable`.
 - **Why:** TOOL-404 delivery for historical American Rescue Plan / I.R.C. §6428B third Economic Impact Payment estimator.
 - **Important Files:** `frontend/src/tools/calculators/american-rescue-plan-stimulus/*`, registries, `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, `brain/*`.
 - **Verification:** `calculation.test.ts` assert self-check (single $75k→$1,400; $77.5k→$700; $80k→$0; married+2@$150k→$5,600; HoH+1@$112.5k→$2,800; no-filing→$0). Mongo assign confirmed `isDeveloped`/`isActive`/`indexable` true, embed on, pillar preserved. Full frontend lint/type-check/build not run per task restriction.
 
 ### 2026-11-18 — Add Bond Current Yield Calculator
 
-- **Summary:** Shipped Bond Current Yield Calculator on existing catalog slug `bond-current-yield-calculator` (`BondCurrentYieldCalculator`, catalog `6af46f0fa27d8d1d4e98ffd5`). Screenshot sections: Annual coupon payment (face FX, frequency Annually/Semiannually/Quarterly/Monthly, coupon rate %, coupon per period FX, annual coupon FX); Bond current yield (bond price FX, current yield %). Formulas: Annual Coupon = Face × Rate/100; Coupon Per Period = Annual ÷ N; Current Yield (%) = Annual ÷ Price × 100. Independent Phase 2 FX; not YTM. Share/Reload/Clear/feedback. Activated via `npm run tool:assign`.
+- **Summary:** Shipped Bond Current Yield Calculator on existing catalog slug `bond-current-yield-calculator` (`BondCurrentYieldCalculator`, catalog `6af46f0fa27d8d1d4e98ffd5`). Screenshot sections: Annual coupon payment (face FX, frequency Annually/Semiannually/Quarterly/Monthly, coupon rate %, coupon per period FX, annual coupon FX); Bond current yield (bond price FX, current yield %). Formulas: Annual Coupon = Face × Rate/100; Coupon Per Period = Annual ÷ N; Current Yield (%) = Annual ÷ Price × 100. Independent Phase 2 FX; not YTM. Share/Reload/Clear/feedback. Activated via 
+pm run tool:assign`.
 - **Why:** TOOL-402 delivery for Finance & Business Bond Calculator pillar.
 - **Important Files:** `frontend/src/tools/calculators/bond-current-yield/*`, registry `keys`/`index`/`details`, `CURRENCY_CONVERSION_SLUGS` (tools + embed pages), `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Catalog undeveloped before coding (`6af46f0fa27d8d1d4e98ffd5`). Formula self-check: 1,000 / 5% / Annually / 980 → 50 / 50 / ≈5.102%. Mongo activated (`isDeveloped`/`isActive`/`indexable` true, embed on, pillar `6af451bda27d8d1d4e98f966`). Lint/builds/browser/automated tests omitted per user. Single local commit per user request.
@@ -7851,7 +8783,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-18 — Second Stimulus Check Calculator – $900 Billion Bill (Screenshot-First, historical EIP2)
 
-- **Summary:** Shipped Second Stimulus Check Calculator – $900 Billion Bill on existing catalog slug `second-stimulus-check-calculator-900-billion-bill` (`SecondStimulus900BillionCalculator`, catalog `6af46f0fa27d8d1d4e98ffce`). Screenshot fields: filed 2019 taxes, filing status, kids, 2019 AGI USD, read-only result; historical EIP2 notice; Share/Reload/Clear/feedback. Fixed USD (no FX). Activated via `npm run tool:assign`.
+- **Summary:** Shipped Second Stimulus Check Calculator – $900 Billion Bill on existing catalog slug `second-stimulus-check-calculator-900-billion-bill` (`SecondStimulus900BillionCalculator`, catalog `6af46f0fa27d8d1d4e98ffce`). Screenshot fields: filed 2019 taxes, filing status, kids, 2019 AGI USD, read-only result; historical EIP2 notice; Share/Reload/Clear/feedback. Fixed USD (no FX). Activated via 
+pm run tool:assign`.
 - **Rules (verified):** I.R.C. §6428A / IRS Pub. 5475 / CRS IN11575 — $600 single or HoH, $1,200 married joint, +$600 per qualifying child under 17; phase out 5% of AGI above $75,000 / $112,500 / $150,000. Filing=No → $0 (SSI/VA/RRB automatic paths acknowledged in copy, not modeled). Not a currently available benefit.
 - **Example:** Single · 0 kids · AGI $75,000 → $600; $81,000 → $300; Married · 2 kids · AGI $150,000 → $2,400; $198,000 → $0.
 - **Important Files:** `frontend/src/tools/calculators/second-stimulus-900-billion/*`, registries, sitemap, `backend/src/modules/tools/tool.key.ts`, `brain/*`.
@@ -7859,7 +8792,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-18 — Deferred Payment Loan Calculator (Screenshot-First + FX)
 
-- **Summary:** Shipped Deferred Payment Loan Calculator on existing catalog slug `deferred-payment-loan-calculator` (`DeferredPaymentLoanCalculator`, catalog `6af46f0fa27d8d1d4e98ffc7`). Screenshot sections: Loan inputs (estimation Loan term / Monthly payment, amount FX, balance date, term, rate, compounding, original monthly payment FX), Loan deferment (capitalized / paid monthly / equal parts / interest-free; increased original term / increased extended / original payment extended; deferment from; deferred months), Payment summary narrative + horizontally scrollable w/o def. vs Deferment\* vs Diff. table. Independent Phase 2 FX (Margin Interest pattern). Share/Reload/Clear/feedback. Activated via `npm run tool:assign`.
+- **Summary:** Shipped Deferred Payment Loan Calculator on existing catalog slug `deferred-payment-loan-calculator` (`DeferredPaymentLoanCalculator`, catalog `6af46f0fa27d8d1d4e98ffc7`). Screenshot sections: Loan inputs (estimation Loan term / Monthly payment, amount FX, balance date, term, rate, compounding, original monthly payment FX), Loan deferment (capitalized / paid monthly / equal parts / interest-free; increased original term / increased extended / original payment extended; deferment from; deferred months), Payment summary narrative + horizontally scrollable w/o def. vs Deferment\* vs Diff. table. Independent Phase 2 FX (Margin Interest pattern). Share/Reload/Clear/feedback. Activated via 
+pm run tool:assign`.
 - **Formulas:** Equivalent monthly rate from compounding; amortizing M; deferment compounds or accrues per treatment; post-deferment re-amortize or solve n from original payment. Cash totals are economically correct (no double-count of capitalized interest). Zero rate and impossible amortization combinations return validation errors.
 - **Example:** 100,000 PKR / 10y / 5% monthly / 12 mo capitalized / increased original term → original M ≈ 1,060.66; balance after ≈ 105,116.19; post M ≈ 1,210.65 over 108 payments.
 - **Important Files:** `frontend/src/tools/calculators/deferred-payment-loan/*`, registries, sitemap, `CURRENCY_CONVERSION_SLUGS`, `backend/src/modules/tools/tool.key.ts`, `brain/*`.
@@ -7867,7 +8801,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-18 — Second Stimulus Check Calculator – HEROES Act (Screenshot-First, historical)
 
-- **Summary:** Shipped Second Stimulus Check Calculator – HEROES Act on existing catalog slug `second-stimulus-check-calculator-heroes-act` (`HeroesActStimulusCalculator`, catalog `6af46f0fa27d8d1d4e98ffd0`). Screenshot fields: filing status, dependents, AGI, “You could receive”; historical House-passage / Senate-timing notice; additional-payments and HEALS-vs-HEROES unemployment links; Share/Reload/Clear/feedback. Fixed USD (no FX). Activated via `npm run tool:assign`.
+- **Summary:** Shipped Second Stimulus Check Calculator – HEROES Act on existing catalog slug `second-stimulus-check-calculator-heroes-act` (`HeroesActStimulusCalculator`, catalog `6af46f0fa27d8d1d4e98ffd0`). Screenshot fields: filing status, dependents, AGI, “You could receive”; historical House-passage / Senate-timing notice; additional-payments and HEALS-vs-HEROES unemployment links; Share/Reload/Clear/feedback. Fixed USD (no FX). Activated via 
+pm run tool:assign`.
 - **Rules:** House-passed H.R. 6800 (CRS IN11513): base $1,200 single/HoH or $2,400 married; +$1,200 per dependent (any age under IRC §152) capped at three; 5% AGI phase-out above $75,000 / $112,500 / $150,000. Distinct from CARES ($500 under-17) and later enacted EIPs. All results labeled historical/hypothetical — not claimable today.
 - **Example:** Single · 0 dependents · AGI $75,000 → $1,200; AGI $87,000 → $600; married · 3 dependents · AGI $150,000 → $6,000; fourth dependent still $6,000.
 - **Important Files:** `frontend/src/tools/calculators/heroes-act-stimulus/*`, registries, sitemap, `backend/src/modules/tools/tool.key.ts`, `brain/*`.
@@ -7875,7 +8810,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-18 — Second Stimulus Check Calculator - CASH Act (Screenshot-First, historical)
 
-- **Summary:** Shipped Second Stimulus Check Calculator - CASH Act on existing catalog slug `second-stimulus-check-calculator-cash-act` (`CashActStimulusCalculator`, catalog `6af46f0fa27d8d1d4e98ffcf`). Screenshot fields: filed 2019 taxes, filing status, dependents, 2019 AGI, “You will receive”; supplemental “How much more will you get?” with dependents under 17 and additional vs enacted $600 EIP. Fixed USD (no FX). Historical proposal notice. Share/Reload/Clear/feedback. Activated via `npm run tool:assign`.
+- **Summary:** Shipped Second Stimulus Check Calculator - CASH Act on existing catalog slug `second-stimulus-check-calculator-cash-act` (`CashActStimulusCalculator`, catalog `6af46f0fa27d8d1d4e98ffcf`). Screenshot fields: filed 2019 taxes, filing status, dependents, 2019 AGI, “You will receive”; supplemental “How much more will you get?” with dependents under 17 and additional vs enacted $600 EIP. Fixed USD (no FX). Historical proposal notice. Share/Reload/Clear/feedback. Activated via 
+pm run tool:assign`.
 - **Rules:** H.R.9051 CASH Act (House-passed, not enacted): base $2,000 single/HoH or $4,000 married; +$2,000 per dependent any age; 5% AGI phase-out above $75,000 / $112,500 / $150,000. Additional = max(0, CASH total − enacted $600 EIP). Dependents under 17 cannot exceed total dependents. “No” on 2019 filing → $0 with eligibility note. All results labeled historical/hypothetical.
 - **Example:** married · 2 under-17 dependents · AGI 150,000 → $8,000 CASH total; $2,400 enacted; $5,600 more.
 - **Important Files:** `frontend/src/tools/calculators/cash-act-stimulus/*`, registries, sitemap, `backend/src/modules/tools/tool.key.ts`, `brain/*`.
@@ -7883,7 +8819,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-18 — Second Stimulus Check Calculator (HEALS Act) (Screenshot-First, historical)
 
-- **Summary:** Shipped Second Stimulus Check Calculator (HEALS Act) on existing catalog slug `second-stimulus-check-calculator-heals-act` (`HealsActStimulusCalculator`, catalog `6af46f0fa27d8d1d4e98ffcd`). Screenshot fields: filed 2019 taxes, filing status, dependents, 2019 AGI, “You will receive”. Fixed USD (no FX). Historical proposal notice + verified HEROES Act / unemployment HEALS-vs-HEROES reference links. Share/Reload/Clear/feedback. Activated via `npm run tool:assign`.
+- **Summary:** Shipped Second Stimulus Check Calculator (HEALS Act) on existing catalog slug `second-stimulus-check-calculator-heals-act` (`HealsActStimulusCalculator`, catalog `6af46f0fa27d8d1d4e98ffcd`). Screenshot fields: filed 2019 taxes, filing status, dependents, 2019 AGI, “You will receive”. Fixed USD (no FX). Historical proposal notice + verified HEROES Act / unemployment HEALS-vs-HEROES reference links. Share/Reload/Clear/feedback. Activated via 
+pm run tool:assign`.
 - **Rules:** July 2020 Senate GOP HEALS proposal (never enacted as written): base $1,200 single/HoH or $2,400 married; +$500 per dependent any age (no cap); 5% AGI phase-out above $75,000 / $112,500 / $150,000. “No” on 2019 filing → $0 with eligibility note. All results labeled historical/hypothetical.
 - **Example:** Single · 0 dependents · AGI $75,000 → $1,200; AGI $87,000 → $600; HoH · 1 dependent · AGI $112,500 → $1,700.
 - **Important Files:** `frontend/src/tools/calculators/heals-act-stimulus/*`, registries, sitemap, `backend/src/modules/tools/tool.key.ts`, `brain/*`.
@@ -7891,7 +8828,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-18 — Stimulus Check Calculator (40k Cap) (Screenshot-First, historical)
 
-- **Summary:** Shipped Stimulus Check Calculator (40k Cap) on existing catalog slug `stimulus-check-calculator-40k-cap` (`StimulusCheck40kCalculator`, catalog `6af46f0fa27d8d1d4e98ffcb`). Screenshot fields: filing status, dependents, AGI USD, read-only result; historical HEROES / McConnell notice; Share/Reload/Clear/feedback. Fixed USD (no FX). Activated via `npm run tool:assign`.
+- **Summary:** Shipped Stimulus Check Calculator (40k Cap) on existing catalog slug `stimulus-check-calculator-40k-cap` (`StimulusCheck40kCalculator`, catalog `6af46f0fa27d8d1d4e98ffcb`). Screenshot fields: filing status, dependents, AGI USD, read-only result; historical HEROES / McConnell notice; Share/Reload/Clear/feedback. Fixed USD (no FX). Activated via 
+pm run tool:assign`.
 - **Assumptions (verified / documented):** HEROES Act amounts $1,200 / $2,400 / $1,200×≤3 dependents (CRS). McConnell 2020-07-06 ~$40,000 cut-off; married doubled to $80,000 in the named 40k-cap model; HoH uses $40,000. Phase-out for a hard $40k regime was never specified → hard cut-off (full amount at/below cap, else $0). Not an active benefit.
 - **Example:** Single · 0 deps · AGI $40,000 → $1,200; $40,001 → $0. Married · 3 deps · AGI $80,000 → $6,000.
 - **Important Files:** `frontend/src/tools/calculators/stimulus-check-40k/*`, registries, sitemap, `backend/src/modules/tools/tool.key.ts`, `brain/*`.
@@ -7899,7 +8837,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-18 — Mortgage with Extra Payments Calculator (Screenshot-First + FX)
 
-- **Summary:** Shipped Mortgage with Extra Payments Calculator on existing catalog slug `mortgage-with-extra-payments-calculator` (`MortgageWithExtraPaymentsCalculator`, catalog `6af46f0fa27d8d1d4e98ffca`). Screenshot fields: original schedule (amount FX, rate, term, interest method, due date); extra specification (payment frequency, periodic extra FX + start, lump-sum FX + paid-on); comparison table Original / With extra / Difference. Accelerated bi-weekly = half monthly every 14 days (26/yr) even with zero cash extras. Real Phase 2 FX; rates/dates never converted. Share/Reload/Clear/feedback. Activated via `npm run tool:assign`.
+- **Summary:** Shipped Mortgage with Extra Payments Calculator on existing catalog slug `mortgage-with-extra-payments-calculator` (`MortgageWithExtraPaymentsCalculator`, catalog `6af46f0fa27d8d1d4e98ffca`). Screenshot fields: original schedule (amount FX, rate, term, interest method, due date); extra specification (payment frequency, periodic extra FX + start, lump-sum FX + paid-on); comparison table Original / With extra / Difference. Accelerated bi-weekly = half monthly every 14 days (26/yr) even with zero cash extras. Real Phase 2 FX; rates/dates never converted. Share/Reload/Clear/feedback. Activated via 
+pm run tool:assign`.
 - **Formulas:** Monthly M from amortizing formula; With-extra schedule uses selected frequency payment + periodic extras from start date + lump sum on/after paid-on; interest accrues each period before principal reduction.
 - **Example:** 135,000 PKR / 20y / 4.5% Monthly / accelerated bi-weekly → original ≈ 854.08 monthly / 20 yrs / interest ≈ 69,978; with extra ≈ 427.04 bi-weekly / ≈ 17 yrs 7 mos / lower interest.
 - **Important Files:** `frontend/src/tools/calculators/mortgage-with-extra-payments/*`, registries, sitemap, `CURRENCY_CONVERSION_SLUGS`, `backend/src/modules/tools/tool.key.ts`, `brain/*`.
@@ -7907,7 +8846,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-18 — California Stimulus Check II Calculator (Screenshot-First, historical)
 
-- **Summary:** Shipped California Stimulus Check II Calculator on existing catalog slug `california-stimulus-check-ii-calculator` (`CaliforniaStimulusCheckIiCalculator`, catalog `6af46f0fa27d8d1d4e98ffcc`). Screenshot sections: historical GSS II notice; CA AGI + 2020 residency; Tax file SSN/ITIN, GSS I qualification, child dependent; payment method + tax filing date. Fixed USD (no FX). Share/Reload/Clear/feedback. Activated via `npm run tool:assign`.
+- **Summary:** Shipped California Stimulus Check II Calculator on existing catalog slug `california-stimulus-check-ii-calculator` (`CaliforniaStimulusCheckIiCalculator`, catalog `6af46f0fa27d8d1d4e98ffcc`). Screenshot sections: historical GSS II notice; CA AGI + 2020 residency; Tax file SSN/ITIN, GSS I qualification, child dependent; payment method + tax filing date. Fixed USD (no FX). Share/Reload/Clear/feedback. Activated via 
+pm run tool:assign`.
 - **Rules:** FTB PSB 2021-18 / Cal. Welf. & Inst. Code §8150.2 — CA AGI $1–$75,000 (non-MFS), residency > half of 2020, filing by 2021-10-15 (ITIN extension note to 2022-02-15). Payments: $500 / $600 / $1,000 / $1,100; GSS I without dependents → ineligible. Timing guidance labeled historical; program complete (no new GSS payments since 2022-07-15).
 - **Example:** CA AGI 50,000 · resident Yes · SSN · GSS I No · dependent Yes · DD · filed 2021-04-15 → $1,100 historical estimate.
 - **Important Files:** `frontend/src/tools/calculators/california-stimulus-check-ii/*`, registries, sitemap, `backend/src/modules/tools/tool.key.ts`, `brain/*`.
@@ -7915,7 +8855,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-18 — Loan Payment Calculator (Screenshot-First + FX)
 
-- **Summary:** Shipped Loan Payment Calculator on existing catalog slug `loan-payment-calculator` (`LoanPaymentCalculator`, catalog `6af46f0fa27d8d1d4e98ffc9`). Screenshot fields: loan amount, annual rate, term yrs/mos, payment frequency (default Yearly), number of installments, periodic interest rate, periodic loan payment, loan payment total. Independent Phase 2 FX on three money selectors (Margin Interest pattern). Share/Reload/Clear/feedback. Activated via `npm run tool:assign`.
+- **Summary:** Shipped Loan Payment Calculator on existing catalog slug `loan-payment-calculator` (`LoanPaymentCalculator`, catalog `6af46f0fa27d8d1d4e98ffc9`). Screenshot fields: loan amount, annual rate, term yrs/mos, payment frequency (default Yearly), number of installments, periodic interest rate, periodic loan payment, loan payment total. Independent Phase 2 FX on three money selectors (Margin Interest pattern). Share/Reload/Clear/feedback. Activated via 
+pm run tool:assign`.
 - **Formulas:** n = round((years + months/12) × payments per year); r = (annual%/100) / payments per year; Payment = P×r/(1−(1+r)^(−n)); r=0 → P/n; Total = Payment × n. Full precision; display rounding only.
 - **Example:** 100,000 PKR / 5% / 5y / Yearly → n=5; r=5%; Payment ≈ 23,097.48; Total ≈ 115,487.40.
 - **Important Files:** `frontend/src/tools/calculators/loan-payment/*`, registries, sitemap, `CURRENCY_CONVERSION_SLUGS`, `backend/src/modules/tools/tool.key.ts`, `brain/*`.
@@ -7923,7 +8864,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-18 — Balloon Payment Calculator (Screenshot-First + FX)
 
-- **Summary:** Shipped Balloon Payment Calculator on existing catalog slug `balloon-payment-calculator` (`BalloonPaymentCalculator`, catalog `6af46f0fa27d8d1d4e98ffc4`). Screenshot fields: loan amount + currency, amortization yrs/mos, balloon after yrs/mos, interest %, compounding method. Narrative results: monthly payment, balloon, total repayment, total monthly payments, total interest. Real FX converts loan amount on currency change (Margin Interest pattern); rate/durations never converted. No charts or amortization tables. Activated via `npm run tool:assign`.
+- **Summary:** Shipped Balloon Payment Calculator on existing catalog slug `balloon-payment-calculator` (`BalloonPaymentCalculator`, catalog `6af46f0fa27d8d1d4e98ffc4`). Screenshot fields: loan amount + currency, amortization yrs/mos, balloon after yrs/mos, interest %, compounding method. Narrative results: monthly payment, balloon, total repayment, total monthly payments, total interest. Real FX converts loan amount on currency change (Margin Interest pattern); rate/durations never converted. No charts or amortization tables. Activated via 
+pm run tool:assign`.
 - **Formulas:** Effective monthly r from compounding; M = P×r/(1−(1+r)^(−N)); r=0 → P/N; Balloon = P(1+r)^K − M×((1+r)^K − 1)/r; r=0 → P − M×K; Total = M×K + Balloon; Interest = Total − P. Require 0 < K ≤ N.
 - **Example:** 200,000 PKR / 20y / balloon after 5y / 7% monthly → M ≈ 1,550.60; balloon ≈ 172,513.25; total ≈ 265,549.12; interest ≈ 65,549.12.
 - **Important Files:** `frontend/src/tools/calculators/balloon-payment/*`, registries, sitemap, `CURRENCY_CONVERSION_SLUGS`, `backend/src/modules/tools/tool.key.ts`, `brain/*`.
@@ -7931,7 +8873,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-18 — California Stimulus Check II Calculator (Screenshot-First, historical)
 
-- **Summary:** Shipped California Stimulus Check II Calculator on existing catalog slug `california-stimulus-check-ii-calculator` (`CaliforniaStimulusCheckIiCalculator`, catalog `6af46f0fa27d8d1d4e98ffcc`). Screenshot sections: historical GSS II notice; CA AGI + 2020 residency; Tax file SSN/ITIN, GSS I qualification, child dependent; payment method + tax filing date. Fixed USD (no FX). Share/Reload/Clear/feedback. Activated via `npm run tool:assign`.
+- **Summary:** Shipped California Stimulus Check II Calculator on existing catalog slug `california-stimulus-check-ii-calculator` (`CaliforniaStimulusCheckIiCalculator`, catalog `6af46f0fa27d8d1d4e98ffcc`). Screenshot sections: historical GSS II notice; CA AGI + 2020 residency; Tax file SSN/ITIN, GSS I qualification, child dependent; payment method + tax filing date. Fixed USD (no FX). Share/Reload/Clear/feedback. Activated via 
+pm run tool:assign`.
 - **Rules:** FTB PSB 2021-18 / Cal. Welf. & Inst. Code §8150.2 — CA AGI $1–$75,000 (non-MFS), residency > half of 2020, filing by 2021-10-15 (ITIN extension note to 2022-02-15). Payments: $500 / $600 / $1,000 / $1,100; GSS I without dependents → ineligible. Timing guidance labeled historical; program complete (no new GSS payments since 2022-07-15).
 - **Example:** CA AGI 50,000 · resident Yes · SSN · GSS I No · dependent Yes · DD · filed 2021-04-15 → $1,100 historical estimate.
 - **Important Files:** `frontend/src/tools/calculators/california-stimulus-check-ii/*`, registries, sitemap, `backend/src/modules/tools/tool.key.ts`, `brain/*`.
@@ -7939,7 +8882,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-18 — Coupon Payment Calculator (Screenshot-First + FX)
 
-- **Summary:** Shipped Coupon Payment Calculator on existing catalog slug `coupon-payment-calculator` (`CouponPaymentCalculator`, catalog `6af46f0fa27d8d1d4e98ffc6`). Screenshot fields: face value + currency, annual coupon rate %, payments per annum, coupon payment + independent currency. Collapsible Current yield with market price (face currency) and current yield %. Real Phase 2 FX (Margin Interest pattern). Share/Reload/Clear/feedback. Activated via `npm run tool:assign`.
+- **Summary:** Shipped Coupon Payment Calculator on existing catalog slug `coupon-payment-calculator` (`CouponPaymentCalculator`, catalog `6af46f0fa27d8d1d4e98ffc6`). Screenshot fields: face value + currency, annual coupon rate %, payments per annum, coupon payment + independent currency. Collapsible Current yield with market price (face currency) and current yield %. Real Phase 2 FX (Margin Interest pattern). Share/Reload/Clear/feedback. Activated via 
+pm run tool:assign`.
 - **Formulas:** Annual Coupon = Face × Rate/100; Coupon Payment = Annual Coupon ÷ Payments Per Annum; Current Yield (%) = Annual Coupon ÷ Market Price × 100.
 - **Example:** 1,000 PKR · 5% · 2 payments → coupon payment 25 PKR; market 980 → current yield ≈ 5.102%.
 - **Important Files:** `frontend/src/tools/calculators/coupon-payment/*`, registries, sitemap, `CURRENCY_CONVERSION_SLUGS`, `backend/src/modules/tools/tool.key.ts`, `brain/*`.
@@ -8620,11 +9564,13 @@ A campaign turn held by a published or approved draft now starts the next queued
 - **Summary:** Shipped Degrees to Minutes Converter on existing catalog slug `degrees-to-minutes-converter` (`DegreesToMinutesConverter`, catalog `6af46f17a27d8d1d4e990bfc`). Bidirectional degrees ↔ arcminutes with exact factor 60; empty default; signed and >360° allowed; angular-not-time copy; guide + FAQs. Reuses new exact helpers on `angle-conversion/calculation.ts`. Null pillar/subPillar preserved. Meta title ≤70. `indexable` left false.
 - **Why:** TOOL-291 delivery for Conversion & Units angle converter.
 - **Important Files:** `frontend/src/tools/calculators/degrees-to-minutes/*`, `frontend/src/tools/calculators/angle-conversion/calculation.ts`, registry, `sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, `brain/{CURRENT_STATE,FRONTEND,TASKS,CHANGELOG}.md`.
-- **Verification:** `calculation.test.ts` passed; angle-conversion tests still pass; `tool.key ok`. Mongo assigned via `npm run tool:assign` (`isDeveloped: true`, `isActive: true`, `indexable: false`, `isFeatured: false`). Full frontend `tsc` / production build not claimed.
+- **Verification:** `calculation.test.ts` passed; angle-conversion tests still pass; `tool.key ok`. Mongo assigned via 
+pm run tool:assign` (`isDeveloped: true`, `isActive: true`, `indexable: false`, `isFeatured: false`). Full frontend `tsc` / production build not claimed.
 
 ### 2026-11-17 — Reusable `tool:assign` only (delete per-tool assign scripts)
 
-- **Summary:** Expanded `backend/src/scripts/assign-tool-component.ts` into the sole catalog assign CLI (`npm run tool:assign`) with required `--slug`/`--component`/`--id`/`--name`/`--short-description`/`--meta-title`/`--meta-description` plus optional pillar guards and `--set-active`/`--set-indexable`. Deleted ~349 one-off `assign-*-tool.ts` scripts and ~22 tmp/lookup/adapt helpers. Locked in Cursor/Antigravity tool-activation rules, `AGENTS.md`, and playbook Step 19c. Kept seeds/publish/admin/currency/category scripts only.
+- **Summary:** Expanded `backend/src/scripts/assign-tool-component.ts` into the sole catalog assign CLI (
+pm run tool:assign`) with required `--slug`/`--component`/`--id`/`--name`/`--short-description`/`--meta-title`/`--meta-description` plus optional pillar guards and `--set-active`/`--set-indexable`. Deleted ~349 one-off `assign-*-tool.ts` scripts and ~22 tmp/lookup/adapt helpers. Locked in Cursor/Antigravity tool-activation rules, `AGENTS.md`, and playbook Step 19c. Kept seeds/publish/admin/currency/category scripts only.
 - **Why:** Per-tool assign scripts were one-time use and cluttered `backend/src/scripts/`; agents must pass content flags instead of inventing new files.
 - **Important Files:** `backend/src/scripts/assign-tool-component.ts`, `.cursor/rules/tool-activation.mdc`, `.agents/rules/tool-activation.md`, `AGENTS.md`, `brain/NEW_TOOL_DEVELOPMENT_PLAYBOOK.md`, `brain/BACKEND.md`, `brain/ARCHITECTURE.md`, `brain/DECISIONS.md`.
 - **Verification:** Scripts folder reduced to 9 keepers. CLI help/header documented in script. Full Mongo smoke assign not re-run in this infra change.
@@ -8669,7 +9615,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-22 — Meal Calorie Calculator
 
-- **Summary:** Shipped Meal Calorie Calculator on existing catalog slug `meal-calorie-calculator` (`MealCalorieCalculator`, catalog `6af46f10a27d8d1d4e9901ee`, pillar `6af451c1a27d8d1d4e98f982`, subPillar null). Screenshot-first (ADR-023): 2,000 kcal/day; optional Calculate required calories (Mifflin–St Jeor via maintenance engine); meals Three/Four/Five with center+range allocations; share URL only. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-693`.
+- **Summary:** Shipped Meal Calorie Calculator on existing catalog slug `meal-calorie-calculator` (`MealCalorieCalculator`, catalog `6af46f10a27d8d1d4e9901ee`, pillar `6af451c1a27d8d1d4e98f982`, subPillar null). Screenshot-first (ADR-023): 2,000 kcal/day; optional Calculate required calories (Mifflin–St Jeor via maintenance engine); meals Three/Four/Five with center+range allocations; share URL only. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-693`.
 - **Commits:** `2e0c5380` (UI) / `a49ed20b` (engine) / (registration/Brain/tracker — this commit).
 - **Example:** **2,000** kcal · Three → Breakfast **650** (600–700) · Lunch **750** (700–800) · Dinner **600** (500–700).
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
@@ -8704,14 +9651,16 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-22 — Infant Tylenol Dosage Calculator
 
-- **Summary:** Shipped Infant Tylenol Dosage Calculator on existing catalog slug `infant-tylenol-dosage-calculator` (`InfantTylenolDosageCalculator`, catalog `6af46f10a27d8d1d4e9901d7`, pillar `6af451c1a27d8d1d4e98f980`, subPillar null). Screenshot-first (ADR-023): blank age/weight; unselected radios for Infant/Children's suspension 160 mg/5 mL, chewable 160 mg, dissolve pack 160 mg; weight-first DailyMed/Tylenol.com bands; acetaminophen duplicate warning; share = page URL only. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-677`.
+- **Summary:** Shipped Infant Tylenol Dosage Calculator on existing catalog slug `infant-tylenol-dosage-calculator` (`InfantTylenolDosageCalculator`, catalog `6af46f10a27d8d1d4e9901d7`, pillar `6af451c1a27d8d1d4e98f980`, subPillar null). Screenshot-first (ADR-023): blank age/weight; unselected radios for Infant/Children's suspension 160 mg/5 mL, chewable 160 mg, dissolve pack 160 mg; weight-first DailyMed/Tylenol.com bands; acetaminophen duplicate warning; share = page URL only. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. TASKS `TOOL-677`.
 - **Commits:** `c7ce7a51` (UI) / `c8fb7a80` (engine) / (registration/Brain/tracker — this commit).
 - **Example:** Infant suspension · **30** lb → **5 mL (160 mg)**; dissolve pack · **40** lb → do not use.
 - **Verification:** Focused `calculation.test.ts` asserts executed. Full tsc/lint/build/Playwright not run (master prompt Phase 12). Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
 
 ### 2026-11-22 — Calorie Deficit Calculator
 
-- **Summary:** Shipped Calorie Deficit Calculator on existing catalog slug `calorie-deficit-calculator` (`CalorieDeficitCalculator`, catalog `6af46f10a27d8d1d4e9901ea`, pillar `6af451c1a27d8d1d4e98f982`, subPillar null). Screenshot-first (ADR-023): sex/age/height/weights/target date; live daily deficit; sedentary Mifflin intake plan; blocks unsafe timelines. **No FX**. Activated via `npm run tool:assign` with `--set-active` — **`indexable` preserved false**. Registry absorbed via concurrent `c9c44e05`. TASKS `TOOL-662`.
+- **Summary:** Shipped Calorie Deficit Calculator on existing catalog slug `calorie-deficit-calculator` (`CalorieDeficitCalculator`, catalog `6af46f10a27d8d1d4e9901ea`, pillar `6af451c1a27d8d1d4e98f982`, subPillar null). Screenshot-first (ADR-023): sex/age/height/weights/target date; live daily deficit; sedentary Mifflin intake plan; blocks unsafe timelines. **No FX**. Activated via 
+pm run tool:assign` with `--set-active` — **`indexable` preserved false**. Registry absorbed via concurrent `c9c44e05`. TASKS `TOOL-662`.
 - **Commits:** `26683baa` (UI+engine combined under git lock race) / registry absorbed `c9c44e05` / (Brain/tracker — this commit).
 - **Example:** 1 kg in 7 days → ≈1,100 kcal/day deficit.
 - **Verification:** Focused `calculation.test.ts` asserts executed. Temporary files cleaned: YES. Push/Pull/Fetch/Sync: NONE.
@@ -8751,21 +9700,25 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-19 — Add Lease Calculator
 
-- **Summary:** Shipped Lease Calculator on existing catalog slug `lease-calculator` (`LeaseCalculator`, catalog `6af46f0fa27d8d1d4e99000e`, preserved `nameKey` `lease calculator`, pillar `6af451bea27d8d1d4e98f970`). Screenshot-first (ADR-023): product value FX; residual money or %; lease term yrs/mos; interest %/yr; optional down payment FX; results monthly payment / total payments / total interest / total cost to own with independent FX. Formulas: PMT from PV lease equation with residual; zero-rate `(P−D−R)/n`; total payments = D + PMT×n; interest = payments + R − P; cost to own = payments + R. Dual `CURRENCY_CONVERSION_SLUGS`; term/rate/percent never convert. Auto / Car / Commercial Lease siblings untouched. Activated via `tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped Lease Calculator on existing catalog slug `lease-calculator` (`LeaseCalculator`, catalog `6af46f0fa27d8d1d4e99000e`, preserved 
+ameKey` `lease calculator`, pillar `6af451bea27d8d1d4e98f970`). Screenshot-first (ADR-023): product value FX; residual money or %; lease term yrs/mos; interest %/yr; optional down payment FX; results monthly payment / total payments / total interest / total cost to own with independent FX. Formulas: PMT from PV lease equation with residual; zero-rate `(P−D−R)/n`; total payments = D + PMT×n; interest = payments + R − P; cost to own = payments + R. Dual `CURRENCY_CONVERSION_SLUGS`; term/rate/percent never convert. Auto / Car / Commercial Lease siblings untouched. Activated via `tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Example:** P 100,000 · R 40,000 · 3 yrs · 6% · no down → monthly ≈ **1,936.68** · cost to own ≈ **109,720.55**.
 - **Important Files:** `frontend/src/tools/calculators/lease/*`, registry, sitemap, both FX lists, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check in `calculation.test.ts`. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-19 — Add EV to Sales Calculator
 
-- **Summary:** Shipped EV to Sales Calculator on existing catalog slug `ev-to-sales-calculator-enterprise-value-to-sales` (`EvToSalesCalculator`, catalog `6af46f0fa27d8d1d4e990023`, preserved `nameKey`, pillar `6af451bfa27d8d1d4e98f974`, subPillar null). Screenshot-first (ADR-023): cash FX; market cap FX; total debt FX; minority interest FX (default 0); preferred shares FX (default 0); EV FX output; sales FX; EV/Sales dimensionless. Formulas: EV = Market Cap + Debt + Minority + Preferred − Cash; EV/Sales = EV ÷ Sales (sales > 0; zero sales → undefined). Dual `CURRENCY_CONVERSION_SLUGS`; ratio never converts. Enterprise Value / Price to Sales siblings untouched. Activated via `tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped EV to Sales Calculator on existing catalog slug `ev-to-sales-calculator-enterprise-value-to-sales` (`EvToSalesCalculator`, catalog `6af46f0fa27d8d1d4e990023`, preserved 
+ameKey`, pillar `6af451bfa27d8d1d4e98f974`, subPillar null). Screenshot-first (ADR-023): cash FX; market cap FX; total debt FX; minority interest FX (default 0); preferred shares FX (default 0); EV FX output; sales FX; EV/Sales dimensionless. Formulas: EV = Market Cap + Debt + Minority + Preferred − Cash; EV/Sales = EV ÷ Sales (sales > 0; zero sales → undefined). Dual `CURRENCY_CONVERSION_SLUGS`; ratio never converts. Enterprise Value / Price to Sales siblings untouched. Activated via `tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Example:** Cap 1,000,000 · Debt 200,000 · Cash 50,000 · Sales 500,000 → EV **1,150,000** · EV/Sales **2.3**.
 - **Important Files:** `frontend/src/tools/calculators/ev-to-sales/*`, registry, sitemap, both FX lists, `tool.key.ts`, brain docs.
 - **Verification:** Assert self-check in `calculation.test.ts`. Mongo `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
 
 ### 2026-11-19 — Add Annual Pay Calculator
 
-- **Summary:** Shipped Annual Pay Calculator on existing catalog slug `annual-pay-calculator` (`AnnualPayCalculator`, catalog `6af46f0fa27d8d1d4e990054`, preserved `nameKey` `annual pay calculator`, pillar/subPillar null). Screenshot-first (ADR-023): hours/week (40); weeks/year (0–52, default 52); hourly wage FX; annual pay FX; Net Salary flat tax % (default 12) → net hourly / net annual pay FX. Formulas reuse Yearly Wage engine: Annual Pay = Hourly × Hours × Weeks; Net Hourly = Hourly × (1 − Tax/100); Net Annual = Annual Pay × (1 − Tax/100). Flat tax simplified — not jurisdiction payroll. Dual `CURRENCY_CONVERSION_SLUGS`; hours/weeks/tax never convert. Annual Income / Annual Salary / Yearly Wage siblings untouched. Activated via `npm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
+- **Summary:** Shipped Annual Pay Calculator on existing catalog slug `annual-pay-calculator` (`AnnualPayCalculator`, catalog `6af46f0fa27d8d1d4e990054`, preserved 
+ameKey` `annual pay calculator`, pillar/subPillar null). Screenshot-first (ADR-023): hours/week (40); weeks/year (0–52, default 52); hourly wage FX; annual pay FX; Net Salary flat tax % (default 12) → net hourly / net annual pay FX. Formulas reuse Yearly Wage engine: Annual Pay = Hourly × Hours × Weeks; Net Hourly = Hourly × (1 − Tax/100); Net Annual = Annual Pay × (1 − Tax/100). Flat tax simplified — not jurisdiction payroll. Dual `CURRENCY_CONVERSION_SLUGS`; hours/weeks/tax never convert. Annual Income / Annual Salary / Yearly Wage siblings untouched. Activated via 
+pm run tool:assign` with `--set-active` only — **`indexable` preserved false**.
 - **Example:** 500 PKR/hr · 40h · 52w · 12% → annual pay **1,040,000** · net hourly **440** · net annual **915,200**.
 - **Important Files:** `frontend/src/tools/calculators/annual-pay/*`, registry, sitemap, both FX slug lists, `backend/src/modules/tools/tool.key.ts`, brain docs.
 - **Verification:** Assert self-check passed in `calculation.test.ts`. Mongo activation via `tool:assign` without `--set-indexable`. Three ADR-019 commits. Temporary files cleaned: YES.
@@ -9561,7 +10514,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-16 — Add Nickels to Dollars Calculator
 
-- **Summary:** Shipped Nickels to Dollars Calculator on existing catalog slug `nickels-to-dollars-calculator` (`NickelsToDollarsCalculator`, catalog `6af46f17a27d8d1d4e990c02`). Bidirectional nickels↔dollars via integer-cent BigInt (1 nickel = 5¢ = $0.05; 20 nickels = $1); dollar amounts not divisible by five cents show mathematical nickel units plus whole-coin remainder. Publishing flags preserved; `isDeveloped` set true after verification.
+- **Summary:** Shipped Nickels to Dollars Calculator on existing catalog slug 
+ickels-to-dollars-calculator` (`NickelsToDollarsCalculator`, catalog `6af46f17a27d8d1d4e990c02`). Bidirectional nickels↔dollars via integer-cent BigInt (1 nickel = 5¢ = $0.05; 20 nickels = $1); dollar amounts not divisible by five cents show mathematical nickel units plus whole-coin remainder. Publishing flags preserved; `isDeveloped` set true after verification.
 - **Example:** 2,000 nickels = $100.00; 1 billion nickels = $50,000,000.00; $1.02 → 20.4 nickel units (20 whole + $0.02 remainder).
 - **Important Files:** `frontend/src/tools/calculators/nickels-to-dollars/*`, registry, `sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, `backend/src/scripts/assign-nickels-to-dollars-tool.ts`, `brain/{CURRENT_STATE,FRONTEND,TASKS,CHANGELOG}.md`.
 - **Verification:** `calculation.test.ts` passed. Module ESLint clean. Backend `tsc --noEmit` passed. Mongo assigned (`isDeveloped: true`, `isActive: true`, `indexable: false`, `isFeatured: false`; pillar/subPillar null; meta 49/155). Full frontend `tsc` / production build not claimed (pre-existing unrelated currency typing errors on branch).
@@ -9575,7 +10529,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-16 — Add Nm to Joules Calculator
 
-- **Summary:** Shipped Nm to Joules Calculator on existing catalog slug `nm-to-joules-calculator` (`NmToJoulesCalculator`, catalog `6af46f17a27d8d1d4e990b11`). Independent N ↔ J/m and J ↔ N·m sections (factor 1); optional W = F d cos(θ); torque≠energy called out. Publishing flags and pillar preserved; `isDeveloped` set true after verification.
+- **Summary:** Shipped Nm to Joules Calculator on existing catalog slug 
+m-to-joules-calculator` (`NmToJoulesCalculator`, catalog `6af46f17a27d8d1d4e990b11`). Independent N ↔ J/m and J ↔ N·m sections (factor 1); optional W = F d cos(θ); torque≠energy called out. Publishing flags and pillar preserved; `isDeveloped` set true after verification.
 - **Example:** 10 N = 10 J/m; 50 J = 50 N·m; 10 N × 5 m × cos(0°) = 50 J; cos(60°) ≈ 25 J.
 - **Important Files:** `frontend/src/tools/calculators/nm-to-joules/*`, registry, `sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, `backend/src/scripts/assign-nm-to-joules-tool.ts`, `brain/{CURRENT_STATE,FRONTEND,TASKS,CHANGELOG}.md`.
 - **Verification:** `calculation.test.ts` passed. Module ESLint clean. Backend `tsc --noEmit` passed. Mongo assigned (`isDeveloped: true`, `isActive: true`, `indexable: false`, `isFeatured: false`; pillar `6af451d2a27d8d1d4e98f9ea`; subPillar null; meta 43/146). Full frontend `tsc` / production build not claimed (pre-existing unrelated currency typing errors on branch).
@@ -9589,7 +10544,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-16 — Add Natural Gas Converter
 
-- **Summary:** Shipped Natural Gas Converter on existing catalog slug `natural-gas-converter` (`NaturalGasConverter`, catalog `6af46f17a27d8d1d4e990bf9`). Volume and energy unit selectors; bidirectional volume↔energy via adjustable heating value (BTU/ft³, MJ/m³, kWh/m³); illustrative default 1038 BTU/ft³. Publishing flags preserved; `isDeveloped` set true after verification.
+- **Summary:** Shipped Natural Gas Converter on existing catalog slug 
+atural-gas-converter` (`NaturalGasConverter`, catalog `6af46f17a27d8d1d4e990bf9`). Volume and energy unit selectors; bidirectional volume↔energy via adjustable heating value (BTU/ft³, MJ/m³, kWh/m³); illustrative default 1038 BTU/ft³. Publishing flags preserved; `isDeveloped` set true after verification.
 - **Example:** 100 CCF at 1038 BTU/ft³ = 103.8 therms = 10.38 MMBTU; 100 ft³ at 1050 BTU/ft³ = 105,000 BTU.
 - **Important Files:** `frontend/src/tools/calculators/natural-gas/*`, registry, `sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, `backend/src/scripts/assign-natural-gas-tool.ts`, `brain/{CURRENT_STATE,FRONTEND,TASKS,CHANGELOG}.md`.
 - **Verification:** `calculation.test.ts` passed. Module ESLint clean. Backend `tsc --noEmit` passed. Mongo assigned (`isDeveloped: true`, `isActive: true`, `indexable: false`, `isFeatured: false`; pillar/subPillar null; meta 41/155). Full frontend `tsc` / production build not claimed (pre-existing unrelated currency typing errors on branch).
@@ -9616,7 +10572,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-16 — Currency conversion Phase 2 shared engine (ADR-021)
 
-- **Summary:** Added pure `convertCurrency` (`amount × rates[target] / rates[source]`), unrounded `MoneyValue`, `useConvertibleMoneyField`, `normalizeAmountsToCurrency`, and client `CurrencyRatesProvider` fed by Phase 1 `getCurrencyRates`. Display rounding only via `roundMoneyAmount`. No calculator modules changed.
+- **Summary:** Added pure `convertCurrency` (`amount × rates[target] / rates[source]`), unrounded `MoneyValue`, `useConvertibleMoneyField`, 
+ormalizeAmountsToCurrency`, and client `CurrencyRatesProvider` fed by Phase 1 `getCurrencyRates`. Display rounding only via `roundMoneyAmount`. No calculator modules changed.
 - **Important Files:** `frontend/src/tools/shared/{convert-currency,money-value,useConvertibleMoney,CurrencyRatesProvider,currency-rates}.ts(x)`, `frontend/src/server/currency/rates.ts`, agent currency rules, `brain/*`.
 - **Verification:** `convert-currency.selfcheck.ts` passed (10 PKR ↔ USD @ 277 round-trip). Lint/builds/browser/calculator integration omitted per user.
 
@@ -9866,20 +10823,29 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-15 — Add NPV Calculator (Screenshot-First)
 
-- **Summary:** Shipped NPV Calculator on existing catalog slug `npv-calculator-net-present-value` (`NpvCalculator`, catalog `6af46f10a27d8d1d4e9900df`). Discount rate, initial costs, Years 1–5 + show-more (max 9); NPV and expected cash flows (discounted PV of future CFs per OmniCalculator). Denomination currency. Omega UI. Activated.
+- **Summary:** Shipped NPV Calculator on existing catalog slug 
+pv-calculator-net-present-value` (`NpvCalculator`, catalog `6af46f10a27d8d1d4e9900df`). Discount rate, initial costs, Years 1–5 + show-more (max 9); NPV and expected cash flows (discounted PV of future CFs per OmniCalculator). Denomination currency. Omega UI. Activated.
 - **Example:** 10% / PKR 10,000 / 4,000×3 years → NPV ≈ −52.59.
 - **Important Files:** `frontend/src/tools/calculators/npv/*`, registry, `sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, `backend/src/scripts/assign-npv-tool.ts`, `brain/{CURRENT_STATE,FRONTEND,TASKS,CHANGELOG}.md`.
 - **Verification:** MongoDB activated (`isDeveloped`/`isActive`/`indexable` true, `embedEnabled` true). Lint/builds/browser/automated tests omitted per user.
 
 ### 2026-11-15 — Fix backend production build for Node start
 
-- **Summary:** Switched `backend/tsconfig.json` emit from ESNext/`bundler` to CommonJS/`node` so `npm run build` + `npm start` (`node dist/server.js`) resolves relative imports on the server. Local `npm run dev` (`tsx`) unchanged.
+- **Summary:** Switched `backend/tsconfig.json` emit from ESNext/`bundler` to CommonJS/
+ode` so 
+pm run build` + 
+pm start` (
+ode dist/server.js`) resolves relative imports on the server. Local 
+pm run dev` (`tsx`) unchanged.
 - **Important Files:** `backend/tsconfig.json`, `brain/BACKEND.md`.
-- **Verification:** `npm run build` emitted `require("./app")`; `node dist/server.js` connected Mongo and listened on port 5001.
+- **Verification:** 
+pm run build` emitted `require("./app")`; 
+ode dist/server.js` connected Mongo and listened on port 5001.
 
 ### 2026-11-15 — Add NOPAT Calculator (Screenshot-First)
 
-- **Summary:** Shipped NOPAT Calculator on existing catalog slug `nopat-calculator` (`NopatCalculator`, catalog `6af46f10a27d8d1d4e9900de`). Simple mode (operating profit × (1 − tax%/100)) and precise mode (income-statement reconstruction). Denomination currency. Omega UI. Activated.
+- **Summary:** Shipped NOPAT Calculator on existing catalog slug 
+opat-calculator` (`NopatCalculator`, catalog `6af46f10a27d8d1d4e9900de`). Simple mode (operating profit × (1 − tax%/100)) and precise mode (income-statement reconstruction). Denomination currency. Omega UI. Activated.
 - **Example:** PKR 500,000 @ 30% → NOPAT PKR 350,000.
 - **Important Files:** `frontend/src/tools/calculators/nopat/*`, registry, `sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, `backend/src/scripts/assign-nopat-tool.ts`, `brain/{CURRENT_STATE,FRONTEND,TASKS,CHANGELOG}.md`.
 - **Verification:** MongoDB activated (`isDeveloped`/`isActive`/`indexable` true, `embedEnabled` true). Lint/builds/browser/automated tests omitted per user.
@@ -10039,9 +11005,12 @@ A campaign turn held by a published or approved draft now starts the next queued
 ### 2026-11-11 — Admin Authentication, Brand Refactor & PWA Assets
 
 - **Commits:** `0f2407b`, `834082a`, `2122725`, `136359a`, `28efe0c`
-- **Summary:** Implemented `AdminUser` & `AdminSession` models, Argon2id hashing, `HttpOnly` cookie session flow, Edge + Server admin route protection, rate limiting, account lockout, and `nodemailer` SMTP password reset; added PWA manifest/icons; refactored brand naming from Mega Tools to Omega Calculators.
+- **Summary:** Implemented `AdminUser` & `AdminSession` models, Argon2id hashing, `HttpOnly` cookie session flow, Edge + Server admin route protection, rate limiting, account lockout, and 
+odemailer` SMTP password reset; added PWA manifest/icons; refactored brand naming from Mega Tools to Omega Calculators.
 - **Important Files:** `backend/src/modules/admins/admin-user.model.ts`, `backend/src/modules/auth/*`, `backend/src/services/email.service.ts`, `backend/src/scripts/create-admin.ts`, `frontend/src/middleware.ts`, `frontend/src/server/auth/*`, `frontend/src/app/manifest.json`.
-- **Verification:** Note: `nodemailer` dependency added in `28efe0c` requires local `npm install` in `backend/` before `tsc --noEmit` passes.
+- **Verification:** Note: 
+odemailer` dependency added in `28efe0c` requires local 
+pm install` in `backend/` before `tsc --noEmit` passes.
 
 ### 2026-11-11 — Category Hierarchy, S3 Media Library, Tool Catalog & Public Catalog Endpoints
 
@@ -10052,7 +11021,10 @@ A campaign turn held by a published or approved draft now starts the next queued
   - Implemented AWS S3 pre-signed browser upload flow, `MediaAsset` model, and `/admin/media`.
   - Implemented `Tool` catalog CRUD, placement validation, icon picker, `seed-tools.ts` (4,351 catalog entries), and public `/api/v1/catalog/categories` + `/api/v1/catalog/featured` wired to homepage `/`.
 - **Important Files:** `backend/src/modules/categories/*`, `backend/src/modules/media/*`, `backend/src/modules/tools/*`, `backend/src/modules/catalog/*`, `backend/src/services/s3.service.ts`, `frontend/src/app/(website)/page.tsx`, `frontend/src/app/admin/(dashboard)/categories/*`, `media/*`, `tools/*`.
-- **Verification:** Verified via file inspection and baseline checks (`media.key.ts`, `tool.key.ts`, `tool.copy.ts` self-checks pass; frontend `tsc --noEmit` and `next lint` pass with 0 errors; backend `tsc --noEmit` fails locally until `npm install` installs `nodemailer` and `@aws-sdk/*`).
+- **Verification:** Verified via file inspection and baseline checks (`media.key.ts`, `tool.key.ts`, `tool.copy.ts` self-checks pass; frontend `tsc --noEmit` and 
+ext lint` pass with 0 errors; backend `tsc --noEmit` fails locally until 
+pm install` installs 
+odemailer` and `@aws-sdk/*`).
 
 ### 2026-11-11 — Shared Project Brain, Ponytail Antigravity Adaptation & Cross-Agent Rules
 
@@ -10061,7 +11033,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 - **Verification Performed:**
   - Confirmed `.cursor/rules/ponytail.mdc` unmodified (`git diff` check).
   - Verified Antigravity (`trigger: always_on`) and Cursor (`alwaysApply: true`) rule syntax, no npm workspaces added, no `.env`/`.env.local` modified, and no secrets copied into documentation.
-  - Observed `cd frontend && npm run type-check` (0 errors) and `npm run lint` (0 errors, 11 `<img>` warnings); observed `npx tsx` self-checks for `media.key.ts`, `tool.key.ts`, `tool.copy.ts` passing; documented local `backend` `tsc --noEmit` missing-dependency errors accurately in `brain/CURRENT_STATE.md`.
+  - Observed `cd frontend && npm run type-check` (0 errors) and 
+pm run lint` (0 errors, 11 `<img>` warnings); observed 
+px tsx` self-checks for `media.key.ts`, `tool.key.ts`, `tool.copy.ts` passing; documented local `backend` `tsc --noEmit` missing-dependency errors accurately in `brain/CURRENT_STATE.md`.
 - **Commit Hash:** `cf87b79` (following `1deba07`).
 
 ### 2026-11-11 — Contact page redesign
@@ -10087,8 +11061,14 @@ A campaign turn held by a published or approved draft now starts the next queued
 - **Summary:** Added `executionType` and allowlisted `componentKey` to `Tool` schema/admin form/CLI assignment (`tool:assign`), added public `GET /api/v1/catalog/tools/:slug`, wired `/tools/[slug]` and `ToolWorkspace` to resolve allowlisted components while preserving MongoDB SEO metadata and sample fallback, and built the full client-side Auto Loan Calculator (`AutoLoanCalculator`) with integer-cent amortization, monthly/yearly views, SVG Principal vs. Interest chart, CSV export, informational guide/FAQs, and 14 unit test suites. Assigned `componentKey: 'AutoLoanCalculator'` to existing MongoDB record `auto-loan-calculator` (`6af46f0fa27d8d1d4e98ff4d`).
 - **Important Files Changed:** `backend/src/modules/tools/*`, `backend/src/validation/admin-tool.schema.ts`, `backend/src/modules/catalog/*`, `backend/src/scripts/assign-tool-component.ts`, `backend/package.json`, `frontend/src/types/tool.ts`, `frontend/src/tools/registry/*`, `frontend/src/tools/calculators/auto-loan/*`, `frontend/src/server/catalog/tools.ts`, `frontend/src/server/tools/actions.ts`, `frontend/src/components/admin/forms/ToolForm.tsx`, `frontend/src/components/shared/ToolWorkspace.tsx`, `frontend/src/app/(website)/tools/[slug]/page.tsx`, `brain/*`.
 - **Verification Performed:**
-  - `cd backend && npm run type-check`, `npm run build`, and `npx tsx` self-checks (`tool.key.ts`, `media.key.ts`, `tool.copy.ts`) passed.
-  - `cd frontend && npm run type-check` and `npm run lint` passed (0 errors, 11 pre-existing `<img>` warnings); `npm run build` compiled cleanly before failing at `Collecting page data` (`no direct app page entry found for /_not-found`) due to shared `.next/` contention with the concurrent `next dev` server.
+  - `cd backend && npm run type-check`, 
+pm run build`, and 
+px tsx` self-checks (`tool.key.ts`, `media.key.ts`, `tool.copy.ts`) passed.
+  - `cd frontend && npm run type-check` and 
+pm run lint` passed (0 errors, 11 pre-existing `<img>` warnings); 
+pm run build` compiled cleanly before failing at `Collecting page data` (
+o direct app page entry found for /_not-found`) due to shared `.next/` contention with the concurrent 
+ext dev` server.
   - `.\backend\node_modules\.bin\tsx.cmd .\frontend\src\tools\calculators\auto-loan\calculation.test.ts` passed (14 test suites).
   - Verified live HTTP 200 on `/api/v1/catalog/tools/auto-loan-calculator`, `/`, `/tools/auto-loan-calculator`, `/tools/age-calculator`, and `/about`, plus HTTP 404 on unknown slugs.
 - **Commit Hash:** `062c763` (`feat(tools): implement auto loan calculator`).
@@ -10099,8 +11079,10 @@ A campaign turn held by a published or approved draft now starts the next queued
 - **Important Files Changed:** `backend/src/modules/catalog/catalog.service.ts`, `frontend/src/server/catalog/tools.ts`, `frontend/src/components/shared/RelatedCatalogTools.tsx`, `frontend/src/app/globals.css`, `frontend/src/app/(website)/tools/[slug]/page.tsx`, `frontend/src/tools/calculators/auto-loan/{InfoTooltip,TableOfContents,AutoLoanGuideArticle,AutoLoanCalculator,AutoLoanForm,AutoLoanResults,AutoLoanChart,AmortizationTable,content,calculation.test}.ts*`, `brain/*`.
 - **Verification Performed:**
   - `cd backend && npm run type-check && npm run build` passed (`0` errors); `GET /api/v1/catalog/tools/auto-loan-calculator` returned 6 real MongoDB `relatedTools`.
-  - `cd frontend && npm run type-check` (`0` errors), `npm run lint` (`0` errors, 11 pre-existing `<img>` warnings), and `calculation.test.ts` (15 test suites passed).
-  - Isolated production `next build` passed (`46/46` pages, exit `0`).
+  - `cd frontend && npm run type-check` (`0` errors), 
+pm run lint` (`0` errors, 11 pre-existing `<img>` warnings), and `calculation.test.ts` (15 test suites passed).
+  - Isolated production 
+ext build` passed (`46/46` pages, exit `0`).
   - Headless Chromium CDP verification across `1440px` desktop (`60.2%`/`37.2%`, non-sticky right panel), `768px` tablet, and `375px` mobile (calculator directly below header, zero horizontal overflow) verified live Worked Example outputs, validation, Reset, tooltip, inline/modal schedule + `Escape`, FAQ toggle, TOC anchors + `scroll-margin-top`, zero 404 `<main>` links, and zero runtime exceptions.
 - **Commit Hash:** Recorded on `feat(tools): refine auto loan calculator page and content`.
 
@@ -10109,9 +11091,12 @@ A campaign turn held by a published or approved draft now starts the next queued
 - **Summary:** Performed a comprehensive UI/UX polish across the Auto Loan Calculator page and shared website chrome without altering calculation formulas or validation rules. Added `StickyCalculatorAside` (height-aware desktop `position: sticky` with bottom-pinned negative offset when taller than the viewport, automatic resize/content adjustment via `ResizeObserver`, dynamic keyboard-focus offset/blur restoration so focused controls clear the `64px` header without losing article scroll context, clean footer stop, and static flow below `1024px`). Balanced typography weights (`font-semibold` headings, `font-medium` labels, `font-normal` `16px`/`1.75` article body), standardized calculator inputs/selects/buttons to `h-11` (`44px` wrapper / `42px` inner input) with `autoComplete="off"`, aligned paired rows (`Auto Price | Down Payment`, `Loan Term | Interest Rate`, `Trade-in Value | Amount Owed`), fixed currency selector double-parentheses display (`USD ($)`), collapsed optional Sales Tax/Fees & Chart/Breakdown drawers by default so Monthly Payment results sit above the desktop fold, unified the 11 editorial guide sections into one bordered white card with subtle dividers, polished `RelatedCatalogTools` / `FAQAccordion` / `Footer` heading hierarchy, and prevented `768px` tablet `Header` overflow. Reconciled `brain/CURRENT_STATE.md` with `/contact` commit `ece3bce` while preserving prior local edits. **Financial calculation accuracy testing remains a separate pending next step.**
 - **Important Files Changed:** `frontend/src/tools/calculators/auto-loan/{StickyCalculatorAside,AutoLoanCalculator,AutoLoanForm,AutoLoanResults,AutoLoanChart,AmortizationTable,TableOfContents,AutoLoanGuideArticle}.tsx`, `frontend/src/app/(website)/tools/[slug]/page.tsx`, `frontend/src/components/layout/{Header,Footer}.tsx`, `frontend/src/components/shared/{FAQAccordion,RelatedCatalogTools}.tsx`, `brain/{CURRENT_STATE,FRONTEND,DESIGN_SYSTEM,TASKS,CHANGELOG}.md`.
 - **Verification Performed:**
-  - `cd frontend && npm run type-check` (`0` errors) and `npm run lint` (`0` errors, 11 pre-existing `@next/next/no-img-element` warnings).
+  - `cd frontend && npm run type-check` (`0` errors) and 
+pm run lint` (`0` errors, 11 pre-existing `@next/next/no-img-element` warnings).
   - `.\backend\node_modules\.bin\tsx.cmd .\frontend\src\tools\calculators\auto-loan\calculation.test.ts` (`15` test suites passed).
-  - Isolated production `npx next build` (`46/46` routes compiled cleanly) + headless Chromium CDP verification on `next start` (`1440x900`, `1280x800`, `1024x768`, `768x1024`, `375x812`, `320x640`): verified `0` horizontal/header overflow across all 6 viewports, `0px` paired input alignment drift, `1.75` body line-height ratio, above-fold Monthly Payment, sticky mid-scroll & footer clearance, keyboard-focus header clearance (`clearedHeader: true`), interactive drawers/Amortization Full View dialog, and `0` console/runtime errors.
+  - Isolated production 
+px next build` (`46/46` routes compiled cleanly) + headless Chromium CDP verification on 
+ext start` (`1440x900`, `1280x800`, `1024x768`, `768x1024`, `375x812`, `320x640`): verified `0` horizontal/header overflow across all 6 viewports, `0px` paired input alignment drift, `1.75` body line-height ratio, above-fold Monthly Payment, sticky mid-scroll & footer clearance, keyboard-focus header clearance (`clearedHeader: true`), interactive drawers/Amortization Full View dialog, and `0` console/runtime errors.
 - **Commit Hash:** Recorded on `d941890` (`style(tools): polish auto loan calculator UI and sticky layout`).
 
 ### 2026-11-11 — Remove Extra Auto Loan Badges & Fix Amortization Modal Portal Layering
@@ -10119,8 +11104,10 @@ A campaign turn held by a published or approved draft now starts the next queued
 - **Summary:** Addressed visual feedback on `/tools/auto-loan-calculator`: removed the three redundant pill badges above the Auto Loan Hero heading (breadcrumbs already show category context) and replaced pill status badges on `RelatedCatalogTools` cards with calm footer labels (`Open`, `Preview only`, `Catalog only`); moved the `AmortizationTable` Full View modal into `ReactDOM.createPortal(..., document.body)` at `z-[80]` with body scroll lock cleanup and added a portal focus-containment guard (`element.contains(target)`) + timer cleanup in `StickyCalculatorAside` so open `FAQAccordion` `rotate-180` chevrons never render above the modal overlay.
 - **Important Files Changed:** `frontend/src/app/(website)/tools/[slug]/page.tsx`, `frontend/src/components/shared/RelatedCatalogTools.tsx`, `frontend/src/tools/calculators/auto-loan/{AmortizationTable,StickyCalculatorAside}.tsx`, `brain/{CURRENT_STATE,FRONTEND,TASKS,CHANGELOG}.md`.
 - **Verification Performed:**
-  - `cd frontend && npm run type-check` (`0` errors), `npm run lint` (`0` errors, 11 pre-existing `@next/next/no-img-element` warnings), and `calculation.test.ts` (`15` test suites passed).
-  - Isolated production `npx next build` (`46/46` routes) + headless Chromium CDP across all 6 viewports (`1440x900`, `1280x800`, `1024x768`, `768x1024`, `375x812`, `320x640`): confirmed `heroBadgeTexts: []`, `relatedBadgeTexts: []`, `dialogInBody: true`, `modalNotOccludedByFaq: true` (`elementFromPoint` on rotated FAQ #6 chevron returns `TD` inside dialog), `clearedHeader: true`, `0` overflow across all viewports, and `0` console/runtime errors. Visual inspection of `desktop-1440-top.png` and `modal-fixed.png` confirmed clean badge-free layout and unobstructed dialog.
+  - `cd frontend && npm run type-check` (`0` errors), 
+pm run lint` (`0` errors, 11 pre-existing `@next/next/no-img-element` warnings), and `calculation.test.ts` (`15` test suites passed).
+  - Isolated production 
+px next build` (`46/46` routes) + headless Chromium CDP across all 6 viewports (`1440x900`, `1280x800`, `1024x768`, `768x1024`, `375x812`, `320x640`): confirmed `heroBadgeTexts: []`, `relatedBadgeTexts: []`, `dialogInBody: true`, `modalNotOccludedByFaq: true` (`elementFromPoint` on rotated FAQ #6 chevron returns `TD` inside dialog), `clearedHeader: true`, `0` overflow across all viewports, and `0` console/runtime errors. Visual inspection of `desktop-1440-top.png` and `modal-fixed.png` confirmed clean badge-free layout and unobstructed dialog.
 - **Commit Hash:** Recorded on `cfbe897` (`fix(tools): remove extra badges and portal amortization modal`).
 
 ### 2026-11-11 — Align Auto Loan Hero & Calculator Cards on Same Top Line
@@ -10128,19 +11115,27 @@ A campaign turn held by a published or approved draft now starts the next queued
 - **Summary:** Moved `Breadcrumbs` above the responsive two-column grid in `frontend/src/app/(website)/tools/[slug]/page.tsx` so the left Hero card (`Auto Loan Calculator`) and right sticky Calculator card (`Calculator`) start on the exact same horizontal top line (`heroTop === calcTop === 133px`, `0px` diff) on desktop viewports while preserving mobile/tablet top-to-bottom stacking.
 - **Important Files Changed:** `frontend/src/app/(website)/tools/[slug]/page.tsx`, `brain/{CURRENT_STATE,TASKS,CHANGELOG}.md`.
 - **Verification Performed:**
-  - `cd frontend && npm run type-check` (`0` errors), `npm run lint` (`0` errors, 11 pre-existing `@next/next/no-img-element` warnings), and `calculation.test.ts` (`15` test suites passed).
-  - Isolated production `npx next build` + headless Chromium CDP across all 6 viewports (`1440x900`, `1280x800`, `1024x768`, `768x1024`, `375x812`, `320x640`): verified `heroVsCalcCardTop.diff === 0` (`133px`/`133px`), `aboveFold900: true`, `clearedHeader: true`, `modalNotOccludedByFaq: true`, `0` overflow across all viewports, and visual confirmation in `desktop-1440-top.png`.
+  - `cd frontend && npm run type-check` (`0` errors), 
+pm run lint` (`0` errors, 11 pre-existing `@next/next/no-img-element` warnings), and `calculation.test.ts` (`15` test suites passed).
+  - Isolated production 
+px next build` + headless Chromium CDP across all 6 viewports (`1440x900`, `1280x800`, `1024x768`, `768x1024`, `375x812`, `320x640`): verified `heroVsCalcCardTop.diff === 0` (`133px`/`133px`), `aboveFold900: true`, `clearedHeader: true`, `modalNotOccludedByFaq: true`, `0` overflow across all viewports, and visual confirmation in `desktop-1440-top.png`.
 - **Commit Hash:** Recorded on `2b4ac12` (`style(tools): align auto loan hero and calculator cards`).
 
 ### 2026-11-12 — Implement Second Working Calculator: Loan Calculator (`LoanCalculator`)
 
-- **Summary:** Implemented the complete client-side Loan Calculator (`LoanCalculator`) under `frontend/src/tools/calculators/loan/`, preserving all design/typography/sticky/accessibility conventions finalized on Auto Loan Calculator. Approved `LoanCalculator` in `backend/src/modules/tools/tool.key.ts` and `frontend/src/tools/registry/{keys,index}.ts`, generalized the two-column template in `frontend/src/app/(website)/tools/[slug]/page.tsx` via `TWO_COLUMN_TOOL_CONFIGS` without modifying Auto Loan calculations/UI, and bound the existing MongoDB `loan-calculator` record (`6af46f0fa27d8d1d4e98ff4c`) via `npm run tool:assign` while keeping existing metadata and SEO fields intact. Supports Amortized & Interest-Only loan modes (I/O period, post-I/O amortization or full-term principal due), Monthly (`12/yr`), Biweekly (`26/yr`), and Weekly (`52/yr`) schedules with nominal APR conversion, recurring (`every-payment`, calendar `monthly`, calendar `yearly`) and one-time extra payments capped cleanly against remaining balance with interest savings tracking, upfront vs. financed origination fees, integer-cent reconciliation, Principal/Interest donut + Remaining Balance Over Time SVGs, portaled `z-[80]` Period/Yearly amortization schedule + CSV export, 12 educational sections + worked example + FAQs, and 14 independent financial unit test suites.
+- **Summary:** Implemented the complete client-side Loan Calculator (`LoanCalculator`) under `frontend/src/tools/calculators/loan/`, preserving all design/typography/sticky/accessibility conventions finalized on Auto Loan Calculator. Approved `LoanCalculator` in `backend/src/modules/tools/tool.key.ts` and `frontend/src/tools/registry/{keys,index}.ts`, generalized the two-column template in `frontend/src/app/(website)/tools/[slug]/page.tsx` via `TWO_COLUMN_TOOL_CONFIGS` without modifying Auto Loan calculations/UI, and bound the existing MongoDB `loan-calculator` record (`6af46f0fa27d8d1d4e98ff4c`) via 
+pm run tool:assign` while keeping existing metadata and SEO fields intact. Supports Amortized & Interest-Only loan modes (I/O period, post-I/O amortization or full-term principal due), Monthly (`12/yr`), Biweekly (`26/yr`), and Weekly (`52/yr`) schedules with nominal APR conversion, recurring (`every-payment`, calendar `monthly`, calendar `yearly`) and one-time extra payments capped cleanly against remaining balance with interest savings tracking, upfront vs. financed origination fees, integer-cent reconciliation, Principal/Interest donut + Remaining Balance Over Time SVGs, portaled `z-[80]` Period/Yearly amortization schedule + CSV export, 12 educational sections + worked example + FAQs, and 14 independent financial unit test suites.
 - **Important Files Changed:** `backend/src/modules/tools/tool.key.ts`, `frontend/src/tools/registry/{keys,index}.ts`, `frontend/src/app/(website)/tools/[slug]/page.tsx`, `frontend/src/tools/calculators/loan/{types,validation,calculation,calculation.test,content}.ts*`, `frontend/src/tools/calculators/loan/{LoanCalculator,LoanForm,LoanResults,LoanChart,LoanAmortizationTable,LoanGuideArticle}.tsx`, `brain/{CURRENT_STATE,FRONTEND,BACKEND,TASKS,CHANGELOG}.md`.
 - **Verification Performed:**
-  - `cd backend && npm run tool:assign -- --slug loan-calculator --component LoanCalculator --execution client --activate`, `npm run type-check` (`0` errors), `npm run build`, and `npx tsx src/modules/tools/tool.key.ts` (`tool.key ok`).
-  - `cd frontend && npm run type-check` (`0` errors) and `npm run lint` (`0` errors, 11 pre-existing `@next/next/no-img-element` warnings).
+  - `cd backend && npm run tool:assign -- --slug loan-calculator --component LoanCalculator --execution client --activate`, 
+pm run type-check` (`0` errors), 
+pm run build`, and 
+px tsx src/modules/tools/tool.key.ts` (`tool.key ok`).
+  - `cd frontend && npm run type-check` (`0` errors) and 
+pm run lint` (`0` errors, 11 pre-existing `@next/next/no-img-element` warnings).
   - `.\backend\node_modules\.bin\tsx.cmd .\frontend\src\tools\calculators\loan\calculation.test.ts` (`14` suites passed) and `auto-loan/calculation.test.ts` (`15` suites passed).
-  - Isolated production `npx next build` (`46/46` routes) + headless Chromium CDP across all 6 viewports (`1440x900`, `1280x800`, `1024x768`, `768x1024`, `375x812`, `320x640`): verified `/` featured link, `/tools/loan-calculator` & `/tools/auto-loan-calculator` bidirectional live `Open` links, `0px` top-line card alignment (`133px`/`133px`), sticky sidebar & keyboard focus header clearance, Biweekly/Weekly/Extra/Interest-Only modes, dual SVG charts, portaled `z-[80]` modal (`modalNotOccludedByFaq: true`), `0` horizontal/header overflow across all viewports, and `0` console/runtime errors, plus visual inspection of desktop/modal/tablet/mobile screenshots.
+  - Isolated production 
+px next build` (`46/46` routes) + headless Chromium CDP across all 6 viewports (`1440x900`, `1280x800`, `1024x768`, `768x1024`, `375x812`, `320x640`): verified `/` featured link, `/tools/loan-calculator` & `/tools/auto-loan-calculator` bidirectional live `Open` links, `0px` top-line card alignment (`133px`/`133px`), sticky sidebar & keyboard focus header clearance, Biweekly/Weekly/Extra/Interest-Only modes, dual SVG charts, portaled `z-[80]` modal (`modalNotOccludedByFaq: true`), `0` horizontal/header overflow across all viewports, and `0` console/runtime errors, plus visual inspection of desktop/modal/tablet/mobile screenshots.
 - **Commit Hash:** Recorded on `600e382` (`feat(tools): implement loan calculator using shared tool design`).
 
 ### 2026-11-12 — Fix Native Date Input Picker Alignment in Calculator Forms
@@ -10148,43 +11143,55 @@ A campaign turn held by a published or approved draft now starts the next queued
 - **Summary:** Fixed `Loan Start Date` (`<input type="date">`) icon alignment where `display: flex` on the shared `Input` primitive caused Chromium to collapse the calendar picker icon into the left third of the box. Switched native `date` / `datetime-local` / `time` inputs in `frontend/src/components/ui/input.tsx` to `block` with consistent calendar icon styling, and added `autoComplete="off"` to `AutoLoanForm.tsx` start-date input. Both `/tools/auto-loan-calculator` and `/tools/loan-calculator` share the fix.
 - **Important Files Changed:** `frontend/src/components/ui/input.tsx`, `frontend/src/tools/calculators/auto-loan/AutoLoanForm.tsx`, `brain/{CURRENT_STATE,FRONTEND,CHANGELOG}.md`.
 - **Verification Performed:**
-  - `cd frontend && npm run type-check` (`0` errors), `npm run lint` (`0` errors, 11 pre-existing `@next/next/no-img-element` warnings), and `loan/calculation.test.ts` (`14` suites) + `auto-loan/calculation.test.ts` (`15` suites) passed.
-  - Isolated production `npx next build` (`46/46` routes) + headless Chromium CDP screenshot (`auto-loan-date-fixed.png`) verified full-width `44px` (`380x44`) date input with right-aligned calendar icon and `Loan Calculator` live `Open` related card link.
+  - `cd frontend && npm run type-check` (`0` errors), 
+pm run lint` (`0` errors, 11 pre-existing `@next/next/no-img-element` warnings), and `loan/calculation.test.ts` (`14` suites) + `auto-loan/calculation.test.ts` (`15` suites) passed.
+  - Isolated production 
+px next build` (`46/46` routes) + headless Chromium CDP screenshot (`auto-loan-date-fixed.png`) verified full-width `44px` (`380x44`) date input with right-aligned calendar icon and `Loan Calculator` live `Open` related card link.
 - **Commit Hash:** Recorded on `style(ui): align date input picker indicator in shared Input`.
 
 ### 2026-11-12 — Publish a slice of browser tools
 
-- **Summary:** Added `npm run tools:publish`. It turns on 15 browser tools in each category (all of them when a category has fewer) and marks 20 active browser tools as featured. Server and third-party tools are left alone. `tools:seed` still resets those flags.
+- **Summary:** Added 
+pm run tools:publish`. It turns on 15 browser tools in each category (all of them when a category has fewer) and marks 20 active browser tools as featured. Server and third-party tools are left alone. `tools:seed` still resets those flags.
 - **Important Files:** `backend/src/scripts/publish-browser-tools.ts`, `backend/package.json`.
-- **Verification:** `npx tsc --noEmit` passed. The script ran against `omega_calculators`: 273 tools activated, 17 categories at 15 active, Design & Graphics at 8, Developer & Misc Utilities at 12, and 20 featured including Auto Loan Calculator and Loan Calculator.
+- **Verification:** 
+px tsc --noEmit` passed. The script ran against `omega_calculators`: 273 tools activated, 17 categories at 15 active, Design & Graphics at 8, Developer & Misc Utilities at 12, and 20 featured including Auto Loan Calculator and Loan Calculator.
 
 ### 2026-11-12 — Local media storage driver
 
 - **Summary:** Media uploads follow `STORAGE_DRIVER`. The default `local` writes `backend/uploads` and publishes them at `/uploads` through a Next.js rewrite. The browser sends those bytes to `/api/media-upload`, which forwards them to Express. `s3` still signs a direct browser PUT. Deleting a file uses its saved URL, so turning the driver to `s3` later sends new files to the bucket and leaves files already on disk where they are.
 - **Important Files:** `backend/src/services/storage.ts`, `backend/src/services/local-storage.ts`, `backend/src/services/s3.service.ts`, `backend/src/config/env.ts`, `frontend/src/app/api/media-upload/route.ts`, `frontend/next.config.ts`.
-- **Verification:** `npx tsx src/modules/media/media.key.ts` and `npx tsx src/services/local-storage.ts` passed. `npx tsc --noEmit` passed in `backend/` and `frontend/`. A probe file was served as HTTP 200 from `http://localhost:5001/uploads/...` and from `http://localhost:3000/uploads/...`. `PUT /api/v1/admin/media/object` without a session returned 401. The probe file was removed.
+- **Verification:** 
+px tsx src/modules/media/media.key.ts` and 
+px tsx src/services/local-storage.ts` passed. 
+px tsc --noEmit` passed in `backend/` and `frontend/`. A probe file was served as HTTP 200 from `http://localhost:5001/uploads/...` and from `http://localhost:3000/uploads/...`. `PUT /api/v1/admin/media/object` without a session returned 401. The probe file was removed.
 
 ### 2026-11-12 — Shared server category list in the site chrome
 
 - **Summary:** Header, footer, the mobile menu, the homepage, and the About totals all read `getPublicCategories()`. `React.cache()` keeps that Express call to one per request. The menu itself stays a client component, but it only receives the list. Category index and category detail pages still use sample data.
 - **Important Files:** `frontend/src/server/catalog/categories.ts`, `frontend/src/components/layout/Header.tsx`, `Footer.tsx`, `MobileNavigation.tsx`.
-- **Verification:** `npx tsc --noEmit` in `frontend/` passed.
+- **Verification:** 
+px tsc --noEmit` in `frontend/` passed.
 
 ### 2026-11-12 — Category icons on local storage
 
-- **Summary:** Root categories gained `iconUrl` and `iconMedia`. `npm run categories:icons` downloads one Lucide SVG per category name, stores it with the local driver, and writes the `/uploads` URL onto the category. `GET /catalog/categories` returns `iconUrl`. Header, footer, mobile menu, and the homepage show that image.
+- **Summary:** Root categories gained `iconUrl` and `iconMedia`. 
+pm run categories:icons` downloads one Lucide SVG per category name, stores it with the local driver, and writes the `/uploads` URL onto the category. `GET /catalog/categories` returns `iconUrl`. Header, footer, mobile menu, and the homepage show that image.
 - **Important Files:** `backend/src/modules/categories/category.model.ts`, `backend/src/scripts/attach-category-icons.ts`, `backend/src/modules/catalog/catalog.service.ts`, `frontend/src/components/layout/Header.tsx`, `Footer.tsx`, `MobileNavigation.tsx`, `frontend/src/app/(website)/page.tsx`.
-- **Verification:** Backend and frontend `npx tsc --noEmit` passed. The script attached 19 icons. `GET /catalog/categories` returned `/uploads/media/68ba4737-06c6-42a6-8087-e1d196515f8d.svg` for Finance & Business, and `http://localhost:3000` served that file as HTTP 200 `image/svg+xml`.
+- **Verification:** Backend and frontend 
+px tsc --noEmit` passed. The script attached 19 icons. `GET /catalog/categories` returned `/uploads/media/68ba4737-06c6-42a6-8087-e1d196515f8d.svg` for Finance & Business, and `http://localhost:3000` served that file as HTTP 200 `image/svg+xml`.
 
 ### 2026-11-12 — Live category index
 
 - **Summary:** `/categories` loads root categories from `GET /catalog/categories` on the server. The page still filters that list in the browser. Cards use each category's `iconUrl` and tool count. Category detail pages still use sample data.
 - **Important Files:** `frontend/src/app/(website)/categories/page.tsx`, `frontend/src/components/categories/CategoriesClient.tsx`, `frontend/src/components/shared/CategoryCard.tsx`.
-- **Verification:** Frontend `npx tsc --noEmit` passed. `/categories` rendered the 19 live names, including Finance & Business, and the filter kept Physics only.
+- **Verification:** Frontend 
+px tsc --noEmit` passed. `/categories` rendered the 19 live names, including Finance & Business, and the filter kept Physics only.
 
 ### 2026-11-12 — Category descriptions
 
-- **Summary:** `npm run categories:descriptions` writes a short public description on each root category that still has an empty description. The admin create and edit forms already save `description`; the field is labeled Public description, and the admin tree shows the saved text. The public category cards render that description.
+- **Summary:** 
+pm run categories:descriptions` writes a short public description on each root category that still has an empty description. The admin create and edit forms already save `description`; the field is labeled Public description, and the admin tree shows the saved text. The public category cards render that description.
 - **Important Files:** `backend/src/scripts/set-category-descriptions.ts`, `frontend/src/components/admin/forms/CategoryForm.tsx`, `frontend/src/components/shared/CategoryCard.tsx`, `frontend/src/app/admin/(dashboard)/categories/page.tsx`.
 - **Verification:** The script updated 19 descriptions. `GET /catalog/categories` returned the Finance & Business sentence, and `/categories` showed it on the card.
 
@@ -10192,7 +11199,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 - **Summary:** `GET /catalog/categories/:slug` returns one active root category with its tools grouped under pillars and sub-pillars. Tools with no active pillar land in `ungrouped`. `/categories/[slug]` renders that tree. Active tools link to `/tools/[slug]`. Inactive catalog rows stay on the page and are not linked.
 - **Important Files:** `backend/src/modules/catalog/catalog.service.ts`, `backend/src/modules/catalog/catalog.router.ts`, `frontend/src/server/catalog/categories.ts`, `frontend/src/app/(website)/categories/[slug]/page.tsx`.
-- **Verification:** Backend and frontend `npx tsc --noEmit` passed. `GET /catalog/categories/finance-business` returned 644 tools, 33 pillars, and 385 ungrouped. A missing slug returned 404. `/categories/finance-business` rendered Loan Calculator, its Home Loan Calculator and Student Loan Calculator sub-pillars, and the Other tools section.
+- **Verification:** Backend and frontend 
+px tsc --noEmit` passed. `GET /catalog/categories/finance-business` returned 644 tools, 33 pillars, and 385 ungrouped. A missing slug returned 404. `/categories/finance-business` rendered Loan Calculator, its Home Loan Calculator and Student Loan Calculator sub-pillars, and the Other tools section.
 
 ### 2026-11-12 — Category pages list active tools only
 
@@ -10221,13 +11229,16 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 - **Summary:** Added reusable `frontend/src/tools/shared/currency.ts` (`49` ISO display currencies, `Intl` fraction digits, denomination-only formatting) plus searchable accessible `CurrencySelect`. Wired into Auto Loan and Loan calculators without changing financial formulas or adding FX conversion. Public `(website)` canvas set to white; calculator panels use soft elevation shadow.
 - **Important Files:** `frontend/src/tools/shared/{currency.ts,currency.test.ts,CurrencySelect.tsx}`, `frontend/src/tools/calculators/auto-loan/{types,calculation,AutoLoanCalculator,AutoLoanForm,content}.*`, `frontend/src/tools/calculators/loan/{types,LoanCalculator,LoanForm,content}.*`, `frontend/src/app/(website)/layout.tsx`, `brain/{CURRENT_STATE,FRONTEND,TASKS,DESIGN_SYSTEM,CHANGELOG}.md`.
-- **Verification:** Frontend `tsc --noEmit` passed; `currency.test.ts` ok (`49` currencies); Loan `calculation.test.ts` 14/14; Auto Loan `calculation.test.ts` 15/15; `next lint` 0 errors (pre-existing `@next/next/no-img-element` warnings only).
+- **Verification:** Frontend `tsc --noEmit` passed; `currency.test.ts` ok (`49` currencies); Loan `calculation.test.ts` 14/14; Auto Loan `calculation.test.ts` 15/15; 
+ext lint` 0 errors (pre-existing `@next/next/no-img-element` warnings only).
 
 ### 2026-11-12 — Loan Calculator page list/icon polish
 
 - **Summary:** On `/tools/loan-calculator`, removed the hero tool icon beside the title; simplified shared `TableOfContents` to a plain heading with `list-disc` bullets (no header icon / fancy `01` indexes); replaced Loan guide-article `CheckCircle` markers and circled ordered-step badges with plain bullets; flattened `RelatedCatalogTools` from nested cards into a plain two-column bullet link list.
 - **Important Files:** `frontend/src/app/(website)/tools/[slug]/page.tsx`, `frontend/src/tools/calculators/auto-loan/TableOfContents.tsx`, `frontend/src/tools/calculators/loan/LoanGuideArticle.tsx`, `frontend/src/components/shared/RelatedCatalogTools.tsx`.
-- **Verification:** Frontend `npm run type-check` and `npm run lint` passed (0 errors; pre-existing `@next/next/no-img-element` warnings only).
+- **Verification:** Frontend 
+pm run type-check` and 
+pm run lint` passed (0 errors; pre-existing `@next/next/no-img-element` warnings only).
 
 ### 2026-11-12 — Category menu presentation
 
@@ -10237,25 +11248,33 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 - **Summary:** Added `/embed/[slug]` minimal layout reusing registry calculators; Tool `embedEnabled` (default false) + height/layout/domains fields through admin Embedding & Sharing; public Embed dialog when eligible; CSP `frame-ancestors` split; optional `/embed.js` auto-resize; locked `EMBED_STANDARDS.md`.
 - **Important Files:** `backend/src/modules/tools/{tool.model,tool.service}.ts`, `backend/src/validation/admin-tool.schema.ts`, `backend/src/modules/catalog/catalog.service.ts`, `frontend/src/app/embed/**`, `frontend/src/lib/embed/*`, `frontend/src/components/{admin/forms/ToolEmbedSection,tools/CalculatorEmbedDialog,embed/EmbedResizeReporter}.tsx`, `frontend/public/embed.js`, `frontend/next.config.ts`, `brain/EMBED_STANDARDS.md`.
-- **Verification:** Backend `tsc --noEmit` passed; frontend `tsc --noEmit` passed; `tool-embed.test.ts` ok; `tool-seo.test.ts` ok; Loan 14/14 + Auto Loan 15/15 calculation tests passed; `next lint` 0 errors (pre-existing img warnings); `next build` passed including `/embed/[slug]`.
+- **Verification:** Backend `tsc --noEmit` passed; frontend `tsc --noEmit` passed; `tool-embed.test.ts` ok; `tool-seo.test.ts` ok; Loan 14/14 + Auto Loan 15/15 calculation tests passed; 
+ext lint` 0 errors (pre-existing img warnings); 
+ext build` passed including `/embed/[slug]`.
 
 ### 2026-11-12 — Tool detail page production audit & standards lock
 
 - **Summary:** Added `robots.ts`/`sitemap.ts` (implemented tools only); FAQ JSON-LD synced to visible guide FAQs; related tools link only implemented calculators; pillar related query requires `isActive`; Embed dialog portal/focus-trap/scroll-lock; Embed control moved into calculator header for card alignment; locked `TOOL_DETAIL_PAGE_STANDARDS.md`.
 - **Important Files:** `frontend/src/app/{robots,sitemap}.ts`, `frontend/src/app/(website)/tools/[slug]/page.tsx`, `RelatedCatalogTools.tsx`, `CalculatorEmbedDialog.tsx`, `backend/src/modules/catalog/catalog.service.ts`, `brain/TOOL_DETAIL_PAGE_STANDARDS.md`.
-- **Verification:** Frontend/backend `tsc` pass; `tool-seo`/`tool-embed`/Loan 14/Auto Loan 15 tests pass; `next lint` 0 errors (pre-existing img warnings); `next build` pass with `/robots.txt` + `/sitemap.xml` routes.
+- **Verification:** Frontend/backend `tsc` pass; `tool-seo`/`tool-embed`/Loan 14/Auto Loan 15 tests pass; 
+ext lint` 0 errors (pre-existing img warnings); 
+ext build` pass with `/robots.txt` + `/sitemap.xml` routes.
 
 ### 2026-11-12 — Embed default-ON policy + restore Embed button
 
-- **Summary:** Root cause of missing Embed button was `embedEnabled` defaulting to false and eligibility requiring strict `=== true`. Policy locked to enabled-by-default (`resolveEmbedEnabled`: only explicit `false` disables). Schema/API/admin/UI updated; `npm run tools:embed-defaults` corrects implemented tools that inherited the old false write.
+- **Summary:** Root cause of missing Embed button was `embedEnabled` defaulting to false and eligibility requiring strict `=== true`. Policy locked to enabled-by-default (`resolveEmbedEnabled`: only explicit `false` disables). Schema/API/admin/UI updated; 
+pm run tools:embed-defaults` corrects implemented tools that inherited the old false write.
 - **Important Files:** `frontend/src/lib/embed/tool-embed.ts`, `frontend/src/app/(website)/tools/[slug]/page.tsx`, `backend/src/modules/tools/tool.model.ts`, `backend/src/modules/{tools,catalog}/*.ts`, `backend/src/scripts/enable-default-embeds.ts`, `brain/EMBED_STANDARDS.md`.
-- **Verification:** Frontend `tsc` + `tool-embed.test.ts` ok; `next lint` 0 errors; backend `tsc` ok. `tools:embed-defaults` could not reach Mongo in this environment (timed out); operators should run it once when DB is available if any implemented tools still have `embedEnabled: false` stored.
+- **Verification:** Frontend `tsc` + `tool-embed.test.ts` ok; 
+ext lint` 0 errors; backend `tsc` ok. `tools:embed-defaults` could not reach Mongo in this environment (timed out); operators should run it once when DB is available if any implemented tools still have `embedEnabled: false` stored.
 
 ### 2026-11-12 — Dummy ad placeholders on tool detail pages
 
 - **Summary:** Added reusable `AdSlot` + typed placements for `/tools/[slug]` (top banner, in-article, bottom banner; sidebar off). Placeholder-only design; no AdSense/scripts; embeds excluded; locked `AD_STANDARDS.md`.
 - **Important Files:** `frontend/src/components/ads/AdSlot.tsx`, `frontend/src/lib/ads/*`, `frontend/src/app/(website)/tools/[slug]/page.tsx`, `brain/AD_STANDARDS.md`, `.cursor/rules/ad-standards.mdc`, `.agents/rules/ad-standards.md`.
-- **Verification:** Frontend `tsc --noEmit` passed; Loan 14/14 + Auto Loan 15/15 passed; `next lint` 0 errors (pre-existing img warnings); `next build` passed; `/embed/[slug]` remains without AdSlot imports.
+- **Verification:** Frontend `tsc --noEmit` passed; Loan 14/14 + Auto Loan 15/15 passed; 
+ext lint` 0 errors (pre-existing img warnings); 
+ext build` passed; `/embed/[slug]` remains without AdSlot imports.
 
 ### 2026-11-12 — Lock master Tool Detail Page standards & new-tool playbook
 
@@ -10267,33 +11286,43 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 - **Summary:** Brought Auto Loan Calculator into compliance with the locked Loan Calculator master shell without changing financial formulas. Removed two-column intro tool icon; converted guide CheckCircle/numbered steps to plain `list-disc`; matched form spacing/`h-11`/Calculate–Reset classes; replaced trade-in equity pill badges with muted helper text; removed results top border wrapper; metric “Total Estimated Cost” uses `text-accent` like other cards.
 - **Important Files:** `frontend/src/app/(website)/tools/[slug]/page.tsx`, `frontend/src/tools/calculators/auto-loan/{AutoLoanCalculator,AutoLoanForm,AutoLoanGuideArticle,AutoLoanResults}.tsx`, `brain/{CURRENT_STATE,FRONTEND,TASKS,CHANGELOG}.md`.
-- **Verification:** Live `/tools/auto-loan-calculator` + `/embed/auto-loan-calculator` (Embed visible; ads on public page only; embed `noindex`; calculator functional). Desktop 1440 no horizontal overflow; mobile 375 screenshot. `npx tsc --noEmit` passed; `next lint` 0 errors (pre-existing img warnings); Auto Loan 15/15 + Loan 14/14 calculation tests passed; `next build` passed.
+- **Verification:** Live `/tools/auto-loan-calculator` + `/embed/auto-loan-calculator` (Embed visible; ads on public page only; embed 
+oindex`; calculator functional). Desktop 1440 no horizontal overflow; mobile 375 screenshot. 
+px tsc --noEmit` passed; 
+ext lint` 0 errors (pre-existing img warnings); Auto Loan 15/15 + Loan 14/14 calculation tests passed; 
+ext build` passed.
 
 ### 2026-11-13 — Swap two-column tool detail columns (calculator left)
 
 - **Summary:** Flipped the shared two-column `/tools/[slug]` shell to calculator/guide left (~66%) and Calculators.com-style `ToolDetailSidebar` right (~34%: More tools list, other-topic links, dark country-rules pills). Full-width intro above the grid. Right sidebar is desktop-sticky under the header; left column scrolls with the page.
 - **Important Files:** `frontend/src/app/(website)/tools/[slug]/page.tsx`, `frontend/src/components/shared/ToolDetailSidebar.tsx`, `frontend/src/tools/calculators/auto-loan/StickyCalculatorAside.tsx`, `brain/{TOOL_DETAIL_PAGE_STANDARDS,CALCULATOR_STANDARDS,CURRENT_STATE,DECISIONS,CHANGELOG}.md`.
-- **Verification:** Frontend `npx tsc --noEmit` passed; ReadLints clean on touched TSX.
+- **Verification:** Frontend 
+px tsc --noEmit` passed; ReadLints clean on touched TSX.
 
 ### 2026-11-13 — Promote Auto Loan as final master Tool Detail Page
 
 - **Summary:** Declared latest Auto Loan Calculator the official master visual/architectural reference (ADR-016 supersedes ADR-014). Aligned remaining Loan Calculator form/amortization micro-styles (`tabular-nums`, `gap-3.5`, empty schedule placeholder). Updated Brain standards, playbook, Cursor/Antigravity rules, and `AGENTS.md`. Shared shell (sidebar, ads, SEO, embed) unchanged; no formula changes; Auto Loan visual design left intact.
 - **Important Files:** `frontend/src/tools/calculators/loan/{LoanForm,LoanAmortizationTable}.tsx`, `frontend/src/components/shared/ToolDetailSidebar.tsx`, `frontend/src/app/(website)/tools/[slug]/page.tsx`, `brain/{TOOL_DETAIL_PAGE_STANDARDS,NEW_TOOL_DEVELOPMENT_PLAYBOOK,CALCULATOR_STANDARDS,DESIGN_SYSTEM,FRONTEND,CURRENT_STATE,DECISIONS,TASKS,CHANGELOG,README}.md`, `AGENTS.md`, `.cursor/rules/{tool-detail-page-standards.mdc,calculator-standards.mdc}`, `.agents/rules/{tool-detail-page-standards.md,calculator-standards.md}`.
-- **Verification:** Live browser inspect Auto Loan + Loan at 1440px; `/embed/loan-calculator` functional (no ads). Loan 14/14 + Auto Loan 15/15 calculation suites passed; `npx tsc --noEmit` passed; `npm run lint` 0 errors (pre-existing img warnings); `npx next build` passed.
+- **Verification:** Live browser inspect Auto Loan + Loan at 1440px; `/embed/loan-calculator` functional (no ads). Loan 14/14 + Auto Loan 15/15 calculation suites passed; 
+px tsc --noEmit` passed; 
+pm run lint` 0 errors (pre-existing img warnings); 
+px next build` passed.
 
 ### 2026-11-13 — Add RREF Calculator with step-by-step elimination
 
 - **Summary:** Shipped first matrix calculator under the Auto Loan master shell. Canonical catalog slug `reduced-row-echelon-form-calculator` (`RrefCalculator`): exact rational Gauss–Jordan RREF, step-by-step ops, rank/pivots/free columns/nullity, optional augmented analysis, 1×1–6×8 editor, educational guide, shared SEO/ads/embed. Assigned existing Mongo tool `6af46f14a27d8d1d4e990674` (no duplicate record).
 - **Important Files:** `frontend/src/tools/calculators/rref/*`, `frontend/src/tools/registry/{keys,index}.ts`, `frontend/src/app/(website)/tools/[slug]/page.tsx`, `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, `backend/src/scripts/assign-rref-tool.ts`, `brain/{CURRENT_STATE,FRONTEND,TASKS,CHANGELOG}.md`.
 - **Precision policy:** Integers/fractions/decimals parsed to exact `Rational` (decimals via place-value, max 12 places); no `eval`; no float elimination.
-- **Verification:** Live `/tools/reduced-row-echelon-form-calculator` (Embed, ads, H1, rank 2 / pivots 1,2 / nullity 1 on default matrix). RREF 20/20 + Loan 14/14 + Auto Loan 15/15 passed; `tsc` + lint (0 errors) + `next build` passed.
+- **Verification:** Live `/tools/reduced-row-echelon-form-calculator` (Embed, ads, H1, rank 2 / pivots 1,2 / nullity 1 on default matrix). RREF 20/20 + Loan 14/14 + Auto Loan 15/15 passed; `tsc` + lint (0 errors) + 
+ext build` passed.
 
 ### 2026-11-13 — Add ARM Mortgage Calculator
 
 - **Summary:** Shipped an adjustable-rate mortgage calculator on the existing catalog slug `arm-mortgage-calculator`. Supports 3/1 through 10/6 structures, user rate assumptions (constant, rising step, falling step), increase caps, lifetime ceiling, optional floor, remaining-balance re-amortization, housing costs outside interest, schedule, and charts. Uses the Auto Loan master shell, shared SEO, ads, and embed.
 - **Assumptions:** Caps limit rate increases only. Index + margin is an entered assumption, not a live index. Currency is display-only. Introductory $250,000 / 30-year / 5.5% payment is $1,419.47.
 - **Important Files:** `frontend/src/tools/calculators/arm-mortgage/*`, registry, `page.tsx`, `sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, `backend/src/scripts/assign-arm-mortgage-tool.ts`, `brain/{CURRENT_STATE,FRONTEND,TASKS,CHANGELOG}.md`.
-- **Verification:** ARM unit tests passed; `tsc --noEmit` passed; `next build` passed. Mongo record `6af46f0fa27d8d1d4e98ff6c` assigned.
+- **Verification:** ARM unit tests passed; `tsc --noEmit` passed; 
+ext build` passed. Mongo record `6af46f0fa27d8d1d4e98ff6c` assigned.
 
 ### 2026-11-13 — Add 100 Day Calculator
 
@@ -10311,27 +11340,38 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-13 — Daily currency rate job
 
-- **Summary:** Added `CurrencyRate` and `CurrencyRateHistory`. The API process schedules a local-midnight fetch (`0 0 * * *`). One USD quote is expanded into a conversion map for each tracked base currency. `npm run currency:fetch` runs the same save immediately.
+- **Summary:** Added `CurrencyRate` and `CurrencyRateHistory`. The API process schedules a local-midnight fetch (`0 0 * * *`). One USD quote is expanded into a conversion map for each tracked base currency. 
+pm run currency:fetch` runs the same save immediately.
 - **Important Files:** `backend/src/modules/currency/*`, `backend/src/jobs/currency-rates.cron.ts`, `backend/src/scripts/fetch-currency-rates.ts`, `backend/src/server.ts`, `backend/src/config/env.ts`.
-- **Verification:** `npx tsx src/jobs/currency-rates.cron.ts` printed `currency-rates cron ok`. `npm run currency:fetch` saved the tracked bases. Backend `npx tsc --noEmit` passed.
+- **Verification:** 
+px tsx src/jobs/currency-rates.cron.ts` printed `currency-rates cron ok`. 
+pm run currency:fetch` saved the tracked bases. Backend 
+px tsc --noEmit` passed.
 
 ### 2026-11-13 — Currency job uses node-cron
 
-- **Summary:** The midnight currency fetch is scheduled with `node-cron` (`0 0 * * *`, `noOverlap`) instead of a `setTimeout` loop.
+- **Summary:** The midnight currency fetch is scheduled with 
+ode-cron` (`0 0 * * *`, 
+oOverlap`) instead of a `setTimeout` loop.
 - **Important Files:** `backend/src/jobs/currency-rates.cron.ts`, `backend/package.json`.
-- **Verification:** `npx tsx src/jobs/currency-rates.cron.ts` printed `currency-rates cron ok`. Backend `npx tsc --noEmit` passed.
+- **Verification:** 
+px tsx src/jobs/currency-rates.cron.ts` printed `currency-rates cron ok`. Backend 
+px tsc --noEmit` passed.
 
 ### 2026-11-13 — Tool pages 404 when the calculator is not registered
 
-- **Summary:** `/tools/[slug]` calls `notFound()` when the active tool has no registered component or no page shell. Public `sample-data.ts` and the preview workspace are removed. Embeds for an unregistered key stay unavailable.
+- **Summary:** `/tools/[slug]` calls 
+otFound()` when the active tool has no registered component or no page shell. Public `sample-data.ts` and the preview workspace are removed. Embeds for an unregistered key stay unavailable.
 - **Important Files:** `frontend/src/app/(website)/tools/[slug]/page.tsx`, `frontend/src/tools/registry/keys.ts`, `frontend/src/components/shared/ToolWorkspace.tsx`, `frontend/src/app/embed/[slug]/page.tsx`.
-- **Verification:** Frontend `npx tsc --noEmit` passed. `/tools/100-day-calculator` rendered the calculator (200). `/tools/0-60-calculator` (`ZeroToSixtyCalculator`, active, not registered) returned the not-found page (404).
+- **Verification:** Frontend 
+px tsc --noEmit` passed. `/tools/100-day-calculator` rendered the calculator (200). `/tools/0-60-calculator` (`ZeroToSixtyCalculator`, active, not registered) returned the not-found page (404).
 
 ### 2026-11-13 — Tool guides and calculators load per tool
 
 - **Summary:** Each calculator's guide, FAQs, and intro line live in that tool's `detail.tsx`. The shared tool page loads only that module. The client registry loads only the calculator being rendered, through a static `import()` path.
 - **Important Files:** `frontend/src/tools/registry/index.ts`, `frontend/src/tools/registry/details.ts`, `frontend/src/tools/calculators/*/detail.tsx`, `frontend/src/app/(website)/tools/[slug]/page.tsx`, `frontend/src/components/shared/ToolWorkspace.tsx`.
-- **Verification:** Frontend `npx tsc --noEmit` passed. `/tools/loan-calculator` rendered the calculator ($483.32) and the loan guide. `/tools/12-volt-wire-size-calculator` rendered its own guide and the 5.354 mm² result.
+- **Verification:** Frontend 
+px tsc --noEmit` passed. `/tools/loan-calculator` rendered the calculator ($483.32) and the loan guide. `/tools/12-volt-wire-size-calculator` rendered its own guide and the 5.354 mm² result.
 
 ### 2026-11-13 — Add 0-60 Calculator
 
@@ -10342,7 +11382,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-13 — Lock calculator module architecture
 
-- **Summary:** Audited commits `e76f98b` through `70e1af3` against the tree. Locked the live calculator layout in `ARCHITECTURE.md` §7 (ADR-018): one `/tools/[slug]` route, `React.lazy` calculator chunks, per-tool `detail.tsx`, pure `calculation.ts` / `validation.ts`, and `notFound()` for unregistered keys. The playbook now starts with the mandatory checklist (architecture, reusable components, engine, validation, tests, SEO, embed, responsive QA). Cursor and Antigravity calculator rules point at that checklist. Auto Loan remains the visual master (ADR-016). No calculator source was edited. Documented gaps: `hundred-day` has no `types.ts`; `twelve-volt-wire` tests live under `electrical/`; shared aside and TOC still sit in `auto-loan/`; the component-key allowlist is duplicated in the backend.
+- **Summary:** Audited commits `e76f98b` through `70e1af3` against the tree. Locked the live calculator layout in `ARCHITECTURE.md` §7 (ADR-018): one `/tools/[slug]` route, `React.lazy` calculator chunks, per-tool `detail.tsx`, pure `calculation.ts` / `validation.ts`, and 
+otFound()` for unregistered keys. The playbook now starts with the mandatory checklist (architecture, reusable components, engine, validation, tests, SEO, embed, responsive QA). Cursor and Antigravity calculator rules point at that checklist. Auto Loan remains the visual master (ADR-016). No calculator source was edited. Documented gaps: `hundred-day` has no `types.ts`; `twelve-volt-wire` tests live under `electrical/`; shared aside and TOC still sit in `auto-loan/`; the component-key allowlist is duplicated in the backend.
 - **Important Files:** `brain/ARCHITECTURE.md`, `brain/CALCULATOR_STANDARDS.md`, `brain/NEW_TOOL_DEVELOPMENT_PLAYBOOK.md`, `brain/DECISIONS.md`, `AGENTS.md`, `.cursor/rules/calculator-standards.mdc`, `.agents/rules/calculator-standards.md`.
 - **Verification:** File inspection of `frontend/src/tools/registry/`, each calculator folder, `tools/[slug]/page.tsx`, and `embed/[slug]/page.tsx`. Docs-only change; type-check and lint were not re-run.
 
@@ -10351,7 +11392,10 @@ A campaign turn held by a published or approved draft now starts the next queued
 - **Summary:** Shipped a client-side shift pay estimate on the existing catalog slug `12-hour-shift-pay-calculator`. Overtime hours are shift length minus regular hours. The overtime wage starts at 1.5× the hourly wage and stays at a typed value after the field is edited. Week, month, and year totals use shifts per week and weeks per year, and the page states those assumptions. Display currency defaults to PKR and does not convert amounts. The 1.5× rate is labeled as an assumption, not a legal rule.
 - **Example:** Wage 20, overtime wage 30, 8 regular hours, 12-hour shift → regular pay 160, overtime pay 120, shift pay 280, average 23.33. Five shifts and 52 weeks → weekly 1,400, yearly 72,800, monthly 6,066.67.
 - **Important Files:** `frontend/src/tools/calculators/twelve-hour-shift-pay/*`, registry, `sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, `backend/src/scripts/assign-twelve-hour-shift-pay-tool.ts`, `brain/{CURRENT_STATE,FRONTEND,TASKS,CHANGELOG}.md`.
-- **Verification:** `calculation.test.ts` passed (10 cases). Frontend `npx tsc --noEmit` and `npm run lint` passed (existing `<img>` warnings only). Mongo record `6af46f0fa27d8d1d4e99004f` assigned with embed enabled. Public page showed PKR 280.00, average PKR 23.33, weekly 1,400.00, monthly 6,066.67, yearly 72,800.00, regular pay 160.00, and overtime pay 120.00. A typed overtime wage of 40 stayed at 40 when the hourly wage changed to 25 (shift pay PKR 360.00). Regular hours 13 cleared the result and showed the range error. Reset restored the defaults. Embed returned `X-Robots-Tag: noindex, nofollow` and `Content-Security-Policy: frame-ancestors *` with no advertisement text. No horizontal overflow at 375px or 1280px. `npm run build` was not completed: the first attempt overlapped the dev server, and a later clean attempt failed on an unrelated uncommitted ARM form type error that was not part of this change. A later `tsc --noEmit` reported no errors.
+- **Verification:** `calculation.test.ts` passed (10 cases). Frontend 
+px tsc --noEmit` and 
+pm run lint` passed (existing `<img>` warnings only). Mongo record `6af46f0fa27d8d1d4e99004f` assigned with embed enabled. Public page showed PKR 280.00, average PKR 23.33, weekly 1,400.00, monthly 6,066.67, yearly 72,800.00, regular pay 160.00, and overtime pay 120.00. A typed overtime wage of 40 stayed at 40 when the hourly wage changed to 25 (shift pay PKR 360.00). Regular hours 13 cleared the result and showed the range error. Reset restored the defaults. Embed returned `X-Robots-Tag: noindex, nofollow` and `Content-Security-Policy: frame-ancestors *` with no advertisement text. No horizontal overflow at 375px or 1280px. 
+pm run build` was not completed: the first attempt overlapped the dev server, and a later clean attempt failed on an unrelated uncommitted ARM form type error that was not part of this change. A later `tsc --noEmit` reported no errors.
 
 ### 2026-11-13 — Finish 12 Volt Wire Size Calculator results
 
@@ -10371,7 +11415,12 @@ A campaign turn held by a published or approved draft now starts the next queued
 - **Summary:** Extended the existing `arm-mortgage-calculator` module. The loan amount is home price minus a down payment (amount or percent). Structures include 3/1 through 10/6 and a custom fixed period plus adjustment interval. Each reset targets index + margin, with an optional rising or falling step after the first reset. Periodic caps limit increases and decreases. Lifetime increase and decrease caps set the ceiling and floor. Results separate that assumption from the payment if the rate rises as fast as the caps allow. Year and month schedules, the shared principal/interest chart, and the guide match those rules. No second slug, registry key, or Mongo record.
 - **Example:** $250,000, no down payment, 30 years, 5.5%, 5/1, index 4.5, margin 2, caps 2/2/5 → introductory payment $1,419.47; first reset $1,560.75 at 6.5%; lifetime ceiling 10.5%.
 - **Important Files:** `frontend/src/tools/calculators/arm-mortgage/*`, `brain/{CURRENT_STATE,FRONTEND,TASKS,CHANGELOG}.md`.
-- **Verification:** `npx tsx src/tools/calculators/arm-mortgage/calculation.test.ts` passed. Frontend `npx tsc --noEmit` passed. `npx next lint` on the ARM module reported no warnings or errors. Browser: default $400,000 / 20% down shows loan $320,000, initial P&I $1,816.92, first reset $1,997.76 at 6.500%, contract ceiling 10.500% and cap-path payment $2,773.62. A 100% down payment shows “Down payment must be less than the home price” and clears the result. Reset restores $1,816.92. A 0% initial rate shows $888.89. Embed and the public page share the dev server; a later embed request returned 500 from a corrupted `.next` cache (`routes-manifest.json` missing), not from the calculator module. `npx next build` compiled and type-checked, then failed on an unrelated invariant (`no direct app page entry found for /about`). Loan 14/14 and Auto Loan 15/15 still passed.
+- **Verification:** 
+px tsx src/tools/calculators/arm-mortgage/calculation.test.ts` passed. Frontend 
+px tsc --noEmit` passed. 
+px next lint` on the ARM module reported no warnings or errors. Browser: default $400,000 / 20% down shows loan $320,000, initial P&I $1,816.92, first reset $1,997.76 at 6.500%, contract ceiling 10.500% and cap-path payment $2,773.62. A 100% down payment shows “Down payment must be less than the home price” and clears the result. Reset restores $1,816.92. A 0% initial rate shows $888.89. Embed and the public page share the dev server; a later embed request returned 500 from a corrupted `.next` cache (`routes-manifest.json` missing), not from the calculator module. 
+px next build` compiled and type-checked, then failed on an unrelated invariant (
+o direct app page entry found for /about`). Loan 14/14 and Auto Loan 15/15 still passed.
 
 ### 2026-11-13 — Lock incremental calculator commits
 
@@ -10384,21 +11433,30 @@ A campaign turn held by a published or approved draft now starts the next queued
 - **Summary:** Shipped a client-side ownership versus outsourcing comparison on the existing catalog slug `3d-printer-buy-vs-outsource-calculator`. Failed attempts reuse the same material, time, and labor. Shipping is per order. Break-even is omitted when the service is cheaper per successful part or the monthly margin cannot repay the printer. Display currency defaults to PKR and does not convert amounts.
 - **Example:** 10 parts/month for 12 months, 40 g, 3 h, 10% failures, printer 50,000, resale 20,000, material 2,500/kg, 200 W at 30/kWh, maintenance 500, outsource 800/part → in-house 51,733.33, outsource 96,000, savings 44,266.67, break-even about 4.85 months (48.47 parts).
 - **Important Files:** `frontend/src/tools/calculators/three-d-printer-buy-vs-outsource/*`, registry, `sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, `backend/src/scripts/assign-three-d-printer-tool.ts`, `brain/{CURRENT_STATE,FRONTEND,TASKS,CHANGELOG}.md`.
-- **Verification:** `calculation.test.ts` passed (11 cases). Loan (14) and auto-loan (15) suites passed. Frontend `tsc --noEmit` and `npm run lint` passed (existing `<img>` warnings only). Mongo record `6af46f0fa27d8d1d4e99007b` assigned with embed enabled. A live page response included the title, in-house 51,733.33, outsourcing 96,000, and “Buy and operate”. Embed returned `X-Robots-Tag: noindex, nofollow` and `Content-Security-Policy: frame-ancestors *`, with the recommendation and no advertisement or guide heading. A later request returned 500 after overlapping dev and production builds deleted a `.next` chunk (`Cannot find module ./5611.js`). `npm run build` in the same window failed on an unrelated `apple-icon.png` invariant, not on this calculator.
+- **Verification:** `calculation.test.ts` passed (11 cases). Loan (14) and auto-loan (15) suites passed. Frontend `tsc --noEmit` and 
+pm run lint` passed (existing `<img>` warnings only). Mongo record `6af46f0fa27d8d1d4e99007b` assigned with embed enabled. A live page response included the title, in-house 51,733.33, outsourcing 96,000, and “Buy and operate”. Embed returned `X-Robots-Tag: noindex, nofollow` and `Content-Security-Policy: frame-ancestors *`, with the recommendation and no advertisement or guide heading. A later request returned 500 after overlapping dev and production builds deleted a `.next` chunk (`Cannot find module ./5611.js`). 
+pm run build` in the same window failed on an unrelated `apple-icon.png` invariant, not on this calculator.
 
 ### 2026-11-13 — Add 3x Rent Calculator
 
 - **Summary:** Shipped a client-side rent-to-income screen on the existing catalog slug `3x-rent-calculator`. Required-income mode multiplies monthly rent by the guideline multiple (default 3) and by 12 for the year. Affordable-rent mode divides gross monthly income by the same multiple. Two or more tenants can split the requirement equally or by percents that add to 100%. Individual gross incomes are summed before the affordable-rent limit. Equal shares are an assumption. The 3× multiple is a screening guideline, not a legal rule. Display currency defaults to PKR and does not convert amounts.
 - **Example:** Monthly rent 1,500 at 3× requires gross monthly income 4,500 and gross annual income 54,000. Two tenants splitting equally need 2,250 each per month. Combined incomes 2,000 and 2,500 support a maximum monthly rent of 1,500.
 - **Important Files:** `frontend/src/tools/calculators/three-x-rent/*`, registry, `sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, `backend/src/scripts/assign-three-x-rent-tool.ts`, `brain/{CURRENT_STATE,FRONTEND,BACKEND,TASKS,CHANGELOG}.md`.
-- **Verification:** `calculation.test.ts` passed (13 cases). Frontend `npx tsc --noEmit` passed. `npm run lint` passed with the existing `<img>` warnings only. Backend `npx tsc --noEmit` and `tool.key.ts` self-check passed. Mongo record `6af46f0fa27d8d1d4e98ffbb` assigned with embed enabled. Browser: rent 1,500 shows PKR 4,500 monthly and PKR 54,000 annual (33.33%). Two tenants show PKR 2,250 and PKR 27,000 each. Combined incomes 2,000 and 2,500 show maximum rent PKR 1,500. Negative rent shows an inline error and clears the result. Reset restores a blank rent, multiplier 3, and PKR. Embed returned `X-Robots-Tag: noindex, nofollow` and `Content-Security-Policy: frame-ancestors *`, with no advertisement and no guide. No horizontal overflow at 375px or 1280px. A clean `npm run build` passed after an overlapping dev/build run had left `.next` inconsistent.
+- **Verification:** `calculation.test.ts` passed (13 cases). Frontend 
+px tsc --noEmit` passed. 
+pm run lint` passed with the existing `<img>` warnings only. Backend 
+px tsc --noEmit` and `tool.key.ts` self-check passed. Mongo record `6af46f0fa27d8d1d4e98ffbb` assigned with embed enabled. Browser: rent 1,500 shows PKR 4,500 monthly and PKR 54,000 annual (33.33%). Two tenants show PKR 2,250 and PKR 27,000 each. Combined incomes 2,000 and 2,500 show maximum rent PKR 1,500. Negative rent shows an inline error and clears the result. Reset restores a blank rent, multiplier 3, and PKR. Embed returned `X-Robots-Tag: noindex, nofollow` and `Content-Security-Policy: frame-ancestors *`, with no advertisement and no guide. No horizontal overflow at 375px or 1280px. A clean 
+pm run build` passed after an overlapping dev/build run had left `.next` inconsistent.
 
 ### 2026-11-13 — Add A/R Days Calculator
 
 - **Summary:** Shipped a client-side accounts-receivable days calculator on the existing catalog slug `ar-days-calculator`. The formula is (receivables / net credit sales) × days in the period. One explicit target is solved from the other three. Ending receivables and the average of the beginning and ending balances stay separate; the average is used only when that method is selected. Zero credit sales with a positive balance is undefined, and 0/0 is indeterminate. Display currency defaults to PKR and does not convert amounts. The page does not grade a day count as good or bad.
 - **Example:** Receivables 50,000, net credit sales 100,000, 365 days → 182.5 days, period turnover 2. Beginning 40,000 and ending 60,000 average to the same 50,000 and the same 182.5 days.
 - **Important Files:** `frontend/src/tools/calculators/ar-days/*`, registry, `sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, `backend/src/scripts/assign-ar-days-tool.ts`, `brain/{CURRENT_STATE,FRONTEND,TASKS,CHANGELOG}.md`.
-- **Verification:** `calculation.test.ts` passed. Loan (14) and auto-loan (15) suites passed. Frontend `npx tsc --noEmit` passed. `npx next lint` on the A/R days module reported no warnings or errors. Backend `tool.key.ts` self-check passed. Mongo record `6af46f0fa27d8d1d4e99007c` assigned with embed enabled. Browser: defaults show 182.5 days, PKR 50,000, PKR 100,000, turnover 2. Average of 40,000 and 60,000 stays 182.5 and labels the average method. Net credit sales of 0 clears the result and explains that the ratio is undefined. Reset restores 50,000, 100,000, the ending method, and 182.5 days. Embed returned 200, `X-Robots-Tag: noindex, nofollow`, and `Content-Security-Policy: frame-ancestors *`, with the form and 182.5 and without an advertisement or the guide heading. No horizontal overflow at 375px or 1280px. `npm run build` was not run while the dev server was serving this page.
+- **Verification:** `calculation.test.ts` passed. Loan (14) and auto-loan (15) suites passed. Frontend 
+px tsc --noEmit` passed. 
+px next lint` on the A/R days module reported no warnings or errors. Backend `tool.key.ts` self-check passed. Mongo record `6af46f0fa27d8d1d4e99007c` assigned with embed enabled. Browser: defaults show 182.5 days, PKR 50,000, PKR 100,000, turnover 2. Average of 40,000 and 60,000 stays 182.5 and labels the average method. Net credit sales of 0 clears the result and explains that the ratio is undefined. Reset restores 50,000, 100,000, the ending method, and 182.5 days. Embed returned 200, `X-Robots-Tag: noindex, nofollow`, and `Content-Security-Policy: frame-ancestors *`, with the form and 182.5 and without an advertisement or the guide heading. No horizontal overflow at 375px or 1280px. 
+pm run build` was not run while the dev server was serving this page.
 
 ### 2026-11-13 — Lock shared currency conversion
 
@@ -10411,35 +11469,43 @@ A campaign turn held by a published or approved draft now starts the next queued
 - **Summary:** Shipped a client-side 529 college savings projection on the existing catalog slug `529-calculator`. Monthly return and fee rates are the annual percent divided by 12. Education costs inflate from an entered amount. Scholarships inflate with that rate, are capped at the year's cost, and are not also withdrawn. The balance at college start is separate from later withdrawals. The required monthly contribution uses bounded bisection and stays unsolved when there is no saving period and the target is still short. Display currency defaults to USD and does not convert amounts or change US tax treatment. No IRS dollar limit is stored.
 - **Example:** Age 8 to 18, four years, 20,000 annual cost, 5% inflation, 10,000 balance, 250 per month, 6% return, 0.2% fee → college-start balance 58,363.63, total education cost 140,414.79, gap 80,515.19, required monthly contribution 682.99. Setting the monthly deposit to 0 updates the college-start balance to 17,835.45.
 - **Important Files:** `frontend/src/tools/calculators/five-twenty-nine/*`, registry, `sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, `backend/src/scripts/assign-five-twenty-nine-tool.ts`, `brain/{CURRENT_STATE,FRONTEND,TASKS,CHANGELOG}.md`.
-- **Verification:** `calculation.test.ts` passed (19 cases). Loan 14 and auto-loan 15 still passed. Frontend `tsc --noEmit` passed. ESLint on the calculator and registry files passed. Mongo record `6af46f10a27d8d1d4e9900f3` assigned with embed enabled. Public page title is 529 Calculator | Omega Calculators with robots index, follow. Embed returned 200, `X-Robots-Tag: noindex, nofollow`, and `Content-Security-Policy: frame-ancestors *`, without an advertisement or the guide heading. No horizontal overflow at 320px. `npm run build` was not run while the dev server was serving the page.
+- **Verification:** `calculation.test.ts` passed (19 cases). Loan 14 and auto-loan 15 still passed. Frontend `tsc --noEmit` passed. ESLint on the calculator and registry files passed. Mongo record `6af46f10a27d8d1d4e9900f3` assigned with embed enabled. Public page title is 529 Calculator | Omega Calculators with robots index, follow. Embed returned 200, `X-Robots-Tag: noindex, nofollow`, and `Content-Security-Policy: frame-ancestors *`, without an advertisement or the guide heading. No horizontal overflow at 320px. 
+pm run build` was not run while the dev server was serving the page.
 
 ### 2026-11-13 — Add 70/20/10 Rule Money Calculator
 
 - **Summary:** Shipped a client-side budget split on the existing catalog slug `702010-rule-money-calculator`. The catalog slug drops the slashes in “70/20/10”. Needs, savings and debt, and lifestyle default to 70/20/10 of after-tax income. Custom percentages are used only when selected and only when they add up to 100%. Switching monthly and annual multiplies or divides the entered amounts once. Actual spending is compared with each allocation, and a zero allocation does not invent a usage percentage. Display currency defaults to PKR and does not convert amounts. The split is a guideline.
 - **Example:** Monthly after-tax income 100,000 → needs 70,000, savings and debt 20,000, lifestyle 10,000. The same money for a year is income 1,200,000 and needs 840,000. Needs spending of 110,000 is 40,000 over that category and 10,000 over income.
 - **Important Files:** `frontend/src/tools/calculators/seventy-twenty-ten-rule/*`, registry, `sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, `backend/src/scripts/assign-seventy-twenty-ten-tool.ts`, `brain/{CURRENT_STATE,FRONTEND,TASKS,CHANGELOG}.md`.
-- **Verification:** `calculation.test.ts` passed. Loan (14) and auto-loan (15) suites passed. `npx next lint` on this module reported no warnings or errors. Backend `tool.key.ts` self-check passed. Mongo record `6af46f10a27d8d1d4e9900f4` assigned with embed enabled. Browser: defaults show PKR 100,000, needs PKR 70,000, savings and debt PKR 20,000, lifestyle PKR 10,000, and annual income PKR 1,200,000. Annual mode shows income PKR 1,200,000 and needs PKR 840,000, and switching back restores PKR 100,000. Needs spending of 110,000 shows overspending PKR 10,000 and that category over by PKR 40,000. Custom percentages of 70, 20, and 9 show an alert that they add up to 99% and clear the result. Embed returned 200, `X-Robots-Tag: noindex, nofollow`, and `Content-Security-Policy: frame-ancestors *`, with the form and 70,000 and without an advertisement or the guide heading. No horizontal overflow at 375px or 1280px. `npm run build` was not run while the dev server was serving this page.
+- **Verification:** `calculation.test.ts` passed. Loan (14) and auto-loan (15) suites passed. 
+px next lint` on this module reported no warnings or errors. Backend `tool.key.ts` self-check passed. Mongo record `6af46f10a27d8d1d4e9900f4` assigned with embed enabled. Browser: defaults show PKR 100,000, needs PKR 70,000, savings and debt PKR 20,000, lifestyle PKR 10,000, and annual income PKR 1,200,000. Annual mode shows income PKR 1,200,000 and needs PKR 840,000, and switching back restores PKR 100,000. Needs spending of 110,000 shows overspending PKR 10,000 and that category over by PKR 40,000. Custom percentages of 70, 20, and 9 show an alert that they add up to 99% and clear the result. Embed returned 200, `X-Robots-Tag: noindex, nofollow`, and `Content-Security-Policy: frame-ancestors *`, with the form and 70,000 and without an advertisement or the guide heading. No horizontal overflow at 375px or 1280px. 
+pm run build` was not run while the dev server was serving this page.
 
 ### 2026-11-13 — Add 403(b) Calculator
 
 - **Summary:** Shipped a client-side 403(b) projection on the existing catalog slug `403b-calculator`. Each period applies that year's salary, an employee percent or fixed deferral, and one employer formula (none, a percent of deferrals up to a salary cap, or a fixed percent of salary). The default period rate is the annual rate divided by the number of periods. Effective annual compounding is optional and is not mixed into the same run. Fees use the same convention and remain a separate line so the cent ledger reconciles. Inflation only deflates the displayed balance. Limits are off unless the user types them; no IRS dollar schedule is stored. Contribution, salary, and employer solvers each change one unknown. Traditional versus Roth is a label. Display currency defaults to USD and does not convert amounts.
 - **Example:** Salary 60,000, employee deferral 6%, employer matches 50% of the first 6%, one year, no return → employee 3,600 and employer 1,800.
 - **Important Files:** `frontend/src/tools/calculators/four-zero-three-b/*`, registry, `sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, `backend/src/scripts/assign-403b-tool.ts`, `brain/{CURRENT_STATE,FRONTEND,BACKEND,TASKS,CHANGELOG}.md`.
-- **Verification:** `calculation.test.ts` passed (25 cases). Loan (14) and auto-loan (15) suites passed. `npx eslint` on `four-zero-three-b` passed. Frontend `tsc --noEmit` reported no errors in this module; the full project check failed on an unrelated `four-zero-one-k` tooltip type. Backend `tool.key.ts` self-check passed. Mongo record `6af46f10a27d8d1d4e9900f1` assigned with embed enabled. Browser default shows a nominal balance of $598,072.39, an inflation-adjusted balance of $330,178.36, and a first year of $3,600 employee and $1,800 employer. Contribution-needed mode against the $500,000 target solves 4.92% and a balance of $500,631.67. Retirement age equal to current age shows an error and clears the result. Reset restores $598,072.39. Embed returned 200, `X-Robots-Tag: noindex, nofollow`, and `Content-Security-Policy: frame-ancestors *`, with no advertisement and no guide heading. No horizontal overflow at 345px. `npm run build` was not run while the dev server was using `.next`.
+- **Verification:** `calculation.test.ts` passed (25 cases). Loan (14) and auto-loan (15) suites passed. 
+px eslint` on `four-zero-three-b` passed. Frontend `tsc --noEmit` reported no errors in this module; the full project check failed on an unrelated `four-zero-one-k` tooltip type. Backend `tool.key.ts` self-check passed. Mongo record `6af46f10a27d8d1d4e9900f1` assigned with embed enabled. Browser default shows a nominal balance of $598,072.39, an inflation-adjusted balance of $330,178.36, and a first year of $3,600 employee and $1,800 employer. Contribution-needed mode against the $500,000 target solves 4.92% and a balance of $500,631.67. Retirement age equal to current age shows an error and clears the result. Reset restores $598,072.39. Embed returned 200, `X-Robots-Tag: noindex, nofollow`, and `Content-Security-Policy: frame-ancestors *`, with no advertisement and no guide heading. No horizontal overflow at 345px. 
+pm run build` was not run while the dev server was using `.next`.
 
 ### 2026-11-13 — Add ADR Calculator
 
 - **Summary:** Shipped a client-side hotel average daily rate on the existing catalog slug `adr-calculator`. ADR is room revenue divided by sold room-nights. The form can instead solve room revenue or room-nights. Solved room-nights that are not whole numbers stay visible and are explained. Occupancy and RevPAR appear only when available room-nights, or physical rooms times days, are entered. Sold room-nights cannot exceed that inventory. Room revenue excludes food, beverage, spa, and other non-room charges. Display currency defaults to PKR and does not convert amounts. A higher ADR is not described as automatically better.
 - **Example:** Room revenue 150,000 and 100 room-nights sold → ADR 1,500. With 160 available room-nights, occupancy is 62.5% and RevPAR is 937.50. Revenue 1,000 divided by ADR 300 → 3.3333 room-nights.
 - **Important Files:** `frontend/src/tools/calculators/adr/*`, registry, `sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, `backend/src/scripts/assign-adr-tool.ts`, `brain/{CURRENT_STATE,FRONTEND,TASKS,CHANGELOG}.md`.
-- **Verification:** `calculation.test.ts` passed (11 cases). Mongo record `6af46f10a27d8d1d4e990110` assigned with embed enabled. Browser: 150,000 and 100 room-nights show PKR 1,500.00; 160 available room-nights show occupancy 62.5% and RevPAR PKR 937.50. Sold room-nights of 200 against 160 available clears the result. Reset returns the empty state. Reverse mode shows 3.3333 room-nights and the fractional-night note. Embed returned 200, `X-Robots-Tag: noindex, nofollow`, and `Content-Security-Policy: frame-ancestors *`, with the form and without an advertisement or the guide heading. No horizontal overflow at 375px or 1280px. `npm run build` was not run while the dev server was serving this page.
+- **Verification:** `calculation.test.ts` passed (11 cases). Mongo record `6af46f10a27d8d1d4e990110` assigned with embed enabled. Browser: 150,000 and 100 room-nights show PKR 1,500.00; 160 available room-nights show occupancy 62.5% and RevPAR PKR 937.50. Sold room-nights of 200 against 160 available clears the result. Reset returns the empty state. Reverse mode shows 3.3333 room-nights and the fractional-night note. Embed returned 200, `X-Robots-Tag: noindex, nofollow`, and `Content-Security-Policy: frame-ancestors *`, with the form and without an advertisement or the guide heading. No horizontal overflow at 375px or 1280px. 
+pm run build` was not run while the dev server was serving this page.
 
 ### 2026-11-14 — Add 401(k) Calculator
 
 - **Summary:** Shipped a client-side 401(k) projection on the existing catalog slug `401k-calculator`. Each period uses an effective annual rate, an employee percent or fixed deferral, and one employer formula. Fees stay a separate line so the cent ledger reconciles. Inflation only deflates the displayed balance. Limits are off unless the user types USD figures; no IRS dollar schedule is stored. Contribution-needed mode solves one employee unknown and says so when the target is unreachable. Traditional versus Roth is a label. Display currency defaults to USD and does not convert amounts.
 - **Example:** Salary 80,000, employee deferral 6%, employer matches 50% of the first 6%, one year, no return → employee 4,800 and employer 2,400.
 - **Important Files:** `frontend/src/tools/calculators/four-zero-one-k/*`, registry, `sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, `backend/src/scripts/assign-401k-tool.ts`, `brain/{CURRENT_STATE,FRONTEND,ARCHITECTURE,TASKS,CHANGELOG}.md`.
-- **Verification:** `calculation.test.ts` passed. Loan (14) and auto-loan (15) suites passed. `npx eslint` on `four-zero-one-k` passed. Frontend `tsc --noEmit` passed. Backend `tool.key.ts` self-check passed. Mongo record `6af46f10a27d8d1d4e9901b4` assigned with embed enabled. Browser defaults show $837,150.36 nominal, $462,166.34 inflation-adjusted, $400 and $200 per period, and 83.7% of the $1,000,000 progress target. Retirement age equal to current age shows an error and clears the result. Embed returned 200, `X-Robots-Tag: noindex, nofollow`, and `Content-Security-Policy: frame-ancestors *`, with no advertisement and no guide heading. `npm run build` was not run while the dev server was using `.next`.
+- **Verification:** `calculation.test.ts` passed. Loan (14) and auto-loan (15) suites passed. 
+px eslint` on `four-zero-one-k` passed. Frontend `tsc --noEmit` passed. Backend `tool.key.ts` self-check passed. Mongo record `6af46f10a27d8d1d4e9901b4` assigned with embed enabled. Browser defaults show $837,150.36 nominal, $462,166.34 inflation-adjusted, $400 and $200 per period, and 83.7% of the $1,000,000 progress target. Retirement age equal to current age shows an error and clears the result. Embed returned 200, `X-Robots-Tag: noindex, nofollow`, and `Content-Security-Policy: frame-ancestors *`, with no advertisement and no guide heading. 
+pm run build` was not run while the dev server was using `.next`.
 
 ### 2026-11-13 — Add AFFO Calculator
 
@@ -10452,28 +11518,34 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 - **Summary:** ADR-022 requires every developed calculator to be activated on its existing catalog row before delivery. The catalog has 4,351 tools. All 17 registered calculators were already `isActive`. Six of them had `isDeveloped: false` and were set true: 403(b), 529, 70/20/10, ADR, AFFO, and 401(k). Catalog rows without a module stayed inactive. Loan and Auto Loan remain `indexable: false`.
 - **Important Files:** `frontend/src/tools/registry/activation.ts`, `AGENTS.md`, `brain/ARCHITECTURE.md`, `brain/NEW_TOOL_DEVELOPMENT_PLAYBOOK.md`, `brain/DECISIONS.md`, `.cursor/rules/tool-activation.mdc`, `.agents/rules/tool-activation.md`.
-- **Verification:** `activation.test.ts` passed. Mongo update modified 6 documents. Public routes for the registered slugs were already active. `npm run build` was not run while the dev server was using `.next`.
+- **Verification:** `activation.test.ts` passed. Mongo update modified 6 documents. Public routes for the registered slugs were already active. 
+pm run build` was not run while the dev server was using `.next`.
 
 ### 2026-11-14 — Add Amortization Calculator
 
 - **Summary:** Shipped a full-featured client-side Amortization Calculator on existing catalog slug `amortization-calculator` (`AmortizationCalculator`, catalog id `6af46f10a27d8d1d4e990149`). Implements Section A specifications (loan amount, term in years and months, annual nominal rate with 0% support, compounding frequencies across daily/weekly/biweekly/monthly/quarterly/semi-annual/annual, payment frequencies across weekly/biweekly/monthly/quarterly/semi-annual/annual, recurring extra payments) and Section B advanced extra payments (recurring payment start/end ranges, one-time lump-sum payments). Pure decimal-safe cents-based calculation engine avoids floating point drift and adjusts the final payment to reach exactly $0.00 ending balance. Includes interactive balance trajectory SVG curve with baseline comparison, Principal vs Interest composition breakdown, detailed period and yearly schedule tables, pagination, CSV export, full-screen portal modal, and 14 educational guide sections. Automatically activated in MongoDB (`isActive: true`, `isDeveloped: true`, `indexable: true`, `embedEnabled: true`).
 - **Example:** Loan amount 10,000, 10 years (120 payments), 12.5% annual nominal interest, monthly compounding, monthly payment → regular payment $146.38/month, total interest $7,565.76, total amount paid $17,565.76. Total principal paid across schedule reconciles to exactly $10,000.00 with $0.00 ending balance. Adding $50/month extra payment reduces payoff duration to 72 months (4 years saved) and saves over $3,440 in interest.
 - **Important Files:** `frontend/src/tools/calculators/amortization/*`, `frontend/src/tools/registry/{keys,index,details}.ts`, `frontend/src/app/sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, `backend/src/scripts/assign-amortization-tool.ts`, `brain/{CURRENT_STATE,FRONTEND,TASKS,CHANGELOG}.md`.
-- **Verification:** `calculation.test.ts` passed (14 suites). Frontend `tsc --noEmit` passed (0 errors). Backend `tsc --noEmit` passed (0 errors). `npm run lint` passed (0 errors). Frontend production `npm run build` completed successfully in 90 seconds (19 static pages generated, `/tools/[slug]`, `/embed/[slug]`, `/sitemap.xml`, `/robots.txt`). Backend `tool.key.ts` self-check passed. MongoDB record `6af46f10a27d8d1d4e990149` updated and activated (`isActive: true`, `isDeveloped: true`, `indexable: true`, `embedEnabled: true`).
+- **Verification:** `calculation.test.ts` passed (14 suites). Frontend `tsc --noEmit` passed (0 errors). Backend `tsc --noEmit` passed (0 errors). 
+pm run lint` passed (0 errors). Frontend production 
+pm run build` completed successfully in 90 seconds (19 static pages generated, `/tools/[slug]`, `/embed/[slug]`, `/sitemap.xml`, `/robots.txt`). Backend `tool.key.ts` self-check passed. MongoDB record `6af46f10a27d8d1d4e990149` updated and activated (`isActive: true`, `isDeveloped: true`, `indexable: true`, `embedEnabled: true`).
 
 ### 2026-11-14 — ARM Mortgage Calculator Reference Parity Audit & Correction
 
 - **Summary:** Conducted a comprehensive functional and mathematical audit of the existing ARM Mortgage Calculator (`/tools/arm-mortgage-calculator`) against reference specifications. Preserved the canonical slug `arm-mortgage-calculator`, component key `ArmMortgageCalculator`, and Auto Loan master layout standards. Added direct Mortgage Balance input mode (alongside Home Price & Down Payment mode), manual Expected Rate Adjustment method with absolute Interest Rate Cap (supporting 10/1 ARM, 5/1 ARM, etc.), customizable compounding frequencies (monthly, Canadian semi-annual, annual), and upfront finance charges / closing costs. Identified that the reference screenshot's APR of 6.125% represents the arithmetic average note rate across the 20-year term, and surfaced both the reference average-rate APR and the Truth in Lending cash-flow actuarial APR (5.357%). Rebuilt results to prominently showcase the monthly payment range (PKR 1,649.89 – PKR 1,831.07), mortgage term, paid interest (PKR 162,983.32), additional costs (PKR 0.00), total payments (PKR 412,983.32), a dedicated Interest-Rate Adjustment Schedule table, and detailed CSV amortization export.
 - **Example:** Mortgage balance PKR 250,000, 20-year term, 5% initial rate, 10/1 ARM, 0.5% expected annual adjustment, 8% rate cap → monthly payment range PKR 1,649.89 – PKR 1,831.07, APR 6.125% (actuarial 5.357%), paid interest PKR 162,983.32, additional costs PKR 0.00, total payments PKR 412,983.32.
 - **Important Files:** `frontend/src/tools/calculators/arm-mortgage/{types.ts,calculation.ts,validation.ts,calculation.test.ts,ArmMortgageForm.tsx,ArmMortgageResults.tsx,ArmMortgageCalculator.tsx,content.ts}`, `brain/{CURRENT_STATE,TASKS,CHANGELOG}.md`.
-- **Verification:** `calculation.test.ts` passed (all regression tests + reference scenario). Frontend `tsc --noEmit` passed (0 errors). Backend `tsc --noEmit` passed (0 errors). `npm run lint` passed (0 errors). Next.js production `npm run build` completed successfully (19 static pages, `/tools/[slug]`, `/embed/[slug]`). MongoDB record `6af46f10a27d8d1d4e9900f0` verified active with embed enabled.
+- **Verification:** `calculation.test.ts` passed (all regression tests + reference scenario). Frontend `tsc --noEmit` passed (0 errors). Backend `tsc --noEmit` passed (0 errors). 
+pm run lint` passed (0 errors). Next.js production 
+pm run build` completed successfully (19 static pages, `/tools/[slug]`, `/embed/[slug]`). MongoDB record `6af46f10a27d8d1d4e9900f0` verified active with embed enabled.
 
 ### 2026-11-14 — Add Acreage Calculator
 
 - **Summary:** Shipped a client-side rectangular acreage calculator on the existing catalog slug `acreage-calculator`. Width × length converts both sides to meters, then to acres and other land units. Area-conversion mode converts a known area without inventing dimensions. Optional unit price multiplies the area in the pricing unit; display currency is denomination-only. Shared Auto Loan shell, SEO, ads, and embed.
 - **Example:** 220 yd × 220 yd → 10 acres (48,400 yd²). 1 acre = 43,560 ft² = 4,840 yd² = 4,046.8564224 m². 5 acres × 15,000 per acre → 75,000.
 - **Important Files:** `frontend/src/tools/calculators/acreage/*`, registry, `sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, `backend/src/scripts/assign-acreage-tool.ts`, `brain/{CURRENT_STATE,FRONTEND,TASKS,CHANGELOG}.md`.
-- **Verification:** `calculation.test.ts` passed. Frontend `tsc --noEmit` and eslint on the acreage module passed. Backend `tool.key.ts` self-check passed. Mongo record `6af46f17a27d8d1d4e990b76` assigned (`isActive`, `isDeveloped`, `indexable`, embed on). Browser: `/tools/acreage-calculator` shows 10 ac for 220 yd × 220 yd with guide and Embed. Embed returned 200, `X-Robots-Tag: noindex, nofollow`, `frame-ancestors *`, calculator present, no ads or guide. `npm run build` was not run while the dev server was using `.next`.
+- **Verification:** `calculation.test.ts` passed. Frontend `tsc --noEmit` and eslint on the acreage module passed. Backend `tool.key.ts` self-check passed. Mongo record `6af46f17a27d8d1d4e990b76` assigned (`isActive`, `isDeveloped`, `indexable`, embed on). Browser: `/tools/acreage-calculator` shows 10 ac for 220 yd × 220 yd with guide and Embed. Embed returned 200, `X-Robots-Tag: noindex, nofollow`, `frame-ancestors *`, calculator present, no ads or guide. 
+pm run build` was not run while the dev server was using `.next`.
 
 ### 2026-11-14 — Add Feet to Inches Calculator
 
@@ -10487,21 +11559,24 @@ A campaign turn held by a published or approved draft now starts the next queued
 - **Summary:** Shipped a client-side bidirectional acres ↔ square miles converter on the existing catalog slug `acres-to-square-miles-calculator`. Uses the exact customary factor of 640 acres per square mile. Source-field tracking keeps intermediate decimals. Compact reference table and conversion explanation. Activated with `isDeveloped`, `isActive`, and `indexable` true.
 - **Example:** 2,000 acres = 3.125 square miles; 640 acres = 1 square mile; 1 acre = 0.0015625 square miles.
 - **Important Files:** `frontend/src/tools/calculators/acres-to-square-miles/*`, registry, `sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, `backend/src/scripts/assign-acres-to-square-miles-tool.ts`, `brain/{CURRENT_STATE,FRONTEND,TASKS,CHANGELOG}.md`.
-- **Verification:** `calculation.test.ts` passed. Frontend `tsc --noEmit` and `npm run lint` passed (pre-existing `<img>` warnings only). Backend `tool.key.ts` self-check passed. Mongo record `6af46f17a27d8d1d4e990b08` assigned (`isActive`, `isDeveloped`, `indexable`, embed on). Browser: `/tools/acres-to-square-miles-calculator` shows 2,000 ac = 3.125 mi² with guide, Embed, and ads. Embed returns calculator only (no guide/ads). Dev catalog `canonicalUrl` remains localhost; production resolver skips localhost and uses `NEXT_PUBLIC_SITE_URL` / `SITE_URL`.
+- **Verification:** `calculation.test.ts` passed. Frontend `tsc --noEmit` and 
+pm run lint` passed (pre-existing `<img>` warnings only). Backend `tool.key.ts` self-check passed. Mongo record `6af46f17a27d8d1d4e990b08` assigned (`isActive`, `isDeveloped`, `indexable`, embed on). Browser: `/tools/acres-to-square-miles-calculator` shows 2,000 ac = 3.125 mi² with guide, Embed, and ads. Embed returns calculator only (no guide/ads). Dev catalog `canonicalUrl` remains localhost; production resolver skips localhost and uses `NEXT_PUBLIC_SITE_URL` / `SITE_URL`.
 
 ### 2026-11-14 — Add Height in Inches Calculator
 
 - **Summary:** Shipped a client-side height converter on the existing catalog slug `height-in-inches-calculator`. Supports feet + inches, total inches, centimeters, and meters with exact factors 12 and 2.54. Excess inches normalize in the result (5 ft 14 in → 6 ft 2 in). Activated with `isDeveloped`, `isActive`, and `indexable` true.
 - **Example:** 2 ft 4 in = 28 in = 71.12 cm; 5 ft 6 in = 66 in; 170 cm ≈ 66.9291 in; 1.75 m ≈ 68.8976 in.
 - **Important Files:** `frontend/src/tools/calculators/height-in-inches/*`, registry, `sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, `backend/src/scripts/assign-height-in-inches-tool.ts`, `brain/{CURRENT_STATE,FRONTEND,TASKS,CHANGELOG}.md`.
-- **Verification:** `calculation.test.ts` passed. Frontend `tsc --noEmit` and `npm run lint` passed (pre-existing `<img>` warnings only). Backend `tool.key.ts` self-check passed. Mongo record `6af46f17a27d8d1d4e990b89` assigned (`isActive`, `isDeveloped`, `indexable`, embed on). Browser: `/tools/height-in-inches-calculator` shows 2 ft 4 in = 28 in with guide and Embed. Embed returns `X-Robots-Tag: noindex, nofollow` and `frame-ancestors *`.
+- **Verification:** `calculation.test.ts` passed. Frontend `tsc --noEmit` and 
+pm run lint` passed (pre-existing `<img>` warnings only). Backend `tool.key.ts` self-check passed. Mongo record `6af46f17a27d8d1d4e990b89` assigned (`isActive`, `isDeveloped`, `indexable`, embed on). Browser: `/tools/height-in-inches-calculator` shows 2 ft 4 in = 28 in with guide and Embed. Embed returns `X-Robots-Tag: noindex, nofollow` and `frame-ancestors *`.
 
 ### 2026-11-14 — Add Acre to Are Conversion
 
 - **Summary:** Shipped a client-side bidirectional acres ↔ ares converter on the existing catalog slug `acre-to-are-conversion`. Uses the exact factor 40.468564224 ares per acre. Publishing flags `isActive`, `indexable`, and `isFeatured` were preserved; `isDeveloped` was set true after verification.
 - **Example:** 5 acres = 202.34282112 ares; 1 acre = 40.468564224 ares; 100 ares ≈ 2.47105381467 acres.
 - **Important Files:** `frontend/src/tools/calculators/acre-to-are/*`, registry, `sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, `backend/src/scripts/assign-acre-to-are-tool.ts`, `brain/{CURRENT_STATE,FRONTEND,TASKS,CHANGELOG}.md`.
-- **Verification:** `calculation.test.ts` passed. Frontend `tsc --noEmit` and `npm run lint` passed (pre-existing `<img>` warnings only). Backend `tool.key.ts` self-check passed. Mongo record `6af46f17a27d8d1d4e990b75` assigned (`isDeveloped: true`, `isActive: true`, `indexable: false`, `isFeatured: false`). Browser: `/tools/acre-to-are-conversion` shows 5 ac = 202.34282112 a with guide and Embed. Embed returns `X-Robots-Tag: noindex, nofollow` and `frame-ancestors *`.
+- **Verification:** `calculation.test.ts` passed. Frontend `tsc --noEmit` and 
+pm run lint` passed (pre-existing `<img>` warnings only). Backend `tool.key.ts` self-check passed. Mongo record `6af46f17a27d8d1d4e990b75` assigned (`isDeveloped: true`, `isActive: true`, `indexable: false`, `isFeatured: false`). Browser: `/tools/acre-to-are-conversion` shows 5 ac = 202.34282112 a with guide and Embed. Embed returns `X-Robots-Tag: noindex, nofollow` and `frame-ancestors *`.
 
 ### 2026-11-14 — Add Inches to Fraction Calculator
 
@@ -10708,7 +11783,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-14 — Add Nm to in-lbs Converter
 
-- **Summary:** Shipped a bidirectional newton-meter ↔ inch-pound-force torque converter on the existing catalog slug `nm-to-in-lbs-converter`. Exact factor `1 in·lbf = 0.1129848290276167 N·m`; source-field tracking; signed torque; More Conversion Options; torque≠force/energy copy. Publishing flags preserved; existing category/pillar preserved; `subPillar` null.
+- **Summary:** Shipped a bidirectional newton-meter ↔ inch-pound-force torque converter on the existing catalog slug 
+m-to-in-lbs-converter`. Exact factor `1 in·lbf = 0.1129848290276167 N·m`; source-field tracking; signed torque; More Conversion Options; torque≠force/energy copy. Publishing flags preserved; existing category/pillar preserved; `subPillar` null.
 - **Example:** 10 N·m ≈ 88.5074579133 in·lbf; 100 in·lbf = 11.29848290276167 N·m; 1 ft·lbf = 12 in·lbf = 1.3558179483314004 N·m.
 - **Important Files:** `frontend/src/tools/calculators/nm-to-in-lbs/*`, registry, `sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, `backend/src/scripts/assign-nm-to-in-lbs-tool.ts`, `brain/{CURRENT_STATE,FRONTEND,TASKS,CHANGELOG}.md`.
 - **Verification:** `calculation.test.ts` passed. Frontend `tsc --noEmit` passed. Lint clean for the module. Mongo record `6af46f17a27d8d1d4e990b10` assigned (`isDeveloped: true`, `isActive: true`, `indexable: false`, `isFeatured: false`; pillar `6af451d2a27d8d1d4e98f9ea` preserved; `subPillar` null). Browser: `/tools/nm-to-in-lbs-converter` shows 10 N·m ≈ 88.507457913272 in·lbf.
@@ -10718,7 +11794,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 - **Summary:** Shipped the reverse torque converter on existing slug `inch-lbs-to-nm-converter` with inch-pounds first. Extracted shared `tools/shared/torque.ts` so both Nm↔in·lbf tools use one exact factor and other-units helper. Separate guide/SEO; publishing flags preserved; Inch Converter pillar preserved.
 - **Example:** 100 in·lbf = 11.29848290276167 N·m; 10 N·m ≈ 88.5074579133 in·lbf; 1 ft·lbf = 12 in·lbf.
 - **Important Files:** `frontend/src/tools/calculators/inch-lbs-to-nm/*`, `frontend/src/tools/shared/torque.ts`, nm-to-in-lbs re-export refactor, registry, `sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, `backend/src/scripts/assign-inch-lbs-to-nm-tool.ts`, `brain/{CURRENT_STATE,FRONTEND,TASKS,CHANGELOG}.md`.
-- **Verification:** `shared/torque.test.ts`, `nm-to-in-lbs/calculation.test.ts`, and `inch-lbs-to-nm/calculation.test.ts` passed. Frontend `tsc --noEmit` passed. Lint clean. Mongo record `6af46f17a27d8d1d4e990b15` assigned (`isDeveloped: true`, `isActive: true`, `indexable: false`, `isFeatured: false`; pillar `6af451d2a27d8d1d4e98f9eb` preserved; `subPillar` null). Browser: `/tools/inch-lbs-to-nm-converter` shows 100 in·lbf ≈ 11.298482902762 N·m.
+- **Verification:** `shared/torque.test.ts`, 
+m-to-in-lbs/calculation.test.ts`, and `inch-lbs-to-nm/calculation.test.ts` passed. Frontend `tsc --noEmit` passed. Lint clean. Mongo record `6af46f17a27d8d1d4e990b15` assigned (`isDeveloped: true`, `isActive: true`, `indexable: false`, `isFeatured: false`; pillar `6af451d2a27d8d1d4e98f9eb` preserved; `subPillar` null). Browser: `/tools/inch-lbs-to-nm-converter` shows 100 in·lbf ≈ 11.298482902762 N·m.
 
 ### 2026-11-14 — Add Pressure Conversion
 
@@ -10757,7 +11834,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-14 — Add Newton Meter Calculator
 
-- **Summary:** Shipped a bidirectional newton-meter ↔ foot-pound-force torque converter on existing slug `newton-meter-calculator`. Reuses shared `tools/shared/torque.ts` (`1 ft·lbf = 1.3558179483314004 N·m`); N·m-first / ft·lbf-second with unit selectors; More Conversion Options; signed torque; N·m≠Joule notice. Publishing flags preserved; Meter Converter pillar preserved; `subPillar` null.
+- **Summary:** Shipped a bidirectional newton-meter ↔ foot-pound-force torque converter on existing slug 
+ewton-meter-calculator`. Reuses shared `tools/shared/torque.ts` (`1 ft·lbf = 1.3558179483314004 N·m`); N·m-first / ft·lbf-second with unit selectors; More Conversion Options; signed torque; N·m≠Joule notice. Publishing flags preserved; Meter Converter pillar preserved; `subPillar` null.
 - **Example:** 10 N·m ≈ 7.3756214928 ft·lbf; 100 ft·lbf = 135.58179483314 N·m.
 - **Important Files:** `frontend/src/tools/calculators/newton-meter/*`, registry, `sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, `backend/src/scripts/assign-newton-meter-tool.ts`, `brain/{CURRENT_STATE,FRONTEND,TASKS,CHANGELOG}.md`.
 - **Verification:** `calculation.test.ts` passed. Frontend `tsc --noEmit` passed. Lint clean. Mongo record `6af46f17a27d8d1d4e990ae1` assigned (`isDeveloped: true`, `isActive: true`, `indexable: false`, `isFeatured: false`; pillar `6af451d0a27d8d1d4e98f9e3` preserved; `subPillar` null). Browser: `/tools/newton-meter-calculator` shows 10 N·m ≈ 7.3756214928 ft·lbf.
@@ -10771,7 +11849,9 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-14 — Add Nm to ft-lbs Converter
 
-- **Summary:** Shipped bidirectional N·m ↔ ft·lbf torque conversion on existing catalog slug `nm-to-ft-lbs-converter`. Reuses shared `tools/shared/torque.ts` (`nmToFtLbs` / `ftLbsToNm`); Other torque units accordion; signed torque; torque≠energy/force copy. Publishing flags preserved; `isDeveloped` set true after verification.
+- **Summary:** Shipped bidirectional N·m ↔ ft·lbf torque conversion on existing catalog slug 
+m-to-ft-lbs-converter`. Reuses shared `tools/shared/torque.ts` (
+mToFtLbs` / `ftLbsToNm`); Other torque units accordion; signed torque; torque≠energy/force copy. Publishing flags preserved; `isDeveloped` set true after verification.
 - **Example:** 10 N·m ≈ 7.3756214928 ft·lbf; 100 ft·lbf = 135.58179483314004 N·m; 1 ft·lbf = 12 in·lbf.
 - **Important Files:** `frontend/src/tools/calculators/nm-to-ft-lbs/*`, `frontend/src/tools/shared/torque.ts`, registry, `sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, `backend/src/scripts/assign-nm-to-ft-lbs-tool.ts`, `brain/{CURRENT_STATE,FRONTEND,TASKS,CHANGELOG}.md`.
 - **Verification:** `calculation.test.ts` and `shared/torque.test.ts` passed. Frontend `tsc --noEmit` passed. Mongo record `6af46f17a27d8d1d4e990b0f` assigned (`isDeveloped: true`, `isActive: true`, `indexable: false`, `isFeatured: false`; pillar `6af451d2a27d8d1d4e98f9ea` preserved; `subPillar` null).
@@ -10841,7 +11921,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-14 — Add Number to Billion Converter
 
-- **Summary:** Shipped short-scale number↔billion converter on existing catalog slug `number-to-billion-converter`. Exact ÷/×10⁹ via reused string/BigInt helpers; editable scientific notation; default 1,000,000,000 = 1 billion = 1×10⁹. Publishing flags preserved; `isDeveloped` set true after verification.
+- **Summary:** Shipped short-scale number↔billion converter on existing catalog slug 
+umber-to-billion-converter`. Exact ÷/×10⁹ via reused string/BigInt helpers; editable scientific notation; default 1,000,000,000 = 1 billion = 1×10⁹. Publishing flags preserved; `isDeveloped` set true after verification.
 - **Example:** 1,000,000,000 = 1 billion = 1×10⁹; 2,500,000,000 = 2.5 billion; 1e12 = 1,000 billion.
 - **Important Files:** `frontend/src/tools/calculators/number-to-billion/*`, registry, `sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, `backend/src/scripts/assign-number-to-billion-tool.ts`, `brain/{CURRENT_STATE,FRONTEND,TASKS,CHANGELOG}.md`.
 - **Verification:** `calculation.test.ts` passed. Frontend `tsc --noEmit` passed. Module ESLint clean. Mongo record `6af46f17a27d8d1d4e990bdf` assigned (`isDeveloped: true`, `isActive: true`, `indexable: false`, `isFeatured: false`; `pillar`/`subPillar` null).
@@ -10855,7 +11936,8 @@ A campaign turn held by a published or approved draft now starts the next queued
 
 ### 2026-11-14 — Add Number to Million Converter
 
-- **Summary:** Shipped short-scale number↔million converter on existing catalog slug `number-to-million-converter`. Exact ÷/×10⁶ via reused string/BigInt helpers; scientific notation in results; default 1,000,000 = 1 million = 1×10⁶. Publishing flags preserved; `isDeveloped` set true after verification.
+- **Summary:** Shipped short-scale number↔million converter on existing catalog slug 
+umber-to-million-converter`. Exact ÷/×10⁶ via reused string/BigInt helpers; scientific notation in results; default 1,000,000 = 1 million = 1×10⁶. Publishing flags preserved; `isDeveloped` set true after verification.
 - **Example:** 1,000,000 = 1 million = 1×10⁶; 3,500,000 = 3.5 million; 500,000 = 0.5 million.
 - **Important Files:** `frontend/src/tools/calculators/number-to-million/*`, registry, `sitemap.ts`, `backend/src/modules/tools/tool.key.ts`, `backend/src/scripts/assign-number-to-million-tool.ts`, `brain/{CURRENT_STATE,FRONTEND,TASKS,CHANGELOG}.md`.
 - **Verification:** `calculation.test.ts` passed. Frontend `tsc --noEmit` passed. Module ESLint clean. Mongo record `6af46f17a27d8d1d4e990be0` assigned (`isDeveloped: true`, `isActive: true`, `indexable: false`, `isFeatured: false`; `pillar`/`subPillar` null).
@@ -10928,7 +12010,10 @@ A campaign turn held by a published or approved draft now starts the next queued
 - **Summary:** Locked ADR-023 so reference screenshots own functional scope while Auto Loan remains the visual master only. Simplified the live 12-Hour Shift Pay Calculator to three primary inputs (hourly wage, overtime hourly wage, regular hours) and five compact results (average hourly, day, week, month, year). Removed schedule fields, suggested 1.5× overtime tracking, and breakdown dashboards. Month uses weekly × 4.4; regular hours above 12 are rejected.
 - **Example:** Defaults 20 / 30 / 8 → overtime 4 h, daily 280, average 23.33, week 1,400, month 6,160, year 72,800.
 - **Important Files:** `frontend/src/tools/calculators/twelve-hour-shift-pay/*`, `backend/src/scripts/assign-twelve-hour-shift-pay-tool.ts`, `brain/{CALCULATOR_STANDARDS,NEW_TOOL_DEVELOPMENT_PLAYBOOK,DECISIONS,TOOL_DETAIL_PAGE_STANDARDS,CURRENT_STATE,FRONTEND,TASKS,CHANGELOG}.md`, `AGENTS.md`, `.cursor/rules/{calculator-standards,tool-detail-page-standards,screenshot-first-standards}.mdc`, `.agents/rules/{calculator-standards,tool-detail-page-standards,screenshot-first-standards}.md`.
-- **Verification:** `calculation.test.ts` passed (11 cases). Frontend `tsc --noEmit` and `next lint` passed (existing `<img>` warnings only). Registry/sitemap/activation unchanged (`TwelveHourShiftPayCalculator`, slug `12-hour-shift-pay-calculator`). `npm run build` compiled and type-checked; failed later on unrelated Next invariant `no direct app page entry found for /_not-found`.
+- **Verification:** `calculation.test.ts` passed (11 cases). Frontend `tsc --noEmit` and 
+ext lint` passed (existing `<img>` warnings only). Registry/sitemap/activation unchanged (`TwelveHourShiftPayCalculator`, slug `12-hour-shift-pay-calculator`). 
+pm run build` compiled and type-checked; failed later on unrelated Next invariant 
+o direct app page entry found for /_not-found`.
 
 ### 2026-11-14 — Add Decimal to Octal Converter
 
@@ -11000,7 +12085,8 @@ A campaign turn held by a published or approved draft now starts the next queued
   - **Results:** Compact primary results card showing monthly payment range ($1,649.89 – $1,831.07 / mo), reference APR (6.125%), actuarial APR (5.357%), mortgage term (20 years / 240 payments), total interest paid ($162,983.32), additional costs ($0.00), total payments ($412,983.32), and mortgage balance ($250,000). Expandable schedule & rate adjustment trajectory collapsed behind optional disclosure. Donut charts and payment comparison bars removed from main view.
   - **Rules & ADR-023:** Auto Loan is locked as the visual master (HOW it looks), not the functional master (WHAT it does). Functional scope is governed strictly by the reference screenshot. Currency selectors are included only when explicitly justified.
 - **Important Files:** `frontend/src/tools/calculators/arm-mortgage/*`, `brain/CALCULATOR_STANDARDS.md`, `brain/NEW_TOOL_DEVELOPMENT_PLAYBOOK.md`, `brain/TOOL_DETAIL_PAGE_STANDARDS.md`, `brain/DECISIONS.md`, `brain/CURRENT_STATE.md`, `brain/TASKS.md`, `brain/CHANGELOG.md`, `AGENTS.md`, `.agents/rules/*`, `.cursor/rules/*`.
-- **Verification:** Unit tests in `calculation.test.ts` pass (verifying reference defaults, caps, Canadian compounding, fees, and calculations). Frontend `tsc --noEmit` and `npm run lint` pass with 0 errors.
+- **Verification:** Unit tests in `calculation.test.ts` pass (verifying reference defaults, caps, Canadian compounding, fees, and calculations). Frontend `tsc --noEmit` and 
+pm run lint` pass with 0 errors.
 
 ### 2026-11-14 — Refactor A/R Days Calculator (Screenshot-First)
 
@@ -11291,9 +12377,6 @@ Screenshot-first Health tool (RadiationDoseCalculator, slug radiation-dose-calcu
 
 - Module `time-of-death/` + `TimeOfDeathCalculator`; Glaister f=1.5/0.75; tests 6/6.
 - Mongo assign `6af46f12a27d8d1d4e990390`; isDeveloped/isActive true; indexable false preserved.
-
-
-
 
 
 ## 2026-12-08 — Completed final audit (Biology/Ecology batch)

@@ -52,9 +52,9 @@ export function calendarMonthsAndDays(
   if (!isValidIsoDate(fromIso) || !isValidIsoDate(toIso)) return null;
   const a = ISO_DATE.exec(fromIso.trim())!;
   const b = ISO_DATE.exec(toIso.trim())!;
-  let y1 = Number(a[1]);
-  let m1 = Number(a[2]) - 1;
-  let d1 = Number(a[3]);
+  const y1 = Number(a[1]);
+  const m1 = Number(a[2]) - 1;
+  const d1 = Number(a[3]);
   const y2 = Number(b[1]);
   const m2 = Number(b[2]) - 1;
   const d2 = Number(b[3]);

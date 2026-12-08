@@ -6,6 +6,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/a1c-hemoglobin/detail'),
   AcTonnageCalculator: () => import('@/tools/calculators/ac-tonnage/detail'),
   AcftCalculator: () => import('@/tools/calculators/acft/detail'),
+  ActScoreCalculator: () => import('@/tools/calculators/act-score/detail'),
   AftCalculator: () => import('@/tools/calculators/aft/detail'),
   AhiCalculator: () =>
     import('@/tools/calculators/ahi-apnea-hypopnea/detail'),
@@ -34,6 +35,12 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   AorticValveAreaCalculator: () =>
     import('@/tools/calculators/aortic-valve-area/detail'),
   ApacheIiCalculator: () => import('@/tools/calculators/apache-ii/detail'),
+  ApBioScoreCalculator: () => import('@/tools/calculators/ap-bio-score/detail'),
+  ApChemScoreCalculator: () =>
+    import('@/tools/calculators/ap-chem-score/detail'),
+  ApLangScoreCalculator: () =>
+    import('@/tools/calculators/ap-lang-score/detail'),
+  ApWorldCalculator: () => import('@/tools/calculators/ap-world/detail'),
   ApgarScoreCalculator: () =>
     import('@/tools/calculators/apgar-score/detail'),
   ApftCalculator: () => import('@/tools/calculators/apft/detail'),
@@ -77,6 +84,9 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/cholesterol-units/detail'),
   CircadianRhythmCalculator: () =>
     import('@/tools/calculators/circadian-rhythm/detail'),
+  ClassroomSpacingCoronavirusCalculator: () =>
+    import('@/tools/calculators/classroom-spacing-coronavirus/detail'),
+  CollegeGpaCalculator: () => import('@/tools/calculators/college-gpa/detail'),
   DasiCalculator: () => import('@/tools/calculators/dasi/detail'),
   DiabetesRiskCalculator: () =>
     import('@/tools/calculators/diabetes-risk/detail'),
@@ -91,8 +101,54 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/estimated-average-glucose/detail'),
   FatigueSeverityScaleCalculator: () =>
     import('@/tools/calculators/fatigue-severity/detail'),
+  FinalGradeCalculator: () => import('@/tools/calculators/final-grade/detail'),
   FreeTestosteroneCalculator: () =>
     import('@/tools/calculators/free-testosterone/detail'),
+  GpaCalculator: () => import('@/tools/calculators/gpa/detail'),
+  GpaCalculatorPakistan: () =>
+    import('@/tools/calculators/gpa-pakistan/detail'),
+  GolfHandicapCalculator: () =>
+    import('@/tools/calculators/golf-handicap/detail'),
+  GradeCalculator: () => import('@/tools/calculators/grade/detail'),
+  GradeCurveCalculator: () =>
+    import('@/tools/calculators/grade-curve/detail'),
+  SemesterGradeCalculator: () =>
+    import('@/tools/calculators/semester-grade/detail'),
+  TestGradeCalculator: () => import('@/tools/calculators/test-grade/detail'),
+  VolunteerEngagementProfileCalculator: () =>
+    import('@/tools/calculators/volunteer-engagement/detail'),
+  HammingDistanceCalculator: () =>
+    import('@/tools/calculators/hamming-distance/detail'),
+  MorseCodeTranslator: () =>
+    import('@/tools/calculators/morse-code/detail'),
+  BtuCalculator: () => import('@/tools/calculators/btu/detail'),
+  HeatIndexCalculator: () =>
+    import('@/tools/calculators/heat-index/detail'),
+  DewPointCalculator: () => import('@/tools/calculators/dew-point/detail'),
+  ResistorCalculator: () => import('@/tools/calculators/resistor/detail'),
+  OhmsLawCalculator: () => import('@/tools/calculators/ohms-law/detail'),
+  ElectricityCalculator: () =>
+    import('@/tools/calculators/electricity/detail'),
+  TileCalculator: () => import('@/tools/calculators/tile/detail'),
+  StairCalculator: () => import('@/tools/calculators/stair/detail'),
+  MolecularWeightCalculator: () =>
+    import('@/tools/calculators/molecular-weight/detail'),
+  MolarityCalculator: () => import('@/tools/calculators/molarity/detail'),
+  MassCalculator: () => import('@/tools/calculators/mass/detail'),
+  DensityCalculator: () =>
+    import('@/tools/calculators/density-calculator/detail'),
+  DiceRoller: () => import('@/tools/calculators/dice-roller/detail'),
+  GraduationYearCalculator: () =>
+    import('@/tools/calculators/graduation-year/detail'),
+  GwaCalculator: () => import('@/tools/calculators/gwa/detail'),
+  HighSchoolGpaCalculator: () =>
+    import('@/tools/calculators/high-school-gpa/detail'),
+  IeltsScoreCalculator: () => import('@/tools/calculators/ielts-score/detail'),
+  ImpactFactorCalculator: () =>
+    import('@/tools/calculators/impact-factor/detail'),
+  MiddleSchoolGpaCalculator: () =>
+    import('@/tools/calculators/middle-school-gpa/detail'),
+  PteScoreCalculator: () => import('@/tools/calculators/pte-score/detail'),
   GlycemicIndexCalculator: () =>
     import('@/tools/calculators/glycemic-index/detail'),
   GlycemicLoadCalculator: () =>
@@ -103,6 +159,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   Phq2Calculator: () => import('@/tools/calculators/phq-2/detail'),
   QuickiCalculator: () => import('@/tools/calculators/quicki/detail'),
   RemSleepCalculator: () => import('@/tools/calculators/rem-sleep/detail'),
+  SleepCalculator: () => import('@/tools/calculators/sleep/detail'),
   SleepCycleCalculator: () =>
     import('@/tools/calculators/sleep-cycle/detail'),
   SleepDebtCalculator: () => import('@/tools/calculators/sleep-debt/detail'),
@@ -174,6 +231,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/harmonic-series/detail'),
   HeadCircumferencePercentileCalculator: () =>
     import('@/tools/calculators/head-circumference-percentile/detail'),
+  HeightCalculator: () => import('@/tools/calculators/height/detail'),
   HeightPercentileCalculator: () =>
     import('@/tools/calculators/height-percentile/detail'),
   HotCarCalculator: () => import('@/tools/calculators/hot-car/detail'),
@@ -401,6 +459,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   LotteryAnnuityCalculator: () =>
     import('@/tools/calculators/lottery-annuity/detail'),
   LotteryTaxCalculator: () => import('@/tools/calculators/lottery-tax/detail'),
+  LoveCalculator: () => import('@/tools/calculators/love/detail'),
   LvCalculator: () => import('@/tools/calculators/lv/detail'),
   MacroCalculator: () => import('@/tools/calculators/macro/detail'),
   McgToIuConverter: () => import('@/tools/calculators/mcg-to-iu/detail'),
@@ -512,6 +571,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     ),
   MarriageTaxCalculator: () =>
     import('@/tools/calculators/marriage-tax/detail'),
+  MileageCalculator: () => import('@/tools/calculators/mileage/detail'),
   MileageReimbursementCalculator: () =>
     import('@/tools/calculators/mileage-reimbursement/detail'),
   NetDebtCalculator: () =>
@@ -830,8 +890,10 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/price-per-liter-to-gallon/detail'),
   QuartsToPoundsConverter: () => import('@/tools/calculators/quarts-to-pounds/detail'),
   GallonsToPoundsConverter: () => import('@/tools/calculators/gallons-to-pounds/detail'),
+  VoltageDropCalculator: () => import('@/tools/calculators/voltage-drop/detail'),
   VolumeConversion: () => import('@/tools/calculators/volume-conversion/detail'),
   GramsToOuncesCalculator: () => import('@/tools/calculators/grams-to-ounces/detail'),
+  WeightCalculator: () => import('@/tools/calculators/weight-calculator/detail'),
   WeightConverter: () => import('@/tools/calculators/weight-converter/detail'),
   WeightGainCalculator: () => import('@/tools/calculators/weight-gain/detail'),
   WeightPercentileCalculator: () =>
@@ -902,6 +964,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   UnixTimeConverter: () => import('@/tools/calculators/unix-time/detail'),
   MbpsCalculator: () => import('@/tools/calculators/mbps/detail'),
   MilitaryTimeConverter: () => import('@/tools/calculators/military-time/detail'),
+  TimeZoneCalculator: () => import('@/tools/calculators/time-zone/detail'),
   TimeZonesConverter: () => import('@/tools/calculators/time-zones/detail'),
   MinutesToHoursConverter: () => import('@/tools/calculators/minutes-to-hours/detail'),
   YearsToDecadesCalculator: () => import('@/tools/calculators/years-to-decades/detail'),
@@ -1137,6 +1200,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   SquareCmToSquareMmConverter: () => import('@/tools/calculators/square-cm-to-square-mm/detail'),
   SquareFeetConverter: () => import('@/tools/calculators/square-feet-converter/detail'),
   SquareFeetToAcresCalculator: () => import('@/tools/calculators/square-feet-to-acres/detail'),
+  SquareFootageCalculator: () => import('@/tools/calculators/square-footage/detail'),
   SquareInchToSquareFootConverter: () =>
     import('@/tools/calculators/square-inch-to-square-foot/detail'),
   SquareMeterConverter: () => import('@/tools/calculators/square-meter-converter/detail'),
@@ -1932,6 +1996,9 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/gambrel-roof/detail'),
   GravelDrivewayCalculator: () =>
     import('@/tools/calculators/gravel-driveway/detail'),
+  MulchCalculator: () => import('@/tools/calculators/mulch/detail'),
+  GravelCalculator: () => import('@/tools/calculators/gravel/detail'),
+  ConcreteCalculator: () => import('@/tools/calculators/concrete/detail'),
   GroutCalculator: () => import('@/tools/calculators/grout/detail'),
   HoleVolumeCalculator: () =>
     import('@/tools/calculators/hole-volume/detail'),
@@ -1951,6 +2018,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   RafterLengthCalculator: () =>
     import('@/tools/calculators/rafter-length/detail'),
   RoadBaseCalculator: () => import('@/tools/calculators/road-base/detail'),
+  RoofingCalculator: () => import('@/tools/calculators/roofing/detail'),
   RoofPitchCalculator: () => import('@/tools/calculators/roof-pitch/detail'),
   RoofShingleCalculator: () =>
     import('@/tools/calculators/roof-shingle/detail'),
@@ -2082,6 +2150,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   RdCalculator: () => import('@/tools/calculators/rd/detail'),
   RealEstateCommissionCalculator: () =>
     import('@/tools/calculators/real-estate-commission/detail'),
+  GdpCalculator: () => import('@/tools/calculators/gdp/detail'),
   RealGdpCalculator: () => import('@/tools/calculators/real-gdp/detail'),
   RealRateOfReturnCalculator: () =>
     import('@/tools/calculators/real-rate-of-return/detail'),
@@ -2228,6 +2297,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/boat-speed/detail'),
   BoostHorsepowerCalculator: () =>
     import('@/tools/calculators/boost-horsepower/detail'),
+  EngineHorsepowerCalculator: () =>
+    import('@/tools/calculators/engine-horsepower/detail'),
   HorsepowerCalculator: () =>
     import('@/tools/calculators/horsepower/detail'),
   BsfcCalculator: () => import('@/tools/calculators/bsfc/detail'),
@@ -2307,6 +2378,24 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   PixelsToPrintSizeCalculator: () =>
     import('@/tools/calculators/pixels-to-print-size/detail'),
   PpiCalculator: () => import('@/tools/calculators/ppi/detail'),
+  ProjectorCalculator: () => import('@/tools/calculators/projector/detail'),
+  ResolutionScaleCalculator: () =>
+    import('@/tools/calculators/resolution-scale/detail'),
+  ScreenSizeCalculator: () => import('@/tools/calculators/screen-size/detail'),
+  ShutterSpeedCalculator: () =>
+    import('@/tools/calculators/shutter-speed/detail'),
+  TimeLapseCalculator: () => import('@/tools/calculators/time-lapse/detail'),
+  TimecodeToFramesCalculator: () =>
+    import('@/tools/calculators/timecode-to-frames/detail'),
+  TvMountingHeightCalculator: () =>
+    import('@/tools/calculators/tv-mounting-height/detail'),
+  TvSizeCalculator: () => import('@/tools/calculators/tv-size/detail'),
+  VerticalExaggerationCalculator: () =>
+    import('@/tools/calculators/vertical-exaggeration/detail'),
+  VideoFileSizeByFormatCalculator: () =>
+    import('@/tools/calculators/video-file-size-by-format/detail'),
+  VideoFrameSizeCalculator: () =>
+    import('@/tools/calculators/video-frame-size/detail'),
   CdCalculator: () => import('@/tools/calculators/cd/detail'),
   CapitalGainsYieldCalculator: () =>
     import('@/tools/calculators/capital-gains-yield/detail'),
@@ -2378,6 +2467,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   FuelPumpCalculator: () =>
     import('@/tools/calculators/fuel-pump/detail'),
   GasCalculator: () => import('@/tools/calculators/gas/detail'),
+  GasMileageCalculator: () => import('@/tools/calculators/gas-mileage/detail'),
   GasOilRatioCalculator: () =>
     import('@/tools/calculators/gas-oil-ratio/detail'),
   GuitarStringTensionCalculator: () =>
@@ -2804,6 +2894,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/numbers-to-words/detail'),
   PaperThicknessCalculator: () =>
     import('@/tools/calculators/paper-thickness/detail'),
+  PaperWeightCalculator: () =>
+    import('@/tools/calculators/paper-weight/detail'),
   ReverseTextGenerator: () =>
     import('@/tools/calculators/reverse-text/detail'),
   SatScoreCalculator: () => import('@/tools/calculators/sat-score/detail'),
@@ -2899,6 +2991,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/age-in-years-months-and-days/detail'),
   AgeOnOtherPlanetsCalculator: () =>
     import('@/tools/calculators/age-on-other-planets/detail'),
+  AgeToBirthdayCalculator: () =>
+    import('@/tools/calculators/age-to-birthday/detail'),
   AiJobRiskCalculator: () =>
     import('@/tools/calculators/ai-job-risk/detail'),
   AngleOfImpactCalculator: () =>
@@ -2909,6 +3003,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/anniversary/detail'),
   AquariumCalculator: () =>
     import('@/tools/calculators/aquarium/detail'),
+  AquariumGlassThicknessCalculator: () =>
+    import('@/tools/calculators/aquarium-glass-thickness/detail'),
   BabyAgeCalculator: () => import('@/tools/calculators/baby-age/detail'),
   BcToAdCalculator: () => import('@/tools/calculators/bc-to-ad/detail'),
   BirthFromDeathDateCalculator: () =>
@@ -3075,6 +3171,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/time-difference/detail'),
   TimeDurationCalculator: () =>
     import('@/tools/calculators/time-duration/detail'),
+  TimeInBetweenCalculator: () =>
+    import('@/tools/calculators/time-in-between/detail'),
   TimeToDecimalCalculator: () =>
     import('@/tools/calculators/time-to-decimal/detail'),
   TimeToHoursCalculator: () =>
@@ -3123,6 +3221,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   PertCalculator: () => import('@/tools/calculators/pert/detail'),
   PizzaTipCalculator: () =>
     import('@/tools/calculators/pizza-tip/detail'),
+  TipCalculator: () => import('@/tools/calculators/tip/detail'),
   PointBuyCalculator5e: () =>
     import('@/tools/calculators/point-buy-5e/detail'),
   PokerEvCalculator: () => import('@/tools/calculators/poker-ev/detail'),
@@ -3230,6 +3329,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/battery-size/detail'),
   BinaryToTextConverter: () =>
     import('@/tools/calculators/binary-to-text/detail'),
+  TextToBinaryConverter: () =>
+    import('@/tools/calculators/text-to-binary/detail'),
   CableImpedanceCalculator: () =>
     import('@/tools/calculators/cable-impedance/detail'),
   CapitalCaseConverter: () =>
@@ -3256,6 +3357,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/hash-identifier/detail'),
   HexToTextConverter: () =>
     import('@/tools/calculators/hex-to-text/detail'),
+  TextToHexadecimalConverter: () =>
+    import('@/tools/calculators/text-to-hexadecimal/detail'),
   ImpedanceMatchingCalculator: () =>
     import('@/tools/calculators/impedance-matching/detail'),
   LettersToNumbersConverter: () =>
@@ -3269,6 +3372,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/numbers-to-letters/detail'),
   OpAmpGainCalculator: () =>
     import('@/tools/calculators/op-amp-gain/detail'),
+  OscarMarathonCalculator: () =>
+    import('@/tools/calculators/oscar-marathon/detail'),
   ParityBitCalculator: () =>
     import('@/tools/calculators/parity-bit/detail'),
   PasswordEntropyCalculator: () =>

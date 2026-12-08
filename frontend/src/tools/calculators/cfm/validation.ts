@@ -58,10 +58,10 @@ export function validateCfmInput(input: CfmInput): CfmValidation {
     errors.ach = 'Enter a positive air changes per hour.';
   }
 
-  let lengthM = length.value;
-  let widthM = width.value;
+  const lengthM = length.value;
+  const widthM = width.value;
   let areaM2 = area.value;
-  let heightM = height.value;
+  const heightM = height.value;
   let volumeM3 = volume.value;
 
   if (

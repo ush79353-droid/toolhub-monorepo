@@ -358,7 +358,7 @@ export function calculateLighting(input: LightingInput): LightingResult {
   );
 
   let lumensPerBulb = 0;
-  let wattsPerBulb = parseNonNeg(input.wattsPerBulb);
+  const wattsPerBulb = parseNonNeg(input.wattsPerBulb);
   let efficacyLmPerW: number | null = null;
 
   if (input.bulbLumenMode === 'from-efficacy') {

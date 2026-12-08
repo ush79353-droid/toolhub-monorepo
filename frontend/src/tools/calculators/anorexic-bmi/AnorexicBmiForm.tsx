@@ -103,7 +103,7 @@ function convertPreservingPhysical(
     } else if (nextSystem === 'us') {
       const totalIn = meters / 0.0254;
       const ft = Math.floor(totalIn / 12);
-      let inches = totalIn - ft * 12;
+      const inches = totalIn - ft * 12;
       if (inches >= 11.999) {
         next.heightFt = String(ft + 1);
         next.heightIn = '0';

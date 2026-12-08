@@ -83,7 +83,7 @@ export function formatFractionalInches(valueIn: number, maxDen = 16): string {
   const sign = valueIn < 0 ? '-' : '';
   const abs = Math.abs(valueIn);
   const whole = Math.floor(abs + 1e-12);
-  let frac = abs - whole;
+  const frac = abs - whole;
   if (frac < 1e-9) return `${sign}${whole}`;
 
   let bestN = 1;

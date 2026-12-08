@@ -211,7 +211,7 @@ export function calculateVteRiskScore(
   const situation = input.situation;
 
   // Mutually exclusive prior VTE categories: prefer non-surgery previous VTE (4).
-  let previousVte = input.preExisting.previousVte;
+  const previousVte = input.preExisting.previousVte;
   let previousVteSurgery = input.preExisting.previousVteMajorSurgery;
   if (previousVte && previousVteSurgery) {
     previousVteSurgery = false;

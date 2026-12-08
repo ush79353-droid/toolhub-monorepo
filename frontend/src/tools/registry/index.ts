@@ -32,6 +32,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AcftCalculator,
     })),
   ),
+  ActScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/act-score/ActScoreCalculator').then((mod) => ({
+      default: mod.ActScoreCalculator,
+    })),
+  ),
   AftCalculator: lazyTool(() =>
     import('@/tools/calculators/aft/AftCalculator').then((mod) => ({
       default: mod.AftCalculator,
@@ -124,6 +129,32 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
   ApacheIiCalculator: lazyTool(() =>
     import('@/tools/calculators/apache-ii/ApacheIiCalculator').then((mod) => ({
       default: mod.ApacheIiCalculator,
+    })),
+  ),
+  ApBioScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/ap-bio-score/ApBioScoreCalculator').then(
+      (mod) => ({
+        default: mod.ApBioScoreCalculator,
+      }),
+    ),
+  ),
+  ApChemScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/ap-chem-score/ApChemScoreCalculator').then(
+      (mod) => ({
+        default: mod.ApChemScoreCalculator,
+      }),
+    ),
+  ),
+  ApLangScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/ap-lang-score/ApLangScoreCalculator').then(
+      (mod) => ({
+        default: mod.ApLangScoreCalculator,
+      }),
+    ),
+  ),
+  ApWorldCalculator: lazyTool(() =>
+    import('@/tools/calculators/ap-world/ApWorldCalculator').then((mod) => ({
+      default: mod.ApWorldCalculator,
     })),
   ),
   ApgarScoreCalculator: lazyTool(() =>
@@ -289,6 +320,20 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CircadianRhythmCalculator,
     })),
   ),
+  ClassroomSpacingCoronavirusCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/classroom-spacing-coronavirus/ClassroomSpacingCalculator'
+    ).then((mod) => ({
+      default: mod.ClassroomSpacingCoronavirusCalculator,
+    })),
+  ),
+  CollegeGpaCalculator: lazyTool(() =>
+    import('@/tools/calculators/college-gpa/CollegeGpaCalculator').then(
+      (mod) => ({
+        default: mod.CollegeGpaCalculator,
+      }),
+    ),
+  ),
   DasiCalculator: lazyTool(() =>
     import('@/tools/calculators/dasi/DasiCalculator').then((mod) => ({
       default: mod.DasiCalculator,
@@ -341,6 +386,195 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.FatigueSeverityScaleCalculator,
     })),
   ),
+  FinalGradeCalculator: lazyTool(() =>
+    import('@/tools/calculators/final-grade/FinalGradeCalculator').then(
+      (mod) => ({
+        default: mod.FinalGradeCalculator,
+      }),
+    ),
+  ),
+  SemesterGradeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/semester-grade/SemesterGradeCalculator'
+    ).then((mod) => ({
+      default: mod.SemesterGradeCalculator,
+    })),
+  ),
+  TestGradeCalculator: lazyTool(() =>
+    import('@/tools/calculators/test-grade/TestGradeCalculator').then((mod) => ({
+      default: mod.TestGradeCalculator,
+    })),
+  ),
+  VolunteerEngagementProfileCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/volunteer-engagement/VolunteerEngagementCalculator'
+    ).then((mod) => ({
+      default: mod.VolunteerEngagementProfileCalculator,
+    })),
+  ),
+  HammingDistanceCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/hamming-distance/HammingDistanceCalculator'
+    ).then((mod) => ({
+      default: mod.HammingDistanceCalculator,
+    })),
+  ),
+  MorseCodeTranslator: lazyTool(() =>
+    import(
+      '@/tools/calculators/morse-code/MorseCodeTranslator'
+    ).then((mod) => ({
+      default: mod.MorseCodeTranslator,
+    })),
+  ),
+  BtuCalculator: lazyTool(() =>
+    import('@/tools/calculators/btu/BtuCalculator').then((mod) => ({
+      default: mod.BtuCalculator,
+    })),
+  ),
+  HeatIndexCalculator: lazyTool(() =>
+    import('@/tools/calculators/heat-index/HeatIndexCalculator').then(
+      (mod) => ({
+        default: mod.HeatIndexCalculator,
+      }),
+    ),
+  ),
+  DewPointCalculator: lazyTool(() =>
+    import('@/tools/calculators/dew-point/DewPointCalculator').then((mod) => ({
+      default: mod.DewPointCalculator,
+    })),
+  ),
+  ResistorCalculator: lazyTool(() =>
+    import('@/tools/calculators/resistor/ResistorCalculator').then((mod) => ({
+      default: mod.ResistorCalculator,
+    })),
+  ),
+  OhmsLawCalculator: lazyTool(() =>
+    import('@/tools/calculators/ohms-law/OhmsLawCalculator').then((mod) => ({
+      default: mod.OhmsLawCalculator,
+    })),
+  ),
+  ElectricityCalculator: lazyTool(() =>
+    import('@/tools/calculators/electricity/ElectricityCalculator').then(
+      (mod) => ({
+        default: mod.ElectricityCalculator,
+      }),
+    ),
+  ),
+  TileCalculator: lazyTool(() =>
+    import('@/tools/calculators/tile/TileCalculator').then((mod) => ({
+      default: mod.TileCalculator,
+    })),
+  ),
+  StairCalculator: lazyTool(() =>
+    import('@/tools/calculators/stair/StairCalculator').then((mod) => ({
+      default: mod.StairCalculator,
+    })),
+  ),
+  MolecularWeightCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/molecular-weight/MolecularWeightCalculator'
+    ).then((mod) => ({
+      default: mod.MolecularWeightCalculator,
+    })),
+  ),
+  MolarityCalculator: lazyTool(() =>
+    import('@/tools/calculators/molarity/MolarityCalculator').then((mod) => ({
+      default: mod.MolarityCalculator,
+    })),
+  ),
+  MassCalculator: lazyTool(() =>
+    import('@/tools/calculators/mass/MassCalculator').then((mod) => ({
+      default: mod.MassCalculator,
+    })),
+  ),
+  DensityCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/density-calculator/DensityCalculator'
+    ).then((mod) => ({
+      default: mod.DensityCalculator,
+    })),
+  ),
+  DiceRoller: lazyTool(() =>
+    import('@/tools/calculators/dice-roller/DiceRoller').then((mod) => ({
+      default: mod.DiceRoller,
+    })),
+  ),
+  GpaCalculator: lazyTool(() =>
+    import('@/tools/calculators/gpa/GpaCalculator').then((mod) => ({
+      default: mod.GpaCalculator,
+    })),
+  ),
+  GpaCalculatorPakistan: lazyTool(() =>
+    import(
+      '@/tools/calculators/gpa-pakistan/GpaPakistanCalculator'
+    ).then((mod) => ({
+      default: mod.GpaPakistanCalculator,
+    })),
+  ),
+  GolfHandicapCalculator: lazyTool(() =>
+    import('@/tools/calculators/golf-handicap/GolfHandicapCalculator').then(
+      (mod) => ({
+        default: mod.GolfHandicapCalculator,
+      }),
+    ),
+  ),
+  GradeCalculator: lazyTool(() =>
+    import('@/tools/calculators/grade/GradeCalculator').then((mod) => ({
+      default: mod.GradeCalculator,
+    })),
+  ),
+  GradeCurveCalculator: lazyTool(() =>
+    import('@/tools/calculators/grade-curve/GradeCurveCalculator').then(
+      (mod) => ({
+        default: mod.GradeCurveCalculator,
+      }),
+    ),
+  ),
+  GraduationYearCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/graduation-year/GraduationYearCalculator'
+    ).then((mod) => ({
+      default: mod.GraduationYearCalculator,
+    })),
+  ),
+  GwaCalculator: lazyTool(() =>
+    import('@/tools/calculators/gwa/GwaCalculator').then((mod) => ({
+      default: mod.GwaCalculator,
+    })),
+  ),
+  HighSchoolGpaCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/high-school-gpa/HighSchoolGpaCalculator'
+    ).then((mod) => ({
+      default: mod.HighSchoolGpaCalculator,
+    })),
+  ),
+  IeltsScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/ielts-score/IeltsScoreCalculator').then(
+      (mod) => ({
+        default: mod.IeltsScoreCalculator,
+      }),
+    ),
+  ),
+  ImpactFactorCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/impact-factor/ImpactFactorCalculator'
+    ).then((mod) => ({
+      default: mod.ImpactFactorCalculator,
+    })),
+  ),
+  MiddleSchoolGpaCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/middle-school-gpa/MiddleSchoolGpaCalculator'
+    ).then((mod) => ({
+      default: mod.MiddleSchoolGpaCalculator,
+    })),
+  ),
+  PteScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/pte-score/PteScoreCalculator').then((mod) => ({
+      default: mod.PteScoreCalculator,
+    })),
+  ),
   FreeTestosteroneCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/free-testosterone/FreeTestosteroneCalculator'
@@ -387,6 +621,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
   RemSleepCalculator: lazyTool(() =>
     import('@/tools/calculators/rem-sleep/RemSleepCalculator').then((mod) => ({
       default: mod.RemSleepCalculator,
+    })),
+  ),
+  SleepCalculator: lazyTool(() =>
+    import('@/tools/calculators/sleep/SleepCalculator').then((mod) => ({
+      default: mod.SleepCalculator,
     })),
   ),
   SleepCycleCalculator: lazyTool(() =>
@@ -660,6 +899,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       '@/tools/calculators/head-circumference-percentile/HeadCircumferencePercentileCalculator'
     ).then((mod) => ({
       default: mod.HeadCircumferencePercentileCalculator,
+    })),
+  ),
+  HeightCalculator: lazyTool(() =>
+    import('@/tools/calculators/height/HeightCalculator').then((mod) => ({
+      default: mod.HeightCalculator,
     })),
   ),
   HeightPercentileCalculator: lazyTool(() =>
@@ -1481,6 +1725,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.LotteryTaxCalculator,
     })),
   ),
+  LoveCalculator: lazyTool(() =>
+    import('@/tools/calculators/love/LoveCalculator').then((mod) => ({
+      default: mod.LoveCalculator,
+    })),
+  ),
   LvCalculator: lazyTool(() =>
     import('@/tools/calculators/lv/LvCalculator').then((mod) => ({
       default: mod.LvCalculator,
@@ -1880,6 +2129,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       '@/tools/calculators/marriage-tax/MarriageTaxCalculator'
     ).then((mod) => ({
       default: mod.MarriageTaxCalculator,
+    })),
+  ),
+  MileageCalculator: lazyTool(() =>
+    import('@/tools/calculators/mileage/MileageCalculator').then((mod) => ({
+      default: mod.MileageCalculator,
     })),
   ),
   MileageReimbursementCalculator: lazyTool(() =>
@@ -3217,6 +3471,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GallonsToPoundsConverter,
     })),
   ),
+  VoltageDropCalculator: lazyTool(() =>
+    import('@/tools/calculators/voltage-drop/VoltageDropCalculator').then((mod) => ({
+      default: mod.VoltageDropCalculator,
+    })),
+  ),
   VolumeConversion: lazyTool(() =>
     import('@/tools/calculators/volume-conversion/VolumeConversionCalculator').then((mod) => ({
       default: mod.VolumeConversion,
@@ -3225,6 +3484,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
   GramsToOuncesCalculator: lazyTool(() =>
     import('@/tools/calculators/grams-to-ounces/GramsToOuncesCalculator').then((mod) => ({
       default: mod.GramsToOuncesCalculator,
+    })),
+  ),
+  WeightCalculator: lazyTool(() =>
+    import('@/tools/calculators/weight-calculator/WeightCalculator').then((mod) => ({
+      default: mod.WeightCalculator,
     })),
   ),
   WeightConverter: lazyTool(() =>
@@ -3536,6 +3800,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
   MilitaryTimeConverter: lazyTool(() =>
     import('@/tools/calculators/military-time/MilitaryTimeConverter').then((mod) => ({
       default: mod.MilitaryTimeConverter,
+    })),
+  ),
+  TimeZoneCalculator: lazyTool(() =>
+    import('@/tools/calculators/time-zone/TimeZoneCalculator').then((mod) => ({
+      default: mod.TimeZoneCalculator,
     })),
   ),
   TimeZonesConverter: lazyTool(() =>
@@ -4631,6 +4900,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
   SquareFeetToAcresCalculator: lazyTool(() =>
     import('@/tools/calculators/square-feet-to-acres/SquareFeetToAcresCalculator').then((mod) => ({
       default: mod.SquareFeetToAcresCalculator,
+    })),
+  ),
+  SquareFootageCalculator: lazyTool(() =>
+    import('@/tools/calculators/square-footage/SquareFootageCalculator').then((mod) => ({
+      default: mod.SquareFootageCalculator,
     })),
   ),
   SquareInchToSquareFootConverter: lazyTool(() =>
@@ -7330,6 +7604,21 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GravelDrivewayCalculator,
     })),
   ),
+  MulchCalculator: lazyTool(() =>
+    import('@/tools/calculators/mulch/MulchCalculator').then((mod) => ({
+      default: mod.MulchCalculator,
+    })),
+  ),
+  GravelCalculator: lazyTool(() =>
+    import('@/tools/calculators/gravel/GravelCalculator').then((mod) => ({
+      default: mod.GravelCalculator,
+    })),
+  ),
+  ConcreteCalculator: lazyTool(() =>
+    import('@/tools/calculators/concrete/ConcreteCalculator').then((mod) => ({
+      default: mod.ConcreteCalculator,
+    })),
+  ),
   GroutCalculator: lazyTool(() =>
     import('@/tools/calculators/grout/GroutCalculator').then((mod) => ({
       default: mod.GroutCalculator,
@@ -7402,6 +7691,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
   RoadBaseCalculator: lazyTool(() =>
     import('@/tools/calculators/road-base/RoadBaseCalculator').then((mod) => ({
       default: mod.RoadBaseCalculator,
+    })),
+  ),
+  RoofingCalculator: lazyTool(() =>
+    import('@/tools/calculators/roofing/RoofingCalculator').then((mod) => ({
+      default: mod.RoofingCalculator,
     })),
   ),
   RoofPitchCalculator: lazyTool(() =>
@@ -7835,6 +8129,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       '@/tools/calculators/real-estate-commission/RealEstateCommissionCalculator'
     ).then((mod) => ({
       default: mod.RealEstateCommissionCalculator,
+    })),
+  ),
+  GdpCalculator: lazyTool(() =>
+    import('@/tools/calculators/gdp/GdpCalculator').then((mod) => ({
+      default: mod.GdpCalculator,
     })),
   ),
   RealGdpCalculator: lazyTool(() =>
@@ -8378,6 +8677,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BoostHorsepowerCalculator,
     })),
   ),
+  EngineHorsepowerCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/engine-horsepower/EngineHorsepowerCalculator'
+    ).then((mod) => ({
+      default: mod.EngineHorsepowerCalculator,
+    })),
+  ),
   HorsepowerCalculator: lazyTool(() =>
     import('@/tools/calculators/horsepower/HorsepowerCalculator').then(
       (mod) => ({
@@ -8653,6 +8959,79 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PpiCalculator,
     })),
   ),
+  ProjectorCalculator: lazyTool(() =>
+    import('@/tools/calculators/projector/ProjectorCalculator').then((mod) => ({
+      default: mod.ProjectorCalculator,
+    })),
+  ),
+  ResolutionScaleCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/resolution-scale/ResolutionScaleCalculator'
+    ).then((mod) => ({
+      default: mod.ResolutionScaleCalculator,
+    })),
+  ),
+  ScreenSizeCalculator: lazyTool(() =>
+    import('@/tools/calculators/screen-size/ScreenSizeCalculator').then(
+      (mod) => ({
+        default: mod.ScreenSizeCalculator,
+      }),
+    ),
+  ),
+  ShutterSpeedCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/shutter-speed/ShutterSpeedCalculator'
+    ).then((mod) => ({
+      default: mod.ShutterSpeedCalculator,
+    })),
+  ),
+  TimeLapseCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/time-lapse/TimeLapseCalculator'
+    ).then((mod) => ({
+      default: mod.TimeLapseCalculator,
+    })),
+  ),
+  TimecodeToFramesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/timecode-to-frames/TimecodeToFramesCalculator'
+    ).then((mod) => ({
+      default: mod.TimecodeToFramesCalculator,
+    })),
+  ),
+  TvMountingHeightCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/tv-mounting-height/TvMountingHeightCalculator'
+    ).then((mod) => ({
+      default: mod.TvMountingHeightCalculator,
+    })),
+  ),
+  TvSizeCalculator: lazyTool(() =>
+    import('@/tools/calculators/tv-size/TvSizeCalculator').then((mod) => ({
+      default: mod.TvSizeCalculator,
+    })),
+  ),
+  VerticalExaggerationCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/vertical-exaggeration/VerticalExaggerationCalculator'
+    ).then((mod) => ({
+      default: mod.VerticalExaggerationCalculator,
+    })),
+  ),
+  VideoFileSizeByFormatCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/video-file-size-by-format/VideoFileSizeByFormatCalculator'
+    ).then((mod) => ({
+      default: mod.VideoFileSizeByFormatCalculator,
+    })),
+  ),
+  VideoFrameSizeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/video-frame-size/VideoFrameSizeCalculator'
+    ).then((mod) => ({
+      default: mod.VideoFrameSizeCalculator,
+    })),
+  ),
   CdCalculator: lazyTool(() =>
     import('@/tools/calculators/cd/CdCalculator').then((mod) => ({
       default: mod.CdCalculator,
@@ -8891,6 +9270,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
     import('@/tools/calculators/gas/GasCalculator').then((mod) => ({
       default: mod.GasCalculator,
     })),
+  ),
+  GasMileageCalculator: lazyTool(() =>
+    import('@/tools/calculators/gas-mileage/GasMileageCalculator').then(
+      (mod) => ({
+        default: mod.GasMileageCalculator,
+      }),
+    ),
   ),
   GasOilRatioCalculator: lazyTool(() =>
     import(
@@ -10491,6 +10877,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  PaperWeightCalculator: lazyTool(() =>
+    import('@/tools/calculators/paper-weight/PaperWeightCalculator').then(
+      (mod) => ({
+        default: mod.PaperWeightCalculator,
+      }),
+    ),
+  ),
   ReverseTextGenerator: lazyTool(() =>
     import('@/tools/calculators/reverse-text/ReverseTextGenerator').then(
       (mod) => ({
@@ -10860,6 +11253,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AgeOnOtherPlanetsCalculator,
     })),
   ),
+  AgeToBirthdayCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/age-to-birthday/AgeToBirthdayCalculator'
+    ).then((mod) => ({
+      default: mod.AgeToBirthdayCalculator,
+    })),
+  ),
   AiJobRiskCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/ai-job-risk/AiJobRiskCalculator'
@@ -10893,6 +11293,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       '@/tools/calculators/aquarium/AquariumCalculator'
     ).then((mod) => ({
       default: mod.AquariumCalculator,
+    })),
+  ),
+  AquariumGlassThicknessCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/aquarium-glass-thickness/AquariumGlassThicknessCalculator'
+    ).then((mod) => ({
+      default: mod.AquariumGlassThicknessCalculator,
     })),
   ),
   BabyAgeCalculator: lazyTool(() =>
@@ -11510,6 +11917,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TimeDurationCalculator,
     })),
   ),
+  TimeInBetweenCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/time-in-between/TimeInBetweenCalculator'
+    ).then((mod) => ({
+      default: mod.TimeInBetweenCalculator,
+    })),
+  ),
   TimeToDecimalCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/time-to-decimal/TimeToDecimalCalculator'
@@ -11689,6 +12103,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       '@/tools/calculators/pizza-tip/PizzaTipCalculator'
     ).then((mod) => ({
       default: mod.PizzaTipCalculator,
+    })),
+  ),
+  TipCalculator: lazyTool(() =>
+    import('@/tools/calculators/tip/TipCalculator').then((mod) => ({
+      default: mod.TipCalculator,
     })),
   ),
   PointBuyCalculator5e: lazyTool(() =>
@@ -12105,6 +12524,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BinaryToTextConverter,
     })),
   ),
+  TextToBinaryConverter: lazyTool(() =>
+    import(
+      '@/tools/calculators/text-to-binary/TextToBinaryConverter'
+    ).then((mod) => ({
+      default: mod.TextToBinaryConverter,
+    })),
+  ),
   CableImpedanceCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/cable-impedance/CableImpedanceCalculator'
@@ -12202,6 +12628,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HexToTextConverter,
     })),
   ),
+  TextToHexadecimalConverter: lazyTool(() =>
+    import(
+      '@/tools/calculators/text-to-hexadecimal/TextToHexadecimalConverter'
+    ).then((mod) => ({
+      default: mod.TextToHexadecimalConverter,
+    })),
+  ),
   ImpedanceMatchingCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/impedance-matching/ImpedanceMatchingCalculator'
@@ -12247,6 +12680,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       '@/tools/calculators/op-amp-gain/OpAmpGainCalculator'
     ).then((mod) => ({
       default: mod.OpAmpGainCalculator,
+    })),
+  ),
+  OscarMarathonCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/oscar-marathon/OscarMarathonCalculator'
+    ).then((mod) => ({
+      default: mod.OscarMarathonCalculator,
     })),
   ),
   ParityBitCalculator: lazyTool(() =>

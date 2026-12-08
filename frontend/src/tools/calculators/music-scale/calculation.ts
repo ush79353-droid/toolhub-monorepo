@@ -210,7 +210,7 @@ export function calculateMusicScale(input: MusicScaleInput): MusicScaleResult {
   const seenDegree = new Map<number, number>();
   const tones: ScaleTone[] = offsets.map((off, i) => {
     const targetPc = mod12(rootPc + off);
-    let degreeNumber = pattern.degrees[i] ?? 0;
+    const degreeNumber = pattern.degrees[i] ?? 0;
     // Blues chromatic passing tones: duplicate degree → chromatic spell
     const seen = seenDegree.get(degreeNumber) ?? 0;
     seenDegree.set(degreeNumber, seen + 1);

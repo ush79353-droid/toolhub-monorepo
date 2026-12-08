@@ -197,7 +197,7 @@ export function shiftsOverlap(shifts: WorkShiftInput[]): boolean {
       shift.endsNextDay
     );
     if (gross == null || gross <= 0) continue;
-    let endAbs = start + gross;
+    const endAbs = start + gross;
     // Normalize to continuous timeline from start
     ranges.push({ start, end: endAbs });
   }

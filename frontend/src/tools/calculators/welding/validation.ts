@@ -65,8 +65,8 @@ export function validateWeldingInput(input: WeldingInput): WeldingValidation {
     const size2 = s2.blank ? null : s2.value;
     const shear = tau.blank ? null : tau.value;
     let lengthMm = L.value;
-    let sizeMm = s.value;
-    let tensileMpa = sig.value;
+    const sizeMm = s.value;
+    const tensileMpa = sig.value;
     let strengthN = P.value;
 
     if (lengthMm != null && sizeMm != null && tensileMpa != null && (edit !== 'strengthN' || P.blank)) {
