@@ -1,3 +1,7 @@
+## 2026-12-08 — College GPA Calculator
+
+Implemented `/tools/college-gpa-calculator` (`CollegeGpaCalculator`, `6af46f18a27d8d1d4e990cf8`, pillar `6af451d5a27d8d1d4e98f9fe`): semester/cumulative credit-weighted GPA; 4.0/4.3/5.0/percent maps; add/remove up to 20 courses; fixtures 42.3/12 → 3.53 and cumulative 3.31; active; **indexable false**.
+
 ## 2026-12-08 — Classroom Spacing Calculator – Coronavirus
 
 Implemented `/tools/classroom-spacing-calculator-coronavirus` (`ClassroomSpacingCoronavirusCalculator`, `6af46f19a27d8d1d4e990e43`): rectangular + staggered triangular desk packing; social distancing as center-to-center with effective edge gap = max(user gap, social − desk); orientation search; live SVG seating diagram; fixtures 8×6 → 12 desks; planning disclaimer; active; **indexable false**.

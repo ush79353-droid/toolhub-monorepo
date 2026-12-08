@@ -322,6 +322,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ClassroomSpacingCoronavirusCalculator,
     })),
   ),
+  CollegeGpaCalculator: lazyTool(() =>
+    import('@/tools/calculators/college-gpa/CollegeGpaCalculator').then(
+      (mod) => ({
+        default: mod.CollegeGpaCalculator,
+      }),
+    ),
+  ),
   DasiCalculator: lazyTool(() =>
     import('@/tools/calculators/dasi/DasiCalculator').then((mod) => ({
       default: mod.DasiCalculator,

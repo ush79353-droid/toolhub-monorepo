@@ -85,6 +85,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/circadian-rhythm/detail'),
   ClassroomSpacingCoronavirusCalculator: () =>
     import('@/tools/calculators/classroom-spacing-coronavirus/detail'),
+  CollegeGpaCalculator: () => import('@/tools/calculators/college-gpa/detail'),
   DasiCalculator: () => import('@/tools/calculators/dasi/detail'),
   DiabetesRiskCalculator: () =>
     import('@/tools/calculators/diabetes-risk/detail'),
