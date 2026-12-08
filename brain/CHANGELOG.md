@@ -1,3 +1,7 @@
+## 2026-12-08 — Voltage Drop Calculator
+
+Implemented `/tools/voltage-drop-calculator` (`VoltageDropCalculator`, `6af46f19a27d8d1d4e990ecd`, pillar null): NEC data (Ch.9 Tables 8/9 R/X), Estimated resistance (IEC 60228 × ASTM B258, X=0), Other custom R/X; DC / single-phase / three-phase formulas; parallel sets; AWG reference table; related Ohms Law + 12V Wire; active; **indexable false**.
+
 ## 2026-12-08 — Weight Calculator
 
 Implemented `/tools/weight-calculator` (`WeightCalculator`, `6af46f19a27d8d1d4e990ee6`, pillar null): from/to mass conversion via kg base; metric + imperial/US-UK + grain/dram/cwt + atomic mass unit + solar mass; swap + presets; Common Weight reference table; short history + metric examples; reuses Weight Converter kg factors; fixture 1 lb → 0.45359237 kg; active; **indexable false**.

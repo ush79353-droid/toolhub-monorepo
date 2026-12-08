@@ -729,6 +729,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/price-per-liter-to-gallon/detail'),
   QuartsToPoundsConverter: () => import('@/tools/calculators/quarts-to-pounds/detail'),
   GallonsToPoundsConverter: () => import('@/tools/calculators/gallons-to-pounds/detail'),
+  VoltageDropCalculator: () => import('@/tools/calculators/voltage-drop/detail'),
   VolumeConversion: () => import('@/tools/calculators/volume-conversion/detail'),
   GramsToOuncesCalculator: () => import('@/tools/calculators/grams-to-ounces/detail'),
   WeightCalculator: () => import('@/tools/calculators/weight-calculator/detail'),

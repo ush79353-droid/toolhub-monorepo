@@ -2844,6 +2844,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GallonsToPoundsConverter,
     })),
   ),
+  VoltageDropCalculator: lazyTool(() =>
+    import('@/tools/calculators/voltage-drop/VoltageDropCalculator').then((mod) => ({
+      default: mod.VoltageDropCalculator,
+    })),
+  ),
   VolumeConversion: lazyTool(() =>
     import('@/tools/calculators/volume-conversion/VolumeConversionCalculator').then((mod) => ({
       default: mod.VolumeConversion,

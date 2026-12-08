@@ -444,6 +444,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PricePerLiterToGallonConverter',
   'QuartsToPoundsConverter',
   'GallonsToPoundsConverter',
+  'VoltageDropCalculator',
   'VolumeConversion',
   'GramsToOuncesCalculator',
   'WeightCalculator',
