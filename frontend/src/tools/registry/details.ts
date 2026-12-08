@@ -734,6 +734,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/mutation-frequency/detail'),
   MutationRateCalculator: () =>
     import('@/tools/calculators/mutation-rate/detail'),
+  Omega3ForDogsCalculator: () =>
+    import('@/tools/calculators/omega-3-for-dogs/detail'),
   FeetToInchesCalculator: () => import('@/tools/calculators/feet-to-inches/detail'),
   AcresToSquareMilesCalculator: () => import('@/tools/calculators/acres-to-square-miles/detail'),
   HeightInInchesCalculator: () => import('@/tools/calculators/height-in-inches/detail'),
