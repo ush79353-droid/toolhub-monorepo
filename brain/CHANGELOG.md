@@ -1,3 +1,7 @@
+## 2026-12-08 — Time Zone Calculator
+
+Implemented `/tools/time-zone-calculator` (`TimeZoneCalculator`, `6af46f18a27d8d1d4e990d54`, pillar null): date/time From→To IANA conversion via shared `time-zones` Intl engine; date-specific UTC offsets; DST spring gap + fall fold (Earlier/Later); searchable zone list (`Intl.supportedValuesOf`); swap/clear; world/US/DST schematic SVG maps; accurate DST disclaimer; related Time + Date calculators; active; **indexable false**.
+
 ## 2026-12-08 — Square Footage Calculator
 
 Implemented `/tools/square-footage-calculator` (`SquareFootageCalculator`, `6af46f19a27d8d1d4e990e9e`, pillar null): nine independent shape panels (rectangle, border, circle, ring, Heron triangle, base×height triangle, trapezoid, sector, parallelogram); length/area unit conversion; quantity + optional price; SVG diagrams; reference + cost education; fixtures 30×20→600 m², border 184 m², triangle 300 m², trapezoid 750 m²; active; **indexable false**.

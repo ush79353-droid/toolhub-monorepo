@@ -803,6 +803,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   UnixTimeConverter: () => import('@/tools/calculators/unix-time/detail'),
   MbpsCalculator: () => import('@/tools/calculators/mbps/detail'),
   MilitaryTimeConverter: () => import('@/tools/calculators/military-time/detail'),
+  TimeZoneCalculator: () => import('@/tools/calculators/time-zone/detail'),
   TimeZonesConverter: () => import('@/tools/calculators/time-zones/detail'),
   MinutesToHoursConverter: () => import('@/tools/calculators/minutes-to-hours/detail'),
   YearsToDecadesCalculator: () => import('@/tools/calculators/years-to-decades/detail'),

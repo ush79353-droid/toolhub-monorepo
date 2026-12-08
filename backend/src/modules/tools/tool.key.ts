@@ -507,6 +507,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'UnixTimeConverter',
   'MbpsCalculator',
   'MilitaryTimeConverter',
+  'TimeZoneCalculator',
   'TimeZonesConverter',
   'MinutesToHoursConverter',
   'YearsToDecadesCalculator',

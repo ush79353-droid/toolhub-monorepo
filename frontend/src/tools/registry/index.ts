@@ -3175,6 +3175,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MilitaryTimeConverter,
     })),
   ),
+  TimeZoneCalculator: lazyTool(() =>
+    import('@/tools/calculators/time-zone/TimeZoneCalculator').then((mod) => ({
+      default: mod.TimeZoneCalculator,
+    })),
+  ),
   TimeZonesConverter: lazyTool(() =>
     import('@/tools/calculators/time-zones/TimeZonesConverter').then((mod) => ({
       default: mod.TimeZonesConverter,
