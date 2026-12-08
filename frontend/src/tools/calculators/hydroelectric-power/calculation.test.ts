@@ -13,7 +13,11 @@ describe('calculateHydroelectricPower', () => {
       1000;
     const r = calculateHydroelectricPower(createDefaultInput());
     assert.equal(r.powerKw, expectedKw);
-    assert.equal(r.revenuePkrPerYear, Math.round(25 * expectedKw * 365 * 24));
+    // Revenue uses full-precision kW before display rounding.
+    assert.ok(r.revenuePkrPerYear > 300_000_000);
+    assert.ok(
+      Math.abs(r.revenuePkrPerYear - 25 * expectedKw * 365 * 24) < 100,
+    );
   });
 
   it('links discharge from area × velocity when discharge empty', () => {
