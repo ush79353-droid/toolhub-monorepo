@@ -1,3 +1,4 @@
+> **2026-12-08 Ohms Law Calculator:** `OhmsLawCalculator` / `ohms-law-calculator` (`6af46f19…0ecb`) active + developed; **indexable false**; any-two of V/I/R/P; SI units + formula wheel; pillar null.
 > **2026-12-08 Resistor Calculator:** `ResistorCalculator` / `resistor-calculator` (`6af46f19…0ecc`) active + developed; **indexable false**; color code 3–6 band + series/parallel + conductor R=L/(σ·A); pillar null.
 > **2026-12-08 Dew Point Calculator:** `DewPointCalculator` / `dew-point-calculator` (`6af46f19…0ea4`) active + developed; **indexable false**; Magnus three-variable T/RH/Td; pillar null.
 > **2026-12-08 Heat Index Calculator:** `HeatIndexCalculator` / `heat-index-calculator` (`6af46f19…0ea6`) active + developed; **indexable false**; NOAA Rothfusz + Magnus dew-point RH; pillar null.

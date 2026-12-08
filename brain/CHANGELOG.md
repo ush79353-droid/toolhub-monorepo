@@ -1,3 +1,7 @@
+## 2026-12-08 — Ohms Law Calculator
+
+Implemented `/tools/ohms-law-calculator` (`OhmsLawCalculator`, `6af46f19a27d8d1d4e990ecb`, pillar null): enter any two of V/I/R/P; six combinations; SI unit conversion; circuit SVG + interactive formula wheel; fixtures 110V·0.2A→550Ω·22W and five other pairs; related Resistor Calculator link; active; **indexable false**.
+
 ## 2026-12-08 — Resistor Calculator
 
 Implemented `/tools/resistor-calculator` (`ResistorCalculator`, `6af46f19a27d8d1d4e990ecc`, pillar null): IEC color code (3–6 band) with live band illustration; parallel reciprocal + series sum networks; round-conductor R=L/(σ·A) with material σ presets; independent clear state; fixtures brown-black-red-gold→1kΩ±5%, parallel 10/20/30→≈5.4545Ω, series→60Ω; active; **indexable false**.

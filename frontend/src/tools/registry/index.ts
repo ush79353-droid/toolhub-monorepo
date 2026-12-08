@@ -443,6 +443,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ResistorCalculator,
     })),
   ),
+  OhmsLawCalculator: lazyTool(() =>
+    import('@/tools/calculators/ohms-law/OhmsLawCalculator').then((mod) => ({
+      default: mod.OhmsLawCalculator,
+    })),
+  ),
   GpaCalculator: lazyTool(() =>
     import('@/tools/calculators/gpa/GpaCalculator').then((mod) => ({
       default: mod.GpaCalculator,
