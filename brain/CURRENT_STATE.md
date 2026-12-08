@@ -76,6 +76,8 @@
 > **2026-12-07 Air Changes per Hour:** `AirChangesPerHourCalculator` / `air-changes-per-hour-calculator` (`6af46f16a27d8d1d4e990a60`). ACH=Q/V; CFM×60/(A×H); tests 6/6; active; indexable false. Pending 68.
 > **2026-12-07 AC Tonnage Calculator:** `AcTonnageCalculator` / `ac-tonnage-calculator` (`6af46f16a27d8d1d4e990a5f`). ENERGY STAR quick + simplified Manual J; Omni fixtures 0.97/0.41 TR; tests 10/10; active; indexable false. Construction Pending batch 70→69.
 
+> **2026-12-08 IELTS Score Calculator:** `/tools/ielts-score-calculator` (`IeltsScoreCalculator`, catalog `6af46f19a27d8d1d4e990e46`, pillar null). Academic/GT; L/R raw→band; W/S direct or criteria; official .25/.75 overall rounding; **indexable false**. Fixtures 7.5/7/6.5/7→7.0; 6.125→6.0; 6.25→6.5; 6.75→7.0.
+
 > **2026-12-08 High School GPA Calculator:** `/tools/high-school-gpa-calculator` (`HighSchoolGpaCalculator`, catalog `6af46f18a27d8d1d4e990cfa`, pillar GPA `6af451d5a27d8d1d4e98f9fe`). Unweighted/weighted/custom; Honors+0.5 AP/IB+1.0; **indexable false**. Fixtures A/B/C→3.00; 4×3+3×1→3.75; AP A + B → weighted 4.00.
 
 > **2026-12-08 GWA Calculator:** `/tools/gwa-calculator-general-weighted-average` (`GwaCalculator`, catalog `6af46f19a27d8d1d4e990e45`, pillar null). Σ(G×U)/Σ(U); 1.00–5.00 / percent / letter systems; **indexable false**. Fixtures 14/8→1.75; equal units 2.00; 4+2 units → 1.33.

@@ -431,6 +431,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HighSchoolGpaCalculator,
     })),
   ),
+  IeltsScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/ielts-score/IeltsScoreCalculator').then(
+      (mod) => ({
+        default: mod.IeltsScoreCalculator,
+      }),
+    ),
+  ),
   FreeTestosteroneCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/free-testosterone/FreeTestosteroneCalculator'

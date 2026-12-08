@@ -1,3 +1,7 @@
+## 2026-12-08 — IELTS Score Calculator
+
+Implemented `/tools/ielts-score-calculator` (`IeltsScoreCalculator`, `6af46f19a27d8d1d4e990e46`, pillar null): Academic/General Training; Listening + Academic/GT Reading raw→band tables; Writing/Speaking direct or criteria (Task 2 = 2/3); overall (L+R+W+S)/4 with official .25/.75 rounding; band descriptors; fixtures 7.5/7/6.5/7→7.0, 6.125→6.0, 6.25→6.5, 6.75→7.0; active; **indexable false**.
+
 ## 2026-12-08 — High School GPA Calculator
 
 Implemented `/tools/high-school-gpa-calculator` (`HighSchoolGpaCalculator`, `6af46f18a27d8d1d4e990cfa`, pillar `6af451d5a27d8d1d4e98f9fe`): unweighted/weighted/custom methods; 4.0/4.3/percent/custom scales; Regular/Honors/AP/IB/Custom types with configurable bonuses (defaults +0.5/+1.0); never applies bonuses in unweighted mode; fixtures A/B/C→3.00, credits 3.75, weighted AP 4.00; active; **indexable false**.

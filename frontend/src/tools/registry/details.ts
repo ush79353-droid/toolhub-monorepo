@@ -114,6 +114,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   GwaCalculator: () => import('@/tools/calculators/gwa/detail'),
   HighSchoolGpaCalculator: () =>
     import('@/tools/calculators/high-school-gpa/detail'),
+  IeltsScoreCalculator: () => import('@/tools/calculators/ielts-score/detail'),
   GlycemicIndexCalculator: () =>
     import('@/tools/calculators/glycemic-index/detail'),
   GlycemicLoadCalculator: () =>
