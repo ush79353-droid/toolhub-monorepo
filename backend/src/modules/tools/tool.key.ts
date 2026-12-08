@@ -84,6 +84,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'GpaCalculatorPakistan',
   'GradeCalculator',
   'GradeCurveCalculator',
+  'SemesterGradeCalculator',
   'GraduationYearCalculator',
   'GwaCalculator',
   'HighSchoolGpaCalculator',

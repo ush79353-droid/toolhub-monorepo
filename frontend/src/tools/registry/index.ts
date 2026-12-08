@@ -388,6 +388,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  SemesterGradeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/semester-grade/SemesterGradeCalculator'
+    ).then((mod) => ({
+      default: mod.SemesterGradeCalculator,
+    })),
+  ),
   GpaCalculator: lazyTool(() =>
     import('@/tools/calculators/gpa/GpaCalculator').then((mod) => ({
       default: mod.GpaCalculator,

@@ -109,6 +109,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   GradeCalculator: () => import('@/tools/calculators/grade/detail'),
   GradeCurveCalculator: () =>
     import('@/tools/calculators/grade-curve/detail'),
+  SemesterGradeCalculator: () =>
+    import('@/tools/calculators/semester-grade/detail'),
   GraduationYearCalculator: () =>
     import('@/tools/calculators/graduation-year/detail'),
   GwaCalculator: () => import('@/tools/calculators/gwa/detail'),

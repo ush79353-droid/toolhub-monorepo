@@ -1,3 +1,7 @@
+## 2026-12-08 — Semester Grade Calculator
+
+Implemented `/tools/semester-grade-calculator` (`SemesterGradeCalculator`, `6af46f18a27d8d1d4e990ce5`, pillar `6af451d4a27d8d1d4e98f9fa`): weighted Q1+Q2+final with custom weights totaling 100%; required-final estimator; unachievable/already-secured messaging; fixtures 85/90/80→86%, 80/85/90→84%, weights 110% rejected; active; **indexable false**.
+
 ## 2026-12-08 — PTE Score Calculator
 
 Implemented `/tools/pte-score-calculator` (`PteScoreCalculator`, `6af46f19a27d8d1d4e990e49`, pillar null): interpret official PTE Academic overall 10–90; Pearson July 2025 IELTS concordance; CEFR Score Guide alignment; TOEFL iBT only via CEFR-bridged 2017 appendix (no invented direct conversion); Academic≠Core; fixtures 10/90 bounds, 65→B2/IELTS 7.0, decimals, reset/share; active; **indexable false**.
