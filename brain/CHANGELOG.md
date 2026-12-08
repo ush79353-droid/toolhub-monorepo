@@ -1,4 +1,8 @@
-﻿## 2026-12-08 — Trihybrid Cross Punnett Square Calculator
+﻿## 2026-12-08 — Turtle Tank Size Calculator
+
+Tank volume (`TurtleTankCalculator`, `6af46f16a27d8d1d4e9909fd`): Omni 10 gal/inch shell; L output. Tests 3/3; active; **indexable false**. Local commits only.
+
+## 2026-12-08 — Trihybrid Cross Punnett Square Calculator
 
 Trihybrid Punnett (`TrihybridCrossCalculator`, `6af46f16a27d8d1d4e9909f3`): 8×8 independent assortment; AaBbCc → 27 genotypes. Tests 3/3; active; **indexable false**. Local commits only.
 

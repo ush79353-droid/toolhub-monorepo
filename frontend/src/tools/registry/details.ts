@@ -2423,6 +2423,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   TreeValueCalculator: () => import('@/tools/calculators/tree-value/detail'),
   TrihybridCrossCalculator: () =>
     import('@/tools/calculators/trihybrid-cross/detail'),
+  TurtleTankCalculator: () => import('@/tools/calculators/turtle-tank/detail'),
   TripleDiscountCalculator: () =>
     import('@/tools/calculators/triple-discount/detail'),
   TurboSizeCalculator: () => import('@/tools/calculators/turbo-size/detail'),

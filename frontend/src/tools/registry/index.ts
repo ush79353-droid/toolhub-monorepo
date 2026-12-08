@@ -9069,6 +9069,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TrihybridCrossCalculator,
     })),
   ),
+  TurtleTankCalculator: lazyTool(() =>
+    import('@/tools/calculators/turtle-tank/TurtleTankCalculator').then(
+      (mod) => ({
+        default: mod.TurtleTankCalculator,
+      }),
+    ),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'
