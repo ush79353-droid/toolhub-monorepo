@@ -8103,6 +8103,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TvMountingHeightCalculator,
     })),
   ),
+  TvSizeCalculator: lazyTool(() =>
+    import('@/tools/calculators/tv-size/TvSizeCalculator').then((mod) => ({
+      default: mod.TvSizeCalculator,
+    })),
+  ),
   CdCalculator: lazyTool(() =>
     import('@/tools/calculators/cd/CdCalculator').then((mod) => ({
       default: mod.CdCalculator,

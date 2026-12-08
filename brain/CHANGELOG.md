@@ -1,3 +1,7 @@
+## 2026-12-08 — TV Size Calculator
+
+Implemented `/tools/tv-size-calculator` (`TvSizeCalculator`, `6af46f19a27d8d1d4e990e1f`): resolution presets 480p–8K; aspect 4:3/16:9/21:9/32:9; W/H; Dopt; Dmin at 1′ acuity; PPI; optional width/angle panel; original SVGs; fixture 45″ 1080p → W≈99.6 cm · Dopt≈1.86 m · PPI≈48.9; active; **indexable false**.
+
 ## 2026-12-08 — TV Mounting Height Calculator
 
 Implemented `/tools/tv-mounting-height-calculator` (`TvMountingHeightCalculator`, `6af46f19a27d8d1d4e990e1e`): 16:9 W/H from diagonal; D=W/(2 tan(θ/2)); TVH=WH+D·tan(θ); Hv=H·cos(β); optimal/custom distance; original SVG diagram; fixtures ~2.315 m / ~1.972 m; active; **indexable false**.
