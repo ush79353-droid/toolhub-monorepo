@@ -1,3 +1,7 @@
+## 2026-12-08 — TV Mounting Height Calculator
+
+Implemented `/tools/tv-mounting-height-calculator` (`TvMountingHeightCalculator`, `6af46f19a27d8d1d4e990e1e`): 16:9 W/H from diagonal; D=W/(2 tan(θ/2)); TVH=WH+D·tan(θ); Hv=H·cos(β); optimal/custom distance; original SVG diagram; fixtures ~2.315 m / ~1.972 m; active; **indexable false**.
+
 ## 2026-12-08 — Time Lapse Calculator
 
 Implemented `/tools/time-lapse-calculator` (`TimeLapseCalculator`, `6af46f19a27d8d1d4e990e1c`): clip/recording/FPS/image size → P=⌈D×FPS⌉, I=R/P, memory P×size (binary 1024); six-field UI; short ADR-028 guide; fixtures 720/2.5 s/~3.52 GB; active; **indexable false**.

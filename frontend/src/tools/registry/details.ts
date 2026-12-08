@@ -2161,6 +2161,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   TimeLapseCalculator: () => import('@/tools/calculators/time-lapse/detail'),
   TimecodeToFramesCalculator: () =>
     import('@/tools/calculators/timecode-to-frames/detail'),
+  TvMountingHeightCalculator: () =>
+    import('@/tools/calculators/tv-mounting-height/detail'),
   CdCalculator: () => import('@/tools/calculators/cd/detail'),
   CapitalGainsYieldCalculator: () =>
     import('@/tools/calculators/capital-gains-yield/detail'),

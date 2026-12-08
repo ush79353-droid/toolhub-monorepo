@@ -8096,6 +8096,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TimecodeToFramesCalculator,
     })),
   ),
+  TvMountingHeightCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/tv-mounting-height/TvMountingHeightCalculator'
+    ).then((mod) => ({
+      default: mod.TvMountingHeightCalculator,
+    })),
+  ),
   CdCalculator: lazyTool(() =>
     import('@/tools/calculators/cd/CdCalculator').then((mod) => ({
       default: mod.CdCalculator,
