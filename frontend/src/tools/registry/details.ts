@@ -711,6 +711,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/guinea-pig-age/detail'),
   GuineaPigPregnancyCalculator: () =>
     import('@/tools/calculators/guinea-pig-pregnancy/detail'),
+  HamsterAgeCalculator: () => import('@/tools/calculators/hamster-age/detail'),
   FeetToInchesCalculator: () => import('@/tools/calculators/feet-to-inches/detail'),
   AcresToSquareMilesCalculator: () => import('@/tools/calculators/acres-to-square-miles/detail'),
   HeightInInchesCalculator: () => import('@/tools/calculators/height-in-inches/detail'),

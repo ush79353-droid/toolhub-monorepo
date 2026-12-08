@@ -411,6 +411,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'GrainConversionCalculator',
   'GuineaPigAgeCalculator',
   'GuineaPigPregnancyCalculator',
+  'HamsterAgeCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',

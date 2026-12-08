@@ -2705,6 +2705,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GuineaPigPregnancyCalculator,
     })),
   ),
+  HamsterAgeCalculator: lazyTool(() =>
+    import('@/tools/calculators/hamster-age/HamsterAgeCalculator').then(
+      (mod) => ({
+        default: mod.HamsterAgeCalculator,
+      }),
+    ),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
