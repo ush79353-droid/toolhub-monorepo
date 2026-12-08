@@ -106,6 +106,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   GpaCalculator: () => import('@/tools/calculators/gpa/detail'),
   GpaCalculatorPakistan: () =>
     import('@/tools/calculators/gpa-pakistan/detail'),
+  GradeCalculator: () => import('@/tools/calculators/grade/detail'),
   GlycemicIndexCalculator: () =>
     import('@/tools/calculators/glycemic-index/detail'),
   GlycemicLoadCalculator: () =>

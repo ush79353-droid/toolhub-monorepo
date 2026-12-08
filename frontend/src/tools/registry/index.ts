@@ -400,6 +400,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GpaPakistanCalculator,
     })),
   ),
+  GradeCalculator: lazyTool(() =>
+    import('@/tools/calculators/grade/GradeCalculator').then((mod) => ({
+      default: mod.GradeCalculator,
+    })),
+  ),
   FreeTestosteroneCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/free-testosterone/FreeTestosteroneCalculator'

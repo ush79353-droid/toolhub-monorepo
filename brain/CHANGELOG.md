@@ -1,3 +1,7 @@
+## 2026-12-08 — Grade Calculator
+
+Implemented `/tools/grade-calculator` (`GradeCalculator`, `6af46f18a27d8d1d4e990ce2`, pillar `6af451d4a27d8d1d4e98f9fa`): percentage/weighted/points/letter/grade-points/target modes; custom letter bands & GP map; no silent weight renormalization; fixtures 85%, 88.25%, target 105%; active; **indexable false**.
+
 ## 2026-12-08 — GPA Calculator Pakistan
 
 Implemented `/tools/gpa-calculator-pakistan` (`GpaCalculatorPakistan`, `6af46f18a27d8d1d4e990cf9`, pillar `6af451d5a27d8d1d4e98f9fe`): illustrative 4.0/5.0/university maps; semester GPA + CGPA; compact course grid; proportional % estimate (not HEC); fixtures 42.7/12→3.56, CGPA 3.32; active; **indexable false**.
