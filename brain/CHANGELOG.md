@@ -1,6 +1,6 @@
 ## 2026-12-08 — AP® World Calculator
 
-Implemented `/tools/ap-world-calculator` (`ApWorldCalculator`, `6af46f19a27d8d1d4e990e42`, pillar null): Section I MCQ 0–55 + SAQ×3 (0–3) and Section II DBQ 0–7 + LEQ 0–6; weights 40/20/25/15 → composite 0–100 (display 2 dp) → illustrative configurable AP 1–5 boundaries; score distribution / conversion / nine-unit tables + FAQs; related AP Lang/Bio + GPA/grade/percentage; fixture MCQ 42 + SAQ 7 + DBQ 5 + LEQ 4 → 73.96 → AP 3; FE/BE registered; **Mongo assign blocked** (Atlas timeout) so `isDeveloped` remains false until retry; **indexable false**.
+Implemented `/tools/ap-world-calculator` (`ApWorldCalculator`, `6af46f19a27d8d1d4e990e42`, pillar null): Section I MCQ 0–55 + SAQ×3 (0–3) and Section II DBQ 0–7 + LEQ 0–6; weights 40/20/25/15 → composite 0–100 (display 2 dp) → illustrative configurable AP 1–5 boundaries; score distribution / conversion / nine-unit tables + FAQs; related AP Lang/Bio + GPA/grade/percentage; fixture MCQ 42 + SAQ 7 + DBQ 5 + LEQ 4 → 73.96 → AP 3; active; **indexable false**.
 
 ## 2026-12-08 — Paper Weight Calculator
 

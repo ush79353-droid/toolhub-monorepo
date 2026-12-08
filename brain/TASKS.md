@@ -1,5 +1,5 @@
 
-- [x] **AP® World Calculator:** UI + weighted MCQ/SAQ/DBQ/LEQ engine/tests + FE/BE registry (`6af46f19…0e42`, pillar null, indexable false). Configurable AP boundaries; distribution/units/FAQ. **Pending:** re-run `tool:assign` when Atlas accepts connections (`isDeveloped` still false).
+- [x] **AP® World Calculator:** UI + weighted MCQ/SAQ/DBQ/LEQ engine/tests + registry + Mongo assign/activate (`6af46f19…0e42`, pillar null, indexable false). Configurable AP boundaries; distribution/units/FAQ; related AP Lang/Bio + GPA/grade tools.
 - [x] **Paper Weight Calculator:** UI + GSM/basis engine/tests + registry + Mongo assign/activate (`6af46f19…0e59`, pillar null, indexable false). Sizes + custom dims; chart/tables; related Density/Weight/Measurement/Volume.
 - [x] **Tip Calculator:** UI + standard/shared engines/tests + registry + Mongo assign/activate (`6af46f19…0e80`, pillar null, indexable false). Dual calculators; USD denomination; map + tips table; related Percentage/Discount/Sales Tax/VAT.
 - [x] **GDP Calculator:** UI + expenditure engine/tests + registry + Mongo assign/activate (`6af46f19…0e91`, pillar null, indexable false). C+I+G+(X−M); denomination currency; magnitudes; related Deflator/Tax/Phillips/Money Supply.
