@@ -11713,6 +11713,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.OpAmpGainCalculator,
     })),
   ),
+  OscarMarathonCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/oscar-marathon/OscarMarathonCalculator'
+    ).then((mod) => ({
+      default: mod.OscarMarathonCalculator,
+    })),
+  ),
   ParityBitCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/parity-bit/ParityBitCalculator'

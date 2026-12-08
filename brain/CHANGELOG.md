@@ -1,3 +1,7 @@
+## 2026-12-08 — Oscar Marathon Calculator
+
+Implemented `/tools/oscar-marathon-calculator` (`OscarMarathonCalculator`, `6af46f19a27d8d1d4e990da7`, pillar null): accordion marathon/viewing preferences; curated Academy Award–winning film catalog with commonly cited theatrical runtimes; search/category filter; between-movie + meal breaks; whole-film day packing schedule; share/reset; Star Wars marathon UX pattern adapted without SW content; fixture 360 min films + 30 min breaks → 390 min / 2 days @ 195; active; **indexable false**.
+
 ## 2026-12-08 — Mileage Calculator
 
 Implemented `/tools/mileage-calculator` (`MileageCalculator`, `6af46f19a27d8d1d4e990dd0`, pillar null): From/To Nominatim autocomplete + OSRM driving routes through server-only Next routes `/api/mileage/geocode` and `/api/mileage/route` (optional `OSRM_BASE_URL`); meters→mi/km and duration formatting; swap/clear; alternative routes; SVG route geometry (no new map SDK); related Gas Mileage / Fuel Cost; conversion fixtures 1609.344 m = 1 mi; active; **indexable false**.

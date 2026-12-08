@@ -1913,6 +1913,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'MirrorTextGenerator',
   'NumbersToLettersConverter',
   'OpAmpGainCalculator',
+  'OscarMarathonCalculator',
   'ParityBitCalculator',
   'PasswordEntropyCalculator',
   'PcbImpedanceCalculator',

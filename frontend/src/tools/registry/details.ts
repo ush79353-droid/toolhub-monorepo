@@ -3118,6 +3118,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/numbers-to-letters/detail'),
   OpAmpGainCalculator: () =>
     import('@/tools/calculators/op-amp-gain/detail'),
+  OscarMarathonCalculator: () =>
+    import('@/tools/calculators/oscar-marathon/detail'),
   ParityBitCalculator: () =>
     import('@/tools/calculators/parity-bit/detail'),
   PasswordEntropyCalculator: () =>

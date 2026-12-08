@@ -1,4 +1,5 @@
 
+- [x] **Oscar Marathon Calculator:** UI + winners catalog + schedule engine/tests + registry + Mongo assign/activate (`6af46f19…0da7`, pillar null, indexable false). Accordion prefs; search/filter; breaks/meals; day packing; related Star Wars Marathon/Time/Hours/Sleep.
 - [x] **Mileage Calculator:** UI + Nominatim/OSRM API routes + conversion tests + registry + Mongo assign/activate (`6af46f19…0dd0`, pillar null, indexable false). Autocomplete, driving mi/km/time, SVG route, swap/clear; related Gas Mileage/Fuel Cost.
 - [x] **Height Calculator:** UI + mid-parental/converter engines/tests + registry + Mongo assign/activate (`6af46f19…0df5`, pillar null, indexable false). Child + parents-only + converter; US/Metric/Other; related Ideal Weight/Weight Converter/Age/Height Percentile/BMI Kids.
 - [x] **AP® World Calculator:** UI + weighted MCQ/SAQ/DBQ/LEQ engine/tests + registry + Mongo assign/activate (`6af46f19…0e42`, pillar null, indexable false). Configurable AP boundaries; distribution/units/FAQ; related AP Lang/Bio + GPA/grade tools.
