@@ -32,6 +32,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AcftCalculator,
     })),
   ),
+  ActScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/act-score/ActScoreCalculator').then((mod) => ({
+      default: mod.ActScoreCalculator,
+    })),
+  ),
   AftCalculator: lazyTool(() =>
     import('@/tools/calculators/aft/AftCalculator').then((mod) => ({
       default: mod.AftCalculator,

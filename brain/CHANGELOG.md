@@ -1,3 +1,7 @@
+## 2026-12-08 — ACT Score Calculator
+
+Implemented `/tools/act-score-calculator` (`ActScoreCalculator`, `6af46f19a27d8d1d4e990e3e`): four classic raw dropdowns (E0–75, M0–60, R0–40, S0–40); section-specific illustrative raw→scaled tables; composite = round((E+M+R+S)/4); estimate disclaimer; English raw 45 → 21; scaled 30/28/32/30 → 30; active; **indexable false**.
+
 ## 2026-12-08 — Video Frame Size Calculator
 
 Implemented `/tools/video-frame-size-calculator` (`VideoFrameSizeCalculator`, `6af46f19a27d8d1d4e990e22`): uncompressed FrameBytes=W×H×CD/8; VideoBytes=Frame×FPS×Duration; expandable resolution/characteristics; KB/KiB/MB/MiB + GB/GiB; fixtures 1920×1080×24 → 6,220,800 B / 1 min @24 → 8,957,952,000 B; active; **indexable false**.

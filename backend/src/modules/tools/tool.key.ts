@@ -4,6 +4,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'A1cHemoglobinCalculator',
   'AcTonnageCalculator',
   'AcftCalculator',
+  'ActScoreCalculator',
   'AftCalculator',
   'AhiCalculator',
   'AirChangesPerHourCalculator',
