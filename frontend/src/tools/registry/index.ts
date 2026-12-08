@@ -9237,6 +9237,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.KayaIdentityCalculator,
     })),
   ),
+  MeatFootprintCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/meat-footprint/MeatFootprintCalculator'
+    ).then((mod) => ({
+      default: mod.MeatFootprintCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'
