@@ -40,6 +40,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/ap-chem-score/detail'),
   ApLangScoreCalculator: () =>
     import('@/tools/calculators/ap-lang-score/detail'),
+  ApWorldCalculator: () => import('@/tools/calculators/ap-world/detail'),
   ApgarScoreCalculator: () =>
     import('@/tools/calculators/apgar-score/detail'),
   ApftCalculator: () => import('@/tools/calculators/apft/detail'),

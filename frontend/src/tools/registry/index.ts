@@ -152,6 +152,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  ApWorldCalculator: lazyTool(() =>
+    import('@/tools/calculators/ap-world/ApWorldCalculator').then((mod) => ({
+      default: mod.ApWorldCalculator,
+    })),
+  ),
   ApgarScoreCalculator: lazyTool(() =>
     import('@/tools/calculators/apgar-score/ApgarScoreCalculator').then(
       (mod) => ({
