@@ -1,3 +1,7 @@
+## 2026-12-08 — Projector Calculator
+
+Implemented `/tools/projector-calculator` (`ProjectorCalculator`, `6af46f19a27d8d1d4e990e17`): screen dims from diagonal/AR/resolution; THX≈36° / SMPTE≈30° / custom seating; brightness fL & cd/m²; throw ratio↔distance↔width; offset %; collapsible UI + guide/FAQs; fixtures pass; active; **indexable false**.
+
 ## 2026-12-08 — Acres Per Hour Calculator activated
 
 Mongo `tool:assign --set-active` succeeded via direct Atlas hosts workaround (Node `mongodb+srv` SRV still `querySrv EBADRESP`). Catalog `6af46f16a27d8d1d4e99099c`: `componentKey=AcresPerHourCalculator`, `isDeveloped/isActive true`, **indexable false**, embed on. Search/home should list the tool when frontend hits live catalog.

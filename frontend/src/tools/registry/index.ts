@@ -8056,6 +8056,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PpiCalculator,
     })),
   ),
+  ProjectorCalculator: lazyTool(() =>
+    import('@/tools/calculators/projector/ProjectorCalculator').then((mod) => ({
+      default: mod.ProjectorCalculator,
+    })),
+  ),
   CdCalculator: lazyTool(() =>
     import('@/tools/calculators/cd/CdCalculator').then((mod) => ({
       default: mod.CdCalculator,
