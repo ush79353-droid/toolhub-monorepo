@@ -1,3 +1,7 @@
+## 2026-12-08 — Resistor Calculator
+
+Implemented `/tools/resistor-calculator` (`ResistorCalculator`, `6af46f19a27d8d1d4e990ecc`, pillar null): IEC color code (3–6 band) with live band illustration; parallel reciprocal + series sum networks; round-conductor R=L/(σ·A) with material σ presets; independent clear state; fixtures brown-black-red-gold→1kΩ±5%, parallel 10/20/30→≈5.4545Ω, series→60Ω; active; **indexable false**.
+
 ## 2026-12-08 — Dew Point Calculator
 
 Implemented `/tools/dew-point-calculator` (`DewPointCalculator`, `6af46f19a27d8d1d4e990ea4`, pillar null): Magnus–Tetens three-variable solve (T+RH→Td, T+Td→RH, RH+Td→T); °C/°F; exactly-two-fields detection; fixture 20°C/65%→≈13.2°C; active; **indexable false**.

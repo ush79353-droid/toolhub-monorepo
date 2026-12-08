@@ -122,6 +122,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   HeatIndexCalculator: () =>
     import('@/tools/calculators/heat-index/detail'),
   DewPointCalculator: () => import('@/tools/calculators/dew-point/detail'),
+  ResistorCalculator: () => import('@/tools/calculators/resistor/detail'),
   GraduationYearCalculator: () =>
     import('@/tools/calculators/graduation-year/detail'),
   GwaCalculator: () => import('@/tools/calculators/gwa/detail'),

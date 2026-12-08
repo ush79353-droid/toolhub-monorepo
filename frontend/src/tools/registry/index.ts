@@ -438,6 +438,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DewPointCalculator,
     })),
   ),
+  ResistorCalculator: lazyTool(() =>
+    import('@/tools/calculators/resistor/ResistorCalculator').then((mod) => ({
+      default: mod.ResistorCalculator,
+    })),
+  ),
   GpaCalculator: lazyTool(() =>
     import('@/tools/calculators/gpa/GpaCalculator').then((mod) => ({
       default: mod.GpaCalculator,

@@ -1,4 +1,5 @@
 
+- [x] **Resistor Calculator:** UI + color-code/series/parallel/conductor engines/tests + registry + Mongo assign/activate (`6af46f19…0ecc`, pillar null, indexable false). IEC bands 3–6; R=L/(σ·A).
 - [x] **Dew Point Calculator:** UI + Magnus three-variable engine/tests + registry + Mongo assign/activate (`6af46f19…0ea4`, pillar null, indexable false). T/RH/Td solve-any-two.
 - [x] **Heat Index Calculator:** UI + NOAA engine/tests + chart + registry + Mongo assign/activate (`6af46f19…0ea6`, pillar null, indexable false). RH + dew-point modes.
 - [x] **BTU Calculator:** UI + dual engines/tests + registry + Mongo assign/activate (`6af46f19…0ec8`, pillar null, indexable false). AC sizing + general volume/ΔT estimators.
