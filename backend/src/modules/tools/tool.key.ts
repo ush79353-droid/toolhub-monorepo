@@ -90,6 +90,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'IeltsScoreCalculator',
   'ImpactFactorCalculator',
   'MiddleSchoolGpaCalculator',
+  'PteScoreCalculator',
   'GlycemicIndexCalculator',
   'GlycemicLoadCalculator',
   'HomaIrCalculator',

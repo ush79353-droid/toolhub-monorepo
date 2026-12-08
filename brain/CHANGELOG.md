@@ -1,3 +1,7 @@
+## 2026-12-08 — PTE Score Calculator
+
+Implemented `/tools/pte-score-calculator` (`PteScoreCalculator`, `6af46f19a27d8d1d4e990e49`, pillar null): interpret official PTE Academic overall 10–90; Pearson July 2025 IELTS concordance; CEFR Score Guide alignment; TOEFL iBT only via CEFR-bridged 2017 appendix (no invented direct conversion); Academic≠Core; fixtures 10/90 bounds, 65→B2/IELTS 7.0, decimals, reset/share; active; **indexable false**.
+
 ## 2026-12-08 — Middle School GPA Calculator
 
 Implemented `/tools/middle-school-gpa-calculator` (`MiddleSchoolGpaCalculator`, `6af46f18a27d8d1d4e990cfb`, pillar `6af451d5a27d8d1d4e98f9fe`): default A+=4.3 scale + 4.0/custom; unweighted ΣGP/n and credit-weighted Σ(GP×CR)/ΣCR; optional cumulative; advanced accordion; dynamic courses ≤20; fixtures unweighted/weighted 3.40, cumulative 3.10; active; **indexable false**.
