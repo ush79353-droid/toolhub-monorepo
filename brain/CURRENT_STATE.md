@@ -1,4 +1,5 @@
-﻿> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: Turtle Tank. Issued=5. **Pending ~40**. Local commits only — no push.
+﻿> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: VPD. Issued=5. **Pending ~39**. Local commits only — no push.
+> **2026-12-08 VPD:** /tools/vpd-calculator-vapor-pressure-deficit — Tetens VPD; tests 4/4; active; **indexable false**.
 > **2026-12-08 Turtle Tank:** /tools/turtle-tank-size-calculator — Omni 10 gal/in; tests 3/3; active; **indexable false**.
 > **2026-12-08 Trihybrid Cross:** /tools/trihybrid-cross-calculator-punnett-square — 8×8 Punnett; tests 3/3; active; **indexable false**.
 > **2026-12-08 Tree Value:** /tools/tree-value-calculator — Omni basic×circ(in)×ht(ft); tests 3/3; active; **indexable false**.

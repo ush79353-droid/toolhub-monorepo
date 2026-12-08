@@ -1,4 +1,8 @@
-﻿## 2026-12-08 — Turtle Tank Size Calculator
+﻿## 2026-12-08 — VPD Calculator (Vapor Pressure Deficit)
+
+VPD (`VaporPressureDeficitCalculator`, `6af46f16a27d8d1d4e9909b0`): Tetens es; air/leaf modes. Tests 4/4; active; **indexable false**. Local commits only.
+
+## 2026-12-08 — Turtle Tank Size Calculator
 
 Tank volume (`TurtleTankCalculator`, `6af46f16a27d8d1d4e9909fd`): Omni 10 gal/inch shell; L output. Tests 3/3; active; **indexable false**. Local commits only.
 

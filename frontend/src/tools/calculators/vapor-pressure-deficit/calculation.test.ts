@@ -17,7 +17,9 @@ describe('calculateVaporPressureDeficit', () => {
       airTempC: '20',
       relativeHumidityPercent: '50',
     });
-    assert.ok(Math.abs(r.vpdKPa - saturationVaporPressureKPa(20) * 0.5) < 1e-6);
+    const expected =
+      Math.round(saturationVaporPressureKPa(20) * 0.5 * 1e4) / 1e4;
+    assert.equal(r.vpdKPa, expected);
   });
 
   it('canopy: leaf warmer than air increases VPD', () => {

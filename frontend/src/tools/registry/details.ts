@@ -2424,6 +2424,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   TrihybridCrossCalculator: () =>
     import('@/tools/calculators/trihybrid-cross/detail'),
   TurtleTankCalculator: () => import('@/tools/calculators/turtle-tank/detail'),
+  VaporPressureDeficitCalculator: () =>
+    import('@/tools/calculators/vapor-pressure-deficit/detail'),
   TripleDiscountCalculator: () =>
     import('@/tools/calculators/triple-discount/detail'),
   TurboSizeCalculator: () => import('@/tools/calculators/turbo-size/detail'),

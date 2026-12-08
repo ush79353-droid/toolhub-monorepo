@@ -9076,6 +9076,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  VaporPressureDeficitCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/vapor-pressure-deficit/VaporPressureDeficitCalculator'
+    ).then((mod) => ({
+      default: mod.VaporPressureDeficitCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'
