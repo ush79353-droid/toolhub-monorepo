@@ -565,6 +565,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     ),
   MarriageTaxCalculator: () =>
     import('@/tools/calculators/marriage-tax/detail'),
+  MileageCalculator: () => import('@/tools/calculators/mileage/detail'),
   MileageReimbursementCalculator: () =>
     import('@/tools/calculators/mileage-reimbursement/detail'),
   NetDebtCalculator: () =>

@@ -275,6 +275,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'MmeCalculator',
   'MmollToMgdlCalculator',
   'MarginAndMarkupCalculator',
+  'MileageCalculator',
   'MileageReimbursementCalculator',
   'NetCarbsCalculator',
   'OpioidConversionCalculator',

@@ -1,4 +1,5 @@
 
+- [x] **Mileage Calculator:** UI + Nominatim/OSRM API routes + conversion tests + registry + Mongo assign/activate (`6af46f19…0dd0`, pillar null, indexable false). Autocomplete, driving mi/km/time, SVG route, swap/clear; related Gas Mileage/Fuel Cost.
 - [x] **Height Calculator:** UI + mid-parental/converter engines/tests + registry + Mongo assign/activate (`6af46f19…0df5`, pillar null, indexable false). Child + parents-only + converter; US/Metric/Other; related Ideal Weight/Weight Converter/Age/Height Percentile/BMI Kids.
 - [x] **AP® World Calculator:** UI + weighted MCQ/SAQ/DBQ/LEQ engine/tests + registry + Mongo assign/activate (`6af46f19…0e42`, pillar null, indexable false). Configurable AP boundaries; distribution/units/FAQ; related AP Lang/Bio + GPA/grade tools.
 - [x] **Paper Weight Calculator:** UI + GSM/basis engine/tests + registry + Mongo assign/activate (`6af46f19…0e59`, pillar null, indexable false). Sizes + custom dims; chart/tables; related Density/Weight/Measurement/Volume.

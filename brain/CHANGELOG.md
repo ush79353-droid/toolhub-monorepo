@@ -1,3 +1,7 @@
+## 2026-12-08 — Mileage Calculator
+
+Implemented `/tools/mileage-calculator` (`MileageCalculator`, `6af46f19a27d8d1d4e990dd0`, pillar null): From/To Nominatim autocomplete + OSRM driving routes through server-only Next routes `/api/mileage/geocode` and `/api/mileage/route` (optional `OSRM_BASE_URL`); meters→mi/km and duration formatting; swap/clear; alternative routes; SVG route geometry (no new map SDK); related Gas Mileage / Fuel Cost; conversion fixtures 1609.344 m = 1 mi; active; **indexable false**.
+
 ## 2026-12-08 — Height Calculator
 
 Implemented `/tools/height-calculator` (`HeightCalculator`, `6af46f19a27d8d1d4e990df5`, pillar null): independent Child Adult Height Predictor (mid-parental; age/height/weight contextual; no unverified Khamis–Roche), Parents’ Heights Only (boy+girl), and US↔metric Height Converter; US/Metric/Other unit tabs with value-preserving switches; ±8.5 cm indicative range; educational growth sections + CDC link; related Ideal Weight / Weight Converter / Age / Height Percentile / BMI Kids / Percentage; fixtures mother 164 + father 178 → ♂177.5 / ♀164.5 cm; 5′5″ = 165.10 cm; active; **indexable false**.

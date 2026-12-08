@@ -2107,6 +2107,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MarriageTaxCalculator,
     })),
   ),
+  MileageCalculator: lazyTool(() =>
+    import('@/tools/calculators/mileage/MileageCalculator').then((mod) => ({
+      default: mod.MileageCalculator,
+    })),
+  ),
   MileageReimbursementCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/mileage-reimbursement/MileageReimbursementCalculator'
