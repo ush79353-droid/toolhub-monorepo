@@ -406,6 +406,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DryMatterCalculator',
   'FcrCalculator',
   'FertilizerCalculator',
+  'GduCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',

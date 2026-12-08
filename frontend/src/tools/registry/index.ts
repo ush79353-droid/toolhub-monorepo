@@ -2674,6 +2674,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  GduCalculator: lazyTool(() =>
+    import('@/tools/calculators/gdu/GduCalculator').then((mod) => ({
+      default: mod.GduCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
