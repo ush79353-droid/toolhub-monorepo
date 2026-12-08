@@ -1,3 +1,7 @@
+## 2026-12-08 — Stair Calculator
+
+Implemented `/tools/stair-calculator` (`StairCalculator`, `6af46f19a27d8d1d4e990e9f`, pillar null): Basic + Comprehensive panels; one-run / total-run; fixed rise or fixed steps; tread/headroom/mount options; stringer √(R²+T²); angle atan; tread count = risers−1; fraction table; fixtures 3-4-5→500 / 36.87° and 350 cm÷20→18 risers; active; **indexable false**.
+
 ## 2026-12-08 — Tile Calculator
 
 Implemented `/tools/tile-calculator` (`TileCalculator`, `6af46f19a27d8d1d4e990ea0`, pillar null): tile × surface (dimensions or total area); grout gap / negative overlap; wastage; boxes; material cost (tile/box/m²/ft²); advanced layout estimate; fixtures 12cm tile·20×15m·0.25cm gap→19,992 base tiles; 30cm·50m²·10%→612; active; **indexable false**.

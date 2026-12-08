@@ -460,6 +460,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TileCalculator,
     })),
   ),
+  StairCalculator: lazyTool(() =>
+    import('@/tools/calculators/stair/StairCalculator').then((mod) => ({
+      default: mod.StairCalculator,
+    })),
+  ),
   GpaCalculator: lazyTool(() =>
     import('@/tools/calculators/gpa/GpaCalculator').then((mod) => ({
       default: mod.GpaCalculator,

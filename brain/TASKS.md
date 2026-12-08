@@ -1,4 +1,5 @@
 
+- [x] **Stair Calculator:** UI + basic/comprehensive engines/tests + registry + Mongo assign/activate (`6af46f19…0e9f`, pillar null, indexable false). Risers N / treads N−1; stringer; angle.
 - [x] **Tile Calculator:** UI + gap/wastage/box/cost engines/tests + registry + Mongo assign/activate (`6af46f19…0ea0`, pillar null, indexable false). Dimensions or total area; negative gap overlap.
 - [x] **Electricity Calculator:** UI + kWh/cost engine/tests + multi-appliance + registry + Mongo assign/activate (`6af46f19…0ec9`, pillar null, indexable false). Appliance presets; 30-day month / 365-day year.
 - [x] **Ohms Law Calculator:** UI + six-pair SI engine/tests + formula wheel + registry + Mongo assign/activate (`6af46f19…0ecb`, pillar null, indexable false). Any two of V/I/R/P.

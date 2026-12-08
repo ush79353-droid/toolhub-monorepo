@@ -1,3 +1,4 @@
+> **2026-12-08 Stair Calculator:** `StairCalculator` / `stair-calculator` (`6af46f19…0e9f`) active + developed; **indexable false**; basic + comprehensive rise/run/stringer/angle; headroom opening estimate; pillar null.
 > **2026-12-08 Tile Calculator:** `TileCalculator` / `tile-calculator` (`6af46f19…0ea0`) active + developed; **indexable false**; gap/overlap, wastage, boxes, material cost; advanced layout estimate; pillar null.
 > **2026-12-08 Electricity Calculator:** `ElectricityCalculator` / `electricity-calculator` (`6af46f19…0ec9`) active + developed; **indexable false**; appliance kWh + tariff costs; multi-appliance compare; denomination currency; pillar null.
 > **2026-12-08 Ohms Law Calculator:** `OhmsLawCalculator` / `ohms-law-calculator` (`6af46f19…0ecb`) active + developed; **indexable false**; any-two of V/I/R/P; SI units + formula wheel; pillar null.

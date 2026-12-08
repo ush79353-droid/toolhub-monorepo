@@ -127,6 +127,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   ElectricityCalculator: () =>
     import('@/tools/calculators/electricity/detail'),
   TileCalculator: () => import('@/tools/calculators/tile/detail'),
+  StairCalculator: () => import('@/tools/calculators/stair/detail'),
   GraduationYearCalculator: () =>
     import('@/tools/calculators/graduation-year/detail'),
   GwaCalculator: () => import('@/tools/calculators/gwa/detail'),
