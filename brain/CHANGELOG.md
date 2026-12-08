@@ -1,3 +1,7 @@
+## 2026-12-08 — Mulch Calculator
+
+Implemented `/tools/mulch-calculator` (`MulchCalculator`, `6af46f19a27d8d1d4e990e9b`, pillar null): Use Total Area / Use Dimensions modes with independent state; mulch depth; volume in m³/ft³/yd³/L; optional price per volume unit; related Square Footage + Area; organic/synthetic mulch education; fixture 200 m² × 2 cm = 4 m³ (≈5.23 yd³, 4000 L); active; **indexable false**.
+
 ## 2026-12-08 — Roofing Calculator
 
 Implemented `/tools/roofing-calculator` (`RoofingCalculator`, `6af46f19a27d8d1d4e990e9d`, pillar null): Roof Pitch / Roof Angle area tabs (slope √(1+(P/12)²) or 1/cos θ); eaves with optional square-footprint estimate (no invented L×W); material waste/cost/packages + “Use calculated roof area”; SVG pitch + structure diagrams; 1/12–24/12 slope table; related Area / Roof Pitch / Shingle / Square Footage; fixture 200 m² × 6/12 ≈ 223.61 m²; active; **indexable false**.

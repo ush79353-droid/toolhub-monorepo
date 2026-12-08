@@ -1,4 +1,5 @@
 
+- [x] **Mulch Calculator:** UI + area/dimensions volume engine/tests + registry + Mongo assign/activate (`6af46f19…0e9b`, pillar null, indexable false). Optional price; related Square Footage/Area.
 - [x] **Roofing Calculator:** UI + pitch/angle area + material engines/tests + registry + Mongo assign/activate (`6af46f19…0e9d`, pillar null, indexable false). Slope table; eaves disclosure.
 - [x] **Time in Between Calculator:** UI + elapsed/clock engines/tests + registry + Mongo assign/activate (`6af46f18…0d12`, Time pillar `…fa04`, indexable false). Overnight clock wrap; hours>24 elapsed.
 - [x] **Sleep Calculator:** UI + dual cycle/length engines/tests + registry + Mongo assign/activate (`6af46f18…0d4a`, pillar null, indexable false). Settings; age table; related Hours/Time/Age.

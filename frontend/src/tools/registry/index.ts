@@ -6975,6 +6975,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GravelDrivewayCalculator,
     })),
   ),
+  MulchCalculator: lazyTool(() =>
+    import('@/tools/calculators/mulch/MulchCalculator').then((mod) => ({
+      default: mod.MulchCalculator,
+    })),
+  ),
   GroutCalculator: lazyTool(() =>
     import('@/tools/calculators/grout/GroutCalculator').then((mod) => ({
       default: mod.GroutCalculator,
