@@ -2844,6 +2844,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ProteinConcentrationCalculator,
     })),
   ),
+  ProteinMolecularWeightCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/protein-molecular-weight/ProteinMolecularWeightCalculator'
+    ).then((mod) => ({
+      default: mod.ProteinMolecularWeightCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,

@@ -432,6 +432,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PlantSpacingCalculator',
   'PottingSoilCalculator',
   'ProteinConcentrationCalculator',
+  'ProteinMolecularWeightCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',
