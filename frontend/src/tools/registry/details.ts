@@ -3111,6 +3111,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/hash-identifier/detail'),
   HexToTextConverter: () =>
     import('@/tools/calculators/hex-to-text/detail'),
+  TextToHexadecimalConverter: () =>
+    import('@/tools/calculators/text-to-hexadecimal/detail'),
   ImpedanceMatchingCalculator: () =>
     import('@/tools/calculators/impedance-matching/detail'),
   LettersToNumbersConverter: () =>

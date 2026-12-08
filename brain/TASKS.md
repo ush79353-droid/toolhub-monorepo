@@ -1,4 +1,5 @@
 
+- [x] **Text-to-Hexadecimal Converter:** UI + encode engines/tests + registry + Mongo assign/activate (`6af46f19…0d8b`, pillar null, indexable false). UTF-8/16/LE/BE/Windows-1252; separators; live convert; A–Z table; related Hex-to-Text/ASCII/Binary.
 - [x] **Aquarium Glass Thickness Calculator:** UI + Roark plate engine/tests + registry + Mongo assign/activate (`6af46f19…0d91`, pillar null, indexable false). LWH units; SF; glass types; deflection/density; volume/weights; safety disclaimer.
 - [x] **Dice Roller:** UI + crypto roll engine/tests + registry + Mongo assign/activate (`6af46f19…0d98`, pillar null, indexable false). Standard D6 + custom sides; animation; history/stats; shapes/FAQ; share/reset.
 - [x] **Golf Handicap Calculator:** UI + Course/Index WHS-subset engines/tests + registry + Mongo assign/activate (`6af46f19…0d9e`, pillar null, indexable false). Up to 20 rounds; pair 9-hole; PCC; differentials table; educational disclaimer (no soft/hard caps/ESR/NDB).

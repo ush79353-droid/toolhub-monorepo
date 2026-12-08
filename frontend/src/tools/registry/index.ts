@@ -11690,6 +11690,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HexToTextConverter,
     })),
   ),
+  TextToHexadecimalConverter: lazyTool(() =>
+    import(
+      '@/tools/calculators/text-to-hexadecimal/TextToHexadecimalConverter'
+    ).then((mod) => ({
+      default: mod.TextToHexadecimalConverter,
+    })),
+  ),
   ImpedanceMatchingCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/impedance-matching/ImpedanceMatchingCalculator'

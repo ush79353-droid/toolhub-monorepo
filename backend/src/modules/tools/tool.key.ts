@@ -1910,6 +1910,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'HammingCodeCalculator',
   'HashIdentifierCalculator',
   'HexToTextConverter',
+  'TextToHexadecimalConverter',
   'ImpedanceMatchingCalculator',
   'LettersToNumbersConverter',
   'Lm317Calculator',

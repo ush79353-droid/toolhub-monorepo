@@ -1,3 +1,7 @@
+## 2026-12-08 — Text-to-Hexadecimal Converter
+
+Implemented `/tools/text-to-hexadecimal-converter` (`TextToHexadecimalConverter`, `6af46f19a27d8d1d4e990d8b`, pillar null): live text→hex with UTF-8, UTF-16 (=LE), UTF-16LE, UTF-16BE (no BOM), Windows-1252 (explicit map; unsupported chars error); separators space/none/comma/hyphen/colon/custom; Unicode grapheme counts; Copy Hex; A–Z/a–z ASCII reference; guide/FAQs; related Hex-to-Text / ASCII / Binary tools; fixtures Hello→48 65 6C 6C 6F, é→C3 A9, 😊→F0 9F 98 8A; active; **indexable false**.
+
 ## 2026-12-08 — Aquarium Glass Thickness Calculator
 
 Implemented `/tools/aquarium-glass-thickness-calculator` (`AquariumGlassThicknessCalculator`, `6af46f19a27d8d1d4e990d91`, pillar null): L×W×H with unit selectors; optional water depth; safety factor; annealed/tempered/laminated/custom strength; full vs perimeter bottom support; Roark-style simply-supported plate thickness (walls q=ρgH/2) + deflection; stock round-up; volume L/m³/US gal; glass/water/total weight; density overrides; expandable deflection/density; engineering disclaimer; related Aquarium/Volume/Concrete; fixtures 48×18×24 in volume ~89.8 US gal; active; **indexable false**.
