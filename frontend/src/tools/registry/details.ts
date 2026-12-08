@@ -720,6 +720,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   HowBigWillMyCatGetCalculator: () =>
     import('@/tools/calculators/how-big-will-my-cat-get/detail'),
   LigationCalculator: () => import('@/tools/calculators/ligation/detail'),
+  LivestockFenceCostCalculator: () =>
+    import('@/tools/calculators/livestock-fence-cost/detail'),
   FeetToInchesCalculator: () => import('@/tools/calculators/feet-to-inches/detail'),
   AcresToSquareMilesCalculator: () => import('@/tools/calculators/acres-to-square-miles/detail'),
   HeightInInchesCalculator: () => import('@/tools/calculators/height-in-inches/detail'),

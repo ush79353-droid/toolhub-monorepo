@@ -2745,6 +2745,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.LigationCalculator,
     })),
   ),
+  LivestockFenceCostCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/livestock-fence-cost/LivestockFenceCostCalculator'
+    ).then((mod) => ({
+      default: mod.LivestockFenceCostCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
