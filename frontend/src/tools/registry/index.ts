@@ -9244,6 +9244,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MeatFootprintCalculator,
     })),
   ),
+  OlympicGamesSustainabilityCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/olympic-games-sustainability/OlympicGamesSustainabilityCalculator'
+    ).then((mod) => ({
+      default: mod.OlympicGamesSustainabilityCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'
