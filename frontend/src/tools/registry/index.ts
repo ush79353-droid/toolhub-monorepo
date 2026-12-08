@@ -472,6 +472,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MolecularWeightCalculator,
     })),
   ),
+  MolarityCalculator: lazyTool(() =>
+    import('@/tools/calculators/molarity/MolarityCalculator').then((mod) => ({
+      default: mod.MolarityCalculator,
+    })),
+  ),
   GpaCalculator: lazyTool(() =>
     import('@/tools/calculators/gpa/GpaCalculator').then((mod) => ({
       default: mod.GpaCalculator,

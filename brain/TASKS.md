@@ -1,4 +1,5 @@
 
+- [x] **Molarity Calculator:** UI + four-variable engine/units/tests + registry + Mongo assign/activate (`6af46f19…0ee4`, pillar null, indexable false). M=m/(MW×V); MW chemical select + MW calculator link.
 - [x] **Molecular Weight Calculator:** UI + formula parser/periodic data/tests + registry + Mongo assign/activate (`6af46f19…0ee5`, pillar null, indexable false). H2O→18.015; hydrates/groups.
 - [x] **Stair Calculator:** UI + basic/comprehensive engines/tests + registry + Mongo assign/activate (`6af46f19…0e9f`, pillar null, indexable false). Risers N / treads N−1; stringer; angle.
 - [x] **Tile Calculator:** UI + gap/wastage/box/cost engines/tests + registry + Mongo assign/activate (`6af46f19…0ea0`, pillar null, indexable false). Dimensions or total area; negative gap overlap.

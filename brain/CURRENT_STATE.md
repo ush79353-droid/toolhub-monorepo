@@ -1,3 +1,4 @@
+> **2026-12-08 Molarity Calculator:** `MolarityCalculator` / `molarity-calculator` (`6af46f19…0ee4`) active + developed; **indexable false**; four-variable M=m/(MW×V) + units; MW chemical select + link; pillar null.
 > **2026-12-08 Molecular Weight Calculator:** `MolecularWeightCalculator` / `molecular-weight-calculator` (`6af46f19…0ee5`) active + developed; **indexable false**; formula parser + 118-element table; hydrates/groups; pillar null.
 > **2026-12-08 Stair Calculator:** `StairCalculator` / `stair-calculator` (`6af46f19…0e9f`) active + developed; **indexable false**; basic + comprehensive rise/run/stringer/angle; headroom opening estimate; pillar null.
 > **2026-12-08 Tile Calculator:** `TileCalculator` / `tile-calculator` (`6af46f19…0ea0`) active + developed; **indexable false**; gap/overlap, wastage, boxes, material cost; advanced layout estimate; pillar null.

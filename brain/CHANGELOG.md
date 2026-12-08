@@ -1,3 +1,7 @@
+## 2026-12-08 — Molarity Calculator
+
+Implemented `/tools/molarity-calculator` (`MolarityCalculator`, `6af46f19a27d8d1d4e990ee4`, pillar null): four-variable solve (mass / MW / volume / concentration); unit conversion to g·g/mol·L·mol/L; common-chemical MW fill via Molecular Weight engine + related link; fixtures 100 g / 58.44 / 2 L → ≈0.8556 M; active; **indexable false**.
+
 ## 2026-12-08 — Molecular Weight Calculator
 
 Implemented `/tools/molecular-weight-calculator` (`MolecularWeightCalculator`, `6af46f19a27d8d1d4e990ee5`, pillar null): chemical formula parser (groups, hydrates, leading coefficients); 118-element abridged atomic weights; common compounds; contribution table; fixtures H2O→18.015, CO2→44.009, C6H12O6→180.156, Ca(OH)2→74.092; active; **indexable false**.
