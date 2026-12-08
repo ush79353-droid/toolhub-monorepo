@@ -400,6 +400,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TestGradeCalculator,
     })),
   ),
+  VolunteerEngagementProfileCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/volunteer-engagement/VolunteerEngagementCalculator'
+    ).then((mod) => ({
+      default: mod.VolunteerEngagementProfileCalculator,
+    })),
+  ),
   GpaCalculator: lazyTool(() =>
     import('@/tools/calculators/gpa/GpaCalculator').then((mod) => ({
       default: mod.GpaCalculator,

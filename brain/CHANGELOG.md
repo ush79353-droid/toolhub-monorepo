@@ -1,3 +1,7 @@
+## 2026-12-08 — Volunteer Engagement Profile Calculator
+
+Implemented `/tools/volunteer-engagement-profile-calculator` (`VolunteerEngagementProfileCalculator`, `6af46f19a27d8d1d4e990e4a`, pillar null): five-question self-assessment; weighted score (exp 20% / act 25% / hours 25% / comm 10% / int 20%); profiles Emerging/Active/Engaged/Ambassador at 0–25/26–50/51–75/76–100; Other interest non-scoring; fixtures empty, all four bands, boundaries 25/26/50/51/75/76; active; **indexable false**.
+
 ## 2026-12-08 — Test Grade Calculator
 
 Implemented `/tools/test-grade-calculator` (`TestGradeCalculator`, `6af46f18a27d8d1d4e990ce6`, pillar `6af451d4a27d8d1d4e98f9fa`): total/wrong → correct + percentage; configurable A+–F letter scale; fixtures 40/7→82.5% B-, 40/0→100% A+, 40/40→0% F, custom B- min 85 → C+; active; **indexable false**.
