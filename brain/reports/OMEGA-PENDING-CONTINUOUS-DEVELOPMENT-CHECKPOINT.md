@@ -3,25 +3,24 @@
 - **Updated:** 2026-12-08
 - **Mission:** Ecology Pending continuous drain — NOT DONE — CONTINUE
 - **Initial Pending:** 141
-- **Pending:** 9
+- **Pending:** 8
 - **Progress:** 0
-- **Completed:** 127
+- **Completed:** 128
 - **Issued:** 7
-- **Last completed:** Shannon Diversity Index (ShannonDiversityIndexCalculator, 6af46f16a27d8d1d4e990a1c)
-- **Git HEAD:** 223ac01a4
+- **Last completed:** Solar Panel (SolarPanelCalculator, 6af46f16a27d8d1d4e990a25)
+- **Git HEAD:** 1ea4bf026
 - **Branch:** development
 - **Temp keep until mission end:** backend/src/scripts/_tmp-lookup-tool.ts
 
 ## Resume NOW
 
-1. Claim next Pending: **Ecology Solar Panel Calculator**.
+1. Claim next Pending: **Ecology Solar Panel Wattage Calculator**.
 2. Continue until Pending=0 and Progress=0.
 3. Do not ask the owner to say continue.
 4. Local commits only — never push/pull/fetch.
 
-## Remaining Pending (9)
+## Remaining Pending (8)
 
-Ecology Solar Panel Calculator
 Ecology Solar Panel Wattage Calculator
 Ecology Tap Water Calculator
 Ecology Tree Benefits Calculator
