@@ -443,6 +443,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'SheepGestationCalculator',
   'SodCalculator',
   'SoilCalculator',
+  'SwineGestationCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',
