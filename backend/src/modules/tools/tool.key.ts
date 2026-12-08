@@ -81,6 +81,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'FinalGradeCalculator',
   'FreeTestosteroneCalculator',
   'GpaCalculator',
+  'GpaCalculatorPakistan',
   'GlycemicIndexCalculator',
   'GlycemicLoadCalculator',
   'HomaIrCalculator',

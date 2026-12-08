@@ -104,6 +104,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   FreeTestosteroneCalculator: () =>
     import('@/tools/calculators/free-testosterone/detail'),
   GpaCalculator: () => import('@/tools/calculators/gpa/detail'),
+  GpaCalculatorPakistan: () =>
+    import('@/tools/calculators/gpa-pakistan/detail'),
   GlycemicIndexCalculator: () =>
     import('@/tools/calculators/glycemic-index/detail'),
   GlycemicLoadCalculator: () =>

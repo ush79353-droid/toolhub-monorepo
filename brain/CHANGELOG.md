@@ -1,3 +1,7 @@
+## 2026-12-08 — GPA Calculator Pakistan
+
+Implemented `/tools/gpa-calculator-pakistan` (`GpaCalculatorPakistan`, `6af46f18a27d8d1d4e990cf9`, pillar `6af451d5a27d8d1d4e98f9fe`): illustrative 4.0/5.0/university maps; semester GPA + CGPA; compact course grid; proportional % estimate (not HEC); fixtures 42.7/12→3.56, CGPA 3.32; active; **indexable false**.
+
 ## 2026-12-08 — GPA Calculator
 
 Implemented `/tools/gpa-calculator` (`GpaCalculator`, `6af46f18a27d8d1d4e990cf7`, pillar `6af451d5a27d8d1d4e98f9fe`): semester/cumulative/course/percent/points modes; 4.0/4.3/5.0/percent/custom maps; dynamic courses; fixtures 45/12→3.75 engine check, letter sample 3.48, cumulative 3.48; active; **indexable false**.

@@ -393,6 +393,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GpaCalculator,
     })),
   ),
+  GpaCalculatorPakistan: lazyTool(() =>
+    import(
+      '@/tools/calculators/gpa-pakistan/GpaPakistanCalculator'
+    ).then((mod) => ({
+      default: mod.GpaPakistanCalculator,
+    })),
+  ),
   FreeTestosteroneCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/free-testosterone/FreeTestosteroneCalculator'
