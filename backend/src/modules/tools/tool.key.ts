@@ -1531,6 +1531,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PlugInHybridEconomyCalculator',
   'PlasticFootprintCalculator',
   'ReduceYourPlasticCalculator',
+  'ShannonDiversityIndexCalculator',
   'TripleDiscountCalculator',
   'TurboSizeCalculator',
   'WheelHorsepowerCalculator',

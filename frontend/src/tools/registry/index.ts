@@ -9279,6 +9279,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ReduceYourPlasticCalculator,
     })),
   ),
+  ShannonDiversityIndexCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/shannon-diversity-index/ShannonDiversityIndexCalculator'
+    ).then((mod) => ({
+      default: mod.ShannonDiversityIndexCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'
