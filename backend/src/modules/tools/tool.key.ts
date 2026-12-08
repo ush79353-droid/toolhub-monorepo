@@ -21,6 +21,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ApacheIiCalculator',
   'ApBioScoreCalculator',
   'ApChemScoreCalculator',
+  'ApLangScoreCalculator',
   'ApgarScoreCalculator',
   'ApftCalculator',
   'ApriCalculator',

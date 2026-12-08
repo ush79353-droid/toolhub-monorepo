@@ -145,6 +145,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  ApLangScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/ap-lang-score/ApLangScoreCalculator').then(
+      (mod) => ({
+        default: mod.ApLangScoreCalculator,
+      }),
+    ),
+  ),
   ApgarScoreCalculator: lazyTool(() =>
     import('@/tools/calculators/apgar-score/ApgarScoreCalculator').then(
       (mod) => ({

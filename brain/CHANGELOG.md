@@ -1,3 +1,7 @@
+## 2026-12-08 — AP® Lang Score Calculator
+
+Implemented `/tools/ap-lang-score-calculator` (`ApLangScoreCalculator`, `6af46f19a27d8d1d4e990e41`): Reading MC 0–45 (45%) + Synthesis/Rhetorical/Argument essays 0–6 each (55%); composite (MC/45)×45+(FRQ/18)×55; mutually exclusive AP cutoffs 75/65/53/35; May 2025 College Board distribution; estimate disclaimer; fixtures pass; active; **indexable false**.
+
 ## 2026-12-08 — AP® Chem Score Calculator
 
 Implemented `/tools/ap-chem-score-calculator` (`ApChemScoreCalculator`, `6af46f19a27d8d1d4e990e40`): CED-aligned MC 0–60 + 3 long×10 + 4 short×4; 50/50 weighted composite onto 0–100 (MC×50/60 + FRQ×50/46); illustrative AP cutoffs 72/58/42/27; May 2025 College Board distribution; estimate disclaimer; fixtures pass; active; **indexable false**.
