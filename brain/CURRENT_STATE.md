@@ -76,6 +76,8 @@
 > **2026-12-07 Air Changes per Hour:** `AirChangesPerHourCalculator` / `air-changes-per-hour-calculator` (`6af46f16a27d8d1d4e990a60`). ACH=Q/V; CFM×60/(A×H); tests 6/6; active; indexable false. Pending 68.
 > **2026-12-07 AC Tonnage Calculator:** `AcTonnageCalculator` / `ac-tonnage-calculator` (`6af46f16a27d8d1d4e990a5f`). ENERGY STAR quick + simplified Manual J; Omni fixtures 0.97/0.41 TR; tests 10/10; active; indexable false. Construction Pending batch 70→69.
 
+> **2026-12-08 Graduation Year Calculator:** `/tools/graduation-year-calculator` (`GraduationYearCalculator`, catalog `6af46f19a27d8d1d4e990e44`, pillar null). US K–12: year+(13−index); K–12 dropdown + dynamic school years; **indexable false**. Fixtures K/2026→2039; 9th→2030; 12th→2027.
+
 > **2026-12-08 Grade Curve Calculator:** `/tools/grade-curve-calculator` (`GradeCurveCalculator`, catalog `6af46f18a27d8d1d4e990ce4`, pillar Grade `6af451d4a27d8d1d4e98f9fa`). Linear/ratios/bell/√; highest/fixed/target-mean; ≤30 students; **indexable false**. Fixtures linear 0/33.33/66.67/100; ratio 64→80; √64→80.
 
 > **2026-12-08 Grade Calculator:** `/tools/grade-calculator` (`GradeCalculator`, catalog `6af46f18a27d8d1d4e990ce2`, pillar Grade `6af451d4a27d8d1d4e98f9fa`). Percentage/weighted/points/letter/grade-points/target; custom bands; **indexable false**. Fixtures 85%; weighted 88.25%; target 105% unachievable.

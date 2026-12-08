@@ -412,6 +412,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  GraduationYearCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/graduation-year/GraduationYearCalculator'
+    ).then((mod) => ({
+      default: mod.GraduationYearCalculator,
+    })),
+  ),
   FreeTestosteroneCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/free-testosterone/FreeTestosteroneCalculator'

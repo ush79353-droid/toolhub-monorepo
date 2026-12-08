@@ -1,3 +1,7 @@
+## 2026-12-08 — Graduation Year Calculator
+
+Implemented `/tools/graduation-year-calculator` (`GraduationYearCalculator`, `6af46f19a27d8d1d4e990e44`, pillar null): US K–12 graduation year = start + (13 − gradeIndex); Kindergarten–12th + dynamic school years; Class of YYYY callout; fixtures K/2026→2039, 9th→2030, 12th→2027; active; **indexable false**.
+
 ## 2026-12-08 — Grade Curve Calculator
 
 Implemented `/tools/grade-curve-calculator` (`GradeCurveCalculator`, `6af46f18a27d8d1d4e990ce4`, pillar `6af451d4a27d8d1d4e98f9fa`): linear/ratios/bell/square-root methods; highest/fixed/target-mean rescale; ≤30 students; no silent clamp over max; fixtures linear 33.33/66.67, ratio 80, √80; active; **indexable false**.
