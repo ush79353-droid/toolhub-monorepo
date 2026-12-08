@@ -2698,6 +2698,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GuineaPigAgeCalculator,
     })),
   ),
+  GuineaPigPregnancyCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/guinea-pig-pregnancy/GuineaPigPregnancyCalculator'
+    ).then((mod) => ({
+      default: mod.GuineaPigPregnancyCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
