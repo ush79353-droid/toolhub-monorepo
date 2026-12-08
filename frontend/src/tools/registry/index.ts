@@ -2879,6 +2879,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.RabbitGestationCalculator,
     })),
   ),
+  RaisedBedSoilCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/raised-bed-soil/RaisedBedSoilCalculator'
+    ).then((mod) => ({
+      default: mod.RaisedBedSoilCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
