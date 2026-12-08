@@ -427,6 +427,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'MutationRateCalculator',
   'Omega3ForDogsCalculator',
   'PetSitterRatesCalculator',
+  'PineStrawCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',

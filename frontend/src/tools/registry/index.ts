@@ -2811,6 +2811,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PetSitterRatesCalculator,
     })),
   ),
+  PineStrawCalculator: lazyTool(() =>
+    import('@/tools/calculators/pine-straw/PineStrawCalculator').then((mod) => ({
+      default: mod.PineStrawCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
