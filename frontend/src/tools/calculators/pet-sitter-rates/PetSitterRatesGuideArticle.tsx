@@ -1,0 +1,28 @@
+const formulaClass =
+  'mt-3 overflow-x-auto rounded-xl border border-border bg-muted/30 px-4 py-3 font-mono text-sm text-accent';
+
+export function PetSitterRatesGuideArticle() {
+  return (
+    <article className="prose-calc space-y-8 text-[15px] leading-relaxed text-accent">
+      <section id="intro" className="scroll-mt-28">
+        <h2 className="text-xl font-semibold text-accent">Overview</h2>
+        <p className="mt-3 text-muted-foreground">
+          Convert a total pet sitting cost into an hourly rate using hours per
+          day and days of care.
+        </p>
+      </section>
+      <section id="howto" className="scroll-mt-28">
+        <h2 className="text-xl font-semibold text-accent">How to use</h2>
+        <p className="mt-3 text-muted-foreground">
+          Enter hours, days (default 1), and total cost in PKR.
+        </p>
+      </section>
+      <section id="formula" className="scroll-mt-28">
+        <h2 className="text-xl font-semibold text-accent">Formula</h2>
+        <div className={formulaClass}>
+          rate_PKR_per_h = cost / (hours × days)
+        </div>
+      </section>
+    </article>
+  );
+}
