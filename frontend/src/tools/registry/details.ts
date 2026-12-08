@@ -2431,6 +2431,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   VegetableYieldCalculator: () =>
     import('@/tools/calculators/vegetable-yield/detail'),
   WastewaterCalculator: () => import('@/tools/calculators/wastewater/detail'),
+  WaterPotentialCalculator: () =>
+    import('@/tools/calculators/water-potential/detail'),
   TripleDiscountCalculator: () =>
     import('@/tools/calculators/triple-discount/detail'),
   TurboSizeCalculator: () => import('@/tools/calculators/turbo-size/detail'),
