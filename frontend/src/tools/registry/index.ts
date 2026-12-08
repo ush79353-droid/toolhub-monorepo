@@ -9342,6 +9342,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.WindTurbineProfitCalculator,
     })),
   ),
+  ChristmasTreeFootprintCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/christmas-tree-footprint/ChristmasTreeFootprintCalculator'
+    ).then((mod) => ({
+      default: mod.ChristmasTreeFootprintCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'
