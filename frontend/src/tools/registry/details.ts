@@ -2444,6 +2444,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   CarVsBikeCalculator: () => import('@/tools/calculators/car-vs-bike/detail'),
   CarryingCapacityCalculator: () =>
     import('@/tools/calculators/carrying-capacity/detail'),
+  CigaretteButtsCalculator: () =>
+    import('@/tools/calculators/cigarette-butts/detail'),
   TripleDiscountCalculator: () =>
     import('@/tools/calculators/triple-discount/detail'),
   TurboSizeCalculator: () => import('@/tools/calculators/turbo-size/detail'),

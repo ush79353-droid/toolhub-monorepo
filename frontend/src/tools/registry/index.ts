@@ -9153,6 +9153,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CarryingCapacityCalculator,
     })),
   ),
+  CigaretteButtsCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/cigarette-butts/CigaretteButtsCalculator'
+    ).then((mod) => ({
+      default: mod.CigaretteButtsCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'

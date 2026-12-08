@@ -1513,6 +1513,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'BooksVsEbooksCalculator',
   'CarVsBikeCalculator',
   'CarryingCapacityCalculator',
+  'CigaretteButtsCalculator',
   'TripleDiscountCalculator',
   'TurboSizeCalculator',
   'WheelHorsepowerCalculator',
