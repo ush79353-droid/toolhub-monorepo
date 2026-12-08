@@ -1,3 +1,4 @@
+> **2026-12-08 BTU Calculator:** `BtuCalculator` / `btu-calculator` (`6af46f19…0ec8`) active + developed; **indexable false**; AC + general BTU estimators; pillar null.
 > **2026-12-08 Roman Numeral Converter:** `/tools/roman-numeral-converter` (`6af46f19…0d82`) active + developed; **indexable false**; componentKey `RomanNumeralsConverter` (shared with `roman-numerals-converter`); pillar null.
 > **2026-12-08 Morse Code Translator:** `MorseCodeTranslator` / `morse-code-translator` (`6af46f19…0d75`) active + developed; **indexable false**; International Morse ↔ English + Web Audio; fixtures SOS/HELLO WORLD/punctuation; pillar null.
 > **2026-12-08 Acres Per Hour:** `AcresPerHourCalculator` / `acres-per-hour-calculator` (`6af46f16…099c`) active + developed; **indexable false**; tests 3/3; short guide + diagram (ADR-028). Assign used direct Atlas hosts (SRV DNS still broken in Node).

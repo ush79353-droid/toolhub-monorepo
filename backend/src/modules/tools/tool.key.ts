@@ -89,6 +89,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'VolunteerEngagementProfileCalculator',
   'HammingDistanceCalculator',
   'MorseCodeTranslator',
+  'BtuCalculator',
   'GraduationYearCalculator',
   'GwaCalculator',
   'HighSchoolGpaCalculator',

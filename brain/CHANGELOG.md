@@ -1,3 +1,7 @@
+## 2026-12-08 — BTU Calculator
+
+Implemented `/tools/btu-calculator` (`BtuCalculator`, `6af46f19a27d8d1d4e990ec8`, pillar null): dual estimators — AC BTU (area×20×height/8×insulation/sun/climate/room + occupancy, round 500) and general volume×ΔT×thermal coeff → W→BTU/hr; unit-preserving converters; active; **indexable false**.
+
 ## 2026-12-08 — Roman Numeral Converter (catalog link)
 
 Activated `/tools/roman-numeral-converter` on existing catalog `6af46f19a27d8d1d4e990d82` (pillar null) by assigning shared `RomanNumeralsConverter` (already implements Arabic↔Roman 1–3999, canonical validation, charts/FAQs). SEO/slug preserved; **indexable false**. No duplicate engine module (ponytail reuse of `roman-numerals/`).

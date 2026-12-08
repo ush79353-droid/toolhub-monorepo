@@ -118,6 +118,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/hamming-distance/detail'),
   MorseCodeTranslator: () =>
     import('@/tools/calculators/morse-code/detail'),
+  BtuCalculator: () => import('@/tools/calculators/btu/detail'),
   GraduationYearCalculator: () =>
     import('@/tools/calculators/graduation-year/detail'),
   GwaCalculator: () => import('@/tools/calculators/gwa/detail'),

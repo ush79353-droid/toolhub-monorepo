@@ -421,6 +421,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MorseCodeTranslator,
     })),
   ),
+  BtuCalculator: lazyTool(() =>
+    import('@/tools/calculators/btu/BtuCalculator').then((mod) => ({
+      default: mod.BtuCalculator,
+    })),
+  ),
   GpaCalculator: lazyTool(() =>
     import('@/tools/calculators/gpa/GpaCalculator').then((mod) => ({
       default: mod.GpaCalculator,
