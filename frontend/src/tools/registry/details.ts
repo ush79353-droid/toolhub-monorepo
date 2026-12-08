@@ -131,6 +131,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   MolecularWeightCalculator: () =>
     import('@/tools/calculators/molecular-weight/detail'),
   MolarityCalculator: () => import('@/tools/calculators/molarity/detail'),
+  MassCalculator: () => import('@/tools/calculators/mass/detail'),
   GraduationYearCalculator: () =>
     import('@/tools/calculators/graduation-year/detail'),
   GwaCalculator: () => import('@/tools/calculators/gwa/detail'),

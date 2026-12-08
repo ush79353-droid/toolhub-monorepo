@@ -1,3 +1,7 @@
+## 2026-12-08 — Mass Calculator
+
+Implemented `/tools/mass-calculator` (`MassCalculator`, `6af46f19a27d8d1d4e990ee3`, pillar null): m = ρ × V with density/volume/mass unit conversion (SI normalize to kg/m³·m³·kg); output-unit switch; mass vs weight guide; Density Calculator + Density Conversion related links; fixtures 8900×1→8900 kg, 1 g/cm³×1 m³→1000 kg; active; **indexable false**.
+
 ## 2026-12-08 — Molarity Calculator
 
 Implemented `/tools/molarity-calculator` (`MolarityCalculator`, `6af46f19a27d8d1d4e990ee4`, pillar null): four-variable solve (mass / MW / volume / concentration); unit conversion to g·g/mol·L·mol/L; common-chemical MW fill via Molecular Weight engine + related link; fixtures 100 g / 58.44 / 2 L → ≈0.8556 M; active; **indexable false**.

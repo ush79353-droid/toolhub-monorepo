@@ -1,3 +1,4 @@
+> **2026-12-08 Mass Calculator:** `MassCalculator` / `mass-calculator` (`6af46f19…0ee3`) active + developed; **indexable false**; m=ρ×V + multi-unit density/volume/mass; Density Calculator + Density Conversion links; pillar null.
 > **2026-12-08 Molarity Calculator:** `MolarityCalculator` / `molarity-calculator` (`6af46f19…0ee4`) active + developed; **indexable false**; four-variable M=m/(MW×V) + units; MW chemical select + link; pillar null.
 > **2026-12-08 Molecular Weight Calculator:** `MolecularWeightCalculator` / `molecular-weight-calculator` (`6af46f19…0ee5`) active + developed; **indexable false**; formula parser + 118-element table; hydrates/groups; pillar null.
 > **2026-12-08 Stair Calculator:** `StairCalculator` / `stair-calculator` (`6af46f19…0e9f`) active + developed; **indexable false**; basic + comprehensive rise/run/stringer/angle; headroom opening estimate; pillar null.
