@@ -2,6 +2,11 @@
 
 ## This drain
 
+- **Ecology Benzoapyrene Calculator** (BenzoapyreneCalculator, intended slug `benzoapyrene-calculator`)
+  - **Blocker:** `OWNER_APPROVAL_REQUIRED` — no MongoDB catalog row (benzoapyrene / benzo-a-pyrene / B[a]P lookups returned no undeveloped Ecology identity; do not reuse Benzodiazepine Conversion).
+  - **Safe work done:** Module `frontend/src/tools/calculators/benzoapyrene/`, registry + `tool.key.ts`, tests 2/2 PASS (Cracow → 36160 ng/yr).
+  - **Not done:** `tool:assign` / activation (no `_id`).
+  - **Queue:** `Tools/Issued`
 - **Biology Rabbit Color Calculator** (`rabbit-color-calculator`, Mongo `6af46f16a27d8d1d4e9909fb`)
   - **Blocker:** `UNVERIFIED_MODEL` — Omni rabbit color genetics uses 131 vars / 38 datasets; `customJs` only packs opaque integer codes and does not expose Mendelian offspring expansion or phenotype maps. Prompt forbids inventing biological mappings.
   - **Safe work done:** Screenshot/prompt reviewed; Omni scraped; ISSUE.md written; catalog untouched (`isDeveloped` false).

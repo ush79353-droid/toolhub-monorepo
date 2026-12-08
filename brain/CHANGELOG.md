@@ -1,4 +1,7 @@
-﻿## 2026-12-08 — AI Water Footprint Calculator
+﻿## 2026-12-08 — Benzoapyrene Calculator (Issued)
+
+Benzoapyrene (BenzoapyreneCalculator): Omni city table + exposure; tests 2/2. **Issued** — no Mongo catalog row (OWNER_APPROVAL_REQUIRED). Local commits only.
+## 2026-12-08 — AI Water Footprint Calculator
 
 AI water footprint (AiWaterFootprintCalculator, `6af46f16a27d8d1d4e9909c5`): Omni per-model mL/Wh × queries × users. Tests 3/3; active; **indexable false**. Local commits only.
 ## 2026-12-08 — Water Soluble Fertilizer Calculator

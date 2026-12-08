@@ -9125,6 +9125,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AiWaterFootprintCalculator,
     })),
   ),
+  BenzoapyreneCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/benzoapyrene/BenzoapyreneCalculator'
+    ).then((mod) => ({
+      default: mod.BenzoapyreneCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'

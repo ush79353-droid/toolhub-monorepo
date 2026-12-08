@@ -1,10 +1,11 @@
-﻿> **2026-12-08 AI Water Footprint:** /tools/ai-water-footprint-calculator — Omni model mL/Wh factors; tests 3/3; active; **indexable false**.
+﻿> **2026-12-08 Benzoapyrene:** Module registered; Mongo [] → Issued OWNER_APPROVAL_REQUIRED. Tests 2/2.
+> **2026-12-08 AI Water Footprint:** /tools/ai-water-footprint-calculator — Omni model mL/Wh factors; tests 3/3; active; **indexable false**.
 > **2026-12-08 Water Soluble Fertilizer:** /tools/water-soluble-fertilizer-calculator — Omni presets + oxide conversion; tests 3/3; active; **indexable false**.
 > **2026-12-08 Water Potential:** /tools/water-potential-calculator — Omni Ψ sum; tests 2/2; active; **indexable false**.
 > **2026-12-08 Wastewater:** /tools/wastewater-calculator — Omni F/M/HRT/MCRT/SVI; tests 3/3; active; **indexable false**.
 > **2026-12-08 Vegetable Yield:** /tools/vegetable-yield-calculator — Omni kg/ft + bed margins; tests 3/3; active; **indexable false**.
 > **2026-12-08 Vegetable Seed:** /tools/vegetable-seed-calculator — Omni floor(L/s)×rows; tests 2/2; active; **indexable false**.
-> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: AI Water Footprint. Issued=5. **Pending ~32**. Local commits only — no push.
+> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: Benzoapyrene (Issued). Issued=6. **Pending ~31**. Local commits only — no push.
 > **2026-12-08 VPD:** /tools/vpd-calculator-vapor-pressure-deficit — Tetens VPD; tests 4/4; active; **indexable false**.
 > **2026-12-08 Turtle Tank:** /tools/turtle-tank-size-calculator — Omni 10 gal/in; tests 3/3; active; **indexable false**.
 > **2026-12-08 Trihybrid Cross:** /tools/trihybrid-cross-calculator-punnett-square — 8×8 Punnett; tests 3/3; active; **indexable false**.
