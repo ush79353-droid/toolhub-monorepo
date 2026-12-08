@@ -1789,6 +1789,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'TimeCalculator',
   'TimeDifferenceCalculator',
   'TimeDurationCalculator',
+  'TimeInBetweenCalculator',
   'TimeToDecimalCalculator',
   'TimeToHoursCalculator',
   'TimeUntilCalculator',

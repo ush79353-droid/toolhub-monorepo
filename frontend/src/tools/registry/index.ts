@@ -10915,6 +10915,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TimeDurationCalculator,
     })),
   ),
+  TimeInBetweenCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/time-in-between/TimeInBetweenCalculator'
+    ).then((mod) => ({
+      default: mod.TimeInBetweenCalculator,
+    })),
+  ),
   TimeToDecimalCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/time-to-decimal/TimeToDecimalCalculator'

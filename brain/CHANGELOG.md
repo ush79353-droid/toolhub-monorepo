@@ -1,3 +1,7 @@
+## 2026-12-08 — Time in Between Calculator
+
+Implemented `/tools/time-in-between-calculator` (`TimeInBetweenCalculator`, `6af46f18a27d8d1d4e990d12`, Time pillar `6af451d6a27d8d1d4e98fa04`): dual Elapsed Time Duration (HMS, hours may exceed 24, no overnight wrap) + Clock Time Duration (12/24-hour, AM/PM, overnight +86400); collapsible cards + options menu; related Time Duration / Elapsed / Clock / Minutes & Hours Between; fixtures 08→17=9h, 02:16→20:10=17:54, 9AM→5:30PM=8:30, 10PM→6AM=8h overnight; active; **indexable false**.
+
 ## 2026-12-08 — Sleep Calculator
 
 Implemented `/tools/sleep-calculator` (`SleepCalculator`, `6af46f18a27d8d1d4e990d4a`, pillar null): independent Sleep Cycle (wake/bed + Settings for cycle length/latency/cycle range) and Sleep Length (duration hours/minutes) panels; midnight day indicators; CDC-style age sleep table; related Hours/Time/Age; fixtures 6:00 AM → 8:45/10:15/11:45 PM and 7h30 → 10:30 PM; active; **indexable false**.

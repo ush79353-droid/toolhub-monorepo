@@ -2911,6 +2911,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/time-difference/detail'),
   TimeDurationCalculator: () =>
     import('@/tools/calculators/time-duration/detail'),
+  TimeInBetweenCalculator: () =>
+    import('@/tools/calculators/time-in-between/detail'),
   TimeToDecimalCalculator: () =>
     import('@/tools/calculators/time-to-decimal/detail'),
   TimeToHoursCalculator: () =>
