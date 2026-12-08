@@ -1,6 +1,10 @@
+## 2026-12-08 — Golf Handicap Calculator
+
+Implemented `/tools/golf-handicap-calculator` (`GolfHandicapCalculator`, `6af46f19a27d8d1d4e990d9e`, pillar null): Course Handicap = HI×(Slope/113)+(CR−Par); Index via WHS score differentials + lowest-N table (3–20) with initial adjustments; up to 20 rounds; 18/9-hole (pair consecutive 9s); PCC; differential breakdown; educational article/FAQs; explicit non-support for soft/hard caps, ESR, NDB, expected second-nine; related Percentage/Average; fixture HI 10×121/113+(70−72)→9; SD (113/126)×(85−70.3)→13.2; active; **indexable false**.
+
 ## 2026-12-08 — Love Calculator
 
-Implemented `/tools/love-calculator` (`LoveCalculator`, `6af46f19a27d8d1d4e990da4`, pillar null): two-name entertainment compatibility; deterministic order-independent hash → 0–100%; animated progress ring (respects reduced motion); dynamic band messages; fictional example scores table; copy/share/reset; educational article + FAQs; related Drake-for-Love / Age / Percentage / Dating Theory; active; **indexable false**.
+Implemented `/tools/love-calculator` (`LoveCalculator`, `6af46f19a27d8d1d4e990da4`, pillar null): two-name entertainment compatibility; deterministic order-independent name hash → 0–100%; animated progress ring (respects reduced motion); dynamic band messages; fictional example scores table; copy/share/reset; educational article + FAQs; related Drake-for-Love / Age / Percentage / Dating Theory; active; **indexable false**.
 
 ## 2026-12-08 — Oscar Marathon Calculator
 

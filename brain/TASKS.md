@@ -1,4 +1,5 @@
 
+- [x] **Golf Handicap Calculator:** UI + Course/Index WHS-subset engines/tests + registry + Mongo assign/activate (`6af46f19…0d9e`, pillar null, indexable false). Up to 20 rounds; pair 9-hole; PCC; differentials table; educational disclaimer (no soft/hard caps/ESR/NDB).
 - [x] **Love Calculator:** UI + deterministic name-hash engine/tests + registry + Mongo assign/activate (`6af46f19…0da4`, pillar null, indexable false). Progress ring; band messages; example table; share/copy/reset; entertainment-only.
 - [x] **Oscar Marathon Calculator:** UI + winners catalog + schedule engine/tests + registry + Mongo assign/activate (`6af46f19…0da7`, pillar null, indexable false). Accordion prefs; search/filter; breaks/meals; day packing; related Star Wars Marathon/Time/Hours/Sleep.
 - [x] **Mileage Calculator:** UI + Nominatim/OSRM API routes + conversion tests + registry + Mongo assign/activate (`6af46f19…0dd0`, pillar null, indexable false). Autocomplete, driving mi/km/time, SVG route, swap/clear; related Gas Mileage/Fuel Cost.

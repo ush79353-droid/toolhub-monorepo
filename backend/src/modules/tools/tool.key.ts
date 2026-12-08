@@ -83,6 +83,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'FreeTestosteroneCalculator',
   'GpaCalculator',
   'GpaCalculatorPakistan',
+  'GolfHandicapCalculator',
   'GradeCalculator',
   'GradeCurveCalculator',
   'SemesterGradeCalculator',

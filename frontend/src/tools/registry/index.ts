@@ -506,6 +506,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GpaPakistanCalculator,
     })),
   ),
+  GolfHandicapCalculator: lazyTool(() =>
+    import('@/tools/calculators/golf-handicap/GolfHandicapCalculator').then(
+      (mod) => ({
+        default: mod.GolfHandicapCalculator,
+      }),
+    ),
+  ),
   GradeCalculator: lazyTool(() =>
     import('@/tools/calculators/grade/GradeCalculator').then((mod) => ({
       default: mod.GradeCalculator,
