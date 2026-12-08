@@ -2733,6 +2733,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  HowBigWillMyCatGetCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/how-big-will-my-cat-get/HowBigWillMyCatGetCalculator'
+    ).then((mod) => ({
+      default: mod.HowBigWillMyCatGetCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,

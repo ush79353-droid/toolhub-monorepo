@@ -717,6 +717,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   HorseGestationCalculator: () =>
     import('@/tools/calculators/horse-gestation/detail'),
   HorseWeightCalculator: () => import('@/tools/calculators/horse-weight/detail'),
+  HowBigWillMyCatGetCalculator: () =>
+    import('@/tools/calculators/how-big-will-my-cat-get/detail'),
   FeetToInchesCalculator: () => import('@/tools/calculators/feet-to-inches/detail'),
   AcresToSquareMilesCalculator: () => import('@/tools/calculators/acres-to-square-miles/detail'),
   HeightInInchesCalculator: () => import('@/tools/calculators/height-in-inches/detail'),
