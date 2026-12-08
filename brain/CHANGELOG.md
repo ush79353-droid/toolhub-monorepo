@@ -1,3 +1,7 @@
+## 2026-12-08 — Roman Numeral Converter (catalog link)
+
+Activated `/tools/roman-numeral-converter` on existing catalog `6af46f19a27d8d1d4e990d82` (pillar null) by assigning shared `RomanNumeralsConverter` (already implements Arabic↔Roman 1–3999, canonical validation, charts/FAQs). SEO/slug preserved; **indexable false**. No duplicate engine module (ponytail reuse of `roman-numerals/`).
+
 ## 2026-12-08 — Morse Code Translator
 
 Implemented `/tools/morse-code-translator` (`MorseCodeTranslator`, `6af46f19a27d8d1d4e990d75`, pillar null): International Morse English↔Morse; letters/digits/punctuation; live translation; Web Audio play/pause/stop with Slow/Normal/Fast unit timing; fixtures SOS, HELLO WORLD round-trip, numbers, punctuation, invalid rejection; active; **indexable false**.
