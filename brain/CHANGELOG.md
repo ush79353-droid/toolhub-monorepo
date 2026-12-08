@@ -1,3 +1,7 @@
+## 2026-12-08 — Resolution Scale Calculator
+
+Implemented `/tools/resolution-scale-calculator` (`ResolutionScaleCalculator`, `6af46f19a27d8d1d4e990e18`): percentage/multiplier/target/custom scaling with aspect lock; pixel count & MP; standard + ultrawide presets; guide/table/FAQs; fixtures pass; active; **indexable false**.
+
 ## 2026-12-08 — Projector Calculator
 
 Implemented `/tools/projector-calculator` (`ProjectorCalculator`, `6af46f19a27d8d1d4e990e17`): screen dims from diagonal/AR/resolution; THX≈36° / SMPTE≈30° / custom seating; brightness fL & cd/m²; throw ratio↔distance↔width; offset %; collapsible UI + guide/FAQs; fixtures pass; active; **indexable false**.

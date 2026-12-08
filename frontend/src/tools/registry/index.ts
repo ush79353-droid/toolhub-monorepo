@@ -8061,6 +8061,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ProjectorCalculator,
     })),
   ),
+  ResolutionScaleCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/resolution-scale/ResolutionScaleCalculator'
+    ).then((mod) => ({
+      default: mod.ResolutionScaleCalculator,
+    })),
+  ),
   CdCalculator: lazyTool(() =>
     import('@/tools/calculators/cd/CdCalculator').then((mod) => ({
       default: mod.CdCalculator,
