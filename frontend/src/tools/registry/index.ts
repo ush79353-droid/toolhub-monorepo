@@ -2757,6 +2757,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.LlamaCalculator,
     })),
   ),
+  LogReductionCalculator: lazyTool(() =>
+    import('@/tools/calculators/log-reduction/LogReductionCalculator').then(
+      (mod) => ({
+        default: mod.LogReductionCalculator,
+      }),
+    ),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,

@@ -723,6 +723,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   LivestockFenceCostCalculator: () =>
     import('@/tools/calculators/livestock-fence-cost/detail'),
   LlamaCalculator: () => import('@/tools/calculators/llama/detail'),
+  LogReductionCalculator: () =>
+    import('@/tools/calculators/log-reduction/detail'),
   FeetToInchesCalculator: () => import('@/tools/calculators/feet-to-inches/detail'),
   AcresToSquareMilesCalculator: () => import('@/tools/calculators/acres-to-square-miles/detail'),
   HeightInInchesCalculator: () => import('@/tools/calculators/height-in-inches/detail'),
