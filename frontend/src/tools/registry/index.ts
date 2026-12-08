@@ -2837,6 +2837,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PottingSoilCalculator,
     })),
   ),
+  ProteinConcentrationCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/protein-concentration/ProteinConcentrationCalculator'
+    ).then((mod) => ({
+      default: mod.ProteinConcentrationCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
