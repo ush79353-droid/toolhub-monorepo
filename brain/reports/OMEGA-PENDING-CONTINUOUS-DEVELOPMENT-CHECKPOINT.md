@@ -2,24 +2,15 @@
 
 - **Updated:** 2026-12-08
 - **Mission:** Ecology Pending continuous drain — NOT DONE — CONTINUE
-- **Initial Pending:** 141
-- **Pending:** 3
+- **Pending:** 2
 - **Progress:** 0
-- **Completed:** 133
+- **Completed:** 134
 - **Issued:** 7
-- **Last completed:** Water Demand (WaterDemandCalculator, 6af46f16a27d8d1d4e990a07)
-- **Git HEAD:** 48e5c4e5d
-- **Branch:** development
+- **Last completed:** Wind Turbine (WindTurbineCalculator, 6af46f16a27d8d1d4e990a27)
+- **Git HEAD:** 51b964377
 - **Temp keep until mission end:** backend/src/scripts/_tmp-lookup-tool.ts
 
-## Resume NOW
+## Remaining (2)
 
-1. Next: Ecology Wind Turbine Calculator
-2. Continue until Pending=0 and Progress=0.
-3. Local commits only — never push/pull/fetch.
-
-## Remaining Pending (3)
-
-Ecology Wind Turbine Calculator
 Ecology Wind Turbine Profit Calculator
 Ecology Zero Waste Christmas Tree Calculator
