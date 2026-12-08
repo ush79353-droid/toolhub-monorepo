@@ -429,6 +429,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PetSitterRatesCalculator',
   'PineStrawCalculator',
   'PlantPopulationCalculator',
+  'PlantSpacingCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',

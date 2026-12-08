@@ -741,6 +741,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   PineStrawCalculator: () => import('@/tools/calculators/pine-straw/detail'),
   PlantPopulationCalculator: () =>
     import('@/tools/calculators/plant-population/detail'),
+  PlantSpacingCalculator: () =>
+    import('@/tools/calculators/plant-spacing/detail'),
   FeetToInchesCalculator: () => import('@/tools/calculators/feet-to-inches/detail'),
   AcresToSquareMilesCalculator: () => import('@/tools/calculators/acres-to-square-miles/detail'),
   HeightInInchesCalculator: () => import('@/tools/calculators/height-in-inches/detail'),
