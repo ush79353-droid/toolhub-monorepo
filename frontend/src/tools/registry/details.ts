@@ -1853,6 +1853,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   RafterLengthCalculator: () =>
     import('@/tools/calculators/rafter-length/detail'),
   RoadBaseCalculator: () => import('@/tools/calculators/road-base/detail'),
+  RoofingCalculator: () => import('@/tools/calculators/roofing/detail'),
   RoofPitchCalculator: () => import('@/tools/calculators/roof-pitch/detail'),
   RoofShingleCalculator: () =>
     import('@/tools/calculators/roof-shingle/detail'),

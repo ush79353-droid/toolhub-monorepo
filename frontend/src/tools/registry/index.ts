@@ -7049,6 +7049,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.RoadBaseCalculator,
     })),
   ),
+  RoofingCalculator: lazyTool(() =>
+    import('@/tools/calculators/roofing/RoofingCalculator').then((mod) => ({
+      default: mod.RoofingCalculator,
+    })),
+  ),
   RoofPitchCalculator: lazyTool(() =>
     import('@/tools/calculators/roof-pitch/RoofPitchCalculator').then((mod) => ({
       default: mod.RoofPitchCalculator,

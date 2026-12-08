@@ -1215,6 +1215,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PostHoleConcreteCalculator',
   'RafterLengthCalculator',
   'RoadBaseCalculator',
+  'RoofingCalculator',
   'RoofPitchCalculator',
   'RoofShingleCalculator',
   'RoofTrussCalculator',

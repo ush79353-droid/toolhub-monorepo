@@ -1,3 +1,7 @@
+## 2026-12-08 — Roofing Calculator
+
+Implemented `/tools/roofing-calculator` (`RoofingCalculator`, `6af46f19a27d8d1d4e990e9d`, pillar null): Roof Pitch / Roof Angle area tabs (slope √(1+(P/12)²) or 1/cos θ); eaves with optional square-footprint estimate (no invented L×W); material waste/cost/packages + “Use calculated roof area”; SVG pitch + structure diagrams; 1/12–24/12 slope table; related Area / Roof Pitch / Shingle / Square Footage; fixture 200 m² × 6/12 ≈ 223.61 m²; active; **indexable false**.
+
 ## 2026-12-08 — Time in Between Calculator
 
 Implemented `/tools/time-in-between-calculator` (`TimeInBetweenCalculator`, `6af46f18a27d8d1d4e990d12`, Time pillar `6af451d6a27d8d1d4e98fa04`): dual Elapsed Time Duration (HMS, hours may exceed 24, no overnight wrap) + Clock Time Duration (12/24-hour, AM/PM, overnight +86400); collapsible cards + options menu; related Time Duration / Elapsed / Clock / Minutes & Hours Between; fixtures 08→17=9h, 02:16→20:10=17:54, 9AM→5:30PM=8:30, 10PM→6AM=8h overnight; active; **indexable false**.
