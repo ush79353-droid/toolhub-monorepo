@@ -412,6 +412,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'GuineaPigAgeCalculator',
   'GuineaPigPregnancyCalculator',
   'HamsterAgeCalculator',
+  'HardyWeinbergEquilibriumCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',

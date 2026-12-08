@@ -712,6 +712,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   GuineaPigPregnancyCalculator: () =>
     import('@/tools/calculators/guinea-pig-pregnancy/detail'),
   HamsterAgeCalculator: () => import('@/tools/calculators/hamster-age/detail'),
+  HardyWeinbergEquilibriumCalculator: () =>
+    import('@/tools/calculators/hardy-weinberg-equilibrium/detail'),
   FeetToInchesCalculator: () => import('@/tools/calculators/feet-to-inches/detail'),
   AcresToSquareMilesCalculator: () => import('@/tools/calculators/acres-to-square-miles/detail'),
   HeightInInchesCalculator: () => import('@/tools/calculators/height-in-inches/detail'),

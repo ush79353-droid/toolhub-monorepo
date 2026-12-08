@@ -2712,6 +2712,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  HardyWeinbergEquilibriumCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/hardy-weinberg-equilibrium/HardyWeinbergEquilibriumCalculator'
+    ).then((mod) => ({
+      default: mod.HardyWeinbergEquilibriumCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
