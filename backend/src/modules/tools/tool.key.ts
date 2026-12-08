@@ -1642,6 +1642,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'MoneyWeightCalculator',
   'NumbersToWordsConverter',
   'PaperThicknessCalculator',
+  'PaperWeightCalculator',
   'ReverseTextGenerator',
   'SatScoreCalculator',
   'SlackTimeCalculator',

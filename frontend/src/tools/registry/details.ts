@@ -2643,6 +2643,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/numbers-to-words/detail'),
   PaperThicknessCalculator: () =>
     import('@/tools/calculators/paper-thickness/detail'),
+  PaperWeightCalculator: () =>
+    import('@/tools/calculators/paper-weight/detail'),
   ReverseTextGenerator: () =>
     import('@/tools/calculators/reverse-text/detail'),
   SatScoreCalculator: () => import('@/tools/calculators/sat-score/detail'),

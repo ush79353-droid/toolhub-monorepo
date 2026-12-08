@@ -1,4 +1,5 @@
 
+- [x] **Paper Weight Calculator:** UI + GSM/basis engine/tests + registry + Mongo assign/activate (`6af46f19…0e59`, pillar null, indexable false). Sizes + custom dims; chart/tables; related Density/Weight/Measurement/Volume.
 - [x] **Tip Calculator:** UI + standard/shared engines/tests + registry + Mongo assign/activate (`6af46f19…0e80`, pillar null, indexable false). Dual calculators; USD denomination; map + tips table; related Percentage/Discount/Sales Tax/VAT.
 - [x] **GDP Calculator:** UI + expenditure engine/tests + registry + Mongo assign/activate (`6af46f19…0e91`, pillar null, indexable false). C+I+G+(X−M); denomination currency; magnitudes; related Deflator/Tax/Phillips/Money Supply.
 - [x] **Concrete Calculator:** UI + five independent volume modules/engines/tests + registry + Mongo assign/activate (`6af46f19…0e98`, pillar null, indexable false). Slab/cylinder/tube/curb/stairs; optional density & bags; related Volume.

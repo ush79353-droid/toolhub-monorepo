@@ -9914,6 +9914,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  PaperWeightCalculator: lazyTool(() =>
+    import('@/tools/calculators/paper-weight/PaperWeightCalculator').then(
+      (mod) => ({
+        default: mod.PaperWeightCalculator,
+      }),
+    ),
+  ),
   ReverseTextGenerator: lazyTool(() =>
     import('@/tools/calculators/reverse-text/ReverseTextGenerator').then(
       (mod) => ({

@@ -1,3 +1,7 @@
+## 2026-12-08 — Paper Weight Calculator
+
+Implemented `/tools/paper-weight-calculator` (`PaperWeightCalculator`, `6af46f19a27d8d1d4e990e59`, pillar null): GSM presets / custom GSM / grade-specific basis-weight→GSM; ISO A0–A6 + Letter/Legal/Tabloid + custom dims with unit conversion; quantity presets; output g/kg/mg/lb/oz; sheet = GSM×area; total × qty; SVG grammage chart + reference/basis tables + worked A4 example; related Density / Weight / Measurement / Hole Volume; fixture A4 80 GSM × 500 = 2494.8 g (2.4948 kg); active; **indexable false**.
+
 ## 2026-12-08 — Tip Calculator
 
 Implemented `/tools/tip-calculator` (`TipCalculator`, `6af46f19a27d8d1d4e990e80`, pillar null): dual independent Standard Tip + Shared Bill modules; tip presets 5–30% + custom; denomination CurrencySelect (USD default, no FX); shared-bill last-person rounding so shares sum to total; schematic world tipping map (general guide) + Typical Tips by Service table; related Percentage / Discount / Sales Tax / VAT; fixtures 55@15%→$8.25/$63.25 and 4 people→$15.81 each; active; **indexable false**.
