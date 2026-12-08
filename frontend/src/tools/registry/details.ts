@@ -2158,6 +2158,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   ScreenSizeCalculator: () => import('@/tools/calculators/screen-size/detail'),
   ShutterSpeedCalculator: () =>
     import('@/tools/calculators/shutter-speed/detail'),
+  TimeLapseCalculator: () => import('@/tools/calculators/time-lapse/detail'),
   TimecodeToFramesCalculator: () =>
     import('@/tools/calculators/timecode-to-frames/detail'),
   CdCalculator: () => import('@/tools/calculators/cd/detail'),

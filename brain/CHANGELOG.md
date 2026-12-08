@@ -1,3 +1,7 @@
+## 2026-12-08 — Time Lapse Calculator
+
+Implemented `/tools/time-lapse-calculator` (`TimeLapseCalculator`, `6af46f19a27d8d1d4e990e1c`): clip/recording/FPS/image size → P=⌈D×FPS⌉, I=R/P, memory P×size (binary 1024); six-field UI; short ADR-028 guide; fixtures 720/2.5 s/~3.52 GB; active; **indexable false**.
+
 ## 2026-12-08 — Timecode to Frames Calculator
 
 Implemented `/tools/timecode-to-frames-calculator` (`TimecodeToFramesCalculator`, `6af46f19a27d8d1d4e990e1d`): HH:MM:SS:FF → frames; rational fps; NDF/DF; three-card UI; reuses frames-to-timecode `ndfToFrames`/`dfToFrames`; fixtures pass; active; **indexable false**.

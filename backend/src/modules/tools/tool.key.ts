@@ -1370,6 +1370,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ResolutionScaleCalculator',
   'ScreenSizeCalculator',
   'ShutterSpeedCalculator',
+  'TimeLapseCalculator',
   'TimecodeToFramesCalculator',
   'CdCalculator',
   'CompoundInterestCalculator',

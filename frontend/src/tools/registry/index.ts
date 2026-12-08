@@ -8082,6 +8082,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ShutterSpeedCalculator,
     })),
   ),
+  TimeLapseCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/time-lapse/TimeLapseCalculator'
+    ).then((mod) => ({
+      default: mod.TimeLapseCalculator,
+    })),
+  ),
   TimecodeToFramesCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/timecode-to-frames/TimecodeToFramesCalculator'
