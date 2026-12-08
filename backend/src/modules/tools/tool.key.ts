@@ -1375,6 +1375,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'TvMountingHeightCalculator',
   'TvSizeCalculator',
   'VerticalExaggerationCalculator',
+  'VideoFileSizeByFormatCalculator',
   'CdCalculator',
   'CompoundInterestCalculator',
   'DiscountedCashFlowCalculator',

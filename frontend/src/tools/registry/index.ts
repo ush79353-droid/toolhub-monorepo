@@ -8115,6 +8115,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.VerticalExaggerationCalculator,
     })),
   ),
+  VideoFileSizeByFormatCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/video-file-size-by-format/VideoFileSizeByFormatCalculator'
+    ).then((mod) => ({
+      default: mod.VideoFileSizeByFormatCalculator,
+    })),
+  ),
   CdCalculator: lazyTool(() =>
     import('@/tools/calculators/cd/CdCalculator').then((mod) => ({
       default: mod.CdCalculator,

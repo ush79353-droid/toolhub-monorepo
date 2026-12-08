@@ -1,3 +1,7 @@
+## 2026-12-08 — Video File Size Calculator (by format)
+
+Implemented `/tools/video-file-size-calculator-by-format` (`VideoFileSizeByFormatCalculator`, `6af46f19a27d8d1d4e990e21`): codec/resolution profiles (H.264–AV1/ProRes); H:M:S duration; FPS-scaled bitrate; audio + mux overhead; MB/MiB; frame-time diagram; fixtures 8 Mbps×60s → 60 MB; active; **indexable false**.
+
 ## 2026-12-08 — Vertical Exaggeration Calculator
 
 Implemented `/tools/vertical-exaggeration-calculator` (`VerticalExaggerationCalculator`, `6af46f19a27d8d1d4e990e20`): parse 1/N · decimal · denominator; VE=VS/HS; exaggeration/equal/compression; optional scale details; terrain/scale/VE SVGs; fixture 1/200÷1/4000 → 20×; active; **indexable false**.

@@ -2166,6 +2166,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   TvSizeCalculator: () => import('@/tools/calculators/tv-size/detail'),
   VerticalExaggerationCalculator: () =>
     import('@/tools/calculators/vertical-exaggeration/detail'),
+  VideoFileSizeByFormatCalculator: () =>
+    import('@/tools/calculators/video-file-size-by-format/detail'),
   CdCalculator: () => import('@/tools/calculators/cd/detail'),
   CapitalGainsYieldCalculator: () =>
     import('@/tools/calculators/capital-gains-yield/detail'),
