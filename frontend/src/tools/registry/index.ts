@@ -9293,6 +9293,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SolarPanelCalculator,
     })),
   ),
+  SolarPanelWattageCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/solar-panel-wattage/SolarPanelWattageCalculator'
+    ).then((mod) => ({
+      default: mod.SolarPanelWattageCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'
