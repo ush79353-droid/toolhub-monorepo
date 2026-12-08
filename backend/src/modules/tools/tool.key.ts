@@ -78,6 +78,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'EpworthSleepinessScaleCalculator',
   'EstimatedAverageGlucoseCalculator',
   'FatigueSeverityScaleCalculator',
+  'FinalGradeCalculator',
   'FreeTestosteroneCalculator',
   'GlycemicIndexCalculator',
   'GlycemicLoadCalculator',

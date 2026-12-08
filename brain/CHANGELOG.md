@@ -1,3 +1,7 @@
+## 2026-12-08 — Final Grade Calculator
+
+Implemented `/tools/final-grade-calculator` (`FinalGradeCalculator`, `6af46f18a27d8d1d4e990ce3`, pillar `6af451d4a27d8d1d4e98f9fa`): final-course / required-exam / weighted / points modes; F=C(1−W)+EW; E=(T−C(1−W))/W with unachievable & already-secured; letter bands; fixtures 86.50% / 101.67%; active; **indexable false**.
+
 ## 2026-12-08 — College GPA Calculator
 
 Implemented `/tools/college-gpa-calculator` (`CollegeGpaCalculator`, `6af46f18a27d8d1d4e990cf8`, pillar `6af451d5a27d8d1d4e98f9fe`): semester/cumulative credit-weighted GPA; 4.0/4.3/5.0/percent maps; add/remove up to 20 courses; fixtures 42.3/12 → 3.53 and cumulative 3.31; active; **indexable false**.

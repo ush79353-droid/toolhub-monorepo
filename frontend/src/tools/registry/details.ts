@@ -100,6 +100,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/estimated-average-glucose/detail'),
   FatigueSeverityScaleCalculator: () =>
     import('@/tools/calculators/fatigue-severity/detail'),
+  FinalGradeCalculator: () => import('@/tools/calculators/final-grade/detail'),
   FreeTestosteroneCalculator: () =>
     import('@/tools/calculators/free-testosterone/detail'),
   GlycemicIndexCalculator: () =>

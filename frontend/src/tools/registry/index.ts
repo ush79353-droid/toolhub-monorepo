@@ -381,6 +381,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.FatigueSeverityScaleCalculator,
     })),
   ),
+  FinalGradeCalculator: lazyTool(() =>
+    import('@/tools/calculators/final-grade/FinalGradeCalculator').then(
+      (mod) => ({
+        default: mod.FinalGradeCalculator,
+      }),
+    ),
+  ),
   FreeTestosteroneCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/free-testosterone/FreeTestosteroneCalculator'
