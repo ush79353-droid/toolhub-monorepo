@@ -138,6 +138,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  ApChemScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/ap-chem-score/ApChemScoreCalculator').then(
+      (mod) => ({
+        default: mod.ApChemScoreCalculator,
+      }),
+    ),
+  ),
   ApgarScoreCalculator: lazyTool(() =>
     import('@/tools/calculators/apgar-score/ApgarScoreCalculator').then(
       (mod) => ({

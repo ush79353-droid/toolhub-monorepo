@@ -1,3 +1,7 @@
+## 2026-12-08 — AP® Chem Score Calculator
+
+Implemented `/tools/ap-chem-score-calculator` (`ApChemScoreCalculator`, `6af46f19a27d8d1d4e990e40`): CED-aligned MC 0–60 + 3 long×10 + 4 short×4; 50/50 weighted composite onto 0–100 (MC×50/60 + FRQ×50/46); illustrative AP cutoffs 72/58/42/27; May 2025 College Board distribution; estimate disclaimer; fixtures pass; active; **indexable false**.
+
 ## 2026-12-08 — AP® Bio Score Calculator
 
 Implemented `/tools/ap-bio-score-calculator` (`ApBioScoreCalculator`, `6af46f19a27d8d1d4e990e3f`): MC 0–60 + five FRQ (10/10/4/4/4); 50/50 weighted composite onto 0–120 (MC×1 + FRQ×60/32); illustrative AP cutoffs 92/72/52/31; May 2024 College Board distribution; estimate disclaimer (official CED uses six FRQs); fixtures pass; active; **indexable false**.

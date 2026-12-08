@@ -36,6 +36,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/aortic-valve-area/detail'),
   ApacheIiCalculator: () => import('@/tools/calculators/apache-ii/detail'),
   ApBioScoreCalculator: () => import('@/tools/calculators/ap-bio-score/detail'),
+  ApChemScoreCalculator: () =>
+    import('@/tools/calculators/ap-chem-score/detail'),
   ApgarScoreCalculator: () =>
     import('@/tools/calculators/apgar-score/detail'),
   ApftCalculator: () => import('@/tools/calculators/apft/detail'),
