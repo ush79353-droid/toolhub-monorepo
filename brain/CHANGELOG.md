@@ -1,3 +1,7 @@
+## 2026-12-08 — Square Footage Calculator
+
+Implemented `/tools/square-footage-calculator` (`SquareFootageCalculator`, `6af46f19a27d8d1d4e990e9e`, pillar null): nine independent shape panels (rectangle, border, circle, ring, Heron triangle, base×height triangle, trapezoid, sector, parallelogram); length/area unit conversion; quantity + optional price; SVG diagrams; reference + cost education; fixtures 30×20→600 m², border 184 m², triangle 300 m², trapezoid 750 m²; active; **indexable false**.
+
 ## 2026-12-08 — Voltage Drop Calculator
 
 Implemented `/tools/voltage-drop-calculator` (`VoltageDropCalculator`, `6af46f19a27d8d1d4e990ecd`, pillar null): NEC data (Ch.9 Tables 8/9 R/X), Estimated resistance (IEC 60228 × ASTM B258, X=0), Other custom R/X; DC / single-phase / three-phase formulas; parallel sets; AWG reference table; related Ohms Law + 12V Wire; active; **indexable false**.

@@ -1,4 +1,5 @@
 
+- [x] **Square Footage Calculator:** UI + nine-shape engine/tests + registry + Mongo assign/activate (`6af46f19…0e9e`, pillar null, indexable false). Qty/price; unit conversion; fixtures 600/184/300/750 m².
 - [x] **Voltage Drop Calculator:** UI + NEC/estimated/other engine/tests + registry + Mongo assign/activate (`6af46f19…0ecd`, pillar null, indexable false). Ch.9 Tables 8/9; DC/1φ/3φ; AWG ASTM table.
 - [x] **Weight Calculator:** UI + kg-base conversion engine/tests + registry + Mongo assign/activate (`6af46f19…0ee6`, pillar null, indexable false). Metric/imperial/scientific + solar mass; Common Weight table; fixture 1 lb → 0.45359237 kg.
 - [x] **Age to Birthday Calculator:** UI + two-way calendar engine/tests + registry + Mongo assign/activate (`6af46f18…0ce9`, Birthday pillar `…f9fb`, indexable false). Age↔Birthday; optional hours/minutes; fixtures 25y6m15d→2001-05-22 / 2000-01-15→26y10m22d.

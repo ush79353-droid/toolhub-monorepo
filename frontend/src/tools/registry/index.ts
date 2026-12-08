@@ -4270,6 +4270,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SquareFeetToAcresCalculator,
     })),
   ),
+  SquareFootageCalculator: lazyTool(() =>
+    import('@/tools/calculators/square-footage/SquareFootageCalculator').then((mod) => ({
+      default: mod.SquareFootageCalculator,
+    })),
+  ),
   SquareInchToSquareFootConverter: lazyTool(() =>
     import('@/tools/calculators/square-inch-to-square-foot/SquareInchToSquareFootConverter').then(
       (mod) => ({

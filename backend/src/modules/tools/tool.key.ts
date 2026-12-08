@@ -718,6 +718,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'SquareCmToSquareMmConverter',
   'SquareFeetConverter',
   'SquareFeetToAcresCalculator',
+  'SquareFootageCalculator',
   'SquareInchToSquareFootConverter',
   'SquareMeterConverter',
   'SquareMetersToSquareFeetConverter',

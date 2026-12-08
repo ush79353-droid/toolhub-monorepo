@@ -1038,6 +1038,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   SquareCmToSquareMmConverter: () => import('@/tools/calculators/square-cm-to-square-mm/detail'),
   SquareFeetConverter: () => import('@/tools/calculators/square-feet-converter/detail'),
   SquareFeetToAcresCalculator: () => import('@/tools/calculators/square-feet-to-acres/detail'),
+  SquareFootageCalculator: () => import('@/tools/calculators/square-footage/detail'),
   SquareInchToSquareFootConverter: () =>
     import('@/tools/calculators/square-inch-to-square-foot/detail'),
   SquareMeterConverter: () => import('@/tools/calculators/square-meter-converter/detail'),
