@@ -753,6 +753,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/punnett-square/detail'),
   QpcrEfficiencyCalculator: () =>
     import('@/tools/calculators/qpcr-efficiency/detail'),
+  RabbitCageSizeCalculator: () =>
+    import('@/tools/calculators/rabbit-cage-size/detail'),
   FeetToInchesCalculator: () => import('@/tools/calculators/feet-to-inches/detail'),
   AcresToSquareMilesCalculator: () => import('@/tools/calculators/acres-to-square-miles/detail'),
   HeightInInchesCalculator: () => import('@/tools/calculators/height-in-inches/detail'),

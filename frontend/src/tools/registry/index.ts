@@ -2865,6 +2865,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.QpcrEfficiencyCalculator,
     })),
   ),
+  RabbitCageSizeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/rabbit-cage-size/RabbitCageSizeCalculator'
+    ).then((mod) => ({
+      default: mod.RabbitCageSizeCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
