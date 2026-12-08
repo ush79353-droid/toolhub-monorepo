@@ -111,6 +111,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/grade-curve/detail'),
   GraduationYearCalculator: () =>
     import('@/tools/calculators/graduation-year/detail'),
+  GwaCalculator: () => import('@/tools/calculators/gwa/detail'),
   GlycemicIndexCalculator: () =>
     import('@/tools/calculators/glycemic-index/detail'),
   GlycemicLoadCalculator: () =>

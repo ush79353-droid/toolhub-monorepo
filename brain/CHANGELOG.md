@@ -1,3 +1,7 @@
+## 2026-12-08 — GWA Calculator – General Weighted Average
+
+Implemented `/tools/gwa-calculator-general-weighted-average` (`GwaCalculator`, `6af46f19a27d8d1d4e990e45`, pillar null): GWA = Σ(grade × units) / Σ(units); grading systems 1.00–5.00, percentage, letter A–F, plus/minus letters (illustrative maps); dynamic courses ≤30; breakdown panel; fixtures 14/8→1.75, equal units 2.00, 4+2→1.33; active; **indexable false**.
+
 ## 2026-12-08 — Graduation Year Calculator
 
 Implemented `/tools/graduation-year-calculator` (`GraduationYearCalculator`, `6af46f19a27d8d1d4e990e44`, pillar null): US K–12 graduation year = start + (13 − gradeIndex); Kindergarten–12th + dynamic school years; Class of YYYY callout; fixtures K/2026→2039, 9th→2030, 12th→2027; active; **indexable false**.

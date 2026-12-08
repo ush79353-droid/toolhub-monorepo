@@ -419,6 +419,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GraduationYearCalculator,
     })),
   ),
+  GwaCalculator: lazyTool(() =>
+    import('@/tools/calculators/gwa/GwaCalculator').then((mod) => ({
+      default: mod.GwaCalculator,
+    })),
+  ),
   FreeTestosteroneCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/free-testosterone/FreeTestosteroneCalculator'
