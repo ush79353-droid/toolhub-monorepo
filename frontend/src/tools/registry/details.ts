@@ -765,6 +765,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   SheepGestationCalculator: () =>
     import('@/tools/calculators/sheep-gestation/detail'),
   SodCalculator: () => import('@/tools/calculators/sod/detail'),
+  SoilCalculator: () => import('@/tools/calculators/soil/detail'),
   FeetToInchesCalculator: () => import('@/tools/calculators/feet-to-inches/detail'),
   AcresToSquareMilesCalculator: () => import('@/tools/calculators/acres-to-square-miles/detail'),
   HeightInInchesCalculator: () => import('@/tools/calculators/height-in-inches/detail'),

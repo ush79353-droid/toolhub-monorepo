@@ -2910,6 +2910,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SodCalculator,
     })),
   ),
+  SoilCalculator: lazyTool(() =>
+    import('@/tools/calculators/soil/SoilCalculator').then((mod) => ({
+      default: mod.SoilCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
