@@ -8108,6 +8108,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TvSizeCalculator,
     })),
   ),
+  VerticalExaggerationCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/vertical-exaggeration/VerticalExaggerationCalculator'
+    ).then((mod) => ({
+      default: mod.VerticalExaggerationCalculator,
+    })),
+  ),
   CdCalculator: lazyTool(() =>
     import('@/tools/calculators/cd/CdCalculator').then((mod) => ({
       default: mod.CdCalculator,

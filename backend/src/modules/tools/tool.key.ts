@@ -1374,6 +1374,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'TimecodeToFramesCalculator',
   'TvMountingHeightCalculator',
   'TvSizeCalculator',
+  'VerticalExaggerationCalculator',
   'CdCalculator',
   'CompoundInterestCalculator',
   'DiscountedCashFlowCalculator',

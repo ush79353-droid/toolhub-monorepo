@@ -1,3 +1,7 @@
+## 2026-12-08 — Vertical Exaggeration Calculator
+
+Implemented `/tools/vertical-exaggeration-calculator` (`VerticalExaggerationCalculator`, `6af46f19a27d8d1d4e990e20`): parse 1/N · decimal · denominator; VE=VS/HS; exaggeration/equal/compression; optional scale details; terrain/scale/VE SVGs; fixture 1/200÷1/4000 → 20×; active; **indexable false**.
+
 ## 2026-12-08 — TV Size Calculator
 
 Implemented `/tools/tv-size-calculator` (`TvSizeCalculator`, `6af46f19a27d8d1d4e990e1f`): resolution presets 480p–8K; aspect 4:3/16:9/21:9/32:9; W/H; Dopt; Dmin at 1′ acuity; PPI; optional width/angle panel; original SVGs; fixture 45″ 1080p → W≈99.6 cm · Dopt≈1.86 m · PPI≈48.9; active; **indexable false**.
