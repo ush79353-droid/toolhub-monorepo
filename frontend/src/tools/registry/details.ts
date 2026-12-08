@@ -2460,6 +2460,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/fish-mercury/detail'),
   FlightCarbonFootprintCalculator: () =>
     import('@/tools/calculators/flight-carbon-footprint/detail'),
+  GlobalPlasticPolicyCalculator: () =>
+    import('@/tools/calculators/global-plastic-policy/detail'),
   TripleDiscountCalculator: () =>
     import('@/tools/calculators/triple-discount/detail'),
   TurboSizeCalculator: () => import('@/tools/calculators/turbo-size/detail'),

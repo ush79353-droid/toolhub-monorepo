@@ -9209,6 +9209,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.FlightCarbonFootprintCalculator,
     })),
   ),
+  GlobalPlasticPolicyCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/global-plastic-policy/GlobalPlasticPolicyCalculator'
+    ).then((mod) => ({
+      default: mod.GlobalPlasticPolicyCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'
