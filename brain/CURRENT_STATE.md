@@ -76,6 +76,8 @@
 > **2026-12-07 Air Changes per Hour:** `AirChangesPerHourCalculator` / `air-changes-per-hour-calculator` (`6af46f16a27d8d1d4e990a60`). ACH=Q/V; CFM×60/(A×H); tests 6/6; active; indexable false. Pending 68.
 > **2026-12-07 AC Tonnage Calculator:** `AcTonnageCalculator` / `ac-tonnage-calculator` (`6af46f16a27d8d1d4e990a5f`). ENERGY STAR quick + simplified Manual J; Omni fixtures 0.97/0.41 TR; tests 10/10; active; indexable false. Construction Pending batch 70→69.
 
+> **2026-12-08 Test Grade Calculator:** `/tools/test-grade-calculator` (`TestGradeCalculator`, catalog `6af46f18a27d8d1d4e990ce6`, pillar Grade `6af451d4a27d8d1d4e98f9fa`). Total/wrong → % + letter; customizable scale; **indexable false**. Fixtures 40/7→82.5% B-; 100% A+; 0% F.
+
 > **2026-12-08 Semester Grade Calculator:** `/tools/semester-grade-calculator` (`SemesterGradeCalculator`, catalog `6af46f18a27d8d1d4e990ce5`, pillar Grade `6af451d4a27d8d1d4e98f9fa`). Weighted Q1+Q2+final; required-final mode; **indexable false**. Fixtures 85/90/80→86%; 80/85/90→84%.
 
 > **2026-12-08 PTE Score Calculator:** `/tools/pte-score-calculator` (`PteScoreCalculator`, catalog `6af46f19a27d8d1d4e990e49`, pillar null). Interpret PTE Academic 10–90; Pearson July 2025 IELTS + CEFR; TOEFL CEFR-bridged only; **indexable false**. Fixtures 65→B2/IELTS 7.0; 90→C2/9.0.

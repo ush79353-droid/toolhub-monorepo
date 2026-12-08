@@ -1,3 +1,7 @@
+## 2026-12-08 — Test Grade Calculator
+
+Implemented `/tools/test-grade-calculator` (`TestGradeCalculator`, `6af46f18a27d8d1d4e990ce6`, pillar `6af451d4a27d8d1d4e98f9fa`): total/wrong → correct + percentage; configurable A+–F letter scale; fixtures 40/7→82.5% B-, 40/0→100% A+, 40/40→0% F, custom B- min 85 → C+; active; **indexable false**.
+
 ## 2026-12-08 — Semester Grade Calculator
 
 Implemented `/tools/semester-grade-calculator` (`SemesterGradeCalculator`, `6af46f18a27d8d1d4e990ce5`, pillar `6af451d4a27d8d1d4e98f9fa`): weighted Q1+Q2+final with custom weights totaling 100%; required-final estimator; unachievable/already-secured messaging; fixtures 85/90/80→86%, 80/85/90→84%, weights 110% rejected; active; **indexable false**.

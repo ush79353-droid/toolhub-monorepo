@@ -395,6 +395,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SemesterGradeCalculator,
     })),
   ),
+  TestGradeCalculator: lazyTool(() =>
+    import('@/tools/calculators/test-grade/TestGradeCalculator').then((mod) => ({
+      default: mod.TestGradeCalculator,
+    })),
+  ),
   GpaCalculator: lazyTool(() =>
     import('@/tools/calculators/gpa/GpaCalculator').then((mod) => ({
       default: mod.GpaCalculator,

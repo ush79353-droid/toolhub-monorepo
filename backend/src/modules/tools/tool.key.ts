@@ -85,6 +85,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'GradeCalculator',
   'GradeCurveCalculator',
   'SemesterGradeCalculator',
+  'TestGradeCalculator',
   'GraduationYearCalculator',
   'GwaCalculator',
   'HighSchoolGpaCalculator',
