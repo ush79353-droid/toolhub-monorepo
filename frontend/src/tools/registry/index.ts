@@ -482,6 +482,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MassCalculator,
     })),
   ),
+  DensityCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/density-calculator/DensityCalculator'
+    ).then((mod) => ({
+      default: mod.DensityCalculator,
+    })),
+  ),
   GpaCalculator: lazyTool(() =>
     import('@/tools/calculators/gpa/GpaCalculator').then((mod) => ({
       default: mod.GpaCalculator,

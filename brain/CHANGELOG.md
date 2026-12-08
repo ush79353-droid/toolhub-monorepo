@@ -1,3 +1,7 @@
+## 2026-12-08 — Density Calculator
+
+Implemented `/tools/density-calculator` (`DensityCalculator`, `6af46f19a27d8d1d4e990ee2`, pillar null): Find Density / Volume / Mass tabs; SI normalize kg·m³·kg/m³; common density units + materials reference tables; Mass Calculator related link; fixtures 8900 kg / 1 m³ → 8900 kg/m³, 1000 g / 1 L → 1000 kg/m³, 1 g/cm³ × 1 L → 1 kg; active; **indexable false**.
+
 ## 2026-12-08 — Mass Calculator
 
 Implemented `/tools/mass-calculator` (`MassCalculator`, `6af46f19a27d8d1d4e990ee3`, pillar null): m = ρ × V with density/volume/mass unit conversion (SI normalize to kg/m³·m³·kg); output-unit switch; mass vs weight guide; Density Calculator + Density Conversion related links; fixtures 8900×1→8900 kg, 1 g/cm³×1 m³→1000 kg; active; **indexable false**.

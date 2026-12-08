@@ -1,4 +1,5 @@
 
+- [x] **Density Calculator:** UI + three-mode engine/units/tests + registry + Mongo assign/activate (`6af46f19…0ee2`, pillar null, indexable false). ρ=m/V; common units + materials tables; Mass Calculator link.
 - [x] **Mass Calculator:** UI + density×volume engine/units/tests + registry + Mongo assign/activate (`6af46f19…0ee3`, pillar null, indexable false). m=ρ×V; Density Calculator + Density Conversion links.
 - [x] **Molarity Calculator:** UI + four-variable engine/units/tests + registry + Mongo assign/activate (`6af46f19…0ee4`, pillar null, indexable false). M=m/(MW×V); MW chemical select + MW calculator link.
 - [x] **Molecular Weight Calculator:** UI + formula parser/periodic data/tests + registry + Mongo assign/activate (`6af46f19…0ee5`, pillar null, indexable false). H2O→18.015; hydrates/groups.
