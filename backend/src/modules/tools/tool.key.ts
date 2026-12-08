@@ -1539,6 +1539,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'VeganFootprintCalculator',
   'WaterDemandCalculator',
   'WindTurbineCalculator',
+  'WindTurbineProfitCalculator',
   'TripleDiscountCalculator',
   'TurboSizeCalculator',
   'WheelHorsepowerCalculator',

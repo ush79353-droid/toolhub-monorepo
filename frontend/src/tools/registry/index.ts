@@ -9335,6 +9335,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.WindTurbineCalculator,
     })),
   ),
+  WindTurbineProfitCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/wind-turbine-profit/WindTurbineProfitCalculator'
+    ).then((mod) => ({
+      default: mod.WindTurbineProfitCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'
