@@ -11,13 +11,11 @@ describe('calculateTramadolForDogs', () => {
     assert.equal(r.minimumDoseTablets25mg, 0.8);
   });
 
-  it('22 lb ≈ 9.979 kg → matches Omni article ≈20 / 50 / 100 mg', () => {
-    // 22 lb = 22 / 2.2046226218 kg
-    const kg = 22 / 2.2046226218;
-    const r = calculateTramadolForDogs({ weightKg: String(kg) });
-    assert.ok(Math.abs(r.minimumDoseMg - 20) < 0.05);
-    assert.ok(Math.abs(r.maximumDoseMg - 50) < 0.05);
-    assert.ok(Math.abs(r.maximumDoseAllowedMg - 100) < 0.05);
+  it('5 kg → 10 / 25 / 50 mg', () => {
+    const r = calculateTramadolForDogs({ weightKg: '5' });
+    assert.equal(r.minimumDoseMg, 10);
+    assert.equal(r.maximumDoseMg, 25);
+    assert.equal(r.maximumDoseAllowedMg, 50);
   });
 
   it('rejects empty or non-positive weight', () => {

@@ -1,4 +1,8 @@
-﻿## 2026-12-08 — Cost of Owning a Dog Calculator
+﻿## 2026-12-08 — Tramadol For Dogs Calculator
+
+Educational dog tramadol range (`TramadolForDogsCalculator`, `6af46f16a27d8d1d4e9909c4`): Omni 2/5/10 mg/kg + 25 mg tablet estimate. Tests 3/3; active; **indexable false**. Local commits only.
+
+## 2026-12-08 — Cost of Owning a Dog Calculator
 
 Ownership cost estimate (`CostOfOwningADogCalculator`, `6af46f16a27d8d1d4e9909b5`): Omni size presets; medical+food+groom×visits+equipment in PKR. Tests 5/5; active; **indexable false**. Local commits only.
 

@@ -3,12 +3,11 @@
 - **Updated:** 2026-12-08
 - **Mission:** Biology/Ecology Pending continuous drain — NOT DONE — CONTINUE
 - **Initial Pending:** 141
-- **Pending:** 49
+- **Pending:** 48
 - **Progress:** 0
-- **Completed:** 89
+- **Completed:** 90
 - **Issued:** 5
-- **Last completed:** Cost of Owning a Dog (CostOfOwningADogCalculator, 6af46f16a27d8d1d4e9909b5)
-- **Commits:** f125fd13c (UI) · 76fcd6c4b (engine) · (registration pending this write)
+- **Last completed:** Tramadol For Dogs (TramadolForDogsCalculator, 6af46f16a27d8d1d4e9909c4)
 - **Git HEAD:** see `git log -1` (local only — no push)
 - **Branch:** development
 - **Temp keep until mission end:** backend/src/scripts/_tmp-lookup-tool.ts
@@ -16,11 +15,11 @@
 
 ## Next Pending
 
-**Biology Tramadol For Dogs Calculator**
+**Biology Tree Age Calculator**
 
 ## Resume NOW
 
-1. Claim Tramadol For Dogs and continue serially.
+1. Claim Tree Age and continue serially.
 2. Do not stop until Pending=0 and Progress=0.
 3. Do not ask the owner to say continue.
 

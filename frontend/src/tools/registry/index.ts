@@ -9015,6 +9015,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TramadolDosageCalculator,
     })),
   ),
+  TramadolForDogsCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/tramadol-for-dogs/TramadolForDogsCalculator'
+    ).then((mod) => ({
+      default: mod.TramadolForDogsCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'
