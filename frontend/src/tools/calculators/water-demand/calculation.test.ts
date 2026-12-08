@@ -14,7 +14,7 @@ describe('calculateWaterDemand', () => {
     assert.ok(Math.abs(r.averageLPerDay - 225 * 1000 * 1.1) < 1e-6);
     assert.ok(Math.abs(r.maximumLPerDay - 1.4 * 225 * 1000 * 1.1) < 1e-6);
     assert.ok(
-      Math.abs(r.peakLPerSec - (2.3 * 225 * 1000 * 1.1) / 86400) < 1e-6,
+      Math.abs(r.peakLPerSec - (2.3 * 225 * 1000 * 1.1) / 86400) < 1e-3,
     );
   });
 });

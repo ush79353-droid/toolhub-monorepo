@@ -9328,6 +9328,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.WaterDemandCalculator,
     })),
   ),
+  WindTurbineCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/wind-turbine/WindTurbineCalculator'
+    ).then((mod) => ({
+      default: mod.WindTurbineCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'
