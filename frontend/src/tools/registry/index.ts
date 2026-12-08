@@ -9286,6 +9286,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ShannonDiversityIndexCalculator,
     })),
   ),
+  SolarPanelCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/solar-panel/SolarPanelCalculator'
+    ).then((mod) => ({
+      default: mod.SolarPanelCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'

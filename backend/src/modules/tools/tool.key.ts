@@ -1532,6 +1532,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PlasticFootprintCalculator',
   'ReduceYourPlasticCalculator',
   'ShannonDiversityIndexCalculator',
+  'SolarPanelCalculator',
   'TripleDiscountCalculator',
   'TurboSizeCalculator',
   'WheelHorsepowerCalculator',

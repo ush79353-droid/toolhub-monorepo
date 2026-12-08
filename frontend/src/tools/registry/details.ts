@@ -2482,6 +2482,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/reduce-your-plastic/detail'),
   ShannonDiversityIndexCalculator: () =>
     import('@/tools/calculators/shannon-diversity-index/detail'),
+  SolarPanelCalculator: () =>
+    import('@/tools/calculators/solar-panel/detail'),
   TripleDiscountCalculator: () =>
     import('@/tools/calculators/triple-discount/detail'),
   TurboSizeCalculator: () => import('@/tools/calculators/turbo-size/detail'),
