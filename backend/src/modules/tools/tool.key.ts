@@ -1522,6 +1522,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'FishMercuryCalculator',
   'FlightCarbonFootprintCalculator',
   'GlobalPlasticPolicyCalculator',
+  'HandDryingFootprintCalculator',
   'TripleDiscountCalculator',
   'TurboSizeCalculator',
   'WheelHorsepowerCalculator',

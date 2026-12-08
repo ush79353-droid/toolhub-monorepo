@@ -9216,6 +9216,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GlobalPlasticPolicyCalculator,
     })),
   ),
+  HandDryingFootprintCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/hand-drying-footprint/HandDryingFootprintCalculator'
+    ).then((mod) => ({
+      default: mod.HandDryingFootprintCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'
