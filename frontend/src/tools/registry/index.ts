@@ -2740,6 +2740,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HowBigWillMyCatGetCalculator,
     })),
   ),
+  LigationCalculator: lazyTool(() =>
+    import('@/tools/calculators/ligation/LigationCalculator').then((mod) => ({
+      default: mod.LigationCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
