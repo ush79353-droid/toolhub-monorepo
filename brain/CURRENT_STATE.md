@@ -76,6 +76,7 @@
 > **2026-12-07 Air Changes per Hour:** `AirChangesPerHourCalculator` / `air-changes-per-hour-calculator` (`6af46f16a27d8d1d4e990a60`). ACH=Q/V; CFM×60/(A×H); tests 6/6; active; indexable false. Pending 68.
 > **2026-12-07 AC Tonnage Calculator:** `AcTonnageCalculator` / `ac-tonnage-calculator` (`6af46f16a27d8d1d4e990a5f`). ENERGY STAR quick + simplified Manual J; Omni fixtures 0.97/0.41 TR; tests 10/10; active; indexable false. Construction Pending batch 70→69.
 
+> **2026-12-08 Video Frame Size Calculator:** `/tools/video-frame-size-calculator` (`VideoFrameSizeCalculator`, catalog `6af46f19a27d8d1d4e990e22`, pillar null). Uncompressed W×H×CD frame + FPS×duration total; **indexable false**. Fixture 1920×1080×24 → 6,220,800 B; 1 min @24 → 8.96 GB.
 > **2026-12-08 Video File Size Calculator (by format):** `/tools/video-file-size-calculator-by-format` (`VideoFileSizeByFormatCalculator`, catalog `6af46f19a27d8d1d4e990e21`, pillar null). Format profiles → bitrate×duration estimate; **indexable false**. Fixture 8 Mbps × 60 s → 60 MB.
 > **2026-12-08 Vertical Exaggeration Calculator:** `/tools/vertical-exaggeration-calculator` (`VerticalExaggerationCalculator`, catalog `6af46f19a27d8d1d4e990e20`, pillar null). VS/HS scale parse → VE=VS/HS; **indexable false**. Fixture 1/200 ÷ 1/4000 → 20×.
 > **2026-12-08 TV Size Calculator:** `/tools/tv-size-calculator` (`TvSizeCalculator`, catalog `6af46f19a27d8d1d4e990e1f`, pillar null). Resolution/aspect → W/H, Dopt, 1′ Dmin, PPI; **indexable false**. Fixture 45″ 1080p 30° → W≈99.6 cm · Dopt≈1.86 m · PPI≈48.9.
