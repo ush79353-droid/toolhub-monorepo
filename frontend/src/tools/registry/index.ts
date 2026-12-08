@@ -2804,6 +2804,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.Omega3ForDogsCalculator,
     })),
   ),
+  PetSitterRatesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/pet-sitter-rates/PetSitterRatesCalculator'
+    ).then((mod) => ({
+      default: mod.PetSitterRatesCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
