@@ -1,3 +1,7 @@
+## 2026-12-08 — Middle School GPA Calculator
+
+Implemented `/tools/middle-school-gpa-calculator` (`MiddleSchoolGpaCalculator`, `6af46f18a27d8d1d4e990cfb`, pillar `6af451d5a27d8d1d4e98f9fe`): default A+=4.3 scale + 4.0/custom; unweighted ΣGP/n and credit-weighted Σ(GP×CR)/ΣCR; optional cumulative; advanced accordion; dynamic courses ≤20; fixtures unweighted/weighted 3.40, cumulative 3.10; active; **indexable false**.
+
 ## 2026-12-08 — Impact Factor Calculator
 
 Implemented `/tools/impact-factor-calculator` (`ImpactFactorCalculator`, `6af46f19a27d8d1d4e990e47`, pillar null): two-year IF = C/(P1+P2); integer citation/publication inputs; 3-decimal display; zero-denominator validation; Clarivate disclaimer; fixtures 98/74→1.324, 100/100→1.000, 67/75→0.893; active; **indexable false**.

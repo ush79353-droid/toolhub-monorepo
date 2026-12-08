@@ -76,6 +76,8 @@
 > **2026-12-07 Air Changes per Hour:** `AirChangesPerHourCalculator` / `air-changes-per-hour-calculator` (`6af46f16a27d8d1d4e990a60`). ACH=Q/V; CFM×60/(A×H); tests 6/6; active; indexable false. Pending 68.
 > **2026-12-07 AC Tonnage Calculator:** `AcTonnageCalculator` / `ac-tonnage-calculator` (`6af46f16a27d8d1d4e990a5f`). ENERGY STAR quick + simplified Manual J; Omni fixtures 0.97/0.41 TR; tests 10/10; active; indexable false. Construction Pending batch 70→69.
 
+> **2026-12-08 Middle School GPA Calculator:** `/tools/middle-school-gpa-calculator` (`MiddleSchoolGpaCalculator`, catalog `6af46f18a27d8d1d4e990cfb`, pillar GPA `6af451d5a27d8d1d4e98f9fe`). Default A+=4.3; unweighted/credit-weighted/cumulative; dynamic ≤20 courses; **indexable false**. Fixtures 3.40 unweighted; weighted 3.40; cumulative 3.10.
+
 > **2026-12-08 Impact Factor Calculator:** `/tools/impact-factor-calculator` (`ImpactFactorCalculator`, catalog `6af46f19a27d8d1d4e990e47`, pillar null). IF=C/(P1+P2); 3-dp display; zero-denominator guard; **indexable false**. Fixtures 98/74→1.324; 100/100→1.000; 67/75→0.893.
 
 > **2026-12-08 IELTS Score Calculator:** `/tools/ielts-score-calculator` (`IeltsScoreCalculator`, catalog `6af46f19a27d8d1d4e990e46`, pillar null). Academic/GT; L/R raw→band; W/S direct or criteria; official .25/.75 overall rounding; **indexable false**. Fixtures 7.5/7/6.5/7→7.0; 6.125→6.0; 6.25→6.5; 6.75→7.0.
