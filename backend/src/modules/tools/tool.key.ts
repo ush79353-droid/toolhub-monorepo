@@ -1498,6 +1498,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'TreeDiameterCalculator',
   'TreeHeightCalculator',
   'TreeLeavesCalculator',
+  'TreeSpacingCalculator',
   'TripleDiscountCalculator',
   'TurboSizeCalculator',
   'WheelHorsepowerCalculator',

@@ -9048,6 +9048,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  TreeSpacingCalculator: lazyTool(() =>
+    import('@/tools/calculators/tree-spacing/TreeSpacingCalculator').then(
+      (mod) => ({
+        default: mod.TreeSpacingCalculator,
+      }),
+    ),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'
