@@ -2858,6 +2858,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PunnettSquareCalculator,
     })),
   ),
+  QpcrEfficiencyCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/qpcr-efficiency/QpcrEfficiencyCalculator'
+    ).then((mod) => ({
+      default: mod.QpcrEfficiencyCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,

@@ -751,6 +751,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/protein-molecular-weight/detail'),
   PunnettSquareCalculator: () =>
     import('@/tools/calculators/punnett-square/detail'),
+  QpcrEfficiencyCalculator: () =>
+    import('@/tools/calculators/qpcr-efficiency/detail'),
   FeetToInchesCalculator: () => import('@/tools/calculators/feet-to-inches/detail'),
   AcresToSquareMilesCalculator: () => import('@/tools/calculators/acres-to-square-miles/detail'),
   HeightInInchesCalculator: () => import('@/tools/calculators/height-in-inches/detail'),
