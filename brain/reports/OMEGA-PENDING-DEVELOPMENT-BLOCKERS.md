@@ -2,6 +2,12 @@
 
 ## This drain
 
+- **Biology Rabbit Color Calculator** (`rabbit-color-calculator`, Mongo `6af46f16a27d8d1d4e9909fb`)
+  - **Blocker:** `UNVERIFIED_MODEL` — Omni rabbit color genetics uses 131 vars / 38 datasets; `customJs` only packs opaque integer codes and does not expose Mendelian offspring expansion or phenotype maps. Prompt forbids inventing biological mappings.
+  - **Safe work done:** Screenshot/prompt reviewed; Omni scraped; ISSUE.md written; catalog untouched (`isDeveloped` false).
+  - **Not done:** Frontend module / registry / assign.
+  - **Queue:** `Tools/Issued`
+
 - **Biology Dog Size Quiz Calculator** (`DogSizeQuizCalculator`, intended slug `dog-size-quiz-calculator`)
   - **Blocker:** `OWNER_APPROVAL_REQUIRED` — no MongoDB catalog row (`Tool.find` on dog size quiz / growth-and-safety / Quiz+dog returned no matching undeveloped row).
   - **Safe work done:** Frontend module under `frontend/src/tools/calculators/dog-size-quiz/`, registry + `tool.key.ts` allowlist, tests 3/3 PASS (Omni answer key C/B/C/B/A).

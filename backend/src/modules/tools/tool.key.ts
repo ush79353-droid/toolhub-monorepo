@@ -436,6 +436,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PunnettSquareCalculator',
   'QpcrEfficiencyCalculator',
   'RabbitCageSizeCalculator',
+  'RabbitGestationCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',

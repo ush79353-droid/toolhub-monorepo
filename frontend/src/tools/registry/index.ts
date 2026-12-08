@@ -2872,6 +2872,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.RabbitCageSizeCalculator,
     })),
   ),
+  RabbitGestationCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/rabbit-gestation/RabbitGestationCalculator'
+    ).then((mod) => ({
+      default: mod.RabbitGestationCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
