@@ -2428,6 +2428,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/vapor-pressure-deficit/detail'),
   VegetableSeedCalculator: () =>
     import('@/tools/calculators/vegetable-seed/detail'),
+  VegetableYieldCalculator: () =>
+    import('@/tools/calculators/vegetable-yield/detail'),
   TripleDiscountCalculator: () =>
     import('@/tools/calculators/triple-discount/detail'),
   TurboSizeCalculator: () => import('@/tools/calculators/turbo-size/detail'),
