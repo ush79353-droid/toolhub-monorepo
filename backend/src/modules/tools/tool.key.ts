@@ -46,6 +46,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'CholesterolRatioCalculator',
   'CholesterolUnitsConverter',
   'CircadianRhythmCalculator',
+  'ClassroomSpacingCoronavirusCalculator',
   'CageCalculator',
   'CaliforniaOvertimeCalculator',
   'CalorieDeficitCalculator',

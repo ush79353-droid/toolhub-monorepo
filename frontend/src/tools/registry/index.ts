@@ -315,6 +315,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CircadianRhythmCalculator,
     })),
   ),
+  ClassroomSpacingCoronavirusCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/classroom-spacing-coronavirus/ClassroomSpacingCalculator'
+    ).then((mod) => ({
+      default: mod.ClassroomSpacingCoronavirusCalculator,
+    })),
+  ),
   DasiCalculator: lazyTool(() =>
     import('@/tools/calculators/dasi/DasiCalculator').then((mod) => ({
       default: mod.DasiCalculator,

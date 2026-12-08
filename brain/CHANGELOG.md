@@ -1,3 +1,7 @@
+## 2026-12-08 — Classroom Spacing Calculator – Coronavirus
+
+Implemented `/tools/classroom-spacing-calculator-coronavirus` (`ClassroomSpacingCoronavirusCalculator`, `6af46f19a27d8d1d4e990e43`): rectangular + staggered triangular desk packing; social distancing as center-to-center with effective edge gap = max(user gap, social − desk); orientation search; live SVG seating diagram; fixtures 8×6 → 12 desks; planning disclaimer; active; **indexable false**.
+
 ## 2026-12-08 — AP® Lang Score Calculator
 
 Implemented `/tools/ap-lang-score-calculator` (`ApLangScoreCalculator`, `6af46f19a27d8d1d4e990e41`): Reading MC 0–45 (45%) + Synthesis/Rhetorical/Argument essays 0–6 each (55%); composite (MC/45)×45+(FRQ/18)×55; mutually exclusive AP cutoffs 75/65/53/35; May 2025 College Board distribution; estimate disclaimer; fixtures pass; active; **indexable false**.
