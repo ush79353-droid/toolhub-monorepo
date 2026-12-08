@@ -9041,6 +9041,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  TreeLeavesCalculator: lazyTool(() =>
+    import('@/tools/calculators/tree-leaves/TreeLeavesCalculator').then(
+      (mod) => ({
+        default: mod.TreeLeavesCalculator,
+      }),
+    ),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'

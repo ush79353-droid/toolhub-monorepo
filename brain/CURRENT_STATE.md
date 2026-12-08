@@ -1,4 +1,5 @@
-﻿> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: Tree Height. Issued=5. **Pending ~45**. Local commits only — no push.
+﻿> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: Tree Leaves. Issued=5. **Pending ~44**. Local commits only — no push.
+> **2026-12-08 Tree Leaves:** /tools/tree-leaves-calculator — Omni LAI·plate·canopy; bags/pile; tests 3/3; active; **indexable false**.
 > **2026-12-08 Tree Height:** /tools/tree-height-calculator — Omni trig+shadow; tests 4/4; active; **indexable false**.
 > **2026-12-08 Tree Diameter:** /tools/tree-diameter-calculator — Omni c/π + multi √Σdi²; tests 4/4; active; **indexable false**.
 > **2026-12-08 Tree Age:** /tools/tree-age-calculator — Omni DBH(in)×growth factor; tests 4/4; active; **indexable false**.

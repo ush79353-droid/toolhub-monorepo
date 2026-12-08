@@ -3,11 +3,11 @@
 - **Updated:** 2026-12-08
 - **Mission:** Biology/Ecology Pending continuous drain — NOT DONE — CONTINUE
 - **Initial Pending:** 141
-- **Pending:** 45
+- **Pending:** 44
 - **Progress:** 0
-- **Completed:** 93
+- **Completed:** 94
 - **Issued:** 5
-- **Last completed:** Tree Height (TreeHeightCalculator, 6af46f16a27d8d1d4e990a14)
+- **Last completed:** Tree Leaves (TreeLeavesCalculator, 6af46f16a27d8d1d4e990a15)
 - **Git HEAD:** see `git log -1` (local only — no push)
 - **Branch:** development
 - **Temp keep until mission end:** backend/src/scripts/_tmp-lookup-tool.ts
@@ -15,11 +15,11 @@
 
 ## Next Pending
 
-**Biology Tree Leaves Calculator**
+**Biology Tree Spacing Calculator**
 
 ## Resume NOW
 
-1. Claim Tree Leaves and continue serially.
+1. Claim Tree Spacing and continue serially.
 2. Do not stop until Pending=0 and Progress=0.
 3. Do not ask the owner to say continue.
 
