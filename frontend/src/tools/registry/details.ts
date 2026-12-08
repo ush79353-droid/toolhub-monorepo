@@ -2452,6 +2452,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/covid-19-waste/detail'),
   CryptocurrencyFootprintCalculator: () =>
     import('@/tools/calculators/cryptocurrency-footprint/detail'),
+  DripFaucetCalculator: () =>
+    import('@/tools/calculators/drip-faucet/detail'),
   TripleDiscountCalculator: () =>
     import('@/tools/calculators/triple-discount/detail'),
   TurboSizeCalculator: () => import('@/tools/calculators/turbo-size/detail'),

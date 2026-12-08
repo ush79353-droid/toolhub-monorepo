@@ -9181,6 +9181,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CryptocurrencyFootprintCalculator,
     })),
   ),
+  DripFaucetCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/drip-faucet/DripFaucetCalculator'
+    ).then((mod) => ({
+      default: mod.DripFaucetCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'
