@@ -10364,6 +10364,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AquariumCalculator,
     })),
   ),
+  AquariumGlassThicknessCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/aquarium-glass-thickness/AquariumGlassThicknessCalculator'
+    ).then((mod) => ({
+      default: mod.AquariumGlassThicknessCalculator,
+    })),
+  ),
   BabyAgeCalculator: lazyTool(() =>
     import('@/tools/calculators/baby-age/BabyAgeCalculator').then((mod) => ({
       default: mod.BabyAgeCalculator,

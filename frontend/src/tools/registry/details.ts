@@ -2759,6 +2759,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/anniversary/detail'),
   AquariumCalculator: () =>
     import('@/tools/calculators/aquarium/detail'),
+  AquariumGlassThicknessCalculator: () =>
+    import('@/tools/calculators/aquarium-glass-thickness/detail'),
   BabyAgeCalculator: () => import('@/tools/calculators/baby-age/detail'),
   BcToAdCalculator: () => import('@/tools/calculators/bc-to-ad/detail'),
   BirthFromDeathDateCalculator: () =>

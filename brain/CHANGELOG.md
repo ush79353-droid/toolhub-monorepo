@@ -1,3 +1,7 @@
+## 2026-12-08 — Aquarium Glass Thickness Calculator
+
+Implemented `/tools/aquarium-glass-thickness-calculator` (`AquariumGlassThicknessCalculator`, `6af46f19a27d8d1d4e990d91`, pillar null): L×W×H with unit selectors; optional water depth; safety factor; annealed/tempered/laminated/custom strength; full vs perimeter bottom support; Roark-style simply-supported plate thickness (walls q=ρgH/2) + deflection; stock round-up; volume L/m³/US gal; glass/water/total weight; density overrides; expandable deflection/density; engineering disclaimer; related Aquarium/Volume/Concrete; fixtures 48×18×24 in volume ~89.8 US gal; active; **indexable false**.
+
 ## 2026-12-08 — Dice Roller
 
 Implemented `/tools/dice-roller` (`DiceRoller`, `6af46f19a27d8d1d4e990d98`, pillar null): standard virtual D6 (1–100, slider sync) with pip faces + shake animation (respects reduced motion); non-conventional sides 2–1000 with numbered result cards; unbiased ints via `crypto.getRandomValues` rejection sampling (injectable for tests; Math.random fallback only if crypto missing); totals/averages/min–max; session roll history; D6 + custom face statistics with bar chart; original SVG dice-shape cards; guide/FAQs; related Yes/No + Percentage; active; **indexable false**.

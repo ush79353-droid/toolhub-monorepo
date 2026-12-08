@@ -1710,6 +1710,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'AngleOfImpactCalculator',
   'AnniversaryCalculator',
   'AquariumCalculator',
+  'AquariumGlassThicknessCalculator',
   'BabyAgeCalculator',
   'BcToAdCalculator',
   'BirthFromDeathDateCalculator',
