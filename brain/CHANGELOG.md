@@ -1,3 +1,7 @@
+## 2026-12-08 — Gravel Calculator
+
+Implemented `/tools/gravel-calculator` (`GravelCalculator`, `6af46f19a27d8d1d4e990e99`, pillar null): Use Total Area / Rectangle / Circle modes with independent state; gravel depth; documented density profiles (default Gravel 0.2–2″ @ 1680 kg/m³) + custom kg/m³; volume m³/ft³/yd³/L; weight kg/tonne/short-ton/lb; optional price per kg/metric ton/US short ton/m³/yd³; related Hole Volume + Square Footage + Area; gravel types education; fixture 200 m² × 3 cm = 6 m³ (9600 kg @ 1600 kg/m³); active; **indexable false**.
+
 ## 2026-12-08 — Mulch Calculator
 
 Implemented `/tools/mulch-calculator` (`MulchCalculator`, `6af46f19a27d8d1d4e990e9b`, pillar null): Use Total Area / Use Dimensions modes with independent state; mulch depth; volume in m³/ft³/yd³/L; optional price per volume unit; related Square Footage + Area; organic/synthetic mulch education; fixture 200 m² × 2 cm = 4 m³ (≈5.23 yd³, 4000 L); active; **indexable false**.
