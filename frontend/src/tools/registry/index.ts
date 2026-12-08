@@ -9097,6 +9097,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.VegetableYieldCalculator,
     })),
   ),
+  WastewaterCalculator: lazyTool(() =>
+    import('@/tools/calculators/wastewater/WastewaterCalculator').then(
+      (mod) => ({
+        default: mod.WastewaterCalculator,
+      }),
+    ),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'

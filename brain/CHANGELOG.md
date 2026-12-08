@@ -1,4 +1,7 @@
-﻿## 2026-12-08 — Vegetable Yield Calculator
+﻿## 2026-12-08 — Wastewater Calculator
+
+Wastewater (WastewaterCalculator, `6af46f16a27d8d1d4e990a1d`): Omni F/M·HRT·MCRT·sludge age·SVI metric. Tests 3/3; active; **indexable false**. Local commits only.
+## 2026-12-08 — Vegetable Yield Calculator
 
 Vegetable yield (VegetableYieldCalculator, `6af46f16a27d8d1d4e9909af`): Omni kg/ft crop table + bed path margins. Tests 3/3; active; **indexable false**. Local commits only.
 ## 2026-12-08 — Vegetable Seed Calculator

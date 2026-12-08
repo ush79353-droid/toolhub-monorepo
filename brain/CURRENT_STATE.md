@@ -1,6 +1,7 @@
-﻿> **2026-12-08 Vegetable Yield:** /tools/vegetable-yield-calculator — Omni kg/ft + bed margins; tests 3/3; active; **indexable false**.
+﻿> **2026-12-08 Wastewater:** /tools/wastewater-calculator — Omni F/M/HRT/MCRT/SVI; tests 3/3; active; **indexable false**.
+> **2026-12-08 Vegetable Yield:** /tools/vegetable-yield-calculator — Omni kg/ft + bed margins; tests 3/3; active; **indexable false**.
 > **2026-12-08 Vegetable Seed:** /tools/vegetable-seed-calculator — Omni floor(L/s)×rows; tests 2/2; active; **indexable false**.
-> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: Vegetable Yield. Issued=5. **Pending ~36**. Local commits only — no push.
+> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: Wastewater. Issued=5. **Pending ~35**. Local commits only — no push.
 > **2026-12-08 VPD:** /tools/vpd-calculator-vapor-pressure-deficit — Tetens VPD; tests 4/4; active; **indexable false**.
 > **2026-12-08 Turtle Tank:** /tools/turtle-tank-size-calculator — Omni 10 gal/in; tests 3/3; active; **indexable false**.
 > **2026-12-08 Trihybrid Cross:** /tools/trihybrid-cross-calculator-punnett-square — 8×8 Punnett; tests 3/3; active; **indexable false**.
