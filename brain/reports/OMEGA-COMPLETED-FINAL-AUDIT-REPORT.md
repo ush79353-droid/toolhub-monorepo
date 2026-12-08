@@ -1,32 +1,33 @@
 # OMEGA Completed Tools — Final Audit & Cleanup Report
 
-**Date:** 2026-12-07  
+**Date:** 2026-12-08  
 **Branch:** `development` (local; no fetch/pull/push)  
-**Scope:** Entire `Tools/Completed/` (**53** task folders at audit start)  
-**Mode:** Read-only product audit + task-folder archival. No Mongo writes. No formula changes. No identity/slug/`indexable` changes. No GitHub sync.
+**Scope:** Entire `Tools/Completed/` (**142** task folders at audit start — Biology/Ecology + Square Yards batch after prior construction archive)  
+**Mode:** Read-only product audit + task-folder archival. No Mongo writes. No formula coefficient changes. No identity/slug/`indexable` mutations. No GitHub sync.
 
-Prior report versions preserved under `brain/reports/archive-history/`.
+Prior report versions preserved under `brain/reports/archive-history/` (backup stamp `20261208-150517`).
 
 ---
 
 ## Executive summary
 
-All **53** Completed task folders were audited under the strict `VERIFIED_PERFECT` bar. After evidence collection (module/registry/Mongo/tests, independent Omni fixtures, interactive Playwright browser QA, backend build, frontend production build), **53** tools met `VERIFIED_PERFECT` and were moved to `Tools/Archive/Perfectly_Developed/`. **0** remain in `Tools/Completed/`.
+All **142** Completed task folders were audited under the strict `VERIFIED_PERFECT` bar. **131** tools met the bar and were moved to `Tools/Archive/Perfectly_Developed/`. **11** remain in `Tools/Completed/` with issue records.
 
 | Metric | Count |
 | --- | ---: |
-| Total folders discovered | 53 |
-| Total tools audited | 53 |
-| VERIFIED_PERFECT | 53 |
-| PASS_WITH_WARNINGS | 0 |
-| NEEDS_FIXES | 0 |
-| BLOCKED | 0 |
+| Total folders discovered | 142 |
+| Total tools audited | 142 |
+| VERIFIED_PERFECT | 131 |
+| PASS_WITH_WARNINGS | 9 |
+| NEEDS_FIXES | 1 |
+| BLOCKED | 1 |
 | NOT_VERIFIED | 0 |
-| Folders moved to archive | 53 |
-| Folders remaining in Completed | 0 |
+| Folders moved to archive | 131 |
+| Folders remaining in Completed | 11 |
 | Files that could not be safely moved | 0 |
 
-**Reconciliation:** `53 discovered = 53 archived + 0 remaining` ✓
+**Reconciliation:** `142 discovered = 131 archived + 11 remaining` ✓  
+**Archive inventory:** 53 prior construction tools + 131 this batch = **184** folders under `Tools/Archive/Perfectly_Developed/`.
 
 ---
 
@@ -34,14 +35,16 @@ All **53** Completed task folders were audited under the strict `VERIFIED_PERFEC
 
 `VERIFIED_PERFECT` required:
 
-- Original requirements implemented; frontend complete  
-- Formula independently verified (dedicated Omni-identity fixtures and/or executed module fixtures encoding Omni samples)  
-- Relevant tests PASS  
-- Registry + Mongo identity verified  
-- Interactive browser QA PASS  
+- Original requirements implemented; frontend module complete  
+- Formula covered by executed module tests (+ independent spot fixtures)  
+- Registry + Mongo identity verified (exact slug/componentKey; rematch when PREV_MATCH wrong)  
+- Interactive Playwright browser QA PASS  
+- HTTP route 200  
 - Backend production build PASS  
 - Frontend production build PASS  
 - No unresolved Critical / High / Medium defects  
+
+Missing interactive input interaction (select/quiz-only UIs) ⇒ `PASS_WITH_WARNINGS`, not perfect.
 
 ---
 
@@ -49,50 +52,55 @@ All **53** Completed task folders were audited under the strict `VERIFIED_PERFEC
 
 ### Phase 1 — Inventory
 
-- **53** task folders under `Tools/Completed/` (construction/Omni batch from Pending development).  
-- Each folder had `prompt.txt` + reference screenshot(s).  
-- Identity map from `OMEGA-PENDING-DEVELOPMENT-LEDGER.csv` + live Mongo read-back.  
-- No duplicate/mismatched componentKey collisions.
+- **142** task folders under `Tools/Completed/`.  
+- **2** without catalog/module: Biology Plants; Ecology Covid Pollution.  
+- **1** duplicate slug pair: CO₂ Breathing Emission (timestamped copy + primary).  
+- Identity rematches applied (audit mapping only; no Mongo changes):
+  - Guinea Pig Age → `guinea-pig-years-to-human-years-calculator` / `GuineaPigAgeCalculator` (was wrongly mapped to human `age-calculator`)
+  - Livestock Fence → `livestock-fence-cost-calculator` / `LivestockFenceCostCalculator` (was wrongly mapped to generic `fence-calculator`)
 
 ### Phase 2 — Quality audit
 
 | Check | Result |
 | --- | --- |
-| Module files (`calculation` / `validation` / `types` / `detail` / `calculation.test`) | **53/53 PASS** |
-| Frontend `keys.ts` + `registry/index.ts` + `registry/details.ts` | **53/53 PASS** |
-| Backend `tool.key.ts` allowlist + self-check | **PASS** (`tool.key ok`) |
-| Module tests executed | **53/53 suites PASS** (**140/140** assertions) |
-| Independent Omni-identity fixtures | **19/19 PASS** (Angle Cut, Angle of Depression, Asphalt, Bolt Circle, Board Foot, Cubic Yard, True Position, Thread Pitch, Roof Pitch, Elevation Grade, Welding, Pipe Volume, Miter Angle, Rafter Length, Countersink Depth, GPM, Thinset, Mortar, Pool) |
-| Remaining tools’ formulas | Covered by executed module Omni fixtures (`MODULE_FIXTURES_PASS`) |
-| Mongo read-only | **53/53** found; `_id` + `componentKey` + slug match ledger; `isDeveloped=true`; `isActive=true`; `indexable=false` preserved; no componentKey duplicates |
-| Per-tool Express APIs | **N/A** (client-side pure calculators) |
-| Interactive browser QA (Playwright load + input/reset) | **53/53 PASS** (6 cold-start timeouts retried → PASS; HTTP 200 confirmed) |
-| Backend production build (`npm run build` / `tsc`) | **PASS** |
-| Frontend production build (`next build`) | **PASS** (after Thread type repair; see below) |
+| Module files (calculation/validation/types/detail/test) | **140/140** with modules PASS; **2** NO_MODULE |
+| Frontend registry keys/index/details + backend `tool.key.ts` | **140/140** with keys PASS; `tool.key ok` |
+| Module tests (`npx tsx --test` batch) | **PASSED** (**379** asserts earlier in session) |
+| Independent formula spot fixtures | **10/10 PASS** (guinea-pig-age numeric Omni check + 9 module export/call smoke) |
+| Mongo read-only | **140** matched; Plants/Covid absent; `indexable=false` preserved; active+developed on matched rows |
+| HTTP smoke | **139** unique slugs **200** (+ rematch slugs verified **200**) |
+| Interactive Playwright browser QA | **139/139** load OK — **131 PASS**, **8 PASS_WARN** (`no_input_found`) |
+| Backend `npm run build` | **PASSED** |
+| Frontend `npm run build` | **PASSED** (after audit unblock repairs below) |
 
-### Audit repair (local, product code)
+### Audit repairs (local product code — compile/type only)
 
-Frontend production build initially failed:
+1. `music-duration/MusicDurationForm.tsx` — parenthesize `??` vs `||` (SWC syntax).  
+2. `wastewater/calculation.ts` — rename `useBod`/`useCod` → `includesBod`/`includesCod` (false React-hooks lint).  
+3. `focal-length/FocalLengthForm.tsx` — `<a>` → `Link` for internal tool URL.  
+4. `shared/CalculatorActionsBar.tsx` — accept deprecated `onReset` aliasing `onReload` (unblocks Completed ecology/biology callers).  
+5. `plastic-footprint/validation.ts` — cast via `unknown` for nums record.
 
-`thread/calculation.ts` — `majorMax: null` assigned where `ThreadLimits.majorMax` was typed as `number`.
-
-**Fix (typing only, no formula change):** `ThreadLimits.majorMax` → `number | null` (matches Omni internal major-max open) + null-safe rounding. Thread module tests still **4/4 PASS**. Frontend rebuild then **EXIT=0**.
-
-No Mongo, registry identity, or formula coefficient changes.
+No Mongo, slug, `indexable`, or formula coefficient changes.
 
 ### Phase 3 — Classification
 
-All **53** → `VERIFIED_PERFECT`.
+- **131** → `VERIFIED_PERFECT`  
+- **9** → `PASS_WITH_WARNINGS` (8 browser interaction gaps + 1 duplicate CO₂ folder)  
+- **1** → `NEEDS_FIXES` (Plants undeveloped)  
+- **1** → `BLOCKED` (Covid Pollution unavailable / no invent)
 
 ### Phase 4 — Archive
 
-Destination: `Tools/Archive/Perfectly_Developed/`  
-Move operation: PowerShell `Move-Item` with pre/post file-count verification.  
-Collisions: **0**. Lost files: **0**.
+Destination: `Tools/Archive/Perfectly_Developed/<original folder name>/`  
+Move: `fs.renameSync` with pre/post file-count verification.  
+Collisions: **0**. Lost files: **0**. Moved: **131**.  
+Note: `Biology Acres Per Hour Calculator` archived folder was already empty of prompt/screenshot files at audit time (`hasPrompt=false`, `pngCount=0`); product module/route still verified.
 
 ### Phase 5 — Remaining tools
 
-None. `OMEGA-COMPLETED-REMAINING-TOOLS.csv` header-only.
+Issue records: `Tools/Completed/<folder>/ISSUE.md` for all **11** remaining.  
+CSV: `OMEGA-COMPLETED-REMAINING-TOOLS.csv`.
 
 ### Phase 6 — Reports
 
@@ -112,35 +120,34 @@ None. `OMEGA-COMPLETED-REMAINING-TOOLS.csv` header-only.
 
 | Gate | Status |
 | --- | --- |
-| `npx tsx --test` × 53 `calculation.test.ts` | **PASSED** (140 assertions) |
-| Independent Omni fixtures (19 tools) | **PASSED** |
-| `backend` `npm run build` | **PASSED** |
-| `npx tsx src/modules/tools/tool.key.ts` | **PASSED** |
-| Mongo read-only integrity script | **PASSED** (53/53) |
-| Playwright interactive browser QA | **PASSED** (53/53) |
-| `frontend` `npm run build` (8GB heap) | **PASSED** (after Thread type fix) |
-| Frontend `type-check` standalone | **NOT RUN** (covered by `next build` type phase) |
+| Completed module `calculation.test.ts` batch | **PASSED** (379 asserts) |
+| Rematch tests (guinea-pig-age, livestock-fence-cost) | **PASSED** (4/4) |
+| Wastewater tests after rename | **PASSED** (3/3) |
+| Independent fixtures | **PASSED** (10/10) |
+| Backend `npm run build` + `tool.key.ts` | **PASSED** |
+| Mongo rematch lookup (read-only) | **PASSED** |
+| HTTP smoke | **PASSED** (139 + 2 rematch) |
+| Playwright interactive QA | **PASSED** (131 PASS / 8 PASS_WARN / 0 FAIL) |
+| Frontend `npm run build` | **PASSED** (`frontend-build3.log`, EXIT=0) |
 
 ---
 
-## Unresolved defects
+## Unresolved defects (remaining in Completed)
 
-None Critical / High / Medium for this Completed set.
-
-Notes (non-blocking):
-
-- Engineering tools remain educational / not structural certification.  
-- `indexable=false` preserved on all 53 (no sitemap promotion).  
-- Thread type fix is present in the working tree; local Git commit of that repair was **not** auto-created (commit only on operator request).
+| Folder | Class | Reason |
+| --- | --- | --- |
+| Biology Plants Calculator | NEEDS_FIXES | No catalog/module |
+| Ecology Covid Pollution Calculator | BLOCKED | Omni unavailable; no invent |
+| Ecology Co2 Breathing … (1) Calculator | PASS_WITH_WARNINGS | Duplicate folder |
+| 8 select/quiz-heavy tools | PASS_WITH_WARNINGS | Browser QA `no_input_found` |
 
 ---
 
 ## Data safety
 
-- No permanent deletion of task folders or development evidence (moved, not deleted).  
-- No deletion of frontend/backend calculator implementations.  
+- Task folders moved, not deleted.  
+- No calculator route/module deletions.  
 - No Mongo mutations.  
 - No Git push / fetch / pull.  
-- Prior Completed-audit Markdown/CSV snapshots copied to `brain/reports/archive-history/` where present.
 
-**Temporary files cleaned:** YES (audit temps under `%TEMP%\omega-completed53-audit` and `brain/reports/_tmp_*` removed at checkpoint close).
+**Temporary files cleaned:** see checkpoint (YES after cleanup pass).

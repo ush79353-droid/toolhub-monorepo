@@ -39,7 +39,7 @@ export function validatePlasticFootprintInput(
   return {
     errors,
     result: calculatePlasticFootprint(
-      nums as Parameters<typeof calculatePlasticFootprint>[0],
+      nums as unknown as Parameters<typeof calculatePlasticFootprint>[0],
     ),
   };
 }

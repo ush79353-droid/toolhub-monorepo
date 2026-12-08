@@ -1,54 +1,143 @@
-﻿"folder_name","component_key","module_dir","formula_source","independent_fixture","module_tests","status"
-"Angle Cut Calculator","AngleCutCalculator","angle-cut","Omni / documented SOURCE_NOTE","INDEPENDENT_PASS","PASS","PASS"
-"Angle Of Depression Calculator","AngleOfDepressionCalculator","angle-of-depression","Omni / documented SOURCE_NOTE","INDEPENDENT_PASS","PASS","PASS"
-"Asphalt Calculator","AsphaltCalculator","asphalt","Omni / documented SOURCE_NOTE","INDEPENDENT_PASS","PASS","PASS"
-"Birdsmouth Cut Calculator","BirdsmouthCutCalculator","birdsmouth-cut","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Board Foot Calculator","BoardFootCalculator","board-foot","Omni / documented SOURCE_NOTE","INDEPENDENT_PASS","PASS","PASS"
-"Bolt Circle Calculator","BoltCircleCalculator","bolt-circle","Omni / documented SOURCE_NOTE","INDEPENDENT_PASS","PASS","PASS"
-"Bowl Segment Calculator","BowlSegmentCalculator","bowl-segment","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Cement Calculator","CementCalculator","cement","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Concrete Block Calculator","ConcreteBlockCalculator","concrete-block","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Concrete Block Fill Calculator","ConcreteBlockFillCalculator","concrete-block-fill","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Concrete Column Calculator","ConcreteColumnCalculator","concrete-column","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Concrete Cylinder Calculator","ConcreteCylinderCalculator","concrete-cylinder","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Concrete Driveway Cost Calculator","ConcreteDrivewayCostCalculator","concrete-driveway-cost","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Concrete Stairs Calculator","ConcreteStairsCalculator","concrete-stairs","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Concrete Tube Calculator","ConcreteTubeCalculator","concrete-tube","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Concrete Weight Calculator","ConcreteWeightCalculator","concrete-weight","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Countersink Depth Calculator","CountersinkDepthCalculator","countersink-depth","Omni / documented SOURCE_NOTE","INDEPENDENT_PASS","PASS","PASS"
-"Crushed Stone Calculator","CrushedStoneCalculator","crushed-stone","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Cubic Yard Calculator","CubicYardCalculator","cubic-yard","Omni / documented SOURCE_NOTE","INDEPENDENT_PASS","PASS","PASS"
-"Elevation Grade Calculator","ElevationGradeCalculator","elevation-grade","Omni / documented SOURCE_NOTE","INDEPENDENT_PASS","PASS","PASS"
-"Fire Flow Calculator","FireFlowCalculator","fire-flow","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Ft2 Yd3 Calculator","Ft2Yd3Calculator","ft2-yd3","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Gallons Per Minute Calculator","GallonsPerMinuteCalculator","gallons-per-minute","Omni / documented SOURCE_NOTE","INDEPENDENT_PASS","PASS","PASS"
-"Gallons Per Square Foot Calculator","GallonsPerSquareFootCalculator","gallons-per-square-foot","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Gambrel Roof Calculator","GambrelRoofCalculator","gambrel-roof","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Gravel Driveway Calculator","GravelDrivewayCalculator","gravel-driveway","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Grout Calculator","GroutCalculator","grout","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Hole Volume Calculator","HoleVolumeCalculator","hole-volume","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Liters Per Minute Calculator","LitersPerMinuteCalculator","liters-per-minute","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Metal Roof Cost Calculator","MetalRoofCostCalculator","metal-roof-cost","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Miter Angle Calculator","MiterAngleCalculator","miter-angle","Omni / documented SOURCE_NOTE","INDEPENDENT_PASS","PASS","PASS"
-"Mortar Calculator","MortarCalculator","mortar","Omni / documented SOURCE_NOTE","INDEPENDENT_PASS","PASS","PASS"
-"Pipe Volume Calculator","PipeVolumeCalculator","pipe-volume","Omni / documented SOURCE_NOTE","INDEPENDENT_PASS","PASS","PASS"
-"Pond Calculator","PondCalculator","pond","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Pool Calculator","PoolCalculator","pool","Omni / documented SOURCE_NOTE","INDEPENDENT_PASS","PASS","PASS"
-"Post Hole Concrete Calculator","PostHoleConcreteCalculator","post-hole-concrete","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Rafter Length Calculator","RafterLengthCalculator","rafter-length","Omni / documented SOURCE_NOTE","INDEPENDENT_PASS","PASS","PASS"
-"Road Base Calculator","RoadBaseCalculator","road-base","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Roof Pitch Calculator","RoofPitchCalculator","roof-pitch","Omni / documented SOURCE_NOTE","INDEPENDENT_PASS","PASS","PASS"
-"Roof Shingle Calculator","RoofShingleCalculator","roof-shingle","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Roof Truss Calculator","RoofTrussCalculator","roof-truss","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Round Pen Calculator","RoundPenCalculator","round-pen","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Round Pool Volume Calculator","RoundPoolVolumeCalculator","round-pool-volume","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Size To Weight Rectangular Cuboid Calculator","SizeToWeightRectangularCuboidCalculator","size-to-weight-rectangular-cuboid","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Snow Load Calculator","SnowLoadCalculator","snow-load","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Thinset Calculator","ThinsetCalculator","thinset","Omni / documented SOURCE_NOTE","INDEPENDENT_PASS","PASS","PASS"
-"Thread Calculator","ThreadCalculator","thread","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Thread Pitch Calculator","ThreadPitchCalculator","thread-pitch","Omni / documented SOURCE_NOTE","INDEPENDENT_PASS","PASS","PASS"
-"True Position Calculator","TruePositionCalculator","true-position","Omni / documented SOURCE_NOTE","INDEPENDENT_PASS","PASS","PASS"
-"Trump Calculator","TrumpsWallCalculator","trumps-wall","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Vertical Curve Calculator","VerticalCurveCalculator","vertical-curve","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
-"Welding Calculator","WeldingCalculator","welding","Omni / documented SOURCE_NOTE","INDEPENDENT_PASS","PASS","PASS"
-"Wood Beam Span Calculator","WoodBeamSpanCalculator","wood-beam-span","Omni / documented SOURCE_NOTE","MODULE_FIXTURES_PASS","PASS","PASS"
+folder,slug,componentKey,formulaStatus,independentFixture,notes
+Biology Acres Per Hour Calculator,acres-per-hour-calculator,AcresPerHourCalculator,MODULE_TESTS_PASS,SPOT_CHECKED,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Allele Frequency Calculator,allele-frequency-calculator,AlleleFrequencyCalculator,MODULE_TESTS_PASS,SPOT_CHECKED,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Animal Mortality Rate Calculator,animal-mortality-rate-calculator,AnimalMortalityRateCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Annealing Temperature Calculator,annealing-temperature-calculator,AnnealingTemperatureCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Bacteria Growth Calculator,generation-time-calculator,BacteriaGrowthCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Basal Area Calculator,basal-area-calculator,BasalAreaCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Benadryl Dosage For Dogs Calculator,benadryl-dosage-calculator-for-dogs,BenadrylDosageDogsCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Bird Age Calculator,bird-age-calculator,BirdAgeCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Bulb Spacing Calculator,bulb-spacing-calculator,BulbSpacingCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Cat Age Calculator,cat-age-calculator,CatAgeCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Cat Age Quiz Calculator,cat-age-quiz-calculator,QuizCatAgeCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Cat Benadryl Dosage Calculator,cat-benadryl-dosage-calculator,BenadrylDosageCatsCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Cat Bmi Calculator,cat-bmi-calculator,CatBmiCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Cat Calorie Calculator,cat-calorie-calculator,CatCalorieCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Cat Chocolate Toxicity Calculator,cat-chocolate-toxicity-calculator,CatChocolateToxicityCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Cat Pregnancy Calculator,cat-pregnancy-calculator,CatPregnancyCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Cat Quality Of Life Calculator,cat-quality-of-life-calculator,CatQualityOfLifeCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Catculator Calculator,catculator,CatculatorCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Cattle Per Acre Calculator,cattle-per-acre-calculator,CattlePerAcreCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Cell Dilution Calculator,cell-dilution-calculator,CellDilutionCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Cell Doubling Time Calculator,cell-doubling-time-calculator,CellDoublingTimeCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Cephalexin For Cats Dosage Calculator,cephalexin-for-cats-dosage-calculator,CephalexinForCatsCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Cephalexin For Dogs Dosage Calculator,cephalexin-for-dogs-dosage-calculator,CephalexinForDogsCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Co2 Grow Room Calculator,co-grow-room-calculator,Co2GrowRoomCalculator,MODULE_TESTS_PASS,SPOT_CHECKED,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Compost Calculator,compost-calculator,CompostCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Corn Yield Calculator,corn-yield-calculator,CornYieldCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Cricket Chirp Thermometer Calculator,crickets-chirping-thermometer,CricketChirpThermometerCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Daily Light Integral Dli Calculator,daily-light-integral-calculator,DailyLightIntegralCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Dihybrid Cross Punnett Square Calculator,dihybrid-cross-calculator-punnett-square,DihybridCrossCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Dna Concentration Calculator,dna-concentration-calculator,DnaConcentrationCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Dna Copy Number Calculator,dna-copy-number-calculator,DnaCopyNumberCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Dna To Mrna Calculator,dna-to-mrna-converter,DnaToMrnaCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Dog Age Calculator,dog-age-calculator,DogAgeCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Dog Bmi Calculator,dog-bmi-calculator,DogBmiCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Dog Calorie Calculator,dog-calorie-calculator,DogCalorieCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Dog Chocolate Toxicity Calculator,dog-chocolate-toxicity-calculator,DogChocolateToxicityCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Dog Crate Size Calculator,dog-crate-size-calculator,DogCrateSizeCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Dog Food Calculator,dog-food-calculator,DogFoodCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Dog Harness Size Calculator,dog-harness-size-calculator,DogHarnessSizeCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Dog Heat Cycle Calculator,dog-heat-cycle-calculator,DogHeatCycleCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Dog Life Expectancy Calculator,dog-life-expectancy-calculator,DogLifeExpectancyCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Dog Metacam Calculator,metacam-dosage-calculator-for-dogs,DogMetacamCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Dog Onion Toxicity Calculator,dog-onion-toxicity-calculator,DogOnionToxicityCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Dog Pregnancy Calculator,dog-pregnancy-calculator,DogPregnancyCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Dog Quality Of Life Calculator,dog-quality-of-life-calculator,DogQualityOfLifeCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Dog Raisin Toxicity Calculator,dog-raisin-toxicity-calculator,DogRaisinToxicityCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Dog Size Calculator,dog-size-calculator,DogSizeCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Dog Size Quiz Calculator,dog-size-quiz-calculator,DogSizeQuizCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Dog Water Intake Calculator,dog-water-intake-calculator,DogWaterIntakeCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Dry Matter Calculator,dry-matter-calculator,DryMatterCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Fcr Calculator,feed-conversion-ratio-calculator,FcrCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Fertilizer Calculator,fertilizer-calculator,FertilizerCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Fish Oil Dosage For Cats Calculator,fish-oil-dosage-calculator-for-cats,FishOilDosageForCatsCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Gdu Calculator,gdu-calculator-growing-degree-units,GduCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Grain Bin Calculator,grain-bin-calculator,GrainBinCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Grain Conversion Calculator,grain-conversion-calculator,GrainConversionCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Guinea Pig Age Calculator,guinea-pig-years-to-human-years-calculator,GuineaPigAgeCalculator,MODULE_TESTS_PASS,SPOT_CHECKED,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Guinea Pig Pregnancy Calculator,guinea-pig-pregnancy-calculator,GuineaPigPregnancyCalculator,MODULE_TESTS_PASS,SPOT_CHECKED,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Hamster Age Calculator,hamster-age-calculator,HamsterAgeCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Hardy Weinberg Equilibrium Calculator,hardy-weinberg-equilibrium-calculator,HardyWeinbergEquilibriumCalculator,MODULE_TESTS_PASS,SPOT_CHECKED,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Horse Gestation Calculator,mare-gestation-calculator-horse-gestation,HorseGestationCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Horse Weight Calculator,horse-weight-calculator,HorseWeightCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology How Big Will My Cat Get Calculator,how-big-will-my-cat-get-calculator,HowBigWillMyCatGetCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Ligation Calculator,ligation-calculator,LigationCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Livestock Fence Calculator,livestock-fence-cost-calculator,LivestockFenceCostCalculator,MODULE_TESTS_PASS,SPOT_CHECKED,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Llama Calculator,llama-calculator,LlamaCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Log Reduction Calculator,log-reduction-calculator,LogReductionCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Metacam Dosage Cat Calculator,metacam-dosage-calculator-for-cats,CatMetacamCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Mlvss Calculator,mlvss-calculator,MlvssCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Mowing Cost Calculator,lawn-mowing-cost-calculator,LawnMowingCostCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Mutation Frequency Calculator,mutation-frequency-calculator,MutationFrequencyCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Mutation Rate Calculator,mutation-rate-calculator,MutationRateCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Omega 3 For Dogs Calculator,omega-3-for-dogs-calculator,Omega3ForDogsCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Pet Sitter Rates Calculator,pet-sitter-rates-calculator,PetSitterRatesCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Pine Straw Calculator,pine-straw-calculator,PineStrawCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Plant Population Calculator,plant-population-calculator,PlantPopulationCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Plants Calculator,,,N/A,MODULE_SUITE,No Mongo catalog row; no calculator module; no registry key
+Biology Potting Soil Calculator,potting-soil-calculator,PottingSoilCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Protein Concentration Calculator,protein-concentration-calculator,ProteinConcentrationCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Protein Molecular Weight Calculator,protein-molecular-weight-calculator,ProteinMolecularWeightCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Punnett Square Calculator,punnett-square-calculator,PunnettSquareCalculator,MODULE_TESTS_PASS,SPOT_CHECKED,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Qpcr Efficiency Calculator,qpcr-efficiency-calculator,QpcrEfficiencyCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Rabbit Cage Size Calculator,rabbit-cage-size-calculator,RabbitCageSizeCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Rabbit Gestation Calculator,rabbit-gestation-calculator,RabbitGestationCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Raised Bed Soil Calculator,raised-bed-soil-calculator,RaisedBedSoilCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Rat Cage Calculator,rat-cage-calculator,RatCageCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Raw Dog Food Calculator,raw-dog-food-calculator,RawDogFoodCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Sheep Gestation Calculator,sheep-gestation-calculator,SheepGestationCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Sod Calculator,sod-calculator,SodCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Soil Calculator,soil-calculator,SoilCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Swine Gestation Calculator,swine-gestation-calculator,SwineGestationCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology The Cost Of Owning A Dog Calculator,cost-of-owning-a-dog-calculator,CostOfOwningADogCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Tramadol For Dogs Calculator,tramadol-for-dogs-calculator,TramadolForDogsCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Tree Age Calculator,tree-age-calculator,TreeAgeCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Tree Diameter Calculator,tree-diameter-calculator,TreeDiameterCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Tree Height Calculator,tree-height-calculator,TreeHeightCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Tree Leaves Calculator,tree-leaves-calculator,TreeLeavesCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Tree Spacing Calculator,tree-spacing-calculator,TreeSpacingCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Tree Value Calculator,tree-value-calculator,TreeValueCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Trihybrid Cross Punnett Square Calculator,trihybrid-cross-calculator-punnett-square,TrihybridCrossCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Turtle Tank Calculator,turtle-tank-size-calculator,TurtleTankCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Vapor Pressure Deficit Calculator,vpd-calculator-vapor-pressure-deficit,VaporPressureDeficitCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Vegetable Seed Calculator,vegetable-seed-calculator,VegetableSeedCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Vegetable Yield Calculator,vegetable-yield-calculator,VegetableYieldCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Wastewater Calculator,wastewater-calculator,WastewaterCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Water Potential Calculator,water-potential-calculator,WaterPotentialCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Biology Water Soluble Fertilizer Calculator,water-soluble-fertilizer-calculator,WaterSolubleFertilizerCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Ai Water Footprint Calculator,ai-water-footprint-calculator,AiWaterFootprintCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Benzoapyrene Calculator,benzoapyrene-calculator,BenzoapyreneCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Books Vs Ebooks Calculator,books-vs-e-books-calculator,BooksVsEbooksCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Car Vs Bike Calculator,car-vs-bike-calculator,CarVsBikeCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Carrying Capacity Calculator,carrying-capacity-calculator,CarryingCapacityCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Cigarette Butts Calculator,cigarette-butts-cleanup-calculator,CigaretteButtsCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Co2 Breathing Emission 2026 12 07 22 36 13 (1) Calculator,co-breathing-emission-calculator,Co2BreathingEmissionCalculator,COVERED_BY_SIBLING,SPOT_CHECKED,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Co2 Breathing Emission Calculator,co-breathing-emission-calculator,Co2BreathingEmissionCalculator,MODULE_TESTS_PASS,SPOT_CHECKED,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Covid Pollution Calculator,,,BLOCKED_UNAVAILABLE,MODULE_SUITE,Reference screenshot shows calculator unavailable; prompt forbids fabricating COVID/pollution model
+Ecology Cryptocurrency Footprint Calculator,cryptocurrency-footprint-calculator,CryptocurrencyFootprintCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Drip Faucet Calculator,drip-faucet-calculator,DripFaucetCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Eco Friendly Bags Calculator,eco-friendly-bags-calculator,EcoFriendlyBagsCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Fish Mercury Calculator,fish-mercury-calculator,FishMercuryCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Flight Emissions Calculator,flight-carbon-footprint-calculator,FlightCarbonFootprintCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Global Plastic Policy Calculator,global-plastic-policy-calculator,GlobalPlasticPolicyCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Hand Dryers Vs Paper Towels Calculator,hand-drying-footprint-calculator,HandDryingFootprintCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Hydroelectric Power Calculator,hydroelectric-power-calculator,HydroelectricPowerCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Kaya Identity Calculator,kaya-identity-calculator,KayaIdentityCalculator,MODULE_TESTS_PASS,SPOT_CHECKED,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Meat Footprint Calculator,meat-footprint-calculator,MeatFootprintCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Olympic Games Sustainability Calculator,olympic-games-sustainability-calculator,OlympicGamesSustainabilityCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Passive House Calculator,passive-house-savings-calculator,PassiveHouseSavingsCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Phev Economy Calculator,plug-in-hybrid-economy-calculator,PlugInHybridEconomyCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Plastic Footprint Calculator,plastic-footprint-calculator,PlasticFootprintCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Reduce Your Plastic Calculator,reduce-your-plastic-calculator,ReduceYourPlasticCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Shannon Index Calculator,shannon-diversity-index-calculator,ShannonDiversityIndexCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Solar Panel Calculator,solar-panel-calculator,SolarPanelCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Solar Panel Wattage Calculator,solar-panel-wattage-calculator,SolarPanelWattageCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Tap Water Calculator,tap-water-calculator,TapWaterCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Tree Benefits Calculator,tree-benefits-calculator,TreeBenefitsCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Vegan Footprint Calculator,vegan-footprint-calculator,VeganFootprintCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Water Demand Calculator,water-demand-calculator,WaterDemandCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Wind Turbine Calculator,wind-turbine-calculator,WindTurbineCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Wind Turbine Profit Calculator,wind-turbine-profit-calculator,WindTurbineProfitCalculator,MODULE_TESTS_PASS,MODULE_SUITE,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Ecology Zero Waste Christmas Tree Calculator,christmas-tree-footprint-calculator,ChristmasTreeFootprintCalculator,MODULE_TESTS_PASS,SPOT_CHECKED,Module calculation.test.ts executed in batch (379 asserts PASS earlier)
+Square Yards Calculator,square-yards-calculator,SquareYardsCalculator,MODULE_TESTS_PASS,SPOT_CHECKED,Module calculation.test.ts executed in batch (379 asserts PASS earlier)

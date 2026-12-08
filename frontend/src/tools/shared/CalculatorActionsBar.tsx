@@ -24,6 +24,8 @@ export type CalculatorActionsBarProps = {
   /** Ignored — Copy link always copies the live page URL. */
   copyText?: string;
   onReload?: () => void;
+  /** @deprecated Prefer `onReload`; accepted so existing callers compile. */
+  onReset?: () => void;
   /** @deprecated Clear control removed; prop kept so existing callers compile. */
   onClear?: () => void;
   /** @deprecated Clear control removed; prop kept so existing callers compile. */
@@ -89,9 +91,11 @@ export function CalculatorActionsBar({
   shareTitle = '',
   shareText,
   onReload,
+  onReset,
   feedbackStorageKey,
   className = '',
 }: CalculatorActionsBarProps) {
+  const reload = onReload ?? onReset;
   const pathname = usePathname();
   const resolvedSlug = toolSlug || slugFromPath(pathname);
   const storageKey =
@@ -286,8 +290,8 @@ export function CalculatorActionsBar({
             type="button"
             variant="secondary"
             className="h-10 w-full justify-center rounded-xl border border-border/60 bg-secondary text-xs font-semibold text-accent hover:bg-secondary/80"
-            onClick={onReload}
-            disabled={!onReload}
+            onClick={reload}
+            disabled={!reload}
           >
             Reload calculator
           </Button>

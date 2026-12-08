@@ -1,54 +1,143 @@
-﻿"folder_name","slug","component_key","mongo_id","id_match","isDeveloped","isActive","indexable","status"
-"Angle Cut Calculator","angle-cut-calculator","AngleCutCalculator","6af46f17a27d8d1d4e990a9f","True","True","True","False","PASS"
-"Angle Of Depression Calculator","angle-of-depression-calculator","AngleOfDepressionCalculator","6af46f17a27d8d1d4e990aa0","True","True","True","False","PASS"
-"Asphalt Calculator","asphalt-calculator","AsphaltCalculator","6af46f17a27d8d1d4e990abf","True","True","True","False","PASS"
-"Birdsmouth Cut Calculator","birdsmouth-cut-calculator","BirdsmouthCutCalculator","6af46f17a27d8d1d4e990aa9","True","True","True","False","PASS"
-"Board Foot Calculator","board-foot-calculator","BoardFootCalculator","6af46f17a27d8d1d4e990ab9","True","True","True","False","PASS"
-"Bolt Circle Calculator","bolt-circle-calculator","BoltCircleCalculator","6af46f17a27d8d1d4e990aa1","True","True","True","False","PASS"
-"Bowl Segment Calculator","bowl-segment-calculator","BowlSegmentCalculator","6af46f17a27d8d1d4e990aa2","True","True","True","False","PASS"
-"Cement Calculator","cement-calculator","CementCalculator","6af46f17a27d8d1d4e990a92","True","True","True","False","PASS"
-"Concrete Block Calculator","concrete-block-calculator","ConcreteBlockCalculator","6af46f17a27d8d1d4e990a93","True","True","True","False","PASS"
-"Concrete Block Fill Calculator","concrete-block-fill-calculator","ConcreteBlockFillCalculator","6af46f17a27d8d1d4e990a94","True","True","True","False","PASS"
-"Concrete Column Calculator","concrete-column-calculator","ConcreteColumnCalculator","6af46f17a27d8d1d4e990a95","True","True","True","False","PASS"
-"Concrete Cylinder Calculator","concrete-cylinder-calculator","ConcreteCylinderCalculator","6af46f17a27d8d1d4e990a96","True","True","True","False","PASS"
-"Concrete Driveway Cost Calculator","concrete-driveway-cost-calculator","ConcreteDrivewayCostCalculator","6af46f17a27d8d1d4e990ac0","True","True","True","False","PASS"
-"Concrete Stairs Calculator","concrete-stairs-calculator","ConcreteStairsCalculator","6af46f17a27d8d1d4e990a98","True","True","True","False","PASS"
-"Concrete Tube Calculator","concrete-estimator-tube","ConcreteTubeCalculator","6af46f17a27d8d1d4e990a97","True","True","True","False","PASS"
-"Concrete Weight Calculator","concrete-weight-calculator","ConcreteWeightCalculator","6af46f17a27d8d1d4e990a99","True","True","True","False","PASS"
-"Countersink Depth Calculator","countersink-depth-calculator","CountersinkDepthCalculator","6af46f17a27d8d1d4e990aa3","True","True","True","False","PASS"
-"Crushed Stone Calculator","crushed-stone-calculator","CrushedStoneCalculator","6af46f17a27d8d1d4e990ac1","True","True","True","False","PASS"
-"Cubic Yard Calculator","cubic-yard-calculator","CubicYardCalculator","6af46f17a27d8d1d4e990aba","True","True","True","False","PASS"
-"Elevation Grade Calculator","elevation-grade-calculator","ElevationGradeCalculator","6af46f17a27d8d1d4e990aa4","True","True","True","False","PASS"
-"Fire Flow Calculator","fire-flow-calculator","FireFlowCalculator","6af46f17a27d8d1d4e990ab1","True","True","True","False","PASS"
-"Ft2 Yd3 Calculator","square-feet-to-cubic-yards-calculator","Ft2Yd3Calculator","6af46f17a27d8d1d4e990abd","True","True","True","False","PASS"
-"Gallons Per Minute Calculator","gallons-per-minute-calculator-gpm","GallonsPerMinuteCalculator","6af46f17a27d8d1d4e990ab2","True","True","True","False","PASS"
-"Gallons Per Square Foot Calculator","gallons-per-square-foot-calculator","GallonsPerSquareFootCalculator","6af46f17a27d8d1d4e990abb","True","True","True","False","PASS"
-"Gambrel Roof Calculator","gambrel-roof-calculator","GambrelRoofCalculator","6af46f17a27d8d1d4e990aaa","True","True","True","False","PASS"
-"Gravel Driveway Calculator","gravel-driveway-calculator","GravelDrivewayCalculator","6af46f17a27d8d1d4e990ac2","True","True","True","False","PASS"
-"Grout Calculator","grout-calculator","GroutCalculator","6af46f17a27d8d1d4e990a9a","True","True","True","False","PASS"
-"Hole Volume Calculator","hole-volume-calculator","HoleVolumeCalculator","6af46f17a27d8d1d4e990a9b","True","True","True","False","PASS"
-"Liters Per Minute Calculator","liters-per-minute-calculator","LitersPerMinuteCalculator","6af46f17a27d8d1d4e990ab3","True","True","True","False","PASS"
-"Metal Roof Cost Calculator","metal-roof-cost-calculator","MetalRoofCostCalculator","6af46f17a27d8d1d4e990aab","True","True","True","False","PASS"
-"Miter Angle Calculator","miter-angle-calculator","MiterAngleCalculator","6af46f17a27d8d1d4e990aa5","True","True","True","False","PASS"
-"Mortar Calculator","mortar-calculator","MortarCalculator","6af46f17a27d8d1d4e990a9c","True","True","True","False","PASS"
-"Pipe Volume Calculator","pipe-volume-calculator","PipeVolumeCalculator","6af46f17a27d8d1d4e990ab4","True","True","True","False","PASS"
-"Pond Calculator","pond-calculator","PondCalculator","6af46f17a27d8d1d4e990ab5","True","True","True","False","PASS"
-"Pool Calculator","pool-calculator","PoolCalculator","6af46f17a27d8d1d4e990ab6","True","True","True","False","PASS"
-"Post Hole Concrete Calculator","post-hole-concrete-calculator","PostHoleConcreteCalculator","6af46f17a27d8d1d4e990a9d","True","True","True","False","PASS"
-"Rafter Length Calculator","rafter-length-calculator","RafterLengthCalculator","6af46f17a27d8d1d4e990aac","True","True","True","False","PASS"
-"Road Base Calculator","road-base-calculator","RoadBaseCalculator","6af46f17a27d8d1d4e990ac3","True","True","True","False","PASS"
-"Roof Pitch Calculator","roof-pitch-calculator","RoofPitchCalculator","6af46f17a27d8d1d4e990aad","True","True","True","False","PASS"
-"Roof Shingle Calculator","roof-shingle-calculator","RoofShingleCalculator","6af46f17a27d8d1d4e990aae","True","True","True","False","PASS"
-"Roof Truss Calculator","roof-truss-calculator","RoofTrussCalculator","6af46f17a27d8d1d4e990aaf","True","True","True","False","PASS"
-"Round Pen Calculator","round-pen-calculator","RoundPenCalculator","6af46f17a27d8d1d4e990aa6","True","True","True","False","PASS"
-"Round Pool Volume Calculator","round-pool-volume-calculator","RoundPoolVolumeCalculator","6af46f17a27d8d1d4e990ab7","True","True","True","False","PASS"
-"Size To Weight Rectangular Cuboid Calculator","size-to-weight-calculator-rectangular-box","SizeToWeightRectangularCuboidCalculator","6af46f17a27d8d1d4e990abc","True","True","True","False","PASS"
-"Snow Load Calculator","snow-load-calculator","SnowLoadCalculator","6af46f17a27d8d1d4e990ab0","True","True","True","False","PASS"
-"Thinset Calculator","thinset-calculator","ThinsetCalculator","6af46f17a27d8d1d4e990a9e","True","True","True","False","PASS"
-"Thread Calculator","thread-calculator","ThreadCalculator","6af46f17a27d8d1d4e990a8d","True","True","True","False","PASS"
-"Thread Pitch Calculator","thread-pitch-calculator","ThreadPitchCalculator","6af46f17a27d8d1d4e990a8e","True","True","True","False","PASS"
-"True Position Calculator","true-position-calculator","TruePositionCalculator","6af46f17a27d8d1d4e990a8f","True","True","True","False","PASS"
-"Trump Calculator","trumps-wall-calculator","TrumpsWallCalculator","6af46f17a27d8d1d4e990aa7","True","True","True","False","PASS"
-"Vertical Curve Calculator","vertical-curve-calculator","VerticalCurveCalculator","6af46f17a27d8d1d4e990aa8","True","True","True","False","PASS"
-"Welding Calculator","welding-calculator","WeldingCalculator","6af46f17a27d8d1d4e990a90","True","True","True","False","PASS"
-"Wood Beam Span Calculator","wood-beam-span-calculator","WoodBeamSpanCalculator","6af46f17a27d8d1d4e990a91","True","True","True","False","PASS"
+folder,slug,componentKey,mongoId,isActive,isDeveloped,indexable,status,note
+Biology Acres Per Hour Calculator,acres-per-hour-calculator,AcresPerHourCalculator,6af46f16a27d8d1d4e99099c,true,true,false,PASS,
+Biology Allele Frequency Calculator,allele-frequency-calculator,AlleleFrequencyCalculator,6af46f16a27d8d1d4e9909ea,true,true,false,PASS,
+Biology Animal Mortality Rate Calculator,animal-mortality-rate-calculator,AnimalMortalityRateCalculator,6af46f16a27d8d1d4e990a1e,true,true,false,PASS,
+Biology Annealing Temperature Calculator,annealing-temperature-calculator,AnnealingTemperatureCalculator,6af46f16a27d8d1d4e990a08,true,true,false,PASS,
+Biology Bacteria Growth Calculator,generation-time-calculator,BacteriaGrowthCalculator,6af46f16a27d8d1d4e990a0c,true,true,false,PASS,
+Biology Basal Area Calculator,basal-area-calculator,BasalAreaCalculator,6af46f16a27d8d1d4e990a11,true,true,false,PASS,
+Biology Benadryl Dosage For Dogs Calculator,benadryl-dosage-calculator-for-dogs,BenadrylDosageDogsCalculator,6af46f16a27d8d1d4e9909b3,true,true,false,PASS,
+Biology Bird Age Calculator,bird-age-calculator,BirdAgeCalculator,6af46f16a27d8d1d4e9909f4,true,true,false,PASS,
+Biology Bulb Spacing Calculator,bulb-spacing-calculator,BulbSpacingCalculator,6af46f16a27d8d1d4e99099d,true,true,false,PASS,
+Biology Cat Age Calculator,cat-age-calculator,CatAgeCalculator,6af46f16a27d8d1d4e9909d4,true,true,false,PASS,
+Biology Cat Age Quiz Calculator,cat-age-quiz-calculator,QuizCatAgeCalculator,6b17ce5104dc29b95c6fffb4,true,true,false,PASS,
+Biology Cat Benadryl Dosage Calculator,cat-benadryl-dosage-calculator,BenadrylDosageCatsCalculator,6af46f16a27d8d1d4e9909d5,true,true,false,PASS,
+Biology Cat Bmi Calculator,cat-bmi-calculator,CatBmiCalculator,6af46f16a27d8d1d4e9909d6,true,true,false,PASS,
+Biology Cat Calorie Calculator,cat-calorie-calculator,CatCalorieCalculator,6af46f16a27d8d1d4e9909d7,true,true,false,PASS,
+Biology Cat Chocolate Toxicity Calculator,cat-chocolate-toxicity-calculator,CatChocolateToxicityCalculator,6af46f16a27d8d1d4e9909d8,true,true,false,PASS,
+Biology Cat Pregnancy Calculator,cat-pregnancy-calculator,CatPregnancyCalculator,6af46f16a27d8d1d4e9909e0,true,true,false,PASS,
+Biology Cat Quality Of Life Calculator,cat-quality-of-life-calculator,CatQualityOfLifeCalculator,6af46f16a27d8d1d4e9909d9,true,true,false,PASS,
+Biology Catculator Calculator,catculator,CatculatorCalculator,6af46f16a27d8d1d4e9909da,true,true,false,PASS,
+Biology Cattle Per Acre Calculator,cattle-per-acre-calculator,CattlePerAcreCalculator,6af46f16a27d8d1d4e990a1f,true,true,false,PASS,
+Biology Cell Dilution Calculator,cell-dilution-calculator,CellDilutionCalculator,6af46f16a27d8d1d4e990a09,true,true,false,PASS,
+Biology Cell Doubling Time Calculator,cell-doubling-time-calculator,CellDoublingTimeCalculator,6af46f16a27d8d1d4e990a0a,true,true,false,PASS,
+Biology Cephalexin For Cats Dosage Calculator,cephalexin-for-cats-dosage-calculator,CephalexinForCatsCalculator,6af46f16a27d8d1d4e9909db,true,true,false,PASS,
+Biology Cephalexin For Dogs Dosage Calculator,cephalexin-for-dogs-dosage-calculator,CephalexinForDogsCalculator,6af46f16a27d8d1d4e9909b4,true,true,false,PASS,
+Biology Co2 Grow Room Calculator,co-grow-room-calculator,Co2GrowRoomCalculator,6af46f16a27d8d1d4e9909a0,true,true,false,PASS,
+Biology Compost Calculator,compost-calculator,CompostCalculator,6af46f16a27d8d1d4e99099e,true,true,false,PASS,
+Biology Corn Yield Calculator,corn-yield-calculator,CornYieldCalculator,6af46f16a27d8d1d4e99099f,true,true,false,PASS,
+Biology Cricket Chirp Thermometer Calculator,crickets-chirping-thermometer,CricketChirpThermometerCalculator,6af46f16a27d8d1d4e9909f5,true,true,false,PASS,
+Biology Daily Light Integral Dli Calculator,daily-light-integral-calculator,DailyLightIntegralCalculator,6af46f16a27d8d1d4e9909a1,true,true,false,PASS,
+Biology Dihybrid Cross Punnett Square Calculator,dihybrid-cross-calculator-punnett-square,DihybridCrossCalculator,6af46f16a27d8d1d4e9909eb,true,true,false,PASS,
+Biology Dna Concentration Calculator,dna-concentration-calculator,DnaConcentrationCalculator,6af46f16a27d8d1d4e990a0b,true,true,false,PASS,
+Biology Dna Copy Number Calculator,dna-copy-number-calculator,DnaCopyNumberCalculator,6af46f16a27d8d1d4e9909ec,true,true,false,PASS,
+Biology Dna To Mrna Calculator,dna-to-mrna-converter,DnaToMrnaCalculator,6af46f16a27d8d1d4e9909ed,true,true,false,PASS,
+Biology Dog Age Calculator,dog-age-calculator,DogAgeCalculator,6af46f16a27d8d1d4e9909b6,true,true,false,PASS,
+Biology Dog Bmi Calculator,dog-bmi-calculator,DogBmiCalculator,6af46f16a27d8d1d4e9909b7,true,true,false,PASS,
+Biology Dog Calorie Calculator,dog-calorie-calculator,DogCalorieCalculator,6b17ce5104dc29b95c6fffbc,true,true,false,PASS,
+Biology Dog Chocolate Toxicity Calculator,dog-chocolate-toxicity-calculator,DogChocolateToxicityCalculator,6af46f16a27d8d1d4e9909b8,true,true,false,PASS,
+Biology Dog Crate Size Calculator,dog-crate-size-calculator,DogCrateSizeCalculator,6af46f16a27d8d1d4e990999,true,true,false,PASS,
+Biology Dog Food Calculator,dog-food-calculator,DogFoodCalculator,6af46f16a27d8d1d4e9909b9,true,true,false,PASS,
+Biology Dog Harness Size Calculator,dog-harness-size-calculator,DogHarnessSizeCalculator,6af46f16a27d8d1d4e99099a,true,true,false,PASS,
+Biology Dog Heat Cycle Calculator,dog-heat-cycle-calculator,DogHeatCycleCalculator,6af46f16a27d8d1d4e9909ba,true,true,false,PASS,
+Biology Dog Life Expectancy Calculator,dog-life-expectancy-calculator,DogLifeExpectancyCalculator,6af46f16a27d8d1d4e9909bb,true,true,false,PASS,
+Biology Dog Metacam Calculator,metacam-dosage-calculator-for-dogs,DogMetacamCalculator,6af46f16a27d8d1d4e9909c1,true,true,false,PASS,
+Biology Dog Onion Toxicity Calculator,dog-onion-toxicity-calculator,DogOnionToxicityCalculator,6af46f16a27d8d1d4e9909bd,true,true,false,PASS,
+Biology Dog Pregnancy Calculator,dog-pregnancy-calculator,DogPregnancyCalculator,6af46f16a27d8d1d4e9909e2,true,true,false,PASS,
+Biology Dog Quality Of Life Calculator,dog-quality-of-life-calculator,DogQualityOfLifeCalculator,6af46f16a27d8d1d4e9909be,true,true,false,PASS,
+Biology Dog Raisin Toxicity Calculator,dog-raisin-toxicity-calculator,DogRaisinToxicityCalculator,6af46f16a27d8d1d4e9909bf,true,true,false,PASS,
+Biology Dog Size Calculator,dog-size-calculator,DogSizeCalculator,6af46f16a27d8d1d4e990998,true,true,false,PASS,
+Biology Dog Size Quiz Calculator,dog-size-quiz-calculator,DogSizeQuizCalculator,6b17ce5104dc29b95c6fffc4,true,true,false,PASS,
+Biology Dog Water Intake Calculator,dog-water-intake-calculator,DogWaterIntakeCalculator,6af46f16a27d8d1d4e9909c0,true,true,false,PASS,
+Biology Dry Matter Calculator,dry-matter-calculator,DryMatterCalculator,6af46f16a27d8d1d4e990a19,true,true,false,PASS,
+Biology Fcr Calculator,feed-conversion-ratio-calculator,FcrCalculator,6af46f16a27d8d1d4e990a20,true,true,false,PASS,
+Biology Fertilizer Calculator,fertilizer-calculator,FertilizerCalculator,6af46f16a27d8d1d4e9909a2,true,true,false,PASS,PREV_MATCH
+Biology Fish Oil Dosage For Cats Calculator,fish-oil-dosage-calculator-for-cats,FishOilDosageForCatsCalculator,6af46f16a27d8d1d4e9909dc,true,true,false,PASS,
+Biology Gdu Calculator,gdu-calculator-growing-degree-units,GduCalculator,6af46f16a27d8d1d4e9909a3,true,true,false,PASS,
+Biology Grain Bin Calculator,grain-bin-calculator,GrainBinCalculator,6af46f16a27d8d1d4e990a21,true,true,false,PASS,PREV_MATCH
+Biology Grain Conversion Calculator,grain-conversion-calculator,GrainConversionCalculator,6af46f16a27d8d1d4e9909a4,true,true,false,PASS,PREV_MATCH
+Biology Guinea Pig Age Calculator,guinea-pig-years-to-human-years-calculator,GuineaPigAgeCalculator,6af46f16a27d8d1d4e9909f7,true,true,false,PASS,REMATCHED_FROM_age-calculator
+Biology Guinea Pig Pregnancy Calculator,guinea-pig-pregnancy-calculator,GuineaPigPregnancyCalculator,6af46f16a27d8d1d4e9909e4,true,true,false,PASS,
+Biology Hamster Age Calculator,hamster-age-calculator,HamsterAgeCalculator,6af46f16a27d8d1d4e9909f8,true,true,false,PASS,PREV_MATCH
+Biology Hardy Weinberg Equilibrium Calculator,hardy-weinberg-equilibrium-calculator,HardyWeinbergEquilibriumCalculator,6af46f16a27d8d1d4e9909ee,true,true,false,PASS,PREV_MATCH
+Biology Horse Gestation Calculator,mare-gestation-calculator-horse-gestation,HorseGestationCalculator,6af46f16a27d8d1d4e9909e6,true,true,false,PASS,
+Biology Horse Weight Calculator,horse-weight-calculator,HorseWeightCalculator,6af46f16a27d8d1d4e990a22,true,true,false,PASS,PREV_MATCH
+Biology How Big Will My Cat Get Calculator,how-big-will-my-cat-get-calculator,HowBigWillMyCatGetCalculator,6af46f16a27d8d1d4e9909dd,true,true,false,PASS,
+Biology Ligation Calculator,ligation-calculator,LigationCalculator,6af46f16a27d8d1d4e990a0d,true,true,false,PASS,PREV_MATCH
+Biology Livestock Fence Calculator,livestock-fence-cost-calculator,LivestockFenceCostCalculator,6af46f16a27d8d1d4e990a23,true,true,false,PASS,REMATCHED_FROM_fence-calculator
+Biology Llama Calculator,llama-calculator,LlamaCalculator,6af46f16a27d8d1d4e9909e5,true,true,false,PASS,PREV_MATCH
+Biology Log Reduction Calculator,log-reduction-calculator,LogReductionCalculator,6af46f16a27d8d1d4e990a0e,true,true,false,PASS,PREV_MATCH
+Biology Metacam Dosage Cat Calculator,metacam-dosage-calculator-for-cats,CatMetacamCalculator,6af46f16a27d8d1d4e9909de,true,true,false,PASS,
+Biology Mlvss Calculator,mlvss-calculator,MlvssCalculator,6af46f16a27d8d1d4e990a1b,true,true,false,PASS,PREV_MATCH
+Biology Mowing Cost Calculator,lawn-mowing-cost-calculator,LawnMowingCostCalculator,6af46f16a27d8d1d4e9909a6,true,true,false,PASS,
+Biology Mutation Frequency Calculator,mutation-frequency-calculator,MutationFrequencyCalculator,6af46f16a27d8d1d4e9909ef,true,true,false,PASS,PREV_MATCH
+Biology Mutation Rate Calculator,mutation-rate-calculator,MutationRateCalculator,6af46f16a27d8d1d4e9909f0,true,true,false,PASS,PREV_MATCH
+Biology Omega 3 For Dogs Calculator,omega-3-for-dogs-calculator,Omega3ForDogsCalculator,6af46f16a27d8d1d4e9909c2,true,true,false,PASS,
+Biology Pet Sitter Rates Calculator,pet-sitter-rates-calculator,PetSitterRatesCalculator,6af46f16a27d8d1d4e9909f9,true,true,false,PASS,PREV_MATCH
+Biology Pine Straw Calculator,pine-straw-calculator,PineStrawCalculator,6af46f16a27d8d1d4e9909a7,true,true,false,PASS,PREV_MATCH
+Biology Plant Population Calculator,plant-population-calculator,PlantPopulationCalculator,6af46f16a27d8d1d4e9909a8,true,true,false,PASS,PREV_MATCH
+Biology Plants Calculator,,,,,,,FAIL,NO_CATALOG_OR_UNAVAILABLE
+Biology Potting Soil Calculator,potting-soil-calculator,PottingSoilCalculator,6af46f16a27d8d1d4e9909aa,true,true,false,PASS,PREV_MATCH
+Biology Protein Concentration Calculator,protein-concentration-calculator,ProteinConcentrationCalculator,6af46f16a27d8d1d4e990a0f,true,true,false,PASS,PREV_MATCH
+Biology Protein Molecular Weight Calculator,protein-molecular-weight-calculator,ProteinMolecularWeightCalculator,6af46f16a27d8d1d4e990a10,true,true,false,PASS,PREV_MATCH
+Biology Punnett Square Calculator,punnett-square-calculator,PunnettSquareCalculator,6af46f16a27d8d1d4e9909f1,true,true,false,PASS,PREV_MATCH
+Biology Qpcr Efficiency Calculator,qpcr-efficiency-calculator,QpcrEfficiencyCalculator,6af46f16a27d8d1d4e9909f2,true,true,false,PASS,PREV_MATCH
+Biology Rabbit Cage Size Calculator,rabbit-cage-size-calculator,RabbitCageSizeCalculator,6af46f16a27d8d1d4e9909fa,true,true,false,PASS,PREV_MATCH
+Biology Rabbit Gestation Calculator,rabbit-gestation-calculator,RabbitGestationCalculator,6af46f16a27d8d1d4e9909e7,true,true,false,PASS,PREV_MATCH
+Biology Raised Bed Soil Calculator,raised-bed-soil-calculator,RaisedBedSoilCalculator,6af46f16a27d8d1d4e9909ab,true,true,false,PASS,PREV_MATCH
+Biology Rat Cage Calculator,rat-cage-calculator,RatCageCalculator,6af46f16a27d8d1d4e9909fc,true,true,false,PASS,PREV_MATCH
+Biology Raw Dog Food Calculator,raw-dog-food-calculator,RawDogFoodCalculator,6af46f16a27d8d1d4e9909c3,true,true,false,PASS,PREV_MATCH
+Biology Sheep Gestation Calculator,sheep-gestation-calculator,SheepGestationCalculator,6af46f16a27d8d1d4e9909e8,true,true,false,PASS,PREV_MATCH
+Biology Sod Calculator,sod-calculator,SodCalculator,6af46f16a27d8d1d4e9909ac,true,true,false,PASS,PREV_MATCH
+Biology Soil Calculator,soil-calculator,SoilCalculator,6af46f16a27d8d1d4e9909ad,true,true,false,PASS,PREV_MATCH
+Biology Swine Gestation Calculator,swine-gestation-calculator,SwineGestationCalculator,6af46f16a27d8d1d4e9909e9,true,true,false,PASS,PREV_MATCH
+Biology The Cost Of Owning A Dog Calculator,cost-of-owning-a-dog-calculator,CostOfOwningADogCalculator,6af46f16a27d8d1d4e9909b5,true,true,false,PASS,
+Biology Tramadol For Dogs Calculator,tramadol-for-dogs-calculator,TramadolForDogsCalculator,6af46f16a27d8d1d4e9909c4,true,true,false,PASS,PREV_MATCH
+Biology Tree Age Calculator,tree-age-calculator,TreeAgeCalculator,6af46f16a27d8d1d4e990a12,true,true,false,PASS,PREV_MATCH
+Biology Tree Diameter Calculator,tree-diameter-calculator,TreeDiameterCalculator,6af46f16a27d8d1d4e990a13,true,true,false,PASS,PREV_MATCH
+Biology Tree Height Calculator,tree-height-calculator,TreeHeightCalculator,6af46f16a27d8d1d4e990a14,true,true,false,PASS,PREV_MATCH
+Biology Tree Leaves Calculator,tree-leaves-calculator,TreeLeavesCalculator,6af46f16a27d8d1d4e990a15,true,true,false,PASS,PREV_MATCH
+Biology Tree Spacing Calculator,tree-spacing-calculator,TreeSpacingCalculator,6af46f16a27d8d1d4e990a16,true,true,false,PASS,PREV_MATCH
+Biology Tree Value Calculator,tree-value-calculator,TreeValueCalculator,6af46f16a27d8d1d4e990a17,true,true,false,PASS,PREV_MATCH
+Biology Trihybrid Cross Punnett Square Calculator,trihybrid-cross-calculator-punnett-square,TrihybridCrossCalculator,6af46f16a27d8d1d4e9909f3,true,true,false,PASS,
+Biology Turtle Tank Calculator,turtle-tank-size-calculator,TurtleTankCalculator,6af46f16a27d8d1d4e9909fd,true,true,false,PASS,
+Biology Vapor Pressure Deficit Calculator,vpd-calculator-vapor-pressure-deficit,VaporPressureDeficitCalculator,6af46f16a27d8d1d4e9909b0,true,true,false,PASS,
+Biology Vegetable Seed Calculator,vegetable-seed-calculator,VegetableSeedCalculator,6af46f16a27d8d1d4e9909ae,true,true,false,PASS,PREV_MATCH
+Biology Vegetable Yield Calculator,vegetable-yield-calculator,VegetableYieldCalculator,6af46f16a27d8d1d4e9909af,true,true,false,PASS,PREV_MATCH
+Biology Wastewater Calculator,wastewater-calculator,WastewaterCalculator,6af46f16a27d8d1d4e990a1d,true,true,false,PASS,PREV_MATCH
+Biology Water Potential Calculator,water-potential-calculator,WaterPotentialCalculator,6af46f16a27d8d1d4e9909b1,true,true,false,PASS,PREV_MATCH
+Biology Water Soluble Fertilizer Calculator,water-soluble-fertilizer-calculator,WaterSolubleFertilizerCalculator,6af46f16a27d8d1d4e9909b2,true,true,false,PASS,PREV_MATCH
+Ecology Ai Water Footprint Calculator,ai-water-footprint-calculator,AiWaterFootprintCalculator,6af46f16a27d8d1d4e9909c5,true,true,false,PASS,
+Ecology Benzoapyrene Calculator,benzoapyrene-calculator,BenzoapyreneCalculator,6b17ce5204dc29b95c6fffcc,true,true,false,PASS,
+Ecology Books Vs Ebooks Calculator,books-vs-e-books-calculator,BooksVsEbooksCalculator,6af46f16a27d8d1d4e9909fe,true,true,false,PASS,PREV_MATCH
+Ecology Car Vs Bike Calculator,car-vs-bike-calculator,CarVsBikeCalculator,6af46f16a27d8d1d4e9909ff,true,true,false,PASS,
+Ecology Carrying Capacity Calculator,carrying-capacity-calculator,CarryingCapacityCalculator,6af46f16a27d8d1d4e990a18,true,true,false,PASS,
+Ecology Cigarette Butts Calculator,cigarette-butts-cleanup-calculator,CigaretteButtsCalculator,6af46f16a27d8d1d4e990a00,true,true,false,PASS,
+Ecology Co2 Breathing Emission 2026 12 07 22 36 13 (1) Calculator,co-breathing-emission-calculator,Co2BreathingEmissionCalculator,6af46f16a27d8d1d4e9909c9,true,true,false,PASS,
+Ecology Co2 Breathing Emission Calculator,co-breathing-emission-calculator,Co2BreathingEmissionCalculator,6af46f16a27d8d1d4e9909c9,true,true,false,PASS,
+Ecology Covid Pollution Calculator,,,,,,,FAIL,NO_CATALOG_OR_UNAVAILABLE
+Ecology Cryptocurrency Footprint Calculator,cryptocurrency-footprint-calculator,CryptocurrencyFootprintCalculator,6af46f16a27d8d1d4e9909ca,true,true,false,PASS,PREV_MATCH
+Ecology Drip Faucet Calculator,drip-faucet-calculator,DripFaucetCalculator,6af46f16a27d8d1d4e990a01,true,true,false,PASS,PREV_MATCH
+Ecology Eco Friendly Bags Calculator,eco-friendly-bags-calculator,EcoFriendlyBagsCalculator,6b17ce5204dc29b95c6fffd4,true,true,false,PASS,
+Ecology Fish Mercury Calculator,fish-mercury-calculator,FishMercuryCalculator,6af46f16a27d8d1d4e9909f6,true,true,false,PASS,PREV_MATCH
+Ecology Flight Emissions Calculator,flight-carbon-footprint-calculator,FlightCarbonFootprintCalculator,6af46f16a27d8d1d4e9909cb,true,true,false,PASS,
+Ecology Global Plastic Policy Calculator,global-plastic-policy-calculator,GlobalPlasticPolicyCalculator,6af46f16a27d8d1d4e990a02,true,true,false,PASS,PREV_MATCH
+Ecology Hand Dryers Vs Paper Towels Calculator,hand-drying-footprint-calculator,HandDryingFootprintCalculator,6af46f16a27d8d1d4e9909cc,true,true,false,PASS,
+Ecology Hydroelectric Power Calculator,hydroelectric-power-calculator,HydroelectricPowerCalculator,6af46f16a27d8d1d4e990a24,true,true,false,PASS,PREV_MATCH
+Ecology Kaya Identity Calculator,kaya-identity-calculator,KayaIdentityCalculator,6af46f16a27d8d1d4e9909cd,true,true,false,PASS,PREV_MATCH
+Ecology Meat Footprint Calculator,meat-footprint-calculator,MeatFootprintCalculator,6af46f16a27d8d1d4e9909ce,true,true,false,PASS,
+Ecology Olympic Games Sustainability Calculator,olympic-games-sustainability-calculator,OlympicGamesSustainabilityCalculator,6af46f16a27d8d1d4e990a03,true,true,false,PASS,
+Ecology Passive House Calculator,passive-house-savings-calculator,PassiveHouseSavingsCalculator,6af46f16a27d8d1d4e9909cf,true,true,false,PASS,
+Ecology Phev Economy Calculator,plug-in-hybrid-economy-calculator,PlugInHybridEconomyCalculator,6af46f16a27d8d1d4e990a04,true,true,false,PASS,
+Ecology Plastic Footprint Calculator,plastic-footprint-calculator,PlasticFootprintCalculator,6af46f16a27d8d1d4e9909d0,true,true,false,PASS,
+Ecology Reduce Your Plastic Calculator,reduce-your-plastic-calculator,ReduceYourPlasticCalculator,6af46f16a27d8d1d4e9909d1,true,true,false,PASS,
+Ecology Shannon Index Calculator,shannon-diversity-index-calculator,ShannonDiversityIndexCalculator,6af46f16a27d8d1d4e990a1c,true,true,false,PASS,
+Ecology Solar Panel Calculator,solar-panel-calculator,SolarPanelCalculator,6af46f16a27d8d1d4e990a25,true,true,false,PASS,
+Ecology Solar Panel Wattage Calculator,solar-panel-wattage-calculator,SolarPanelWattageCalculator,6af46f16a27d8d1d4e990a26,true,true,false,PASS,
+Ecology Tap Water Calculator,tap-water-calculator,TapWaterCalculator,6af46f16a27d8d1d4e990a05,true,true,false,PASS,
+Ecology Tree Benefits Calculator,tree-benefits-calculator,TreeBenefitsCalculator,6af46f16a27d8d1d4e990a06,true,true,false,PASS,
+Ecology Vegan Footprint Calculator,vegan-footprint-calculator,VeganFootprintCalculator,6af46f16a27d8d1d4e9909d3,true,true,false,PASS,
+Ecology Water Demand Calculator,water-demand-calculator,WaterDemandCalculator,6af46f16a27d8d1d4e990a07,true,true,false,PASS,
+Ecology Wind Turbine Calculator,wind-turbine-calculator,WindTurbineCalculator,6af46f16a27d8d1d4e990a27,true,true,false,PASS,
+Ecology Wind Turbine Profit Calculator,wind-turbine-profit-calculator,WindTurbineProfitCalculator,6af46f16a27d8d1d4e990a28,true,true,false,PASS,
+Ecology Zero Waste Christmas Tree Calculator,christmas-tree-footprint-calculator,ChristmasTreeFootprintCalculator,6af46f16a27d8d1d4e9909c7,true,true,false,PASS,
+Square Yards Calculator,square-yards-calculator,SquareYardsCalculator,6b17ce5204dc29b95c6fffdc,true,true,false,PASS,

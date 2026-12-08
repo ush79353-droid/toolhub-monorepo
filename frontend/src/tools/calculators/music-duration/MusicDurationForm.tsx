@@ -65,7 +65,7 @@ export function MusicDurationForm({
     onChange({ ...input, ...partial });
   };
 
-  const diagramBpm = result?.bpm ?? Number(input.bpm) || 120;
+  const diagramBpm = (result?.bpm ?? Number(input.bpm)) || 120;
   const diagramNum = result?.numerator ?? 4;
   const diagramDen = result?.denominator ?? 4;
   const diagramLabel = result?.timeSignatureLabel ?? input.timeSignature;

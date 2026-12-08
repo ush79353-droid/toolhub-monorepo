@@ -82,10 +82,10 @@ function needsSludge(mode: WastewaterMode): boolean {
 function needsSvi(mode: WastewaterMode): boolean {
   return mode === 'svi' || mode === 'everything';
 }
-function useBod(d: DemandMode): boolean {
+function includesBod(d: DemandMode): boolean {
   return d === 'bod' || d === 'both';
 }
-function useCod(d: DemandMode): boolean {
+function includesCod(d: DemandMode): boolean {
   return d === 'cod' || d === 'both';
 }
 
@@ -151,7 +151,7 @@ export function calculateWastewater(input: WastewaterInput): WastewaterResult {
 
   if (needsFm(mode)) {
     const flow = requirePos(parseOpt(input.effluentFlowM3d), 'effluent flow');
-    if (useBod(demand)) {
+    if (includesBod(demand)) {
       const untreated = requireNonNeg(
         parseOpt(input.untreatedBodGL),
         'untreated influent BOD',
@@ -177,7 +177,7 @@ export function calculateWastewater(input: WastewaterInput): WastewaterResult {
       mlvssBodKg = pair.mlvssKg;
       parts.push(`BOD F/M ${fmBod}; MLVSS ${mlvssBodGL} g/L (${mlvssBodKg} kg)`);
     }
-    if (useCod(demand)) {
+    if (includesCod(demand)) {
       const untreated = requireNonNeg(
         parseOpt(input.untreatedCodGL),
         'untreated influent COD',

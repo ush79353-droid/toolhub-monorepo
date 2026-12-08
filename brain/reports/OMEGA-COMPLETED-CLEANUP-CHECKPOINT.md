@@ -1,45 +1,44 @@
 # OMEGA Completed Cleanup Checkpoint
 
-**Timestamp:** 2026-12-07  
+**Timestamp:** 2026-12-08  
 **Branch:** `development` (local only)  
-**Status:** COMPLETE
+**Status:** COMPLETE (this Biology/Ecology Completed batch)
 
 ## Counts
 
 | Item | Value |
 | --- | ---: |
-| Discovered in `Tools/Completed/` | 53 |
-| Audited | 53 |
-| VERIFIED_PERFECT | 53 |
-| PASS_WITH_WARNINGS | 0 |
-| NEEDS_FIXES | 0 |
-| BLOCKED | 0 |
+| Discovered in `Tools/Completed/` | 142 |
+| Audited | 142 |
+| VERIFIED_PERFECT | 131 |
+| PASS_WITH_WARNINGS | 9 |
+| NEEDS_FIXES | 1 |
+| BLOCKED | 1 |
 | NOT_VERIFIED | 0 |
-| Moved to `Tools/Archive/Perfectly_Developed/` | 53 |
-| Remaining in `Tools/Completed/` | 0 |
+| Moved to `Tools/Archive/Perfectly_Developed/` | 131 |
+| Remaining in `Tools/Completed/` | 11 |
 
-**Reconciliation:** `53 = 53 + 0` ✓
+**Reconciliation:** `142 = 131 + 11` ✓  
+**Archive total folders now:** 184 (53 prior construction + 131 this batch)
 
 ## Evidence gates (executed)
 
-- Module/registry/Mongo integrity: 53/53  
-- Module tests: 140/140 PASS  
-- Independent Omni fixtures: 19/19 PASS  
-- Browser QA: 53/53 PASS  
-- Backend build: PASS  
-- Frontend build: PASS (after Thread `majorMax: number | null` typing repair)  
-- `tool.key` self-check: PASS  
+- Module/registry/Mongo integrity: 140 matched tools PASS; Plants/Covid absent  
+- Module tests: 379 asserts PASS (session batch)  
+- Independent fixtures: 10/10 PASS  
+- Playwright browser QA: 139/139 (131 PASS / 8 PASS_WARN)  
+- HTTP smoke: 139+2 rematch PASS  
+- Backend build + `tool.key`: PASS  
+- Frontend production build: PASS (after compile/type unblock repairs)
 
-## Archive path
+## Remaining in Completed
 
-`Tools/Archive/Perfectly_Developed/<original folder name>/`
-
-Move log: `brain/reports/OMEGA-COMPLETED-ARCHIVE-MOVE-LOG.csv`
+See `OMEGA-COMPLETED-REMAINING-TOOLS.csv` and each folder’s `ISSUE.md`.
 
 ## Resume note
 
-No further Completed-folder audit work remains for this batch. New Pending→Completed arrivals require a fresh audit before archival.
+Further archive of the 8 `PASS_WITH_WARNINGS` browser tools requires targeted interactive QA on select/quiz UIs. Plants needs development. Covid stays blocked. Duplicate CO₂ folder is organizational only.
 
 ## Temporary files cleaned
 
-YES — removed `brain/reports/_tmp_completed53_*`, `_tmp_frontend_build*.txt`, `_tmp_backend_build.txt`, and `%TEMP%\omega-completed53-audit` artifacts after report generation.
+YES — `%TEMP%\omega-completed-audit` artifacts and backend `_tmp-audit-*` / `_tmp-completed-audit-lookup.ts` / frontend `_tmp_ifix.mts` removed after report generation (ADR-025).

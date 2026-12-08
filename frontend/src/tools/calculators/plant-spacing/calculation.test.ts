@@ -23,6 +23,23 @@ describe('plant spacing', () => {
     assert.equal(r.areaM2, 6);
   });
 
+  it('Omni plants screenshot: 4×4 ft, 12 in spacing, 6 in margin → 16 plants', () => {
+    // 4 ft = 1.2192 m; 12 in = 30.48 cm; 6 in = 15.24 cm
+    const r = calculatePlantSpacing({
+      ...createDefaultInput(),
+      lengthM: String(4 * 0.3048),
+      widthM: String(4 * 0.3048),
+      borderCm: String(6 * 2.54),
+      plantSpacingCm: String(12 * 2.54),
+      gardenGrid: 'square',
+    });
+    assert.equal(r.totalPlants, 16);
+    assert.equal(r.rows, 4);
+    assert.equal(r.plantsPerRow, 4);
+    // Area is L×W in m² (≈16 ft²); allow float noise from ft→m conversion.
+    assert.ok(Math.abs(r.areaM2 - 4 * 0.3048 * (4 * 0.3048)) < 1e-6);
+  });
+
   it('Omni orchard triangular example → 7059 plants', () => {
     const r = calculatePlantSpacing({
       ...createDefaultInput(),
