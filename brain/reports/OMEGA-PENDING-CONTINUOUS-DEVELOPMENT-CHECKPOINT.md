@@ -3,25 +3,26 @@
 - **Updated:** 2026-12-08
 - **Mission:** Biology/Ecology Pending continuous drain — NOT DONE — CONTINUE
 - **Initial Pending:** 141
-- **Pending:** 40
-- **Progress:** 1 (Biology Turtle Tank Calculator — claimed)
-- **Completed:** 97
+- **Pending:** 39
+- **Progress:** 1 — **Biology Vapor Pressure Deficit Calculator** (claimed)
+- **Completed:** 98
 - **Issued:** 5
-- **Last completed:** Trihybrid Cross (TrihybridCrossCalculator, 6af46f16a27d8d1d4e9909f3)
-- **Git HEAD:** 14f67e055 (local only — no push)
+- **Last completed:** Turtle Tank (TurtleTankCalculator, 6af46f16a27d8d1d4e9909fd)
+- **Git HEAD:** 1bfe331fc (local only — no push)
 - **Branch:** development
-- **Temp keep until mission end:** backend/src/scripts/_tmp-lookup-tool.ts
+- **Temp keep until mission end:** `backend/src/scripts/_tmp-lookup-tool.ts`
 - **Temporary files cleaned:** YES (repo)
 
-## Next / current
+## Delivered this continuation (examples)
 
-**In Progress:** Biology Turtle Tank Calculator
+Cost of Owning a Dog · Tramadol For Dogs · Tree Age/Diameter/Height/Leaves/Spacing/Value · Trihybrid Cross · Turtle Tank
 
 ## Resume NOW
 
-1. Finish Turtle Tank (prompt + screenshots + Omni), then continue serially.
-2. Pending must reach 0 and Progress 0.
+1. Finish **Vapor Pressure Deficit** in Progress (prompt + screenshots + Omni).
+2. Continue serially until `Tools/Pending = 0` and `Tools/Progress = 0`.
 3. Local commits only — never push/pull/fetch.
+4. Do not ask the owner to say continue.
 
 ## Issued
 
