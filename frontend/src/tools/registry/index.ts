@@ -8075,6 +8075,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  ShutterSpeedCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/shutter-speed/ShutterSpeedCalculator'
+    ).then((mod) => ({
+      default: mod.ShutterSpeedCalculator,
+    })),
+  ),
   CdCalculator: lazyTool(() =>
     import('@/tools/calculators/cd/CdCalculator').then((mod) => ({
       default: mod.CdCalculator,

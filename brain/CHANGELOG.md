@@ -1,3 +1,7 @@
+## 2026-12-08 — Shutter Speed Calculator
+
+Implemented `/tools/shutter-speed-calculator` (`ShutterSpeedCalculator`, `6af46f19a27d8d1d4e990e1b`): scene EV₁₀₀ lighting presets; solve shutter/aperture/ISO; compensation; nearest standard marking + scale; reuses exposure EV helpers; fixtures pass; active; **indexable false**.
+
 ## 2026-12-08 — Screen Size Calculator
 
 Implemented `/tools/screen-size-calculator` (`ScreenSizeCalculator`, `6af46f19a27d8d1d4e990e1a`): diagonal↔W×H with AR presets; in/cm/mm; flat/curved with chord/arc/sagitta; live diagram; comparison table/FAQs; fixtures pass; active; **indexable false**.

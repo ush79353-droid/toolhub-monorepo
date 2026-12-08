@@ -1369,6 +1369,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ProjectorCalculator',
   'ResolutionScaleCalculator',
   'ScreenSizeCalculator',
+  'ShutterSpeedCalculator',
   'CdCalculator',
   'CompoundInterestCalculator',
   'DiscountedCashFlowCalculator',

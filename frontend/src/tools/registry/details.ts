@@ -2156,6 +2156,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   ResolutionScaleCalculator: () =>
     import('@/tools/calculators/resolution-scale/detail'),
   ScreenSizeCalculator: () => import('@/tools/calculators/screen-size/detail'),
+  ShutterSpeedCalculator: () =>
+    import('@/tools/calculators/shutter-speed/detail'),
   CdCalculator: () => import('@/tools/calculators/cd/detail'),
   CapitalGainsYieldCalculator: () =>
     import('@/tools/calculators/capital-gains-yield/detail'),
