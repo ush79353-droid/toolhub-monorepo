@@ -90,6 +90,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'HammingDistanceCalculator',
   'MorseCodeTranslator',
   'BtuCalculator',
+  'HeatIndexCalculator',
   'GraduationYearCalculator',
   'GwaCalculator',
   'HighSchoolGpaCalculator',

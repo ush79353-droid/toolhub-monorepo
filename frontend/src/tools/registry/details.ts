@@ -119,6 +119,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   MorseCodeTranslator: () =>
     import('@/tools/calculators/morse-code/detail'),
   BtuCalculator: () => import('@/tools/calculators/btu/detail'),
+  HeatIndexCalculator: () =>
+    import('@/tools/calculators/heat-index/detail'),
   GraduationYearCalculator: () =>
     import('@/tools/calculators/graduation-year/detail'),
   GwaCalculator: () => import('@/tools/calculators/gwa/detail'),

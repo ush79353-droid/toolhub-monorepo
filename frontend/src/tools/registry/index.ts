@@ -426,6 +426,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BtuCalculator,
     })),
   ),
+  HeatIndexCalculator: lazyTool(() =>
+    import('@/tools/calculators/heat-index/HeatIndexCalculator').then(
+      (mod) => ({
+        default: mod.HeatIndexCalculator,
+      }),
+    ),
+  ),
   GpaCalculator: lazyTool(() =>
     import('@/tools/calculators/gpa/GpaCalculator').then((mod) => ({
       default: mod.GpaCalculator,

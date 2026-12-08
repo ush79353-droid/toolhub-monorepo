@@ -1,3 +1,7 @@
+## 2026-12-08 — Heat Index Calculator
+
+Implemented `/tools/heat-index-calculator` (`HeatIndexCalculator`, `6af46f19a27d8d1d4e990ea6`, pillar null): NOAA/NWS Steadman + Rothfusz with humidity adjustments; RH mode and dew-point→Magnus RH mode; °C/°F; Caution–Extreme Danger bands; dynamic heat-index chart; active; **indexable false**.
+
 ## 2026-12-08 — BTU Calculator
 
 Implemented `/tools/btu-calculator` (`BtuCalculator`, `6af46f19a27d8d1d4e990ec8`, pillar null): dual estimators — AC BTU (area×20×height/8×insulation/sun/climate/room + occupancy, round 500) and general volume×ΔT×thermal coeff → W→BTU/hr; unit-preserving converters; active; **indexable false**.
