@@ -3085,6 +3085,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/battery-size/detail'),
   BinaryToTextConverter: () =>
     import('@/tools/calculators/binary-to-text/detail'),
+  TextToBinaryConverter: () =>
+    import('@/tools/calculators/text-to-binary/detail'),
   CableImpedanceCalculator: () =>
     import('@/tools/calculators/cable-impedance/detail'),
   CapitalCaseConverter: () =>

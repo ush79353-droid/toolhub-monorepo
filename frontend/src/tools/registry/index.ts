@@ -11593,6 +11593,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BinaryToTextConverter,
     })),
   ),
+  TextToBinaryConverter: lazyTool(() =>
+    import(
+      '@/tools/calculators/text-to-binary/TextToBinaryConverter'
+    ).then((mod) => ({
+      default: mod.TextToBinaryConverter,
+    })),
+  ),
   CableImpedanceCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/cable-impedance/CableImpedanceCalculator'

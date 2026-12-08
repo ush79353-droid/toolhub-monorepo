@@ -1,3 +1,7 @@
+## 2026-12-08 — Text to Binary Converter
+
+Implemented `/tools/text-to-binary-converter` (`TextToBinaryConverter`, `6af46f19a27d8d1d4e990d8a`, pillar null): live text→binary reusing text-to-hexadecimal encoders (UTF-8/16/LE/BE/Windows-1252, no BOM); each byte as eight bits; separators space/none/comma/hyphen/custom; Copy Binary; ASCII sample table; guide/FAQs; related Binary-to-Text / Hex / ASCII; fixtures Hello→01001000…, é/€/😊 UTF-8 bit patterns; active; **indexable false**.
+
 ## 2026-12-08 — Text-to-Hexadecimal Converter
 
 Implemented `/tools/text-to-hexadecimal-converter` (`TextToHexadecimalConverter`, `6af46f19a27d8d1d4e990d8b`, pillar null): live text→hex with UTF-8, UTF-16 (=LE), UTF-16LE, UTF-16BE (no BOM), Windows-1252 (explicit map; unsupported chars error); separators space/none/comma/hyphen/colon/custom; Unicode grapheme counts; Copy Hex; A–Z/a–z ASCII reference; guide/FAQs; related Hex-to-Text / ASCII / Binary tools; fixtures Hello→48 65 6C 6C 6F, é→C3 A9, 😊→F0 9F 98 8A; active; **indexable false**.
