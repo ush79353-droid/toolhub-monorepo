@@ -760,6 +760,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   RaisedBedSoilCalculator: () =>
     import('@/tools/calculators/raised-bed-soil/detail'),
   RatCageCalculator: () => import('@/tools/calculators/rat-cage/detail'),
+  RawDogFoodCalculator: () =>
+    import('@/tools/calculators/raw-dog-food/detail'),
   FeetToInchesCalculator: () => import('@/tools/calculators/feet-to-inches/detail'),
   AcresToSquareMilesCalculator: () => import('@/tools/calculators/acres-to-square-miles/detail'),
   HeightInInchesCalculator: () => import('@/tools/calculators/height-in-inches/detail'),

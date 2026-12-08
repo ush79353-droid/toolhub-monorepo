@@ -2891,6 +2891,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.RatCageCalculator,
     })),
   ),
+  RawDogFoodCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/raw-dog-food/RawDogFoodCalculator'
+    ).then((mod) => ({
+      default: mod.RawDogFoodCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
