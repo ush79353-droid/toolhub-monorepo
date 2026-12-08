@@ -1,4 +1,5 @@
-﻿> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: Tree Spacing. Issued=5. **Pending ~43**. Local commits only — no push.
+﻿> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: Tree Value. Issued=5. **Pending ~42**. Local commits only — no push.
+> **2026-12-08 Tree Value:** /tools/tree-value-calculator — Omni basic×circ(in)×ht(ft); tests 3/3; active; **indexable false**.
 > **2026-12-08 Tree Spacing:** /tools/tree-spacing-calculator — Omni floor(L/s)×floor(W/s); tests 3/3; active; **indexable false**.
 > **2026-12-08 Tree Leaves:** /tools/tree-leaves-calculator — Omni LAI·plate·canopy; bags/pile; tests 3/3; active; **indexable false**.
 > **2026-12-08 Tree Height:** /tools/tree-height-calculator — Omni trig+shadow; tests 4/4; active; **indexable false**.

@@ -2420,6 +2420,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   TreeLeavesCalculator: () => import('@/tools/calculators/tree-leaves/detail'),
   TreeSpacingCalculator: () =>
     import('@/tools/calculators/tree-spacing/detail'),
+  TreeValueCalculator: () => import('@/tools/calculators/tree-value/detail'),
   TripleDiscountCalculator: () =>
     import('@/tools/calculators/triple-discount/detail'),
   TurboSizeCalculator: () => import('@/tools/calculators/turbo-size/detail'),

@@ -9055,6 +9055,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  TreeValueCalculator: lazyTool(() =>
+    import('@/tools/calculators/tree-value/TreeValueCalculator').then(
+      (mod) => ({
+        default: mod.TreeValueCalculator,
+      }),
+    ),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'

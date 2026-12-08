@@ -1,4 +1,8 @@
-﻿## 2026-12-08 — Tree Spacing Calculator
+﻿## 2026-12-08 — Tree Value Calculator
+
+Tree value USD (`TreeValueCalculator`, `6af46f16a27d8d1d4e990a17`): Omni basic×circ(in)×height(ft). Tests 3/3; active; **indexable false**. Local commits only.
+
+## 2026-12-08 — Tree Spacing Calculator
 
 Tree population (`TreeSpacingCalculator`, `6af46f16a27d8d1d4e990a16`): Omni floor(L/s)×floor(W/s); ft presets→m. Tests 3/3; active; **indexable false**. Local commits only.
 
