@@ -438,6 +438,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  ImpactFactorCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/impact-factor/ImpactFactorCalculator'
+    ).then((mod) => ({
+      default: mod.ImpactFactorCalculator,
+    })),
+  ),
   FreeTestosteroneCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/free-testosterone/FreeTestosteroneCalculator'

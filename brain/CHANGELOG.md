@@ -1,3 +1,7 @@
+## 2026-12-08 — Impact Factor Calculator
+
+Implemented `/tools/impact-factor-calculator` (`ImpactFactorCalculator`, `6af46f19a27d8d1d4e990e47`, pillar null): two-year IF = C/(P1+P2); integer citation/publication inputs; 3-decimal display; zero-denominator validation; Clarivate disclaimer; fixtures 98/74→1.324, 100/100→1.000, 67/75→0.893; active; **indexable false**.
+
 ## 2026-12-08 — IELTS Score Calculator
 
 Implemented `/tools/ielts-score-calculator` (`IeltsScoreCalculator`, `6af46f19a27d8d1d4e990e46`, pillar null): Academic/General Training; Listening + Academic/GT Reading raw→band tables; Writing/Speaking direct or criteria (Task 2 = 2/3); overall (L+R+W+S)/4 with official .25/.75 rounding; band descriptors; fixtures 7.5/7/6.5/7→7.0, 6.125→6.0, 6.25→6.5, 6.75→7.0; active; **indexable false**.
