@@ -1,27 +1,28 @@
 ﻿# OMEGA Pending Continuous Development Checkpoint
 
 - **Updated:** 2026-12-08
-- **Mission:** Biology/Ecology Pending continuous drain — NOT DONE — CONTINUE
+- **Mission:** Ecology Pending continuous drain — NOT DONE — CONTINUE
 - **Initial Pending:** 141
-- **Pending:** 27
-- **Progress:** 1 — Ecology Co2 Breathing Emission 2026 12 07 22 36 13 (1) Calculator
-- **Completed:** 109
+- **Pending:** 26
+- **Progress:** 0
+- **Completed:** 111
 - **Issued:** 6
-- **Last completed:** Cigarette Butts (CigaretteButtsCalculator, 6af46f16a27d8d1d4e990a00)
-- **Git HEAD:** pending
+- **Last completed:** CO₂ Breathing Emission (Co2BreathingEmissionCalculator, 6af46f16a27d8d1d4e9909c9)
+- **Git HEAD:** 5a0b470eb
 - **Branch:** development
 - **Temp keep until mission end:** backend/src/scripts/_tmp-lookup-tool.ts
 - **Temporary files cleaned:** YES (repo)
 
 ## Resume NOW
 
-1. Finish **Ecology Co2 Breathing Emission 2026 12 07 22 36 13 (1) Calculator** in Progress, then continue until Pending=0 and Progress=0.
-2. Do not ask the owner to say continue.
-3. Local commits only — never push/pull/fetch.
+1. Claim next Pending (first alphabetically under Ecology): **Ecology Covid Pollution Calculator**.
+2. Continue until Pending=0 and Progress=0.
+3. Do not ask the owner to say continue.
+4. Local commits only — never push/pull/fetch.
 
 ## This session window (recent)
 
-Vegetable Seed → … → Carrying Capacity → Cigarette Butts. Benzoapyrene Issued (no Mongo).
+Vegetable Seed → … → Cigarette Butts → CO₂ Breathing Emission. Benzoapyrene Issued (no Mongo). Duplicate CO₂ Breathing timestamped packet already Completed with DUPLICATE.md.
 
 ## Issued
 

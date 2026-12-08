@@ -9160,6 +9160,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CigaretteButtsCalculator,
     })),
   ),
+  Co2BreathingEmissionCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/co2-breathing-emission/Co2BreathingEmissionCalculator'
+    ).then((mod) => ({
+      default: mod.Co2BreathingEmissionCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'
