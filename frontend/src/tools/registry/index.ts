@@ -9321,6 +9321,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.VeganFootprintCalculator,
     })),
   ),
+  WaterDemandCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/water-demand/WaterDemandCalculator'
+    ).then((mod) => ({
+      default: mod.WaterDemandCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'

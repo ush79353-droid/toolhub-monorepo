@@ -1537,6 +1537,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'TapWaterCalculator',
   'TreeBenefitsCalculator',
   'VeganFootprintCalculator',
+  'WaterDemandCalculator',
   'TripleDiscountCalculator',
   'TurboSizeCalculator',
   'WheelHorsepowerCalculator',
