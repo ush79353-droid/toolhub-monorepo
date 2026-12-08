@@ -1,5 +1,7 @@
 ﻿
-- [ ] **Biology/Ecology Pending continuous (141):** Drain `Tools/Pending` → Completed; local commits only; no push. (~39 left; Issued: Cat Age Quiz + Dog Calorie + Dog Size Quiz + Rabbit Color + …)
+- [x] **Biology/Ecology Pending continuous (141):** Drain complete — `Pending=0`, `Progress=0`, Completed=136, Issued=7; local commits only; no push. Last: Christmas Tree Footprint + Wind Turbine Profit.
+- [x] **Christmas Tree Footprint:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e9909c7`, indexable false).
+- [x] **Wind Turbine Profit:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e990a28`, indexable false).
 - [x] **VPD (Vapor Pressure Deficit):** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e9909b0`, indexable false).
 - [x] **Turtle Tank:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e9909fd`, indexable false).
 - [x] **Trihybrid Cross:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e9909f3`, indexable false).

@@ -1,4 +1,16 @@
-﻿## 2026-12-08 — Cigarette Butts Cleanup Calculator
+﻿## 2026-12-08 — Pending queue drain complete
+
+`Tools/Pending=0`, `Tools/Progress=0`. Closing tools: Wind Turbine Profit + Christmas Tree Footprint. Issued remain 7. Local commits only — no push.
+
+## 2026-12-08 — Christmas Tree Footprint Calculator
+
+Christmas tree footprint (ChristmasTreeFootprintCalculator, `6af46f16a27d8d1d4e9909c7`): Omni buy/build lifecycle CO₂e + DIY book geometry. Tests 4/4; active; **indexable false**. Local commits only.
+
+## 2026-12-08 — Wind Turbine Profit Calculator
+
+Wind turbine profit (WindTurbineProfitCalculator, `6af46f16a27d8d1d4e990a28`): Omni kWh/day × tariff − cost (optional ½ρAv³ path). Tests 2/2; active; **indexable false**. Local commits only.
+
+## 2026-12-08 — Cigarette Butts Cleanup Calculator
 
 Cigarette butts (CigaretteButtsCalculator, `6af46f16a27d8d1d4e990a00`): Omni rates; defaults → 6522/yr. Tests 2/2; active; **indexable false**. Local commits only.
 ## 2026-12-08 — Carrying Capacity Calculator
