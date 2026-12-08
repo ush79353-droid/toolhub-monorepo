@@ -80,6 +80,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'FatigueSeverityScaleCalculator',
   'FinalGradeCalculator',
   'FreeTestosteroneCalculator',
+  'GpaCalculator',
   'GlycemicIndexCalculator',
   'GlycemicLoadCalculator',
   'HomaIrCalculator',

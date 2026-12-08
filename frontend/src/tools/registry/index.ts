@@ -388,6 +388,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  GpaCalculator: lazyTool(() =>
+    import('@/tools/calculators/gpa/GpaCalculator').then((mod) => ({
+      default: mod.GpaCalculator,
+    })),
+  ),
   FreeTestosteroneCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/free-testosterone/FreeTestosteroneCalculator'

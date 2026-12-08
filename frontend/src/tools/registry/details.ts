@@ -103,6 +103,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   FinalGradeCalculator: () => import('@/tools/calculators/final-grade/detail'),
   FreeTestosteroneCalculator: () =>
     import('@/tools/calculators/free-testosterone/detail'),
+  GpaCalculator: () => import('@/tools/calculators/gpa/detail'),
   GlycemicIndexCalculator: () =>
     import('@/tools/calculators/glycemic-index/detail'),
   GlycemicLoadCalculator: () =>

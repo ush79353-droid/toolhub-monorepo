@@ -76,6 +76,8 @@
 > **2026-12-07 Air Changes per Hour:** `AirChangesPerHourCalculator` / `air-changes-per-hour-calculator` (`6af46f16a27d8d1d4e990a60`). ACH=Q/V; CFM×60/(A×H); tests 6/6; active; indexable false. Pending 68.
 > **2026-12-07 AC Tonnage Calculator:** `AcTonnageCalculator` / `ac-tonnage-calculator` (`6af46f16a27d8d1d4e990a5f`). ENERGY STAR quick + simplified Manual J; Omni fixtures 0.97/0.41 TR; tests 10/10; active; indexable false. Construction Pending batch 70→69.
 
+> **2026-12-08 GPA Calculator:** `/tools/gpa-calculator` (`GpaCalculator`, catalog `6af46f18a27d8d1d4e990cf7`, pillar GPA `6af451d5a27d8d1d4e98f9fe`). Semester/cumulative/letter/percent/points; scales 4.0/4.3/5.0/percent/custom; **indexable false**. Fixtures 41.7/12 → 3.48; cumulative 3.40×60+3.80×15 → 3.48; 45/12 → 3.75.
+
 > **2026-12-08 Final Grade Calculator:** `/tools/final-grade-calculator` (`FinalGradeCalculator`, catalog `6af46f18a27d8d1d4e990ce3`, pillar Grade Calculator `6af451d4a27d8d1d4e98f9fa`). Modes: final course F=C(1−W)+EW; required exam; weighted assignments; points; letter bands; **indexable false**. Fixtures 85/30/90 → 86.50%; required for 90% → 101.67% unachievable.
 
 > **2026-12-08 College GPA Calculator:** `/tools/college-gpa-calculator` (`CollegeGpaCalculator`, catalog `6af46f18a27d8d1d4e990cf8`, pillar GPA `6af451d5a27d8d1d4e98f9fe`). Semester/cumulative credit-weighted GPA; scales 4.0/4.3/5.0/percent; up to 20 courses; **indexable false**. Fixture Math A / Phys B+ / Bio A- / Chem B → 3.53; + prev 3.25×45 → 3.31.
