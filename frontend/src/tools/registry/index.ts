@@ -7502,6 +7502,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.RealEstateCommissionCalculator,
     })),
   ),
+  GdpCalculator: lazyTool(() =>
+    import('@/tools/calculators/gdp/GdpCalculator').then((mod) => ({
+      default: mod.GdpCalculator,
+    })),
+  ),
   RealGdpCalculator: lazyTool(() =>
     import('@/tools/calculators/real-gdp/RealGdpCalculator').then((mod) => ({
       default: mod.RealGdpCalculator,

@@ -1988,6 +1988,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   RdCalculator: () => import('@/tools/calculators/rd/detail'),
   RealEstateCommissionCalculator: () =>
     import('@/tools/calculators/real-estate-commission/detail'),
+  GdpCalculator: () => import('@/tools/calculators/gdp/detail'),
   RealGdpCalculator: () => import('@/tools/calculators/real-gdp/detail'),
   RealRateOfReturnCalculator: () =>
     import('@/tools/calculators/real-rate-of-return/detail'),

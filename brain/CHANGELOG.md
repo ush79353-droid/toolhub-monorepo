@@ -1,3 +1,7 @@
+## 2026-12-08 — GDP Calculator
+
+Implemented `/tools/gdp-calculator` (`GdpCalculator`, `6af46f19a27d8d1d4e990e91`, pillar null): expenditure approach GDP = C + I + G + (X − M); shared CurrencySelect denomination (PKR default, no FX); per-field magnitudes units→trillions with normalization; live net exports + GDP; formula breakdown + trade surplus/deficit note; related GDP Deflator / Sales Tax / Phillips Curve / Money Supply; fixture 500+200+150+(100−80)=870 million PKR; active; **indexable false**.
+
 ## 2026-12-08 — Concrete Calculator
 
 Implemented `/tools/concrete-calculator` (`ConcreteCalculator`, `6af46f19a27d8d1d4e990e98`, pillar null): five independent stacked modules — Slabs/Walls (L×W×h), Hole/Column (πr²h), Circular Slab/Tube (πh(R²−r²), solid when d2=0), Curb & Gutter non-overlapping L-section, Stairs (N(N+1)/2 stepped + platformDepth slab); quantity; m³/ft³/yd³/L; optional density weight + bag yield ceil; original SVG diagrams; related Hole Volume; fixtures 5×2.5×0.05→0.625 m³, Ø2.5×6→≈29.45 m³, tube 5/4×6→≈42.41 m³; active; **indexable false**.
