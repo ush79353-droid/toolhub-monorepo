@@ -2,6 +2,10 @@
 
 Tree height (`TreeHeightCalculator`, `6af46f16a27d8d1d4e990a14`): Omni trig (below/level/elevated) + shadow ratio. Tests 4/4; active; **indexable false**. Local commits only.
 
+## 2026-12-08 — Tree Height Calculator
+
+Tree height (`TreeHeightCalculator`, `6af46f16a27d8d1d4e990a14`): Omni trig below/level/elevated + shadow ratio. Tests 4/4; active; **indexable false**. Local commits only.
+
 ## 2026-12-08 — Tree Diameter Calculator
 
 DBH from circumference (`TreeDiameterCalculator`, `6af46f16a27d8d1d4e990a13`): Omni c/π, multi √Σdi², DUB. Tests 4/4; active; **indexable false**. Local commits only.

@@ -8,7 +8,7 @@
 - **Completed:** 93
 - **Issued:** 5
 - **Last completed:** Tree Height (TreeHeightCalculator, 6af46f16a27d8d1d4e990a14)
-- **Recent commits (local only — no push):** CostOfOwningADog · TramadolForDogs · TreeAge · TreeDiameter · TreeHeight
+- **Git HEAD:** see `git log -1` (local only — no push)
 - **Branch:** development
 - **Temp keep until mission end:** backend/src/scripts/_tmp-lookup-tool.ts
 - **Temporary files cleaned:** YES (repo); Omni scrapes in %TEMP%
