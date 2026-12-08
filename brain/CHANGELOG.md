@@ -1,3 +1,7 @@
+## 2026-12-08 — Age to Birthday Calculator
+
+Implemented `/tools/age-to-birthday-calculator` (`AgeToBirthdayCalculator`, `6af46f18a27d8d1d4e990ce9`, Birthday pillar `6af451d4a27d8d1d4e98f9fb`): Age → Birthday and Birthday → Age modes; reference date (default today); optional hours/minutes; reuses Age Calculator calendar Y/M/D (Feb 29 → Mar 1 non-leap; month-end clamp); next birthday + totals; related Birthday / DOB / Birth Year / Birth from Death Date links; fixtures Dec 7 2026 − 25y6m15d → May 22 2001, DOB Jan 15 2000 → 26y10m22d; active; **indexable false**.
+
 ## 2026-12-08 — Gas Mileage Calculator
 
 Implemented `/tools/gas-mileage-calculator` (`GasMileageCalculator`, `6af46f18a27d8d1d4e990d07`, Gas pillar `6af451d5a27d8d1d4e98fa01`): US / Metric / Other unit tabs; odometer distance ÷ fuel; optional fuel cost; MPG ↔ L/100km conversions; improve-mileage tips; related Fuel Cost / Mileage / MPG / Gas links; fixtures 300 mi / 10 US gal → 30 MPG, 600 km / 50 L → 8.333 L/100km; active; **indexable false**.

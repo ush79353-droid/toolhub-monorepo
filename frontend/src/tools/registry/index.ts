@@ -10233,6 +10233,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AgeOnOtherPlanetsCalculator,
     })),
   ),
+  AgeToBirthdayCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/age-to-birthday/AgeToBirthdayCalculator'
+    ).then((mod) => ({
+      default: mod.AgeToBirthdayCalculator,
+    })),
+  ),
   AiJobRiskCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/ai-job-risk/AiJobRiskCalculator'

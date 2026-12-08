@@ -2728,6 +2728,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/age-in-years-months-and-days/detail'),
   AgeOnOtherPlanetsCalculator: () =>
     import('@/tools/calculators/age-on-other-planets/detail'),
+  AgeToBirthdayCalculator: () =>
+    import('@/tools/calculators/age-to-birthday/detail'),
   AiJobRiskCalculator: () =>
     import('@/tools/calculators/ai-job-risk/detail'),
   AngleOfImpactCalculator: () =>
