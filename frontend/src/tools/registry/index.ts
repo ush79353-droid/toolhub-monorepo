@@ -131,6 +131,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ApacheIiCalculator,
     })),
   ),
+  ApBioScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/ap-bio-score/ApBioScoreCalculator').then(
+      (mod) => ({
+        default: mod.ApBioScoreCalculator,
+      }),
+    ),
+  ),
   ApgarScoreCalculator: lazyTool(() =>
     import('@/tools/calculators/apgar-score/ApgarScoreCalculator').then(
       (mod) => ({

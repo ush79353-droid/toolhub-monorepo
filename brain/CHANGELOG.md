@@ -1,3 +1,7 @@
+## 2026-12-08 — AP® Bio Score Calculator
+
+Implemented `/tools/ap-bio-score-calculator` (`ApBioScoreCalculator`, `6af46f19a27d8d1d4e990e3f`): MC 0–60 + five FRQ (10/10/4/4/4); 50/50 weighted composite onto 0–120 (MC×1 + FRQ×60/32); illustrative AP cutoffs 92/72/52/31; May 2024 College Board distribution; estimate disclaimer (official CED uses six FRQs); fixtures pass; active; **indexable false**.
+
 ## 2026-12-08 — ACT Score Calculator
 
 Implemented `/tools/act-score-calculator` (`ActScoreCalculator`, `6af46f19a27d8d1d4e990e3e`): four classic raw dropdowns (E0–75, M0–60, R0–40, S0–40); section-specific illustrative raw→scaled tables; composite = round((E+M+R+S)/4); estimate disclaimer; English raw 45 → 21; scaled 30/28/32/30 → 30; active; **indexable false**.
