@@ -1,4 +1,8 @@
-﻿## 2026-12-08 — Tramadol For Dogs Calculator
+﻿## 2026-12-08 — Tree Age Calculator
+
+Tree age estimate (`TreeAgeCalculator`, `6af46f16a27d8d1d4e990a12`): Omni DBH(inches)×species growth factor; C/π. Tests 4/4; active; **indexable false**. Local commits only.
+
+## 2026-12-08 — Tramadol For Dogs Calculator
 
 Educational dog tramadol range (`TramadolForDogsCalculator`, `6af46f16a27d8d1d4e9909c4`): Omni 2/5/10 mg/kg + 25 mg tablet estimate. Tests 3/3; active; **indexable false**. Local commits only.
 

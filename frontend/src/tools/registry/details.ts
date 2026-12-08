@@ -2413,6 +2413,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/tramadol-dosage/detail'),
   TramadolForDogsCalculator: () =>
     import('@/tools/calculators/tramadol-for-dogs/detail'),
+  TreeAgeCalculator: () => import('@/tools/calculators/tree-age/detail'),
   TripleDiscountCalculator: () =>
     import('@/tools/calculators/triple-discount/detail'),
   TurboSizeCalculator: () => import('@/tools/calculators/turbo-size/detail'),

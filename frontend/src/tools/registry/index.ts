@@ -9022,6 +9022,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TramadolForDogsCalculator,
     })),
   ),
+  TreeAgeCalculator: lazyTool(() =>
+    import('@/tools/calculators/tree-age/TreeAgeCalculator').then((mod) => ({
+      default: mod.TreeAgeCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'

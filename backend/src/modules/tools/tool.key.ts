@@ -1494,6 +1494,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'TrafficDensityCalculator',
   'TramadolDosageCalculator',
   'TramadolForDogsCalculator',
+  'TreeAgeCalculator',
   'TripleDiscountCalculator',
   'TurboSizeCalculator',
   'WheelHorsepowerCalculator',

@@ -1,4 +1,5 @@
-﻿> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: Tramadol For Dogs. Issued=5. **Pending ~48**. Local commits only — no push.
+﻿> **2026-12-08 Biology/Ecology Pending continuous:** Initial **141**. Last: Tree Age. Issued=5. **Pending ~47**. Local commits only — no push.
+> **2026-12-08 Tree Age:** /tools/tree-age-calculator — Omni DBH(in)×growth factor; tests 4/4; active; **indexable false**.
 > **2026-12-08 Tramadol For Dogs:** /tools/tramadol-for-dogs-calculator — Omni 2/5/10 mg/kg educational; tests 3/3; active; **indexable false**.
 > **2026-12-08 Cost of Owning a Dog:** /tools/cost-of-owning-a-dog-calculator — Omni size presets; medical+food+groom+equipment PKR; tests 5/5; active; **indexable false**.
 > **2026-12-08 Dog Life Expectancy:** /tools/dog-life-expectancy-calculator — Omni 201-breed chart; Great Dane 7–10; tests 3/3; active; **indexable false**.
