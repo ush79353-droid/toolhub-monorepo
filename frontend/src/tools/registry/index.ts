@@ -2898,6 +2898,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.RawDogFoodCalculator,
     })),
   ),
+  SheepGestationCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/sheep-gestation/SheepGestationCalculator'
+    ).then((mod) => ({
+      default: mod.SheepGestationCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
