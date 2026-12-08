@@ -2776,6 +2776,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MlvssCalculator,
     })),
   ),
+  LawnMowingCostCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/lawn-mowing-cost/LawnMowingCostCalculator'
+    ).then((mod) => ({
+      default: mod.LawnMowingCostCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,

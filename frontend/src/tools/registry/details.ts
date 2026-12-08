@@ -728,6 +728,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   CatMetacamCalculator: () =>
     import('@/tools/calculators/metacam-dosage-cat/detail'),
   MlvssCalculator: () => import('@/tools/calculators/mlvss/detail'),
+  LawnMowingCostCalculator: () =>
+    import('@/tools/calculators/lawn-mowing-cost/detail'),
   FeetToInchesCalculator: () => import('@/tools/calculators/feet-to-inches/detail'),
   AcresToSquareMilesCalculator: () => import('@/tools/calculators/acres-to-square-miles/detail'),
   HeightInInchesCalculator: () => import('@/tools/calculators/height-in-inches/detail'),

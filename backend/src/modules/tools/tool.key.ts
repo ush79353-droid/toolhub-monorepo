@@ -422,6 +422,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'LogReductionCalculator',
   'CatMetacamCalculator',
   'MlvssCalculator',
+  'LawnMowingCostCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',
