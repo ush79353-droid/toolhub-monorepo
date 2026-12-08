@@ -1,4 +1,7 @@
-﻿## 2026-12-08 — VPD Calculator (Vapor Pressure Deficit)
+﻿## 2026-12-08 — Vegetable Seed Calculator
+
+Vegetable seed (VegetableSeedCalculator, `6af46f16a27d8d1d4e9909ae`): Omni floor(L/spacing)×rows; inch presets→cm. Tests 2/2; active; **indexable false**. Local commits only.
+## 2026-12-08 — VPD Calculator (Vapor Pressure Deficit)
 
 VPD (`VaporPressureDeficitCalculator`, `6af46f16a27d8d1d4e9909b0`): Tetens es; air/leaf modes. Tests 4/4; active; **indexable false**. Local commits only.
 

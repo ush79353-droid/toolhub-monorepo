@@ -9083,6 +9083,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.VaporPressureDeficitCalculator,
     })),
   ),
+  VegetableSeedCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/vegetable-seed/VegetableSeedCalculator'
+    ).then((mod) => ({
+      default: mod.VegetableSeedCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'

@@ -1503,6 +1503,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'TrihybridCrossCalculator',
   'TurtleTankCalculator',
   'VaporPressureDeficitCalculator',
+  'VegetableSeedCalculator',
   'TripleDiscountCalculator',
   'TurboSizeCalculator',
   'WheelHorsepowerCalculator',

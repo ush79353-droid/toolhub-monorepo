@@ -2426,6 +2426,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   TurtleTankCalculator: () => import('@/tools/calculators/turtle-tank/detail'),
   VaporPressureDeficitCalculator: () =>
     import('@/tools/calculators/vapor-pressure-deficit/detail'),
+  VegetableSeedCalculator: () =>
+    import('@/tools/calculators/vegetable-seed/detail'),
   TripleDiscountCalculator: () =>
     import('@/tools/calculators/triple-discount/detail'),
   TurboSizeCalculator: () => import('@/tools/calculators/turbo-size/detail'),
