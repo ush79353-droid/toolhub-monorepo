@@ -1,3 +1,7 @@
+## 2026-12-08 — Love Calculator
+
+Implemented `/tools/love-calculator` (`LoveCalculator`, `6af46f19a27d8d1d4e990da4`, pillar null): two-name entertainment compatibility; deterministic order-independent hash → 0–100%; animated progress ring (respects reduced motion); dynamic band messages; fictional example scores table; copy/share/reset; educational article + FAQs; related Drake-for-Love / Age / Percentage / Dating Theory; active; **indexable false**.
+
 ## 2026-12-08 — Oscar Marathon Calculator
 
 Implemented `/tools/oscar-marathon-calculator` (`OscarMarathonCalculator`, `6af46f19a27d8d1d4e990da7`, pillar null): accordion marathon/viewing preferences; curated Academy Award–winning film catalog with commonly cited theatrical runtimes; search/category filter; between-movie + meal breaks; whole-film day packing schedule; share/reset; Star Wars marathon UX pattern adapted without SW content; fixture 360 min films + 30 min breaks → 390 min / 2 days @ 195; active; **indexable false**.

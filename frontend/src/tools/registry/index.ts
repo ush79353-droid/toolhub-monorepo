@@ -1706,6 +1706,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.LotteryTaxCalculator,
     })),
   ),
+  LoveCalculator: lazyTool(() =>
+    import('@/tools/calculators/love/LoveCalculator').then((mod) => ({
+      default: mod.LoveCalculator,
+    })),
+  ),
   LvCalculator: lazyTool(() =>
     import('@/tools/calculators/lv/LvCalculator').then((mod) => ({
       default: mod.LvCalculator,

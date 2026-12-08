@@ -264,6 +264,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'LocalAnestheticCalculator',
   'LotteryAnnuityCalculator',
   'LotteryTaxCalculator',
+  'LoveCalculator',
   'LutealPhaseCalculator',
   'LvCalculator',
   'MacroCalculator',
