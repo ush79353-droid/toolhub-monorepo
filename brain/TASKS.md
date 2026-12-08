@@ -1,5 +1,6 @@
 ﻿
-- [x] **Biology/Ecology Pending continuous (141):** Drain complete — `Pending=0`, `Progress=0`, Completed=136, Issued=7; local commits only; no push. Last: Christmas Tree Footprint + Wind Turbine Profit.
+- [x] **Issued resolution (7):** 6 catalog-missing tools created+assigned+Verified→Completed; Rabbit Color remains Issued (UNVERIFIED_MODEL). Local only — no push.
+- [x] **Biology/Ecology Pending continuous (141):** Drain complete — `Pending=0`, `Progress=0`; Issued resolved to 1; local commits only; no push. Last: Christmas Tree Footprint + Wind Turbine Profit.
 - [x] **Christmas Tree Footprint:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e9909c7`, indexable false).
 - [x] **Wind Turbine Profit:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e990a28`, indexable false).
 - [x] **VPD (Vapor Pressure Deficit):** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e9909b0`, indexable false).

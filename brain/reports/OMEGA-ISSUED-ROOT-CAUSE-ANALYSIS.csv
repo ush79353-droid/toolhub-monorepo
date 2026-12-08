@@ -1,0 +1,8 @@
+task_folder,original_issue,root_cause,evidence,resolution,result
+Biology Cat Age Quiz Calculator,OWNER_APPROVAL_REQUIRED,Missing Mongo catalog row for quiz slug; module already complete,Fresh Tool.find returned []; createTool authorized by Issued-resolution mission §6,createTool + tool:assign --set-active indexable=false,RESOLVED
+Biology Dog Calorie Calculator,OWNER_APPROVAL_REQUIRED,Missing Mongo catalog row; Dog Food row must not be reused,Fresh Tool.find dog-calorie []; module tests 3/3,createTool + tool:assign,RESOLVED
+Biology Dog Size Quiz Calculator,OWNER_APPROVAL_REQUIRED,Missing Mongo catalog row for quiz,Fresh Tool.find []; module tests 3/3,createTool + tool:assign,RESOLVED
+Biology Rabbit Color Calculator,UNVERIFIED_MODEL,Omni phenotype engine not reconstructible without inventing genetics maps,ISSUE.md + Omni 131 vars/38 datasets; customJs opaque codes only,No formula fabrication; catalog left undeveloped,UNRESOLVED
+Ecology Benzoapyrene Calculator,OWNER_APPROVAL_REQUIRED,Missing Mongo catalog row,Fresh Tool.find []; module tests 2/2 Cracow fixture,createTool + tool:assign,RESOLVED
+Ecology Eco Friendly Bags Calculator,OWNER_APPROVAL_REQUIRED,Missing Mongo catalog row,Fresh Tool.find []; module tests 2/2 Omni 3/4/131,createTool + tool:assign,RESOLVED
+Square Yards Calculator,OWNER_APPROVAL_REQUIRED,Missing slug square-yards-calculator (advanced square-yard-calculator is a different tool),Existing SquareYardCalculator multi-shape ≠ simple Omni square-yards,createTool + tool:assign on new slug,RESOLVED

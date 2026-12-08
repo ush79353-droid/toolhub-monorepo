@@ -1,26 +1,14 @@
 # OMEGA Issued — Unresolved Blockers
 
-**Date:** 2026-12-07  
-**Issued folders remaining:** **2**
+## Remaining in `Tools/Issued` (1)
 
-## 1. Construction Beam Load Quiz Calculator
+### Biology Rabbit Color Calculator
 
-- **Classification:** `OWNER_APPROVAL_REQUIRED`
-- **Root cause:** No MongoDB catalog row (`QUIZ_SEARCH=[]` for beam-load / beam-balance patterns).
-- **Code status:** Module + registry + tests (3/3) complete.
-- **Why not Completed:** Cannot invent `_id`/slug; `tool:assign` requires an existing catalog document.
-- **Unblock:** Owner creates or identifies the catalog row → authorized `tool:assign --set-active` → verify `/tools/{slug}` → move folder `Issued → Progress → Completed`.
+- **Classification:** `NOT_RESOLVABLE_WITH_AVAILABLE_EVIDENCE` / `UNVERIFIED_MODEL`
+- **Mongo:** `_id` `6af46f16a27d8d1d4e9909fb`, slug `rabbit-color-calculator`, `isDeveloped=false`, no `componentKey`
+- **Why unresolved:** Omni’s rabbit color engine depends on multi-locus phenotype probability tables that are **not** present in scraped `customJs` (opaque integer packing only). Inventing Mendelian maps would violate formula integrity rules.
+- **Unblock requires:** Authoritative phenotype/genotype tables, owner-approved genetics reference covering all Omni colors/genes, or explicit scope reduction.
 
-## 2. Pipe Weight Quiz
+## Historical note (not in current Issued)
 
-- **Classification:** `OWNER_APPROVAL_REQUIRED`
-- **Root cause:** No MongoDB catalog row for pipe-weight-quiz.
-- **Code status:** Module + registry + tests (3/3) complete.
-- **Why not Completed:** Same catalog-identity gate as above.
-- **Unblock:** Owner catalog row → `tool:assign` → route verify → queue move.
-
-## Explicit non-actions
-
-- Did **not** fabricate Mongo documents.
-- Did **not** move Issued → Completed without activation evidence.
-- Did **not** change `indexable` policy.
+Construction Beam Load Quiz / Pipe Weight Quiz from older audits are **not** present in `Tools/Issued` today. Related developed tools (`beam-load-calculator`, `pipe-weight-calculator`) already exist in Mongo as active calculators (not quizzes).

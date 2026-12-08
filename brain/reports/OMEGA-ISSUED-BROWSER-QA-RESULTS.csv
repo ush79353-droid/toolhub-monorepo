@@ -1,0 +1,8 @@
+task_folder,route,load,interact,expected_vs_actual,console_blocker,status
+Square Yards Calculator,/tools/square-yards-calculator,PASS,fill L=3 W=4 m,14.352 yd² matches 12/0.83612736,Next.js issues badge (pre-existing noise),PASS
+Dog Calorie Calculator,/tools/dog-calorie-calculator,PASS,fill weight 10 kg,≈619 kcal/day (110×kg^0.75),same,PASS
+Eco Friendly Bags Calculator,/tools/eco-friendly-bags-calculator,PASS,defaults plastic 1×,paper 3 / reusable 4 / cotton 131,same,PASS
+Cat Age Quiz Calculator,/tools/cat-age-quiz-calculator,PASS HTTP 200,smoke load,page renders calculator panel,,PASS_SMOKE
+Dog Size Quiz Calculator,/tools/dog-size-quiz-calculator,PASS HTTP 200,smoke load,page renders,,PASS_SMOKE
+Benzoapyrene Calculator,/tools/benzoapyrene-calculator,PASS HTTP 200,smoke load,page renders,,PASS_SMOKE
+Biology Rabbit Color Calculator,N/A,SKIP,SKIP,blocked model,,SKIP

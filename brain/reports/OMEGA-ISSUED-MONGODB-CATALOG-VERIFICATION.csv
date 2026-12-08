@@ -1,0 +1,8 @@
+task_folder,slug,mongo_id,created_via,componentKey,isActive,isDeveloped,indexable,readback
+Biology Cat Age Quiz Calculator,cat-age-quiz-calculator,6b17ce5104dc29b95c6fffb4,createTool+tool:assign,QuizCatAgeCalculator,true,true,false,PASS
+Biology Dog Calorie Calculator,dog-calorie-calculator,6b17ce5104dc29b95c6fffbc,createTool+tool:assign,DogCalorieCalculator,true,true,false,PASS
+Biology Dog Size Quiz Calculator,dog-size-quiz-calculator,6b17ce5104dc29b95c6fffc4,createTool+tool:assign,DogSizeQuizCalculator,true,true,false,PASS
+Biology Rabbit Color Calculator,rabbit-color-calculator,6af46f16a27d8d1d4e9909fb,pre-existing (untouched),,false,false,false,PASS (left undeveloped)
+Ecology Benzoapyrene Calculator,benzoapyrene-calculator,6b17ce5204dc29b95c6fffcc,createTool+tool:assign,BenzoapyreneCalculator,true,true,false,PASS
+Ecology Eco Friendly Bags Calculator,eco-friendly-bags-calculator,6b17ce5204dc29b95c6fffd4,createTool+tool:assign,EcoFriendlyBagsCalculator,true,true,false,PASS
+Square Yards Calculator,square-yards-calculator,6b17ce5204dc29b95c6fffdc,createTool+tool:assign,SquareYardsCalculator,true,true,false,PASS

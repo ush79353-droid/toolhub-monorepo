@@ -1,0 +1,9 @@
+task_folder,command,passed,failed,notes
+Biology Cat Age Quiz Calculator,npx tsx --test quiz-cat-age/calculation.test.ts,3,0,PASS
+Biology Dog Calorie Calculator,npx tsx --test dog-calorie/calculation.test.ts,3,0,PASS
+Biology Dog Size Quiz Calculator,npx tsx --test dog-size-quiz/calculation.test.ts,3,0,PASS
+Biology Rabbit Color Calculator,N/A,0,0,No module — not executed
+Ecology Benzoapyrene Calculator,npx tsx --test benzoapyrene/calculation.test.ts,2,0,PASS
+Ecology Eco Friendly Bags Calculator,npx tsx --test eco-friendly-bags/calculation.test.ts,2,0,PASS
+Square Yards Calculator,npx tsx --test square-yards/calculation.test.ts,4,0,PASS
+BATCH_TOTAL,,17,0,All resolvable modules

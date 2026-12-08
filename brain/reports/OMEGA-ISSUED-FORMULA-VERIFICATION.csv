@@ -1,0 +1,8 @@
+task_folder,formula_summary,independent_fixture,status,sources
+Biology Cat Age Quiz Calculator,5-question educational quiz score,all-correct 5/5; Q3 3yo cat → 28yo young adult,VERIFIED,Omni cat-age-quiz answer key in module tests
+Biology Dog Calorie Calculator,kcal/day = factor × kg^0.75 (95/110/125/175),10 kg moderate_low → 110×10^0.75 ≈ 619,VERIFIED,Omni dog-calorie
+Biology Dog Size Quiz Calculator,5-question quiz answer key C/B/C/B/A,all-correct 5/5,VERIFIED,Omni dog-size-quiz
+Biology Rabbit Color Calculator,Multi-locus Mendelian phenotype probabilities,N/A — maps unavailable,BLOCKED,Omni rabbit-color (opaque customJs)
+Ecology Benzoapyrene Calculator,city ng/m3 × breathing × outdoor fraction × 365,Cracow defaults → ~36160 ng/yr,VERIFIED,Omni benzoapyrene city table
+Ecology Eco Friendly Bags Calculator,break-even uses plastic1 → paper3 reusable4 cotton131,1× plastic → 3/4/131,VERIFIED,Omni eco-friendly-bags
+Square Yards Calculator,yd² = (L_m×W_m)/0.83612736; price=yd²×PKR,3×4 m → 14.3516 yd²; 120ft×120ft → 1600 yd²,VERIFIED,Omni construction/square-yards

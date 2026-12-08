@@ -1,0 +1,8 @@
+task_folder,prompt,screenshots,module_path,componentKey,intended_slug,prior_issue,code_status,mongo_before
+Biology Cat Age Quiz Calculator,YES,YES,frontend/src/tools/calculators/quiz-cat-age,QuizCatAgeCalculator,cat-age-quiz-calculator,OWNER_APPROVAL_REQUIRED missing catalog,MODULE_COMPLETE,NONE
+Biology Dog Calorie Calculator,YES,YES,frontend/src/tools/calculators/dog-calorie,DogCalorieCalculator,dog-calorie-calculator,OWNER_APPROVAL_REQUIRED missing catalog,MODULE_COMPLETE,NONE
+Biology Dog Size Quiz Calculator,YES,YES,frontend/src/tools/calculators/dog-size-quiz,DogSizeQuizCalculator,dog-size-quiz-calculator,OWNER_APPROVAL_REQUIRED missing catalog,MODULE_COMPLETE,NONE
+Biology Rabbit Color Calculator,YES,YES,(none),,rabbit-color-calculator,UNVERIFIED_MODEL genetics,NOT_IMPLEMENTED,6af46f16a27d8d1d4e9909fb undeveloped
+Ecology Benzoapyrene Calculator,YES,YES,frontend/src/tools/calculators/benzoapyrene,BenzoapyreneCalculator,benzoapyrene-calculator,OWNER_APPROVAL_REQUIRED missing catalog,MODULE_COMPLETE,NONE
+Ecology Eco Friendly Bags Calculator,YES,YES,frontend/src/tools/calculators/eco-friendly-bags,EcoFriendlyBagsCalculator,eco-friendly-bags-calculator,OWNER_APPROVAL_REQUIRED missing catalog,MODULE_COMPLETE,NONE
+Square Yards Calculator,YES,YES,frontend/src/tools/calculators/square-yards,SquareYardsCalculator,square-yards-calculator,OWNER_APPROVAL_REQUIRED missing catalog,MODULE_COMPLETE,NONE (distinct from square-yard-calculator)

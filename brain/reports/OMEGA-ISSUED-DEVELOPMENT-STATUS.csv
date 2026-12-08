@@ -1,0 +1,8 @@
+task_folder,frontend,backend_key,registry,tests,mongo_id,assign,browser_qa,final_class,final_folder
+Biology Cat Age Quiz Calculator,COMPLETE,YES,YES,3/3 PASS,6b17ce5104dc29b95c6fffb4,YES set-active indexable=false,HTTP 200 + route live,VERIFIED_COMPLETE,Tools/Completed
+Biology Dog Calorie Calculator,COMPLETE,YES,YES,3/3 PASS,6b17ce5104dc29b95c6fffbc,YES,Interactive fill 10kg → ≈619 kcal,VERIFIED_COMPLETE,Tools/Completed
+Biology Dog Size Quiz Calculator,COMPLETE,YES,YES,3/3 PASS,6b17ce5104dc29b95c6fffc4,YES,HTTP 200,VERIFIED_COMPLETE,Tools/Completed
+Biology Rabbit Color Calculator,NOT_STARTED,NO,NO,N/A,6af46f16a27d8d1d4e9909fb,NO,N/A,NOT_RESOLVABLE_WITH_AVAILABLE_EVIDENCE,Tools/Issued
+Ecology Benzoapyrene Calculator,COMPLETE,YES,YES,2/2 PASS,6b17ce5204dc29b95c6fffcc,YES,HTTP 200,VERIFIED_COMPLETE,Tools/Completed
+Ecology Eco Friendly Bags Calculator,COMPLETE,YES,YES,2/2 PASS,6b17ce5204dc29b95c6fffd4,YES,Interactive defaults paper3/reusable4/cotton131,VERIFIED_COMPLETE,Tools/Completed
+Square Yards Calculator,COMPLETE,YES,YES,4/4 PASS,6b17ce5204dc29b95c6fffdc,YES,Interactive 3×4m → 14.352 yd²,VERIFIED_COMPLETE,Tools/Completed

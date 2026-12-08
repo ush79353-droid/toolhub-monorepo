@@ -1,6 +1,10 @@
-﻿## 2026-12-08 — Pending queue drain complete
+﻿## 2026-12-08 — Issued queue resolution (6/7)
 
-`Tools/Pending=0`, `Tools/Progress=0`. Closing tools: Wind Turbine Profit + Christmas Tree Footprint. Issued remain 7. Local commits only — no push.
+Created missing Mongo rows via approved `createTool` + `tool:assign` (`indexable` false) for Cat Age Quiz, Dog Calorie, Dog Size Quiz, Benzoapyrene, Eco Friendly Bags, Square Yards. Browser QA + 17/17 module tests. Rabbit Color remains Issued (genetics model unverifiable). Reports: `OMEGA-ISSUED-*`. Local commits only — no push.
+
+## 2026-12-08 — Pending queue drain complete
+
+`Tools/Pending=0`, `Tools/Progress=0`. Closing tools: Wind Turbine Profit + Christmas Tree Footprint. Issued later reduced to 1. Local commits only — no push.
 
 ## 2026-12-08 — Christmas Tree Footprint Calculator
 

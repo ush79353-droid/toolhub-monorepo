@@ -1,14 +1,22 @@
 # OMEGA Issued Resolution Checkpoint
 
-- **Updated:** 2026-12-07 (end of Issued clearance + Pending continuation)
-- **Initial Issued count:** 36
-- **Current Issued count:** 0
-- **Current Pending count:** 13
-- **Current Progress count:** 0
-- **Current Completed count:** 40
-- **Issued resolution:** COMPLETE — all 36 MODULE_READY tools assigned via `connectDB` SRV fallback
-- **Pending continued this session:** Morse, Navy PRT, Noise Pollution, One-Rep Max
-- **Next Pending:** Osteoporosis Risk Calculator
-- **Mongo:** `connectDB` fallback OK (Node default SRV still EBADRESP)
-- **GitHub sync:** not performed (local only)
-- **Temporary files cleaned:** YES
+- **Updated:** 2026-12-08
+- **Mission:** Issued complete resolution
+- **Issued remaining:** 1 (Rabbit Color)
+- **Moved to Completed this mission:** 6
+- **Pending:** 0
+- **Progress:** 0
+- **Git:** local commit pending for Brain reports (no push)
+
+## Resolved this session
+
+1. Cat Age Quiz → `6b17ce5104dc29b95c6fffb4`
+2. Dog Calorie → `6b17ce5104dc29b95c6fffbc`
+3. Dog Size Quiz → `6b17ce5104dc29b95c6fffc4`
+4. Benzoapyrene → `6b17ce5204dc29b95c6fffcc`
+5. Eco Friendly Bags → `6b17ce5204dc29b95c6fffd4`
+6. Square Yards → `6b17ce5204dc29b95c6fffdc`
+
+## Next
+
+Only Rabbit Color remains Issued until genetics evidence is provided.
