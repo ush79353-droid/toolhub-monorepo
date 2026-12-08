@@ -1,3 +1,39 @@
+## 2026-12-08 — AP® Bio Score Calculator
+
+Implemented `/tools/ap-bio-score-calculator` (`ApBioScoreCalculator`, `6af46f19a27d8d1d4e990e3f`): MC 0–60 + five FRQ (10/10/4/4/4); 50/50 weighted composite onto 0–120 (MC×1 + FRQ×60/32); illustrative AP cutoffs 92/72/52/31; May 2024 College Board distribution; estimate disclaimer (official CED uses six FRQs); fixtures pass; active; **indexable false**.
+
+## 2026-12-08 — ACT Score Calculator
+
+Implemented `/tools/act-score-calculator` (`ActScoreCalculator`, `6af46f19a27d8d1d4e990e3e`): four classic raw dropdowns (E0–75, M0–60, R0–40, S0–40); section-specific illustrative raw→scaled tables; composite = round((E+M+R+S)/4); estimate disclaimer; English raw 45 → 21; scaled 30/28/32/30 → 30; active; **indexable false**.
+
+## 2026-12-08 — Video Frame Size Calculator
+
+Implemented `/tools/video-frame-size-calculator` (`VideoFrameSizeCalculator`, `6af46f19a27d8d1d4e990e22`): uncompressed FrameBytes=W×H×CD/8; VideoBytes=Frame×FPS×Duration; expandable resolution/characteristics; KB/KiB/MB/MiB + GB/GiB; fixtures 1920×1080×24 → 6,220,800 B / 1 min @24 → 8,957,952,000 B; active; **indexable false**.
+
+## 2026-12-08 — Video File Size Calculator (by format)
+
+Implemented `/tools/video-file-size-calculator-by-format` (`VideoFileSizeByFormatCalculator`, `6af46f19a27d8d1d4e990e21`): codec/resolution profiles (H.264–AV1/ProRes); H:M:S duration; FPS-scaled bitrate; audio + mux overhead; MB/MiB; frame-time diagram; fixtures 8 Mbps×60s → 60 MB; active; **indexable false**.
+
+## 2026-12-08 — Vertical Exaggeration Calculator
+
+Implemented `/tools/vertical-exaggeration-calculator` (`VerticalExaggerationCalculator`, `6af46f19a27d8d1d4e990e20`): parse 1/N · decimal · denominator; VE=VS/HS; exaggeration/equal/compression; optional scale details; terrain/scale/VE SVGs; fixture 1/200÷1/4000 → 20×; active; **indexable false**.
+
+## 2026-12-08 — TV Size Calculator
+
+Implemented `/tools/tv-size-calculator` (`TvSizeCalculator`, `6af46f19a27d8d1d4e990e1f`): resolution presets 480p–8K; aspect 4:3/16:9/21:9/32:9; W/H; Dopt; Dmin at 1′ acuity; PPI; optional width/angle panel; original SVGs; fixture 45″ 1080p → W≈99.6 cm · Dopt≈1.86 m · PPI≈48.9; active; **indexable false**.
+
+## 2026-12-08 — TV Mounting Height Calculator
+
+Implemented `/tools/tv-mounting-height-calculator` (`TvMountingHeightCalculator`, `6af46f19a27d8d1d4e990e1e`): 16:9 W/H from diagonal; D=W/(2 tan(θ/2)); TVH=WH+D·tan(θ); Hv=H·cos(β); optimal/custom distance; original SVG diagram; fixtures ~2.315 m / ~1.972 m; active; **indexable false**.
+
+## 2026-12-08 — Time Lapse Calculator
+
+Implemented `/tools/time-lapse-calculator` (`TimeLapseCalculator`, `6af46f19a27d8d1d4e990e1c`): clip/recording/FPS/image size → P=⌈D×FPS⌉, I=R/P, memory P×size (binary 1024); six-field UI; short ADR-028 guide; fixtures 720/2.5 s/~3.52 GB; active; **indexable false**.
+
+## 2026-12-08 — Timecode to Frames Calculator
+
+Implemented `/tools/timecode-to-frames-calculator` (`TimecodeToFramesCalculator`, `6af46f19a27d8d1d4e990e1d`): HH:MM:SS:FF → frames; rational fps; NDF/DF; three-card UI; reuses frames-to-timecode `ndfToFrames`/`dfToFrames`; fixtures pass; active; **indexable false**.
+
 ## 2026-12-08 — Shutter Speed Calculator
 
 Implemented `/tools/shutter-speed-calculator` (`ShutterSpeedCalculator`, `6af46f19a27d8d1d4e990e1b`): scene EV₁₀₀ lighting presets; solve shutter/aperture/ISO; compensation; nearest standard marking + scale; reuses exposure EV helpers; fixtures pass; active; **indexable false**.

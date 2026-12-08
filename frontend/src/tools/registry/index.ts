@@ -32,6 +32,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AcftCalculator,
     })),
   ),
+  ActScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/act-score/ActScoreCalculator').then((mod) => ({
+      default: mod.ActScoreCalculator,
+    })),
+  ),
   AftCalculator: lazyTool(() =>
     import('@/tools/calculators/aft/AftCalculator').then((mod) => ({
       default: mod.AftCalculator,
@@ -125,6 +130,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
     import('@/tools/calculators/apache-ii/ApacheIiCalculator').then((mod) => ({
       default: mod.ApacheIiCalculator,
     })),
+  ),
+  ApBioScoreCalculator: lazyTool(() =>
+    import('@/tools/calculators/ap-bio-score/ApBioScoreCalculator').then(
+      (mod) => ({
+        default: mod.ApBioScoreCalculator,
+      }),
+    ),
   ),
   ApgarScoreCalculator: lazyTool(() =>
     import('@/tools/calculators/apgar-score/ApgarScoreCalculator').then(
@@ -8080,6 +8092,53 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       '@/tools/calculators/shutter-speed/ShutterSpeedCalculator'
     ).then((mod) => ({
       default: mod.ShutterSpeedCalculator,
+    })),
+  ),
+  TimeLapseCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/time-lapse/TimeLapseCalculator'
+    ).then((mod) => ({
+      default: mod.TimeLapseCalculator,
+    })),
+  ),
+  TimecodeToFramesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/timecode-to-frames/TimecodeToFramesCalculator'
+    ).then((mod) => ({
+      default: mod.TimecodeToFramesCalculator,
+    })),
+  ),
+  TvMountingHeightCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/tv-mounting-height/TvMountingHeightCalculator'
+    ).then((mod) => ({
+      default: mod.TvMountingHeightCalculator,
+    })),
+  ),
+  TvSizeCalculator: lazyTool(() =>
+    import('@/tools/calculators/tv-size/TvSizeCalculator').then((mod) => ({
+      default: mod.TvSizeCalculator,
+    })),
+  ),
+  VerticalExaggerationCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/vertical-exaggeration/VerticalExaggerationCalculator'
+    ).then((mod) => ({
+      default: mod.VerticalExaggerationCalculator,
+    })),
+  ),
+  VideoFileSizeByFormatCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/video-file-size-by-format/VideoFileSizeByFormatCalculator'
+    ).then((mod) => ({
+      default: mod.VideoFileSizeByFormatCalculator,
+    })),
+  ),
+  VideoFrameSizeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/video-frame-size/VideoFrameSizeCalculator'
+    ).then((mod) => ({
+      default: mod.VideoFrameSizeCalculator,
     })),
   ),
   CdCalculator: lazyTool(() =>

@@ -6,6 +6,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/a1c-hemoglobin/detail'),
   AcTonnageCalculator: () => import('@/tools/calculators/ac-tonnage/detail'),
   AcftCalculator: () => import('@/tools/calculators/acft/detail'),
+  ActScoreCalculator: () => import('@/tools/calculators/act-score/detail'),
   AftCalculator: () => import('@/tools/calculators/aft/detail'),
   AhiCalculator: () =>
     import('@/tools/calculators/ahi-apnea-hypopnea/detail'),
@@ -34,6 +35,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   AorticValveAreaCalculator: () =>
     import('@/tools/calculators/aortic-valve-area/detail'),
   ApacheIiCalculator: () => import('@/tools/calculators/apache-ii/detail'),
+  ApBioScoreCalculator: () => import('@/tools/calculators/ap-bio-score/detail'),
   ApgarScoreCalculator: () =>
     import('@/tools/calculators/apgar-score/detail'),
   ApftCalculator: () => import('@/tools/calculators/apft/detail'),
@@ -2158,6 +2160,18 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   ScreenSizeCalculator: () => import('@/tools/calculators/screen-size/detail'),
   ShutterSpeedCalculator: () =>
     import('@/tools/calculators/shutter-speed/detail'),
+  TimeLapseCalculator: () => import('@/tools/calculators/time-lapse/detail'),
+  TimecodeToFramesCalculator: () =>
+    import('@/tools/calculators/timecode-to-frames/detail'),
+  TvMountingHeightCalculator: () =>
+    import('@/tools/calculators/tv-mounting-height/detail'),
+  TvSizeCalculator: () => import('@/tools/calculators/tv-size/detail'),
+  VerticalExaggerationCalculator: () =>
+    import('@/tools/calculators/vertical-exaggeration/detail'),
+  VideoFileSizeByFormatCalculator: () =>
+    import('@/tools/calculators/video-file-size-by-format/detail'),
+  VideoFrameSizeCalculator: () =>
+    import('@/tools/calculators/video-frame-size/detail'),
   CdCalculator: () => import('@/tools/calculators/cd/detail'),
   CapitalGainsYieldCalculator: () =>
     import('@/tools/calculators/capital-gains-yield/detail'),
