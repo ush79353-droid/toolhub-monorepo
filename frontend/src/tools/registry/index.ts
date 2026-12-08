@@ -9062,6 +9062,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  TrihybridCrossCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/trihybrid-cross/TrihybridCrossCalculator'
+    ).then((mod) => ({
+      default: mod.TrihybridCrossCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'

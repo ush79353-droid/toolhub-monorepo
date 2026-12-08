@@ -1500,6 +1500,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'TreeLeavesCalculator',
   'TreeSpacingCalculator',
   'TreeValueCalculator',
+  'TrihybridCrossCalculator',
   'TripleDiscountCalculator',
   'TurboSizeCalculator',
   'WheelHorsepowerCalculator',

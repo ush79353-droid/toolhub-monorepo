@@ -2421,6 +2421,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   TreeSpacingCalculator: () =>
     import('@/tools/calculators/tree-spacing/detail'),
   TreeValueCalculator: () => import('@/tools/calculators/tree-value/detail'),
+  TrihybridCrossCalculator: () =>
+    import('@/tools/calculators/trihybrid-cross/detail'),
   TripleDiscountCalculator: () =>
     import('@/tools/calculators/triple-discount/detail'),
   TurboSizeCalculator: () => import('@/tools/calculators/turbo-size/detail'),

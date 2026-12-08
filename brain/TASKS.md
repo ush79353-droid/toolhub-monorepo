@@ -1,5 +1,6 @@
 ﻿
-- [ ] **Biology/Ecology Pending continuous (141):** Drain `Tools/Pending` → Completed; local commits only; no push. (~42 left; Issued: Cat Age Quiz + Dog Calorie + Dog Size Quiz + Rabbit Color + …)
+- [ ] **Biology/Ecology Pending continuous (141):** Drain `Tools/Pending` → Completed; local commits only; no push. (~41 left; Issued: Cat Age Quiz + Dog Calorie + Dog Size Quiz + Rabbit Color + …)
+- [x] **Trihybrid Cross:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e9909f3`, indexable false).
 - [x] **Tree Value:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e990a17`, indexable false).
 - [x] **Tree Spacing:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e990a16`, indexable false).
 - [x] **Tree Leaves:** UI + engine/tests + registry + Mongo (`6af46f16a27d8d1d4e990a15`, indexable false).

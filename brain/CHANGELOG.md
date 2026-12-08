@@ -1,4 +1,8 @@
-﻿## 2026-12-08 — Tree Value Calculator
+﻿## 2026-12-08 — Trihybrid Cross Punnett Square Calculator
+
+Trihybrid Punnett (`TrihybridCrossCalculator`, `6af46f16a27d8d1d4e9909f3`): 8×8 independent assortment; AaBbCc → 27 genotypes. Tests 3/3; active; **indexable false**. Local commits only.
+
+## 2026-12-08 — Tree Value Calculator
 
 Tree value USD (`TreeValueCalculator`, `6af46f16a27d8d1d4e990a17`): Omni basic×circ(in)×height(ft). Tests 3/3; active; **indexable false**. Local commits only.
 
