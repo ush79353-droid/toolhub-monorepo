@@ -1534,6 +1534,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ShannonDiversityIndexCalculator',
   'SolarPanelCalculator',
   'SolarPanelWattageCalculator',
+  'TapWaterCalculator',
   'TripleDiscountCalculator',
   'TurboSizeCalculator',
   'WheelHorsepowerCalculator',

@@ -9300,6 +9300,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SolarPanelWattageCalculator,
     })),
   ),
+  TapWaterCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/tap-water/TapWaterCalculator'
+    ).then((mod) => ({
+      default: mod.TapWaterCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'
