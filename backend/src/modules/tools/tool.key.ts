@@ -441,6 +441,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'RatCageCalculator',
   'RawDogFoodCalculator',
   'SheepGestationCalculator',
+  'SodCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',

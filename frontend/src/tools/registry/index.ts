@@ -2905,6 +2905,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SheepGestationCalculator,
     })),
   ),
+  SodCalculator: lazyTool(() =>
+    import('@/tools/calculators/sod/SodCalculator').then((mod) => ({
+      default: mod.SodCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
