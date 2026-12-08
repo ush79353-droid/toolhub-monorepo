@@ -248,6 +248,11 @@ export function ToolContributors({ credits }: { credits: ToolCredits }) {
             </ul>
           </div>
         ) : null}
+        {credits.lastReviewed ? (
+          <p className="text-[12px] leading-snug text-muted-foreground">
+            Last reviewed {credits.lastReviewed}
+          </p>
+        ) : null}
       </div>
       {people.map(({ person, group }) => (
         <PersonCard

@@ -20,6 +20,8 @@ export interface ToolCredits {
   creators: readonly ToolContributor[];
   reviewers: readonly ToolContributor[];
   editorialPolicyHref: string;
+  /** Optional “Last reviewed” label (e.g. catalog updatedAt). */
+  lastReviewed?: string;
 }
 
 /** Tool-specific page copy. The shared `/tools/[slug]` shell renders this. */

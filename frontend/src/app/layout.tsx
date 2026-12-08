@@ -28,13 +28,27 @@ const allowIndexing = process.env.SITE_ALLOW_INDEXING === 'true';
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | Every Tool You Need, All in One Place`,
+    default: `${siteConfig.defaultTitle} | ${siteConfig.name}`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   robots: allowIndexing
     ? { index: true, follow: true }
     : { index: false, follow: false },
+  openGraph: {
+    title: siteConfig.defaultTitle,
+    description: siteConfig.description,
+    siteName: siteConfig.name,
+    type: 'website',
+    url: siteConfig.url,
+    images: [{ url: siteConfig.defaultOgImage, alt: siteConfig.name }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: siteConfig.defaultTitle,
+    description: siteConfig.description,
+    images: [siteConfig.defaultOgImage],
+  },
   icons: {
     icon: '/images/logo/icon-with-bg.png',
     apple: '/images/logo/icon-with-bg.png',

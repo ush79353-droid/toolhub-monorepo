@@ -60,18 +60,11 @@ export function HomeHero({
         </p>
 
         <h1 className="mt-5 max-w-4xl font-display text-[2.15rem] font-semibold leading-[1.12] tracking-tight text-accent sm:text-5xl sm:leading-[1.1] lg:text-[3.35rem]">
-          Calculators, grouped the way the work is{' '}
-          <span className="relative inline-block">
-            <span className="relative z-10">actually done.</span>
-            <span
-              className="absolute inset-x-0 bottom-1 -z-0 h-3 rounded-sm bg-secondary/90 sm:bottom-1.5 sm:h-3.5"
-              aria-hidden="true"
-            />
-          </span>
+          Free online calculators for loans, BMI, math &amp; unit converters
         </h1>
 
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-          {countLabel}
+          {countLabel} Each tool shows the formula and a worked example on the same page.
         </p>
 
         <div className="mt-8 w-full max-w-3xl text-left">

@@ -246,12 +246,17 @@ export function buildToolPageMetadata(
   return {
     title: { absolute: titleText },
     description,
-    keywords: tool.keywords.trim() || undefined,
+    // Do not emit meta keywords — stuffed keyword lists hurt more than they help (SEO audit).
     alternates: canonical ? { canonical } : undefined,
     robots,
     openGraph,
     twitter,
   };
+}
+
+/** Seeded catalog blurbs that only restate category placement — not tool-specific intro copy. */
+export function isSeededBoilerplateDescription(description: string): boolean {
+  return /is a free .+ tool on Omega Calculators,\s*grouped with /i.test(description.trim());
 }
 
 export interface FaqJsonLdItem {

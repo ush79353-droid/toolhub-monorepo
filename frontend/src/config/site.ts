@@ -10,9 +10,11 @@ function resolveSiteUrl(): string {
 export const siteConfig = {
   name: 'Omega Calculators',
   description:
-    'Comprehensive online tools platform featuring calculators, converters, PDF utilities, image tools, and developer utilities.',
+    'Free online calculators and unit converters for loans, BMI, math, finance, health, and everyday measurements — with formulas and worked examples on each page.',
   url: resolveSiteUrl(),
   defaultOgImage: '/images/logo/icon-with-bg.png',
+  /** Default browser-tab / share title (homepage). Keep under ~60 characters. */
+  defaultTitle: 'Free Online Calculators – Loan, BMI & Unit Converters',
   links: {
     github: 'https://github.com/mega-tools/platform',
   },

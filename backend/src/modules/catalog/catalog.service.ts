@@ -157,38 +157,6 @@ function toRelatedTool(doc: PopulatedRelatedDoc): PublicRelatedTool {
   };
 }
 
-/** Random active tools from other categories (changes each request via `$sample`). */
-async function sampleRelatedFromOtherCategories(
-  excludeToolId: mongoose.Types.ObjectId,
-  excludeCategoryId: string | null,
-  limit: number
-): Promise<PopulatedRelatedDoc[]> {
-  const match: Record<string, unknown> = {
-    _id: { $ne: excludeToolId },
-    isActive: true,
-    componentKey: { $type: 'string', $ne: '' },
-  };
-  if (excludeCategoryId && mongoose.isValidObjectId(excludeCategoryId)) {
-    match.category = { $ne: new mongoose.Types.ObjectId(excludeCategoryId) };
-  }
-
-  const sampled = await Tool.aggregate<{ _id: mongoose.Types.ObjectId }>([
-    { $match: match },
-    { $sample: { size: limit } },
-    { $project: { _id: 1 } },
-  ]);
-  if (!sampled.length) return [];
-
-  const ids = sampled.map((row) => row._id);
-  const docs = await Tool.find({ _id: { $in: ids } })
-    .select('name slug shortDescription iconUrl componentKey isActive isFeatured category pillar')
-    .populate('category pillar', 'name slug')
-    .lean<PopulatedRelatedDoc[]>();
-
-  const byId = new Map(docs.map((d) => [String(d._id), d]));
-  return ids.map((id) => byId.get(String(id))).filter((d): d is PopulatedRelatedDoc => Boolean(d));
-}
-
 export async function listPublicCategories(): Promise<PublicCategory[]> {
   const [categories, counts] = await Promise.all([
     Category.find({ kind: 'category', isActive: true }).sort({ sortOrder: 1, name: 1 }),
@@ -547,28 +515,44 @@ export async function getPublicToolBySlug(rawSlug: string): Promise<PublicToolDe
   const pillarRef = asPublicRef(doc.pillar);
   const subPillarRef = asPublicRef(doc.subPillar);
 
-  const [sameCategoryDocs, discoverDocs] = await Promise.all([
-    categoryRef
-      ? Tool.find({
-          category: categoryRef.id,
-          _id: { $ne: doc._id },
-          $or: [{ isActive: true }, { isFeatured: true }],
-        })
-          .select('name slug shortDescription iconUrl componentKey isActive isFeatured category pillar')
-          .sort({ isActive: -1, isFeatured: -1, name: 1 })
-          .limit(6)
-          .populate('category pillar', 'name slug')
-          .lean<PopulatedRelatedDoc[]>()
-      : Promise.resolve([] as PopulatedRelatedDoc[]),
-    sampleRelatedFromOtherCategories(
-      doc._id as mongoose.Types.ObjectId,
-      categoryRef?.id ?? null,
-      6
-    ),
-  ]);
+  const relatedSelect =
+    'name slug shortDescription iconUrl componentKey isActive isFeatured category pillar';
+  const relatedFilterBase = {
+    _id: { $ne: doc._id },
+    $or: [{ isActive: true }, { isFeatured: true }],
+  } as const;
 
-  const relatedTools: PublicRelatedTool[] = sameCategoryDocs.map(toRelatedTool);
-  const discoverTools: PublicRelatedTool[] = discoverDocs.map(toRelatedTool);
+  let relatedDocs: PopulatedRelatedDoc[] = [];
+  if (categoryRef && pillarRef) {
+    relatedDocs = await Tool.find({
+      ...relatedFilterBase,
+      category: categoryRef.id,
+      pillar: pillarRef.id,
+    })
+      .select(relatedSelect)
+      .sort({ isActive: -1, isFeatured: -1, name: 1 })
+      .limit(6)
+      .populate('category pillar', 'name slug')
+      .lean<PopulatedRelatedDoc[]>();
+  }
+  if (relatedDocs.length < 6 && categoryRef) {
+    const excludeIds = relatedDocs.map((row) => row._id);
+    const fill = await Tool.find({
+      ...relatedFilterBase,
+      category: categoryRef.id,
+      ...(excludeIds.length > 0 ? { _id: { $nin: [doc._id, ...excludeIds] } } : {}),
+    })
+      .select(relatedSelect)
+      .sort({ isActive: -1, isFeatured: -1, name: 1 })
+      .limit(6 - relatedDocs.length)
+      .populate('category pillar', 'name slug')
+      .lean<PopulatedRelatedDoc[]>();
+    relatedDocs = [...relatedDocs, ...fill];
+  }
+
+  // Cross-category discover kept empty on the public sidebar (SEO: related tools only).
+  const relatedTools: PublicRelatedTool[] = relatedDocs.map(toRelatedTool);
+  const discoverTools: PublicRelatedTool[] = [];
 
   return {
     id: doc.id,

@@ -186,12 +186,13 @@ export async function getPublicSitemap(): Promise<PublicSitemap> {
     sitemapInclude: { $ne: false },
     componentKey: { $nin: [null, ''] },
   })
-    .select('slug category pillar subPillar componentKey')
+    .select('slug category pillar subPillar componentKey updatedAt')
     .lean<
       Array<{
         _id: Types.ObjectId;
         slug: string;
         componentKey?: string;
+        updatedAt?: Date | null;
         category?: Types.ObjectId | null;
         pillar?: Types.ObjectId | null;
         subPillar?: Types.ObjectId | null;
@@ -239,11 +240,14 @@ export async function getPublicSitemap(): Promise<PublicSitemap> {
       nodes.filter((node) => node.kind === 'sub_pillar').map(toNode),
       tools.flatMap((tool) => {
         if (!tool.category) return [];
+        // Prefer catalog updatedAt so lastmod moves when the tool record changes,
+        // not when an entire SEO batch was published on the same day.
+        const lastModified = iso(tool.updatedAt) ?? publishedAt.get(String(tool._id)) ?? null;
         return [
           {
             slug: tool.slug,
             componentKey: tool.componentKey ?? '',
-            publishedAt: publishedAt.get(String(tool._id)) ?? null,
+            publishedAt: lastModified,
             categoryId: String(tool.category),
             pillarId: tool.pillar ? String(tool.pillar) : null,
             subPillarId: tool.subPillar ? String(tool.subPillar) : null,

@@ -19,6 +19,7 @@ import {
   buildToolJsonLd,
   buildToolPageMetadata,
   emptyToolSeoFields,
+  isSeededBoilerplateDescription,
   serializeJsonLd,
   type ToolSeoSource,
 } from '@/lib/seo/tool-seo';
@@ -42,13 +43,33 @@ function toCreditPerson(person: PublicToolContributor): ToolContributor {
   };
 }
 
+function formatLastReviewed(iso: string | undefined): string | undefined {
+  if (!iso) return undefined;
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return undefined;
+  return new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(date);
+}
+
 function creditsForTool(tool: PublicToolDetail): ToolCredits | null {
   if (!tool.creator) return null;
   return {
     editorialPolicyHref: '/privacy-policy',
     creators: [toCreditPerson(tool.creator)],
     reviewers: tool.reviewers.map(toCreditPerson),
+    lastReviewed: formatLastReviewed(tool.updatedAt),
   };
+}
+
+function resolveToolIntro(shortDescription: string, subtitleLead: string): string {
+  const lead = subtitleLead.trim();
+  const short = shortDescription.trim();
+  if (!short || isSeededBoilerplateDescription(short)) return lead;
+  return short;
 }
 
 /** Phase 3: load FX rates only for conversion-enabled calculators. */
@@ -700,11 +721,24 @@ export default async function ToolDetailPage({ params }: ToolDetailPageProps) {
     notFound();
   }
 
+  const categoryName = dbTool.category?.name ?? 'Tools';
+  const categorySlug = dbTool.category?.slug ?? '';
+  const safeCategoryHref = categorySlug && dbTool ? `/categories/${categorySlug}` : '/categories';
+  const pillar = dbTool.pillar;
+  const subPillar = dbTool.subPillar;
+  // Category hub URL only — hash anchors are weak breadcrumb targets for crawlers.
+  const pillarHref = pillar ? safeCategoryHref : undefined;
+  const subPillarHref = subPillar ? safeCategoryHref : undefined;
+  const pageDetail = await loadToolPageDetail(dbTool.componentKey);
+  if (!pageDetail) {
+    notFound();
+  }
+
   const toolMetadata: ToolMetadata = {
     id: dbTool.id,
     slug: dbTool.slug,
     title: dbTool.name,
-    description: dbTool.shortDescription,
+    description: resolveToolIntro(dbTool.shortDescription, pageDetail.subtitleLead),
     category: dbTool.category?.slug ?? 'finance-business',
     executionType: dbTool.executionType,
     componentKey: dbTool.componentKey,
@@ -714,21 +748,6 @@ export default async function ToolDetailPage({ params }: ToolDetailPageProps) {
     metaTitle: dbTool.metaTitle,
     metaDescription: dbTool.metaDescription,
   };
-
-  const categoryName = dbTool.category?.name ?? 'Tools';
-  const categorySlug = dbTool.category?.slug ?? '';
-  const safeCategoryHref = categorySlug && dbTool ? `/categories/${categorySlug}` : '/categories';
-  const pillar = dbTool.pillar;
-  const subPillar = dbTool.subPillar;
-  const pillarHref =
-    categorySlug && pillar?.slug ? `/categories/${categorySlug}#${pillar.slug}` : undefined;
-  const subPillarHref =
-    categorySlug && subPillar?.slug ? `/categories/${categorySlug}#${subPillar.slug}` : undefined;
-  const pageDetail = await loadToolPageDetail(dbTool.componentKey);
-
-  if (!pageDetail) {
-    notFound();
-  }
 
   const currencyRates = CURRENCY_CONVERSION_SLUGS.has(dbTool.slug)
     ? await getCurrencyRates()
@@ -764,7 +783,6 @@ export default async function ToolDetailPage({ params }: ToolDetailPageProps) {
     (tool) => !dbTool.pillar?.name || tool.pillarName === dbTool.pillar.name
   );
   const moreTools = (samePillarTools.length > 0 ? samePillarTools : relatedToolsList).slice(0, 6);
-  const discoverTools = (dbTool.discoverTools ?? []).slice(0, 6);
   const jsonLd =
       dbTool &&
       serializeJsonLd(
@@ -850,7 +868,7 @@ export default async function ToolDetailPage({ params }: ToolDetailPageProps) {
                   {toolMetadata.title}
                 </h1>
                 <p className="mt-2.5 max-w-3xl text-[15px] font-normal leading-[1.7] text-muted-foreground sm:text-base sm:leading-[1.75]">
-                  {toolMetadata.description} {pageDetail.subtitleLead}
+                  {toolMetadata.description}
                 </p>
               </div>
               {credits ? (
@@ -916,7 +934,6 @@ export default async function ToolDetailPage({ params }: ToolDetailPageProps) {
                 browseHref={safeCategoryHref}
                 browseLabel={`See all ${categoryName.toLowerCase()} tools`}
                 moreTools={moreTools}
-                discoverTools={discoverTools}
                 countryRules={pageDetail.countryRules}
               />
             </div>

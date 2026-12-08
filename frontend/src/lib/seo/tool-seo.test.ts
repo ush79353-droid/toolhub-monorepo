@@ -4,6 +4,7 @@ import {
   buildToolPageMetadata,
   emptyToolSeoFields,
   isSafeHttpUrl,
+  isSeededBoilerplateDescription,
   normalizeSiteOrigin,
   resolveCanonicalUrl,
   resolveEffectiveIndexable,
@@ -72,6 +73,7 @@ const meta = buildToolPageMetadata(
 
 assert.deepEqual(meta.title, { absolute: 'Dynamic Meta Title' });
 assert.equal(meta.description, 'Dynamic Meta Description');
+assert.equal(meta.keywords, undefined);
 assert.equal(meta.openGraph?.title, 'OG Title');
 assert.equal(meta.twitter?.title, 'OG Title');
 
@@ -125,5 +127,16 @@ assert.ok(jsonLd.some((node) => node['@type'] === 'FAQPage'));
 const serialized = serializeJsonLd(jsonLd);
 assert.equal(serialized.includes('<'), false);
 assert.match(serialized, /\\u003c|WebApplication/);
+
+assert.equal(
+  isSeededBoilerplateDescription(
+    'Loan Calculator is a free Finance & Business tool on Omega Calculators, grouped with Loan Calculator.'
+  ),
+  true
+);
+assert.equal(
+  isSeededBoilerplateDescription('Estimate loan payments, interest, and amortization in your browser.'),
+  false
+);
 
 console.log('tool-seo.test.ts ok');

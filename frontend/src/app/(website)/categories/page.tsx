@@ -3,9 +3,9 @@ import { CategoriesClient } from '@/components/categories/CategoriesClient';
 import { getPublicCategories } from '@/server/catalog/categories';
 
 export const metadata: Metadata = {
-  title: 'Tool Categories | Browse by Utility Type',
+  title: 'Calculator Categories | Browse Free Online Tools',
   description:
-    'Discover free online tools by category: Calculators, Unit Converters, PDF Tools, Image Utilities, Developer Tools, SEO Tools, and more.',
+    'Browse free online calculators and unit converters by category — finance, health, math, science, construction, and everyday measurements.',
 };
 
 export default async function CategoriesPage() {

@@ -12,7 +12,7 @@ interface ToolDetailSidebarProps {
   browseHref: string;
   browseLabel: string;
   moreTools: readonly PublicRelatedTool[];
-  /** Cross-category random tools — separate card under same-category list. */
+  /** Optional cross-category list (unused on public pages after SEO audit — keep prop for compatibility). */
   discoverTools?: readonly PublicRelatedTool[];
   otherTopicTools?: readonly PublicRelatedTool[];
   countryRules?: ToolDetailSidebarCountryRules | null;

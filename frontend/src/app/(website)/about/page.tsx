@@ -7,14 +7,19 @@ import { siteConfig } from '@/config/site';
 export const metadata: Metadata = {
   title: 'About Omega Calculators',
   description:
-    'Omega Calculators is a free collection of online calculators and converters, with the formula and a worked example on the same page.',
+    'Omega Calculators is a free collection of online calculators and converters, with the formula and a worked example on the same page. Operated from Karachi, Pakistan.',
 };
 
 function operatorSentence(): string | null {
   const { name, city, country } = siteConfig.operator;
+  const company = siteConfig.contact.company.trim();
   const place = [city, country].filter(Boolean).join(', ');
   if (name && place) return `${siteConfig.name} is run by ${name}, based in ${place}.`;
   if (name) return `${siteConfig.name} is run by ${name}.`;
+  if (company && place) {
+    return `${siteConfig.name} is operated by ${company}, based in ${place}.`;
+  }
+  if (company) return `${siteConfig.name} is operated by ${company}.`;
   if (place) return `${siteConfig.name} is based in ${place}.`;
   return null;
 }
@@ -61,6 +66,20 @@ export default function AboutPage() {
                 construction, and more. Each tool sits on its own page with the calculator at the top, then a
                 plain-language explanation of how it works, the formula it uses, a worked example, and answers to
                 common questions.
+              </p>
+            </div>
+
+            <div id="team">
+              <h2 className="text-2xl font-semibold tracking-tight text-accent">Who builds and reviews the tools</h2>
+              <p className="mt-4 text-muted-foreground">
+                {siteConfig.contact.company
+                  ? `${siteConfig.contact.company} builds and maintains Omega Calculators`
+                  : 'Our editorial team builds and maintains Omega Calculators'}
+                {siteConfig.operator.city && siteConfig.operator.country
+                  ? ` from ${siteConfig.operator.city}, ${siteConfig.operator.country}`
+                  : ''}
+                . Individual tool pages credit named creators and reviewers when available, including a short bio
+                and a last-reviewed date based on the catalog record.
               </p>
             </div>
 

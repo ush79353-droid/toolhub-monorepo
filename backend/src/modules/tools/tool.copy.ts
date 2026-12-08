@@ -1,5 +1,3 @@
-const STOP_WORDS = new Set(['a', 'an', 'the', 'of', 'and', 'to', 'for', 'with', 'in', 'on', 'vs', 'per']);
-
 export interface ToolCopyInput {
   name: string;
   slug: string;
@@ -34,35 +32,19 @@ function placement(input: ToolCopyInput): string {
 
 export function buildToolCopy(input: ToolCopyInput, origin: string): ToolCopy {
   const where = placement(input);
+  // Tool-specific name first; avoid repeating “grouped with {category}” on every page.
   const shortDescription = fit(
-    `${input.name} is a free ${input.category} tool on Omega Calculators, grouped with ${where}.`,
+    `Use ${input.name} free online on Omega Calculators. ${where} calculator with formula and worked example.`,
     500
   );
   const metaDescription = fit(
-    `Use ${input.name} online. A free ${input.category} tool from Omega Calculators, ready in the browser.`,
+    `${input.name} — free online calculator. Enter your numbers, see the formula, and check a worked example.`,
     160
   );
   const ogDescription = fit(
-    `${shortDescription} Open it on Omega Calculators and get a result without creating an account.`,
+    `${input.name} on Omega Calculators: free browser calculator with formula and worked example. No account required.`,
     200
   );
-
-  const words = [input.name, input.category, input.pillar, input.subPillar]
-    .filter((part): part is string => Boolean(part))
-    .join(' ')
-    .toLowerCase()
-    .split(/[^a-z0-9]+/)
-    .filter((word) => word.length > 1 && !STOP_WORDS.has(word));
-  const unique: string[] = [];
-  for (const word of words) {
-    if (!unique.includes(word)) unique.push(word);
-  }
-  let keywords = '';
-  for (const word of unique) {
-    const next = keywords ? `${keywords}, ${word}` : word;
-    if (next.length > 200) break;
-    keywords = next;
-  }
 
   const base = origin.replace(/\/$/, '');
   return {
@@ -72,7 +54,8 @@ export function buildToolCopy(input: ToolCopyInput, origin: string): ToolCopy {
     canonicalUrl: `${base}/tools/${input.slug}`,
     ogTitle: fit(input.name, 70),
     ogDescription,
-    keywords,
+    // Leave meta keywords empty — do not emit stuffed keyword lists.
+    keywords: '',
   };
 }
 
@@ -99,6 +82,11 @@ if (isDirect) {
   };
   for (const [field, max] of Object.entries(limits)) {
     const value = copy[field as keyof ToolCopy];
+    // keywords intentionally empty (no meta keywords emission).
+    if (field === 'keywords') {
+      if (value.length > max) throw new Error(`${field} length ${value.length}`);
+      continue;
+    }
     if (!value || value.length > max) throw new Error(`${field} length ${value.length}`);
   }
   if (!copy.canonicalUrl.startsWith('http://localhost:3000/tools/')) throw new Error('canonical');
@@ -106,6 +94,8 @@ if (isDirect) {
     { name: 'Tax Calculator', slug: 'tax-calculator', category: 'Finance & Business', pillar: null, subPillar: null },
     'http://localhost:3000'
   );
-  if (!direct.shortDescription.includes('Finance & Business')) throw new Error('category placement');
+  if (!direct.shortDescription.includes('Tax Calculator')) throw new Error('tool name in shortDescription');
+  if (direct.shortDescription.includes('grouped with')) throw new Error('boilerplate placement');
+  if (direct.keywords) throw new Error('keywords should be empty');
   console.log('tool.copy ok');
 }

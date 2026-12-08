@@ -61,7 +61,10 @@ Admin SEO UI does **not** expose robots directives or sitemap fields. Public rob
 
 - Generated from typed fields + real page content only.
 - Allowed types: `WebPage`, `WebApplication`, `BreadcrumbList`, optional `FAQPage` when matching FAQs are visible on the page.
+- Site-wide `Organization` JSON-LD is emitted from the public website layout (`siteConfig`).
+- Homepage / root layout also sets Open Graph + Twitter card metadata from `siteConfig`.
 - JSON-LD is escaped (`<` → `\u003c`). No raw script editor.
+- Do **not** emit HTML `<meta name="keywords">` from `buildToolPageMetadata` (admin `keywords` may still be stored for campaigns; it is not printed in the page head).
 
 ## 9. Testing
 
