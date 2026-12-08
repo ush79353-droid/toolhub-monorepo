@@ -420,6 +420,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'LivestockFenceCostCalculator',
   'LlamaCalculator',
   'LogReductionCalculator',
+  'CatMetacamCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',

@@ -2764,6 +2764,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  CatMetacamCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/metacam-dosage-cat/CatMetacamCalculator'
+    ).then((mod) => ({
+      default: mod.CatMetacamCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,

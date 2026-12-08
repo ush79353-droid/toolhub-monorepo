@@ -725,6 +725,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   LlamaCalculator: () => import('@/tools/calculators/llama/detail'),
   LogReductionCalculator: () =>
     import('@/tools/calculators/log-reduction/detail'),
+  CatMetacamCalculator: () =>
+    import('@/tools/calculators/metacam-dosage-cat/detail'),
   FeetToInchesCalculator: () => import('@/tools/calculators/feet-to-inches/detail'),
   AcresToSquareMilesCalculator: () => import('@/tools/calculators/acres-to-square-miles/detail'),
   HeightInInchesCalculator: () => import('@/tools/calculators/height-in-inches/detail'),
