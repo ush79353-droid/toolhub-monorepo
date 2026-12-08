@@ -9258,6 +9258,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PassiveHouseSavingsCalculator,
     })),
   ),
+  PlugInHybridEconomyCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/plug-in-hybrid-economy/PlugInHybridEconomyCalculator'
+    ).then((mod) => ({
+      default: mod.PlugInHybridEconomyCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'
