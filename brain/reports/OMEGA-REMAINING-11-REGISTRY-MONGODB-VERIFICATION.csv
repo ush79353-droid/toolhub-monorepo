@@ -1,0 +1,12 @@
+folder,slug,componentKey,mongoId,isActive,isDeveloped,indexable,registryKeys,registryIndex,registryDetails,backendToolKey,mongoAction,status
+Biology Cat Chocolate Toxicity Calculator,cat-chocolate-toxicity-calculator,CatChocolateToxicityCalculator,6af46f16a27d8d1d4e9909d8,true,true,false,PASS,PASS,PASS,PASS,READ_ONLY,PASS
+Biology Cat Quality Of Life Calculator,cat-quality-of-life-calculator,CatQualityOfLifeCalculator,6af46f16a27d8d1d4e9909d9,true,true,false,PASS,PASS,PASS,PASS,READ_ONLY,PASS
+Biology Catculator Calculator,catculator,CatculatorCalculator,6af46f16a27d8d1d4e9909da,true,true,false,PASS,PASS,PASS,PASS,READ_ONLY,PASS
+Biology Dihybrid Cross Punnett Square Calculator,dihybrid-cross-calculator-punnett-square,DihybridCrossCalculator,6af46f16a27d8d1d4e9909eb,true,true,false,PASS,PASS,PASS,PASS,READ_ONLY,PASS
+Biology Dog Life Expectancy Calculator,dog-life-expectancy-calculator,DogLifeExpectancyCalculator,6af46f16a27d8d1d4e9909bb,true,true,false,PASS,PASS,PASS,PASS,READ_ONLY,PASS
+Biology Plants Calculator,plant-spacing-calculator,PlantSpacingCalculator,6af46f16a27d8d1d4e9909a9,true,true,false,PASS,PASS,PASS,PASS,READ_ONLY_REMATCH,PASS
+Biology Protein Molecular Weight Calculator,protein-molecular-weight-calculator,ProteinMolecularWeightCalculator,6af46f16a27d8d1d4e990a10,true,true,false,PASS,PASS,PASS,PASS,READ_ONLY,PASS
+Ecology Co2 Breathing Emission 2026 12 07 22 36 13 (1) Calculator,co-breathing-emission-calculator,Co2BreathingEmissionCalculator,6af46f16a27d8d1d4e9909c9,true,true,false,PASS,PASS,PASS,PASS,READ_ONLY_SHARED,PASS
+Ecology Covid Pollution Calculator,covid-19-waste-calculator,Covid19WasteCalculator,6af46f16a27d8d1d4e9909c8,true,true,false,PASS,PASS,PASS,PASS,READ_ONLY_REMATCH,PASS
+Ecology Olympic Games Sustainability Calculator,olympic-games-sustainability-calculator,OlympicGamesSustainabilityCalculator,6af46f16a27d8d1d4e990a03,true,true,false,PASS,PASS,PASS,PASS,READ_ONLY,PASS
+Ecology Reduce Your Plastic Calculator,reduce-your-plastic-calculator,ReduceYourPlasticCalculator,6af46f16a27d8d1d4e9909d1,true,true,false,PASS,PASS,PASS,PASS,READ_ONLY,PASS

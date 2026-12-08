@@ -1,0 +1,12 @@
+folder,formulaSource,independentCheck,result,notes
+Biology Cat Chocolate Toxicity Calculator,Existing module (prior Omni),Interactive browser result path exercised,PASS,No formula change this session
+Biology Cat Quality Of Life Calculator,Villalobos HHHHHMM selects,Interactive domain scoring,PASS,No formula change
+Biology Catculator Calculator,Quiz mapping module,Interactive answers,PASS,No formula change
+Biology Dihybrid Cross Punnett Square Calculator,Mendelian dihybrid,Interactive genotype selects,PASS,No formula change
+Biology Dog Life Expectancy Calculator,Breed expectancy table,calculation.test + browser,PASS,No formula change
+Biology Plants Calculator,Omni Plant Spacing biology/plants,Independent fixture 4ft×4ft 12in spacing 6in margin → 16 plants; density/area checks,PASS,Engine already documented as Omni biology/plants
+Biology Protein Molecular Weight Calculator,Amino-acid residue masses,Interactive AA select,PASS,No formula change
+Ecology Co2 Breathing Emission duplicate,Shared Co2BreathingEmissionCalculator,Covered by primary archive verification,PASS,No separate formula
+Ecology Covid Pollution Calculator,N/A — unavailable by design,Notice builder unit tests; no PPE emission invention,PASS,Matches prompt: do not fabricate
+Ecology Olympic Games Sustainability Calculator,Games sustainability scores,Interactive games select,PASS,No formula change
+Ecology Reduce Your Plastic Calculator,Plastic reduction deltas,Interactive checkbox+amounts,PASS,No formula change

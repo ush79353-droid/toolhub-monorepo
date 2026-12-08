@@ -1,0 +1,12 @@
+folder,slug,priorWarning,rootCauseLabel,http,interacted,reload,status,note
+Biology Cat Chocolate Toxicity Calculator,cat-chocolate-toxicity-calculator,no_input_found,PLAYWRIGHT_SELECTOR_DEFECT,200,YES,YES,PASS,filled weight/type/amount
+Biology Cat Quality Of Life Calculator,cat-quality-of-life-calculator,no_input_found,PLAYWRIGHT_SELECTOR_DEFECT,200,YES,YES,PASS,set 7 domain selects
+Biology Catculator Calculator,catculator,no_input_found,PLAYWRIGHT_SELECTOR_DEFECT,200,YES,YES,PASS,answered 5 quiz selects
+Biology Dihybrid Cross Punnett Square Calculator,dihybrid-cross-calculator-punnett-square,no_input_found,PLAYWRIGHT_SELECTOR_DEFECT,200,YES,YES,PASS,set 4 genotype selects
+Biology Dog Life Expectancy Calculator,dog-life-expectancy-calculator,no_input_found,PLAYWRIGHT_SELECTOR_DEFECT,200,YES,YES,PASS,selected breed (retry clean console)
+Biology Plants Calculator,plant-spacing-calculator,N/A (was NEEDS_FIXES),IDENTITY_REMATCH_EXISTING_MODULE,200,YES,YES,PASS,set garden dimensions
+Biology Protein Molecular Weight Calculator,protein-molecular-weight-calculator,no_input_found,PLAYWRIGHT_SELECTOR_DEFECT,200,YES,YES,PASS,selected first amino acid
+Ecology Co2 Breathing Emission 2026 12 07 22 36 13 (1) Calculator,co-breathing-emission-calculator,duplicate,EXACT_DUPLICATE,N/A,N/A,N/A,N/A_SHARED_WITH_PRIMARY,Primary already browser-verified in prior audit
+Ecology Covid Pollution Calculator,covid-19-waste-calculator,BLOCKED unavailable,UNAVAILABLE_BY_DESIGN,200,YES,YES,PASS,unavailable notice + Plastic Footprint link
+Ecology Olympic Games Sustainability Calculator,olympic-games-sustainability-calculator,no_input_found,PLAYWRIGHT_SELECTOR_DEFECT,200,YES,YES,PASS,selected Olympic Games
+Ecology Reduce Your Plastic Calculator,reduce-your-plastic-calculator,no_input_found,PLAYWRIGHT_SELECTOR_DEFECT,200,YES,YES,PASS,checked item + filled current

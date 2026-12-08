@@ -1,0 +1,12 @@
+folder,developmentAction,filesChanged,testsRun,browserQA,mongoAction,finalClass
+Biology Cat Chocolate Toxicity Calculator,None (selector repair only),none,prior suite + interactive QA,PASS,none (read-only),VERIFIED_COMPLETE
+Biology Cat Quality Of Life Calculator,None (selector repair only),none,interactive QA,PASS,none,VERIFIED_COMPLETE
+Biology Catculator Calculator,None (selector repair only),none,interactive QA,PASS,none,VERIFIED_COMPLETE
+Biology Dihybrid Cross Punnett Square Calculator,None (selector repair only),none,interactive QA,PASS,none,VERIFIED_COMPLETE
+Biology Dog Life Expectancy Calculator,None (selector repair only),none,calculation.test + interactive QA,PASS,none,VERIFIED_COMPLETE
+Biology Plants Calculator,Identity rematch + fixture,frontend/.../plant-spacing/calculation.test.ts (Omni 4×4 ft→16),plant-spacing tests 7/7 PASS,PASS plant-spacing-calculator,none — used existing 6af46f16…9a9,VERIFIED_COMPLETE
+Biology Protein Molecular Weight Calculator,None (selector repair only),none,interactive QA,PASS,none,VERIFIED_COMPLETE
+Ecology Co2 Breathing Emission 2026 12 07 22 36 13 (1) Calculator,Archive companion evidence,none (folder move only),N/A (shared module already verified),N/A — identity shared with archived primary,none,VERIFIED_COMPLETE
+Ecology Covid Pollution Calculator,Identity rematch to existing unavailable module,none,covid-19-waste tests PASS,PASS covid-19-waste-calculator,none — used existing 6af46f16…9c8,VERIFIED_COMPLETE
+Ecology Olympic Games Sustainability Calculator,None (selector repair only),none,interactive QA,PASS,none,VERIFIED_COMPLETE
+Ecology Reduce Your Plastic Calculator,None (selector repair only),none,interactive QA,PASS,none,VERIFIED_COMPLETE

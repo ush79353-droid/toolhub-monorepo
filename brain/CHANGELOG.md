@@ -11303,3 +11303,10 @@ Screenshot-first Health tool (RadiationDoseCalculator, slug radiation-dose-calcu
 - Reports: `brain/reports/OMEGA-COMPLETED-*` (inventory/perfect/remaining/formula/integration/mongo/move-log/final/checkpoint).
 - FE build unblock (local): music-duration `??` parens; wastewater `includesBod/Cod`; focal-length `Link`; CalculatorActionsBar `onReset` alias; plastic-footprint cast. No Mongo/slug/indexable changes. No push.
 
+
+## 2026-12-08 — Remaining 11 Completed resolution
+
+- Investigated all 11 leftover `Tools/Completed` folders; archived **11/11** as VERIFIED_COMPLETE (Completed=0, Archive=195).
+- Plants = existing Plant Spacing (fixture 4×4 ft → 16); Covid = existing unavailable Covid19Waste notice; 8 quiz/select warnings = Playwright selector defects (interactive QA PASS); CO₂ `(1)` = duplicate evidence archived under unique name.
+- Reports: `brain/reports/OMEGA-REMAINING-11-*`. No Mongo identity invent; no Covid PPE formula invent; no push.
+
