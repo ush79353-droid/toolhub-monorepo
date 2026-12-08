@@ -9265,6 +9265,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PlugInHybridEconomyCalculator,
     })),
   ),
+  PlasticFootprintCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/plastic-footprint/PlasticFootprintCalculator'
+    ).then((mod) => ({
+      default: mod.PlasticFootprintCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'

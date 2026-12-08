@@ -1529,6 +1529,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'OlympicGamesSustainabilityCalculator',
   'PassiveHouseSavingsCalculator',
   'PlugInHybridEconomyCalculator',
+  'PlasticFootprintCalculator',
   'TripleDiscountCalculator',
   'TurboSizeCalculator',
   'WheelHorsepowerCalculator',
