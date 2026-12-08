@@ -1358,6 +1358,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'BoatLoanCalculator',
   'BoatSpeedCalculator',
   'BoostHorsepowerCalculator',
+  'EngineHorsepowerCalculator',
   'HorsepowerCalculator',
   'BsfcCalculator',
   'BodyFatCalculator',

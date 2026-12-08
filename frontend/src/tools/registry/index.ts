@@ -7998,6 +7998,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BoostHorsepowerCalculator,
     })),
   ),
+  EngineHorsepowerCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/engine-horsepower/EngineHorsepowerCalculator'
+    ).then((mod) => ({
+      default: mod.EngineHorsepowerCalculator,
+    })),
+  ),
   HorsepowerCalculator: lazyTool(() =>
     import('@/tools/calculators/horsepower/HorsepowerCalculator').then(
       (mod) => ({

@@ -2125,6 +2125,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/boat-speed/detail'),
   BoostHorsepowerCalculator: () =>
     import('@/tools/calculators/boost-horsepower/detail'),
+  EngineHorsepowerCalculator: () =>
+    import('@/tools/calculators/engine-horsepower/detail'),
   HorsepowerCalculator: () =>
     import('@/tools/calculators/horsepower/detail'),
   BsfcCalculator: () => import('@/tools/calculators/bsfc/detail'),

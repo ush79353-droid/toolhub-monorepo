@@ -1,3 +1,7 @@
+## 2026-12-08 — Engine Horsepower Calculator
+
+Implemented `/tools/engine-horsepower-calculator` (`EngineHorsepowerCalculator`, `6af46f18a27d8d1d4e990d0c`, Horsepower pillar `6af451d6a27d8d1d4e98fa02`): independent ET + trap-speed panels; weight/time/speed unit conversion to lb·s·mph; formulas HP=W/(ET/5.825)³ and HP=W×(V/234)³; precautions + HP education; fixtures 5000 lb / 20 s → ≈123 HP, 5000 lb / 70 mph → ≈134 HP; active; **indexable false**.
+
 ## 2026-12-08 — Density Calculator
 
 Implemented `/tools/density-calculator` (`DensityCalculator`, `6af46f19a27d8d1d4e990ee2`, pillar null): Find Density / Volume / Mass tabs; SI normalize kg·m³·kg/m³; common density units + materials reference tables; Mass Calculator related link; fixtures 8900 kg / 1 m³ → 8900 kg/m³, 1000 g / 1 L → 1000 kg/m³, 1 g/cm³ × 1 L → 1 kg; active; **indexable false**.

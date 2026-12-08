@@ -1,4 +1,5 @@
 
+- [x] **Engine Horsepower Calculator:** UI + ET/trap engines/tests + registry + Mongo assign/activate (`6af46f18…0d0c`, Horsepower pillar `…fa02`, indexable false). Dual panels; ≈123 HP / ≈134 HP fixtures.
 - [x] **Density Calculator:** UI + three-mode engine/units/tests + registry + Mongo assign/activate (`6af46f19…0ee2`, pillar null, indexable false). ρ=m/V; common units + materials tables; Mass Calculator link.
 - [x] **Mass Calculator:** UI + density×volume engine/units/tests + registry + Mongo assign/activate (`6af46f19…0ee3`, pillar null, indexable false). m=ρ×V; Density Calculator + Density Conversion links.
 - [x] **Molarity Calculator:** UI + four-variable engine/units/tests + registry + Mongo assign/activate (`6af46f19…0ee4`, pillar null, indexable false). M=m/(MW×V); MW chemical select + MW calculator link.
