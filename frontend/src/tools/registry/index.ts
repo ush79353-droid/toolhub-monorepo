@@ -2783,6 +2783,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.LawnMowingCostCalculator,
     })),
   ),
+  MutationFrequencyCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/mutation-frequency/MutationFrequencyCalculator'
+    ).then((mod) => ({
+      default: mod.MutationFrequencyCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,

@@ -730,6 +730,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   MlvssCalculator: () => import('@/tools/calculators/mlvss/detail'),
   LawnMowingCostCalculator: () =>
     import('@/tools/calculators/lawn-mowing-cost/detail'),
+  MutationFrequencyCalculator: () =>
+    import('@/tools/calculators/mutation-frequency/detail'),
   FeetToInchesCalculator: () => import('@/tools/calculators/feet-to-inches/detail'),
   AcresToSquareMilesCalculator: () => import('@/tools/calculators/acres-to-square-miles/detail'),
   HeightInInchesCalculator: () => import('@/tools/calculators/height-in-inches/detail'),

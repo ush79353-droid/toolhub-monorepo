@@ -423,6 +423,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'CatMetacamCalculator',
   'MlvssCalculator',
   'LawnMowingCostCalculator',
+  'MutationFrequencyCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',
