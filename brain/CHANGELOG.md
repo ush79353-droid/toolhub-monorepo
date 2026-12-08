@@ -1,3 +1,7 @@
+## 2026-12-08 — Tip Calculator
+
+Implemented `/tools/tip-calculator` (`TipCalculator`, `6af46f19a27d8d1d4e990e80`, pillar null): dual independent Standard Tip + Shared Bill modules; tip presets 5–30% + custom; denomination CurrencySelect (USD default, no FX); shared-bill last-person rounding so shares sum to total; schematic world tipping map (general guide) + Typical Tips by Service table; related Percentage / Discount / Sales Tax / VAT; fixtures 55@15%→$8.25/$63.25 and 4 people→$15.81 each; active; **indexable false**.
+
 ## 2026-12-08 — GDP Calculator
 
 Implemented `/tools/gdp-calculator` (`GdpCalculator`, `6af46f19a27d8d1d4e990e91`, pillar null): expenditure approach GDP = C + I + G + (X − M); shared CurrencySelect denomination (PKR default, no FX); per-field magnitudes units→trillions with normalization; live net exports + GDP; formula breakdown + trade surplus/deficit note; related GDP Deflator / Sales Tax / Phillips Curve / Money Supply; fixture 500+200+150+(100−80)=870 million PKR; active; **indexable false**.

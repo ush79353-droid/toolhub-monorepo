@@ -1,4 +1,5 @@
 
+- [x] **Tip Calculator:** UI + standard/shared engines/tests + registry + Mongo assign/activate (`6af46f19…0e80`, pillar null, indexable false). Dual calculators; USD denomination; map + tips table; related Percentage/Discount/Sales Tax/VAT.
 - [x] **GDP Calculator:** UI + expenditure engine/tests + registry + Mongo assign/activate (`6af46f19…0e91`, pillar null, indexable false). C+I+G+(X−M); denomination currency; magnitudes; related Deflator/Tax/Phillips/Money Supply.
 - [x] **Concrete Calculator:** UI + five independent volume modules/engines/tests + registry + Mongo assign/activate (`6af46f19…0e98`, pillar null, indexable false). Slab/cylinder/tube/curb/stairs; optional density & bags; related Volume.
 - [x] **Gravel Calculator:** UI + total/rectangle/circle density volume/weight engine/tests + registry + Mongo assign/activate (`6af46f19…0e99`, pillar null, indexable false). Optional price; related Volume/Square Footage/Area.

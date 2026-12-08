@@ -2966,6 +2966,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   PertCalculator: () => import('@/tools/calculators/pert/detail'),
   PizzaTipCalculator: () =>
     import('@/tools/calculators/pizza-tip/detail'),
+  TipCalculator: () => import('@/tools/calculators/tip/detail'),
   PointBuyCalculator5e: () =>
     import('@/tools/calculators/point-buy-5e/detail'),
   PokerEvCalculator: () => import('@/tools/calculators/poker-ev/detail'),

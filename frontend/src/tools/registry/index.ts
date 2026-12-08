@@ -11128,6 +11128,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PizzaTipCalculator,
     })),
   ),
+  TipCalculator: lazyTool(() =>
+    import('@/tools/calculators/tip/TipCalculator').then((mod) => ({
+      default: mod.TipCalculator,
+    })),
+  ),
   PointBuyCalculator5e: lazyTool(() =>
     import(
       '@/tools/calculators/point-buy-5e/PointBuyCalculator5e'
