@@ -1,4 +1,7 @@
-﻿## 2026-12-08 — Water Soluble Fertilizer Calculator
+﻿## 2026-12-08 — AI Water Footprint Calculator
+
+AI water footprint (AiWaterFootprintCalculator, `6af46f16a27d8d1d4e9909c5`): Omni per-model mL/Wh × queries × users. Tests 3/3; active; **indexable false**. Local commits only.
+## 2026-12-08 — Water Soluble Fertilizer Calculator
 
 Water-soluble fertilizer (WaterSolubleFertilizerCalculator, `6af46f16a27d8d1d4e9909b2`): Omni presets + P₂O₅/K₂O conversion + ppm rate. Tests 3/3; active; **indexable false**. Local commits only.
 ## 2026-12-08 — Water Potential Calculator

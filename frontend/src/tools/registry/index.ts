@@ -9118,6 +9118,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.WaterSolubleFertilizerCalculator,
     })),
   ),
+  AiWaterFootprintCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/ai-water-footprint/AiWaterFootprintCalculator'
+    ).then((mod) => ({
+      default: mod.AiWaterFootprintCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'

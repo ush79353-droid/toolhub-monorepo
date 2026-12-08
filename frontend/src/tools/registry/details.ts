@@ -2435,6 +2435,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/water-potential/detail'),
   WaterSolubleFertilizerCalculator: () =>
     import('@/tools/calculators/water-soluble-fertilizer/detail'),
+  AiWaterFootprintCalculator: () =>
+    import('@/tools/calculators/ai-water-footprint/detail'),
   TripleDiscountCalculator: () =>
     import('@/tools/calculators/triple-discount/detail'),
   TurboSizeCalculator: () => import('@/tools/calculators/turbo-size/detail'),
