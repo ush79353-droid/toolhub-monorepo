@@ -1,3 +1,7 @@
+## 2026-12-08 — Molecular Weight Calculator
+
+Implemented `/tools/molecular-weight-calculator` (`MolecularWeightCalculator`, `6af46f19a27d8d1d4e990ee5`, pillar null): chemical formula parser (groups, hydrates, leading coefficients); 118-element abridged atomic weights; common compounds; contribution table; fixtures H2O→18.015, CO2→44.009, C6H12O6→180.156, Ca(OH)2→74.092; active; **indexable false**.
+
 ## 2026-12-08 — Stair Calculator
 
 Implemented `/tools/stair-calculator` (`StairCalculator`, `6af46f19a27d8d1d4e990e9f`, pillar null): Basic + Comprehensive panels; one-run / total-run; fixed rise or fixed steps; tread/headroom/mount options; stringer √(R²+T²); angle atan; tread count = risers−1; fraction table; fixtures 3-4-5→500 / 36.87° and 350 cm÷20→18 risers; active; **indexable false**.

@@ -465,6 +465,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.StairCalculator,
     })),
   ),
+  MolecularWeightCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/molecular-weight/MolecularWeightCalculator'
+    ).then((mod) => ({
+      default: mod.MolecularWeightCalculator,
+    })),
+  ),
   GpaCalculator: lazyTool(() =>
     import('@/tools/calculators/gpa/GpaCalculator').then((mod) => ({
       default: mod.GpaCalculator,
