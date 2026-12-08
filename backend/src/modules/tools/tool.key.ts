@@ -407,6 +407,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'FcrCalculator',
   'FertilizerCalculator',
   'GduCalculator',
+  'GrainBinCalculator',
   'FeetToInchesCalculator',
   'AcresToSquareMilesCalculator',
   'HeightInInchesCalculator',

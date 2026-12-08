@@ -704,6 +704,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   FcrCalculator: () => import('@/tools/calculators/fcr/detail'),
   FertilizerCalculator: () => import('@/tools/calculators/fertilizer/detail'),
   GduCalculator: () => import('@/tools/calculators/gdu/detail'),
+  GrainBinCalculator: () => import('@/tools/calculators/grain-bin/detail'),
   FeetToInchesCalculator: () => import('@/tools/calculators/feet-to-inches/detail'),
   AcresToSquareMilesCalculator: () => import('@/tools/calculators/acres-to-square-miles/detail'),
   HeightInInchesCalculator: () => import('@/tools/calculators/height-in-inches/detail'),

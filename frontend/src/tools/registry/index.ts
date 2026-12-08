@@ -2679,6 +2679,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GduCalculator,
     })),
   ),
+  GrainBinCalculator: lazyTool(() =>
+    import('@/tools/calculators/grain-bin/GrainBinCalculator').then((mod) => ({
+      default: mod.GrainBinCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
