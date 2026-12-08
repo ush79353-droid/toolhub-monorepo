@@ -137,7 +137,7 @@ export function applyInversion(
   if (n === 0) return [];
   const maxInv = n - 1;
   const idx = Math.max(0, Math.min(inversionIndex, maxInv));
-  let voiced = rootVoicing.map((t) => ({ ...t }));
+  const voiced = rootVoicing.map((t) => ({ ...t }));
   for (let step = 0; step < idx; step++) {
     voiced.sort((a, b) => a.midi - b.midi);
     const lowest = voiced[0]!;

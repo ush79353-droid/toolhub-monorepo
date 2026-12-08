@@ -37,7 +37,6 @@ function initials(name: string): string {
 function Avatar({ person, className }: { person: ToolContributor; className: string }) {
   if (person.imageUrl) {
     // Contributor photos are remote catalog URLs, same as other tool media.
-    // eslint-disable-next-line @next/next/no-img-element
     return <img src={person.imageUrl} alt="" className={`${className} object-cover`} />;
   }
   return (

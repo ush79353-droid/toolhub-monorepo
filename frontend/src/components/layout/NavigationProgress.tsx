@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname, useSearchParams } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 const START_EVENT = 'navigation-progress-start';
 
@@ -40,7 +40,7 @@ export function NavigationProgress() {
   const hideTimer = useRef<number | null>(null);
   const stallTimer = useRef<number | null>(null);
 
-  function clearTimers() {
+  const clearTimers = useCallback(() => {
     if (showTimer.current !== null) window.clearTimeout(showTimer.current);
     if (hideTimer.current !== null) window.clearTimeout(hideTimer.current);
     if (stallTimer.current !== null) window.clearTimeout(stallTimer.current);
@@ -49,9 +49,9 @@ export function NavigationProgress() {
     hideTimer.current = null;
     stallTimer.current = null;
     trickleTimer.current = null;
-  }
+  }, []);
 
-  function finish() {
+  const finish = useCallback(() => {
     pendingRef.current = false;
     clearTimers();
     if (!shownRef.current) {
@@ -66,9 +66,9 @@ export function NavigationProgress() {
       widthRef.current = 0;
       setWidth(0);
     }, 200);
-  }
+  }, [clearTimers]);
 
-  function begin() {
+  const begin = useCallback(() => {
     clearTimers();
     pendingRef.current = true;
     showTimer.current = window.setTimeout(() => {
@@ -83,13 +83,13 @@ export function NavigationProgress() {
       }, 200);
     }, 100);
     stallTimer.current = window.setTimeout(finish, 8000);
-  }
+  }, [clearTimers, finish]);
 
   useEffect(() => {
     if (routeRef.current === route) return;
     routeRef.current = route;
     finish();
-  }, [route]);
+  }, [route, finish]);
 
   useEffect(() => {
     function onClick(event: MouseEvent) {
@@ -111,7 +111,7 @@ export function NavigationProgress() {
       window.removeEventListener(START_EVENT, begin);
       clearTimers();
     };
-  }, []);
+  }, [begin, clearTimers]);
 
   if (width === 0) return null;
 

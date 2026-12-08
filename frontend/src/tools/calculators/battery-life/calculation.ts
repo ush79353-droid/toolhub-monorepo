@@ -110,7 +110,7 @@ export function formatBatteryLifeResult(hours: number): string {
   }
 
   let days = Math.floor(hours / 24);
-  let remHours = hours - days * 24;
+  const remHours = hours - days * 24;
   // Round remaining to nearest minute for display parts
   let remMinutes = Math.round((remHours % 1) * 60);
   let wholeHours = Math.floor(remHours);

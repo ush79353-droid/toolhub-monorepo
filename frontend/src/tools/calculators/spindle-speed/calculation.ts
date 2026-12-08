@@ -70,10 +70,10 @@ export function calculateSpindleSpeed(input: {
   spindleRpm: number | null;
   feedRateMPerMin: number | null;
 }): SpindleSpeedResult {
-  let diameterMm = input.diameterMm;
+  const diameterMm = input.diameterMm;
   let cuttingSpeedMPerMin = input.cuttingSpeedMPerMin;
   let spindleRpm = input.spindleRpm;
-  let teeth = input.teeth;
+  const teeth = input.teeth;
   let feedPerToothMm = input.feedPerToothMm;
   let feedRateMPerMin = input.feedRateMPerMin;
 

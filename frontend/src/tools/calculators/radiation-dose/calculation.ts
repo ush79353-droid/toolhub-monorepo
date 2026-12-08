@@ -117,7 +117,7 @@ export function calculateRadiationDose(
 
   const natural = internal + cosmic + terrestrial;
 
-  let everyday =
+  const everyday =
     cigs * EVERYDAY.mremPerCigarettePerDay +
     worker +
     (input.nearNuclear ? EVERYDAY.nearNuclear : 0) +
@@ -130,12 +130,12 @@ export function calculateRadiationDose(
     input.travelUnit === 'mi'
       ? travelDist
       : travelDist / (TRAVEL.metersPerMile / 1000); // km → miles
-  let travel =
+  const travel =
     (miles / 1000) * TRAVEL.mremPerThousandMiles +
     (input.airportScreening ? TRAVEL.airportScreening : 0) +
     (input.luggageXray ? TRAVEL.luggageXray : 0);
 
-  let medical =
+  const medical =
     xrays * MEDICAL.xray[input.xrayKind] +
     ctAbd * MEDICAL.ctAbdomen +
     ctChest * MEDICAL.ctChest +

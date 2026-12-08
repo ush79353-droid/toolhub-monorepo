@@ -55,7 +55,7 @@ export function calculateLitersPerMinute(input: {
   let volumeL = input.volumeL ?? null;
   let timeMin = input.timeMin ?? null;
   let flowLpm = input.flowLpm ?? null;
-  let diameterMm = input.diameterMm ?? null;
+  const diameterMm = input.diameterMm ?? null;
   let areaMm2 = input.areaMm2 ?? null;
   let velocityMs = input.velocityMs ?? null;
   let volumetricLpm = input.volumetricLpm ?? null;

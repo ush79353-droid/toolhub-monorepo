@@ -209,7 +209,7 @@ export function calculateAft(input: AftNumericInput): AftResult {
   // all minima met and scored total + 60 (credit for go) >= standard floor,
   // matching common educational calculators that credit a go as 60 points.
   let passTotal = total;
-  let displayMin = minRequired;
+  const displayMin = minRequired;
   if (input.medicalAlternate) {
     passTotal = total + (runPassed ? EVENT_MIN_POINTS : 0);
   }

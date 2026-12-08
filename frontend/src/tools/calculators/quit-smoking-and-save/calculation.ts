@@ -484,7 +484,7 @@ export function calculateQuitSmoking(input: {
     ),
   }));
 
-  let quitDaysElapsed: number | null = input.quitDaysElapsed;
+  const quitDaysElapsed: number | null = input.quitDaysElapsed;
   let quitMoneySaved: number | null = null;
   let quitCigarettesAvoided: number | null = null;
   if (quitDaysElapsed != null && quitDaysElapsed >= 0) {

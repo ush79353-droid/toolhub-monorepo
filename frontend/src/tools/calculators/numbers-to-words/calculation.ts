@@ -588,7 +588,7 @@ export function numberToWords(
     };
   }
 
-  let intWords = convertIntegerToWords(
+  const intWords = convertIntegerToWords(
     parsed.integerDigits,
     opts.numbering,
     opts.english,

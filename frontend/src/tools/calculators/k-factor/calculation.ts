@@ -52,8 +52,8 @@ export function calculateKFactor(input: {
   neutralAxisMm: number | null;
 }): KFactorResult {
   let T = input.thicknessMm;
-  let Ri = input.insideRadiusMm;
-  let theta = input.bendAngleDeg;
+  const Ri = input.insideRadiusMm;
+  const theta = input.bendAngleDeg;
   let BA = input.bendAllowanceMm;
   let K = input.kFactor;
   let t = input.neutralAxisMm;

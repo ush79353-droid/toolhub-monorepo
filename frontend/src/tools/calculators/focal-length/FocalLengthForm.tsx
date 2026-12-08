@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import {
   formatDegrees,
   formatLengthMm,
@@ -409,12 +410,12 @@ export function FocalLengthForm({
         ) : null}
         <p className="text-xs text-muted-foreground">
           Related:{' '}
-          <a
+          <Link
             href="/tools/camera-field-of-view-calculator"
             className="font-medium text-primary underline-offset-2 hover:underline"
           >
             Camera Field of View Calculator
-          </a>
+          </Link>
         </p>
       </div>
     </div>
