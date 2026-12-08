@@ -2441,6 +2441,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/benzoapyrene/detail'),
   BooksVsEbooksCalculator: () =>
     import('@/tools/calculators/books-vs-ebooks/detail'),
+  CarVsBikeCalculator: () => import('@/tools/calculators/car-vs-bike/detail'),
   TripleDiscountCalculator: () =>
     import('@/tools/calculators/triple-discount/detail'),
   TurboSizeCalculator: () => import('@/tools/calculators/turbo-size/detail'),

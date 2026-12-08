@@ -1,4 +1,7 @@
-﻿## 2026-12-08 — Books vs e-Books Calculator
+﻿## 2026-12-08 — Car vs Bike Calculator
+
+Car vs bike (CarVsBikeCalculator, `6af46f16a27d8d1d4e9909ff`): Omni engine g/km + commute CO₂/NOₓ/PKR. Tests 2/2; active; **indexable false**. Local commits only.
+## 2026-12-08 — Books vs e-Books Calculator
 
 Books vs e-Books (BooksVsEbooksCalculator, `6af46f16a27d8d1d4e9909fe`): Omni LCA device/paper factors. Tests 2/2; active; **indexable false**. Local commits only.
 ## 2026-12-08 — Benzoapyrene Calculator (Issued)

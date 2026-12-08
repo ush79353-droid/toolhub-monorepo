@@ -9139,6 +9139,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BooksVsEbooksCalculator,
     })),
   ),
+  CarVsBikeCalculator: lazyTool(() =>
+    import('@/tools/calculators/car-vs-bike/CarVsBikeCalculator').then(
+      (mod) => ({
+        default: mod.CarVsBikeCalculator,
+      }),
+    ),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'

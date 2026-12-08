@@ -1511,6 +1511,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'AiWaterFootprintCalculator',
   'BenzoapyreneCalculator',
   'BooksVsEbooksCalculator',
+  'CarVsBikeCalculator',
   'TripleDiscountCalculator',
   'TurboSizeCalculator',
   'WheelHorsepowerCalculator',
