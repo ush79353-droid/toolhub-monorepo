@@ -115,6 +115,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'Phq2Calculator',
   'QuickiCalculator',
   'RemSleepCalculator',
+  'SleepCalculator',
   'SleepCycleCalculator',
   'SleepDebtCalculator',
   'SleepTimeCalculator',

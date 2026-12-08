@@ -155,6 +155,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   Phq2Calculator: () => import('@/tools/calculators/phq-2/detail'),
   QuickiCalculator: () => import('@/tools/calculators/quicki/detail'),
   RemSleepCalculator: () => import('@/tools/calculators/rem-sleep/detail'),
+  SleepCalculator: () => import('@/tools/calculators/sleep/detail'),
   SleepCycleCalculator: () =>
     import('@/tools/calculators/sleep-cycle/detail'),
   SleepDebtCalculator: () => import('@/tools/calculators/sleep-debt/detail'),

@@ -1,4 +1,5 @@
 
+- [x] **Sleep Calculator:** UI + dual cycle/length engines/tests + registry + Mongo assign/activate (`6af46f18…0d4a`, pillar null, indexable false). Settings; age table; related Hours/Time/Age.
 - [x] **Time Zone Calculator:** UI + IANA engine/tests + maps + registry + Mongo assign/activate (`6af46f18…0d54`, pillar null, indexable false). DST gap/fold; searchable zones; related Time/Date.
 - [x] **Square Footage Calculator:** UI + nine-shape engine/tests + registry + Mongo assign/activate (`6af46f19…0e9e`, pillar null, indexable false). Qty/price; unit conversion; fixtures 600/184/300/750 m².
 - [x] **Voltage Drop Calculator:** UI + NEC/estimated/other engine/tests + registry + Mongo assign/activate (`6af46f19…0ecd`, pillar null, indexable false). Ch.9 Tables 8/9; DC/1φ/3φ; AWG ASTM table.

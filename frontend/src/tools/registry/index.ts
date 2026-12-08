@@ -606,6 +606,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.RemSleepCalculator,
     })),
   ),
+  SleepCalculator: lazyTool(() =>
+    import('@/tools/calculators/sleep/SleepCalculator').then((mod) => ({
+      default: mod.SleepCalculator,
+    })),
+  ),
   SleepCycleCalculator: lazyTool(() =>
     import('@/tools/calculators/sleep-cycle/SleepCycleCalculator').then(
       (mod) => ({

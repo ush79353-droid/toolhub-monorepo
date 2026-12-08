@@ -1,3 +1,7 @@
+## 2026-12-08 — Sleep Calculator
+
+Implemented `/tools/sleep-calculator` (`SleepCalculator`, `6af46f18a27d8d1d4e990d4a`, pillar null): independent Sleep Cycle (wake/bed + Settings for cycle length/latency/cycle range) and Sleep Length (duration hours/minutes) panels; midnight day indicators; CDC-style age sleep table; related Hours/Time/Age; fixtures 6:00 AM → 8:45/10:15/11:45 PM and 7h30 → 10:30 PM; active; **indexable false**.
+
 ## 2026-12-08 — Time Zone Calculator
 
 Implemented `/tools/time-zone-calculator` (`TimeZoneCalculator`, `6af46f18a27d8d1d4e990d54`, pillar null): date/time From→To IANA conversion via shared `time-zones` Intl engine; date-specific UTC offsets; DST spring gap + fall fold (Earlier/Later); searchable zone list (`Intl.supportedValuesOf`); swap/clear; world/US/DST schematic SVG maps; accurate DST disclaimer; related Time + Date calculators; active; **indexable false**.
