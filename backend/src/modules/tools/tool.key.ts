@@ -1205,6 +1205,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'GravelDrivewayCalculator',
   'MulchCalculator',
   'GravelCalculator',
+  'ConcreteCalculator',
   'GroutCalculator',
   'HoleVolumeCalculator',
   'LitersPerMinuteCalculator',

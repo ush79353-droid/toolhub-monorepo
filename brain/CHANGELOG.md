@@ -1,3 +1,7 @@
+## 2026-12-08 — Concrete Calculator
+
+Implemented `/tools/concrete-calculator` (`ConcreteCalculator`, `6af46f19a27d8d1d4e990e98`, pillar null): five independent stacked modules — Slabs/Walls (L×W×h), Hole/Column (πr²h), Circular Slab/Tube (πh(R²−r²), solid when d2=0), Curb & Gutter non-overlapping L-section, Stairs (N(N+1)/2 stepped + platformDepth slab); quantity; m³/ft³/yd³/L; optional density weight + bag yield ceil; original SVG diagrams; related Hole Volume; fixtures 5×2.5×0.05→0.625 m³, Ø2.5×6→≈29.45 m³, tube 5/4×6→≈42.41 m³; active; **indexable false**.
+
 ## 2026-12-08 — Gravel Calculator
 
 Implemented `/tools/gravel-calculator` (`GravelCalculator`, `6af46f19a27d8d1d4e990e99`, pillar null): Use Total Area / Rectangle / Circle modes with independent state; gravel depth; documented density profiles (default Gravel 0.2–2″ @ 1680 kg/m³) + custom kg/m³; volume m³/ft³/yd³/L; weight kg/tonne/short-ton/lb; optional price per kg/metric ton/US short ton/m³/yd³; related Hole Volume + Square Footage + Area; gravel types education; fixture 200 m² × 3 cm = 6 m³ (9600 kg @ 1600 kg/m³); active; **indexable false**.

@@ -1,4 +1,5 @@
 
+- [x] **Concrete Calculator:** UI + five independent volume modules/engines/tests + registry + Mongo assign/activate (`6af46f19…0e98`, pillar null, indexable false). Slab/cylinder/tube/curb/stairs; optional density & bags; related Volume.
 - [x] **Gravel Calculator:** UI + total/rectangle/circle density volume/weight engine/tests + registry + Mongo assign/activate (`6af46f19…0e99`, pillar null, indexable false). Optional price; related Volume/Square Footage/Area.
 - [x] **Mulch Calculator:** UI + area/dimensions volume engine/tests + registry + Mongo assign/activate (`6af46f19…0e9b`, pillar null, indexable false). Optional price; related Square Footage/Area.
 - [x] **Roofing Calculator:** UI + pitch/angle area + material engines/tests + registry + Mongo assign/activate (`6af46f19…0e9d`, pillar null, indexable false). Slope table; eaves disclosure.

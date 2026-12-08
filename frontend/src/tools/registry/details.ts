@@ -1836,6 +1836,7 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/gravel-driveway/detail'),
   MulchCalculator: () => import('@/tools/calculators/mulch/detail'),
   GravelCalculator: () => import('@/tools/calculators/gravel/detail'),
+  ConcreteCalculator: () => import('@/tools/calculators/concrete/detail'),
   GroutCalculator: () => import('@/tools/calculators/grout/detail'),
   HoleVolumeCalculator: () =>
     import('@/tools/calculators/hole-volume/detail'),
