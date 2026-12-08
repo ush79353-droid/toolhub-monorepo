@@ -9188,6 +9188,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DripFaucetCalculator,
     })),
   ),
+  EcoFriendlyBagsCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/eco-friendly-bags/EcoFriendlyBagsCalculator'
+    ).then((mod) => ({
+      default: mod.EcoFriendlyBagsCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'

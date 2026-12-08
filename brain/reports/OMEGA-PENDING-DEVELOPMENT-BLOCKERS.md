@@ -34,3 +34,8 @@
 ## Pre-existing Issued (not part of this Pending drain unless requeued)
 
 - **Square Yards Calculator** — missing Mongo catalog row (`OWNER_APPROVAL_REQUIRED`).
+
+## Ecology Eco Friendly Bags Calculator
+- OWNER_APPROVAL_REQUIRED: no Mongo catalog row for eco-friendly-bags-calculator.
+- Module EcoFriendlyBagsCalculator implemented and registered; assign blocked.
+
