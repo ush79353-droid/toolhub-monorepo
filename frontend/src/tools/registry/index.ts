@@ -9146,6 +9146,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  CarryingCapacityCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/carrying-capacity/CarryingCapacityCalculator'
+    ).then((mod) => ({
+      default: mod.CarryingCapacityCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'

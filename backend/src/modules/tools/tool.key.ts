@@ -1512,6 +1512,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'BenzoapyreneCalculator',
   'BooksVsEbooksCalculator',
   'CarVsBikeCalculator',
+  'CarryingCapacityCalculator',
   'TripleDiscountCalculator',
   'TurboSizeCalculator',
   'WheelHorsepowerCalculator',
