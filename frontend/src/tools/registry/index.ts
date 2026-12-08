@@ -2816,6 +2816,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PineStrawCalculator,
     })),
   ),
+  PlantPopulationCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/plant-population/PlantPopulationCalculator'
+    ).then((mod) => ({
+      default: mod.PlantPopulationCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
