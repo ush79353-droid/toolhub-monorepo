@@ -9230,6 +9230,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.HydroelectricPowerCalculator,
     })),
   ),
+  KayaIdentityCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/kaya-identity/KayaIdentityCalculator'
+    ).then((mod) => ({
+      default: mod.KayaIdentityCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'

@@ -2466,6 +2466,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/hand-drying-footprint/detail'),
   HydroelectricPowerCalculator: () =>
     import('@/tools/calculators/hydroelectric-power/detail'),
+  KayaIdentityCalculator: () =>
+    import('@/tools/calculators/kaya-identity/detail'),
   TripleDiscountCalculator: () =>
     import('@/tools/calculators/triple-discount/detail'),
   TurboSizeCalculator: () => import('@/tools/calculators/turbo-size/detail'),

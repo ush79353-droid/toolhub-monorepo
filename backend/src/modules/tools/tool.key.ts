@@ -1524,6 +1524,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'GlobalPlasticPolicyCalculator',
   'HandDryingFootprintCalculator',
   'HydroelectricPowerCalculator',
+  'KayaIdentityCalculator',
   'TripleDiscountCalculator',
   'TurboSizeCalculator',
   'WheelHorsepowerCalculator',
