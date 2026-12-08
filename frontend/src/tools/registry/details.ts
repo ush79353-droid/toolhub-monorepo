@@ -2478,6 +2478,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/plug-in-hybrid-economy/detail'),
   PlasticFootprintCalculator: () =>
     import('@/tools/calculators/plastic-footprint/detail'),
+  ReduceYourPlasticCalculator: () =>
+    import('@/tools/calculators/reduce-your-plastic/detail'),
   TripleDiscountCalculator: () =>
     import('@/tools/calculators/triple-discount/detail'),
   TurboSizeCalculator: () => import('@/tools/calculators/turbo-size/detail'),

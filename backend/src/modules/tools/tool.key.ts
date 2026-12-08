@@ -1530,6 +1530,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PassiveHouseSavingsCalculator',
   'PlugInHybridEconomyCalculator',
   'PlasticFootprintCalculator',
+  'ReduceYourPlasticCalculator',
   'TripleDiscountCalculator',
   'TurboSizeCalculator',
   'WheelHorsepowerCalculator',
