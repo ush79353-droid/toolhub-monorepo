@@ -2851,6 +2851,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ProteinMolecularWeightCalculator,
     })),
   ),
+  PunnettSquareCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/punnett-square/PunnettSquareCalculator'
+    ).then((mod) => ({
+      default: mod.PunnettSquareCalculator,
+    })),
+  ),
   FeetToInchesCalculator: lazyTool(() =>
     import('@/tools/calculators/feet-to-inches/FeetToInchesCalculator').then((mod) => ({
       default: mod.FeetToInchesCalculator,
