@@ -9314,6 +9314,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TreeBenefitsCalculator,
     })),
   ),
+  VeganFootprintCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/vegan-footprint/VeganFootprintCalculator'
+    ).then((mod) => ({
+      default: mod.VeganFootprintCalculator,
+    })),
+  ),
   TripleDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/triple-discount/TripleDiscountCalculator'
