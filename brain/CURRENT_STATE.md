@@ -1,4 +1,6 @@
-﻿> **2026-12-09 Completing the Square Calculator:** `/tools/completing-the-square-calculator` (`CompletingTheSquareCalculator`, `6af46f13a27d8d1d4e9904b0`) — ax²+bx+c via perfect square; D classify; complex mode; vertex; tests pass; active + developed; **indexable false**; pillar `6af451c7a27d8d1d4e98f9a9`.
+﻿> **2026-12-09 Complex Conjugate Calculator:** `/tools/complex-conjugate-calculator` (`ComplexConjugateCalculator`, `6af46f14a27d8d1d4e990612`) — a+bi → a−bi; plane reflection; sum/diff/product/|z|; tests pass; active + developed; **indexable false**; pillar null.
+
+> **2026-12-09 Completing the Square Calculator:** `/tools/completing-the-square-calculator` (`CompletingTheSquareCalculator`, `6af46f13a27d8d1d4e9904b0`) — ax²+bx+c via perfect square; D classify; complex mode; vertex; tests pass; active + developed; **indexable false**; pillar `6af451c7a27d8d1d4e98f9a9`.
 
 > **2026-12-09 Binomial Coefficient Calculator:** `/tools/binomial-coefficient-calculator` (`BinomialCoefficientCalculator`, `6af46f14a27d8d1d4e990610`) — n choose k BigInt multiplicative; k>n → 0; tests pass; active + developed; **indexable false**; pillar null.
 

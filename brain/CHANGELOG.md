@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Completing the Square Calculator
+﻿## 2026-12-09 — Complex Conjugate Calculator
+
+Complex conjugate (`ComplexConjugateCalculator`, `6af46f14a27d8d1d4e990612`): a+bi → a−bi, plane reflection SVG, sum/diff/product/|z|; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Completing the Square Calculator
 
 Completing the square (`CompletingTheSquareCalculator`, `6af46f13a27d8d1d4e9904b0`): ax²+bx+c steps, discriminant cases, complex mode, vertex form, geometry SVG; ADR-028 thin. Tests pass; active; **indexable false**; pillar `6af451c7a27d8d1d4e98f9a9`.
 

@@ -2037,6 +2037,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'BesselFunctionCalculator',
   'BinomialCoefficientCalculator',
   'CompletingTheSquareCalculator',
+  'ComplexConjugateCalculator',
   'BaudRateCalculator',
   'DataTransferCalculator',
   'DownloadTimeCalculator',

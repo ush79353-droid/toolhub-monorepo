@@ -1,4 +1,5 @@
 
+- [x] **Complex Conjugate Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990612`, indexable false). Conjugate + plane chart; pillar null.
 - [x] **Completing the Square Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e9904b0`, indexable false). Perfect-square solve + complex/vertex; pillar set.
 - [x] **Binomial Coefficient Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990610`, indexable false). n choose k BigInt; pillar null.
 - [x] **Bessel Function Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e99060f`, indexable false). Jₙ/Yₙ + derivatives + graphs; pillar null.
