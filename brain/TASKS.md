@@ -1,4 +1,5 @@
 
+- [x] **Direct Variation Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990616`, indexable false). y=kx + graph; pillar null.
 - [x] **Diamond Problem Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990615`, indexable false). Three diamond modes + SVG; pillar null.
 - [x] **Descartes' Rule of Signs Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990614`, indexable false). Sign changes ± possibilities; pillar null.
 - [x] **Cubic Equation Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990613`, indexable false). Cardano/trig cubic roots; pillar null.
