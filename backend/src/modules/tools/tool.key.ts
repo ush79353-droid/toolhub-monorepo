@@ -2086,6 +2086,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DivisibilityTestCalculator',
   'DivisionCalculator',
   'EgyptianFractionsCalculator',
+  'ExpandedFormCalculator',
   'BaudRateCalculator',
   'DataTransferCalculator',
   'DownloadTimeCalculator',

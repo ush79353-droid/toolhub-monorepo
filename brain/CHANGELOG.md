@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Egyptian Fractions Calculator
+﻿## 2026-12-09 — Expanded Form Calculator
+
+Expanded form (`ExpandedFormCalculator`, `6af46f13a27d8d1d4e990536`): whole/decimal place-value sum + multiplication + 10ⁿ forms; string-digit exact verify; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Egyptian Fractions Calculator
 
 Egyptian fractions (`EgyptianFractionsCalculator`, `6af46f12a27d8d1d4e9903f2`): greedy BigInt unit-fraction expansion; improper integer part; exact verify; ADR-028 thin. Tests pass; active; **indexable false**; pillar Fraction Calculator (`6af451c3a27d8d1d4e98f98e`).
 

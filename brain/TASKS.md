@@ -1,4 +1,5 @@
 
+- [x] **Expanded Form Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e990536`, indexable false). Place-value expansion; pillar null.
 - [x] **Egyptian Fractions Calculator:** UI + engine/tests + registry + Mongo (`6af46f12a27d8d1d4e9903f2`, indexable false). Greedy expansion; pillar Fraction Calculator.
 - [x] **Division Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e9904b5`, indexable false). Standard/integer/long/decimal; pillar preserved.
 - [x] **Divisibility Test Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e990535`, indexable false). Single/multiple/custom; digit rules; pillar null.

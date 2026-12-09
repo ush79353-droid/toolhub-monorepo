@@ -12876,6 +12876,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.EgyptianFractionsCalculator,
     })),
   ),
+  ExpandedFormCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/expanded-form/ExpandedFormCalculator'
+    ).then((mod) => ({
+      default: mod.ExpandedFormCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,
