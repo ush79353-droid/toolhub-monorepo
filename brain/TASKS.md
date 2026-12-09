@@ -1,4 +1,5 @@
 
+- [x] **Doubling Time Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e9906e8`, indexable false). Discrete/continuous + reverse + SVG chart.
 - [x] **Decimal to Percent Converter:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e99043b`, indexable false). Primary decimal→% + expandable reverse.
 - [x] **Fraction to Percent Calculator:** UI + engine/tests + registry + Mongo (`6af46f12a27d8d1d4e9903f4`, indexable false). Dual fraction↔percent cards with GCD simplify.
 - [x] **Average Percentage Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e990421`, indexable false). Simple/weighted modes; weighted demo math corrected to 78%.

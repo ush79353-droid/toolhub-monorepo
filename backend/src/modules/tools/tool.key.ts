@@ -208,6 +208,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DicSyndromeCalculator',
   'DietRiskScoreCalculator',
   'DiffuseLargeBCellLymphomaPrognosisCalculator',
+  'DoublingTimeCalculator',
   'DrawLengthCalculator',
   'DropsPerMinuteCalculator',
   'DrugHalfLifeCalculator',

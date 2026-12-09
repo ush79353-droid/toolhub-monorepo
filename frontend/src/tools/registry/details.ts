@@ -357,6 +357,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import(
       '@/tools/calculators/diffuse-large-b-cell-lymphoma-prognosis/detail'
     ),
+  DoublingTimeCalculator: () =>
+    import('@/tools/calculators/doubling-time/detail'),
   DrawLengthCalculator: () =>
     import('@/tools/calculators/draw-length/detail'),
   DripRateCalculator: () =>

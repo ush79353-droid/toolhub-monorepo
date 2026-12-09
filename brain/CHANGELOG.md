@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Decimal to Percent Converter
+﻿## 2026-12-09 — Doubling Time Calculator
+
+Doubling time (`DoublingTimeCalculator`, `6af46f14a27d8d1d4e9906e8`): discrete t=ln(2)/ln(1+r) + continuous t=ln(2)/r; reverse rates; period units; initial-amount SVG projection; ADR-028 thin guide. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Decimal to Percent Converter
 
 Decimal to percent (`DecimalToPercentConverter`, `6af46f13a27d8d1d4e99043b`): P=D×100 with expandable reverse D=P/100; precision 0–6; scientific parse; ADR-028 thin guide + comparison table. Tests pass; active; **indexable false**.
 

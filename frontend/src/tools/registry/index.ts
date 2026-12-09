@@ -1348,6 +1348,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DiffuseLargeBCellLymphomaPrognosisCalculator,
     })),
   ),
+  DoublingTimeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/doubling-time/DoublingTimeCalculator'
+    ).then((mod) => ({
+      default: mod.DoublingTimeCalculator,
+    })),
+  ),
   DrawLengthCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/draw-length/DrawLengthCalculator'
