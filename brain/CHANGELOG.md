@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Elimination Method Calculator
+﻿## 2026-12-09 — Error Function Calculator
+
+Error function (`ErrorFunctionCalculator`, `6af46f14a27d8d1d4e990619`): erf/erfc/erf⁻¹/erfc⁻¹; A&S + Newton inv; SVG graph + engine table; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Elimination Method Calculator
 
 Elimination method (`EliminationMethodCalculator`, `6af46f14a27d8d1d4e990618`): 2×2 systems; auto/manual eliminate x|y; unique/infinite/none; SVG graph; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 

@@ -3355,6 +3355,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/discriminant/detail'),
   EliminationMethodCalculator: () =>
     import('@/tools/calculators/elimination-method/detail'),
+  ErrorFunctionCalculator: () =>
+    import('@/tools/calculators/error-function/detail'),
   BaudRateCalculator: () =>
     import('@/tools/calculators/baud-rate/detail'),
   DataTransferCalculator: () =>

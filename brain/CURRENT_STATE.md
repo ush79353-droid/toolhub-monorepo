@@ -1,4 +1,6 @@
-﻿> **2026-12-09 Elimination Method Calculator:** `/tools/elimination-method-calculator` (`EliminationMethodCalculator`, `6af46f14a27d8d1d4e990618`) — 2×2 elimination; auto/manual x|y; unique/infinite/none; SVG graph; tests pass; active + developed; **indexable false**; pillar null.
+﻿> **2026-12-09 Error Function Calculator:** `/tools/error-function-calculator` (`ErrorFunctionCalculator`, `6af46f14a27d8d1d4e990619`) — erf/erfc/erf⁻¹/erfc⁻¹; SVG graph + table; tests pass; active + developed; **indexable false**; pillar null.
+
+> **2026-12-09 Elimination Method Calculator:** `/tools/elimination-method-calculator` (`EliminationMethodCalculator`, `6af46f14a27d8d1d4e990618`) — 2×2 elimination; auto/manual x|y; unique/infinite/none; SVG graph; tests pass; active + developed; **indexable false**; pillar null.
 
 > **2026-12-09 Discriminant Calculator:** `/tools/discriminant-calculator` (`DiscriminantCalculator`, `6af46f14a27d8d1d4e990617`) — D=b²−4ac; roots/vertex/axis modes; complex roots; tests pass; active + developed; **indexable false**; pillar null.
 
