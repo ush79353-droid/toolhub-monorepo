@@ -2051,6 +2051,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'FoilCalculator',
   'GammaFunctionCalculator',
   'GraphingInequalitiesNumberLineCalculator',
+  'GraphingQuadraticInequalitiesCalculator',
   'BaudRateCalculator',
   'DataTransferCalculator',
   'DownloadTimeCalculator',

@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Graphing Inequalities on a Number Line Calculator
+﻿## 2026-12-09 — Graphing Quadratic Inequalities Calculator
+
+Graphing quadratic inequalities (`GraphingQuadraticInequalitiesCalculator`, `6af46f14a27d8d1d4e99061f`): ax²+bx+c ⊕ 0; Δ cases; SVG parabola + solution band; interval notation; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Graphing Inequalities on a Number Line Calculator
 
 Graphing inequalities (`GraphingInequalitiesNumberLineCalculator`, `6af46f14a27d8d1d4e99061e`): simple/compound AND/OR; sign flip; SVG number line; interval/set-builder; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 

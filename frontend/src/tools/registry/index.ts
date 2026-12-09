@@ -12643,6 +12643,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GraphingInequalitiesNumberLineCalculator,
     })),
   ),
+  GraphingQuadraticInequalitiesCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/graphing-quadratic-inequalities/GraphingQuadraticInequalitiesCalculator'
+    ).then((mod) => ({
+      default: mod.GraphingQuadraticInequalitiesCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,
