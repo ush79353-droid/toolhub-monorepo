@@ -1,4 +1,5 @@
 
+- [x] **Elimination Method Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990618`, indexable false). 2×2 elimination + graph; pillar null.
 - [x] **Discriminant Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990617`, indexable false). D/roots/vertex/axis; pillar null.
 - [x] **Direct Variation Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990616`, indexable false). y=kx + graph; pillar null.
 - [x] **Diamond Problem Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990615`, indexable false). Three diamond modes + SVG; pillar null.

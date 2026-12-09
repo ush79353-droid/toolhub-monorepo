@@ -12603,6 +12603,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DiscriminantCalculator,
     })),
   ),
+  EliminationMethodCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/elimination-method/EliminationMethodCalculator'
+    ).then((mod) => ({
+      default: mod.EliminationMethodCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,

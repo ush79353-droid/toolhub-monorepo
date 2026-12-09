@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Discriminant Calculator
+﻿## 2026-12-09 — Elimination Method Calculator
+
+Elimination method (`EliminationMethodCalculator`, `6af46f14a27d8d1d4e990618`): 2×2 systems; auto/manual eliminate x|y; unique/infinite/none; SVG graph; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Discriminant Calculator
 
 Discriminant (`DiscriminantCalculator`, `6af46f14a27d8d1d4e990617`): D=b²−4ac; roots/vertex/axis modes; complex roots; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 
