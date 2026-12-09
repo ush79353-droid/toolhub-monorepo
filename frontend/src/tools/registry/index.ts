@@ -12857,6 +12857,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  DivisibilityTestCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/divisibility-test/DivisibilityTestCalculator'
+    ).then((mod) => ({
+      default: mod.DivisibilityTestCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,

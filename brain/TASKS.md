@@ -1,4 +1,5 @@
 
+- [x] **Divisibility Test Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e990535`, indexable false). Single/multiple/custom; digit rules; pillar null.
 - [x] **Digital Root Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e99044e`, indexable false). BigInt digit-sum + mod-9; pillar Root Calculator.
 - [x] **Decimal Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e990437`, indexable false). Decimal-safe arithmetic + convert; pillar preserved.
 - [x] **Cube Root Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e99046d`, indexable false). ∛x; pillar Cube Calculator.
