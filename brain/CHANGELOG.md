@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Graphing Quadratic Inequalities Calculator
+﻿## 2026-12-09 — Hyperbolic Functions Calculator
+
+Hyperbolic functions (`HyperbolicFunctionsCalculator`, `6af46f14a27d8d1d4e990620`): sinh…csch + inverses; domains; precision; SVG graphs; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Graphing Quadratic Inequalities Calculator
 
 Graphing quadratic inequalities (`GraphingQuadraticInequalitiesCalculator`, `6af46f14a27d8d1d4e99061f`): ax²+bx+c ⊕ 0; Δ cases; SVG parabola + solution band; interval notation; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 

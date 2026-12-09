@@ -12650,6 +12650,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GraphingQuadraticInequalitiesCalculator,
     })),
   ),
+  HyperbolicFunctionsCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/hyperbolic-functions/HyperbolicFunctionsCalculator'
+    ).then((mod) => ({
+      default: mod.HyperbolicFunctionsCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,

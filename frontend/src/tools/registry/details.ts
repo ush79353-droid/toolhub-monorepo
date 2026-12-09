@@ -3366,6 +3366,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/graphing-inequalities-number-line/detail'),
   GraphingQuadraticInequalitiesCalculator: () =>
     import('@/tools/calculators/graphing-quadratic-inequalities/detail'),
+  HyperbolicFunctionsCalculator: () =>
+    import('@/tools/calculators/hyperbolic-functions/detail'),
   BaudRateCalculator: () =>
     import('@/tools/calculators/baud-rate/detail'),
   DataTransferCalculator: () =>

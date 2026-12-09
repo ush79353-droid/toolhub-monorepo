@@ -1,4 +1,5 @@
 
+- [x] **Hyperbolic Functions Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990620`, indexable false). sinh…csch + inverses; pillar null.
 - [x] **Graphing Quadratic Inequalities Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e99061f`, indexable false). Parabola + intervals; pillar null.
 - [x] **Graphing Inequalities on a Number Line Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e99061e`, indexable false). Number line + intervals; pillar null.
 - [x] **Gamma Function Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e99061c`, indexable false). Lanczos Γ real/complex + graphs; pillar null.
