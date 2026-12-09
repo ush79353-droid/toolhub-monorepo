@@ -1,4 +1,6 @@
-﻿> **2026-12-09 Adding and Subtracting Polynomials Calculator:** `/tools/adding-and-subtracting-polynomials-calculator` (`AddingAndSubtractingPolynomialsCalculator`, `6af46f14a27d8d1d4e99060e`) — add/subtract degrees 0–10; like-term combine; zero-poly → 0; tests pass; active + developed; **indexable false**; pillar null.
+﻿> **2026-12-09 Bessel Function Calculator:** `/tools/bessel-function-calculator` (`BesselFunctionCalculator`, `6af46f14a27d8d1d4e99060f`) — Jₙ/Yₙ real+complex series engine, derivatives, SVG graphs; tests pass; active + developed; **indexable false**; pillar null.
+
+> **2026-12-09 Adding and Subtracting Polynomials Calculator:** `/tools/adding-and-subtracting-polynomials-calculator` (`AddingAndSubtractingPolynomialsCalculator`, `6af46f14a27d8d1d4e99060e`) — add/subtract degrees 0–10; like-term combine; zero-poly → 0; tests pass; active + developed; **indexable false**; pillar null.
 
 > **2026-12-09 Slope Percentage Calculator:** `/tools/slope-percentage-calculator` (`SlopePercentageCalculator`, `6af46f13a27d8d1d4e9904e5`) — rise/run ↔ angle ↔ % with m/cm/mm/ft/in; lastEdited priority; vertical ±90° undefined; tests pass; active + developed; **indexable false**; pillar `6af451c9a27d8d1d4e98f9b3`.
 

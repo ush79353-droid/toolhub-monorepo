@@ -12526,6 +12526,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.Base64EncoderDecoder,
     })),
   ),
+  BesselFunctionCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/bessel-function/BesselFunctionCalculator'
+    ).then((mod) => ({
+      default: mod.BesselFunctionCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,

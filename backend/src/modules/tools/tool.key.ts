@@ -2034,6 +2034,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'BandwidthCalculator',
   'BandwidthDelayProductCalculator',
   'Base64EncoderDecoder',
+  'BesselFunctionCalculator',
   'BaudRateCalculator',
   'DataTransferCalculator',
   'DownloadTimeCalculator',

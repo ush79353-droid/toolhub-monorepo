@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Adding and Subtracting Polynomials Calculator
+﻿## 2026-12-09 — Bessel Function Calculator
+
+Bessel (`BesselFunctionCalculator`, `6af46f14a27d8d1d4e99060f`): pure-TS Jₙ/Yₙ for real and complex args (series + integer Y recurrence), derivatives via recurrence, SVG J/Y graphs; ADR-028 thin guide. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Adding and Subtracting Polynomials Calculator
 
 Adding/subtracting polynomials (`AddingAndSubtractingPolynomialsCalculator`, `6af46f14a27d8d1d4e99060e`): degrees 0–10, dynamic coeffs, like-term combine, zero-poly → 0; ADR-028 thin guide. Tests pass; active; **indexable false**; pillar null.
 
