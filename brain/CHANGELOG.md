@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Percentage Point Calculator
+﻿## 2026-12-09 — Percent Error Calculator
+
+Percent error (`PercentErrorCalculator`, `6af46f14a27d8d1d4e9906e9`): |TV−OV|/|TV|×100 with absolute/relative/signed error + complementary accuracy; zero true value undefined; ADR-028 thin guide. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Percentage Point Calculator
 
 Percentage point (`PercentagePointCalculator`, `6af46f13a27d8d1d4e990427`): PP = P₂−P₁ with relative % change, numeric value→%→PP, PP↔bps↔decimal; ADR-028 thin guide. Tests pass; active; **indexable false**.
 

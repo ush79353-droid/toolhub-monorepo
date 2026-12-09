@@ -1348,6 +1348,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PearlIndexCalculator',
   'PensionCalculator',
   'PercCalculator',
+  'PercentErrorCalculator',
   'PercentOffCalculator',
   'PercentageCalculator',
   'PercentageChangeCalculator',

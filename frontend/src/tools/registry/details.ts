@@ -2079,6 +2079,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   PensionCalculator: () =>
     import('@/tools/calculators/pension/detail'),
   PercCalculator: () => import('@/tools/calculators/perc/detail'),
+  PercentErrorCalculator: () =>
+    import('@/tools/calculators/percent-error/detail'),
   PercentOffCalculator: () =>
     import('@/tools/calculators/percent-off/detail'),
   PercentageCalculator: () =>
