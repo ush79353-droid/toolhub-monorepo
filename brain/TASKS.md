@@ -1,4 +1,5 @@
 
+- [x] **Time Percentage Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e990429`, indexable false). Duration share % with unit conversion.
 - [x] **Percent Error Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e9906e9`, indexable false). |TV−OV|/|TV|×100; pillar null.
 - [x] **Percentage Point Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e990427`, indexable false). PP vs relative %; numeric; bps.
 - [x] **Percentage of a Percentage Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e990526`, indexable false). % of % + % of value + successive changes.

@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Percent Error Calculator
+﻿## 2026-12-09 — Time Percentage Calculator
+
+Time percentage (`TimePercentageCalculator`, `6af46f13a27d8d1d4e990429`): (first÷second)×100 after converting both durations to seconds; mixed units; months=30d / years=365d convention; ADR-028 thin guide. Tests pass; active; **indexable false**.
+
+## 2026-12-09 — Percent Error Calculator
 
 Percent error (`PercentErrorCalculator`, `6af46f14a27d8d1d4e9906e9`): |TV−OV|/|TV|×100 with absolute/relative/signed error + complementary accuracy; zero true value undefined; ADR-028 thin guide. Tests pass; active; **indexable false**; pillar null.
 

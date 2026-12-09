@@ -1953,6 +1953,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'TimeDifferenceCalculator',
   'TimeDurationCalculator',
   'TimeInBetweenCalculator',
+  'TimePercentageCalculator',
   'TimeToDecimalCalculator',
   'TimeToHoursCalculator',
   'TimeUntilCalculator',

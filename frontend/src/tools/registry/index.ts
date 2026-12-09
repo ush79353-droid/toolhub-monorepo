@@ -11995,6 +11995,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.TimeInBetweenCalculator,
     })),
   ),
+  TimePercentageCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/time-percentage/TimePercentageCalculator'
+    ).then((mod) => ({
+      default: mod.TimePercentageCalculator,
+    })),
+  ),
   TimeToDecimalCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/time-to-decimal/TimeToDecimalCalculator'
