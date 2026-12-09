@@ -1,4 +1,6 @@
-﻿> **2026-12-09 Cubic Equation Calculator:** `/tools/cubic-equation-calculator` (`CubicEquationCalculator`, `6af46f14a27d8d1d4e990613`) — ax³+bx²+cx+d; Δ classify; trig/Cardano; residuals; tests pass; active + developed; **indexable false**; pillar null.
+﻿> **2026-12-09 Descartes' Rule of Signs Calculator:** `/tools/descartes-rule-of-signs-calculator` (`DescartesRuleOfSignsCalculator`, `6af46f14a27d8d1d4e990614`) — P(x)/P(−x) sign changes; ± possibilities; combinations; min non-real; tests pass; active + developed; **indexable false**; pillar null.
+
+> **2026-12-09 Cubic Equation Calculator:** `/tools/cubic-equation-calculator` (`CubicEquationCalculator`, `6af46f14a27d8d1d4e990613`) — ax³+bx²+cx+d; Δ classify; trig/Cardano; residuals; tests pass; active + developed; **indexable false**; pillar null.
 
 > **2026-12-09 Complex Root Calculator:** `/tools/complex-root-calculator` (`ComplexRootCalculator`, `6af46f13a27d8d1d4e99044d`) — nth roots Cartesian/polar; De Moivre list + plane circle; tests pass; active + developed; **indexable false**; pillar `6af451c5a27d8d1d4e98f998`.
 

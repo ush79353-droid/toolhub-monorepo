@@ -2041,6 +2041,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ComplexNumberCalculator',
   'ComplexRootCalculator',
   'CubicEquationCalculator',
+  'DescartesRuleOfSignsCalculator',
   'BaudRateCalculator',
   'DataTransferCalculator',
   'DownloadTimeCalculator',

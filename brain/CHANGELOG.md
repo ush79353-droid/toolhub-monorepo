@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Cubic Equation Calculator
+﻿## 2026-12-09 — Descartes' Rule of Signs Calculator
+
+Descartes’ rule (`DescartesRuleOfSignsCalculator`, `6af46f14a27d8d1d4e990614`): P(x)/P(−x) sign changes, ± possibilities, combinations, zero multiplicity, min non-real; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Cubic Equation Calculator
 
 Cubic equation (`CubicEquationCalculator`, `6af46f14a27d8d1d4e990613`): ax³+bx²+cx+d; depress + Δ; trig/Cardano roots; residuals; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 
