@@ -1,4 +1,6 @@
-﻿> **2026-12-09 Gamma Function Calculator:** `/tools/gamma-function-calculator` (`GammaFunctionCalculator`, `6af46f14a27d8d1d4e99061c`) — Lanczos Γ real/complex; poles; SVG graphs; tests pass; active + developed; **indexable false**; pillar null.
+﻿> **2026-12-09 Graphing Inequalities on a Number Line Calculator:** `/tools/graphing-inequalities-on-a-number-line-calculator` (`GraphingInequalitiesNumberLineCalculator`, `6af46f14a27d8d1d4e99061e`) — simple/compound; SVG number line; interval/set-builder; tests pass; active + developed; **indexable false**; pillar null.
+
+> **2026-12-09 Gamma Function Calculator:** `/tools/gamma-function-calculator` (`GammaFunctionCalculator`, `6af46f14a27d8d1d4e99061c`) — Lanczos Γ real/complex; poles; SVG graphs; tests pass; active + developed; **indexable false**; pillar null.
 
 > **2026-12-09 FOIL Calculator:** `/tools/foil-calculator` (`FoilCalculator`, `6af46f14a27d8d1d4e99061b`) — linear/general FOIL + reverse; tests pass; active + developed; **indexable false**; pillar null.
 

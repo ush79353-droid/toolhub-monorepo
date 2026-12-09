@@ -12636,6 +12636,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.GammaFunctionCalculator,
     })),
   ),
+  GraphingInequalitiesNumberLineCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/graphing-inequalities-number-line/GraphingInequalitiesNumberLineCalculator'
+    ).then((mod) => ({
+      default: mod.GraphingInequalitiesNumberLineCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,

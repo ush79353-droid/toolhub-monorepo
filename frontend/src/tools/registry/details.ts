@@ -3362,6 +3362,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   FoilCalculator: () => import('@/tools/calculators/foil/detail'),
   GammaFunctionCalculator: () =>
     import('@/tools/calculators/gamma-function/detail'),
+  GraphingInequalitiesNumberLineCalculator: () =>
+    import('@/tools/calculators/graphing-inequalities-number-line/detail'),
   BaudRateCalculator: () =>
     import('@/tools/calculators/baud-rate/detail'),
   DataTransferCalculator: () =>

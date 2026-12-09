@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Gamma Function Calculator
+﻿## 2026-12-09 — Graphing Inequalities on a Number Line Calculator
+
+Graphing inequalities (`GraphingInequalitiesNumberLineCalculator`, `6af46f14a27d8d1d4e99061e`): simple/compound AND/OR; sign flip; SVG number line; interval/set-builder; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Gamma Function Calculator
 
 Gamma (`GammaFunctionCalculator`, `6af46f14a27d8d1d4e99061c`): Lanczos real/complex Γ; poles; precision; SVG graphs; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 
