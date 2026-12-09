@@ -12600,6 +12600,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.FloatingPointCalculator,
     })),
   ),
+  FractionToPercentCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/fraction-to-percent/FractionToPercentCalculator'
+    ).then((mod) => ({
+      default: mod.FractionToPercentCalculator,
+    })),
+  ),
   GothicFontGenerator: lazyTool(() =>
     import(
       '@/tools/calculators/gothic-font/GothicFontGenerator'

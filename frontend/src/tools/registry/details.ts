@@ -3350,6 +3350,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   EdpiCalculator: () => import('@/tools/calculators/edpi/detail'),
   FloatingPointCalculator: () =>
     import('@/tools/calculators/floating-point/detail'),
+  FractionToPercentCalculator: () =>
+    import('@/tools/calculators/fraction-to-percent/detail'),
   GothicFontGenerator: () =>
     import('@/tools/calculators/gothic-font/detail'),
   GsdCalculator: () => import('@/tools/calculators/gsd/detail'),

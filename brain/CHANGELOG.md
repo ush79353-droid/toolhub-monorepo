@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Average Percentage Calculator
+﻿## 2026-12-09 — Fraction to Percent Calculator
+
+Fraction to percent (`FractionToPercentCalculator`, `6af46f12a27d8d1d4e9903f4`): dual cards for fraction→% and %→fraction with GCD simplification, decimal equivalents, steps, precision 0–4. ADR-028 thin guide. Tests pass; active; **indexable false**.
+
+## 2026-12-09 — Average Percentage Calculator
 
 Average percentage (`AveragePercentageCalculator`, `6af46f13a27d8d1d4e990421`): simple + weighted averages with dynamic rows, decimal precision, optional >100% range, breakdown + ADR-028 thin guide. Weighted example corrected to 78% (not 77). Tests pass; active; **indexable false**.
 
