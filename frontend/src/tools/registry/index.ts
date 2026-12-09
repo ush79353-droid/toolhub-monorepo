@@ -12907,6 +12907,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.FloorDivisionCalculator,
     })),
   ),
+  FloorFunctionCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/floor-function/FloorFunctionCalculator'
+    ).then((mod) => ({
+      default: mod.FloorFunctionCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,

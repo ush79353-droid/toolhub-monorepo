@@ -3444,6 +3444,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/fermats-little-theorem/detail'),
   FloorDivisionCalculator: () =>
     import('@/tools/calculators/floor-division/detail'),
+  FloorFunctionCalculator: () =>
+    import('@/tools/calculators/floor-function/detail'),
   BaudRateCalculator: () =>
     import('@/tools/calculators/baud-rate/detail'),
   DataTransferCalculator: () =>

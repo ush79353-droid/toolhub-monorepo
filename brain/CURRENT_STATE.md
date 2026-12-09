@@ -1,4 +1,6 @@
-﻿> **2026-12-09 Floor Division Calculator:** `/tools/floor-division-calculator` (`FloorDivisionCalculator`, `6af46f13a27d8d1d4e9904b6`) — BigInt ⌊a/b⌋ + floor remainder; scaled decimals; trunc≠floor for negatives; tests pass; active + developed; **indexable false**; pillar `6af451c7a27d8d1d4e98f9aa`.
+﻿> **2026-12-09 Floor Function Calculator:** `/tools/floor-function-calculator` (`FloorFunctionCalculator`, `6af46f13a27d8d1d4e99053a`) — Math.floor ⌊x⌋; staircase SVG (closed left/open right); ceiling compare; tests pass; active + developed; **indexable false**; pillar null.
+
+> **2026-12-09 Floor Division Calculator:** `/tools/floor-division-calculator` (`FloorDivisionCalculator`, `6af46f13a27d8d1d4e9904b6`) — BigInt ⌊a/b⌋ + floor remainder; scaled decimals; trunc≠floor for negatives; tests pass; active + developed; **indexable false**; pillar `6af451c7a27d8d1d4e98f9aa`.
 
 > **2026-12-09 Fermat's Little Theorem Calculator:** `/tools/fermats-little-theorem-calculator` (`FermatsLittleTheoremCalculator`, `6af46f13a27d8d1d4e990539`) — BigInt modpow a^(p−1) mod p; prime+gcd checks; general form when non-coprime; inverse a^(p−2); tests pass; active + developed; **indexable false**; pillar null.
 
