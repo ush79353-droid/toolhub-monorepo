@@ -2075,6 +2075,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'AdditionCalculator',
   'AssociativePropertyCalculator',
   'AverageCalculator',
+  'CeilingFunctionCalculator',
   'BaudRateCalculator',
   'DataTransferCalculator',
   'DownloadTimeCalculator',

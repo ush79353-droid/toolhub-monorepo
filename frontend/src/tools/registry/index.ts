@@ -12805,6 +12805,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AverageCalculator,
     })),
   ),
+  CeilingFunctionCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/ceiling-function/CeilingFunctionCalculator'
+    ).then((mod) => ({
+      default: mod.CeilingFunctionCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,

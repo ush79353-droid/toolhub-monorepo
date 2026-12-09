@@ -1,4 +1,5 @@
 
+- [x] **Ceiling Function Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e99052f`, indexable false). ⌈x⌉ + staircase graph; pillar null.
 - [x] **Average Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e99052b`, indexable false). Arithmetic mean; pillar null.
 - [x] **Associative Property Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e99052a`, indexable false). +/× LHS=RHS; pillar null.
 - [x] **Addition Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e9904ec`, indexable false). A+B decimal-safe; pillar Math & Statistics.
