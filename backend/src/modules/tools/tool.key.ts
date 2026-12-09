@@ -2066,6 +2066,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'RationalZerosCalculator',
   'SquareOfBinomialCalculator',
   'SubsetCalculator',
+  'SubstitutionMethodCalculator',
   'BaudRateCalculator',
   'DataTransferCalculator',
   'DownloadTimeCalculator',

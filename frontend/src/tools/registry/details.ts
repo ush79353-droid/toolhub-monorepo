@@ -3394,6 +3394,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/square-of-a-binomial/detail'),
   SubsetCalculator: () =>
     import('@/tools/calculators/subset/detail'),
+  SubstitutionMethodCalculator: () =>
+    import('@/tools/calculators/substitution-method/detail'),
   BaudRateCalculator: () =>
     import('@/tools/calculators/baud-rate/detail'),
   DataTransferCalculator: () =>
