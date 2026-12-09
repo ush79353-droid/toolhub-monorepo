@@ -1,4 +1,6 @@
-﻿> **2026-12-09 Complex Number Calculator:** `/tools/complex-number-calculator` (`ComplexNumberCalculator`, `6af46f13a27d8d1d4e99045f`) — ±×÷/power + |z|/arg/conj/1/z/√/exp/Ln; precision; polar; tests pass; active + developed; **indexable false**; pillar `6af451c5a27d8d1d4e98f99b`.
+﻿> **2026-12-09 Complex Root Calculator:** `/tools/complex-root-calculator` (`ComplexRootCalculator`, `6af46f13a27d8d1d4e99044d`) — nth roots Cartesian/polar; De Moivre list + plane circle; tests pass; active + developed; **indexable false**; pillar `6af451c5a27d8d1d4e98f998`.
+
+> **2026-12-09 Complex Number Calculator:** `/tools/complex-number-calculator` (`ComplexNumberCalculator`, `6af46f13a27d8d1d4e99045f`) — ±×÷/power + |z|/arg/conj/1/z/√/exp/Ln; precision; polar; tests pass; active + developed; **indexable false**; pillar `6af451c5a27d8d1d4e98f99b`.
 
 > **2026-12-09 Complex Conjugate Calculator:** `/tools/complex-conjugate-calculator` (`ComplexConjugateCalculator`, `6af46f14a27d8d1d4e990612`) — a+bi → a−bi; plane reflection; sum/diff/product/|z|; tests pass; active + developed; **indexable false**; pillar null.
 

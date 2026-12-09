@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Complex Number Calculator
+﻿## 2026-12-09 — Complex Root Calculator
+
+Complex nth roots (`ComplexRootCalculator`, `6af46f13a27d8d1d4e99044d`): Cartesian/polar in/out, De Moivre w_k, plane circle, precision; ADR-028 thin. Tests pass; active; **indexable false**; pillar `6af451c5a27d8d1d4e98f998`.
+
+## 2026-12-09 — Complex Number Calculator
 
 Complex number ops (`ComplexNumberCalculator`, `6af46f13a27d8d1d4e99045f`): ±×÷, power, |z|, arg, conjugate, reciprocal, √, exp, Ln; precision 0–6; deg/rad; ADR-028 thin. Tests pass; active; **indexable false**; pillar `6af451c5a27d8d1d4e98f99b`.
 
