@@ -8231,6 +8231,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.RealtorCommissionVatCalculator,
     })),
   ),
+  RelativeChangeCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/relative-change/RelativeChangeCalculator'
+    ).then((mod) => ({
+      default: mod.RelativeChangeCalculator,
+    })),
+  ),
   RelativeStrengthIndexCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/relative-strength-index/RelativeStrengthIndexCalculator'

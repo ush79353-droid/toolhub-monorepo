@@ -2180,6 +2180,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/real-rate-of-return/detail'),
   RealtorCommissionVatCalculator: () =>
     import('@/tools/calculators/realtor-commission-vat/detail'),
+  RelativeChangeCalculator: () =>
+    import('@/tools/calculators/relative-change/detail'),
   RelativeStrengthIndexCalculator: () =>
     import('@/tools/calculators/relative-strength-index/detail'),
   ReserveRatioCalculator: () =>

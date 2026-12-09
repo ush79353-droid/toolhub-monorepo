@@ -1403,6 +1403,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'RealGdpCalculator',
   'RealRateOfReturnCalculator',
   'RealtorCommissionVatCalculator',
+  'RelativeChangeCalculator',
   'RelativeStrengthIndexCalculator',
   'ReserveRatioCalculator',
   'ResidualIncomeCalculator',

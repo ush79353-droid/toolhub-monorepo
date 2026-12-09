@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Percent to Goal Calculator
+﻿## 2026-12-09 — Relative Change Calculator
+
+Relative change (`RelativeChangeCalculator`, `6af46f14a27d8d1d4e9906eb`): (final−initial)/|initial| with percentage form and signed direction; zero initial undefined; ADR-028 thin guide. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Percent to Goal Calculator
 
 Percent to goal (`PercentToGoalCalculator`, `6af46f14a27d8d1d4e9906ea`): (progress÷goal)×100 with remaining amount/% and capped visual progress bar; over-goal allowed; ADR-028 thin guide. Tests pass; active; **indexable false**; pillar null.
 
