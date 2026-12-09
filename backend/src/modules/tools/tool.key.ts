@@ -2068,6 +2068,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'SubsetCalculator',
   'SubstitutionMethodCalculator',
   'SystemOfEquationsCalculator',
+  'UnionAndIntersectionCalculator',
   'BaudRateCalculator',
   'DataTransferCalculator',
   'DownloadTimeCalculator',

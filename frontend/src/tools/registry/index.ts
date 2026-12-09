@@ -12760,6 +12760,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SystemOfEquationsCalculator,
     })),
   ),
+  UnionAndIntersectionCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/union-and-intersection/UnionIntersectionCalculator'
+    ).then((mod) => ({
+      default: mod.UnionIntersectionCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,

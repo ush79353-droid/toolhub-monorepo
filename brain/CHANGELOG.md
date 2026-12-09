@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — System of Equations Calculator
+﻿## 2026-12-09 — Union and Intersection Calculator
+
+Union and intersection (`UnionAndIntersectionCalculator`, `6af46f14a27d8d1d4e990632`): ∪∩−△ᶜ; multi-set union/intersection; universal complement; SVG Venn; cardinality/inclusion–exclusion; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — System of Equations Calculator
 
 System of equations (`SystemOfEquationsCalculator`, `6af46f14a27d8d1d4e990630`): 2×2/3×3; auto/substitution/elimination/matrix/Gaussian; D/rank classification; SVG graph; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 

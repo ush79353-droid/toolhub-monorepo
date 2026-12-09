@@ -1,4 +1,6 @@
-﻿> **2026-12-09 System of Equations Calculator:** `/tools/system-of-equations-calculator` (`SystemOfEquationsCalculator`, `6af46f14a27d8d1d4e990630`) — 2×2/3×3; auto/sub/elim/matrix/Gaussian; graph; tests pass; active + developed; **indexable false**; pillar null.
+﻿> **2026-12-09 Union and Intersection Calculator:** `/tools/union-and-intersection-calculator` (`UnionAndIntersectionCalculator`, `6af46f14a27d8d1d4e990632`) — ∪∩−△ᶜ; multi-set; U complement; Venn; cardinality; tests pass; active + developed; **indexable false**; pillar null.
+
+> **2026-12-09 System of Equations Calculator:** `/tools/system-of-equations-calculator` (`SystemOfEquationsCalculator`, `6af46f14a27d8d1d4e990630`) — 2×2/3×3; auto/sub/elim/matrix/Gaussian; graph; tests pass; active + developed; **indexable false**; pillar null.
 
 > **2026-12-09 Substitution Method Calculator:** `/tools/substitution-method-calculator` (`SubstitutionMethodCalculator`, `6af46f14a27d8d1d4e99062f`) — isolate/substitute 2×2; unique/infinite/none; verify; tests pass; active + developed; **indexable false**; pillar null.
 

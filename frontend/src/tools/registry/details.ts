@@ -3398,6 +3398,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/substitution-method/detail'),
   SystemOfEquationsCalculator: () =>
     import('@/tools/calculators/system-of-equations/detail'),
+  UnionAndIntersectionCalculator: () =>
+    import('@/tools/calculators/union-and-intersection/detail'),
   BaudRateCalculator: () =>
     import('@/tools/calculators/baud-rate/detail'),
   DataTransferCalculator: () =>
