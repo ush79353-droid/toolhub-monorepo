@@ -2060,6 +2060,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'MultiplyingPolynomialsCalculator',
   'PerfectSquareTrinomialCalculator',
   'PolynomialDivisionCalculator',
+  'PowerSetCalculator',
   'BaudRateCalculator',
   'DataTransferCalculator',
   'DownloadTimeCalculator',

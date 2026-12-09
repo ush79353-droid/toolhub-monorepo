@@ -12706,6 +12706,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PolynomialDivisionCalculator,
     })),
   ),
+  PowerSetCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/power-set/PowerSetCalculator'
+    ).then((mod) => ({
+      default: mod.PowerSetCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,

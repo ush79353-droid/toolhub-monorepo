@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Polynomial Division Calculator
+﻿## 2026-12-09 — Power Set Calculator
+
+Power set (`PowerSetCalculator`, `6af46f14a27d8d1d4e990629`): comma parse + dedupe; bitmask 𝒫(A) ≤10; |𝒫|=2ⁿ; size groups; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Polynomial Division Calculator
 
 Polynomial division (`PolynomialDivisionCalculator`, `6af46f13a27d8d1d4e9904b8`): text parse P÷D; long + synthetic; Q/R + P=DQ+R verify; ADR-028 thin. Tests pass; active; **indexable false**; pillar Division Calculator.
 
