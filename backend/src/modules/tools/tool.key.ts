@@ -2072,6 +2072,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'AbsoluteChangeCalculator',
   'AbsoluteValueCalculator',
   'AddingSubtractingFractionsCalculator',
+  'AdditionCalculator',
   'BaudRateCalculator',
   'DataTransferCalculator',
   'DownloadTimeCalculator',

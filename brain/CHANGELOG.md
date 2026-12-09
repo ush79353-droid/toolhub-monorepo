@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Adding and Subtracting Fractions Calculator
+﻿## 2026-12-09 — Addition Calculator
+
+Addition (`AdditionCalculator`, `6af46f13a27d8d1d4e9904ec`): A+B=C; scaled-integer decimal-safe sums (0.1+0.2=0.3); ADR-028 thin. Tests pass; active; **indexable false**; pillar Math & Statistics (`6af451c9a27d8d1d4e98f9b5`).
+
+## 2026-12-09 — Adding and Subtracting Fractions Calculator
 
 Adding/subtracting fractions (`AddingSubtractingFractionsCalculator`, `6af46f12a27d8d1d4e9903ee`): ± simple/mixed; LCD/LCM + GCD simplify; steps; ADR-028 thin. Tests pass; active; **indexable false**; pillar Fraction Calculator (`6af451c3a27d8d1d4e98f98e`).
 

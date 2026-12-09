@@ -1,4 +1,5 @@
 
+- [x] **Addition Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e9904ec`, indexable false). A+B decimal-safe; pillar Math & Statistics.
 - [x] **Adding and Subtracting Fractions Calculator:** UI + engine/tests + registry + Mongo (`6af46f12a27d8d1d4e9903ee`, indexable false). ± LCD/GCD; pillar Fraction Calculator.
 - [x] **Absolute Value Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e990528`, indexable false). |x| + V-graphs; pillar null.
 - [x] **Absolute Change Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e990527`, indexable false). X=b−a signed; pillar null.
