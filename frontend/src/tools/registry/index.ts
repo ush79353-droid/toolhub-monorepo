@@ -12713,6 +12713,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PowerSetCalculator,
     })),
   ),
+  QuadraticFormulaCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/quadratic-formula/QuadraticFormulaCalculator'
+    ).then((mod) => ({
+      default: mod.QuadraticFormulaCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,

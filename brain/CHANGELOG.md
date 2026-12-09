@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Power Set Calculator
+﻿## 2026-12-09 — Quadratic Formula Calculator
+
+Quadratic formula (`QuadraticFormulaCalculator`, `6af46f14a27d8d1d4e99062a`): standard/vertex/factored; Δ; exact/approx roots; SVG parabola; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Power Set Calculator
 
 Power set (`PowerSetCalculator`, `6af46f14a27d8d1d4e990629`): comma parse + dedupe; bitmask 𝒫(A) ≤10; |𝒫|=2ⁿ; size groups; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 

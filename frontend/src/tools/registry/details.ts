@@ -3384,6 +3384,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/polynomial-division/detail'),
   PowerSetCalculator: () =>
     import('@/tools/calculators/power-set/detail'),
+  QuadraticFormulaCalculator: () =>
+    import('@/tools/calculators/quadratic-formula/detail'),
   BaudRateCalculator: () =>
     import('@/tools/calculators/baud-rate/detail'),
   DataTransferCalculator: () =>

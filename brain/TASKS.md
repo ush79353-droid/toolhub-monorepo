@@ -1,4 +1,5 @@
 
+- [x] **Quadratic Formula Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e99062a`, indexable false). Δ + graph; pillar null.
 - [x] **Power Set Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990629`, indexable false). 𝒫(A) ≤10; pillar null.
 - [x] **Polynomial Division Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e9904b8`, indexable false). Long/synthetic; pillar Division Calculator.
 - [x] **Perfect Square Trinomial Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990628`, indexable false). D=0 detect + factor; pillar null.
