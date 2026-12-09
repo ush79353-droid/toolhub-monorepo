@@ -1,4 +1,5 @@
 
+- [x] **Binomial Coefficient Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990610`, indexable false). n choose k BigInt; pillar null.
 - [x] **Bessel Function Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e99060f`, indexable false). Jₙ/Yₙ + derivatives + graphs; pillar null.
 - [x] **Adding and Subtracting Polynomials Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e99060e`, indexable false). Add/subtract degrees 0–10; pillar null.
 - [x] **Slope Percentage Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e9904e5`, indexable false). Rise/run/angle/% + length units; pillar Slope Calculator.

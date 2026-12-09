@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Bessel Function Calculator
+﻿## 2026-12-09 — Binomial Coefficient Calculator
+
+Binomial coefficient (`BinomialCoefficientCalculator`, `6af46f14a27d8d1d4e990610`): BigInt multiplicative n choose k; k>n → 0; Pascal/theorem guide; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Bessel Function Calculator
 
 Bessel (`BesselFunctionCalculator`, `6af46f14a27d8d1d4e99060f`): pure-TS Jₙ/Yₙ for real and complex args (series + integer Y recurrence), derivatives via recurrence, SVG J/Y graphs; ADR-028 thin guide. Tests pass; active; **indexable false**; pillar null.
 

@@ -1,4 +1,6 @@
-﻿> **2026-12-09 Bessel Function Calculator:** `/tools/bessel-function-calculator` (`BesselFunctionCalculator`, `6af46f14a27d8d1d4e99060f`) — Jₙ/Yₙ real+complex series engine, derivatives, SVG graphs; tests pass; active + developed; **indexable false**; pillar null.
+﻿> **2026-12-09 Binomial Coefficient Calculator:** `/tools/binomial-coefficient-calculator` (`BinomialCoefficientCalculator`, `6af46f14a27d8d1d4e990610`) — n choose k BigInt multiplicative; k>n → 0; tests pass; active + developed; **indexable false**; pillar null.
+
+> **2026-12-09 Bessel Function Calculator:** `/tools/bessel-function-calculator` (`BesselFunctionCalculator`, `6af46f14a27d8d1d4e99060f`) — Jₙ/Yₙ real+complex series engine, derivatives, SVG graphs; tests pass; active + developed; **indexable false**; pillar null.
 
 > **2026-12-09 Adding and Subtracting Polynomials Calculator:** `/tools/adding-and-subtracting-polynomials-calculator` (`AddingAndSubtractingPolynomialsCalculator`, `6af46f14a27d8d1d4e99060e`) — add/subtract degrees 0–10; like-term combine; zero-poly → 0; tests pass; active + developed; **indexable false**; pillar null.
 
