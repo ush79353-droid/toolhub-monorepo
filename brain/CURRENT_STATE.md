@@ -1,4 +1,6 @@
-﻿> **2026-12-09 Complex Conjugate Calculator:** `/tools/complex-conjugate-calculator` (`ComplexConjugateCalculator`, `6af46f14a27d8d1d4e990612`) — a+bi → a−bi; plane reflection; sum/diff/product/|z|; tests pass; active + developed; **indexable false**; pillar null.
+﻿> **2026-12-09 Complex Number Calculator:** `/tools/complex-number-calculator` (`ComplexNumberCalculator`, `6af46f13a27d8d1d4e99045f`) — ±×÷/power + |z|/arg/conj/1/z/√/exp/Ln; precision; polar; tests pass; active + developed; **indexable false**; pillar `6af451c5a27d8d1d4e98f99b`.
+
+> **2026-12-09 Complex Conjugate Calculator:** `/tools/complex-conjugate-calculator` (`ComplexConjugateCalculator`, `6af46f14a27d8d1d4e990612`) — a+bi → a−bi; plane reflection; sum/diff/product/|z|; tests pass; active + developed; **indexable false**; pillar null.
 
 > **2026-12-09 Completing the Square Calculator:** `/tools/completing-the-square-calculator` (`CompletingTheSquareCalculator`, `6af46f13a27d8d1d4e9904b0`) — ax²+bx+c via perfect square; D classify; complex mode; vertex; tests pass; active + developed; **indexable false**; pillar `6af451c7a27d8d1d4e98f9a9`.
 

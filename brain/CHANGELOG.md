@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Complex Conjugate Calculator
+﻿## 2026-12-09 — Complex Number Calculator
+
+Complex number ops (`ComplexNumberCalculator`, `6af46f13a27d8d1d4e99045f`): ±×÷, power, |z|, arg, conjugate, reciprocal, √, exp, Ln; precision 0–6; deg/rad; ADR-028 thin. Tests pass; active; **indexable false**; pillar `6af451c5a27d8d1d4e98f99b`.
+
+## 2026-12-09 — Complex Conjugate Calculator
 
 Complex conjugate (`ComplexConjugateCalculator`, `6af46f14a27d8d1d4e990612`): a+bi → a−bi, plane reflection SVG, sum/diff/product/|z|; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 

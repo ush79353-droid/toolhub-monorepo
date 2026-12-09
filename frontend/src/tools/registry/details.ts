@@ -3339,6 +3339,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/completing-the-square/detail'),
   ComplexConjugateCalculator: () =>
     import('@/tools/calculators/complex-conjugate/detail'),
+  ComplexNumberCalculator: () =>
+    import('@/tools/calculators/complex-number/detail'),
   BaudRateCalculator: () =>
     import('@/tools/calculators/baud-rate/detail'),
   DataTransferCalculator: () =>
