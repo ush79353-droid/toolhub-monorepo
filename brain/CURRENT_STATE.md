@@ -1,4 +1,6 @@
-﻿> **2026-12-09 Quaternion Calculator:** `/tools/quaternion-calculator` (`QuaternionCalculator`, `6af46f14a27d8d1d4e99062b`) — add/mul/div/conj/norm/inv/dot; axis-angle; rotate; isometric viz; tests pass; active + developed; **indexable false**; pillar null.
+﻿> **2026-12-09 Rational Zeros Calculator:** `/tools/rational-zeros-calculator` (`RationalZerosCalculator`, `6af46f14a27d8d1d4e99062c`) — RRT ±p/q; exact BigInt verify; synthetic division + factor; degrees 2–10; tests pass; active + developed; **indexable false**; pillar null.
+
+> **2026-12-09 Quaternion Calculator:** `/tools/quaternion-calculator` (`QuaternionCalculator`, `6af46f14a27d8d1d4e99062b`) — add/mul/div/conj/norm/inv/dot; axis-angle; rotate; isometric viz; tests pass; active + developed; **indexable false**; pillar null.
 
 > **2026-12-09 Quadratic Formula Calculator:** `/tools/quadratic-formula-calculator` (`QuadraticFormulaCalculator`, `6af46f14a27d8d1d4e99062a`) — standard/vertex/factored; Δ + real/complex roots; exact/approx; SVG parabola; tests pass; active + developed; **indexable false**; pillar null.
 

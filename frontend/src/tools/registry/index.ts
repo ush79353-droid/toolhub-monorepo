@@ -12727,6 +12727,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.QuaternionCalculator,
     })),
   ),
+  RationalZerosCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/rational-zeros/RationalZerosCalculator'
+    ).then((mod) => ({
+      default: mod.RationalZerosCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,

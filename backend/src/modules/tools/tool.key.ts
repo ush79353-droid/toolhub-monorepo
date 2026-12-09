@@ -2063,6 +2063,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PowerSetCalculator',
   'QuadraticFormulaCalculator',
   'QuaternionCalculator',
+  'RationalZerosCalculator',
   'BaudRateCalculator',
   'DataTransferCalculator',
   'DownloadTimeCalculator',
