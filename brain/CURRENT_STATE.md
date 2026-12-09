@@ -1,4 +1,6 @@
-﻿> **2026-12-09 Descartes' Rule of Signs Calculator:** `/tools/descartes-rule-of-signs-calculator` (`DescartesRuleOfSignsCalculator`, `6af46f14a27d8d1d4e990614`) — P(x)/P(−x) sign changes; ± possibilities; combinations; min non-real; tests pass; active + developed; **indexable false**; pillar null.
+﻿> **2026-12-09 Diamond Problem Calculator:** `/tools/diamond-problem-calculator` (`DiamondProblemCalculator`, `6af46f14a27d8d1d4e990615`) — three modes; SVG diamond; product/sum/factors; D&lt;0 handled; tests pass; active + developed; **indexable false**; pillar null.
+
+> **2026-12-09 Descartes' Rule of Signs Calculator:** `/tools/descartes-rule-of-signs-calculator` (`DescartesRuleOfSignsCalculator`, `6af46f14a27d8d1d4e990614`) — P(x)/P(−x) sign changes; ± possibilities; combinations; min non-real; tests pass; active + developed; **indexable false**; pillar null.
 
 > **2026-12-09 Cubic Equation Calculator:** `/tools/cubic-equation-calculator` (`CubicEquationCalculator`, `6af46f14a27d8d1d4e990613`) — ax³+bx²+cx+d; Δ classify; trig/Cardano; residuals; tests pass; active + developed; **indexable false**; pillar null.
 

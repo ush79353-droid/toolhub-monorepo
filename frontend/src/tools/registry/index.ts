@@ -12582,6 +12582,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DescartesRuleOfSignsCalculator,
     })),
   ),
+  DiamondProblemCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/diamond-problem/DiamondProblemCalculator'
+    ).then((mod) => ({
+      default: mod.DiamondProblemCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,

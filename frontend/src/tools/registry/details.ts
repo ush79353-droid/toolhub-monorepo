@@ -3347,6 +3347,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/cubic-equation/detail'),
   DescartesRuleOfSignsCalculator: () =>
     import('@/tools/calculators/descartes-rule-of-signs/detail'),
+  DiamondProblemCalculator: () =>
+    import('@/tools/calculators/diamond-problem/detail'),
   BaudRateCalculator: () =>
     import('@/tools/calculators/baud-rate/detail'),
   DataTransferCalculator: () =>

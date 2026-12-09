@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Descartes' Rule of Signs Calculator
+﻿## 2026-12-09 — Diamond Problem Calculator
+
+Diamond problem (`DiamondProblemCalculator`, `6af46f14a27d8d1d4e990615`): three modes (two factors / one factor / product+sum), SVG diamond, quadratic D; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Descartes' Rule of Signs Calculator
 
 Descartes’ rule (`DescartesRuleOfSignsCalculator`, `6af46f14a27d8d1d4e990614`): P(x)/P(−x) sign changes, ± possibilities, combinations, zero multiplicity, min non-real; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 
