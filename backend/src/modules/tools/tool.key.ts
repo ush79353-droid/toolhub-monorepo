@@ -2058,6 +2058,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'InverseVariationCalculator',
   'MultiplyingBinomialsCalculator',
   'MultiplyingPolynomialsCalculator',
+  'PerfectSquareTrinomialCalculator',
   'BaudRateCalculator',
   'DataTransferCalculator',
   'DownloadTimeCalculator',

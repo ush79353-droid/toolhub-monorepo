@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Multiplying Polynomials Calculator
+﻿## 2026-12-09 — Perfect Square Trinomial Calculator
+
+Perfect square trinomial (`PerfectSquareTrinomialCalculator`, `6af46f14a27d8d1d4e990628`): a,b,c inputs; D=b²−4ac + a>0; factor (√a x + b/(2√a))²; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Multiplying Polynomials Calculator
 
 Multiplying polynomials (`MultiplyingPolynomialsCalculator`, `6af46f14a27d8d1d4e990627`): independent degrees 0–10; coefficient convolution; expand + combine like terms + step-by-step; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 

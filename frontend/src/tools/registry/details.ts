@@ -3378,6 +3378,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/multiplying-binomials/detail'),
   MultiplyingPolynomialsCalculator: () =>
     import('@/tools/calculators/multiplying-polynomials/detail'),
+  PerfectSquareTrinomialCalculator: () =>
+    import('@/tools/calculators/perfect-square-trinomial/detail'),
   BaudRateCalculator: () =>
     import('@/tools/calculators/baud-rate/detail'),
   DataTransferCalculator: () =>
