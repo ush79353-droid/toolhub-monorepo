@@ -1,4 +1,5 @@
 
+- [x] **Polynomial Division Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e9904b8`, indexable false). Long/synthetic; pillar Division Calculator.
 - [x] **Perfect Square Trinomial Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990628`, indexable false). D=0 detect + factor; pillar null.
 - [x] **Multiplying Polynomials Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990627`, indexable false). Degrees 0–10 convolution; pillar null.
 - [x] **Multiplying Binomials Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990626`, indexable false). FOIL expand; pillar null.

@@ -1,4 +1,6 @@
-﻿> **2026-12-09 Perfect Square Trinomial Calculator:** `/tools/perfect-square-trinomial-calculator` (`PerfectSquareTrinomialCalculator`, `6af46f14a27d8d1d4e990628`) — a,b,c; D=0 + a>0 detect; binomial square; steps; tests pass; active + developed; **indexable false**; pillar null.
+﻿> **2026-12-09 Polynomial Division Calculator:** `/tools/polynomial-division-calculator` (`PolynomialDivisionCalculator`, `6af46f13a27d8d1d4e9904b8`) — parse P/D; long + synthetic; Q/R + verify; tests pass; active + developed; **indexable false**; pillar Division Calculator (`6af451c7a27d8d1d4e98f9aa`).
+
+> **2026-12-09 Perfect Square Trinomial Calculator:** `/tools/perfect-square-trinomial-calculator` (`PerfectSquareTrinomialCalculator`, `6af46f14a27d8d1d4e990628`) — a,b,c; D=0 + a>0 detect; binomial square; steps; tests pass; active + developed; **indexable false**; pillar null.
 
 > **2026-12-09 Multiplying Polynomials Calculator:** `/tools/multiplying-polynomials-calculator` (`MultiplyingPolynomialsCalculator`, `6af46f14a27d8d1d4e990627`) — independent degrees 0–10; convolution multiply; expand + like terms + steps; tests pass; active + developed; **indexable false**; pillar null.
 

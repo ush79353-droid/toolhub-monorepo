@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Perfect Square Trinomial Calculator
+﻿## 2026-12-09 — Polynomial Division Calculator
+
+Polynomial division (`PolynomialDivisionCalculator`, `6af46f13a27d8d1d4e9904b8`): text parse P÷D; long + synthetic; Q/R + P=DQ+R verify; ADR-028 thin. Tests pass; active; **indexable false**; pillar Division Calculator.
+
+## 2026-12-09 — Perfect Square Trinomial Calculator
 
 Perfect square trinomial (`PerfectSquareTrinomialCalculator`, `6af46f14a27d8d1d4e990628`): a,b,c inputs; D=b²−4ac + a>0; factor (√a x + b/(2√a))²; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 
