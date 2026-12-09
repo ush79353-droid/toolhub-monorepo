@@ -2044,6 +2044,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DescartesRuleOfSignsCalculator',
   'DiamondProblemCalculator',
   'DirectVariationCalculator',
+  'DiscriminantCalculator',
   'BaudRateCalculator',
   'DataTransferCalculator',
   'DownloadTimeCalculator',

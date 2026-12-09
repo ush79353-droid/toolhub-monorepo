@@ -1,4 +1,6 @@
-﻿> **2026-12-09 Direct Variation Calculator:** `/tools/direct-variation-calculator` (`DirectVariationCalculator`, `6af46f14a27d8d1d4e990616`) — y=kx solve any missing; verify; SVG origin line; tests pass; active + developed; **indexable false**; pillar null.
+﻿> **2026-12-09 Discriminant Calculator:** `/tools/discriminant-calculator` (`DiscriminantCalculator`, `6af46f14a27d8d1d4e990617`) — D=b²−4ac; roots/vertex/axis modes; complex roots; tests pass; active + developed; **indexable false**; pillar null.
+
+> **2026-12-09 Direct Variation Calculator:** `/tools/direct-variation-calculator` (`DirectVariationCalculator`, `6af46f14a27d8d1d4e990616`) — y=kx solve any missing; verify; SVG origin line; tests pass; active + developed; **indexable false**; pillar null.
 
 > **2026-12-09 Diamond Problem Calculator:** `/tools/diamond-problem-calculator` (`DiamondProblemCalculator`, `6af46f14a27d8d1d4e990615`) — three modes; SVG diamond; product/sum/factors; D&lt;0 handled; tests pass; active + developed; **indexable false**; pillar null.
 

@@ -12596,6 +12596,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DirectVariationCalculator,
     })),
   ),
+  DiscriminantCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/discriminant/DiscriminantCalculator'
+    ).then((mod) => ({
+      default: mod.DiscriminantCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,
