@@ -1,4 +1,5 @@
 
+- [x] **Inverse Variation Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990624`, indexable false). y=k/x + hyperbola; pillar null.
 - [x] **Interval Notation Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990623`, indexable false). One/two-sided + compound; pillar null.
 - [x] **Inequality to Interval Notation Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990622`, indexable false). Bidirectional + number line; pillar null.
 - [x] **Hyperbolic Functions Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990620`, indexable false). sinh…csch + inverses; pillar null.

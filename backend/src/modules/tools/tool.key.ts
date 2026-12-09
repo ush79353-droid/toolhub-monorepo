@@ -2055,6 +2055,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'HyperbolicFunctionsCalculator',
   'InequalityToIntervalNotationCalculator',
   'IntervalNotationCalculator',
+  'InverseVariationCalculator',
   'BaudRateCalculator',
   'DataTransferCalculator',
   'DownloadTimeCalculator',

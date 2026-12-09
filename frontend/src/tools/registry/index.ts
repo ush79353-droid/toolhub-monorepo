@@ -12671,6 +12671,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.IntervalNotationCalculator,
     })),
   ),
+  InverseVariationCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/inverse-variation/InverseVariationCalculator'
+    ).then((mod) => ({
+      default: mod.InverseVariationCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,

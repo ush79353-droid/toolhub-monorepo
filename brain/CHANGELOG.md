@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Interval Notation Calculator
+﻿## 2026-12-09 — Inverse Variation Calculator
+
+Inverse variation (`InverseVariationCalculator`, `6af46f14a27d8d1d4e990624`): y=k/x; solve any missing; SVG hyperbola; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Interval Notation Calculator
 
 Interval notation (`IntervalNotationCalculator`, `6af46f14a27d8d1d4e990623`): one/two-sided + compound AND/OR; reverse; SVG number line; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 
