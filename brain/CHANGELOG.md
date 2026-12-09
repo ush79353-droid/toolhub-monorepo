@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Ceiling Function Calculator
+﻿## 2026-12-09 — Chinese Remainder Theorem Calculator
+
+CRT (`ChineseRemainderTheoremCalculator`, `6af46f13a27d8d1d4e990530`): classical + generalized BigInt CRT; 2–10 congruences; steps + verify; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Ceiling Function Calculator
 
 Ceiling (`CeilingFunctionCalculator`, `6af46f13a27d8d1d4e99052f`): ⌈x⌉ via Math.ceil; steps + SVG staircase (open/closed endpoints); ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 

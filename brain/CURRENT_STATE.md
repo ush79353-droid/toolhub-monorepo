@@ -1,4 +1,6 @@
-﻿> **2026-12-09 Ceiling Function Calculator:** `/tools/ceiling-function-calculator` (`CeilingFunctionCalculator`, `6af46f13a27d8d1d4e99052f`) — ⌈x⌉ Math.ceil; steps + staircase graph; tests pass; active + developed; **indexable false**; pillar null.
+﻿> **2026-12-09 Chinese Remainder Theorem Calculator:** `/tools/chinese-remainder-theorem-calculator` (`ChineseRemainderTheoremCalculator`, `6af46f13a27d8d1d4e990530`) — classical + generalized BigInt CRT; 2–10 congruences; tests pass; active + developed; **indexable false**; pillar null.
+
+> **2026-12-09 Ceiling Function Calculator:** `/tools/ceiling-function-calculator` (`CeilingFunctionCalculator`, `6af46f13a27d8d1d4e99052f`) — ⌈x⌉ Math.ceil; steps + staircase graph; tests pass; active + developed; **indexable false**; pillar null.
 
 > **2026-12-09 Average Calculator:** `/tools/average-calculator` (`AverageCalculator`, `6af46f13a27d8d1d4e99052b`) — arithmetic mean; multi-separator parse; sum/count/min/max; tests pass; active + developed; **indexable false**; pillar null.
 

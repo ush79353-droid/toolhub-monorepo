@@ -1,4 +1,5 @@
 
+- [x] **Chinese Remainder Theorem Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e990530`, indexable false). Classical + generalized CRT; pillar null.
 - [x] **Ceiling Function Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e99052f`, indexable false). ⌈x⌉ + staircase graph; pillar null.
 - [x] **Average Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e99052b`, indexable false). Arithmetic mean; pillar null.
 - [x] **Associative Property Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e99052a`, indexable false). +/× LHS=RHS; pillar null.

@@ -12812,6 +12812,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CeilingFunctionCalculator,
     })),
   ),
+  ChineseRemainderTheoremCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/chinese-remainder-theorem/ChineseRemainderTheoremCalculator'
+    ).then((mod) => ({
+      default: mod.ChineseRemainderTheoremCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,
