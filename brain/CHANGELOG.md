@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Percentage Calculator
+﻿## 2026-12-09 — Percentage Change Calculator
+
+Percentage change (`PercentageChangeCalculator`, `6af46f13a27d8d1d4e990422`): (V₂−V₁)/V₁×100 with increase/decrease/difference/reverse/final modes; zero-base undefined; ADR-028 thin guide. Tests pass; active; **indexable false**.
+
+## 2026-12-09 — Percentage Calculator
 
 Percentage (`PercentageCalculator`, `6af46f13a27d8d1d4e990420`): 12 modes — % of, proportion, reverse base, increase/decrease/change, difference, points, after/before discount, reverse ±%; precision 0–4; ADR-028 thin guide. Tests pass; active; **indexable false**.
 

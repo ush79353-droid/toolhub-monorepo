@@ -2083,6 +2083,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/percent-off/detail'),
   PercentageCalculator: () =>
     import('@/tools/calculators/percentage/detail'),
+  PercentageChangeCalculator: () =>
+    import('@/tools/calculators/percentage-change/detail'),
   PercentageDiscountCalculator: () =>
     import('@/tools/calculators/percentage-discount/detail'),
   PercentageReturnCalculator: () =>
