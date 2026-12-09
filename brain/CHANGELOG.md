@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Union and Intersection Calculator
+﻿## 2026-12-09 — Absolute Change Calculator
+
+Absolute change (`AbsoluteChangeCalculator`, `6af46f13a27d8d1d4e990527`): X=b−a signed difference; direction + magnitude |X|; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Union and Intersection Calculator
 
 Union and intersection (`UnionAndIntersectionCalculator`, `6af46f14a27d8d1d4e990632`): ∪∩−△ᶜ; multi-set union/intersection; universal complement; SVG Venn; cardinality/inclusion–exclusion; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 

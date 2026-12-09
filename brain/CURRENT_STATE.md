@@ -1,4 +1,6 @@
-﻿> **2026-12-09 Union and Intersection Calculator:** `/tools/union-and-intersection-calculator` (`UnionAndIntersectionCalculator`, `6af46f14a27d8d1d4e990632`) — ∪∩−△ᶜ; multi-set; U complement; Venn; cardinality; tests pass; active + developed; **indexable false**; pillar null.
+﻿> **2026-12-09 Absolute Change Calculator:** `/tools/absolute-change-calculator` (`AbsoluteChangeCalculator`, `6af46f13a27d8d1d4e990527`) — X=b−a signed; direction + |X|; tests pass; active + developed; **indexable false**; pillar null.
+
+> **2026-12-09 Union and Intersection Calculator:** `/tools/union-and-intersection-calculator` (`UnionAndIntersectionCalculator`, `6af46f14a27d8d1d4e990632`) — ∪∩−△ᶜ; multi-set; U complement; Venn; cardinality; tests pass; active + developed; **indexable false**; pillar null.
 
 > **2026-12-09 System of Equations Calculator:** `/tools/system-of-equations-calculator` (`SystemOfEquationsCalculator`, `6af46f14a27d8d1d4e990630`) — 2×2/3×3; auto/sub/elim/matrix/Gaussian; graph; tests pass; active + developed; **indexable false**; pillar null.
 
