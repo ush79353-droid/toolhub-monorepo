@@ -1,4 +1,6 @@
-﻿> **2026-12-09 Compatible Numbers Calculator:** `/tools/compatible-numbers-calculator` (`CompatibleNumbersCalculator`, `6af46f13a27d8d1d4e990531`) — +/−/×/÷ compatible pairs; estimate vs exact; tests pass; active + developed; **indexable false**; pillar null.
+﻿> **2026-12-09 Consecutive Integers Calculator:** `/tools/consecutive-integers-calculator` (`ConsecutiveIntegersCalculator`, `6af46f13a27d8d1d4e990532`) — consecutive/even/odd; sum & from-sum; count range; tests pass; active + developed; **indexable false**; pillar null.
+
+> **2026-12-09 Compatible Numbers Calculator:** `/tools/compatible-numbers-calculator` (`CompatibleNumbersCalculator`, `6af46f13a27d8d1d4e990531`) — +/−/×/÷ compatible pairs; estimate vs exact; tests pass; active + developed; **indexable false**; pillar null.
 
 > **2026-12-09 Chinese Remainder Theorem Calculator:** `/tools/chinese-remainder-theorem-calculator` (`ChineseRemainderTheoremCalculator`, `6af46f13a27d8d1d4e990530`) — classical + generalized BigInt CRT; 2–10 congruences; tests pass; active + developed; **indexable false**; pillar null.
 

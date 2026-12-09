@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Compatible Numbers Calculator
+﻿## 2026-12-09 — Consecutive Integers Calculator
+
+Consecutive integers (`ConsecutiveIntegersCalculator`, `6af46f13a27d8d1d4e990532`): consecutive/even/odd sequences; sum & from-sum; count range; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Compatible Numbers Calculator
 
 Compatible numbers (`CompatibleNumbersCalculator`, `6af46f13a27d8d1d4e990531`): +/−/×/÷ mental-friendly pairs; estimate vs exact + error; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 

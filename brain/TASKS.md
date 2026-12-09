@@ -1,4 +1,5 @@
 
+- [x] **Consecutive Integers Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e990532`, indexable false). Consecutive/even/odd + from-sum; pillar null.
 - [x] **Compatible Numbers Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e990531`, indexable false). +/−/×/÷ estimates; pillar null.
 - [x] **Chinese Remainder Theorem Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e990530`, indexable false). Classical + generalized CRT; pillar null.
 - [x] **Ceiling Function Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e99052f`, indexable false). ⌈x⌉ + staircase graph; pillar null.

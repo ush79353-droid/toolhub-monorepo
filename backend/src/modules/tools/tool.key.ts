@@ -2078,6 +2078,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'CeilingFunctionCalculator',
   'ChineseRemainderTheoremCalculator',
   'CompatibleNumbersCalculator',
+  'ConsecutiveIntegersCalculator',
   'BaudRateCalculator',
   'DataTransferCalculator',
   'DownloadTimeCalculator',

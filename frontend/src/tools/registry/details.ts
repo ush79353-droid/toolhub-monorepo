@@ -3418,6 +3418,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/chinese-remainder-theorem/detail'),
   CompatibleNumbersCalculator: () =>
     import('@/tools/calculators/compatible-numbers/detail'),
+  ConsecutiveIntegersCalculator: () =>
+    import('@/tools/calculators/consecutive-integers/detail'),
   BaudRateCalculator: () =>
     import('@/tools/calculators/baud-rate/detail'),
   DataTransferCalculator: () =>

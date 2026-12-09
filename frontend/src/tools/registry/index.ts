@@ -12826,6 +12826,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CompatibleNumbersCalculator,
     })),
   ),
+  ConsecutiveIntegersCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/consecutive-integers/ConsecutiveIntegersCalculator'
+    ).then((mod) => ({
+      default: mod.ConsecutiveIntegersCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,
