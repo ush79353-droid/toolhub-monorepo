@@ -3368,6 +3368,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/graphing-quadratic-inequalities/detail'),
   HyperbolicFunctionsCalculator: () =>
     import('@/tools/calculators/hyperbolic-functions/detail'),
+  InequalityToIntervalNotationCalculator: () =>
+    import('@/tools/calculators/inequality-to-interval-notation/detail'),
   BaudRateCalculator: () =>
     import('@/tools/calculators/baud-rate/detail'),
   DataTransferCalculator: () =>

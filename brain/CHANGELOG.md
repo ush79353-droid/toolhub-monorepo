@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Hyperbolic Functions Calculator
+﻿## 2026-12-09 — Inequality to Interval Notation Calculator
+
+Inequality ↔ interval (`InequalityToIntervalNotationCalculator`, `6af46f14a27d8d1d4e990622`): simple/AND/OR; reverse parse; SVG number line; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Hyperbolic Functions Calculator
 
 Hyperbolic functions (`HyperbolicFunctionsCalculator`, `6af46f14a27d8d1d4e990620`): sinh…csch + inverses; domains; precision; SVG graphs; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 

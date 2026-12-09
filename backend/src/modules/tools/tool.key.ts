@@ -2053,6 +2053,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'GraphingInequalitiesNumberLineCalculator',
   'GraphingQuadraticInequalitiesCalculator',
   'HyperbolicFunctionsCalculator',
+  'InequalityToIntervalNotationCalculator',
   'BaudRateCalculator',
   'DataTransferCalculator',
   'DownloadTimeCalculator',
