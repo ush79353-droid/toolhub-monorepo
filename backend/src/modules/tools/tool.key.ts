@@ -1356,6 +1356,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PercentageDiscountCalculator',
   'PercentageIncreaseCalculator',
   'PercentageOfAPercentageCalculator',
+  'PercentagePointCalculator',
   'PercentageReturnCalculator',
   'PeriodCalculator',
   'PerpetuityCalculator',
