@@ -12800,6 +12800,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AssociativePropertyCalculator,
     })),
   ),
+  AverageCalculator: lazyTool(() =>
+    import('@/tools/calculators/average/AverageCalculator').then((mod) => ({
+      default: mod.AverageCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,

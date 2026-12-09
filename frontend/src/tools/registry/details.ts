@@ -3410,6 +3410,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/addition/detail'),
   AssociativePropertyCalculator: () =>
     import('@/tools/calculators/associative-property/detail'),
+  AverageCalculator: () =>
+    import('@/tools/calculators/average/detail'),
   BaudRateCalculator: () =>
     import('@/tools/calculators/baud-rate/detail'),
   DataTransferCalculator: () =>

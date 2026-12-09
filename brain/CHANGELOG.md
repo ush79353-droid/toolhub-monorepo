@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Associative Property Calculator
+﻿## 2026-12-09 — Average Calculator
+
+Average (`AverageCalculator`, `6af46f13a27d8d1d4e99052b`): arithmetic mean; comma/space/newline parse; sum/count/min/max; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Associative Property Calculator
 
 Associative property (`AssociativePropertyCalculator`, `6af46f13a27d8d1d4e99052a`): +/×; independent LHS/RHS; equality |LHS−RHS|; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 

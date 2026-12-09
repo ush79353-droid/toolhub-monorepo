@@ -1,4 +1,6 @@
-﻿> **2026-12-09 Associative Property Calculator:** `/tools/associative-property-calculator` (`AssociativePropertyCalculator`, `6af46f13a27d8d1d4e99052a`) — +/×; independent LHS/RHS; equality; tests pass; active + developed; **indexable false**; pillar null.
+﻿> **2026-12-09 Average Calculator:** `/tools/average-calculator` (`AverageCalculator`, `6af46f13a27d8d1d4e99052b`) — arithmetic mean; multi-separator parse; sum/count/min/max; tests pass; active + developed; **indexable false**; pillar null.
+
+> **2026-12-09 Associative Property Calculator:** `/tools/associative-property-calculator` (`AssociativePropertyCalculator`, `6af46f13a27d8d1d4e99052a`) — +/×; independent LHS/RHS; equality; tests pass; active + developed; **indexable false**; pillar null.
 
 > **2026-12-09 Addition Calculator:** `/tools/addition-calculator` (`AdditionCalculator`, `6af46f13a27d8d1d4e9904ec`) — A+B=C; decimal-safe; tests pass; active + developed; **indexable false**; pillar Math & Statistics.
 
