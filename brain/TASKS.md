@@ -1,4 +1,5 @@
 
+- [x] **Average Percentage Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e990421`, indexable false). Simple/weighted modes; weighted demo math corrected to 78%.
 - [x] **SEO audit remediation (Xitehub Dec 5):** Platform fixes for homepage meta/H1, OG/Organization, keywords removal, boilerplate intros, related tools, breadcrumbs, sitemap lastmod, About/last-reviewed. Remaining off-platform: brand directories, author profile pages, Mongo shortDescription backfill.
 - [x] **Issued resolution (7):** 6 catalog-missing tools created+assigned+Verified→Completed; Rabbit Color remains Issued (UNVERIFIED_MODEL). Local only — no push.
 - [x] **Biology/Ecology Pending continuous (141):** Drain complete — `Pending=0`, `Progress=0`; Issued resolved to 1; local commits only; no push. Last: Christmas Tree Footprint + Wind Turbine Profit.

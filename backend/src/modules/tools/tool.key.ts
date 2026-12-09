@@ -1024,6 +1024,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'IsBmiPregnancyWeightIndicatorCalculator',
   'AverageCollectionPeriodCalculator',
   'AverageFixedCostCalculator',
+  'AveragePercentageCalculator',
   'AverageVariableCostCalculator',
   'BounceRateCalculator',
   'BradfordFactorCalculator',

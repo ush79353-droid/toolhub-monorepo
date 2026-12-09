@@ -6021,6 +6021,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AverageFixedCostCalculator,
     })),
   ),
+  AveragePercentageCalculator: lazyTool(() =>
+    import('@/tools/calculators/average-percentage/AveragePercentageCalculator').then((mod) => ({
+      default: mod.AveragePercentageCalculator,
+    })),
+  ),
   BounceRateCalculator: lazyTool(() =>
     import('@/tools/calculators/bounce-rate/BounceRateCalculator').then((mod) => ({
       default: mod.BounceRateCalculator,

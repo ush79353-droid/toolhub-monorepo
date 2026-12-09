@@ -1,4 +1,8 @@
-﻿## 2026-12-08 — SEO audit remediation (platform)
+﻿## 2026-12-09 — Average Percentage Calculator
+
+Average percentage (`AveragePercentageCalculator`, `6af46f13a27d8d1d4e990421`): simple + weighted averages with dynamic rows, decimal precision, optional >100% range, breakdown + ADR-028 thin guide. Weighted example corrected to 78% (not 77). Tests pass; active; **indexable false**.
+
+## 2026-12-08 — SEO audit remediation (platform)
 
 Addressed actionable items from the OmegaCalculators.com Xitehub SEO audit (5 Dec 2026): rewritten homepage title/H1/meta (no PDF/image/dev promises); root OG/Twitter; site-wide Organization JSON-LD; stop emitting meta keywords; suppress seeded “grouped with” shortDescription on tool intros; related-tools sidebar no longer shows cross-category “More tools to try”; breadcrumb pillar/subpillar hrefs use the category hub (no `#` anchors); sitemap lastmod prefers Tool `updatedAt`; About page names operating company + contributor “Last reviewed” dates. Loan worked example already matched the engine ($3,999.23). Out of scope for this pass: Google Business/brand directories, dedicated author profile routes, Mongo bulk shortDescription rewrite, merging overlapping loan tool URLs.
 

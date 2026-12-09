@@ -1525,6 +1525,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/average-collection-period/detail'),
   AverageFixedCostCalculator: () =>
     import('@/tools/calculators/average-fixed-cost/detail'),
+  AveragePercentageCalculator: () =>
+    import('@/tools/calculators/average-percentage/detail'),
   BounceRateCalculator: () =>
     import('@/tools/calculators/bounce-rate/detail'),
   BradfordFactorCalculator: () =>
