@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Percentage Difference Calculator
+﻿## 2026-12-09 — Percentage Increase Calculator
+
+Percentage increase (`PercentageIncreaseCalculator`, `6af46f13a27d8d1d4e990425`): (final−initial)/initial×100 with decrease/change/final-after/original-before helpers; zero initial undefined; final lower than initial reports decrease; ADR-028 thin guide. Tests pass; active; **indexable false**.
+
+## 2026-12-09 — Percentage Difference Calculator
 
 Percentage difference (`PercentageDifferenceCalculator`, `6af46f13a27d8d1d4e990424`): |A−B|/((|A|+|B|)/2)×100 with absolute difference + average magnitude; both zeros undefined; negatives via average magnitude; ADR-028 thin guide. Tests pass; active; **indexable false**.
 
