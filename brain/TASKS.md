@@ -1,4 +1,5 @@
 
+- [x] **Percentage of a Percentage Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e990526`, indexable false). % of % + % of value + successive changes.
 - [x] **Percentage Increase Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e990425`, indexable false). Increase + decrease/change + reverse helpers.
 - [x] **Percentage Difference Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e990424`, indexable false). Average-magnitude formula; not % change.
 - [x] **Percentage Decrease Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e990423`, indexable false). Decrease + related modes + difference card.

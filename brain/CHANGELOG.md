@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Percentage Increase Calculator
+﻿## 2026-12-09 — Percentage of a Percentage Calculator
+
+Percentage of a percentage (`PercentageOfAPercentageCalculator`, `6af46f13a27d8d1d4e990526`): P₁×P₂/100, % of value, successive increase/decrease compounding; ADR-028 thin guide. Tests pass; active; **indexable false**.
+
+## 2026-12-09 — Percentage Increase Calculator
 
 Percentage increase (`PercentageIncreaseCalculator`, `6af46f13a27d8d1d4e990425`): (final−initial)/initial×100 with decrease/change/final-after/original-before helpers; zero initial undefined; final lower than initial reports decrease; ADR-028 thin guide. Tests pass; active; **indexable false**.
 
