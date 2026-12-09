@@ -12685,6 +12685,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.MultiplyingBinomialsCalculator,
     })),
   ),
+  MultiplyingPolynomialsCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/multiplying-polynomials/MultiplyingPolynomialsCalculator'
+    ).then((mod) => ({
+      default: mod.MultiplyingPolynomialsCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,

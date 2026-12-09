@@ -1,4 +1,5 @@
 
+- [x] **Multiplying Polynomials Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990627`, indexable false). Degrees 0–10 convolution; pillar null.
 - [x] **Multiplying Binomials Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990626`, indexable false). FOIL expand; pillar null.
 - [x] **Inverse Variation Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990624`, indexable false). y=k/x + hyperbola; pillar null.
 - [x] **Interval Notation Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990623`, indexable false). One/two-sided + compound; pillar null.

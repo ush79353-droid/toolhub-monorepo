@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Multiplying Binomials Calculator
+﻿## 2026-12-09 — Multiplying Polynomials Calculator
+
+Multiplying polynomials (`MultiplyingPolynomialsCalculator`, `6af46f14a27d8d1d4e990627`): independent degrees 0–10; coefficient convolution; expand + combine like terms + step-by-step; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Multiplying Binomials Calculator
 
 Multiplying binomials (`MultiplyingBinomialsCalculator`, `6af46f14a27d8d1d4e990626`): FOIL (a₁x+b₁)(a₂x+b₂); c₁/c₂/c₃; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 

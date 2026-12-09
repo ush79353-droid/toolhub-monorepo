@@ -3376,6 +3376,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/inverse-variation/detail'),
   MultiplyingBinomialsCalculator: () =>
     import('@/tools/calculators/multiplying-binomials/detail'),
+  MultiplyingPolynomialsCalculator: () =>
+    import('@/tools/calculators/multiplying-polynomials/detail'),
   BaudRateCalculator: () =>
     import('@/tools/calculators/baud-rate/detail'),
   DataTransferCalculator: () =>
