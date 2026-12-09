@@ -12741,6 +12741,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SquareOfBinomialCalculator,
     })),
   ),
+  SubsetCalculator: lazyTool(() =>
+    import('@/tools/calculators/subset/SubsetCalculator').then((mod) => ({
+      default: mod.SubsetCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,

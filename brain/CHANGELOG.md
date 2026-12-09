@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Square of a Binomial Calculator
+﻿## 2026-12-09 — Subset Calculator
+
+Subset (`SubsetCalculator`, `6af46f14a27d8d1d4e99062e`): all/proper listing; ⊆/⊂ checks; N=2ⁿ and 2ⁿ−1 counts; brace parse + dedupe; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Square of a Binomial Calculator
 
 Square of a binomial (`SquareOfBinomialCalculator`, `6af46f14a27d8d1d4e99062d`): (a±b)² + (ax+b)² expansions; optional m/c unknown solver; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 
