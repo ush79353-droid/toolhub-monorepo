@@ -2047,6 +2047,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DiscriminantCalculator',
   'EliminationMethodCalculator',
   'ErrorFunctionCalculator',
+  'FactoringTrinomialsCalculator',
   'BaudRateCalculator',
   'DataTransferCalculator',
   'DownloadTimeCalculator',

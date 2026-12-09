@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Error Function Calculator
+﻿## 2026-12-09 — Factoring Trinomials Calculator
+
+Factoring trinomials (`FactoringTrinomialsCalculator`, `6af46f14a27d8d1d4e99061a`): AC/inspection/perfect-square/GCF; expansion verify; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Error Function Calculator
 
 Error function (`ErrorFunctionCalculator`, `6af46f14a27d8d1d4e990619`): erf/erfc/erf⁻¹/erfc⁻¹; A&S + Newton inv; SVG graph + engine table; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 

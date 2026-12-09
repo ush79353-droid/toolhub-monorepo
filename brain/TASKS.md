@@ -1,4 +1,5 @@
 
+- [x] **Factoring Trinomials Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e99061a`, indexable false). AC/inspection/perfect-square; pillar null.
 - [x] **Error Function Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990619`, indexable false). erf/erfc/inverses + graph; pillar null.
 - [x] **Elimination Method Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990618`, indexable false). 2×2 elimination + graph; pillar null.
 - [x] **Discriminant Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990617`, indexable false). D/roots/vertex/axis; pillar null.

@@ -12617,6 +12617,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ErrorFunctionCalculator,
     })),
   ),
+  FactoringTrinomialsCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/factoring-trinomials/FactoringTrinomialsCalculator'
+    ).then((mod) => ({
+      default: mod.FactoringTrinomialsCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,
