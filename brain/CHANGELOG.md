@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Time Percentage Calculator
+﻿## 2026-12-09 — Percent to Goal Calculator
+
+Percent to goal (`PercentToGoalCalculator`, `6af46f14a27d8d1d4e9906ea`): (progress÷goal)×100 with remaining amount/% and capped visual progress bar; over-goal allowed; ADR-028 thin guide. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Time Percentage Calculator
 
 Time percentage (`TimePercentageCalculator`, `6af46f13a27d8d1d4e990429`): (first÷second)×100 after converting both durations to seconds; mixed units; months=30d / years=365d convention; ADR-028 thin guide. Tests pass; active; **indexable false**.
 
