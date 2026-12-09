@@ -1,4 +1,6 @@
-﻿> **2026-12-09 Cube Root Calculator:** `/tools/cube-root-calculator` (`CubeRootCalculator`, `6af46f13a27d8d1d4e99046d`) — Math.cbrt; perfect cubes + simplify; graph; tests pass; active + developed; **indexable false**; pillar Cube Calculator.
+﻿> **2026-12-09 Decimal Calculator:** `/tools/decimal-calculator` (`DecimalCalculator`, `6af46f13a27d8d1d4e990437`) — decimal-safe +/−/×/÷ + convert/round/place; tests pass; active + developed; **indexable false**; pillar `6af451c4a27d8d1d4e98f995`.
+
+> **2026-12-09 Cube Root Calculator:** `/tools/cube-root-calculator` (`CubeRootCalculator`, `6af46f13a27d8d1d4e99046d`) — Math.cbrt; perfect cubes + simplify; graph; tests pass; active + developed; **indexable false**; pillar Cube Calculator.
 
 > **2026-12-09 Cross Multiplication Calculator:** `/tools/cross-multiplication-calculator` (`CrossMultiplicationCalculator`, `6af46f13a27d8d1d4e9904c5`) — A/B=C/D solve/compare/equivalent; tests pass; active + developed; **indexable false**; pillar Multiplication Calculator.
 

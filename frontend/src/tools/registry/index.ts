@@ -12845,6 +12845,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CubeRootCalculator,
     })),
   ),
+  DecimalCalculator: lazyTool(() =>
+    import('@/tools/calculators/decimal/DecimalCalculator').then((mod) => ({
+      default: mod.DecimalCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,

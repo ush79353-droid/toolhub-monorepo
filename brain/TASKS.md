@@ -1,4 +1,5 @@
 
+- [x] **Decimal Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e990437`, indexable false). Decimal-safe arithmetic + convert; pillar preserved.
 - [x] **Cube Root Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e99046d`, indexable false). ∛x; pillar Cube Calculator.
 - [x] **Cross Multiplication Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e9904c5`, indexable false). A/B=C/D; pillar Multiplication Calculator.
 - [x] **Consecutive Integers Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e990532`, indexable false). Consecutive/even/odd + from-sum; pillar null.
