@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Inverse Variation Calculator
+﻿## 2026-12-09 — Multiplying Binomials Calculator
+
+Multiplying binomials (`MultiplyingBinomialsCalculator`, `6af46f14a27d8d1d4e990626`): FOIL (a₁x+b₁)(a₂x+b₂); c₁/c₂/c₃; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Inverse Variation Calculator
 
 Inverse variation (`InverseVariationCalculator`, `6af46f14a27d8d1d4e990624`): y=k/x; solve any missing; SVG hyperbola; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 

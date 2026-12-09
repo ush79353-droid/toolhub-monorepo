@@ -3374,6 +3374,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/interval-notation/detail'),
   InverseVariationCalculator: () =>
     import('@/tools/calculators/inverse-variation/detail'),
+  MultiplyingBinomialsCalculator: () =>
+    import('@/tools/calculators/multiplying-binomials/detail'),
   BaudRateCalculator: () =>
     import('@/tools/calculators/baud-rate/detail'),
   DataTransferCalculator: () =>
