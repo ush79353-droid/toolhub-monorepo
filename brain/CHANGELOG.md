@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Substitution Method Calculator
+﻿## 2026-12-09 — System of Equations Calculator
+
+System of equations (`SystemOfEquationsCalculator`, `6af46f14a27d8d1d4e990630`): 2×2/3×3; auto/substitution/elimination/matrix/Gaussian; D/rank classification; SVG graph; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Substitution Method Calculator
 
 Substitution method (`SubstitutionMethodCalculator`, `6af46f14a27d8d1d4e99062f`): isolate/substitute 2×2; D classification unique/infinite/none; verify; precision 0–12; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 

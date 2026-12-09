@@ -1,4 +1,5 @@
 
+- [x] **System of Equations Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990630`, indexable false). 2×2/3×3 multi-method; pillar null.
 - [x] **Substitution Method Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e99062f`, indexable false). Isolate/substitute; pillar null.
 - [x] **Subset Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e99062e`, indexable false). ⊆/⊂/2ⁿ; pillar null.
 - [x] **Square of a Binomial Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e99062d`, indexable false). (a±b)²/(ax+b)²; pillar null.

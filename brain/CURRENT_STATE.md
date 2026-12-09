@@ -1,4 +1,6 @@
-﻿> **2026-12-09 Substitution Method Calculator:** `/tools/substitution-method-calculator` (`SubstitutionMethodCalculator`, `6af46f14a27d8d1d4e99062f`) — isolate/substitute 2×2; unique/infinite/none; verify; tests pass; active + developed; **indexable false**; pillar null.
+﻿> **2026-12-09 System of Equations Calculator:** `/tools/system-of-equations-calculator` (`SystemOfEquationsCalculator`, `6af46f14a27d8d1d4e990630`) — 2×2/3×3; auto/sub/elim/matrix/Gaussian; graph; tests pass; active + developed; **indexable false**; pillar null.
+
+> **2026-12-09 Substitution Method Calculator:** `/tools/substitution-method-calculator` (`SubstitutionMethodCalculator`, `6af46f14a27d8d1d4e99062f`) — isolate/substitute 2×2; unique/infinite/none; verify; tests pass; active + developed; **indexable false**; pillar null.
 
 > **2026-12-09 Subset Calculator:** `/tools/subset-calculator` (`SubsetCalculator`, `6af46f14a27d8d1d4e99062e`) — all/proper subsets; ⊆/⊂ checks; 2ⁿ counts; tests pass; active + developed; **indexable false**; pillar null.
 

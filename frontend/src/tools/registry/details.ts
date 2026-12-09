@@ -3396,6 +3396,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/subset/detail'),
   SubstitutionMethodCalculator: () =>
     import('@/tools/calculators/substitution-method/detail'),
+  SystemOfEquationsCalculator: () =>
+    import('@/tools/calculators/system-of-equations/detail'),
   BaudRateCalculator: () =>
     import('@/tools/calculators/baud-rate/detail'),
   DataTransferCalculator: () =>

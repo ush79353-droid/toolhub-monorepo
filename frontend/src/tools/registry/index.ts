@@ -12753,6 +12753,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.SubstitutionMethodCalculator,
     })),
   ),
+  SystemOfEquationsCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/system-of-equations/SystemOfEquationsCalculator'
+    ).then((mod) => ({
+      default: mod.SystemOfEquationsCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,
