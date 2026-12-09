@@ -1,4 +1,6 @@
-﻿> **2026-12-09 Inequality to Interval Notation Calculator:** `/tools/inequality-to-interval-notation-calculator` (`InequalityToIntervalNotationCalculator`, `6af46f14a27d8d1d4e990622`) — inequality ↔ interval; unions; SVG number line; tests pass; active + developed; **indexable false**; pillar null.
+﻿> **2026-12-09 Interval Notation Calculator:** `/tools/interval-notation-calculator` (`IntervalNotationCalculator`, `6af46f14a27d8d1d4e990623`) — one/two-sided + compound AND/OR; reverse; SVG number line; tests pass; active + developed; **indexable false**; pillar null.
+
+> **2026-12-09 Inequality to Interval Notation Calculator:** `/tools/inequality-to-interval-notation-calculator` (`InequalityToIntervalNotationCalculator`, `6af46f14a27d8d1d4e990622`) — inequality ↔ interval; unions; SVG number line; tests pass; active + developed; **indexable false**; pillar null.
 
 > **2026-12-09 Hyperbolic Functions Calculator:** `/tools/hyperbolic-functions-calculator` (`HyperbolicFunctionsCalculator`, `6af46f14a27d8d1d4e990620`) — sinh…csch + inverses; domains; precision; SVG graphs; tests pass; active + developed; **indexable false**; pillar null.
 

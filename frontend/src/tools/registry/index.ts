@@ -12664,6 +12664,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.InequalityToIntervalNotationCalculator,
     })),
   ),
+  IntervalNotationCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/interval-notation/IntervalNotationCalculator'
+    ).then((mod) => ({
+      default: mod.IntervalNotationCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,
