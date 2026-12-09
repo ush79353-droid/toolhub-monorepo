@@ -12568,6 +12568,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ComplexRootCalculator,
     })),
   ),
+  CubicEquationCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/cubic-equation/CubicEquationCalculator'
+    ).then((mod) => ({
+      default: mod.CubicEquationCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,

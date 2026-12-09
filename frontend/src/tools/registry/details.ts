@@ -3343,6 +3343,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/complex-number/detail'),
   ComplexRootCalculator: () =>
     import('@/tools/calculators/complex-root/detail'),
+  CubicEquationCalculator: () =>
+    import('@/tools/calculators/cubic-equation/detail'),
   BaudRateCalculator: () =>
     import('@/tools/calculators/baud-rate/detail'),
   DataTransferCalculator: () =>

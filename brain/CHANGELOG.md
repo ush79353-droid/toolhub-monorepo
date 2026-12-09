@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Complex Root Calculator
+﻿## 2026-12-09 — Cubic Equation Calculator
+
+Cubic equation (`CubicEquationCalculator`, `6af46f14a27d8d1d4e990613`): ax³+bx²+cx+d; depress + Δ; trig/Cardano roots; residuals; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Complex Root Calculator
 
 Complex nth roots (`ComplexRootCalculator`, `6af46f13a27d8d1d4e99044d`): Cartesian/polar in/out, De Moivre w_k, plane circle, precision; ADR-028 thin. Tests pass; active; **indexable false**; pillar `6af451c5a27d8d1d4e98f998`.
 

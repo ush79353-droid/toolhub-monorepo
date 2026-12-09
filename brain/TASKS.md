@@ -1,4 +1,5 @@
 
+- [x] **Cubic Equation Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990613`, indexable false). Cardano/trig cubic roots; pillar null.
 - [x] **Complex Root Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e99044d`, indexable false). nth roots Cartesian/polar + plane; pillar Root Calculator.
 - [x] **Complex Number Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e99045f`, indexable false). Binary + unary complex ops; precision; pillar set.
 - [x] **Complex Conjugate Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990612`, indexable false). Conjugate + plane chart; pillar null.
