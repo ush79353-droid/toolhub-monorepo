@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Percentage Change Calculator
+﻿## 2026-12-09 — Percentage Decrease Calculator
+
+Percentage decrease (`PercentageDecreaseCalculator`, `6af46f13a27d8d1d4e990423`): (initial−final)/initial×100 with increase/final-after/original-before helpers, difference + remaining %, zero-base undefined, final>initial reports increase; ADR-028 thin guide. Tests pass; active; **indexable false**.
+
+## 2026-12-09 — Percentage Change Calculator
 
 Percentage change (`PercentageChangeCalculator`, `6af46f13a27d8d1d4e990422`): (V₂−V₁)/V₁×100 with increase/decrease/difference/reverse/final modes; zero-base undefined; ADR-028 thin guide. Tests pass; active; **indexable false**.
 

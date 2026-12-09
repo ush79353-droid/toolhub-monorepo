@@ -7916,6 +7916,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.PercentageChangeCalculator,
     })),
   ),
+  PercentageDecreaseCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/percentage-decrease/PercentageDecreaseCalculator'
+    ).then((mod) => ({
+      default: mod.PercentageDecreaseCalculator,
+    })),
+  ),
   PercentageDiscountCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/percentage-discount/PercentageDiscountCalculator'
