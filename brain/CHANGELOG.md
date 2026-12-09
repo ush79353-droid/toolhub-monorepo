@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Absolute Value Calculator
+﻿## 2026-12-09 — Adding and Subtracting Fractions Calculator
+
+Adding/subtracting fractions (`AddingSubtractingFractionsCalculator`, `6af46f12a27d8d1d4e9903ee`): ± simple/mixed; LCD/LCM + GCD simplify; steps; ADR-028 thin. Tests pass; active; **indexable false**; pillar Fraction Calculator (`6af451c3a27d8d1d4e98f98e`).
+
+## 2026-12-09 — Absolute Value Calculator
 
 Absolute value (`AbsoluteValueCalculator`, `6af46f13a27d8d1d4e990528`): |x| piecewise; steps; SVG V-graphs (shift/reflect); ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 

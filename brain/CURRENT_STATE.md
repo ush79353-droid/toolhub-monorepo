@@ -1,4 +1,6 @@
-﻿> **2026-12-09 Absolute Value Calculator:** `/tools/absolute-value-calculator` (`AbsoluteValueCalculator`, `6af46f13a27d8d1d4e990528`) — |x|; piecewise steps; SVG V-graphs; tests pass; active + developed; **indexable false**; pillar null.
+﻿> **2026-12-09 Adding and Subtracting Fractions Calculator:** `/tools/adding-and-subtracting-fractions-calculator` (`AddingSubtractingFractionsCalculator`, `6af46f12a27d8d1d4e9903ee`) — ± simple/mixed; LCD + GCD; tests pass; active + developed; **indexable false**; pillar Fraction Calculator.
+
+> **2026-12-09 Absolute Value Calculator:** `/tools/absolute-value-calculator` (`AbsoluteValueCalculator`, `6af46f13a27d8d1d4e990528`) — |x|; piecewise steps; SVG V-graphs; tests pass; active + developed; **indexable false**; pillar null.
 
 > **2026-12-09 Absolute Change Calculator:** `/tools/absolute-change-calculator` (`AbsoluteChangeCalculator`, `6af46f13a27d8d1d4e990527`) — X=b−a signed; direction + |X|; tests pass; active + developed; **indexable false**; pillar null.
 

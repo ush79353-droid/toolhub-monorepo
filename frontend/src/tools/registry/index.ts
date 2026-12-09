@@ -12781,6 +12781,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AbsoluteValueCalculator,
     })),
   ),
+  AddingSubtractingFractionsCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/adding-and-subtracting-fractions/AddSubFractionsCalculator'
+    ).then((mod) => ({
+      default: mod.AddSubFractionsCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,
