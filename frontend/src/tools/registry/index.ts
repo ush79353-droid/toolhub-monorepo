@@ -12629,6 +12629,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.FoilCalculator,
     })),
   ),
+  GammaFunctionCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/gamma-function/GammaFunctionCalculator'
+    ).then((mod) => ({
+      default: mod.GammaFunctionCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,

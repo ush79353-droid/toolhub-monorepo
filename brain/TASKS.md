@@ -1,4 +1,5 @@
 
+- [x] **Gamma Function Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e99061c`, indexable false). Lanczos Γ real/complex + graphs; pillar null.
 - [x] **FOIL Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e99061b`, indexable false). Linear/general FOIL + reverse; pillar null.
 - [x] **Factoring Trinomials Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e99061a`, indexable false). AC/inspection/perfect-square; pillar null.
 - [x] **Error Function Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990619`, indexable false). erf/erfc/inverses + graph; pillar null.

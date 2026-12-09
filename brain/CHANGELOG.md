@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — FOIL Calculator
+﻿## 2026-12-09 — Gamma Function Calculator
+
+Gamma (`GammaFunctionCalculator`, `6af46f14a27d8d1d4e99061c`): Lanczos real/complex Γ; poles; precision; SVG graphs; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — FOIL Calculator
 
 FOIL (`FoilCalculator`, `6af46f14a27d8d1d4e99061b`): linear + general binomial FOIL; reverse via factoring engine; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 

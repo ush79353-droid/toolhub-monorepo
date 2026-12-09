@@ -3360,6 +3360,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   FactoringTrinomialsCalculator: () =>
     import('@/tools/calculators/factoring-trinomials/detail'),
   FoilCalculator: () => import('@/tools/calculators/foil/detail'),
+  GammaFunctionCalculator: () =>
+    import('@/tools/calculators/gamma-function/detail'),
   BaudRateCalculator: () =>
     import('@/tools/calculators/baud-rate/detail'),
   DataTransferCalculator: () =>
