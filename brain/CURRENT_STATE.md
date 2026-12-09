@@ -1,4 +1,6 @@
-﻿> **2026-12-09 Absolute Change Calculator:** `/tools/absolute-change-calculator` (`AbsoluteChangeCalculator`, `6af46f13a27d8d1d4e990527`) — X=b−a signed; direction + |X|; tests pass; active + developed; **indexable false**; pillar null.
+﻿> **2026-12-09 Absolute Value Calculator:** `/tools/absolute-value-calculator` (`AbsoluteValueCalculator`, `6af46f13a27d8d1d4e990528`) — |x|; piecewise steps; SVG V-graphs; tests pass; active + developed; **indexable false**; pillar null.
+
+> **2026-12-09 Absolute Change Calculator:** `/tools/absolute-change-calculator` (`AbsoluteChangeCalculator`, `6af46f13a27d8d1d4e990527`) — X=b−a signed; direction + |X|; tests pass; active + developed; **indexable false**; pillar null.
 
 > **2026-12-09 Union and Intersection Calculator:** `/tools/union-and-intersection-calculator` (`UnionAndIntersectionCalculator`, `6af46f14a27d8d1d4e990632`) — ∪∩−△ᶜ; multi-set; U complement; Venn; cardinality; tests pass; active + developed; **indexable false**; pillar null.
 

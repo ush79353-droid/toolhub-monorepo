@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Absolute Change Calculator
+﻿## 2026-12-09 — Absolute Value Calculator
+
+Absolute value (`AbsoluteValueCalculator`, `6af46f13a27d8d1d4e990528`): |x| piecewise; steps; SVG V-graphs (shift/reflect); ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Absolute Change Calculator
 
 Absolute change (`AbsoluteChangeCalculator`, `6af46f13a27d8d1d4e990527`): X=b−a signed difference; direction + magnitude |X|; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 

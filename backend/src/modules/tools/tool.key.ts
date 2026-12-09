@@ -2070,6 +2070,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'SystemOfEquationsCalculator',
   'UnionAndIntersectionCalculator',
   'AbsoluteChangeCalculator',
+  'AbsoluteValueCalculator',
   'BaudRateCalculator',
   'DataTransferCalculator',
   'DownloadTimeCalculator',

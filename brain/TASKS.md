@@ -1,4 +1,5 @@
 
+- [x] **Absolute Value Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e990528`, indexable false). |x| + V-graphs; pillar null.
 - [x] **Absolute Change Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e990527`, indexable false). X=b−a signed; pillar null.
 - [x] **Union and Intersection Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990632`, indexable false). ∪∩−△ᶜ + Venn; pillar null.
 - [x] **System of Equations Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e990630`, indexable false). 2×2/3×3 multi-method; pillar null.

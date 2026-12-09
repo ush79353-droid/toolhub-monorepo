@@ -12774,6 +12774,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AbsoluteChangeCalculator,
     })),
   ),
+  AbsoluteValueCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/absolute-value/AbsoluteValueCalculator'
+    ).then((mod) => ({
+      default: mod.AbsoluteValueCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,

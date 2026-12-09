@@ -3402,6 +3402,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/union-and-intersection/detail'),
   AbsoluteChangeCalculator: () =>
     import('@/tools/calculators/absolute-change/detail'),
+  AbsoluteValueCalculator: () =>
+    import('@/tools/calculators/absolute-value/detail'),
   BaudRateCalculator: () =>
     import('@/tools/calculators/baud-rate/detail'),
   DataTransferCalculator: () =>
