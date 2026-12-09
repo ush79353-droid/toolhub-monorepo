@@ -12893,6 +12893,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.FactorialCalculator,
     })),
   ),
+  FermatsLittleTheoremCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/fermats-little-theorem/FermatsLittleTheoremCalculator'
+    ).then((mod) => ({
+      default: mod.FermatsLittleTheoremCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,

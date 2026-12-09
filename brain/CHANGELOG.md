@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Factorial Calculator
+﻿## 2026-12-09 — Fermat's Little Theorem Calculator
+
+Fermat's Little Theorem (`FermatsLittleTheoremCalculator`, `6af46f13a27d8d1d4e990539`): BigInt binary modpow for a^(p−1) mod p; deterministic prime check; gcd/coprimality; verified vs general-form (non-coprime); modular inverse a^(p−2); dynamic steps; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Factorial Calculator
 
 Factorial (`FactorialCalculator`, `6af46f13a27d8d1d4e990538`): BigInt n! (0–500); expansion + recursive identity check; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 

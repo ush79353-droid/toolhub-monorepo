@@ -1,4 +1,6 @@
-﻿> **2026-12-09 Factorial Calculator:** `/tools/factorial-calculator` (`FactorialCalculator`, `6af46f13a27d8d1d4e990538`) — BigInt n!; 0!=1; expansion + steps; tests pass; active + developed; **indexable false**; pillar null.
+﻿> **2026-12-09 Fermat's Little Theorem Calculator:** `/tools/fermats-little-theorem-calculator` (`FermatsLittleTheoremCalculator`, `6af46f13a27d8d1d4e990539`) — BigInt modpow a^(p−1) mod p; prime+gcd checks; general form when non-coprime; inverse a^(p−2); tests pass; active + developed; **indexable false**; pillar null.
+
+> **2026-12-09 Factorial Calculator:** `/tools/factorial-calculator` (`FactorialCalculator`, `6af46f13a27d8d1d4e990538`) — BigInt n!; 0!=1; expansion + steps; tests pass; active + developed; **indexable false**; pillar null.
 
 > **2026-12-09 Factor Calculator:** `/tools/factor-calculator` (`FactorCalculator`, `6af46f13a27d8d1d4e990537`) — factors + pairs + prime factorization; 0/1/± handled; tests pass; active + developed; **indexable false**; pillar null.
 
