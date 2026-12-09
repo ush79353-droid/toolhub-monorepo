@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Fraction to Percent Calculator
+﻿## 2026-12-09 — Decimal to Percent Converter
+
+Decimal to percent (`DecimalToPercentConverter`, `6af46f13a27d8d1d4e99043b`): P=D×100 with expandable reverse D=P/100; precision 0–6; scientific parse; ADR-028 thin guide + comparison table. Tests pass; active; **indexable false**.
+
+## 2026-12-09 — Fraction to Percent Calculator
 
 Fraction to percent (`FractionToPercentCalculator`, `6af46f12a27d8d1d4e9903f4`): dual cards for fraction→% and %→fraction with GCD simplification, decimal equivalents, steps, precision 0–4. ADR-028 thin guide. Tests pass; active; **indexable false**.
 

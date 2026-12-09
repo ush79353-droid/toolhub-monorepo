@@ -3742,6 +3742,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DecimalToOctalConverter,
     })),
   ),
+  DecimalToPercentConverter: lazyTool(() =>
+    import('@/tools/calculators/decimal-to-percent/DecimalToPercentConverter').then((mod) => ({
+      default: mod.DecimalToPercentConverter,
+    })),
+  ),
   ByteConversionCalculator: lazyTool(() =>
     import('@/tools/calculators/byte-conversion/ByteConversionCalculator').then((mod) => ({
       default: mod.ByteConversionCalculator,

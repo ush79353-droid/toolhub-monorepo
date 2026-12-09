@@ -592,6 +592,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'DecimalToHexConverter',
   'RomanNumeralsConverter',
   'DecimalToOctalConverter',
+  'DecimalToPercentConverter',
   'ByteConversionCalculator',
   'MbpsToGbpsConverter',
   'CapacitanceConverter',
