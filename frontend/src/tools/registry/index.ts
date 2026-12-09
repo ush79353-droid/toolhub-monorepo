@@ -12883,6 +12883,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ExpandedFormCalculator,
     })),
   ),
+  FactorCalculator: lazyTool(() =>
+    import('@/tools/calculators/factor/FactorCalculator').then((mod) => ({
+      default: mod.FactorCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,

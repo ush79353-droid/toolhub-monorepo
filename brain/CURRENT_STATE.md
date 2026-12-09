@@ -1,4 +1,6 @@
-﻿> **2026-12-09 Expanded Form Calculator:** `/tools/expanded-form-calculator` (`ExpandedFormCalculator`, `6af46f13a27d8d1d4e990536`) — place-value sum + ×10ⁿ forms; string digits (no float); tests pass; active + developed; **indexable false**; pillar null.
+﻿> **2026-12-09 Factor Calculator:** `/tools/factor-calculator` (`FactorCalculator`, `6af46f13a27d8d1d4e990537`) — factors + pairs + prime factorization; 0/1/± handled; tests pass; active + developed; **indexable false**; pillar null.
+
+> **2026-12-09 Expanded Form Calculator:** `/tools/expanded-form-calculator` (`ExpandedFormCalculator`, `6af46f13a27d8d1d4e990536`) — place-value sum + ×10ⁿ forms; string digits (no float); tests pass; active + developed; **indexable false**; pillar null.
 
 > **2026-12-09 Egyptian Fractions Calculator:** `/tools/egyptian-fractions-calculator` (`EgyptianFractionsCalculator`, `6af46f12a27d8d1d4e9903f2`) — greedy BigInt unit-fraction expansion + verify; tests pass; active + developed; **indexable false**; pillar Fraction Calculator (`6af451c3a27d8d1d4e98f98e`).
 

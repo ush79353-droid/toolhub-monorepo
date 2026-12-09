@@ -3436,6 +3436,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/egyptian-fractions/detail'),
   ExpandedFormCalculator: () =>
     import('@/tools/calculators/expanded-form/detail'),
+  FactorCalculator: () =>
+    import('@/tools/calculators/factor/detail'),
   BaudRateCalculator: () =>
     import('@/tools/calculators/baud-rate/detail'),
   DataTransferCalculator: () =>

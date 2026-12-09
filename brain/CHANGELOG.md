@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Expanded Form Calculator
+﻿## 2026-12-09 — Factor Calculator
+
+Factor (`FactorCalculator`, `6af46f13a27d8d1d4e990537`): √n divisor search; pairs; prime factorization; prime/composite/0/1; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Expanded Form Calculator
 
 Expanded form (`ExpandedFormCalculator`, `6af46f13a27d8d1d4e990536`): whole/decimal place-value sum + multiplication + 10ⁿ forms; string-digit exact verify; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 
