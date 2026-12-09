@@ -12900,6 +12900,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.FermatsLittleTheoremCalculator,
     })),
   ),
+  FloorDivisionCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/floor-division/FloorDivisionCalculator'
+    ).then((mod) => ({
+      default: mod.FloorDivisionCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,

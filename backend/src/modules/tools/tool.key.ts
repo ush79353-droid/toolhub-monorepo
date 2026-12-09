@@ -2090,6 +2090,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'FactorCalculator',
   'FactorialCalculator',
   'FermatsLittleTheoremCalculator',
+  'FloorDivisionCalculator',
   'BaudRateCalculator',
   'DataTransferCalculator',
   'DownloadTimeCalculator',

@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Fermat's Little Theorem Calculator
+﻿## 2026-12-09 — Floor Division Calculator
+
+Floor division (`FloorDivisionCalculator`, `6af46f13a27d8d1d4e9904b6`): BigInt ⌊a/b⌋ with floor remainder (not trunc); scaled rational decimals; language comparison; ADR-028 thin. Tests pass; active; **indexable false**; pillar `6af451c7a27d8d1d4e98f9aa`.
+
+## 2026-12-09 — Fermat's Little Theorem Calculator
 
 Fermat's Little Theorem (`FermatsLittleTheoremCalculator`, `6af46f13a27d8d1d4e990539`): BigInt binary modpow for a^(p−1) mod p; deterministic prime check; gcd/coprimality; verified vs general-form (non-coprime); modular inverse a^(p−2); dynamic steps; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 
