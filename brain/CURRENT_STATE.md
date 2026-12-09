@@ -1,4 +1,6 @@
-﻿> **2026-12-09 Addition Calculator:** `/tools/addition-calculator` (`AdditionCalculator`, `6af46f13a27d8d1d4e9904ec`) — A+B=C; decimal-safe; tests pass; active + developed; **indexable false**; pillar Math & Statistics.
+﻿> **2026-12-09 Associative Property Calculator:** `/tools/associative-property-calculator` (`AssociativePropertyCalculator`, `6af46f13a27d8d1d4e99052a`) — +/×; independent LHS/RHS; equality; tests pass; active + developed; **indexable false**; pillar null.
+
+> **2026-12-09 Addition Calculator:** `/tools/addition-calculator` (`AdditionCalculator`, `6af46f13a27d8d1d4e9904ec`) — A+B=C; decimal-safe; tests pass; active + developed; **indexable false**; pillar Math & Statistics.
 
 > **2026-12-09 Adding and Subtracting Fractions Calculator:** `/tools/adding-and-subtracting-fractions-calculator` (`AddingSubtractingFractionsCalculator`, `6af46f12a27d8d1d4e9903ee`) — ± simple/mixed; LCD + GCD; tests pass; active + developed; **indexable false**; pillar Fraction Calculator.
 

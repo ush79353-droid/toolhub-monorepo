@@ -12793,6 +12793,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AdditionCalculator,
     })),
   ),
+  AssociativePropertyCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/associative-property/AssociativePropertyCalculator'
+    ).then((mod) => ({
+      default: mod.AssociativePropertyCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,
