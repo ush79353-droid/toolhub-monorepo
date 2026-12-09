@@ -1,4 +1,6 @@
-﻿> **2026-12-09 Cross Multiplication Calculator:** `/tools/cross-multiplication-calculator` (`CrossMultiplicationCalculator`, `6af46f13a27d8d1d4e9904c5`) — A/B=C/D solve/compare/equivalent; tests pass; active + developed; **indexable false**; pillar Multiplication Calculator.
+﻿> **2026-12-09 Cube Root Calculator:** `/tools/cube-root-calculator` (`CubeRootCalculator`, `6af46f13a27d8d1d4e99046d`) — Math.cbrt; perfect cubes + simplify; graph; tests pass; active + developed; **indexable false**; pillar Cube Calculator.
+
+> **2026-12-09 Cross Multiplication Calculator:** `/tools/cross-multiplication-calculator` (`CrossMultiplicationCalculator`, `6af46f13a27d8d1d4e9904c5`) — A/B=C/D solve/compare/equivalent; tests pass; active + developed; **indexable false**; pillar Multiplication Calculator.
 
 > **2026-12-09 Consecutive Integers Calculator:** `/tools/consecutive-integers-calculator` (`ConsecutiveIntegersCalculator`, `6af46f13a27d8d1d4e990532`) — consecutive/even/odd; sum & from-sum; count range; tests pass; active + developed; **indexable false**; pillar null.
 

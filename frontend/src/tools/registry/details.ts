@@ -3422,6 +3422,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/consecutive-integers/detail'),
   CrossMultiplicationCalculator: () =>
     import('@/tools/calculators/cross-multiplication/detail'),
+  CubeRootCalculator: () =>
+    import('@/tools/calculators/cube-root/detail'),
   BaudRateCalculator: () =>
     import('@/tools/calculators/baud-rate/detail'),
   DataTransferCalculator: () =>

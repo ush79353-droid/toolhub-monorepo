@@ -2080,6 +2080,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'CompatibleNumbersCalculator',
   'ConsecutiveIntegersCalculator',
   'CrossMultiplicationCalculator',
+  'CubeRootCalculator',
   'BaudRateCalculator',
   'DataTransferCalculator',
   'DownloadTimeCalculator',

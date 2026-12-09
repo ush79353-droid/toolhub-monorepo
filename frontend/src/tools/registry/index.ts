@@ -12840,6 +12840,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.CrossMultiplicationCalculator,
     })),
   ),
+  CubeRootCalculator: lazyTool(() =>
+    import('@/tools/calculators/cube-root/CubeRootCalculator').then((mod) => ({
+      default: mod.CubeRootCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,

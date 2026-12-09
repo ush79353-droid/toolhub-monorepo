@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Cross Multiplication Calculator
+﻿## 2026-12-09 — Cube Root Calculator
+
+Cube root (`CubeRootCalculator`, `6af46f13a27d8d1d4e99046d`): Math.cbrt; perfect cubes + radical simplify; SVG graph; ADR-028 thin. Tests pass; active; **indexable false**; pillar Cube Calculator (`6af451c5a27d8d1d4e98f99d`).
+
+## 2026-12-09 — Cross Multiplication Calculator
 
 Cross multiplication (`CrossMultiplicationCalculator`, `6af46f13a27d8d1d4e9904c5`): A/B=C/D solve/compare/equivalent; ADR-028 thin. Tests pass; active; **indexable false**; pillar Multiplication Calculator (`6af451c8a27d8d1d4e98f9ad`).
 
