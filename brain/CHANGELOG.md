@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Doubling Time Calculator
+﻿## 2026-12-09 — Percentage Calculator
+
+Percentage (`PercentageCalculator`, `6af46f13a27d8d1d4e990420`): 12 modes — % of, proportion, reverse base, increase/decrease/change, difference, points, after/before discount, reverse ±%; precision 0–4; ADR-028 thin guide. Tests pass; active; **indexable false**.
+
+## 2026-12-09 — Doubling Time Calculator
 
 Doubling time (`DoublingTimeCalculator`, `6af46f14a27d8d1d4e9906e8`): discrete t=ln(2)/ln(1+r) + continuous t=ln(2)/r; reverse rates; period units; initial-amount SVG projection; ADR-028 thin guide. Tests pass; active; **indexable false**; pillar null.
 
