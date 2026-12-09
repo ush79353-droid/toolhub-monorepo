@@ -12914,6 +12914,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.FloorFunctionCalculator,
     })),
   ),
+  FundamentalCountingPrincipleCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/fundamental-counting-principle/FundamentalCountingPrincipleCalculator'
+    ).then((mod) => ({
+      default: mod.FundamentalCountingPrincipleCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,

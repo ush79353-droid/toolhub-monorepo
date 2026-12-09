@@ -1,4 +1,5 @@
 
+- [x] **Fundamental Counting Principle Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e99053b`, indexable false). Dynamic stages; BigInt product; pillar null.
 - [x] **Floor Function Calculator:** UI + graph + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e99053a`, indexable false). Math.floor; staircase SVG; pillar null.
 - [x] **Floor Division Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e9904b6`, indexable false). BigInt floor ÷; scaled decimals; pillar Division Calculator.
 - [x] **Fermat's Little Theorem Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e990539`, indexable false). BigInt modpow; prime/gcd; general form; pillar null.

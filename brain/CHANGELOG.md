@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Floor Function Calculator
+﻿## 2026-12-09 — Fundamental Counting Principle Calculator
+
+Fundamental counting principle (`FundamentalCountingPrincipleCalculator`, `6af46f13a27d8d1d4e99053b`): dynamic stages (1–20); BigInt ∏ nᵢ; formula + running product steps; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Floor Function Calculator
 
 Floor function (`FloorFunctionCalculator`, `6af46f13a27d8d1d4e99053a`): Math.floor ⌊x⌋; dynamic steps; staircase SVG with closed-left/open-right endpoints; floor vs ceiling; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 

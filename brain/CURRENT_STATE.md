@@ -1,4 +1,6 @@
-﻿> **2026-12-09 Floor Function Calculator:** `/tools/floor-function-calculator` (`FloorFunctionCalculator`, `6af46f13a27d8d1d4e99053a`) — Math.floor ⌊x⌋; staircase SVG (closed left/open right); ceiling compare; tests pass; active + developed; **indexable false**; pillar null.
+﻿> **2026-12-09 Fundamental Counting Principle Calculator:** `/tools/fundamental-counting-principle-calculator` (`FundamentalCountingPrincipleCalculator`, `6af46f13a27d8d1d4e99053b`) — dynamic stages; BigInt ∏ nᵢ; add/remove stages; tests pass; active + developed; **indexable false**; pillar null.
+
+> **2026-12-09 Floor Function Calculator:** `/tools/floor-function-calculator` (`FloorFunctionCalculator`, `6af46f13a27d8d1d4e99053a`) — Math.floor ⌊x⌋; staircase SVG (closed left/open right); ceiling compare; tests pass; active + developed; **indexable false**; pillar null.
 
 > **2026-12-09 Floor Division Calculator:** `/tools/floor-division-calculator` (`FloorDivisionCalculator`, `6af46f13a27d8d1d4e9904b6`) — BigInt ⌊a/b⌋ + floor remainder; scaled decimals; trunc≠floor for negatives; tests pass; active + developed; **indexable false**; pillar `6af451c7a27d8d1d4e98f9aa`.
 

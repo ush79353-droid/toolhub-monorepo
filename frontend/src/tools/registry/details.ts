@@ -3446,6 +3446,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/floor-division/detail'),
   FloorFunctionCalculator: () =>
     import('@/tools/calculators/floor-function/detail'),
+  FundamentalCountingPrincipleCalculator: () =>
+    import('@/tools/calculators/fundamental-counting-principle/detail'),
   BaudRateCalculator: () =>
     import('@/tools/calculators/baud-rate/detail'),
   DataTransferCalculator: () =>
