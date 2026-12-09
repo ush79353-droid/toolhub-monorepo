@@ -12850,6 +12850,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.DecimalCalculator,
     })),
   ),
+  DigitalRootCalculator: lazyTool(() =>
+    import('@/tools/calculators/digital-root/DigitalRootCalculator').then(
+      (mod) => ({
+        default: mod.DigitalRootCalculator,
+      }),
+    ),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,

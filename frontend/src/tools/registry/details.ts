@@ -3426,6 +3426,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/cube-root/detail'),
   DecimalCalculator: () =>
     import('@/tools/calculators/decimal/detail'),
+  DigitalRootCalculator: () =>
+    import('@/tools/calculators/digital-root/detail'),
   BaudRateCalculator: () =>
     import('@/tools/calculators/baud-rate/detail'),
   DataTransferCalculator: () =>
