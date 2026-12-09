@@ -1,4 +1,6 @@
-﻿> **2026-12-09 Division Calculator:** `/tools/division-calculator` (`DivisionCalculator`, `6af46f13a27d8d1d4e9904b5`) — standard/integer/long/decimal; Q+R + long-div board; tests pass; active + developed; **indexable false**; pillar `6af451c7a27d8d1d4e98f9aa`.
+﻿> **2026-12-09 Egyptian Fractions Calculator:** `/tools/egyptian-fractions-calculator` (`EgyptianFractionsCalculator`, `6af46f12a27d8d1d4e9903f2`) — greedy BigInt unit-fraction expansion + verify; tests pass; active + developed; **indexable false**; pillar Fraction Calculator (`6af451c3a27d8d1d4e98f98e`).
+
+> **2026-12-09 Division Calculator:** `/tools/division-calculator` (`DivisionCalculator`, `6af46f13a27d8d1d4e9904b5`) — standard/integer/long/decimal; Q+R + long-div board; tests pass; active + developed; **indexable false**; pillar `6af451c7a27d8d1d4e98f9aa`.
 
 > **2026-12-09 Divisibility Test Calculator:** `/tools/divisibility-test-calculator` (`DivisibilityTestCalculator`, `6af46f13a27d8d1d4e990535`) — single/multiple/custom; digit rules + BigInt modulo; tests pass; active + developed; **indexable false**; pillar null.
 

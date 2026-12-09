@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Division Calculator
+﻿## 2026-12-09 — Egyptian Fractions Calculator
+
+Egyptian fractions (`EgyptianFractionsCalculator`, `6af46f12a27d8d1d4e9903f2`): greedy BigInt unit-fraction expansion; improper integer part; exact verify; ADR-028 thin. Tests pass; active; **indexable false**; pillar Fraction Calculator (`6af451c3a27d8d1d4e98f98e`).
+
+## 2026-12-09 — Division Calculator
 
 Division (`DivisionCalculator`, `6af46f13a27d8d1d4e9904b5`): standard/integer/long/decimal modes; truncating Q+R; BigInt long-division board; ADR-028 thin. Tests pass; active; **indexable false**; pillar `6af451c7a27d8d1d4e98f9aa`.
 

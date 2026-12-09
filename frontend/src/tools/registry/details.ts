@@ -3432,6 +3432,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/divisibility-test/detail'),
   DivisionCalculator: () =>
     import('@/tools/calculators/division/detail'),
+  EgyptianFractionsCalculator: () =>
+    import('@/tools/calculators/egyptian-fractions/detail'),
   BaudRateCalculator: () =>
     import('@/tools/calculators/baud-rate/detail'),
   DataTransferCalculator: () =>
