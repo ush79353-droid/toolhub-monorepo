@@ -1,4 +1,6 @@
-﻿> **2026-12-09 Divisibility Test Calculator:** `/tools/divisibility-test-calculator` (`DivisibilityTestCalculator`, `6af46f13a27d8d1d4e990535`) — single/multiple/custom; digit rules + BigInt modulo; tests pass; active + developed; **indexable false**; pillar null.
+﻿> **2026-12-09 Division Calculator:** `/tools/division-calculator` (`DivisionCalculator`, `6af46f13a27d8d1d4e9904b5`) — standard/integer/long/decimal; Q+R + long-div board; tests pass; active + developed; **indexable false**; pillar `6af451c7a27d8d1d4e98f9aa`.
+
+> **2026-12-09 Divisibility Test Calculator:** `/tools/divisibility-test-calculator` (`DivisibilityTestCalculator`, `6af46f13a27d8d1d4e990535`) — single/multiple/custom; digit rules + BigInt modulo; tests pass; active + developed; **indexable false**; pillar null.
 
 > **2026-12-09 Digital Root Calculator:** `/tools/digital-root-calculator` (`DigitalRootCalculator`, `6af46f13a27d8d1d4e99044e`) — BigInt digit-sum + mod-9; negatives via |n|; steps; tests pass; active + developed; **indexable false**; pillar Root Calculator (`6af451c5a27d8d1d4e98f998`).
 

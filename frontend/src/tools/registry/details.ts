@@ -3430,6 +3430,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/digital-root/detail'),
   DivisibilityTestCalculator: () =>
     import('@/tools/calculators/divisibility-test/detail'),
+  DivisionCalculator: () =>
+    import('@/tools/calculators/division/detail'),
   BaudRateCalculator: () =>
     import('@/tools/calculators/baud-rate/detail'),
   DataTransferCalculator: () =>

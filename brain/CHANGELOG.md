@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Divisibility Test Calculator
+﻿## 2026-12-09 — Division Calculator
+
+Division (`DivisionCalculator`, `6af46f13a27d8d1d4e9904b5`): standard/integer/long/decimal modes; truncating Q+R; BigInt long-division board; ADR-028 thin. Tests pass; active; **indexable false**; pillar `6af451c7a27d8d1d4e98f9aa`.
+
+## 2026-12-09 — Divisibility Test Calculator
 
 Divisibility test (`DivisibilityTestCalculator`, `6af46f13a27d8d1d4e990535`): single/multiple/custom modes; digit rules for 2–100 commons + exact BigInt modulo; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 
