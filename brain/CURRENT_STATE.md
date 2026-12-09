@@ -1,4 +1,6 @@
-﻿> **2026-12-09 Quadratic Formula Calculator:** `/tools/quadratic-formula-calculator` (`QuadraticFormulaCalculator`, `6af46f14a27d8d1d4e99062a`) — standard/vertex/factored; Δ + real/complex roots; exact/approx; SVG parabola; tests pass; active + developed; **indexable false**; pillar null.
+﻿> **2026-12-09 Quaternion Calculator:** `/tools/quaternion-calculator` (`QuaternionCalculator`, `6af46f14a27d8d1d4e99062b`) — add/mul/div/conj/norm/inv/dot; axis-angle; rotate; isometric viz; tests pass; active + developed; **indexable false**; pillar null.
+
+> **2026-12-09 Quadratic Formula Calculator:** `/tools/quadratic-formula-calculator` (`QuadraticFormulaCalculator`, `6af46f14a27d8d1d4e99062a`) — standard/vertex/factored; Δ + real/complex roots; exact/approx; SVG parabola; tests pass; active + developed; **indexable false**; pillar null.
 
 > **2026-12-09 Power Set Calculator:** `/tools/power-set-calculator` (`PowerSetCalculator`, `6af46f14a27d8d1d4e990629`) — comma set parse; 𝒫(A) bitmask ≤10; |𝒫|=2ⁿ; grouped subsets; tests pass; active + developed; **indexable false**; pillar null.
 

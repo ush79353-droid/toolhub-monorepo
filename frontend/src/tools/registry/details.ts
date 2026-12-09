@@ -3386,6 +3386,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/power-set/detail'),
   QuadraticFormulaCalculator: () =>
     import('@/tools/calculators/quadratic-formula/detail'),
+  QuaternionCalculator: () =>
+    import('@/tools/calculators/quaternion/detail'),
   BaudRateCalculator: () =>
     import('@/tools/calculators/baud-rate/detail'),
   DataTransferCalculator: () =>

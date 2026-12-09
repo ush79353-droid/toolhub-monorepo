@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Quadratic Formula Calculator
+﻿## 2026-12-09 — Quaternion Calculator
+
+Quaternion (`QuaternionCalculator`, `6af46f14a27d8d1d4e99062b`): arithmetic + conj/norm/inv/dot; axis-angle; v′=qvq⁻¹; isometric viz; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Quadratic Formula Calculator
 
 Quadratic formula (`QuadraticFormulaCalculator`, `6af46f14a27d8d1d4e99062a`): standard/vertex/factored; Δ; exact/approx roots; SVG parabola; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 
