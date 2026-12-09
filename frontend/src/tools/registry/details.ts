@@ -3335,6 +3335,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/bessel-function/detail'),
   BinomialCoefficientCalculator: () =>
     import('@/tools/calculators/binomial-coefficient/detail'),
+  CompletingTheSquareCalculator: () =>
+    import('@/tools/calculators/completing-the-square/detail'),
   BaudRateCalculator: () =>
     import('@/tools/calculators/baud-rate/detail'),
   DataTransferCalculator: () =>

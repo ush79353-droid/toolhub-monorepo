@@ -12540,6 +12540,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.BinomialCoefficientCalculator,
     })),
   ),
+  CompletingTheSquareCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/completing-the-square/CompletingTheSquareCalculator'
+    ).then((mod) => ({
+      default: mod.CompletingTheSquareCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,
