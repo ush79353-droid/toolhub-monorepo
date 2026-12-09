@@ -1855,6 +1855,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
     import('@/tools/calculators/punch-force/detail'),
   RampSlopeCalculator: () =>
     import('@/tools/calculators/ramp-slope/detail'),
+  SlopePercentageCalculator: () =>
+    import('@/tools/calculators/slope-percentage/detail'),
   RivetSizeCalculator: () =>
     import('@/tools/calculators/rivet-size/detail'),
   ShiplapCalculator: () => import('@/tools/calculators/shiplap/detail'),

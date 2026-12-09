@@ -1212,6 +1212,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'PlywoodCalculator',
   'PunchForceCalculator',
   'RampSlopeCalculator',
+  'SlopePercentageCalculator',
   'RivetSizeCalculator',
   'ShiplapCalculator',
   'SidingCalculator',

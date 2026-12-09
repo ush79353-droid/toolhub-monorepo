@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Relative Change Calculator
+﻿## 2026-12-09 — Slope Percentage Calculator
+
+Slope percentage (`SlopePercentageCalculator`, `6af46f13a27d8d1d4e9904e5`): rise/run ↔ angle ↔ % with m/cm/mm/ft/in unit normalize; lastEdited input priority; ±90° vertical undefined; ADR-028 thin guide. Tests pass; active; **indexable false**; pillar `6af451c9a27d8d1d4e98f9b3`.
+
+## 2026-12-09 — Relative Change Calculator
 
 Relative change (`RelativeChangeCalculator`, `6af46f14a27d8d1d4e9906eb`): (final−initial)/|initial| with percentage form and signed direction; zero initial undefined; ADR-028 thin guide. Tests pass; active; **indexable false**; pillar null.
 

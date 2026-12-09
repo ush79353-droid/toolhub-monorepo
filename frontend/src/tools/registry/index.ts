@@ -7042,6 +7042,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       }),
     ),
   ),
+  SlopePercentageCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/slope-percentage/SlopePercentageCalculator'
+    ).then((mod) => ({
+      default: mod.SlopePercentageCalculator,
+    })),
+  ),
   RivetSizeCalculator: lazyTool(() =>
     import('@/tools/calculators/rivet-size/RivetSizeCalculator').then(
       (mod) => ({

@@ -1,4 +1,5 @@
 
+- [x] **Slope Percentage Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e9904e5`, indexable false). Rise/run/angle/% + length units; pillar Slope Calculator.
 - [x] **Relative Change Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e9906eb`, indexable false). (final−initial)/|initial|; pillar null.
 - [x] **Percent to Goal Calculator:** UI + engine/tests + registry + Mongo (`6af46f14a27d8d1d4e9906ea`, indexable false). Progress÷goal; remaining; progress bar; pillar null.
 - [x] **Time Percentage Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e990429`, indexable false). Duration share % with unit conversion.
