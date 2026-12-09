@@ -1,4 +1,6 @@
-﻿> **2026-12-09 Factor Calculator:** `/tools/factor-calculator` (`FactorCalculator`, `6af46f13a27d8d1d4e990537`) — factors + pairs + prime factorization; 0/1/± handled; tests pass; active + developed; **indexable false**; pillar null.
+﻿> **2026-12-09 Factorial Calculator:** `/tools/factorial-calculator` (`FactorialCalculator`, `6af46f13a27d8d1d4e990538`) — BigInt n!; 0!=1; expansion + steps; tests pass; active + developed; **indexable false**; pillar null.
+
+> **2026-12-09 Factor Calculator:** `/tools/factor-calculator` (`FactorCalculator`, `6af46f13a27d8d1d4e990537`) — factors + pairs + prime factorization; 0/1/± handled; tests pass; active + developed; **indexable false**; pillar null.
 
 > **2026-12-09 Expanded Form Calculator:** `/tools/expanded-form-calculator` (`ExpandedFormCalculator`, `6af46f13a27d8d1d4e990536`) — place-value sum + ×10ⁿ forms; string digits (no float); tests pass; active + developed; **indexable false**; pillar null.
 

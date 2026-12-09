@@ -1,4 +1,5 @@
 
+- [x] **Factorial Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e990538`, indexable false). BigInt n!; pillar null.
 - [x] **Factor Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e990537`, indexable false). Factors/pairs/primes; pillar null.
 - [x] **Expanded Form Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e990536`, indexable false). Place-value expansion; pillar null.
 - [x] **Egyptian Fractions Calculator:** UI + engine/tests + registry + Mongo (`6af46f12a27d8d1d4e9903f2`, indexable false). Greedy expansion; pillar Fraction Calculator.

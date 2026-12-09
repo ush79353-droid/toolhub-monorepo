@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Factor Calculator
+﻿## 2026-12-09 — Factorial Calculator
+
+Factorial (`FactorialCalculator`, `6af46f13a27d8d1d4e990538`): BigInt n! (0–500); expansion + recursive identity check; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Factor Calculator
 
 Factor (`FactorCalculator`, `6af46f13a27d8d1d4e990537`): √n divisor search; pairs; prime factorization; prime/composite/0/1; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 
