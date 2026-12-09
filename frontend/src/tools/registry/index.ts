@@ -12624,6 +12624,11 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.FactoringTrinomialsCalculator,
     })),
   ),
+  FoilCalculator: lazyTool(() =>
+    import('@/tools/calculators/foil/FoilCalculator').then((mod) => ({
+      default: mod.FoilCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,

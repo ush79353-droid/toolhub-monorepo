@@ -2048,6 +2048,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'EliminationMethodCalculator',
   'ErrorFunctionCalculator',
   'FactoringTrinomialsCalculator',
+  'FoilCalculator',
   'BaudRateCalculator',
   'DataTransferCalculator',
   'DownloadTimeCalculator',

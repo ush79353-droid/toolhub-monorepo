@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Factoring Trinomials Calculator
+﻿## 2026-12-09 — FOIL Calculator
+
+FOIL (`FoilCalculator`, `6af46f14a27d8d1d4e99061b`): linear + general binomial FOIL; reverse via factoring engine; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Factoring Trinomials Calculator
 
 Factoring trinomials (`FactoringTrinomialsCalculator`, `6af46f14a27d8d1d4e99061a`): AC/inspection/perfect-square/GCF; expansion verify; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 

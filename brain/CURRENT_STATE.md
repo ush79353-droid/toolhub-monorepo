@@ -1,4 +1,6 @@
-﻿> **2026-12-09 Factoring Trinomials Calculator:** `/tools/factoring-trinomials-calculator` (`FactoringTrinomialsCalculator`, `6af46f14a27d8d1d4e99061a`) — AC/inspection/perfect-square/GCF; verify expand; tests pass; active + developed; **indexable false**; pillar null.
+﻿> **2026-12-09 FOIL Calculator:** `/tools/foil-calculator` (`FoilCalculator`, `6af46f14a27d8d1d4e99061b`) — linear/general FOIL + reverse; tests pass; active + developed; **indexable false**; pillar null.
+
+> **2026-12-09 Factoring Trinomials Calculator:** `/tools/factoring-trinomials-calculator` (`FactoringTrinomialsCalculator`, `6af46f14a27d8d1d4e99061a`) — AC/inspection/perfect-square/GCF; verify expand; tests pass; active + developed; **indexable false**; pillar null.
 
 > **2026-12-09 Error Function Calculator:** `/tools/error-function-calculator` (`ErrorFunctionCalculator`, `6af46f14a27d8d1d4e990619`) — erf/erfc/erf⁻¹/erfc⁻¹; SVG graph + table; tests pass; active + developed; **indexable false**; pillar null.
 
