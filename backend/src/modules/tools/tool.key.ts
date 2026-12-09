@@ -2121,6 +2121,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'AddDaysCalculator',
   'AddMinutesCalculator',
   'AddingHoursAndMinutesCalculator',
+  'AddingAndSubtractingPolynomialsCalculator',
   'TotalAssetTurnoverCalculator',
   'WorkingCapitalCalculator',
   'WorkingCapitalTurnoverRatioCalculator',

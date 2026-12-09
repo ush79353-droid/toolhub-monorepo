@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Slope Percentage Calculator
+﻿## 2026-12-09 — Adding and Subtracting Polynomials Calculator
+
+Adding/subtracting polynomials (`AddingAndSubtractingPolynomialsCalculator`, `6af46f14a27d8d1d4e99060e`): degrees 0–10, dynamic coeffs, like-term combine, zero-poly → 0; ADR-028 thin guide. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Slope Percentage Calculator
 
 Slope percentage (`SlopePercentageCalculator`, `6af46f13a27d8d1d4e9904e5`): rise/run ↔ angle ↔ % with m/cm/mm/ft/in unit normalize; lastEdited input priority; ±90° vertical undefined; ADR-028 thin guide. Tests pass; active; **indexable false**; pillar `6af451c9a27d8d1d4e98f9b3`.
 

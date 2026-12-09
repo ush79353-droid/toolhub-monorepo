@@ -13107,6 +13107,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.AddingHoursAndMinutesCalculator,
     })),
   ),
+  AddingAndSubtractingPolynomialsCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/adding-subtracting-polynomials/AddingSubtractingPolynomialsCalculator'
+    ).then((mod) => ({
+      default: mod.AddingAndSubtractingPolynomialsCalculator,
+    })),
+  ),
   TotalAssetTurnoverCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/total-asset-turnover/TotalAssetTurnoverCalculator'

@@ -3484,6 +3484,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
   AddMinutesCalculator: () => import('@/tools/calculators/add-minutes/detail'),
   AddingHoursAndMinutesCalculator: () =>
     import('@/tools/calculators/adding-hours-and-minutes/detail'),
+  AddingAndSubtractingPolynomialsCalculator: () =>
+    import('@/tools/calculators/adding-subtracting-polynomials/detail'),
   TotalAssetTurnoverCalculator: () =>
     import('@/tools/calculators/total-asset-turnover/detail'),
   WorkingCapitalCalculator: () =>
