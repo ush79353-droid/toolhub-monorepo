@@ -2064,6 +2064,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'QuadraticFormulaCalculator',
   'QuaternionCalculator',
   'RationalZerosCalculator',
+  'SquareOfBinomialCalculator',
   'BaudRateCalculator',
   'DataTransferCalculator',
   'DownloadTimeCalculator',

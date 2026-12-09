@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Rational Zeros Calculator
+﻿## 2026-12-09 — Square of a Binomial Calculator
+
+Square of a binomial (`SquareOfBinomialCalculator`, `6af46f14a27d8d1d4e99062d`): (a±b)² + (ax+b)² expansions; optional m/c unknown solver; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
+
+## 2026-12-09 — Rational Zeros Calculator
 
 Rational zeros (`RationalZerosCalculator`, `6af46f14a27d8d1d4e99062c`): Rational Root Theorem ±p/q; exact BigInt P(p/q)=0; synthetic division + factorization; degrees 2–10; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 
