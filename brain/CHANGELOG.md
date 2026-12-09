@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Consecutive Integers Calculator
+﻿## 2026-12-09 — Cross Multiplication Calculator
+
+Cross multiplication (`CrossMultiplicationCalculator`, `6af46f13a27d8d1d4e9904c5`): A/B=C/D solve/compare/equivalent; ADR-028 thin. Tests pass; active; **indexable false**; pillar Multiplication Calculator (`6af451c8a27d8d1d4e98f9ad`).
+
+## 2026-12-09 — Consecutive Integers Calculator
 
 Consecutive integers (`ConsecutiveIntegersCalculator`, `6af46f13a27d8d1d4e990532`): consecutive/even/odd sequences; sum & from-sum; count range; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 

@@ -2079,6 +2079,7 @@ export const APPROVED_COMPONENT_KEYS = [
   'ChineseRemainderTheoremCalculator',
   'CompatibleNumbersCalculator',
   'ConsecutiveIntegersCalculator',
+  'CrossMultiplicationCalculator',
   'BaudRateCalculator',
   'DataTransferCalculator',
   'DownloadTimeCalculator',

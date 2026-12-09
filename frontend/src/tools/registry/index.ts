@@ -12833,6 +12833,13 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
       default: mod.ConsecutiveIntegersCalculator,
     })),
   ),
+  CrossMultiplicationCalculator: lazyTool(() =>
+    import(
+      '@/tools/calculators/cross-multiplication/CrossMultiplicationCalculator'
+    ).then((mod) => ({
+      default: mod.CrossMultiplicationCalculator,
+    })),
+  ),
   BaudRateCalculator: lazyTool(() =>
     import('@/tools/calculators/baud-rate/BaudRateCalculator').then((mod) => ({
       default: mod.BaudRateCalculator,
