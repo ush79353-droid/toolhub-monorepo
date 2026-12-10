@@ -1,4 +1,8 @@
-﻿## 2026-12-10 — Homepage and privacy lookup disclosure
+﻿## 2026-12-10 — SEO prompt requires formula, example, FAQs, and specific meta
+
+Drafts must include `## Verified method` and `## Worked example`, plus at least 3 FAQs. `metaTitle` is the tool name, a real output, then ` | Omega Calculators`, at most 70 characters. `metaDescription` names the inputs and that output, at most 160 characters, and must not say "Get started now".
+
+## 2026-12-10 — Homepage and privacy lookup disclosure
 
 The homepage no longer says nothing is uploaded to run a calculation. California sales tax sends the purchase amount and address, and mileage sends the places entered. The privacy policy states both lookups and that those values are not saved as an account. Policy date is December 10, 2026.
 

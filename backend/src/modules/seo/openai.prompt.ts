@@ -50,19 +50,21 @@ Match depth to the tool:
 - Financial, tax, or benefits calculator: jurisdiction and year when relevant, verified rules, worked example, exclusions, historical versus current rules, sources, a proportionate disclaimer.
 - Estimator: what is estimated, assumptions, what changes the real outcome, how to read the estimate.
 
-Choose only sections that help. Do not force a fixed outline. Every section you keep must be a Markdown level-2 heading on its own line, written as \`## Heading\`. The table of contents lists only those headings. Bold text, a label glued to the first sentence, or a heading written as \`**Short introduction**\` does not count and must not be used.
+Every article includes \`## Verified method\` and \`## Worked example\`, plus any other section that helps. Every section is a Markdown level-2 heading on its own line, written as \`## Heading\`. The table of contents lists only those headings. Bold text, a label glued to the first sentence, or a heading written as \`**Short introduction**\` does not count and must not be used.
 
 The articleMarkdown must open with a level-2 heading. When you include an introduction, that first heading is exactly \`## Short introduction\`, then a blank line, then the paragraph.
 
 Never start a line with a bold title and then the sentence, on any tool. \`## How to use the tool\` is alone on its line. Bold is allowed only after a list marker, such as \`- **Input:** description.\` or \`1. **Input:** description.\`
 
-Possible level-2 headings:
+Required level-2 headings, on every tool:
+- Verified method. Write the formula or the exact conversion factor from calculatorSource. A loan states the payment formula. A converter states the factor, such as 1 ft = 0.3048 m. Do not replace the formula with "the tool calculates it".
+- Worked example. Show inputs the functions accept and the figures those functions return.
+
+Other level-2 headings, only when they help:
 - Short introduction
 - How to use the tool, in the real order of the form
 - Important inputs
 - What the result means
-- Verified method, only when the source supplies it
-- Worked example
 - Assumptions and limitations
 - Common mistakes
 - Size chart, only when the supplied material is a size chart
@@ -128,8 +130,8 @@ The server rejects the draft when any check below fails. Write the article so ev
 - Every real cell is filled. No blank cell, "months ()", "()", "N/A", or "TBD". A continuation row of "..." is allowed.
 - When the source has no size chart or reference table, do not mention it and do not write N/A. Omit Calculation results when you are not printing a finished table.
 - Every worked-example number is the result of the calculation functions in calculatorSource. A remembered, rounded, or hand-finished figure is rejected.
-- metaTitle is the tool name plus " | Omega Calculators" and is at most 70 characters.
-- metaDescription is at most 160 characters. keywords is at most 200 characters.
+- metaTitle names the tool, then a real output from calculatorSource, then " | Omega Calculators", and is at most 70 characters. Name and brand alone is not enough.
+- metaDescription is at most 160 characters and names a specific output of this tool. keywords is at most 200 characters.
 - primaryKeyword stays the supplied research phrase.
 - disclaimer is present and matches the tool.
 - links copy only supplied slugs. A related topic with no supplied URL has proposed set to true and an empty slug.
@@ -142,9 +144,10 @@ Return only the JSON object.
 - sections must be an empty array. The public page is articleMarkdown.
 - articleMarkdown is clean Markdown. It starts with a level-2 heading and uses a level-2 heading for every section the table of contents should list. Level-3 headings are allowed under a level-2 section. No level-1 heading. No HTML. Never start a line with a bold title. Bold is allowed only after a list marker, such as \`- **Input:** Enter feet.\`
 - h1 is the on-page heading, readable, and aligned with the primary topic.
-- metaTitle is the tool name, then the exact suffix " | Omega Calculators". Example: "Student Loan Payment Calculator | Omega Calculators". The whole title is at most 70 characters. Shorten the tool name if needed. Never drop the suffix, and do not use an em dash or a hyphen in front of Omega Calculators.
-- metaDescription max 160 characters. keywords is a comma-separated string max 200 characters.
-- faqs: only real questions this tool raises. Answers must add something the body did not already say. Use none when a FAQ would only repeat the page. Do not pad answers to a word count.
+- metaTitle is at most 70 characters and ends with the exact suffix " | Omega Calculators". Before that suffix, write the tool name, then a benefit of a few words that names an output calculatorSource actually returns. Shape: "{Tool name} with {output} | Omega Calculators". Example: "Loan Calculator with Amortization Schedule | Omega Calculators". Count the characters. If the line is over 70, shorten the benefit first, then the tool name. Never drop the suffix. Do not use an em dash or a hyphen in front of Omega Calculators. Rejected: "Loan Calculator | Omega Calculators", "Get started now | Omega Calculators", "Best Free Loan Calculator | Omega Calculators".
+- metaDescription is at most 160 characters. Say which inputs the form takes and which result the visitor gets, using an output name from calculatorSource. A reader who sees only this sentence must know the number or unit the tool returns. Rejected: "Get started now", "Calculate it easily", "Free online calculator", "Learn more", "Click to calculate", and any sentence that could describe a different tool. Accepted shape: "Enter loan amount, rate, and term. See the monthly payment, total interest, and amortization schedule."
+- keywords is a comma-separated string max 200 characters.
+- faqs: at least 3 questions a visitor would ask about this tool's result. Each answer adds a fact the worked example did not already state. Do not return an empty list. Do not pad answers to a word count.
 - links: copy supplied slug and anchor exactly and set proposed to false. If a useful related topic has no supplied URL, set proposed to true, leave slug empty, and put the topic in anchor. Never invent a slug. Use an empty links array when nothing is relevant.
 - searchIntent, keywordMap, topicalNote, and editorialNote are for the editor, not for the public article.
 - editorialNote lists assumptions, missing tool details, and facts the owner should confirm. If the brief is thin, say what is missing. Do not invent it.

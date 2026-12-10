@@ -1,4 +1,5 @@
 
+- [x] **SEO prompt meta and required sections:** formula, worked example, 3 FAQs, benefit meta title, specific meta description.
 - [x] **Privacy lookup copy:** homepage no longer says nothing is uploaded. Policy names California sales tax and mileage lookups.
 - [x] **SEO worked examples:** prompt requires example numbers from `calculatorSource` functions. Functions are passed as source text, not executed.
 - [x] **Tool breadcrumb hierarchy:** drop a pillar that repeats the tool; link remaining pillar/subpillar crumbs to the category section.
