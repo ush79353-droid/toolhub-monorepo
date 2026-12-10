@@ -10,6 +10,7 @@ import {
 } from './content';
 import type { SeoSnapshot, SerpItem } from './seo.model';
 import { SEO_SYSTEM_PROMPT } from './openai.prompt';
+import { applyCalculatorWorkedExample, type WorkedExampleCall } from './run-worked-example';
 
 const DRAFT_SCHEMA: Record<string, unknown> = {
   type: 'object',
@@ -30,6 +31,7 @@ const DRAFT_SCHEMA: Record<string, unknown> = {
     'links',
     'sources',
     'disclaimer',
+    'workedExample',
   ],
   properties: {
     metaTitle: { type: 'string' },
@@ -99,6 +101,16 @@ const DRAFT_SCHEMA: Record<string, unknown> = {
         },
       },
     },
+    workedExample: {
+      type: 'object',
+      additionalProperties: false,
+      required: ['exportName', 'argsJson', 'setup'],
+      properties: {
+        exportName: { type: 'string' },
+        argsJson: { type: 'string' },
+        setup: { type: 'string' },
+      },
+    },
     sources: {
       type: 'array',
       maxItems: 8,
@@ -118,6 +130,7 @@ const DRAFT_SCHEMA: Record<string, unknown> = {
 
 export async function draftSeoContent(input: {
   snapshot: SeoSnapshot;
+  componentKey: string;
   calculatorSource: string;
   primaryKeyword: string;
   secondaryKeywords: string[];
@@ -150,7 +163,7 @@ export async function draftSeoContent(input: {
           })),
           serpTitles: input.serpItems.map((item) => ({ position: item.position, title: item.title })),
           links: input.suggestedLinks.map((link) => ({ slug: link.slug, anchor: link.anchor })),
-        })}\n\nWrite for this tool only. Do not target a word count. Return sections as an empty array. Put the public page in articleMarkdown, including a Markdown table only for charts present in calculatorSource. Required headings: ## Verified method with the formula or exact factor from calculatorSource, and ## Worked example whose numbers are the result of those functions. Do not invent, recall, or hand-finish a payment, interest total, or conversion. Return at least 3 faqs about this tool's result. metaTitle: tool name, then a real output, then " | Omega Calculators", at most 70 characters. "Loan Calculator | Omega Calculators" is rejected. metaDescription: at most 160 characters, naming the inputs and the specific output. "Get started now" is rejected. SECTION TITLES: never start a line with **. That line is rejected. Write ## Heading as the only text on its line, then a blank line, then the sentence. Bold is allowed only after "- " or "1. ". These system-prompt rules apply to this tool and to every calculator type. Show a Calculation results table only when it has more than one data row. One data row means delete that heading and that table, and write the result as a sentence. In one section use only numbered steps or only bullets. A section title is a ## heading on its own line, never a bold title glued to the sentence.${
+        })}\n\nWrite for this tool only. Do not target a word count. Return sections as an empty array. Put the public page in articleMarkdown, including a Markdown table only for charts present in calculatorSource. Required headings: ## Verified method with the formula or exact factor from calculatorSource, and ## Worked example. workedExample.exportName is one function exported by calculation.ts. workedExample.argsJson is the JSON argument for that function. workedExample.setup names only the inputs. Do not write calculated payments, totals, or converted amounts. The server runs the function and writes the worked example figures. Return at least 3 faqs about this tool's result. metaTitle: tool name, then a real output, then " | Omega Calculators", at most 70 characters. "Loan Calculator | Omega Calculators" is rejected. metaDescription: at most 160 characters, naming the inputs and the specific output. "Get started now" is rejected. SECTION TITLES: never start a line with **. That line is rejected. Write ## Heading as the only text on its line, then a blank line, then the sentence. Bold is allowed only after "- " or "1. ". These system-prompt rules apply to this tool and to every calculator type. Show a Calculation results table only when it has more than one data row. One data row means delete that heading and that table, and write the result as a sentence. In one section use only numbered steps or only bullets. A section title is a ## heading on its own line, never a bold title glued to the sentence.${
           input.revisionBrief?.trim()
             ? `\n\n${input.revisionBrief.trim()}\n\nRewrite the page so every blocking check above already passes.`
             : ''
@@ -172,5 +185,17 @@ export async function draftSeoContent(input: {
   }
   const text = choice?.message?.content;
   if (!text) throw new Error('OpenAI returned an empty draft.');
-  return { content: seoContentSchema.parse(clipSeoRaw(JSON.parse(text) as unknown)), calls: 1 };
+  const raw = JSON.parse(text) as { workedExample?: WorkedExampleCall };
+  const clipped = clipSeoRaw(raw) as Record<string, unknown>;
+  const applied = applyCalculatorWorkedExample({
+    componentKey: input.componentKey,
+    call: raw.workedExample ?? null,
+    markdown: typeof clipped.articleMarkdown === 'string' ? clipped.articleMarkdown : '',
+  });
+  clipped.articleMarkdown = applied.markdown;
+  if (applied.error) {
+    const note = typeof clipped.editorialNote === 'string' ? clipped.editorialNote : '';
+    clipped.editorialNote = `worked_example_run: ${applied.error}\n${note}`.slice(0, 2500);
+  }
+  return { content: seoContentSchema.parse(clipped), calls: 1 };
 }

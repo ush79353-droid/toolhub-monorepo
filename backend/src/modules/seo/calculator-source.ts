@@ -121,14 +121,26 @@ export function readCalculatorSource(componentKey: string): string {
   }
   const reference = referenceMaterial(dir);
   const core = parts.join('\n\n');
+  let source: string;
   if (!reference) {
-    if (core.length <= SOURCE_CAP) return core;
-    return `${core.slice(0, SOURCE_CAP)}\n\n// source truncated`;
+    source = core.length <= SOURCE_CAP ? core : `${core.slice(0, SOURCE_CAP)}\n\n// source truncated`;
+  } else {
+    const reserved = Math.min(reference.length, 4000);
+    const room = Math.max(0, SOURCE_CAP - reserved - 40);
+    const coreCut = core.length <= room ? core : `${core.slice(0, room)}\n\n// source truncated`;
+    source = `${coreCut}\n\n// reference tables and charts\n${reference.slice(0, 4000)}`;
   }
-  const reserved = Math.min(reference.length, 4000);
-  const room = Math.max(0, SOURCE_CAP - reserved - 40);
-  const coreCut = core.length <= room ? core : `${core.slice(0, room)}\n\n// source truncated`;
-  return `${coreCut}\n\n// reference tables and charts\n${reference.slice(0, 4000)}`;
+  return source;
+}
+
+/** Absolute path of this tool's calculation.ts, when the module is on disk. */
+export function calculatorCalculationPath(componentKey: string): string | null {
+  const key = componentKey.trim();
+  const folder = key ? folderFor(key) : null;
+  const root = toolsRoot();
+  if (!folder || !root) return null;
+  const full = path.join(root, 'calculators', folder, 'calculation.ts');
+  return fs.existsSync(full) ? full : null;
 }
 
 function cellText(html: string): string {

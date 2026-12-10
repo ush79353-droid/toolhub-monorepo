@@ -1,4 +1,8 @@
-﻿## 2026-12-10 — SEO prompt requires formula, example, FAQs, and specific meta
+﻿## 2026-12-10 — Worked examples run calculation.ts
+
+SEO drafts no longer keep a per-tool example file. The model names one exported function and its JSON arguments. The server runs that function from the tool's `calculation.ts` and replaces the worked-example section with the return value. A failed call blocks the draft. Already published articles stay unchanged until regenerated.
+
+## 2026-12-10 — SEO prompt requires formula, example, FAQs, and specific meta
 
 Drafts must include `## Verified method` and `## Worked example`, plus at least 3 FAQs. `metaTitle` is the tool name, a real output, then ` | Omega Calculators`, at most 70 characters. `metaDescription` names the inputs and that output, at most 160 characters, and must not say "Get started now".
 

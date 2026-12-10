@@ -51,7 +51,15 @@ const allowed = new Map([
   ['interest-calculator', 'Interest Calculator'],
 ]);
 
-function check(overrides: Partial<SeoContent> = {}, extra: { keywords?: string[]; locked?: string; duplicate?: boolean; slugs?: Map<string, string> } = {}) {
+function check(
+  overrides: Partial<SeoContent> = {},
+  extra: {
+    keywords?: string[];
+    locked?: string;
+    duplicate?: boolean;
+    slugs?: Map<string, string>;
+  } = {},
+) {
   const body = content(overrides);
   return validateDraft({
     content: body,
@@ -121,6 +129,14 @@ test('allows a short FAQ list and a proposed topic without a slug', () => {
   });
   assert.equal(report.ok, true);
   assert.equal(report.issues.some((issue) => issue.code === 'faq_count' || issue.code === 'link_count'), false);
+});
+
+test('blocks a draft when the calculator call failed', () => {
+  const report = check({
+    editorialNote: 'worked_example_run: Export is not a function. Available: calculateEmi',
+  });
+  assert.equal(report.ok, false);
+  assert.ok(report.issues.some((issue) => issue.code === 'worked_example_run'));
 });
 
 test('rejects a meta title that omits the brand suffix', () => {

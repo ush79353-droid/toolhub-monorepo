@@ -1,4 +1,6 @@
-﻿> **2026-12-10 SEO prompt:** articles must include a verified formula or factor, a worked example from `calculatorSource`, and at least 3 FAQs. Meta title adds a real output before ` | Omega Calculators` (max 70). Meta description names that output (max 160) and cannot be "Get started now".
+﻿> **2026-12-10 Worked examples:** every SEO draft calls one `calculation.ts` export. The server writes the worked-example figures. No per-tool JSON file. Live published copy updates on the next regenerate.
+
+> **2026-12-10 SEO prompt:** articles must include a verified formula or factor, a worked example from `calculatorSource`, and at least 3 FAQs. Meta title adds a real output before ` | Omega Calculators` (max 70). Meta description names that output (max 160) and cannot be "Get started now".
 
 > **2026-12-10 Privacy lookup copy:** Homepage and privacy policy both say California sales tax and mileage send the address or places needed for the lookup. Other calculators stay in the browser. Policy date December 10, 2026.
 

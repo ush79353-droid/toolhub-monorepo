@@ -339,6 +339,11 @@ export function validateDraft(input: ValidateDraftInput): DraftValidation {
     block(issues, 'duplicate_primary', 'Another draft in this campaign already uses this primary keyword.');
   }
 
+  const exampleError = content.editorialNote.match(/^worked_example_run: (.+)$/m);
+  if (exampleError?.[1]) {
+    block(issues, 'worked_example_run', exampleError[1]);
+  }
+
   if (content.sections.some((section) => section.formula.trim().length > 0)) {
     issues.push({
       code: 'formula_unverified',
