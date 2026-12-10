@@ -1,4 +1,8 @@
-﻿## 2026-12-10 — Per-page Open Graph
+﻿## 2026-12-10 — Tool breadcrumb hierarchy
+
+`/tools/[slug]` no longer repeats the tool name as its own pillar (Loan Calculator, Feet Converter) and no longer points pillar and subpillar crumbs at the category URL. A distinct pillar or subpillar links to that section on the category page. Katha keeps Feet converter → Square Feet Converter. BMI for Women keeps BMI Calculator.
+
+## 2026-12-10 — Per-page Open Graph
 
 About, Contact, Privacy, Disclaimer, Terms, DMCA, All Tools, the category index, and each category hub (including Finance) set their own `og:title`, `og:description`, `og:url`, Twitter card, and canonical via `pageSocialMetadata`. The root layout card stays the homepage share card.
 

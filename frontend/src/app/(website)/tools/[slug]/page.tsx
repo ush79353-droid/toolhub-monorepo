@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { Container } from '@/components/layout/Container';
 import { RememberRecentTool } from '@/components/home/RememberRecentTool';
 import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
+import { buildToolBreadcrumbs } from '@/lib/seo/tool-breadcrumbs';
 import { ToolContributors } from '@/components/shared/ToolContributors';
 import { ToolWorkspace } from '@/components/shared/ToolWorkspace';
 import { ToolDetailSidebar } from '@/components/shared/ToolDetailSidebar';
@@ -723,12 +724,19 @@ export default async function ToolDetailPage({ params }: ToolDetailPageProps) {
 
   const categoryName = dbTool.category?.name ?? 'Tools';
   const categorySlug = dbTool.category?.slug ?? '';
-  const safeCategoryHref = categorySlug && dbTool ? `/categories/${categorySlug}` : '/categories';
-  const pillar = dbTool.pillar;
-  const subPillar = dbTool.subPillar;
-  // Category hub URL only — hash anchors are weak breadcrumb targets for crawlers.
-  const pillarHref = pillar ? safeCategoryHref : undefined;
-  const subPillarHref = subPillar ? safeCategoryHref : undefined;
+  const safeCategoryHref = categorySlug ? `/categories/${categorySlug}` : '/categories';
+  const breadcrumbTrail = buildToolBreadcrumbs({
+    category: dbTool.category
+      ? { name: dbTool.category.name, slug: dbTool.category.slug }
+      : null,
+    pillar: dbTool.pillar
+      ? { name: dbTool.pillar.name, slug: dbTool.pillar.slug }
+      : null,
+    subPillar: dbTool.subPillar
+      ? { name: dbTool.subPillar.name, slug: dbTool.subPillar.slug }
+      : null,
+    tool: { name: dbTool.name, slug: dbTool.slug },
+  });
   const pageDetail = await loadToolPageDetail(dbTool.componentKey);
   if (!pageDetail) {
     notFound();
@@ -791,18 +799,7 @@ export default async function ToolDetailPage({ params }: ToolDetailPageProps) {
           siteName: siteConfig.name,
           siteUrl: getPublicSiteOrigin(),
           isImplemented: isApprovedComponentKey(dbTool.componentKey),
-          breadcrumbs: [
-            { name: 'Home', path: '/' },
-            { name: 'All Tools', path: '/tools' },
-            { name: categoryName, path: safeCategoryHref },
-            ...(pillar
-              ? [{ name: pillar.name, path: pillarHref || safeCategoryHref }]
-              : []),
-            ...(subPillar
-              ? [{ name: subPillar.name, path: subPillarHref || pillarHref || safeCategoryHref }]
-              : []),
-            { name: toolMetadata.title, path: `/tools/${toolMetadata.slug}` },
-          ],
+          breadcrumbs: breadcrumbTrail.jsonLd,
           // FAQ sections are visible on these guides — keep FAQPage schema in sync with on-page content.
           faqs: visibleFaqs.map((faq) => ({
             question: stripInlineMarks(faq.question),
@@ -844,16 +841,7 @@ export default async function ToolDetailPage({ params }: ToolDetailPageProps) {
           />
         ) : null}
         <Container>
-          <Breadcrumbs
-            items={[
-              { label: 'All Tools', href: '/tools' },
-              { label: categoryName, href: safeCategoryHref },
-              ...(pillar ? [{ label: pillar.name, href: pillarHref }] : []),
-              ...(subPillar ? [{ label: subPillar.name, href: subPillarHref }] : []),
-              { label: toolMetadata.title },
-            ]}
-            className="mb-4"
-          />
+          <Breadcrumbs items={breadcrumbTrail.items} className="mb-4" />
 
           <div className="mb-5 rounded-2xl border border-border bg-white p-5 shadow-xs sm:p-6">
             <header className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-10">
