@@ -1,4 +1,8 @@
-﻿## 2026-12-09 — Fundamental Counting Principle Calculator
+﻿## 2026-12-10 — robots.txt Host removed
+
+`robots.ts` no longer emits `Host`. One `User-agent: *` group stays: allow `/`, disallow `/admin/`, `/api/`, `/embed/`, `/tools-audit`. JS/CSS stay on `/_next/static/`. A second `User-agent: *` is Cloudflare-managed and is not in this repo.
+
+## 2026-12-09 — Fundamental Counting Principle Calculator
 
 Fundamental counting principle (`FundamentalCountingPrincipleCalculator`, `6af46f13a27d8d1d4e99053b`): dynamic stages (1–20); BigInt ∏ nᵢ; formula + running product steps; ADR-028 thin. Tests pass; active; **indexable false**; pillar null.
 

@@ -5,7 +5,14 @@ import { isSiteIndexingEnabled } from '@/server/seo/site-indexing';
 export default function robots(): MetadataRoute.Robots {
   const origin = getPublicSiteOrigin().replace(/\/+$/, '');
 
-  // Development / pre-launch: block all crawlers until SITE_ALLOW_INDEXING=true.
+  // One User-agent: * group only. Do not add a second * block.
+  // Do not emit Host — Yandex deprecated it and Google ignores it.
+  // Cloudflare managed robots.txt must be merged into this file or turned off,
+  // otherwise Cloudflare prepends another User-agent: * and some crawlers
+  // stop at that first block.
+  //
+  // /admin, /api, /embed, and /tools-audit are HTML or route handlers.
+  // Calculator JS/CSS ship from /_next/static/, which stays allowed.
   if (!isSiteIndexingEnabled()) {
     return {
       rules: [
@@ -14,7 +21,6 @@ export default function robots(): MetadataRoute.Robots {
           disallow: '/',
         },
       ],
-      host: origin || undefined,
     };
   }
 
@@ -27,6 +33,5 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: origin ? `${origin}/sitemap.xml` : undefined,
-    host: origin || undefined,
   };
 }

@@ -45,7 +45,7 @@ Admin SEO UI does **not** expose robots directives or sitemap fields. Public rob
 
 ## 6. Crawl surfaces
 
-- `frontend/src/app/robots.ts` — allow public site; disallow `/admin/`, `/api/`, `/embed/`.
+- `frontend/src/app/robots.ts` — one `User-agent: *` group: allow `/`; disallow `/admin/`, `/api/`, `/embed/`, `/tools-audit`. No `Host` directive. Calculator JS/CSS stay on `/_next/static/` (not under `/api/` or `/embed/`). Cloudflare must not prepend a second `User-agent: *` block.
 - `/sitemap.xml` is the only sitemap index. The first file is `/sitemap/static.xml`: fixed pages in `frontend/src/config/static-sitemap.ts` (their `lastModified` is stored there) plus each active category hub.
 - Each active category with eligible tools is `/sitemap/{categorySlug}.xml`. That file is a urlset of every eligible tool URL in the category, including tools under a pillar or subpillar. It does not point at another sitemap. Google rejects a sitemap index that references another sitemap index.
 - Do not add a tool slug to a sitemap file. A tool is included only when `isActive`, `indexable`, and `sitemapInclude` are on, a `SeoDraft` is `published`, and its component is registered.
