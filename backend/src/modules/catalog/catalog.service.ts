@@ -1,4 +1,3 @@
-import mongoose from 'mongoose';
 import { AppError } from '../../middleware/error.middleware';
 import type { ToolExecutionType } from '../../types/tool';
 import { Category } from '../categories/category.model';
@@ -520,7 +519,7 @@ export async function getPublicToolBySlug(rawSlug: string): Promise<PublicToolDe
   const relatedFilterBase = {
     _id: { $ne: doc._id },
     $or: [{ isActive: true }, { isFeatured: true }],
-  } as const;
+  };
 
   let relatedDocs: PopulatedRelatedDoc[] = [];
   if (categoryRef && pillarRef) {
