@@ -82,7 +82,7 @@ export function floorRemBigInt(a: bigint, b: bigint): bigint {
 export function formatBigIntDecimal(coeff: bigint, scale: number): string {
   if (scale <= 0) return coeff.toString();
   const neg = coeff < 0n;
-  let abs = neg ? -coeff : coeff;
+  const abs = neg ? -coeff : coeff;
   const mod = 10n ** BigInt(scale);
   const intPart = abs / mod;
   let frac = (abs % mod).toString().padStart(scale, '0');

@@ -513,7 +513,7 @@ export function searchMovies(
   category: OscarCategory | 'all' = 'all',
 ): OscarMovie[] {
   const q = query.trim().toLowerCase();
-  let list =
+  const list =
     category === 'all'
       ? [...OSCAR_CATALOG]
       : filterByCategories([category]);

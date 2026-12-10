@@ -15,11 +15,12 @@ export function FloorDivisionGuideArticle() {
           What is floor division?
         </h2>
         <p className="mt-3">
-          Floor division returns the greatest integer less than or equal to the
-          ordinary quotient a ÷ b. It is written a // b or ⌊a / b⌋.
+          {
+            'Floor division returns the greatest integer less than or equal to the ordinary quotient a ÷ b. It is written a // b or ⌊a / b⌋.'
+          }
         </p>
         <div className={`mt-4 ${formulaClass}`}>
-          13 ÷ 4 = 3.25 · ⌊3.25⌋ = 3 · so 13 // 4 = 3
+          {'13 ÷ 4 = 3.25 · ⌊3.25⌋ = 3 · so 13 // 4 = 3'}
         </div>
         <p className={`mt-4 ${calloutClass}`}>
           Useful for complete groups, whole packages, and integer counts where
@@ -49,8 +50,9 @@ export function FloorDivisionGuideArticle() {
           Floor division examples in real life
         </h2>
         <div className={`mt-4 ${formulaClass}`}>
-          33 // 4 = 8 (1 left) · 25 // 6 = 4 groups · 53 // 10 = 5 packs · 185
-          // 60 = 3 hours
+          {
+            '33 // 4 = 8 (1 left) · 25 // 6 = 4 groups · 53 // 10 = 5 packs · 185 // 60 = 3 hours'
+          }
         </div>
       </section>
 
@@ -81,7 +83,7 @@ export function FloorDivisionGuideArticle() {
               <tr className="border-b border-border/70">
                 <td className="py-2 pr-3">Python</td>
                 <td className="py-2">
-                  <code>//</code> (floor)
+                  <code>{'//'}</code> (floor)
                 </td>
               </tr>
               <tr className="border-b border-border/70">
@@ -105,7 +107,7 @@ export function FloorDivisionGuideArticle() {
         </div>
         <p className={`mt-4 ${calloutClass}`}>
           Do not assume C/C++/Java integer division floors negatives. Python{' '}
-          <code>//</code> and <code>Math.floor</code> do.
+          <code>{'//'}</code> and <code>Math.floor</code> do.
         </p>
       </section>
 
@@ -114,7 +116,7 @@ export function FloorDivisionGuideArticle() {
           Floor division with negative numbers
         </h2>
         <div className={`mt-4 ${formulaClass}`}>
-          7//3=2 · (−7)//3=−3 · 7//(−3)=−3 · (−7)//(−3)=2
+          {'7//3=2 · (−7)//3=−3 · 7//(−3)=−3 · (−7)//(−3)=2'}
         </div>
         <p className="mt-3 text-sm text-muted-foreground">{DISCLAIMER}</p>
       </section>

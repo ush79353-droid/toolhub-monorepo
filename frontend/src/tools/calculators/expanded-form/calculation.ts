@@ -85,8 +85,9 @@ export function parseNumberInput(
     return { ok: false, reason: 'decimal_not_allowed' };
   }
 
-  let [intPart = '', fracPart = ''] = hasDecimal ? t.split('.') : [t, ''];
-  if (!intPart) intPart = '0';
+  const split = hasDecimal ? t.split('.') : [t, ''];
+  let intPart = split[0] || '0';
+  const fracPart = split[1] ?? '';
   // strip leading zeros but keep single 0
   intPart = intPart.replace(/^0+(?=\d)/, '') || '0';
   // keep fractional digits as entered (trim only trailing? prompt says preserve trailing zeros where appropriate — keep as typed)

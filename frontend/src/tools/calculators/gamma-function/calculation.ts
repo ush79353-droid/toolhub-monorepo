@@ -166,7 +166,7 @@ function lanczosComplex(z: Complex): Complex | null {
   // Γ(z+1) form: use z' = z-1 so we compute Γ(z) with argument z
   // Standard: for z, let x = z, then…
   // Wikipedia: gamma(z+1) with A_g(z)
-  let x = cSub(z, { re: 1, im: 0 }); // work with Γ(x+1)
+  const x = cSub(z, { re: 1, im: 0 }); // work with Γ(x+1)
   let a = { re: LANCZOS_P[0]!, im: 0 };
   for (let i = 1; i < LANCZOS_P.length; i++) {
     const den = cAdd(x, { re: i, im: 0 });
@@ -180,7 +180,7 @@ function lanczosComplex(z: Complex): Complex | null {
   const pow = cPow(t, xHalf);
   if (!pow) return null;
   const expNeg = cExp(cScale(t, -1));
-  let result = cMul(cMul(cScale(pow, SQRT_2PI), expNeg), a);
+  const result = cMul(cMul(cScale(pow, SQRT_2PI), expNeg), a);
   // This computed Γ(x+1) = Γ(z); wait — x = z-1 so Γ(x+1)=Γ(z). Good.
   return result;
 }
@@ -331,7 +331,7 @@ function buildIntegerSteps(n: number, result: number): string[] {
   steps.push(`For positive integers, Γ(n) = (n − 1)!.`);
   steps.push(`Γ(${formatNum(n)}) = ${formatNum(n - 1)}!`);
   if (n >= 2) {
-    let line = `Expand via recurrence Γ(z+1) = z Γ(z):`;
+    const line = `Expand via recurrence Γ(z+1) = z Γ(z):`;
     steps.push(line);
     const factors: string[] = [];
     for (let k = n - 1; k >= 1; k--) factors.push(formatNum(k));

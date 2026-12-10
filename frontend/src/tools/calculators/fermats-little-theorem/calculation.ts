@@ -29,7 +29,7 @@ export function parseInteger(
   const neg = t.startsWith('-');
   const digits = (neg ? t.slice(1) : t).replace(/^0+(?=\d)/, '') || '0';
   if (digits.length > 18) return { ok: false, reason: 'too_large' };
-  let value = BigInt(neg ? `-${digits}` : digits);
+  const value = BigInt(neg ? `-${digits}` : digits);
   const abs = value < 0n ? -value : value;
   if (abs > maxAbs) return { ok: false, reason: 'too_large' };
   return { ok: true, value };

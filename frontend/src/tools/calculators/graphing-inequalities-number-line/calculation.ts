@@ -185,32 +185,12 @@ export function solveCompoundAnd(
     `Compound AND: ${formatNum(low)} ${OP_SYMBOL[lowOp]} x ${OP_SYMBOL[highOp]} ${formatNum(high)}.`,
   );
 
-  let left: number | null = leftBound;
-  let leftInclusive = lowOp === 'lte' || lowOp === 'gte';
-  // If lowOp is lt: x > low → not inclusive. If lte: x ≥ low.
-  // If user picks gt/gte for lowOp, interpret as low compared from other side.
-  if (lowOp === 'lt') {
-    leftInclusive = false; // x > low
-  } else if (lowOp === 'lte') {
-    leftInclusive = true;
-  } else if (lowOp === 'gt') {
-    // low > x → x < low — treat as upper instead; keep simple between semantics
-    leftInclusive = false;
-  } else {
-    leftInclusive = true;
-  }
-
-  let right: number | null = rightBound;
-  let rightInclusive = highOp === 'lte' || highOp === 'gte';
-  if (highOp === 'lt') rightInclusive = false;
-  else if (highOp === 'lte') rightInclusive = true;
-  else if (highOp === 'gt') rightInclusive = false;
-  else rightInclusive = true;
-
+  const left: number | null = leftBound;
+  const right: number | null = rightBound;
   // For standard between, lowOp should mean "low is less than x"
   // So leftExclusive when lowOp === 'lt'
-  leftInclusive = lowOp === 'lte';
-  rightInclusive = highOp === 'lte';
+  const leftInclusive = lowOp === 'lte';
+  const rightInclusive = highOp === 'lte';
 
   steps.push(
     `x is between ${formatNum(low)} and ${formatNum(high)} (${leftInclusive ? 'inclusive' : 'exclusive'} left, ${rightInclusive ? 'inclusive' : 'exclusive'} right).`,

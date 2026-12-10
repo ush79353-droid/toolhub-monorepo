@@ -142,7 +142,7 @@ export function buildCompletingTheSquareResult(args: {
   else kind = complexMode ? 'complex' : 'no-real';
 
   let root1Exact = '';
-  let root2Exact: string | null = null;
+  const root2Exact: string | null = null;
   let root1Approx = '';
   let root2Approx: string | null = null;
 

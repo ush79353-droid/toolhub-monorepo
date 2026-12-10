@@ -338,7 +338,7 @@ export function buildRationalZerosResult(
     };
   }
 
-  let coeffs = [...coeffsAsc.map(snap)];
+  const coeffs = [...coeffsAsc.map(snap)];
   while (coeffs.length > 1 && Math.abs(coeffs[coeffs.length - 1]!) < EPS) {
     coeffs.pop();
   }
@@ -378,7 +378,7 @@ export function buildRationalZerosResult(
   }
 
   let zeroMultiplicity = 0;
-  let work = [...coeffs];
+  const work = [...coeffs];
   while (work.length > 1 && Math.abs(work[0]!) < EPS) {
     work.shift();
     zeroMultiplicity += 1;
@@ -422,7 +422,7 @@ export function buildRationalZerosResult(
   parts.push(...factored.factors);
 
   const rem = factored.remainingAsc;
-  let remClean = [...rem];
+  const remClean = [...rem];
   while (remClean.length > 1 && Math.abs(remClean[remClean.length - 1]!) < EPS) {
     remClean.pop();
   }

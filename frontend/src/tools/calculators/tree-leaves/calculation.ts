@@ -68,7 +68,7 @@ export function calculateTreeLeaves(input: TreeLeavesInput): TreeLeavesResult {
   let bagsNeeded: number | null = null;
   let totalMassKg: number | null = null;
   let bagWeightKg: number | null = null;
-  let averageLeafMassG: number | null = massG;
+  const averageLeafMassG: number | null = massG;
 
   if (
     trees != null &&
