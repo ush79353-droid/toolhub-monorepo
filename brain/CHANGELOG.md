@@ -1,4 +1,8 @@
-﻿## 2026-12-10 — Tool breadcrumb hierarchy
+﻿## 2026-12-10 — SEO examples must use calculator source
+
+Article drafts already receive `calculation.ts` as `calculatorSource` text. The prompt now requires every worked-example number to be the result of those functions. A remembered or hand-finished payment, interest total, or conversion is rejected. The server still does not run the functions.
+
+## 2026-12-10 — Tool breadcrumb hierarchy
 
 `/tools/[slug]` no longer repeats the tool name as its own pillar (Loan Calculator, Feet Converter) and no longer points pillar and subpillar crumbs at the category URL. A distinct pillar or subpillar links to that section on the category page. Katha keeps Feet converter → Square Feet Converter. BMI for Women keeps BMI Calculator.
 

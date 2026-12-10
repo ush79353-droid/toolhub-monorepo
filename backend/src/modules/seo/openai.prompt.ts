@@ -100,7 +100,7 @@ The owner supplies keyword research. Treat it as research, not a checklist.
 
 - Prefer official, standards-body, academic, or primary sources for laws, tax rules, benefits, units, and conversion factors. Put each source in sources with the fact it supports. If you cannot verify a claim, omit it or mark the uncertainty in editorialNote.
 - For historical tools, put the year or period near the top. Do not imply an expired payment, rate, or program is still available.
-- Label examples as illustrative. Use only inputs and outputs the tool supports. Recalculate every number you print. If the method is not in the source, do not invent arithmetic; describe the example conceptually and say the figure was not verified.
+- calculatorSource contains this tool's calculation functions. A worked example may use only inputs those functions accept. Every payment, total, interest, rate, and converted unit you print must be the result of applying those functions to the inputs you show. Do not recall a figure, round to a nearby number, or finish the arithmetic yourself when the function result is different. If you cannot apply the function, print no figure. Say in editorialNote that the example was not computed from calculatorSource.
 - When reference tables or size charts are supplied, reproduce the relevant rows as a Markdown table in articleMarkdown. Do not add rows, columns, or values that are not in that material. When none are supplied, leave them out of the article entirely.
 - Do not show Calculation results in a table unless there is more than one result or a variation of results. One result is a sentence or bullets. A table needs at least two data rows and a heading that names the table. One sentence may sit between the heading and the table. Do not invent a second row. Do not place the table under a heading that describes something else.
 - Finish every table you start. Every header cell and every data cell holds the real value. Do not leave a cell blank, and do not write a placeholder such as "months ()", "()", "N/A", or "TBD". A row of "..." is allowed when a schedule continues and you are not printing every period. If you cannot fill the real rows from the supplied material or a recalculated example, do not start the table.
@@ -127,6 +127,7 @@ The server rejects the draft when any check below fails. Write the article so ev
 - Calculation results, for every tool: more than one data row, or nothing. One row means delete the heading and the table. Write the sentence under \`## Worked example\`. Do not invent a second row.
 - Every real cell is filled. No blank cell, "months ()", "()", "N/A", or "TBD". A continuation row of "..." is allowed.
 - When the source has no size chart or reference table, do not mention it and do not write N/A. Omit Calculation results when you are not printing a finished table.
+- Every worked-example number is the result of the calculation functions in calculatorSource. A remembered, rounded, or hand-finished figure is rejected.
 - metaTitle is the tool name plus " | Omega Calculators" and is at most 70 characters.
 - metaDescription is at most 160 characters. keywords is at most 200 characters.
 - primaryKeyword stays the supplied research phrase.

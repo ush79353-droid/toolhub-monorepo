@@ -1,4 +1,6 @@
-﻿> **2026-12-10 Tool breadcrumbs:** pillar/subpillar crumbs follow category section ids. A crumb that is the current tool is omitted, so Loan Calculator and Feet Converter are not listed twice. BMI for Women links to `#bmi-calculator`. Katha links to `#feet-converter` then `#square-feet-converter`.
+﻿> **2026-12-10 SEO worked examples:** `draftSeoContent` already sends `calculation.ts` as `calculatorSource`. The prompt now forbids invented example numbers. The functions are source text, not a tool call, so the model still does the arithmetic.
+
+> **2026-12-10 Tool breadcrumbs:** pillar/subpillar crumbs follow category section ids. A crumb that is the current tool is omitted, so Loan Calculator and Feet Converter are not listed twice. BMI for Women links to `#bmi-calculator`. Katha links to `#feet-converter` then `#square-feet-converter`.
 
 > **2026-12-10 Per-page Open Graph:** About, Contact, legal pages, `/tools`, `/categories`, and `/categories/[slug]` no longer inherit the homepage `og:url` / `og:title` / `og:description`. Helper: `frontend/src/lib/seo/page-social.ts`.
 
