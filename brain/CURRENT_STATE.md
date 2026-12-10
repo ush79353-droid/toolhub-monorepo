@@ -1,4 +1,6 @@
-﻿> **2026-12-10 SEO worked examples:** `draftSeoContent` already sends `calculation.ts` as `calculatorSource`. The prompt now forbids invented example numbers. The functions are source text, not a tool call, so the model still does the arithmetic.
+﻿> **2026-12-10 Privacy lookup copy:** Homepage and privacy policy both say California sales tax and mileage send the address or places needed for the lookup. Other calculators stay in the browser. Policy date December 10, 2026.
+
+> **2026-12-10 SEO worked examples:** `draftSeoContent` already sends `calculation.ts` as `calculatorSource`. The prompt now forbids invented example numbers. The functions are source text, not a tool call, so the model still does the arithmetic.
 
 > **2026-12-10 Tool breadcrumbs:** pillar/subpillar crumbs follow category section ids. A crumb that is the current tool is omitted, so Loan Calculator and Feet Converter are not listed twice. BMI for Women links to `#bmi-calculator`. Katha links to `#feet-converter` then `#square-feet-converter`.
 

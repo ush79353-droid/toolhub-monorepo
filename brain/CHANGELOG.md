@@ -1,4 +1,8 @@
-﻿## 2026-12-10 — SEO examples must use calculator source
+﻿## 2026-12-10 — Homepage and privacy lookup disclosure
+
+The homepage no longer says nothing is uploaded to run a calculation. California sales tax sends the purchase amount and address, and mileage sends the places entered. The privacy policy states both lookups and that those values are not saved as an account. Policy date is December 10, 2026.
+
+## 2026-12-10 — SEO examples must use calculator source
 
 Article drafts already receive `calculation.ts` as `calculatorSource` text. The prompt now requires every worked-example number to be the result of those functions. A remembered or hand-finished payment, interest total, or conversion is rejected. The server still does not run the functions.
 

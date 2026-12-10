@@ -45,7 +45,7 @@ export const siteConfig = {
    * Privacy policy. Change the date and the email-keeping period here.
    */
   privacy: {
-    updated: 'November 14, 2026',
+    updated: 'December 10, 2026',
     emailRetention: '12 months',
   },
   /** Terms of service. Change the date here. */

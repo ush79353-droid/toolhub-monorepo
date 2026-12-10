@@ -92,8 +92,8 @@ export function HomeHero({
         </ul>
 
         <p className="mt-6 max-w-lg text-sm leading-relaxed text-muted-foreground">
-          Each calculator stays in the browser. No account, and nothing is uploaded to run a
-          calculation.
+          No account. Most calculators run in your browser. California sales tax and mileage
+          send the address or places you enter so they can look up a rate or a route.
         </p>
       </Container>
     </section>

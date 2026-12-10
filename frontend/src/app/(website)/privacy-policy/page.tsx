@@ -69,9 +69,12 @@ export default function PrivacyPolicyPage() {
                 <p>
                   <span className="font-medium text-accent">Numbers you enter into calculators.</span> Our calculators
                   run in your web browser. The values you type are used to produce your result on your device. They
-                  are not saved as an account. The California sales tax tool is different: it sends the purchase
-                  amount and the address you enter to our server so it can look up the local rate. Currency tools
-                  load a stored list of exchange rates. They do not send your amounts to an exchange-rate service.
+                  are not saved as an account. Two tools send what you type so they can look up a result.
+                  The California sales tax tool sends the purchase amount and the address you enter to our
+                  server, which asks the California tax service for the local rate. The mileage tool sends the
+                  places you enter so it can look up a driving route. We use those values to return the result.
+                  We do not save them as an account. Currency tools load a stored list of exchange rates. They
+                  do not send your amounts to an exchange-rate service.
                 </p>
                 <div>
                   <p>
