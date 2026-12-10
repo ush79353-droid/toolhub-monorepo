@@ -3,11 +3,16 @@ import Link from 'next/link';
 import { Container } from '@/components/layout/Container';
 import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { siteConfig } from '@/config/site';
+import { pageSocialMetadata } from '@/lib/seo/page-social';
+
+const title = 'Disclaimer';
+const description =
+  'Omega Calculators gives estimates for information and education. Results are not financial, medical, legal, or professional advice.';
 
 export const metadata: Metadata = {
-  title: 'Disclaimer',
-  description:
-    'Omega Calculators gives estimates for information and education. Results are not financial, medical, legal, or professional advice.',
+  title,
+  description,
+  ...pageSocialMetadata({ title, description, path: '/disclaimer' }),
 };
 
 const linkClass = 'font-medium text-primary hover:underline';

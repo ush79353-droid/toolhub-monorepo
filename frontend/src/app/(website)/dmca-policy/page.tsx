@@ -3,11 +3,16 @@ import Link from 'next/link';
 import { Container } from '@/components/layout/Container';
 import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { siteConfig } from '@/config/site';
+import { pageSocialMetadata } from '@/lib/seo/page-social';
+
+const title = 'DMCA Policy';
+const description =
+  'How to send a copyright notice or counter-notice to Omega Calculators under the DMCA.';
 
 export const metadata: Metadata = {
-  title: 'DMCA Policy',
-  description:
-    'How to send a copyright notice or counter-notice to Omega Calculators under the DMCA.',
+  title,
+  description,
+  ...pageSocialMetadata({ title, description, path: '/dmca-policy' }),
 };
 
 const linkClass = 'font-medium text-primary hover:underline';

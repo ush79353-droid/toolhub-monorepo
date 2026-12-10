@@ -12,6 +12,7 @@ import {
   type PublicCategoryTool,
   type PublicPillarGroup,
 } from '@/server/catalog/categories';
+import { pageSocialMetadata } from '@/lib/seo/page-social';
 
 interface CategoryPageProps {
   params: Promise<{ slug: string }>;
@@ -20,10 +21,26 @@ interface CategoryPageProps {
 export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
   const { slug } = await params;
   const category = await getPublicCategoryDetail(slug);
-  if (!category) return { title: 'Category Not Found' };
+  if (!category) {
+    const title = 'Category Not Found';
+    const description = 'This category is not on Omega Calculators.';
+    return {
+      title,
+      description,
+      robots: { index: false, follow: false },
+      ...pageSocialMetadata({ title, description, path: `/categories/${slug}` }),
+    };
+  }
+  const title = `${category.name} | Free Online Tools`;
+  const description = category.description || `Tools in ${category.name}.`;
   return {
-    title: `${category.name} | Free Online Tools`,
-    description: category.description || `Tools in ${category.name}.`,
+    title,
+    description,
+    ...pageSocialMetadata({
+      title,
+      description,
+      path: `/categories/${category.slug}`,
+    }),
   };
 }
 

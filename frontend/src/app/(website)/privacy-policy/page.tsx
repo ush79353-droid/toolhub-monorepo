@@ -3,11 +3,16 @@ import Link from 'next/link';
 import { Container } from '@/components/layout/Container';
 import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { siteConfig } from '@/config/site';
+import { pageSocialMetadata } from '@/lib/seo/page-social';
+
+const title = 'Privacy Policy';
+const description =
+  'What Omega Calculators collects, how calculator entries stay in your browser, and the choices you have.';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy',
-  description:
-    'What Omega Calculators collects, how calculator entries stay in your browser, and the choices you have.',
+  title,
+  description,
+  ...pageSocialMetadata({ title, description, path: '/privacy-policy' }),
 };
 
 const linkClass = 'font-medium text-primary hover:underline';

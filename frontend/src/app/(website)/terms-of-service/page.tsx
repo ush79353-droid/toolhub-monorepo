@@ -3,11 +3,16 @@ import Link from 'next/link';
 import { Container } from '@/components/layout/Container';
 import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { siteConfig } from '@/config/site';
+import { pageSocialMetadata } from '@/lib/seo/page-social';
+
+const title = 'Terms of Service';
+const description =
+  'The terms for using Omega Calculators, including estimates, acceptable use, and the disclaimer.';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service',
-  description:
-    'The terms for using Omega Calculators, including estimates, acceptable use, and the disclaimer.',
+  title,
+  description,
+  ...pageSocialMetadata({ title, description, path: '/terms-of-service' }),
 };
 
 const linkClass = 'font-medium text-primary hover:underline';

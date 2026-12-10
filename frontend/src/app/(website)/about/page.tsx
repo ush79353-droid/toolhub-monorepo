@@ -3,11 +3,16 @@ import Link from 'next/link';
 import { Container } from '@/components/layout/Container';
 import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { siteConfig } from '@/config/site';
+import { pageSocialMetadata } from '@/lib/seo/page-social';
+
+const title = 'About Omega Calculators';
+const description =
+  'Omega Calculators is a free collection of online calculators and converters, with the formula and a worked example on the same page. Operated from Karachi, Pakistan.';
 
 export const metadata: Metadata = {
-  title: 'About Omega Calculators',
-  description:
-    'Omega Calculators is a free collection of online calculators and converters, with the formula and a worked example on the same page. Operated from Karachi, Pakistan.',
+  title,
+  description,
+  ...pageSocialMetadata({ title, description, path: '/about' }),
 };
 
 function operatorSentence(): string | null {

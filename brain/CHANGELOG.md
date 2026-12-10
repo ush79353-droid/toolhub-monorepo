@@ -1,4 +1,8 @@
-﻿## 2026-12-10 — robots.txt Host removed
+﻿## 2026-12-10 — Per-page Open Graph
+
+About, Contact, Privacy, Disclaimer, Terms, DMCA, All Tools, the category index, and each category hub (including Finance) set their own `og:title`, `og:description`, `og:url`, Twitter card, and canonical via `pageSocialMetadata`. The root layout card stays the homepage share card.
+
+## 2026-12-10 — robots.txt Host removed
 
 `robots.ts` no longer emits `Host`. One `User-agent: *` group stays: allow `/`, disallow `/admin/`, `/api/`, `/embed/`, `/tools-audit`. JS/CSS stay on `/_next/static/`. A second `User-agent: *` is Cloudflare-managed and is not in this repo.
 

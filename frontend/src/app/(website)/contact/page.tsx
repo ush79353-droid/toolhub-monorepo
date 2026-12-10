@@ -5,11 +5,16 @@ import { ContactForm } from '@/components/contact/ContactForm';
 import { Container } from '@/components/layout/Container';
 import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { siteConfig } from '@/config/site';
+import { pageSocialMetadata } from '@/lib/seo/page-social';
+
+const title = 'Contact Omega Calculators';
+const description =
+  'Write to Omega Calculators with a question, a calculator mistake, a tool idea, or a business note. We save the message and reply by email.';
 
 export const metadata: Metadata = {
-  title: 'Contact Omega Calculators',
-  description:
-    'Write to Omega Calculators with a question, a calculator mistake, a tool idea, or a business note. We save the message and reply by email.',
+  title,
+  description,
+  ...pageSocialMetadata({ title, description, path: '/contact' }),
 };
 
 function mailHref(email: string, subject?: string): string {

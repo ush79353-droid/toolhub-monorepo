@@ -62,7 +62,7 @@ Admin SEO UI does **not** expose robots directives or sitemap fields. Public rob
 - Generated from typed fields + real page content only.
 - Allowed types: `WebPage`, `WebApplication`, `BreadcrumbList`, optional `FAQPage` when matching FAQs are visible on the page.
 - Site-wide `Organization` JSON-LD is emitted from the public website layout (`siteConfig`).
-- Homepage / root layout also sets Open Graph + Twitter card metadata from `siteConfig`.
+- Homepage / root layout also sets Open Graph + Twitter card metadata from `siteConfig`. That card is the homepage only. Every other public route sets its own `og:title`, `og:description`, `og:url`, Twitter card, and canonical through `pageSocialMetadata` (`frontend/src/lib/seo/page-social.ts`). A page that sets only `title` and `description` still inherits the homepage Open Graph object.
 - JSON-LD is escaped (`<` → `\u003c`). No raw script editor.
 - Do **not** emit HTML `<meta name="keywords">` from `buildToolPageMetadata` (admin `keywords` may still be stored for campaigns; it is not printed in the page head).
 

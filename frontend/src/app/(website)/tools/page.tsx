@@ -6,10 +6,15 @@ import { CatalogPageHero } from '@/components/catalog/CatalogPageHero';
 import { CatalogToolCard } from '@/components/catalog/CatalogToolCard';
 import { DirectoryCategoryMenu } from '@/components/tools/DirectoryCategoryMenu';
 import { getPublicTools } from '@/server/catalog/tools';
+import { pageSocialMetadata } from '@/lib/seo/page-social';
+
+const title = 'All Online Tools | Complete Utilities Directory';
+const description = 'Search and filter the active tools on Omega Calculators.';
 
 export const metadata: Metadata = {
-  title: 'All Online Tools | Complete Utilities Directory',
-  description: 'Search and filter the active tools on Omega Calculators.',
+  title,
+  description,
+  ...pageSocialMetadata({ title, description, path: '/tools' }),
 };
 
 interface ToolsPageProps {
