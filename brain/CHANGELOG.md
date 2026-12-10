@@ -1,18 +1,10 @@
-﻿## 2026-12-10 — Worked examples run calculation.ts
+﻿## 2026-12-10 — SEO prompt requires a formula, FAQs, and specific meta
 
-SEO drafts no longer keep a per-tool example file. The model names one exported function and its JSON arguments. The server runs that function from the tool's `calculation.ts` and replaces the worked-example section with the return value. A failed call blocks the draft. Already published articles stay unchanged until regenerated.
-
-## 2026-12-10 — SEO prompt requires formula, example, FAQs, and specific meta
-
-Drafts must include `## Verified method` and `## Worked example`, plus at least 3 FAQs. `metaTitle` is the tool name, a real output, then ` | Omega Calculators`, at most 70 characters. `metaDescription` names the inputs and that output, at most 160 characters, and must not say "Get started now".
+Drafts must include `## Verified method` and at least 3 FAQs. `metaTitle` is the tool name, a real output, then ` | Omega Calculators`, at most 70 characters. `metaDescription` names the inputs and that output, at most 160 characters, and must not say "Get started now".
 
 ## 2026-12-10 — Homepage and privacy lookup disclosure
 
 The homepage no longer says nothing is uploaded to run a calculation. California sales tax sends the purchase amount and address, and mileage sends the places entered. The privacy policy states both lookups and that those values are not saved as an account. Policy date is December 10, 2026.
-
-## 2026-12-10 — SEO examples must use calculator source
-
-Article drafts already receive `calculation.ts` as `calculatorSource` text. The prompt now requires every worked-example number to be the result of those functions. A remembered or hand-finished payment, interest total, or conversion is rejected. The server still does not run the functions.
 
 ## 2026-12-10 — Tool breadcrumb hierarchy
 

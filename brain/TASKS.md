@@ -1,8 +1,6 @@
 
-- [x] **Worked examples:** server runs the named `calculation.ts` export for every tool. No per-tool example file.
-- [x] **SEO prompt meta and required sections:** formula, worked example, 3 FAQs, benefit meta title, specific meta description.
+- [x] **SEO prompt meta and required sections:** formula, 3 FAQs, benefit meta title, specific meta description.
 - [x] **Privacy lookup copy:** homepage no longer says nothing is uploaded. Policy names California sales tax and mileage lookups.
-- [x] **SEO worked examples:** prompt requires example numbers from `calculatorSource` functions. Functions are passed as source text, not executed.
 - [x] **Tool breadcrumb hierarchy:** drop a pillar that repeats the tool; link remaining pillar/subpillar crumbs to the category section.
 - [x] **Per-page Open Graph:** static pages and category hubs use `pageSocialMetadata` so they do not inherit the homepage share card.
 - [x] **Fundamental Counting Principle Calculator:** UI + engine/tests + registry + Mongo (`6af46f13a27d8d1d4e99053b`, indexable false). Dynamic stages; BigInt product; pillar null.

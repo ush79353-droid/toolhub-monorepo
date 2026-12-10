@@ -207,7 +207,6 @@ export async function runContentGeneration(draftId: string): Promise<void> {
   if (!draft.primaryKeyword) throw new Error('Content generation requires keyword research.');
   const drafted = await draftSeoContent({
     snapshot: draft.snapshot,
-    componentKey: draft.snapshot.componentKey,
     calculatorSource: readCalculatorSource(draft.snapshot.componentKey),
     primaryKeyword: draft.primaryKeyword,
     secondaryKeywords: draft.secondaryKeywords,
@@ -271,7 +270,6 @@ export async function runContentValidation(draftId: string): Promise<void> {
     try {
       const repaired = await draftSeoContent({
         snapshot: draft.snapshot,
-        componentKey: draft.snapshot.componentKey,
         calculatorSource: readCalculatorSource(draft.snapshot.componentKey),
         primaryKeyword: draft.primaryKeyword,
         secondaryKeywords: draft.secondaryKeywords,
@@ -282,7 +280,7 @@ export async function runContentValidation(draftId: string): Promise<void> {
           issues: blocks,
           previousMarkdown: parsed.data.articleMarkdown,
           editorNote:
-            'Fix every blocking check. A line that starts with ** is rejected. Put the section title on its own line as ## Heading, then a blank line, then the sentence. In one section use only numbered steps or only bullets. If Calculation results has one data row, delete that heading and that table and write the result as a sentence. workedExample must call a real calculation.ts export. Do not write the result numbers yourself.',
+            'Fix every blocking check. A line that starts with ** is rejected. Put the section title on its own line as ## Heading, then a blank line, then the sentence. In one section use only numbered steps or only bullets. If Calculation results has one data row, delete that heading and that table and write the result as a sentence.',
         }),
       });
       draft.callCounts.openai += repaired.calls;

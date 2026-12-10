@@ -1,10 +1,6 @@
-﻿> **2026-12-10 Worked examples:** every SEO draft calls one `calculation.ts` export. The server writes the worked-example figures. No per-tool JSON file. Live published copy updates on the next regenerate.
-
-> **2026-12-10 SEO prompt:** articles must include a verified formula or factor, a worked example from `calculatorSource`, and at least 3 FAQs. Meta title adds a real output before ` | Omega Calculators` (max 70). Meta description names that output (max 160) and cannot be "Get started now".
+﻿> **2026-12-10 SEO prompt:** articles must include a verified formula or factor and at least 3 FAQs. Meta title adds a real output before ` | Omega Calculators` (max 70). Meta description names that output (max 160) and cannot be "Get started now".
 
 > **2026-12-10 Privacy lookup copy:** Homepage and privacy policy both say California sales tax and mileage send the address or places needed for the lookup. Other calculators stay in the browser. Policy date December 10, 2026.
-
-> **2026-12-10 SEO worked examples:** `draftSeoContent` already sends `calculation.ts` as `calculatorSource`. The prompt now forbids invented example numbers. The functions are source text, not a tool call, so the model still does the arithmetic.
 
 > **2026-12-10 Tool breadcrumbs:** pillar/subpillar crumbs follow category section ids. A crumb that is the current tool is omitted, so Loan Calculator and Feet Converter are not listed twice. BMI for Women links to `#bmi-calculator`. Katha links to `#feet-converter` then `#square-feet-converter`.
 
