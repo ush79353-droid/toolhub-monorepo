@@ -60,10 +60,13 @@ export function validateAveragePercentageInput(
     const allFilled = input.rows.every(
       (r) => r.percentage.trim() && r.weight.trim(),
     );
+    const validWeights = weights.filter(
+      (w): w is number => w != null && isValidWeight(w),
+    );
     if (
       allFilled &&
-      weights.every((w) => w != null && isValidWeight(w)) &&
-      !(weights.reduce((a, b) => a + (b ?? 0), 0) > 0)
+      validWeights.length === weights.length &&
+      !(validWeights.reduce((a, b) => a + b, 0) > 0)
     ) {
       errors.form = 'Total weight must be greater than zero.';
     }
