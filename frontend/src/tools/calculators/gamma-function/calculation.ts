@@ -167,7 +167,7 @@ function lanczosComplex(z: Complex): Complex | null {
   // Standard: for z, let x = z, then…
   // Wikipedia: gamma(z+1) with A_g(z)
   const x = cSub(z, { re: 1, im: 0 }); // work with Γ(x+1)
-  let a = { re: LANCZOS_P[0]!, im: 0 };
+  let a: Complex = { re: LANCZOS_P[0]!, im: 0 };
   for (let i = 1; i < LANCZOS_P.length; i++) {
     const den = cAdd(x, { re: i, im: 0 });
     const term = cDiv({ re: LANCZOS_P[i]!, im: 0 }, den);

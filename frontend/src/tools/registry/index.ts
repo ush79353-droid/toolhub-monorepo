@@ -13509,7 +13509,7 @@ const calculators: Partial<
     import(
       '@/tools/calculators/adding-subtracting-polynomials/AddingSubtractingPolynomialsCalculator'
     ).then((mod) => ({
-      default: mod.AddingAndSubtractingPolynomialsCalculator,
+      default: mod.AddingSubtractingPolynomialsCalculator,
     })),
   ),
   TotalAssetTurnoverCalculator: lazyTool(() =>

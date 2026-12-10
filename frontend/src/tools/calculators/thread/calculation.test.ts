@@ -30,9 +30,14 @@ describe('thread', () => {
       extPosition: 'g',
     });
     assert.ok(r.external);
-    assert.ok(r.external!.majorMax < 10);
-    assert.ok(r.external!.majorMin! < r.external!.majorMax);
-    assert.ok(r.external!.pitchMin < r.external!.pitchMax);
+    const ext = r.external!;
+    assert.ok(ext.majorMax != null && ext.majorMax < 10);
+    assert.ok(
+      ext.majorMin != null &&
+        ext.majorMax != null &&
+        ext.majorMin < ext.majorMax,
+    );
+    assert.ok(ext.pitchMin < ext.pitchMax);
     assert.equal(r.es, -0.026);
   });
 

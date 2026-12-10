@@ -248,11 +248,13 @@ export function besselYReal(nu: number, x: number): number | null {
       return y == null ? null : sign * y;
     }
     // Forward recurrence: Y_{ν+1} = (2ν/x) Y_ν - Y_{ν−1}
-    let ym = y0Real(x);
-    let y = y1Real(x);
-    if (ym == null || y == null) return null;
+    const y0 = y0Real(x);
+    const y1 = y1Real(x);
+    if (y0 == null || y1 == null) return null;
+    let ym: number = y0;
+    let y: number = y1;
     for (let k = 1; k < n; k++) {
-      const yp = ((2 * k) / x) * y - ym;
+      const yp: number = ((2 * k) / x) * y - ym;
       if (!Number.isFinite(yp)) return null;
       ym = y;
       y = yp;

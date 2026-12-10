@@ -253,7 +253,7 @@ export function solveCubicEquation(args: SolveArgs): CubicEquationResult {
   const distinctKeys = new Set(
     roots.map(
       (r) =>
-        `${formatDec(r.re, 8)}|${formatDec(r.im, 8)}`,
+        `${r.re.toFixed(8)}|${r.im.toFixed(8)}`,
     ),
   );
   const distinctCount = distinctKeys.size;

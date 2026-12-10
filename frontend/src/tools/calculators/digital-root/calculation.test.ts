@@ -21,9 +21,10 @@ describe('parseInteger', () => {
   });
 
   it('rejects decimals without truncating', () => {
-    assert.equal(parseInteger('12.5').ok, false);
-    if (!parseInteger('12.5').ok) {
-      assert.equal(parseInteger('12.5').reason, 'decimal');
+    const parsed = parseInteger('12.5');
+    assert.equal(parsed.ok, false);
+    if (!parsed.ok) {
+      assert.equal(parsed.reason, 'decimal');
     }
   });
 

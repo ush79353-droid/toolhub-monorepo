@@ -16,7 +16,12 @@ import {
   formatResultSummary,
   missingRequiredQuestions,
 } from './calculation';
-import type { VolunteerEngagementInput } from './types';
+import type {
+  ActivityId,
+  ChannelId,
+  InterestId,
+  VolunteerEngagementInput,
+} from './types';
 import { createBlankInput } from './types';
 import {
   clearVolunteerCalculator,
@@ -141,7 +146,7 @@ function ACTIVITY_ALL() {
     'organize',
     'invite',
     'awareness',
-  ] as const;
+  ] as ActivityId[];
 }
 
 function CHANNEL_ALL() {
@@ -153,7 +158,7 @@ function CHANNEL_ALL() {
     'linkedin',
     'website',
     'online-meetings-ch',
-  ] as const;
+  ] as ChannelId[];
 }
 
 function INTEREST_SCORED_ALL() {
@@ -168,7 +173,7 @@ function INTEREST_SCORED_ALL() {
     'other-org-events',
     'in-person-activism',
     'welfare-commitments',
-  ] as const;
+  ] as InterestId[];
 }
 
 // TEST 6 — multiple participation toggle

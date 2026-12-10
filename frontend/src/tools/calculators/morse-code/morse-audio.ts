@@ -12,7 +12,8 @@ type AudioContextConstructor = typeof AudioContext;
 
 function getAudioContextCtor(): AudioContextConstructor | null {
   if (typeof window === 'undefined') return null;
-  const w = window as Window & {
+  const w = window as unknown as {
+    AudioContext?: AudioContextConstructor;
     webkitAudioContext?: AudioContextConstructor;
   };
   return w.AudioContext ?? w.webkitAudioContext ?? null;

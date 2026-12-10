@@ -44,7 +44,8 @@ export function evaluateCi(input: CiInput): {
       };
     }
     const built = buildFromSumResult(mode, kind, S, k);
-    if ('noSolution' in built) {
+    // CiResult also has optional noSolution — narrow on `message` (error-only field).
+    if ('message' in built) {
       return {
         errors: {},
         result: {

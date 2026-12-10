@@ -187,8 +187,9 @@ export function buildFromSumResult(
   } else {
     n = startFromSumStepTwo(S, k);
     if (n != null) {
-      if (kind === 'even' && !isEven(n)) n = null;
-      if (kind === 'odd' && !isOdd(n)) n = null;
+      const start = n;
+      if (kind === 'even' && !isEven(start)) n = null;
+      else if (kind === 'odd' && !isOdd(start)) n = null;
     }
   }
 
