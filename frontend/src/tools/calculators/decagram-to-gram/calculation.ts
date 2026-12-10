@@ -67,3 +67,21 @@ export function calculateDecagramToGram(input: DecagramToGramInput): DecagramToG
     otherUnits: otherUnitsFromGrams(g),
   };
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: DecagramToGramResult | null,
+  pageUrl: string,
+): string {
+  if (!result) return '';
+
+  return [
+    `${toolTitle} | Omega Calculators`,
+    'Rate: 1 dag = 10 g',
+    `Decagrams: ${formatMass(result.dag)} dag`,
+    `Grams: ${formatMass(result.g)} g`,
+    `Conversion: ${formatMass(result.dag)} dag = ${formatMass(result.g)} g`,
+    pageUrl,
+  ].join('\n');
+}

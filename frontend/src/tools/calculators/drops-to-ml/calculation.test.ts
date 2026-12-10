@@ -4,6 +4,7 @@ import {
   calibrateDropsPerMl,
   dropsPerMlFromVolumePerDrop,
   dropsToMl,
+  formatResultSummary,
   mlPerDrop,
   mlToDrops,
 } from './calculation';
@@ -135,6 +136,21 @@ function base(overrides: Partial<DropsToMlInput> = {}): DropsToMlInput {
   assertClose(mlToDrops(1000, 20), 20000);
   assertClose(mlToDrops(ML_PER_US_CUP, 20), ML_PER_US_CUP * 20);
   assertClose(0.05 / ML_PER_US_FL_OZ, 0.05 / 29.5735295625, 1e-15);
+}
+
+{
+  const r = calculateDropsToMl(DEFAULT_DROPS_TO_ML_INPUT);
+  const summary = formatResultSummary(
+    'Drops to mL Converter',
+    r,
+    'https://example.com/tools/drops-to-ml-converter',
+  );
+  assert.ok(summary.includes('Drops to mL Converter | Omega Calculators'));
+  assert.ok(summary.includes('Drops: 100'));
+  assert.ok(summary.includes('Drop factor: 20 drops/mL (assumed)'));
+  assert.ok(summary.includes('Conversion: 100 drops ≈ 5 mL'));
+  assert.ok(summary.includes('mL per drop: 0.05 mL'));
+  assert.equal(formatResultSummary('T', null, ''), '');
 }
 
 console.log('drops-to-ml calculation.test.ts: ok');

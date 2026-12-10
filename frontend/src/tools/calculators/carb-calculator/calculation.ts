@@ -155,3 +155,53 @@ export function calculateCarbCalculator(
     disclaimer: DISCLAIMER,
   };
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: CarbCalculatorInput,
+  result: CarbCalculatorResult,
+  pageUrl: string,
+): string {
+  if (result.carbRows.length === 0 || result.totalKcalPerDay == null) {
+    return '';
+  }
+
+  const activity = activityById(input.activityId);
+  const lines: string[] = [
+    `${toolTitle} | Omega Calculators`,
+    `Sex: ${input.sex === 'male' ? 'Male' : 'Female'}`,
+  ];
+
+  if (input.heightText.trim()) {
+    lines.push(`Height: ${input.heightText.trim()} ${input.heightUnit}`);
+  }
+  if (input.weightText.trim()) {
+    lines.push(`Weight: ${input.weightText.trim()} ${input.weightUnit}`);
+  }
+  if (input.ageYearsText.trim()) {
+    lines.push(`Age: ${input.ageYearsText.trim()} years`);
+  }
+  lines.push(`Activity: ${activity.label}`);
+
+  if (input.totalKcalText.trim()) {
+    lines.push(`Total calories: ${input.totalKcalText.trim()} kcal/day`);
+  }
+
+  const kcalRounded = Math.round(result.totalKcalPerDay).toLocaleString('en-US');
+  lines.push(
+    result.tdeeSource
+      ? `Energy base: ${kcalRounded} kcal/day (${result.tdeeSource})`
+      : `Energy base: ${kcalRounded} kcal/day`,
+  );
+  lines.push(`Adult RDA minimum: ${result.rdaGrams} g/day (${result.rdaKcal} kcal)`);
+  lines.push('Carbohydrate targets (AMDR 45–65%):');
+  for (const row of result.carbRows) {
+    lines.push(
+      `${row.sharePercent}%: ${Math.round(row.carbKcalPerDay)} kcal/day, ${Math.round(row.carbGramsPerDay)} g/day`,
+    );
+  }
+
+  lines.push(pageUrl);
+  return lines.join('\n');
+}

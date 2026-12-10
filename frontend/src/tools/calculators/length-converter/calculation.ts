@@ -1,4 +1,5 @@
 import {
+  FIELD_LABELS,
   LENGTH_UNIT_BY_ID,
   OTHER_UNIT_IDS,
   type LengthConverterResult,
@@ -92,4 +93,24 @@ export function buildResult(
     units,
     otherUnits: otherUnitsFromMeters(meters),
   };
+}
+
+export function formatResultSummary(
+  title: string,
+  result: LengthConverterResult,
+  pageUrl?: string
+): string {
+  const lines = [`${title} | Omega Calculators`];
+
+  result.values.forEach((value, index) => {
+    const unit = LENGTH_UNIT_BY_ID[result.units[index]!];
+    lines.push(`${FIELD_LABELS[index]}: ${formatLength(value)} ${unit.symbol}`);
+  });
+
+  lines.push(`Canonical: ${formatLength(result.meters)} m`);
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

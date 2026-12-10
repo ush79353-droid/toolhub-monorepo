@@ -150,13 +150,11 @@ export function AutoLoanCalculator({
               : '/tools/' + metadata.slug
           }
           shareTitle={metadata.title}
-          shareText={metadata.title}
+          shareText={
+            result ? buildResultsSummaryText(draftToInput(draft), result) : ''
+          }
           copyText={
-            result
-              ? buildResultsSummaryText(draftToInput(draft), result)
-              : typeof window !== 'undefined'
-                ? window.location.href
-                : '/tools/' + metadata.slug
+            result ? buildResultsSummaryText(draftToInput(draft), result) : ''
           }
           onReload={handleReset}
           onClear={handleReset}

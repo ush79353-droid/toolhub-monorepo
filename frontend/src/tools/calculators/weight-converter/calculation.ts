@@ -1,4 +1,5 @@
 import {
+  FIELD_LABELS,
   MASS_UNIT_BY_ID,
   OTHER_UNIT_IDS,
   type MassUnitId,
@@ -99,4 +100,23 @@ export function buildResult(
     units,
     otherUnits: otherUnitsFromKilograms(kilograms),
   };
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: WeightConverterResult,
+  pageUrl: string,
+): string {
+  const fieldLines = result.values.map((value, index) => {
+    const def = MASS_UNIT_BY_ID[result.units[index]!];
+    return `${FIELD_LABELS[index]}: ${formatMass(value)} ${def.symbol}`;
+  });
+
+  return [
+    `${toolTitle} | Omega Calculators`,
+    ...fieldLines,
+    `Canonical mass: ${formatMass(result.kilograms)} kg`,
+    pageUrl,
+  ].join('\n');
 }

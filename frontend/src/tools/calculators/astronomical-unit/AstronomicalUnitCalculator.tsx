@@ -3,15 +3,13 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { buildResult, formatDistance, fromMeters, toMeters } from './calculation';
+import { buildResult, formatDistance, formatResultSummary, fromMeters, toMeters } from './calculation';
 import {
   AstronomicalUnitForm,
   type AstronomicalUnitDraft,
 } from './AstronomicalUnitForm';
 import { AstronomicalUnitResults } from './AstronomicalUnitResults';
 import {
-  AU_UNIT_BY_ID,
   DEFAULT_FIELD_UNITS,
   DEFAULT_METERS,
   type AstronomicalUnitFieldErrors,
@@ -59,16 +57,6 @@ function draftFromMeters(
   };
 }
 
-function summaryText(result: AstronomicalUnitResult): string {
-  const lines = ['Astronomical Unit Calculator – Omega Calculators', ''];
-  result.values.forEach((value, index) => {
-    const symbol = AU_UNIT_BY_ID[result.units[index]!].symbol;
-    const prefix = index === 0 ? '' : '= ';
-    lines.push(`${prefix}${formatDistance(value)} ${symbol}`.trim());
-  });
-  return lines.join('\n');
-}
-
 export function AstronomicalUnitCalculator({
   metadata,
   className = '',
@@ -87,15 +75,8 @@ export function AstronomicalUnitCalculator({
   const [result, setResult] = React.useState<AstronomicalUnitResult | null>(() =>
     buildResult(DEFAULT_METERS, [...DEFAULT_FIELD_UNITS])
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
 
   const metersRef = React.useRef<number | null>(DEFAULT_METERS);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback(
     (next: AstronomicalUnitDraft) => {
@@ -174,7 +155,13 @@ export function AstronomicalUnitCalculator({
     [draft]
   );
 
-  const sharePayload = result ? summaryText(result) : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = result
+    ? formatResultSummary(metadata.title, result, pageUrl, draft.activeField, draft.texts)
+    : '';
 
   return (
     <section
@@ -206,57 +193,25 @@ export function AstronomicalUnitCalculator({
             setDraft(emptyDraft());
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
         />
-        <AstronomicalUnitResults
-          result={result}
-          invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
+        <AstronomicalUnitResults result={result} invalid={Object.keys(errors).length > 0} />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          shareText={summary}
+          copyText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
+          clearDisabled={false}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+      </div>
     </section>
   );
 }

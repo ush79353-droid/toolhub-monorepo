@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
-import { calculateCostOfDoingBusiness, calculateCostPerBillableDay } from './calculation';
+import {
+  calculateCostOfDoingBusiness,
+  calculateCostPerBillableDay,
+  formatResultSummary,
+} from './calculation';
 import { createDefaultInput } from './types';
 import { validateCostOfDoingBusiness } from './validation';
 
@@ -55,6 +59,25 @@ import { validateCostOfDoingBusiness } from './validation';
   });
   assert.equal(v.isValid, false);
   assert.ok(v.errors.billableDays);
+}
+
+// Summary text
+{
+  assert.equal(formatResultSummary('Cost of Doing Business Calculator', null, ''), '');
+  const r = calculateCostOfDoingBusiness({
+    totalAnnualCost: 1_200_000,
+    billableDays: 240,
+    currency: 'PKR',
+  });
+  const summary = formatResultSummary(
+    'Cost of Doing Business Calculator',
+    r,
+    'https://example.com/tools/cost-of-doing-business',
+  );
+  assert.ok(summary.startsWith('Cost of Doing Business Calculator | Omega Calculators'));
+  assert.match(summary, /Total annual cost: PKR/);
+  assert.match(summary, /240 days/);
+  assert.match(summary, /per billable day/);
 }
 
 console.log('cost-of-doing-business calculation.test.ts: ok');

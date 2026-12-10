@@ -4,6 +4,7 @@ import {
   aresToAcres,
   calculateAcreToAre,
   formatArea,
+  formatResultSummary,
 } from './calculation';
 import {
   ARES_PER_ACRE,
@@ -85,6 +86,20 @@ assert.ok(Math.abs(aresToAcres(40.468564224) - 1) < 1e-12);
   assert.match(neg.errors.acres ?? '', /negative/i);
   const bad = validateAcreToAre({ source: 'ares', acres: null, ares: Number.NaN });
   assert.equal(bad.isValid, false);
+}
+
+{
+  const defaultResult = calculateAcreToAre(DEFAULT_ACRE_TO_ARE_INPUT);
+  const sample = formatResultSummary(
+    'Acre to Are Converter',
+    defaultResult,
+    'https://example.com/tools/acre-to-are',
+  );
+  assert.match(sample, /^Acre to Are Converter \| Omega Calculators/);
+  assert.match(sample, /Acres entered: 5 ac/);
+  assert.match(sample, /Acres: 5 ac/);
+  assert.match(sample, /Ares: 202\.34282112 a/);
+  assert.match(sample, /https:\/\/example\.com\/tools\/acre-to-are$/);
 }
 
 console.log('acre-to-are calculation.test.ts: ok');

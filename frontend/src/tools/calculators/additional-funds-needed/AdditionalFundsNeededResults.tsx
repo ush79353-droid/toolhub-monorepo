@@ -7,11 +7,6 @@ import type { AfnResult } from './types';
 interface AfnResultsProps {
   result: AfnResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 function interpretationCopy(result: AfnResult): string {
@@ -25,15 +20,7 @@ function interpretationCopy(result: AfnResult): string {
   return 'Zero AFN means spontaneous liabilities and retained earnings cover the change in assets in this simplified model.';
 }
 
-export function AdditionalFundsNeededResults({
-  result,
-  invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: AfnResultsProps) {
+export function AdditionalFundsNeededResults({ result, invalid }: AfnResultsProps) {
   if (!result) {
     return (
       <div className="flex min-h-[120px] flex-col items-center justify-center rounded-xl border border-dashed border-border bg-background p-5 text-center">

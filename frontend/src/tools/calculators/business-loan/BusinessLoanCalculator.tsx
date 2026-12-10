@@ -4,17 +4,16 @@
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { convertDraftMoneyFields } from '@/tools/shared/convert-currency';
 import { CURRENCY_CONVERSION_UNAVAILABLE_NOTE } from '@/tools/shared/currency-rates';
 import {
   useCurrencyRates,
   useCurrencyRatesStatus,
 } from '@/tools/shared/CurrencyRatesProvider';
-import { formatCurrencyValue, type SupportedCurrency } from '@/tools/shared/currency';
+import type { SupportedCurrency } from '@/tools/shared/currency';
 import { BusinessLoanForm } from './BusinessLoanForm';
 import { BusinessLoanResults } from './BusinessLoanResults';
-import { calculateBusinessLoan } from './calculation';
+import { calculateBusinessLoan, formatResultSummary } from './calculation';
 import type {
   BusinessLoanFieldErrors,
   BusinessLoanInput,
@@ -57,8 +56,16 @@ export function BusinessLoanCalculator({
     const val = validateBusinessLoanInput(DEFAULT_INPUT);
     return val.isValid && val.parsedValues ? calculateBusinessLoan(val.parsedValues) : null;
   });
-  const [copied, setCopied] = React.useState(false);
   const [conversionError, setConversionError] = React.useState<string | null>(null);
+
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary =
+    result !== null
+      ? formatResultSummary(input, result, metadata.title, pageUrl)
+      : '';
 
   const currencyNote = ratesStatus.available
     ? CURRENCY_CONVERSION_NOTE
@@ -111,29 +118,6 @@ export function BusinessLoanCalculator({
     apply(DEFAULT_INPUT);
   };
 
-  const handleShare = async () => {
-    if (!result) return;
-    const money = (v: number) => formatCurrencyValue(v, result.currency);
-    const summary = [
-      `${metadata.title} | Omega Calculators`,
-      `Loan amount: ${money(Number(input.loanAmount))}`,
-      `Interest rate: ${input.interestRate}% (${input.knownRate})`,
-      `Term: ${input.termYears} yrs ${input.termMonths} mos`,
-      `Payment frequency: ${input.paymentFrequency}`,
-      `Periodic payment: ${money(result.periodicPayment)}`,
-      `Net loan received: ${money(result.netLoanReceived)}`,
-      `Total interest: ${money(result.totalInterest)}`,
-      `Total finance charge: ${money(result.totalFinanceCharge)}`,
-      `APR: ${result.apr.toFixed(2)}% (Effective APR: ${result.effectiveApr.toFixed(2)}%)`,
-      currencyNote,
-    ].join('\n');
-
-    if (await copyTextToClipboard(summary)) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    }
-  };
-
   return (
     <section
       aria-label={`${metadata.title} calculator panel`}
@@ -166,17 +150,14 @@ export function BusinessLoanCalculator({
           onChange={handleInputChange}
           onCurrencyChange={handleCurrencyChange}
         />
-        <BusinessLoanResults
-          result={result}
-          copied={copied}
-          onShare={handleShare}
-          onReset={handleReset}
-        />
+        <BusinessLoanResults result={result} />
 
         <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareUrl={pageUrl}
           shareTitle={metadata.title}
+          shareText={summary}
+          copyText={summary}
           onReload={handleReset}
           onClear={handleReset}
           clearDisabled={false}

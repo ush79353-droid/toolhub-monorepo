@@ -6,21 +6,11 @@ import type { FeetToInchesResult } from './types';
 interface FeetToInchesResultsProps {
   result: FeetToInchesResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function FeetToInchesResults({
   result,
   invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: FeetToInchesResultsProps) {
   if (invalid) {
     return (
@@ -54,6 +44,6 @@ export function FeetToInchesResults({
         </p>
       </div>
 
-</div>
+    </div>
   );
 }

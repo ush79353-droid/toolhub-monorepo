@@ -80,6 +80,7 @@ export function EcoFriendlyBagsCalculator({
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareText={summary}
+          copyText={summary}
           onReload={() => apply(createEmptyInput())}
         />
       </div>

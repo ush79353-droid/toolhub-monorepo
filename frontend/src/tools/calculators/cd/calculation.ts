@@ -5,7 +5,9 @@ import {
 } from '@/tools/shared/currency';
 import {
   CD_COMPOUNDING_OPTIONS,
+  CD_RATE_CONVENTION_OPTIONS,
   type CdCompounding,
+  type CdInput,
   type CdRateConvention,
   type CdResult,
   type CdScheduleEntry,
@@ -292,20 +294,42 @@ export function formatPercent(value: number, digits = 2): string {
   }).format(value);
 }
 
-export function shareCdText(result: CdResult): string {
+/** Multi-line copy/share summary for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: CdInput,
+  result: CdResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+
   const compoundingLabel =
     CD_COMPOUNDING_OPTIONS.find((o) => o.value === result.compounding)?.label ??
     result.compounding;
-  return [
-    'CD Calculator | Omega Calculators',
-    `Initial deposit: ${formatMoney(result.initialDeposit, result.currency)} ${result.currency}`,
-    `Interest rate: ${formatPercent(result.interestRatePercent)}% (${result.rateConvention === 'apy' ? 'APY' : 'nominal APR'})`,
+  const conventionLabel =
+    CD_RATE_CONVENTION_OPTIONS.find((o) => o.value === result.rateConvention)?.label ??
+    result.rateConvention;
+
+  const taxRate = input.marginalTaxRate.trim() || '0';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Initial deposit: ${formatMoney(result.initialDeposit, result.currency)}`,
+    `Interest rate: ${formatPercent(result.interestRatePercent)}% (${conventionLabel})`,
     `Compounding: ${compoundingLabel}`,
     `Deposit length: ${result.durationLabel}`,
+    `Marginal tax rate: ${taxRate}%`,
+    `End balance: ${formatMoney(result.grossFinalBalance, result.currency)}`,
+    `Total interest: ${formatMoney(result.grossInterest, result.currency)}`,
     `Effective APY: ${formatPercent(result.effectiveApyPercent, 4)}%`,
-    `End balance (gross): ${formatMoney(result.grossFinalBalance, result.currency)}`,
-    `Total interest (gross): ${formatMoney(result.grossInterest, result.currency)}`,
     `Estimated tax: ${formatMoney(result.estimatedTax, result.currency)}`,
+    `Net interest: ${formatMoney(result.netInterest, result.currency)}`,
     `After-tax balance: ${formatMoney(result.afterTaxBalance, result.currency)}`,
-  ].join('\n');
+  ];
+
+  if (pageUrl) {
+    lines.push(pageUrl);
+  }
+
+  return lines.join('\n');
 }

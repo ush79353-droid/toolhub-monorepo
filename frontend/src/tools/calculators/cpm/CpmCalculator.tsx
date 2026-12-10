@@ -3,15 +3,14 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { convertDraftMoneyFields } from '@/tools/shared/convert-currency';
 import { CURRENCY_CONVERSION_UNAVAILABLE_NOTE } from '@/tools/shared/currency-rates';
 import {
   useCurrencyRates,
   useCurrencyRatesStatus,
 } from '@/tools/shared/CurrencyRatesProvider';
-import { formatCurrencyValue, type SupportedCurrency } from '@/tools/shared/currency';
-import { formatCpmField } from './calculation';
+import type { SupportedCurrency } from '@/tools/shared/currency';
+import { formatCpmField, formatResultSummary } from './calculation';
 import { CpmForm } from './CpmForm';
 import { CpmResults } from './CpmResults';
 import {
@@ -26,25 +25,6 @@ const MONEY_FIELDS = ['totalCost', 'cpm'] as const;
 
 const CURRENCY_CONVERSION_NOTE =
   'Changing currency converts campaign cost and CPM using stored exchange rates. Impressions stay the same.';
-
-function campaignSummary(
-  label: string,
-  campaign: CpmCampaignDraft,
-  values: ReturnType<typeof validateAndSolveCampaign>['values']
-): string[] {
-  if (Object.keys(campaign.manual).length === 0) return [];
-  const lines = [`${label}:`];
-  if (values.totalCost !== undefined) {
-    lines.push(`  Total cost: ${formatCurrencyValue(values.totalCost, campaign.currency)}`);
-  }
-  if (values.cpm !== undefined) {
-    lines.push(`  CPM: ${formatCurrencyValue(values.cpm, campaign.currency)}`);
-  }
-  if (values.impressions !== undefined) {
-    lines.push(`  Impressions: ${formatCpmField('impressions', values.impressions, campaign.currency)}`);
-  }
-  return lines;
-}
 
 function convertCampaignMoney(
   campaign: CpmCampaignDraft,
@@ -78,14 +58,7 @@ export function CpmCalculator({
   const [secondaryErrors, setSecondaryErrors] = React.useState<
     Partial<Record<CpmField | 'form', string>>
   >({});
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
   const [conversionError, setConversionError] = React.useState<string | null>(null);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const currencyNote = ratesStatus.available
     ? CURRENCY_CONVERSION_NOTE
@@ -155,8 +128,6 @@ export function CpmCalculator({
     setDraft(createDefaultDraft());
     setPrimaryErrors({});
     setSecondaryErrors({});
-    setCopied(false);
-    setShared(false);
     setConversionError(null);
   };
 
@@ -174,15 +145,20 @@ export function CpmCalculator({
     Object.keys(primaryErrors).length > 0 ||
     (draft.secondOpen && Object.keys(secondaryErrors).length > 0);
 
-  const summaryLines = [
-    `${metadata.title} | Omega Calculators`,
-    ...campaignSummary('Main campaign', draft.primary, primarySolved.values),
-    ...(draft.secondOpen
-      ? campaignSummary('Second campaign', draft.secondary, secondarySolved.values)
-      : []),
-    currencyNote,
-  ];
-  const sharePayload = primaryReady ? summaryLines.join('\n') : '';
+  const pageUrl =
+    typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(
+    metadata.title,
+    {
+      primary: draft.primary,
+      primarySolved,
+      primaryHasFieldErrors: Object.keys(primaryErrors).length > 0,
+      secondary: draft.secondary,
+      secondarySolved,
+      secondOpen: draft.secondOpen,
+    },
+    pageUrl
+  );
 
   return (
     <section
@@ -224,49 +200,21 @@ export function CpmCalculator({
           ready={primaryReady}
           incomplete={!primaryReady && !hasBlockingErrors}
           invalid={hasBlockingErrors}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!sharePayload) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!sharePayload || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          copyText={summary}
+          shareText={summary}
+          shareTitle={metadata.title}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+        />
 </div>
     </section>
   );

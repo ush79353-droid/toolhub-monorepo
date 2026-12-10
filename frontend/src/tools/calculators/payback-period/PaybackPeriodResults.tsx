@@ -2,21 +2,9 @@
 
 interface PaybackPeriodResultsProps {
   hasResult: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-export function PaybackPeriodResults({
-  hasResult,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: PaybackPeriodResultsProps) {
+export function PaybackPeriodResults({ hasResult }: PaybackPeriodResultsProps) {
   if (!hasResult) {
     return (
       <p className="text-sm text-muted-foreground">

@@ -124,3 +124,35 @@ export function calculateBusinessBudget(input: BusinessBudgetInput): BusinessBud
     budgetBalanceDisplay: formatCurrencyValue(budgetBalance, currency),
   };
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: BusinessBudgetInput,
+  result: BusinessBudgetResult,
+  pageUrl: string,
+): string {
+  const keys = [
+    result.totalOperatingIncome,
+    result.totalNonOperatingIncome,
+    result.totalOneTimeCosts,
+    result.initialInvestment,
+    result.totalIncome,
+    result.totalExpenses,
+    result.budgetBalance,
+  ];
+  if (!keys.every(Number.isFinite)) return '';
+
+  return [
+    `${toolTitle} | Omega Calculators`,
+    `Currency: ${input.currency}`,
+    `Total operating income: ${result.totalOperatingIncomeDisplay} / mo`,
+    `Total non-operating income: ${result.totalNonOperatingIncomeDisplay} / mo`,
+    `Total one-time costs: ${result.totalOneTimeCostsDisplay}`,
+    `Initial investment: ${result.initialInvestmentDisplay}`,
+    `Total income: ${result.totalIncomeDisplay} / mo`,
+    `Total expenses: ${result.totalExpensesDisplay} / mo`,
+    `Budget balance: ${result.budgetBalanceDisplay} / mo`,
+    pageUrl,
+  ].join('\n');
+}

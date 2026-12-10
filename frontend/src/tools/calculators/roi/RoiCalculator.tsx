@@ -3,7 +3,6 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { convertDraftMoneyFields } from '@/tools/shared/convert-currency';
 import { CURRENCY_CONVERSION_UNAVAILABLE_NOTE } from '@/tools/shared/currency-rates';
 import {
@@ -39,14 +38,7 @@ export function RoiCalculator({
   const [input, setInput] = React.useState<RoiInput>(() => defaults);
   const [errors, setErrors] = React.useState<RoiFieldErrors>(() => initial.errors);
   const [result, setResult] = React.useState<RoiResult | null>(() => initial.result);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
   const [conversionError, setConversionError] = React.useState<string | null>(null);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const currencyNote = ratesStatus.available
     ? CURRENCY_CONVERSION_NOTE
@@ -91,8 +83,6 @@ export function RoiCalculator({
     setInput(fresh);
     setErrors(validation.errors);
     setResult(validation.result);
-    setCopied(false);
-    setShared(false);
     setConversionError(null);
   };
 
@@ -153,16 +143,22 @@ export function RoiCalculator({
           onReset={handleReset}
         />
 
-            <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareUrl={
+            typeof window !== 'undefined'
+              ? window.location.href
+              : '/tools/' + metadata.slug
+          }
           shareTitle={metadata.title}
+          shareText={summary}
+          copyText={summary}
           onReload={handleReset}
           onClear={handleReset}
           clearDisabled={false}
           feedbackStorageKey={`tool-feedback:${metadata.slug}`}
         />
-</div>
+      </div>
     </section>
   );
 }

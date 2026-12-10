@@ -5,11 +5,6 @@ import type { BinaryConversionResult, HexToBinaryResult } from './types';
 interface BinaryToHexResultsProps {
   forward: BinaryConversionResult | null;
   reverse: HexToBinaryResult | null;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 function ResultRow({ label, value }: { label: string; value: string }) {
@@ -26,11 +21,6 @@ function ResultRow({ label, value }: { label: string; value: string }) {
 export function BinaryToHexResults({
   forward,
   reverse,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: BinaryToHexResultsProps) {
   if (!forward) {
     return (

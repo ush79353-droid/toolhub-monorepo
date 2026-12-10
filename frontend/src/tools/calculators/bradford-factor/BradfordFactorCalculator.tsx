@@ -3,8 +3,7 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { buildBradfordFactorResult } from './calculation';
+import { buildBradfordFactorResult, formatResultSummary } from './calculation';
 import {
   BradfordFactorForm,
   emptyDraft,
@@ -13,17 +12,6 @@ import {
 import { BradfordFactorResults } from './BradfordFactorResults';
 import type { BradfordFactorFieldErrors, BradfordFactorResult } from './types';
 import { validateBradfordFactorDraft } from './validation';
-
-function summaryText(result: BradfordFactorResult): string {
-  return [
-    'Bradford Factor Calculator',
-    'Omega Calculators',
-    '',
-    `# of times absent (S): ${result.spells}`,
-    `Days absent (D): ${result.daysAbsent}`,
-    `Bradford factor (B): ${result.factorDisplay}`,
-  ].join('\n');
-}
 
 export function BradfordFactorCalculator({
   metadata,
@@ -36,13 +24,6 @@ export function BradfordFactorCalculator({
   const [errors, setErrors] = React.useState<BradfordFactorFieldErrors>({});
   const [result, setResult] = React.useState<BradfordFactorResult | null>(null);
   const [incomplete, setIncomplete] = React.useState(true);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback((next: BradfordFactorDraft) => {
     const validation = validateBradfordFactorDraft(next);
@@ -63,12 +44,12 @@ export function BradfordFactorCalculator({
     setErrors({});
     setResult(null);
     setIncomplete(true);
-    setCopied(false);
-    setShared(false);
   };
 
-  const sharePayload = result ? summaryText(result) : '';
   const hasFieldErrors = Object.keys(errors).length > 0;
+  const pageUrl =
+    typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`;
+  const summary = result ? formatResultSummary(metadata.title, result, pageUrl) : '';
 
   return (
     <section
@@ -101,50 +82,22 @@ export function BradfordFactorCalculator({
           result={result}
           invalid={hasFieldErrors}
           incomplete={incomplete}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(summaryText(result)).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          copyText={summary}
+          shareText={summary}
+          shareTitle={metadata.title}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+        />
+      </div>
     </section>
   );
 }

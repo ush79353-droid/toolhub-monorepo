@@ -77,23 +77,28 @@ export function convert(mode: ConversionMode, input: number): ConvertResult {
   return { ok: true, value };
 }
 
-export function shareResultText(input: {
-  mode: ConversionMode;
-  inputValue: string;
-  outputValue: string;
-}): string {
-  const meta = MODE_META[input.mode];
-  return [
-    'dBm to Watts Calculator | Omega Calculators',
-    '',
-    `Conversion: ${MODE_LABELS[input.mode]}`,
-    '',
-    `Input: ${input.inputValue} ${meta.inputUnit}`,
-    `Result: ${input.outputValue} ${meta.outputUnit}`,
-    '',
-    'Formula:',
-    meta.formulaShare,
-    '',
-    'Calculated with Omega Calculators',
-  ].join('\n');
+/** Multi-line copy/share summary for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  mode: ConversionMode,
+  inputValue: string,
+  outputValue: string,
+  pageUrl?: string,
+): string {
+  const trimmedIn = inputValue.trim();
+  if (!trimmedIn || !outputValue.trim()) return '';
+
+  const meta = MODE_META[mode];
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Conversion: ${MODE_LABELS[mode]}`,
+    `${meta.inputLabel}: ${trimmedIn} ${meta.inputUnit}`,
+    `${meta.outputLabel}: ${outputValue} ${meta.outputUnit}`,
+  ];
+
+  if (pageUrl) {
+    lines.push(pageUrl);
+  }
+
+  return lines.join('\n');
 }

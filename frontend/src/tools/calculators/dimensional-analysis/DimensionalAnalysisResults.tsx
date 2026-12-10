@@ -4,21 +4,11 @@ import * as React from 'react';
 interface DimensionalAnalysisResultsProps {
   lines: readonly string[] | null;
   placeholder: string;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function DimensionalAnalysisResults({
   lines,
   placeholder,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: DimensionalAnalysisResultsProps) {
 
   if (lines == null) {

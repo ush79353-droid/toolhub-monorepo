@@ -7,6 +7,7 @@ import {
   formatIndianGrouped,
   formatInternationalGrouped,
   formatPlain,
+  formatResultSummary,
   millionToCrore,
   parseDecimalString,
 } from './calculation';
@@ -93,5 +94,17 @@ for (const raw of ['1', '2.5', '0.1', '12.75', '-5', '0.001']) {
 }
 
 assert.equal(parseDecimalString('abc'), null);
+
+{
+  const r = buildResult(defaultAbsolute());
+  const summary = formatResultSummary(
+    'Crore to Million Converter',
+    r,
+    'https://example.com/tools/crore-to-million',
+  );
+  assert.ok(summary.startsWith('Crore to Million Converter | Omega Calculators'));
+  assert.ok(summary.includes('Conversion: 1 crore = 10 million'));
+  assert.equal(formatResultSummary('T', null, ''), '');
+}
 
 console.log('crore-to-million calculation.test.ts: ok');

@@ -42,3 +42,28 @@ export function calculateChurnRate(input: ChurnRateInput): ChurnRateResult | nul
       : 'No finite estimate',
   };
 }
+
+function formatCount(value: number): string {
+  return new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 }).format(value);
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: ChurnRateResult | null,
+  pageUrl: string,
+): string {
+  if (!result) return '';
+  const lifetimeLine =
+    result.customerLifetimePeriods === null
+      ? `Customer lifetime: ${result.lifetimeDisplay}`
+      : `Customer lifetime: ${result.lifetimeDisplay} periods`;
+  return [
+    `${toolTitle} | Omega Calculators`,
+    `Customers at start of a period: ${formatCount(result.startingCustomers)}`,
+    `Customers lost during period: ${formatCount(result.customersLost)}`,
+    `Churn rate: ${result.churnRateDisplay}%`,
+    lifetimeLine,
+    pageUrl,
+  ].join('\n');
+}

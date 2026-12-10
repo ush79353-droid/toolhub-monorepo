@@ -6,24 +6,9 @@ interface EmvResultsProps {
   result: EmvResult | null;
   invalid: boolean;
   incomplete: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-/** Compact share actions — EMV stays inline (ADR-023). */
-export function EmvResults({
-  result,
-  invalid,
-  incomplete,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: EmvResultsProps) {
+export function EmvResults({ result, invalid, incomplete }: EmvResultsProps) {
   if (invalid) {
     return (
       <p className="text-sm text-muted-foreground">

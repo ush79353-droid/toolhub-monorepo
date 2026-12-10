@@ -1,3 +1,4 @@
+import type { SupportedCurrency } from '@/tools/shared/currency';
 import {
   MAX_DAYS,
   MAX_MONEY,
@@ -5,7 +6,55 @@ import {
   MAX_ROOM_NIGHTS,
   type AdrInput,
   type AdrResult,
+  type AdrSolveFor,
 } from './types';
+
+const SOLVE_FOR_LABEL: Record<AdrSolveFor, string> = {
+  adr: 'Average daily rate (ADR)',
+  revenue: 'Room revenue',
+  roomsSold: 'Room-nights sold',
+};
+
+function formatMoney(amount: number, currency: SupportedCurrency): string {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency,
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(amount);
+}
+
+function formatCount(value: number): string {
+  return new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 }).format(value);
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: AdrResult,
+  pageUrl: string,
+): string {
+  const money = (value: number) => formatMoney(value, result.currency);
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Currency: ${result.currency}`,
+    `Solving for: ${SOLVE_FOR_LABEL[result.solveFor]}`,
+    `Room revenue: ${money(result.roomRevenue)}`,
+    `Room-nights sold: ${formatCount(result.roomsSold)}`,
+    `Average daily rate (ADR): ${money(result.adr)}`,
+  ];
+  if (result.availableRoomNights !== null) {
+    lines.push(`Available room-nights: ${formatCount(result.availableRoomNights)}`);
+  }
+  if (result.occupancyPercent !== null) {
+    lines.push(`Occupancy: ${formatCount(result.occupancyPercent)}%`);
+  }
+  if (result.revpar !== null) {
+    lines.push(`RevPAR: ${money(result.revpar)}`);
+  }
+  lines.push(pageUrl);
+  return lines.join('\n');
+}
 
 export function roundMoney(value: number): number {
   if (!Number.isFinite(value)) return Number.NaN;

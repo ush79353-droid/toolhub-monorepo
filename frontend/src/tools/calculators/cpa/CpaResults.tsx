@@ -6,24 +6,10 @@ interface CpaResultsProps {
   result: CpaResult | null;
   invalid: boolean;
   incomplete: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-/** Compact share actions — spend/CPA stay inline (ADR-023). */
-export function CpaResults({
-  result,
-  invalid,
-  incomplete,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: CpaResultsProps) {
+/** Compact helper messages — spend/CPA display inline in the form (ADR-023). */
+export function CpaResults({ result, invalid, incomplete }: CpaResultsProps) {
   if (invalid) {
     return (
       <p className="text-sm text-muted-foreground">

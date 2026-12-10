@@ -3,6 +3,7 @@
  */
 import {
   calculateDietRiskScore,
+  formatResultSummary,
   maximumDrsTotal,
   minimumDrsTotal,
   scoreForItem,
@@ -65,5 +66,7 @@ assert(scoreForItem('processed_meats', 'once_week') === 3, 'processed meat any f
   });
   assert(v.errors.form, 'one answered still incomplete');
 }
+
+assert(formatResultSummary('Diet Risk Score Calculator', createDefaultInput(), null, '') === '', 'empty when incomplete');
 
 console.log('diet-risk-score calculation.test.ts: ok');

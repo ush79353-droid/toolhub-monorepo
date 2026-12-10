@@ -1,12 +1,11 @@
 'use client';
 
 import * as React from 'react';
-import { Share2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { RefinanceForm } from './RefinanceForm';
+import { formatResultSummary } from './calculation';
 import {
   createDefaultInput,
   type RefinanceFieldErrors,
@@ -31,13 +30,6 @@ export function RefinanceCalculator({
   const [input, setInput] = React.useState<RefinanceInput>(() => defaults);
   const [errors, setErrors] = React.useState<RefinanceFieldErrors>({});
   const [result, setResult] = React.useState<RefinanceResult | null>(null);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const dirty = !inputsEqual(input, baseline);
 
@@ -52,42 +44,15 @@ export function RefinanceCalculator({
     setInput(fresh);
     setErrors({});
     setResult(null);
-    setCopied(false);
-    setShared(false);
   };
 
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
   const summary = result
-    ? [
-        `${metadata.title} | Omega Calculators`,
-        `Remaining term: ${result.currentRemainingTermLabel}`,
-        `Current remaining interest: $${result.formatted.currentInterest}`,
-        `New payment: $${result.formatted.newPayment}`,
-        `New loan: $${result.formatted.newLoanAmount}`,
-        `Closing costs: $${result.formatted.closingCosts}`,
-        `Monthly diff: $${result.formatted.monthlyDiff}`,
-        `Break-even: ${result.breakEvenLabel}`,
-        `Net savings: $${result.formatted.netSavings}`,
-        'Fixed USD; no FX.',
-      ].join('\n')
+    ? formatResultSummary(metadata.title, input, result, pageUrl)
     : '';
-
-  const handleShare = async () => {
-    if (!summary) return;
-    if (canShare) {
-      try {
-        await navigator.share({ title: metadata.title, text: summary });
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2000);
-        return;
-      } catch {
-        // fall through
-      }
-    }
-    if (await copyTextToClipboard(summary)) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    }
-  };
 
   return (
     <section
@@ -127,16 +92,17 @@ export function RefinanceCalculator({
           >
             Calculate
           </Button>
-                  </div>
+        </div>
 
-        
         <CalculatorActionsBar
-          toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
-          shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          shareText={summary}
+          copyText={summary}
           onReload={handleClear}
           onClear={handleClear}
-          clearDisabled={inputsEqual(input, baseline)}
+          clearDisabled={!dirty}
         />
       </div>
     </section>

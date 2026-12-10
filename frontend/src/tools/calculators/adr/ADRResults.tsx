@@ -1,6 +1,5 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
 import type { SupportedCurrency } from '@/tools/shared/currency';
 import type { AdrResult } from './types';
 
@@ -21,11 +20,9 @@ function formatCount(value: number): string {
 interface AdrResultsProps {
   result: AdrResult | null;
   incomplete: boolean;
-  copied: boolean;
-  onCopy: () => void;
 }
 
-export function AdrResults({ result, incomplete, copied, onCopy }: AdrResultsProps) {
+export function AdrResults({ result, incomplete }: AdrResultsProps) {
   if (!result) {
     return (
       <div className="flex min-h-[160px] flex-col items-center justify-center rounded-xl border border-dashed border-border bg-background p-5 text-center">
@@ -52,16 +49,11 @@ export function AdrResults({ result, incomplete, copied, onCopy }: AdrResultsPro
   return (
     <div className="space-y-3.5" aria-live="polite">
       <div className="rounded-xl border border-primary/20 bg-brand-softTeal/70 p-4">
-        <div className="flex flex-wrap items-start justify-between gap-2.5">
-          <div>
-            <p className="text-xs font-medium text-primary">Average daily rate</p>
-            <p className="mt-1 text-[28px] font-bold leading-tight tracking-tight text-accent tabular-nums sm:text-[32px]">
-              {money(result.adr)}
-            </p>
-          </div>
-          <Button type="button" variant="outline" size="sm" onClick={onCopy} className="h-8 bg-white px-2.5 text-xs font-medium">
-            {copied ? 'Copied' : 'Copy results'}
-          </Button>
+        <div>
+          <p className="text-xs font-medium text-primary">Average daily rate</p>
+          <p className="mt-1 text-[28px] font-bold leading-tight tracking-tight text-accent tabular-nums sm:text-[32px]">
+            {money(result.adr)}
+          </p>
         </div>
         <p className="mt-2 text-xs font-normal leading-relaxed text-muted-foreground">
           ADR is room revenue per sold room-night. It is a money amount, not a percentage. A higher ADR is not

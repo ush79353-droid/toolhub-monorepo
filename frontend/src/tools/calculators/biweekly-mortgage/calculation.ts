@@ -1,8 +1,15 @@
 import {
   getCurrencyFractionDigits,
+  getCurrencySymbol,
   type SupportedCurrency,
 } from '@/tools/shared/currency';
-import type { CompoundingFrequency, TermUnit } from './types';
+import {
+  COMPOUNDING_FREQUENCY_OPTIONS,
+  type BiweeklyMortgageInput,
+  type BiweeklyMortgageResult,
+  type CompoundingFrequency,
+  type TermUnit,
+} from './types';
 
 const BIWEEKLY_PERIODS_PER_YEAR = 26;
 const DAYS_PER_BIWEEK = 14;
@@ -297,4 +304,69 @@ export function calculateBiweeklyMortgage(
     interestDifference: biweekly.totalInterest - monthly.totalInterest,
     totalPaymentDifference: biweeklyTotal - monthlyTotal,
   };
+}
+
+function parseInputMoney(raw: string): number | null {
+  const cleaned = raw.trim().replace(/,/g, '');
+  if (cleaned === '') return null;
+  const value = Number(cleaned);
+  return Number.isFinite(value) ? value : null;
+}
+
+function formatInputMoneyLine(
+  raw: string,
+  currency: SupportedCurrency
+): string {
+  const value = parseInputMoney(raw);
+  const sym = getCurrencySymbol(currency);
+  if (value === null) return `${sym}${raw}`;
+  return `${sym}${formatBiweeklyMortgageMoney(value, currency)}`;
+}
+
+/** Professional multi-line text for Copy result / Share. */
+export function buildBiweeklyMortgageSummaryText(
+  input: BiweeklyMortgageInput,
+  result: BiweeklyMortgageResult,
+  options?: { toolTitle?: string; pageUrl?: string }
+): string {
+  const title = options?.toolTitle?.trim() || 'Biweekly Mortgage Calculator';
+  const sym = getCurrencySymbol(result.currency);
+  const termUnitLabel = input.termUnit === 'yrs' ? 'yrs' : 'mos';
+  const compoundingLabel =
+    COMPOUNDING_FREQUENCY_OPTIONS.find((o) => o.value === input.compounding)?.label ??
+    input.compounding;
+
+  const lines = [
+    `${title} | Omega Calculators`,
+    `Loan amount: ${formatInputMoneyLine(input.loanAmount, input.loanCurrency)}`,
+    `Mortgage term: ${input.mortgageTerm} ${termUnitLabel}`,
+    `Interest rate: ${input.interestRatePercent}% annual`,
+    `Compounding: ${compoundingLabel}`,
+    `Mortgage points: ${input.mortgagePointsPercent}%`,
+    `Upfront fee: ${formatInputMoneyLine(input.upfrontFee, input.upfrontFeeCurrency)}`,
+    `Extra payment: ${formatInputMoneyLine(input.extraPayment, input.extraPaymentCurrency)}`,
+    '---',
+    'Without acceleration',
+    `Monthly payment: ${sym}${result.withoutAcceleration.formattedPeriodicPayment}`,
+    `Term: ${result.withoutAcceleration.formattedTerm}`,
+    `Total interest: ${sym}${result.withoutAcceleration.formattedTotalInterest}`,
+    `Total payment: ${sym}${result.withoutAcceleration.formattedTotalPayment}`,
+    'Bi-weekly payments',
+    `Bi-weekly payment: ${sym}${result.biweekly.formattedPeriodicPayment}`,
+    `Term: ${result.biweekly.formattedTerm}`,
+    `Total interest: ${sym}${result.biweekly.formattedTotalInterest}`,
+    `Total payment: ${sym}${result.biweekly.formattedTotalPayment}`,
+    'Difference',
+    `Payment: ${sym}${result.formattedPaymentDifference}`,
+    `Term: ${result.formattedTermSaved}`,
+    `Total interest: ${sym}${result.formattedInterestSaved}`,
+    `Total payment: ${sym}${result.formattedTotalPaymentSaved}`,
+  ];
+
+  const pageUrl = options?.pageUrl?.trim();
+  if (pageUrl) {
+    lines.push(pageUrl);
+  }
+
+  return lines.join('\n');
 }

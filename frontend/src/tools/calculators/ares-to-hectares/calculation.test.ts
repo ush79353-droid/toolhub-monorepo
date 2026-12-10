@@ -5,6 +5,7 @@ import {
   calculateAresToHectares,
   extrasFromSquareMeters,
   formatArea,
+  formatResultSummary,
   hectaresToAres,
 } from './calculation';
 import {
@@ -48,6 +49,17 @@ assert.equal(aresToSquareMeters(100), 10_000);
   assert.ok(result.extras.some((row) => row.id === 'm2' && row.value === 25_000));
   assert.ok(result.extras.some((row) => row.id === 'cent'));
   assert.ok(result.extras.some((row) => row.id === 'ac'));
+
+  const summary = formatResultSummary(
+    'Ares to Hectares Converter',
+    result,
+    'https://example.com/tools/ares-to-hectares',
+  );
+  assert.match(summary, /^Ares to Hectares Converter \| Omega Calculators/);
+  assert.match(summary, /Ares: 250 a/);
+  assert.match(summary, /Hectares: 2.5 ha/);
+  assert.match(summary, /Square meters: 25000 m²/);
+  assert.match(summary, /Conversion: 250 a ÷ 100 = 2.5 ha/);
 }
 
 {

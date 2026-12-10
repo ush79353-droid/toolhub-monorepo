@@ -3,8 +3,7 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { calculateDecagramToGram, formatMass } from './calculation';
+import { calculateDecagramToGram, formatMass, formatResultSummary } from './calculation';
 import {
   DecagramToGramForm,
   draftToInput,
@@ -19,16 +18,6 @@ import {
   type DecagramToGramResult,
 } from './types';
 import { validateDecagramToGram } from './validation';
-
-function summaryText(result: DecagramToGramResult): string {
-  return [
-    'Decagram to Gram Converter | Omega Calculators',
-    result.source === 'g'
-      ? `${formatMass(result.g)} g = ${formatMass(result.dag)} dag`
-      : `${formatMass(result.dag)} dag = ${formatMass(result.g)} g`,
-    '1 dag = 10 g',
-  ].join('\n');
-}
 
 function syncDraftFromResult(
   draft: DecagramToGramDraft,
@@ -60,13 +49,6 @@ export function DecagramToGramConverter({
   const [result, setResult] = React.useState<DecagramToGramResult | null>(() =>
     calculateDecagramToGram(DEFAULT_DECAGRAM_TO_GRAM_INPUT)
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback(
     (next: DecagramToGramDraft) => {
@@ -95,7 +77,11 @@ export function DecagramToGramConverter({
     [draft]
   );
 
-  const sharePayload = result ? summaryText(result) : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, result, pageUrl);
 
   return (
     <section
@@ -125,57 +111,26 @@ export function DecagramToGramConverter({
             setDraft(inputToDraft(EMPTY_DECAGRAM_TO_GRAM_INPUT));
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
         />
         <DecagramToGramResults
           result={result}
           invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          copyText={summary}
+          shareText={summary}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+        />
+      </div>
     </section>
   );
 }

@@ -91,6 +91,7 @@ export function AlleleFrequencyCalculator({
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareText={summary}
+          copyText={summary}
           onReload={handleReload}
           onClear={handleClear}
         />

@@ -4,15 +4,19 @@ import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { buildResult, formatMass, fromKilograms, toKilograms } from './calculation';
+import {
+  buildResult,
+  formatMass,
+  formatResultSummary,
+  fromKilograms,
+  toKilograms,
+} from './calculation';
 import { WeightConverterForm, type WeightConverterDraft } from './WeightConverterForm';
 import { WeightConverterResults } from './WeightConverterResults';
 import {
   DEFAULT_FIELD_UNITS,
   DEFAULT_KILOGRAMS,
-  MASS_UNIT_BY_ID,
   type WeightConverterFieldErrors,
-  type WeightConverterResult,
   type WeightFieldId,
 } from './types';
 import { massErrorMessage, massValueState, parseOptionalNumber } from './validation';
@@ -62,16 +66,6 @@ function draftFromKilograms(
     activeField: preserveField,
     ...flags,
   };
-}
-
-function summaryText(result: WeightConverterResult): string {
-  const lines = ['Weight Converter', 'Omega Calculators', ''];
-  result.values.forEach((value, index) => {
-    const symbol = MASS_UNIT_BY_ID[result.units[index]!].symbol;
-    lines.push(`${formatMass(value)} ${symbol}`);
-  });
-  lines.push('', `Canonical: ${formatMass(result.kilograms)} kg`);
-  return lines.join('\n');
 }
 
 export function WeightConverter({
@@ -182,7 +176,11 @@ export function WeightConverter({
     [draft]
   );
 
-  const sharePayload = result ? summaryText(result) : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const sharePayload = result ? formatResultSummary(metadata.title, result, pageUrl) : '';
 
   return (
     <section
@@ -256,15 +254,21 @@ export function WeightConverter({
               });
           }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          shareText={sharePayload}
+          copyText={sharePayload}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+        />
 </div>
     </section>
   );

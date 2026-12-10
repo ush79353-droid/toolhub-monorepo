@@ -11,7 +11,8 @@ import type {
   DietRiskScoreInput,
   DietRiskScoreResult,
 } from './types';
-import { DIET_RISK_ITEMS } from './types';
+import type { DietFrequency } from './types';
+import { DIET_RISK_ITEMS, FREQUENCY_OPTIONS } from './types';
 
 export const DRS_MIN = 0;
 export const DRS_MAX = 27;
@@ -138,4 +139,37 @@ export function maximumDrsTotal(): number {
     0,
   );
   return riskDaily + beneficialNever;
+}
+
+function frequencyLabel(freq: DietFrequency): string {
+  return FREQUENCY_OPTIONS.find((o) => o.value === freq)?.label ?? freq;
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: DietRiskScoreInput,
+  result: DietRiskScoreResult | null,
+  pageUrl: string,
+): string {
+  if (!result?.complete || result.totalScore === null) {
+    return '';
+  }
+
+  const lines: string[] = [`${toolTitle} | Omega Calculators`];
+
+  for (const item of DIET_RISK_ITEMS) {
+    const freq = input[item.id];
+    if (freq === null) continue;
+    lines.push(`${item.label}: ${frequencyLabel(freq)}`);
+  }
+
+  lines.push(`Points: ${result.formattedScore} of ${DRS_MAX}`);
+  lines.push(`Risk: ${result.riskLabel}`);
+
+  const url = pageUrl.trim();
+  if (url) {
+    lines.push(url);
+  }
+  return lines.join('\n');
 }

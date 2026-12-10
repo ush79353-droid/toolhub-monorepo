@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { buildBidensVaccinePlanNoticeSummary } from './calculation';
+import { buildBidensVaccinePlanNoticeSummary, formatResultSummary } from './calculation';
 import { ARCHIVE_NOTICE, createDefaultInput } from './types';
 import { validateBidensVaccinePlanInput } from './validation';
 
@@ -25,6 +25,19 @@ import { validateBidensVaccinePlanInput } from './validation';
   const v = validateBidensVaccinePlanInput(createDefaultInput());
   assert.equal(v.result.archiveNotice, ARCHIVE_NOTICE);
   assert.ok(v.result.summaryText.includes(ARCHIVE_NOTICE));
+}
+
+{
+  assert.equal(formatResultSummary('Test', null), '');
+  assert.equal(formatResultSummary('Test', { summaryText: '', archiveNotice: '   ' }), '');
+  const withUrl = formatResultSummary(
+    "Biden's Vaccine Plan Calculator",
+    { summaryText: '', archiveNotice: ARCHIVE_NOTICE },
+    'https://example.com/tools/bidens-vaccine-plan',
+  );
+  assert.ok(withUrl.endsWith('https://example.com/tools/bidens-vaccine-plan'));
+  assert.match(withUrl, /Inputs: None/i);
+  assert.match(withUrl, /Live outputs: None/i);
 }
 
 console.log('bidens-vaccine-plan calculation.test.ts: ok');

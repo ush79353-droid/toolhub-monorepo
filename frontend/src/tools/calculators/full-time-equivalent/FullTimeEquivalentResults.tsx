@@ -2,22 +2,10 @@
 
 interface FullTimeEquivalentResultsProps {
   hasResult: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-/** Compact share actions — FTE stays inline (ADR-023). */
-export function FullTimeEquivalentResults({
-  hasResult,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: FullTimeEquivalentResultsProps) {
+/** Placeholder when no FTE yet — result value stays inline in the form (ADR-023). */
+export function FullTimeEquivalentResults({ hasResult }: FullTimeEquivalentResultsProps) {
   if (!hasResult) {
     return (
       <p className="text-sm text-muted-foreground">

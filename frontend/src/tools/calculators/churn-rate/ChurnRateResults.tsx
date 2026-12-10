@@ -6,23 +6,13 @@ interface ChurnRateResultsProps {
   result: ChurnRateResult | null;
   invalid: boolean;
   incomplete: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-/** Compact share actions — churn metrics stay inline (ADR-023). */
+/** Status hints when inputs are missing or invalid; metrics stay inline in the form (ADR-023). */
 export function ChurnRateResults({
   result,
   invalid,
   incomplete,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: ChurnRateResultsProps) {
   if (invalid) {
     return (

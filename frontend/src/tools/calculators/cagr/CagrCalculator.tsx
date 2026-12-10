@@ -3,7 +3,6 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { convertDraftMoneyFields } from '@/tools/shared/convert-currency';
 import {
   CURRENCY_CONVERSION_UNAVAILABLE_NOTE,
@@ -15,6 +14,7 @@ import {
 import type { SupportedCurrency } from '@/tools/shared/currency';
 import { CagrForm } from './CagrForm';
 import { CagrResults } from './CagrResults';
+import { formatResultSummary } from './calculation';
 import {
   emptyCagrDraft,
   type CagrDraft,
@@ -28,28 +28,6 @@ const MONEY_FIELDS = ['initialValue', 'finalValue'] as const;
 
 const CURRENCY_CONVERSION_NOTE =
   'Changing currency converts initial and final values using stored exchange rates. CAGR percent and periods stay the same.';
-
-function summaryText(
-  metadataTitle: string,
-  draft: CagrDraft,
-  result: CagrResult,
-  note: string
-): string {
-  const lines = [
-    `${metadataTitle} | Omega Calculators`,
-    `CAGR: ${result.displays.cagrPercent}%`,
-    `Periods: ${result.displays.periods}`,
-    `Initial value: ${draft.currency} ${result.displays.initialValue}`,
-    `Final value: ${draft.currency} ${result.displays.finalValue}`,
-  ];
-  if (result.change) {
-    lines.push(
-      `Change: ${draft.currency} ${result.change.absoluteDisplay} (${result.change.percentDisplay}%)`
-    );
-  }
-  lines.push(note);
-  return lines.join('\n');
-}
 
 export function CagrCalculator({
   metadata,
@@ -65,14 +43,7 @@ export function CagrCalculator({
   const [result, setResult] = React.useState<CagrResult | null>(null);
   const [incomplete, setIncomplete] = React.useState(true);
   const [changeOpen, setChangeOpen] = React.useState(false);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
   const [conversionError, setConversionError] = React.useState<string | null>(null);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const currencyNote = ratesStatus.available
     ? CURRENCY_CONVERSION_NOTE
@@ -134,14 +105,17 @@ export function CagrCalculator({
     setResult(null);
     setIncomplete(true);
     setChangeOpen(false);
-    setCopied(false);
-    setShared(false);
     setConversionError(null);
   };
 
-  const sharePayload = result
-    ? summaryText(metadata.title, draft, result, currencyNote)
-    : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary =
+    result != null
+      ? formatResultSummary(metadata.title, draft.currency, result, pageUrl)
+      : '';
   const hasFieldErrors = Object.keys(errors).length > 0;
 
   return (
@@ -187,52 +161,17 @@ export function CagrCalculator({
           result={result}
           hasErrors={hasFieldErrors}
           incomplete={incomplete}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(
-              summaryText(metadata.title, draft, result, currencyNote)
-            ).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          shareText={summary}
+          copyText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={resetAll}
+        />
+      </div>
     </section>
   );
 }

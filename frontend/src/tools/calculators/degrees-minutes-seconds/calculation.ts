@@ -8,6 +8,7 @@ import {
 import {
   EXAMPLE_DD_TO_DMS,
   EXAMPLE_DMS_TO_DD,
+  type ActiveInput,
   type AngleSign,
   type DegreesMinutesSecondsInput,
   type DegreesMinutesSecondsResult,
@@ -93,4 +94,36 @@ export function calculateDegreesMinutesSeconds(
     dmsLine: formatDmsAngleLine(dms),
     ddLine: `${formatDdAngle(decimalDegrees)}°`,
   };
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: DegreesMinutesSecondsResult | null,
+  activeInput: ActiveInput,
+  pageUrl: string
+): string {
+  if (!result) return '';
+
+  const { dms } = result;
+  const signedDeg = dms.sign < 0 ? -dms.degrees : dms.degrees;
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Active input: ${activeInput === 'DD' ? 'Decimal degrees' : 'DMS'}`,
+  ];
+
+  if (activeInput === 'DMS') {
+    lines.push(
+      `Degrees: ${signedDeg}°`,
+      `Minutes: ${dms.minutes}′`,
+      `Seconds: ${formatSecondsField(dms.seconds)}″`
+    );
+  } else {
+    lines.push(`Decimal degrees: ${result.ddLine}`);
+  }
+
+  lines.push(`DMS: ${result.dmsLine}`, `Decimal degrees: ${result.ddLine}`, pageUrl);
+
+  return lines.join('\n');
 }

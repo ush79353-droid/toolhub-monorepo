@@ -1,4 +1,6 @@
-﻿> **2026-12-10 SEO prompt:** articles must include a verified formula or factor and at least 3 FAQs. Meta title adds a real output before ` | Omega Calculators` (max 70). Meta description names that output (max 160) and cannot be "Get started now".
+﻿> **2026-12-10 Copy/Share result:** `CalculatorActionsBar` is **Copy result** (not Copy link). Copy and Share both use the tool’s professional multi-line result text. Catalog wiring in progress (~2006/2199 hosts have `copyText`; remaining ~192 tracked outside the repo).
+
+> **2026-12-10 SEO prompt:** articles must include a verified formula or factor and at least 3 FAQs. Meta title adds a real output before ` | Omega Calculators` (max 70). Meta description names that output (max 160) and cannot be "Get started now".
 
 > **2026-12-10 Privacy lookup copy:** Homepage and privacy policy both say California sales tax and mileage send the address or places needed for the lookup. Other calculators stay in the browser. Policy date December 10, 2026.
 

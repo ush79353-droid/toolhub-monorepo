@@ -3,8 +3,7 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { buildBinaryConversion, buildHexToBinary } from './calculation';
+import { buildBinaryConversion, buildHexToBinary, formatResultSummary } from './calculation';
 import {
   BinaryToHexForm,
   defaultDraft,
@@ -19,29 +18,6 @@ import type {
 } from './types';
 import { parseBinaryInput, parseHexInput } from './validation';
 
-function summaryText(
-  forward: BinaryConversionResult | null,
-  reverse: HexToBinaryResult | null
-): string {
-  const lines = ['Binary to Hexadecimal Converter', 'Omega Calculators', ''];
-  if (forward) {
-    lines.push(`Binary: ${forward.binaryNormalized}`);
-    lines.push(`Hexadecimal: ${forward.hexadecimal}`);
-    lines.push(`Decimal: ${forward.decimal}`);
-    lines.push(`Octal: ${forward.octal}`);
-    lines.push('');
-  }
-  if (reverse) {
-    lines.push(`Hexadecimal: ${reverse.hexadecimalNormalized}`);
-    lines.push(`Binary: ${reverse.binary}`);
-    lines.push('');
-  }
-  if (typeof window !== 'undefined') {
-    lines.push(`Explore: ${window.location.href}`);
-  }
-  return lines.join('\n').trimEnd();
-}
-
 export function BinaryToHexConverter({
   metadata,
   className = '',
@@ -49,17 +25,10 @@ export function BinaryToHexConverter({
   headerActions,
 }: ToolComponentProps) {
   const isEmbed = presentation === 'embed';
-  const [draft, setDraft] = React.useState<BinaryToHexDraft>(defaultDraft);
+  const [draft, setDraft] = React.useState<BinaryToHexDraft>(() => defaultDraft());
   const [errors, setErrors] = React.useState<BinaryHexFieldErrors>({});
   const [forward, setForward] = React.useState<BinaryConversionResult | null>(null);
   const [reverse, setReverse] = React.useState<HexToBinaryResult | null>(null);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback((next: BinaryToHexDraft) => {
     const nextErrors: BinaryHexFieldErrors = {};
@@ -135,8 +104,11 @@ export function BinaryToHexConverter({
     [draft, evaluate]
   );
 
-  const sharePayload = summaryText(forward, reverse);
-  const canCopyShare = Boolean(forward || reverse);
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, forward, reverse, pageUrl);
 
   return (
     <section
@@ -170,65 +142,33 @@ export function BinaryToHexConverter({
             setErrors({});
             setForward(null);
             setReverse(null);
-            setCopied(false);
-            setShared(false);
           }}
           onReset={() => {
             setDraft(emptyDraft());
             setErrors({});
             setForward(null);
             setReverse(null);
-            setCopied(false);
-            setShared(false);
           }}
           onApplyExample={applyExample}
         >
-          <BinaryToHexResults
-            forward={forward}
-            reverse={reverse}
-            copied={copied}
-            shared={shared}
-            canShare={canShare && canCopyShare}
-            onCopy={() => {
-              if (!canCopyShare) return;
-              void copyTextToClipboard(sharePayload).then((ok) => {
-                if (!ok) return;
-                setCopied(true);
-                window.setTimeout(() => setCopied(false), 2000);
-              });
-            }}
-            onShare={() => {
-              if (!canCopyShare || typeof navigator.share !== 'function') return;
-              void navigator
-                .share({
-                  title: metadata.title,
-                  text: sharePayload,
-                  url: typeof window !== 'undefined' ? window.location.href : undefined,
-                })
-                .then(() => {
-                  setShared(true);
-                  window.setTimeout(() => setShared(false), 2000);
-                })
-                .catch(() => {
-                  void copyTextToClipboard(sharePayload).then((ok) => {
-                    if (!ok) return;
-                    setCopied(true);
-                    window.setTimeout(() => setCopied(false), 2000);
-                  });
-                });
-            }}
-          />
+          <BinaryToHexResults forward={forward} reverse={reverse} />
         </BinaryToHexForm>
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          shareText={summary}
+          copyText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+        />
+      </div>
     </section>
   );
 }

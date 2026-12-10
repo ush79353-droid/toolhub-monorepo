@@ -145,3 +145,42 @@ export function calculateMissingDimension(
     volumeCubicMeters,
   };
 }
+
+function volumeUnitDisplayLabel(unit: VolumeUnit): string {
+  if (unit === 'usGal') return 'US gal';
+  if (unit === 'impGal') return 'imp gal';
+  return unit.replace('3', '³');
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: CubicMeterResult | null,
+  pageUrl: string
+): string {
+  if (!result || !Number.isFinite(result.cubicMeters)) return '';
+
+  const lines = [`${toolTitle} | Omega Calculators`];
+
+  if (
+    result.source === 'dimensions' &&
+    result.length !== null &&
+    result.width !== null &&
+    result.height !== null
+  ) {
+    lines.push(`Height: ${formatMeasure(result.height)} ${result.heightUnit}`);
+    lines.push(`Length: ${formatMeasure(result.length)} ${result.lengthUnit}`);
+    lines.push(`Width: ${formatMeasure(result.width)} ${result.widthUnit}`);
+  } else {
+    lines.push(
+      `From volume: ${formatMeasure(result.volumeInSelectedUnit)} ${volumeUnitDisplayLabel(result.volumeUnit)}`
+    );
+  }
+
+  lines.push(`Volume: ${formatMeasure(result.cubicMeters)} m³`);
+  lines.push(`≈ ${formatMeasure(result.cubicFeet)} ft³`);
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+  return lines.join('\n');
+}

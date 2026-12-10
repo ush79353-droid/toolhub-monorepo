@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { afnInterpretation, calculateAfn, roundMoney } from './calculation';
+import { afnInterpretation, calculateAfn, formatResultSummary, roundMoney } from './calculation';
 import {
   DEFAULT_AFN_CURRENCY,
   DEFAULT_AFN_INPUT,
@@ -37,6 +37,24 @@ test('screenshot field parity: three money inputs and one AFN output', () => {
   assert.ok(result);
   assert.equal('additionalFundsNeeded' in result, true);
   assert.equal(result.currency, DEFAULT_AFN_CURRENCY);
+});
+
+test('formatResultSummary includes labeled inputs, AFN, and URL', () => {
+  const result = calculateAfn(
+    base({ changeInAssets: 100_000, changeInLiabilities: 30_000, changeInRetainedEarnings: 20_000 }),
+  );
+  assert.ok(result);
+  const summary = formatResultSummary(
+    'Additional Funds Needed Calculator',
+    result,
+    'https://example.com/tools/additional-funds-needed-calculator',
+  );
+  const firstLine = summary.split('\n')[0];
+  assert.equal(firstLine, 'Additional Funds Needed Calculator | Omega Calculators');
+  assert.match(summary, /Change in assets:/);
+  assert.match(summary, /Additional funds needed:/);
+  assert.match(summary, /Interpretation: External financing indicated/);
+  assert.match(summary, /https:\/\/example\.com\/tools\/additional-funds-needed-calculator$/);
 });
 
 test('standard AFN: 100,000 − 30,000 − 20,000 = 50,000', () => {

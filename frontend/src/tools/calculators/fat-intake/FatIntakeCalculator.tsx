@@ -1,11 +1,9 @@
 'use client';
 
 import * as React from 'react';
-import { Share2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
+import { formatResultSummary } from './calculation';
 import { FatIntakeForm } from './FatIntakeForm';
 import {
   createDefaultInput,
@@ -31,13 +29,6 @@ export function FatIntakeCalculator({
   const [result, setResult] = React.useState<FatIntakeResult | null>(() =>
     validateFatIntakeInput(initial).result,
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const apply = (next: FatIntakeInput) => {
     const v = validateFatIntakeInput(next);
@@ -52,8 +43,6 @@ export function FatIntakeCalculator({
     setBaseline(fresh);
     setErrors({});
     setResult(validateFatIntakeInput(fresh).result);
-    setCopied(false);
-    setShared(false);
   };
 
   const clear = () => {
@@ -61,8 +50,6 @@ export function FatIntakeCalculator({
     setInput(fresh);
     setErrors({});
     setResult(validateFatIntakeInput(fresh).result);
-    setCopied(false);
-    setShared(false);
   };
 
   const dirty = !inputsEqual(input, baseline);
@@ -71,34 +58,7 @@ export function FatIntakeCalculator({
       ? `${window.location.origin}/tools/${metadata.slug}`
       : '/tools/' + metadata.slug;
 
-  // Nutrition privacy: share public page URL only — never anthropometrics or intakes.
-  const summary = [
-    metadata.title,
-    '',
-    'Estimate total fat AMDR grams and saturated-fat upper guidance on Omega Calculators.',
-    pageUrl,
-  ].join('\n');
-
-  const handleShare = async () => {
-    if (canShare) {
-      try {
-        await navigator.share({
-          title: metadata.title,
-          text: 'Fat Intake Calculator | Omega Calculators',
-          url: pageUrl,
-        });
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2000);
-        return;
-      } catch {
-        // fall through to clipboard
-      }
-    }
-    if (await copyTextToClipboard(summary)) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    }
-  };
+  const summary = formatResultSummary(metadata.title, input, result, pageUrl);
 
   return (
     <section
@@ -127,6 +87,8 @@ export function FatIntakeCalculator({
           toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
           shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
           shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}
+          copyText={summary}
+          shareText={summary}
           onReload={reload}
           onClear={reload}
           clearDisabled={inputsEqual(input, baseline)}

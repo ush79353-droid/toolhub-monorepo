@@ -29,3 +29,22 @@ export function buildBradfordFactorResult(
     factorDisplay: formatBradfordFactor(bradfordFactor),
   };
 }
+
+function formatCount(value: number): string {
+  return new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 }).format(value);
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: BradfordFactorResult,
+  pageUrl: string,
+): string {
+  return [
+    `${toolTitle} | Omega Calculators`,
+    `# of times absent (S): ${formatCount(result.spells)}`,
+    `Days absent (D): ${formatCount(result.daysAbsent)}`,
+    `Bradford factor (B): ${result.factorDisplay}`,
+    pageUrl,
+  ].join('\n');
+}

@@ -62,3 +62,28 @@ export function calculateDecimeterToMeter(input: DecimeterToMeterInput): Decimet
     otherUnits: otherUnitsFromMeters(meters),
   };
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: DecimeterToMeterResult | null,
+  pageUrl: string,
+): string {
+  if (!result) return '';
+
+  const dm = formatLength(result.decimeters);
+  const m = formatLength(result.meters);
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Length in decimeters: ${dm} dm`,
+    `Length in meters: ${m} m`,
+    `Conversion: ${dm} dm = ${m} m`,
+    'Rate: 1 meter = 10 decimeters',
+  ];
+  for (const row of result.otherUnits) {
+    lines.push(`${row.label}: ${formatLength(row.value)} ${row.unit}`);
+  }
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+  return lines.join('\n');
+}

@@ -3,7 +3,6 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { getCurrencySymbol } from '@/tools/shared/currency';
 import { CURRENCY_CONVERSION_UNAVAILABLE_NOTE } from '@/tools/shared/currency-rates';
 import {
@@ -34,13 +33,6 @@ export function HomeLoanEmiCalculator({
   const [input, setInput] = React.useState<HomeLoanEmiInput>(() => createDefaultInput());
   const [errors, setErrors] = React.useState<HomeLoanEmiFieldErrors>({});
   const [result, setResult] = React.useState<HomeLoanEmiResult | null>(null);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const currencyNote = ratesStatus.available
     ? CURRENCY_NOTE
@@ -57,9 +49,12 @@ export function HomeLoanEmiCalculator({
     setInput(createDefaultInput());
     setErrors({});
     setResult(null);
-    setCopied(false);
-    setShared(false);
   };
+
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
 
   const principalSymbol = getCurrencySymbol(input.currency);
   const emiSymbol = getCurrencySymbol(result?.emiCurrency ?? input.emiCurrency);
@@ -80,7 +75,7 @@ export function HomeLoanEmiCalculator({
         `EMI: ${emiSymbol}${result.formattedEmi}`,
         `Total amount payable: ${payableSymbol}${result.formattedTotalPayable}`,
         `Total interest due: ${interestSymbol}${result.formattedTotalInterest}`,
-        currencyNote,
+        pageUrl,
       ].join('\n')
     : '';
 
@@ -108,16 +103,18 @@ export function HomeLoanEmiCalculator({
           onReset={handleReset}
         />
 
-            <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareUrl={pageUrl}
           shareTitle={metadata.title}
+          shareText={summary}
+          copyText={summary}
           onReload={handleReset}
           onClear={handleReset}
           clearDisabled={false}
           feedbackStorageKey={`tool-feedback:${metadata.slug}`}
         />
-</div>
+      </div>
     </section>
   );
 }

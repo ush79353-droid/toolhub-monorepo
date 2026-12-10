@@ -106,6 +106,55 @@ export function energyUnitLabel(unit: EnergyUnit): string {
   return unit === 'kcal_day' ? 'kcal/day' : 'MJ/day';
 }
 
+const ACTIVITY_LABELS: Record<BeeActivity, string> = {
+  bed_rest: 'Bed rest',
+  light_sedentary: 'Light or sedentary',
+  moderate: 'Moderate',
+  heavy: 'Heavy',
+};
+
+const STRESS_LABELS: Record<BeeStress, string> = {
+  none: 'None',
+  minor: 'Minor',
+  moderate: 'Moderate',
+  severe: 'Severe',
+};
+
+const TEMPERATURE_LABELS: Record<BeeTemperature, string> = {
+  normal: 'Normal',
+  fever_low: 'Low-grade fever',
+  fever_high: 'Fever',
+};
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: BeeCalculatorInput,
+  result: BeeCalculatorResult,
+  pageUrl: string,
+): string {
+  if (result.beeKcalPerDay == null || result.teeKcalPerDay == null) {
+    return '';
+  }
+
+  const sexLabel = input.sex === 'male' ? 'Male' : 'Female';
+  const unit = result.energyUnitLabel;
+
+  return [
+    `${toolTitle} | Omega Calculators`,
+    `Sex: ${sexLabel}`,
+    `Age: ${input.ageYearsText.trim()} years`,
+    `Height: ${input.heightText.trim()} ${input.heightUnit}`,
+    `Weight: ${input.weightText.trim()} ${input.weightUnit}`,
+    `Activity: ${ACTIVITY_LABELS[input.activity]}`,
+    `Stress: ${STRESS_LABELS[input.stress]}`,
+    `Temperature: ${TEMPERATURE_LABELS[input.temperature]}`,
+    `BEE: ${result.beeDisplay} ${unit}`,
+    `Total energy expenditure: ${result.teeDisplay} ${unit}`,
+    pageUrl,
+  ].join('\n');
+}
+
 export function calculateBeeCalculator(input: BeeCalculatorInput): BeeCalculatorResult {
   const empty = {
     beeKcalPerDay: null,

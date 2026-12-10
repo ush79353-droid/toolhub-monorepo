@@ -4,14 +4,13 @@ import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { formatCurrencyValue } from '@/tools/shared/currency';
 import {
   CURRENCY_CONVERSION_UNAVAILABLE_NOTE,
 } from '@/tools/shared/currency-rates';
 import { useCurrencyRatesStatus } from '@/tools/shared/CurrencyRatesProvider';
 import { ApyForm } from './ApyForm';
 import { ApyResults } from './ApyResults';
+import { formatResultSummary } from './calculation';
 import {
   createDefaultInput,
   type ApyFieldErrors,
@@ -22,16 +21,6 @@ import { validateApyInput } from './validation';
 
 const CURRENCY_CONVERSION_NOTE =
   'Changing currency converts the deposit and final balance using stored exchange rates. APR, compounding, term, and APY % stay the same.';
-
-const COMPOUND_LABEL: Record<ApyResult['compoundFrequency'], string> = {
-  annually: 'Annually',
-  'semi-annually': 'Semi-annually',
-  quarterly: 'Quarterly',
-  monthly: 'Monthly',
-  'bi-weekly': 'Bi-weekly',
-  weekly: 'Weekly',
-  daily: 'Daily',
-};
 
 export function ApyCalculator({
   metadata,
@@ -49,14 +38,6 @@ export function ApyCalculator({
     const validation = validateApyInput(createDefaultInput());
     return validation.isValid ? validation.result : null;
   });
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
-
   const currencyNote = ratesStatus.available
     ? CURRENCY_CONVERSION_NOTE
     : CURRENCY_CONVERSION_UNAVAILABLE_NOTE;
@@ -74,22 +55,13 @@ export function ApyCalculator({
     const validation = validateApyInput(fresh);
     setErrors(validation.errors);
     setResult(validation.isValid ? validation.result : null);
-    setCopied(false);
-    setShared(false);
   };
 
-  const summary = result
-    ? [
-        `${metadata.title} | Omega Calculators`,
-        `Initial deposit: ${formatCurrencyValue(result.initialDeposit, result.currency)}`,
-        `APR: ${result.aprPercent}%`,
-        `Compound frequency: ${COMPOUND_LABEL[result.compoundFrequency]}`,
-        `APY: ${result.formattedApyPercent}%`,
-        `Term: ${result.term} ${result.termUnit}`,
-        `Final deposit: ${formatCurrencyValue(result.finalDeposit, result.currency)}`,
-        currencyNote,
-      ].join('\n')
-    : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = result ? formatResultSummary(metadata.title, result, pageUrl) : '';
 
   return (
     <section
@@ -120,8 +92,10 @@ export function ApyCalculator({
         <ApyResults />
         <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareUrl={pageUrl}
           shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={handleReset}
           onClear={handleReset}
           clearDisabled={false}

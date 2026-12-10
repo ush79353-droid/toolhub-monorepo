@@ -7,22 +7,12 @@ interface DbmToWattsResultsProps {
   mode: ConversionMode;
   inputDisplay: string | null;
   outputDisplay: string | null;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function DbmToWattsResults({
   mode,
   inputDisplay,
   outputDisplay,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: DbmToWattsResultsProps) {
   const meta = MODE_META[mode];
 
@@ -51,8 +41,6 @@ export function DbmToWattsResults({
         </p>
         <p className="mt-3 text-xs text-muted-foreground">{meta.formulaShare}</p>
       </div>
-
-
     </div>
   );
 }

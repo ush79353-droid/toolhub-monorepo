@@ -242,6 +242,8 @@ export function StoneToLbsConverter({
           toolSlug={metadata.slug}
           shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
           shareTitle={metadata.title}
+          shareText={payload}
+          copyText={payload}
           onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
           onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
           clearDisabled={false}

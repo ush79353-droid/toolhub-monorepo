@@ -3,8 +3,6 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { getCurrencySymbol } from '@/tools/shared/currency';
 import { CURRENCY_CONVERSION_UNAVAILABLE_NOTE } from '@/tools/shared/currency-rates';
 import {
   useCurrencyRates,
@@ -17,6 +15,7 @@ import {
   type BiweeklyMortgageInput,
   type BiweeklyMortgageResult,
 } from './types';
+import { buildBiweeklyMortgageSummaryText } from './calculation';
 import { validateBiweeklyMortgageInput } from './validation';
 
 const CURRENCY_NOTE =
@@ -40,13 +39,6 @@ export function BiweeklyMortgageCalculator({
   const [result, setResult] = React.useState<BiweeklyMortgageResult | null>(
     () => initial.result
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const apply = (next: BiweeklyMortgageInput) => {
     setInput(next);
@@ -61,27 +53,20 @@ export function BiweeklyMortgageCalculator({
     setInput(fresh);
     setErrors(validation.errors);
     setResult(validation.result);
-    setCopied(false);
-    setShared(false);
   };
 
   const currencyNote = ratesStatus.available
     ? CURRENCY_NOTE
     : CURRENCY_CONVERSION_UNAVAILABLE_NOTE;
-  const symbol = getCurrencySymbol(result?.currency ?? input.loanCurrency);
-  const termLabel = input.termUnit === 'yrs' ? 'yrs' : 'mos';
+
+  const shareUrl =
+    typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`;
 
   const summary = result
-    ? [
-        `${metadata.title} | Omega Calculators`,
-        `Loan amount: ${getCurrencySymbol(input.loanCurrency)}${input.loanAmount}`,
-        `Mortgage term: ${input.mortgageTerm} ${termLabel}`,
-        `Interest rate: ${input.interestRatePercent}%`,
-        `Without acceleration; monthly: ${symbol}${result.withoutAcceleration.formattedPeriodicPayment}; term ${result.withoutAcceleration.formattedTerm}; interest ${symbol}${result.withoutAcceleration.formattedTotalInterest}`,
-        `Bi-weekly; payment: ${symbol}${result.biweekly.formattedPeriodicPayment}; term ${result.biweekly.formattedTerm}; interest ${symbol}${result.biweekly.formattedTotalInterest}`,
-        `Difference; payment ${symbol}${result.formattedPaymentDifference}; term saved ${result.formattedTermSaved}; interest ${symbol}${result.formattedInterestSaved}`,
-        currencyNote,
-      ].join('\n')
+    ? buildBiweeklyMortgageSummaryText(input, result, {
+        toolTitle: metadata.title,
+        pageUrl: shareUrl,
+      })
     : '';
 
   return (
@@ -108,10 +93,12 @@ export function BiweeklyMortgageCalculator({
           onReset={handleReset}
         />
 
-            <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareUrl={shareUrl}
           shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={handleReset}
           onClear={handleReset}
           clearDisabled={false}

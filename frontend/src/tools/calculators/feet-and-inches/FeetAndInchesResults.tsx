@@ -6,22 +6,9 @@ import type { FeetAndInchesResult } from './types';
 interface FeetAndInchesResultsProps {
   result: FeetAndInchesResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-export function FeetAndInchesResults({
-  result,
-  invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: FeetAndInchesResultsProps) {
+export function FeetAndInchesResults({ result, invalid }: FeetAndInchesResultsProps) {
   if (invalid) {
     return (
       <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
@@ -68,7 +55,6 @@ export function FeetAndInchesResults({
           </div>
         </dl>
       </div>
-
-</div>
+    </div>
   );
 }

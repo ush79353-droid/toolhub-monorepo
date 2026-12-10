@@ -77,6 +77,7 @@ export function CatMetacamCalculator({
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareText={summary}
+          copyText={summary}
           onReset={() => apply(createEmptyInput())}
         />
       </div>

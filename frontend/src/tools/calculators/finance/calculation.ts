@@ -6,6 +6,7 @@ import {
 import {
   COMPOUNDING_FREQUENCY_OPTIONS,
   PAYMENT_FREQUENCY_OPTIONS,
+  PAYMENT_TIMING_OPTIONS,
   type CompoundingFrequency,
   type FinanceChartPoint,
   type FinanceInput,
@@ -463,22 +464,43 @@ export function buildSummaryText(result: {
   }
 }
 
-export function shareFinanceText(result: FinanceResult): string {
+function financeOptionLabel<T extends string>(
+  options: readonly { value: T; label: string }[],
+  value: T,
+): string {
+  return options.find((o) => o.value === value)?.label ?? value;
+}
+
+/** Multi-line copy/share text matching the Results panel labels. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: FinanceResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+
   const symbol = getCurrencySymbol(result.currency);
   const money = (v: number) => `${symbol}${formatFinanceMoney(v, result.currency)}`;
-  return [
-    `Finance Calculator (${modeLabel(result.mode)})`,
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Solve for: ${modeLabel(result.mode)}`,
     `N: ${formatFinancePeriods(result.n)}`,
     `I/Y: ${formatFinancePercent(result.iy)}%`,
     `PV: ${money(result.pv)}`,
     `PMT: ${money(result.pmt)}`,
     `FV: ${money(result.fv)}`,
-    `Total payments: ${money(result.totalPayments)}`,
+    `Payment frequency: ${financeOptionLabel(PAYMENT_FREQUENCY_OPTIONS, result.paymentFrequency)}`,
+    `Compounding: ${financeOptionLabel(COMPOUNDING_FREQUENCY_OPTIONS, result.compoundingFrequency)}`,
+    `Payment timing: ${financeOptionLabel(PAYMENT_TIMING_OPTIONS, result.paymentTiming)}`,
+    `Sum of all periodic payments: ${money(result.totalPayments)}`,
     `Total interest: ${money(result.totalInterest)}`,
-    `Payment frequency: ${result.paymentFrequency}`,
-    `Payment timing: ${result.paymentTiming}`,
-    result.summaryText,
-  ].join('\n');
+  ];
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }
 
 export interface FinanceEngineValues {

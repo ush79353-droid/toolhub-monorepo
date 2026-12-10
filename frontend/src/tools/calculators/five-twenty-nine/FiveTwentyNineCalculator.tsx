@@ -3,7 +3,6 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { CurrencySelect } from '@/tools/shared/CurrencySelect';
 import { convertDraftMoneyFields } from '@/tools/shared/convert-currency';
 import {
@@ -13,12 +12,12 @@ import {
   useCurrencyRates,
   useCurrencyRatesStatus,
 } from '@/tools/shared/CurrencyRatesProvider';
-import { formatCurrencyValue, type SupportedCurrency } from '@/tools/shared/currency';
-import { calculateFiveTwentyNine } from './calculation';
+import { type SupportedCurrency } from '@/tools/shared/currency';
+import { calculateFiveTwentyNine, formatResultSummary } from './calculation';
 import {
   DEFAULT_FIVE_TWENTY_NINE_INPUT,
-  MONTHLY_RATE_NOTE,
   type FiveTwentyNineFieldErrors,
+  type FiveTwentyNineInput,
   type FiveTwentyNineResult,
 } from './types';
 import { validateFiveTwentyNineInput } from './validation';
@@ -43,25 +42,6 @@ const MONEY_FIELDS = [
 const CURRENCY_CONVERSION_NOTE =
   'Changing currency converts education costs, balances, and contributions using stored exchange rates. Ages, years, and percents stay the same. US 529 tax treatment is unchanged.';
 
-function summaryText(result: FiveTwentyNineResult, note: string): string {
-  const money = (value: number) => formatCurrencyValue(value, result.currency);
-  const required =
-    result.requiredMonthlyContribution === null
-      ? 'Required monthly contribution: not reachable in this saving period.'
-      : `Required monthly contribution: ${money(result.requiredMonthlyContribution)}.`;
-  return [
-    '529 College Savings Plan Calculator | Omega Calculators',
-    `Balance at college start: ${money(result.balanceAtCollegeStart)}.`,
-    `First-year cost: ${money(result.firstYearCost)}. Total education cost: ${money(result.totalEducationCost)}.`,
-    `Contributions: ${money(result.totalContributions)}. Growth: ${money(result.investmentGrowth)}. Fees: ${money(result.investmentFees)}.`,
-    `Covered by the 529: ${money(result.coveredByPlan)}. Gap: ${money(result.fundingGap)}. Surplus: ${money(result.surplusBalance)}.`,
-    required,
-    'Estimate only. Not guaranteed investment performance and not tax advice.',
-    note,
-    MONTHLY_RATE_NOTE,
-  ].join('\n');
-}
-
 export function FiveTwentyNineCalculator({
   metadata,
   className = '',
@@ -76,7 +56,9 @@ export function FiveTwentyNineCalculator({
   const [result, setResult] = React.useState<FiveTwentyNineResult | null>(() =>
     calculateFiveTwentyNine(DEFAULT_FIVE_TWENTY_NINE_INPUT)
   );
-  const [copied, setCopied] = React.useState(false);
+  const [parsedInput, setParsedInput] = React.useState<FiveTwentyNineInput>(() => ({
+    ...DEFAULT_FIVE_TWENTY_NINE_INPUT,
+  }));
   const [conversionError, setConversionError] = React.useState<string | null>(null);
 
   const currencyNote = ratesStatus.available
@@ -87,8 +69,15 @@ export function FiveTwentyNineCalculator({
     const parsed = draftToInput(next);
     const validation = validateFiveTwentyNineInput(parsed);
     setErrors(validation.errors);
+    setParsedInput(parsed);
     setResult(validation.isValid ? calculateFiveTwentyNine(parsed) : null);
   }, []);
+
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? `${window.location.origin}/tools/${metadata.slug}`
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, parsedInput, result, pageUrl);
 
   const handleCurrencyChange = (currency: SupportedCurrency) => {
     if (currency === draft.currency) return;
@@ -165,32 +154,26 @@ export function FiveTwentyNineCalculator({
           onReset={() => {
             const next = inputToDraft(DEFAULT_FIVE_TWENTY_NINE_INPUT);
             setDraft(next);
-            setCopied(false);
             setConversionError(null);
             evaluate(next);
           }}
         />
-        <FiveTwentyNineResults
-          result={result}
-          copied={copied}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(summaryText(result, currencyNote)).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
+        <FiveTwentyNineResults result={result} />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
 </div>
     </section>
   );

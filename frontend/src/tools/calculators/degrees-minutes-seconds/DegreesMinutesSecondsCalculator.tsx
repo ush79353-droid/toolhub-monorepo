@@ -3,13 +3,13 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import {
   calculateDegreesMinutesSeconds,
   decimalToDMS,
   dmsToDecimal,
   formatDdAngle,
   formatDegreesField,
+  formatResultSummary,
   formatSecondsField,
 } from './calculation';
 import {
@@ -26,26 +26,6 @@ import {
 } from './types';
 import { parseDdDraft, parseDmsDraft } from './validation';
 
-function summaryText(result: DegreesMinutesSecondsResult, active: string): string {
-  const { dms } = result;
-  const signedDeg = dms.sign < 0 ? -dms.degrees : dms.degrees;
-  return [
-    'Degrees Minutes Seconds Calculator',
-    'Omega Calculators',
-    '',
-    `Active input: ${active === 'DD' ? 'Decimal degrees' : 'DMS'}`,
-    '',
-    `Degrees: ${signedDeg}°`,
-    `Minutes: ${dms.minutes}′`,
-    `Seconds: ${formatSecondsField(dms.seconds)}″`,
-    '',
-    `DMS: ${result.dmsLine}`,
-    '',
-    'Decimal Degrees:',
-    result.ddLine,
-  ].join('\n');
-}
-
 export function DegreesMinutesSecondsCalculator({
   metadata,
   className = '',
@@ -56,13 +36,6 @@ export function DegreesMinutesSecondsCalculator({
   const [draft, setDraft] = React.useState<DegreesMinutesSecondsDraft>(emptyDraft);
   const [errors, setErrors] = React.useState<DegreesMinutesSecondsFieldErrors>({});
   const [result, setResult] = React.useState<DegreesMinutesSecondsResult | null>(null);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback((next: DegreesMinutesSecondsDraft) => {
     if (next.activeInput === 'DMS') {
@@ -161,13 +134,17 @@ export function DegreesMinutesSecondsCalculator({
       activeInput: 'DD',
       degrees: formatDegreesField(parts),
       minutes: String(parts.minutes),
-      seconds: formatSecondsField(parts.seconds),
+      seconds: String(parts.seconds),
       decimalDegrees: formatDdAngle(value),
       canonical: value,
     });
   }, []);
 
-  const sharePayload = result ? summaryText(result, draft.activeInput) : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, result, draft.activeInput, pageUrl);
 
   return (
     <section
@@ -196,65 +173,32 @@ export function DegreesMinutesSecondsCalculator({
             setDraft(emptyDraft());
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
           onReset={() => {
             setDraft(emptyDraft());
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
           onApplyExample={applyExample}
         />
         <DegreesMinutesSecondsResults
           result={result}
           invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          copyText={summary}
+          shareText={summary}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+        />
+      </div>
     </section>
   );
 }

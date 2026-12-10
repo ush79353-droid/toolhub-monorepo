@@ -3,8 +3,8 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { CarboplatinForm } from './CarboplatinForm';
+import { formatResultSummary } from './calculation';
 import {
   createDefaultInput,
   createEmptyInput,
@@ -55,8 +55,12 @@ export function CarboplatinCalculator({
   const dirty = !inputsEqual(input, baseline);
   const pageUrl =
     typeof window !== 'undefined'
-      ? `${window.location.origin}/tools/${metadata.slug}`
-      : '/tools/' + metadata.slug;
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary =
+    result != null && result.gfrMlMin != null
+      ? formatResultSummary(metadata.title, input, result, pageUrl)
+      : '';
 
   return (
     <section
@@ -72,8 +76,10 @@ export function CarboplatinCalculator({
         <CarboplatinForm input={input} errors={errors} result={result} onChange={apply} />
         <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareUrl={pageUrl}
           shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={reload}
           onClear={reload}
           clearDisabled={false}

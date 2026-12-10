@@ -166,6 +166,8 @@ export function CarriedInterestCalculator({
           toolSlug={metadata.slug}
           shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
           shareTitle={metadata.title}
+          shareText={summary}
+          copyText={summary}
           onReload={handleReset}
           onClear={handleReset}
           clearDisabled={false}

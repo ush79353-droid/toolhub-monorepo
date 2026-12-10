@@ -89,6 +89,37 @@ export function getOctalToBinarySteps(octal: string): ConversionStep[] {
   }));
 }
 
+const DIRECTION_LABEL: Readonly<Record<ConversionDirection, string>> = {
+  'binary-to-octal': 'Binary to octal',
+  'octal-to-binary': 'Octal to binary',
+};
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: BinaryOctalResult,
+  pageUrl: string,
+): string {
+  const isBinaryMode = result.direction === 'binary-to-octal';
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Convert: ${DIRECTION_LABEL[result.direction]}`,
+  ];
+  if (isBinaryMode) {
+    lines.push(`Binary input: ${result.inputNormalized} (base 2)`);
+    lines.push(`Octal (Base 8): ${result.output}`);
+    lines.push(`${result.inputNormalized}₂ = ${result.output}₈`);
+  } else {
+    lines.push(`Octal input: ${result.inputNormalized} (base 8)`);
+    lines.push(`Binary (Base 2): ${result.output}`);
+    lines.push(`${result.inputNormalized}₈ = ${result.output}₂`);
+  }
+  if (pageUrl.trim()) {
+    lines.push(pageUrl.trim());
+  }
+  return lines.join('\n');
+}
+
 export function calculateBinaryOctal(
   input: string,
   direction: ConversionDirection

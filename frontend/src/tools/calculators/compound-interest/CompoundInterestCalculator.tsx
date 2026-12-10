@@ -3,7 +3,6 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { convertDraftMoneyFields } from '@/tools/shared/convert-currency';
 import {
   CURRENCY_CONVERSION_UNAVAILABLE_NOTE,
@@ -15,6 +14,7 @@ import {
 import type { SupportedCurrency } from '@/tools/shared/currency';
 import { CompoundInterestBalances } from './CompoundInterestBalances';
 import { CompoundInterestForm } from './CompoundInterestForm';
+import { formatResultSummary } from './calculation';
 import {
   createDefaultDraft,
   type BalanceView,
@@ -28,25 +28,6 @@ const MONEY_FIELDS = ['initialBalance', 'depositAmount'] as const;
 
 const CURRENCY_CONVERSION_NOTE =
   'Changing currency converts principal and deposit amounts using stored exchange rates. Interest rate, term, and compounding stay the same.';
-
-function summaryText(
-  title: string,
-  draft: CompoundInterestDraft,
-  result: CompoundInterestResult,
-  note: string
-): string {
-  return [
-    `${title} | Omega Calculators`,
-    `Initial balance: ${draft.initialBalance} ${draft.currency}`,
-    `Interest rate: ${draft.interestRate}%`,
-    `Term: ${draft.termYears} yrs, ${draft.termMonths} mos`,
-    `Compounding: ${draft.compounding}`,
-    `Additional deposits: ${draft.depositFrequency}`,
-    `Final balance: ${result.formattedFinalBalance}`,
-    `Total compound interest: ${result.formattedInterest}`,
-    note,
-  ].join('\n');
-}
 
 export function CompoundInterestCalculator({
   metadata,
@@ -65,14 +46,7 @@ export function CompoundInterestCalculator({
     validateCompoundInterestDraft(createDefaultDraft()).result
   );
   const [depositsOpen, setDepositsOpen] = React.useState(true);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
   const [conversionError, setConversionError] = React.useState<string | null>(null);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const currencyNote = ratesStatus.available
     ? CURRENCY_CONVERSION_NOTE
@@ -122,15 +96,17 @@ export function CompoundInterestCalculator({
     const fresh = createDefaultDraft();
     setDraft(fresh);
     setDepositsOpen(true);
-    setCopied(false);
-    setShared(false);
     setConversionError(null);
     const validation = validateCompoundInterestDraft(fresh);
     setErrors(validation.errors);
     setResult(validation.result);
   };
 
-  const sharePayload = result ? summaryText(metadata.title, draft, result, currencyNote) : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = result ? formatResultSummary(metadata.title, draft, result, pageUrl) : '';
 
   return (
     <section
@@ -181,15 +157,17 @@ export function CompoundInterestCalculator({
           />
         ) : null}
 
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          onReload={resetAll}
+          onClear={resetAll}
+          clearDisabled={false}
+        />
 </div>
     </section>
   );

@@ -1,4 +1,6 @@
 import type {
+  CoordinateFormat,
+  CoordinatesResult,
   DdmParts,
   DmsParts,
   LatitudeHemisphere,
@@ -197,16 +199,7 @@ export function formatDdLine(
 export function buildCoordinatesResult(
   latitude: number,
   longitude: number
-): {
-  latitude: number;
-  longitude: number;
-  latitudeHemisphere: LatitudeHemisphere;
-  longitudeHemisphere: LongitudeHemisphere;
-  latitudeDms: DmsParts;
-  longitudeDms: DmsParts;
-  latitudeDdm: DdmParts;
-  longitudeDdm: DdmParts;
-} {
+): CoordinatesResult {
   return {
     latitude,
     longitude,
@@ -217,4 +210,60 @@ export function buildCoordinatesResult(
     latitudeDdm: decimalDegreesToDdmDisplay(latitude),
     longitudeDdm: decimalDegreesToDdmDisplay(longitude),
   };
+}
+
+const INPUT_FORMAT_LABELS: Record<CoordinateFormat, string> = {
+  DD: 'DD (decimal degrees)',
+  DMS: 'DMS (degrees, minutes, seconds)',
+  DDM: 'DDM (degrees, decimal minutes)',
+};
+
+function formatInputAxisLine(
+  signed: number,
+  format: CoordinateFormat,
+  showLetters: boolean,
+  hemisphere: LatitudeHemisphere | LongitudeHemisphere
+): string {
+  if (format === 'DD') {
+    return formatDdLine(signed, showLetters, hemisphere);
+  }
+  if (format === 'DMS') {
+    return formatDmsLine(decimalDegreesToDmsDisplay(signed), showLetters ? hemisphere : null);
+  }
+  return formatDdmLine(decimalDegreesToDdmDisplay(signed), showLetters ? hemisphere : null);
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: { format: CoordinateFormat; showLetters: boolean },
+  result: CoordinatesResult | null,
+  pageUrl: string
+): string {
+  if (!result) return '';
+
+  const latH = result.latitudeHemisphere;
+  const lonH = result.longitudeHemisphere;
+  const latIn = formatInputAxisLine(result.latitude, input.format, input.showLetters, latH);
+  const lonIn = formatInputAxisLine(result.longitude, input.format, input.showLetters, lonH);
+
+  const ddOut = `${formatDdLine(result.latitude, input.showLetters, latH)} · ${formatDdLine(result.longitude, input.showLetters, lonH)}`;
+  const dmsOut = `${formatDmsLine(result.latitudeDms, input.showLetters ? latH : null)} · ${formatDmsLine(result.longitudeDms, input.showLetters ? lonH : null)}`;
+  const ddmOut = `${formatDdmLine(result.latitudeDdm, input.showLetters ? latH : null)} · ${formatDdmLine(result.longitudeDdm, input.showLetters ? lonH : null)}`;
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Input format: ${INPUT_FORMAT_LABELS[input.format]}`,
+    `Cardinal letters: ${input.showLetters ? 'On' : 'Off'}`,
+    `Latitude: ${latIn}`,
+    `Longitude: ${lonIn}`,
+    `Decimal Degrees (DD): ${ddOut}`,
+    `DMS: ${dmsOut}`,
+    `DDM: ${ddmOut}`,
+    `Signed DD: ${formatDd(result.latitude)}, ${formatDd(result.longitude)}`,
+  ];
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+  return lines.join('\n');
 }

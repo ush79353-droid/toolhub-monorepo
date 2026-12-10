@@ -20,8 +20,9 @@ export type CalculatorActionsBarProps = {
   toolSlug?: string;
   shareUrl?: string;
   shareTitle?: string;
+  /** Professional result text for Web Share. Falls back to copyText. */
   shareText?: string;
-  /** Ignored — Copy link always copies the live page URL. */
+  /** Professional multi-line result text for Copy result. */
   copyText?: string;
   onReload?: () => void;
   /** @deprecated Prefer `onReload`; accepted so existing callers compile. */
@@ -90,6 +91,7 @@ export function CalculatorActionsBar({
   shareUrl,
   shareTitle = '',
   shareText,
+  copyText,
   onReload,
   onReset,
   feedbackStorageKey,
@@ -145,30 +147,36 @@ export function CalculatorActionsBar({
     return '';
   };
 
+  const resultPayload = () => {
+    const body = (copyText ?? shareText ?? '').trim();
+    return body;
+  };
+
   const handleCopy = async () => {
-    // "Copy link" = page URL only (never title/summary blobs from callers).
-    const url = livePageUrl();
-    if (!url) return;
-    const ok = await copyTextToClipboard(url);
+    const text = resultPayload();
+    if (!text) return;
+    const ok = await copyTextToClipboard(text);
     if (!ok) return;
     setCopied(true);
     window.setTimeout(() => setCopied(false), 2000);
   };
 
   const handleShare = async () => {
+    const text = resultPayload();
     const url = livePageUrl();
-    if (canShare && url) {
+    if (!text && !url) return;
+    if (canShare) {
       try {
         await navigator.share({
           title: shareTitle || resolvedSlug || 'Omega Calculators',
-          text: shareText,
-          url,
+          text: text || undefined,
+          url: url || undefined,
         });
         setShared(true);
         window.setTimeout(() => setShared(false), 2000);
         return;
       } catch {
-        // fall through — copy URL only
+        // fall through — copy result text
       }
     }
     await handleCopy();
@@ -256,8 +264,9 @@ export function CalculatorActionsBar({
         <button
           type="button"
           onClick={() => void handleCopy()}
-          aria-label={copied ? 'Link copied' : 'Copy link'}
-          className="flex min-w-[4.75rem] flex-col items-center justify-center gap-1.5 rounded-xl border border-border bg-white p-3.5 text-center transition-colors hover:bg-muted/20 active:scale-[0.99]"
+          aria-label={copied ? 'Result copied' : 'Copy result'}
+          disabled={!resultPayload()}
+          className="flex min-w-[4.75rem] flex-col items-center justify-center gap-1.5 rounded-xl border border-border bg-white p-3.5 text-center transition-colors hover:bg-muted/20 active:scale-[0.99] disabled:pointer-events-none disabled:opacity-50"
         >
           <div className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-white shadow-xs">
             {copied ? (
@@ -267,7 +276,7 @@ export function CalculatorActionsBar({
             )}
           </div>
           <span className="text-xs font-semibold text-accent">
-            {copied ? 'Copied!' : 'Copy link'}
+            {copied ? 'Copied!' : 'Copy result'}
           </span>
         </button>
 
@@ -275,7 +284,8 @@ export function CalculatorActionsBar({
           type="button"
           onClick={() => void handleShare()}
           aria-label={shared ? 'Shared' : 'Share result'}
-          className="flex min-w-[4.75rem] flex-col items-center justify-center gap-1.5 rounded-xl border border-border bg-white p-3.5 text-center transition-colors hover:bg-muted/20 active:scale-[0.99]"
+          disabled={!resultPayload() && !livePageUrl()}
+          className="flex min-w-[4.75rem] flex-col items-center justify-center gap-1.5 rounded-xl border border-border bg-white p-3.5 text-center transition-colors hover:bg-muted/20 active:scale-[0.99] disabled:pointer-events-none disabled:opacity-50"
         >
           <div className="flex h-9 w-9 items-center justify-center rounded-full bg-rose-500 text-white shadow-xs">
             <Share2 className="h-4 w-4" aria-hidden />

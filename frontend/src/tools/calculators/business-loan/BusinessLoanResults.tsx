@@ -7,9 +7,6 @@ import type { BusinessLoanResult } from './types';
 
 interface BusinessLoanResultsProps {
   result: BusinessLoanResult | null;
-  copied: boolean;
-  onShare: () => void;
-  onReset: () => void;
 }
 
 function ResultRow({
@@ -44,12 +41,7 @@ function ResultRow({
   );
 }
 
-export function BusinessLoanResults({
-  result,
-  copied,
-  onShare,
-  onReset,
-}: BusinessLoanResultsProps) {
+export function BusinessLoanResults({ result }: BusinessLoanResultsProps) {
 
   if (!result) return null;
 

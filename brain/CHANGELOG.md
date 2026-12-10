@@ -1,4 +1,8 @@
-﻿## 2026-12-10 — SEO prompt requires a formula, FAQs, and specific meta
+﻿## 2026-12-10 — Copy result / Share result text
+
+`CalculatorActionsBar` now labels **Copy result** and copies the calculator’s professional summary (`copyText`, falling back to `shareText`). **Share result** sends the same text through `navigator.share` with the page URL. Per-tool wiring continues; inventory is tracked in a temp folder outside the repo.
+
+## 2026-12-10 — SEO prompt requires a formula, FAQs, and specific meta
 
 Drafts must include `## Verified method` and at least 3 FAQs. `metaTitle` is the tool name, a real output, then ` | Omega Calculators`, at most 70 characters. `metaDescription` names the inputs and that output, at most 160 characters, and must not say "Get started now".
 

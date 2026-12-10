@@ -17,22 +17,9 @@ const REFERENCE_ROWS = [
 interface AcreToAreResultsProps {
   result: AcreToAreResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-export function AcreToAreResults({
-  result,
-  invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: AcreToAreResultsProps) {
+export function AcreToAreResults({ result, invalid }: AcreToAreResultsProps) {
   if (invalid) {
     return (
       <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
@@ -85,7 +72,6 @@ export function AcreToAreResults({
           </tbody>
         </table>
       </div>
-
-</div>
+    </div>
   );
 }

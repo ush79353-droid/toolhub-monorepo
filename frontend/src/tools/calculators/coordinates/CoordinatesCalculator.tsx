@@ -3,13 +3,9 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import {
   buildCoordinatesResult,
-  formatDd,
-  formatDdLine,
-  formatDdmLine,
-  formatDmsLine,
+  formatResultSummary,
   latitudeHemisphereFromSigned,
   longitudeHemisphereFromSigned,
   signFromLatitudeHemisphere,
@@ -29,31 +25,6 @@ import {
   type CoordinatesResult,
 } from './types';
 import { validateAxisComponents } from './validation';
-
-function summaryText(result: CoordinatesResult, showLetters: boolean): string {
-  const latH = result.latitudeHemisphere;
-  const lonH = result.longitudeHemisphere;
-  return [
-    'Coordinates Converter',
-    'Omega Calculators',
-    '',
-    'Format: Decimal Degrees',
-    '',
-    `Latitude: ${formatDdLine(result.latitude, showLetters, latH)}`,
-    `Longitude: ${formatDdLine(result.longitude, showLetters, lonH)}`,
-    '',
-    'DMS:',
-    formatDmsLine(result.latitudeDms, showLetters ? latH : null),
-    formatDmsLine(result.longitudeDms, showLetters ? lonH : null),
-    '',
-    'DDM:',
-    formatDdmLine(result.latitudeDdm, showLetters ? latH : null),
-    formatDdmLine(result.longitudeDdm, showLetters ? lonH : null),
-    '',
-    'Signed Decimal Degrees:',
-    `${formatDd(result.latitude)}, ${formatDd(result.longitude)}`,
-  ].join('\n');
-}
 
 function evaluateDraft(draft: CoordinatesDraft): {
   errors: CoordinatesFieldErrors;
@@ -149,13 +120,6 @@ export function CoordinatesConverter({
   const [draft, setDraft] = React.useState<CoordinatesDraft>(emptyDraft);
   const [errors, setErrors] = React.useState<CoordinatesFieldErrors>({});
   const [result, setResult] = React.useState<CoordinatesResult | null>(null);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback(
     (next: CoordinatesDraft, options?: { rewriteFields?: boolean }) => {
@@ -259,7 +223,19 @@ export function CoordinatesConverter({
     [draft]
   );
 
-  const sharePayload = result ? summaryText(result, draft.showLetters) : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary =
+    result != null
+      ? formatResultSummary(
+          metadata.title,
+          { format: draft.format, showLetters: draft.showLetters },
+          result,
+          pageUrl
+        )
+      : '';
 
   return (
     <section
@@ -288,64 +264,33 @@ export function CoordinatesConverter({
             setDraft(emptyDraft());
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
           onReset={() => {
             setDraft(emptyDraft());
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
         />
         <CoordinatesResults
           result={result}
           showLetters={draft.showLetters}
           invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+        />
 </div>
     </section>
   );

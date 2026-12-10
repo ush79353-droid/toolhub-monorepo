@@ -3,8 +3,7 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { calculateAresToCent, formatArea } from './calculation';
+import { calculateAresToCent, formatArea, formatResultSummary } from './calculation';
 import { AresToCentForm, draftToInput, type AresToCentDraft } from './AresToCentForm';
 import { AresToCentResults } from './AresToCentResults';
 import {
@@ -13,15 +12,6 @@ import {
   type AresToCentResult,
 } from './types';
 import { validateAresToCent } from './validation';
-
-function summaryText(result: AresToCentResult): string {
-  return [
-    'Ares to Cent Converter | Omega Calculators',
-    `${formatArea(result.ares)} ares ≈ ${formatArea(result.cents)} cents`,
-    result.explanation,
-    '1 are ≈ 2.47105381467 cents · 1 cent = 0.40468564224 ares',
-  ].join('\n');
-}
 
 function syncDraftFromResult(draft: AresToCentDraft, result: AresToCentResult): AresToCentDraft {
   if (draft.source === 'ares') {
@@ -51,13 +41,6 @@ export function AresToCentConverter({
   const [result, setResult] = React.useState<AresToCentResult | null>(() =>
     calculateAresToCent(DEFAULT_ARES_TO_CENT_INPUT)
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback((next: AresToCentDraft) => {
     const input = draftToInput(next);
@@ -73,7 +56,9 @@ export function AresToCentConverter({
     setDraft(syncDraftFromResult(next, nextResult));
   }, []);
 
-  const sharePayload = result ? summaryText(result) : '';
+  const pageUrl =
+    typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`;
+  const summary = result ? formatResultSummary(metadata.title, result, pageUrl) : '';
 
   return (
     <section
@@ -104,57 +89,25 @@ export function AresToCentConverter({
             setDraft(EMPTY_DRAFT);
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
         />
-        <AresToCentResults
-          result={result}
-          invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
+        <AresToCentResults result={result} invalid={Object.keys(errors).length > 0} />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
+          clearDisabled={false}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+      </div>
     </section>
   );
 }

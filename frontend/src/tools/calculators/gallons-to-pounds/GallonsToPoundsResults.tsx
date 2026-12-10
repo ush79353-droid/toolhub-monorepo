@@ -11,11 +11,6 @@ import {
 interface GallonsToPoundsResultsProps {
   result: GallonsToPoundsResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 function unitLabel(
@@ -28,11 +23,6 @@ function unitLabel(
 export function GallonsToPoundsResults({
   result,
   invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: GallonsToPoundsResultsProps) {
   if (invalid) {
     return (
@@ -76,7 +66,6 @@ export function GallonsToPoundsResults({
             : 'Volume = mass ÷ density (canonical g and mL).'}
         </p>
       </div>
-
-</div>
+    </div>
   );
 }

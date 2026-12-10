@@ -7,6 +7,7 @@ import {
   eurosToCents,
   formatEurosAmount,
   formatPlain,
+  formatResultSummary,
   parseDecimalString,
 } from './calculation';
 
@@ -104,5 +105,15 @@ for (const raw of ['1', '10', '25', '100', '250', '0.5', '-150', '12.345']) {
 }
 
 assert.equal(parseDecimalString('abc'), null);
+
+{
+  const r = buildResultFromCents(defaultCents());
+  const summary = formatResultSummary('Cents to Euros', r, 'https://example.com/tools/cents-to-euros');
+  assert(summary.includes('Cents to Euros | Omega Calculators'));
+  assert(summary.includes('Cents: 100 ¢'));
+  assert(summary.includes('Euros: €1.00'));
+  assert(summary.includes('Conversion: 100 cents = €1.00'));
+  assert.equal(formatResultSummary('T', null, ''), '');
+}
 
 console.log('cents-to-euros calculation.test.ts: ok');

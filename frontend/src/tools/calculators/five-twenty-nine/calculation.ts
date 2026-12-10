@@ -1,5 +1,73 @@
+import { formatCurrencyValue } from '@/tools/shared/currency';
 import type { FiveTwentyNineInput, FiveTwentyNineResult, FiveTwentyNineYearRow } from './types';
 import { validateFiveTwentyNineInput } from './validation';
+
+function formatPercent(value: number): string {
+  return `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(value)}%`;
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: FiveTwentyNineInput,
+  result: FiveTwentyNineResult | null,
+  pageUrl: string,
+): string {
+  if (!result) return '';
+
+  const money = (value: number) => formatCurrencyValue(value, result.currency);
+  const gapLabel =
+    result.fundingGap > 0
+      ? 'Funding gap'
+      : result.surplusBalance > 0
+        ? 'Surplus left in the plan'
+        : 'Gap or surplus';
+  const gapValue = result.fundingGap > 0 ? result.fundingGap : result.surplusBalance;
+  const required =
+    result.requiredContributionImpossible || result.requiredMonthlyContribution === null
+      ? 'Cannot reach the target with monthly deposits in this saving period'
+      : money(result.requiredMonthlyContribution);
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Current age: ${input.currentAge} years`,
+    `College start age: ${input.collegeStartAge} years (${result.yearsUntilCollege} years until college)`,
+    `College years: ${input.collegeYears}`,
+    `Current annual cost: ${money(input.currentAnnualCost)}`,
+    `Education inflation: ${formatPercent(input.educationInflationPercent)} annual`,
+  ];
+
+  if (input.annualScholarship > 0) {
+    lines.push(`Annual scholarship: ${money(input.annualScholarship)}`);
+  }
+
+  lines.push(
+    `Current 529 balance: ${money(input.currentBalance)}`,
+    `Monthly contribution: ${money(input.monthlyContribution)}`,
+    `Annual return: ${formatPercent(input.annualReturnPercent)}`,
+    `Annual fee: ${formatPercent(input.annualFeePercent)}`,
+    `Target funding: ${formatPercent(input.targetFundingPercent)} of net education cost`,
+    `Projected balance at college start: ${money(result.balanceAtCollegeStart)}`,
+  );
+
+  if (result.percentFunded !== null) {
+    lines.push(`Percent funded (incl. scholarships): ${formatPercent(result.percentFunded)}`);
+  }
+
+  lines.push(
+    `First-year college cost: ${money(result.firstYearCost)}`,
+    `Total education cost: ${money(result.totalEducationCost)}`,
+    `Total contributions: ${money(result.totalContributions)}`,
+    `Estimated investment growth: ${money(result.investmentGrowth)}`,
+    `Estimated investment fees: ${money(result.investmentFees)}`,
+    `Covered by the 529: ${money(result.coveredByPlan)}`,
+    `${gapLabel}: ${money(gapValue)}`,
+    `Required monthly contribution: ${required}`,
+    pageUrl,
+  );
+
+  return lines.join('\n');
+}
 
 interface Projection {
   balanceAtCollegeStart: number;

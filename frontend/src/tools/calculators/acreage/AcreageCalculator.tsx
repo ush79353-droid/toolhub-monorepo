@@ -3,51 +3,16 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { CurrencySelect } from '@/tools/shared/CurrencySelect';
-import { CURRENCY_DENOMINATION_NOTE, formatCurrencyValue } from '@/tools/shared/currency';
 import { AcreageForm, draftToInput, inputToDraft, type AcreageDraft } from './AcreageForm';
 import { AcreageResults } from './AcreageResults';
-import { areaUnitLabel, calculateAcreage } from './calculation';
+import { calculateAcreage, formatResultSummary } from './calculation';
 import {
   DEFAULT_ACREAGE_INPUT,
   type AcreageFieldErrors,
   type AcreageResult,
 } from './types';
 import { validateAcreage } from './validation';
-
-function formatArea(value: number): string {
-  return new Intl.NumberFormat('en-US', { maximumFractionDigits: 6 }).format(value);
-}
-
-function summaryText(result: AcreageResult): string {
-  const lines = ['Acreage Calculator | Omega Calculators'];
-  if (
-    result.mode === 'dimensions' &&
-    result.widthDisplay !== null &&
-    result.lengthDisplay !== null
-  ) {
-    lines.push(
-      `Dimensions: ${formatArea(result.widthDisplay)} ${result.widthUnit} × ${formatArea(result.lengthDisplay)} ${result.lengthUnit}`
-    );
-  } else {
-    lines.push('Mode: area conversion (no invented width or length)');
-  }
-  lines.push(`Area: ${formatArea(result.areaDisplay)} ${areaUnitLabel(result.areaUnit)}`);
-  for (const row of result.conversions) {
-    if (row.unit === result.areaUnit) continue;
-    lines.push(`${row.label}: ${formatArea(row.value)}`);
-  }
-  if (result.totalPrice !== null && result.pricePerUnit !== null) {
-    lines.push(
-      `Price: ${formatCurrencyValue(result.pricePerUnit, result.currency)} per ${areaUnitLabel(result.priceAreaUnit)}`
-    );
-    lines.push(`Total: ${formatCurrencyValue(result.totalPrice, result.currency)}`);
-    lines.push(CURRENCY_DENOMINATION_NOTE);
-  }
-  lines.push('Rectangular plots only. Irregular boundaries need surveying.');
-  return lines.join('\n');
-}
 
 export function AcreageCalculator({
   metadata,
@@ -61,13 +26,6 @@ export function AcreageCalculator({
   const [result, setResult] = React.useState<AcreageResult | null>(() =>
     calculateAcreage(DEFAULT_ACREAGE_INPUT)
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback((next: AcreageDraft) => {
     const parsed = draftToInput(next);
@@ -76,7 +34,11 @@ export function AcreageCalculator({
     setResult(validation.isValid ? calculateAcreage(parsed) : null);
   }, []);
 
-  const sharePayload = result ? summaryText(result) : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = result ? formatResultSummary(metadata.title, result, pageUrl) : '';
 
   return (
     <section
@@ -126,57 +88,25 @@ export function AcreageCalculator({
             setDraft(fresh);
             setErrors({});
             setResult(calculateAcreage(DEFAULT_ACREAGE_INPUT));
-            setCopied(false);
-            setShared(false);
           }}
         />
-        <AcreageResults
-          result={result}
-          invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
+        <AcreageResults result={result} invalid={Object.keys(errors).length > 0} />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          shareText={summary}
+          copyText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
+          clearDisabled={false}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+      </div>
     </section>
   );
 }

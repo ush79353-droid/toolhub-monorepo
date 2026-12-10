@@ -1,5 +1,10 @@
 import assert from 'node:assert/strict';
-import { calculateConversionRate } from './calculation';
+import { calculateConversionRate, formatResultSummary } from './calculation';
+
+assert.equal(
+  formatResultSummary('Conversion Rate Calculator', { mode: 'ads', totalConversions: 0, totalClicksOrVisits: 0 }, null),
+  '',
+);
 
 {
   const result = calculateConversionRate({

@@ -3,8 +3,7 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { calculateFeetToInches, formatLength } from './calculation';
+import { calculateFeetToInches, formatLength, formatResultSummary } from './calculation';
 import {
   FeetToInchesForm,
   draftToInput,
@@ -18,18 +17,6 @@ import {
   type FeetToInchesResult,
 } from './types';
 import { validateFeetToInches } from './validation';
-
-function summaryText(result: FeetToInchesResult): string {
-  const lines = [
-    'Feet to Inches Calculator | Omega Calculators',
-    `${formatLength(result.feet)} feet = ${formatLength(result.inches)} inches`,
-    '1 foot = 12 inches',
-  ];
-  for (const row of result.otherUnits) {
-    lines.push(`${row.label}: ${formatLength(row.value)} ${row.unit}`);
-  }
-  return lines.join('\n');
-}
 
 function syncDraftFromResult(
   draft: FeetToInchesDraft,
@@ -55,13 +42,6 @@ export function FeetToInchesCalculator({
   const [result, setResult] = React.useState<FeetToInchesResult | null>(() =>
     calculateFeetToInches(DEFAULT_FEET_TO_INCHES_INPUT)
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback((next: FeetToInchesDraft) => {
     const parsed = draftToInput(next);
@@ -77,7 +57,11 @@ export function FeetToInchesCalculator({
     setDraft(syncDraftFromResult(next, nextResult));
   }, []);
 
-  const sharePayload = result ? summaryText(result) : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, result, pageUrl);
 
   return (
     <section
@@ -108,57 +92,26 @@ export function FeetToInchesCalculator({
             setDraft(fresh);
             setErrors({});
             setResult(calculateFeetToInches(DEFAULT_FEET_TO_INCHES_INPUT));
-            setCopied(false);
-            setShared(false);
           }}
         />
         <FeetToInchesResults
           result={result}
           invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          copyText={summary}
+          shareText={summary}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+        />
+      </div>
     </section>
   );
 }

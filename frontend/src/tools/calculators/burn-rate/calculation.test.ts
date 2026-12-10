@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
-import { calculateBurnRate } from './calculation';
+import { calculateBurnRate, formatResultSummary } from './calculation';
 import { createDefaultInput } from './types';
+
+assert.equal(formatResultSummary('Burn Rate Calculator', createDefaultInput(), null, '/tools/burn-rate'), '');
 
 {
   const input = createDefaultInput();

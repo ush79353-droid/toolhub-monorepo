@@ -122,3 +122,32 @@ export function calculateTdee(input: TdeeInput): TdeeResult {
     disclaimer: DISCLAIMER,
   };
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: TdeeInput,
+  result: TdeeResult,
+  pageUrl: string,
+): string {
+  if (result.tdeeKcal == null || result.bmrKcal == null || result.pal == null) {
+    return '';
+  }
+
+  const sexLabel = input.sex === 'male' ? 'Male' : 'Female';
+  const activity = activityById(input.activityId);
+  const energyLabel = input.energyUnit === 'kJ' ? 'kJ' : 'kcal';
+
+  return [
+    `${toolTitle} | Omega Calculators`,
+    `Sex: ${sexLabel}`,
+    `Age: ${input.ageYearsText.trim()} years`,
+    `Height: ${input.heightText.trim()} ${input.heightUnit}`,
+    `Weight: ${input.weightText.trim()} ${input.weightUnit}`,
+    `Activity: ${activity.label}`,
+    `PAL: ${result.pal}`,
+    `BMR: ${result.bmrDisplay} ${energyLabel}/day`,
+    `TDEE: ${result.tdeeDisplay} ${energyLabel}/day`,
+    pageUrl,
+  ].join('\n');
+}

@@ -3,7 +3,6 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { CurrencySelect } from '@/tools/shared/CurrencySelect';
 import { convertDraftMoneyFields } from '@/tools/shared/convert-currency';
 import {
@@ -13,8 +12,8 @@ import {
   useCurrencyRates,
   useCurrencyRatesStatus,
 } from '@/tools/shared/CurrencyRatesProvider';
-import { formatCurrencyValue, type SupportedCurrency } from '@/tools/shared/currency';
-import { calculateFourZeroThreeB } from './calculation';
+import type { SupportedCurrency } from '@/tools/shared/currency';
+import { calculateFourZeroThreeB, formatResultSummary } from './calculation';
 import {
   DEFAULT_FOUR_ZERO_THREE_B_DRAFT,
   draftToInput,
@@ -38,43 +37,6 @@ const MONEY_FIELDS = [
 const CURRENCY_CONVERSION_NOTE =
   'Changing currency converts balances, salary, and dollar contributions using stored exchange rates. Percents and ages stay the same.';
 
-function formatPercent(decimal: number): string {
-  return `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(decimal * 100)}%`;
-}
-
-function summaryText(
-  result: FourZeroThreeBResult,
-  currency: FourZeroThreeBDraft['currency'],
-  note: string
-): string {
-  const money = (value: number) => formatCurrencyValue(value, currency);
-  const lines = [
-    '403(b) Calculator | Omega Calculators',
-    `Projected nominal balance: ${money(result.finalBalance)}`,
-    `Inflation-adjusted balance: ${money(result.inflationAdjustedBalance)}`,
-    `Employee contributions: ${money(result.employeeContributions)}`,
-    `Employer contributions: ${money(result.employerContributions)}`,
-    `Vested employer contributions: ${money(result.vestedEmployerContributions)}`,
-    `Investment growth: ${money(result.investmentGrowth)}`,
-    `Fees: ${money(result.fees)}`,
-    `Years until retirement: ${result.years}`,
-    `First-year employee deferral: ${money(result.firstYearEmployeeContribution)} (${formatPercent(result.firstYearEmployeePercent)})`,
-    `First-year employer deposit: ${money(result.firstYearEmployerContribution)}`,
-  ];
-  if (result.solvedEmployeePercent !== null) {
-    lines.push(`Employee deferral needed: ${formatPercent(result.solvedEmployeePercent)}`);
-  }
-  if (result.solvedEmployeeFixedAnnual !== null) {
-    lines.push(`Employee deferral needed: ${money(result.solvedEmployeeFixedAnnual)} per year`);
-  }
-  if (result.solvedSalary !== null) lines.push(`Starting salary needed: ${money(result.solvedSalary)}`);
-  if (result.solvedEmployerRate !== null) lines.push(`Employer rate needed: ${formatPercent(result.solvedEmployerRate)}`);
-  if (result.impossible) lines.push('The target is out of reach under these limits.');
-  lines.push('Projection from these assumptions, not a guaranteed return.');
-  lines.push(note);
-  return lines.join('\n');
-}
-
 export function FourZeroThreeBCalculator({
   metadata,
   className = '',
@@ -87,14 +49,7 @@ export function FourZeroThreeBCalculator({
   const [draft, setDraft] = React.useState<FourZeroThreeBDraft>(DEFAULT_FOUR_ZERO_THREE_B_DRAFT);
   const [errors, setErrors] = React.useState<FourZeroThreeBFieldErrors>({});
   const [result, setResult] = React.useState<FourZeroThreeBResult | null>(null);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
   const [conversionError, setConversionError] = React.useState<string | null>(null);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const currencyNote = ratesStatus.available
     ? CURRENCY_CONVERSION_NOTE
@@ -134,7 +89,15 @@ export function FourZeroThreeBCalculator({
     evaluate(next);
   };
 
-  const sharePayload = result ? summaryText(result, draft.currency, currencyNote) : '';
+  const parsedInput = React.useMemo(() => draftToInput(draft), [draft]);
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary =
+    result != null
+      ? formatResultSummary(metadata.title, parsedInput, result, pageUrl)
+      : '';
 
   return (
     <section
@@ -187,8 +150,6 @@ export function FourZeroThreeBCalculator({
           }}
           onReset={() => {
             setDraft(DEFAULT_FOUR_ZERO_THREE_B_DRAFT);
-            setCopied(false);
-            setShared(false);
             setConversionError(null);
             evaluate(DEFAULT_FOUR_ZERO_THREE_B_DRAFT);
           }}
@@ -197,39 +158,22 @@ export function FourZeroThreeBCalculator({
           result={result}
           currency={draft.currency}
           invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({ title: metadata.title, text: sharePayload })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                // The user dismissed the share sheet. Leave the results in place.
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+        />
 </div>
     </section>
   );

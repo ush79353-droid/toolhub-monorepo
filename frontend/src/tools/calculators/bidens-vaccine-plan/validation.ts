@@ -1,4 +1,4 @@
-import { buildBidensVaccinePlanNoticeSummary } from './calculation';
+import { formatResultSummary } from './calculation';
 import {
   ARCHIVE_NOTICE,
   type BidensVaccinePlanFieldErrors,
@@ -19,7 +19,7 @@ export function validateBidensVaccinePlanInput(
   return {
     errors: {},
     result: {
-      summaryText: buildBidensVaccinePlanNoticeSummary(title),
+      summaryText: formatResultSummary(title, { summaryText: '', archiveNotice: ARCHIVE_NOTICE }),
       archiveNotice: ARCHIVE_NOTICE,
     },
   };

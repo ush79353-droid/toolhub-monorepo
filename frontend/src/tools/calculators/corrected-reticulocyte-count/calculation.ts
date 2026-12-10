@@ -142,3 +142,44 @@ export function calculateCorrectedReticulocyteCount(
     disclaimer: DISCLAIMER,
   };
 }
+
+/** Multi-line copy/share summary for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: CorrectedReticulocyteCountInput,
+  result: CorrectedReticulocyteCountResult | null,
+  pageUrl?: string,
+): string {
+  if (result?.correctedReticulocytePercent == null) return '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Hematocrit (Hct): ${input.hematocritPercentText.trim()}%`,
+    `Reticulocytes: ${input.reticulocytePercentText.trim()}%`,
+  ];
+
+  if (input.useCustomReferenceHematocrit) {
+    lines.push(
+      `Normal hematocrit: ${formatPercent(result.referenceHematocritUsed ?? NaN)}%`,
+    );
+  } else {
+    lines.push(`Reference hematocrit: ${formatPercent(result.referenceHematocritUsed ?? NaN)}% (default)`);
+  }
+
+  lines.push(
+    `Corrected reticulocyte count (CRC): ${result.formattedCorrectedPercent}%`,
+  );
+
+  if (input.showMaturationIndex && result.reticulocyteProductionIndex != null) {
+    lines.push(
+      `Maturation factor: ${result.maturationFactor?.toFixed(1) ?? ''}`,
+      `Reticulocyte production index (RPI): ${result.formattedRpi}%`,
+    );
+  }
+
+  if (pageUrl) {
+    lines.push(pageUrl);
+  }
+
+  return lines.join('\n');
+}

@@ -7,13 +7,13 @@ import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import {
   buildResult,
   formatArea,
+  formatResultSummary,
   fromSquareMeters,
   toSquareMeters,
 } from './calculation';
 import { AreaConverterForm, type AreaConverterDraft } from './AreaConverterForm';
 import { AreaConverterResults } from './AreaConverterResults';
 import {
-  AREA_UNIT_BY_ID,
   DEFAULT_FIELD_UNITS,
   DEFAULT_SQUARE_METERS,
   type AreaConverterFieldErrors,
@@ -49,15 +49,6 @@ function draftFromSquareMeters(
   ) as AreaConverterDraft['texts'];
 
   return { texts, units, activeField: preserveField };
-}
-
-function summaryText(result: AreaConverterResult): string {
-  const lines = ['Area Converter – Omega Calculators', ''];
-  result.values.forEach((value, index) => {
-    const symbol = AREA_UNIT_BY_ID[result.units[index]!].symbol;
-    lines.push(`${index === 0 ? '' : '= '}${formatArea(value)} ${symbol}`.trim());
-  });
-  return lines.join('\n');
 }
 
 export function AreaConverter({
@@ -143,7 +134,11 @@ export function AreaConverter({
     setResult(buildResult(m2, next.units));
   }, [draft.texts, draft.units]);
 
-  const sharePayload = result ? summaryText(result) : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const sharePayload = result ? formatResultSummary(metadata.title, result, pageUrl) : '';
 
   return (
     <section
@@ -216,15 +211,21 @@ export function AreaConverter({
               });
           }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          shareText={sharePayload}
+          copyText={sharePayload}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+        />
 </div>
     </section>
   );

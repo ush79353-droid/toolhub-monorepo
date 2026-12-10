@@ -2,14 +2,16 @@ import {
   formatCurrencyValue,
   getCurrencySymbol,
 } from '../../shared/currency';
-import type {
-  AmortizationChartPoint,
-  AmortizationInput,
-  AmortizationResult,
-  AmortizationScheduleRow,
-  AmortizationYearlyRow,
-  CompoundingFrequency,
-  PaymentFrequency,
+import {
+  COMPOUNDING_FREQUENCY_OPTIONS,
+  PAYMENT_FREQUENCY_OPTIONS,
+  type AmortizationChartPoint,
+  type AmortizationInput,
+  type AmortizationResult,
+  type AmortizationScheduleRow,
+  type AmortizationYearlyRow,
+  type CompoundingFrequency,
+  type PaymentFrequency,
 } from './types';
 import {
   getCompoundingPeriodsPerYear,
@@ -570,32 +572,82 @@ export function calculateAmortization(input: AmortizationInput): AmortizationRes
   };
 }
 
+function labelForCompounding(frequency: CompoundingFrequency): string {
+  return (
+    COMPOUNDING_FREQUENCY_OPTIONS.find((o) => o.value === frequency)?.label ??
+    frequency
+  );
+}
+
+function labelForPaymentFrequency(frequency: PaymentFrequency): string {
+  return (
+    PAYMENT_FREQUENCY_OPTIONS.find((o) => o.value === frequency)?.label ??
+    frequency
+  );
+}
+
 export function buildAmortizationSummaryText(
-  _input: AmortizationInput,
-  result: AmortizationResult
+  input: AmortizationInput,
+  result: AmortizationResult,
+  pageUrl?: string
 ): string {
   const fmt = (val: number) => formatCurrencyValue(val, result.currency);
-  const lines = [
-    '=== Amortization Calculator Summary ===',
-    `Loan Amount: ${fmt(result.loanAmount)}`,
-    `Term: ${result.termYears} years${result.termMonths > 0 ? ` ${result.termMonths} months` : ''}`,
-    `Interest Rate: ${result.annualInterestRate}% (Compounded ${result.compoundingFrequency})`,
-    `Payment Frequency: ${result.paymentFrequency}`,
-    `Regular Payment: ${fmt(result.regularPayment)}`,
-    `Total Scheduled Payments: ${result.scheduledPaymentsCount}`,
-    `Total Interest Paid: ${fmt(result.totalInterestPaid)}`,
-    `Total Amount Paid: ${fmt(result.totalAmountPaid)}`,
-    `Payoff Date: ${formatDisplayDate(result.payoffDate)}`,
-  ];
 
-  if (result.totalExtraPaymentAmount > 0) {
-    lines.push(
-      `Total Extra Payments: ${fmt(result.totalExtraPaymentAmount)}`,
-      `Interest Savings: ${fmt(result.interestSavings)}`,
-      `Payments Saved: ${result.paymentsSaved} (${result.timeSavedDescription})`
+  const termParts: string[] = [];
+  if (result.termYears > 0) {
+    termParts.push(
+      `${result.termYears} ${result.termYears === 1 ? 'year' : 'years'}`
     );
   }
+  if (result.termMonths > 0) {
+    termParts.push(
+      `${result.termMonths} ${result.termMonths === 1 ? 'month' : 'months'}`
+    );
+  }
+  const termText =
+    termParts.length > 0 ? termParts.join(' ') : `${result.scheduledPaymentsCount} payments`;
 
-  lines.push('Calculated at OmegaCalculators.com');
+  const lines = [
+    'Amortization Calculator | Omega Calculators',
+    `Loan amount: ${fmt(result.loanAmount)}`,
+    `Term: ${termText} (${result.scheduledPaymentsCount} payments)`,
+    `Interest rate: ${result.annualInterestRate}% annual (compounded ${labelForCompounding(result.compoundingFrequency).toLowerCase()})`,
+    `Payment frequency: ${labelForPaymentFrequency(result.paymentFrequency)}`,
+    `Regular payment: ${fmt(result.regularPayment)}`,
+    `Total interest paid: ${fmt(result.totalInterestPaid)}`,
+    `Total amount paid: ${fmt(result.totalAmountPaid)}`,
+    `Payoff date: ${formatDisplayDate(result.payoffDate)}`,
+  ];
+
+  const hasExtraInputs =
+    input.extraPayment > 0 || input.oneTimeExtraAmount > 0;
+  if (hasExtraInputs || result.totalExtraPaymentAmount > 0) {
+    if (input.extraPayment > 0) {
+      lines.push(`Recurring extra payment: ${fmt(input.extraPayment)}`);
+    }
+    if (input.oneTimeExtraAmount > 0) {
+      lines.push(
+        `One-time extra (period ${input.oneTimeExtraPeriod}): ${fmt(input.oneTimeExtraAmount)}`
+      );
+    }
+    if (result.totalExtraPaymentAmount > 0) {
+      lines.push(`Total extra payments: ${fmt(result.totalExtraPaymentAmount)}`);
+    }
+    if (result.interestSavings > 0) {
+      lines.push(`Interest savings: ${fmt(result.interestSavings)}`);
+    }
+    if (result.paymentsSaved > 0) {
+      const savedDetail = result.timeSavedDescription
+        ? `${result.paymentsSaved} (${result.timeSavedDescription})`
+        : String(result.paymentsSaved);
+      lines.push(`Payments saved: ${savedDetail}`);
+    }
+  }
+
+  const url = pageUrl?.trim();
+  if (url) {
+    lines.push(url);
+  }
+
   return lines.join('\n');
 }

@@ -1,5 +1,9 @@
-import { getCurrencyFractionDigits, type SupportedCurrency } from '@/tools/shared/currency';
-import type { CpmField, CpmSolveResult, CpmValues } from './types';
+import {
+  formatCurrencyValue,
+  getCurrencyFractionDigits,
+  type SupportedCurrency,
+} from '@/tools/shared/currency';
+import type { CpmCampaignDraft, CpmField, CpmSolveResult, CpmValues } from './types';
 import { CPM_FIELDS } from './types';
 
 const EPS = 1e-9;
@@ -82,4 +86,70 @@ export function formatCpmField(
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
   }).format(value);
+}
+
+export type CpmSummaryContext = {
+  primary: CpmCampaignDraft;
+  primarySolved: CpmSolveResult;
+  primaryHasFieldErrors: boolean;
+  secondary: CpmCampaignDraft;
+  secondarySolved: CpmSolveResult;
+  secondOpen: boolean;
+};
+
+function campaignSummaryLines(
+  label: string,
+  campaign: CpmCampaignDraft,
+  values: CpmValues
+): string[] {
+  if (Object.keys(campaign.manual).length === 0) return [];
+  const lines = [`${label}:`];
+  if (values.totalCost !== undefined) {
+    lines.push(`  Total cost: ${formatCurrencyValue(values.totalCost, campaign.currency)}`);
+  }
+  if (values.cpm !== undefined) {
+    lines.push(`  CPM: ${formatCurrencyValue(values.cpm, campaign.currency)}`);
+  }
+  if (values.impressions !== undefined) {
+    lines.push(
+      `  Impressions: ${formatCpmField('impressions', values.impressions, campaign.currency)}`
+    );
+  }
+  return lines;
+}
+
+function isCpmSummaryReady(ctx: CpmSummaryContext): boolean {
+  if (ctx.primaryHasFieldErrors) return false;
+  const { primarySolved, primary } = ctx;
+  if (primarySolved.inconsistent) return false;
+  if (Object.keys(primary.manual).length < 2) return false;
+  const v = primarySolved.values;
+  return (
+    v.totalCost !== undefined &&
+    v.cpm !== undefined &&
+    v.impressions !== undefined
+  );
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  ctx: CpmSummaryContext,
+  pageUrl: string
+): string {
+  if (!isCpmSummaryReady(ctx)) return '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    ...campaignSummaryLines('Main campaign', ctx.primary, ctx.primarySolved.values),
+    ...(ctx.secondOpen
+      ? campaignSummaryLines('Second campaign', ctx.secondary, ctx.secondarySolved.values)
+      : []),
+  ];
+
+  if (pageUrl) {
+    lines.push(pageUrl);
+  }
+
+  return lines.join('\n');
 }

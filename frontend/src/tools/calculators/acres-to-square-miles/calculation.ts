@@ -51,3 +51,21 @@ export function calculateAcresToSquareMiles(
     explanation,
   };
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: AcresToSquareMilesResult,
+  pageUrl?: string,
+): string {
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Acres: ${formatArea(result.acres)} ac`,
+    `Square miles: ${formatArea(result.squareMiles)} mi²`,
+    result.explanation,
+    '1 square mile = 640 acres',
+  ];
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+  return lines.join('\n');
+}

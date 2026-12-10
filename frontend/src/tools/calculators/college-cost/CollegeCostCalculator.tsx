@@ -1,12 +1,9 @@
 'use client';
 
 import * as React from 'react';
-import { Share2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { shareCollegeCostText } from './calculation';
+import { formatResultSummary } from './calculation';
 import { CollegeCostForm } from './CollegeCostForm';
 import {
   createDefaultInput,
@@ -27,13 +24,6 @@ export function CollegeCostCalculator({
   const [input, setInput] = React.useState<CollegeCostInput>(() => createDefaultInput());
   const [errors, setErrors] = React.useState<CollegeCostFieldErrors>({});
   const [result, setResult] = React.useState<CollegeCostResult | null>(null);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const handleCalculate = () => {
     const validation = validateCollegeCostInput(input);
@@ -55,25 +45,11 @@ export function CollegeCostCalculator({
     setResult(null);
   };
 
-  const summary = result ? shareCollegeCostText(result) : '';
-
-  const handleShare = async () => {
-    if (!summary) return;
-    if (canShare) {
-      try {
-        await navigator.share({ title: metadata.title, text: summary });
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2000);
-        return;
-      } catch {
-        // fall through
-      }
-    }
-    if (await copyTextToClipboard(summary)) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    }
-  };
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = result ? formatResultSummary(metadata.title, input, result, pageUrl) : '';
 
   return (
     <section
@@ -154,9 +130,10 @@ export function CollegeCostCalculator({
           </p>
         </div>
         <CalculatorActionsBar
-          toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
-          shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}
+          toolSlug={metadata.slug}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          copyText={summary}
+          shareText={summary}
           onReload={handleClear}
           onClear={handleClear}
           clearDisabled={false}

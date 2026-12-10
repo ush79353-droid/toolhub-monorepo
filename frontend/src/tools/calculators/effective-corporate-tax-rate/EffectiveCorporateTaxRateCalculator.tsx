@@ -144,7 +144,13 @@ export function EffectiveCorporateTaxRateCalculator({
         />
         
         <EffectiveCorporateTaxRateResults />
-        <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareTitle={metadata.title}
+          shareText={summary}
+          copyText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
         onReload={() => {
           if (typeof window !== 'undefined') window.location.reload();
         }}

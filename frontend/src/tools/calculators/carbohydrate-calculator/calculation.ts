@@ -165,3 +165,71 @@ export function calculateCarbohydrateCalculator(
 export function activityPal(id: CarbohydrateActivityId): number {
   return CARBOHYDRATE_ACTIVITY_OPTIONS.find((a) => a.id === id)?.pal ?? 1.4;
 }
+
+function formatHeightWeightForSummary(input: CarbohydrateCalculatorInput): {
+  heightLine: string;
+  weightLine: string;
+} {
+  if (input.unitSystem === 'metric') {
+    return {
+      heightLine: `Height: ${input.heightCm.trim()} cm`,
+      weightLine: `Weight: ${input.weightKg.trim()} kg`,
+    };
+  }
+  if (input.unitSystem === 'us') {
+    const ft = input.heightFt.trim();
+    const inch = input.heightIn.trim();
+    const heightLine =
+      inch !== '' ? `Height: ${ft} ft ${inch} in` : `Height: ${ft} ft`;
+    return {
+      heightLine,
+      weightLine: `Weight: ${input.weightLb.trim()} lb`,
+    };
+  }
+  return {
+    heightLine: `Height: ${input.otherHeight.trim()} ${input.otherHeightUnit}`,
+    weightLine: `Weight: ${input.otherWeight.trim()} ${input.otherWeightUnit}`,
+  };
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: CarbohydrateCalculatorInput,
+  result: CarbohydrateCalculatorResult,
+  pageUrl: string,
+): string {
+  if (
+    result.maintenanceKcalPerDay == null ||
+    result.carbRows.length === 0 ||
+    !input.isSubmitted
+  ) {
+    return '';
+  }
+
+  const sexLabel = input.sex === 'male' ? 'Male' : 'Female';
+  const activityLabel =
+    CARBOHYDRATE_ACTIVITY_OPTIONS.find((a) => a.id === input.activityId)?.label ??
+    input.activityId;
+  const { heightLine, weightLine } = formatHeightWeightForSummary(input);
+  const maint = Math.round(result.maintenanceKcalPerDay).toLocaleString('en-US');
+
+  const carbLines = result.carbRows.map((row) => {
+    const kcal = Math.round(row.carbKcalPerDay).toLocaleString('en-US');
+    const grams = Math.round(row.carbGramsPerDay).toLocaleString('en-US');
+    return `${row.sharePercent}%: ${kcal} kcal/day, ${grams} g/day`;
+  });
+
+  return [
+    `${toolTitle} | Omega Calculators`,
+    `Age: ${input.ageYearsText.trim()} years`,
+    `Gender: ${sexLabel}`,
+    heightLine,
+    weightLine,
+    `Activity: ${activityLabel}`,
+    `BMR equation: ${result.equationLabel}`,
+    `Maintenance: ${maint} kcal/day`,
+    ...carbLines,
+    pageUrl,
+  ].join('\n');
+}

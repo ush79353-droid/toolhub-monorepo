@@ -3,8 +3,11 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { calculateCubicYardsToTons, formatMeasure } from './calculation';
+import {
+  calculateCubicYardsToTons,
+  formatMeasure,
+  formatResultSummary,
+} from './calculation';
 import {
   CubicYardsToTonsForm,
   draftToInput,
@@ -15,33 +18,10 @@ import { CubicYardsToTonsResults } from './CubicYardsToTonsResults';
 import {
   DEFAULT_CUBIC_YARDS_TO_TONS_INPUT,
   EMPTY_CUBIC_YARDS_TO_TONS_INPUT,
-  MASS_UNIT_OPTIONS,
-  VOLUME_UNIT_OPTIONS,
   type CubicYardsToTonsFieldErrors,
   type CubicYardsToTonsResult,
 } from './types';
 import { validateCubicYardsToTons } from './validation';
-
-function unitLabel(
-  options: readonly { value: string; label: string }[],
-  value: string
-): string {
-  return options.find((o) => o.value === value)?.label ?? value;
-}
-
-function summaryText(result: CubicYardsToTonsResult): string {
-  return [
-    'Cubic Yards to Tons Calculator | Omega Calculators',
-    `Material: ${result.materialName}`,
-    `Density: ${formatMeasure(result.densityKgPerM3)} kg/m³${
-      result.densityApproximate ? ' (approx.)' : ''
-    }`,
-    `Volume: ${formatMeasure(result.volume)} ${unitLabel(VOLUME_UNIT_OPTIONS, result.volumeUnit)}`,
-    `Mass: ${formatMeasure(result.mass)} ${unitLabel(MASS_UNIT_OPTIONS, result.massUnit)}`,
-    `Mass (kg): ${formatMeasure(result.massKg)} kg`,
-    `Metric tonnes: ${formatMeasure(result.massKg / 1000)} t`,
-  ].join('\n');
-}
 
 function syncDraftFromResult(
   draft: CubicYardsToTonsDraft,
@@ -72,13 +52,6 @@ export function CubicYardsToTonsCalculator({
   const [result, setResult] = React.useState<CubicYardsToTonsResult | null>(() =>
     calculateCubicYardsToTons(DEFAULT_CUBIC_YARDS_TO_TONS_INPUT)
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback(
     (next: CubicYardsToTonsDraft) => {
@@ -114,7 +87,12 @@ export function CubicYardsToTonsCalculator({
     [draft]
   );
 
-  const sharePayload = result ? summaryText(result) : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary =
+    result != null ? formatResultSummary(metadata.title, result, pageUrl) : '';
 
   return (
     <section
@@ -147,57 +125,28 @@ export function CubicYardsToTonsCalculator({
             setDraft(inputToDraft(EMPTY_CUBIC_YARDS_TO_TONS_INPUT));
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
         />
         <CubicYardsToTonsResults
           result={result}
           invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+        />
+      </div>
     </section>
   );
 }

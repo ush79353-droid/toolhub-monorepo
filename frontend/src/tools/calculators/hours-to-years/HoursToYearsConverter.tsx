@@ -247,6 +247,8 @@ export function HoursToYearsConverter({
           toolSlug={metadata.slug}
           shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
           shareTitle={metadata.title}
+          shareText={payload}
+          copyText={payload}
           onReload={handleReload}
           onClear={handleClear}
           clearDisabled={false}

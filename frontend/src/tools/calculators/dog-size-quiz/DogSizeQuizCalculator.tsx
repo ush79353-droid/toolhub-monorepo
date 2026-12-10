@@ -70,6 +70,7 @@ export function DogSizeQuizCalculator({
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareText={summary}
+          copyText={summary}
           onReset={() => apply(createEmptyInput())}
         />
       </div>

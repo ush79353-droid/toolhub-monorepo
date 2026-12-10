@@ -5,7 +5,7 @@ import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { convertCurrency } from '@/tools/shared/convert-currency';
-import { formatCurrencyValue, type SupportedCurrency } from '@/tools/shared/currency';
+import type { SupportedCurrency } from '@/tools/shared/currency';
 import { CURRENCY_CONVERSION_UNAVAILABLE_NOTE } from '@/tools/shared/currency-rates';
 import {
   useCurrencyRates,
@@ -13,7 +13,7 @@ import {
 } from '@/tools/shared/CurrencyRatesProvider';
 import { ArmMortgageForm } from './ArmMortgageForm';
 import { ArmMortgageResults } from './ArmMortgageResults';
-import { calculateArmMortgage } from './calculation';
+import { buildArmMortgageSummaryText, calculateArmMortgage } from './calculation';
 import {
   createDefaultArmInput,
   type ArmFieldErrors,
@@ -138,20 +138,14 @@ export function ArmMortgageCalculator({
     setResult(calculateArmMortgage(fresh));
   };
 
+  const shareUrl =
+    typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`;
+
   const summary = result
-    ? [
-        `${metadata.title} | Omega Calculators`,
-        `Monthly Payment Range: ${formatCurrencyValue(result.minPaymentCents / 100, result.currency)} – ${formatCurrencyValue(result.maxPaymentCents / 100, result.currency)} / mo`,
-        `Estimated APR: ${result.averageRate.toFixed(3)}% (Actuarial: ${result.actuarialApr.toFixed(3)}%)`,
-        `Mortgage Term: ${result.termYears} years (${result.paymentCount} payments)`,
-        `Paid Interest: ${formatCurrencyValue(result.totalInterestCents / 100, result.currency)}`,
-        `Additional Costs: ${formatCurrencyValue(result.additionalCostsCents / 100, result.currency)}`,
-        `Total Payments: ${formatCurrencyValue(result.totalPaymentsCents / 100, result.currency)}`,
-        `Initial Payment: ${formatCurrencyValue(result.initialPaymentCents / 100, result.currency)} at ${result.initialRate.toFixed(3)}%`,
-        `Maximum Permitted Rate: ${result.maximumPermittedRate.toFixed(3)}%`,
-        currencyNote,
-        'Estimates and projections based on user assumptions, not guaranteed loan quotes.',
-      ].join('\n')
+    ? buildArmMortgageSummaryText(input, result, {
+        toolTitle: metadata.title,
+        pageUrl: shareUrl,
+      })
     : '';
 
   return (
@@ -201,10 +195,12 @@ export function ArmMortgageCalculator({
             }
           }}
         />
-            <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareUrl={shareUrl}
           shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={handleReset}
           onClear={handleReset}
           clearDisabled={false}

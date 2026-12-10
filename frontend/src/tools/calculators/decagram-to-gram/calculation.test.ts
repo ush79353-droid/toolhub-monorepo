@@ -3,6 +3,7 @@ import {
   calculateDecagramToGram,
   dagToGrams,
   formatMass,
+  formatResultSummary,
   gramsToDag,
 } from './calculation';
 import {
@@ -86,6 +87,20 @@ function assertClose(actual: number, expected: number, eps = 1e-12): void {
 {
   assert.equal(formatMass(0), '0');
   assert.equal(formatMass(0.001), '0.001');
+}
+
+{
+  const r = calculateDecagramToGram(DEFAULT_DECAGRAM_TO_GRAM_INPUT);
+  const summary = formatResultSummary(
+    'Decagram to Gram Converter',
+    r,
+    'https://example.com/tools/decagram-to-gram-converter',
+  );
+  assert.ok(summary.includes('Decagram to Gram Converter | Omega Calculators'));
+  assert.ok(summary.includes('Decagrams: 3 dag'));
+  assert.ok(summary.includes('Grams: 30 g'));
+  assert.ok(summary.includes('Conversion: 3 dag = 30 g'));
+  assert.equal(formatResultSummary('T', null, ''), '');
 }
 
 console.log('decagram-to-gram calculation.test.ts: ok');

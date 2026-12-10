@@ -5,23 +5,10 @@ import type { BusinessBudgetResult } from './types';
 interface BusinessBudgetResultsProps {
   result: BusinessBudgetResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-/** Compact share actions — summary totals stay inline (ADR-023). */
-export function BusinessBudgetResults({
-  result,
-  invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: BusinessBudgetResultsProps) {
+/** Placeholder when there is no inline totals panel (ADR-023). */
+export function BusinessBudgetResults({ result, invalid }: BusinessBudgetResultsProps) {
   if (invalid) {
     return (
       <p className="text-sm text-muted-foreground">

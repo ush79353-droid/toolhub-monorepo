@@ -1,3 +1,4 @@
+import { formatCurrencyValue } from '@/tools/shared/currency';
 import {
   MAX_MONEY,
   MONEY_STEP,
@@ -412,4 +413,124 @@ export function calculateFourZeroOneK(input: FourZeroOneKInput): FourZeroOneKRes
     impossible: solved.impossible,
     solvedEmployeePercent: solved.value,
   });
+}
+
+function formatPercentDecimal(decimal: number): string {
+  return `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(decimal * 100)}%`;
+}
+
+function frequencyLabel(frequency: ContributionFrequency): string {
+  if (frequency === 'monthly') return 'Monthly';
+  if (frequency === 'biweekly') return 'Biweekly';
+  return 'Yearly';
+}
+
+function matchSummaryLine(input: FourZeroOneKInput): string | null {
+  if (input.matchKind === 'none' && input.extraEmployerAnnual <= 0) return null;
+  if (input.matchKind === 'dollar-for-dollar') {
+    return `Employer match: Dollar-for-dollar up to ${formatPercentDecimal(input.matchUpToPercent)} of salary`;
+  }
+  if (input.matchKind === 'partial') {
+    return `Employer match: ${formatPercentDecimal(input.matchRate)} of deferrals up to ${formatPercentDecimal(input.matchUpToPercent)} of salary`;
+  }
+  if (input.matchKind === 'fixed') {
+    return `Employer match: ${formatPercentDecimal(input.fixedEmployerPercent)} of salary`;
+  }
+  if (input.extraEmployerAnnual > 0) {
+    return `Extra employer deposit: ${formatCurrencyValue(input.extraEmployerAnnual, input.currency)} per year`;
+  }
+  return null;
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: FourZeroOneKInput,
+  result: FourZeroOneKResult,
+  pageUrl: string,
+): string {
+  const money = (value: number) => formatCurrencyValue(value, input.currency);
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Mode: ${input.mode === 'balance' ? 'Projected balance' : 'Contribution needed'}`,
+    `Ages: ${input.currentAge} to ${input.retirementAge} (${result.years} ${result.years === 1 ? 'year' : 'years'})`,
+    `Current 401(k) balance: ${money(input.balance)}`,
+    `Annual gross salary: ${money(input.annualSalary)}`,
+    `Expected salary increase: ${formatPercentDecimal(input.salaryGrowthRate)} per year`,
+    `Annual return: ${formatPercentDecimal(input.annualReturn)}`,
+    `Annual fee: ${formatPercentDecimal(input.annualFeeRate)}`,
+    `Inflation: ${formatPercentDecimal(input.inflationRate)}`,
+    `Contribution frequency: ${frequencyLabel(input.frequency)} (${input.timing === 'beginning' ? 'beginning' : 'end'} of period)`,
+    `Account type: ${input.accountType === 'roth' ? 'Roth' : 'Traditional'}`,
+    `Employer vesting: ${formatPercentDecimal(input.vestingPercent)}`,
+  ];
+
+  if (input.salaryCap !== null) {
+    lines.push(`Annual salary cap: ${money(input.salaryCap)}`);
+  }
+
+  if (input.mode === 'balance') {
+    if (input.contributionKind === 'percent') {
+      lines.push(`Employee deferral: ${formatPercentDecimal(input.employeePercent)} of salary`);
+    } else {
+      lines.push(`Employee deferral: ${money(input.employeeFixedAnnual)} per year`);
+    }
+  }
+
+  if (input.contributionIncrease > 0) {
+    lines.push(
+      input.contributionKind === 'percent'
+        ? `Yearly contribution increase: +${formatPercentDecimal(input.contributionIncrease)} points`
+        : `Yearly dollar-contribution growth: ${formatPercentDecimal(input.contributionIncrease)}`,
+    );
+  }
+
+  const matchLine = matchSummaryLine(input);
+  if (matchLine) lines.push(matchLine);
+  if (input.extraEmployerAnnual > 0 && input.matchKind !== 'none') {
+    lines.push(`Extra employer deposit: ${money(input.extraEmployerAnnual)} per year`);
+  }
+
+  if (input.targetBalance !== null) {
+    lines.push(`Target balance: ${money(input.targetBalance)}`);
+  }
+
+  if (input.withdrawalRate !== null) {
+    lines.push(`Withdrawal rate: ${formatPercentDecimal(input.withdrawalRate)} of balance per year`);
+  }
+
+  lines.push(
+    `Projected balance at retirement: ${money(result.finalBalance)}`,
+    `Inflation-adjusted balance: ${money(result.inflationAdjustedBalance)}`,
+    `Employee contributions: ${money(result.employeeContributions)}`,
+    `Employer contributions: ${money(result.employerContributions)}`,
+    `Vested employer contributions: ${money(result.vestedEmployerContributions)}`,
+    `Investment growth: ${money(result.investmentGrowth)}`,
+    `Fees: ${money(result.fees)}`,
+    `Total contributions: ${money(result.totalContributions)}`,
+  );
+
+  if (result.solvedEmployeePercent !== null) {
+    lines.push(`Employee contribution needed: ${formatPercentDecimal(result.solvedEmployeePercent)} of salary`);
+  }
+  if (result.solvedEmployeeFixedAnnual !== null) {
+    lines.push(`Employee contribution needed: ${money(result.solvedEmployeeFixedAnnual)} per year`);
+  }
+  if (result.estimatedAnnualWithdrawal !== null && result.estimatedMonthlyWithdrawal !== null) {
+    lines.push(
+      `Illustrative withdrawal: ${money(result.estimatedAnnualWithdrawal)} per year (${money(result.estimatedMonthlyWithdrawal)} per month)`,
+    );
+  }
+  if (result.fundingProgress !== null) {
+    const pct = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 }).format(result.fundingProgress * 100);
+    lines.push(`Funding progress: ${pct}%`);
+  }
+  if (result.impossible) {
+    lines.push('Target is out of reach under these limits.');
+  }
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

@@ -3,8 +3,8 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { convertCurrency } from '@/tools/shared/convert-currency';
+import { formatResultSummary } from './calculation';
 import { CURRENCY_CONVERSION_UNAVAILABLE_NOTE } from '@/tools/shared/currency-rates';
 import {
   useCurrencyRates,
@@ -58,17 +58,6 @@ const LUMP_KEYS = [
 const CURRENCY_CONVERSION_NOTE =
   'Changing currency converts all budget income, expense, and one-time amounts using stored exchange rates. Recurring periods and percentage shares stay the same.';
 
-function summaryText(metadataTitle: string, result: BusinessBudgetResult, note: string): string {
-  return [
-    `${metadataTitle} | Omega Calculators`,
-    `Initial investment: ${result.initialInvestmentDisplay}`,
-    `Total income: ${result.totalIncomeDisplay} / mo`,
-    `Total expenses: ${result.totalExpensesDisplay} / mo`,
-    `Budget balance: ${result.budgetBalanceDisplay} / mo`,
-    note,
-  ].join('\n');
-}
-
 function convertBusinessBudgetMoney(
   input: BusinessBudgetInput,
   from: string,
@@ -121,14 +110,7 @@ export function BusinessBudgetCalculator({
     const initial = validateBusinessBudget(createDefaultInput());
     return initial.isValid ? initial.result : null;
   });
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
   const [conversionError, setConversionError] = React.useState<string | null>(null);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const currencyNote = ratesStatus.available
     ? CURRENCY_CONVERSION_NOTE
@@ -165,14 +147,19 @@ export function BusinessBudgetCalculator({
     const fresh = createDefaultInput();
     setInput(fresh);
     setErrors({});
-    setCopied(false);
-    setShared(false);
     setConversionError(null);
     run(fresh);
   };
 
-  const sharePayload = result ? summaryText(metadata.title, result, currencyNote) : '';
   const hasFieldErrors = Object.keys(errors).length > 0;
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary =
+    result && !hasFieldErrors
+      ? formatResultSummary(metadata.title, input, result, pageUrl)
+      : '';
 
   return (
     <section
@@ -209,52 +196,22 @@ export function BusinessBudgetCalculator({
           }}
           onReset={resetAll}
         />
-        <BusinessBudgetResults
-          result={result}
-          invalid={hasFieldErrors}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(summaryText(metadata.title, result, currencyNote)).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
+        <BusinessBudgetResults result={result} invalid={hasFieldErrors} />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
+          clearDisabled={false}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
 </div>
     </section>
   );

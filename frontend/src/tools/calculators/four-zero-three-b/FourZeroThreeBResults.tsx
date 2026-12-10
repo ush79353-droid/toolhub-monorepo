@@ -7,11 +7,6 @@ interface FourZeroThreeBResultsProps {
   result: FourZeroThreeBResult | null;
   currency: SupportedCurrency;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 function formatPercent(decimal: number): string {
@@ -22,11 +17,6 @@ export function FourZeroThreeBResults({
   result,
   currency,
   invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: FourZeroThreeBResultsProps) {
   if (!result) {
     return (

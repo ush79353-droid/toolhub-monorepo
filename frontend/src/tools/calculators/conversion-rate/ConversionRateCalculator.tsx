@@ -3,26 +3,15 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import {
   ConversionRateForm,
   emptyDraft,
   type ConversionRateDraft,
 } from './ConversionRateForm';
 import { ConversionRateResults } from './ConversionRateResults';
+import { formatResultSummary } from './calculation';
 import type { ConversionRateFieldErrors, ConversionRateResult } from './types';
 import { validateConversionRateDraft } from './validation';
-
-function summaryText(metadataTitle: string, result: ConversionRateResult): string {
-  const denom = result.mode === 'websites' ? 'Website visits' : 'Number of clicks';
-  return [
-    `${metadataTitle} | Omega Calculators`,
-    `Mode: ${result.mode === 'websites' ? 'Websites' : 'Ads, posts or links'}`,
-    `Total conversions: ${result.totalConversions}`,
-    `${denom}: ${result.totalClicksOrVisits}`,
-    `Conversion rate: ${result.rateDisplay}%`,
-  ].join('\n');
-}
 
 export function ConversionRateCalculator({
   metadata,
@@ -35,13 +24,6 @@ export function ConversionRateCalculator({
   const [errors, setErrors] = React.useState<ConversionRateFieldErrors>({});
   const [result, setResult] = React.useState<ConversionRateResult | null>(null);
   const [incomplete, setIncomplete] = React.useState(true);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = (next: ConversionRateDraft) => {
     const validation = validateConversionRateDraft(next);
@@ -56,12 +38,23 @@ export function ConversionRateCalculator({
     setErrors({});
     setResult(null);
     setIncomplete(true);
-    setCopied(false);
-    setShared(false);
   };
 
-  const sharePayload = result ? summaryText(metadata.title, result) : '';
   const hasFieldErrors = Object.keys(errors).length > 0;
+  const pageUrl =
+    typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`;
+  const summary = result
+    ? formatResultSummary(
+        metadata.title,
+        {
+          mode: result.mode,
+          totalConversions: result.totalConversions,
+          totalClicksOrVisits: result.totalClicksOrVisits,
+        },
+        result,
+        pageUrl,
+      )
+    : '';
 
   return (
     <section
@@ -95,50 +88,23 @@ export function ConversionRateCalculator({
           result={result}
           invalid={hasFieldErrors}
           incomplete={incomplete}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(summaryText(metadata.title, result)).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+        />
+      </div>
     </section>
   );
 }

@@ -12,6 +12,7 @@ import {
   type BenzodiazepineConversionResult,
   type BenzodiazepineFieldErrors,
 } from './types';
+import { formatResultSummary } from './calculation';
 import { validateBenzodiazepineConversionInput } from './validation';
 
 export function BenzodiazepineConversionCalculator({
@@ -34,6 +35,15 @@ export function BenzodiazepineConversionCalculator({
     setResult(v.result);
   };
 
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary =
+    result && Object.keys(errors).length === 0
+      ? formatResultSummary(metadata.title, result, pageUrl)
+      : '';
+
   return (
     <section
       aria-label={`${metadata.title} calculator panel`}
@@ -54,19 +64,21 @@ export function BenzodiazepineConversionCalculator({
           result={result}
           onChange={apply}
         />
-        <div className="mt-4 flex gap-2">
-          
-          
-        </div>
-        <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+        />
 </div>
     </section>
   );

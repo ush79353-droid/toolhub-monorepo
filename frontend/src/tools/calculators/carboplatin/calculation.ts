@@ -121,6 +121,37 @@ export function calculateCarboplatin(input: CarboplatinInput): CarboplatinResult
   };
 }
 
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: CarboplatinInput,
+  result: CarboplatinResult,
+  pageUrl: string,
+): string {
+  if (result.gfrMlMin == null || result.carboplatinDoseMg == null) {
+    return '';
+  }
+
+  const sexLabel = input.sex.charAt(0).toUpperCase() + input.sex.slice(1);
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Sex: ${sexLabel}`,
+    `Age: ${input.ageYearsText.trim()} years`,
+    `Weight: ${input.weightText.trim()} ${input.weightUnit}`,
+    `Serum creatinine: ${input.scrMgDlText.trim()} mg/dL`,
+    `Target AUC: ${input.targetAucText.trim()}`,
+    `GFR: ${formatGfr(result.gfrMlMin)} mL/min`,
+    `Carboplatin dose: ${formatMg(result.carboplatinDoseMg)} mg`,
+    `Maximum dose: ${formatMg(result.maximumDoseMg)} mg`,
+  ];
+
+  const url = pageUrl.trim();
+  if (url) {
+    lines.push(url);
+  }
+  return lines.join('\n');
+}
+
 /** Example fixture: male 50y, 80 kg, Cr 1.0, AUC 5 → GFR 100, dose 625 mg. */
 export const EXAMPLE_MALE = {
   sex: 'male' as const,

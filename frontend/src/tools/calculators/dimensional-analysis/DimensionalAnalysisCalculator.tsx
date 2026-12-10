@@ -4,15 +4,14 @@
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { getQuantity, getUnit } from './catalog';
 import {
   compareValues,
   convertWithinQuantity,
+  formatResultSummary,
   formatValue,
-  shareCompareText,
-  shareConvertText,
   type CompareResult,
+  type DimensionalAnalysisSummary,
 } from './calculation';
 import { formatDimension } from './dimensions';
 import {
@@ -34,14 +33,9 @@ export function DimensionalAnalysisCalculator({
   const [draft, setDraft] = React.useState<DimensionalDraft>(emptyDraft);
   const [errors, setErrors] = React.useState<FieldErrors>({});
   const [lines, setLines] = React.useState<string[] | null>(null);
-  const [payload, setPayload] = React.useState('');
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
+  const [summarySource, setSummarySource] = React.useState<DimensionalAnalysisSummary | null>(
+    null,
+  );
 
   const evaluate = (next: DimensionalDraft) => {
     setDraft(next);
@@ -49,7 +43,7 @@ export function DimensionalAnalysisCalculator({
     if (!quantity) {
       setErrors({ quantity: 'Select a physical quantity.' });
       setLines(null);
-      setPayload('');
+      setSummarySource(null);
       return;
     }
 
@@ -59,7 +53,7 @@ export function DimensionalAnalysisCalculator({
       if (p1.blank || p2.blank) {
         setErrors({});
         setLines(null);
-        setPayload('');
+        setSummarySource(null);
         return;
       }
       if (p1.incomplete || p2.incomplete) {
@@ -80,7 +74,7 @@ export function DimensionalAnalysisCalculator({
       if (Object.keys(nextErrors).length > 0 || p1.value == null || p2.value == null) {
         setErrors(nextErrors);
         setLines(null);
-        setPayload('');
+        setSummarySource(null);
         return;
       }
 
@@ -94,7 +88,7 @@ export function DimensionalAnalysisCalculator({
       if (!result.ok) {
         setErrors({ value1: result.error });
         setLines(null);
-        setPayload('');
+        setSummarySource(null);
         return;
       }
 
@@ -113,7 +107,7 @@ export function DimensionalAnalysisCalculator({
         `Difference: ${formatValue(result.differenceSi)} ${result.quantity.siSymbol}`,
         cmp,
       ]);
-      setPayload(shareCompareText(result));
+      setSummarySource({ kind: 'compare', data: result });
       return;
     }
 
@@ -122,7 +116,7 @@ export function DimensionalAnalysisCalculator({
     if (parsed.blank) {
       setErrors({});
       setLines(null);
-      setPayload('');
+      setSummarySource(null);
       return;
     }
     if (parsed.incomplete) {
@@ -132,14 +126,14 @@ export function DimensionalAnalysisCalculator({
     if (parsed.value == null) {
       setErrors({ value: parsed.error ?? 'Enter a valid finite number.' });
       setLines(null);
-      setPayload('');
+      setSummarySource(null);
       return;
     }
     const tempErr = validateTemperatureAbsolute(next.quantityId, parsed.value, next.fromId);
     if (tempErr) {
       setErrors({ value: tempErr });
       setLines(null);
-      setPayload('');
+      setSummarySource(null);
       return;
     }
 
@@ -147,7 +141,7 @@ export function DimensionalAnalysisCalculator({
     if (!converted.ok) {
       setErrors({ value: converted.error });
       setLines(null);
-      setPayload('');
+      setSummarySource(null);
       return;
     }
 
@@ -160,15 +154,14 @@ export function DimensionalAnalysisCalculator({
       `Original: ${formatValue(parsed.value)} ${from.symbol}`,
       `Converted: ${formatValue(converted.value)} ${to.symbol}`,
     ]);
-    setPayload(
-      shareConvertText({
-        quantity,
-        value: parsed.value,
-        from,
-        to,
-        result: converted.value,
-      }),
-    );
+    setSummarySource({
+      kind: 'convert',
+      quantity,
+      value: parsed.value,
+      from,
+      to,
+      result: converted.value,
+    });
   };
 
   const clearFields = () => {
@@ -180,19 +173,19 @@ export function DimensionalAnalysisCalculator({
     });
     setErrors({});
     setLines(null);
-    setPayload('');
-    setCopied(false);
-    setShared(false);
+    setSummarySource(null);
   };
 
   const reload = () => {
     setDraft(emptyDraft());
     setErrors({});
     setLines(null);
-    setPayload('');
-    setCopied(false);
-    setShared(false);
+    setSummarySource(null);
   };
+
+  const pageUrl =
+    typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, summarySource, pageUrl);
 
   return (
     <section
@@ -229,60 +222,15 @@ export function DimensionalAnalysisCalculator({
                 ? 'Enter both values to compare measurements of the same physical quantity.'
                 : 'Enter a value and choose From / To units to convert.'
             }
-            copied={copied}
-            shared={shared}
-            canShare={canShare && Boolean(payload)}
-            onCopy={() => {
-              if (!payload) return;
-              const text =
-                typeof window !== 'undefined'
-                  ? `${payload}\n\nExplore: ${window.location.href}`
-                  : payload;
-              void copyTextToClipboard(text).then((ok) => {
-                if (!ok) return;
-                setCopied(true);
-                window.setTimeout(() => setCopied(false), 2000);
-              });
-            }}
-            onShare={() => {
-              if (!payload) return;
-              const text =
-                typeof window !== 'undefined'
-                  ? `${payload}\n\nExplore: ${window.location.href}`
-                  : payload;
-              if (typeof navigator.share === 'function') {
-                void navigator
-                  .share({
-                    title: metadata.title,
-                    text,
-                    url: typeof window !== 'undefined' ? window.location.href : undefined,
-                  })
-                  .then(() => {
-                    setShared(true);
-                    window.setTimeout(() => setShared(false), 2000);
-                  })
-                  .catch(() => {
-                    void copyTextToClipboard(text).then((ok) => {
-                      if (!ok) return;
-                      setCopied(true);
-                      window.setTimeout(() => setCopied(false), 2000);
-                    });
-                  });
-                return;
-              }
-              void copyTextToClipboard(text).then((ok) => {
-                if (!ok) return;
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              });
-            }}
           />
         </DimensionalAnalysisForm>
 
         <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareUrl={pageUrl}
           shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
           onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
           clearDisabled={false}

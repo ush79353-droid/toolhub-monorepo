@@ -6,22 +6,9 @@ import type { CubicMeterResult } from './types';
 interface CubicMeterResultsProps {
   result: CubicMeterResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-export function CubicMeterResults({
-  result,
-  invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: CubicMeterResultsProps) {
+export function CubicMeterResults({ result, invalid }: CubicMeterResultsProps) {
   if (invalid) {
     return (
       <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">

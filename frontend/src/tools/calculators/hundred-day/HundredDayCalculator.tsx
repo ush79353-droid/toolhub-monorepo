@@ -118,6 +118,8 @@ export function HundredDayCalculator({
               : '/tools/' + metadata.slug
           }
           shareTitle={metadata.title}
+          shareText={summary}
+          copyText={summary}
           onReload={() => {
             const fresh = createDefaultHundredDayInput(todayIso());
             setInput(fresh);

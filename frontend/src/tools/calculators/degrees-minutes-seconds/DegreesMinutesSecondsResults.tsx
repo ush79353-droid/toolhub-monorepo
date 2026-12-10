@@ -5,21 +5,11 @@ import type { DegreesMinutesSecondsResult } from './types';
 interface DegreesMinutesSecondsResultsProps {
   result: DegreesMinutesSecondsResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function DegreesMinutesSecondsResults({
   result,
   invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: DegreesMinutesSecondsResultsProps) {
   if (invalid) {
     return (
@@ -58,7 +48,6 @@ export function DegreesMinutesSecondsResults({
           </div>
         </div>
       </div>
-
-</div>
+    </div>
   );
 }

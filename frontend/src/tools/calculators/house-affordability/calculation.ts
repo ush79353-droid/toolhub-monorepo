@@ -1,5 +1,6 @@
 import {
   getCurrencyFractionDigits,
+  getCurrencySymbol,
   type SupportedCurrency,
 } from '@/tools/shared/currency';
 import type {
@@ -7,7 +8,9 @@ import type {
   CostMode,
   DownPaymentMode,
   DtiProfile,
+  FixedBudgetInput,
   FixedBudgetResult,
+  IncomeBasedInput,
   IncomeBasedResult,
 } from './types';
 import { DTI_PROFILE_RATIOS } from './types';
@@ -651,4 +654,133 @@ export function solveFixedBudgetAffordability(
       formattedBudgetDifference: formatHouseMoney(budgetDifference, currency),
     },
   };
+}
+
+function parseInputAmount(raw: string): number | null {
+  const n = Number(String(raw).replace(/,/g, '').trim());
+  return Number.isFinite(n) ? n : null;
+}
+
+function moneyLabel(raw: string, currency: SupportedCurrency): string {
+  const n = parseInputAmount(raw);
+  if (n === null) return raw.trim();
+  const sym = getCurrencySymbol(currency);
+  return `${sym}${formatHouseMoney(n, currency)}`;
+}
+
+function downPaymentLabel(
+  mode: DownPaymentMode,
+  value: string,
+  currency: SupportedCurrency,
+): string {
+  if (mode === 'percentage') {
+    const n = parseInputAmount(value);
+    return n !== null ? `${n}%` : `${value.trim()}%`;
+  }
+  return moneyLabel(value, currency);
+}
+
+function dtiProfileLabel(input: IncomeBasedInput): string {
+  if (input.dtiProfile === 'custom') {
+    const front = input.customFrontEndDti.trim();
+    const back = input.customBackEndDti.trim();
+    return `Custom (${front}% front / ${back}% back)`;
+  }
+  const labels: Record<Exclude<DtiProfile, 'custom'>, string> = {
+    conventional: 'Conventional (28/36)',
+    fha: 'FHA-style (31/43)',
+    va: 'VA-style (41%)',
+  };
+  return labels[input.dtiProfile];
+}
+
+function appendIncomeSummaryLines(
+  lines: string[],
+  input: IncomeBasedInput,
+  result: IncomeBasedResult,
+): void {
+  const sym = getCurrencySymbol(result.currency);
+  const money = (f: string) => `${sym}${f}`;
+
+  lines.push('— Income-based estimator —');
+  lines.push(`Annual household income: ${moneyLabel(input.annualHouseholdIncome, input.currency)}`);
+  lines.push(`Mortgage term: ${input.mortgageTermYears.trim()} years`);
+  lines.push(`Interest rate: ${input.annualInterestRate.trim()}% annual`);
+  lines.push(
+    `Monthly debt payments: ${moneyLabel(input.monthlyDebtPayments, input.currency)}`,
+  );
+  lines.push(
+    `Down payment: ${downPaymentLabel(input.downPaymentMode, input.downPaymentValue, input.currency)}`,
+  );
+  lines.push(`DTI profile: ${dtiProfileLabel(input)}`);
+  lines.push(`Estimated max house price: ${money(result.formattedHousePrice)}`);
+  lines.push(`Mortgage amount: ${money(result.formattedLoanAmount)}`);
+  lines.push(`Down payment: ${money(result.formattedDownPayment)}`);
+  lines.push(`Total housing payment: ${money(result.formattedTotalHousing)}/mo`);
+  lines.push(`Front-end DTI: ${result.frontEndDti.toFixed(2)}%`);
+  lines.push(`Back-end DTI: ${result.backEndDti.toFixed(2)}%`);
+}
+
+function appendFixedBudgetSummaryLines(
+  lines: string[],
+  input: FixedBudgetInput,
+  result: FixedBudgetResult,
+): void {
+  const sym = getCurrencySymbol(result.currency);
+  const money = (f: string) => `${sym}${f}`;
+
+  lines.push('— Fixed monthly budget estimator —');
+  lines.push(
+    `Monthly housing budget: ${moneyLabel(input.monthlyHousingBudget, input.currency)}/mo`,
+  );
+  lines.push(`Mortgage term: ${input.mortgageTermYears.trim()} years`);
+  lines.push(`Interest rate: ${input.annualInterestRate.trim()}% annual`);
+  lines.push(
+    `Down payment: ${downPaymentLabel(input.downPaymentMode, input.downPaymentValue, input.currency)}`,
+  );
+  lines.push(
+    `Budget includes taxes & fees: ${input.includeTaxesAndFees ? 'Yes' : 'No'}`,
+  );
+  lines.push(`Estimated max house price: ${money(result.formattedHousePrice)}`);
+  lines.push(`Mortgage amount: ${money(result.formattedLoanAmount)}`);
+  lines.push(`Down payment: ${money(result.formattedDownPayment)}`);
+  lines.push(
+    `Total monthly housing costs: ${money(result.formattedTotalHousing)}/mo`,
+  );
+  lines.push(`Monthly budget: ${money(result.formattedBudget)}/mo`);
+}
+
+export type HouseAffordabilitySummaryParts = {
+  income?: { input: IncomeBasedInput; result: IncomeBasedResult };
+  budget?: { input: FixedBudgetInput; result: FixedBudgetResult };
+};
+
+export function formatResultSummary(
+  title: string,
+  parts: HouseAffordabilitySummaryParts,
+  pageUrl?: string,
+): string {
+  if (!parts.income && !parts.budget) return '';
+
+  const lines = [`${title} | Omega Calculators`, ''];
+
+  if (parts.income) {
+    appendIncomeSummaryLines(lines, parts.income.input, parts.income.result);
+  }
+  if (parts.budget) {
+    if (parts.income) lines.push('');
+    appendFixedBudgetSummaryLines(
+      lines,
+      parts.budget.input,
+      parts.budget.result,
+    );
+  }
+
+  const url = pageUrl?.trim();
+  if (url) {
+    lines.push('');
+    lines.push(url);
+  }
+
+  return lines.join('\n');
 }

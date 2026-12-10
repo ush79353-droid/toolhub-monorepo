@@ -15,21 +15,11 @@ const REFERENCE_ROWS = [
 interface AcresToSquareMilesResultsProps {
   result: AcresToSquareMilesResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function AcresToSquareMilesResults({
   result,
   invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: AcresToSquareMilesResultsProps) {
   if (invalid) {
     return (
@@ -85,7 +75,6 @@ export function AcresToSquareMilesResults({
           </tbody>
         </table>
       </div>
-
-</div>
+    </div>
   );
 }

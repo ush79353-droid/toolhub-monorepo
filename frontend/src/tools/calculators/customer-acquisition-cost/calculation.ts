@@ -32,3 +32,25 @@ export function calculateCustomerAcquisitionCost(
     shareCac: formatCurrencyValue(cac, currency),
   };
 }
+
+/** Multi-line copy/share summary for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: CustomerAcquisitionCostResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Cost of marketing: ${formatCurrencyValue(result.costOfMarketing, result.currency)}`,
+    `Cost of sales: ${formatCurrencyValue(result.costOfSales, result.currency)}`,
+    `Number of new customers: ${result.newCustomers.toLocaleString('en-US')}`,
+    `Customer acquisition cost (CAC): ${result.shareCac} per customer`,
+  ];
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}

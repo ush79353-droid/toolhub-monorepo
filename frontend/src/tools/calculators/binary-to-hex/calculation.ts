@@ -138,3 +138,39 @@ export function formatBinaryGrouped(binary: string): string {
   }
   return parts.join(' ');
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  forward: BinaryConversionResult | null,
+  reverse: HexToBinaryResult | null,
+  pageUrl?: string,
+): string {
+  if (!forward && !reverse) {
+    return '';
+  }
+
+  const lines = [`${toolTitle} | Omega Calculators`];
+
+  if (forward) {
+    lines.push(`Binary (Base 2): ${forward.binaryNormalized}`);
+    lines.push(`Hexadecimal (Base 16): ${forward.hexadecimal}`);
+    lines.push(`Decimal (Base 10): ${forward.decimal}`);
+    lines.push(`Octal (Base 8): ${forward.octal}`);
+  }
+
+  if (reverse) {
+    if (forward) {
+      lines.push('');
+    }
+    lines.push(`Hexadecimal (Base 16): ${reverse.hexadecimalNormalized}`);
+    lines.push(`Binary result: ${reverse.binary}`);
+  }
+
+  const url = pageUrl?.trim();
+  if (url) {
+    lines.push(url);
+  }
+
+  return lines.join('\n');
+}

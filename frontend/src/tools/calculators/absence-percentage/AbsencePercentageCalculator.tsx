@@ -3,8 +3,7 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { buildAbsencePercentageResult } from './calculation';
+import { buildAbsencePercentageResult, formatResultSummary } from './calculation';
 import {
   AbsencePercentageForm,
   emptyDraft,
@@ -13,18 +12,6 @@ import {
 import { AbsencePercentageResults } from './AbsencePercentageResults';
 import type { AbsencePercentageFieldErrors, AbsencePercentageResult } from './types';
 import { validateAbsencePercentageDraft } from './validation';
-
-function summaryText(result: AbsencePercentageResult): string {
-  return [
-    'Absence Percentage Calculator',
-    'Omega Calculators',
-    '',
-    `Total employees: ${result.totalEmployees}`,
-    `Total workdays: ${result.totalWorkdays}`,
-    `Total days absent: ${result.totalDaysAbsent}`,
-    `Absenteeism rate: ${result.rateDisplay}`,
-  ].join('\n');
-}
 
 export function AbsencePercentageCalculator({
   metadata,
@@ -37,12 +24,12 @@ export function AbsencePercentageCalculator({
   const [errors, setErrors] = React.useState<AbsencePercentageFieldErrors>({});
   const [result, setResult] = React.useState<AbsencePercentageResult | null>(null);
   const [incomplete, setIncomplete] = React.useState(true);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
 
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
+  const resetCalculator = React.useCallback(() => {
+    setDraft(emptyDraft());
+    setErrors({});
+    setResult(null);
+    setIncomplete(true);
   }, []);
 
   const evaluate = React.useCallback((next: AbsencePercentageDraft) => {
@@ -61,8 +48,13 @@ export function AbsencePercentageCalculator({
   }, []);
 
   const rateDisplay = result?.rateDisplay.replace(/%$/, '') ?? '';
-  const sharePayload = result ? summaryText(result) : '';
   const hasFieldErrors = Object.keys(errors).length > 0;
+
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = result ? formatResultSummary(metadata.title, result, pageUrl) : '';
 
   return (
     <section
@@ -90,71 +82,26 @@ export function AbsencePercentageCalculator({
             event.preventDefault();
             evaluate(draft);
           }}
-          onReload={() => {
-            setDraft(emptyDraft());
-            setErrors({});
-            setResult(null);
-            setIncomplete(true);
-            setCopied(false);
-            setShared(false);
-          }}
-          onReset={() => {
-            setDraft(emptyDraft());
-            setErrors({});
-            setResult(null);
-            setIncomplete(true);
-            setCopied(false);
-            setShared(false);
-          }}
+          onReload={resetCalculator}
+          onReset={resetCalculator}
         />
         <AbsencePercentageResults
           result={result}
           invalid={hasFieldErrors}
           incomplete={incomplete}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(summaryText(result)).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          shareText={summary}
+          copyText={summary}
+          onReload={resetCalculator}
+          onClear={resetCalculator}
+          clearDisabled={false}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+        />
+      </div>
     </section>
   );
 }

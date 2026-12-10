@@ -4,6 +4,7 @@
 import {
   fatGramsFromKcalAndShare,
   calculateFatIntake,
+  formatResultSummary,
   SATURATED_FAT_MAX_SHARE_PERCENT,
   FAT_SHARE_PERCENTS,
 } from './calculation';
@@ -82,6 +83,24 @@ assert(
     caloriesText: '-5',
   });
   assert(v.errors.caloriesText != null, 'negative calories');
+}
+
+assert(
+  formatResultSummary('Fat Intake Calculator', createDefaultInput(), null, '') === '',
+  'null result summary',
+);
+{
+  const input = createDefaultInput();
+  const r = calculateFatIntake(input);
+  assert(formatResultSummary('Fat Intake Calculator', input, r, '') === '', 'empty default summary');
+}
+{
+  const input = { ...createDefaultInput(), caloriesText: '2000' };
+  const r = calculateFatIntake(input);
+  const s = formatResultSummary('Fat Intake Calculator', input, r, 'https://example.com/tools/fat-intake-calculator');
+  assert(s.startsWith('Fat Intake Calculator | Omega Calculators\n'), 'summary title line');
+  assert(s.includes('Calories: 2000 kcal/day'), 'summary calories input');
+  assert(s.includes('Energy base: 2,000 kcal/day'), 'summary energy base');
 }
 
 console.log('fat-intake calculation.test.ts: ok');

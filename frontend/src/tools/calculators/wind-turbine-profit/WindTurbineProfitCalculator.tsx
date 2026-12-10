@@ -80,6 +80,7 @@ export function WindTurbineProfitCalculator({
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareText={summary}
+          copyText={summary}
           onReload={() => apply(createEmptyInput())}
         />
       </div>

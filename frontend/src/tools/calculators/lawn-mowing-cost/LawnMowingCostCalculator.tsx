@@ -77,6 +77,7 @@ export function LawnMowingCostCalculator({
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareText={summary}
+          copyText={summary}
           onReset={() => apply(createEmptyInput())}
         />
       </div>

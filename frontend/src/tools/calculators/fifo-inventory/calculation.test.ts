@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { calculateFifoCogs, calculateFifoInventory } from './calculation';
+import { calculateFifoCogs, calculateFifoInventory, formatResultSummary } from './calculation';
 import { createDefaultInput } from './types';
 import { validateFifoInventory } from './validation';
 
@@ -76,6 +76,28 @@ import { validateFifoInventory } from './validation';
   });
   assert.equal(v.isValid, true);
   assert.equal(v.result!.fifoCogs, 8_000);
+}
+
+// formatResultSummary
+{
+  assert.equal(formatResultSummary('FIFO Inventory Calculator', null, 'https://example.com'), '');
+  const result = calculateFifoInventory({
+    batch1Price: 50,
+    batch1Qty: 100,
+    batch2Price: 60,
+    batch2Qty: 100,
+    unitsSold: 150,
+    sellingPrice: 80,
+    currency: 'PKR',
+  });
+  const summary = formatResultSummary(
+    'FIFO Inventory Calculator',
+    result,
+    '/tools/fifo-inventory-calculator',
+  );
+  assert.equal(summary.split('\n')[0], 'FIFO Inventory Calculator | Omega Calculators');
+  assert.ok(summary.includes('Revenues: PKR'));
+  assert.ok(summary.includes('FIFO COGS: PKR'));
 }
 
 console.log('fifo-inventory calculation.test.ts: ok');

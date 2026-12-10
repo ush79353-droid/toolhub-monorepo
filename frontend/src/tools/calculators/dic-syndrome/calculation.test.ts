@@ -1,7 +1,12 @@
 /**
  * Run: npx tsx calculation.test.ts
  */
-import { calculateDicSyndrome, computeIsthDicScore, OVERT_DIC_THRESHOLD } from './calculation';
+import {
+  calculateDicSyndrome,
+  computeIsthDicScore,
+  formatResultSummary,
+  OVERT_DIC_THRESHOLD,
+} from './calculation';
 import { createDefaultInput } from './types';
 
 function assert(cond: unknown, msg: string): asserts cond {
@@ -34,6 +39,19 @@ function assert(cond: unknown, msg: string): asserts cond {
   assert(r.score === 5, '1+2+1+1 = 5 overt');
   assert(r.meetsOvertThreshold, 'meets threshold at 5');
   assert(r.score >= OVERT_DIC_THRESHOLD, 'threshold constant');
+}
+
+{
+  assert(formatResultSummary('DIC Syndrome Calculator', createDefaultInput(), null, '') === '', 'null result');
+  const r = calculateDicSyndrome(createDefaultInput());
+  const summary = formatResultSummary(
+    'DIC Syndrome Calculator',
+    createDefaultInput(),
+    r,
+    'https://example.com/tools/dic-syndrome-calculator',
+  );
+  assert(summary.startsWith('DIC Syndrome Calculator | Omega Calculators'), 'summary title');
+  assert(summary.includes('Result: 0'), 'summary score');
 }
 
 console.log('dic-syndrome calculation.test.ts: ok');

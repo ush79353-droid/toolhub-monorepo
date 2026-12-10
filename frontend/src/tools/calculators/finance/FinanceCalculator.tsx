@@ -1,12 +1,9 @@
 'use client';
 
 import * as React from 'react';
-import { Share2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { shareFinanceText } from './calculation';
+import { formatResultSummary } from './calculation';
 import { FinanceForm } from './FinanceForm';
 import {
   createBlankInput,
@@ -42,13 +39,6 @@ export function FinanceCalculator({
   const [input, setInput] = React.useState(boot.input);
   const [errors, setErrors] = React.useState(boot.errors);
   const [result, setResult] = React.useState(boot.result);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const handleCalculate = () => {
     const validation = validateFinanceInput(input);
@@ -76,25 +66,11 @@ export function FinanceCalculator({
     setResult(validation.isValid ? validation.result : null);
   };
 
-  const summary = result ? shareFinanceText(result) : '';
-
-  const handleShare = async () => {
-    if (!summary) return;
-    if (canShare) {
-      try {
-        await navigator.share({ title: metadata.title, text: summary });
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2000);
-        return;
-      } catch {
-        // fall through
-      }
-    }
-    if (await copyTextToClipboard(summary)) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    }
-  };
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, result, pageUrl);
 
   return (
     <section
@@ -107,7 +83,7 @@ export function FinanceCalculator({
         <div>
           <h2 className="text-[15px] font-semibold text-accent">Calculator</h2>
           <p className="text-xs font-normal text-muted-foreground">
- Time value of money; solve for FV, PMT, I/Y, N, or PV
+            Time value of money; solve for FV, PMT, I/Y, N, or PV
           </p>
         </div>
         {headerActions ? <div className="ml-auto flex shrink-0 items-center justify-end gap-2">{headerActions}</div> : null}
@@ -131,14 +107,14 @@ export function FinanceCalculator({
           }}
         />
         <CalculatorActionsBar
-          toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
-          shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}
+          toolSlug={metadata.slug}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          copyText={summary}
+          shareText={summary}
           onReload={handleClear}
           onClear={handleClear}
           clearDisabled={false}
         />
-
       </div>
     </section>
   );

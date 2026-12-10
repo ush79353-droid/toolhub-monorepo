@@ -47,3 +47,25 @@ export function calculateCustomerRetention(
     attritionDisplay: formatPercent(attritionRatePercent),
   };
 }
+
+function formatCount(value: number): string {
+  return new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 }).format(value);
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: CustomerRetentionResult | null,
+  pageUrl: string,
+): string {
+  if (!result) return '';
+  return [
+    `${toolTitle} | Omega Calculators`,
+    `Existing customers: ${formatCount(result.existingCustomers)}`,
+    `New customers: ${formatCount(result.newCustomers)}`,
+    `Total customers: ${formatCount(result.totalCustomers)}`,
+    `Attrition rate: ${result.attritionDisplay}%`,
+    `Customer retention rate: ${result.retentionDisplay}%`,
+    pageUrl,
+  ].join('\n');
+}

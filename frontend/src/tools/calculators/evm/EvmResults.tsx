@@ -8,11 +8,6 @@ interface EvmResultsProps {
   result: EvmResult | null;
   invalid: boolean;
   incomplete: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 function formatIndex(value: number | null): string {
@@ -23,16 +18,7 @@ function formatIndex(value: number | null): string {
   }).format(value);
 }
 
-export function EvmResults({
-  result,
-  invalid,
-  incomplete,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: EvmResultsProps) {
+export function EvmResults({ result, invalid, incomplete }: EvmResultsProps) {
   return (
     <section
       aria-labelledby="evm-report-heading"
@@ -48,7 +34,7 @@ export function EvmResults({
         </p>
       ) : incomplete || !result ? (
         <p className="text-sm text-muted-foreground">
- No task information yet; try adding some values!
+          No task information yet; try adding some values!
         </p>
       ) : (
         <>
@@ -91,8 +77,7 @@ export function EvmResults({
               : ''}{' '}
             {CURRENCY_DENOMINATION_NOTE}
           </p>
-
-</>
+        </>
       )}
     </section>
   );

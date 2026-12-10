@@ -195,3 +195,61 @@ export function calculateGastricSleeveWeightLoss(
     ready: true,
   };
 }
+
+function formatKgSummary(value: number | null): string {
+  if (value == null || !Number.isFinite(value)) return '—';
+  return value.toLocaleString('en-US', {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: GastricSleeveWeightLossInput,
+  result: GastricSleeveWeightLossResult | null,
+  pageUrl: string,
+): string {
+  if (!result?.ready) return '';
+
+  const lines = [`${toolTitle} | Omega Calculators`];
+
+  if (input.heightText.trim()) {
+    lines.push(`Height: ${input.heightText.trim()} ${input.heightUnit}`);
+  }
+  if (input.weightText.trim()) {
+    lines.push(`Weight: ${input.weightText.trim()} ${input.weightUnit}`);
+  }
+  if (result.formattedBmi) {
+    lines.push(`BMI: ${result.formattedBmi} kg/m²`);
+  }
+  if (input.surgeryType === 'gastric_sleeve') {
+    lines.push('Surgery type: Gastric sleeve');
+  }
+
+  lines.push('');
+  lines.push(
+    `Estimated weight at ${result.followUpHorizonLabel}: ${formatKgSummary(result.predictedWeightKg)} kg`,
+  );
+  lines.push(
+    `Estimated loss (${result.metricLabel}): ${formatKgSummary(result.estimatedLossKg)} kg`,
+  );
+  lines.push(
+    `Population %EWL applied: ${
+      result.percentEwlApplied != null ? result.percentEwlApplied.toFixed(1) : '—'
+    } %`,
+  );
+  lines.push(
+    `Excess weight (vs BMI 25): ${formatKgSummary(result.excessWeightKg)} kg`,
+  );
+  lines.push(
+    `Implied %TWL (teaching): ${
+      result.percentTwlImplied != null ? result.percentTwlImplied.toFixed(1) : '—'
+    } %`,
+  );
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+  return lines.join('\n');
+}

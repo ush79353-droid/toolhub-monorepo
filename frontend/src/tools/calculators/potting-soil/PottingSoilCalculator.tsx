@@ -81,6 +81,7 @@ export function PottingSoilCalculator({
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareText={summary}
+          copyText={summary}
           onReset={() => apply(createEmptyInput())}
         />
       </div>

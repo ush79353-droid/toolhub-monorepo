@@ -3,6 +3,7 @@
  */
 import {
   calculateCarbohydrateCalculator,
+  formatResultSummary,
   resolveHeightWeightCmKg,
 } from './calculation';
 import { createDefaultInput } from './types';
@@ -32,6 +33,15 @@ function assert(cond: unknown, msg: string): asserts cond {
     ageYearsText: '17',
   });
   assert(v.errors.ageYearsText != null, 'age boundary');
+}
+
+{
+  const input = { ...createDefaultInput(), isSubmitted: true };
+  const r = calculateCarbohydrateCalculator(input);
+  const summary = formatResultSummary('Carbohydrate Calculator', input, r, 'https://example.com/tools/x');
+  assert(summary.includes('Maintenance:'), 'summary maintenance');
+  assert(summary.split('\n')[0].includes('Omega Calculators'), 'summary header');
+  assert(formatResultSummary('T', createDefaultInput(), r, '') === '', 'not submitted');
 }
 
 console.log('carbohydrate-calculator calculation.test.ts: ok');

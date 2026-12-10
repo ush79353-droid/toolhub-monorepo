@@ -3,7 +3,7 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
+import { formatResultSummary } from './calculation';
 import { DriForm } from './DriForm';
 import {
   createDefaultInput,
@@ -56,7 +56,8 @@ export function DriCalculator({
   const pageUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}/tools/${metadata.slug}`
-      : '/tools/' + metadata.slug;
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, input, result, pageUrl);
 
   return (
     <section
@@ -72,8 +73,10 @@ export function DriCalculator({
         <DriForm input={input} errors={errors} result={result} onChange={apply} />
         <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareUrl={typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`}
           shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={reload}
           onClear={reload}
           clearDisabled={false}

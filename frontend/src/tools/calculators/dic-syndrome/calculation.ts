@@ -17,6 +17,19 @@ import type {
   PlateletBand,
   PtProlongationBand,
 } from './types';
+import {
+  FIBRIN_MARKER_OPTIONS,
+  FIBRINOGEN_OPTIONS,
+  PLATELET_OPTIONS,
+  PT_PROLONGATION_OPTIONS,
+} from './types';
+
+function optionLabel<T extends string>(
+  options: readonly { value: T; label: string }[],
+  value: T,
+): string {
+  return options.find((o) => o.value === value)?.label ?? value;
+}
 
 export const OVERT_DIC_THRESHOLD = 5;
 
@@ -104,4 +117,30 @@ export function calculateDicSyndrome(input: DicSyndromeInput): DicSyndromeResult
     disclaimer: DISCLAIMER,
     sourceNote: SOURCE_NOTE,
   };
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: DicSyndromeInput,
+  result: DicSyndromeResult | null,
+  pageUrl: string,
+): string {
+  if (!result) return '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Platelet count: ${optionLabel(PLATELET_OPTIONS, input.platelets)}`,
+    `Fibrin markers increase: ${optionLabel(FIBRIN_MARKER_OPTIONS, input.fibrinMarkers)}`,
+    `Prothrombin time (prolongation above control): ${optionLabel(
+      PT_PROLONGATION_OPTIONS,
+      input.ptProlongation,
+    )}`,
+    `Fibrinogen level: ${optionLabel(FIBRINOGEN_OPTIONS, input.fibrinogen)}`,
+    `Result: ${result.formattedScore}`,
+    result.interpretation,
+  ];
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+  return lines.join('\n');
 }

@@ -6,6 +6,7 @@ import {
   calvertDoseMg,
   calculateCarboplatin,
   EXAMPLE_MALE,
+  formatResultSummary,
   GFR_CAP_ML_MIN,
 } from './calculation';
 import { createDefaultInput } from './types';
@@ -65,6 +66,21 @@ function assert(cond: unknown, msg: string): asserts cond {
 {
   const v = validateCarboplatinInput(createDefaultInput());
   assert(v.result != null && v.result.gfrMlMin == null, 'blank');
+  assert(formatResultSummary('Carboplatin Calculator', createDefaultInput(), v.result!, '') === '', 'empty summary');
+}
+
+{
+  const input = {
+    ...createDefaultInput(),
+    ageYearsText: '50',
+    weightText: '80',
+    scrMgDlText: '1',
+    targetAucText: '5',
+  };
+  const r = calculateCarboplatin(input);
+  const summary = formatResultSummary('Carboplatin Calculator', input, r, 'https://example.com/tools/carboplatin-calculator');
+  assert(summary.startsWith('Carboplatin Calculator | Omega Calculators'), 'summary header');
+  assert(summary.includes('GFR: 100'), 'summary gfr');
 }
 
 console.log('carboplatin calculation.test.ts: ok');

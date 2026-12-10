@@ -1,8 +1,9 @@
 import {
   getCurrencyFractionDigits,
+  getCurrencySymbol,
   type SupportedCurrency,
 } from '@/tools/shared/currency';
-import type { TermUnit } from './types';
+import type { BoatLoanInput, BoatLoanResult, TermUnit } from './types';
 
 export function formatBoatLoanMoney(
   amount: number,
@@ -65,4 +66,37 @@ export function calculateTotalInterest(input: {
   }
   const interest = monthlyPayment * paymentCount - principal;
   return Number.isFinite(interest) ? interest : null;
+}
+
+/** Multi-line copy/share payload for CalculatorActionsBar. */
+export function buildBoatLoanSummaryText(
+  title: string,
+  input: BoatLoanInput,
+  result: BoatLoanResult,
+  pageUrl?: string,
+): string {
+  const loanSymbol = getCurrencySymbol(input.loanCurrency);
+  const paymentSymbol = getCurrencySymbol(result.monthlyPaymentCurrency);
+  const interestSymbol = getCurrencySymbol(result.totalInterestCurrency);
+
+  const parsedAmount = Number(String(input.loanAmount).trim().replace(/,/g, ''));
+  const loanAmountLabel = Number.isFinite(parsedAmount)
+    ? `${loanSymbol}${formatBoatLoanMoney(parsedAmount, input.loanCurrency)}`
+    : `${loanSymbol}${input.loanAmount || '0'}`;
+
+  const termUnitLabel = input.termUnit === 'yrs' ? 'years' : 'months';
+
+  const lines = [
+    `${title} | Omega Calculators`,
+    `Loan amount: ${loanAmountLabel}`,
+    `Loan term: ${input.loanTerm} ${termUnitLabel} (${result.paymentCount} monthly payments)`,
+    `Annual interest rate: ${input.annualInterestRatePercent}%`,
+    `Monthly payment: ${paymentSymbol}${result.formattedMonthlyPayment}`,
+    `Total interest paid: ${interestSymbol}${result.formattedTotalInterest}`,
+  ];
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

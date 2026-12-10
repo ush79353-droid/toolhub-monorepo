@@ -5,7 +5,7 @@ import {
   dbmToWatts,
   formatPower,
   milliwattsToDbm,
-  shareResultText,
+  formatResultSummary,
   wattsToDbm,
 } from './calculation';
 import { parseDbmInput, validateAndConvert } from './validation';
@@ -96,18 +96,22 @@ assert.match(formatPower(1e-12), /e/i);
 assert.equal(convert('dbmToWatts', 500).ok, false);
 assert.ok(parseDbmInput('1e30', 'wattsToDbm').error);
 
-// --- share text ---
+// --- result summary ---
 {
-  const share = shareResultText({
-    mode: 'dbmToWatts',
-    inputValue: '30',
-    outputValue: '1',
-  });
-  assert.match(share, /dBm to Watts Calculator/);
-  assert.match(share, /dBm to watts/);
-  assert.match(share, /Input: 30 dBm/);
-  assert.match(share, /Result: 1 W/);
-  assert.match(share, /10\^\(\(dBm - 30\) \/ 10\)/);
+  const summary = formatResultSummary(
+    'dBm to Watts Calculator',
+    'dbmToWatts',
+    '30',
+    '1',
+    'https://example.com/tools/dbm-to-watts',
+  );
+  assert.match(summary, /dBm to Watts Calculator \| Omega Calculators/);
+  assert.match(summary, /Conversion: dBm to watts/);
+  assert.match(summary, /30 dBm/);
+  assert.match(summary, /1 W/);
+  assert.match(summary, /https:\/\/example\.com\/tools\/dbm-to-watts/);
 }
+assert.equal(formatResultSummary('Tool', 'dbmToWatts', '', '1'), '');
+assert.equal(formatResultSummary('Tool', 'dbmToWatts', '30', ''), '');
 
 console.log('dbm-to-watts calculation.test.ts: ok');

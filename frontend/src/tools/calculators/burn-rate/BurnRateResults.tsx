@@ -6,24 +6,10 @@ interface BurnRateResultsProps {
   result: BurnRateResult | null;
   invalid: boolean;
   incomplete: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-/** Compact share actions — burn rate and runway stay inline (ADR-023). */
-export function BurnRateResults({
-  result,
-  invalid,
-  incomplete,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: BurnRateResultsProps) {
+/** Prompts when inputs are missing or invalid (results live in the form). */
+export function BurnRateResults({ result, invalid, incomplete }: BurnRateResultsProps) {
   if (invalid) {
     return (
       <p className="text-sm text-muted-foreground">

@@ -153,6 +153,8 @@ export function HeliumBalloonsCalculator({
           toolSlug={metadata.slug}
           shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
           shareTitle={metadata.title}
+          shareText={summary}
+          copyText={summary}
           onReload={handleReload}
           onClear={handleClear}
           clearDisabled={inputsEqual(input, baseline)}

@@ -81,6 +81,7 @@ export function AnnealingTemperatureCalculator({
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareText={summary}
+          copyText={summary}
           onReload={() => apply(createDefaultInput())}
           onClear={() => {
             const empty = createEmptyInput();

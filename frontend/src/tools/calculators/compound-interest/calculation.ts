@@ -3,6 +3,7 @@ import {
   COMPOUNDING_OPTIONS,
   DEPOSIT_FREQUENCY_OPTIONS,
   type CompoundFrequency,
+  type CompoundInterestDraft,
   type CompoundInterestResult,
   type DepositFrequency,
   type DepositTiming,
@@ -218,4 +219,67 @@ export function calculateCompoundInterest(input: {
     formattedInterest: formatCurrencyValue(totalCompoundInterest, currency),
     formattedPrincipal: formatCurrencyValue(totalPrincipalContributed, currency),
   };
+}
+
+function compoundingLabel(value: CompoundFrequency): string {
+  return COMPOUNDING_OPTIONS.find((o) => o.value === value)?.label ?? value;
+}
+
+function depositFrequencyLabel(value: DepositFrequency): string {
+  return DEPOSIT_FREQUENCY_OPTIONS.find((o) => o.value === value)?.label ?? value;
+}
+
+function formatTermLine(draft: CompoundInterestDraft, yearsFraction: number): string {
+  const years = Number.parseInt(draft.termYears.trim(), 10);
+  const months = Number.parseInt(draft.termMonths.trim(), 10);
+  const parts: string[] = [];
+  if (Number.isFinite(years) && years > 0) {
+    parts.push(`${years} yr${years === 1 ? '' : 's'}`);
+  }
+  if (Number.isFinite(months) && months > 0) {
+    parts.push(`${months} mo${months === 1 ? '' : 's'}`);
+  }
+  if (parts.length > 0) return parts.join(', ');
+  return `${yearsFraction} years`;
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  draft: CompoundInterestDraft,
+  result: CompoundInterestResult,
+  pageUrl: string,
+): string {
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Initial balance: ${formatCurrencyValue(result.initialBalance, draft.currency)}`,
+    `Interest rate: ${draft.interestRate.trim()}% annual`,
+    `Term: ${formatTermLine(draft, result.years)}`,
+    `Compounding: ${compoundingLabel(draft.compounding)}`,
+  ];
+
+  if (draft.depositFrequency === 'never') {
+    lines.push('Additional deposits: Never');
+  } else {
+    const depositRaw = draft.depositAmount.trim().replace(/,/g, '');
+    const depositNum = Number(depositRaw);
+    const depositFmt = Number.isFinite(depositNum)
+      ? formatCurrencyValue(depositNum, draft.currency)
+      : draft.depositAmount.trim();
+    lines.push(`Additional deposits: ${depositFrequencyLabel(draft.depositFrequency)}`);
+    lines.push(
+      `Deposit amount: ${depositFmt} (${draft.depositTiming === 'beginning' ? 'beginning' : 'end'} of period)`,
+    );
+  }
+
+  lines.push(
+    `Final balance: ${result.formattedFinalBalance}`,
+    `Total compound interest: ${result.formattedInterest}`,
+    `Total contributed: ${result.formattedPrincipal}`,
+  );
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

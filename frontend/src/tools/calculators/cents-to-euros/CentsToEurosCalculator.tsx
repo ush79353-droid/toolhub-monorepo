@@ -3,8 +3,12 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { buildResultFromCents, buildResultFromEuros, defaultCents } from './calculation';
+import {
+  buildResultFromCents,
+  buildResultFromEuros,
+  defaultCents,
+  formatResultSummary,
+} from './calculation';
 import {
   CentsToEurosForm,
   defaultDraft,
@@ -14,18 +18,6 @@ import {
 import { CentsToEurosResults } from './CentsToEurosResults';
 import type { CentsEurosFieldErrors, CentsEurosResult } from './types';
 import { parseFieldInput } from './validation';
-
-function summaryText(result: CentsEurosResult): string {
-  return [
-    'Cents to Euros Calculator',
-    'Omega Calculators',
-    '',
-    `Cents: ${result.centsDisplay}`,
-    `Euros: ${result.eurosFormatted}`,
-    '',
-    result.summaryLine,
-  ].join('\n');
-}
 
 function draftFromResult(
   result: CentsEurosResult,
@@ -51,13 +43,6 @@ export function CentsToEurosCalculator({
   const [result, setResult] = React.useState<CentsEurosResult | null>(() =>
     buildResultFromCents(defaultCents())
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback((next: CentsToEurosDraft) => {
     const field = next.sourceField;
@@ -106,7 +91,11 @@ export function CentsToEurosCalculator({
     [evaluate]
   );
 
-  const sharePayload = result ? summaryText(result) : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, result, pageUrl);
 
   return (
     <section
@@ -135,65 +124,32 @@ export function CentsToEurosCalculator({
             setDraft(defaultDraft());
             setErrors({});
             setResult(buildResultFromCents(defaultCents()));
-            setCopied(false);
-            setShared(false);
           }}
           onReset={() => {
             setDraft(emptyDraft());
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
           onApplyExample={applyExample}
         />
         <CentsToEurosResults
           result={result}
           invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(result.summaryLine).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          copyText={summary}
+          shareText={summary}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+        />
+      </div>
     </section>
   );
 }

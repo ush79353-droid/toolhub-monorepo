@@ -217,3 +217,57 @@ export function buildGematriaBundle(
     notices: [...new Set(notices)],
   };
 }
+
+const JEWISH_MODE_LABELS: Record<JewishMode, string> = {
+  auto: 'Auto (match detected script)',
+  'jewish-english': 'English Jewish Gematria (Latin letters)',
+  'hebrew-standard': 'Hebrew Standard / Mispar Hechrechi',
+};
+
+function activeJewishResultLabel(bundle: GematriaBundle): string {
+  if (bundle.activeJewish?.system === 'hebrew-standard') {
+    return 'Jewish / Hebrew Standard (Mispar Hechrechi)';
+  }
+  if (bundle.activeJewish?.system === 'jewish-english') {
+    return 'Jewish / English Jewish Gematria';
+  }
+  return 'Jewish Gematria';
+}
+
+function bundleHasCopyableTotals(bundle: GematriaBundle): boolean {
+  return (
+    (bundle.activeJewish != null && bundle.activeJewish.countedCount > 0) ||
+    (bundle.simple != null && bundle.simple.countedCount > 0) ||
+    (bundle.english != null && bundle.english.countedCount > 0)
+  );
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  bundle: GematriaBundle | null,
+  pageUrl: string,
+): string {
+  if (!bundle || !bundleHasCopyableTotals(bundle)) return '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Text: ${bundle.inputDisplay}`,
+    `Jewish Gematria mapping: ${JEWISH_MODE_LABELS[bundle.jewishMode]}`,
+  ];
+
+  const jewishLabel = activeJewishResultLabel(bundle);
+  if (bundle.activeJewish != null && bundle.activeJewish.countedCount > 0) {
+    lines.push(`${jewishLabel}: ${bundle.activeJewish.total}`);
+  }
+  if (bundle.english != null && bundle.english.countedCount > 0) {
+    lines.push(`English Gematria: ${bundle.english.total}`);
+  }
+  if (bundle.simple != null && bundle.simple.countedCount > 0) {
+    lines.push(`Simple Gematria: ${bundle.simple.total}`);
+  }
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+  return lines.join('\n');
+}

@@ -1,12 +1,9 @@
 'use client';
 
 import * as React from 'react';
-import { Share2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { shareCdText } from './calculation';
+import { formatResultSummary } from './calculation';
 import { CdForm } from './CdForm';
 import {
   createDefaultInput,
@@ -28,13 +25,6 @@ export function CdCalculator({
   const [input, setInput] = React.useState<CdInput>(() => createDefaultInput());
   const [errors, setErrors] = React.useState<CdFieldErrors>({});
   const [result, setResult] = React.useState<CdResult | null>(null);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const handleCalculate = () => {
     const validation = validateCdInput(input);
@@ -60,25 +50,9 @@ export function CdCalculator({
     setInput({ ...input, scheduleView: view });
   };
 
-  const summary = result ? shareCdText(result) : '';
-
-  const handleShare = async () => {
-    if (!summary) return;
-    if (canShare) {
-      try {
-        await navigator.share({ title: metadata.title, text: summary });
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2000);
-        return;
-      } catch {
-        // fall through
-      }
-    }
-    if (await copyTextToClipboard(summary)) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    }
-  };
+  const pageUrl =
+    typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, input, result, pageUrl);
 
   return (
     <section
@@ -115,9 +89,12 @@ export function CdCalculator({
           onScheduleViewChange={handleScheduleViewChange}
         />
         <CalculatorActionsBar
-          toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
-          shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
           onReload={handleClear}
           onClear={handleClear}
           clearDisabled={false}

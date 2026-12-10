@@ -6,11 +6,6 @@ import { MASS_UNIT_OPTIONS, VOLUME_UNIT_OPTIONS, type CubicYardsToTonsResult } f
 interface CubicYardsToTonsResultsProps {
   result: CubicYardsToTonsResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 function unitLabel(
@@ -20,15 +15,7 @@ function unitLabel(
   return options.find((o) => o.value === value)?.label ?? value;
 }
 
-export function CubicYardsToTonsResults({
-  result,
-  invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: CubicYardsToTonsResultsProps) {
+export function CubicYardsToTonsResults({ result, invalid }: CubicYardsToTonsResultsProps) {
   if (invalid) {
     return (
       <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
@@ -69,7 +56,6 @@ export function CubicYardsToTonsResults({
             : 'Volume = mass ÷ density (canonical kg and m³)'}
         </p>
       </div>
-
-</div>
+    </div>
   );
 }

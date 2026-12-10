@@ -6,24 +6,10 @@ interface GmroiResultsProps {
   result: GmroiResult | null;
   invalid: boolean;
   incomplete: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-/** Compact share actions — GMROI stays inline (ADR-023). */
-export function GmroiResults({
-  result,
-  invalid,
-  incomplete,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: GmroiResultsProps) {
+/** Compact status text when GMROI cannot be shown (ADR-023). */
+export function GmroiResults({ result, invalid, incomplete }: GmroiResultsProps) {
   if (invalid) {
     return (
       <p className="text-sm text-muted-foreground">

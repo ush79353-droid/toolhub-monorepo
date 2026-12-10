@@ -1,7 +1,9 @@
 import {
   APPROX_WATER_DENSITY_KG_PER_L,
+  FIELD_LABELS,
   KILOGRAMS_PER_POUND,
   VOLUME_UNIT_BY_ID,
+  type CalcMode,
   type VolumeFieldId,
   type VolumeResult,
   type VolumeUnitId,
@@ -109,4 +111,45 @@ export function draftTextsFromLiters(
   return values.map((v, i) =>
     preserveField === i ? preserveText : formatMeasure(v)
   ) as VolumeTexts;
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  mode: CalcMode,
+  volumeResult: VolumeResult | null,
+  waterResult: WaterWeightResult | null,
+  pageUrl: string
+): string {
+  const lines = [`${toolTitle} | Omega Calculators`];
+
+  if (mode === 'volume') {
+    if (!volumeResult || !Number.isFinite(volumeResult.liters)) return '';
+    lines.push('Mode: Volume converter');
+    volumeResult.values.forEach((value, i) => {
+      const unit = volumeResult.units[i]!;
+      const symbol = VOLUME_UNIT_BY_ID[unit].symbol;
+      lines.push(`${FIELD_LABELS[i]}: ${formatMeasure(value)} ${symbol}`);
+    });
+    lines.push(`Canonical: ${formatMeasure(volumeResult.liters)} L`);
+  } else if (mode === 'waterWeight') {
+    if (!waterResult || !Number.isFinite(waterResult.massKg)) return '';
+    lines.push('Mode: Water gallons to weight');
+    lines.push(
+      `Volume: ${formatMeasure(waterResult.volume)} ${VOLUME_UNIT_BY_ID[waterResult.volumeUnit].symbol}`
+    );
+    lines.push(
+      `Density: ${formatMeasure(waterResult.densityKgPerL)} kg/L${
+        waterResult.densityApproximate ? ' (approx.)' : ''
+      }`
+    );
+    lines.push(`Mass: ${formatMeasure(waterResult.massKg)} kg`);
+    lines.push(`Mass: ≈ ${formatMeasure(waterResult.massLb)} lb`);
+  } else {
+    return '';
+  }
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+  return lines.join('\n');
 }

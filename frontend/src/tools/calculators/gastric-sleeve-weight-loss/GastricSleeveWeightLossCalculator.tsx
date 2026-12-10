@@ -1,11 +1,9 @@
 'use client';
 
 import * as React from 'react';
-import { Share2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
+import { formatResultSummary } from './calculation';
 import { GastricSleeveWeightLossForm } from './GastricSleeveWeightLossForm';
 import {
   createDefaultInput,
@@ -33,13 +31,6 @@ export function GastricSleeveWeightLossCalculator({
   const [result, setResult] = React.useState<GastricSleeveWeightLossResult | null>(
     () => validateGastricSleeveWeightLossInput(initial).result,
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const apply = (next: GastricSleeveWeightLossInput) => {
     const v = validateGastricSleeveWeightLossInput(next);
@@ -54,8 +45,6 @@ export function GastricSleeveWeightLossCalculator({
     setBaseline(fresh);
     setErrors({});
     setResult(validateGastricSleeveWeightLossInput(fresh).result);
-    setCopied(false);
-    setShared(false);
   };
 
   const clear = () => {
@@ -63,8 +52,6 @@ export function GastricSleeveWeightLossCalculator({
     setInput(fresh);
     setErrors({});
     setResult(validateGastricSleeveWeightLossInput(fresh).result);
-    setCopied(false);
-    setShared(false);
   };
 
   const dirty = !inputsEqual(input, baseline);
@@ -73,34 +60,7 @@ export function GastricSleeveWeightLossCalculator({
       ? `${window.location.origin}/tools/${metadata.slug}`
       : '/tools/' + metadata.slug;
 
-  // Clinical privacy: share public page URL only — never height/weight/BMI.
-  const summary = [
-    metadata.title,
-    '',
-    'Educational sleeve gastrectomy population %EWL estimate on Omega Calculators.',
-    pageUrl,
-  ].join('\n');
-
-  const handleShare = async () => {
-    if (canShare) {
-      try {
-        await navigator.share({
-          title: metadata.title,
-          text: 'Gastric Sleeve Weight Loss Calculator | Omega Calculators',
-          url: pageUrl,
-        });
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2000);
-        return;
-      } catch {
-        // fall through
-      }
-    }
-    if (await copyTextToClipboard(summary)) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    }
-  };
+  const summary = formatResultSummary(metadata.title, input, result, pageUrl);
 
   return (
     <section
@@ -131,11 +91,12 @@ export function GastricSleeveWeightLossCalculator({
           onChange={apply}
         />
 
-        
         <CalculatorActionsBar
           toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
           shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
           shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}
+          copyText={summary}
+          shareText={summary}
           onReload={reload}
           onClear={reload}
           clearDisabled={inputsEqual(input, baseline)}

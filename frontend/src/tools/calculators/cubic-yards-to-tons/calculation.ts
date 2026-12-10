@@ -6,6 +6,8 @@ import {
   CUBIC_METERS_PER_VOLUME_UNIT,
   KG_PER_M3_PER_DENSITY_UNIT,
   KILOGRAMS_PER_MASS_UNIT,
+  MASS_UNIT_OPTIONS,
+  VOLUME_UNIT_OPTIONS,
   type CubicYardsToTonsInput,
   type CubicYardsToTonsResult,
   type DensityUnit,
@@ -117,4 +119,36 @@ export function calculateCubicYardsToTons(
     otherVolumeUnits: otherVolumeUnits(volumeCubicMeters),
     otherMassUnits: otherMassUnits(massKg),
   };
+}
+
+function unitLabel(
+  options: readonly { value: string; label: string }[],
+  value: string
+): string {
+  return options.find((o) => o.value === value)?.label ?? value;
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: CubicYardsToTonsResult | null,
+  pageUrl: string
+): string {
+  if (!result) return '';
+
+  const volLabel = unitLabel(VOLUME_UNIT_OPTIONS, result.volumeUnit);
+  const massLabel = unitLabel(MASS_UNIT_OPTIONS, result.massUnit);
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Material: ${result.materialName}`,
+    `Density: ${formatMeasure(result.densityKgPerM3)} kg/m³${
+      result.densityApproximate ? ' (approx.)' : ''
+    }`,
+    `Result: ${formatMeasure(result.volume)} ${volLabel} = ${formatMeasure(result.mass)} ${massLabel}`,
+  ];
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+  return lines.join('\n');
 }

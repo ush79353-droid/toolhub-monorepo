@@ -54,3 +54,30 @@ export function calculateCpaResult(input: CpaInput): CpaResult | null {
     shareCpa: cpa === null ? '' : formatCurrencyValue(cpa, input.currency),
   };
 }
+
+/** Multi-line copy/share summary for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: CpaResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Number of clicks: ${result.numberOfClicks}`,
+    `Average CPC: ${formatCurrencyValue(result.averageCpc, result.currency)}`,
+    `Total ad spend: ${result.shareAdSpend}`,
+  ];
+
+  if (result.cpa !== null && result.shareCpa) {
+    lines.push(`Total attributed conversions: ${result.totalConversions}`);
+    lines.push(`CPA: ${result.shareCpa}`);
+  }
+
+  if (pageUrl) {
+    lines.push(pageUrl);
+  }
+
+  return lines.join('\n');
+}

@@ -6,26 +6,16 @@ interface AbsencePercentageResultsProps {
   result: AbsencePercentageResult | null;
   invalid: boolean;
   incomplete: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 /**
- * Compact actions only — the absenteeism rate is shown in the form's fourth field.
+ * Compact status only — the absenteeism rate is shown in the form's fourth field.
  * ADR-023: do not invent an oversized results dashboard for a four-field calculator.
  */
 export function AbsencePercentageResults({
   result,
   invalid,
   incomplete,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: AbsencePercentageResultsProps) {
   if (invalid) {
     return (

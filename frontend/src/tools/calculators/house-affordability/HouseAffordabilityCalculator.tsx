@@ -1,16 +1,13 @@
 'use client';
 
 import * as React from 'react';
-import { Share2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { getCurrencySymbol } from '@/tools/shared/currency';
 import { FixedBudgetForm } from './FixedBudgetForm';
 import { FixedBudgetResults } from './FixedBudgetResults';
 import { IncomeAffordabilityForm } from './IncomeAffordabilityForm';
 import { IncomeAffordabilityResults } from './IncomeAffordabilityResults';
+import { formatResultSummary } from './calculation';
 import {
   createDefaultFixedBudgetInput,
   createDefaultIncomeInput,
@@ -48,14 +45,6 @@ export function HouseAffordabilityCalculator({
   const [budgetResult, setBudgetResult] =
     React.useState<FixedBudgetResult | null>(null);
   const [budgetStale, setBudgetStale] = React.useState(false);
-
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const handleIncomeChange = (next: IncomeBasedInput) => {
     setIncomeInput(next);
@@ -98,49 +87,25 @@ export function HouseAffordabilityCalculator({
   const handleReloadAll = () => {
     clearIncome();
     clearBudget();
-    setCopied(false);
-    setShared(false);
   };
 
-  const summaryParts: string[] = [`${metadata.title} | Omega Calculators`];
-  if (incomeResult) {
-    const s = getCurrencySymbol(incomeResult.currency);
-    summaryParts.push(
-      `Income-based max price: ${s}${incomeResult.formattedHousePrice}`,
-      `Total housing: ${s}${incomeResult.formattedTotalHousing}/mo`
-    );
-  }
-  if (budgetResult) {
-    const s = getCurrencySymbol(budgetResult.currency);
-    summaryParts.push(
-      `Fixed-budget max price: ${s}${budgetResult.formattedHousePrice}`,
-      `Total housing costs: ${s}${budgetResult.formattedTotalHousing}/mo`
-    );
-  }
-  const summary =
-    incomeResult || budgetResult
-      ? [...summaryParts, 'Estimate only; not a mortgage preapproval.'].join(
-          '\n'
-        )
-      : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
 
-  const handleShare = async () => {
-    if (!summary) return;
-    if (canShare) {
-      try {
-        await navigator.share({ title: metadata.title, text: summary });
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2000);
-        return;
-      } catch {
-        // fall through
-      }
-    }
-    if (await copyTextToClipboard(summary)) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    }
-  };
+  const summary = formatResultSummary(
+    metadata.title,
+    {
+      income: incomeResult
+        ? { input: incomeInput, result: incomeResult }
+        : undefined,
+      budget: budgetResult
+        ? { input: budgetInput, result: budgetResult }
+        : undefined,
+    },
+    pageUrl,
+  );
 
   return (
     <section
@@ -197,14 +162,13 @@ export function HouseAffordabilityCalculator({
           </a>
         </div>
 
-        
         <CalculatorActionsBar
-          toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
-          shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}
-          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          clearDisabled={false}
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          onReload={handleReloadAll}
         />
       </div>
     </section>

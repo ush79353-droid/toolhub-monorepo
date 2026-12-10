@@ -245,3 +245,72 @@ export function calculateFiber(input: FiberInput): FiberResult {
     disclaimer: DISCLAIMER,
   };
 }
+
+function summaryFiberGrams(n: number): string {
+  return n.toLocaleString('en-US', {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 1,
+  });
+}
+
+function summaryEnergyDisplay(kcal: number, unit: EnergyUnit): string {
+  return unit === 'kcal'
+    ? String(Math.round(kcal))
+    : String(Math.round(kcal * KJ_PER_KCAL));
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: FiberInput,
+  result: FiberResult | null,
+  pageUrl: string,
+): string {
+  if (!result || result.energyScaledFiberG == null) return '';
+
+  const lines = [`${toolTitle} | Omega Calculators`];
+
+  if (input.sex !== '') {
+    lines.push(`Sex: ${input.sex === 'male' ? 'Male' : 'Female'}`);
+  }
+  if (input.heightText.trim() !== '') {
+    lines.push(`Height: ${input.heightText.trim()} ${input.heightUnit}`);
+  }
+  if (input.weightText.trim() !== '') {
+    lines.push(`Weight: ${input.weightText.trim()} ${input.weightUnit}`);
+  }
+  if (input.ageYearsText.trim() !== '') {
+    lines.push(`Age: ${input.ageYearsText.trim()} yr`);
+  }
+
+  lines.push(`Activity: ${activityById(input.activityId).label}`);
+
+  if (input.caloriesText.trim() !== '') {
+    lines.push(
+      `Recommended daily calorie intake: ${input.caloriesText.trim()} ${input.energyUnit}/day`,
+    );
+  } else if (result.totalKcalPerDay != null) {
+    const disp = summaryEnergyDisplay(result.totalKcalPerDay, input.energyUnit);
+    const note =
+      result.tdeeSource && result.tdeeSource !== 'Calorie intake field'
+        ? ` (estimated: ${result.tdeeSource})`
+        : '';
+    lines.push(
+      `Recommended daily calorie intake: ${disp} ${input.energyUnit}/day${note}`,
+    );
+  }
+
+  lines.push(
+    `Recommended optimum fiber: ${summaryFiberGrams(result.energyScaledFiberG)} g/day`,
+  );
+
+  if (result.aiFiberG != null) {
+    lines.push(
+      `IOM Adequate Intake (${result.aiLabel ?? 'age/sex'}): ${summaryFiberGrams(result.aiFiberG)} g/day`,
+    );
+  }
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+  return lines.join('\n');
+}

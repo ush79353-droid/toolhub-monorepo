@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { calculateAdr, roundMoney } from './calculation';
+import { calculateAdr, formatResultSummary, roundMoney } from './calculation';
 import { DEFAULT_ADR_CURRENCY, type AdrInput } from './types';
 import { validateAdr } from './validation';
 
@@ -133,6 +133,20 @@ test('missing advanced inputs still return ADR only', () => {
   assert.equal(result.adr, 40);
   assert.equal(result.occupancyPercent, null);
   assert.equal(result.revpar, null);
+});
+
+test('formatResultSummary lists inputs, outputs, and page URL', () => {
+  const result = calculateAdr(base({ roomRevenue: 150_000, roomsSold: 100 }));
+  assert.ok(result);
+  const summary = formatResultSummary(
+    'ADR Calculator',
+    result,
+    'https://example.com/tools/adr-calculator',
+  );
+  assert.match(summary, /^ADR Calculator \| Omega Calculators\n/);
+  assert.match(summary, /Room revenue: PKR.150,000\.00/);
+  assert.match(summary, /Average daily rate \(ADR\): PKR.1,500\.00/);
+  assert.match(summary, /https:\/\/example\.com\/tools\/adr-calculator$/);
 });
 
 console.log('ADR Calculator unit tests passed.');

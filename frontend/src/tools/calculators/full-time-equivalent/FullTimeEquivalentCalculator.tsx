@@ -3,10 +3,9 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { FullTimeEquivalentForm } from './FullTimeEquivalentForm';
 import { FullTimeEquivalentResults } from './FullTimeEquivalentResults';
-import { calculateFullTimeEquivalent } from './calculation';
+import { calculateFullTimeEquivalent, formatResultSummary } from './calculation';
 import {
   createDefaultInput,
   type FullTimeEquivalentFieldErrors,
@@ -25,13 +24,6 @@ export function FullTimeEquivalentCalculator({
   const [input, setInput] = React.useState<FullTimeEquivalentInput>(() => createDefaultInput());
   const [errors, setErrors] = React.useState<FullTimeEquivalentFieldErrors>({});
   const [result, setResult] = React.useState<FullTimeEquivalentResult | null>(null);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const run = (next: FullTimeEquivalentInput) => {
     const validation = validateFullTimeEquivalentInput(next);
@@ -55,18 +47,13 @@ export function FullTimeEquivalentCalculator({
     setInput(fresh);
     setErrors({});
     setResult(null);
-    setCopied(false);
-    setShared(false);
   };
 
-  const shareText = result
-    ? [
-        `${metadata.title} | Omega Calculators`,
-        `Full-time: ${result.fullTimeEmployees} people @ ${result.fullTimeHours} hrs/week`,
-        `Part-time: ${result.partTimeEmployees} people @ ${result.partTimeHours} hrs/week`,
-        `FTE: ${result.formattedFte}`,
-      ].join('\n')
-    : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, result, pageUrl);
 
   return (
     <section
@@ -96,52 +83,19 @@ export function FullTimeEquivalentCalculator({
           }}
           onReset={handleReset}
         />
-        <FullTimeEquivalentResults
-          hasResult={Boolean(result)}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!shareText) return;
-            void copyTextToClipboard(shareText).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!shareText || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: shareText,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${shareText}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
-        />
-            <CalculatorActionsBar
+        <FullTimeEquivalentResults hasResult={Boolean(result)} />
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareUrl={pageUrl}
           shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={handleReset}
           onClear={handleReset}
           clearDisabled={false}
           feedbackStorageKey={`tool-feedback:${metadata.slug}`}
         />
-</div>
+      </div>
     </section>
   );
 }

@@ -1,4 +1,5 @@
 import {
+  FIELD_LABELS,
   FORCE_UNIT_BY_ID,
   OTHER_UNIT_IDS,
   type ForceConverterResult,
@@ -102,4 +103,25 @@ export function buildResult(
     units,
     otherUnits: otherUnitsFromNewtons(newtons),
   };
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  title: string,
+  result: ForceConverterResult,
+  pageUrl?: string
+): string {
+  const lines = [`${title} | Omega Calculators`];
+
+  result.values.forEach((value, index) => {
+    const unit = FORCE_UNIT_BY_ID[result.units[index]!];
+    lines.push(`${FIELD_LABELS[index]}: ${formatForce(value)} ${unit.symbol}`);
+  });
+
+  lines.push(`Canonical: ${formatForce(result.newtons)} N`);
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

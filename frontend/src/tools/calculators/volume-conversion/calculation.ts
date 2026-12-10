@@ -1,4 +1,5 @@
 import {
+  FIELD_LABELS,
   MORE_OPTION_UNITS,
   VOLUME_UNIT_BY_ID,
   type VolumeConversionResult,
@@ -102,4 +103,23 @@ export function draftTextsFromLiters(
   return values.map((v, i) =>
     preserveField === i ? preserveText : formatVolume(v)
   ) as VolumeTexts;
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: VolumeConversionResult,
+  pageUrl: string,
+): string {
+  const fieldLines = result.values.map((value, index) => {
+    const def = VOLUME_UNIT_BY_ID[result.units[index]!];
+    return `${FIELD_LABELS[index]}: ${formatVolume(value)} ${def.symbol}`;
+  });
+
+  return [
+    `${toolTitle} | Omega Calculators`,
+    ...fieldLines,
+    `Canonical volume: ${formatVolume(result.liters)} L`,
+    pageUrl,
+  ].join('\n');
 }

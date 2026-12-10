@@ -3,10 +3,12 @@ import {
   getCurrencyFractionDigits,
   type SupportedCurrency,
 } from '@/tools/shared/currency';
-import type {
-  CollegeCostResult,
-  CollegeFinancialStatus,
-  CollegeYearCost,
+import {
+  COLLEGE_TYPE_PRESETS,
+  type CollegeCostInput,
+  type CollegeCostResult,
+  type CollegeFinancialStatus,
+  type CollegeYearCost,
 } from './types';
 
 export function roundMoney(amount: number, currency: SupportedCurrency): number {
@@ -361,15 +363,54 @@ export function formatMoney(amount: number, currency: SupportedCurrency): string
   return formatCurrencyValue(amount, currency);
 }
 
-export function shareCollegeCostText(result: CollegeCostResult): string {
-  return [
-    'College Cost Calculator | Omega Calculators',
-    `Total projected college cost: ${formatMoney(result.totalProjectedCollegeCost, result.currency)}`,
-    `First-year cost: ${formatMoney(result.firstYearFutureCost, result.currency)}`,
-    `Savings target (${result.percentFromSavings}%): ${formatMoney(result.savingsFundedTarget, result.currency)}`,
-    `Projected savings: ${formatMoney(result.projectedCurrentSavings, result.currency)}`,
-    `Funding gap: ${formatMoney(result.fundingGap, result.currency)}`,
-    `Required monthly savings: ${formatMoney(result.requiredMonthlySavings, result.currency)}`,
-    `Status: ${result.financialStatus}`,
-  ].join('\n');
+function collegeTypeLabel(input: CollegeCostInput): string | null {
+  if (input.collegeType === 'custom') return null;
+  return COLLEGE_TYPE_PRESETS.find((preset) => preset.id === input.collegeType)?.label ?? null;
+}
+
+export function formatResultSummary(
+  toolTitle: string,
+  input: CollegeCostInput,
+  result: CollegeCostResult | null,
+  pageUrl: string,
+): string {
+  if (!result) return '';
+
+  const money = (amount: number) => formatMoney(amount, result.currency);
+  const lines = [`${toolTitle} | Omega Calculators`];
+
+  const typeLabel = collegeTypeLabel(input);
+  if (typeLabel) lines.push(`College type: ${typeLabel}`);
+
+  lines.push(
+    `Today's annual college costs: ${money(Number(input.annualCollegeCost))}`,
+    `College cost increase rate: ${input.collegeCostIncreaseRate}%`,
+    `Attendance duration: ${input.attendanceDuration} years`,
+    `Percent of costs from savings: ${input.percentFromSavings}%`,
+    `College savings balance now: ${money(Number(input.currentSavingsBalance))}`,
+    `Investment return rate: ${input.investmentReturnRate}%`,
+    `Tax rate on return: ${input.taxRate}%`,
+    `College will start in: ${input.yearsUntilCollege} years`,
+    `Total projected college cost: ${money(result.totalProjectedCollegeCost)}`,
+    `First-year college cost: ${money(result.firstYearFutureCost)}`,
+    `Savings-funded target: ${money(result.savingsFundedTarget)}`,
+    `Projected college savings: ${money(result.projectedCurrentSavings)}`,
+  );
+
+  if (result.savingsSurplus > 0) {
+    lines.push(`Savings surplus: ${money(result.savingsSurplus)}`);
+  } else {
+    lines.push(`Additional savings required: ${money(result.fundingGap)}`);
+  }
+
+  lines.push(
+    `Required monthly savings: ${money(result.requiredMonthlySavings)}`,
+    `Required annual savings (est.): ${money(result.requiredAnnualSavings)}`,
+    `Savings coverage: ${result.savingsCoveragePercentage.toFixed(2)}%`,
+    `Other funding requirement: ${money(result.otherFundingTarget)}`,
+    `After-tax return: ${result.afterTaxInvestmentReturnPercent.toFixed(2)}%`,
+  );
+
+  if (pageUrl.trim()) lines.push(pageUrl.trim());
+  return lines.join('\n');
 }

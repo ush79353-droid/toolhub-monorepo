@@ -1,7 +1,9 @@
 import {
   AU_UNIT_BY_ID,
+  FIELD_LABELS,
   SPEED_OF_LIGHT_MPS,
   type AstronomicalUnitResult,
+  type AuFieldId,
   type AuUnitId,
 } from './types';
 
@@ -83,4 +85,41 @@ export function buildResult(
     units,
     lightTravelSeconds: lightTravelSeconds(meters),
   };
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: AstronomicalUnitResult,
+  pageUrl: string,
+  activeField: AuFieldId | null,
+  fieldTexts: readonly [string, string, string, string, string, string],
+): string {
+  if (!Number.isFinite(result.meters) || result.meters < 0) return '';
+
+  const lines: string[] = [`${toolTitle} | Omega Calculators`];
+
+  const inputField = activeField ?? 0;
+  const inputText = fieldTexts[inputField]?.trim();
+  const inputUnit = AU_UNIT_BY_ID[result.units[inputField]!];
+  if (inputText) {
+    lines.push(`${FIELD_LABELS[inputField]}: ${inputText} ${inputUnit.symbol}`);
+  } else {
+    lines.push(
+      `${FIELD_LABELS[inputField]}: ${formatDistance(result.values[inputField])} ${inputUnit.symbol}`
+    );
+  }
+
+  result.values.forEach((value, index) => {
+    if (index === inputField) return;
+    const unit = AU_UNIT_BY_ID[result.units[index]!];
+    lines.push(`${FIELD_LABELS[index as AuFieldId]}: ${formatDistance(value)} ${unit.symbol}`);
+  });
+
+  lines.push(`Canonical: ${formatDistance(result.meters)} m · 1 au = 149,597,870,700 m (exact)`);
+  lines.push(
+    `Vacuum light-travel time: ${formatLightTravelTime(result.lightTravelSeconds)} (${formatDistance(result.lightTravelSeconds)} s)`
+  );
+  lines.push(pageUrl);
+  return lines.join('\n');
 }

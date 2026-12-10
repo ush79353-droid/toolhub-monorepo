@@ -1,5 +1,10 @@
 import assert from 'node:assert/strict';
-import { calculateCpa, calculateCpaResult, calculateTotalAdSpend } from './calculation';
+import {
+  calculateCpa,
+  calculateCpaResult,
+  calculateTotalAdSpend,
+  formatResultSummary,
+} from './calculation';
 import { createDefaultInput } from './types';
 import { validateCpa } from './validation';
 
@@ -63,6 +68,20 @@ import { validateCpa } from './validation';
   });
   assert.equal(v.isValid, false);
   assert.ok(v.errors.totalConversions);
+}
+
+// Copy/share summary
+{
+  assert.equal(formatResultSummary('CPA Calculator', null), '');
+  const r = calculateCpaResult({
+    numberOfClicks: 1_000,
+    averageCpc: 20,
+    totalConversions: 50,
+    currency: 'PKR',
+  });
+  const s = formatResultSummary('CPA Calculator', r!);
+  assert.ok(s.includes('Number of clicks: 1000'));
+  assert.ok(s.includes('CPA:'));
 }
 
 console.log('cpa calculation.test.ts: ok');

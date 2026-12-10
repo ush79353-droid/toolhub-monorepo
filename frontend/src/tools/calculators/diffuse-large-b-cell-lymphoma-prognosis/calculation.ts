@@ -11,6 +11,12 @@ import type {
   DlbclPrognosisResult,
   RipiRiskGroup,
 } from './types';
+import {
+  ECOG_OPTIONS,
+  EXTRANODAL_OPTIONS,
+  LDH_OPTIONS,
+  STAGE_OPTIONS,
+} from './types';
 
 export const AGE_THRESHOLD_YEARS = 60;
 
@@ -145,4 +151,49 @@ export function calculateDlbclPrognosis(input: DlbclPrognosisInput): DlbclProgno
     disclaimer: DISCLAIMER,
     sourceNote: SOURCE_NOTE,
   };
+}
+
+function optionLabel<T extends string>(
+  options: readonly { value: T; label: string }[],
+  value: T,
+): string {
+  return options.find((o) => o.value === value)?.label ?? value;
+}
+
+/** Multi-line copy/share summary for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: DlbclPrognosisInput,
+  result: DlbclPrognosisResult | null,
+  pageUrl?: string,
+): string {
+  if (result == null || result.fourYearProgressionFreeSurvivalPercent == null) {
+    return '';
+  }
+  if (result.statusHeadline === 'Invalid age') {
+    return '';
+  }
+
+  const ageTrim = input.ageYearsText.trim();
+  const ageLine =
+    ageTrim !== '' ? `Age: ${ageTrim} years` : 'Age: not entered';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    ageLine,
+    `Stage: ${optionLabel(STAGE_OPTIONS, input.stage)}`,
+    `Extranodal sites: ${optionLabel(EXTRANODAL_OPTIONS, input.extranodalSites)}`,
+    `LDH: ${optionLabel(LDH_OPTIONS, input.ldh)}`,
+    `ECOG / Zubrod: ${optionLabel(ECOG_OPTIONS, input.ecog)}`,
+    `R-IPI total points: ${result.formattedScore}`,
+    `Risk group: ${result.riskGroupLabel}`,
+    `Estimated 4-year progression-free survival: ${result.fourYearProgressionFreeSurvivalPercent}%`,
+    `Estimated 4-year overall survival: ${result.fourYearOverallSurvivalPercent ?? ''}%`,
+  ];
+
+  if (pageUrl) {
+    lines.push(pageUrl);
+  }
+
+  return lines.join('\n');
 }

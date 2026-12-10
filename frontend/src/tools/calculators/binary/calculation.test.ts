@@ -4,6 +4,7 @@ import {
   decimalToBinary,
   formatGroupedInt,
   formatRangeLabel,
+  formatResultSummary,
   signedRange,
   unsignedBinary,
 } from './calculation';
@@ -107,6 +108,33 @@ for (const bits of [8, 16, 32, 64] as const) {
 {
   assert.equal(unsignedBinary(19n), '10011');
   assert.equal(unsignedBinary(0n), '0');
+}
+
+{
+  assert.equal(
+    formatResultSummary('Binary Converter', {
+      bits: 8,
+      decimalInput: null,
+      binaryFromDecimal: null,
+      binaryInput: null,
+      decimalFromBinary: null,
+    }),
+    '',
+  );
+  const sample = formatResultSummary(
+    'Binary Converter',
+    {
+      bits: 8,
+      decimalInput: '5',
+      binaryFromDecimal: '00000101',
+      binaryInput: null,
+      decimalFromBinary: null,
+    },
+    'https://omegacalculators.com/tools/binary-converter',
+  );
+  assert.match(sample, /^Binary Converter \| Omega Calculators/);
+  assert.match(sample, /Decimal input: 5/);
+  assert.match(sample, /Binary \(decimal→binary\): 00000101/);
 }
 
 console.log('binary calculation.test.ts: ok');

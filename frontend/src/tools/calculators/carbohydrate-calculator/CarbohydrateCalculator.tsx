@@ -3,8 +3,8 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { CarbohydrateCalculatorForm } from './CarbohydrateCalculatorForm';
+import { formatResultSummary } from './calculation';
 import {
   createDefaultInput,
   createEmptyInput,
@@ -59,8 +59,12 @@ export function CarbohydrateCalculator({
   const dirty = !inputsEqual(input, baseline);
   const pageUrl =
     typeof window !== 'undefined'
-      ? `${window.location.origin}/tools/${metadata.slug}`
-      : '/tools/' + metadata.slug;
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary =
+    result?.maintenanceKcalPerDay != null && result.carbRows.length > 0 && input.isSubmitted
+      ? formatResultSummary(metadata.title, input, result, pageUrl)
+      : '';
 
   return (
     <section
@@ -83,8 +87,10 @@ export function CarbohydrateCalculator({
         />
         <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareUrl={pageUrl}
           shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={handleReload}
           onClear={handleClear}
           clearDisabled={false}

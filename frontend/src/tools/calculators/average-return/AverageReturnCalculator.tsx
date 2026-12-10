@@ -1,11 +1,8 @@
 'use client';
 
 import * as React from 'react';
-import { Share2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import type { SupportedCurrency } from '@/tools/shared/currency';
 import { shareAverageText, shareCashFlowText } from './calculation';
 import {
@@ -44,14 +41,7 @@ export function AverageReturnCalculator({
   const [averageResult, setAverageResult] =
     React.useState<AverageSectionResult | null>(null);
 
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
   const [shareSource, setShareSource] = React.useState<'cash' | 'average'>('cash');
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const handleCalculateCashFlow = () => {
     const validation = validateCashFlowSection(cashFlow);
@@ -90,33 +80,31 @@ export function AverageReturnCalculator({
     }
   };
 
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+
   const summary =
     shareSource === 'cash' && cashFlowResult
-      ? shareCashFlowText(cashFlowResult)
+      ? shareCashFlowText(cashFlowResult, pageUrl, cashFlow)
       : shareSource === 'average' && averageResult
-        ? shareAverageText(averageResult)
+        ? shareAverageText(averageResult, average, pageUrl)
         : cashFlowResult
-          ? shareCashFlowText(cashFlowResult)
+          ? shareCashFlowText(cashFlowResult, pageUrl, cashFlow)
           : averageResult
-            ? shareAverageText(averageResult)
+            ? shareAverageText(averageResult, average, pageUrl)
             : '';
 
-  const handleShare = async () => {
-    if (!summary) return;
-    if (canShare) {
-      try {
-        await navigator.share({ title: metadata.title, text: summary });
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2000);
-        return;
-      } catch {
-        // fall through
-      }
-    }
-    if (await copyTextToClipboard(summary)) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    }
+  const handleReload = () => {
+    const currency = cashFlow.currency;
+    setCashFlow({ ...createDefaultCashFlowInput(), currency });
+    setCashFlowErrors({});
+    setCashFlowResult(null);
+    setAverage(createDefaultAverageInput());
+    setAverageErrors({});
+    setAverageResult(null);
+    setShareSource('cash');
   };
 
   return (
@@ -176,12 +164,15 @@ export function AverageReturnCalculator({
         />
 
         <CalculatorActionsBar
-          toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
-          shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}
-          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          shareText={summary}
+          copyText={summary}
+          onReload={handleReload}
+          onClear={handleReload}
           clearDisabled={false}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
         />
       </div>
     </section>

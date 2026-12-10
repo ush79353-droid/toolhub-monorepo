@@ -79,3 +79,25 @@ export function calculateDropsToMl(input: DropsToMlInput): DropsToMlResult {
     otherUnits: otherUnitsFromMl(ml),
   };
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: DropsToMlResult | null,
+  pageUrl: string,
+): string {
+  if (!result) return '';
+
+  const factorNote = result.factorAssumed ? ' (assumed)' : ' (custom)';
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    result.source === 'drops'
+      ? `Drops: ${formatMeasure(result.drops)}`
+      : `Milliliters: ${formatMeasure(result.ml)} mL`,
+    `Drop factor: ${formatMeasure(result.dropsPerMl)} drops/mL${factorNote}`,
+    `Conversion: ${formatMeasure(result.drops)} drops ≈ ${formatMeasure(result.ml)} mL`,
+    `mL per drop: ${formatMeasure(result.mlPerDrop)} mL`,
+    pageUrl,
+  ];
+  return lines.filter((line) => line.length > 0).join('\n');
+}

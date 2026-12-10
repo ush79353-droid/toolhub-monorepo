@@ -46,3 +46,26 @@ export function buildEmvResult(
     shareEmv: formatCurrencyValue(totalEmv, currency),
   };
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: EmvResult | null,
+  pageUrl: string,
+): string {
+  if (!result) return '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Risks: ${result.risks.length}`,
+  ];
+  result.risks.forEach((risk, index) => {
+    const n = index + 1;
+    lines.push(`Risk ${n} impact: ${formatCurrencyValue(risk.impact, result.currency)}`);
+    lines.push(`Risk ${n} probability: ${risk.probability}%`);
+  });
+  lines.push(`EMV: ${result.shareEmv}`);
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+  return lines.join('\n');
+}

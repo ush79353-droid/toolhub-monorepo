@@ -35,3 +35,30 @@ export function calculateFullTimeEquivalent(
     formattedFte,
   };
 }
+
+function formatWeeklyHours(hours: number): string {
+  if (Number.isInteger(hours)) return String(hours);
+  return hours.toLocaleString('en-US', { maximumFractionDigits: 4 });
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: FullTimeEquivalentResult | null,
+  pageUrl: string,
+): string {
+  if (!result) return '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Full-time employees: ${result.fullTimeEmployees} people`,
+    `Full-time working hours: ${formatWeeklyHours(result.fullTimeHours)} hrs/week`,
+    `Part-time employees: ${result.partTimeEmployees} people`,
+    `Part-time working hours: ${formatWeeklyHours(result.partTimeHours)} hrs/week`,
+    `Full time equivalent: ${result.formattedFte} FTE`,
+  ];
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+  return lines.join('\n');
+}

@@ -127,3 +127,33 @@ export function formatDoseMg(value: number | null | undefined): string {
     useGrouping: false,
   }).format(value);
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: BenzodiazepineConversionResult,
+  pageUrl: string,
+): string {
+  if (result.activeSourceId == null) return '';
+
+  const source = drugById(result.activeSourceId);
+  const sourceMg = result.convertedDoses[result.activeSourceId];
+  if (sourceMg == null || !Number.isFinite(sourceMg)) return '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Source dose: ${formatDoseMg(sourceMg)} mg ${source.label} (${source.brand})`,
+    'Approximate equivalents (mg):',
+  ];
+
+  for (const drug of BENZODIAZEPINE_DRUGS) {
+    const mg = result.convertedDoses[drug.id];
+    if (mg == null || !Number.isFinite(mg)) continue;
+    lines.push(`${drug.label} (${drug.brand}): ${formatDoseMg(mg)} mg`);
+  }
+
+  lines.push(result.statusDetail);
+  lines.push(result.disclaimer);
+  lines.push(pageUrl);
+  return lines.join('\n');
+}

@@ -122,3 +122,34 @@ export function calculateFifoInventory(input: FifoInventoryInput): FifoInventory
     shareProfit: formatCurrencyValue(grossProfit, currency),
   };
 }
+
+function formatCount(value: number): string {
+  return new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 }).format(value);
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: FifoInventoryResult | null,
+  pageUrl: string,
+): string {
+  if (!result) return '';
+
+  const { currency } = result;
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `1st batch: ${formatCount(result.batch1Qty)} units @ ${formatCurrencyValue(result.batch1Price, currency)}`,
+    `2nd batch: ${formatCount(result.batch2Qty)} units @ ${formatCurrencyValue(result.batch2Price, currency)}`,
+    `Total units sold: ${formatCount(result.unitsSold)}`,
+    `Selling price: ${formatCurrencyValue(result.sellingPrice, currency)}`,
+    `Revenues: ${result.shareRevenue}`,
+    `FIFO COGS: ${result.shareCogs}`,
+    `Gross profit: ${result.shareProfit}`,
+  ];
+  if (result.marginDisplay) {
+    lines.push(`Gross margin: ${result.marginDisplay}%`);
+  }
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+  return lines.join('\n');
+}

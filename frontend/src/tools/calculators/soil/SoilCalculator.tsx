@@ -81,6 +81,7 @@ export function SoilCalculator({
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareText={summary}
+          copyText={summary}
           onReset={() => apply(createEmptyInput())}
         />
       </div>

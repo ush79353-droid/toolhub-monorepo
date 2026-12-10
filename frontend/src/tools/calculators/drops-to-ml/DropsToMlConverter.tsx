@@ -3,8 +3,7 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { calculateDropsToMl, formatMeasure } from './calculation';
+import { calculateDropsToMl, formatMeasure, formatResultSummary } from './calculation';
 import {
   draftToInput,
   DropsToMlForm,
@@ -19,24 +18,6 @@ import {
   type DropsToMlResult,
 } from './types';
 import { validateDropsToMl } from './validation';
-
-function summaryText(result: DropsToMlResult): string {
-  const factorNote = result.factorAssumed ? ' (assumed)' : ' (custom)';
-  if (result.source === 'drops') {
-    return [
-      'Drops to mL Conversion – Omega Calculators',
-      `Drops: ${formatMeasure(result.drops)}`,
-      `Drop Factor: ${formatMeasure(result.dropsPerMl)} drops/mL${factorNote}`,
-      `Volume: ≈ ${formatMeasure(result.ml)} mL`,
-    ].join('\n');
-  }
-  return [
-    'Drops to mL Conversion – Omega Calculators',
-    `Milliliters: ${formatMeasure(result.ml)} mL`,
-    `Drop Factor: ${formatMeasure(result.dropsPerMl)} drops/mL${factorNote}`,
-    `Estimated Drops: ${formatMeasure(result.drops)}`,
-  ].join('\n');
-}
 
 function syncDraftFromResult(
   draft: DropsToMlDraft,
@@ -67,13 +48,6 @@ export function DropsToMlConverter({
   const [result, setResult] = React.useState<DropsToMlResult | null>(() =>
     calculateDropsToMl(DEFAULT_DROPS_TO_ML_INPUT)
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback(
     (next: DropsToMlDraft) => {
@@ -103,7 +77,11 @@ export function DropsToMlConverter({
     [draft]
   );
 
-  const sharePayload = result ? summaryText(result) : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, result, pageUrl);
 
   return (
     <section
@@ -135,57 +113,26 @@ export function DropsToMlConverter({
             setDraft(inputToDraft(EMPTY_DROPS_TO_ML_INPUT));
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
         />
         <DropsToMlResults
           result={result}
           invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          copyText={summary}
+          shareText={summary}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+        />
+      </div>
     </section>
   );
 }

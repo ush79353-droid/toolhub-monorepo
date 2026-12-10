@@ -6,7 +6,7 @@ import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import { CurrencySelect } from '@/tools/shared/CurrencySelect';
 import { AmortizationForm, draftToInput, inputToDraft, type AmortizationDraft } from './AmortizationForm';
 import { AmortizationResults } from './AmortizationResults';
-import { calculateAmortization } from './calculation';
+import { buildAmortizationSummaryText, calculateAmortization } from './calculation';
 import {
   createDefaultAmortizationInput,
   getTodayIsoDate,
@@ -76,6 +76,16 @@ export function AmortizationCalculator({
   const hasErrors = Object.keys(errors).length > 0;
   const parsedInput = draftToInput(draft);
 
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+
+  const summary =
+    result && !hasErrors
+      ? buildAmortizationSummaryText(parsedInput, result, pageUrl)
+      : '';
+
   return (
     <section
       aria-label={`${metadata.title} calculator panel`}
@@ -129,10 +139,12 @@ export function AmortizationCalculator({
             </p>
           </div>
         ) : null}
-            <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareUrl={pageUrl}
           shareTitle={metadata.title}
+          shareText={summary}
+          copyText={summary}
           onReload={handleReset}
           onClear={handleReset}
           clearDisabled={false}

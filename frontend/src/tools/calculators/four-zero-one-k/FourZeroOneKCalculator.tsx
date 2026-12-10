@@ -3,7 +3,6 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { CurrencySelect } from '@/tools/shared/CurrencySelect';
 import { convertDraftMoneyFields } from '@/tools/shared/convert-currency';
 import {
@@ -13,8 +12,8 @@ import {
   useCurrencyRates,
   useCurrencyRatesStatus,
 } from '@/tools/shared/CurrencyRatesProvider';
-import { formatCurrencyValue, type SupportedCurrency } from '@/tools/shared/currency';
-import { calculateFourZeroOneK } from './calculation';
+import type { SupportedCurrency } from '@/tools/shared/currency';
+import { calculateFourZeroOneK, formatResultSummary } from './calculation';
 import {
   DEFAULT_FOUR_ZERO_ONE_K_DRAFT,
   draftToInput,
@@ -38,42 +37,6 @@ const MONEY_FIELDS = [
 const CURRENCY_CONVERSION_NOTE =
   'Changing currency converts balances, salary, and dollar contributions using stored exchange rates. Percents, ages, and USD statutory limits stay as entered.';
 
-function formatPercent(decimal: number): string {
-  return `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(decimal * 100)}%`;
-}
-
-function summaryText(
-  result: FourZeroOneKResult,
-  currency: FourZeroOneKDraft['currency'],
-  note: string
-): string {
-  const money = (value: number) => formatCurrencyValue(value, currency);
-  const lines = [
-    '401(k) Calculator | Omega Calculators',
-    `Projected balance: ${money(result.finalBalance)}`,
-    `Inflation-adjusted balance: ${money(result.inflationAdjustedBalance)}`,
-    `Employee contributions: ${money(result.employeeContributions)}`,
-    `Employer contributions: ${money(result.employerContributions)}`,
-    `Vested employer contributions: ${money(result.vestedEmployerContributions)}`,
-    `Investment growth: ${money(result.investmentGrowth)}`,
-    `Fees: ${money(result.fees)}`,
-    `Years until retirement: ${result.years}`,
-  ];
-  if (result.solvedEmployeePercent !== null) {
-    lines.push(`Employee contribution needed: ${formatPercent(result.solvedEmployeePercent)}`);
-  }
-  if (result.solvedEmployeeFixedAnnual !== null) {
-    lines.push(`Employee contribution needed: ${money(result.solvedEmployeeFixedAnnual)} per year`);
-  }
-  if (result.estimatedAnnualWithdrawal !== null) {
-    lines.push(`Illustrative withdrawal: ${money(result.estimatedAnnualWithdrawal)} per year`);
-  }
-  if (result.impossible) lines.push('The target is out of reach under these limits.');
-  lines.push('Projection from these assumptions, not a guaranteed return.');
-  lines.push(note);
-  return lines.join('\n');
-}
-
 export function FourZeroOneKCalculator({
   metadata,
   className = '',
@@ -86,14 +49,7 @@ export function FourZeroOneKCalculator({
   const [draft, setDraft] = React.useState<FourZeroOneKDraft>(DEFAULT_FOUR_ZERO_ONE_K_DRAFT);
   const [errors, setErrors] = React.useState<FourZeroOneKFieldErrors>({});
   const [result, setResult] = React.useState<FourZeroOneKResult | null>(null);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
   const [conversionError, setConversionError] = React.useState<string | null>(null);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const currencyNote = ratesStatus.available
     ? CURRENCY_CONVERSION_NOTE
@@ -133,7 +89,21 @@ export function FourZeroOneKCalculator({
     evaluate(next);
   };
 
-  const sharePayload = result ? summaryText(result, draft.currency, currencyNote) : '';
+  const resetAll = () => {
+    setDraft(DEFAULT_FOUR_ZERO_ONE_K_DRAFT);
+    setConversionError(null);
+    evaluate(DEFAULT_FOUR_ZERO_ONE_K_DRAFT);
+  };
+
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+
+  const parsedInput = React.useMemo(() => draftToInput(draft), [draft]);
+  const summary = result
+    ? formatResultSummary(metadata.title, parsedInput, result, pageUrl)
+    : '';
 
   return (
     <section
@@ -184,52 +154,25 @@ export function FourZeroOneKCalculator({
             event.preventDefault();
             evaluate(draft);
           }}
-          onReset={() => {
-            setDraft(DEFAULT_FOUR_ZERO_ONE_K_DRAFT);
-            setCopied(false);
-            setShared(false);
-            setConversionError(null);
-            evaluate(DEFAULT_FOUR_ZERO_ONE_K_DRAFT);
-          }}
+          onReset={resetAll}
         />
         <FourZeroOneKResults
           result={result}
           currency={draft.currency}
           invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({ title: metadata.title, text: sharePayload })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                // The user dismissed the share sheet. Leave the results in place.
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          onReload={resetAll}
+          onClear={resetAll}
+          clearDisabled={false}
+        />
+      </div>
     </section>
   );
 }

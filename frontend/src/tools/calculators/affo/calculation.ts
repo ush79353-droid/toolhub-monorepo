@@ -1,3 +1,4 @@
+import { formatCurrencyValue } from '@/tools/shared/currency';
 import { PERIOD_LABELS, type AdjustmentLine, type AffoInput, type AffoResult } from './types';
 
 function signedEffect(amount: number, treatment: 'add' | 'subtract'): number {
@@ -138,4 +139,57 @@ export function calculateAffo(input: AffoInput): AffoResult {
     lines,
     simplified: true,
   };
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: AffoInput,
+  result: AffoResult,
+  pageUrl: string,
+): string {
+  const money = (value: number) => formatCurrencyValue(value, result.currency);
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Reporting period: ${result.periodLabel}`,
+    `Currency: ${result.currency}`,
+    `Net income: ${money(input.netIncome)}`,
+    `Eligible real-estate D&A: ${money(input.realEstateDepreciation)}`,
+    `Property sale losses: ${money(input.propertySaleLosses)}`,
+    `Property sale gains: ${money(input.propertySaleGains)}`,
+    `Interest income (not adjusted): ${money(input.interestIncome)}`,
+    `Straight-line rent adjustment: ${money(input.straightLineRentAdjustment)}`,
+    `Recurring maintenance capex: ${money(input.recurringMaintenanceCapex)}`,
+    `Maintenance adjustment: ${money(input.maintenanceAdjustment)}`,
+    `Noncash compensation: ${money(input.noncashCompensation)}`,
+    `Debt issuance amortization: ${money(input.debtIssuanceAmortization)}`,
+    `Lease amortization adjustment: ${money(input.leaseAmortizationAdjustment)}`,
+    `Simplified FFO: ${money(result.ffo)}`,
+    `Simplified AFFO: ${money(result.affo)}`,
+    `AFFO − FFO: ${money(result.affoAdjustment)}`,
+    `FFO additions: ${money(result.ffoAdditions)}`,
+    `FFO deductions: ${money(result.ffoDeductions)}`,
+    `AFFO additions: ${money(result.affoAdditions)}`,
+    `AFFO deductions: ${money(result.affoDeductions)}`,
+  ];
+
+  if (input.dilutedShares !== null && input.dilutedShares > 0) {
+    lines.push(`Diluted shares: ${new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 }).format(input.dilutedShares)}`);
+  }
+  if (input.dividends !== null) {
+    lines.push(`Dividends: ${money(input.dividends)}`);
+  }
+  if (result.ffoPerShare !== null) lines.push(`FFO per share: ${money(result.ffoPerShare)}`);
+  if (result.affoPerShare !== null) lines.push(`AFFO per share: ${money(result.affoPerShare)}`);
+  if (result.payoutRatio !== null) {
+    lines.push(`AFFO payout ratio: ${(result.payoutRatio * 100).toFixed(2)}%`);
+  }
+
+  lines.push('Simplified estimate. Not Nareit FFO or audited AFFO.');
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

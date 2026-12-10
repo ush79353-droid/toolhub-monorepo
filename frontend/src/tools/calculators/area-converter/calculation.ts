@@ -1,5 +1,6 @@
 import {
   AREA_UNIT_BY_ID,
+  FIELD_LABELS,
   type AreaConverterResult,
   type AreaUnitId,
 } from './types';
@@ -62,4 +63,23 @@ export function buildResult(
     values: valuesFromSquareMeters(squareMeters, units),
     units,
   };
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: AreaConverterResult,
+  pageUrl: string,
+): string {
+  const fieldLines = result.values.map((value, index) => {
+    const def = AREA_UNIT_BY_ID[result.units[index]!];
+    return `${FIELD_LABELS[index]}: ${formatArea(value)} ${def.symbol}`;
+  });
+
+  return [
+    `${toolTitle} | Omega Calculators`,
+    ...fieldLines,
+    `Canonical area: ${formatArea(result.squareMeters)} m²`,
+    pageUrl,
+  ].join('\n');
 }

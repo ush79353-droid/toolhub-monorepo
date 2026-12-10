@@ -6,23 +6,13 @@ interface CagrResultsProps {
   result: CagrResult | null;
   hasErrors: boolean;
   incomplete: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-/** Share/copy actions only — CAGR fields stay inline (ADR-023). */
+/** Status hints only — copy/share live on CalculatorActionsBar (ADR-023). */
 export function CagrResults({
   result,
   hasErrors,
   incomplete,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: CagrResultsProps) {
   if (hasErrors) {
     return (

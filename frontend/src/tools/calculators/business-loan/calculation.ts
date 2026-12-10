@@ -1,10 +1,64 @@
 import { formatCurrencyValue } from '@/tools/shared/currency';
 import type {
+  BusinessLoanInput,
   BusinessLoanParsedValues,
   BusinessLoanResult,
   CompoundFrequency,
+  OriginationFeeRepayment,
   PaymentFrequency,
 } from './types';
+
+function humanizeFrequencyLabel(value: string): string {
+  return value.replace(/-/g, ' ');
+}
+
+function originationRepaymentLabel(value: OriginationFeeRepayment): string {
+  switch (value) {
+    case 'from_loan':
+      return 'deducted from loan proceeds';
+    case 'rolling':
+      return 'rolled into loan balance';
+    case 'out_of_pocket':
+      return 'paid out of pocket';
+    default:
+      return value;
+  }
+}
+
+/** Multi-line copy/share summary for CalculatorActionsBar. */
+export function formatResultSummary(
+  input: BusinessLoanInput,
+  result: BusinessLoanResult,
+  toolTitle: string,
+  pageUrl?: string
+): string {
+  const money = (v: number) => formatCurrencyValue(v, result.currency);
+  const rateKind = input.knownRate === 'nominal' ? 'nominal annual' : 'effective annual';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Loan amount: ${money(Number(input.loanAmount))}`,
+    `Interest rate: ${input.interestRate}% (${rateKind}, compounded ${humanizeFrequencyLabel(input.compoundFrequency)})`,
+    `Term: ${input.termYears} years, ${input.termMonths} months (${result.totalPaymentsCount} payments)`,
+    `Payment frequency: ${humanizeFrequencyLabel(input.paymentFrequency)}`,
+    `Prepaid fee: ${money(Number(input.prepaidFee))}`,
+    `Loaned fee: ${money(Number(input.loanedFee))}`,
+    `Origination fee: ${input.originationFee}% (${originationRepaymentLabel(input.originationFeeRepayment)})`,
+    `Net loan amount received: ${money(result.netLoanReceived)}`,
+    `Periodic payment: ${money(result.periodicPayment)}`,
+    `Total interest payment: ${money(result.totalInterest)}`,
+    `Total payment: ${money(result.totalPayment)}`,
+    `Total finance charge: ${money(result.totalFinanceCharge)}`,
+    `APR: ${result.apr.toFixed(2)}%`,
+    `Effective APR: ${result.effectiveApr.toFixed(2)}%`,
+  ];
+
+  if (pageUrl) {
+    lines.push(pageUrl);
+  }
+
+  return lines.join('\n');
+}
 
 export function compoundFrequencyToPerYear(f: CompoundFrequency): number {
   switch (f) {

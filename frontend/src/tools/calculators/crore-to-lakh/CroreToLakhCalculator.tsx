@@ -3,12 +3,12 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import {
   absoluteFromCrore,
   absoluteFromLakh,
   buildResult,
   defaultAbsolute,
+  formatResultSummary,
 } from './calculation';
 import {
   CroreToLakhForm,
@@ -19,22 +19,6 @@ import {
 import { CroreToLakhResults } from './CroreToLakhResults';
 import type { CroreLakhFieldErrors, CroreLakhResult, DecimalValue } from './types';
 import { parseFieldInput } from './validation';
-
-function summaryText(result: CroreLakhResult): string {
-  return [
-    'Crore to Lakh Converter',
-    'Omega Calculators',
-    '',
-    `Crores: ${result.croreDisplay}`,
-    `Lakhs: ${result.lakhDisplay}`,
-    '',
-    'Conversion:',
-    `${result.croreDisplay} crore = ${result.lakhDisplay} lakh`,
-    '',
-    `International: ${result.absoluteInternational}`,
-    `Indian: ${result.absoluteIndian}`,
-  ].join('\n');
-}
 
 function draftFromAbsolute(
   absolute: DecimalValue,
@@ -49,6 +33,10 @@ function draftFromAbsolute(
   };
 }
 
+function inputRawForDraft(draft: CroreToLakhDraft): string {
+  return draft.sourceField === 'crore' ? draft.crore : draft.lakh;
+}
+
 export function CroreToLakhConverter({
   metadata,
   className = '',
@@ -61,13 +49,6 @@ export function CroreToLakhConverter({
   const [result, setResult] = React.useState<CroreLakhResult | null>(() =>
     buildResult(defaultAbsolute())
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback((next: CroreToLakhDraft) => {
     const field = next.sourceField;
@@ -114,7 +95,19 @@ export function CroreToLakhConverter({
     [evaluate]
   );
 
-  const sharePayload = result ? summaryText(result) : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = result
+    ? formatResultSummary(
+        metadata.title,
+        result,
+        pageUrl,
+        draft.sourceField,
+        inputRawForDraft(draft),
+      )
+    : '';
 
   return (
     <section
@@ -143,65 +136,34 @@ export function CroreToLakhConverter({
             setDraft(defaultDraft());
             setErrors({});
             setResult(buildResult(defaultAbsolute()));
-            setCopied(false);
-            setShared(false);
           }}
           onReset={() => {
             setDraft(emptyDraft());
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
           onApplyExample={applyExample}
         />
         <CroreToLakhResults
           result={result}
           invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          shareText={summary}
+          copyText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+        />
+      </div>
     </section>
   );
 }

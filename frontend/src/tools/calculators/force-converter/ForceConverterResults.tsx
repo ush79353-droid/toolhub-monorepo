@@ -6,21 +6,11 @@ import { FORCE_UNIT_BY_ID, type ForceConverterResult } from './types';
 interface ForceConverterResultsProps {
   result: ForceConverterResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function ForceConverterResults({
   result,
   invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: ForceConverterResultsProps) {
   if (invalid) {
     return (
@@ -60,6 +50,6 @@ export function ForceConverterResults({
         </p>
       </div>
 
-</div>
+    </div>
   );
 }

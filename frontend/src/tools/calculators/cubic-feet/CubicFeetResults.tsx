@@ -6,22 +6,9 @@ import type { CubicFeetResult } from './types';
 interface CubicFeetResultsProps {
   result: CubicFeetResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-export function CubicFeetResults({
-  result,
-  invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: CubicFeetResultsProps) {
+export function CubicFeetResults({ result, invalid }: CubicFeetResultsProps) {
   if (invalid) {
     return (
       <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
@@ -55,7 +42,6 @@ export function CubicFeetResults({
           ≈ {formatMeasure(result.cubicMeters)} m³
         </p>
       </div>
-
-</div>
+    </div>
   );
 }

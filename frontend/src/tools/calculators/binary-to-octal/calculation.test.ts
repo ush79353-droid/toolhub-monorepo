@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {
   binaryToOctal,
   calculateBinaryOctal,
+  formatResultSummary,
   octalToBinary,
 } from './calculation';
 import { parseBinaryOctalInput } from './validation';
@@ -87,6 +88,20 @@ for (const oct of ['0', '1', '12', '326', '472', '777', '1' + '0'.repeat(40)]) {
   assert.ok(parseBinaryOctalInput('128', 'octal-to-binary').error);
   assert.ok(parseBinaryOctalInput('789', 'octal-to-binary').error);
   assert.equal(parseBinaryOctalInput('326', 'octal-to-binary').value, '326');
+}
+
+// formatResultSummary
+{
+  const result = calculateBinaryOctal('11010110', 'binary-to-octal');
+  const summary = formatResultSummary(
+    'Binary to Octal Converter',
+    result,
+    'https://example.com/tools/binary-to-octal-calculator',
+  );
+  assert.match(summary, /^Binary to Octal Converter \| Omega Calculators\n/);
+  assert.match(summary, /Binary input: 11010110 \(base 2\)/);
+  assert.match(summary, /Octal \(Base 8\): 326/);
+  assert.ok(summary.endsWith('https://example.com/tools/binary-to-octal-calculator'));
 }
 
 console.log('binary-to-octal calculation.test.ts: ok');

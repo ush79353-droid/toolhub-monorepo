@@ -5,11 +5,6 @@ import type { GematriaBundle, LetterValue } from './types';
 interface GematriaResultsProps {
   bundle: GematriaBundle | null;
   breakdownOpen: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 function ResultRow({ label, value, note }: { label: string; value: string; note?: string }) {
@@ -26,15 +21,7 @@ function counted(values: readonly LetterValue[] | undefined): LetterValue[] {
   return values?.filter((row) => row.counted) ?? [];
 }
 
-export function GematriaResults({
-  bundle,
-  breakdownOpen,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: GematriaResultsProps) {
+export function GematriaResults({ bundle, breakdownOpen }: GematriaResultsProps) {
   if (!bundle) {
     return (
       <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
@@ -146,7 +133,7 @@ export function GematriaResults({
                     {jewishEngRows[index]?.value ?? '—'}
                   </td>
                   {bundle.hasHebrewLetters ? (
- <td className="px-3 py-2 tabular-nums text-accent">; </td>
+                    <td className="px-3 py-2 tabular-nums text-accent">—</td>
                   ) : null}
                 </tr>
               ))}
@@ -155,9 +142,9 @@ export function GematriaResults({
                   <td className="px-3 py-2 font-mono text-accent">{row.letter}</td>
                   {bundle.hasLatinLetters ? (
                     <>
- <td className="px-3 py-2 tabular-nums text-accent">; </td>
- <td className="px-3 py-2 tabular-nums text-accent">; </td>
- <td className="px-3 py-2 tabular-nums text-accent">; </td>
+                      <td className="px-3 py-2 tabular-nums text-accent">—</td>
+                      <td className="px-3 py-2 tabular-nums text-accent">—</td>
+                      <td className="px-3 py-2 tabular-nums text-accent">—</td>
                     </>
                   ) : null}
                   <td className="px-3 py-2 tabular-nums text-accent">{row.value}</td>
@@ -190,7 +177,6 @@ export function GematriaResults({
           </table>
         </div>
       ) : null}
-
-</div>
+    </div>
   );
 }

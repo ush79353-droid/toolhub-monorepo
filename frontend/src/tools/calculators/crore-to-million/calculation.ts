@@ -70,3 +70,24 @@ export function buildResult(absolute: DecimalValue): CroreMillionResult {
 export function defaultAbsolute(): DecimalValue {
   return absoluteFromCrore({ sign: 1, digits: '1', exp: 0 });
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: CroreMillionResult | null,
+  pageUrl: string,
+): string {
+  if (!result) return '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    'Rate: 1 crore = 10 million',
+    `Crore: ${result.croreDisplay} crore`,
+    `Million: ${result.millionDisplay} million`,
+    `Conversion: ${result.croreDisplay} crore = ${result.millionDisplay} million`,
+    `International: ${result.absoluteInternational}`,
+    `Indian: ${result.absoluteIndian}`,
+    pageUrl,
+  ];
+  return lines.join('\n');
+}

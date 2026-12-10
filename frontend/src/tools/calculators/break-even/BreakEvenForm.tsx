@@ -13,11 +13,9 @@ interface BreakEvenFormProps {
   input: BreakEvenInput;
   errors: BreakEvenFieldErrors;
   result: BreakEvenResult | null;
-  copied: boolean;
   onChange: (input: BreakEvenInput) => void;
   onCurrencyChange: (currency: SupportedCurrency) => void;
   onReset: () => void;
-  onShare: () => void;
 }
 
 const inputClass =
@@ -103,11 +101,9 @@ export function BreakEvenForm({
   input,
   errors,
   result,
-  copied,
   onChange,
   onCurrencyChange,
   onReset,
-  onShare,
 }: BreakEvenFormProps) {
   const [marginOpen, setMarginOpen] = React.useState(true);
   const [breakEvenOpen, setBreakEvenOpen] = React.useState(true);

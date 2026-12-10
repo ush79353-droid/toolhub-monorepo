@@ -1,3 +1,4 @@
+import { formatCurrencyValue } from '@/tools/shared/currency';
 import type { EvmInput, EvmResult } from './types';
 
 export function roundMoney(value: number): number {
@@ -89,4 +90,43 @@ export function varianceLabel(value: number): 'favorable' | 'unfavorable' | 'on-
   if (value > 0) return 'favorable';
   if (value < 0) return 'unfavorable';
   return 'on-plan';
+}
+
+function formatPerformanceIndex(value: number | null): string {
+  if (value === null) return '—';
+  return new Intl.NumberFormat('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(value);
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: EvmResult | null,
+  pageUrl: string,
+): string {
+  if (!result) return '';
+
+  const money = (value: number) => formatCurrencyValue(value, result.currency);
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Currency: ${result.currency}`,
+    `Scheduled progress: ${result.scheduledProgressPercent}%`,
+    `Actual progress: ${result.actualProgressPercent}%`,
+    `Budget: ${money(result.budget)}`,
+    `Costs: ${money(result.costs)}`,
+    `Planned Value (PV): ${money(result.plannedValue)}`,
+    `Earned Value (EV): ${money(result.earnedValue)}`,
+    `Actual Cost (AC): ${money(result.actualCost)}`,
+    `Cost Variance (CV): ${money(result.costVariance)}`,
+    `Schedule Variance (SV): ${money(result.scheduleVariance)}`,
+    `Cost Performance Index (CPI): ${formatPerformanceIndex(result.costPerformanceIndex)}`,
+    `Schedule Performance Index (SPI): ${formatPerformanceIndex(result.schedulePerformanceIndex)}`,
+  ];
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+  return lines.join('\n');
 }

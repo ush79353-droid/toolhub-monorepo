@@ -1,10 +1,13 @@
 import {
   formatPaybackPeriod,
+  formatResultSummary,
   irregularDiscountedPaybackYears,
   irregularPaybackYears,
   steadyDiscountedPaybackYears,
   steadyPaybackYears,
 } from './calculation';
+import { createDefaultInput } from './types';
+import { validatePaybackPeriodInput } from './validation';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -29,5 +32,22 @@ assert(irregularPaybackYears(100_000, [10_000, 10_000, 10_000]) === null, 'short
 
 const disc = irregularDiscountedPaybackYears(100_000, [25_000, 25_000, 25_000, 25_000, 25_000], 0.1);
 assert(disc === null || disc > 4, 'positive discount stretches payback');
+
+const sampleInput = {
+  ...createDefaultInput(),
+  initialInvestment: '100000',
+  annualCashFlow: '25000',
+};
+const sampleValidation = validatePaybackPeriodInput(sampleInput);
+assert(sampleValidation.isValid && sampleValidation.result, 'sample valid');
+const sampleSummary = formatResultSummary(
+  'Payback Period Calculator',
+  sampleInput,
+  sampleValidation.result,
+  'https://example.com/tools/payback-period-calculator',
+);
+assert(sampleSummary.startsWith('Payback Period Calculator | Omega Calculators'), 'summary title');
+assert(sampleSummary.includes('Initial investment:'), 'summary investment');
+assert(sampleSummary.includes('Steady payback: 4'), 'summary steady payback');
 
 console.log('payback-period calculation.test.ts: ok');

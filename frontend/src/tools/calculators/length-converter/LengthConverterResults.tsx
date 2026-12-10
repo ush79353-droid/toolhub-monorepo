@@ -6,21 +6,11 @@ import { LENGTH_UNIT_BY_ID, type LengthConverterResult } from './types';
 interface LengthConverterResultsProps {
   result: LengthConverterResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function LengthConverterResults({
   result,
   invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: LengthConverterResultsProps) {
   if (invalid) {
     return (

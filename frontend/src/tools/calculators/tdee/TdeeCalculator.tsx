@@ -11,6 +11,7 @@ import {
   type TdeeInput,
   type TdeeResult,
 } from './types';
+import { formatResultSummary } from './calculation';
 import { validateTdeeInput } from './validation';
 
 export function TdeeCalculator({
@@ -43,6 +44,15 @@ export function TdeeCalculator({
     setResult(v.result);
   };
 
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary =
+    result?.tdeeKcal != null
+      ? formatResultSummary(metadata.title, input, result, pageUrl)
+      : '';
+
   return (
     <section
       aria-label={`${metadata.title} calculator panel`}
@@ -60,12 +70,10 @@ export function TdeeCalculator({
 
         <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={
-            typeof window !== 'undefined'
-              ? window.location.href
-              : '/tools/' + metadata.slug
-          }
+          shareUrl={pageUrl}
           shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={reload}
           onClear={reload}
           clearDisabled={inputsEqual(input, baseline)}

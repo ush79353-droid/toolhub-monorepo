@@ -22,6 +22,7 @@ import {
   type SavingsFieldErrors,
   type SavingsResult,
 } from './types';
+import { formatResultSummary } from './calculation';
 import { validateSimpleSavingsDraft } from './validation';
 
 const FX_NOTE =
@@ -154,6 +155,13 @@ export function SimpleSavingsCalculator({
 
   const dirty = !draftsEqual(draft, baseline);
   const currencyNote = ratesStatus.available ? FX_NOTE : CURRENCY_CONVERSION_UNAVAILABLE_NOTE;
+  const shareUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = result
+    ? formatResultSummary(metadata.title, draft, result, shareUrl)
+    : '';
 
   return (
     <section
@@ -207,8 +215,10 @@ export function SimpleSavingsCalculator({
 
         <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareUrl={shareUrl}
           shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={handleReset}
           onClear={handleReset}
           clearDisabled={!dirty}

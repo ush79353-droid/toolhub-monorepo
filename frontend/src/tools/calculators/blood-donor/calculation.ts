@@ -124,3 +124,29 @@ export function calculateBloodDonor(input: BloodDonorInput): BloodDonorResult {
     disclaimer: DISCLAIMER,
   };
 }
+
+function componentDisplayLabel(component: BloodComponent): string {
+  return component === 'blood' ? 'Blood' : 'Blood plasma';
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: BloodDonorInput,
+  result: BloodDonorResult,
+  pageUrl: string,
+): string {
+  if (!input.bloodType || result.compatibleTypes.length === 0) {
+    return '';
+  }
+
+  return [
+    `${toolTitle} | Omega Calculators`,
+    `I want to: ${input.intent}`,
+    `Component: ${componentDisplayLabel(input.component)}`,
+    `My blood type: ${input.bloodType}`,
+    `${result.statusHeadline}: ${result.compatibleTypes.join(', ')}`,
+    result.statusDetail,
+    pageUrl,
+  ].join('\n');
+}

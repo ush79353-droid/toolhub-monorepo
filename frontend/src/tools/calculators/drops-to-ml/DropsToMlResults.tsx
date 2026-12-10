@@ -6,21 +6,11 @@ import type { DropsToMlResult } from './types';
 interface DropsToMlResultsProps {
   result: DropsToMlResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function DropsToMlResults({
   result,
   invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: DropsToMlResultsProps) {
   if (invalid) {
     return (
@@ -59,7 +49,6 @@ export function DropsToMlResults({
             : 'Drops = mL × drops-per-mL (mathematical estimate; may be fractional)'}
         </p>
       </div>
-
-</div>
+    </div>
   );
 }

@@ -6,23 +6,13 @@ interface BusinessValuationResultsProps {
   result: BusinessValuationResult | null;
   invalid: boolean;
   incomplete: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-/** Compact share actions — valuation stays inline (ADR-023). */
+/** Status messages when valuation is missing or invalid (ADR-023). */
 export function BusinessValuationResults({
   result,
   invalid,
   incomplete,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: BusinessValuationResultsProps) {
   if (invalid) {
     return (

@@ -6,23 +6,12 @@ interface ConversionRateResultsProps {
   result: ConversionRateResult | null;
   invalid: boolean;
   incomplete: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-/** Compact share actions — rate stays inline (ADR-023). */
 export function ConversionRateResults({
   result,
   invalid,
   incomplete,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: ConversionRateResultsProps) {
   if (invalid) {
     return (

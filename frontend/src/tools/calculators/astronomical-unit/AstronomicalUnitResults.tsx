@@ -6,22 +6,9 @@ import { AU_UNIT_BY_ID, type AstronomicalUnitResult } from './types';
 interface AstronomicalUnitResultsProps {
   result: AstronomicalUnitResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-export function AstronomicalUnitResults({
-  result,
-  invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: AstronomicalUnitResultsProps) {
+export function AstronomicalUnitResults({ result, invalid }: AstronomicalUnitResultsProps) {
   if (invalid) {
     return (
       <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
@@ -62,7 +49,6 @@ export function AstronomicalUnitResults({
           {formatDistance(result.lightTravelSeconds)} s)
         </p>
       </div>
-
-</div>
+    </div>
   );
 }

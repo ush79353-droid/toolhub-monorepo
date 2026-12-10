@@ -3,8 +3,6 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { getCurrencySymbol } from '@/tools/shared/currency';
 import { CURRENCY_CONVERSION_UNAVAILABLE_NOTE } from '@/tools/shared/currency-rates';
 import {
   useCurrencyRates,
@@ -17,6 +15,7 @@ import {
   type BoatLoanInput,
   type BoatLoanResult,
 } from './types';
+import { buildBoatLoanSummaryText } from './calculation';
 import { validateBoatLoanInput } from './validation';
 
 const BOAT_LOAN_CURRENCY_NOTE =
@@ -36,13 +35,6 @@ export function BoatLoanCalculator({
   const [input, setInput] = React.useState<BoatLoanInput>(() => defaults);
   const [errors, setErrors] = React.useState<BoatLoanFieldErrors>(() => initial.errors);
   const [result, setResult] = React.useState<BoatLoanResult | null>(() => initial.result);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const apply = (next: BoatLoanInput) => {
     setInput(next);
@@ -57,31 +49,17 @@ export function BoatLoanCalculator({
     setInput(fresh);
     setErrors(validation.errors);
     setResult(validation.result);
-    setCopied(false);
-    setShared(false);
   };
 
   const currencyNote = ratesStatus.available
     ? BOAT_LOAN_CURRENCY_NOTE
     : CURRENCY_CONVERSION_UNAVAILABLE_NOTE;
-  const loanSymbol = getCurrencySymbol(input.loanCurrency);
-  const paymentSymbol = getCurrencySymbol(
-    result?.monthlyPaymentCurrency ?? input.monthlyPaymentCurrency
-  );
-  const interestSymbol = getCurrencySymbol(
-    result?.totalInterestCurrency ?? input.totalInterestCurrency
-  );
-  const termLabel = input.termUnit === 'yrs' ? 'yrs' : 'mos';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
   const summary = result
-    ? [
-        `${metadata.title} | Omega Calculators`,
-        `Loan amount: ${loanSymbol}${input.loanAmount || '0'}`,
-        `Loan term: ${input.loanTerm} ${termLabel}`,
-        `Annual interest rate: ${input.annualInterestRatePercent}%`,
-        `Monthly payment: ${paymentSymbol}${result.formattedMonthlyPayment}`,
-        `Total interest paid: ${interestSymbol}${result.formattedTotalInterest}`,
-        currencyNote,
-      ].join('\n')
+    ? buildBoatLoanSummaryText(metadata.title, input, result, pageUrl)
     : '';
 
   return (
@@ -108,10 +86,12 @@ export function BoatLoanCalculator({
           onReset={handleReset}
         />
 
-            <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareUrl={pageUrl}
           shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={handleReset}
           onClear={handleReset}
           clearDisabled={false}

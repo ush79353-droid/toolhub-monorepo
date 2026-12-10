@@ -3,6 +3,7 @@ import {
   buildAbsencePercentageResult,
   calculateAbsenteeismRate,
   formatAbsenteeismRate,
+  formatResultSummary,
 } from './calculation';
 import { parseWholeNumber, validateAbsencePercentageDraft } from './validation';
 
@@ -24,6 +25,17 @@ import { parseWholeNumber, validateAbsencePercentageDraft } from './validation';
   assert.equal(result!.availableEmployeeWorkdays, 200);
   assert.equal(result!.rateDisplay, '4%');
   assert.equal(result!.summaryLine, 'Absenteeism rate: 4%');
+  assert.equal(
+    formatResultSummary('Absence Percentage Calculator', result!, '/tools/absence-percentage'),
+    [
+      'Absence Percentage Calculator | Omega Calculators',
+      'Total employees: 10',
+      'Total workdays: 20',
+      'Total days absent: 8',
+      'Absenteeism rate: 4%',
+      '/tools/absence-percentage',
+    ].join('\n'),
+  );
 }
 
 // Zero absences → 0%

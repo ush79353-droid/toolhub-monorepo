@@ -1,4 +1,6 @@
+import { formatCurrencyValue } from '@/tools/shared/currency';
 import {
+  COMPOUNDING_OPTIONS,
   periodsPerYear,
   type CompoundInterestRateInput,
   type CompoundInterestRateResult,
@@ -127,4 +129,46 @@ export function calculateCompoundInterestRate(
     annualNominalRatePercent,
     currency,
   };
+}
+
+function formatTermLine(result: CompoundInterestRateResult): string {
+  const parts: string[] = [];
+  if (result.termYears > 0) {
+    parts.push(`${result.termYears} yr${result.termYears === 1 ? '' : 's'}`);
+  }
+  if (result.termMonths > 0) {
+    parts.push(`${result.termMonths} mo${result.termMonths === 1 ? '' : 's'}`);
+  }
+  return parts.length > 0 ? parts.join(', ') : '0 yrs';
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: CompoundInterestRateResult,
+  pageUrl: string,
+): string {
+  if (!result.defined || result.annualNominalRatePercent === null) {
+    return '';
+  }
+
+  const money = (value: number) => formatCurrencyValue(value, result.currency);
+  const frequency =
+    COMPOUNDING_OPTIONS.find((o) => o.value === result.compounding)?.label ??
+    result.compounding;
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Initial balance: ${money(result.initialBalance)}`,
+    `Final balance: ${money(result.finalBalance)}`,
+    `Compounding: ${frequency}`,
+    `Term: ${formatTermLine(result)}`,
+    `Surplus: ${money(result.surplus)}`,
+    `Compound interest rate: ${result.annualNominalRatePercent}% annually`,
+  ];
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

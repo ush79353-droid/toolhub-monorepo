@@ -291,8 +291,8 @@ console.log('--- Running Amortization Calculation Tests ---');
   assert.ok(csv.includes('120,'));
 
   const summary = buildAmortizationSummaryText(input, result);
-  assert.ok(summary.includes('Amortization Calculator Summary'));
-  assert.ok(summary.includes('Regular Payment:'));
+  assert.ok(summary.includes('Amortization Calculator | Omega Calculators'));
+  assert.ok(summary.includes('Regular payment:'));
 
   console.log('✓ Test 12: CSV Export and Summary Text passed');
 }

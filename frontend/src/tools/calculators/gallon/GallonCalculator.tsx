@@ -3,12 +3,12 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import {
   buildVolumeResult,
   calculateWaterWeight,
   draftTextsFromLiters,
   formatMeasure,
+  formatResultSummary,
   toLiters,
 } from './calculation';
 import { GallonForm, type GallonDraft } from './GallonForm';
@@ -85,35 +85,6 @@ function syncWaterDraft(
   return next;
 }
 
-function summaryText(
-  mode: GallonDraft['mode'],
-  volume: VolumeResult | null,
-  water: WaterWeightResult | null
-): string {
-  if (mode === 'volume' && volume) {
-    const lines = ['Gallon Calculator – Omega Calculators', 'Mode: Volume converter', ''];
-    volume.values.forEach((value, i) => {
-      const symbol = VOLUME_UNIT_BY_ID[volume.units[i]!].symbol;
-      lines.push(`${formatMeasure(value)} ${symbol}`);
-    });
-    lines.push(`Canonical: ${formatMeasure(volume.liters)} L`);
-    return lines.join('\n');
-  }
-  if (mode === 'waterWeight' && water) {
-    return [
-      'Gallon Calculator – Omega Calculators',
-      'Mode: Water Gallons to Weight',
-      `Volume: ${formatMeasure(water.volume)} ${VOLUME_UNIT_BY_ID[water.volumeUnit].symbol}`,
-      `Density: ${formatMeasure(water.densityKgPerL)} kg/L${
-        water.densityApproximate ? ' (approximate assumption)' : ''
-      }`,
-      `Mass: ${formatMeasure(water.massKg)} kg`,
-      `Mass: ≈ ${formatMeasure(water.massLb)} lb`,
-    ].join('\n');
-  }
-  return 'Gallon Calculator – Omega Calculators';
-}
-
 export function GallonCalculator({
   metadata,
   className = '',
@@ -145,14 +116,6 @@ export function GallonCalculator({
   const [waterResult, setWaterResult] = React.useState<WaterWeightResult | null>(() =>
     calculateWaterWeight(DEFAULT_WATER_INPUT)
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
-
   const evaluate = React.useCallback(
     (next: GallonDraft) => {
       if (next.mode !== draft.mode) {
@@ -270,7 +233,21 @@ export function GallonCalculator({
       ? Object.keys(volumeErrors).length > 0
       : Object.keys(waterErrors).length > 0;
 
-  const sharePayload = summaryText(draft.mode, volumeResult, waterResult);
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary =
+    activeInvalid || (draft.mode === 'volume' && !volumeResult) ||
+    (draft.mode === 'waterWeight' && !waterResult)
+      ? ''
+      : formatResultSummary(
+          metadata.title,
+          draft.mode,
+          volumeResult,
+          waterResult,
+          pageUrl
+        );
 
   return (
     <section
@@ -314,8 +291,6 @@ export function GallonCalculator({
             setWaterErrors({});
             setVolumeResult(null);
             setWaterResult(null);
-            setCopied(false);
-            setShared(false);
           }}
         />
         <GallonResults
@@ -323,60 +298,22 @@ export function GallonCalculator({
           volumeResult={volumeResult}
           waterResult={waterResult}
           invalid={activeInvalid}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (
-              (draft.mode === 'volume' && !volumeResult) ||
-              (draft.mode === 'waterWeight' && !waterResult)
-            ) {
-              return;
-            }
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (typeof navigator.share !== 'function') return;
-            if (
-              (draft.mode === 'volume' && !volumeResult) ||
-              (draft.mode === 'waterWeight' && !waterResult)
-            ) {
-              return;
-            }
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+        />
 </div>
     </section>
   );

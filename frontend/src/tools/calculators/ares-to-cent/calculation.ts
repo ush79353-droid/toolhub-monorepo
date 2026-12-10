@@ -45,3 +45,22 @@ export function calculateAresToCent(input: AresToCentInput): AresToCentResult {
     explanation,
   };
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: AresToCentResult,
+  pageUrl?: string,
+): string {
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Ares: ${formatArea(result.ares)} a`,
+    `Cents: ${formatArea(result.cents)} cent`,
+    result.explanation,
+  ];
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}

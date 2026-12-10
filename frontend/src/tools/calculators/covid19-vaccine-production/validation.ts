@@ -1,4 +1,4 @@
-import { buildCovid19VaccineProductionNoticeSummary } from './calculation';
+import { formatResultSummary } from './calculation';
 import {
   ARCHIVE_NOTICE,
   type Covid19VaccineProductionFieldErrors,
@@ -18,7 +18,10 @@ export function validateCovid19VaccineProductionInput(
   return {
     errors: {},
     result: {
-      summaryText: buildCovid19VaccineProductionNoticeSummary(title),
+      summaryText: formatResultSummary(title, {
+        summaryText: '',
+        archiveNotice: ARCHIVE_NOTICE,
+      }),
       archiveNotice: ARCHIVE_NOTICE,
     },
   };

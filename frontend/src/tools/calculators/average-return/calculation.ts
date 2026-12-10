@@ -3,7 +3,9 @@ import {
   type SupportedCurrency,
 } from '@/tools/shared/currency';
 import type {
+  AverageSectionInput,
   AverageSectionResult,
+  CashFlowSectionInput,
   CashFlowSectionResult,
 } from './types';
 
@@ -320,15 +322,30 @@ export function calculateAverageAndCumulative(
   };
 }
 
+function formatHoldingLabel(years: string, months: string): string {
+  const y = years.trim() === '' ? 0 : Number(years);
+  const m = months.trim() === '' ? 0 : Number(months);
+  const parts: string[] = [];
+  if (y > 0) parts.push(`${y} yr${y === 1 ? '' : 's'}`);
+  if (m > 0) parts.push(`${m} mo`);
+  if (parts.length === 0) return '0 mo';
+  return parts.join(' ');
+}
+
 export function shareCashFlowText(
   result: CashFlowSectionResult,
-  path = '/tools/average-return-calculator',
+  pageUrl = '/tools/average-return-calculator',
+  input?: Pick<CashFlowSectionInput, 'startingDate' | 'endingDate'>,
 ): string {
-  return [
+  const lines = [
     'Average Return Calculator: Cash Flow (XIRR) | Omega Calculators',
     '',
     `Starting balance: ${result.formattedStartingBalance} ${result.currency}`,
+    ...(input?.startingDate?.trim()
+      ? [`Starting date: ${input.startingDate.trim()}`]
+      : []),
     `Ending balance: ${result.formattedEndingBalance} ${result.currency}`,
+    ...(input?.endingDate?.trim() ? [`Ending date: ${input.endingDate.trim()}`] : []),
     `Total deposits: ${result.formattedTotalDeposits} ${result.currency}`,
     `Total withdrawals: ${result.formattedTotalWithdrawals} ${result.currency}`,
     `Net external contributions: ${result.formattedNetExternalContributions} ${result.currency}`,
@@ -336,23 +353,42 @@ export function shareCashFlowText(
     `Average annual return (money-weighted): ${result.formattedAnnualizedReturn}%`,
     '',
     'Currency changes formatting only.',
-    path,
-  ].join('\n');
+    pageUrl,
+  ];
+  return lines.join('\n');
 }
 
 export function shareAverageText(
   result: AverageSectionResult,
-  path = '/tools/average-return-calculator',
+  input?: AverageSectionInput,
+  pageUrl = '/tools/average-return-calculator',
 ): string {
+  const periodLines: string[] = [];
+  if (input) {
+    let idx = 0;
+    for (const entry of input.entries) {
+      const retEmpty = entry.returnPercentage.trim() === '';
+      const yEmpty = entry.holdingYears.trim() === '';
+      const mEmpty = entry.holdingMonths.trim() === '';
+      if (retEmpty && yEmpty && mEmpty) continue;
+      idx += 1;
+      const annualized = result.formattedAnnualizedReturns[idx - 1];
+      periodLines.push(
+        `Period ${idx}: return ${entry.returnPercentage.trim()}%, holding ${formatHoldingLabel(entry.holdingYears, entry.holdingMonths)}${annualized ? ` → annualized ${annualized}%` : ''}`,
+      );
+    }
+  }
+
   return [
     'Average Return Calculator: Average & Cumulative | Omega Calculators',
     '',
+    ...(periodLines.length > 0 ? [...periodLines, ''] : []),
     `Valid periods: ${result.validEntryCount}`,
     `Arithmetic average of annualized returns: ${result.formattedAverageAnnualizedReturn}%`,
     `Cumulative return: ${result.formattedCumulativeReturn}%`,
     `Total holding months: ${result.totalHoldingMonths}`,
     `Overall annualized compounded return: ${result.formattedOverallAnnualizedReturn}%`,
     '',
-    path,
+    pageUrl,
   ].join('\n');
 }

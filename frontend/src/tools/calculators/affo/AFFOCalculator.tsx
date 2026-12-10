@@ -3,53 +3,18 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { CurrencySelect } from '@/tools/shared/CurrencySelect';
-import { CURRENCY_DENOMINATION_NOTE, formatCurrencyValue } from '@/tools/shared/currency';
 import { AFFOForm, draftToInput, inputToDraft, type AffoDraft } from './AFFOForm';
 import { AFFOResults } from './AFFOResults';
-import { calculateAffo } from './calculation';
+import { calculateAffo, formatResultSummary } from './calculation';
 import { DEFAULT_AFFO_INPUT, type AffoFieldErrors, type AffoResult } from './types';
 import { validateAffo } from './validation';
-
-function summaryText(result: AffoResult): string {
-  const money = (value: number) => formatCurrencyValue(value, result.currency);
-  const lines = [
-    'AFFO Calculator | Omega Calculators',
-    `Period: ${result.periodLabel}`,
-    `Currency: ${result.currency}`,
-    `Net income: ${money(result.netIncome)}`,
-    `Simplified FFO: ${money(result.ffo)}`,
-    `Simplified AFFO: ${money(result.affo)}`,
-    `AFFO − FFO: ${money(result.affoAdjustment)}`,
-    `FFO additions: ${money(result.ffoAdditions)}`,
-    `FFO deductions: ${money(result.ffoDeductions)}`,
-    `AFFO additions: ${money(result.affoAdditions)}`,
-    `AFFO deductions: ${money(result.affoDeductions)}`,
-    `Interest income (not adjusted): ${money(result.interestIncome)}`,
-  ];
-  if (result.ffoPerShare !== null) lines.push(`FFO per share: ${money(result.ffoPerShare)}`);
-  if (result.affoPerShare !== null) lines.push(`AFFO per share: ${money(result.affoPerShare)}`);
-  if (result.payoutRatio !== null) {
-    lines.push(`AFFO payout ratio: ${(result.payoutRatio * 100).toFixed(2)}%`);
-  }
-  lines.push('Simplified estimate. Not Nareit FFO and not audited AFFO. AFFO − FFO is not distributable cash.');
-  lines.push(CURRENCY_DENOMINATION_NOTE);
-  return lines.join('\n');
-}
 
 export function AFFOCalculator({ metadata, className = '', presentation = 'default', headerActions }: ToolComponentProps) {
   const isEmbed = presentation === 'embed';
   const [draft, setDraft] = React.useState<AffoDraft>(() => inputToDraft(DEFAULT_AFFO_INPUT));
   const [errors, setErrors] = React.useState<AffoFieldErrors>({});
   const [result, setResult] = React.useState<AffoResult | null>(() => calculateAffo(DEFAULT_AFFO_INPUT));
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback((next: AffoDraft) => {
     const parsed = draftToInput(next);
@@ -58,7 +23,11 @@ export function AFFOCalculator({ metadata, className = '', presentation = 'defau
     setResult(validation.isValid ? calculateAffo(parsed) : null);
   }, []);
 
-  const sharePayload = result ? summaryText(result) : '';
+  const pageUrl =
+    typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`;
+  const summary = result
+    ? formatResultSummary(metadata.title, draftToInput(draft), result, pageUrl)
+    : '';
 
   return (
     <section
@@ -109,47 +78,25 @@ export function AFFOCalculator({ metadata, className = '', presentation = 'defau
             setDraft(fresh);
             setErrors({});
             setResult(calculateAffo(DEFAULT_AFFO_INPUT));
-            setCopied(false);
-            setShared(false);
           }}
         />
-        <AFFOResults
-          result={result}
-          invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
+        <AFFOResults result={result} invalid={Object.keys(errors).length > 0} />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          shareText={summary}
+          copyText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({ title: metadata.title, text: sharePayload })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                // The user dismissed the share sheet. Leave the results in place.
-              });
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
+          clearDisabled={false}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+      </div>
     </section>
   );
 }

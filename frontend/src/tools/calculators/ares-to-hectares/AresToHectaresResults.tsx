@@ -22,22 +22,9 @@ const REFERENCE_ROWS = [
 interface AresToHectaresResultsProps {
   result: AresToHectaresResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-export function AresToHectaresResults({
-  result,
-  invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: AresToHectaresResultsProps) {
+export function AresToHectaresResults({ result, invalid }: AresToHectaresResultsProps) {
   if (invalid) {
     return (
       <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
@@ -90,7 +77,6 @@ export function AresToHectaresResults({
           </tbody>
         </table>
       </div>
-
-</div>
+    </div>
   );
 }

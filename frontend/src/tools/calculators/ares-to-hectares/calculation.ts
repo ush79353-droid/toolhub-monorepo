@@ -99,3 +99,19 @@ export function calculateAresToHectares(input: AresToHectaresInput): AresToHecta
     explanation,
   };
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: AresToHectaresResult,
+  pageUrl: string,
+): string {
+  return [
+    `${toolTitle} | Omega Calculators`,
+    `Ares: ${formatArea(result.ares)} a`,
+    `Hectares: ${formatArea(result.hectares)} ha`,
+    `Square meters: ${formatArea(result.squareMeters)} m²`,
+    `Conversion: ${result.explanation}`,
+    pageUrl,
+  ].join('\n');
+}

@@ -6,24 +6,10 @@ interface BuildVsBuyResultsProps {
   result: BuildVsBuyResult | null;
   invalid: boolean;
   incomplete: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-/** Compact share actions — comparison metrics stay inline in the form (ADR-023). */
-export function BuildVsBuyResults({
-  result,
-  invalid,
-  incomplete,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: BuildVsBuyResultsProps) {
+/** Placeholder hints when inputs are missing or invalid — metrics stay inline in the form (ADR-023). */
+export function BuildVsBuyResults({ result, invalid, incomplete }: BuildVsBuyResultsProps) {
   if (invalid) {
     return (
       <p className="text-sm text-muted-foreground">

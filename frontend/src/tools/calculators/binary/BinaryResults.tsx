@@ -8,11 +8,6 @@ interface BinaryResultsProps {
   decimalFromBinary: string | null;
   decimalInputDisplay: string | null;
   binaryInputDisplay: string | null;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function BinaryResults({
@@ -21,11 +16,6 @@ export function BinaryResults({
   decimalFromBinary,
   decimalInputDisplay,
   binaryInputDisplay,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: BinaryResultsProps) {
   const hasAny = Boolean(binaryFromDecimal || decimalFromBinary);
 

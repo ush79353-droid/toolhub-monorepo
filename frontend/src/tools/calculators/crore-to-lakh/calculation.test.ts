@@ -7,6 +7,7 @@ import {
   formatIndianGrouped,
   formatInternationalGrouped,
   formatPlain,
+  formatResultSummary,
   lakhToCrore,
   parseDecimalString,
 } from './calculation';
@@ -95,5 +96,20 @@ for (const raw of ['1', '2.7', '0.5', '0.01', '1.25', '-2', '0.125']) {
 }
 
 assert.equal(parseDecimalString('abc'), null);
+
+{
+  const result = buildResult(defaultAbsolute());
+  const summary = formatResultSummary(
+    'Crore to Lakh Converter',
+    result,
+    'https://omegacalculators.com/tools/crore-to-lakh-converter',
+    'crore',
+    '1',
+  );
+  assert.ok(summary.startsWith('Crore to Lakh Converter | Omega Calculators'));
+  assert.ok(summary.includes('Conversion: 1 crore = 100 lakh'));
+  assert.ok(summary.includes('International: 10,000,000'));
+  assert.ok(summary.includes('Indian: 1,00,00,000'));
+}
 
 console.log('crore-to-lakh calculation.test.ts: ok');

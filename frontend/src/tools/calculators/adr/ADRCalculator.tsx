@@ -3,7 +3,6 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { CurrencySelect } from '@/tools/shared/CurrencySelect';
 import { convertDraftMoneyFields } from '@/tools/shared/convert-currency';
 import {
@@ -14,32 +13,17 @@ import {
   useCurrencyRatesStatus,
 } from '@/tools/shared/CurrencyRatesProvider';
 import type { SupportedCurrency } from '@/tools/shared/currency';
-import { calculateAdr } from './calculation';
+import { calculateAdr, formatResultSummary } from './calculation';
 import type { AdrFieldErrors, AdrResult } from './types';
 import { validateAdr } from './validation';
 import { AdrForm, draftToInput, EMPTY_ADR_DRAFT, type AdrDraft } from './ADRForm';
-import { formatAdrMoney, AdrResults } from './ADRResults';
+import { AdrResults } from './ADRResults';
 
 /** Money draft keys only — room counts, days, and occupancy stay untouched. */
 const MONEY_FIELDS = ['roomRevenue', 'adr'] as const;
 
 const CURRENCY_CONVERSION_NOTE =
   'Changing currency converts room revenue and ADR using stored exchange rates. Room-nights and occupancy stay the same.';
-
-function summaryText(result: AdrResult, note: string): string {
-  const money = (value: number) => formatAdrMoney(value, result.currency);
-  const lines = [
-    'ADR Calculator | Omega Calculators',
-    `Average daily rate: ${money(result.adr)}`,
-    `Room revenue: ${money(result.roomRevenue)}`,
-    `Room-nights sold: ${result.roomsSold}`,
-    result.occupancyPercent !== null ? `Occupancy: ${result.occupancyPercent}%` : '',
-    result.revpar !== null ? `RevPAR: ${money(result.revpar)}` : '',
-    'ADR is room revenue per sold room-night, not a percentage.',
-    note,
-  ];
-  return lines.filter(Boolean).join('\n');
-}
 
 export function ADRCalculator({
   metadata,
@@ -55,7 +39,6 @@ export function ADRCalculator({
   const [result, setResult] = React.useState<AdrResult | null>(null);
   const [incomplete, setIncomplete] = React.useState(true);
   const [reportBlanks, setReportBlanks] = React.useState(false);
-  const [copied, setCopied] = React.useState(false);
   const [conversionError, setConversionError] = React.useState<string | null>(null);
 
   const currencyNote = ratesStatus.available
@@ -96,6 +79,10 @@ export function ADRCalculator({
     setDraft(next);
     evaluate(next, reportBlanks);
   };
+
+  const pageUrl =
+    typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`;
+  const summary = result ? formatResultSummary(metadata.title, result, pageUrl) : '';
 
   return (
     <section
@@ -152,32 +139,25 @@ export function ADRCalculator({
             setResult(null);
             setIncomplete(true);
             setReportBlanks(false);
-            setCopied(false);
             setConversionError(null);
           }}
         />
-        <AdrResults
-          result={result}
-          incomplete={incomplete}
-          copied={copied}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(summaryText(result, currencyNote)).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
+        <AdrResults result={result} incomplete={incomplete} />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          shareText={summary}
+          copyText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
 </div>
     </section>
   );

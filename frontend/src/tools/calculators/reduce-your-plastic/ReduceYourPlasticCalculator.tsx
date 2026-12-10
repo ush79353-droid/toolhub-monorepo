@@ -80,6 +80,7 @@ export function ReduceYourPlasticCalculator({
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareText={summary}
+          copyText={summary}
           onReload={() => apply(createEmptyInput())}
         />
       </div>

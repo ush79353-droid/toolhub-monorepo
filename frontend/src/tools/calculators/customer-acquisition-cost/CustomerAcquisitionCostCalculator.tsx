@@ -3,7 +3,6 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { convertDraftMoneyFields } from '@/tools/shared/convert-currency';
 import { CURRENCY_CONVERSION_UNAVAILABLE_NOTE } from '@/tools/shared/currency-rates';
 import {
@@ -13,7 +12,7 @@ import {
 import { type SupportedCurrency } from '@/tools/shared/currency';
 import { CustomerAcquisitionCostForm } from './CustomerAcquisitionCostForm';
 import { CustomerAcquisitionCostResults } from './CustomerAcquisitionCostResults';
-import { calculateCustomerAcquisitionCost } from './calculation';
+import { calculateCustomerAcquisitionCost, formatResultSummary } from './calculation';
 import {
   createDefaultInput,
   type CustomerAcquisitionCostFieldErrors,
@@ -39,14 +38,7 @@ export function CustomerAcquisitionCostCalculator({
   const [input, setInput] = React.useState<CustomerAcquisitionCostInput>(() => createDefaultInput());
   const [errors, setErrors] = React.useState<CustomerAcquisitionCostFieldErrors>({});
   const [result, setResult] = React.useState<CustomerAcquisitionCostResult | null>(null);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
   const [conversionError, setConversionError] = React.useState<string | null>(null);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const currencyNote = ratesStatus.available
     ? CURRENCY_CONVERSION_NOTE
@@ -101,21 +93,20 @@ export function CustomerAcquisitionCostCalculator({
     setInput(fresh);
     setErrors({});
     setResult(null);
-    setCopied(false);
-    setShared(false);
     setConversionError(null);
   };
 
-  const shareText = result
-    ? [
-        `${metadata.title} | Omega Calculators`,
-        `Cost of marketing: ${result.costOfMarketing}`,
-        `Cost of sales: ${result.costOfSales}`,
-        `New customers: ${result.newCustomers}`,
-        `CAC: ${result.shareCac} per customer`,
-        currencyNote,
-      ].join('\n')
-    : '';
+  const hasBlockingErrors = Boolean(
+    errors.costOfMarketing ||
+      errors.costOfSales ||
+      errors.newCustomers ||
+      errors.currency ||
+      errors.form,
+  );
+  const pageUrl =
+    typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`;
+  const summary =
+    result && !hasBlockingErrors ? formatResultSummary(metadata.title, result, pageUrl) : '';
 
   return (
     <section
@@ -149,46 +140,13 @@ export function CustomerAcquisitionCostCalculator({
           onCurrencyChange={handleCurrencyChange}
           onReset={handleReset}
         />
-        <CustomerAcquisitionCostResults
-          hasResult={Boolean(result)}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!shareText) return;
-            void copyTextToClipboard(shareText).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!shareText || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: shareText,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${shareText}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
-        />
-            <CalculatorActionsBar
+        <CustomerAcquisitionCostResults hasResult={Boolean(result)} />
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareUrl={pageUrl}
           shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={handleReset}
           onClear={handleReset}
           clearDisabled={false}

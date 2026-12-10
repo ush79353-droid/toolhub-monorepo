@@ -1,8 +1,19 @@
 import {
+  formatCurrencyValue,
   getCurrencyFractionDigits,
   type SupportedCurrency,
 } from '@/tools/shared/currency';
 import type { ApyResult, CompoundFrequency, TermUnit } from './types';
+
+const COMPOUND_FREQUENCY_LABEL: Record<CompoundFrequency, string> = {
+  annually: 'Annually',
+  'semi-annually': 'Semi-annually',
+  quarterly: 'Quarterly',
+  monthly: 'Monthly',
+  'bi-weekly': 'Bi-weekly',
+  weekly: 'Weekly',
+  daily: 'Daily',
+};
 
 export function compoundsPerYear(frequency: CompoundFrequency): number {
   switch (frequency) {
@@ -95,4 +106,25 @@ export function calculateApy(
     formattedApyPercent: formatApyPercent(apyPercent),
     formattedFinalDeposit: formatPlainMoney(finalDeposit, currency),
   };
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: ApyResult,
+  pageUrl: string,
+): string {
+  const fmt = (amount: number) => formatCurrencyValue(amount, result.currency);
+  const termLabel = result.termUnit === 'yrs' ? 'years' : 'months';
+
+  return [
+    `${toolTitle} | Omega Calculators`,
+    `Initial deposit: ${fmt(result.initialDeposit)}`,
+    `APR: ${result.aprPercent}% annual`,
+    `Compound frequency: ${COMPOUND_FREQUENCY_LABEL[result.compoundFrequency]}`,
+    `Term: ${result.term} ${termLabel}`,
+    `APY: ${result.formattedApyPercent}%`,
+    `Final balance: ${fmt(result.finalDeposit)}`,
+    pageUrl,
+  ].join('\n');
 }

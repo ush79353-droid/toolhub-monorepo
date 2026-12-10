@@ -1,3 +1,4 @@
+import type { SupportedCurrency } from '@/tools/shared/currency';
 import type { CagrChangeInValue, CagrField, CagrResult } from './types';
 
 export function formatCagrNumber(value: number, maxFractionDigits = 6): string {
@@ -208,4 +209,27 @@ export function solveCagrSystem(input: CagrSolveInput): CagrResult | null {
     },
     change: computeChangeInValue(initial, final),
   };
+}
+
+export function formatResultSummary(
+  title: string,
+  currency: SupportedCurrency,
+  result: CagrResult,
+  pageUrl?: string,
+): string {
+  const lines = [
+    `${title} | Omega Calculators`,
+    `Initial value: ${currency} ${result.displays.initialValue}`,
+    `Final value: ${currency} ${result.displays.finalValue}`,
+    `Periods: ${result.displays.periods}`,
+    `CAGR: ${result.displays.cagrPercent}%`,
+  ];
+  if (result.change) {
+    lines.push(
+      `Change: ${currency} ${result.change.absoluteDisplay} (${result.change.percentDisplay}%)`,
+    );
+  }
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+  return lines.join('\n');
 }

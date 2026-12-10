@@ -3,8 +3,7 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { calculateFeetAndInches, formatDecimal } from './calculation';
+import { calculateFeetAndInches, formatResultSummary } from './calculation';
 import {
   DEFAULT_DRAFT,
   EMPTY_DRAFT,
@@ -12,30 +11,8 @@ import {
   type FeetAndInchesDraft,
 } from './FeetAndInchesForm';
 import { FeetAndInchesResults } from './FeetAndInchesResults';
-import { OPERATION_OPTIONS, type FeetAndInchesFieldErrors, type FeetAndInchesResult } from './types';
+import type { FeetAndInchesFieldErrors, FeetAndInchesResult } from './types';
 import { draftScalars } from './validation';
-
-function summaryText(draft: FeetAndInchesDraft, result: FeetAndInchesResult): string {
-  const opLabel =
-    OPERATION_OPTIONS.find((option) => option.value === result.operation)?.label ??
-    result.operation;
-  const lines = [
-    'Feet and Inches Calculator | Omega Calculators',
-    `Operation: ${opLabel}`,
-    `First Measurement: ${draft.firstFeet || '0'} ft ${draft.firstInches || '0'} in`,
-  ];
-  if (result.operation === 'add' || result.operation === 'subtract') {
-    lines.push(
-      `Second Measurement: ${draft.secondFeet || '0'} ft ${draft.secondInches || '0'} in`
-    );
-  } else {
-    lines.push(`Scalar: ${draft.scalar}`);
-  }
-  lines.push(`Result: ${result.normalized.mixedLabel}`);
-  lines.push(`Total Inches: ${formatDecimal(result.totalInches)} in`);
-  lines.push(`Decimal Feet: ${formatDecimal(result.decimalFeet)} ft`);
-  return lines.join('\n');
-}
 
 export function FeetAndInchesCalculator({
   metadata,
@@ -58,13 +35,6 @@ export function FeetAndInchesCalculator({
     );
     return parsed.input ? calculateFeetAndInches(parsed.input) : null;
   });
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback(
     (next: FeetAndInchesDraft) => {
@@ -102,7 +72,31 @@ export function FeetAndInchesCalculator({
     [draft]
   );
 
-  const sharePayload = result ? summaryText(draft, result) : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+
+  const parsedForSummary = draftScalars(
+    draft.operation,
+    draft.firstFeet,
+    draft.firstInches,
+    draft.secondFeet,
+    draft.secondInches,
+    draft.scalar,
+    draft.precision
+  );
+
+  const summary =
+    result && parsedForSummary.input
+      ? formatResultSummary(metadata.title, parsedForSummary.input, result, pageUrl, {
+          firstFeet: draft.firstFeet,
+          firstInches: draft.firstInches,
+          secondFeet: draft.secondFeet,
+          secondInches: draft.secondInches,
+          scalar: draft.scalar,
+        })
+      : '';
 
   return (
     <section
@@ -134,57 +128,28 @@ export function FeetAndInchesCalculator({
             setDraft(EMPTY_DRAFT);
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
         />
         <FeetAndInchesResults
           result={result}
           invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+        />
+      </div>
     </section>
   );
 }

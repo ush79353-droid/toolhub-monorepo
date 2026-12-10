@@ -6,21 +6,11 @@ import type { DecagramToGramResult } from './types';
 interface DecagramToGramResultsProps {
   result: DecagramToGramResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function DecagramToGramResults({
   result,
   invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: DecagramToGramResultsProps) {
   if (invalid) {
     return (
@@ -51,7 +41,6 @@ export function DecagramToGramResults({
           {result.source === 'dag' ? 'g = dag × 10' : 'dag = g ÷ 10'}
         </p>
       </div>
-
-</div>
+    </div>
   );
 }

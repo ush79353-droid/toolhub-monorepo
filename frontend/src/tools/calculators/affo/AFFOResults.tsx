@@ -6,11 +6,6 @@ import type { AffoResult } from './types';
 interface AffoResultsProps {
   result: AffoResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 function formatRatio(value: number): string {
@@ -21,7 +16,7 @@ function formatShares(value: number, currency: AffoResult['currency']): string {
   return formatCurrencyValue(value, currency);
 }
 
-export function AFFOResults({ result, invalid, copied, shared, canShare, onCopy, onShare }: AffoResultsProps) {
+export function AFFOResults({ result, invalid }: AffoResultsProps) {
   if (!result) {
     return (
       <div className="flex min-h-[160px] flex-col items-center justify-center rounded-xl border border-dashed border-border bg-background p-5 text-center">

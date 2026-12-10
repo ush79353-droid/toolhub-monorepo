@@ -3,6 +3,7 @@ import {
   acresToSquareMiles,
   calculateAcresToSquareMiles,
   formatArea,
+  formatResultSummary,
   squareMilesToAcres,
 } from './calculation';
 import { ACRES_PER_SQUARE_MILE, DEFAULT_ACRES_TO_SQUARE_MILES_INPUT } from './types';
@@ -24,6 +25,15 @@ assert.equal(acresToSquareMiles(1000), 1.5625);
   assert.equal(result.acres, 2000);
   assert.equal(result.squareMiles, 3.125);
   assert.match(result.explanation, /2000 ac ÷ 640 = 3\.125 mi²/);
+  const summary = formatResultSummary(
+    'Acres to Square Miles Calculator',
+    result,
+    'https://example.com/tools/acres-to-square-miles',
+  );
+  assert.match(summary, /^Acres to Square Miles Calculator \| Omega Calculators/);
+  assert.match(summary, /Acres: 2000 ac/);
+  assert.match(summary, /Square miles: 3\.125 mi²/);
+  assert.match(summary, /https:\/\/example\.com\/tools\/acres-to-square-miles$/);
 }
 
 {

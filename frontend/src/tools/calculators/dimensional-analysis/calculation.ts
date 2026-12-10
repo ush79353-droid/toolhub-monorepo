@@ -150,50 +150,62 @@ export function compareValues(
   };
 }
 
-export function shareCompareText(r: Extract<CompareResult, { ok: true }>): string {
-  const cmp =
-    r.greater === 'equal'
-      ? 'The two measurements are equal.'
-      : r.greater === 'first'
-        ? `${formatValue(r.value1)} ${r.unit1.symbol} is greater than ${formatValue(r.value2)} ${r.unit2.symbol}.`
-        : `${formatValue(r.value2)} ${r.unit2.symbol} is greater than ${formatValue(r.value1)} ${r.unit1.symbol}.`;
-  return [
-    'Dimensional Analysis Calculator | Omega Calculators',
-    '',
-    'Mode: Compare two values',
-    `Physical quantity: ${r.quantity.label}`,
-    `Dimension: [${r.dimensionLabel}]`,
-    '',
-    `Value 1: ${formatValue(r.value1)} ${r.unit1.symbol}`,
-    `Value 2: ${formatValue(r.value2)} ${r.unit2.symbol}`,
-    '',
-    `${formatValue(r.value1)} ${r.unit1.symbol} = ${formatValue(r.value1InUnit2)} ${r.unit2.symbol}`,
-    `${formatValue(r.value2)} ${r.unit2.symbol} = ${formatValue(r.value2InUnit1)} ${r.unit1.symbol}`,
-    `Difference: ${formatValue(r.differenceSi)} ${r.quantity.siSymbol}`,
-    '',
-    cmp,
-    '',
-    'Calculated with Omega Calculators',
-  ].join('\n');
+export type DimensionalAnalysisSummary =
+  | { kind: 'compare'; data: Extract<CompareResult, { ok: true }> }
+  | {
+      kind: 'convert';
+      quantity: QuantityDef;
+      value: number;
+      from: UnitDef;
+      to: UnitDef;
+      result: number;
+    };
+
+function compareConclusion(r: Extract<CompareResult, { ok: true }>): string {
+  if (r.greater === 'equal') return 'The two measurements are equal.';
+  if (r.greater === 'first') {
+    return `${formatValue(r.value1)} ${r.unit1.symbol} is greater than ${formatValue(r.value2)} ${r.unit2.symbol}.`;
+  }
+  return `${formatValue(r.value2)} ${r.unit2.symbol} is greater than ${formatValue(r.value1)} ${r.unit1.symbol}.`;
 }
 
-export function shareConvertText(input: {
-  quantity: QuantityDef;
-  value: number;
-  from: UnitDef;
-  to: UnitDef;
-  result: number;
-}): string {
-  return [
-    'Dimensional Analysis Calculator | Omega Calculators',
-    '',
-    'Mode: Convert units',
-    `Physical quantity: ${input.quantity.label}`,
-    `Dimension: [${formatDimension(input.quantity.dimension)}]`,
-    '',
-    `Original: ${formatValue(input.value)} ${input.from.symbol}`,
-    `Converted: ${formatValue(input.result)} ${input.to.symbol}`,
-    '',
-    'Calculated with Omega Calculators',
-  ].join('\n');
+/** Multi-line copy/share summary for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  summary: DimensionalAnalysisSummary | null,
+  pageUrl?: string,
+): string {
+  if (!summary) return '';
+
+  const lines =
+    summary.kind === 'compare'
+      ? (() => {
+          const r = summary.data;
+          return [
+            `${toolTitle} | Omega Calculators`,
+            'Mode: Compare',
+            `Physical quantity: ${r.quantity.label}`,
+            `Dimension: [${r.dimensionLabel}]`,
+            `Value 1: ${formatValue(r.value1)} ${r.unit1.symbol}`,
+            `Value 2: ${formatValue(r.value2)} ${r.unit2.symbol}`,
+            `${formatValue(r.value1)} ${r.unit1.symbol} = ${formatValue(r.value1InUnit2)} ${r.unit2.symbol}`,
+            `${formatValue(r.value2)} ${r.unit2.symbol} = ${formatValue(r.value2InUnit1)} ${r.unit1.symbol}`,
+            `Difference: ${formatValue(r.differenceSi)} ${r.quantity.siSymbol}`,
+            compareConclusion(r),
+          ];
+        })()
+      : [
+          `${toolTitle} | Omega Calculators`,
+          'Mode: Convert',
+          `Physical quantity: ${summary.quantity.label}`,
+          `Dimension: [${formatDimension(summary.quantity.dimension)}]`,
+          `Original: ${formatValue(summary.value)} ${summary.from.symbol}`,
+          `Converted: ${formatValue(summary.result)} ${summary.to.symbol}`,
+        ];
+
+  if (pageUrl) {
+    lines.push(pageUrl);
+  }
+
+  return lines.join('\n');
 }

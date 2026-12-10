@@ -5,22 +5,9 @@ import type { CentsEurosResult } from './types';
 interface CentsToEurosResultsProps {
   result: CentsEurosResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-export function CentsToEurosResults({
-  result,
-  invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: CentsToEurosResultsProps) {
+export function CentsToEurosResults({ result, invalid }: CentsToEurosResultsProps) {
   if (invalid) {
     return (
       <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
@@ -57,7 +44,6 @@ export function CentsToEurosResults({
           </p>
         </div>
       </div>
-
-</div>
+    </div>
   );
 }

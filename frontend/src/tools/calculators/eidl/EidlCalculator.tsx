@@ -4,6 +4,8 @@ import * as React from 'react';
 import Link from 'next/link';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
+import { formatResultSummary, getEidlProgramStatus } from './calculation';
+import { validateEidlInput } from './validation';
 
 export function EidlCalculator({
   metadata,
@@ -12,6 +14,11 @@ export function EidlCalculator({
   headerActions,
 }: ToolComponentProps) {
   const isEmbed = presentation === 'embed';
+  const pageUrl =
+    typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`;
+  const validation = validateEidlInput();
+  const status = validation.isValid ? getEidlProgramStatus() : null;
+  const summary = formatResultSummary(metadata.title, status, pageUrl);
 
   const handleReload = () => {
     if (typeof window !== 'undefined') window.location.reload();
@@ -57,8 +64,10 @@ export function EidlCalculator({
 
         <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`}
+          shareUrl={pageUrl}
           shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={handleReload}
           onClear={handleReload}
           clearDisabled={false}

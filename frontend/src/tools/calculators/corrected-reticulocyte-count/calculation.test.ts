@@ -3,6 +3,7 @@
  */
 import {
   calculateCorrectedReticulocyteCount,
+  formatResultSummary,
   maturationFactorForHematocrit,
 } from './calculation';
 import { createDefaultInput } from './types';
@@ -65,6 +66,23 @@ assert(maturationFactorForHematocrit(24) === 2.5, 'mf low Hct');
     referenceHematocritPercentText: '0',
   });
   assert(v.errors.referenceHematocritPercentText, 'ref Hct must be >0');
+}
+
+assert(
+  formatResultSummary('Corrected Reticulocyte Count', createDefaultInput(), null) === '',
+  'empty summary when no result',
+);
+
+{
+  const input = {
+    ...createDefaultInput(),
+    hematocritPercentText: '45',
+    reticulocytePercentText: '2',
+  };
+  const r = calculateCorrectedReticulocyteCount(input);
+  const summary = formatResultSummary('Corrected Reticulocyte Count', input, r);
+  assert(summary.startsWith('Corrected Reticulocyte Count | Omega Calculators'), 'summary title');
+  assert(summary.includes('Corrected reticulocyte count (CRC): 2%'), 'summary CRC');
 }
 
 console.log('corrected-reticulocyte-count calculation.test.ts: ok');

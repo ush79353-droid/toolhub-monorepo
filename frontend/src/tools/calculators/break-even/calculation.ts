@@ -98,3 +98,35 @@ export function calculateBreakEven(
     explanation,
   };
 }
+
+export function formatResultSummary(
+  title: string,
+  result: BreakEvenResult,
+  pageUrl?: string,
+): string {
+  const lines = [
+    `${title} | Omega Calculators`,
+    `Revenue per unit: ${formatCurrencyValue(result.revenuePerUnit, result.currency)}`,
+    `Cost per unit: ${formatCurrencyValue(result.costPerUnit, result.currency)}`,
+    `Fixed costs: ${formatCurrencyValue(result.fixedCosts, result.currency)}`,
+  ];
+
+  if (result.formattedMargin) {
+    lines.push(`Margin: ${result.formattedMargin}%`);
+  }
+  if (result.formattedMarkup) {
+    lines.push(`Markup: ${result.formattedMarkup}%`);
+  }
+
+  if (result.breakEvenDefined) {
+    lines.push(`Units to sell: ${result.formattedUnits}`);
+    lines.push(`Break-even revenue: ${result.shareRevenue}`);
+  } else if (result.explanation) {
+    lines.push(result.explanation);
+  }
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}

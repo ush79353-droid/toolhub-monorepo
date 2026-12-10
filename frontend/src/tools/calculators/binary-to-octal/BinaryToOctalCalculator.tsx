@@ -3,8 +3,7 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { calculateBinaryOctal } from './calculation';
+import { calculateBinaryOctal, formatResultSummary } from './calculation';
 import {
   BinaryToOctalForm,
   defaultDraft,
@@ -14,26 +13,6 @@ import {
 import { BinaryToOctalResults } from './BinaryToOctalResults';
 import type { BinaryOctalFieldErrors, BinaryOctalResult } from './types';
 import { parseBinaryOctalInput } from './validation';
-
-function summaryText(result: BinaryOctalResult): string {
-  const isBinaryMode = result.direction === 'binary-to-octal';
-  const lines = [
-    'Binary to Octal Converter',
-    'Omega Calculators',
-    '',
-    `Conversion: ${isBinaryMode ? 'Binary to Octal' : 'Octal to Binary'}`,
-    `Input: ${result.inputNormalized}`,
-    `Result: ${result.output}`,
-    '',
-    isBinaryMode
-      ? `${result.inputNormalized}₂ = ${result.output}₈`
-      : `${result.inputNormalized}₈ = ${result.output}₂`,
-  ];
-  if (typeof window !== 'undefined') {
-    lines.push('', `Explore: ${window.location.href}`);
-  }
-  return lines.join('\n');
-}
 
 export function BinaryToOctalConverter({
   metadata,
@@ -45,13 +24,6 @@ export function BinaryToOctalConverter({
   const [draft, setDraft] = React.useState<BinaryToOctalDraft>(defaultDraft);
   const [errors, setErrors] = React.useState<BinaryOctalFieldErrors>({});
   const [result, setResult] = React.useState<BinaryOctalResult | null>(null);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback((next: BinaryToOctalDraft) => {
     const parsed = parseBinaryOctalInput(next.input, next.direction);
@@ -90,11 +62,12 @@ export function BinaryToOctalConverter({
       };
       evaluate(examples[id]);
     },
-    [evaluate]
+    [evaluate],
   );
 
-  const canCopyShare = Boolean(result);
-  const sharePayload = result ? summaryText(result) : '';
+  const pageUrl =
+    typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`;
+  const summary = result ? formatResultSummary(metadata.title, result, pageUrl) : '';
 
   return (
     <section
@@ -126,63 +99,31 @@ export function BinaryToOctalConverter({
             setDraft(defaultDraft());
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
           onReset={() => {
             setDraft(emptyDraft());
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
           onApplyExample={applyExample}
         >
-          <BinaryToOctalResults
-            result={result}
-            copied={copied}
-            shared={shared}
-            canShare={canShare && canCopyShare}
-            onCopy={() => {
-              if (!canCopyShare) return;
-              void copyTextToClipboard(sharePayload).then((ok) => {
-                if (!ok) return;
-                setCopied(true);
-                window.setTimeout(() => setCopied(false), 2000);
-              });
-            }}
-            onShare={() => {
-              if (!canCopyShare || typeof navigator.share !== 'function') return;
-              void navigator
-                .share({
-                  title: metadata.title,
-                  text: sharePayload,
-                  url: typeof window !== 'undefined' ? window.location.href : undefined,
-                })
-                .then(() => {
-                  setShared(true);
-                  window.setTimeout(() => setShared(false), 2000);
-                })
-                .catch(() => {
-                  void copyTextToClipboard(sharePayload).then((ok) => {
-                    if (!ok) return;
-                    setCopied(true);
-                    window.setTimeout(() => setCopied(false), 2000);
-                  });
-                });
-            }}
-          />
+          <BinaryToOctalResults result={result} />
         </BinaryToOctalForm>
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          copyText={summary}
+          shareText={summary}
+          shareTitle={metadata.title}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+        />
+      </div>
     </section>
   );
 }

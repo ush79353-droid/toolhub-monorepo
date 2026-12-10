@@ -6,21 +6,11 @@ import type { DecimeterToMeterResult } from './types';
 interface DecimeterToMeterResultsProps {
   result: DecimeterToMeterResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function DecimeterToMeterResults({
   result,
   invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: DecimeterToMeterResultsProps) {
   if (invalid) {
     return (
@@ -53,7 +43,6 @@ export function DecimeterToMeterResults({
             : 'Decimeters = meters × 10'}
         </p>
       </div>
-
-</div>
+    </div>
   );
 }

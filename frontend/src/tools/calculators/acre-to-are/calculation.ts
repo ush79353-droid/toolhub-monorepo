@@ -45,3 +45,25 @@ export function calculateAcreToAre(input: AcreToAreInput): AcreToAreResult {
     explanation,
   };
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: AcreToAreResult,
+  pageUrl: string,
+): string {
+  const inputLine =
+    result.source === 'acres'
+      ? `Acres entered: ${formatArea(result.acres)} ac`
+      : `Ares entered: ${formatArea(result.ares)} a`;
+
+  return [
+    `${toolTitle} | Omega Calculators`,
+    inputLine,
+    `Acres: ${formatArea(result.acres)} ac`,
+    `Ares: ${formatArea(result.ares)} a`,
+    result.explanation,
+    'Conversion factor: 1 acre = 40.468564224 ares',
+    pageUrl,
+  ].join('\n');
+}

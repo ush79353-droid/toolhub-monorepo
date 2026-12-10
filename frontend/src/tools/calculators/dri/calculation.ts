@@ -17,6 +17,7 @@ import {
 } from './dri-data';
 import {
   ACTIVITY_OPTIONS,
+  AGE_BAND_OPTIONS,
   type DriAgeBand,
   type DriInput,
   type DriMacroRange,
@@ -263,4 +264,71 @@ export function calculateDri(input: DriInput): DriResult {
     sourceNote: SOURCE_NOTE,
     disclaimer: DISCLAIMER,
   };
+}
+
+function sexLabel(sex: DriSex): string {
+  return sex === 'male' ? 'Male' : 'Female';
+}
+
+function ageBandLabel(band: DriAgeBand): string {
+  return AGE_BAND_OPTIONS.find((o) => o.id === band)?.label ?? band;
+}
+
+function activityLabel(activityId: DriInput['activityId']): string {
+  return ACTIVITY_OPTIONS.find((o) => o.id === activityId)?.label ?? activityId;
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: DriInput,
+  result: DriResult | null,
+  pageUrl: string,
+): string {
+  if (result?.caloriesKcal == null || result.nutrientRows.length === 0) {
+    return '';
+  }
+
+  const lines: string[] = [
+    `${toolTitle} | Omega Calculators`,
+    `Sex: ${sexLabel(input.sex)}`,
+    `Age: ${ageBandLabel(input.ageBand)}`,
+    `Height: ${input.heightText.trim()} ${input.heightUnit}`,
+    `Weight: ${input.weightText.trim()} ${input.weightUnit}`,
+    `Activity: ${activityLabel(input.activityId)}`,
+    `Smoker: ${input.smoker ? 'Yes' : 'No'}`,
+    `BMI: ${result.bmiDisplay}`,
+    `Total daily calories: ${result.caloriesDisplay} kcal/day`,
+  ];
+
+  if (result.carbs) {
+    lines.push(
+      `Carbohydrates: ${result.carbs.lowGrams}–${result.carbs.highGrams} grams`,
+    );
+  }
+  if (result.fiberGrams != null) {
+    lines.push(`Total fiber: ${result.fiberGrams} grams`);
+  }
+  if (result.protein) {
+    lines.push(`Protein: ${result.protein.lowGrams}–${result.protein.highGrams} grams`);
+  }
+  if (result.fat) {
+    lines.push(`Fat: ${result.fat.lowGrams}–${result.fat.highGrams} grams`);
+  }
+  if (result.waterLiters != null) {
+    lines.push(`Water: ${result.waterLiters} liters`);
+  }
+
+  const vitaminIds = (id: string) =>
+    id.startsWith('vit_') || id === 'choline' || id === 'biotin';
+
+  for (const row of result.nutrientRows.filter((r) => vitaminIds(r.id))) {
+    lines.push(`${row.label}: ${row.display} ${row.unit}`);
+  }
+  for (const row of result.nutrientRows.filter((r) => !vitaminIds(r.id))) {
+    lines.push(`${row.label}: ${row.display} ${row.unit}`);
+  }
+
+  lines.push(pageUrl);
+  return lines.join('\n');
 }

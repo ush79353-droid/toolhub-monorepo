@@ -4,24 +4,10 @@ interface CpmResultsProps {
   ready: boolean;
   incomplete: boolean;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-/** Compact share actions — solved values stay in the three fields (ADR-023). */
-export function CpmResults({
-  ready,
-  incomplete,
-  invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: CpmResultsProps) {
+/** Status hints — solved values stay in the three fields (ADR-023). */
+export function CpmResults({ ready, incomplete, invalid }: CpmResultsProps) {
   if (invalid) {
     return (
       <p className="text-sm text-muted-foreground">

@@ -7,7 +7,7 @@ import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import {
   buildResult,
   draftTextsFromLiters,
-  formatVolume,
+  formatResultSummary,
   toLiters,
 } from './calculation';
 import {
@@ -18,8 +18,6 @@ import { VolumeConversionResults } from './VolumeConversionResults';
 import {
   DEFAULT_FIELD_UNITS,
   DEFAULT_LITERS,
-  FIELD_LABELS,
-  VOLUME_UNIT_BY_ID,
   type VolumeConversionResult,
   type VolumeFieldErrors,
   type VolumeFieldId,
@@ -52,16 +50,6 @@ function draftFromLiters(
     activeField: preserveField,
     moreOpen,
   };
-}
-
-function summaryText(result: VolumeConversionResult): string {
-  const lines = ['Volume Conversion – Omega Calculators', ''];
-  result.values.forEach((value, index) => {
-    const symbol = VOLUME_UNIT_BY_ID[result.units[index]!].symbol;
-    lines.push(`${FIELD_LABELS[index]}: ${formatVolume(value)} ${symbol}`);
-  });
-  lines.push(`Canonical: ${formatVolume(result.liters)} L`);
-  return lines.join('\n');
 }
 
 export function VolumeConversion({
@@ -165,7 +153,13 @@ export function VolumeConversion({
     [draft]
   );
 
-  const sharePayload = result ? summaryText(result) : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const sharePayload = result
+    ? formatResultSummary(metadata.title, result, pageUrl)
+    : '';
 
   return (
     <section
@@ -239,15 +233,21 @@ export function VolumeConversion({
               });
           }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          shareText={sharePayload}
+          copyText={sharePayload}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+        />
 </div>
     </section>
   );

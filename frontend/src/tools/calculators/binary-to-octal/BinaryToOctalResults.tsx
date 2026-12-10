@@ -4,11 +4,6 @@ import type { BinaryOctalResult } from './types';
 
 interface BinaryToOctalResultsProps {
   result: BinaryOctalResult | null;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 function ResultRow({ label, value }: { label: string; value: string }) {
@@ -22,14 +17,7 @@ function ResultRow({ label, value }: { label: string; value: string }) {
   );
 }
 
-export function BinaryToOctalResults({
-  result,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: BinaryToOctalResultsProps) {
+export function BinaryToOctalResults({ result }: BinaryToOctalResultsProps) {
   if (!result) {
     return (
       <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
@@ -66,7 +54,6 @@ export function BinaryToOctalResults({
           )}
         </p>
       </div>
-
-</div>
+    </div>
   );
 }

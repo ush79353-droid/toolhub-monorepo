@@ -1,3 +1,4 @@
+import { formatCurrencyValue } from '@/tools/shared/currency';
 import {
   structureTiming,
   type ArmAdjustmentMilestone,
@@ -466,4 +467,45 @@ export function calculateArmMortgage(input: ArmMortgageInput): ArmMortgageResult
     schedule: modeled.schedule,
     yearlySchedule,
   };
+}
+
+export function buildArmMortgageSummaryText(
+  input: ArmMortgageInput,
+  result: ArmMortgageResult,
+  options?: { toolTitle?: string; pageUrl?: string }
+): string {
+  const title = options?.toolTitle?.trim() || 'ARM Mortgage Calculator';
+  const fmt = (cents: number) => formatCurrencyValue(cents / 100, result.currency);
+  const structureLabel =
+    input.structure === 'custom'
+      ? `${input.customFixedYears} yr fixed, then every ${input.customAdjustMonths} mo`
+      : `${input.structure} ARM`;
+  const paymentRange =
+    result.minPaymentCents === result.maxPaymentCents
+      ? `${fmt(result.minPaymentCents)}/mo`
+      : `${fmt(result.minPaymentCents)} – ${fmt(result.maxPaymentCents)}/mo`;
+
+  const lines = [
+    `${title} | Omega Calculators`,
+    `Mortgage balance: ${fmt(result.principalCents)}`,
+    `Initial rate: ${result.initialRate.toFixed(3)}% annual`,
+    `Structure: ${structureLabel}`,
+    `Term: ${result.termYears} years (${result.paymentCount} payments)`,
+    '---',
+    `Monthly payment range: ${paymentRange}`,
+    `Initial payment: ${fmt(result.initialPaymentCents)}/mo at ${result.initialRate.toFixed(3)}%`,
+    `Estimated APR: ${result.averageRate.toFixed(3)}% (actuarial: ${result.actuarialApr.toFixed(3)}%)`,
+    `Maximum permitted rate: ${result.maximumPermittedRate.toFixed(3)}%`,
+    `Total interest: ${fmt(result.totalInterestCents)}`,
+    `Additional costs: ${fmt(result.additionalCostsCents)}`,
+    `Total payments: ${fmt(result.totalPaymentsCents)}`,
+    'Note: Estimates based on your assumptions, not a guaranteed loan quote.',
+  ];
+
+  const pageUrl = options?.pageUrl?.trim();
+  if (pageUrl) {
+    lines.push(pageUrl);
+  }
+
+  return lines.join('\n');
 }

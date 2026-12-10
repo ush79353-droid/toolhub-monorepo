@@ -48,3 +48,24 @@ export function calculateCostOfDoingBusiness(
     shareCost: formatCurrencyValue(costPerBillableDay, input.currency),
   };
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: CostOfDoingBusinessResult | null,
+  pageUrl: string,
+): string {
+  if (!result) return '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Total annual cost: ${formatCurrencyValue(result.totalAnnualCost, result.currency)}`,
+    `Total billable days per year: ${result.billableDays} days`,
+    `Cost of doing business: ${result.shareCost} per billable day`,
+  ];
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}

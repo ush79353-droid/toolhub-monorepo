@@ -1,3 +1,4 @@
+import { CURRENCY_DENOMINATION_NOTE, formatCurrencyValue } from '@/tools/shared/currency';
 import {
   AREA_UNIT_LABEL,
   AREA_UNIT_OPTIONS,
@@ -10,6 +11,10 @@ import {
   type AreaUnit,
   type LengthUnit,
 } from './types';
+
+function formatAreaForSummary(value: number): string {
+  return new Intl.NumberFormat('en-US', { maximumFractionDigits: 6 }).format(value);
+}
 
 export function lengthToMeters(value: number, unit: LengthUnit): number {
   return value * METERS_PER_LENGTH_UNIT[unit];
@@ -110,4 +115,45 @@ export function calculateAcreage(input: AcreageInput): AcreageResult {
 
 export function areaUnitLabel(unit: AreaUnit): string {
   return AREA_UNIT_LABEL[unit];
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: AcreageResult,
+  pageUrl: string,
+): string {
+  const lines = [`${toolTitle} | Omega Calculators`];
+
+  if (
+    result.mode === 'dimensions' &&
+    result.widthDisplay !== null &&
+    result.lengthDisplay !== null
+  ) {
+    lines.push(
+      `Width: ${formatAreaForSummary(result.widthDisplay)} ${result.widthUnit}`,
+      `Length: ${formatAreaForSummary(result.lengthDisplay)} ${result.lengthUnit}`,
+    );
+  } else {
+    lines.push('Mode: area conversion (width and length not estimated)');
+  }
+
+  const unit = areaUnitLabel(result.areaUnit);
+  lines.push(`Area: ${formatAreaForSummary(result.areaDisplay)} ${unit}`);
+
+  for (const row of result.conversions) {
+    if (row.unit === result.areaUnit) continue;
+    lines.push(`${row.label}: ${formatAreaForSummary(row.value)}`);
+  }
+
+  if (result.totalPrice !== null && result.pricePerUnit !== null) {
+    lines.push(
+      `Price: ${formatCurrencyValue(result.pricePerUnit, result.currency)} per ${areaUnitLabel(result.priceAreaUnit)}`,
+      `Total price: ${formatCurrencyValue(result.totalPrice, result.currency)}`,
+      CURRENCY_DENOMINATION_NOTE,
+    );
+  }
+
+  lines.push(pageUrl);
+  return lines.join('\n');
 }

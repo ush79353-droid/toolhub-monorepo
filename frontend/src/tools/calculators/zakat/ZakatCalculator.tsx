@@ -161,6 +161,8 @@ export function ZakatCalculator({
           toolSlug={metadata.slug}
           shareUrl={typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`}
           shareTitle={metadata.title}
+          shareText={summary}
+          copyText={summary}
           onReload={reset}
           onClear={() => {
             if (hasZakatChanges(input) && !window.confirm('Reset the Zakat calculator?')) return;

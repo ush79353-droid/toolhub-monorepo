@@ -7,22 +7,12 @@ interface ContributionMarginResultsProps {
   result: ContributionMarginResult | null;
   invalid: boolean;
   incomplete: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function ContributionMarginResults({
   result,
   invalid,
   incomplete,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: ContributionMarginResultsProps) {
   if (invalid) {
     return (
@@ -49,7 +39,6 @@ export function ContributionMarginResults({
           : 'Profit can be negative when fixed costs exceed contribution margin.'}{' '}
         {CURRENCY_DENOMINATION_NOTE}
       </p>
-
-</div>
+    </div>
   );
 }

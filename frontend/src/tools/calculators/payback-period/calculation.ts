@@ -1,4 +1,72 @@
-import type { PaybackUnit } from './types';
+import { formatCurrencyValue, type SupportedCurrency } from '@/tools/shared/currency';
+import type { PaybackPeriodInput, PaybackPeriodResult, PaybackUnit } from './types';
+
+function parseMoneyDisplay(raw: string, currency: SupportedCurrency): string | null {
+  const cleaned = raw.trim().replace(/,/g, '');
+  if (!cleaned) return null;
+  const num = Number(cleaned);
+  if (!Number.isFinite(num)) return null;
+  return formatCurrencyValue(num, currency);
+}
+
+function formatDiscountDisplay(raw: string): string {
+  const cleaned = raw.trim().replace(/,/g, '');
+  if (!cleaned) return '0%';
+  const num = Number(cleaned);
+  if (!Number.isFinite(num)) return `${cleaned}%`;
+  return `${num}%`;
+}
+
+function paybackSummaryValue(display: string, unit: PaybackUnit): string {
+  if (!display || display === 'Not recovered') return 'Not recovered';
+  if (unit === 'months') return `${display} months`;
+  return display;
+}
+
+export function formatResultSummary(
+  title: string,
+  input: PaybackPeriodInput,
+  result: PaybackPeriodResult,
+  pageUrl?: string,
+): string {
+  const { currency } = result;
+  const lines = [`${title} | Omega Calculators`];
+
+  const investment = parseMoneyDisplay(input.initialInvestment, currency);
+  if (investment) lines.push(`Initial investment: ${investment}`);
+
+  lines.push(`Discount rate: ${formatDiscountDisplay(input.discountRate)}`);
+
+  const annual = parseMoneyDisplay(input.annualCashFlow, currency);
+  if (annual) lines.push(`Annual cash flow (steady): ${annual}`);
+
+  lines.push(
+    `Steady payback: ${paybackSummaryValue(result.steadyPaybackDisplay, input.steadyPaybackUnit)}`,
+  );
+  lines.push(
+    `Steady discounted payback: ${paybackSummaryValue(
+      result.steadyDiscountedDisplay,
+      input.steadyDiscountedUnit,
+    )}`,
+  );
+  lines.push(
+    `Irregular payback: ${paybackSummaryValue(
+      result.irregularPaybackDisplay,
+      input.irregularPaybackUnit,
+    )}`,
+  );
+  lines.push(
+    `Irregular discounted payback: ${paybackSummaryValue(
+      result.irregularDiscountedDisplay,
+      input.irregularDiscountedUnit,
+    )}`,
+  );
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}
 
 const STEADY_MAX_YEARS = 500;
 

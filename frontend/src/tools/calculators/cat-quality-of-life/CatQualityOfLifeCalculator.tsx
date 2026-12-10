@@ -80,6 +80,7 @@ export function CatQualityOfLifeCalculator({
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareText={summary}
+          copyText={summary}
           onReload={() => apply(createDefaultInput())}
           onClear={() => apply(createEmptyInput())}
         />

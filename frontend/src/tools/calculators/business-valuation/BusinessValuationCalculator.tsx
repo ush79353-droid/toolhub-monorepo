@@ -3,7 +3,6 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { convertCurrency } from '@/tools/shared/convert-currency';
 import { CURRENCY_CONVERSION_UNAVAILABLE_NOTE } from '@/tools/shared/currency-rates';
 import {
@@ -13,6 +12,7 @@ import {
 import { type SupportedCurrency } from '@/tools/shared/currency';
 import { BusinessValuationForm } from './BusinessValuationForm';
 import { BusinessValuationResults } from './BusinessValuationResults';
+import { formatResultSummary } from './calculation';
 import {
   createDefaultInput,
   type BusinessValuationFieldErrors,
@@ -20,13 +20,6 @@ import {
   type BusinessValuationResult,
 } from './types';
 import { validateBusinessValuation } from './validation';
-
-const METHOD_LABEL = {
-  dcf: 'Discounted Cash Flow (DCF)',
-  'asset-based': 'Asset-based valuation',
-  'market-cap': 'Market capitalization',
-  multiples: 'Market-based valuation (multiples)',
-} as const;
 
 const MONEY_KEYS = [
   'cashFlow',
@@ -59,15 +52,6 @@ function convertBusinessValuationMoney(
   return patch;
 }
 
-function summaryText(metadataTitle: string, result: BusinessValuationResult, note: string): string {
-  return [
-    `${metadataTitle} | Omega Calculators`,
-    `Method: ${METHOD_LABEL[result.method]}`,
-    `Estimated value: ${result.valueDisplay}`,
-    note,
-  ].join('\n');
-}
-
 export function BusinessValuationCalculator({
   metadata,
   className = '',
@@ -81,14 +65,7 @@ export function BusinessValuationCalculator({
   const [errors, setErrors] = React.useState<BusinessValuationFieldErrors>({});
   const [result, setResult] = React.useState<BusinessValuationResult | null>(null);
   const [incomplete, setIncomplete] = React.useState(true);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
   const [conversionError, setConversionError] = React.useState<string | null>(null);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const currencyNote = ratesStatus.available
     ? CURRENCY_CONVERSION_NOTE
@@ -128,12 +105,14 @@ export function BusinessValuationCalculator({
     setErrors({});
     setResult(null);
     setIncomplete(true);
-    setCopied(false);
-    setShared(false);
     setConversionError(null);
   };
 
-  const sharePayload = result ? summaryText(metadata.title, result, currencyNote) : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = result ? formatResultSummary(metadata.title, input, result, pageUrl) : '';
   const hasFieldErrors = Object.keys(errors).length > 0;
 
   return (
@@ -175,50 +154,21 @@ export function BusinessValuationCalculator({
           result={result}
           invalid={hasFieldErrors}
           incomplete={incomplete}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(summaryText(metadata.title, result, currencyNote)).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          copyText={summary}
+          shareText={summary}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+        />
+      </div>
     </section>
   );
 }

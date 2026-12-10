@@ -13,11 +13,6 @@ interface GallonResultsProps {
   volumeResult: VolumeResult | null;
   waterResult: WaterWeightResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function GallonResults({
@@ -25,11 +20,6 @@ export function GallonResults({
   volumeResult,
   waterResult,
   invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: GallonResultsProps) {
   if (invalid) {
     return (

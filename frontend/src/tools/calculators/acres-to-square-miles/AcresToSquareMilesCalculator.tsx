@@ -3,8 +3,11 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { calculateAcresToSquareMiles, formatArea } from './calculation';
+import {
+  calculateAcresToSquareMiles,
+  formatArea,
+  formatResultSummary,
+} from './calculation';
 import {
   AcresToSquareMilesForm,
   draftToInput,
@@ -18,15 +21,6 @@ import {
   type AcresToSquareMilesResult,
 } from './types';
 import { validateAcresToSquareMiles } from './validation';
-
-function summaryText(result: AcresToSquareMilesResult): string {
-  return [
-    'Acres to Square Miles Calculator | Omega Calculators',
-    `${formatArea(result.acres)} acres = ${formatArea(result.squareMiles)} square miles`,
-    result.explanation,
-    '1 square mile = 640 acres',
-  ].join('\n');
-}
 
 function syncDraftFromResult(
   draft: AcresToSquareMilesDraft,
@@ -52,13 +46,6 @@ export function AcresToSquareMilesCalculator({
   const [result, setResult] = React.useState<AcresToSquareMilesResult | null>(() =>
     calculateAcresToSquareMiles(DEFAULT_ACRES_TO_SQUARE_MILES_INPUT)
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback((next: AcresToSquareMilesDraft) => {
     const parsed = draftToInput(next);
@@ -74,7 +61,11 @@ export function AcresToSquareMilesCalculator({
     setDraft(syncDraftFromResult(next, nextResult));
   }, []);
 
-  const sharePayload = result ? summaryText(result) : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = result ? formatResultSummary(metadata.title, result, pageUrl) : '';
 
   return (
     <section
@@ -104,57 +95,25 @@ export function AcresToSquareMilesCalculator({
             setDraft(fresh);
             setErrors({});
             setResult(calculateAcresToSquareMiles(DEFAULT_ACRES_TO_SQUARE_MILES_INPUT));
-            setCopied(false);
-            setShared(false);
           }}
         />
-        <AcresToSquareMilesResults
-          result={result}
-          invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
+        <AcresToSquareMilesResults result={result} invalid={Object.keys(errors).length > 0} />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
+          clearDisabled={false}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+      </div>
     </section>
   );
 }

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {
   calculateGallonsToPounds,
   densityToGPerMl,
+  formatResultSummary,
   gramsToMass,
   massToGrams,
   mlToVolume,
@@ -132,6 +133,23 @@ function assertClose(actual: number, expected: number, eps = 1e-9): void {
   assert.equal(bad.isValid, false);
   const ok = validateGallonsToPounds(DEFAULT_GALLONS_TO_POUNDS_INPUT);
   assert.equal(ok.isValid, true);
+}
+
+{
+  assert.equal(
+    formatResultSummary('Gallons to Pounds Converter', null, 'https://example.com/tools/gallons-to-pounds'),
+    ''
+  );
+  const defaultResult = calculateGallonsToPounds(DEFAULT_GALLONS_TO_POUNDS_INPUT);
+  const summary = formatResultSummary(
+    'Gallons to Pounds Converter',
+    defaultResult,
+    'https://example.com/tools/gallons-to-pounds'
+  );
+  assert.ok(summary.startsWith('Gallons to Pounds Converter | Omega Calculators'));
+  assert.ok(summary.includes('Liquid: Water'));
+  assert.ok(summary.includes('Volume: 1 US liquid gal'));
+  assert.ok(summary.endsWith('https://example.com/tools/gallons-to-pounds'));
 }
 
 console.log('gallons-to-pounds calculation.test.ts: ok');

@@ -112,3 +112,60 @@ export function calculateBuildVsBuy(input: BuildVsBuyInput): BuildVsBuyResult | 
 export function moneyLabel(amount: number, currency: SupportedCurrency): string {
   return formatCurrencyValue(amount, currency);
 }
+
+function buildTimeUnitShort(unit: BuildTimeUnit): string {
+  switch (unit) {
+    case 'days':
+      return 'days';
+    case 'weeks':
+      return 'wks';
+    case 'months':
+      return 'mo';
+    case 'years':
+      return 'yrs';
+  }
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: BuildVsBuyInput,
+  result: BuildVsBuyResult | null,
+  pageUrl: string,
+): string {
+  if (!result) return '';
+
+  const buildTimeFmt = new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 }).format(
+    input.buildTime,
+  );
+  const employeesFmt = new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 }).format(
+    input.employees,
+  );
+  const overheadFmt = new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 }).format(
+    input.overheadPercent,
+  );
+  const maintenanceFmt = new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 }).format(
+    input.maintenanceDaysPerMonth,
+  );
+
+  const paybackLine =
+    result.paybackDisplay === 'No payback'
+      ? `Years to profit: ${result.paybackDisplay}`
+      : `Years to profit: ${result.paybackDisplay} ${input.paybackUnit === 'years' ? 'yrs' : 'mo'}`;
+
+  return [
+    `${toolTitle} | Omega Calculators`,
+    `External service cost: ${formatCurrencyValue(input.buyCostAnnual, input.currency)} / yr`,
+    `Employees required: ${employeesFmt}`,
+    `Time to build: ${buildTimeFmt} ${buildTimeUnitShort(input.buildTimeUnit)}`,
+    `Employee salary: ${formatCurrencyValue(input.salaryMonthly, input.currency)} / mo`,
+    `Overhead: ${overheadFmt}%`,
+    `Days of maintenance: ${maintenanceFmt} / mo`,
+    `Effective cost per employee: ${result.effectiveMonthlyDisplay} / mo`,
+    `Cost to build: ${result.costToBuildDisplay}`,
+    `Annual maintenance: ${result.annualMaintenanceDisplay} / yr`,
+    `Annual savings: ${result.annualSavingsDisplay}`,
+    paybackLine,
+    pageUrl,
+  ].join('\n');
+}

@@ -52,3 +52,20 @@ export function buildAbsencePercentageResult(
     summaryLine: `Absenteeism rate: ${rateDisplay}`,
   };
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: AbsencePercentageResult,
+  pageUrl?: string,
+): string {
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Total employees: ${result.totalEmployees}`,
+    `Total workdays: ${result.totalWorkdays}`,
+    `Total days absent: ${result.totalDaysAbsent}`,
+    `Absenteeism rate: ${result.rateDisplay}`,
+  ];
+  if (pageUrl) lines.push(pageUrl);
+  return lines.join('\n');
+}

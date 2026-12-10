@@ -7,26 +7,13 @@ import type { AcreageResult } from './types';
 interface AcreageResultsProps {
   result: AcreageResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 function formatArea(value: number): string {
   return new Intl.NumberFormat('en-US', { maximumFractionDigits: 6 }).format(value);
 }
 
-export function AcreageResults({
-  result,
-  invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: AcreageResultsProps) {
+export function AcreageResults({ result, invalid }: AcreageResultsProps) {
   if (invalid) {
     return (
       <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
@@ -110,7 +97,6 @@ export function AcreageResults({
           </tbody>
         </table>
       </div>
-
-</div>
+    </div>
   );
 }

@@ -1,4 +1,13 @@
-import type { ConversionRateInput, ConversionRateResult } from './types';
+import type { ConversionMode, ConversionRateInput, ConversionRateResult } from './types';
+
+const MODE_LABEL: Record<ConversionMode, string> = {
+  ads: 'Ads, posts or links',
+  websites: 'Websites',
+};
+
+function denominatorLabel(mode: ConversionMode): string {
+  return mode === 'websites' ? 'Website visits' : 'Number of clicks';
+}
 
 function formatPercent(rate: number): string {
   if (!Number.isFinite(rate)) return '';
@@ -26,4 +35,28 @@ export function calculateConversionRate(
     conversionRatePercent,
     rateDisplay: formatPercent(conversionRatePercent),
   };
+}
+
+/** Multi-line copy/share summary for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: ConversionRateInput,
+  result: ConversionRateResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Mode: ${MODE_LABEL[input.mode]}`,
+    `Total conversions: ${input.totalConversions}`,
+    `${denominatorLabel(input.mode)}: ${input.totalClicksOrVisits}`,
+    `Conversion rate: ${result.rateDisplay}%`,
+  ];
+
+  if (pageUrl) {
+    lines.push(pageUrl);
+  }
+
+  return lines.join('\n');
 }

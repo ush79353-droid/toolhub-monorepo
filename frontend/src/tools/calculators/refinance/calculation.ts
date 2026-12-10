@@ -3,6 +3,8 @@
  * Reuses the same formulas as Car Refinance without FX.
  */
 
+import type { RefinanceInput, RefinanceResult } from './types';
+
 export function formatUsd(amount: number): string {
   return new Intl.NumberFormat('en-US', {
     minimumFractionDigits: 2,
@@ -197,4 +199,43 @@ export function calculateRefinance(input: {
     breakEvenMonths,
     netSavings,
   };
+}
+
+function formatInputUsd(raw: string): string {
+  const cleaned = raw.trim().replace(/,/g, '');
+  const value = Number(cleaned);
+  return Number.isFinite(value) ? formatUsd(value) : raw.trim();
+}
+
+/** Multi-line copy/share payload for CalculatorActionsBar. */
+export function formatResultSummary(
+  title: string,
+  input: RefinanceInput,
+  result: RefinanceResult,
+  pageUrl?: string,
+): string {
+  const lines = [
+    `${title} | Omega Calculators`,
+    `Remaining balance: $${result.formatted.remainingBalance}`,
+    `Current monthly payment: $${result.formatted.currentPayment}`,
+    `Current rate: ${input.currentRatePercent.trim()}% annual`,
+    `New term: ${input.newTermYears.trim()} years`,
+    `New rate: ${input.newRatePercent.trim()}% annual`,
+    `Points: ${input.points.trim()}%`,
+    `Costs and fees: $${formatInputUsd(input.costsAndFees)}`,
+    `Cash out: $${formatInputUsd(input.cashOutAmount)}`,
+    `Current remaining term: ${result.currentRemainingTermLabel}`,
+    `Current remaining interest: $${result.formatted.currentInterest}`,
+    `New monthly payment: $${result.formatted.newPayment}`,
+    `New loan amount: $${result.formatted.newLoanAmount}`,
+    `Closing costs: $${result.formatted.closingCosts}`,
+    `Monthly payment difference: $${result.formatted.monthlyDiff}`,
+    `Break-even: ${result.breakEvenLabel}`,
+    `Net savings after closing costs: $${result.formatted.netSavings}`,
+  ];
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

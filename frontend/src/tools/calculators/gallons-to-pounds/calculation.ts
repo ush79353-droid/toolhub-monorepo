@@ -1,8 +1,11 @@
 import { CUSTOM_LIQUID_ID, findLiquid } from './liquids';
 import {
+  GALLON_STANDARD_OPTIONS,
   G_PER_ML_PER_DENSITY_UNIT,
   GRAMS_PER_MASS_UNIT,
+  MASS_UNIT_OPTIONS,
   ML_PER_VOLUME_UNIT,
+  VOLUME_UNIT_OPTIONS,
   type DensityUnit,
   type GallonsToPoundsInput,
   type GallonsToPoundsResult,
@@ -10,6 +13,47 @@ import {
   type OtherUnitRow,
   type VolumeUnit,
 } from './types';
+
+function optionLabel<T extends string>(
+  options: readonly { value: T; label: string }[],
+  value: T
+): string {
+  return options.find((o) => o.value === value)?.label ?? value;
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: GallonsToPoundsResult | null,
+  pageUrl: string
+): string {
+  if (!result) return '';
+
+  const volLabel = optionLabel(VOLUME_UNIT_OPTIONS, result.volumeUnit);
+  const massLabel = optionLabel(MASS_UNIT_OPTIONS, result.massUnit);
+  const standardLabel = optionLabel(GALLON_STANDARD_OPTIONS, result.gallonStandard);
+  const densityNote = result.densityApproximate ? ' (approx.)' : '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Liquid: ${result.liquidName}`,
+    `Density: ${formatMeasure(result.densityGPerMl)} kg/L${densityNote}`,
+    `Gallon standard: ${standardLabel}`,
+  ];
+
+  if (result.source === 'volume') {
+    lines.push(`Volume: ${formatMeasure(result.volume)} ${volLabel}`);
+    lines.push(`Mass: ≈ ${formatMeasure(result.mass)} ${massLabel}`);
+  } else {
+    lines.push(`Mass: ${formatMeasure(result.mass)} ${massLabel}`);
+    lines.push(`Volume: ≈ ${formatMeasure(result.volume)} ${volLabel}`);
+  }
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}
 
 /** Readable measure display without ugly trailing zeros. */
 export function formatMeasure(value: number): string {

@@ -113,6 +113,8 @@ export function LowercaseToUppercaseConverter({
           toolSlug={metadata.slug}
           shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
           shareTitle={metadata.title}
+          shareText={payload}
+          copyText={payload}
           onReload={reset}
           onClear={reset}
           clearDisabled={false}

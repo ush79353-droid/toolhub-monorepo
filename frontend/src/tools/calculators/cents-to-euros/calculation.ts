@@ -61,3 +61,22 @@ export function buildResultFromEuros(euros: DecimalValue): CentsEurosResult {
 export function defaultCents(): DecimalValue {
   return { sign: 1, digits: '100', exp: 0 };
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: CentsEurosResult | null,
+  pageUrl: string,
+): string {
+  if (!result) return '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    'Rate: 1 euro = 100 cents',
+    `Cents: ${result.centsDisplay} ¢`,
+    `Euros: ${result.eurosFormatted}`,
+    `Conversion: ${result.summaryLine}`,
+    pageUrl,
+  ];
+  return lines.join('\n');
+}

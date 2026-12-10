@@ -3,10 +3,10 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import {
   buildBinaryToDecimal,
   buildDecimalToBinary,
+  formatResultSummary,
   formatSignedInt,
 } from './calculation';
 import { BinaryForm, defaultDraft, emptyDraft, type BinaryDraft } from './BinaryForm';
@@ -17,31 +17,6 @@ import {
   parseBinaryInput,
   parseDecimalInput,
 } from './validation';
-
-function summaryText(args: {
-  bits: number;
-  decimalInput: string | null;
-  binaryFromDecimal: string | null;
-  binaryInput: string | null;
-  decimalFromBinary: string | null;
-}): string {
-  const lines = [
-    'Binary Converter | Omega Calculators',
-    '',
-    `Representation: Signed ${args.bits}-bit`,
-    '',
-  ];
-  if (args.decimalInput && args.binaryFromDecimal) {
-    lines.push(`Decimal: ${args.decimalInput}`);
-    lines.push(`Binary: ${args.binaryFromDecimal}`);
-    lines.push('');
-  }
-  if (args.binaryInput && args.decimalFromBinary) {
-    lines.push(`Binary: ${args.binaryInput}`);
-    lines.push(`Decimal: ${args.decimalFromBinary}`);
-  }
-  return lines.join('\n').trimEnd();
-}
 
 export function BinaryConverter({
   metadata,
@@ -57,14 +32,6 @@ export function BinaryConverter({
   const [decimalFromBinary, setDecimalFromBinary] = React.useState<string | null>(null);
   const [decimalInputDisplay, setDecimalInputDisplay] = React.useState<string | null>(null);
   const [binaryInputDisplay, setBinaryInputDisplay] = React.useState<string | null>(null);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
-
   const evaluate = React.useCallback((next: BinaryDraft) => {
     const nextErrors: BinaryFieldErrors = {};
     let nextBinaryFromDecimal: string | null = null;
@@ -134,15 +101,19 @@ export function BinaryConverter({
     [draft, evaluate]
   );
 
-  const sharePayload = summaryText({
-    bits: draft.bits,
-    decimalInput: decimalInputDisplay,
-    binaryFromDecimal,
-    binaryInput: binaryInputDisplay,
-    decimalFromBinary,
-  });
-
-  const canCopyShare = Boolean(binaryFromDecimal || decimalFromBinary);
+  const pageUrl =
+    typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(
+    metadata.title,
+    {
+      bits: draft.bits,
+      decimalInput: decimalInputDisplay,
+      binaryFromDecimal,
+      binaryInput: binaryInputDisplay,
+      decimalFromBinary,
+    },
+    pageUrl,
+  );
 
   return (
     <section
@@ -180,8 +151,6 @@ export function BinaryConverter({
             setDecimalFromBinary(null);
             setDecimalInputDisplay(null);
             setBinaryInputDisplay(null);
-            setCopied(false);
-            setShared(false);
           }}
           onReset={() => {
             setDraft(emptyDraft(draft.bits));
@@ -191,8 +160,6 @@ export function BinaryConverter({
             setDecimalFromBinary(null);
             setDecimalInputDisplay(null);
             setBinaryInputDisplay(null);
-            setCopied(false);
-            setShared(false);
           }}
           onApplyExample={applyExample}
           onCopyBinaryToInput={
@@ -212,49 +179,17 @@ export function BinaryConverter({
           decimalFromBinary={decimalFromBinary}
           decimalInputDisplay={decimalInputDisplay}
           binaryInputDisplay={binaryInputDisplay}
-          copied={copied}
-          shared={shared}
-          canShare={canShare && canCopyShare}
-          onCopy={() => {
-            if (!canCopyShare) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!canCopyShare || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
+        />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          copyText={summary}
+          shareText={summary}
+          shareTitle={metadata.title}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
 </div>
     </section>
   );

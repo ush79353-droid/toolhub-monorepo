@@ -3,17 +3,16 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { convertDraftMoneyFields } from '@/tools/shared/convert-currency';
 import { CURRENCY_CONVERSION_UNAVAILABLE_NOTE } from '@/tools/shared/currency-rates';
 import {
   useCurrencyRates,
   useCurrencyRatesStatus,
 } from '@/tools/shared/CurrencyRatesProvider';
-import { formatCurrencyValue, type SupportedCurrency } from '@/tools/shared/currency';
+import { type SupportedCurrency } from '@/tools/shared/currency';
 import { draftToInput, emptyDraft, EvmForm, type EvmDraft } from './EvmForm';
 import { EvmResults } from './EvmResults';
-import { calculateEvm } from './calculation';
+import { calculateEvm, formatResultSummary } from './calculation';
 import type { EvmFieldErrors, EvmResult } from './types';
 import { validateEvm } from './validation';
 
@@ -21,34 +20,6 @@ const MONEY_FIELDS = ['budget', 'costs'] as const;
 
 const CURRENCY_CONVERSION_NOTE =
   'Changing currency converts budget and actual costs using stored exchange rates. Progress percentages and CPI/SPI unchanged.';
-
-function formatIndex(value: number | null): string {
-  if (value === null) return 'n/a';
-  return new Intl.NumberFormat('en-US', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }).format(value);
-}
-
-function summaryText(metadataTitle: string, result: EvmResult, currencyNote: string): string {
-  const money = (value: number) => formatCurrencyValue(value, result.currency);
-  return [
-    `${metadataTitle} | Omega Calculators`,
-    `Currency: ${result.currency}`,
-    `Scheduled progress: ${result.scheduledProgressPercent}%`,
-    `Actual progress: ${result.actualProgressPercent}%`,
-    `Budget: ${money(result.budget)}`,
-    `Costs: ${money(result.costs)}`,
-    `PV: ${money(result.plannedValue)}`,
-    `EV: ${money(result.earnedValue)}`,
-    `AC: ${money(result.actualCost)}`,
-    `CV: ${money(result.costVariance)}`,
-    `SV: ${money(result.scheduleVariance)}`,
-    `CPI: ${formatIndex(result.costPerformanceIndex)}`,
-    `SPI: ${formatIndex(result.schedulePerformanceIndex)}`,
-    currencyNote,
-  ].join('\n');
-}
 
 export function EvmCalculator({
   metadata,
@@ -63,14 +34,7 @@ export function EvmCalculator({
   const [errors, setErrors] = React.useState<EvmFieldErrors>({});
   const [result, setResult] = React.useState<EvmResult | null>(null);
   const [incomplete, setIncomplete] = React.useState(true);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
   const [conversionError, setConversionError] = React.useState<string | null>(null);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const currencyNote = ratesStatus.available
     ? CURRENCY_CONVERSION_NOTE
@@ -121,12 +85,14 @@ export function EvmCalculator({
     setErrors({});
     setResult(null);
     setIncomplete(true);
-    setCopied(false);
-    setShared(false);
     setConversionError(null);
   };
 
-  const sharePayload = result ? summaryText(metadata.title, result, currencyNote) : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, result, pageUrl);
   const hasFieldErrors = Object.keys(errors).length > 0;
 
   return (
@@ -167,50 +133,21 @@ export function EvmCalculator({
           result={result}
           invalid={hasFieldErrors}
           incomplete={incomplete}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(summaryText(metadata.title, result, currencyNote)).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`,
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          copyText={summary}
+          shareText={summary}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+        />
+      </div>
     </section>
   );
 }

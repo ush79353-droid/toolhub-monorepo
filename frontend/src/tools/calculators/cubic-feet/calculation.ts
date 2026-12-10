@@ -130,3 +130,25 @@ export function calculateMissingDimension(
     volumeCubicFeet,
   };
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: CubicFeetResult | null,
+  pageUrl: string
+): string {
+  if (!result) return '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Length: ${formatMeasure(result.length)} ${result.lengthUnit}`,
+    `Width: ${formatMeasure(result.width)} ${result.widthUnit}`,
+    `Height: ${formatMeasure(result.height)} ${result.heightUnit}`,
+    `Volume: ${formatMeasure(result.cubicFeet)} ft³`,
+    `Equivalent: ${formatMeasure(result.cubicMeters)} m³`,
+  ];
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+  return lines.join('\n');
+}

@@ -3,7 +3,6 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import {
   convertDraftMoneyFields,
   convertDraftMoneyList,
@@ -14,6 +13,7 @@ import {
   useCurrencyRatesStatus,
 } from '@/tools/shared/CurrencyRatesProvider';
 import { type SupportedCurrency } from '@/tools/shared/currency';
+import { formatResultSummary } from './calculation';
 import { PaybackPeriodForm } from './PaybackPeriodForm';
 import { PaybackPeriodResults } from './PaybackPeriodResults';
 import {
@@ -41,14 +41,7 @@ export function PaybackPeriodCalculator({
   const [input, setInput] = React.useState<PaybackPeriodInput>(() => createDefaultInput());
   const [errors, setErrors] = React.useState<PaybackPeriodFieldErrors>({});
   const [result, setResult] = React.useState<PaybackPeriodResult | null>(null);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
   const [conversionError, setConversionError] = React.useState<string | null>(null);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const currencyNote = ratesStatus.available
     ? CURRENCY_CONVERSION_NOTE
@@ -107,20 +100,15 @@ export function PaybackPeriodCalculator({
     setInput(fresh);
     setErrors({});
     setResult(null);
-    setCopied(false);
-    setShared(false);
     setConversionError(null);
   };
 
-  const shareText = result
-    ? [
-        `${metadata.title} | Omega Calculators`,
-        `Steady payback: ${result.steadyPaybackDisplay}`,
-        `Steady discounted: ${result.steadyDiscountedDisplay}`,
-        `Irregular payback: ${result.irregularPaybackDisplay}`,
-        `Irregular discounted: ${result.irregularDiscountedDisplay}`,
-        currencyNote,
-      ].join('\n')
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = result
+    ? formatResultSummary(metadata.title, input, result, pageUrl)
     : '';
 
   return (
@@ -155,52 +143,19 @@ export function PaybackPeriodCalculator({
           onCurrencyChange={handleCurrencyChange}
           onReset={handleReset}
         />
-        <PaybackPeriodResults
-          hasResult={Boolean(result)}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!shareText) return;
-            void copyTextToClipboard(shareText).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!shareText || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: shareText,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${shareText}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
-        />
-            <CalculatorActionsBar
+        <PaybackPeriodResults hasResult={Boolean(result)} />
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareUrl={pageUrl}
           shareTitle={metadata.title}
+          shareText={summary}
+          copyText={summary}
           onReload={handleReset}
           onClear={handleReset}
           clearDisabled={false}
           feedbackStorageKey={`tool-feedback:${metadata.slug}`}
         />
-</div>
+      </div>
     </section>
   );
 }

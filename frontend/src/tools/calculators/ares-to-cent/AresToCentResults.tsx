@@ -19,22 +19,9 @@ const REFERENCE_ROWS = [
 interface AresToCentResultsProps {
   result: AresToCentResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-export function AresToCentResults({
-  result,
-  invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: AresToCentResultsProps) {
+export function AresToCentResults({ result, invalid }: AresToCentResultsProps) {
   if (invalid) {
     return (
       <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">

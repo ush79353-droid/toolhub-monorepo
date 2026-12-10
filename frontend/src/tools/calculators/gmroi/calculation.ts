@@ -1,4 +1,8 @@
-import { getCurrencyFractionDigits, type SupportedCurrency } from '@/tools/shared/currency';
+import {
+  formatCurrencyValue,
+  getCurrencyFractionDigits,
+  type SupportedCurrency,
+} from '@/tools/shared/currency';
 import type { GmroiResult } from './types';
 
 export function calculateAverageInventory(
@@ -67,4 +71,36 @@ export function buildGmroiResult(input: {
     gmroiDisplay: formatRatio(gmroi),
     gmroiPercentDisplay: formatPercent(gmroiPercent),
   };
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: GmroiResult | null,
+  pageUrl: string
+): string {
+  if (!result) return '';
+
+  const { currency } = result;
+  const lines = [`${toolTitle} | Omega Calculators`];
+  if (result.startingInventory !== null) {
+    lines.push(
+      `Starting inventory cost: ${formatCurrencyValue(result.startingInventory, currency)}`
+    );
+  }
+  if (result.finalInventory !== null) {
+    lines.push(
+      `Final inventory cost: ${formatCurrencyValue(result.finalInventory, currency)}`
+    );
+  }
+  lines.push(
+    `Average inventory cost: ${formatCurrencyValue(result.averageInventory, currency)}`
+  );
+  lines.push(`Gross profit: ${formatCurrencyValue(result.grossProfit, currency)}`);
+  lines.push(`GMROI: ${result.gmroiDisplay}`);
+  lines.push(`GMROI percentage: ${result.gmroiPercentDisplay}%`);
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+  return lines.join('\n');
 }

@@ -11,6 +11,8 @@ import {
   INCHES_PER_YARD,
   MM_PER_INCH,
   M_PER_INCH,
+  OPERATION_OPTIONS,
+  PRECISION_OPTIONS,
   type FeetAndInchesInput,
   type FeetAndInchesResult,
   type FractionPrecision,
@@ -154,4 +156,56 @@ export function calculateFeetAndInches(input: FeetAndInchesInput): FeetAndInches
     totalInches: resultInches,
     otherUnits: otherUnitsFromInches(resultInches),
   };
+}
+
+export type FeetAndInchesSummaryLabels = {
+  firstFeet: string;
+  firstInches: string;
+  secondFeet: string;
+  secondInches: string;
+  scalar: string;
+};
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: FeetAndInchesInput,
+  result: FeetAndInchesResult | null,
+  pageUrl: string,
+  labels: FeetAndInchesSummaryLabels
+): string {
+  if (!result) return '';
+
+  const opLabel =
+    OPERATION_OPTIONS.find((option) => option.value === input.operation)?.label ??
+    input.operation;
+  const precisionLabel =
+    PRECISION_OPTIONS.find((option) => option.value === input.precision)?.label ??
+    String(input.precision);
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Operation: ${opLabel}`,
+    `First measurement: ${labels.firstFeet || '0'} ft ${labels.firstInches || '0'} in`,
+    `Precision: ${precisionLabel} inch`,
+  ];
+
+  if (input.operation === 'add' || input.operation === 'subtract') {
+    lines.push(
+      `Second measurement: ${labels.secondFeet || '0'} ft ${labels.secondInches || '0'} in`
+    );
+  } else {
+    const scalarLabel = input.operation === 'multiply' ? 'Multiplier' : 'Divisor';
+    lines.push(`${scalarLabel}: ${labels.scalar}`);
+  }
+
+  lines.push(
+    `Result: ${result.normalized.mixedLabel}`,
+    `Decimal feet: ${formatDecimal(result.decimalFeet)} ft`,
+    `Total inches: ${formatDecimal(result.totalInches)} in`
+  );
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+  return lines.join('\n');
 }

@@ -2,22 +2,10 @@
 
 interface CustomerAcquisitionCostResultsProps {
   hasResult: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-/** Compact share actions — CAC stays inline (ADR-023). */
-export function CustomerAcquisitionCostResults({
-  hasResult,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: CustomerAcquisitionCostResultsProps) {
+/** Placeholder when inputs are incomplete — CAC stays inline (ADR-023). */
+export function CustomerAcquisitionCostResults({ hasResult }: CustomerAcquisitionCostResultsProps) {
   if (!hasResult) {
     return (
       <p className="text-sm text-muted-foreground">

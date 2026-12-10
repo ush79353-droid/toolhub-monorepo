@@ -4,8 +4,7 @@
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { convert, formatPower, shareResultText } from './calculation';
+import { convert, formatPower, formatResultSummary } from './calculation';
 import { DbmToWattsForm, emptyDraft, type DbmToWattsDraft } from './DbmToWattsForm';
 import { DbmToWattsResults } from './DbmToWattsResults';
 import {
@@ -25,14 +24,7 @@ export function DbmToWattsCalculator({
   const [draft, setDraft] = React.useState<DbmToWattsDraft>(emptyDraft);
   const [errors, setErrors] = React.useState<DbmFieldErrors>({});
   const [hasResult, setHasResult] = React.useState(false);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
   const resultRef = React.useRef<number | null>(null);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = (next: DbmToWattsDraft) => {
     const parsed = parseDbmInput(next.input, next.mode);
@@ -81,8 +73,6 @@ export function DbmToWattsCalculator({
     setDraft(emptyDraft(mode));
     setErrors({});
     setHasResult(false);
-    setCopied(false);
-    setShared(false);
   };
 
   const clearFields = () => {
@@ -90,8 +80,6 @@ export function DbmToWattsCalculator({
     setDraft(emptyDraft(draft.mode));
     setHasResult(false);
     setErrors({});
-    setCopied(false);
-    setShared(false);
   };
 
   const reload = () => {
@@ -99,19 +87,21 @@ export function DbmToWattsCalculator({
     setDraft(emptyDraft(DEFAULT_MODE));
     setHasResult(false);
     setErrors({});
-    setCopied(false);
-    setShared(false);
   };
 
   const inputDisplay = hasResult ? draft.input.trim() : null;
   const outputDisplay = hasResult ? draft.output : null;
-  const sharePayload =
+  const pageUrl =
+    typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`;
+  const summary =
     hasResult && draft.output
-      ? shareResultText({
-          mode: draft.mode,
-          inputValue: draft.input.trim().replace(/,/g, ''),
-          outputValue: draft.output,
-        })
+      ? formatResultSummary(
+          metadata.title,
+          draft.mode,
+          draft.input.trim().replace(/,/g, ''),
+          draft.output,
+          pageUrl,
+        )
       : '';
 
   return (
@@ -147,60 +137,15 @@ export function DbmToWattsCalculator({
             mode={draft.mode}
             inputDisplay={inputDisplay}
             outputDisplay={outputDisplay}
-            copied={copied}
-            shared={shared}
-            canShare={canShare && hasResult}
-            onCopy={() => {
-              if (!sharePayload) return;
-              const text =
-                typeof window !== 'undefined'
-                  ? `${sharePayload}\n\nExplore: ${window.location.href}`
-                  : sharePayload;
-              void copyTextToClipboard(text).then((ok) => {
-                if (!ok) return;
-                setCopied(true);
-                window.setTimeout(() => setCopied(false), 2000);
-              });
-            }}
-            onShare={() => {
-              if (!sharePayload) return;
-              const text =
-                typeof window !== 'undefined'
-                  ? `${sharePayload}\n\nExplore: ${window.location.href}`
-                  : sharePayload;
-              if (typeof navigator.share === 'function') {
-                void navigator
-                  .share({
-                    title: metadata.title,
-                    text,
-                    url: typeof window !== 'undefined' ? window.location.href : undefined,
-                  })
-                  .then(() => {
-                    setShared(true);
-                    window.setTimeout(() => setShared(false), 2000);
-                  })
-                  .catch(() => {
-                    void copyTextToClipboard(text).then((ok) => {
-                      if (!ok) return;
-                      setCopied(true);
-                      window.setTimeout(() => setCopied(false), 2000);
-                    });
-                  });
-                return;
-              }
-              void copyTextToClipboard(text).then((ok) => {
-                if (!ok) return;
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              });
-            }}
           />
         </DbmToWattsForm>
 
         <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareUrl={pageUrl}
           shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
           onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
           clearDisabled={false}

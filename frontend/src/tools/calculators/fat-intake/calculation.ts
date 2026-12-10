@@ -164,3 +164,62 @@ export function calculateFatIntake(input: FatIntakeInput): FatIntakeResult {
     disclaimer: DISCLAIMER,
   };
 }
+
+function formatGramsSummary(n: number): string {
+  return n.toLocaleString('en-US', {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: FatIntakeInput,
+  result: FatIntakeResult | null,
+  pageUrl: string,
+): string {
+  if (!result || result.totalKcalPerDay == null || result.fatRows.length === 0) {
+    return '';
+  }
+
+  const activityLabel = activityById(input.activityId).label;
+  const lines = [`${toolTitle} | Omega Calculators`];
+
+  lines.push(`Sex: ${input.sex === 'male' ? 'Male' : 'Female'}`);
+  if (input.heightText.trim()) {
+    lines.push(`Height: ${input.heightText.trim()} ${input.heightUnit}`);
+  }
+  if (input.weightText.trim()) {
+    lines.push(`Current weight: ${input.weightText.trim()} ${input.weightUnit}`);
+  }
+  if (input.ageYearsText.trim()) {
+    lines.push(`Age: ${input.ageYearsText.trim()} years`);
+  }
+  lines.push(`Activity level: ${activityLabel}`);
+  if (input.caloriesText.trim()) {
+    lines.push(`Calories: ${input.caloriesText.trim()} kcal/day`);
+  }
+
+  lines.push('');
+  lines.push(
+    `Energy base: ${Math.round(result.totalKcalPerDay).toLocaleString('en-US')} kcal/day${
+      result.tdeeSource ? ` (${result.tdeeSource})` : ''
+    }`,
+  );
+  lines.push('Total fat AMDR:');
+  for (const row of result.fatRows) {
+    lines.push(
+      `  ${row.sharePercent}%: ${Math.round(row.fatKcalPerDay)} kcal/day, ${formatGramsSummary(row.fatGramsPerDay)} g/day`,
+    );
+  }
+  if (result.saturatedFatMaxGrams != null) {
+    lines.push(
+      `Saturated fat upper guidance (<${result.saturatedSharePercent}% energy): ${formatGramsSummary(result.saturatedFatMaxGrams)} g/day (${Math.round(result.saturatedFatMaxKcal ?? 0)} kcal/day)`,
+    );
+  }
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+  return lines.join('\n');
+}

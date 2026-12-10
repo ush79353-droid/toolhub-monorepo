@@ -4,6 +4,7 @@ import {
   TRILLION_POWER,
   type BillionTrillionResult,
   type DecimalValue,
+  type SourceField,
 } from './types';
 
 export { BILLION_POWER, BILLIONS_PER_TRILLION, TRILLION_POWER };
@@ -281,4 +282,39 @@ export function buildResult(absolute: DecimalValue): BillionTrillionResult {
 /** Default: 1000 billion = 1 trillion = 1×10¹² */
 export function defaultAbsolute(): DecimalValue {
   return absoluteFromTrillion({ sign: 1, digits: '1', exp: 0 });
+}
+
+function enteredInputLine(sourceField: SourceField, inputRaw: string): string {
+  switch (sourceField) {
+    case 'billion':
+      return `Billion entered: ${inputRaw} billion`;
+    case 'trillion':
+      return `Trillion entered: ${inputRaw} trillion`;
+    case 'scientific':
+      return `Scientific notation entered: ${inputRaw}`;
+  }
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: BillionTrillionResult,
+  pageUrl: string,
+  sourceField: SourceField,
+  inputRaw: string,
+): string {
+  const trimmed = inputRaw.trim();
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    enteredInputLine(sourceField, trimmed || inputRaw),
+    `Conversion: ${result.billionDisplay} billion = ${result.trillionDisplay} trillion`,
+    `Billion: ${result.billionDisplay}`,
+    `Trillion: ${result.trillionDisplay}`,
+    `Absolute: ${result.absoluteGrouped}`,
+    `Scientific notation: ${result.scientificNotation}`,
+    `E notation: ${result.scientificE}`,
+    'Short scale: 1 trillion = 1000 billion',
+    pageUrl,
+  ];
+  return lines.join('\n');
 }

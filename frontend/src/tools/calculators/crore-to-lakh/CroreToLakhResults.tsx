@@ -5,21 +5,11 @@ import type { CroreLakhResult } from './types';
 interface CroreToLakhResultsProps {
   result: CroreLakhResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function CroreToLakhResults({
   result,
   invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: CroreToLakhResultsProps) {
   if (invalid) {
     return (

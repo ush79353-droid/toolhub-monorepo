@@ -60,3 +60,28 @@ export function calculateFeetToInches(input: FeetToInchesInput): FeetToInchesRes
     otherUnits: otherUnitsFromFeet(feet),
   };
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: FeetToInchesResult | null,
+  pageUrl: string,
+): string {
+  if (!result) return '';
+
+  const ft = formatLength(result.feet);
+  const inch = formatLength(result.inches);
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Length in feet: ${ft} ft`,
+    `Length in inches: ${inch} in`,
+    `Conversion: ${ft} ft = ${inch} in`,
+    'Rate: 1 foot = 12 inches',
+  ];
+  for (const row of result.otherUnits) {
+    lines.push(`${row.label}: ${formatLength(row.value)} ${row.unit}`);
+  }
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+  return lines.join('\n');
+}

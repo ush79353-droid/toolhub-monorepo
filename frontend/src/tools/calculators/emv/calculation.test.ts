@@ -1,5 +1,10 @@
 import assert from 'node:assert/strict';
-import { buildEmvResult, calculateRiskEmv, calculateTotalEmv } from './calculation';
+import {
+  buildEmvResult,
+  calculateRiskEmv,
+  calculateTotalEmv,
+  formatResultSummary,
+} from './calculation';
 import { createDefaultDraft } from './types';
 import { resizeRisks, validateEmvDraft } from './validation';
 
@@ -63,6 +68,21 @@ import { resizeRisks, validateEmvDraft } from './validation';
   });
   assert.equal(v.isValid, true);
   assert.equal(v.result!.totalEmv, 4_000);
+}
+
+// formatResultSummary
+{
+  assert.equal(formatResultSummary('EMV Calculator', null, 'https://example.com'), '');
+  const result = buildEmvResult(
+    [
+      { impact: 10_000, probability: 30, riskEmv: 3_000 },
+      { impact: 5_000, probability: 20, riskEmv: 1_000 },
+    ],
+    'PKR',
+  );
+  const summary = formatResultSummary('EMV Calculator', result, '/tools/emv-calculator');
+  assert.equal(summary.split('\n')[0], 'EMV Calculator | Omega Calculators');
+  assert.ok(summary.includes('EMV: PKR'));
 }
 
 console.log('emv calculation.test.ts: ok');

@@ -12,22 +12,12 @@ interface CoordinatesResultsProps {
   result: CoordinatesResult | null;
   showLetters: boolean;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function CoordinatesResults({
   result,
   showLetters,
   invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: CoordinatesResultsProps) {
   if (invalid) {
     return (

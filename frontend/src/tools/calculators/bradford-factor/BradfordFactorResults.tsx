@@ -6,23 +6,13 @@ interface BradfordFactorResultsProps {
   result: BradfordFactorResult | null;
   invalid: boolean;
   incomplete: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-/** Compact share actions only — B is shown inline in the form (ADR-023). */
+/** Status hints when inputs are invalid or incomplete — B is shown inline in the form (ADR-023). */
 export function BradfordFactorResults({
   result,
   invalid,
   incomplete,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: BradfordFactorResultsProps) {
   if (invalid) {
     return (

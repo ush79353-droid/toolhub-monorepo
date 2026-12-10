@@ -137,3 +137,33 @@ export function calculateBloodVolume(input: BloodVolumeInput): BloodVolumeResult
     disclaimer: DISCLAIMER,
   };
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: BloodVolumeInput,
+  result: BloodVolumeResult,
+  pageUrl: string,
+): string {
+  if (result.nadlerFemaleMl == null) {
+    return '';
+  }
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Height: ${input.heightText.trim()} ${input.heightUnit}`,
+    `Weight: ${input.weightText.trim()} ${input.weightUnit}`,
+    `Blood volume for females: ${formatVolumeMl(result.nadlerFemaleMl)} mL`,
+    `Blood volume for males: ${formatVolumeMl(result.nadlerMaleMl)} mL`,
+    `Blood volume based on BMI for females: ${formatVolumeMl(result.lbbFemaleMl)} mL`,
+    `Blood volume based on BMI for males: ${formatVolumeMl(result.lbbMaleMl)} mL`,
+    `Blood volume based on weight for females: ${formatVolumeMl(result.weightFemaleMl)} mL`,
+    `Blood volume based on weight for males: ${formatVolumeMl(result.weightMaleMl)} mL`,
+  ];
+
+  const url = pageUrl.trim();
+  if (url) {
+    lines.push(url);
+  }
+  return lines.join('\n');
+}

@@ -3,12 +3,12 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import {
   calculateCubicMeter,
   calculateMissingDimension,
   cubicMetersToVolume,
   formatMeasure,
+  formatResultSummary,
 } from './calculation';
 import {
   CubicMeterForm,
@@ -30,26 +30,6 @@ import {
   type MissingDimensionResult,
 } from './types';
 import { validateCubicMeter, validateMissingDimension } from './validation';
-
-function summaryText(result: CubicMeterResult): string {
-  const lines = ['Cubic Meter Calculator | Omega Calculators'];
-  if (
-    result.source === 'dimensions' &&
-    result.length !== null &&
-    result.width !== null &&
-    result.height !== null
-  ) {
-    lines.push(`Height: ${formatMeasure(result.height)} ${result.heightUnit}`);
-    lines.push(`Length: ${formatMeasure(result.length)} ${result.lengthUnit}`);
-    lines.push(`Width: ${formatMeasure(result.width)} ${result.widthUnit}`);
-  }
-  lines.push(`Volume: ${formatMeasure(result.cubicMeters)} m³`);
-  lines.push(`Cubic Feet: ≈ ${formatMeasure(result.cubicFeet)} ft³`);
-  for (const row of result.otherUnits) {
-    lines.push(`${row.label}: ${formatMeasure(row.value)} ${row.unit}`);
-  }
-  return lines.join('\n');
-}
 
 function syncVolumeDisplays(
   draft: CubicMeterDraft,
@@ -80,15 +60,8 @@ export function CubicMeterCalculator({
   const [missingDraft, setMissingDraft] = React.useState<MissingDraft>(() => emptyMissingDraft());
   const [missingErrors, setMissingErrors] = React.useState<MissingDimensionFieldErrors>({});
   const [missingResult, setMissingResult] = React.useState<MissingDimensionResult | null>(null);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
   /** Which volume text is active while typing (avoid reformatting it). */
   const [activeVolumeField, setActiveVolumeField] = React.useState<'other' | 'm3' | null>(null);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback(
     (next: CubicMeterDraft, volumeEdited?: 'other' | 'm3') => {
@@ -194,7 +167,12 @@ export function CubicMeterCalculator({
     activeVolumeField === 'other' ? draft.volumeOther : draft.volumeOther;
   const volumeM3Display = activeVolumeField === 'm3' ? draft.volumeM3 : draft.volumeM3;
 
-  const sharePayload = result ? summaryText(result) : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary =
+    result != null ? formatResultSummary(metadata.title, result, pageUrl) : '';
 
   return (
     <section
@@ -238,56 +216,24 @@ export function CubicMeterCalculator({
             setMissingErrors({});
             setMissingResult(null);
             setActiveVolumeField(null);
-            setCopied(false);
-            setShared(false);
           }}
         />
-        <CubicMeterResults
-          result={result}
-          invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
+        <CubicMeterResults result={result} invalid={Object.keys(errors).length > 0} />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
+          clearDisabled={false}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
 </div>
     </section>
   );

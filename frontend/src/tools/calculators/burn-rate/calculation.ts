@@ -43,6 +43,44 @@ function formatNumber(value: number): string {
  * Burn rate (per month) = (initial − final) / duration-in-months.
  * Cash runway (months) = final / burn rate when burn rate > 0; otherwise N/A.
  */
+const UNIT_LABEL: Record<DurationUnit, string> = {
+  days: 'days',
+  weeks: 'weeks',
+  months: 'months',
+  years: 'years',
+};
+
+/** Multi-line copy/share summary for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: BurnRateInput,
+  result: BurnRateResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+
+  const money = (value: number) => formatCurrencyValue(value, input.currency);
+  const runwayLine =
+    result.cashRunwayMonths === null
+      ? 'Cash runway: N/A'
+      : `Cash runway: ${result.cashRunwayDisplay} ${UNIT_LABEL[result.runwayUnit]}`;
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Initial balance: ${money(input.initialBalance)}`,
+    `Final balance: ${money(input.finalBalance)}`,
+    `Duration: ${input.duration} ${UNIT_LABEL[input.durationUnit]}`,
+    `Burn rate: ${result.burnRateDisplay} / mo`,
+    runwayLine,
+  ];
+
+  if (pageUrl) {
+    lines.push(pageUrl);
+  }
+
+  return lines.join('\n');
+}
+
 export function calculateBurnRate(input: BurnRateInput): BurnRateResult | null {
   const { initialBalance, finalBalance, duration, durationUnit, runwayUnit, currency } = input;
 

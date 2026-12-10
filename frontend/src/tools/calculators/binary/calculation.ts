@@ -84,3 +84,43 @@ export function unsignedBinary(value: bigint): string {
   if (value < 0n) throw new RangeError('Unsigned binary requires a nonnegative integer.');
   return value.toString(2);
 }
+
+export type BinaryCopySummary = {
+  bits: BinaryWidth;
+  decimalInput: string | null;
+  binaryFromDecimal: string | null;
+  binaryInput: string | null;
+  decimalFromBinary: string | null;
+};
+
+/** Multi-line clipboard / share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  title: string,
+  summary: BinaryCopySummary,
+  pageUrl?: string,
+): string {
+  const hasDecimalToBinary = Boolean(summary.decimalInput && summary.binaryFromDecimal);
+  const hasBinaryToDecimal = Boolean(summary.binaryInput && summary.decimalFromBinary);
+  if (!hasDecimalToBinary && !hasBinaryToDecimal) {
+    return '';
+  }
+
+  const lines = [
+    `${title} | Omega Calculators`,
+    `Bit width: ${summary.bits}-bit signed (two's complement)`,
+  ];
+
+  if (hasDecimalToBinary) {
+    lines.push(`Decimal input: ${summary.decimalInput}`);
+    lines.push(`Binary (decimal→binary): ${summary.binaryFromDecimal}`);
+  }
+  if (hasBinaryToDecimal) {
+    lines.push(`Binary input: ${summary.binaryInput}`);
+    lines.push(`Decimal (binary→decimal): ${summary.decimalFromBinary}`);
+  }
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}

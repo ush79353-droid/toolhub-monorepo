@@ -3,6 +3,7 @@ import {
   calculateDecimeterToMeter,
   decimetersToMeters,
   formatLength,
+  formatResultSummary,
   metersToDecimeters,
 } from './calculation';
 import {
@@ -137,6 +138,19 @@ for (const [dm, m] of cases) {
     calculateDecimeterToMeter({ source: 'decimeters', decimeters: -5, meters: null }).meters,
     -0.5
   );
+}
+
+{
+  assert.equal(formatResultSummary('Decimeter to Meter Converter', null, ''), '');
+  const defaultResult = calculateDecimeterToMeter(DEFAULT_DECIMETER_TO_METER_INPUT);
+  const summary = formatResultSummary(
+    'Decimeter to Meter Converter',
+    defaultResult,
+    'https://example.com/tools/decimeter-to-meter-calculator',
+  );
+  assert.ok(summary.startsWith('Decimeter to Meter Converter | Omega Calculators'));
+  assert.ok(summary.includes('Length in decimeters: 34.6 dm'));
+  assert.ok(summary.includes('Conversion: 34.6 dm = 3.46 m'));
 }
 
 console.log('decimeter-to-meter calculation.test.ts: ok');

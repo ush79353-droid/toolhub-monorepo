@@ -5,6 +5,7 @@ import {
   binaryToOctal,
   buildBinaryConversion,
   buildHexToBinary,
+  formatResultSummary,
   getBinaryToHexSteps,
   hexToBinary,
 } from './calculation';
@@ -93,6 +94,24 @@ for (const bin of ['0', '1', '1010', '11111111', '10110110', '1' + '0'.repeat(80
   assert.equal(parseHexInput('ff').value, 'FF');
   assert.ok(parseHexInput('G').error);
   assert.equal(buildHexToBinary('2af').binary, '1010101111');
+}
+
+// formatResultSummary
+{
+  assert.equal(formatResultSummary('Binary to Hex', null, null, '/tools/binary-to-hex'), '');
+  const forward = buildBinaryConversion('10110110');
+  const summary = formatResultSummary(
+    'Binary to Hex',
+    forward,
+    null,
+    'https://example.com/tools/binary-to-hex',
+  );
+  assert.match(summary, /^Binary to Hex \| Omega Calculators\n/);
+  assert.match(summary, /Binary \(Base 2\): 10110110/);
+  assert.match(summary, /Hexadecimal \(Base 16\): B6/);
+  assert.match(summary, /Decimal \(Base 10\): 182/);
+  assert.match(summary, /Octal \(Base 8\): 266/);
+  assert.ok(summary.endsWith('https://example.com/tools/binary-to-hex'));
 }
 
 console.log('binary-to-hex calculation.test.ts: ok');

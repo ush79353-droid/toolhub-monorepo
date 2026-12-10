@@ -6,23 +6,13 @@ interface CostOfDoingBusinessResultsProps {
   result: CostOfDoingBusinessResult | null;
   invalid: boolean;
   incomplete: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-/** Compact share actions — daily cost stays inline (ADR-023). */
+/** Placeholder messages when inputs are invalid or incomplete (ADR-023). */
 export function CostOfDoingBusinessResults({
   result,
   invalid,
   incomplete,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: CostOfDoingBusinessResultsProps) {
   if (invalid) {
     return (

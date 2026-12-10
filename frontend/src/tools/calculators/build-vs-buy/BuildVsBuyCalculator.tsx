@@ -3,7 +3,6 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { convertCurrency } from '@/tools/shared/convert-currency';
 import { CURRENCY_CONVERSION_UNAVAILABLE_NOTE } from '@/tools/shared/currency-rates';
 import {
@@ -13,6 +12,7 @@ import {
 import { type SupportedCurrency } from '@/tools/shared/currency';
 import { BuildVsBuyForm } from './BuildVsBuyForm';
 import { BuildVsBuyResults } from './BuildVsBuyResults';
+import { formatResultSummary } from './calculation';
 import {
   createDefaultInput,
   type BuildVsBuyFieldErrors,
@@ -25,18 +25,6 @@ const MONEY_KEYS = ['buyCostAnnual', 'salaryMonthly'] as const;
 
 const CURRENCY_CONVERSION_NOTE =
   'Changing currency converts buy cost and salary amounts using stored exchange rates. Headcount, build time, overhead %, and payback units stay the same.';
-
-function summaryText(metadataTitle: string, result: BuildVsBuyResult, note: string): string {
-  return [
-    `${metadataTitle} | Omega Calculators`,
-    `Effective cost per employee: ${result.effectiveMonthlyDisplay} / mo`,
-    `Cost to build: ${result.costToBuildDisplay}`,
-    `Annual maintenance: ${result.annualMaintenanceDisplay} / yr`,
-    `Annual savings: ${result.annualSavingsDisplay}`,
-    `Years to profit: ${result.paybackDisplay}`,
-    note,
-  ].join('\n');
-}
 
 function convertBvbMoney(
   input: BuildVsBuyInput,
@@ -71,14 +59,7 @@ export function BuildVsBuyCalculator({
   const [errors, setErrors] = React.useState<BuildVsBuyFieldErrors>({});
   const [result, setResult] = React.useState<BuildVsBuyResult | null>(null);
   const [incomplete, setIncomplete] = React.useState(true);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
   const [conversionError, setConversionError] = React.useState<string | null>(null);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const currencyNote = ratesStatus.available
     ? CURRENCY_CONVERSION_NOTE
@@ -118,13 +99,16 @@ export function BuildVsBuyCalculator({
     setErrors({});
     setResult(null);
     setIncomplete(true);
-    setCopied(false);
-    setShared(false);
     setConversionError(null);
   };
 
-  const sharePayload = result ? summaryText(metadata.title, result, currencyNote) : '';
   const hasFieldErrors = Object.keys(errors).length > 0;
+  const pageUrl =
+    typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`;
+  const summary =
+    result && !hasFieldErrors && !incomplete
+      ? formatResultSummary(metadata.title, input, result, pageUrl)
+      : '';
 
   return (
     <section
@@ -161,54 +145,23 @@ export function BuildVsBuyCalculator({
           }}
           onReset={resetAll}
         />
-        <BuildVsBuyResults
-          result={result}
-          invalid={hasFieldErrors}
-          incomplete={incomplete}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(summaryText(metadata.title, result, currencyNote)).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
+        <BuildVsBuyResults result={result} invalid={hasFieldErrors} incomplete={incomplete} />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
+          clearDisabled={false}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+      </div>
     </section>
   );
 }

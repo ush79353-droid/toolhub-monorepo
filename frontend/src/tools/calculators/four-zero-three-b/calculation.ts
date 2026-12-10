@@ -1,3 +1,4 @@
+import { formatCurrencyValue } from '@/tools/shared/currency';
 import {
   MAX_MATCH_RATE,
   MAX_MONEY,
@@ -6,8 +7,10 @@ import {
   type ContributionFrequency,
   type FourZeroThreeBInput,
   type FourZeroThreeBResult,
+  type FourZeroThreeBMode,
   type ProjectionYear,
   type RateConvention,
+  type ScenarioSolve,
 } from './types';
 
 /**
@@ -429,4 +432,109 @@ export function calculateFourZeroThreeB(input: FourZeroThreeBInput): FourZeroThr
     impossible: solved.impossible,
     solvedEmployerRate: solved.value,
   });
+}
+
+function summaryPercent(decimal: number): string {
+  return `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(decimal * 100)}%`;
+}
+
+function summaryFrequencyLabel(frequency: ContributionFrequency): string {
+  if (frequency === 'monthly') return 'Monthly';
+  if (frequency === 'biweekly') return 'Biweekly';
+  return 'Yearly';
+}
+
+function summaryModeLabel(mode: FourZeroThreeBMode, scenarioSolve: ScenarioSolve): string {
+  if (mode === 'balance') return 'Final balance';
+  if (mode === 'employee-contribution') return 'Contribution needed';
+  return scenarioSolve === 'salary' ? 'Salary needed' : 'Employer contribution needed';
+}
+
+function summaryMatchLine(input: FourZeroThreeBInput): string {
+  if (input.matchKind === 'none') return 'Employer match: none';
+  if (input.matchKind === 'fixed-percent') {
+    return `Employer deposit: ${summaryPercent(input.fixedEmployerPercent)} of salary`;
+  }
+  return `Employer match: ${summaryPercent(input.matchRate)} of deferrals up to ${summaryPercent(input.matchUpToPercent)} of salary`;
+}
+
+/** Multi-line copy/share text matching the Results panel labels. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: FourZeroThreeBInput,
+  result: FourZeroThreeBResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+
+  const money = (value: number) => formatCurrencyValue(value, input.currency);
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Mode: ${summaryModeLabel(input.mode, input.scenarioSolve)}`,
+    `Current age: ${input.currentAge} yrs`,
+    `Retirement age: ${input.retirementAge} yrs`,
+    `Current 403(b) balance: ${money(input.balance)}`,
+  ];
+
+  const solvingSalary = input.mode === 'scenario' && input.scenarioSolve === 'salary';
+  if (!solvingSalary) {
+    lines.push(`Annual gross salary: ${money(input.annualSalary)}`);
+  }
+  lines.push(`Annual salary growth: ${summaryPercent(input.salaryGrowthRate)}`);
+
+  if (input.targetBalance !== null) {
+    lines.push(`Target balance at retirement: ${money(input.targetBalance)}`);
+  }
+
+  const solvingEmployee = input.mode === 'employee-contribution';
+  if (!solvingEmployee) {
+    if (input.contributionKind === 'percent') {
+      lines.push(`Employee deferral: ${summaryPercent(input.employeePercent)} of salary`);
+    } else {
+      lines.push(`Fixed annual deferral: ${money(input.employeeFixedAnnual)}`);
+    }
+  }
+
+  lines.push(summaryMatchLine(input));
+  lines.push(
+    `Annual return: ${summaryPercent(input.annualReturn)} (${input.rateConvention === 'nominal' ? 'nominal' : 'effective annual'} compounding)`,
+  );
+  lines.push(`Annual fee: ${summaryPercent(input.annualFeeRate)}`);
+  lines.push(`Inflation rate: ${summaryPercent(input.inflationRate)}`);
+  lines.push(`Contribution frequency: ${summaryFrequencyLabel(input.frequency)}`);
+  lines.push(`Vesting: ${summaryPercent(input.vestingPercent)}`);
+  lines.push(`Account type: ${input.accountType === 'roth' ? 'Roth' : 'Traditional'}`);
+  lines.push(`Projected nominal balance at retirement: ${money(result.finalBalance)}`);
+  lines.push(`Inflation-adjusted balance: ${money(result.inflationAdjustedBalance)}`);
+  lines.push(`Employee contributions: ${money(result.employeeContributions)}`);
+  lines.push(`Employer contributions: ${money(result.employerContributions)}`);
+  lines.push(`Vested employer contributions: ${money(result.vestedEmployerContributions)}`);
+  lines.push(`Investment growth: ${money(result.investmentGrowth)}`);
+  lines.push(`Fees: ${money(result.fees)}`);
+  lines.push(`Years until retirement: ${result.years}`);
+  lines.push(
+    `First-year employee deferral: ${money(result.firstYearEmployeeContribution)} (${summaryPercent(result.firstYearEmployeePercent)} of salary)`,
+  );
+  lines.push(`First-year employer deposit: ${money(result.firstYearEmployerContribution)}`);
+
+  if (result.solvedEmployeePercent !== null) {
+    lines.push(`Employee deferral needed: ${summaryPercent(result.solvedEmployeePercent)} of salary`);
+  }
+  if (result.solvedEmployeeFixedAnnual !== null) {
+    lines.push(`Employee deferral needed: ${money(result.solvedEmployeeFixedAnnual)} per year`);
+  }
+  if (result.solvedSalary !== null) {
+    lines.push(`Starting salary needed: ${money(result.solvedSalary)}`);
+  }
+  if (result.solvedEmployerRate !== null) {
+    lines.push(`Employer rate needed: ${summaryPercent(result.solvedEmployerRate)}`);
+  }
+  if (result.impossible) {
+    lines.push('The target is out of reach under these limits.');
+  }
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }
