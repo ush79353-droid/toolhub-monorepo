@@ -46,7 +46,7 @@ export function BesselFunctionGuideArticle() {
           How do you calculate the Bessel function of the first kind?
         </h2>
         <div className={`mt-4 ${formulaClass}`}>
-          Jₙ(x) = Σ (−1)ᵏ / (k! Γ(k+ν+1)) · (x/2)^{2k+ν}
+          {'Jₙ(x) = Σ (−1)ᵏ / (k! Γ(k+ν+1)) · (x/2)^{2k+ν}'}
         </div>
         <p className="mt-3 text-sm text-muted-foreground">
           For non-negative integer orders, Jₙ stays finite at the origin (J₀(0)=1,
@@ -94,13 +94,13 @@ export function BesselFunctionGuideArticle() {
           Recurrence relations of Bessel functions
         </h2>
         <div className={`mt-4 ${formulaClass}`}>
-          J_{ν−1} + J_{ν+1} = (2ν/x) Jₙ
+          {'J_{ν−1} + J_{ν+1} = (2ν/x) Jₙ'}
         </div>
         <div className={`mt-3 ${formulaClass}`}>
-          Jₙ′ = (J_{ν−1} − J_{ν+1}) / 2
+          {"Jₙ′ = (J_{ν−1} − J_{ν+1}) / 2"}
         </div>
         <div className={`mt-3 ${formulaClass}`}>
-          Yₙ′ = (Y_{ν−1} − Y_{ν+1}) / 2
+          {"Yₙ′ = (Y_{ν−1} − Y_{ν+1}) / 2"}
         </div>
         <p className="mt-3 text-sm text-muted-foreground">
           Derivatives in the results panel use these recurrence identities.
