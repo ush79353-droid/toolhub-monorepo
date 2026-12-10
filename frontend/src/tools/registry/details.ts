@@ -1,7 +1,10 @@
 import type { ToolPageDetail } from '@/tools/page-detail';
 import { isRegisteredComponentKey, type RegisteredComponentKey } from './keys';
 
-const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: ToolPageDetail }>> = {
+// Partial (not required Record) so tsc does not prove ~2k keys on every check.
+const details: Partial<
+  Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: ToolPageDetail }>>
+> = {
   A1cHemoglobinCalculator: () =>
     import('@/tools/calculators/a1c-hemoglobin/detail'),
   AcTonnageCalculator: () => import('@/tools/calculators/ac-tonnage/detail'),
@@ -3769,6 +3772,8 @@ const details: Record<RegisteredComponentKey, () => Promise<{ toolPageDetail: To
 
 export async function loadToolPageDetail(key: string): Promise<ToolPageDetail | null> {
   if (!isRegisteredComponentKey(key)) return null;
-  const mod = await details[key]();
+  const loader = details[key];
+  if (!loader) return null;
+  const mod = await loader();
   return mod.toolPageDetail;
 }

@@ -14,7 +14,10 @@ function lazyTool(
  * One static import path per calculator so the bundler emits a separate chunk.
  * The chunk loads when that tool is rendered.
  */
-const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolComponent>> = {
+// Partial (not required Record) so tsc does not prove ~2k keys on every check.
+const calculators: Partial<
+  Record<RegisteredComponentKey, LazyExoticComponent<ToolComponent>>
+> = {
   A1cHemoglobinCalculator: lazyTool(() =>
     import(
       '@/tools/calculators/a1c-hemoglobin/A1cHemoglobinCalculator'
@@ -14095,5 +14098,5 @@ const calculators: Record<RegisteredComponentKey, LazyExoticComponent<ToolCompon
 
 export function getToolComponent(key: string): LazyExoticComponent<ToolComponent> | null {
   if (!isRegisteredComponentKey(key)) return null;
-  return calculators[key];
+  return calculators[key] ?? null;
 }
