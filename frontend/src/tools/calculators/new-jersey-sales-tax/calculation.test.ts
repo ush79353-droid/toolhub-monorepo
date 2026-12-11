@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createExampleInput } from './types';
 import { validateNewJerseySalesTaxInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(NJ_STANDARD_SALES_TAX_RATE_PERCENT, 6.625);
 assert.equal(formatNjRatePercent(6.625), '6.625');
@@ -87,6 +88,22 @@ assert.equal(formatNjRatePercent(6.625), '6.625');
   });
   assert.equal(validation.isValid, false);
   assert.ok(validation.errors.zipCode);
+}
+
+{
+  const example = calculateNewJerseySalesTax(
+    WORKED_EXAMPLE.inputs.purchaseAmount,
+    WORKED_EXAMPLE.inputs.zipCode,
+  );
+  assert.ok(example);
+  assert.equal(example.taxRatePercent, WORKED_EXAMPLE.outputs.taxRatePercent);
+  assert.equal(example.salesTax, WORKED_EXAMPLE.outputs.salesTax);
+  assert.equal(example.totalAmount, WORKED_EXAMPLE.outputs.totalAmount);
+  assert.equal(example.formattedSalesTax, WORKED_EXAMPLE.outputs.formattedSalesTax);
+  assert.equal(
+    example.formattedTotalAmount,
+    WORKED_EXAMPLE.outputs.formattedTotalAmount,
+  );
 }
 
 console.log('new-jersey-sales-tax calculation.test.ts: ok');

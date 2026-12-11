@@ -16,6 +16,7 @@ import {
   LITERS_PER_US_LIQUID_GALLON,
 } from './types';
 import { validateKgToGallons } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-9): void {
   assert.ok(
@@ -149,6 +150,18 @@ assertClose(densityToKgPerL(1000, 'kgPerM3'), 1);
     mass: -1,
   });
   assert.equal(neg.isValid, false);
+}
+
+{
+  const result = calculateKgToGallons(WORKED_EXAMPLE.inputs);
+  assert.equal(result.substanceName, WORKED_EXAMPLE.outputs.substanceName);
+  assert.ok(Math.abs(result.densityKgPerL - WORKED_EXAMPLE.outputs.densityKgPerL) < 1e-6);
+  assert.ok(Math.abs(result.massKg - WORKED_EXAMPLE.outputs.massKg) < 1e-6);
+  assert.ok(Math.abs(result.volumeL - WORKED_EXAMPLE.outputs.volumeL) < 1e-6);
+  assert.ok(Math.abs(result.mass - WORKED_EXAMPLE.outputs.mass) < 1e-6);
+  assert.equal(result.massUnit, WORKED_EXAMPLE.outputs.massUnit);
+  assert.ok(Math.abs(result.volume - WORKED_EXAMPLE.outputs.volume) < 1e-6);
+  assert.equal(result.volumeUnit, WORKED_EXAMPLE.outputs.volumeUnit);
 }
 
 console.log('kg-to-gallons calculation.test.ts: ok');

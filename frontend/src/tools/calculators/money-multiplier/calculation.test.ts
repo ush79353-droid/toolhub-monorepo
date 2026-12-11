@@ -12,6 +12,7 @@ import {
   createExampleInput,
 } from './types';
 import { validateMoneyMultiplierInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('money multiplier math', () => {
   it('example 1M / 10% / 200k → m = 4', () => {
@@ -127,3 +128,23 @@ describe('validateMoneyMultiplierInput', () => {
     );
   });
 });
+
+{
+  const example = calculateMoneyMultiplierBundle({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.bankReserves, WORKED_EXAMPLE.outputs.bankReserves);
+  assert.equal(example.monetaryBase, WORKED_EXAMPLE.outputs.monetaryBase);
+  assert.equal(example.moneySupply, WORKED_EXAMPLE.outputs.moneySupply);
+  assert.equal(example.moneyMultiplier, WORKED_EXAMPLE.outputs.moneyMultiplier);
+  assert.ok(
+    Math.abs(example.currencyDepositRatio - WORKED_EXAMPLE.outputs.currencyDepositRatio) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.reserveDepositRatio - WORKED_EXAMPLE.outputs.reserveDepositRatio) < 1e-6,
+  );
+  assert.equal(
+    example.simpleDepositMultiplier,
+    WORKED_EXAMPLE.outputs.simpleDepositMultiplier,
+  );
+}
+
+console.log('money-multiplier calculation.test.ts: ok');

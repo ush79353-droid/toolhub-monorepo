@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { validateMaximumDrawdownInput } from './validation';
 import { createDefaultInput, createExampleInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number, expected: number, eps = 0.02) {
   assert.ok(
@@ -115,6 +116,30 @@ assert.equal(formatRecoveryDuration(null), 'Not available');
   nearly(example.drawdown.maximumDrawdownPercent, 16.6667, 0.001);
   assert.ok(example.recovery);
   nearly(example.recovery.recoveryYears!, 1.95, 0.1);
+}
+
+{
+  const example = calculateMaximumDrawdown(
+    WORKED_EXAMPLE.inputs.peakValue,
+    WORKED_EXAMPLE.inputs.lowestValueAfterPeak,
+    WORKED_EXAMPLE.inputs.currency,
+  );
+  assert.ok(example);
+  assert.equal(example.peakValue, WORKED_EXAMPLE.outputs.peakValue);
+  assert.equal(example.lowestValueAfterPeak, WORKED_EXAMPLE.outputs.lowestValueAfterPeak);
+  assert.equal(example.absoluteLoss, WORKED_EXAMPLE.outputs.absoluteLoss);
+  assert.ok(
+    Math.abs(example.maximumDrawdownPercent - WORKED_EXAMPLE.outputs.maximumDrawdownPercent) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.remainingValuePercent - WORKED_EXAMPLE.outputs.remainingValuePercent) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.requiredRecoveryGainPercent - WORKED_EXAMPLE.outputs.requiredRecoveryGainPercent,
+    ) < 1e-6,
+  );
+  assert.equal(example.currency, WORKED_EXAMPLE.outputs.currency);
 }
 
 console.log('maximum-drawdown/calculation.test.ts: all assertions passed');

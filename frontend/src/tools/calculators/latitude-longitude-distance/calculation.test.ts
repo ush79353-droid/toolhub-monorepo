@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { EARTH_RADIUS_KM, createEmptyInput } from './types';
 import { evaluateLatLonDistance } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const QUARTER = (EARTH_RADIUS_KM * Math.PI) / 2;
 
@@ -66,5 +67,15 @@ describe('latitude-longitude-distance-calculator', () => {
   it('Paris–Kraków finite distance', () => {
     const d = calculateHaversineDistanceKm(48.8566, 2.3522, 50.0647, 19.945);
     assert.ok(d > 1000 && d < 1600);
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const d = calculateHaversineDistanceKm(
+      WORKED_EXAMPLE.inputs.lat1,
+      WORKED_EXAMPLE.inputs.lon1,
+      WORKED_EXAMPLE.inputs.lat2,
+      WORKED_EXAMPLE.inputs.lon2,
+    );
+    assert.ok(Math.abs(d - WORKED_EXAMPLE.outputs.distanceKm) < 1e-6);
   });
 });

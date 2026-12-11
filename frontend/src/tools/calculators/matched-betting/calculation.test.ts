@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateMatchedBetting } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('matched-betting-calculator', () => {
   it('qualifying example £10 @ 2.00 / 2.10 @ 2%', () => {
@@ -112,3 +113,34 @@ describe('matched-betting-calculator', () => {
     assert.ok(r.outcomesBalanced);
   });
 });
+
+{
+  const worked = calculateMatchedBettingResults({
+    betType: WORKED_EXAMPLE.inputs.betType,
+    currency: WORKED_EXAMPLE.inputs.currency,
+    stake: WORKED_EXAMPLE.inputs.stake,
+    backOdds: WORKED_EXAMPLE.inputs.backOdds,
+    layOdds: WORKED_EXAMPLE.inputs.layOdds,
+    commission: WORKED_EXAMPLE.inputs.commission,
+  });
+  assert.ok(Math.abs(worked.layStake - WORKED_EXAMPLE.outputs.layStake) < 1e-6);
+  assert.ok(
+    Math.abs(worked.layLiability - WORKED_EXAMPLE.outputs.layLiability) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(worked.matchedValue - WORKED_EXAMPLE.outputs.matchedValue) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(worked.outcomeBackWins - WORKED_EXAMPLE.outputs.outcomeBackWins) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      worked.outcomeBackLoses - WORKED_EXAMPLE.outputs.outcomeBackLoses,
+    ) < 1e-6,
+  );
+  assert.equal(
+    worked.outcomesBalanced,
+    WORKED_EXAMPLE.outputs.outcomesBalanced,
+  );
+}

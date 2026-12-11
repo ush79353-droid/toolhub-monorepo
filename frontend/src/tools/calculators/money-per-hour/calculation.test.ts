@@ -7,6 +7,7 @@ import type { CurrencyRatesSnapshot } from '@/tools/shared/currency-rates';
 import { calculateMoneyPerHour } from './calculation';
 import { createDefaultInput } from './types';
 import { validateMoneyPerHourInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const ratesOk: CurrencyRatesSnapshot = {
   available: true,
@@ -121,6 +122,18 @@ const ratesOk: CurrencyRatesSnapshot = {
   assert.ok(ok.result);
   assert.equal(ok.result.hourlyCanonical, 500);
   assert.equal(ok.result.formattedHourly, '500.00');
+}
+
+{
+  const example = calculateMoneyPerHour(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example.annualHours, WORKED_EXAMPLE.outputs.annualHours);
+  assert.equal(example.hourly, WORKED_EXAMPLE.outputs.hourly);
+  assert.equal(example.daily, WORKED_EXAMPLE.outputs.daily);
+  assert.equal(example.weekly, WORKED_EXAMPLE.outputs.weekly);
+  assert.equal(example.biweekly, WORKED_EXAMPLE.outputs.biweekly);
+  assert.ok(Math.abs(example.monthly - WORKED_EXAMPLE.outputs.monthly) < 1e-6);
+  assert.equal(example.annual, WORKED_EXAMPLE.outputs.annual);
 }
 
 console.log('money-per-hour calculation.test.ts: all assertions passed');

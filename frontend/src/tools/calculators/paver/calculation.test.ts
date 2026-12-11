@@ -4,6 +4,7 @@ import {
   calculatePaver,
   paversPerSquareMeterFromMm,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Paver calculator', () => {
   it('100×200 mm → 50 /m²', () => {
@@ -26,3 +27,13 @@ describe('Paver calculator', () => {
     assert.equal(r.totalCost, 6000);
   });
 });
+
+const example = calculatePaver({ ...WORKED_EXAMPLE.inputs });
+assert.equal(example.projectAreaM2, WORKED_EXAMPLE.outputs.projectAreaM2);
+assert.equal(example.paversPerM2, WORKED_EXAMPLE.outputs.paversPerM2);
+assert.equal(example.paverCount, WORKED_EXAMPLE.outputs.paverCount);
+assert.equal(example.materialCost, WORKED_EXAMPLE.outputs.materialCost);
+assert.equal(example.installCost, WORKED_EXAMPLE.outputs.installCost);
+assert.equal(example.totalCost, WORKED_EXAMPLE.outputs.totalCost);
+
+console.log('paver/calculation.test.ts: ok');

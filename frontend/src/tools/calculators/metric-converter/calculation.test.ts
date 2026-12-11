@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { convertLength, LENGTH_TO_METERS } from './units';
 import { baseFromField, parseMetricInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -86,5 +87,12 @@ assert.ok(parseMetricInput('1e').incomplete);
 assert.ok(!baseFromField(-1, 'length', 'meter').ok);
 assert.match(shareResultText('length', 1000, 'kilometer'), /Metric Converter/);
 assert.equal(formatMetricNumber(0), '0');
+
+const example = convertLength(
+  WORKED_EXAMPLE.inputs.value,
+  WORKED_EXAMPLE.inputs.from,
+  WORKED_EXAMPLE.inputs.to,
+);
+assert.equal(example, WORKED_EXAMPLE.outputs.value);
 
 console.log('metric-converter calculation.test.ts: ok');

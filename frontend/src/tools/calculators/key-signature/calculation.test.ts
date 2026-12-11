@@ -10,6 +10,7 @@ import {
 } from './data';
 import { FLAT_ORDER, SHARP_ORDER, type KeySignatureInput } from './types';
 import { evaluateKeySignature } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(partial: Partial<KeySignatureInput> = {}): KeySignatureInput {
   return {
@@ -188,6 +189,22 @@ function base(partial: Partial<KeySignatureInput> = {}): KeySignatureInput {
   );
   assert.equal(badF.result, null);
   assert.ok(badF.errors.flatCount);
+}
+
+{
+  const result = calculateKeySignature(WORKED_EXAMPLE.inputs);
+  assert.equal(result.keyId, WORKED_EXAMPLE.outputs.keyId);
+  assert.equal(result.keyLabel, WORKED_EXAMPLE.outputs.keyLabel);
+  assert.equal(result.mode, WORKED_EXAMPLE.outputs.mode);
+  assert.equal(result.sharps, WORKED_EXAMPLE.outputs.sharps);
+  assert.equal(result.flats, WORKED_EXAMPLE.outputs.flats);
+  assert.equal(result.accidentalsJoined, WORKED_EXAMPLE.outputs.accidentalsJoined);
+  assert.equal(result.relativeId, WORKED_EXAMPLE.outputs.relativeId);
+  assert.equal(result.relativeLabel, WORKED_EXAMPLE.outputs.relativeLabel);
+  assert.equal(result.parallelId, WORKED_EXAMPLE.outputs.parallelId);
+  assert.equal(result.parallelLabel, WORKED_EXAMPLE.outputs.parallelLabel);
+  assert.equal(result.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+  assert.equal(result.summaryText, WORKED_EXAMPLE.outputs.summaryText);
 }
 
 console.log('key-signature calculation.test.ts: ok');

@@ -5,6 +5,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateNetProfitMarginInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const r = calculateNetProfitMargin({ netProfit: 25_000, totalRevenues: 100_000 });
@@ -112,6 +113,12 @@ import { validateNetProfitMarginInput } from './validation';
   );
   assert.equal(blocked.isValid, false);
   assert.ok(blocked.errors.form);
+}
+
+{
+  const example = calculateNetProfitMargin(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example.marginPercent, WORKED_EXAMPLE.outputs.marginPercent);
 }
 
 console.log('net-profit-margin calculation.test.ts: all assertions passed');

@@ -12,6 +12,7 @@ import {
   wbcPerUlFromScreenshotThousands,
 } from './calculation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-6) {
   assert.ok(Math.abs(actual - expected) < eps, `expected ${expected}, got ${actual}`);
@@ -127,6 +128,16 @@ function approx(actual: number, expected: number, eps = 1e-6) {
   );
   assert.ok(summary.startsWith('MIPI Calculator | Omega Calculators'));
   assert.ok(summary.includes(`MIPI: ${r.formattedScore}`));
+}
+
+{
+  const example = calculateMipi({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example.score != null);
+  assert.ok(Math.abs(example.score - WORKED_EXAMPLE.outputs.score) < 1e-6);
+  assert.equal(example.formattedScore, WORKED_EXAMPLE.outputs.formattedScore);
+  assert.equal(example.variant, WORKED_EXAMPLE.outputs.variant);
+  assert.equal(example.riskGroup, WORKED_EXAMPLE.outputs.riskGroup);
+  assert.equal(example.riskGroupLabel, WORKED_EXAMPLE.outputs.riskGroupLabel);
 }
 
 console.log('mipi calculation.test.ts: ok');

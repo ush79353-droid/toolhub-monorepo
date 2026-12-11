@@ -2,6 +2,7 @@
  * MME Calculator — assert-based engine check (CDC 2022 factors only).
  * Run: npx tsx src/tools/calculators/mme/calculation.test.ts
  */
+import nodeAssert from 'node:assert/strict';
 import {
   CDC_2022_MME_FACTORS,
   calculateMme,
@@ -12,6 +13,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateMmeInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -239,6 +241,19 @@ function approx(a: number, b: number, eps = 1e-9): boolean {
     ) === '',
     'unscored empty',
   );
+}
+
+{
+  const worked = calculateMme({
+    opioidId: WORKED_EXAMPLE.inputs.opioidId,
+    doseText: WORKED_EXAMPLE.inputs.doseText,
+    doseUnit: WORKED_EXAMPLE.inputs.doseUnit,
+  });
+  nodeAssert.ok(worked.mme != null);
+  nodeAssert.equal(worked.doseCanonical, WORKED_EXAMPLE.outputs.doseCanonical);
+  nodeAssert.equal(worked.conversionFactor, WORKED_EXAMPLE.outputs.conversionFactor);
+  nodeAssert.equal(worked.mme, WORKED_EXAMPLE.outputs.mme);
+  nodeAssert.equal(worked.statusDetail, WORKED_EXAMPLE.outputs.statusDetail);
 }
 
 console.log('mme calculation.test.ts: ok');

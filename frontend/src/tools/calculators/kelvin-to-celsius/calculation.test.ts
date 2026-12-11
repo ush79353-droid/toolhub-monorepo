@@ -7,6 +7,7 @@ import {
   shareResultText,
 } from './calculation';
 import { validateKelvinToCelsius } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -119,5 +120,13 @@ assert.ok(
     celsius: null,
   }).isValid,
 );
+
+{
+  const result = calculateKelvinToCelsius(WORKED_EXAMPLE.inputs);
+  assert.equal(result.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(result.kelvin, WORKED_EXAMPLE.outputs.kelvin);
+  assert.ok(Math.abs(result.celsius - WORKED_EXAMPLE.outputs.celsius) < 1e-6);
+  assert.equal(result.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('kelvin-to-celsius calculation.test.ts: ok');

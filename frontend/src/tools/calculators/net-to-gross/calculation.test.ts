@@ -4,6 +4,7 @@ import {
   fromNetAndRateFromNet,
   fromNetAndGross,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const r = fromNetAndRateFromNet(100, 20);
@@ -28,5 +29,20 @@ import {
 }
 
 assert.equal(fromGrossAndRateFromGross(100, 100), null);
+
+{
+  const example = fromNetAndRateFromNet(
+    WORKED_EXAMPLE.inputs.net,
+    WORKED_EXAMPLE.inputs.rateFromNet,
+  );
+  assert.ok(example);
+  assert.equal(example.net, WORKED_EXAMPLE.outputs.net);
+  assert.equal(example.gross, WORKED_EXAMPLE.outputs.gross);
+  assert.equal(example.tax, WORKED_EXAMPLE.outputs.tax);
+  assert.equal(example.rateFromNet, WORKED_EXAMPLE.outputs.rateFromNet);
+  assert.ok(
+    Math.abs(example.rateFromGross - WORKED_EXAMPLE.outputs.rateFromGross) < 1e-6,
+  );
+}
 
 console.log('net-to-gross calculation.test.ts: ok');

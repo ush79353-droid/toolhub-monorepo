@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateNlrInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -91,6 +92,15 @@ function assert(cond: unknown, msg: string): asserts cond {
     lymphocyteText: '30',
   });
   assert(v.result?.nlr === 2, 'percent 60/30');
+}
+
+{
+  const we = calculateNlr(WORKED_EXAMPLE.inputs);
+  assert(we.nlr === WORKED_EXAMPLE.outputs.nlr, 'worked-example nlr');
+  assert(
+    we.formattedNlr === WORKED_EXAMPLE.outputs.formattedNlr,
+    'worked-example formatted',
+  );
 }
 
 console.log('nlr calculation.test.ts: ok');

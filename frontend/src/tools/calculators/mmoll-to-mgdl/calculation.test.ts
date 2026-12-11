@@ -1,6 +1,7 @@
 /**
  * Run: npx tsx src/tools/calculators/mmoll-to-mgdl/calculation.test.ts
  */
+import assertStrict from 'node:assert/strict';
 import {
   calculateMmollToMgdl,
   conversionFactor,
@@ -9,6 +10,7 @@ import {
 } from './calculation';
 import { EMPTY_MMOLL_TO_MGDL_INPUT, type MmollToMgdlInput } from './types';
 import { validateMmollToMgdl } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -118,6 +120,28 @@ function nearlyEqual(a: number, b: number, eps = 1e-9): boolean {
   const result = calculateMmollToMgdl(input);
   assert(result?.preset != null, 'cholesterol present');
   assert(nearlyEqual(result!.preset!.mgDl, 5.2 * 38.665), 'cholesterol 5.2 mmol/L');
+}
+
+{
+  const input: MmollToMgdlInput = {
+    ...EMPTY_MMOLL_TO_MGDL_INPUT,
+    analyte: WORKED_EXAMPLE.inputs.analyte,
+    preset: {
+      source: WORKED_EXAMPLE.inputs.preset.source,
+      mmolL: WORKED_EXAMPLE.inputs.preset.mmolL,
+      mgDl: WORKED_EXAMPLE.inputs.preset.mgDl,
+    },
+  };
+  const example = calculateMmollToMgdl(input);
+  assertStrict.ok(example?.preset);
+  assertStrict.ok(
+    Math.abs(example.preset.molarMassGPerMol - WORKED_EXAMPLE.outputs.molarMassGPerMol) < 1e-6,
+  );
+  assertStrict.equal(example.preset.mmolL, WORKED_EXAMPLE.outputs.mmolL);
+  assertStrict.ok(Math.abs(example.preset.mgDl - WORKED_EXAMPLE.outputs.mgDl) < 1e-6);
+  assertStrict.ok(Math.abs(example.preset.factor - WORKED_EXAMPLE.outputs.factor) < 1e-6);
+  assertStrict.equal(example.preset.label, WORKED_EXAMPLE.outputs.label);
+  assertStrict.equal(example.preset.explanation, WORKED_EXAMPLE.outputs.explanation);
 }
 
 console.log('mmoll-to-mgdl calculation.test.ts: ok');

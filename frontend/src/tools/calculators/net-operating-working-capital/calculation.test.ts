@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { validateNetOperatingWorkingCapitalInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const TOL = 1e-9;
 
@@ -109,3 +110,22 @@ describe('validateNetOperatingWorkingCapitalInput', () => {
     );
   });
 });
+
+{
+  const coa = calculateCurrentOperatingAssets(
+    WORKED_EXAMPLE.inputs.cash,
+    WORKED_EXAMPLE.inputs.accountsReceivable,
+    WORKED_EXAMPLE.inputs.inventories,
+  );
+  const col = calculateCurrentOperatingLiabilities(
+    WORKED_EXAMPLE.inputs.accountsPayable,
+    WORKED_EXAMPLE.inputs.accruedExpenses,
+  );
+  assert.ok(coa !== null);
+  assert.ok(col !== null);
+  assert.equal(coa, WORKED_EXAMPLE.outputs.currentOperatingAssets);
+  assert.equal(col, WORKED_EXAMPLE.outputs.currentOperatingLiabilities);
+  const nowc = calculateNetOperatingWorkingCapital(coa, col);
+  assert.ok(nowc !== null);
+  assert.equal(nowc, WORKED_EXAMPLE.outputs.netOperatingWorkingCapital);
+}

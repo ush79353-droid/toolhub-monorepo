@@ -14,6 +14,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput, SPEED_PPM } from './types';
 import { durationToDays, evaluateOlgaTokarczuk } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Re-export helper used in tests — calculation.ts may not export it yet.
 function estimatedCompletion(
@@ -233,5 +234,17 @@ describe('olga-tokarczuk-books-calculator', () => {
     assert.equal(SPEED_PPM.average, 0.5);
     assert.equal(OLGA_BOOKS.length, 6);
     assert.ok(OLGA_BOOKS.every((b) => b.pages > 0 && b.publicationYear > 1900));
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const minutes = calculateAvailableMinutes(
+      WORKED_EXAMPLE.inputs.days,
+      WORKED_EXAMPLE.inputs.hoursPerDay,
+    );
+    assert.equal(minutes, WORKED_EXAMPLE.outputs.availableMinutes);
+    assert.equal(
+      calculateAvailablePages(minutes, WORKED_EXAMPLE.inputs.pagesPerMinute),
+      WORKED_EXAMPLE.outputs.availablePages,
+    );
   });
 });

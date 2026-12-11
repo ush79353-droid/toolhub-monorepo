@@ -2,6 +2,7 @@
  * Medicine 3 Times a Day Calculator — assert-based engine check.
  * Run: npx tsx src/tools/calculators/medicine-3-times-a-day/calculation.test.ts
  */
+import assertEqual from 'node:assert/strict';
 import {
   buildDoseMinutesOfDay,
   calculateMedicine3TimesADay,
@@ -12,6 +13,7 @@ import {
 } from './calculation';
 import { createExampleInput } from './types';
 import { validateMedicine3TimesADayInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -103,6 +105,25 @@ assert(formatMinutesOfDay12h(12 * 60) === '12:00 PM', 'noon label');
 
   const ok = validateMedicine3TimesADayInput(createExampleInput());
   assert(ok.isValid && ok.result?.doseCount === 3, 'valid example');
+}
+
+{
+  const example = calculateMedicine3TimesADay(WORKED_EXAMPLE.inputs);
+  assert(example != null, 'worked example result');
+  assertEqual.equal(example.doseCount, WORKED_EXAMPLE.outputs.doseCount);
+  assertEqual.equal(
+    example.intervalMinutes,
+    WORKED_EXAMPLE.outputs.intervalMinutes,
+  );
+  assertEqual.deepEqual(
+    example.doseMinutesOfDay,
+    [...WORKED_EXAMPLE.outputs.doseMinutesOfDay],
+  );
+  assertEqual.deepEqual(
+    example.formattedDoseTimes,
+    [...WORKED_EXAMPLE.outputs.formattedDoseTimes],
+  );
+  assertEqual.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
 }
 
 console.log('medicine-3-times-a-day calculation.test.ts: ok');

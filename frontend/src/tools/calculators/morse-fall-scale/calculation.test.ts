@@ -19,6 +19,7 @@ import {
 } from './calculation';
 import { coalesceMorseInput, validateMorseInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Morse Fall Scale scoring', () => {
   it('zero-risk fixture → 0 low', () => {
@@ -154,5 +155,17 @@ describe('Morse validation', () => {
     };
     assert.equal(calculateMorse(base)!.total, 25);
     assert.equal(calculateMorse({ ...base, historyOfFalling: false })!.total, 0);
+  });
+
+  it('worked example matches engine', () => {
+    const example = calculateMorse({ ...WORKED_EXAMPLE.inputs });
+    assert.ok(example);
+    assert.equal(example.total, WORKED_EXAMPLE.outputs.total);
+    assert.equal(example.band, WORKED_EXAMPLE.outputs.band);
+    assert.equal(example.bandLabel, WORKED_EXAMPLE.outputs.bandLabel);
+    assert.equal(
+      example.interpretationSentence,
+      WORKED_EXAMPLE.outputs.interpretationSentence,
+    );
   });
 });

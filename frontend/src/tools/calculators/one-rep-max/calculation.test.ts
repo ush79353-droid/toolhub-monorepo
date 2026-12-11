@@ -8,6 +8,8 @@ import {
 } from './calculation';
 import { validateOneRepMaxInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
+
 
 describe('One-rep max formulas', () => {
   it('Epley: 100 × 5 → 116.7', () => {
@@ -71,3 +73,11 @@ describe('one-rep max validation', () => {
     assert.ok(v.errors.reps);
   });
 });
+
+{
+  const example = calculateOneRepMax({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.ok(Math.abs(example!.oneRm - WORKED_EXAMPLE.outputs.oneRm) < 1e-6);
+  assert.equal(example!.unit, WORKED_EXAMPLE.outputs.unit);
+  assert.equal(example!.methodLabel, WORKED_EXAMPLE.outputs.methodLabel);
+}

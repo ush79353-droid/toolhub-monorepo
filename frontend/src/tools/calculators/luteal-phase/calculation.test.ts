@@ -2,6 +2,7 @@
  * Luteal Phase Calculator — assert-based engine check.
  * Run: npx tsx src/tools/calculators/luteal-phase/calculation.test.ts
  */
+import assertStrict from 'node:assert/strict';
 import {
   calculateLutealPhase,
   MAX_LUTEAL_DAYS,
@@ -9,6 +10,7 @@ import {
 import { daysBetweenUtc } from '../edd/calculation';
 import { createExampleInput } from './types';
 import { validateLutealPhaseInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -94,6 +96,22 @@ assert(
     periodStartDate: '2026-06-15',
   });
   assert(v.isValid && v.result?.lutealPhaseDays === 14, 'mid-range 14d');
+}
+
+{
+  const worked = calculateLutealPhase(WORKED_EXAMPLE.inputs);
+  assertStrict.ok(worked);
+  assertStrict.equal(worked.lutealPhaseDays, WORKED_EXAMPLE.outputs.lutealPhaseDays);
+  assertStrict.equal(worked.ovulationIso, WORKED_EXAMPLE.outputs.ovulationIso);
+  assertStrict.equal(worked.periodStartIso, WORKED_EXAMPLE.outputs.periodStartIso);
+  assertStrict.equal(
+    worked.formattedOvulation,
+    WORKED_EXAMPLE.outputs.formattedOvulation,
+  );
+  assertStrict.equal(
+    worked.formattedPeriodStart,
+    WORKED_EXAMPLE.outputs.formattedPeriodStart,
+  );
 }
 
 console.log('luteal-phase calculation.test.ts: ok');

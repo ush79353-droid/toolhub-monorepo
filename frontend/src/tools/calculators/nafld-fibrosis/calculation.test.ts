@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { validateNafldFibrosisInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('NAFLD fibrosis math', () => {
   it('computes BMI and NFS with independent fixture', () => {
@@ -133,3 +134,15 @@ describe('NAFLD validation', () => {
     assert.ok(v.errors.alt);
   });
 });
+
+{
+  const example = calculateNafldFibrosis(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.ok(Math.abs(example.score - WORKED_EXAMPLE.outputs.score) < 1e-6);
+  assert.equal(example.formattedScore, WORKED_EXAMPLE.outputs.formattedScore);
+  assert.ok(Math.abs(example.bmi - WORKED_EXAMPLE.outputs.bmi) < 1e-6);
+  assert.equal(example.band, WORKED_EXAMPLE.outputs.band);
+  assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}
+
+console.log('nafld-fibrosis calculation.test.ts: ok');

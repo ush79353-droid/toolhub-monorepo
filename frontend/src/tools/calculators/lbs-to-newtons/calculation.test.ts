@@ -10,6 +10,7 @@ import {
   NEWTONS_PER_POUND_FORCE,
 } from './types';
 import { validateLbsToNewtons } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-12): void {
   assert.ok(
@@ -95,6 +96,13 @@ assertClose(newtonsToPoundsForce(1000), 1000 / NEWTONS_PER_POUND_FORCE);
     formatResultSummary('Lbs to Newtons', r, '   ').endsWith('Conversion: 10 lbf = 44.482216152605 N'),
     true
   );
+}
+
+{
+  const example = calculateLbsToNewtons(WORKED_EXAMPLE.inputs);
+  assert.equal(example.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(example.lbf, WORKED_EXAMPLE.outputs.lbf);
+  assert.ok(Math.abs(example.newtons - WORKED_EXAMPLE.outputs.newtons) < 1e-6);
 }
 
 console.log('lbs-to-newtons calculation.test.ts: ok');

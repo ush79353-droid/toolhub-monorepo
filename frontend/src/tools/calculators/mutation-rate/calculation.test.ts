@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateMutationRate } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('mutation rate', () => {
   it('phenotypic: 2/(2×1000)=0.001', () => {
@@ -46,3 +47,14 @@ describe('mutation rate', () => {
     assert.equal(r.mutationRate, expected);
   });
 });
+
+{
+  const example = calculateMutationRate(WORKED_EXAMPLE.inputs);
+  assert.equal(example.method, WORKED_EXAMPLE.outputs.method);
+  assert.ok(
+    Math.abs(example.mutationRate - WORKED_EXAMPLE.outputs.mutationRate) < 1e-6,
+  );
+  assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}
+
+console.log('mutation-rate calculation.test.ts: ok');

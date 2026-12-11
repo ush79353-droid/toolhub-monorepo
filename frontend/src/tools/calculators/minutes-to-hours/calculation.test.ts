@@ -11,6 +11,7 @@ import {
   toSeconds,
 } from './calculation';
 import { parseDurationInput, parseHmsComponent } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(convertMinutesToHours(60), 1);
 assert.equal(convertMinutesToHours(90), 1.5);
@@ -80,5 +81,10 @@ assert.equal(parseDurationInput('').blank, true);
 assert.ok(parseDurationInput('abc').error);
 assert.ok(parseHmsComponent('60', 'minutes').error);
 assert.ok(parseHmsComponent('30', 'minutes').value);
+
+{
+  const example = convertMinutesToHours(WORKED_EXAMPLE.inputs.minutes);
+  assert.equal(example, WORKED_EXAMPLE.outputs.hours);
+}
 
 console.log('minutes-to-hours calculation.test.ts: ok');

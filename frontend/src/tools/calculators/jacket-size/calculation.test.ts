@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { validateJacketInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, tol = 0.02) {
   assert.ok(
@@ -130,5 +131,16 @@ describe('Jacket Size Calculator engine', () => {
     assert.equal(calculateJacketLengthCategory(165, 'men'), 'short');
     assert.equal(calculateJacketLengthCategory(178, 'men'), 'regular');
     assert.equal(calculateJacketLengthCategory(190, 'men'), 'long');
+  });
+
+  it('worked example locked outputs', () => {
+    const example = calculateJacketSizeResults(WORKED_EXAMPLE.inputs);
+    assert.equal(example.recommendedSize, WORKED_EXAMPLE.outputs.recommendedSize);
+    assert.equal(example.internationalSize, WORKED_EXAMPLE.outputs.internationalSize);
+    assert.equal(example.usSize, WORKED_EXAMPLE.outputs.usSize);
+    assert.equal(example.ukSize, WORKED_EXAMPLE.outputs.ukSize);
+    assert.equal(example.euSize, WORKED_EXAMPLE.outputs.euSize);
+    assert.equal(example.primaryDisplay, WORKED_EXAMPLE.outputs.primaryDisplay);
+    assert.equal(example.jacketLength, WORKED_EXAMPLE.outputs.jacketLength);
   });
 });

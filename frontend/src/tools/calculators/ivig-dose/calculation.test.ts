@@ -2,6 +2,7 @@
  * IVIG Dose Calculator — assert-based engine check.
  * Run: npx tsx src/tools/calculators/ivig-dose/calculation.test.ts
  */
+import assertStrict from 'node:assert/strict';
 import {
   aabbRhigVials,
   DEFAULT_IVIG_G_PER_KG,
@@ -15,6 +16,7 @@ import {
 import { createDefaultInput } from './types';
 import { validateIvigDoseInput } from './validation';
 import { nadlerBloodVolumeMl } from '../blood-volume/calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -131,6 +133,29 @@ function approx(a: number, b: number, eps = 1e-6): boolean {
     heightText: '165',
   });
   assert(v.errors.dosingText, 'blank dosing flagged');
+}
+
+{
+  const example = calculateIvigDose(WORKED_EXAMPLE.inputs);
+  assertStrict.equal(example.product, WORKED_EXAMPLE.outputs.product);
+  assertStrict.equal(example.weightKg, WORKED_EXAMPLE.outputs.weightKg);
+  assertStrict.equal(example.heightCm, WORKED_EXAMPLE.outputs.heightCm);
+  assertStrict.ok(
+    Math.abs(example.bmi! - WORKED_EXAMPLE.outputs.bmi) < 1e-6,
+  );
+  assertStrict.ok(
+    Math.abs(example.idealBodyWeightKg! - WORKED_EXAMPLE.outputs.idealBodyWeightKg) < 1e-6,
+  );
+  assertStrict.ok(
+    Math.abs(example.dosingWeightKg! - WORKED_EXAMPLE.outputs.dosingWeightKg) < 1e-6,
+  );
+  assertStrict.equal(example.weightBasis, WORKED_EXAMPLE.outputs.weightBasis);
+  assertStrict.equal(example.dosingGPerKg, WORKED_EXAMPLE.outputs.dosingGPerKg);
+  assertStrict.ok(
+    Math.abs(example.ivigDoseGrams! - WORKED_EXAMPLE.outputs.ivigDoseGrams) < 1e-6,
+  );
+  assertStrict.equal(example.statusHeadline, WORKED_EXAMPLE.outputs.statusHeadline);
+  assertStrict.equal(example.statusDetail, WORKED_EXAMPLE.outputs.statusDetail);
 }
 
 console.log('ivig-dose calculation.test.ts: ok');

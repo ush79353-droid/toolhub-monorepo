@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { validateNoisePollutionInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('NIOSH noise exposure duration', () => {
   it('85 dBA → 8 hours', () => {
@@ -68,3 +69,16 @@ describe('noise validation', () => {
     assert.equal(v.isValid, true);
   });
 });
+
+{
+  const worked = calculateNoisePollution({
+    levelDba: WORKED_EXAMPLE.inputs.levelDba,
+  });
+  assert.ok(worked);
+  assert.equal(worked.levelDba, WORKED_EXAMPLE.outputs.levelDba);
+  assert.equal(worked.hours, WORKED_EXAMPLE.outputs.hours);
+  assert.equal(worked.hoursPart, WORKED_EXAMPLE.outputs.hoursPart);
+  assert.equal(worked.minutesPart, WORKED_EXAMPLE.outputs.minutesPart);
+  assert.equal(worked.secondsPart, WORKED_EXAMPLE.outputs.secondsPart);
+  assert.equal(worked.formattedDuration, WORKED_EXAMPLE.outputs.formattedDuration);
+}

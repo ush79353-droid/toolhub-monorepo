@@ -9,6 +9,7 @@ import {
   shareResultText,
 } from './calculation';
 import { validateKelvinToFahrenheit } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -122,5 +123,13 @@ assert.ok(
     fahrenheit: null,
   }).isValid,
 );
+
+{
+  const result = calculateKelvinToFahrenheit(WORKED_EXAMPLE.inputs);
+  assert.equal(result.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(result.kelvin, WORKED_EXAMPLE.outputs.kelvin);
+  assert.ok(Math.abs(result.fahrenheit - WORKED_EXAMPLE.outputs.fahrenheit) < 1e-6);
+  assert.equal(result.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('kelvin-to-fahrenheit calculation.test.ts: ok');

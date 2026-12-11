@@ -1,6 +1,7 @@
 /**
  * Run: npx tsx src/tools/calculators/katch-mcardle/calculation.test.ts
  */
+import assertStrict from 'node:assert/strict';
 import {
   boerLeanBodyMassKg,
   calculateKatchMcardle,
@@ -12,6 +13,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateKatchMcardleInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -125,6 +127,19 @@ function assert(cond: unknown, msg: string): asserts cond {
     leanMassText: '-1',
   });
   assert(neg.bmrKcalPerDay == null, 'negative LBM');
+}
+
+{
+  const worked = calculateKatchMcardle({
+    ...createDefaultInput(),
+    lbmMode: WORKED_EXAMPLE.inputs.lbmMode,
+    leanMassText: WORKED_EXAMPLE.inputs.leanMassText,
+    leanMassUnit: WORKED_EXAMPLE.inputs.leanMassUnit,
+  });
+  assertStrict.equal(worked.lbmKg, WORKED_EXAMPLE.outputs.lbmKg);
+  assertStrict.equal(worked.lbmDisplay, WORKED_EXAMPLE.outputs.lbmDisplay);
+  assertStrict.equal(worked.bmrKcalPerDay, WORKED_EXAMPLE.outputs.bmrKcalPerDay);
+  assertStrict.equal(worked.bmrDisplay, WORKED_EXAMPLE.outputs.bmrDisplay);
 }
 
 console.log('katch-mcardle calculation.test.ts: ok');

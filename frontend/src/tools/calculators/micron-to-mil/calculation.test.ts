@@ -9,6 +9,7 @@ import {
   toMeters,
 } from './calculation';
 import { metersFromField, parseLengthInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -57,5 +58,10 @@ assert.ok(!metersFromField(Number.NaN, 'um').ok);
 
 assert.match(shareResultText(toMeters(100, 'um')), /Micron to Mil/);
 assert.ok(formatLength(micronsToMils(1)).includes('03937') || formatLength(micronsToMils(1)).includes('e'));
+
+{
+  const mils = micronsToMils(WORKED_EXAMPLE.inputs.microns);
+  assert.equal(mils, WORKED_EXAMPLE.outputs.mils);
+}
 
 console.log('micron-to-mil calculation.test.ts: ok');

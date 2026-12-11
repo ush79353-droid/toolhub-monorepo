@@ -1,3 +1,4 @@
+import nodeAssert from 'node:assert/strict';
 import {
   calculateInsulinDosage,
   carbCoverageUnits,
@@ -8,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateInsulinDosageInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -78,6 +80,23 @@ assert(
 {
   const v = validateInsulinDosageInput(createDefaultInput());
   assert(!v.isValid && v.result == null, 'blank meal → no result');
+}
+
+{
+  const example = calculateInsulinDosage(WORKED_EXAMPLE.inputs);
+  nodeAssert.ok(example);
+  nodeAssert.equal(example.carbCoverageUnits, WORKED_EXAMPLE.outputs.carbCoverageUnits);
+  nodeAssert.equal(example.correctionUnits, WORKED_EXAMPLE.outputs.correctionUnits);
+  nodeAssert.equal(example.totalUnits, WORKED_EXAMPLE.outputs.totalUnits);
+  nodeAssert.equal(
+    example.formattedCarbCoverage,
+    WORKED_EXAMPLE.outputs.formattedCarbCoverage,
+  );
+  nodeAssert.equal(
+    example.formattedCorrection,
+    WORKED_EXAMPLE.outputs.formattedCorrection,
+  );
+  nodeAssert.equal(example.formattedTotal, WORKED_EXAMPLE.outputs.formattedTotal);
 }
 
 console.log('insulin-dosage calculation.test.ts: ok');

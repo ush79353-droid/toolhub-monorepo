@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { ASTM_E11_SIEVES, DEFAULT_MESH_TO_MICRON_INPUT } from './types';
 import { validateMeshToMicron } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-9): void {
   assert.ok(Math.abs(actual - expected) < eps, `expected ${expected}, got ${actual}`);
@@ -125,5 +126,15 @@ assertClose(customOpeningUm(200, 0.05), 77);
 
 assert.equal(formatLength(0), '0');
 assert.equal(formatLength(150), '150');
+
+{
+  const example = calculateMeshToMicron(WORKED_EXAMPLE.inputs);
+  assert.equal(example.mode, WORKED_EXAMPLE.outputs.mode);
+  assert.equal(example.sieveLabel, WORKED_EXAMPLE.outputs.sieveLabel);
+  assert.equal(example.openingUm, WORKED_EXAMPLE.outputs.openingUm);
+  assert.ok(
+    Math.abs(example.equivalents.mm - WORKED_EXAMPLE.outputs.openingMm) < 1e-6,
+  );
+}
 
 console.log('mesh-to-micron calculation.test.ts: ok');

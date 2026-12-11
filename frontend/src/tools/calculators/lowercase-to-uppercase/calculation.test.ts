@@ -7,6 +7,7 @@ import {
   countWords,
   transformCase,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(convertToUppercase('hello'), 'HELLO');
 assert.equal(convertToUppercase('hello world'), 'HELLO WORLD');
@@ -28,5 +29,10 @@ assert.equal(convertToToggleCase('Hello'), 'hELLO');
 
 assert.equal(countWords(''), 0);
 assert.equal(countWords('hello world'), 2);
+
+assert.equal(
+  transformCase(WORKED_EXAMPLE.inputs.input, WORKED_EXAMPLE.inputs.mode),
+  WORKED_EXAMPLE.outputs.result,
+);
 
 console.log('lowercase-to-uppercase calculation.test.ts: ok');

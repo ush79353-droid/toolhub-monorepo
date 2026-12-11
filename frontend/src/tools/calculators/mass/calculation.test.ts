@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { evaluateMass } from './validation';
 import { createBlankInput, createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(a: number, b: number, eps = 1e-9) {
   assert.ok(Math.abs(a - b) <= eps, `${a} ≈ ${b}`);
@@ -133,6 +134,21 @@ function nearly(a: number, b: number, eps = 1e-9) {
   });
   assert.ok(unitSwitch.result);
   nearly(unitSwitch.result!.massDisplay, 8_900_000);
+}
+
+{
+  const worked = calculateMass({
+    density: WORKED_EXAMPLE.inputs.density,
+    densityUnit: WORKED_EXAMPLE.inputs.densityUnit,
+    volume: WORKED_EXAMPLE.inputs.volume,
+    volumeUnit: WORKED_EXAMPLE.inputs.volumeUnit,
+    massUnit: WORKED_EXAMPLE.inputs.massUnit,
+  });
+  assert.equal(worked.massKg, WORKED_EXAMPLE.outputs.massKg);
+  assert.equal(worked.massDisplay, WORKED_EXAMPLE.outputs.massDisplay);
+  assert.equal(worked.densityKgPerM3, WORKED_EXAMPLE.outputs.densityKgPerM3);
+  assert.equal(worked.volumeM3, WORKED_EXAMPLE.outputs.volumeM3);
+  assert.equal(worked.summaryText, WORKED_EXAMPLE.outputs.summaryText);
 }
 
 console.log('mass calculation.test.ts: ok');

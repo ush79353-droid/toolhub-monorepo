@@ -20,6 +20,7 @@ import {
 } from './calculation';
 import { validateLumensWattsInputs } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Test 1 — Lumens to Watts
 assert.equal(calculateWattsFromLumens(1000, 100), 10);
@@ -110,5 +111,13 @@ assert.equal(convertKilolumensToLumens(3), 3000);
   assert.equal(roundN(inc.watts, 2), 66.67);
   assert.notEqual(led.watts, inc.watts);
 }
+
+assert.equal(
+  calculateWattsFromLumens(
+    WORKED_EXAMPLE.inputs.lumens,
+    WORKED_EXAMPLE.inputs.efficacy,
+  ),
+  WORKED_EXAMPLE.outputs.watts,
+);
 
 console.log('lumens-to-watts calculation.test.ts: ok');

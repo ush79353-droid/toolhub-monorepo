@@ -8,6 +8,7 @@ import {
   shareResultText,
 } from './calculation';
 import { validateOuncesToGrams } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-12) {
   const scale = Math.max(1, Math.abs(expected));
@@ -60,5 +61,13 @@ assert.match(
   shareResultText(calculateOuncesToGrams({ source: 'oz', oz: 5, g: null })),
   /\/tools\/ounces-to-grams-converter/,
 );
+
+{
+  const example = calculateOuncesToGrams({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(example.oz, WORKED_EXAMPLE.outputs.oz);
+  assertClose(example.g, WORKED_EXAMPLE.outputs.g);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('ounces-to-grams calculation.test.ts: ok');

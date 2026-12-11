@@ -8,6 +8,7 @@ import {
 import { getTankConfiguration, OXYGEN_TANKS } from './tanks';
 import { createEmptyInput } from './types';
 import { evaluateOxygenTank } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('oxygen-tank-duration', () => {
   it('E tank CF 0.28; 2000 psi @ 2 LPM → 280 min / 4h 40m', () => {
@@ -101,3 +102,14 @@ describe('oxygen-tank-duration', () => {
     assert.ok(neg.errors.pressurePsi);
   });
 });
+
+{
+  const example = generateOxygenTankResult(WORKED_EXAMPLE.inputs);
+  assert.equal(example.remainingMinutes, WORKED_EXAMPLE.outputs.remainingMinutes);
+  assert.equal(
+    example.remainingMinutesRounded,
+    WORKED_EXAMPLE.outputs.remainingMinutesRounded,
+  );
+  assert.equal(example.durationLabel, WORKED_EXAMPLE.outputs.durationLabel);
+  assert.equal(example.conversionFactor, WORKED_EXAMPLE.outputs.conversionFactor);
+}

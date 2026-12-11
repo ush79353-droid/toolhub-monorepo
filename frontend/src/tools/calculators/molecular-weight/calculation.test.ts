@@ -5,6 +5,7 @@ import { PERIODIC_ELEMENTS, ELEMENT_BY_SYMBOL } from './periodicTableData';
 import { evaluateMolecularWeight } from './validation';
 import { createBlankInput, createDefaultInput } from './types';
 import { COMMON_COMPOUNDS } from './commonCompounds';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(a: number, b: number, eps = 1e-9) {
   assert.ok(Math.abs(a - b) <= eps, `${a} ≈ ${b}`);
@@ -95,6 +96,21 @@ function nearly(a: number, b: number, eps = 1e-9) {
   assert.equal(p.atoms.H, 4);
   assert.equal(p.atoms.O, 2);
   nearly(calculateMolecularWeight('2H2O').molecularWeight, 36.03);
+}
+
+{
+  const example = calculateMolecularWeight(WORKED_EXAMPLE.inputs.formula);
+  assert.ok(
+    Math.abs(example.molecularWeight - WORKED_EXAMPLE.outputs.molecularWeight) < 1e-6,
+  );
+  assert.ok(Math.abs(example.molarMass - WORKED_EXAMPLE.outputs.molarMass) < 1e-6);
+  assert.ok(
+    Math.abs(example.molecularMassU - WORKED_EXAMPLE.outputs.molecularMassU) < 1e-6,
+  );
+  assert.equal(example.totalAtoms, WORKED_EXAMPLE.outputs.totalAtoms);
+  assert.equal(example.uniqueElements, WORKED_EXAMPLE.outputs.uniqueElements);
+  assert.equal(example.summaryText, WORKED_EXAMPLE.outputs.summaryText);
+  assert.equal(example.formulaText, WORKED_EXAMPLE.outputs.formulaText);
 }
 
 console.log('molecular-weight calculation.test.ts: ok');

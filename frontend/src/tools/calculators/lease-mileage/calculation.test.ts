@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { validateLeaseMileageInput } from './validation';
 import { createDefaultInput, KM_PER_MILE } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approxEqual(actual: number, expected: number, eps = 1e-9) {
   assert.ok(
@@ -132,6 +133,27 @@ function approxEqual(actual: number, expected: number, eps = 1e-9) {
   assert.equal(ok.result.availability, 'ok');
   assert.equal(ok.result.formattedCharge, '150,000.00');
   assert.equal(ok.result.formattedSavings, '6,250.00');
+}
+
+{
+  const worked = calculateLeaseMileage(WORKED_EXAMPLE.inputs);
+  assert.ok(worked);
+  assert.equal(worked.availability, WORKED_EXAMPLE.outputs.availability);
+  if (worked.availability === 'ok') {
+    assert.equal(worked.totalMonths, WORKED_EXAMPLE.outputs.totalMonths);
+    assert.equal(worked.remainingMonths, WORKED_EXAMPLE.outputs.remainingMonths);
+    assert.equal(worked.elapsedMonths, WORKED_EXAMPLE.outputs.elapsedMonths);
+    assert.ok(
+      Math.abs(worked.predictedExcessKm - WORKED_EXAMPLE.outputs.predictedExcessKm) <
+        1e-6,
+    );
+    assert.ok(
+      Math.abs(worked.predictedCharge - WORKED_EXAMPLE.outputs.predictedCharge) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(worked.monthlySavings - WORKED_EXAMPLE.outputs.monthlySavings) < 1e-6,
+    );
+  }
 }
 
 console.log('lease-mileage calculation.test.ts: all assertions passed');

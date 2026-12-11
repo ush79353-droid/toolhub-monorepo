@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateLifoInventoryInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null, expected: number, eps = 1e-6) {
   assert.ok(actual !== null, 'expected a number');
@@ -140,3 +141,22 @@ describe('validateLifoInventoryInput', () => {
     assert.equal(result, null);
   });
 });
+
+{
+  const example = allocateLifoInventory(
+    WORKED_EXAMPLE.inputs.batch1Qty,
+    WORKED_EXAMPLE.inputs.batch1Price,
+    WORKED_EXAMPLE.inputs.batch2Qty,
+    WORKED_EXAMPLE.inputs.batch2Price,
+    WORKED_EXAMPLE.inputs.unitsSold,
+  );
+  assert.ok(example);
+  assert.ok(Math.abs(example.cogs - WORKED_EXAMPLE.outputs.cogs) < 1e-6);
+  assert.ok(
+    Math.abs(
+      example.endingInventory - WORKED_EXAMPLE.outputs.endingInventory,
+    ) < 1e-6,
+  );
+  assert.equal(example.sold1, WORKED_EXAMPLE.outputs.sold1);
+  assert.equal(example.sold2, WORKED_EXAMPLE.outputs.sold2);
+}

@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { evaluateKd } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('benchmarks', () => {
   it('10/5/0 → KD 2.00 KDA 2.00', () => {
@@ -87,3 +88,21 @@ describe('target and validation', () => {
     assert.ok(errors.kills);
   });
 });
+
+{
+  const worked = generateKdResult({
+    kills: WORKED_EXAMPLE.inputs.kills,
+    deaths: WORKED_EXAMPLE.inputs.deaths,
+    assists: WORKED_EXAMPLE.inputs.assists,
+    targetKd: WORKED_EXAMPLE.inputs.targetKd,
+  });
+  assert.ok(Math.abs((worked.kd.value ?? NaN) - WORKED_EXAMPLE.outputs.kdValue) < 1e-6);
+  assert.equal(worked.kd.display, WORKED_EXAMPLE.outputs.kdDisplay);
+  assert.ok(Math.abs((worked.kda.value ?? NaN) - WORKED_EXAMPLE.outputs.kdaValue) < 1e-6);
+  assert.equal(worked.kda.display, WORKED_EXAMPLE.outputs.kdaDisplay);
+  assert.equal(worked.killDeathDifference, WORKED_EXAMPLE.outputs.killDeathDifference);
+  assert.equal(worked.totalContributions, WORKED_EXAMPLE.outputs.totalContributions);
+  assert.equal(worked.summaryText, WORKED_EXAMPLE.outputs.summaryText);
+}
+
+console.log('kd-ratio/calculation.test.ts: ok');

@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { validateJeansInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, tol = 0.02) {
   assert.ok(
@@ -140,5 +141,16 @@ describe('Jeans Size Calculator engine', () => {
   it('inseam nearest L30', () => {
     const m = findMatchingJeansInseamLength(convertInchesToCm(30));
     assert.equal(m.primary, 'L30');
+  });
+
+  it('worked example locked outputs', () => {
+    const example = calculateJeansSizeResults(WORKED_EXAMPLE.inputs);
+    assert.equal(example.waistSize, WORKED_EXAMPLE.outputs.waistSize);
+    assert.equal(example.inseamSize, WORKED_EXAMPLE.outputs.inseamSize);
+    assert.equal(example.combinedSize, WORKED_EXAMPLE.outputs.combinedSize);
+    assert.equal(example.internationalSize, WORKED_EXAMPLE.outputs.internationalSize);
+    assert.equal(example.usSize, WORKED_EXAMPLE.outputs.usSize);
+    assert.equal(example.ukSize, WORKED_EXAMPLE.outputs.ukSize);
+    assert.equal(example.euSize, WORKED_EXAMPLE.outputs.euSize);
   });
 });

@@ -7,6 +7,7 @@ import {
   calculateMeasurement,
 } from './calculation';
 import { getCategory } from './units';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -126,6 +127,16 @@ assert.equal(getCategory('temperature').symbol, '[Θ]');
   assert.ok(result);
   assert.equal(result.outputValue, 1.5);
   assert.match(shareResultText(result), /Measurement Converter/);
+}
+
+{
+  const example = calculateMeasurement(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.ok(Math.abs(example.outputValue - WORKED_EXAMPLE.outputs.outputValue) < 1e-6);
+  assert.equal(example.formattedOutput, WORKED_EXAMPLE.outputs.formattedOutput);
+  assert.equal(example.formattedInput, WORKED_EXAMPLE.outputs.formattedInput);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+  assert.ok(Math.abs(example.factorFromToOne - WORKED_EXAMPLE.outputs.factorFromToOne) < 1e-6);
 }
 
 console.log('measurement-converter calculation.test.ts: ok');

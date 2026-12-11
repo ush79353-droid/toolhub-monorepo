@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { validatePakistanIncomeTaxInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approxEqual(actual: number, expected: number, eps = 1e-9) {
   assert.ok(
@@ -116,6 +117,21 @@ function approxEqual(actual: number, expected: number, eps = 1e-9) {
   assert.ok(ok.result);
   assert.equal(ok.result.yearlyIncome, 600_000);
   assert.equal(ok.result.yearlyTax, 0);
+}
+
+{
+  const example = calculatePakistanIncomeTax({
+    monthlyIncome: WORKED_EXAMPLE.inputs.monthlyIncome,
+  });
+  assert.ok(example);
+  assert.equal(example.yearlyIncome, WORKED_EXAMPLE.outputs.yearlyIncome);
+  assert.equal(example.yearlyTax, WORKED_EXAMPLE.outputs.yearlyTax);
+  assert.equal(example.monthlyTax, WORKED_EXAMPLE.outputs.monthlyTax);
+  assert.equal(
+    example.monthlyIncomeAfterTax,
+    WORKED_EXAMPLE.outputs.monthlyIncomeAfterTax,
+  );
+  assert.equal(example.taxYearLabel, WORKED_EXAMPLE.outputs.taxYearLabel);
 }
 
 console.log('pakistan-income-tax calculation.test.ts: ok');

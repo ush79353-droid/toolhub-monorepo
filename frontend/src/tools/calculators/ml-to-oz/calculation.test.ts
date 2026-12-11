@@ -12,6 +12,7 @@ import {
   valueFromMilliliters,
 } from './calculation';
 import { DEFAULT_UNITS } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -43,5 +44,20 @@ assertClose(result.values.other, 0.0001);
 assert.match(shareResultText(result), /mL to oz Converter/);
 assert.match(shareResultText(result), /US fl oz/);
 assert.match(shareResultText(result), /UK fl oz/);
+
+const worked = buildResult(
+  WORKED_EXAMPLE.inputs.milliliters,
+  WORKED_EXAMPLE.inputs.units,
+);
+assert.equal(worked.milliliters, WORKED_EXAMPLE.outputs.milliliters);
+assert.equal(worked.values.milliliters, WORKED_EXAMPLE.outputs.values.milliliters);
+assert.ok(Math.abs(worked.values.ounces - WORKED_EXAMPLE.outputs.values.ounces) < 1e-6);
+assert.ok(Math.abs(worked.values.other - WORKED_EXAMPLE.outputs.values.other) < 1e-6);
+assert.ok(
+  Math.abs(mlToUsFluidOunces(WORKED_EXAMPLE.inputs.milliliters) - WORKED_EXAMPLE.outputs.usFluidOunces) < 1e-6,
+);
+assert.ok(
+  Math.abs(mlToUkFluidOunces(WORKED_EXAMPLE.inputs.milliliters) - WORKED_EXAMPLE.outputs.ukFluidOunces) < 1e-6,
+);
 
 console.log('ml-to-oz calculation.test.ts: ok');

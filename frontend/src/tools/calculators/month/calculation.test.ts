@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateMonth } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('month-calculator', () => {
   it('January 1 → February 1 = 1 month', () => {
@@ -84,3 +85,20 @@ describe('month-calculator', () => {
     assert.ok(bad.errors.startDate);
   });
 });
+
+{
+  const example = calculateMonthsBetweenDates(
+    WORKED_EXAMPLE.inputs.startIso,
+    WORKED_EXAMPLE.inputs.endIso,
+  );
+  assert.equal(example.totalMonths, WORKED_EXAMPLE.outputs.totalMonths);
+  assert.equal(example.completeMonths, WORKED_EXAMPLE.outputs.completeMonths);
+  assert.equal(example.remainingDays, WORKED_EXAMPLE.outputs.remainingDays);
+  assert.equal(example.totalCalendarMonths, WORKED_EXAMPLE.outputs.totalCalendarMonths);
+  assert.equal(example.isReverse, WORKED_EXAMPLE.outputs.isReverse);
+  assert.equal(example.startDate, WORKED_EXAMPLE.outputs.startDate);
+  assert.equal(example.endDate, WORKED_EXAMPLE.outputs.endDate);
+  assert.equal(example.startLabel, WORKED_EXAMPLE.outputs.startLabel);
+  assert.equal(example.endLabel, WORKED_EXAMPLE.outputs.endLabel);
+  assert.equal(example.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+}

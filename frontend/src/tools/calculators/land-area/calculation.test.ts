@@ -7,6 +7,7 @@ import {
   squareMetersToArea,
 } from './calculation';
 import { validateLandArea } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 8): void {
   const eps = 10 ** -digits;
@@ -97,5 +98,16 @@ assert.ok(
 );
 
 assert.equal(formatMeasure(200), '200');
+
+{
+  const area = calculateLandArea(
+    WORKED_EXAMPLE.inputs.width,
+    WORKED_EXAMPLE.inputs.widthUnit,
+    WORKED_EXAMPLE.inputs.length,
+    WORKED_EXAMPLE.inputs.lengthUnit,
+    WORKED_EXAMPLE.inputs.outputUnit,
+  );
+  assert.equal(area, WORKED_EXAMPLE.outputs.area);
+}
 
 console.log('land-area calculation.test.ts: ok');

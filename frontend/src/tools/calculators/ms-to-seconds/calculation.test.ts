@@ -14,6 +14,7 @@ import {
   shareResultText,
 } from './calculation';
 import { validateMsToSeconds } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -145,5 +146,25 @@ assert.ok(
 );
 
 assert.ok(formatDuration(millisecondsToSeconds(65)).startsWith('0.065'));
+
+{
+  const result = calculateMsToSeconds({
+    source: WORKED_EXAMPLE.inputs.source,
+    milliseconds: WORKED_EXAMPLE.inputs.milliseconds,
+    seconds: null,
+    years: null,
+    months: null,
+    weeks: null,
+    days: null,
+    hours: null,
+    minutes: null,
+    hmsHours: null,
+    hmsMinutes: null,
+    hmsSeconds: null,
+  });
+  assert.ok(Math.abs(result.seconds - WORKED_EXAMPLE.outputs.seconds) < 1e-6);
+  assert.equal(formatDuration(result.seconds), WORKED_EXAMPLE.outputs.display);
+  assert.equal(result.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('ms-to-seconds calculation.test.ts: ok');

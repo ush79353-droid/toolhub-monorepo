@@ -8,6 +8,7 @@ import {
   shareResultText,
 } from './calculation';
 import { validateOzToCc } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -63,5 +64,12 @@ assert.match(
   shareResultText(calculateOzToCc({ source: 'oz', system: 'us', oz: 8, cc: null })),
   /\/tools\/oz-to-cc-converter/,
 );
+
+{
+  const example = calculateOzToCc(WORKED_EXAMPLE.inputs);
+  assert.equal(example.oz, WORKED_EXAMPLE.outputs.oz);
+  assert.equal(example.cc, WORKED_EXAMPLE.outputs.cc);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('oz-to-cc calculation.test.ts: ok');

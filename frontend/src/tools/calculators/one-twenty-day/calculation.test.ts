@@ -6,6 +6,8 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateOneTwentyDay } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
+
 
 describe('one-twenty-day', () => {
   it('exclusive 120 from 2023-03-01 → 2023-06-29', () => {
@@ -104,3 +106,20 @@ describe('one-twenty-day', () => {
     assert.equal(result!.endDate, '2023-06-29');
   });
 });
+
+{
+  const example = calculateOneTwentyDay({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.startDate, WORKED_EXAMPLE.outputs.startDate);
+  assert.equal(example.endDate, WORKED_EXAMPLE.outputs.endDate);
+  assert.equal(example.resultDate, WORKED_EXAMPLE.outputs.resultDate);
+  assert.equal(example.resultLong, WORKED_EXAMPLE.outputs.resultLong);
+  assert.equal(example.appliedDayOffset, WORKED_EXAMPLE.outputs.appliedDayOffset);
+  assert.equal(
+    example.calculationDirection,
+    WORKED_EXAMPLE.outputs.calculationDirection,
+  );
+  assert.equal(
+    example.calendarDaysBetweenExclusive,
+    WORKED_EXAMPLE.outputs.calendarDaysBetweenExclusive,
+  );
+}

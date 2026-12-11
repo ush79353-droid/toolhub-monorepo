@@ -22,6 +22,7 @@ import {
   evaluateMagnificationLens,
   validateMagnificationLensInput,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-6) {
   assert.ok(
@@ -132,6 +133,24 @@ function approx(actual: number, expected: number, eps = 1e-6) {
   approx(Number(input.magnification), -1, 1e-6);
   assert.ok(!Number.isNaN(Number(input.magnification)));
   assert.ok(Number.isFinite(Number(input.imageDistance)));
+}
+
+{
+  const v = imageDistanceFromFu(
+    WORKED_EXAMPLE.inputs.focalLengthMm,
+    WORKED_EXAMPLE.inputs.objectDistanceMm,
+  );
+  const m = magnificationFromFu(
+    WORKED_EXAMPLE.inputs.focalLengthMm,
+    WORKED_EXAMPLE.inputs.objectDistanceMm,
+  );
+  assert.ok(v != null);
+  assert.ok(m != null);
+  assert.equal(v, WORKED_EXAMPLE.outputs.imageDistanceMm);
+  assert.equal(m, WORKED_EXAMPLE.outputs.magnification);
+  assert.equal(classifyImageType(v), WORKED_EXAMPLE.outputs.imageType);
+  assert.equal(classifyOrientation(m), WORKED_EXAMPLE.outputs.orientation);
+  assert.equal(classifySize(m), WORKED_EXAMPLE.outputs.sizeClass);
 }
 
 console.log('magnification-of-a-lens calculation.test.ts: ok');

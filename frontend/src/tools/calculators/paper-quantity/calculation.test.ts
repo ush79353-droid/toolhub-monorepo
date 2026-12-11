@@ -7,6 +7,7 @@ import {
   toSheets,
 } from './calculation';
 import { parsePaperInput, sheetsFromUnit } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, tol = 1e-12) {
   assert.ok(
@@ -80,6 +81,16 @@ assert.equal(parsePaperInput('1,000').value, 1000);
   assert.match(share, /Sheets: 1,000/);
   assert.match(share, /Reams: 2/);
   assert.match(share, /Bundles: 1/);
+}
+
+{
+  const sheets = toSheets(WORKED_EXAMPLE.inputs.value, WORKED_EXAMPLE.inputs.unit);
+  const amounts = allFromSheets(sheets);
+  assert.equal(amounts.sheets, WORKED_EXAMPLE.outputs.sheets);
+  assert.equal(amounts.quires, WORKED_EXAMPLE.outputs.quires);
+  assert.equal(amounts.reams, WORKED_EXAMPLE.outputs.reams);
+  assert.ok(Math.abs(amounts.bundles - WORKED_EXAMPLE.outputs.bundles) < 1e-6);
+  assert.ok(Math.abs(amounts.bales - WORKED_EXAMPLE.outputs.bales) < 1e-6);
 }
 
 console.log('paper-quantity calculation.test.ts: ok');

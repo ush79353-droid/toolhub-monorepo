@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateNavInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateNav', () => {
   it('full reference example', () => {
@@ -185,5 +186,14 @@ describe('validateNavInput', () => {
 
   it('rounds NAV per share', () => {
     assert.equal(roundMoneyAmount(17.3, 'PKR'), 17.3);
+  });
+
+  it('worked example matches engine', () => {
+    const example = calculateNav(WORKED_EXAMPLE.inputs);
+    assert.ok(example);
+    assert.equal(example.fundAssets, WORKED_EXAMPLE.outputs.fundAssets);
+    assert.equal(example.fundLiabilities, WORKED_EXAMPLE.outputs.fundLiabilities);
+    assert.equal(example.netAssetValue, WORKED_EXAMPLE.outputs.netAssetValue);
+    assert.ok(Math.abs(example.navPerShare! - WORKED_EXAMPLE.outputs.navPerShare) < 1e-6);
   });
 });

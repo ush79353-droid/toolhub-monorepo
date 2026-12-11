@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { validateMarginWithDiscountInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Example: cost 100, margin 25%, discount 10%
 {
@@ -253,6 +254,26 @@ import { createDefaultInput } from './types';
     Math.abs(mixed.result.trueMarginPercent - (20 / 120) * 100) < 1e-8
   );
   assert.ok(Math.abs(mixed.result.trueMarkupPercent - 20) < 1e-8);
+}
+
+{
+  const example = calculateMarginWithDiscount({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.ok(Math.abs(example.baseRevenue - WORKED_EXAMPLE.outputs.baseRevenue) < 1e-6);
+  assert.equal(example.baseMarginPercent, WORKED_EXAMPLE.outputs.baseMarginPercent);
+  assert.ok(
+    Math.abs(example.baseMarkupPercent - WORKED_EXAMPLE.outputs.baseMarkupPercent) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.priceAfterDiscount - WORKED_EXAMPLE.outputs.priceAfterDiscount) < 1e-6,
+  );
+  assert.ok(Math.abs(example.profit - WORKED_EXAMPLE.outputs.profit) < 1e-6);
+  assert.ok(
+    Math.abs(example.trueMarginPercent - WORKED_EXAMPLE.outputs.trueMarginPercent) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.trueMarkupPercent - WORKED_EXAMPLE.outputs.trueMarkupPercent) < 1e-6,
+  );
 }
 
 console.log('margin-with-discount calculation.test.ts: ok');

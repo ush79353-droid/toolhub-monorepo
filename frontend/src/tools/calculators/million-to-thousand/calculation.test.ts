@@ -8,6 +8,7 @@ import {
   parseDecimalString,
   thousandsToMillions,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertPlain(
   value: NonNullable<ReturnType<typeof parseDecimalString>>,
@@ -104,5 +105,20 @@ for (const raw of ['1', '0.5', '0.25', '1.5', '10', '-2', '1.234567']) {
 
 assert.equal(parseDecimalString('abc'), null);
 assert.ok(parseDecimalString('2.5e6'));
+
+{
+  const example = buildResult(
+    absoluteFromMillions(parseDecimalString(WORKED_EXAMPLE.inputs.millions)!)
+  );
+  assert.equal(example.millionsDisplay, WORKED_EXAMPLE.outputs.millionsDisplay);
+  assert.equal(example.thousandsDisplay, WORKED_EXAMPLE.outputs.thousandsDisplay);
+  assert.equal(example.decimalDisplay, WORKED_EXAMPLE.outputs.decimalDisplay);
+  assert.equal(example.decimalGrouped, WORKED_EXAMPLE.outputs.decimalGrouped);
+  assert.equal(
+    example.scientificNotation,
+    WORKED_EXAMPLE.outputs.scientificNotation
+  );
+  assert.equal(example.scientificE, WORKED_EXAMPLE.outputs.scientificE);
+}
 
 console.log('million-to-thousand calculation.test.ts: ok');

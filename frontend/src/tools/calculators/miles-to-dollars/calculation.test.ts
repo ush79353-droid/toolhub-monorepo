@@ -16,6 +16,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { validateMilesToDollarsInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Miles to Dollars Calculator engine', () => {
   it('1000 × 1.5¢ → $15', () => {
@@ -171,3 +172,13 @@ describe('Miles to Dollars Calculator engine', () => {
     assert.ok(r!.compareNote);
   });
 });
+
+{
+  const example = calculateMilesDollarValue(
+    WORKED_EXAMPLE.inputs.miles,
+    WORKED_EXAMPLE.inputs.valuePerMileUSD,
+  );
+  assert.equal(example, WORKED_EXAMPLE.outputs.dollarValue);
+}
+
+console.log('miles-to-dollars/calculation.test.ts: ok');

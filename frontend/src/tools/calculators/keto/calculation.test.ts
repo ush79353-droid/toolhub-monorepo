@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import type { KetoInput } from './types';
 import { validateKetoInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(macroPercentsTotalOk(75, 5, 20), true);
 assert.equal(macroPercentsTotalOk(70, 5, 20), false);
@@ -105,5 +106,27 @@ assert.ok(badTotal.errors.macrosTotal);
 const ok = validateKetoInput(base);
 assert.equal(ok.isValid, true);
 assert.ok(ok.result);
+
+{
+  const result = calculateKeto(WORKED_EXAMPLE.inputs);
+  assert.ok(result);
+  assert.ok(Math.abs(result!.bmrKcal - WORKED_EXAMPLE.outputs.bmrKcal) < 1e-6);
+  assert.ok(Math.abs(result!.maintenanceKcal - WORKED_EXAMPLE.outputs.maintenanceKcal) < 1e-6);
+  assert.equal(result!.formattedMaintenance, WORKED_EXAMPLE.outputs.formattedMaintenance);
+  assert.ok(Math.abs(result!.allocatedKcal - WORKED_EXAMPLE.outputs.allocatedKcal) < 1e-6);
+  assert.equal(result!.formattedAllocated, WORKED_EXAMPLE.outputs.formattedAllocated);
+  assert.equal(result!.changeDirection, WORKED_EXAMPLE.outputs.changeDirection);
+  assert.equal(result!.weeksToGoal, WORKED_EXAMPLE.outputs.weeksToGoal);
+  assert.equal(result!.macros.fatPct, WORKED_EXAMPLE.outputs.fatPct);
+  assert.equal(result!.macros.carbPct, WORKED_EXAMPLE.outputs.carbPct);
+  assert.equal(result!.macros.proteinPct, WORKED_EXAMPLE.outputs.proteinPct);
+  assert.ok(Math.abs(result!.macros.fatG - WORKED_EXAMPLE.outputs.fatG) < 1e-6);
+  assert.ok(Math.abs(result!.macros.carbG - WORKED_EXAMPLE.outputs.carbG) < 1e-6);
+  assert.ok(Math.abs(result!.macros.proteinG - WORKED_EXAMPLE.outputs.proteinG) < 1e-6);
+  assert.equal(result!.formattedFatMass, WORKED_EXAMPLE.outputs.formattedFatMass);
+  assert.equal(result!.formattedCarbMass, WORKED_EXAMPLE.outputs.formattedCarbMass);
+  assert.equal(result!.formattedProteinMass, WORKED_EXAMPLE.outputs.formattedProteinMass);
+  assert.equal(result!.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('keto calculation.test.ts: ok');

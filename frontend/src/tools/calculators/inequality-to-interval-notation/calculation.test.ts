@@ -12,6 +12,7 @@ import {
   parseIntervalNotation,
   parseOneInterval,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('inequality-to-interval-notation', () => {
   it('converts simple inequalities', () => {
@@ -138,3 +139,16 @@ describe('inequality-to-interval-notation', () => {
     assert.equal(point.rays.length, 1);
   });
 });
+
+const example = convertInequalityToInterval(WORKED_EXAMPLE.inputs.kind, {
+  simpleOp: WORKED_EXAMPLE.inputs.simpleOp,
+  bound: WORKED_EXAMPLE.inputs.bound,
+});
+assert.equal(example.inequalityDisplay, WORKED_EXAMPLE.outputs.inequalityDisplay);
+assert.equal(example.intervalNotation, WORKED_EXAMPLE.outputs.intervalNotation);
+assert.equal(example.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
+assert.equal(example.empty, WORKED_EXAMPLE.outputs.empty);
+assert.equal(example.allReals, WORKED_EXAMPLE.outputs.allReals);
+assert.equal(example.endpointSummary, WORKED_EXAMPLE.outputs.endpointSummary);
+
+console.log('inequality-to-interval-notation/calculation.test.ts: ok');

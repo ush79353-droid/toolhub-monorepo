@@ -4,6 +4,7 @@ import {
   calculateMlvssIndustrial,
   calculateMlvssLaboratory,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('MLVSS', () => {
   it('lab: 1 dm³, 1→3 g filter, 2→2.5 g crucible → MLVSS 1500 mg/L', () => {
@@ -48,3 +49,12 @@ describe('MLVSS', () => {
     );
   });
 });
+
+const worked = calculateMlvssLaboratory({ ...WORKED_EXAMPLE.inputs });
+assert.equal(worked.method, WORKED_EXAMPLE.outputs.method);
+assert.equal(worked.mlssGL, WORKED_EXAMPLE.outputs.mlssGL);
+assert.equal(worked.fixedSolidsGL, WORKED_EXAMPLE.outputs.fixedSolidsGL);
+assert.equal(worked.mlvssMgL, WORKED_EXAMPLE.outputs.mlvssMgL);
+assert.equal(worked.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+
+console.log('mlvss calculation.test.ts: ok');

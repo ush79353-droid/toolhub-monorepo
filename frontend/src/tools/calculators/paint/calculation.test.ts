@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculatePaint } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Paint calculator', () => {
   it('defaults openings: 4×3×2.5 room', () => {
@@ -27,3 +28,14 @@ describe('Paint calculator', () => {
     assert.equal(r.totalCost, 2041.25);
   });
 });
+
+{
+  const example = calculatePaint({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.wallAreaM2, WORKED_EXAMPLE.outputs.wallAreaM2);
+  assert.ok(Math.abs(example.doorAreaM2 - WORKED_EXAMPLE.outputs.doorAreaM2) < 1e-6);
+  assert.ok(Math.abs(example.windowAreaM2 - WORKED_EXAMPLE.outputs.windowAreaM2) < 1e-6);
+  assert.ok(Math.abs(example.paintAreaM2 - WORKED_EXAMPLE.outputs.paintAreaM2) < 1e-6);
+  assert.ok(Math.abs(example.paintLiters - WORKED_EXAMPLE.outputs.paintLiters) < 1e-6);
+  assert.equal(example.totalCost, WORKED_EXAMPLE.outputs.totalCost);
+  assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}

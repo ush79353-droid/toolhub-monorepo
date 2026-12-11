@@ -7,6 +7,7 @@ import {
   nanometersToMeters,
   shareResultText,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-12) {
   const scale = Math.max(1, Math.abs(expected));
@@ -60,5 +61,17 @@ assert.match(
   shareResultText(calculateNmToM({ source: 'nm', nm: 120, m: null })),
   /\/tools\/nm-to-m-converter/,
 );
+
+{
+  const worked = calculateNmToM({
+    source: WORKED_EXAMPLE.inputs.source,
+    nm: WORKED_EXAMPLE.inputs.nm,
+    m: WORKED_EXAMPLE.inputs.m,
+  });
+  assert.equal(worked.nm, WORKED_EXAMPLE.outputs.nm);
+  assert.ok(Math.abs(worked.m - WORKED_EXAMPLE.outputs.m) < 1e-6);
+  assert.equal(worked.explanation, WORKED_EXAMPLE.outputs.explanation);
+  assert.equal(formatLength(worked.m), WORKED_EXAMPLE.outputs.mDisplay);
+}
 
 console.log('nm-to-m calculation.test.ts: ok');

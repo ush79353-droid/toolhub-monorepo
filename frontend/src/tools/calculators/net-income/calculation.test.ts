@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { validateNetIncomeInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const TOL = 1e-9;
 
@@ -122,3 +123,29 @@ describe('validateNetIncomeInput', () => {
     assert.equal(validateNetIncomeInput(createDefaultInput()).result, null);
   });
 });
+
+{
+  const gp = calculateGrossProfit(
+    WORKED_EXAMPLE.inputs.revenue,
+    WORKED_EXAMPLE.inputs.costOfSales,
+  );
+  const oi = calculateOperatingIncome(
+    gp!,
+    WORKED_EXAMPLE.inputs.operatingExpenses,
+  );
+  const ebt = calculateEarningsBeforeTax(oi!, WORKED_EXAMPLE.inputs.interest);
+  const tax = calculateEstimatedIncomeTax(
+    ebt!,
+    WORKED_EXAMPLE.inputs.taxRatePercent,
+  );
+  const ni = calculateNetIncome(ebt!, tax!);
+  const margin = calculateNetProfitMargin(ni!, WORKED_EXAMPLE.inputs.revenue);
+  assert.equal(gp, WORKED_EXAMPLE.outputs.grossProfit);
+  assert.equal(oi, WORKED_EXAMPLE.outputs.operatingIncome);
+  assert.equal(ebt, WORKED_EXAMPLE.outputs.earningsBeforeTax);
+  assert.equal(tax, WORKED_EXAMPLE.outputs.totalTaxes);
+  assert.equal(ni, WORKED_EXAMPLE.outputs.netIncome);
+  assert.ok(
+    Math.abs(margin! - WORKED_EXAMPLE.outputs.netProfitMargin) < TOL,
+  );
+}

@@ -10,6 +10,7 @@ import {
   createExampleInput,
 } from './types';
 import { validateParacetamolDosageInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Screenshot fixture: 21 kg → 315 / 1260
 {
@@ -54,6 +55,23 @@ import { validateParacetamolDosageInput } from './validation';
   assert.equal(v.isValid, true);
   assert.equal(v.result.status, 'awaiting_inputs');
   assert.deepEqual(createEmptyInput(), createDefaultInput());
+}
+
+{
+  const example = calculateParacetamolDosage(WORKED_EXAMPLE.inputs);
+  assert.equal(example.status, WORKED_EXAMPLE.outputs.status);
+  assert.equal(example.ageYears, WORKED_EXAMPLE.outputs.ageYears);
+  assert.equal(example.weightKg, WORKED_EXAMPLE.outputs.weightKg);
+  assert.equal(example.singleDoseMg, WORKED_EXAMPLE.outputs.singleDoseMg);
+  assert.equal(example.dailyDoseMg, WORKED_EXAMPLE.outputs.dailyDoseMg);
+  assert.equal(
+    example.formattedSingleDose,
+    WORKED_EXAMPLE.outputs.formattedSingleDose,
+  );
+  assert.equal(
+    example.formattedDailyDose,
+    WORKED_EXAMPLE.outputs.formattedDailyDose,
+  );
 }
 
 console.log('paracetamol-dosage calculation.test.ts: ok');

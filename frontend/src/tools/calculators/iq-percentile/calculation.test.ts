@@ -14,6 +14,7 @@ import {
 } from './calculation';
 import { collectFieldErrors, validateIqPercentileInput } from './validation';
 import { createDefaultInput, createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(a: number, b: number, tol = 1e-4): boolean {
   return Math.abs(a - b) <= tol;
@@ -38,7 +39,7 @@ describe('IQ percentile standard normal CDF', () => {
   });
 });
 
-describe('IQ z-score and percentile', () => {
+describe('IQ percentile z-score and percentile', () => {
   it('IQ 100, SD 15 → z = 0, 50th percentile', () => {
     assert.equal(iqZScore(100, 15, IQ_MEAN), 0);
     const result = calculateIqPercentile({ iqScore: 100, standardDeviation: 15 });
@@ -115,3 +116,20 @@ describe('IQ percentile validation', () => {
     assert.ok(errors.iqScore);
   });
 });
+
+describe('worked example lock', () => {
+  it('matches WORKED_EXAMPLE literals', () => {
+    const example = calculateIqPercentile(WORKED_EXAMPLE.inputs);
+    assert.equal(example.zScore, WORKED_EXAMPLE.outputs.zScore);
+    assert.ok(Math.abs(example.percentile - WORKED_EXAMPLE.outputs.percentile) < 1e-6);
+    assert.equal(example.formattedPercentile, WORKED_EXAMPLE.outputs.formattedPercentile);
+    assert.equal(example.formattedZScore, WORKED_EXAMPLE.outputs.formattedZScore);
+  });
+});
+
+const worked = calculateIqPercentile(WORKED_EXAMPLE.inputs);
+assert.equal(worked.zScore, WORKED_EXAMPLE.outputs.zScore);
+assert.ok(Math.abs(worked.percentile - WORKED_EXAMPLE.outputs.percentile) < 1e-6);
+assert.equal(worked.formattedPercentile, WORKED_EXAMPLE.outputs.formattedPercentile);
+assert.equal(worked.formattedZScore, WORKED_EXAMPLE.outputs.formattedZScore);
+console.log('iq-percentile/calculation.test.ts: ok');

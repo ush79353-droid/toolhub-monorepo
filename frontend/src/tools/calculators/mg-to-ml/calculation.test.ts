@@ -16,6 +16,7 @@ import {
   type MgToMlInput,
 } from './types';
 import { validateMgToMl } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-12): void {
   assert.ok(
@@ -275,6 +276,22 @@ function base(overrides: Partial<MgToMlInput>): MgToMlInput {
   );
   assertClose(dens!, 1000);
   assertClose(med!, 20);
+}
+
+{
+  const example = calculateMgToMl(
+    base({
+      mode: WORKED_EXAMPLE.inputs.mode,
+      substance: WORKED_EXAMPLE.inputs.substance,
+      source: WORKED_EXAMPLE.inputs.source,
+      massMg: WORKED_EXAMPLE.inputs.massMg,
+      volumeMl: null,
+    }),
+  );
+  assert.equal(example.massMg, WORKED_EXAMPLE.outputs.massMg);
+  assert.ok(Math.abs(example.volumeMl - WORKED_EXAMPLE.outputs.volumeMl) < 1e-6);
+  assert.equal(example.factorMgPerMl, WORKED_EXAMPLE.outputs.factorMgPerMl);
+  assert.equal(formatMeasure(example.volumeMl), WORKED_EXAMPLE.outputs.displayVolume);
 }
 
 console.log('mg-to-ml calculation.test.ts: ok');

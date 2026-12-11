@@ -9,6 +9,7 @@ import {
   toKelvin,
 } from './calculation';
 import { celsiusFromUnit, parseTempInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -76,5 +77,14 @@ assert.ok(formatTemp(26.85).length > 0);
 assert.equal(parseTempInput('').blank, true);
 assert.equal(parseTempInput('-40').value, -40);
 assert.equal(parseTempInput('1e2').value, 100);
+
+{
+  const worked = convertTemperature(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.fromUnit,
+    WORKED_EXAMPLE.inputs.toUnit,
+  );
+  assert.ok(Math.abs(worked - WORKED_EXAMPLE.outputs.result) < 1e-6);
+}
 
 console.log('kelvin-converter calculation.test.ts: ok');

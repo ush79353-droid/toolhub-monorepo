@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { validateMedicalRadiationInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Medical radiation calculation', () => {
   it('chest x-ray default: 0.1 mSv × 1 → 1.61% / 3.23%', () => {
@@ -85,5 +86,29 @@ describe('Medical radiation calculation', () => {
     });
     assert.equal(v.isValid, true);
     assert.equal(v.result!.totalDoseMSv, 6);
+  });
+
+  it('worked example literals match engine', () => {
+    const example = calculateMedicalRadiation(WORKED_EXAMPLE.inputs);
+    assert.ok(example);
+    assert.ok(Math.abs(example.totalDoseMSv - WORKED_EXAMPLE.outputs.totalDoseMSv) < 1e-6);
+    assert.ok(
+      Math.abs(example.percentOfAnnualUS - WORKED_EXAMPLE.outputs.percentOfAnnualUS) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(
+        example.percentOfNaturalBackground -
+          WORKED_EXAMPLE.outputs.percentOfNaturalBackground,
+      ) < 1e-6,
+    );
+    assert.equal(example.formattedTotalDose, WORKED_EXAMPLE.outputs.formattedTotalDose);
+    assert.equal(
+      example.formattedPercentAnnual,
+      WORKED_EXAMPLE.outputs.formattedPercentAnnual,
+    );
+    assert.equal(
+      example.formattedPercentBackground,
+      WORKED_EXAMPLE.outputs.formattedPercentBackground,
+    );
   });
 });

@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createExampleInput, type PenceToPoundsInput } from './types';
 import { validatePenceToPoundsInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(patch: Partial<PenceToPoundsInput> = {}): PenceToPoundsInput {
   return { ...createExampleInput(), ...patch };
@@ -59,3 +60,16 @@ describe('pence ↔ pounds fixed ratio', () => {
     assert.equal(validation.isValid, false);
   });
 });
+
+{
+  const result = calculatePenceToPounds({
+    pence: String(WORKED_EXAMPLE.inputs.pence),
+    pounds: '',
+    lastEdited: 'pence',
+  });
+  assert.ok(result);
+  assert.equal(result.pence, WORKED_EXAMPLE.inputs.pence);
+  assert.equal(result.pounds, WORKED_EXAMPLE.outputs.pounds);
+  assert.equal(result.formattedPence, WORKED_EXAMPLE.outputs.formattedPence);
+  assert.equal(result.formattedPounds, WORKED_EXAMPLE.outputs.formattedPounds);
+}

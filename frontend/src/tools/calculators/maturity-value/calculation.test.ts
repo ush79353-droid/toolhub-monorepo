@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateMaturityValueInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateMaturityValue', () => {
   it('2000 · 3% · 2 years → 2121.80', () => {
@@ -189,3 +190,23 @@ describe('validateMaturityValueInput', () => {
     assert.ok(v.errors.principal);
   });
 });
+
+{
+  const worked = calculateMaturityValue({
+    principal: WORKED_EXAMPLE.inputs.principal,
+    annualInterestRatePercent:
+      WORKED_EXAMPLE.inputs.annualInterestRatePercent,
+    duration: WORKED_EXAMPLE.inputs.duration,
+    durationUnit: WORKED_EXAMPLE.inputs.durationUnit,
+  });
+  assert.ok(worked);
+  assert.ok(
+    Math.abs(worked.maturityValue - WORKED_EXAMPLE.outputs.maturityValue) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(worked.interestEarned - WORKED_EXAMPLE.outputs.interestEarned) <
+      1e-6,
+  );
+  assert.equal(worked.durationYears, WORKED_EXAMPLE.outputs.durationYears);
+}

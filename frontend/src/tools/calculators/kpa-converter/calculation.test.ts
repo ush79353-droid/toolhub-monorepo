@@ -9,6 +9,7 @@ import {
   shareResultText,
 } from './calculation';
 import { parsePressureInput, pascalsFromField } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -52,5 +53,14 @@ assert.ok(parsePressureInput('abc').value === null);
 
 assert.match(shareResultText(100_000), /kPa Converter/);
 assert.ok(formatPressure(convertPressure(100, 'kPa', 'psi')).startsWith('14.5'));
+
+{
+  const example = convertPressure(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.from,
+    WORKED_EXAMPLE.inputs.to,
+  );
+  assert.equal(example, WORKED_EXAMPLE.outputs.bar);
+}
 
 console.log('kpa-converter calculation.test.ts: ok');

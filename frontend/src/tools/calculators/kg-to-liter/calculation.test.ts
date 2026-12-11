@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { findSubstance } from './substances';
 import { validateKgToLiter } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 8): void {
   const eps = 10 ** -digits;
@@ -109,5 +110,16 @@ assert.ok(
 assert.throws(() => kgToLiters(1, 0));
 assert.throws(() => litersToKg(-1, 1));
 assert.ok(formatMeasure(kgToLiters(5, 0.918)).startsWith('5.44'));
+
+{
+  const result = calculateKgToLiter(WORKED_EXAMPLE.inputs);
+  assert.equal(result.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(result.substanceId, WORKED_EXAMPLE.outputs.substanceId);
+  assert.equal(result.substanceName, WORKED_EXAMPLE.outputs.substanceName);
+  assert.ok(Math.abs(result.densityKgPerL - WORKED_EXAMPLE.outputs.densityKgPerL) < 1e-6);
+  assert.equal(result.massKg, WORKED_EXAMPLE.outputs.massKg);
+  assert.ok(Math.abs(result.volumeL - WORKED_EXAMPLE.outputs.volumeL) < 1e-6);
+  assert.equal(result.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('kg-to-liter calculation.test.ts: ok');

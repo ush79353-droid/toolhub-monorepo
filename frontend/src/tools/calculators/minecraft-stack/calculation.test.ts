@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { evaluateMinecraftStack } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('items to stacks', () => {
   const cases: Array<[number, number, number, number, number]> = [
@@ -72,3 +73,16 @@ describe('validation', () => {
     assert.ok(evaluateMinecraftStack(input).errors.totalItems);
   });
 });
+
+{
+  const example = generateItemsToStacksResult(
+    WORKED_EXAMPLE.inputs.totalItems,
+    WORKED_EXAMPLE.inputs.stackSize
+  );
+  assert.equal(example.fullStacks, WORKED_EXAMPLE.outputs.fullStacks);
+  assert.equal(example.remainingItems, WORKED_EXAMPLE.outputs.remainingItems);
+  assert.equal(example.totalSlots, WORKED_EXAMPLE.outputs.totalSlots);
+  assert.equal(example.totalCapacity, WORKED_EXAMPLE.outputs.totalCapacity);
+  assert.equal(example.unusedCapacity, WORKED_EXAMPLE.outputs.unusedCapacity);
+  assert.equal(example.summaryText, WORKED_EXAMPLE.outputs.summaryText);
+}

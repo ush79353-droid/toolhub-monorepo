@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateMetalWeight } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('metal-weight', () => {
   it('steel plate 1×0.5×0.01 m → 39.3 kg', () => {
@@ -34,3 +35,22 @@ describe('metal-weight', () => {
     assert.ok(Math.abs(r.totalWeightKg - 67.8584) < 0.01);
   });
 });
+
+const example = calculateMetalWeight({
+  densityKgM3: WORKED_EXAMPLE.inputs.densityKgM3,
+  shape: WORKED_EXAMPLE.inputs.shape,
+  lengthM: WORKED_EXAMPLE.inputs.lengthM,
+  widthM: WORKED_EXAMPLE.inputs.widthM,
+  thicknessM: WORKED_EXAMPLE.inputs.thicknessM,
+  diameterM: WORKED_EXAMPLE.inputs.diameterM,
+  outerDiameterM: WORKED_EXAMPLE.inputs.outerDiameterM,
+  wallThicknessM: WORKED_EXAMPLE.inputs.wallThicknessM,
+  quantity: WORKED_EXAMPLE.inputs.quantity,
+});
+assert.equal(example.densityKgM3, WORKED_EXAMPLE.outputs.densityKgM3);
+assert.ok(Math.abs(example.volumePerPieceM3 - WORKED_EXAMPLE.outputs.volumePerPieceM3) < 1e-6);
+assert.equal(example.quantity, WORKED_EXAMPLE.outputs.quantity);
+assert.ok(Math.abs(example.totalWeightKg - WORKED_EXAMPLE.outputs.totalWeightKg) < 1e-6);
+assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+
+console.log('metal-weight/calculation.test.ts: ok');

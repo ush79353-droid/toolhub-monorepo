@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { TIME_UNITS, createEmptyInput, createEntry } from './types';
 import { evaluateMinute } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('minute-calculator', () => {
   it('core conversions', () => {
@@ -84,3 +85,12 @@ describe('minute-calculator', () => {
     assert.ok(ev.errors.form);
   });
 });
+
+{
+  const example = convertTime(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.fromUnit,
+    WORKED_EXAMPLE.inputs.toUnit,
+  );
+  assert.equal(example, WORKED_EXAMPLE.outputs.result);
+}

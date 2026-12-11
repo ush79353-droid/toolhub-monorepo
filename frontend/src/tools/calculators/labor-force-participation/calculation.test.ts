@@ -13,6 +13,7 @@ import {
   createExampleInput,
 } from './types';
 import { validateLfprInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('labor force formulas', () => {
   it('labor force sum', () => {
@@ -110,3 +111,41 @@ describe('validateLfprInput', () => {
     );
   });
 });
+
+{
+  const laborForce = calculateLaborForce(
+    WORKED_EXAMPLE.inputs.employedPopulation,
+    WORKED_EXAMPLE.inputs.unemployedPopulation,
+  );
+  assert.equal(laborForce, WORKED_EXAMPLE.outputs.laborForce);
+  const unemploymentRate = calculateUnemploymentRate(
+    WORKED_EXAMPLE.inputs.unemployedPopulation,
+    laborForce,
+  );
+  assert.ok(unemploymentRate !== null);
+  assert.ok(
+    Math.abs(unemploymentRate! - WORKED_EXAMPLE.outputs.unemploymentRate) < 1e-6,
+  );
+  const lfpr = calculateLaborForceParticipationRate(
+    laborForce,
+    WORKED_EXAMPLE.inputs.workingAgePopulation,
+  );
+  assert.ok(
+    Math.abs(lfpr - WORKED_EXAMPLE.outputs.laborForceParticipationRate) < 1e-6,
+  );
+  assert.equal(
+    calculateNotInLaborForce(
+      WORKED_EXAMPLE.inputs.workingAgePopulation,
+      laborForce,
+    ),
+    WORKED_EXAMPLE.outputs.notInLaborForce,
+  );
+  assert.ok(
+    Math.abs(
+      calculateEmploymentPopulationRatio(
+        WORKED_EXAMPLE.inputs.employedPopulation,
+        WORKED_EXAMPLE.inputs.workingAgePopulation,
+      ) - WORKED_EXAMPLE.outputs.employmentPopulationRatio,
+    ) < 1e-6,
+  );
+}

@@ -34,4 +34,13 @@ describe('liters per minute', () => {
   it('rejects zero time', () => {
     assert.throws(() => flowFromVolumeTime(10, 0));
   });
+
+  it('locks WORKED_EXAMPLE to engine output', async () => {
+    const { WORKED_EXAMPLE } = await import('./worked-example');
+    const r = calculateLitersPerMinute({ ...WORKED_EXAMPLE.inputs });
+    assert.equal(r.volumeL, WORKED_EXAMPLE.outputs.volumeL);
+    assert.equal(r.timeMin, WORKED_EXAMPLE.outputs.timeMin);
+    assert.equal(r.flowLpm, WORKED_EXAMPLE.outputs.flowLpm);
+    assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+  });
 });

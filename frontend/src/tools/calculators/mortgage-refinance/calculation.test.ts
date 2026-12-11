@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateMortgageRefinanceInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Screenshot defaults: 300,000 · 2021-09-02 · 30 yrs · 3.5% monthly
 // vs 2026-11-16 · 25 yrs · 2.5% monthly · 1 point · 1,500 costs · 2,500 cash out.
@@ -182,6 +183,38 @@ import { validateMortgageRefinanceInput } from './validation';
   assert.ok(validated.result);
   assert.equal(validated.result?.breakEvenMonths, 32);
   assert.equal(validated.result?.breakEvenDateIso, '2029-07-16');
+}
+
+{
+  const example = calculateMortgageRefinance(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.ok(
+    Math.abs(example.current.principal - WORKED_EXAMPLE.outputs.currentPrincipal) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.current.monthlyPayment - WORKED_EXAMPLE.outputs.currentMonthlyPayment,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.current.totalInterest - WORKED_EXAMPLE.outputs.currentTotalInterest,
+    ) < 1e-6,
+  );
+  assert.ok(Math.abs(example.neu.principal - WORKED_EXAMPLE.outputs.neuPrincipal) < 1e-6);
+  assert.ok(
+    Math.abs(example.neu.monthlyPayment - WORKED_EXAMPLE.outputs.neuMonthlyPayment) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.neu.totalInterest - WORKED_EXAMPLE.outputs.neuTotalInterest) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.refinancingCost - WORKED_EXAMPLE.outputs.refinancingCost) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.monthlySavings - WORKED_EXAMPLE.outputs.monthlySavings) < 1e-6,
+  );
+  assert.equal(example.breakEvenMonths, WORKED_EXAMPLE.outputs.breakEvenMonths);
 }
 
 console.log('mortgage-refinance calculation.test.ts: all assertions passed');

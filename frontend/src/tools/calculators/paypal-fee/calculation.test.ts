@@ -16,6 +16,7 @@ import {
 } from './types';
 import { validatePayPalFeeInput } from './validation';
 import { PAYPAL_PRESETS, US_FIXED_FEES } from './presets';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number | null | undefined, expected: number, tol = 0.02) {
   assert.ok(actual != null, `expected ${expected}, got null`);
@@ -210,3 +211,31 @@ describe('PayPal Fee Calculator engine', () => {
     );
   });
 });
+
+{
+  const example = calculatePayPalFee(WORKED_EXAMPLE.inputs.amount, {
+    percentageFee: WORKED_EXAMPLE.inputs.percentageFee,
+    fixedFee: WORKED_EXAMPLE.inputs.fixedFee,
+    additionalPercentageFee: WORKED_EXAMPLE.inputs.additionalPercentageFee,
+    currency: WORKED_EXAMPLE.inputs.currency,
+  });
+  assert.ok(example);
+  assert.equal(example!.grossAmount, WORKED_EXAMPLE.outputs.grossAmount);
+  assert.ok(
+    Math.abs(example!.percentageFeeAmount - WORKED_EXAMPLE.outputs.percentageFeeAmount) < 1e-6,
+  );
+  assert.equal(example!.additionalFeeAmount, WORKED_EXAMPLE.outputs.additionalFeeAmount);
+  assert.ok(
+    Math.abs(example!.fixedFeeAmount - WORKED_EXAMPLE.outputs.fixedFeeAmount) < 1e-6,
+  );
+  assert.ok(Math.abs(example!.totalFee - WORKED_EXAMPLE.outputs.totalFee) < 1e-6);
+  assert.ok(Math.abs(example!.netAmount - WORKED_EXAMPLE.outputs.netAmount) < 1e-6);
+  assert.ok(
+    Math.abs(
+      (example!.effectiveFeePercentage ?? NaN) -
+        WORKED_EXAMPLE.outputs.effectiveFeePercentage,
+    ) < 1e-6,
+  );
+}
+
+console.log('paypal-fee/calculation.test.ts: ok');

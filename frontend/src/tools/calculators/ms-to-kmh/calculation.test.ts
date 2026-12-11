@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {
   convertSpeed,
+  formatSpeed,
   fromMetersPerSecond,
   kmhToMetersPerSecond,
   metersPerSecondToKmh,
@@ -8,6 +9,7 @@ import {
   toMetersPerSecond,
 } from './calculation';
 import { parseSpeedInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-10): void {
   assert.ok(
@@ -59,6 +61,12 @@ assert.equal(parseSpeedInput('-5').value, -5);
   assert.match(share, /36 kilometers per hour/);
   assert.match(share, /1000 centimeters per second/);
   assert.match(share, /10000 millimeters per second/);
+}
+
+{
+  const kmh = metersPerSecondToKmh(WORKED_EXAMPLE.inputs.metersPerSecond);
+  assert.equal(kmh, WORKED_EXAMPLE.outputs.kilometersPerHour);
+  assert.equal(formatSpeed(kmh), WORKED_EXAMPLE.outputs.display);
 }
 
 console.log('ms-to-kmh calculation.test.ts: ok');

@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { DEFAULT_LOT_SIZE_TO_ACRES_INPUT, SQ_METERS_PER_ACRE, type LotSizeToAcresInput } from './types';
 import { parseOptionalNumber, validateLotSizeToAcres } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function dims(partial: Partial<LotSizeToAcresInput> = {}): LotSizeToAcresInput {
   return { ...DEFAULT_LOT_SIZE_TO_ACRES_INPUT, source: 'dimensions', ...partial };
@@ -113,6 +114,11 @@ assert.ok(validateLotSizeToAcres(dims({ width: 0, length: 10 })).isValid);
   const result = calculateLotSizeToAcres(dims());
   assert.match(shareResultText(result), /Lot Size to Acres/);
   assert.match(shareResultText(result), /150/);
+}
+
+{
+  const example = squareFeetToAcres(WORKED_EXAMPLE.inputs.squareFeet);
+  assert.equal(example, WORKED_EXAMPLE.outputs.acres);
 }
 
 console.log('lot-size-to-acres calculation.test.ts: ok');

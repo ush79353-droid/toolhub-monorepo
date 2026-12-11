@@ -21,6 +21,7 @@ import {
   type MarkupInput,
 } from './types';
 import { hasMarkupErrors, validateMarkupInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number | null, expected: number, tol = 1e-6) {
   assert.ok(actual != null, `expected ${expected}, got null`);
@@ -209,3 +210,16 @@ describe('Markup Calculator engine', () => {
     assert.equal(calculateRevenue(100, -100), 0);
   });
 });
+
+const worked = calculateMarkup(
+  {
+    cost: WORKED_EXAMPLE.inputs.cost,
+    revenue: WORKED_EXAMPLE.inputs.revenue,
+  },
+  [...WORKED_EXAMPLE.inputs.authoritativeFields],
+);
+assert.ok(worked);
+assert.equal(worked.cost, WORKED_EXAMPLE.outputs.cost);
+assert.equal(worked.markupPercentage, WORKED_EXAMPLE.outputs.markupPercentage);
+assert.equal(worked.revenue, WORKED_EXAMPLE.outputs.revenue);
+assert.equal(worked.profit, WORKED_EXAMPLE.outputs.profit);

@@ -11,6 +11,7 @@ import {
   millionToLakh,
   parseDecimalString,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertPlain(
   value: NonNullable<ReturnType<typeof parseDecimalString>>,
@@ -120,6 +121,19 @@ assert.equal(parseDecimalString('abc'), null);
   assert.match(summary, /International: 1,000,000/);
   assert.match(summary, /Indian: 10,00,000/);
   assert.ok(summary.endsWith('https://example.com/tools/million-to-lakh'));
+}
+
+{
+  const example = buildResult(
+    absoluteFromMillion(parseDecimalString(WORKED_EXAMPLE.inputs.million)!)
+  );
+  assert.equal(example.millionDisplay, WORKED_EXAMPLE.outputs.millionDisplay);
+  assert.equal(example.lakhDisplay, WORKED_EXAMPLE.outputs.lakhDisplay);
+  assert.equal(
+    example.absoluteInternational,
+    WORKED_EXAMPLE.outputs.absoluteInternational
+  );
+  assert.equal(example.absoluteIndian, WORKED_EXAMPLE.outputs.absoluteIndian);
 }
 
 console.log('million-to-lakh calculation.test.ts: ok');

@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { validatePediatricBloodPressureInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(ageToMonths(120, 'mos'), 120);
 assert.equal(ageToMonths(10, 'years'), 120);
@@ -102,5 +103,30 @@ const ok = validatePediatricBloodPressureInput({
 });
 assert.ok(ok.result);
 assert.equal(Object.keys(ok.errors).length, 0);
+
+{
+  const example = calculatePediatricBloodPressure({
+    ageMonths: WORKED_EXAMPLE.inputs.ageMonths,
+    sex: WORKED_EXAMPLE.inputs.sex,
+    heightCm: WORKED_EXAMPLE.inputs.heightCm,
+    systolic: WORKED_EXAMPLE.inputs.systolic,
+    diastolic: WORKED_EXAMPLE.inputs.diastolic,
+  });
+  assert.equal(example.heightBin, WORKED_EXAMPLE.outputs.heightBin);
+  assert.ok(
+    Math.abs(example.heightPercentile - WORKED_EXAMPLE.outputs.heightPercentile) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.systolic.percentile - WORKED_EXAMPLE.outputs.systolicPercentile) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.diastolic.percentile - WORKED_EXAMPLE.outputs.diastolicPercentile) < 1e-6,
+  );
+  assert.equal(example.overallCategory, WORKED_EXAMPLE.outputs.overallCategory);
+  assert.equal(
+    example.classificationMethod,
+    WORKED_EXAMPLE.outputs.classificationMethod,
+  );
+}
 
 console.log('pediatric-blood-pressure calculation.test.ts: ok');

@@ -5,6 +5,7 @@
 
 import assert from 'node:assert/strict';
 import {
+  buildImageRatioResult,
   heightFromWidth,
   percentChange,
   ratiosMatch,
@@ -19,6 +20,7 @@ import {
   evaluateImageRatio,
   validateImageRatioInput,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-6) {
   assert.ok(
@@ -139,6 +141,35 @@ function approx(actual: number, expected: number, eps = 1e-6) {
   assert.equal(result!.ratioMaintained, true);
   assert.ok(!Number.isNaN(result!.pct));
   assert.ok(Number.isFinite(result!.w2));
+}
+
+{
+  const example = buildImageRatioResult(WORKED_EXAMPLE.inputs);
+  assert.ok(Math.abs(example.pct - WORKED_EXAMPLE.outputs.pct) < 1e-6);
+  assert.ok(
+    Math.abs(example.pctWidth - WORKED_EXAMPLE.outputs.pctWidth) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.pctHeight - WORKED_EXAMPLE.outputs.pctHeight) < 1e-6,
+  );
+  assert.equal(
+    example.originalRatioLabel,
+    WORKED_EXAMPLE.outputs.originalRatioLabel,
+  );
+  assert.ok(
+    Math.abs(
+      example.originalDecimal - WORKED_EXAMPLE.outputs.originalDecimal,
+    ) < 1e-6,
+  );
+  assert.equal(example.newRatioLabel, WORKED_EXAMPLE.outputs.newRatioLabel);
+  assert.ok(
+    Math.abs(example.newDecimal - WORKED_EXAMPLE.outputs.newDecimal) < 1e-6,
+  );
+  assert.equal(
+    example.ratioMaintained,
+    WORKED_EXAMPLE.outputs.ratioMaintained,
+  );
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
 }
 
 console.log('image-ratio calculation.test.ts: ok');

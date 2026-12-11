@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateMva } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   assert.equal(calculateCurrentMarketValue(150, 10_000), 1_500_000);
@@ -69,4 +70,21 @@ import { validateMva } from './validation';
   assert.equal(negMva.result?.mva, -500_000);
 }
 
+{
+  const example = buildMvaResult(
+    WORKED_EXAMPLE.inputs.currentSharePrice,
+    WORKED_EXAMPLE.inputs.sharesOutstanding,
+    WORKED_EXAMPLE.inputs.capitalInvested,
+    WORKED_EXAMPLE.inputs.currency,
+  );
+  assert.equal(example.currentMarketValue, WORKED_EXAMPLE.outputs.currentMarketValue);
+  assert.equal(example.mva, WORKED_EXAMPLE.outputs.mva);
+  assert.equal(
+    example.currentMarketValueDisplay,
+    WORKED_EXAMPLE.outputs.currentMarketValueDisplay,
+  );
+  assert.equal(example.mvaDisplay, WORKED_EXAMPLE.outputs.mvaDisplay);
+}
+
 console.log('mva calculation.test ok');
+

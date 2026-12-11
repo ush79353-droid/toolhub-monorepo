@@ -8,6 +8,7 @@ import {
   shareResultText,
 } from './calculation';
 import { validatePaToPsi } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 8): void {
   const eps = 10 ** -digits;
@@ -57,5 +58,13 @@ assert.ok(
 );
 
 assert.ok(formatPressure(pascalToPsi(1000)).startsWith('0.145'));
+
+{
+  const example = calculatePaToPsi(WORKED_EXAMPLE.inputs);
+  assert.equal(example.Pa, WORKED_EXAMPLE.outputs.Pa);
+  assert.ok(Math.abs(example.psi - WORKED_EXAMPLE.outputs.psi) < 1e-6);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+  assert.equal(formatPressure(example.psi), WORKED_EXAMPLE.outputs.psiDisplay);
+}
 
 console.log('pa-to-psi calculation.test.ts: ok');

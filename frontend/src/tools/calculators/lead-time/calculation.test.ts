@@ -16,6 +16,7 @@ import {
 } from './calculation';
 import { createEmptyInput, DEFAULT_WEEKEND } from './types';
 import { evaluateLeadTime, validateLeadTimeInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(a: number, b: number, eps = 1e-9): void {
   assert.ok(Math.abs(a - b) <= eps, `${a} ≉ ${b}`);
@@ -189,6 +190,18 @@ nearly(convertTime(60, 'minutes', 'hours'), 1);
   assert.equal(Object.keys(errors).length, 0);
   assert.ok(result);
   nearly(result!.totalInResultUnit, 13);
+}
+
+{
+  const example = calculateManufacturingLeadTime(
+    WORKED_EXAMPLE.inputs.preProductionSeconds,
+    WORKED_EXAMPLE.inputs.productionSeconds,
+    WORKED_EXAMPLE.inputs.postProductionSeconds,
+  );
+  assert.equal(example, WORKED_EXAMPLE.outputs.totalSeconds);
+  assert.ok(
+    Math.abs(fromSeconds(example, 'days') - WORKED_EXAMPLE.outputs.days) < 1e-6,
+  );
 }
 
 console.log('lead-time calculation.test.ts: ok');

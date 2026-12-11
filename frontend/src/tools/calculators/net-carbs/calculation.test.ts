@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { createDefaultInput, type NetCarbsInput } from './types';
 import { validateNetCarbsInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(`FAIL: ${msg}`);
@@ -168,6 +169,31 @@ assert(polyolFactor('no') === POLYOL_FACTOR_OTHER, 'other factor 0.5');
   });
   assert(v.errors.fiberText == null, 'non-US fiber > carb allowed');
   assert(v.result?.netCarbsG != null && approx(v.result.netCarbsG, 10), 'non-US net=10');
+}
+
+{
+  const example = calculateNetCarbs({
+    ...createDefaultInput(),
+    ...WORKED_EXAMPLE.inputs,
+  });
+  assert(
+    example.netCarbsG != null &&
+      approx(example.netCarbsG, WORKED_EXAMPLE.outputs.netCarbsG),
+    'worked example netCarbsG',
+  );
+  assert(
+    example.totalNetCarbsG != null &&
+      approx(example.totalNetCarbsG, WORKED_EXAMPLE.outputs.totalNetCarbsG),
+    'worked example totalNetCarbsG',
+  );
+  assert(
+    example.caloriesFromNetCarbsKcal != null &&
+      approx(
+        example.caloriesFromNetCarbsKcal,
+        WORKED_EXAMPLE.outputs.caloriesFromNetCarbsKcal,
+      ),
+    'worked example calories',
+  );
 }
 
 console.log('All net-carbs calculation tests passed.');

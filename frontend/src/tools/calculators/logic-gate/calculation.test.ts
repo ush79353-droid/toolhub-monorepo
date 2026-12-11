@@ -2,12 +2,14 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
   calculateGateOutput,
+  convertLogicGate,
   generateTruthTable,
   getBooleanExpression,
   getGateInputCount,
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateLogicGate } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('logic gate', () => {
   it('TEST 1 — AND 1,1 → 1', () => {
@@ -81,3 +83,20 @@ describe('logic gate', () => {
     );
   });
 });
+
+{
+  const r = convertLogicGate(
+    WORKED_EXAMPLE.inputs.gate,
+    WORKED_EXAMPLE.inputs.a,
+    WORKED_EXAMPLE.inputs.b,
+  );
+  assert.equal(r.gate, WORKED_EXAMPLE.outputs.gate);
+  assert.equal(r.a, WORKED_EXAMPLE.outputs.a);
+  assert.equal(r.b, WORKED_EXAMPLE.outputs.b);
+  assert.equal(r.y, WORKED_EXAMPLE.outputs.y);
+  assert.equal(r.expression, WORKED_EXAMPLE.outputs.expression);
+  assert.equal(r.inputCount, WORKED_EXAMPLE.outputs.inputCount);
+  assert.equal(r.summaryText, WORKED_EXAMPLE.outputs.summaryText);
+}
+
+console.log('logic-gate/calculation.test.ts: ok');

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculatePecarn } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const high = calculatePecarn({
@@ -8,6 +9,16 @@ import { calculatePecarn } from './calculation';
     intermediatePresent: null,
   });
   assert.equal(high.pathway, 'high');
+}
+
+{
+  const example = calculatePecarn({
+    ageGroup: WORKED_EXAMPLE.inputs.ageGroup,
+    highRiskPresent: WORKED_EXAMPLE.inputs.highRiskPresent,
+    intermediatePresent: WORKED_EXAMPLE.inputs.intermediatePresent,
+  });
+  assert.equal(example.pathway, WORKED_EXAMPLE.outputs.pathway);
+  assert.equal(example.recommendation, WORKED_EXAMPLE.outputs.recommendation);
 }
 
 {

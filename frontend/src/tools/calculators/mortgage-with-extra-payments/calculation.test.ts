@@ -4,6 +4,7 @@ import {
   calculateMortgageWithExtraPayments,
   monthlyPeriodRate,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const r = monthlyPeriodRate(4.5, 'monthly_us_uk');
@@ -73,6 +74,40 @@ import {
     currency: 'PKR',
   });
   assert.equal(invalid, null);
+}
+
+{
+  const result = calculateMortgageWithExtraPayments({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(result);
+  assert.ok(Math.abs(result.monthlyPayment - WORKED_EXAMPLE.outputs.monthlyPayment) < 1e-6);
+  assert.equal(result.original.paymentCount, WORKED_EXAMPLE.outputs.originalPaymentCount);
+  assert.ok(
+    Math.abs(result.original.totalInterest - WORKED_EXAMPLE.outputs.originalTotalInterest) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(result.original.periodicPayment - WORKED_EXAMPLE.outputs.originalPeriodicPayment) <
+      1e-6,
+  );
+  assert.equal(result.original.payoffDate, WORKED_EXAMPLE.outputs.originalPayoffDate);
+  assert.equal(result.original.termYears, WORKED_EXAMPLE.outputs.originalTermYears);
+  assert.equal(result.original.termMonths, WORKED_EXAMPLE.outputs.originalTermMonths);
+  assert.equal(result.withExtra.paymentCount, WORKED_EXAMPLE.outputs.withExtraPaymentCount);
+  assert.ok(
+    Math.abs(result.withExtra.totalInterest - WORKED_EXAMPLE.outputs.withExtraTotalInterest) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(result.withExtra.periodicPayment - WORKED_EXAMPLE.outputs.withExtraPeriodicPayment) <
+      1e-6,
+  );
+  assert.equal(result.withExtra.payoffDate, WORKED_EXAMPLE.outputs.withExtraPayoffDate);
+  assert.equal(result.withExtra.termYears, WORKED_EXAMPLE.outputs.withExtraTermYears);
+  assert.equal(result.withExtra.termMonths, WORKED_EXAMPLE.outputs.withExtraTermMonths);
+  assert.equal(result.termSavedYears, WORKED_EXAMPLE.outputs.termSavedYears);
+  assert.equal(result.termSavedMonths, WORKED_EXAMPLE.outputs.termSavedMonths);
+  assert.ok(
+    Math.abs(result.interestDifference - WORKED_EXAMPLE.outputs.interestDifference) < 1e-6,
+  );
 }
 
 console.log('mortgage-with-extra-payments calculation.test.ts: ok');

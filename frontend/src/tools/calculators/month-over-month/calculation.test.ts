@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateMonthOverMonthInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null, expected: number, eps = 1e-6) {
   assert.ok(actual !== null, 'expected a number');
@@ -176,3 +177,16 @@ describe('validateMonthOverMonthInput', () => {
     assert.equal(result, null);
   });
 });
+
+{
+  const example = calculateMonthOverMonth(
+    WORKED_EXAMPLE.inputs.month1,
+    WORKED_EXAMPLE.inputs.month2,
+  );
+  assert.ok(example);
+  assert.ok(Math.abs(example.percent - WORKED_EXAMPLE.outputs.percent) < 1e-6);
+  assert.equal(example.formatted, WORKED_EXAMPLE.outputs.formatted);
+  assert.equal(example.status, WORKED_EXAMPLE.outputs.status);
+  assert.equal(example.warning, WORKED_EXAMPLE.outputs.warning);
+  assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}

@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateNewYearCountdown } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('new-year-countdown', () => {
   it('Dec 4 2026 → Jan 1 2027', () => {
@@ -84,3 +85,18 @@ describe('new-year-countdown', () => {
     assert.equal(r.isCelebration, true);
   });
 });
+
+{
+  const fromMs = parseLocalDateTime(WORKED_EXAMPLE.inputs.fromIsoLocal);
+  assert.ok(fromMs !== null);
+  const example = calculateNewYearCountdown(fromMs);
+  assert.equal(example.targetYear, WORKED_EXAMPLE.outputs.targetYear);
+  assert.equal(example.days, WORKED_EXAMPLE.outputs.days);
+  assert.equal(example.hours, WORKED_EXAMPLE.outputs.hours);
+  assert.equal(example.minutes, WORKED_EXAMPLE.outputs.minutes);
+  assert.equal(example.seconds, WORKED_EXAMPLE.outputs.seconds);
+  assert.equal(example.totalMilliseconds, WORKED_EXAMPLE.outputs.totalMilliseconds);
+  assert.equal(example.formattedResult, WORKED_EXAMPLE.outputs.formattedResult);
+  assert.equal(example.targetLabel, WORKED_EXAMPLE.outputs.targetLabel);
+  assert.equal(example.isCelebration, WORKED_EXAMPLE.outputs.isCelebration);
+}

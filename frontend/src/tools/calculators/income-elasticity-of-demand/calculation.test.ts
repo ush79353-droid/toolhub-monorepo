@@ -7,9 +7,11 @@ import {
   calculateQuantityPercentageChange,
   calculateStandardPercentageChange,
   classifyIncomeElasticity,
+  formatYed,
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateIncomeElasticityOfDemandInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null, expected: number, eps = 1e-6) {
   assert.ok(actual !== null, 'expected a number');
@@ -172,3 +174,36 @@ describe('validateIncomeElasticityOfDemandInput', () => {
     assert.equal(result, null);
   });
 });
+
+const workedIncomeChange = calculateIncomePercentageChange(
+  WORKED_EXAMPLE.inputs.incomePeriod1,
+  WORKED_EXAMPLE.inputs.incomePeriod2,
+  WORKED_EXAMPLE.method
+);
+const workedQuantityChange = calculateQuantityPercentageChange(
+  WORKED_EXAMPLE.inputs.quantityPeriod1,
+  WORKED_EXAMPLE.inputs.quantityPeriod2,
+  WORKED_EXAMPLE.method
+);
+assert.ok(workedIncomeChange !== null);
+assert.ok(workedQuantityChange !== null);
+assert.ok(
+  Math.abs(workedIncomeChange! - WORKED_EXAMPLE.outputs.incomeChangePercent) < 1e-6
+);
+assert.ok(
+  Math.abs(workedQuantityChange! - WORKED_EXAMPLE.outputs.quantityChangePercent) <
+    1e-6
+);
+const workedYed = calculateIncomeElasticity(
+  workedQuantityChange!,
+  workedIncomeChange!
+);
+assert.ok(workedYed !== null);
+assert.ok(Math.abs(workedYed! - WORKED_EXAMPLE.outputs.yed) < 1e-6);
+assert.equal(
+  classifyIncomeElasticity(workedYed!),
+  WORKED_EXAMPLE.outputs.classification
+);
+assert.equal(formatYed(workedYed!), WORKED_EXAMPLE.outputs.display);
+
+console.log('income-elasticity-of-demand/calculation.test.ts: ok');

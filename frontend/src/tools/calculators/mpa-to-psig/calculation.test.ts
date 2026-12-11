@@ -7,6 +7,7 @@ import {
   shareResultText,
 } from './calculation';
 import { validateMpaToPsig } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 8): void {
   const eps = 10 ** -digits;
@@ -63,5 +64,17 @@ assert.ok(
 assert.ok(formatPressure(mpaGaugeToPsig(1)).startsWith('145'));
 // Reject the inaccurate ~130.34 absolute-with-atm factor for gauge conversion.
 assert.ok(Math.abs(mpaGaugeToPsig(1) - 130.34) > 10);
+
+{
+  const result = calculateMpaToPsig({
+    source: WORKED_EXAMPLE.inputs.source,
+    MPa: WORKED_EXAMPLE.inputs.MPa,
+    psig: WORKED_EXAMPLE.inputs.psig,
+  });
+  assert.equal(result.MPa, WORKED_EXAMPLE.outputs.MPa);
+  assert.ok(Math.abs(result.psig - WORKED_EXAMPLE.outputs.psig) < 1e-6);
+  assert.equal(result.explanation, WORKED_EXAMPLE.outputs.explanation);
+  assert.equal(formatPressure(result.psig), WORKED_EXAMPLE.outputs.psigDisplay);
+}
 
 console.log('mpa-to-psig calculation.test.ts: ok');

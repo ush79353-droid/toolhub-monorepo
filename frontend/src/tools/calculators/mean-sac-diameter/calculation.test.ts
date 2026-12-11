@@ -1,15 +1,18 @@
 /**
  * Run: npx tsx src/tools/calculators/mean-sac-diameter/calculation.test.ts
  */
+import assertStrict from 'node:assert/strict';
 import {
   MAX_MSD_FOR_AGE_MM,
   approximateGaDaysFromMsdMm,
+  calculateMeanSacDiameter,
   dimToMm,
   meanSacDiameterMm,
   mmToDimUnit,
 } from './calculation';
 import { validateMeanSacDiameterInput } from './validation';
 import { createExampleInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -45,5 +48,26 @@ const mixed = validateMeanSacDiameterInput({
   heightValue: '18',
 });
 assert(mixed.isValid && nearly(mixed.result!.msdMm, 15), 'mixed units');
+
+{
+  const example = calculateMeanSacDiameter(
+    {
+      msdDisplayUnit: WORKED_EXAMPLE.inputs.msdDisplayUnit,
+      gaDisplayUnit: WORKED_EXAMPLE.inputs.gaDisplayUnit,
+    },
+    WORKED_EXAMPLE.inputs.lengthMm,
+    WORKED_EXAMPLE.inputs.widthMm,
+    WORKED_EXAMPLE.inputs.heightMm,
+  );
+  assertStrict.ok(example);
+  assertStrict.ok(Math.abs(example.msdMm - WORKED_EXAMPLE.outputs.msdMm) < 1e-6);
+  assertStrict.equal(example.gestationalAgeDays, WORKED_EXAMPLE.outputs.gestationalAgeDays);
+  assertStrict.equal(example.formattedMsd, WORKED_EXAMPLE.outputs.formattedMsd);
+  assertStrict.equal(
+    example.formattedGestationalAge,
+    WORKED_EXAMPLE.outputs.formattedGestationalAge,
+  );
+  assertStrict.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('mean-sac-diameter calculation.test.ts: ok');

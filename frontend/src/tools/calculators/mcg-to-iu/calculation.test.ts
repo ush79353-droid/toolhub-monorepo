@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { SUBSTANCE_OPTIONS } from './types';
 import { validateMcgToIu } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-10): void {
   assert.ok(Math.abs(actual - expected) < eps, `expected ${expected}, got ${actual}`);
@@ -139,6 +140,22 @@ function assertClose(actual: number, expected: number, eps = 1e-10): void {
     assert.ok(option.mcgPerIu > 0, option.value);
     assert.equal(getSubstanceOption(option.value).mcgPerIu, option.mcgPerIu);
   }
+}
+
+{
+  const example = calculateMcgToIu({
+    substance: WORKED_EXAMPLE.inputs.substance,
+    source: WORKED_EXAMPLE.inputs.source,
+    massMcg: WORKED_EXAMPLE.inputs.massMcg,
+    iu: WORKED_EXAMPLE.inputs.iu,
+    massUnit: WORKED_EXAMPLE.inputs.massUnit,
+  });
+  assert.equal(example.substance, WORKED_EXAMPLE.outputs.substance);
+  assert.equal(example.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(example.massMcg, WORKED_EXAMPLE.outputs.massMcg);
+  assert.equal(example.iu, WORKED_EXAMPLE.outputs.iu);
+  assert.ok(Math.abs(example.mcgPerIu - WORKED_EXAMPLE.outputs.mcgPerIu) < 1e-6);
+  assert.equal(example.substanceLabel, WORKED_EXAMPLE.outputs.substanceLabel);
 }
 
 console.log('mcg-to-iu calculation.test.ts: ok');

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateLawnMowingCost } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('lawn mowing cost', () => {
   it('1 PKR/m² × 1 ha = 10000 PKR', () => {
@@ -59,5 +60,14 @@ describe('lawn mowing cost', () => {
     });
     assert.equal(r.mowingEfficiencyM2s, 0.8);
     assert.equal(r.mowingTimeHours, 1);
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const r = calculateLawnMowingCost(WORKED_EXAMPLE.inputs);
+    assert.equal(r.mode, WORKED_EXAMPLE.outputs.mode);
+    assert.equal(r.totalCost, WORKED_EXAMPLE.outputs.totalCost);
+    assert.equal(r.mowingEfficiencyM2s, WORKED_EXAMPLE.outputs.mowingEfficiencyM2s);
+    assert.equal(r.mowingTimeHours, WORKED_EXAMPLE.outputs.mowingTimeHours);
+    assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
   });
 });

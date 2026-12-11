@@ -8,6 +8,7 @@ import {
   scoreTempC,
   scoreUrine,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(scoreSbp(70), 3);
 assert.equal(scoreSbp(71), 2);
@@ -62,6 +63,18 @@ assert.equal(scoreAvpu('unresponsive'), 3);
     avpu: 'voice',
   });
   assert.equal(voice.total, 1);
+}
+
+{
+  const example = calculateMewsScore(WORKED_EXAMPLE.inputs);
+  assert.equal(example.total, WORKED_EXAMPLE.outputs.total);
+  assert.equal(example.components.sbp, WORKED_EXAMPLE.outputs.components.sbp);
+  assert.equal(example.components.hr, WORKED_EXAMPLE.outputs.components.hr);
+  assert.equal(example.components.temp, WORKED_EXAMPLE.outputs.components.temp);
+  assert.equal(example.components.rr, WORKED_EXAMPLE.outputs.components.rr);
+  assert.equal(example.components.urine, WORKED_EXAMPLE.outputs.components.urine);
+  assert.equal(example.components.avpu, WORKED_EXAMPLE.outputs.components.avpu);
+  assert.equal(example.bandLabel, WORKED_EXAMPLE.outputs.bandLabel);
 }
 
 console.log('mews-score calculation.test.ts: ok');

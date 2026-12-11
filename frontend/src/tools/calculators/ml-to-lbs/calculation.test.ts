@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { findSubstance } from './substances';
 import { KG_PER_POUND, WATER_DENSITY_KG_PER_M3 } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -59,5 +60,14 @@ assert.match(shareResultText(water), /Water/);
 
 assert.throws(() => lbsToMl(1, 0));
 assert.throws(() => lbsToMl(1, -1));
+
+const worked = calculateMlToLbs({ ...WORKED_EXAMPLE.inputs });
+assert.equal(worked.substanceName, WORKED_EXAMPLE.outputs.substanceName);
+assert.equal(worked.densityKgPerM3, WORKED_EXAMPLE.outputs.densityKgPerM3);
+assert.equal(worked.volumeMl, WORKED_EXAMPLE.outputs.volumeMl);
+assert.equal(worked.massKg, WORKED_EXAMPLE.outputs.massKg);
+assert.ok(Math.abs(worked.massValue - WORKED_EXAMPLE.outputs.massValue) < 1e-6);
+assert.equal(worked.massUnit, WORKED_EXAMPLE.outputs.massUnit);
+assert.equal(worked.explanation, WORKED_EXAMPLE.outputs.explanation);
 
 console.log('ml-to-lbs calculation.test.ts: ok');

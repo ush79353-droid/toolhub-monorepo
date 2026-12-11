@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import { calculateMinutesBetweenTwoTimes } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateMinutesBetweenTwoTimes } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('minutes-between-two-times-calculator', () => {
   it('3 PM → 9 PM = 360 minutes', () => {
@@ -105,3 +106,23 @@ describe('minutes-between-two-times-calculator', () => {
     assert.equal(result, null);
   });
 });
+
+{
+  const example = calculateMinutesBetweenTwoTimes(
+    WORKED_EXAMPLE.inputs.format,
+    WORKED_EXAMPLE.inputs.start,
+    WORKED_EXAMPLE.inputs.end,
+    WORKED_EXAMPLE.inputs.durationUnit,
+  );
+  assert.equal(example.totalSeconds, WORKED_EXAMPLE.outputs.totalSeconds);
+  assert.equal(example.totalMinutes, WORKED_EXAMPLE.outputs.totalMinutes);
+  assert.equal(example.totalHours, WORKED_EXAMPLE.outputs.totalHours);
+  assert.equal(example.hours, WORKED_EXAMPLE.outputs.hours);
+  assert.equal(example.minutes, WORKED_EXAMPLE.outputs.minutes);
+  assert.equal(example.seconds, WORKED_EXAMPLE.outputs.seconds);
+  assert.equal(example.primaryValue, WORKED_EXAMPLE.outputs.primaryValue);
+  assert.equal(example.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+  assert.equal(example.startLabel, WORKED_EXAMPLE.outputs.startLabel);
+  assert.equal(example.endLabel, WORKED_EXAMPLE.outputs.endLabel);
+  assert.equal(example.overnight, WORKED_EXAMPLE.outputs.overnight);
+}

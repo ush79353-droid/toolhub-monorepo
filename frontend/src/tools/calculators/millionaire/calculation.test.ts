@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { validateMillionaireInput } from './validation';
 import { createBlankInput, createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const base = {
   targetAmount: 1_000_000,
@@ -204,3 +205,29 @@ describe('validation', () => {
     assert.ok(ok.result);
   });
 });
+
+{
+  const example = calculateMillionaireGoal({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example!.yearsToGoal, WORKED_EXAMPLE.outputs.yearsToGoal);
+  assert.equal(example!.monthsToGoal, WORKED_EXAMPLE.outputs.monthsToGoal);
+  assert.equal(example!.totalPeriods, WORKED_EXAMPLE.outputs.totalPeriods);
+  assert.ok(
+    Math.abs(example!.finalSavings - WORKED_EXAMPLE.outputs.finalSavings) < 1e-6
+  );
+  assert.equal(
+    example!.totalContributions,
+    WORKED_EXAMPLE.outputs.totalContributions
+  );
+  assert.ok(
+    Math.abs(example!.totalInterest - WORKED_EXAMPLE.outputs.totalInterest) < 1e-6
+  );
+  assert.ok(
+    Math.abs(
+      example!.inflationAdjustedValue -
+        WORKED_EXAMPLE.outputs.inflationAdjustedValue
+    ) < 1e-6
+  );
+  assert.equal(example!.durationLabel, WORKED_EXAMPLE.outputs.durationLabel);
+  assert.equal(example!.goalReachable, WORKED_EXAMPLE.outputs.goalReachable);
+}

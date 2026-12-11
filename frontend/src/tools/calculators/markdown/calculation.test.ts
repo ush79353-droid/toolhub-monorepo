@@ -16,6 +16,7 @@ import {
   type MarkdownInput,
 } from './types';
 import { validateMarkdownInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(patch: Partial<MarkdownInput> = {}): MarkdownInput {
   return { ...createExampleInput(), ...patch };
@@ -179,3 +180,20 @@ describe('markdown calculator', () => {
     assert.equal(r.markdownPercentage, 25);
   });
 });
+
+{
+  const example = calculateMarkdown(
+    {
+      originalPrice: WORKED_EXAMPLE.inputs.originalPrice,
+      actualPrice: WORKED_EXAMPLE.inputs.actualPrice,
+    },
+    [...WORKED_EXAMPLE.inputs.authoritativeFields],
+  );
+  assert.ok(example);
+  assert.equal(example.originalPrice, WORKED_EXAMPLE.outputs.originalPrice);
+  assert.equal(example.actualPrice, WORKED_EXAMPLE.outputs.actualPrice);
+  assert.equal(example.markdownAmount, WORKED_EXAMPLE.outputs.markdownAmount);
+  assert.equal(example.markdownPercentage, WORKED_EXAMPLE.outputs.markdownPercentage);
+}
+
+console.log('markdown/calculation.test.ts: ok');

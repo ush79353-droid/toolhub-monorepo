@@ -1,6 +1,7 @@
 /**
  * Run: npx tsx calculation.test.ts
  */
+import assertStrict from 'node:assert/strict';
 import {
   calculateInr,
   formatInr,
@@ -9,6 +10,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateInrInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -96,6 +98,17 @@ function approx(a: number, b: number, eps = 1e-9): boolean {
   assert(v.result?.inr != null, 'computes when complete');
   const expected = roundInr(Math.pow(30 / 12, 1.3));
   assert(v.result?.inr === expected, `INR ${v.result?.inr} vs ${expected}`);
+}
+
+{
+  const example = calculateInr({
+    patientPtText: WORKED_EXAMPLE.inputs.patientPtText,
+    controlPtText: WORKED_EXAMPLE.inputs.controlPtText,
+    isiText: WORKED_EXAMPLE.inputs.isiText,
+  });
+  assertStrict.equal(example.inr, WORKED_EXAMPLE.outputs.inr);
+  assertStrict.equal(example.formattedInr, WORKED_EXAMPLE.outputs.formattedInr);
+  assertStrict.equal(example.statusDetail, WORKED_EXAMPLE.outputs.statusDetail);
 }
 
 console.log('inr calculation.test.ts: ok');

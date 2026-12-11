@@ -2,6 +2,7 @@
  * Run: npx tsx src/tools/calculators/lung-cancer-risk/calculation.test.ts
  */
 
+import assertStrict from 'node:assert/strict';
 import {
   calculateLungCancerRisk,
   formatResultSummary,
@@ -14,6 +15,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
 import { validateLungCancerRiskInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -86,6 +88,19 @@ assert(summary.includes('Risk after 6 years: 2.15%'), 'summary 6y');
 assert(summary.includes('Risk after 16 years: 9.45%'), 'summary 16y');
 assert(summary.endsWith('https://example.com/tools/lung-cancer-risk'), 'summary url');
 assert(formatResultSummary('T', createDefaultInput(), null) === '', 'empty when no result');
+
+const worked = calculateLungCancerRisk(WORKED_EXAMPLE.inputs);
+assertStrict.equal(worked.packYears, WORKED_EXAMPLE.outputs.packYears);
+assertStrict.ok(Math.abs(worked.bmi - WORKED_EXAMPLE.outputs.bmi) < 1e-6);
+assertStrict.ok(
+  Math.abs(worked.risk6Percent - WORKED_EXAMPLE.outputs.risk6Percent) < 1e-6,
+);
+assertStrict.ok(
+  Math.abs(worked.risk16Percent - WORKED_EXAMPLE.outputs.risk16Percent) < 1e-6,
+);
+assertStrict.equal(worked.formattedRisk6, WORKED_EXAMPLE.outputs.formattedRisk6);
+assertStrict.equal(worked.formattedRisk16, WORKED_EXAMPLE.outputs.formattedRisk16);
+assertStrict.equal(worked.formattedBmi, WORKED_EXAMPLE.outputs.formattedBmi);
 
 console.log('lung-cancer-risk calculation.test.ts: ok');
 console.log(

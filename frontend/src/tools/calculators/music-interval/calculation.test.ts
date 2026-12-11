@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { evaluateMusicInterval } from './validation';
 import { createEmptyInput, type MusicIntervalInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function iv(
   firstNote: MusicIntervalInput['firstNote'],
@@ -151,6 +152,21 @@ function iv(
   const ev = evaluateMusicInterval(createEmptyInput());
   assert.ok(ev.result);
   assert.equal(ev.result!.intervalName, 'Perfect fifth');
+}
+
+{
+  const r = calculateInterval({
+    firstNote: WORKED_EXAMPLE.inputs.firstNote,
+    secondNote: WORKED_EXAMPLE.inputs.secondNote,
+    firstOctave: WORKED_EXAMPLE.inputs.firstOctave,
+    secondOctave: WORKED_EXAMPLE.inputs.secondOctave,
+    direction: WORKED_EXAMPLE.inputs.direction,
+  });
+  assert.equal(r.intervalName, WORKED_EXAMPLE.outputs.intervalName);
+  assert.equal(r.semitones, WORKED_EXAMPLE.outputs.semitones);
+  assert.equal(r.direction, WORKED_EXAMPLE.outputs.direction);
+  assert.equal(r.firstPitchLabel, WORKED_EXAMPLE.outputs.firstPitchLabel);
+  assert.equal(r.secondPitchLabel, WORKED_EXAMPLE.outputs.secondPitchLabel);
 }
 
 console.log('music-interval calculation.test.ts: ok');

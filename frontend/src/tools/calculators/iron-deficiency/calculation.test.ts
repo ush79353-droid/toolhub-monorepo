@@ -2,6 +2,7 @@
  * Iron Deficiency (Ganzoni) — assert-based engine check.
  * Run: npx tsx src/tools/calculators/iron-deficiency/calculation.test.ts
  */
+import assertStrict from 'node:assert/strict';
 import {
   calculateIronDeficiency,
   formatMg,
@@ -14,6 +15,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateIronDeficiencyInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -153,6 +155,18 @@ function approx(a: number, b: number, eps = 1e-9): boolean {
     r.statusDetail.includes('Target is below actual'),
     'target-below note',
   );
+}
+
+{
+  const worked = ganzoniIronDeficitMg(
+    WORKED_EXAMPLE.inputs.weightKg,
+    WORKED_EXAMPLE.inputs.actualHemoglobinGPerDl,
+    WORKED_EXAMPLE.inputs.targetHemoglobinGPerDl,
+  );
+  assertStrict.equal(worked.hemoglobinDeficitMg, WORKED_EXAMPLE.outputs.hemoglobinDeficitMg);
+  assertStrict.equal(worked.ironStoresMg, WORKED_EXAMPLE.outputs.ironStoresMg);
+  assertStrict.equal(worked.deficitMg, WORKED_EXAMPLE.outputs.deficitMg);
+  assertStrict.equal(formatMg(worked.deficitMg), WORKED_EXAMPLE.outputs.formattedDeficitMg);
 }
 
 console.log('iron-deficiency calculation.test.ts: ok');

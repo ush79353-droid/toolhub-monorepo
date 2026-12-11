@@ -7,6 +7,7 @@ import {
   shareResultText,
 } from './calculation';
 import { parseSpeedInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, digits = 5): void {
   const eps = 10 ** -digits;
@@ -36,5 +37,14 @@ close(mphToKnots(60), 60 * (1609.344 / 1852));
 assert.equal(parseSpeedInput('').blank, true);
 assert.ok(parseSpeedInput('-1').error);
 assert.match(shareResultText(allFromField(1, 'knot')), /mph/);
+
+{
+  const example = convertSpeed(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.from,
+    WORKED_EXAMPLE.inputs.to,
+  );
+  assert.ok(Math.abs(example - WORKED_EXAMPLE.outputs.mph) < 1e-6);
+}
 
 console.log('knots-to-mph calculation.test.ts: ok');

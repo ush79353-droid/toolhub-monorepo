@@ -20,6 +20,7 @@ import {
   createDefaultInput,
   createExampleInput,
 } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const zeroAssets = {
   primaryHome: 0,
@@ -161,3 +162,28 @@ describe('formatting and validation', () => {
     assert.ok(bad.errors.assets);
   });
 });
+
+{
+  const example = calculateNetWorth(WORKED_EXAMPLE.inputs);
+  assert.equal(example.totalAssets, WORKED_EXAMPLE.outputs.totalAssets);
+  assert.equal(example.totalLiabilities, WORKED_EXAMPLE.outputs.totalLiabilities);
+  assert.equal(example.netWorth, WORKED_EXAMPLE.outputs.netWorth);
+  assert.ok(example.assetToLiabilityRatio !== null);
+  assert.ok(
+    Math.abs(example.assetToLiabilityRatio! - WORKED_EXAMPLE.outputs.assetToLiabilityRatio) <
+      1e-6,
+  );
+  assert.ok(example.comparison);
+  assert.equal(example.comparison!.meanUsd, WORKED_EXAMPLE.outputs.meanUsd);
+  assert.equal(example.comparison!.medianUsd, WORKED_EXAMPLE.outputs.medianUsd);
+  assert.equal(
+    example.comparison!.differenceFromMean,
+    WORKED_EXAMPLE.outputs.differenceFromMean,
+  );
+  assert.ok(example.comparison!.percentVsMean !== null);
+  assert.ok(
+    Math.abs(
+      example.comparison!.percentVsMean! - WORKED_EXAMPLE.outputs.percentVsMean,
+    ) < 1e-6,
+  );
+}

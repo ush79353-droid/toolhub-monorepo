@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { MM_PER_FOOT, MM_PER_MILE, MM_PER_YARD } from './types';
 import { metersFromField, parseLengthInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -51,5 +52,14 @@ assert.ok(metersFromField(1, 'mm').ok);
 
 assert.match(shareResultText(millimetersToMeters(25.4)), /Millimeter Calculator/);
 assert.ok(formatLength(convertLength(1, 'mm', 'in')).startsWith('0.039'));
+
+{
+  const example = convertLength(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.from,
+    WORKED_EXAMPLE.inputs.to,
+  );
+  assert.equal(example, WORKED_EXAMPLE.outputs.inches);
+}
 
 console.log('millimeter calculation.test.ts: ok');

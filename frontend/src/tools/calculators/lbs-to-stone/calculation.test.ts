@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { POUNDS_PER_STONE } from './types';
 import { parseOptionalNumber, validateLbsToStone } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -49,5 +50,15 @@ assert.equal(stoneToPounds(2.5), 35);
 
 assert.equal(parseOptionalNumber(''), null);
 assert.ok(!validateLbsToStone({ source: 'pounds', pounds: -1, stones: null }).isValid);
+
+{
+  const example = calculateLbsToStone(WORKED_EXAMPLE.inputs);
+  assert.equal(example.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(example.pounds, WORKED_EXAMPLE.outputs.pounds);
+  assert.equal(example.stones, WORKED_EXAMPLE.outputs.stones);
+  assert.equal(example.wholeStones, WORKED_EXAMPLE.outputs.wholeStones);
+  assert.equal(example.remainingPounds, WORKED_EXAMPLE.outputs.remainingPounds);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('lbs-to-stone calculation.test.ts: ok');

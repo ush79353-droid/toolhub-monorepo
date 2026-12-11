@@ -1,4 +1,5 @@
 import { calculateOperatingMargin, formatOperatingMarginPercent } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(condition: boolean, message: string): void {
   if (!condition) throw new Error(message);
@@ -35,6 +36,19 @@ function nearlyEqual(a: number, b: number, tol = 1e-12): boolean {
   assert(
     calculateOperatingMargin({ revenue: 0, cogs: 1, operatingExpenses: 1 }) === null,
     'zero revenue blocked'
+  );
+}
+
+{
+  const example = calculateOperatingMargin(WORKED_EXAMPLE.inputs);
+  assert(example !== null, 'worked example');
+  assert(
+    nearlyEqual(example!.operatingIncome, WORKED_EXAMPLE.outputs.operatingIncome),
+    'worked income',
+  );
+  assert(
+    nearlyEqual(example!.marginPercent, WORKED_EXAMPLE.outputs.marginPercent),
+    'worked margin',
   );
 }
 

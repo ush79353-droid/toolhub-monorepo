@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateMortgageUk, formatGbp } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Screenshot example: £500,000 / 25% / 25y / 5% with optionals
 {
@@ -76,6 +77,32 @@ import { calculateMortgageUk, formatGbp } from './calculation';
   assert.equal(r.outOfPocketMonthly, r.monthlyRepayment);
   assert.equal(r.chartSlices.length, 1);
   assert.equal(r.chartSlices[0]?.key, 'mortgage');
+}
+
+{
+  const r = calculateMortgageUk({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(r);
+  assert.equal(r.loanAmount, WORKED_EXAMPLE.outputs.loanAmount);
+  assert.equal(r.depositAmount, WORKED_EXAMPLE.outputs.depositAmount);
+  assert.equal(r.paymentCount, WORKED_EXAMPLE.outputs.paymentCount);
+  assert.equal(r.interestOnlyMonthly, WORKED_EXAMPLE.outputs.interestOnlyMonthly);
+  assert.ok(Math.abs(r.monthlyRepayment - WORKED_EXAMPLE.outputs.monthlyRepayment) < 1e-6);
+  assert.ok(Math.abs(r.totalMortgagePayments - WORKED_EXAMPLE.outputs.totalMortgagePayments) < 1e-6);
+  assert.ok(Math.abs(r.totalInterest - WORKED_EXAMPLE.outputs.totalInterest) < 1e-6);
+  assert.equal(r.taxesMonthly, WORKED_EXAMPLE.outputs.taxesMonthly);
+  assert.equal(r.taxesTotal, WORKED_EXAMPLE.outputs.taxesTotal);
+  assert.ok(Math.abs(r.homeInsuranceMonthly - WORKED_EXAMPLE.outputs.homeInsuranceMonthly) < 1e-6);
+  assert.equal(r.homeInsuranceTotal, WORKED_EXAMPLE.outputs.homeInsuranceTotal);
+  assert.equal(r.otherCostsMonthly, WORKED_EXAMPLE.outputs.otherCostsMonthly);
+  assert.equal(r.otherCostsTotal, WORKED_EXAMPLE.outputs.otherCostsTotal);
+  assert.ok(Math.abs(r.outOfPocketMonthly - WORKED_EXAMPLE.outputs.outOfPocketMonthly) < 1e-6);
+  assert.ok(Math.abs(r.outOfPocketTotal - WORKED_EXAMPLE.outputs.outOfPocketTotal) < 1e-6);
+  assert.equal(r.startLabel, WORKED_EXAMPLE.outputs.startLabel);
+  assert.equal(r.payoffLabel, WORKED_EXAMPLE.outputs.payoffLabel);
+  assert.equal(r.formattedMonthlyRepayment, WORKED_EXAMPLE.outputs.formattedMonthlyRepayment);
+  assert.equal(r.formattedTotalInterest, WORKED_EXAMPLE.outputs.formattedTotalInterest);
+  assert.equal(r.formattedOutOfPocketMonthly, WORKED_EXAMPLE.outputs.formattedOutOfPocketMonthly);
+  assert.equal(r.formattedOutOfPocketTotal, WORKED_EXAMPLE.outputs.formattedOutOfPocketTotal);
 }
 
 console.log('mortgage-uk calculation.test.ts: ok');

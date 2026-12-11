@@ -18,6 +18,7 @@ import {
   SPEED_OF_LIGHT_MPS,
 } from './types';
 import { distanceValueState, parseOptionalNumber } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-6): void {
   const scale = Math.max(1, Math.abs(expected));
@@ -92,6 +93,15 @@ assert.equal(distanceValueState(1), 'ok');
   assert.ok(summary.includes('Distance in light-years: 1 ly'));
   assert.ok(summary.includes('Canonical: 9.4607304726e15 m'));
   assert.equal(formatResultSummary('Light Year Conversion', null), '');
+}
+
+{
+  const example = convertDistance(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.from,
+    WORKED_EXAMPLE.inputs.to,
+  );
+  assert.ok(Math.abs(example - WORKED_EXAMPLE.outputs.kilometers) < 1e-6);
 }
 
 console.log('light-year-conversion calculation.test.ts: ok');

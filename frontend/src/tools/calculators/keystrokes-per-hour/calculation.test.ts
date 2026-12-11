@@ -5,6 +5,7 @@
 
 import assert from 'node:assert/strict';
 import {
+  buildExplanation,
   convertTypingSpeed,
   formatSpeed,
   roundN,
@@ -16,6 +17,7 @@ import {
   evaluateKeystrokesPerHour,
   validateKeystrokesPerHourInputs,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(a: number, b: number, eps = 1e-9): void {
   assert.ok(Math.abs(a - b) <= eps, `${a} ≉ ${b}`);
@@ -173,5 +175,20 @@ nearly(convertTypingSpeed(60, 'wpm', 6).kph, 21600);
 }
 
 assert.equal(roundN(8000 / 300, 2), 26.67);
+
+{
+  const result = convertTypingSpeed(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.source,
+    WORKED_EXAMPLE.inputs.keystrokesPerWord,
+  );
+  assert.equal(result.wpm, WORKED_EXAMPLE.outputs.wpm);
+  assert.equal(result.kpm, WORKED_EXAMPLE.outputs.kpm);
+  assert.equal(result.kph, WORKED_EXAMPLE.outputs.kph);
+  assert.equal(
+    buildExplanation(result, WORKED_EXAMPLE.inputs.keystrokesPerWord),
+    WORKED_EXAMPLE.outputs.explanation,
+  );
+}
 
 console.log('keystrokes-per-hour calculation.test.ts: ok');

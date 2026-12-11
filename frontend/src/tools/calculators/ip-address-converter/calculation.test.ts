@@ -14,6 +14,7 @@ import {
   ipv4ToOctal,
   validateIPv4,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('IPv4 conversions', () => {
   const octets = validateIPv4('192.168.0.1')!;
@@ -100,3 +101,16 @@ describe('convertAddress IPv4', () => {
     }
   });
 });
+
+{
+  const octets = validateIPv4(WORKED_EXAMPLE.inputs.ipv4);
+  assert.ok(octets);
+  assert.deepEqual([...octets], [...WORKED_EXAMPLE.outputs.octets]);
+  const r = buildIpv4Results(octets);
+  assert.equal(r.dotted, WORKED_EXAMPLE.outputs.dotted);
+  assert.equal(r.binary, WORKED_EXAMPLE.outputs.binary);
+  assert.equal(r.hexDotted, WORKED_EXAMPLE.outputs.hexDotted);
+  assert.equal(r.hexContinuous, WORKED_EXAMPLE.outputs.hexContinuous);
+  assert.equal(r.decimal, WORKED_EXAMPLE.outputs.decimal);
+  assert.equal(r.octalDotted, WORKED_EXAMPLE.outputs.octalDotted);
+}

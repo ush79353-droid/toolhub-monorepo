@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateMarginAndSalesTax } from './calculation';
 import { validateMarginAndSalesTaxInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approxEqual(actual: number, expected: number, eps = 1e-9): void {
   assert.ok(
@@ -80,6 +81,20 @@ function approxEqual(actual: number, expected: number, eps = 1e-9): void {
   assert.equal(v.isValid, false);
   assert.ok(v.errors.cost);
   assert.ok(v.errors.salesTaxPercent);
+}
+
+{
+  const example = calculateMarginAndSalesTax({
+    cost: WORKED_EXAMPLE.inputs.cost,
+    markupPercent: WORKED_EXAMPLE.inputs.markupPercent,
+    salesTaxPercent: WORKED_EXAMPLE.inputs.salesTaxPercent,
+  });
+  assert.ok(example);
+  assert.equal(example.netPrice, WORKED_EXAMPLE.outputs.netPrice);
+  assert.equal(example.profit, WORKED_EXAMPLE.outputs.profit);
+  assert.equal(example.marginPercent, WORKED_EXAMPLE.outputs.marginPercent);
+  assert.equal(example.grossPrice, WORKED_EXAMPLE.outputs.grossPrice);
+  assert.equal(example.salesTaxAmount, WORKED_EXAMPLE.outputs.salesTaxAmount);
 }
 
 console.log('margin-and-sales-tax calculation.test.ts: ok');

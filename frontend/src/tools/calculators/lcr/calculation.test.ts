@@ -13,6 +13,7 @@ import {
   createHqlaHelperExampleInput,
 } from './types';
 import { validateLcrInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('LCR formula', () => {
   it('1.75M / 1.5M → 116.67%', () => {
@@ -107,3 +108,12 @@ describe('validateLcrInput', () => {
     );
   });
 });
+
+{
+  const example = calculateLiquidityCoverageRatio(
+    WORKED_EXAMPLE.inputs.highQualityLiquidAssets,
+    WORKED_EXAMPLE.inputs.netCashOutflows30Days,
+  );
+  assert.ok(example != null);
+  assert.ok(Math.abs(example! - WORKED_EXAMPLE.outputs.lcrPercent) < 1e-6);
+}

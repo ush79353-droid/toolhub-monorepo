@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateResolutions } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   assert.equal(calculateGoalDifference(0, 3600, 'increase'), 3600);
@@ -138,4 +139,29 @@ import { evaluateResolutions } from './validation';
   assert.ok(weightBad.errors.targetValue);
 }
 
+{
+  const example = generateResolutionsResult(WORKED_EXAMPLE.inputs);
+  assert.equal(example.goalDifference, WORKED_EXAMPLE.outputs.goalDifference);
+  assert.equal(example.remainingAmount, WORKED_EXAMPLE.outputs.remainingAmount);
+  assert.equal(example.remainingDays, WORKED_EXAMPLE.outputs.remainingDays);
+  assert.ok(
+    Math.abs(example.remainingWeeks - WORKED_EXAMPLE.outputs.remainingWeeks) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.remainingMonths - WORKED_EXAMPLE.outputs.remainingMonths) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(example.dailyTarget - WORKED_EXAMPLE.outputs.dailyTarget) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.weeklyTarget - WORKED_EXAMPLE.outputs.weeklyTarget) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.monthlyTarget - WORKED_EXAMPLE.outputs.monthlyTarget) < 1e-6,
+  );
+  assert.equal(example.progressPercent, WORKED_EXAMPLE.outputs.progressPercent);
+}
+
 console.log('new-years-resolutions calculation.test.ts: ok');
+

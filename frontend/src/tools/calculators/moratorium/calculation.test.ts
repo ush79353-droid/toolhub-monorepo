@@ -15,6 +15,7 @@ import {
   type MoratoriumInput,
 } from './types';
 import { validateMoratoriumInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number | null | undefined, expected: number, tol = 0.05) {
   assert.ok(actual != null, `expected ${expected}, got null`);
@@ -162,5 +163,26 @@ describe('Moratorium Calculator engine', () => {
     const r = calculateMoratoriumFromInput(input)!;
     approx(r.balanceAfterMoratorium, r.balanceAtMoratoriumStart, 0.05);
     assert.ok(r.paidMoratoriumInterest > 0);
+  });
+
+  it('worked example matches engine', () => {
+    const example = calculateMoratoriumFromInput({ ...WORKED_EXAMPLE.inputs });
+    assert.ok(example);
+    assert.ok(Math.abs(example.originalEMI - WORKED_EXAMPLE.outputs.originalEMI) < 1e-6);
+    assert.ok(Math.abs(example.revisedEMI - WORKED_EXAMPLE.outputs.revisedEMI) < 1e-6);
+    assert.equal(example.balanceAtMoratoriumStart, WORKED_EXAMPLE.outputs.balanceAtMoratoriumStart);
+    assert.ok(Math.abs(example.balanceAfterMoratorium - WORKED_EXAMPLE.outputs.balanceAfterMoratorium) < 1e-6);
+    assert.ok(Math.abs(example.accruedMoratoriumInterest - WORKED_EXAMPLE.outputs.accruedMoratoriumInterest) < 1e-6);
+    assert.ok(Math.abs(example.capitalizedInterest - WORKED_EXAMPLE.outputs.capitalizedInterest) < 1e-6);
+    assert.ok(Math.abs(example.additionalInterestCost - WORKED_EXAMPLE.outputs.additionalInterestCost) < 1e-6);
+    assert.equal(example.originalMaturityDate, WORKED_EXAMPLE.outputs.originalMaturityDate);
+    assert.equal(example.revisedMaturityDate, WORKED_EXAMPLE.outputs.revisedMaturityDate);
+    assert.equal(example.originalRemainingPayments, WORKED_EXAMPLE.outputs.originalRemainingPayments);
+    assert.equal(example.revisedRemainingPayments, WORKED_EXAMPLE.outputs.revisedRemainingPayments);
+    assert.equal(example.moratoriumMonths, WORKED_EXAMPLE.outputs.moratoriumMonths);
+    assert.equal(example.formattedOriginalEMI, WORKED_EXAMPLE.outputs.formattedOriginalEMI);
+    assert.equal(example.formattedRevisedEMI, WORKED_EXAMPLE.outputs.formattedRevisedEMI);
+    assert.equal(example.formattedBalanceAfter, WORKED_EXAMPLE.outputs.formattedBalanceAfter);
+    assert.equal(example.formattedAdditionalCost, WORKED_EXAMPLE.outputs.formattedAdditionalCost);
   });
 });

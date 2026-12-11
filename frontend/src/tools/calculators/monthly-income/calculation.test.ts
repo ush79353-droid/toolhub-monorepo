@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateMonthlyIncome, formatMonthlyIncomeMoney } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const r = calculateMonthlyIncome({
@@ -40,4 +41,15 @@ assert.equal(
   null
 );
 assert.equal(formatMonthlyIncomeMoney(86_666.66666666667, 'PKR'), '86,666.67');
+
+{
+  const example = calculateMonthlyIncome(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example.hourly, WORKED_EXAMPLE.outputs.hourly);
+  assert.equal(example.daily, WORKED_EXAMPLE.outputs.daily);
+  assert.equal(example.weekly, WORKED_EXAMPLE.outputs.weekly);
+  assert.equal(example.yearly, WORKED_EXAMPLE.outputs.yearly);
+  assert.ok(Math.abs(example.monthly - WORKED_EXAMPLE.outputs.monthly) < 1e-6);
+}
+
 console.log('calculation.test.ts: ok');

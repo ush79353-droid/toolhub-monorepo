@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { METERS_PER_MILE } from './types';
 import { parseOptionalNumber, validateMeterToMile } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -44,5 +45,15 @@ assert.equal(milesToMeters(0.5), 804.672);
 assert.equal(parseOptionalNumber(''), null);
 assert.ok(!validateMeterToMile({ source: 'meters', meters: -1, miles: null }).isValid);
 assert.ok(!validateMeterToMile({ source: 'meters', meters: null, miles: null }).isValid);
+
+const example = calculateMeterToMile({
+  source: WORKED_EXAMPLE.inputs.source,
+  meters: WORKED_EXAMPLE.inputs.meters,
+  miles: WORKED_EXAMPLE.inputs.miles,
+});
+assert.equal(example.source, WORKED_EXAMPLE.outputs.source);
+assert.equal(example.meters, WORKED_EXAMPLE.outputs.meters);
+assert.ok(Math.abs(example.miles - WORKED_EXAMPLE.outputs.miles) < 1e-6);
+assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
 
 console.log('meter-to-mile calculation.test.ts: ok');

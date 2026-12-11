@@ -13,6 +13,7 @@ import {
   convertWeightDisplay,
   validateOsteoporosisRiskInput,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('OST formula', () => {
   it('OST = 0.2 × (weightKg − ageYears)', () => {
@@ -143,3 +144,12 @@ describe('Osteoporosis risk validation', () => {
     assert.equal(weightToKg(150, 'lb'), 150 * 0.45359237);
   });
 });
+
+{
+  const example = calculateOsteoporosisRisk(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.ok(Math.abs(example.ostScore - WORKED_EXAMPLE.outputs.ostScore) < 1e-6);
+  assert.equal(example.formattedOstScore, WORKED_EXAMPLE.outputs.formattedOstScore);
+  assert.equal(example.femaleRiskBand, WORKED_EXAMPLE.outputs.femaleRiskBand);
+  assert.equal(example.riskBandLabel, WORKED_EXAMPLE.outputs.riskBandLabel);
+}

@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { evaluateMinecraftCircle } from './validation';
 import { createEmptyInput, MAX_DIAMETER } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('filled and outlined circles', () => {
   it('diameter 1 is a single block', () => {
@@ -103,3 +104,14 @@ describe('validation', () => {
     assert.ok(evaluateMinecraftCircle(b).errors.thickness);
   });
 });
+
+{
+  const example = generateMinecraftCircle(
+    WORKED_EXAMPLE.inputs.diameter,
+    WORKED_EXAMPLE.inputs.thickness
+  );
+  assert.equal(example.width, WORKED_EXAMPLE.outputs.width);
+  assert.equal(example.height, WORKED_EXAMPLE.outputs.height);
+  assert.equal(example.blockCount, WORKED_EXAMPLE.outputs.blockCount);
+  assert.equal(example.summaryText, WORKED_EXAMPLE.outputs.summaryText);
+}

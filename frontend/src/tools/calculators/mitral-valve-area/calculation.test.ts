@@ -1,7 +1,9 @@
 /**
  * Mitral Valve Area — assert-based engine check.
  */
+import nodeAssert from 'node:assert/strict';
 import {
+  calculateMitralValveArea,
   lvotAreaCm2,
   mvaContinuityCm2,
   mvaFromDtMs,
@@ -12,6 +14,7 @@ import {
 } from './calculation';
 import { createExampleInput } from './types';
 import { validateMitralValveAreaInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -63,6 +66,26 @@ assert(HATLE_CONSTANT_MS === 220, 'Hatle 220');
     mitralVtiValue: '',
   });
   assert(!v.isValid && v.result == null, 'blank inactive');
+}
+
+{
+  const example = calculateMitralValveArea(
+    WORKED_EXAMPLE.inputs.method,
+    WORKED_EXAMPLE.inputs.areaUnit,
+    {
+      diameterCm: WORKED_EXAMPLE.inputs.diameterCm,
+      lvotVtiCm: WORKED_EXAMPLE.inputs.lvotVtiCm,
+      mitralVtiCm: WORKED_EXAMPLE.inputs.mitralVtiCm,
+    },
+  );
+  nodeAssert.ok(example);
+  nodeAssert.ok(Math.abs(example.mvaCm2 - WORKED_EXAMPLE.outputs.mvaCm2) < 1e-6);
+  nodeAssert.ok(Math.abs(example.mvaDisplay - WORKED_EXAMPLE.outputs.mvaDisplay) < 1e-6);
+  nodeAssert.equal(example.formattedMva, WORKED_EXAMPLE.outputs.formattedMva);
+  nodeAssert.ok(example.lvotAreaCm2 != null);
+  nodeAssert.ok(Math.abs(example.lvotAreaCm2 - WORKED_EXAMPLE.outputs.lvotAreaCm2) < 1e-6);
+  nodeAssert.equal(example.formattedLvotArea, WORKED_EXAMPLE.outputs.formattedLvotArea);
+  nodeAssert.equal(example.method, WORKED_EXAMPLE.outputs.method);
 }
 
 console.log('mitral-valve-area calculation.test.ts: ok');

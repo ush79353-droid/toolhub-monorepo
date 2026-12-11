@@ -9,6 +9,7 @@ import {
   mathematicalParity,
 } from './calculation';
 import { evaluateParity } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('parity-calculator', () => {
   it('mathematics even/odd fixtures', () => {
@@ -101,5 +102,18 @@ describe('parity-calculator', () => {
       value: 7n,
     });
     assert.equal(r.statusLabel, 'Odd');
+  });
+
+  it('worked example locks mathematics parity of 10', () => {
+    const example = calculateMathematicsParity({
+      numberBase: WORKED_EXAMPLE.inputs.numberBase,
+      raw: WORKED_EXAMPLE.inputs.raw,
+      value: BigInt(WORKED_EXAMPLE.inputs.value),
+    });
+    assert.equal(example.parityType, WORKED_EXAMPLE.outputs.parityType);
+    assert.equal(example.remainder, WORKED_EXAMPLE.outputs.remainder);
+    assert.equal(example.parity, WORKED_EXAMPLE.outputs.parity);
+    assert.equal(example.statusLabel, WORKED_EXAMPLE.outputs.statusLabel);
+    assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
   });
 });

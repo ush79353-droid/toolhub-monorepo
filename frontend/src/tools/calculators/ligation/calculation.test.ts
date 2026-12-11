@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateLigation } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('ligation', () => {
   it('insert mass at 3:1', () => {
@@ -23,5 +24,10 @@ describe('ligation', () => {
         ratio: 3,
       }),
     );
+  });
+
+  it('worked example locked to WORKED_EXAMPLE', () => {
+    const r = calculateLigation(WORKED_EXAMPLE.inputs);
+    assert.equal(r.insertMassNg, WORKED_EXAMPLE.outputs.insertMassNg);
   });
 });

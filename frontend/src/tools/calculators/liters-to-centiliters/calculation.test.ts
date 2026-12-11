@@ -17,6 +17,7 @@ import {
   MILLILITERS_PER_LITER,
 } from './types';
 import { validateLitersToCentiliters } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-12): void {
   assert.ok(Math.abs(actual - expected) < eps, `expected ${expected}, got ${actual}`);
@@ -107,6 +108,13 @@ for (const [liters, centiliters] of cases) {
   const neg = validateLitersToCentiliters({ source: 'liters', liters: -1, centiliters: null });
   assert.equal(neg.isValid, false);
   assert.ok(neg.errors.liters);
+}
+
+{
+  const example = calculateLitersToCentiliters({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(example.liters, WORKED_EXAMPLE.outputs.liters);
+  assert.equal(example.centiliters, WORKED_EXAMPLE.outputs.centiliters);
 }
 
 console.log('liters-to-centiliters calculation.test.ts: ok');

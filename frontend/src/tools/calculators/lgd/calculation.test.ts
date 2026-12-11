@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createExampleInput, type LgdInput } from './types';
 import { validateLgdInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(patch: Partial<LgdInput> = {}): LgdInput {
   return { ...createExampleInput(), ...patch };
@@ -134,3 +135,19 @@ describe('LGD validation', () => {
     assert.equal(b.recoveryRate, 0.6);
   });
 });
+
+{
+  const example = calculateLGD(
+    WORKED_EXAMPLE.inputs.exposureAtDefault,
+    WORKED_EXAMPLE.inputs.recoveryRate,
+  );
+  assert.ok(example);
+  assert.ok(
+    Math.abs(example.lossSeverity - WORKED_EXAMPLE.outputs.lossSeverity) < 1e-6,
+  );
+  assert.equal(example.recoveryAmount, WORKED_EXAMPLE.outputs.recoveryAmount);
+  assert.equal(
+    example.lossGivenDefault,
+    WORKED_EXAMPLE.outputs.lossGivenDefault,
+  );
+}

@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateLunarAge } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('lunar-age', () => {
   it('simplified Chinese age +1 / +2', () => {
@@ -90,3 +91,13 @@ describe('lunar-age', () => {
     assert.match(ev.errors.birthDate ?? '', /future/i);
   });
 });
+
+assert.equal(
+  calculateChineseAgeFromCurrentAge(
+    WORKED_EXAMPLE.inputs.currentAge,
+    WORKED_EXAMPLE.inputs.chineseNewYearOccurred,
+  ),
+  WORKED_EXAMPLE.outputs.chineseAge,
+);
+
+console.log('lunar-age calculation.test.ts: ok');

@@ -8,6 +8,7 @@ import {
   numberToMillion,
   parseDecimalString,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertPlain(
   value: NonNullable<ReturnType<typeof parseDecimalString>>,
@@ -118,5 +119,17 @@ for (const raw of ['1', '0.5', '2.5', '0.000001', '-2.5', '12.345678']) {
 }
 
 assert.equal(parseDecimalString('abc'), null);
+
+{
+  const example = buildResult(parseDecimalString(WORKED_EXAMPLE.inputs.numberRaw)!);
+  assert.equal(example.numberDisplay, WORKED_EXAMPLE.outputs.numberDisplay);
+  assert.equal(example.numberGrouped, WORKED_EXAMPLE.outputs.numberGrouped);
+  assert.equal(example.millionDisplay, WORKED_EXAMPLE.outputs.millionDisplay);
+  assert.equal(
+    example.scientificNotation,
+    WORKED_EXAMPLE.outputs.scientificNotation,
+  );
+  assert.equal(example.scientificE, WORKED_EXAMPLE.outputs.scientificE);
+}
 
 console.log('number-to-million calculation.test.ts: ok');

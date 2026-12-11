@@ -29,6 +29,7 @@ import {
   evaluateHouseCleaning,
   validateHouseCleaningInput,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -284,6 +285,42 @@ assert(approx(convertCleaningArea(1, 'sqyd', 'sqft'), 9), 'conv sqyd');
   ];
   const { result } = evaluateHouseCleaning(input);
   assert(result != null && approx(result.breakdown.finalCost, 225), 'rooms mode');
+}
+
+{
+  const input = createEmptyInput();
+  input.mode = WORKED_EXAMPLE.inputs.mode;
+  input.hourlyRate = WORKED_EXAMPLE.inputs.hourlyRate;
+  input.hours = WORKED_EXAMPLE.inputs.hours;
+  input.cleaners = WORKED_EXAMPLE.inputs.cleaners;
+  input.rateType = WORKED_EXAMPLE.inputs.rateType;
+  input.serviceSurchargeType = 'none';
+  input.extras = [
+    createExtra({
+      name: 'Windows',
+      quantity: String(WORKED_EXAMPLE.inputs.extrasQuantity),
+      unitPrice: String(WORKED_EXAMPLE.inputs.extrasUnitPrice),
+    }),
+  ];
+  input.suppliesIncluded = false;
+  input.materialsCost = WORKED_EXAMPLE.inputs.materialsCost;
+  input.equipmentCost = '0';
+  input.travelFee = WORKED_EXAMPLE.inputs.travelFee;
+  input.parkingFee = '0';
+  input.serviceCallFee = '0';
+  input.otherFees = '0';
+  input.minimumBooking = '0';
+  input.discountType = WORKED_EXAMPLE.inputs.discountType;
+  input.discountValue = WORKED_EXAMPLE.inputs.discountValue;
+  input.taxPercent = WORKED_EXAMPLE.inputs.taxPercent;
+  const bd = calculateTotalCleaningCost(input);
+  assert(approx(bd.baseCost, WORKED_EXAMPLE.outputs.baseCost), 'WE base');
+  assert(approx(bd.extrasCost, WORKED_EXAMPLE.outputs.extrasCost), 'WE extras');
+  assert(approx(bd.suppliesCost, WORKED_EXAMPLE.outputs.suppliesCost), 'WE supplies');
+  assert(approx(bd.additionalFees, WORKED_EXAMPLE.outputs.additionalFees), 'WE fees');
+  assert(approx(bd.subtotal, WORKED_EXAMPLE.outputs.subtotal), 'WE subtotal');
+  assert(approx(bd.discountAmount, WORKED_EXAMPLE.outputs.discountAmount), 'WE discount');
+  assert(approx(bd.finalCost, WORKED_EXAMPLE.outputs.finalCost), 'WE final');
 }
 
 console.log('house-cleaning-cost calculation.test.ts: ok');

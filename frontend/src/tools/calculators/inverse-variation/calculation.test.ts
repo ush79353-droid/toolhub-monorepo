@@ -12,6 +12,7 @@ import {
   solveInverseVariation,
   verifyInverseVariation,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('inverse-variation', () => {
   it('computes y, x, and k', () => {
@@ -65,3 +66,6 @@ describe('inverse-variation', () => {
     assert.ok(g.right.every((p) => p.x > 0));
   });
 });
+
+const workedY = calculateY(WORKED_EXAMPLE.inputs.k, WORKED_EXAMPLE.inputs.x);
+assert.equal(workedY, WORKED_EXAMPLE.outputs.y);

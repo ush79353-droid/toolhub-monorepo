@@ -5,7 +5,8 @@ import {
   calculateJunctionBox,
   straightPullMin,
 } from './calculation';
-import { createDefaultInput } from './types';
+import { createDefaultInput, type JunctionBoxInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Junction box NEC 314.28', () => {
   it('straight 2½ in → 20 in', () => {
@@ -47,5 +48,21 @@ describe('Junction box NEC 314.28', () => {
     });
     assert.equal(result.minLengthIn, 28);
     assert.equal(result.minHeightIn, 16);
+  });
+
+  it('worked example locked outputs', () => {
+    const input = JSON.parse(
+      JSON.stringify(WORKED_EXAMPLE.inputs),
+    ) as JunctionBoxInput;
+    const example = calculateJunctionBox(input);
+    assert.equal(example.minLengthIn, WORKED_EXAMPLE.outputs.minLengthIn);
+    assert.equal(example.minHeightIn, WORKED_EXAMPLE.outputs.minHeightIn);
+    assert.ok(
+      Math.abs(example.minLengthMm - WORKED_EXAMPLE.outputs.minLengthMm) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(example.minHeightMm - WORKED_EXAMPLE.outputs.minHeightMm) < 1e-6,
+    );
+    assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
   });
 });

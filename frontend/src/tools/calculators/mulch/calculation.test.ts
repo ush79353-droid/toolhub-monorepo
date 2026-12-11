@@ -10,6 +10,7 @@ import {
   createDefaultInput,
   type MulchInput,
 } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 import {
   convertArea,
   depthToMeters,
@@ -145,6 +146,24 @@ function base(partial: Partial<MulchInput> = {}): MulchInput {
 {
   const r = calculateMulch(base({ price: '0' }));
   almost(r.cost!, 0);
+}
+
+{
+  const r = calculateMulch(
+    base({
+      mode: WORKED_EXAMPLE.inputs.mode,
+      totalArea: WORKED_EXAMPLE.inputs.totalArea,
+      totalAreaUnit: WORKED_EXAMPLE.inputs.totalAreaUnit,
+      depth: WORKED_EXAMPLE.inputs.depth,
+      depthUnit: WORKED_EXAMPLE.inputs.depthUnit,
+    }),
+  );
+  assert.equal(r.areaM2, WORKED_EXAMPLE.outputs.areaM2);
+  assert.ok(Math.abs(r.depthM - WORKED_EXAMPLE.outputs.depthM) < 1e-6);
+  assert.ok(Math.abs(r.volumeM3 - WORKED_EXAMPLE.outputs.volumeM3) < 1e-6);
+  assert.ok(Math.abs(r.volumeYd3 - WORKED_EXAMPLE.outputs.volumeYd3) < 1e-6);
+  assert.equal(r.volumeL, WORKED_EXAMPLE.outputs.volumeL);
+  assert.equal(r.primaryValue, WORKED_EXAMPLE.outputs.primaryValue);
 }
 
 console.log('mulch calculation.test.ts: ok');

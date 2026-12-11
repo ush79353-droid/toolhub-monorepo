@@ -13,6 +13,7 @@ import {
   toVolts,
 } from './calculation';
 import { parseSignedInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, digits = 8): void {
   const eps = 10 ** -digits;
@@ -106,5 +107,13 @@ assert.match(
   }),
   /V = E \/ Q/,
 );
+
+{
+  const voltageV = calculateVoltage(
+    WORKED_EXAMPLE.inputs.energyJ,
+    WORKED_EXAMPLE.inputs.chargeC,
+  );
+  assert.equal(voltageV, WORKED_EXAMPLE.outputs.voltageV);
+}
 
 console.log('joules-to-volts calculation.test.ts: ok');

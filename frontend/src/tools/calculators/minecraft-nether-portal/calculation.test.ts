@@ -4,9 +4,11 @@ import {
   convertHorizontalDistance,
   convertNetherToOverworld,
   convertOverworldToNether,
+  generateCoordinateResult,
 } from './calculation';
 import { evaluateNetherPortal } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('coordinate conversion', () => {
   it('OW 800,70,-400 → Nether 100,70,-50', () => {
@@ -88,3 +90,16 @@ describe('validation', () => {
     assert.ok(evaluateNetherPortal(input).errors.x);
   });
 });
+
+{
+  const example = generateCoordinateResult(
+    WORKED_EXAMPLE.inputs.x,
+    WORKED_EXAMPLE.inputs.y,
+    WORKED_EXAMPLE.inputs.z,
+    WORKED_EXAMPLE.inputs.direction
+  );
+  assert.equal(example.destination!.x, WORKED_EXAMPLE.outputs.destinationX);
+  assert.equal(example.destination!.y, WORKED_EXAMPLE.outputs.destinationY);
+  assert.equal(example.destination!.z, WORKED_EXAMPLE.outputs.destinationZ);
+  assert.equal(example.summaryText, WORKED_EXAMPLE.outputs.summaryText);
+}

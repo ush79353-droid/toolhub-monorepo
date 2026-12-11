@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateOmega3ForDogs } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('omega-3 for dogs', () => {
   it('10 kg NRC 30 → 30 × 10^0.75', () => {
@@ -33,3 +34,14 @@ describe('omega-3 for dogs', () => {
     );
   });
 });
+
+{
+  const example = calculateOmega3ForDogs({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(
+    Math.abs(
+      example.metabolicWeightKg075 - WORKED_EXAMPLE.outputs.metabolicWeightKg075,
+    ) < 1e-6,
+  );
+  assert.equal(example.doseMgPerKg075, WORKED_EXAMPLE.outputs.doseMgPerKg075);
+  assert.ok(Math.abs(example.totalDoseMg - WORKED_EXAMPLE.outputs.totalDoseMg) < 1e-6);
+}

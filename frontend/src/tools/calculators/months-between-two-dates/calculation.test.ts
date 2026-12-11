@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateMonthsBetweenTwoDates } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('months-between-two-dates-calculator', () => {
   it('Jan 1 → Jun 1 2022 = 5 complete months', () => {
@@ -134,3 +135,23 @@ describe('months-between-two-dates-calculator', () => {
     assert.equal(result, null);
   });
 });
+
+{
+  const example = calculateMonthsBetweenTwoDates(
+    WORKED_EXAMPLE.inputs.fromIso,
+    WORKED_EXAMPLE.inputs.toIso,
+    WORKED_EXAMPLE.inputs.includeEndDate,
+  );
+  assert.equal(example.totalMonths, WORKED_EXAMPLE.outputs.totalMonths);
+  assert.equal(example.completeMonths, WORKED_EXAMPLE.outputs.completeMonths);
+  assert.equal(example.remainingDays, WORKED_EXAMPLE.outputs.remainingDays);
+  assert.equal(example.referenceMonthDays, WORKED_EXAMPLE.outputs.referenceMonthDays);
+  assert.equal(example.fractionalMonths, WORKED_EXAMPLE.outputs.fractionalMonths);
+  assert.equal(example.includeEndDate, WORKED_EXAMPLE.outputs.includeEndDate);
+  assert.equal(example.effectiveToIso, WORKED_EXAMPLE.outputs.effectiveToIso);
+  assert.equal(example.fromDateIso, WORKED_EXAMPLE.outputs.fromDateIso);
+  assert.equal(example.toDateIso, WORKED_EXAMPLE.outputs.toDateIso);
+  assert.equal(example.fromLabel, WORKED_EXAMPLE.outputs.fromLabel);
+  assert.equal(example.toLabel, WORKED_EXAMPLE.outputs.toLabel);
+  assert.equal(example.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+}

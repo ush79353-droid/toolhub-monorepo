@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateMeetingCost, validateMeetingCostInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(a: number, b: number, eps = 1e-9): void {
   assert.ok(Math.abs(a - b) <= eps, `${a} ≉ ${b}`);
@@ -149,6 +150,14 @@ nearly(liveLaborCost(300, 1800), 150);
   const { result } = evaluateMeetingCost(input);
   assert.ok(result);
   nearly(result!.additionalCost, 90);
+}
+
+{
+  const laborCost = calculateMeetingLaborCost(
+    [...WORKED_EXAMPLE.inputs.hourlyRates],
+    WORKED_EXAMPLE.inputs.durationMinutes,
+  );
+  assert.ok(Math.abs(laborCost - WORKED_EXAMPLE.outputs.laborCost) < 1e-6);
 }
 
 console.log('meeting-cost calculation.test.ts: ok');

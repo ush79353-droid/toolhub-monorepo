@@ -11,6 +11,7 @@ import { calculateFederalIncomeTax } from './tax/federal';
 import { calculateStateIncomeTax, getStateTaxKind } from './tax/state';
 import { validateMegaMillionsPayoutInput } from './validation';
 import { createBlankInput, createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('mega millions lump sum', () => {
   it('applies payout percentage to advertised jackpot', () => {
@@ -194,3 +195,57 @@ describe('validation', () => {
     assert.equal(ok.result!.grossLumpSum, 104_520_000);
   });
 });
+
+{
+  const example = calculateMegaMillionsPayout(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example.grossLumpSum, WORKED_EXAMPLE.outputs.grossLumpSum);
+  assert.equal(
+    example.lumpSum.grossPayout,
+    WORKED_EXAMPLE.outputs.lumpSumGrossPayout,
+  );
+  assert.ok(
+    Math.abs(
+      example.lumpSum.federalTax - WORKED_EXAMPLE.outputs.lumpSumFederalTax,
+    ) < 1e-6,
+  );
+  assert.equal(
+    example.lumpSum.stateTax,
+    WORKED_EXAMPLE.outputs.lumpSumStateTax,
+  );
+  assert.ok(
+    Math.abs(
+      example.lumpSum.totalTax - WORKED_EXAMPLE.outputs.lumpSumTotalTax,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.lumpSum.netPayout - WORKED_EXAMPLE.outputs.lumpSumNetPayout,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.annuityFirstPayment -
+        WORKED_EXAMPLE.outputs.annuityFirstPayment,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.annuityLastPayment - WORKED_EXAMPLE.outputs.annuityLastPayment,
+    ) < 1e-6,
+  );
+  assert.equal(
+    example.annuity.grossPayout,
+    WORKED_EXAMPLE.outputs.annuityGrossPayout,
+  );
+  assert.ok(
+    Math.abs(
+      example.annuity.federalTax - WORKED_EXAMPLE.outputs.annuityFederalTax,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.annuity.netPayout - WORKED_EXAMPLE.outputs.annuityNetPayout,
+    ) < 1e-6,
+  );
+}

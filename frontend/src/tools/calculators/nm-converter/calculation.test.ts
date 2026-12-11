@@ -6,6 +6,7 @@ import {
   toMeters,
 } from './calculation';
 import { metersFromField, parseLengthInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -45,5 +46,14 @@ assert.ok(parseLengthInput('abc').value === null);
 assert.match(shareResultText(1e-7), /nm Converter/);
 assert.ok(formatLength(1e-9).includes('e') || formatLength(1e-9) === '0.000000001');
 assert.ok(formatLength(convertLength(1, 'nm', 'm')) !== '0');
+
+{
+  const worked = convertLength(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.from,
+    WORKED_EXAMPLE.inputs.to,
+  );
+  assert.ok(Math.abs(worked - WORKED_EXAMPLE.outputs.result) < 1e-6);
+}
 
 console.log('nm-converter calculation.test.ts: ok');

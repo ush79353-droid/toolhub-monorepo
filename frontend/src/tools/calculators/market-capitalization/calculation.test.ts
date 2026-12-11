@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateMarketCapitalizationInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null | undefined, expected: number, eps = 1e-6) {
   assert.ok(actual != null, `expected ~${expected}, got ${actual}`);
@@ -139,3 +140,13 @@ describe('validateMarketCapitalizationInput', () => {
     assert.match(v.errors.outstandingShares ?? '', /whole number/i);
   });
 });
+
+const worked = calculateMarketCapitalization({
+  sharePrice: WORKED_EXAMPLE.inputs.sharePrice,
+  outstandingShares: WORKED_EXAMPLE.inputs.outstandingShares,
+});
+assert.ok(worked);
+assert.equal(
+  worked.marketCapitalization,
+  WORKED_EXAMPLE.outputs.marketCapitalization
+);

@@ -11,6 +11,7 @@ import {
   normalizeName,
 } from './calculation';
 import { evaluateLove, resetLoveCalculator } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(normalizeName('  Ada   Lovelace  '), 'ada lovelace');
 assert.equal(normalizeName(''), '');
@@ -72,6 +73,14 @@ assert.deepEqual(resetLoveCalculator(), { name1: '', name2: '' });
   const s = calculateLoveScore('José', 'Sofía');
   assert.equal(s, calculateLoveScore('Sofía', 'José'));
   assert.ok(s >= 0 && s <= 100);
+}
+
+{
+  const example = calculateLoveScore(
+    WORKED_EXAMPLE.inputs.name1,
+    WORKED_EXAMPLE.inputs.name2,
+  );
+  assert.equal(example, WORKED_EXAMPLE.outputs.score);
 }
 
 console.log('love calculation.test.ts: ok');

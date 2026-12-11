@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { KATHA_REGIONS, SQUARE_METERS_PER_SQUARE_FOOT, getKathaRegion } from './types';
 import { parseOptionalNumber, validateKathaToSqft } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -136,5 +137,24 @@ assert.ok(
     m2: null,
   }).isValid,
 );
+
+{
+  const worked = calculateKathaToSqft({
+    source: WORKED_EXAMPLE.inputs.source,
+    regionId: WORKED_EXAMPLE.inputs.regionId,
+    katha: WORKED_EXAMPLE.inputs.katha,
+    ft2: WORKED_EXAMPLE.inputs.ft2,
+    m2: WORKED_EXAMPLE.inputs.m2,
+  });
+  assert.equal(worked.regionName, WORKED_EXAMPLE.outputs.regionName);
+  assert.equal(worked.squareFeetPerKatha, WORKED_EXAMPLE.outputs.squareFeetPerKatha);
+  assert.ok(
+    Math.abs(worked.squareMetersPerKatha - WORKED_EXAMPLE.outputs.squareMetersPerKatha) < 1e-6,
+  );
+  assert.equal(worked.katha, WORKED_EXAMPLE.outputs.katha);
+  assert.equal(worked.ft2, WORKED_EXAMPLE.outputs.ft2);
+  assert.ok(Math.abs(worked.m2 - WORKED_EXAMPLE.outputs.m2) < 1e-6);
+  assert.equal(worked.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('katha-to-sqft calculation.test.ts: ok');

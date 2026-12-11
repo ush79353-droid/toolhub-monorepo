@@ -3,6 +3,7 @@
  * Run: npx tsx src/tools/calculators/karvonen-formula/calculation.test.ts
  */
 
+import assertStrict from 'node:assert/strict';
 import {
   calculateKarvonen,
   foxMaximumHr,
@@ -12,6 +13,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateKarvonenInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -78,5 +80,31 @@ assert(overIntensity.result === null, 'intensity >100 blocks');
 
 assert(formatBpm(144) === '144', 'format int');
 assert(formatBpm(144.25) === '144.3', 'format one decimal');
+
+const worked = calculateKarvonen({
+  restingHrText: WORKED_EXAMPLE.inputs.restingHrText,
+  knowMaxHr: WORKED_EXAMPLE.inputs.knowMaxHr,
+  maximumHrText: WORKED_EXAMPLE.inputs.maximumHrText,
+  ageText: WORKED_EXAMPLE.inputs.ageText,
+  intensityText: WORKED_EXAMPLE.inputs.intensityText,
+});
+assertStrict.equal(worked.targetHrBpm, WORKED_EXAMPLE.outputs.targetHrBpm);
+assertStrict.equal(
+  worked.heartRateReserveBpm,
+  WORKED_EXAMPLE.outputs.heartRateReserveBpm,
+);
+assertStrict.equal(worked.maximumHrBpm, WORKED_EXAMPLE.outputs.maximumHrBpm);
+assertStrict.equal(
+  worked.formattedTargetHr,
+  WORKED_EXAMPLE.outputs.formattedTargetHr,
+);
+assertStrict.equal(
+  worked.formattedReserve,
+  WORKED_EXAMPLE.outputs.formattedReserve,
+);
+assertStrict.equal(
+  worked.formattedMaximumHr,
+  WORKED_EXAMPLE.outputs.formattedMaximumHr,
+);
 
 console.log('karvonen-formula calculation.test.ts: ok');

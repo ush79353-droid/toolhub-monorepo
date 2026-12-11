@@ -8,6 +8,7 @@ import {
   formatQuadratic,
   multiplyBinomials,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('multiplying-binomials', () => {
   it('expands classic FOIL examples', () => {
@@ -32,3 +33,19 @@ describe('multiplying-binomials', () => {
     assert.equal(formatQuadratic(1, 0, -4), 'x² − 4');
   });
 });
+
+{
+  const r = multiplyBinomials(
+    WORKED_EXAMPLE.inputs.a1,
+    WORKED_EXAMPLE.inputs.b1,
+    WORKED_EXAMPLE.inputs.a2,
+    WORKED_EXAMPLE.inputs.b2,
+  );
+  assert.equal(r.c1, WORKED_EXAMPLE.outputs.c1);
+  assert.equal(r.c2, WORKED_EXAMPLE.outputs.c2);
+  assert.equal(r.c3, WORKED_EXAMPLE.outputs.c3);
+  assert.equal(r.polynomial, WORKED_EXAMPLE.outputs.polynomial);
+  assert.equal(r.productDisplay, WORKED_EXAMPLE.outputs.productDisplay);
+}
+
+console.log('multiplying-binomials calculation.test.ts: ok');

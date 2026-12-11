@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateLbsToPsi, psfToPsi, psiToPsf, shareResultText } from './calculation';
 import { SQUARE_INCHES_PER_SQUARE_FOOT } from './types';
 import { parseOptionalNumber, validateLbsToPsi } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, digits = 9): void {
   const eps = 10 ** -digits;
@@ -30,5 +31,13 @@ assert.equal(parseOptionalNumber(''), null);
 assert.equal(parseOptionalNumber('12.'), null);
 assert.ok(Number.isNaN(parseOptionalNumber('abc')!));
 assert.ok(validateLbsToPsi({ source: 'psf', psf: -10, psi: null }).isValid);
+
+{
+  const example = calculateLbsToPsi(WORKED_EXAMPLE.inputs);
+  assert.equal(example.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(example.psf, WORKED_EXAMPLE.outputs.psf);
+  assert.equal(example.psi, WORKED_EXAMPLE.outputs.psi);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('lbs-to-psi calculation.test.ts: ok');

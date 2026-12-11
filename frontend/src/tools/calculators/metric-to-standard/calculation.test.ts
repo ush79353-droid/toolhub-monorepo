@@ -12,6 +12,7 @@ import {
   convertVolume,
 } from './units';
 import { baseFromField, parseMetricInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 8): void {
   const eps = 10 ** -digits;
@@ -65,5 +66,22 @@ assert.ok(parseMetricInput('1.').incomplete);
 assert.ok(!baseFromField(-1, 'length', 'm').ok);
 assert.match(shareResultText('length', 1, 'm'), /Metric to Standard Converter/);
 assert.equal(formatMetricNumber(0), '0');
+
+{
+  const f = convertTemperature(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.from,
+    WORKED_EXAMPLE.inputs.toF,
+  );
+  const k = convertTemperature(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.from,
+    WORKED_EXAMPLE.inputs.toK,
+  );
+  assert.equal(f, WORKED_EXAMPLE.outputs.fahrenheit);
+  assert.ok(Math.abs(k - WORKED_EXAMPLE.outputs.kelvin) < 1e-6);
+  assert.equal(formatMetricNumber(f), WORKED_EXAMPLE.outputs.displayF);
+  assert.equal(formatMetricNumber(k), WORKED_EXAMPLE.outputs.displayK);
+}
 
 console.log('metric-to-standard calculation.test.ts: ok');

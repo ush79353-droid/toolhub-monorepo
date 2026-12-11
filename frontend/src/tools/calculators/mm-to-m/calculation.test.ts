@@ -7,6 +7,7 @@ import {
   millimetersToMeters,
   shareResultText,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(MM_PER_METER, 1000);
 
@@ -44,5 +45,16 @@ assert.match(
   shareResultText(calculateMmToM({ source: 'mm', mm: 2500, m: null })),
   /\/tools\/mm-to-m-conversion/,
 );
+
+{
+  const worked = calculateMmToM({
+    source: WORKED_EXAMPLE.inputs.source,
+    mm: WORKED_EXAMPLE.inputs.mm,
+    m: WORKED_EXAMPLE.inputs.m,
+  });
+  assert.equal(worked.mm, WORKED_EXAMPLE.outputs.mm);
+  assert.ok(Math.abs(worked.m - WORKED_EXAMPLE.outputs.m) < 1e-6);
+  assert.equal(worked.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('mm-to-m calculation.test.ts: ok');

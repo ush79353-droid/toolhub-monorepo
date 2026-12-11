@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateNpv } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Example: 10%, 10,000 initial, 4,000 × 3 years → NPV ≈ −52.59
 const example = calculateNpv({
@@ -44,5 +45,20 @@ assert.equal(
   }),
   null
 );
+
+{
+  const example = calculateNpv(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.ok(Math.abs(example.npv - WORKED_EXAMPLE.outputs.npv) < 1e-6);
+  assert.ok(
+    Math.abs(example.expectedCashFlows - WORKED_EXAMPLE.outputs.expectedCashFlows) < 1e-6,
+  );
+  assert.equal(example.npvDisplay, WORKED_EXAMPLE.outputs.npvDisplay);
+  assert.equal(
+    example.expectedCashFlowsDisplay,
+    WORKED_EXAMPLE.outputs.expectedCashFlowsDisplay,
+  );
+  assert.equal(example.yearsUsed, WORKED_EXAMPLE.outputs.yearsUsed);
+}
 
 console.log('npv/calculation.test.ts: ok');

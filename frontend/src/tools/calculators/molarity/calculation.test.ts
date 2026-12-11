@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { evaluateMolarity } from './validation';
 import { createBlankInput, createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(a: number, b: number, eps = 1e-9) {
   assert.ok(Math.abs(a - b) <= eps, `${a} ≈ ${b}`);
@@ -165,6 +166,30 @@ function nearly(a: number, b: number, eps = 1e-9) {
   });
   assert.equal(d.ok, true);
   if (d.ok) assert.equal(d.calculated, 'concentration');
+}
+
+{
+  const example = calculateMolarity({
+    calculated: WORKED_EXAMPLE.inputs.calculated,
+    known: [...WORKED_EXAMPLE.inputs.known],
+    mass: WORKED_EXAMPLE.inputs.mass,
+    massUnit: WORKED_EXAMPLE.inputs.massUnit,
+    molecularWeight: WORKED_EXAMPLE.inputs.molecularWeight,
+    molecularWeightUnit: WORKED_EXAMPLE.inputs.molecularWeightUnit,
+    volume: WORKED_EXAMPLE.inputs.volume,
+    volumeUnit: WORKED_EXAMPLE.inputs.volumeUnit,
+    concentrationUnit: WORKED_EXAMPLE.inputs.concentrationUnit,
+  });
+  assert.ok(
+    Math.abs(example.base.concentrationM - WORKED_EXAMPLE.outputs.concentrationM) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.display.concentration - WORKED_EXAMPLE.outputs.displayConcentration) < 1e-6,
+  );
+  assert.equal(example.formulaUsed, WORKED_EXAMPLE.outputs.formulaUsed);
+  assert.equal(example.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+  assert.equal(example.primaryUnit, WORKED_EXAMPLE.outputs.primaryUnit);
+  assert.equal(example.summaryText, WORKED_EXAMPLE.outputs.summaryText);
 }
 
 console.log('molarity calculation.test.ts: ok');

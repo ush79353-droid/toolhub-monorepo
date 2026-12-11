@@ -2,6 +2,7 @@
  * Identity + article framing self-check.
  * Run: npx tsx src/tools/calculators/is-bmi-pregnancy-weight-indicator/calculation.test.ts
  */
+import assertStrict from 'node:assert/strict';
 import { calculatePregnancyWeightGain as canonical } from '../pregnancy-weight-gain/calculation';
 import { createExampleInput } from '../pregnancy-weight-gain/types';
 import {
@@ -10,6 +11,7 @@ import {
   shareIsBmiPregnancyWeightIndicatorText,
 } from './calculation';
 import { validatePregnancyWeightGainInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -36,5 +38,24 @@ const share = shareIsBmiPregnancyWeightIndicatorText(
 assert(!share.includes('165'), 'share omits height');
 assert(!share.includes('60'), 'share omits weight');
 assert(share.includes('is-bmi-body-mass-index'), 'share has slug');
+
+{
+  const worked = calculatePregnancyWeightGain({
+    ...createExampleInput(),
+    ...WORKED_EXAMPLE.inputs,
+  });
+  assertStrict.ok(worked);
+  assertStrict.ok(Math.abs(worked.bmi - WORKED_EXAMPLE.outputs.bmi) < 1e-6);
+  assertStrict.equal(worked.formattedBmi, WORKED_EXAMPLE.outputs.formattedBmi);
+  assertStrict.equal(worked.bmiCategory, WORKED_EXAMPLE.outputs.bmiCategory);
+  assertStrict.ok(Math.abs(worked.minGainKg - WORKED_EXAMPLE.outputs.minGainKg) < 1e-6);
+  assertStrict.ok(Math.abs(worked.maxGainKg - WORKED_EXAMPLE.outputs.maxGainKg) < 1e-6);
+  assertStrict.ok(Math.abs(worked.minWeightKg - WORKED_EXAMPLE.outputs.minWeightKg) < 1e-6);
+  assertStrict.ok(Math.abs(worked.maxWeightKg - WORKED_EXAMPLE.outputs.maxWeightKg) < 1e-6);
+  assertStrict.equal(worked.formattedMinGain, WORKED_EXAMPLE.outputs.formattedMinGain);
+  assertStrict.equal(worked.formattedMaxGain, WORKED_EXAMPLE.outputs.formattedMaxGain);
+  assertStrict.equal(worked.formattedMinWeight, WORKED_EXAMPLE.outputs.formattedMinWeight);
+  assertStrict.equal(worked.formattedMaxWeight, WORKED_EXAMPLE.outputs.formattedMaxWeight);
+}
 
 console.log('is-bmi-pregnancy-weight-indicator calculation.test.ts: ok');

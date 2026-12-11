@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluatePalindromeDate } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('palindrome-date-finder', () => {
   it('detects basic palindromes and non-palindromes', () => {
@@ -210,3 +211,17 @@ describe('palindrome-date-finder', () => {
     assert.equal(ok.result?.endDate, '2021-12-31');
   });
 });
+
+{
+  const example = findPalindromeDates(
+    WORKED_EXAMPLE.inputs.startDate,
+    WORKED_EXAMPLE.inputs.endDate,
+    WORKED_EXAMPLE.inputs.dateFormat,
+    WORKED_EXAMPLE.inputs.yearFormat,
+  );
+  assert.equal(example.totalCount, WORKED_EXAMPLE.outputs.totalCount);
+  const hit = example.matches.find((m) => m.iso === WORKED_EXAMPLE.outputs.iso);
+  assert.ok(hit);
+  assert.equal(hit.formattedDate, WORKED_EXAMPLE.outputs.formattedDate);
+  assert.equal(hit.palindromeString, WORKED_EXAMPLE.outputs.palindromeString);
+}

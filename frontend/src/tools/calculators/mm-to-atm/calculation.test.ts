@@ -6,6 +6,7 @@ import {
   mmHgToAtm,
   shareResultText,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 12): void {
   const eps = 10 ** -digits;
@@ -46,5 +47,11 @@ assert.match(
   shareResultText(calculateMmToAtm({ source: 'mmHg', mmHg: 760, atm: null })),
   /\/tools\/mm-to-atm-converter/,
 );
+
+const worked = calculateMmToAtm({ ...WORKED_EXAMPLE.inputs });
+assert.equal(worked.source, WORKED_EXAMPLE.outputs.source);
+assert.equal(worked.mmHg, WORKED_EXAMPLE.outputs.mmHg);
+assert.ok(Math.abs(worked.atm - WORKED_EXAMPLE.outputs.atm) < 1e-6);
+assert.equal(worked.explanation, WORKED_EXAMPLE.outputs.explanation);
 
 console.log('mm-to-atm calculation.test.ts: ok');

@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateNumbersToWords, validateNumbersToWordsInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function words(
   raw: string,
@@ -116,6 +117,28 @@ assert.equal(
   const { result } = evaluateNumbersToWords(createEmptyInput());
   assert.ok(result);
   assert.match(result!.words, /million/);
+}
+
+{
+  const p = parseNumericInput(
+    WORKED_EXAMPLE.inputs.raw,
+    WORKED_EXAMPLE.inputs.numbering,
+  );
+  assert.equal(p.ok, true);
+  if (p.ok) {
+    const r = numberToWords(p.parsed, {
+      mode: WORKED_EXAMPLE.inputs.mode,
+      numbering: WORKED_EXAMPLE.inputs.numbering,
+      english: WORKED_EXAMPLE.inputs.english,
+      hyphenate: WORKED_EXAMPLE.inputs.hyphenate,
+      decimalMode: WORKED_EXAMPLE.inputs.decimalMode,
+      letterCase: WORKED_EXAMPLE.inputs.letterCase,
+      currency: WORKED_EXAMPLE.inputs.currency,
+      checkMinorStyle: WORKED_EXAMPLE.inputs.checkMinorStyle,
+    });
+    assert.equal(r.words, WORKED_EXAMPLE.outputs.words);
+    assert.equal(r.groupedDisplay, WORKED_EXAMPLE.outputs.groupedDisplay);
+  }
 }
 
 console.log('numbers-to-words calculation.test.ts: ok');

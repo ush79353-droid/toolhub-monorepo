@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { VITAMIN_B12_EXAMPLE_MCG_PER_ML } from './types';
 import { parseOptionalNumber, validateMcgToMl } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -114,5 +115,14 @@ assert.ok(
     densityUnit: 'gPerMl',
   }).isValid,
 );
+
+{
+  const example = calculateMcgToMl(WORKED_EXAMPLE.inputs);
+  assert.equal(example.massMcg, WORKED_EXAMPLE.outputs.massMcg);
+  assert.ok(Math.abs(example.volumeMl - WORKED_EXAMPLE.outputs.volumeMl) < 1e-6);
+  assert.equal(example.factorLabel, WORKED_EXAMPLE.outputs.factorLabel);
+  assert.equal(example.concentrationMcgPerMl, WORKED_EXAMPLE.outputs.concentrationMcgPerMl);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('mcg-to-ml calculation.test.ts: ok');

@@ -8,6 +8,7 @@ import {
   shareResultText,
 } from './calculation';
 import { validateKgCmToPsi } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 8): void {
   const eps = 10 ** -digits;
@@ -84,5 +85,12 @@ assert.ok(
 );
 
 assert.ok(formatPressure(kgfCm2ToPsi(1)).includes('14.223'));
+
+{
+  const example = calculateKgCmToPsi({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.kgfCm2, WORKED_EXAMPLE.outputs.kgfCm2);
+  assert.ok(Math.abs(example.psi - WORKED_EXAMPLE.outputs.psi) < 1e-6);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('kgcm-to-psi calculation.test.ts: ok');

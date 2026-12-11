@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
+  calculateMeld,
   capSodium,
   computeMeldNa,
   computeOriginalMeld,
@@ -8,6 +9,7 @@ import {
 } from './calculation';
 import { validateMeldInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('MELD math', () => {
   it('floors labs at 1 and caps creatinine at 4', () => {
@@ -48,3 +50,21 @@ describe('MELD validation', () => {
     assert.ok(v.errors.inr);
   });
 });
+
+{
+  const example = calculateMeld(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example.originalScore, WORKED_EXAMPLE.outputs.originalScore);
+  assert.ok(
+    Math.abs(
+      example.originalMortalityPct -
+        WORKED_EXAMPLE.outputs.originalMortalityPct,
+    ) < 1e-6,
+  );
+  assert.equal(example.meldNaScore, WORKED_EXAMPLE.outputs.meldNaScore);
+  assert.ok(
+    Math.abs(
+      example.meldNaMortalityPct - WORKED_EXAMPLE.outputs.meldNaMortalityPct,
+    ) < 1e-6,
+  );
+}

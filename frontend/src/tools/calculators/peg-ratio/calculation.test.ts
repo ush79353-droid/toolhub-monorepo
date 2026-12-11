@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validatePegRatioInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateEps', () => {
   it('15,500,000 / 1,000,000 → 15.50', () => {
@@ -150,3 +151,21 @@ describe('validatePegRatioInput', () => {
     assert.ok(v.errors.retentionRate);
   });
 });
+
+{
+  const pe = calculatePeRatio(
+    WORKED_EXAMPLE.inputs.pricePerShare,
+    WORKED_EXAMPLE.inputs.earningsPerShare,
+  );
+  const growth = calculateEarningsGrowthPercent(
+    WORKED_EXAMPLE.inputs.retentionRatePercent,
+    WORKED_EXAMPLE.inputs.returnOnEquityPercent,
+  );
+  assert.ok(pe);
+  assert.ok(growth != null);
+  assert.ok(Math.abs(pe! - WORKED_EXAMPLE.outputs.peRatio) < 1e-6);
+  assert.equal(growth, WORKED_EXAMPLE.outputs.earningsGrowthPercent);
+  const peg = calculatePegFromPeAndGrowth(pe!, growth!);
+  assert.ok(peg);
+  assert.ok(Math.abs(peg! - WORKED_EXAMPLE.outputs.pegRatio) < 1e-6);
+}

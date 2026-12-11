@@ -5,11 +5,13 @@ import {
   calculateStackingLayers,
   convertLength,
   generatePackageOrientations,
+  generatePalletResult,
   optimizePackagePlacement,
   calculateMaxPackagesByWeight,
 } from './calculation';
 import { evaluatePallet } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('fixture 1200×1000 / 150×200×200 → 200', () => {
   it('specified orientation yields 40×5=200', () => {
@@ -62,3 +64,26 @@ describe('conversions and weight', () => {
     assert.ok(errors.sideA);
   });
 });
+
+{
+  const example = generatePalletResult({
+    presetId: WORKED_EXAMPLE.inputs.presetId,
+    palletLengthM: WORKED_EXAMPLE.inputs.palletLengthM,
+    palletWidthM: WORKED_EXAMPLE.inputs.palletWidthM,
+    maxLoadHeightM: WORKED_EXAMPLE.inputs.maxLoadHeightM,
+    sideAM: WORKED_EXAMPLE.inputs.sideAM,
+    sideBM: WORKED_EXAMPLE.inputs.sideBM,
+    sideCM: WORKED_EXAMPLE.inputs.sideCM,
+    weightEnabled: WORKED_EXAMPLE.inputs.weightEnabled,
+    packageWeightKg: null,
+    palletTareKg: null,
+    maxLoadKg: null,
+  });
+  assert.equal(example.maxPackages, WORKED_EXAMPLE.outputs.maxPackages);
+  assert.equal(example.packagesPerLayer, WORKED_EXAMPLE.outputs.packagesPerLayer);
+  assert.equal(example.layers, WORKED_EXAMPLE.outputs.layers);
+  assert.equal(example.geometricPackages, WORKED_EXAMPLE.outputs.geometricPackages);
+  assert.equal(example.packingMethod, WORKED_EXAMPLE.outputs.packingMethod);
+  assert.equal(example.orientationLabel, WORKED_EXAMPLE.outputs.orientationLabel);
+  assert.equal(example.summaryText, WORKED_EXAMPLE.outputs.summaryText);
+}

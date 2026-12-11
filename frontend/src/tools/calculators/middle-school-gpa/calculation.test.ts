@@ -24,6 +24,7 @@ import {
   removeCourse,
   resetGPACalculator,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const custom = createDefaultCustomScale();
 
@@ -232,6 +233,13 @@ const custom = createDefaultCustomScale();
   });
   assert.ok(result);
   assert.match(result!.summaryText, /3\.40/);
+}
+
+{
+  const gpa = calculateUnweightedGPA(WORKED_EXAMPLE.inputs.gradePoints);
+  assert.ok(gpa);
+  assert.ok(Math.abs(gpa! - WORKED_EXAMPLE.outputs.unweightedGpa) < 1e-6);
+  assert.equal(formatGPAResult(gpa!), WORKED_EXAMPLE.outputs.display);
 }
 
 console.log('middle-school-gpa calculation.test.ts: all fixtures passed');

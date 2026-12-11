@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { findSubstance } from './substances';
 import { validateKgToMl } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 8): void {
   const eps = 10 ** -digits;
@@ -97,5 +98,14 @@ assert.ok(
 assert.throws(() => kgToMl(1, 0));
 assert.throws(() => mlToKg(-1, 1000));
 assert.ok(formatMeasure(kgToMl(1, 1030)).startsWith('970'));
+
+{
+  const example = calculateKgToMl({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.substanceName, WORKED_EXAMPLE.outputs.substanceName);
+  assert.equal(example.densityKgPerM3, WORKED_EXAMPLE.outputs.densityKgPerM3);
+  assert.equal(example.massKg, WORKED_EXAMPLE.outputs.massKg);
+  assert.ok(Math.abs(example.volumeMl - WORKED_EXAMPLE.outputs.volumeMl) < 1e-6);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('kg-to-ml calculation.test.ts: ok');

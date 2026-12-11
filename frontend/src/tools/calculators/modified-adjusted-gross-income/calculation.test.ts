@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateMagi, formatMagiMoney } from './calculation';
 import { validateMagiInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const out = calculateMagi({
@@ -85,6 +86,12 @@ import { createDefaultInput } from './types';
   const incomplete = validateMagiInput(createDefaultInput());
   assert.equal(incomplete.isValid, false);
   assert.equal(incomplete.result, null);
+}
+
+{
+  const example = calculateMagi({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example.magi, WORKED_EXAMPLE.outputs.magi);
 }
 
 console.log('modified-adjusted-gross-income calculation tests passed');

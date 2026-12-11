@@ -4,6 +4,7 @@ import {
   calculateLivestockFenceCost,
   wood8RequiredForType,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('livestock fence cost (Omni woven defaults)', () => {
   it('matches prompt example: 4×8″, 9×4″, 3 rolls, 156 staples', () => {
@@ -146,5 +147,16 @@ describe('livestock fence cost (Omni woven defaults)', () => {
         concreteUnitPrice: null,
       }),
     );
+  });
+
+  it('locks WORKED_EXAMPLE to engine output', () => {
+    const r = calculateLivestockFenceCost({ ...WORKED_EXAMPLE.inputs });
+    assert.equal(r.wood8Posts, WORKED_EXAMPLE.outputs.wood8Posts);
+    assert.equal(r.linePosts, WORKED_EXAMPLE.outputs.linePosts);
+    assert.equal(r.wovenRolls, WORKED_EXAMPLE.outputs.wovenRolls);
+    assert.equal(r.staplesOrClips, WORKED_EXAMPLE.outputs.staplesOrClips);
+    assert.equal(r.totalCost, WORKED_EXAMPLE.outputs.totalCost);
+    assert.equal(r.costPerMeter, WORKED_EXAMPLE.outputs.costPerMeter);
+    assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
   });
 });

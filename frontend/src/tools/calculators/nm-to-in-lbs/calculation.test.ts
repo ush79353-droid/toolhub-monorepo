@@ -14,6 +14,7 @@ import {
   NEWTONS_PER_LBF,
 } from './types';
 import { validateNmToInLbs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-9): void {
   assert.ok(
@@ -88,5 +89,16 @@ assertClose(0.01 * 100, 1); // N·cm → N·m round trip factor
 
 assert.equal(formatTorque(0), '0');
 assertClose(nmToInLbs(-10), -10 / NEWTON_METERS_PER_INCH_POUND);
+
+{
+  const worked = calculateNmToInLbs({
+    source: WORKED_EXAMPLE.inputs.source,
+    nm: WORKED_EXAMPLE.inputs.nm,
+    inlbf: WORKED_EXAMPLE.inputs.inlbf,
+  });
+  assert.equal(worked.nm, WORKED_EXAMPLE.outputs.nm);
+  assert.ok(Math.abs(worked.inlbf - WORKED_EXAMPLE.outputs.inlbf) < 1e-6);
+  assert.equal(formatTorque(worked.inlbf), WORKED_EXAMPLE.outputs.inlbfDisplay);
+}
 
 console.log('nm-to-in-lbs calculation.test.ts: ok');

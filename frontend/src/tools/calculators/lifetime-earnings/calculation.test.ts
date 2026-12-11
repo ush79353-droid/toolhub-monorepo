@@ -7,6 +7,7 @@ import {
   generateSalaryProjection,
 } from './calculation';
 import { validateLifetimeEarningsInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Test 1 — Working years
 assert.equal(calculateWorkingYearsLeft(25, 65), 40);
@@ -126,6 +127,25 @@ assert.equal(calculateLifetimeEarnings(100_000, 0, 40), 4_000_000);
       result!.lifetimeEarnings -
         100_000 * ((Math.pow(1.05, 40) - 1) / 0.05),
     ) < 0.01,
+  );
+}
+
+{
+  const example = calculateLifetimeEarningsResults(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(
+    example.workingYearsLeft,
+    WORKED_EXAMPLE.outputs.workingYearsLeft,
+  );
+  assert.ok(
+    Math.abs(
+      example.finalYearSalary - WORKED_EXAMPLE.outputs.finalYearSalary,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.lifetimeEarnings - WORKED_EXAMPLE.outputs.lifetimeEarnings,
+    ) < 1e-6,
   );
 }
 

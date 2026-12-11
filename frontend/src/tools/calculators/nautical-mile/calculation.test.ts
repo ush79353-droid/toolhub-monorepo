@@ -19,6 +19,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { validateNauticalMileInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Nautical Mile Calculator engine', () => {
   it('1 nmi = 1.852 km', () => {
@@ -170,5 +171,10 @@ describe('Nautical Mile Calculator engine', () => {
     });
     assert.equal(v.isValid, false);
     assert.ok(v.errors.speed);
+  });
+
+  it('worked example matches engine', () => {
+    const km = convertNauticalMilesToKilometers(WORKED_EXAMPLE.inputs.nauticalMiles);
+    assert.ok(Math.abs(km - WORKED_EXAMPLE.outputs.kilometers) < 1e-6);
   });
 });

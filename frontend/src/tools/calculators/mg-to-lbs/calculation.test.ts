@@ -8,6 +8,7 @@ import {
   shareResultText,
 } from './calculation';
 import { validateMgToLbs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 12): void {
   const eps = 10 ** -digits;
@@ -62,6 +63,18 @@ assert.ok(
     oneMgLbs.includes('00000220') || oneMgLbs.toLowerCase().includes('e-'),
     `tiny 1 mg display should stay visible, got ${oneMgLbs}`,
   );
+}
+
+{
+  const example = calculateMgToLbs({
+    source: WORKED_EXAMPLE.inputs.source,
+    milligrams: WORKED_EXAMPLE.inputs.milligrams,
+    pounds: null,
+  });
+  assert.equal(example.milligrams, WORKED_EXAMPLE.outputs.milligrams);
+  assert.ok(Math.abs(example.pounds - WORKED_EXAMPLE.outputs.pounds) < 1e-6);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+  assert.equal(formatMass(example.pounds), WORKED_EXAMPLE.outputs.displayPounds);
 }
 
 console.log('mg-to-lbs calculation.test.ts: ok');

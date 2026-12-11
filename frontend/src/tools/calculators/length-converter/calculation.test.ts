@@ -15,6 +15,7 @@ import {
   SPEED_OF_LIGHT_MPS,
 } from './types';
 import { lengthValueState, parseOptionalNumber } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-9): void {
   assert.ok(Math.abs(actual - expected) < eps, `expected ${expected}, got ${actual}`);
@@ -74,5 +75,14 @@ assert.equal(parseOptionalNumber('-5'), -5);
 assert.equal(lengthValueState(-1), 'ok');
 assert.equal(lengthValueState(null), 'blank');
 assert.equal(lengthValueState(Number.NaN), 'bad');
+
+{
+  const worked = convertLength(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.fromUnit,
+    WORKED_EXAMPLE.inputs.toUnit,
+  );
+  assert.ok(Math.abs(worked - WORKED_EXAMPLE.outputs.result) < 1e-6);
+}
 
 console.log('length-converter calculation.test.ts: ok');

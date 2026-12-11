@@ -16,6 +16,7 @@ import {
   WATER_DENSITY_G_PER_ML,
 } from './types';
 import { parseOptionalNumber, validateMgToTeaspoon } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 6): void {
   const eps = 10 ** -digits;
@@ -139,5 +140,23 @@ assert.equal(parseOptionalNumber(''), null);
 assert.equal(parseOptionalNumber('0.'), null);
 assert.equal(parseOptionalNumber('1.5'), 1.5);
 assert.notEqual(formatMeasure(milligramsToTeaspoons(1, 1.217, US_TEASPOON_ML)), '0');
+
+{
+  const example = calculateMgToTeaspoon({
+    source: WORKED_EXAMPLE.inputs.source,
+    substanceId: WORKED_EXAMPLE.inputs.substanceId,
+    densityValue: WORKED_EXAMPLE.inputs.densityValue,
+    densityUnit: WORKED_EXAMPLE.inputs.densityUnit,
+    teaspoonStandard: WORKED_EXAMPLE.inputs.teaspoonStandard,
+    milligrams: WORKED_EXAMPLE.inputs.milligrams,
+    teaspoons: null,
+  });
+  assert.equal(example.milligrams, WORKED_EXAMPLE.outputs.milligrams);
+  assert.ok(Math.abs(example.teaspoons - WORKED_EXAMPLE.outputs.teaspoons) < 1e-6);
+  assert.ok(Math.abs(example.densityGPerMl - WORKED_EXAMPLE.outputs.densityGPerMl) < 1e-6);
+  assert.ok(Math.abs(example.teaspoonMl - WORKED_EXAMPLE.outputs.teaspoonMl) < 1e-6);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+  assert.equal(formatMeasure(example.teaspoons), WORKED_EXAMPLE.outputs.displayTeaspoons);
+}
 
 console.log('mg-to-teaspoon calculation.test.ts: ok');

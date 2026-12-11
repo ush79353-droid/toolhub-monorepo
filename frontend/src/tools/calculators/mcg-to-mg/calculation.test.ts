@@ -15,6 +15,7 @@ import {
   NANOGRAMS_PER_MICROGRAM,
 } from './types';
 import { validateMcgToMg } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-12): void {
   assert.ok(Math.abs(actual - expected) < eps, `expected ${expected}, got ${actual}`);
@@ -116,6 +117,13 @@ for (const [mcg, mg] of cases) {
   assert.ok(summary.startsWith('mcg to mg Converter | Omega Calculators'));
   assert.ok(summary.includes('Micrograms: 250 mcg'));
   assert.ok(summary.includes('Result: 250 mcg = 0.25 mg'));
+}
+
+{
+  const example = calculateMcgToMg(WORKED_EXAMPLE.inputs);
+  assert.equal(example.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(example.mcg, WORKED_EXAMPLE.outputs.mcg);
+  assert.ok(Math.abs(example.mg - WORKED_EXAMPLE.outputs.mg) < 1e-6);
 }
 
 console.log('mcg-to-mg calculation.test.ts: ok');

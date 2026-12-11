@@ -7,6 +7,7 @@ import {
   shareResultText,
 } from './calculation';
 import { validateMpaToPsi } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 8): void {
   const eps = 10 ** -digits;
@@ -60,5 +61,17 @@ assert.ok(
 );
 
 assert.ok(formatPressure(mpaToPsi(1)).startsWith('145'));
+
+{
+  const result = calculateMpaToPsi({
+    source: WORKED_EXAMPLE.inputs.source,
+    MPa: WORKED_EXAMPLE.inputs.MPa,
+    psi: WORKED_EXAMPLE.inputs.psi,
+  });
+  assert.equal(result.MPa, WORKED_EXAMPLE.outputs.MPa);
+  assert.ok(Math.abs(result.psi - WORKED_EXAMPLE.outputs.psi) < 1e-6);
+  assert.equal(result.explanation, WORKED_EXAMPLE.outputs.explanation);
+  assert.equal(formatPressure(result.psi), WORKED_EXAMPLE.outputs.psiDisplay);
+}
 
 console.log('mpa-to-psi calculation.test.ts: ok');

@@ -9,6 +9,7 @@ import {
   validateIPv4,
   validateSubnetMask,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function calc(ip: string, cidr: number) {
   return calculateSubnetDetails(validateIPv4(ip)!, cidr);
@@ -91,3 +92,18 @@ describe('mask ↔ CIDR', () => {
     assert.equal(buildCidrReferenceTable().length, 33);
   });
 });
+
+{
+  const worked = calculateSubnetDetails(
+    validateIPv4(WORKED_EXAMPLE.inputs.ip)!,
+    WORKED_EXAMPLE.inputs.cidr,
+  );
+  assert.equal(worked.subnetMask, WORKED_EXAMPLE.outputs.subnetMask);
+  assert.equal(worked.wildcardMask, WORKED_EXAMPLE.outputs.wildcardMask);
+  assert.equal(worked.networkAddress, WORKED_EXAMPLE.outputs.networkAddress);
+  assert.equal(worked.broadcastAddress, WORKED_EXAMPLE.outputs.broadcastAddress);
+  assert.equal(worked.firstUsable, WORKED_EXAMPLE.outputs.firstUsable);
+  assert.equal(worked.lastUsable, WORKED_EXAMPLE.outputs.lastUsable);
+  assert.equal(worked.totalAddresses, WORKED_EXAMPLE.outputs.totalAddresses);
+  assert.equal(worked.usableHosts, WORKED_EXAMPLE.outputs.usableHosts);
+}

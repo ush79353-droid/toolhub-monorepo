@@ -8,6 +8,7 @@ import {
   shareResultText,
 } from './calculation';
 import { validateOuncesToMilliliters } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -84,5 +85,14 @@ assert.match(
   ),
   /\/tools\/ounces-to-milliliters-converter/,
 );
+
+{
+  const example = calculateOuncesToMilliliters({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(example.system, WORKED_EXAMPLE.outputs.system);
+  assert.equal(example.oz, WORKED_EXAMPLE.outputs.oz);
+  assert.equal(example.ml, WORKED_EXAMPLE.outputs.ml);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('ounces-to-milliliters calculation.test.ts: ok');

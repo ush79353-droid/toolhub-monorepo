@@ -1,6 +1,7 @@
 /**
  * Run: cd frontend && npx tsx src/tools/calculators/iv-flow-rate/calculation.test.ts
  */
+import assertStrict from 'node:assert/strict';
 import {
   calculateIvFlow,
   dropsPerMinute,
@@ -9,6 +10,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateIvFlowInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -40,6 +42,23 @@ function assert(cond: unknown, msg: string): asserts cond {
 {
   const v = validateIvFlowInput(createDefaultInput());
   assert(v.result != null && v.result.dropsPerMin == null, 'blank');
+}
+
+{
+  const worked = calculateIvFlow({ ...WORKED_EXAMPLE.inputs });
+  assertStrict.equal(worked.volumeMl, WORKED_EXAMPLE.outputs.volumeMl);
+  assertStrict.equal(worked.timeMin, WORKED_EXAMPLE.outputs.timeMin);
+  assertStrict.equal(worked.dropFactor, WORKED_EXAMPLE.outputs.dropFactor);
+  assertStrict.ok(
+    worked.dropsPerMin != null &&
+      Math.abs(worked.dropsPerMin - WORKED_EXAMPLE.outputs.dropsPerMin) < 1e-6,
+  );
+  assertStrict.ok(
+    worked.flowMlPerMin != null &&
+      Math.abs(worked.flowMlPerMin - WORKED_EXAMPLE.outputs.flowMlPerMin) < 1e-6,
+  );
+  assertStrict.equal(worked.formattedDrops, WORKED_EXAMPLE.outputs.formattedDrops);
+  assertStrict.equal(worked.formattedFlow, WORKED_EXAMPLE.outputs.formattedFlow);
 }
 
 console.log('iv-flow-rate calculation.test.ts: ok');

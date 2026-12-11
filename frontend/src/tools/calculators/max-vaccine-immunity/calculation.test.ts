@@ -5,6 +5,7 @@ import {
   formatIso,
   parseIsoDate,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const first = parseIsoDate('2021-01-01');
@@ -61,5 +62,24 @@ import {
 
 assert.equal(parseIsoDate('2020-02-30'), null);
 assert.ok(parseIsoDate('2020-02-29'));
+
+{
+  const first = parseIsoDate(WORKED_EXAMPLE.inputs.firstDose);
+  assert.ok(first);
+  const example = calculateMaxVaccineImmunity({
+    brand: WORKED_EXAMPLE.inputs.brand,
+    firstDose: first,
+    secondOnSchedule: WORKED_EXAMPLE.inputs.secondOnSchedule,
+    secondDose: WORKED_EXAMPLE.inputs.secondDose,
+  });
+  assert.equal(example.brand, WORKED_EXAMPLE.outputs.brand);
+  assert.equal(example.brandLabel, WORKED_EXAMPLE.outputs.brandLabel);
+  assert.equal(example.firstDoseIso, WORKED_EXAMPLE.outputs.firstDoseIso);
+  assert.equal(example.finalDoseIso, WORKED_EXAMPLE.outputs.finalDoseIso);
+  assert.equal(example.maxImmunityIso, WORKED_EXAMPLE.outputs.maxImmunityIso);
+  assert.equal(example.daysFromFirst, WORKED_EXAMPLE.outputs.daysFromFirst);
+  assert.equal(example.postFinalDoseDays, WORKED_EXAMPLE.outputs.postFinalDoseDays);
+  assert.equal(example.singleDose, WORKED_EXAMPLE.outputs.singleDose);
+}
 
 console.log('max-vaccine-immunity calculation.test.ts: ok');

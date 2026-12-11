@@ -8,6 +8,7 @@ import {
 import { createBlankInput, createEmptyInput } from './types';
 import { toMillimeters, convertDisplayedLength } from './units';
 import { evaluatePcbImpedance } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('pcb impedance', () => {
   it('TEST 1 — default microstrip near 50 Ω class', () => {
@@ -119,3 +120,14 @@ describe('pcb impedance', () => {
     assert.ok(r.z0Ohm != null && r.z0Ohm > 0);
   });
 });
+
+{
+  const example = convertPcbImpedance(WORKED_EXAMPLE.inputs);
+  assert.ok(!('error' in example));
+  assert.ok(Math.abs((example.z0Ohm ?? NaN) - WORKED_EXAMPLE.outputs.z0Ohm) < 1e-6);
+  assert.ok(Math.abs((example.eEff ?? NaN) - WORKED_EXAMPLE.outputs.eEff) < 1e-6);
+  assert.ok(Math.abs((example.weffMm ?? NaN) - WORKED_EXAMPLE.outputs.weffMm) < 1e-6);
+  assert.ok(Math.abs((example.whRatio ?? NaN) - WORKED_EXAMPLE.outputs.whRatio) < 1e-6);
+}
+
+console.log('pcb-impedance/calculation.test.ts: ok');

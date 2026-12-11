@@ -6,6 +6,7 @@ import {
   standardToMilitary,
 } from './calculation';
 import { parseMilitaryInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(militaryToStandard('0000'), '12:00 AM');
 assert.equal(militaryToStandard('0001'), '12:01 AM');
@@ -62,5 +63,12 @@ assert.equal(parseMilitaryInput('183').incomplete, true);
 assert.ok(parseMilitaryInput('1830').value);
 assert.ok(parseMilitaryInput('2400').error);
 assert.ok(parseMilitaryInput('2360').error);
+
+{
+  const example = convertFromMilitary(WORKED_EXAMPLE.inputs.militaryTime);
+  assert.equal(example.military, WORKED_EXAMPLE.outputs.military);
+  assert.equal(example.standard, WORKED_EXAMPLE.outputs.standard);
+  assert.equal(example.twentyFour, WORKED_EXAMPLE.outputs.twentyFour);
+}
 
 console.log('military-time calculation.test.ts: ok');

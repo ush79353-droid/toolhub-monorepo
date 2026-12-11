@@ -7,6 +7,7 @@ import {
   buildBreakdown,
 } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const r = calculatePaduaScore(createDefaultInput());
@@ -67,6 +68,13 @@ import { createDefaultInput, createExampleInput } from './types';
   });
   assert.equal(justUnder.totalScore, 3);
   assert.equal(justUnder.highRiskBand, false);
+}
+
+{
+  const example = calculatePaduaScore(WORKED_EXAMPLE.inputs);
+  assert.equal(example.totalScore, WORKED_EXAMPLE.outputs.totalScore);
+  assert.equal(example.formattedScore, WORKED_EXAMPLE.outputs.formattedScore);
+  assert.equal(example.highRiskBand, WORKED_EXAMPLE.outputs.highRiskBand);
 }
 
 console.log('padua-score calculation.test.ts: ok');

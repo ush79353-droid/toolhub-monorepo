@@ -2,6 +2,7 @@
  * Micronutrient Calculator — engine tests (run: npx tsx calculation.test.ts).
  */
 
+import assertEq from 'node:assert/strict';
 import {
   ageToYears,
   calculateMicronutrient,
@@ -15,6 +16,7 @@ import {
 } from './micronutrient-data';
 import { createDefaultInput, ELEMENT_OPTIONS, type MicronutrientInput } from './types';
 import { validateMicronutrientInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(`FAIL: ${msg}`);
@@ -255,5 +257,16 @@ assert(recommendationKindFor(ELEMENT_SPECS.find((s) => s.id === 'sodium')!, 'y9_
 
 assert(formatAmount(1000) === '1,000', 'format 1000');
 assert(formatAmount(0.27) === '0.27', 'format 0.27');
+
+{
+  const r = calculateMicronutrient(WORKED_EXAMPLE.inputs);
+  assertEq.equal(r.recommendationKind, WORKED_EXAMPLE.outputs.recommendationKind);
+  assertEq.equal(r.recommendationAmount, WORKED_EXAMPLE.outputs.recommendationAmount);
+  assertEq.equal(r.recommendationDisplay, WORKED_EXAMPLE.outputs.recommendationDisplay);
+  assertEq.equal(r.unit, WORKED_EXAMPLE.outputs.unit);
+  assertEq.equal(r.ulAmount, WORKED_EXAMPLE.outputs.ulAmount);
+  assertEq.equal(r.ulDisplay, WORKED_EXAMPLE.outputs.ulDisplay);
+  assertEq.equal(r.populationLabel, WORKED_EXAMPLE.outputs.populationLabel);
+}
 
 console.log('micronutrient calculation.test.ts: ok');

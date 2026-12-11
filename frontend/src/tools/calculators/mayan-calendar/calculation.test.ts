@@ -13,6 +13,7 @@ import {
 import { GMT_CORRELATION } from './types';
 import { evaluateMayanCalendar } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   // Famous 13.0.0.0.0 baktun completion
@@ -120,6 +121,27 @@ function modNextTz(n: number): number {
   const x = generateMayanResult('2000-01-01', 'gmt');
   const y = generateMayanResult('2000-01-01', 'gmt');
   assert.deepEqual(x, y);
+}
+
+{
+  const example = convertToMayanCalendar(
+    WORKED_EXAMPLE.inputs.year,
+    WORKED_EXAMPLE.inputs.month,
+    WORKED_EXAMPLE.inputs.day,
+    WORKED_EXAMPLE.inputs.correlationConstant,
+  );
+  assert.equal(example.gregorianIso, WORKED_EXAMPLE.outputs.gregorianIso);
+  assert.equal(example.gregorianLabel, WORKED_EXAMPLE.outputs.gregorianLabel);
+  assert.equal(example.correlationId, WORKED_EXAMPLE.outputs.correlationId);
+  assert.equal(example.correlationConstant, WORKED_EXAMPLE.outputs.correlationConstant);
+  assert.equal(example.correlationLabel, WORKED_EXAMPLE.outputs.correlationLabel);
+  assert.equal(example.julianDayNumber, WORKED_EXAMPLE.outputs.julianDayNumber);
+  assert.equal(example.longCountDays, WORKED_EXAMPLE.outputs.longCountDays);
+  assert.equal(example.longCount.notation, WORKED_EXAMPLE.outputs.longCountNotation);
+  assert.equal(example.tzolkin.label, WORKED_EXAMPLE.outputs.tzolkinLabel);
+  assert.equal(example.haab.label, WORKED_EXAMPLE.outputs.haabLabel);
+  assert.equal(example.calendarRound, WORKED_EXAMPLE.outputs.calendarRound);
+  assert.equal(example.calendarRoundPosition, WORKED_EXAMPLE.outputs.calendarRoundPosition);
 }
 
 console.log('mayan-calendar calculation.test.ts: ok');

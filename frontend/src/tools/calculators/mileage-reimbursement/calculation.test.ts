@@ -11,6 +11,7 @@ import {
 import { getMileageRates, OFFICIAL_MILEAGE_RATES } from './rates';
 import { createDefaultInput, KM_PER_MILE } from './types';
 import { validateMileageReimbursementInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(OFFICIAL_MILEAGE_RATES.length, 4);
 assert.equal(getMileageRates('2026-h1')?.business, 0.725);
@@ -89,6 +90,22 @@ assert.ok(
   });
   assert.equal(bad.isValid, false);
   assert.ok(bad.errors.businessDistance);
+}
+
+{
+  const example = calculateMileageReimbursement({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example.businessRatePerMile, WORKED_EXAMPLE.outputs.businessRatePerMile);
+  assert.equal(example.medicalRatePerMile, WORKED_EXAMPLE.outputs.medicalRatePerMile);
+  assert.equal(example.charityRatePerMile, WORKED_EXAMPLE.outputs.charityRatePerMile);
+  assert.equal(example.businessMiles, WORKED_EXAMPLE.outputs.businessMiles);
+  assert.equal(example.medicalMiles, WORKED_EXAMPLE.outputs.medicalMiles);
+  assert.equal(example.charityMiles, WORKED_EXAMPLE.outputs.charityMiles);
+  assert.ok(Math.abs(example.businessAmount - WORKED_EXAMPLE.outputs.businessAmount) < 1e-6);
+  assert.ok(Math.abs(example.medicalAmount - WORKED_EXAMPLE.outputs.medicalAmount) < 1e-6);
+  assert.ok(Math.abs(example.charityAmount - WORKED_EXAMPLE.outputs.charityAmount) < 1e-6);
+  assert.ok(Math.abs(example.totalDeduction - WORKED_EXAMPLE.outputs.totalDeduction) < 1e-6);
+  assert.equal(example.periodLabel, WORKED_EXAMPLE.outputs.periodLabel);
 }
 
 console.log('mileage-reimbursement calculation.test.ts: all assertions passed');

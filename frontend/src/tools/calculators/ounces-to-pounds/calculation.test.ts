@@ -12,6 +12,7 @@ import {
   shareResultText,
 } from './calculation';
 import { validateOuncesToPounds } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-12) {
   const scale = Math.max(1, Math.abs(expected));
@@ -81,5 +82,14 @@ assert.match(
   shareResultText(calculateOuncesToPounds({ source: 'oz', oz: 32, lb: null, kg: null })),
   /\/tools\/ounces-to-pounds-converter/,
 );
+
+{
+  const example = calculateOuncesToPounds({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(example.oz, WORKED_EXAMPLE.outputs.oz);
+  assert.equal(example.lb, WORKED_EXAMPLE.outputs.lb);
+  assertClose(example.kg, WORKED_EXAMPLE.outputs.kg);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('ounces-to-pounds calculation.test.ts: ok');

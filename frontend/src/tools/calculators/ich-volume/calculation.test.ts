@@ -2,13 +2,11 @@
  * ICH Volume — assert-based engine check.
  * Run: npx tsx src/tools/calculators/ich-volume/calculation.test.ts
  */
+import assert from 'node:assert/strict';
 import { calculateIchVolume, weightedSliceSum } from './calculation';
 import { validateIchVolumeInput } from './validation';
 import { createExampleInput } from './types';
-
-function assert(cond: unknown, msg: string): asserts cond {
-  if (!cond) throw new Error(msg);
-}
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const r = calculateIchVolume({
@@ -22,8 +20,8 @@ function assert(cond: unknown, msg: string): asserts cond {
     slicesLt25: null,
     usedWeightedSlices: false,
   });
-  assert(r.volumeMl === 30, `prompt fixture expected 30, got ${r.volumeMl}`);
-  assert(r.divisor === 2, 'ABC/2');
+  assert.equal(r.volumeMl, 30);
+  assert.equal(r.divisor, 2);
 }
 
 {
@@ -38,10 +36,10 @@ function assert(cond: unknown, msg: string): asserts cond {
     slicesLt25: null,
     usedWeightedSlices: false,
   });
-  assert(r.volumeMl === 20, `ABC/3 expected 20, got ${r.volumeMl}`);
+  assert.equal(r.volumeMl, 20);
 }
 
-assert(weightedSliceSum(3, 2, 1) === 4, '3+1+0=4');
+assert.equal(weightedSliceSum(3, 2, 1), 4);
 
 {
   const r = calculateIchVolume({
@@ -55,12 +53,12 @@ assert(weightedSliceSum(3, 2, 1) === 4, '3+1+0=4');
     slicesLt25: 0,
     usedWeightedSlices: true,
   });
-  assert(r.volumeMl === 30, 'weighted 10×1 same as simplified');
+  assert.equal(r.volumeMl, 30);
 }
 
 {
   const v = validateIchVolumeInput(createExampleInput());
-  assert(v.isValid && v.result?.volumeMl === 30, 'example validates to 30');
+  assert.ok(v.isValid && v.result?.volumeMl === 30);
 }
 
 {
@@ -71,7 +69,28 @@ assert(weightedSliceSum(3, 2, 1) === 4, '3+1+0=4');
     slicesLt25: '0',
     numberOfSlices: '9',
   });
-  assert(!v.isValid && v.errors.numberOfSlices, 'double-count mismatch');
+  assert.ok(!v.isValid && v.errors.numberOfSlices);
+}
+
+{
+  const example = calculateIchVolume({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.volumeMl, WORKED_EXAMPLE.outputs.volumeMl);
+  assert.equal(
+    example.formattedVolumeMl,
+    WORKED_EXAMPLE.outputs.formattedVolumeMl,
+  );
+  assert.ok(Math.abs(example.cCm - WORKED_EXAMPLE.outputs.cCm) < 1e-6);
+  assert.equal(
+    example.weightedSliceCount,
+    WORKED_EXAMPLE.outputs.weightedSliceCount,
+  );
+  assert.equal(
+    example.usedWeightedSlices,
+    WORKED_EXAMPLE.outputs.usedWeightedSlices,
+  );
+  assert.equal(example.divisor, WORKED_EXAMPLE.outputs.divisor);
+  assert.equal(example.formulaLabel, WORKED_EXAMPLE.outputs.formulaLabel);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
 }
 
 console.log('ich-volume calculation.test.ts: ok');

@@ -1,6 +1,7 @@
 /**
  * Run: npx tsx src/tools/calculators/maintain-pregnancy-weight/calculation.test.ts
  */
+import nodeAssert from 'node:assert/strict';
 import {
   calculateBmi,
   calculateMaintainPregnancyWeight,
@@ -9,6 +10,7 @@ import {
 } from './calculation';
 import { createEmptyInput, createExampleInput } from './types';
 import { validateMaintainPregnancyWeightInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -35,5 +37,44 @@ const mid = calculateMaintainPregnancyWeight({
 assert(mid != null && Math.abs(mid.minGainKg - 5.75) < 1e-9, 'half gain');
 
 assert(!validateMaintainPregnancyWeightInput(createEmptyInput()).isValid, 'empty');
+
+{
+  const example = calculateMaintainPregnancyWeight({
+    beforeOpen: true,
+    height: WORKED_EXAMPLE.inputs.height,
+    heightUnit: WORKED_EXAMPLE.inputs.heightUnit,
+    weight: WORKED_EXAMPLE.inputs.weight,
+    weightUnit: WORKED_EXAMPLE.inputs.weightUnit,
+    week: WORKED_EXAMPLE.inputs.week,
+    twins: WORKED_EXAMPLE.inputs.twins,
+  });
+  nodeAssert.ok(example);
+  nodeAssert.ok(Math.abs(example.bmi - WORKED_EXAMPLE.outputs.bmi) < 1e-6);
+  nodeAssert.equal(example.formattedBmi, WORKED_EXAMPLE.outputs.formattedBmi);
+  nodeAssert.equal(
+    example.bmiCategoryLabel,
+    WORKED_EXAMPLE.outputs.bmiCategoryLabel,
+  );
+  nodeAssert.equal(example.minGainKg, WORKED_EXAMPLE.outputs.minGainKg);
+  nodeAssert.equal(example.maxGainKg, WORKED_EXAMPLE.outputs.maxGainKg);
+  nodeAssert.equal(example.minWeightKg, WORKED_EXAMPLE.outputs.minWeightKg);
+  nodeAssert.equal(example.maxWeightKg, WORKED_EXAMPLE.outputs.maxWeightKg);
+  nodeAssert.equal(
+    example.formattedMinGain,
+    WORKED_EXAMPLE.outputs.formattedMinGain,
+  );
+  nodeAssert.equal(
+    example.formattedMaxGain,
+    WORKED_EXAMPLE.outputs.formattedMaxGain,
+  );
+  nodeAssert.equal(
+    example.formattedMinWeight,
+    WORKED_EXAMPLE.outputs.formattedMinWeight,
+  );
+  nodeAssert.equal(
+    example.formattedMaxWeight,
+    WORKED_EXAMPLE.outputs.formattedMaxWeight,
+  );
+}
 
 console.log('maintain-pregnancy-weight calculation.test.ts: all asserts passed');

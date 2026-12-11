@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateOpportunityCost } from './calculation';
 import { createDefaultInput } from './types';
 import { validateOpportunityCostInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const res = calculateOpportunityCost(100_000, 10, 1, 0, 20, 5, 'PKR');
@@ -9,7 +10,7 @@ import { validateOpportunityCostInput } from './validation';
   assert.equal(res.totalSavingsAfterTax, 108_000);
   assert.equal(res.realSavings, 102_857.14);
   assert.equal(res.opportunityCost, 2_857.14);
-  assert.equal(res.netReturn, 0.08);
+  assert.ok(Math.abs(res.netReturn - 0.08) < 1e-6);
 }
 
 {
@@ -45,6 +46,30 @@ import { validateOpportunityCostInput } from './validation';
   const incomplete = validateOpportunityCostInput(createDefaultInput());
   assert.equal(incomplete.isValid, false);
   assert.equal(incomplete.result, null);
+}
+
+{
+  const example = calculateOpportunityCost(
+    WORKED_EXAMPLE.inputs.moneyToSpend,
+    WORKED_EXAMPLE.inputs.annualReturnPercent,
+    WORKED_EXAMPLE.inputs.years,
+    WORKED_EXAMPLE.inputs.months,
+    WORKED_EXAMPLE.inputs.incomeTaxPercent,
+    WORKED_EXAMPLE.inputs.inflationPercent,
+    WORKED_EXAMPLE.inputs.currency,
+  );
+  assert.ok(example);
+  assert.ok(Math.abs(example.netReturn - WORKED_EXAMPLE.outputs.netReturn) < 1e-6);
+  assert.equal(
+    example.totalSavingsAfterTax,
+    WORKED_EXAMPLE.outputs.totalSavingsAfterTax,
+  );
+  assert.equal(example.realSavings, WORKED_EXAMPLE.outputs.realSavings);
+  assert.equal(example.opportunityCost, WORKED_EXAMPLE.outputs.opportunityCost);
+  assert.equal(
+    example.formattedOpportunityCost,
+    WORKED_EXAMPLE.outputs.formattedOpportunityCost,
+  );
 }
 
 console.log('opportunity-cost calculation.test ok');

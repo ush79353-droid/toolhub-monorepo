@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateMirrorText } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('mirror text', () => {
   it('TEST 1 — basic reverse', () => {
@@ -86,3 +87,18 @@ describe('mirror text', () => {
     );
   });
 });
+
+{
+  const example = convertMirrorText(
+    WORKED_EXAMPLE.inputs.text,
+    WORKED_EXAMPLE.inputs.mode,
+  );
+  assert.equal(example.mode, WORKED_EXAMPLE.outputs.mode);
+  assert.equal(example.output, WORKED_EXAMPLE.outputs.output);
+  assert.equal(example.inputGraphemes, WORKED_EXAMPLE.outputs.inputGraphemes);
+  assert.equal(example.outputGraphemes, WORKED_EXAMPLE.outputs.outputGraphemes);
+  assert.equal(example.wordCount, WORKED_EXAMPLE.outputs.wordCount);
+  assert.equal(example.unsupportedMapped, WORKED_EXAMPLE.outputs.unsupportedMapped);
+}
+
+console.log('mirror-text/calculation.test.ts: ok');

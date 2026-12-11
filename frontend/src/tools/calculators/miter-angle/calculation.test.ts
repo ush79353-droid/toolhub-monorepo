@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateMiterAngle } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('miter angle', () => {
   it('Omni FAQ 10 cm × 15 cm at 120° → α≈40.89 β≈79.11', () => {
@@ -34,3 +35,17 @@ describe('miter angle', () => {
     );
   });
 });
+
+{
+  const example = calculateMiterAngle({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.jointAngleDeg, WORKED_EXAMPLE.outputs.jointAngleDeg);
+  assert.equal(example.widthACm, WORKED_EXAMPLE.outputs.widthACm);
+  assert.equal(example.widthBCm, WORKED_EXAMPLE.outputs.widthBCm);
+  assert.ok(Math.abs(example.alphaDeg - WORKED_EXAMPLE.outputs.alphaDeg) < 1e-6);
+  assert.ok(Math.abs(example.betaDeg - WORKED_EXAMPLE.outputs.betaDeg) < 1e-6);
+  assert.ok(Math.abs(example.sawAlphaDeg - WORKED_EXAMPLE.outputs.sawAlphaDeg) < 1e-6);
+  assert.ok(Math.abs(example.sawBetaDeg - WORKED_EXAMPLE.outputs.sawBetaDeg) < 1e-6);
+  assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}
+
+console.log('miter-angle/calculation.test.ts: ok');

@@ -5,6 +5,7 @@ import {
   layerRUs,
   US_R_TO_RSI,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Insulation R-value', () => {
   it('Omni FAQ: 6 in dense-pack fiberglass → R-24 / RSI ~4.226', () => {
@@ -26,3 +27,16 @@ describe('Insulation R-value', () => {
     assert.equal(r.totalRUs, 0.4);
   });
 });
+
+const example = calculateInsulation(WORKED_EXAMPLE.inputs);
+assert.equal(example.totalThicknessIn, WORKED_EXAMPLE.outputs.totalThicknessIn);
+assert.ok(Math.abs(example.totalThicknessCm - WORKED_EXAMPLE.outputs.totalThicknessCm) < 1e-6);
+assert.equal(example.totalRUs, WORKED_EXAMPLE.outputs.totalRUs);
+assert.ok(Math.abs(example.totalRsi - WORKED_EXAMPLE.outputs.totalRsi) < 1e-6);
+assert.equal(example.displayThickness, WORKED_EXAMPLE.outputs.displayThickness);
+assert.equal(example.displayR, WORKED_EXAMPLE.outputs.displayR);
+assert.equal(example.thicknessUnit, WORKED_EXAMPLE.outputs.thicknessUnit);
+assert.equal(example.rLabel, WORKED_EXAMPLE.outputs.rLabel);
+assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+
+console.log('insulation/calculation.test.ts: ok');

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { calculateNihss, interpretNihss } from './calculation';
 import { createDefaultInput, type NihssInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(interpretNihss(0), 'No stroke symptoms (0)');
 assert.equal(interpretNihss(4), 'Minor stroke (1–4)');
@@ -50,5 +51,12 @@ assert.equal(calculateNihss(allMax)?.total, 42);
 
 const withUn: NihssInput = { ...allZero, armLeft: 'UN', dysarthria: 'UN' };
 assert.equal(calculateNihss(withUn)?.total, 0);
+
+{
+  const we = calculateNihss(WORKED_EXAMPLE.inputs);
+  assert.ok(we);
+  assert.equal(we.total, WORKED_EXAMPLE.outputs.total);
+  assert.equal(we.bandLabel, WORKED_EXAMPLE.outputs.bandLabel);
+}
 
 console.log('nih-stroke-scale calculation.test.ts: ok');

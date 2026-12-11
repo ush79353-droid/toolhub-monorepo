@@ -2,12 +2,14 @@
  * Melatonin dosage engine self-check
  * (run: npx tsx src/tools/calculators/melatonin-dosage/calculation.test.ts)
  */
+import assertEqual from 'node:assert/strict';
 import {
   CIRCADIN_MAX_DAYS,
   calculateMelatoninDosage,
   parseDurationDays,
 } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -111,5 +113,17 @@ assert(
   troubleCircadin!.unitLines.some((l) => l.includes('7 tablet')),
   '7 tablets for 7 days'
 );
+
+{
+  const example = calculateMelatoninDosage(WORKED_EXAMPLE.inputs);
+  assert(example != null, 'worked example result');
+  assertEqual.equal(example.channel, WORKED_EXAMPLE.outputs.channel);
+  assertEqual.equal(example.durationDays, WORKED_EXAMPLE.outputs.durationDays);
+  assertEqual.equal(example.headline, WORKED_EXAMPLE.outputs.headline);
+  assertEqual.equal(
+    example.unitLines[0],
+    WORKED_EXAMPLE.outputs.unitLine,
+  );
+}
 
 console.log('melatonin-dosage calculation.test.ts: ok');

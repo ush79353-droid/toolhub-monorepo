@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { evaluateMusicDuration } from './validation';
 import { createEmptyInput, type MusicDurationInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(partial: Partial<MusicDurationInput> = {}): MusicDurationInput {
   return { ...createEmptyInput(), ...partial };
@@ -150,6 +151,22 @@ function base(partial: Partial<MusicDurationInput> = {}): MusicDurationInput {
   const ev = evaluateMusicDuration(createEmptyInput());
   assert.ok(ev.result);
   assert.equal(ev.result!.totalSeconds, 200);
+}
+
+{
+  const r = calculateMusicDuration({
+    bpm: WORKED_EXAMPLE.inputs.bpm,
+    measures: WORKED_EXAMPLE.inputs.measures,
+    numerator: WORKED_EXAMPLE.inputs.numerator,
+    denominator: WORKED_EXAMPLE.inputs.denominator,
+    timeSignatureLabel: WORKED_EXAMPLE.inputs.timeSignatureLabel,
+    beatUnit: WORKED_EXAMPLE.inputs.beatUnit,
+  });
+  assert.equal(r.beatsPerMeasure, WORKED_EXAMPLE.outputs.beatsPerMeasure);
+  assert.equal(r.totalSeconds, WORKED_EXAMPLE.outputs.totalSeconds);
+  assert.equal(r.parts.phrase, WORKED_EXAMPLE.outputs.phrase);
+  assert.equal(r.parts.minutes, WORKED_EXAMPLE.outputs.minutes);
+  assert.equal(r.parts.seconds, WORKED_EXAMPLE.outputs.seconds);
 }
 
 console.log('music-duration calculation.test.ts: ok');

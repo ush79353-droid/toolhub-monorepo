@@ -12,6 +12,7 @@ import {
 } from './tax-parameters';
 import { validateNewYorkTaxInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(annualizeAgi(1000, 'month'), 12_000);
 assert.equal(annualizeAgi(1000, 'week'), 52_000);
@@ -110,5 +111,25 @@ assert.equal(validated.result?.federalTaxableIncome, 64_250);
 
 const blank = validateNewYorkTaxInput(createDefaultInput());
 assert.equal(blank.isValid, false);
+
+{
+  const we = calculateNewYorkTax(WORKED_EXAMPLE.inputs);
+  assert.ok(we);
+  assert.equal(we.federalTaxableIncome, WORKED_EXAMPLE.outputs.federalTaxableIncome);
+  assert.equal(we.newYorkTaxableIncome, WORKED_EXAMPLE.outputs.newYorkTaxableIncome);
+  assert.equal(we.federalIncomeTax, WORKED_EXAMPLE.outputs.federalIncomeTax);
+  assert.equal(we.newYorkStateTax, WORKED_EXAMPLE.outputs.newYorkStateTax);
+  assert.ok(
+    Math.abs(we.nycIncomeTax - WORKED_EXAMPLE.outputs.nycIncomeTax) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(we.totalIncomeTax - WORKED_EXAMPLE.outputs.totalIncomeTax) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      we.effectiveTaxRatePercent - WORKED_EXAMPLE.outputs.effectiveTaxRatePercent,
+    ) < 1e-6,
+  );
+}
 
 console.log('new-york-tax calculation.test.ts: all assertions passed');

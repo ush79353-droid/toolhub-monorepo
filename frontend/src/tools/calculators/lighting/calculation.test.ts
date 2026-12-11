@@ -3,6 +3,7 @@
  * Run: npx tsx src/tools/calculators/lighting/calculation.test.ts
  */
 
+import assertStrict from 'node:assert/strict';
 import {
   calculateAdjustedLampLumens,
   calculateAnnualElectricityCost,
@@ -26,6 +27,7 @@ import {
   evaluateLighting,
   validateLightingInputs,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -155,6 +157,16 @@ assert(!validateLightingInputs(createBlankInput()).ok, 'blank');
     result != null && approx(result.breakdown.estimatedLux, 240),
     `reverse ${result?.breakdown.estimatedLux}`
   );
+}
+
+{
+  const example = calculateRoomArea(
+    WORKED_EXAMPLE.inputs.length,
+    WORKED_EXAMPLE.inputs.width,
+    WORKED_EXAMPLE.inputs.lengthUnit,
+    WORKED_EXAMPLE.inputs.widthUnit,
+  );
+  assertStrict.equal(example, WORKED_EXAMPLE.outputs.areaM2);
 }
 
 console.log('lighting calculation.test.ts: ok');

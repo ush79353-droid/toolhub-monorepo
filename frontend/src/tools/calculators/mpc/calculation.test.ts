@@ -14,6 +14,7 @@ import {
   createExampleInput,
 } from './types';
 import { validateMpcInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('mpc math', () => {
   it('MPC 600/1000 = 0.6', () => {
@@ -109,3 +110,30 @@ describe('validateMpcInput', () => {
     assert.equal(v.result?.consumerSpending, 18_000 + 0.8 * 40_000);
   });
 });
+
+{
+  const mpc = calculateMPC(
+    WORKED_EXAMPLE.inputs.changeInConsumption,
+    WORKED_EXAMPLE.inputs.changeInDisposableIncome,
+  );
+  assert.equal(mpc, WORKED_EXAMPLE.outputs.mpc);
+  assert.equal(
+    calculateConsumption(
+      WORKED_EXAMPLE.inputs.autonomousConsumption,
+      mpc!,
+      WORKED_EXAMPLE.inputs.disposableIncome,
+    ),
+    WORKED_EXAMPLE.outputs.consumerSpending,
+  );
+  assert.equal(calculateMPS(mpc!), WORKED_EXAMPLE.outputs.mps);
+  assert.equal(
+    calculateSpendingMultiplier(mpc!),
+    WORKED_EXAMPLE.outputs.spendingMultiplier,
+  );
+  assert.equal(
+    calculateBreakEvenIncome(WORKED_EXAMPLE.inputs.autonomousConsumption, mpc!),
+    WORKED_EXAMPLE.outputs.breakEvenIncome,
+  );
+}
+
+console.log('mpc calculation.test.ts: ok');

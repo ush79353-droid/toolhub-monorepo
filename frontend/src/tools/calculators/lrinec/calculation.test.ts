@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { calculateLrinec } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Screenshot-like: CRP ≥150 only → 4, low risk
 {
@@ -50,5 +51,12 @@ assert.equal(
   }).totalScore,
   6,
 );
+
+{
+  const example = calculateLrinec(WORKED_EXAMPLE.inputs);
+  assert.equal(example.totalScore, WORKED_EXAMPLE.outputs.totalScore);
+  assert.equal(example.risk, WORKED_EXAMPLE.outputs.risk);
+  assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}
 
 console.log('lrinec calculation.test.ts: ok');

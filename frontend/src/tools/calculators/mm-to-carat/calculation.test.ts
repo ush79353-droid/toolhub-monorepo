@@ -13,6 +13,7 @@ import {
   SHAPE_COEFFICIENT,
 } from './types';
 import { evaluateMmToCarat } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('mm-to-carat-conversion', () => {
   it('reference round 6 × 2 → 0.4392 ct', () => {
@@ -93,3 +94,18 @@ describe('mm-to-carat-conversion', () => {
     assert.ok(e.errors.shapeCorrection);
   });
 });
+
+const worked = calculateMmToCarat({
+  shape: WORKED_EXAMPLE.inputs.shape,
+  diameterMm: WORKED_EXAMPLE.inputs.diameterMm,
+  lengthMm: WORKED_EXAMPLE.inputs.lengthMm,
+  widthMm: WORKED_EXAMPLE.inputs.widthMm,
+  depthMm: WORKED_EXAMPLE.inputs.depthMm,
+  girdle: WORKED_EXAMPLE.inputs.girdle,
+  shapeCorrection: WORKED_EXAMPLE.inputs.shapeCorrection,
+});
+assert.ok(Math.abs(worked.carats - WORKED_EXAMPLE.outputs.carats) < 1e-6);
+assert.ok(Math.abs(worked.grams - WORKED_EXAMPLE.outputs.grams) < 1e-6);
+assert.ok(Math.abs(worked.milligrams - WORKED_EXAMPLE.outputs.milligrams) < 1e-6);
+assert.equal(worked.caratLabel, WORKED_EXAMPLE.outputs.caratLabel);
+assert.equal(worked.gramLabel, WORKED_EXAMPLE.outputs.gramLabel);

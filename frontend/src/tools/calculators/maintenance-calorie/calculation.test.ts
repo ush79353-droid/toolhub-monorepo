@@ -2,6 +2,7 @@
  * Focused engine self-check.
  * Run: npx tsx src/tools/calculators/maintenance-calorie/calculation.test.ts
  */
+import nodeAssert from 'node:assert/strict';
 import {
   buildChangePlan,
   buildMacros,
@@ -10,6 +11,7 @@ import {
 } from './calculation';
 import { validateMaintenanceCalorieInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -64,5 +66,27 @@ assert(v.isValid && v.result != null, 'validate lisa');
 
 const blank = validateMaintenanceCalorieInput(createDefaultInput());
 assert(!blank.isValid, 'blank invalid');
+
+{
+  const example = computeMaintenanceCalorie({
+    ...createDefaultInput(),
+    sex: WORKED_EXAMPLE.inputs.sex,
+    heightValue: WORKED_EXAMPLE.inputs.heightValue,
+    weightValue: WORKED_EXAMPLE.inputs.weightValue,
+    ageYears: WORKED_EXAMPLE.inputs.ageYears,
+    activityId: WORKED_EXAMPLE.inputs.activityId,
+  });
+  nodeAssert.ok(example);
+  nodeAssert.equal(example.bmrKcal, WORKED_EXAMPLE.outputs.bmrKcal);
+  nodeAssert.equal(example.pal, WORKED_EXAMPLE.outputs.pal);
+  nodeAssert.ok(
+    Math.abs(example.maintenanceKcal - WORKED_EXAMPLE.outputs.maintenanceKcal) <
+      1e-6,
+  );
+  nodeAssert.equal(
+    example.formattedMaintenance,
+    WORKED_EXAMPLE.outputs.formattedMaintenance,
+  );
+}
 
 console.log('maintenance-calorie calculation.test.ts: ok');

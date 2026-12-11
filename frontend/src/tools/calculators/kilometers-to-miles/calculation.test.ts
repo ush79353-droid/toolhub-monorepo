@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { convertLength } from '../meter-converter/calculation';
 import { validateKilometersToMiles } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -62,5 +63,17 @@ assert.ok(validateKilometersToMiles({ source: 'km', km: 0, mi: null }).isValid);
 assert.ok(!validateKilometersToMiles({ source: 'km', km: -1, mi: null }).isValid);
 assert.ok(!validateKilometersToMiles({ source: 'mi', km: null, mi: Number.NaN }).isValid);
 assert.ok(formatLength(kilometersToMiles(1)).startsWith('0.621'));
+
+{
+  const example = calculateKilometersToMiles({
+    source: WORKED_EXAMPLE.inputs.source,
+    km: WORKED_EXAMPLE.inputs.km,
+    mi: WORKED_EXAMPLE.inputs.mi,
+  });
+  assert.equal(example.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(example.km, WORKED_EXAMPLE.outputs.km);
+  assert.ok(Math.abs(example.mi - WORKED_EXAMPLE.outputs.mi) < 1e-6);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('kilometers-to-miles calculation.test.ts: ok');

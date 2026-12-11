@@ -8,6 +8,7 @@ import {
   shareResultText,
   valuesFromMinutes,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -45,5 +46,10 @@ assert.equal(v.seconds, 900);
 
 assert.match(shareResultText(45), /Minutes to Decimal/);
 assert.equal(formatDecimal(0), '0');
+
+{
+  const example = minutesToDecimalHours(WORKED_EXAMPLE.inputs.minutes);
+  assert.ok(Math.abs(example - WORKED_EXAMPLE.outputs.decimalHours) < 1e-6);
+}
 
 console.log('minutes-to-decimal calculation.test.ts: ok');

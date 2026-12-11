@@ -13,6 +13,7 @@ import {
   createExampleInput,
 } from './types';
 import { validateMoneySupplyInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('money supply math', () => {
   it('M0 notes+coins', () => {
@@ -155,3 +156,14 @@ describe('validateMoneySupplyInput', () => {
     assert.equal(v.result?.formattedM3, 'Unavailable');
   });
 });
+
+{
+  const example = calculateMoneySupplyBundle(WORKED_EXAMPLE.inputs);
+  assert.equal(example.m0, WORKED_EXAMPLE.outputs.m0);
+  assert.equal(example.monetaryBase, WORKED_EXAMPLE.outputs.monetaryBase);
+  assert.equal(example.m1, WORKED_EXAMPLE.outputs.m1);
+  assert.equal(example.m2, WORKED_EXAMPLE.outputs.m2);
+  assert.equal(example.mzm, WORKED_EXAMPLE.outputs.mzm);
+  assert.equal(example.m3, WORKED_EXAMPLE.outputs.m3);
+  assert.equal(example.m4, WORKED_EXAMPLE.outputs.m4);
+}

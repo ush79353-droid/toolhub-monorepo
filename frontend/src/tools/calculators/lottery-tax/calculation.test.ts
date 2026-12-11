@@ -9,6 +9,7 @@ import {
   firstNominalAnnuityPayment,
   lumpSumFromAnnuity,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(lumpSumFromAnnuity(1_200_000_000, 52), 624_000_000);
 assert.equal(US_FEDERAL_WITHHOLDING_RATE, 24);
@@ -64,5 +65,13 @@ assert.ok(us);
 assert.equal(us.effectiveTaxRateI, 24);
 assert.equal(us.lumpSum.taxI, 120_000);
 assert.ok(us.usTaxNote);
+
+{
+  const example = lumpSumFromAnnuity(
+    WORKED_EXAMPLE.inputs.annuityAmount,
+    WORKED_EXAMPLE.inputs.lumpSumPercent,
+  );
+  assert.equal(example, WORKED_EXAMPLE.outputs.lumpSum);
+}
 
 console.log('lottery-tax calculation.test.ts: all assertions passed');

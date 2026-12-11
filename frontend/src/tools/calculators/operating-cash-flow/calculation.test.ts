@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { validateOperatingCashFlowInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // WC adj = −ΔInv −ΔAR +ΔAP +ΔTax
 {
@@ -213,6 +214,24 @@ import { createDefaultInput } from './types';
   // NI 100 USD → 28,000 PKR + Dep 2,800 → OCF 30,800
   assert.equal(mixed.result.operatingCashFlow, 30_800);
   assert.equal(mixed.result.operatingCashFlowCurrency, 'PKR');
+}
+
+{
+  const adj = calculateWorkingCapitalCashAdjustment({
+    changeInInventories: WORKED_EXAMPLE.inputs.changeInInventories,
+    changeInAr: WORKED_EXAMPLE.inputs.changeInAr,
+    changeInAp: WORKED_EXAMPLE.inputs.changeInAp,
+    changeInIncomeTaxPayable: WORKED_EXAMPLE.inputs.changeInIncomeTaxPayable,
+  });
+  assert.equal(adj, WORKED_EXAMPLE.outputs.workingCapitalCashAdjustment);
+  const ocf = calculateOperatingCashFlow({
+    netIncome: WORKED_EXAMPLE.inputs.netIncome,
+    depreciation: WORKED_EXAMPLE.inputs.depreciation,
+    amortization: WORKED_EXAMPLE.inputs.amortization,
+    workingCapitalCashAdjustment: adj!,
+    netOtherCashFlows: WORKED_EXAMPLE.inputs.netOtherCashFlows,
+  });
+  assert.equal(ocf, WORKED_EXAMPLE.outputs.operatingCashFlow);
 }
 
 console.log('operating-cash-flow calculation.test.ts: ok');

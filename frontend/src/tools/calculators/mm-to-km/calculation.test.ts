@@ -7,6 +7,7 @@ import {
   millimetersToKilometers,
   shareResultText,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 12): void {
   const eps = 10 ** -digits;
@@ -55,5 +56,16 @@ assert.match(
 );
 
 assertClose(millimetersToKilometers(2500), 0.0025);
+
+{
+  const worked = calculateMmToKm({
+    source: WORKED_EXAMPLE.inputs.source,
+    mm: WORKED_EXAMPLE.inputs.mm,
+    km: WORKED_EXAMPLE.inputs.km,
+  });
+  assert.equal(worked.mm, WORKED_EXAMPLE.outputs.mm);
+  assert.ok(Math.abs(worked.km - WORKED_EXAMPLE.outputs.km) < 1e-6);
+  assert.equal(worked.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('mm-to-km calculation.test.ts: ok');

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateMetalRoofCost } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('metal roof cost', () => {
   it('accessible roof 10×12 m with 100×50 cm panels @10% waste', () => {
@@ -45,3 +46,23 @@ describe('metal roof cost', () => {
     );
   });
 });
+
+const example = calculateMetalRoofCost({
+  access: WORKED_EXAMPLE.inputs.access,
+  lengthM: WORKED_EXAMPLE.inputs.lengthM,
+  widthM: WORKED_EXAMPLE.inputs.widthM,
+  panelLengthCm: WORKED_EXAMPLE.inputs.panelLengthCm,
+  panelWidthCm: WORKED_EXAMPLE.inputs.panelWidthCm,
+  wastePct: WORKED_EXAMPLE.inputs.wastePct,
+  costPerPanelPkr: WORKED_EXAMPLE.inputs.costPerPanelPkr,
+});
+assert.equal(example.roofAreaM2, WORKED_EXAMPLE.outputs.roofAreaM2);
+assert.equal(example.panelAreaCm2, WORKED_EXAMPLE.outputs.panelAreaCm2);
+assert.ok(Math.abs(example.panelAreaM2 - WORKED_EXAMPLE.outputs.panelAreaM2) < 1e-6);
+assert.equal(example.panelsNeeded, WORKED_EXAMPLE.outputs.panelsNeeded);
+assert.equal(example.wastePct, WORKED_EXAMPLE.outputs.wastePct);
+assert.equal(example.costPerPanelPkr, WORKED_EXAMPLE.outputs.costPerPanelPkr);
+assert.equal(example.totalExpensePkr, WORKED_EXAMPLE.outputs.totalExpensePkr);
+assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+
+console.log('metal-roof-cost/calculation.test.ts: ok');

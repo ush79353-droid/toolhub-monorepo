@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { evaluateEndPortal } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('angles and distance', () => {
   it('normalizes angles', () => {
@@ -117,3 +118,37 @@ describe('validation', () => {
     );
   });
 });
+
+{
+  const a = calculateObservationRay(
+    WORKED_EXAMPLE.inputs.obs1.x,
+    WORKED_EXAMPLE.inputs.obs1.z,
+    WORKED_EXAMPLE.inputs.obs1.angleDeg
+  );
+  const b = calculateObservationRay(
+    WORKED_EXAMPLE.inputs.obs2.x,
+    WORKED_EXAMPLE.inputs.obs2.z,
+    WORKED_EXAMPLE.inputs.obs2.angleDeg
+  );
+  const example = generateEndPortalResult([a, b], WORKED_EXAMPLE.inputs.mode);
+  assert.ok(!('error' in example));
+  if ('error' in example) throw new Error(example.error);
+  assert.ok(
+    Math.abs(example.estimatedX - WORKED_EXAMPLE.outputs.estimatedX) < 1e-6
+  );
+  assert.ok(
+    Math.abs(example.estimatedZ - WORKED_EXAMPLE.outputs.estimatedZ) < 1e-6
+  );
+  assert.equal(example.blockX, WORKED_EXAMPLE.outputs.blockX);
+  assert.equal(example.blockZ, WORKED_EXAMPLE.outputs.blockZ);
+  assert.ok(
+    Math.abs(
+      example.distanceFromObs1 - WORKED_EXAMPLE.outputs.distanceFromObs1
+    ) < 1e-6
+  );
+  assert.equal(
+    example.bearingFromObs1Deg,
+    WORKED_EXAMPLE.outputs.bearingFromObs1Deg
+  );
+  assert.equal(example.summaryText, WORKED_EXAMPLE.outputs.summaryText);
+}

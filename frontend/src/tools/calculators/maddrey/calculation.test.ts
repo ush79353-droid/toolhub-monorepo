@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { validateMaddreyInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Maddrey MDF math', () => {
   it('matches screenshot fixture PT14 control12 bili2 → 11.2', () => {
@@ -97,5 +98,15 @@ describe('Maddrey validation', () => {
     });
     assert.equal(v.result, null);
     assert.ok(v.errors.controlPtSec);
+  });
+});
+
+describe('WORKED_EXAMPLE lock', () => {
+  it('matches engine outputs', () => {
+    const worked = calculateMaddrey(WORKED_EXAMPLE.inputs);
+    assert.ok(worked);
+    assert.equal(worked!.mdf, WORKED_EXAMPLE.outputs.mdf);
+    assert.equal(worked!.formattedMdf, WORKED_EXAMPLE.outputs.formattedMdf);
+    assert.equal(worked!.aboveThreshold, WORKED_EXAMPLE.outputs.aboveThreshold);
   });
 });

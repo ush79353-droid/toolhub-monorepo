@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { convertLength, formatLength, shareResultText } from './calculation';
 import { metersFromField, parseLengthInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -58,4 +59,12 @@ assert.match(shareResultText(1), /1000 mm = 100 cm/);
 assert.match(shareResultText(1), /\/tools\/mm-calculator/);
 assert.ok(formatLength(convertLength(1000, 'mm', 'in')).startsWith('39.37'));
 
+const worked = convertLength(
+  WORKED_EXAMPLE.inputs.value,
+  WORKED_EXAMPLE.inputs.fromUnit,
+  WORKED_EXAMPLE.inputs.toUnit,
+);
+assert.equal(worked, WORKED_EXAMPLE.outputs.result);
+
 console.log('mm-calculator calculation.test.ts: ok');
+

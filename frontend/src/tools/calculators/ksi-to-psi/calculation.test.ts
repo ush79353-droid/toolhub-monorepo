@@ -8,6 +8,7 @@ import {
   shareResultText,
 } from './calculation';
 import { validateKsiToPsi } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 8): void {
   const eps = 10 ** -digits;
@@ -58,5 +59,13 @@ assert.ok(
 );
 
 assert.equal(formatPressure(ksiToPsi(1)), '1000');
+
+{
+  const example = calculateKsiToPsi(WORKED_EXAMPLE.inputs);
+  assert.equal(example.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(example.ksi, WORKED_EXAMPLE.outputs.ksi);
+  assert.equal(example.psi, WORKED_EXAMPLE.outputs.psi);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('ksi-to-psi calculation.test.ts: ok');

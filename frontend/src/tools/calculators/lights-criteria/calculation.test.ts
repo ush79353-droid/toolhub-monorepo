@@ -3,8 +3,10 @@
  * Run: npx tsx src/tools/calculators/lights-criteria/calculation.test.ts
  */
 
+import assertStrict from 'node:assert/strict';
 import { calculateLightsCriteria, proteinToGdl } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -96,5 +98,17 @@ const zeroSerum = calculateLightsCriteria({
   serumProteinText: '0',
 });
 assert(zeroSerum.classification === 'invalid', 'zero serum protein invalid');
+
+{
+  const example = calculateLightsCriteria({
+    ...createDefaultInput(),
+    pleuralProteinText: WORKED_EXAMPLE.inputs.pleuralProteinText,
+    serumProteinText: WORKED_EXAMPLE.inputs.serumProteinText,
+  });
+  assertStrict.ok(Math.abs((example.proteinRatio as number) - WORKED_EXAMPLE.outputs.proteinRatio) < 1e-6);
+  assertStrict.equal(example.proteinCriterionMet, WORKED_EXAMPLE.outputs.proteinCriterionMet);
+  assertStrict.equal(example.classification, WORKED_EXAMPLE.outputs.classification);
+  assertStrict.equal(example.statusHeadline, WORKED_EXAMPLE.outputs.statusHeadline);
+}
 
 console.log('lights-criteria calculation.test.ts: ok');

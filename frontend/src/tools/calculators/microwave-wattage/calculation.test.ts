@@ -11,6 +11,7 @@ import {
   calculateOriginalCookingTime,
   calculateRequiredMicrowaveWattage,
   convertMinutesToSeconds,
+  formatCookingTime,
   formatMmSs,
   generateWattageComparison,
   parseCookingTime,
@@ -19,6 +20,7 @@ import {
 } from './calculation';
 import { validateMicrowaveInputs } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Test 1 — 1000 W → 800 W
 {
@@ -120,6 +122,17 @@ assert.equal(parseCookingTime({ mode: 'decimal-minutes', decimalMinutes: 2.5 }),
   assert.equal(at1500.timeSeconds, 120);
   assert.equal(roundCookingSeconds(at800.timeSeconds), 225);
   assert.equal(roundN(rows.find((r) => r.wattage === 700)!.timeSeconds, 3), 257.143);
+}
+
+{
+  const t = calculateAdjustedCookingTime(
+    WORKED_EXAMPLE.inputs.originalTimeSeconds,
+    WORKED_EXAMPLE.inputs.originalWattage,
+    WORKED_EXAMPLE.inputs.targetWattage,
+  );
+  assert.equal(t, WORKED_EXAMPLE.outputs.adjustedSeconds);
+  assert.equal(formatMmSs(t), WORKED_EXAMPLE.outputs.mmss);
+  assert.equal(formatCookingTime(t), WORKED_EXAMPLE.outputs.display);
 }
 
 console.log('microwave-wattage calculation.test.ts: ok');

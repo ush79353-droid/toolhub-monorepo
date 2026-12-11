@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateNumbersToLetters } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('numbers to letters', () => {
   it('TEST 1 — A1Z26 1 2 3', () => {
@@ -108,5 +109,15 @@ describe('numbers to letters', () => {
     const r = convertNumbersToLetters('1 2 3', 'a1z26', 'lower', 'none');
     assert.ok(!('error' in r));
     assert.equal(r.output, 'abc');
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const r = convertA1Z26(
+      WORKED_EXAMPLE.inputs.numbers,
+      WORKED_EXAMPLE.inputs.separator,
+      WORKED_EXAMPLE.inputs.letterCase,
+    );
+    assert.ok(!('error' in r));
+    assert.equal(r.text, WORKED_EXAMPLE.outputs.text);
   });
 });

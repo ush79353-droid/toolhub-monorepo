@@ -13,6 +13,7 @@ import {
   DEFAULT_WORKING_DAYS,
 } from './types';
 import { evaluateNumberOfDays } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('number-of-days-calculator', () => {
   it('Apr 4 → Apr 7 2022 exclusive 3 / inclusive 4', () => {
@@ -152,3 +153,30 @@ describe('number-of-days-calculator', () => {
     assert.equal(r.totalDays, 3);
   });
 });
+
+{
+  const example = calculateNumberOfDays(
+    WORKED_EXAMPLE.inputs.fromIso,
+    WORKED_EXAMPLE.inputs.toIso,
+    WORKED_EXAMPLE.inputs.includeEndDate,
+    WORKED_EXAMPLE.inputs.unit,
+    WORKED_EXAMPLE.inputs.workingDays,
+    WORKED_EXAMPLE.inputs.excludeWeekends,
+    WORKED_EXAMPLE.inputs.excludeHolidays,
+    WORKED_EXAMPLE.inputs.holidays,
+    WORKED_EXAMPLE.inputs.customExcludedDates,
+  );
+  assert.equal(example.totalDays, WORKED_EXAMPLE.outputs.totalDays);
+  assert.equal(example.resultLabel, WORKED_EXAMPLE.outputs.resultLabel);
+  assert.equal(
+    example.weekdayCalendarDays,
+    WORKED_EXAMPLE.outputs.weekdayCalendarDays,
+  );
+  assert.equal(
+    example.weekendCalendarDays,
+    WORKED_EXAMPLE.outputs.weekendCalendarDays,
+  );
+  assert.equal(example.businessDays, WORKED_EXAMPLE.outputs.businessDays);
+  assert.equal(example.fromDateLabel, WORKED_EXAMPLE.outputs.fromDateLabel);
+  assert.equal(example.toDateLabel, WORKED_EXAMPLE.outputs.toDateLabel);
+}

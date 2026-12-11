@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateIntrinsicValueInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null | undefined, expected: number, eps = 1e-6) {
   assert.ok(actual != null, `expected ~${expected}, got ${actual}`);
@@ -180,3 +181,13 @@ describe('validateIntrinsicValueInput', () => {
     assert.equal(formatIvPercent(21.9512), '21.95');
   });
 });
+
+const worked = calculateIntrinsicValue({
+  earningsPerShare: WORKED_EXAMPLE.inputs.earningsPerShare,
+  expectedGrowthRate: WORKED_EXAMPLE.inputs.expectedGrowthRate,
+  corporateBondYield: WORKED_EXAMPLE.inputs.corporateBondYield,
+});
+assert.ok(worked);
+assert.ok(
+  Math.abs(worked.intrinsicValue - WORKED_EXAMPLE.outputs.intrinsicValue) < 1e-6,
+);

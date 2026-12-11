@@ -4,6 +4,7 @@ import {
   calculateOlympicGamesSustainability,
   roundScore,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateOlympicGamesSustainability', () => {
   it('empty selection → null', () => {
@@ -51,5 +52,30 @@ describe('calculateOlympicGamesSustainability', () => {
     assert.ok(r);
     assert.equal(r.totalScore, 40);
     assert.equal(r.season, 'summer');
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const r = calculateOlympicGamesSustainability({
+      gamesId: WORKED_EXAMPLE.inputs.gamesId,
+    });
+    assert.ok(r);
+    assert.equal(r.gamesName, WORKED_EXAMPLE.outputs.gamesName);
+    assert.equal(r.season, WORKED_EXAMPLE.outputs.season);
+    assert.ok(
+      Math.abs(r.ecologicalScore - WORKED_EXAMPLE.outputs.ecologicalScore) <
+        1e-6,
+    );
+    assert.ok(
+      Math.abs(r.socialScore - WORKED_EXAMPLE.outputs.socialScore) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(r.economicalScore - WORKED_EXAMPLE.outputs.economicalScore) <
+        1e-6,
+    );
+    assert.ok(
+      Math.abs(r.totalScore - WORKED_EXAMPLE.outputs.totalScore) < 1e-6,
+    );
+    assert.equal(r.rank, WORKED_EXAMPLE.outputs.rank);
+    assert.equal(r.zone, WORKED_EXAMPLE.outputs.zone);
   });
 });

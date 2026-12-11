@@ -14,6 +14,7 @@ import {
 } from './calculation';
 import { validateAndCalculate } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Navy PRT scoring (Guide 5, JUN 2021)', () => {
   it('maps age to Navy bands', () => {
@@ -125,3 +126,14 @@ describe('Navy PRT scoring (Guide 5, JUN 2021)', () => {
     assert.equal(bad.ok, false);
   });
 });
+
+{
+  const example = calculateNavyPrt({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.total, WORKED_EXAMPLE.outputs.total);
+  assert.equal(example.average, WORKED_EXAMPLE.outputs.average);
+  assert.equal(
+    example.performance.label,
+    WORKED_EXAMPLE.outputs.performanceLabel,
+  );
+  assert.equal(example.passed, WORKED_EXAMPLE.outputs.passed);
+}

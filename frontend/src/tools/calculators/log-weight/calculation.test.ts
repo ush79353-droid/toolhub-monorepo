@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateLogWeight, huberVolumeM3 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('log-weight', () => {
   it('Huber cylinder: ds=dl=0.3 m, L=3 m', () => {
@@ -47,3 +48,24 @@ describe('log-weight', () => {
     assert.equal(r.totalVolumeM3, 1);
   });
 });
+
+{
+  const r = calculateLogWeight({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(Math.abs(r.densityKgM3 - WORKED_EXAMPLE.outputs.densityKgM3) < 1e-6);
+  assert.ok(
+    Math.abs(r.volumePerPieceM3 - WORKED_EXAMPLE.outputs.volumePerPieceM3) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(r.weightPerPieceKg - WORKED_EXAMPLE.outputs.weightPerPieceKg) < 1e-6,
+  );
+  assert.equal(r.pieceCount, WORKED_EXAMPLE.outputs.pieceCount);
+  assert.ok(
+    Math.abs(r.totalVolumeM3 - WORKED_EXAMPLE.outputs.totalVolumeM3) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(r.totalWeightKg - WORKED_EXAMPLE.outputs.totalWeightKg) < 1e-6,
+  );
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}
+
+console.log('log-weight/calculation.test.ts: ok');

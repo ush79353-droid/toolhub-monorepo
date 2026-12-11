@@ -14,6 +14,7 @@ import {
 } from './calculation';
 import { convertMass } from '../weight-converter/calculation';
 import { validateKgToOunce } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -172,5 +173,16 @@ assert.ok(
   }).isValid,
 );
 assert.ok(formatMass(kgToOunces(1)).startsWith('35.27'));
+
+{
+  const example = calculateKgToOunce({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.kg, WORKED_EXAMPLE.outputs.kg);
+  assert.ok(Math.abs(example.oz - WORKED_EXAMPLE.outputs.oz) < 1e-6);
+  assert.ok(Math.abs(example.troyOz - WORKED_EXAMPLE.outputs.troyOz) < 1e-6);
+  assert.equal(example.lbPart, WORKED_EXAMPLE.outputs.lbPart);
+  assert.ok(Math.abs(example.ozPart - WORKED_EXAMPLE.outputs.ozPart) < 1e-6);
+  assert.ok(Math.abs(example.moreValue - WORKED_EXAMPLE.outputs.moreValue) < 1e-6);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('kg-to-ounce calculation.test.ts: ok');

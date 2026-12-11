@@ -10,6 +10,7 @@ import {
   heightToInches,
 } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function run() {
   const blank = calculateLevothyroxineDosage(createDefaultInput());
@@ -70,6 +71,18 @@ function run() {
 
   assert.equal(educationalFullReplacementMcg(70), 112);
   assert.equal(devineIdealBodyWeightKg('male', 70), 50 + 2.3 * 10);
+
+  const example = calculateLevothyroxineDosage({
+    ...createDefaultInput(),
+    ...WORKED_EXAMPLE.inputs,
+  });
+  assert.equal(example.outcome, WORKED_EXAMPLE.outputs.outcome);
+  assert.equal(example.doseMcgPerDay, WORKED_EXAMPLE.outputs.doseMcgPerDay);
+  assert.ok(
+    example.dosingWeightKg != null &&
+      Math.abs(example.dosingWeightKg - WORKED_EXAMPLE.outputs.dosingWeightKg) <
+        1e-6,
+  );
 
   console.log('levothyroxine-dosage calculation.test.ts: ok');
 }

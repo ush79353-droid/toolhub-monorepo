@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { CC_PER_LITER } from './types';
 import { parseOptionalNumber, validateLiterToCc } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(CC_PER_LITER, 1000);
 assert.equal(litersToCc(1), 1000);
@@ -30,5 +31,10 @@ assert.equal(ccToLiters(250), 0.25);
 
 assert.equal(parseOptionalNumber(''), null);
 assert.ok(!validateLiterToCc({ source: 'liters', liters: -1, cc: null }).isValid);
+
+{
+  const example = litersToCc(WORKED_EXAMPLE.inputs.liters);
+  assert.equal(example, WORKED_EXAMPLE.outputs.cc);
+}
 
 console.log('liter-to-cc calculation.test.ts: ok');

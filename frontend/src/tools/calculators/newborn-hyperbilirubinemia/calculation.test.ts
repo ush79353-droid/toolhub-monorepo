@@ -6,6 +6,7 @@ import {
   EXCHANGE_KNOTS,
   resolveRiskTier,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(resolveRiskTier('fullTerm', 'absent'), 'lower');
 assert.equal(resolveRiskTier('fullTerm', 'present'), 'medium');
@@ -51,6 +52,17 @@ assert.equal(resolveRiskTier('nearTerm', 'present'), 'higher');
 {
   const ex24 = interpolateTier(EXCHANGE_KNOTS, 24);
   assert.equal(ex24.lower, 19.0);
+}
+
+{
+  const we = calculateNewbornBili(WORKED_EXAMPLE.inputs);
+  assert.ok(we.ok);
+  assert.equal(we.result.riskTier, WORKED_EXAMPLE.outputs.riskTier);
+  assert.equal(
+    we.result.phototherapyMgDl,
+    WORKED_EXAMPLE.outputs.phototherapyMgDl,
+  );
+  assert.equal(we.result.exchangeMgDl, WORKED_EXAMPLE.outputs.exchangeMgDl);
 }
 
 console.log('newborn-hyperbilirubinemia calculation.test.ts: ok');

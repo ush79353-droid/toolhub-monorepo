@@ -1,6 +1,7 @@
 /**
  * Run: npm exec tsx -- src/tools/calculators/map-mean-arterial-pressure/calculation.test.ts
  */
+import nodeAssert from 'node:assert/strict';
 import {
   calculateMeanArterialPressure,
   calculatePulsePressure,
@@ -8,6 +9,7 @@ import {
 } from './calculation';
 import { createEmptyInput, createExampleInput } from './types';
 import { validateMapInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -53,5 +55,24 @@ function assert(cond: unknown, msg: string): asserts cond {
 assert(formatPressureMmHg(280 / 3) === '93.33', 'format');
 assert(calculatePulsePressure(120, 80) === 40, 'PP formula');
 assert(calculateMeanArterialPressure(80, 120) == null, 'reversed null');
+
+{
+  const map = calculateMeanArterialPressure(
+    WORKED_EXAMPLE.inputs.sbpMmHg,
+    WORKED_EXAMPLE.inputs.dbpMmHg,
+  );
+  const pp = calculatePulsePressure(
+    WORKED_EXAMPLE.inputs.sbpMmHg,
+    WORKED_EXAMPLE.inputs.dbpMmHg,
+  );
+  nodeAssert.ok(map != null);
+  nodeAssert.ok(pp != null);
+  nodeAssert.ok(Math.abs(map - WORKED_EXAMPLE.outputs.mapMmHg) < 1e-6);
+  nodeAssert.equal(pp, WORKED_EXAMPLE.outputs.pulsePressureMmHg);
+  nodeAssert.equal(
+    formatPressureMmHg(map),
+    WORKED_EXAMPLE.outputs.formattedMap,
+  );
+}
 
 console.log('map-mean-arterial-pressure calculation.test.ts ok');

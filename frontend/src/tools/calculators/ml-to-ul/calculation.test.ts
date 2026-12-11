@@ -8,6 +8,7 @@ import {
   valueFromMilliliters,
 } from './calculation';
 import { DEFAULT_UNITS } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 12): void {
   const eps = 10 ** -digits;
@@ -42,5 +43,14 @@ assert.match(shareResultText(result), /2500/);
 
 assertClose(mlToMicroliters(0.005), 5);
 assertClose(mlToMicroliters(100), 100000);
+
+const worked = buildResult(
+  WORKED_EXAMPLE.inputs.milliliters,
+  WORKED_EXAMPLE.inputs.units,
+);
+assert.equal(worked.milliliters, WORKED_EXAMPLE.outputs.milliliters);
+assert.equal(worked.values.milliliters, WORKED_EXAMPLE.outputs.values.milliliters);
+assert.equal(worked.values.microliters, WORKED_EXAMPLE.outputs.values.microliters);
+assert.ok(Math.abs(worked.values.other - WORKED_EXAMPLE.outputs.values.other) < 1e-6);
 
 console.log('ml-to-ul calculation.test.ts: ok');

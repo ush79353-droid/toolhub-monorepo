@@ -1,8 +1,10 @@
 import { solveOnlineMarketingConversion } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
 }
+
 
 const funnel = solveOnlineMarketingConversion({
   impressions: 10_000,
@@ -35,5 +37,39 @@ const noOverwrite = solveOnlineMarketingConversion({
 assert(noOverwrite.values.visits === 999, 'manual visits preserved');
 
 assert(solveOnlineMarketingConversion({ ctr: -1 }).errors.ctr, 'reject negative');
+
+{
+  const example = solveOnlineMarketingConversion({ ...WORKED_EXAMPLE.inputs }).values;
+  assert(Math.abs((example.visits ?? 0) - WORKED_EXAMPLE.outputs.visits) < 1e-6, 'we visits');
+  assert(Math.abs((example.leads ?? 0) - WORKED_EXAMPLE.outputs.leads) < 1e-6, 'we leads');
+  assert(
+    Math.abs((example.customers ?? 0) - WORKED_EXAMPLE.outputs.customers) < 1e-6,
+    'we customers',
+  );
+  assert(Math.abs((example.cpm ?? 0) - WORKED_EXAMPLE.outputs.cpm) < 1e-6, 'we cpm');
+  assert(Math.abs((example.cpc ?? 0) - WORKED_EXAMPLE.outputs.cpc) < 1e-6, 'we cpc');
+  assert(
+    Math.abs((example.costPerLead ?? 0) - WORKED_EXAMPLE.outputs.costPerLead) < 1e-6,
+    'we cpl',
+  );
+  assert(
+    Math.abs((example.costPerCustomer ?? 0) - WORKED_EXAMPLE.outputs.costPerCustomer) < 1e-6,
+    'we cpcust',
+  );
+  assert(
+    Math.abs((example.revenuePerClick ?? 0) - WORKED_EXAMPLE.outputs.revenuePerClick) < 1e-6,
+    'we rpc',
+  );
+  assert(
+    Math.abs((example.revenuePerLead ?? 0) - WORKED_EXAMPLE.outputs.revenuePerLead) < 1e-6,
+    'we rpl',
+  );
+  assert(
+    Math.abs((example.revenuePerCustomer ?? 0) - WORKED_EXAMPLE.outputs.revenuePerCustomer) <
+      1e-6,
+    'we rpcust',
+  );
+  assert(Math.abs((example.roi ?? 0) - WORKED_EXAMPLE.outputs.roi) < 1e-6, 'we roi');
+}
 
 console.log('online-marketing-conversion calculation.test.ts: ok');

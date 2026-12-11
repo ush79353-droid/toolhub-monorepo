@@ -8,6 +8,7 @@ import {
   shareResultText,
 } from './calculation';
 import { validateKpaToAtm } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 8): void {
   const eps = 10 ** -digits;
@@ -63,5 +64,10 @@ assert.ok(
 );
 
 assert.ok(formatPressure(kPaToAtm(20)).startsWith('0.197'));
+
+{
+  const example = kPaToAtm(WORKED_EXAMPLE.inputs.kilopascals);
+  assert.ok(Math.abs(example - WORKED_EXAMPLE.outputs.atm) < 1e-6);
+}
 
 console.log('kpa-to-atm calculation.test.ts: ok');

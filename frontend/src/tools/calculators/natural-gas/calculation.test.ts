@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { J_PER_BTU_IT, J_PER_KWH, M3_PER_FT3 } from './types';
 import { parseAmountInput, validateNonNegative, validatePositive } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-9): void {
   assert.ok(
@@ -75,6 +76,16 @@ assert.equal(validatePositive(0), 'Enter a value greater than zero.');
   assert.match(share, /1038 BTU\/ft³/);
   assert.match(share, /103\.8 therm/);
   assert.match(share, /10\.38 MMBTU/);
+}
+
+{
+  const energy = volumeToEnergy(
+    WORKED_EXAMPLE.inputs.volume,
+    WORKED_EXAMPLE.inputs.volumeUnit,
+    WORKED_EXAMPLE.inputs.energyUnit,
+    WORKED_EXAMPLE.inputs.heatingValue,
+  );
+  assert.ok(Math.abs(energy - WORKED_EXAMPLE.outputs.energy) < 1e-6);
 }
 
 console.log('natural-gas calculation.test.ts: ok');

@@ -10,6 +10,7 @@ import {
   convertIntervalToInequality,
   intersectRays,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('interval-notation', () => {
   it('converts one-sided inequalities', () => {
@@ -146,3 +147,14 @@ describe('interval-notation', () => {
     }
   });
 });
+
+const worked = convertInequalityToInterval(WORKED_EXAMPLE.inputs.kind, {
+  simpleOp: WORKED_EXAMPLE.inputs.simpleOp,
+  bound: WORKED_EXAMPLE.inputs.bound,
+});
+assert.equal(worked.inequalityDisplay, WORKED_EXAMPLE.outputs.inequalityDisplay);
+assert.equal(worked.intervalNotation, WORKED_EXAMPLE.outputs.intervalNotation);
+assert.equal(worked.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
+assert.equal(worked.empty, WORKED_EXAMPLE.outputs.empty);
+assert.equal(worked.allReals, WORKED_EXAMPLE.outputs.allReals);
+assert.equal(worked.endpointSummary, WORKED_EXAMPLE.outputs.endpointSummary);

@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createDailyExample, createEmptyInput } from './types';
 import { validateMilesPerYearInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Miles per Year Calculator engine', () => {
   it('1000 mi/month → 12000 mi/year', () => {
@@ -132,3 +133,13 @@ describe('Miles per Year Calculator engine', () => {
     assert.equal(r.annualFuelCost, 1400);
   });
 });
+
+{
+  const example = calculateAnnualMiles(
+    WORKED_EXAMPLE.inputs.periodDistanceMiles,
+    WORKED_EXAMPLE.inputs.period,
+  );
+  assert.equal(example, WORKED_EXAMPLE.outputs.annualMiles);
+}
+
+console.log('miles-per-year/calculation.test.ts: ok');

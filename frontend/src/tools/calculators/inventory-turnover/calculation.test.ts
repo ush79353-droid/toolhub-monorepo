@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateInventoryTurnoverInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null, expected: number, eps = 1e-9) {
   assert.ok(actual !== null, 'expected a number');
@@ -118,3 +119,10 @@ describe('validateInventoryTurnoverInput', () => {
     assert.equal(result, null);
   });
 });
+
+const workedTurnover = calculateInventoryTurnover(
+  WORKED_EXAMPLE.inputs.cogs,
+  WORKED_EXAMPLE.inputs.averageInventory,
+);
+assert.ok(workedTurnover !== null);
+assert.equal(workedTurnover, WORKED_EXAMPLE.outputs.turnover);

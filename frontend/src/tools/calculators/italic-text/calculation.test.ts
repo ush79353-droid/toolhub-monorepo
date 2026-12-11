@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { STYLE_META, createEmptyInput } from './types';
 import { evaluateItalicText } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(STYLE_META.length, 6);
 
@@ -84,5 +85,13 @@ assert.equal(
   transformText('Omega', 'serif-italic'),
   transformText('Omega', 'serif-italic')
 );
+
+{
+  const worked = transformText(
+    WORKED_EXAMPLE.inputs.text,
+    WORKED_EXAMPLE.inputs.style,
+  );
+  assert.equal(worked, WORKED_EXAMPLE.outputs.transformed);
+}
 
 console.log('italic-text calculation.test.ts: ok');

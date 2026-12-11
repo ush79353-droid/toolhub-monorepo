@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateMortalityRate } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const r = calculateMortalityRate({
@@ -46,6 +47,20 @@ import { calculateMortalityRate } from './calculation';
   });
   assert.equal(z.value, null);
   assert.ok(z.unavailableReason);
+}
+
+{
+  const example = calculateMortalityRate({
+    mode: WORKED_EXAMPLE.inputs.mode,
+    numerator: WORKED_EXAMPLE.inputs.numerator,
+    denominator: WORKED_EXAMPLE.inputs.denominator,
+    scaleK: WORKED_EXAMPLE.inputs.scaleK,
+  });
+  assert.equal(example.mode, WORKED_EXAMPLE.outputs.mode);
+  assert.equal(example.value, WORKED_EXAMPLE.outputs.value);
+  assert.equal(example.unitLabel, WORKED_EXAMPLE.outputs.unitLabel);
+  assert.equal(example.unavailableReason, WORKED_EXAMPLE.outputs.unavailableReason);
+  assert.equal(example.formulaNote, WORKED_EXAMPLE.outputs.formulaNote);
 }
 
 console.log('mortality-rate calculation.test.ts: ok');

@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { validateLilleInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Lille math', () => {
   it('matches independent fixture age50 PT20 Cr1 Alb25 bili200→150', () => {
@@ -88,6 +89,17 @@ describe('Lille math', () => {
       ptSec: 15,
     });
     assert.ok(Number.isFinite(lilleFromR(r)));
+  });
+
+  it('locks WORKED_EXAMPLE outputs', () => {
+    const example = calculateLille({ ...WORKED_EXAMPLE.inputs });
+    assert.ok(example);
+    assert.ok(Math.abs(example!.score - WORKED_EXAMPLE.outputs.score) < 1e-6);
+    assert.equal(example!.formattedScore, WORKED_EXAMPLE.outputs.formattedScore);
+    assert.ok(
+      Math.abs(example!.linearPredictorR - WORKED_EXAMPLE.outputs.linearPredictorR) < 1e-6,
+    );
+    assert.equal(example!.renalInsufficiency, WORKED_EXAMPLE.outputs.renalInsufficiency);
   });
 });
 

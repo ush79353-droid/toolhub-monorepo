@@ -25,6 +25,7 @@ import {
   WAIST_WOMEN_IN,
 } from './calculation';
 import { createDefaultInput, type MetabolicSyndromeInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const empty = calculateMetabolicSyndrome(createDefaultInput());
 assert.equal(empty.criteriaMet, 0);
@@ -95,5 +96,13 @@ assert.equal(isElevatedFastingGlucose(99.9, 'mg/dL'), false);
 assert.equal(isElevatedFastingGlucose(FASTING_GLUCOSE_MG_DL, 'mg/dL'), true);
 assert.equal(isElevatedFastingGlucose(5.59, 'mmol/L'), false);
 assert.equal(isElevatedFastingGlucose(FASTING_GLUCOSE_MMOL_L, 'mmol/L'), true);
+
+{
+  const example = calculateMetabolicSyndrome(WORKED_EXAMPLE.inputs);
+  assert.equal(example.criteriaMet, WORKED_EXAMPLE.outputs.criteriaMet);
+  assert.equal(example.criteriaTotal, WORKED_EXAMPLE.outputs.criteriaTotal);
+  assert.equal(example.band, WORKED_EXAMPLE.outputs.band);
+  assert.equal(example.headline, WORKED_EXAMPLE.outputs.headline);
+}
 
 console.log('metabolic-syndrome calculation.test.ts: ok');

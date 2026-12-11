@@ -23,6 +23,7 @@ import {
   createSpeedModeExample,
 } from './types';
 import { validateMilesToHoursInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Miles to Hours Converter engine', () => {
   const cases: Array<[number, number, number]> = [
@@ -208,3 +209,17 @@ describe('Miles to Hours Converter engine', () => {
     assert.ok(Math.abs(r!.totalTripHours! - 4.5) < 1e-9);
   });
 });
+
+{
+  const example = calculateTravelTimeSeconds(
+    toMeters(WORKED_EXAMPLE.inputs.distanceMiles, 'mi'),
+    toMetersPerSecond(WORKED_EXAMPLE.inputs.speedMph, 'mph'),
+  );
+  assert.ok(example != null);
+  assert.equal(example, WORKED_EXAMPLE.outputs.seconds);
+  assert.ok(
+    Math.abs(fromSeconds(example!, 'h') - WORKED_EXAMPLE.outputs.hours) < 1e-6,
+  );
+}
+
+console.log('miles-to-hours/calculation.test.ts: ok');

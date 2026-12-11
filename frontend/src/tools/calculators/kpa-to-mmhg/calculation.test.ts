@@ -8,6 +8,7 @@ import {
   shareResultText,
 } from './calculation';
 import { validateKpaToMmhg } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 8): void {
   const eps = 10 ** -digits;
@@ -60,5 +61,10 @@ assert.ok(
 );
 
 assert.ok(formatPressure(kPaToMmHg(1)).startsWith('7.500'));
+
+{
+  const example = kPaToMmHg(WORKED_EXAMPLE.inputs.kilopascals);
+  assert.ok(Math.abs(example - WORKED_EXAMPLE.outputs.mmHg) < 1e-6);
+}
 
 console.log('kpa-to-mmhg calculation.test.ts: ok');

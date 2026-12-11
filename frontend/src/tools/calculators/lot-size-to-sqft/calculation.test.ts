@@ -15,6 +15,7 @@ import {
   type LotSizeToSqftInput,
 } from './types';
 import { parseOptionalNumber, validateLotSizeToSqft } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function dims(partial: Partial<LotSizeToSqftInput> = {}): LotSizeToSqftInput {
   return { ...DEFAULT_LOT_SIZE_TO_SQFT_INPUT, source: 'dimensions', ...partial };
@@ -103,6 +104,28 @@ assert.ok(validateLotSizeToSqft(dims({ width: 0, length: 10 })).isValid);
   const result = calculateLotSizeToSqft(dims());
   assert.match(shareResultText(result), /Lot Size to Square Feet/);
   assert.match(shareResultText(result), /5,?000/);
+}
+
+{
+  assert.ok(
+    Math.abs(
+      lengthToMeters(WORKED_EXAMPLE.inputs.widthFt, 'ft') -
+        WORKED_EXAMPLE.inputs.widthMeters,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      lengthToMeters(WORKED_EXAMPLE.inputs.lengthFt, 'ft') -
+        WORKED_EXAMPLE.inputs.lengthMeters,
+    ) < 1e-6,
+  );
+  const example = calculateLotArea(
+    WORKED_EXAMPLE.inputs.widthMeters,
+    WORKED_EXAMPLE.inputs.lengthMeters,
+  );
+  assert.ok(
+    Math.abs(example - WORKED_EXAMPLE.outputs.areaSquareMeters) < 1e-6,
+  );
 }
 
 console.log('lot-size-to-sqft calculation.test.ts: ok');

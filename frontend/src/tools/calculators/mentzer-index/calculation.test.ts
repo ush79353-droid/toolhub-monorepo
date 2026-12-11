@@ -1,6 +1,7 @@
 /**
  * Run: npx tsx calculation.test.ts
  */
+import assertEqual from 'node:assert/strict';
 import {
   MENTZER_CUTOFF,
   calculateMentzerIndex,
@@ -9,6 +10,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateMentzerIndexInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -86,6 +88,16 @@ function assert(cond: unknown, msg: string): asserts cond {
     rbcUnit: 'million_per_mm3',
   });
   assert(v.errors.mcvFlText, 'invalid MCV field error');
+}
+
+{
+  const example = calculateMentzerIndex(WORKED_EXAMPLE.inputs);
+  assertEqual.equal(example.index, WORKED_EXAMPLE.outputs.index);
+  assertEqual.equal(
+    example.formattedIndex,
+    WORKED_EXAMPLE.outputs.formattedIndex,
+  );
+  assertEqual.equal(example.band, WORKED_EXAMPLE.outputs.band);
 }
 
 console.log('mentzer-index calculation.test.ts: ok');

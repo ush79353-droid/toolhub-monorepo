@@ -15,6 +15,7 @@ import {
   type OzToCupsInput,
 } from './types';
 import { validateOzToCups } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-10): void {
   assert.ok(
@@ -187,6 +188,13 @@ function base(overrides: Partial<OzToCupsInput> = {}): OzToCupsInput {
   assert.ok(summary.includes('Oz to Cups Converter | Omega Calculators'));
   assert.ok(summary.includes('Conversion: 8 US fl oz = 1 cup'));
   assert.equal(formatResultSummary('T', DEFAULT_OZ_TO_CUPS_INPUT, null, ''), '');
+}
+
+{
+  const example = calculateOzToCups(WORKED_EXAMPLE.inputs);
+  assertClose(example.flOz, WORKED_EXAMPLE.outputs.flOz);
+  assertClose(example.cups, WORKED_EXAMPLE.outputs.cups);
+  assertClose(example.volumeMl, WORKED_EXAMPLE.outputs.volumeMl);
 }
 
 console.log('oz-to-cups calculation.test.ts: ok');

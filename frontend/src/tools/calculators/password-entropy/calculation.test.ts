@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
   calculatePasswordEntropy,
+  convertPasswordEntropy,
   countUniqueCharacters,
   estimatePasswordStrength,
   formatCombinations,
@@ -13,6 +14,7 @@ import {
   createEmptyInput,
 } from './types';
 import { evaluatePasswordEntropy } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('password entropy', () => {
   it('TEST 1 — standard pool 94 · length 12 ≈ 78.66', () => {
@@ -127,3 +129,28 @@ describe('password entropy', () => {
     assert.equal(estimatePasswordStrength(90).tier, 'very-strong');
   });
 });
+
+const worked = convertPasswordEntropy(
+  {
+    lowercase: WORKED_EXAMPLE.inputs.lowercase,
+    uppercase: WORKED_EXAMPLE.inputs.uppercase,
+    digits: WORKED_EXAMPLE.inputs.digits,
+    symbols: WORKED_EXAMPLE.inputs.symbols,
+    customEnabled: WORKED_EXAMPLE.inputs.customEnabled,
+    customChars: WORKED_EXAMPLE.inputs.customChars,
+    length: String(WORKED_EXAMPLE.inputs.length),
+  },
+  WORKED_EXAMPLE.inputs.length,
+);
+assert.equal(worked.poolSize, WORKED_EXAMPLE.outputs.poolSize);
+assert.ok(
+  Math.abs(worked.entropyBits - WORKED_EXAMPLE.outputs.entropyBits) < 1e-6,
+);
+assert.equal(
+  worked.combinationsDisplay,
+  WORKED_EXAMPLE.outputs.combinationsDisplay,
+);
+assert.equal(worked.strengthTier, WORKED_EXAMPLE.outputs.strengthTier);
+assert.equal(worked.strengthLabel, WORKED_EXAMPLE.outputs.strengthLabel);
+
+console.log('password-entropy/calculation.test.ts: ok');

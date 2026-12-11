@@ -7,6 +7,7 @@ import {
   formatPlain,
 } from './calculation';
 import { parseRateInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(convertDataRate('1000', 'Mbps', 'Gbps'), '1');
 assert.equal(convertDataRate('500', 'Mbps', 'Gbps'), '0.5');
@@ -37,5 +38,14 @@ assert.ok(parseRateInput('-1').error);
 assert.ok(parseRateInput('abc').error);
 assert.ok(parseRateInput('1.2.3').error);
 assert.equal(parseRateInput('5').value?.digits, '5');
+
+{
+  const example = convertDataRate(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.fromUnit,
+    WORKED_EXAMPLE.inputs.toUnit,
+  );
+  assert.equal(example, WORKED_EXAMPLE.outputs.result);
+}
 
 console.log('mbps-to-gbps calculation.test.ts: ok');

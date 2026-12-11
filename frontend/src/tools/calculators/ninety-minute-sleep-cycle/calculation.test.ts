@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { validateNinetyMinuteSleepCycleInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(parseClockToMinutes('23:00'), 23 * 60);
 assert.equal(formatMinutesAsClock(23 * 60 + 15 + 5 * 90), '06:45');
@@ -69,5 +70,21 @@ const full = calculateNinetyMinuteSleepCycle({
   averageSleepHours: 5,
 });
 assert.equal(full.mortality?.percentIncrease, 4);
+
+{
+  const we = calculateNinetyMinuteSleepCycle(WORKED_EXAMPLE.inputs);
+  const five = we.wakeSuggestions.find((w) => w.cycles === 5);
+  assert.ok(five);
+  assert.equal(five.timeLabel, WORKED_EXAMPLE.outputs.fiveCycleWakeTimeLabel);
+  assert.ok(we.mortality);
+  assert.equal(
+    we.mortality.relativeRisk,
+    WORKED_EXAMPLE.outputs.mortalityRelativeRisk,
+  );
+  assert.equal(
+    we.mortality.percentIncrease,
+    WORKED_EXAMPLE.outputs.mortalityPercentIncrease,
+  );
+}
 
 console.log('ninety-minute-sleep-cycle calculation.test.ts: ok');

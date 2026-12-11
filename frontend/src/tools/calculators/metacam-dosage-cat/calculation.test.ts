@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateCatMetacam } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('cat Metacam dosage', () => {
   it('post-op 5 kg → 1.0005 mg / 0.50025 mL; later 0.25 mg / 15 drops', () => {
@@ -25,3 +26,19 @@ describe('cat Metacam dosage', () => {
     );
   });
 });
+
+const example = calculateCatMetacam({
+  weightKg: WORKED_EXAMPLE.inputs.weightKg,
+  indication: WORKED_EXAMPLE.inputs.indication,
+});
+assert.equal(example.weightKg, WORKED_EXAMPLE.outputs.weightKg);
+assert.ok(
+  Math.abs(example.indicationMgPerKg - WORKED_EXAMPLE.outputs.indicationMgPerKg) < 1e-6,
+);
+assert.ok(Math.abs(example.firstDayMg - WORKED_EXAMPLE.outputs.firstDayMg) < 1e-6);
+assert.ok(Math.abs(example.firstDayMl - WORKED_EXAMPLE.outputs.firstDayMl) < 1e-6);
+assert.ok(Math.abs(example.laterMg - WORKED_EXAMPLE.outputs.laterMg) < 1e-6);
+assert.ok(Math.abs(example.laterDrops - WORKED_EXAMPLE.outputs.laterDrops) < 1e-6);
+assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+
+console.log('metacam-dosage-cat/calculation.test.ts: ok');

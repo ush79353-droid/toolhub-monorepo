@@ -6,6 +6,7 @@ import {
   millimetersToInches,
   shareResultText,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -49,5 +50,16 @@ assert.match(
   shareResultText(calculateMmToInches({ source: 'mm', mm: 100, inches: null })),
   /\/tools\/mm-to-inches-conversion/,
 );
+
+{
+  const worked = calculateMmToInches({
+    source: WORKED_EXAMPLE.inputs.source,
+    mm: WORKED_EXAMPLE.inputs.mm,
+    inches: WORKED_EXAMPLE.inputs.inches,
+  });
+  assert.ok(Math.abs(worked.mm - WORKED_EXAMPLE.outputs.mm) < 1e-6);
+  assert.equal(worked.inches, WORKED_EXAMPLE.outputs.inches);
+  assert.equal(worked.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('mm-to-inches calculation.test.ts: ok');

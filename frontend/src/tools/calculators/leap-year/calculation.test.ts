@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
+  buildSingleResult,
   countLeapYears,
   getDaysInYear,
   getFebruaryDays,
@@ -10,6 +11,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateLeapYear } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('leap-year', () => {
   it('Gregorian fixtures', () => {
@@ -80,4 +82,14 @@ describe('leap-year', () => {
     b.year = '-4';
     assert.ok(evaluateLeapYear(b).errors.year);
   });
+
 });
+
+const worked = buildSingleResult(WORKED_EXAMPLE.inputs.year);
+assert.equal(worked.year, WORKED_EXAMPLE.outputs.year);
+assert.equal(worked.isLeapYear, WORKED_EXAMPLE.outputs.isLeapYear);
+assert.equal(worked.statusLabel, WORKED_EXAMPLE.outputs.statusLabel);
+assert.equal(worked.daysInYear, WORKED_EXAMPLE.outputs.daysInYear);
+assert.equal(worked.februaryDays, WORKED_EXAMPLE.outputs.februaryDays);
+assert.equal(worked.nextLeapYear, WORKED_EXAMPLE.outputs.nextLeapYear);
+console.log('leap-year/calculation.test.ts: ok');

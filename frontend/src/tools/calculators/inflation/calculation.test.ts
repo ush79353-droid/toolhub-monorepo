@@ -14,6 +14,7 @@ import {
   createHistoricalExampleInput,
 } from './types';
 import { validateInflationInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('historical inflation math', () => {
   it('1000 × 260/200 = 1300', () => {
@@ -118,3 +119,30 @@ describe('validateInflationInput', () => {
     assert.equal(validateInflationInput(createEmptyInput()).isValid, false);
   });
 });
+
+const workedAdjusted = calculateHistoricalAdjusted(
+  WORKED_EXAMPLE.inputs.originalAmount,
+  WORKED_EXAMPLE.inputs.referenceCPI,
+  WORKED_EXAMPLE.inputs.targetCPI
+);
+assert.equal(workedAdjusted, WORKED_EXAMPLE.outputs.adjustedAmount);
+assert.ok(
+  Math.abs(
+    cumulativeInflationPercent(
+      WORKED_EXAMPLE.inputs.referenceCPI,
+      WORKED_EXAMPLE.inputs.targetCPI
+    ) - WORKED_EXAMPLE.outputs.cumulativeInflationPercent
+  ) < 1e-6
+);
+const workedAnnual = averageAnnualInflationPercent(
+  WORKED_EXAMPLE.inputs.referenceCPI,
+  WORKED_EXAMPLE.inputs.targetCPI,
+  WORKED_EXAMPLE.inputs.yearsElapsed
+);
+assert.ok(workedAnnual != null);
+assert.ok(
+  Math.abs(workedAnnual! - WORKED_EXAMPLE.outputs.averageAnnualInflationPercent) <
+    1e-6
+);
+
+console.log('inflation/calculation.test.ts: ok');

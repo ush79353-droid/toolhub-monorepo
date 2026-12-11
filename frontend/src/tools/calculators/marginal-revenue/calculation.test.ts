@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { validateMarginalRevenueInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const out = calculateMarginalRevenue({
@@ -150,6 +151,18 @@ import { createDefaultInput } from './types';
   );
   assert.equal(blocked.isValid, false);
   assert.ok(blocked.errors.form);
+}
+
+{
+  const example = calculateMarginalRevenue({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example.changeRevenue, WORKED_EXAMPLE.outputs.changeRevenue);
+  assert.equal(example.changeQuantity, WORKED_EXAMPLE.outputs.changeQuantity);
+  assert.equal(example.marginalRevenue, WORKED_EXAMPLE.outputs.marginalRevenue);
+  assert.equal(
+    example.undefinedMarginalRevenue,
+    WORKED_EXAMPLE.outputs.undefinedMarginalRevenue,
+  );
 }
 
 console.log('marginal-revenue calculation.test.ts: ok');

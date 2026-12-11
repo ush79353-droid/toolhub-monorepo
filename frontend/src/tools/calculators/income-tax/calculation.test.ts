@@ -11,6 +11,7 @@ import {
 import { YEAR_PARAMS } from './tax-parameters';
 import { createDefaultInput } from './types';
 import { validateIncomeTaxInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const brackets2025 = YEAR_PARAMS[2025].ordinaryBrackets.single;
 
@@ -196,6 +197,53 @@ assert.equal(
     },
   }),
   null
+);
+
+const example = calculateFederalIncomeTax({
+  filingStatus: WORKED_EXAMPLE.inputs.filingStatus,
+  taxYear: WORKED_EXAMPLE.inputs.taxYear,
+  age: WORKED_EXAMPLE.inputs.age,
+  youngDependents: 0,
+  otherDependents: 0,
+  wages: WORKED_EXAMPLE.inputs.wages,
+  federalWithheld: WORKED_EXAMPLE.inputs.federalWithheld,
+  stateWithheld: 0,
+  localWithheld: 0,
+  hasSelfEmployment: false,
+  socialSecurity: 0,
+  interestIncome: 0,
+  ordinaryDividends: 0,
+  qualifiedDividends: 0,
+  passiveIncome: 0,
+  shortTermGains: 0,
+  longTermGains: 0,
+  otherIncome: 0,
+  stateLocalTaxRatePercent: 0,
+  tipsIncome: 0,
+  overtimeIncome: 0,
+  carLoanInterest: 0,
+  iraContributions: 0,
+  realEstateTax: 0,
+  mortgageInterest: 0,
+  charitableDonations: 0,
+  studentLoanInterest: 0,
+  childCareExpense: 0,
+  collegeExpenses: [0, 0, 0, 0],
+  otherDeductibles: 0,
+});
+assert.ok(example);
+assert.equal(example.totalReportedIncome, WORKED_EXAMPLE.outputs.totalReportedIncome);
+assert.equal(example.adjustedGrossIncome, WORKED_EXAMPLE.outputs.adjustedGrossIncome);
+assert.equal(example.totalDeductions, WORKED_EXAMPLE.outputs.totalDeductions);
+assert.equal(example.deductionType, WORKED_EXAMPLE.outputs.deductionType);
+assert.equal(example.taxableIncome, WORKED_EXAMPLE.outputs.taxableIncome);
+assert.ok(Math.abs(example.taxBeforeCredits - WORKED_EXAMPLE.outputs.taxBeforeCredits) < 1e-6);
+assert.ok(Math.abs(example.taxAfterCredits - WORKED_EXAMPLE.outputs.taxAfterCredits) < 1e-6);
+assert.equal(example.federalWithholding, WORKED_EXAMPLE.outputs.federalWithholding);
+assert.ok(Math.abs(example.refundOrOwed - WORKED_EXAMPLE.outputs.refundOrOwed) < 1e-6);
+assert.equal(example.isRefund, WORKED_EXAMPLE.outputs.isRefund);
+assert.ok(
+  Math.abs(example.effectiveRatePercent - WORKED_EXAMPLE.outputs.effectiveRatePercent) < 1e-6
 );
 
 console.log('income-tax calculation.test.ts: all assertions passed');

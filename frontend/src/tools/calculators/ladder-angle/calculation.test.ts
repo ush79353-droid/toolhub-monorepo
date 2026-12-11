@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateLadderAngle } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('ladder-angle', () => {
   it('4:1 rule: R=4, B=1 → α≈75.96°, L=√17', () => {
@@ -26,3 +27,15 @@ describe('ladder-angle', () => {
     assert.ok(Math.abs(r.bottomM - 1.211) < 0.01);
   });
 });
+
+{
+  const example = calculateLadderAngle(WORKED_EXAMPLE.inputs);
+  assert.equal(example.reachM, WORKED_EXAMPLE.outputs.reachM);
+  assert.equal(example.bottomM, WORKED_EXAMPLE.outputs.bottomM);
+  assert.ok(Math.abs(example.lengthM - WORKED_EXAMPLE.outputs.lengthM) < 1e-6);
+  assert.ok(Math.abs(example.angleDeg - WORKED_EXAMPLE.outputs.angleDeg) < 1e-6);
+  assert.equal(example.fourToOneBottomM, WORKED_EXAMPLE.outputs.fourToOneBottomM);
+  assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+  assert.equal(example.sourceNote, WORKED_EXAMPLE.outputs.sourceNote);
+  assert.equal(example.disclaimer, WORKED_EXAMPLE.outputs.disclaimer);
+}

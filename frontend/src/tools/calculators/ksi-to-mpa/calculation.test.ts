@@ -8,6 +8,7 @@ import {
   shareResultText,
 } from './calculation';
 import { validateKsiToMpa } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 8): void {
   const eps = 10 ** -digits;
@@ -56,5 +57,13 @@ assert.ok(
 );
 
 assert.ok(formatPressure(ksiToMPa(1)).startsWith('6.894'));
+
+{
+  const example = calculateKsiToMpa(WORKED_EXAMPLE.inputs);
+  assert.equal(example.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(example.ksi, WORKED_EXAMPLE.outputs.ksi);
+  assert.ok(Math.abs(example.mpa - WORKED_EXAMPLE.outputs.mpa) < 1e-6);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('ksi-to-mpa calculation.test.ts: ok');

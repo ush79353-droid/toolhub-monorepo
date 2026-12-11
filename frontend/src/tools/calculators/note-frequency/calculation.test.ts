@@ -16,6 +16,7 @@ import {
 } from './calculation';
 import { A4_HZ, SPEED_OF_SOUND_M_S } from './types';
 import { evaluateNoteFrequency, validateNoteFrequencyInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-9) {
   assert.ok(
@@ -155,6 +156,18 @@ function approx(actual: number, expected: number, eps = 1e-9) {
   assert.ok(ok.result);
   assert.equal(ok.result!.frequencyLabel, '440.00 Hz');
   assert.equal(ok.result!.wavelengthLabel, '0.78 m');
+}
+
+{
+  const example = calculateNoteFrequency(WORKED_EXAMPLE.inputs);
+  assert.equal(example.frequencyHz, WORKED_EXAMPLE.outputs.frequencyHz);
+  assert.equal(example.frequencyLabel, WORKED_EXAMPLE.outputs.frequencyLabel);
+  assert.ok(
+    Math.abs(example.wavelengthM - WORKED_EXAMPLE.outputs.wavelengthM) < 1e-6,
+  );
+  assert.equal(example.wavelengthLabel, WORKED_EXAMPLE.outputs.wavelengthLabel);
+  assert.equal(example.midi, WORKED_EXAMPLE.outputs.midi);
+  assert.equal(example.scientificName, WORKED_EXAMPLE.outputs.scientificName);
 }
 
 console.log('note-frequency calculation.test.ts: ok');

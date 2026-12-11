@@ -5,6 +5,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateNatoPhonetic } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const baseFwd = {
   digitStyle: 'aviation' as const,
@@ -118,6 +119,18 @@ assert.ok(
     result!.output,
     'Hotel Echo Lima Lima Oscar / Whiskey Oscar Romeo Lima Delta'
   );
+}
+
+{
+  const example = translateTextToNato(WORKED_EXAMPLE.inputs.text, {
+    digitStyle: WORKED_EXAMPLE.inputs.digitStyle,
+    wordSeparator: WORKED_EXAMPLE.inputs.wordSeparator,
+    punctuationMode: WORKED_EXAMPLE.inputs.punctuationMode,
+    outputCase: WORKED_EXAMPLE.inputs.outputCase,
+  });
+  assert.equal(example.output, WORKED_EXAMPLE.outputs.output);
+  assert.equal(example.success, WORKED_EXAMPLE.outputs.success);
+  assert.equal(example.recognizedTokens, WORKED_EXAMPLE.outputs.recognizedTokens);
 }
 
 console.log('nato-phonetic calculation.test.ts: ok');

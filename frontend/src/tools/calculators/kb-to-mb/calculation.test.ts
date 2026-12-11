@@ -9,6 +9,7 @@ import {
   megabytesToKilobytes,
 } from './calculation';
 import { parseKbMbInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(kilobytesToMegabytes(1000), 1);
 assert.equal(kilobytesToMegabytes(2048), 2.048);
@@ -45,5 +46,16 @@ assert.equal(parseKbMbInput('').blank, true);
 assert.ok(parseKbMbInput('-1').error);
 assert.ok(parseKbMbInput('abc').error);
 assert.equal(parseKbMbInput('0').value?.digits, '0');
+
+{
+  const worked = convertFromField(
+    WORKED_EXAMPLE.inputs.sourceText,
+    WORKED_EXAMPLE.inputs.sourceField,
+    WORKED_EXAMPLE.inputs.kiloUnit,
+  );
+  assert.equal(worked.kilo, WORKED_EXAMPLE.outputs.kilo);
+  assert.equal(worked.MiB, WORKED_EXAMPLE.outputs.MiB);
+  assert.equal(worked.MB, WORKED_EXAMPLE.outputs.MB);
+}
 
 console.log('kb-to-mb calculation.test.ts: ok');

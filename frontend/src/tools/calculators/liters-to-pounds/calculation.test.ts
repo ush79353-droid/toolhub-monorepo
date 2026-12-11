@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { KG_PER_POUND, WATER_DENSITY_KG_PER_L } from './types';
 import { parseOptionalNumber, validateLitersToPounds } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, digits = 8): void {
   const eps = 10 ** -digits;
@@ -60,5 +61,15 @@ assert.ok(
     pounds: null,
   }).isValid,
 );
+
+{
+  const example = calculateLitersToPounds({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.substanceName, WORKED_EXAMPLE.outputs.substanceName);
+  assert.equal(example.densityKgPerL, WORKED_EXAMPLE.outputs.densityKgPerL);
+  assert.equal(example.liters, WORKED_EXAMPLE.outputs.liters);
+  assert.ok(Math.abs(example.pounds - WORKED_EXAMPLE.outputs.pounds) < 1e-6);
+  assert.equal(example.kilograms, WORKED_EXAMPLE.outputs.kilograms);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('liters-to-pounds calculation.test.ts: ok');

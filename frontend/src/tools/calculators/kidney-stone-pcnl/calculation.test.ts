@@ -1,12 +1,14 @@
 /**
  * Run: cd frontend && npx tsx src/tools/calculators/kidney-stone-pcnl/calculation.test.ts
  */
+import assertStrict from 'node:assert/strict';
 import {
   calculateKidneyStonePcnl,
   scoreComponents,
   stoneFreePercentForScore,
 } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -84,6 +86,13 @@ function assert(cond: unknown, msg: string): asserts cond {
   assert(stoneFreePercentForScore(10) === 42, '10');
   assert(stoneFreePercentForScore(11) === 27, '11');
   assert(stoneFreePercentForScore(12) === 27, '12');
+}
+
+{
+  const example = calculateKidneyStonePcnl({ ...WORKED_EXAMPLE.inputs });
+  assertStrict.equal(example.totalScore, WORKED_EXAMPLE.outputs.totalScore);
+  assertStrict.equal(example.stoneFreePercent, WORKED_EXAMPLE.outputs.stoneFreePercent);
+  assertStrict.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
 }
 
 console.log('kidney-stone-pcnl calculation.test.ts: ok');

@@ -3,6 +3,7 @@
  * Run: npx tsx src/tools/calculators/led-savings/calculation.test.ts
  */
 
+import assertStrict from 'node:assert/strict';
 import {
   calculateAnnualEnergyCost,
   calculateBreakEvenHours,
@@ -21,6 +22,7 @@ import {
   evaluateLedSavings,
   validateLedSavingsInputs,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -192,5 +194,41 @@ assert(
 
 // Annual cost sanity
 assert(approx(calculateAnnualEnergyCost(10, 5, 30), 1.5 * 365), 'annual');
+
+{
+  const input = {
+    ...createEmptyInput(),
+    ...WORKED_EXAMPLE.inputs,
+  };
+  const worked = calculateLedSavings(input);
+  assertStrict.ok(
+    Math.abs(worked.breakdown.energySavedKwh - WORKED_EXAMPLE.outputs.energySavedKwh) <
+      1e-6,
+  );
+  assertStrict.ok(
+    Math.abs(worked.breakdown.moneySaved - WORKED_EXAMPLE.outputs.moneySaved) < 1e-6,
+  );
+  assertStrict.ok(
+    Math.abs(worked.breakdown.led.totalCost - WORKED_EXAMPLE.outputs.ledTotalCost) <
+      1e-6,
+  );
+  assertStrict.ok(
+    Math.abs(
+      worked.breakdown.regular.totalCost - WORKED_EXAMPLE.outputs.regularTotalCost,
+    ) < 1e-6,
+  );
+  assertStrict.ok(
+    Math.abs(
+      worked.breakdown.energySavingsPercent -
+        WORKED_EXAMPLE.outputs.energySavingsPercent,
+    ) < 1e-6,
+  );
+  assertStrict.ok(
+    Math.abs(
+      worked.breakdown.simpleBreakEvenHours -
+        WORKED_EXAMPLE.outputs.simpleBreakEvenHours,
+    ) < 1e-6,
+  );
+}
 
 console.log('led-savings calculation.test.ts: ok');

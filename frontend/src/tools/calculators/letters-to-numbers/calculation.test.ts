@@ -18,6 +18,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateLettersToNumbers } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('letters to numbers', () => {
   it('TEST 1 — A1Z26 HELLO', () => {
@@ -126,5 +127,17 @@ describe('letters to numbers', () => {
     );
     assert.ok(!('error' in r));
     assert.equal(r.output, '3-1-20');
+  });
+
+  it('worked example locked to WORKED_EXAMPLE', () => {
+    const r = convertLettersToNumbers(
+      WORKED_EXAMPLE.inputs.text,
+      WORKED_EXAMPLE.inputs.method,
+      WORKED_EXAMPLE.inputs.direction,
+      WORKED_EXAMPLE.inputs.separator,
+      WORKED_EXAMPLE.inputs.preserveSpaces
+    );
+    assert.ok(!('error' in r));
+    assert.equal(r.output, WORKED_EXAMPLE.outputs.output);
   });
 });

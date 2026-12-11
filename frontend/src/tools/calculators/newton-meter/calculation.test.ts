@@ -11,6 +11,7 @@ import {
   NEWTON_METERS_PER_INCH_POUND,
 } from './types';
 import { validateNewtonMeter } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-12): void {
   assert.ok(
@@ -76,6 +77,13 @@ assertClose(convertTorque(12, 'inlbf', 'ftlbf'), 1);
     first: -5,
   });
   assert.equal(neg.isValid, true);
+}
+
+{
+  const we = calculateNewtonMeter(WORKED_EXAMPLE.inputs);
+  assert.equal(we.nm, WORKED_EXAMPLE.outputs.nm);
+  assert.equal(we.first, WORKED_EXAMPLE.outputs.first);
+  assert.ok(Math.abs(we.second - WORKED_EXAMPLE.outputs.second) < 1e-6);
 }
 
 console.log('newton-meter calculation.test.ts: ok');

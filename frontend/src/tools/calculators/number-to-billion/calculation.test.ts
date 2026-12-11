@@ -8,6 +8,7 @@ import {
   numberToBillion,
   parseDecimalString,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertPlain(
   value: NonNullable<ReturnType<typeof parseDecimalString>>,
@@ -104,5 +105,17 @@ for (const raw of ['1', '1000', '1000000000', '2.5', '0.5', '-1', '125.75']) {
 
 assert.equal(parseDecimalString('abc'), null);
 assert.ok(parseDecimalString('1e9'));
+
+{
+  const example = buildResult(parseDecimalString(WORKED_EXAMPLE.inputs.numberRaw)!);
+  assert.equal(example.numberDisplay, WORKED_EXAMPLE.outputs.numberDisplay);
+  assert.equal(example.numberGrouped, WORKED_EXAMPLE.outputs.numberGrouped);
+  assert.equal(example.billionDisplay, WORKED_EXAMPLE.outputs.billionDisplay);
+  assert.equal(
+    example.scientificNotation,
+    WORKED_EXAMPLE.outputs.scientificNotation,
+  );
+  assert.equal(example.scientificE, WORKED_EXAMPLE.outputs.scientificE);
+}
 
 console.log('number-to-billion calculation.test.ts: ok');

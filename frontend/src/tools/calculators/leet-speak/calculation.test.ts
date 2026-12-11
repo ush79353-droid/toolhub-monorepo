@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { translateLeetSpeak, shareResultText } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(translateLeetSpeak('HELLO', 'text-to-leet'), 'H3110');
 assert.equal(translateLeetSpeak('HACKER', 'text-to-leet'), 'H4CK3R');
@@ -24,5 +25,14 @@ assert.equal(
 );
 assert.equal(translateLeetSpeak('P455W0RD', 'leet-to-text'), 'PASSWORD');
 assert.match(shareResultText('HELLO', 'H3110', 'text-to-leet', 'classic'), /H3110/);
+
+assert.equal(
+  translateLeetSpeak(
+    WORKED_EXAMPLE.inputs.text,
+    WORKED_EXAMPLE.inputs.direction,
+    WORKED_EXAMPLE.inputs.profile,
+  ),
+  WORKED_EXAMPLE.outputs.result,
+);
 
 console.log('leet-speak calculation.test.ts: ok');

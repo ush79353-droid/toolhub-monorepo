@@ -3,6 +3,7 @@
  */
 import assert from 'node:assert/strict';
 import { calculateLease, termToMonthCount } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const months = termToMonthCount(3, 'yrs');
 assert.equal(months, 36);
@@ -76,5 +77,25 @@ assert.equal(
 
 assert.equal(termToMonthCount(0, 'mos'), null);
 assert.equal(termToMonthCount(-1, 'yrs'), null);
+
+const worked = calculateLease(WORKED_EXAMPLE.inputs);
+assert.ok(worked);
+assert.ok(
+  Math.abs(worked.monthlyPayment - WORKED_EXAMPLE.outputs.monthlyPayment) < 1e-6,
+);
+assert.ok(
+  Math.abs(
+    worked.totalLeaseInstallments - WORKED_EXAMPLE.outputs.totalLeaseInstallments,
+  ) < 1e-6,
+);
+assert.ok(
+  Math.abs(worked.totalPayments - WORKED_EXAMPLE.outputs.totalPayments) < 1e-6,
+);
+assert.ok(
+  Math.abs(worked.totalInterest - WORKED_EXAMPLE.outputs.totalInterest) < 1e-6,
+);
+assert.ok(
+  Math.abs(worked.totalCostToOwn - WORKED_EXAMPLE.outputs.totalCostToOwn) < 1e-6,
+);
 
 console.log('lease calculation.test.ts: all assertions passed');

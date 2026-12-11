@@ -9,6 +9,7 @@ import {
   isValidOddParity,
 } from './calculation';
 import { evaluateOddParityBit } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('odd-parity-bit calculation', () => {
   it('brief generate examples (append)', () => {
@@ -111,5 +112,18 @@ describe('odd-parity-bit calculation', () => {
     const r = calculateGenerate('0001', 5);
     assert.equal(r.parityBit, '0');
     assert.equal(r.finalMessage, '00010');
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const r = calculateGenerate(
+      WORKED_EXAMPLE.inputs.message,
+      WORKED_EXAMPLE.inputs.position,
+    );
+    assert.equal(r.parityBit, WORKED_EXAMPLE.outputs.parityBit);
+    assert.equal(r.finalMessage, WORKED_EXAMPLE.outputs.finalMessage);
+    assert.equal(r.onesCount, WORKED_EXAMPLE.outputs.onesCount);
+    assert.equal(r.totalOnes, WORKED_EXAMPLE.outputs.totalOnes);
+    assert.equal(r.isValid, WORKED_EXAMPLE.outputs.isValid);
+    assert.equal(r.statusLabel, WORKED_EXAMPLE.outputs.statusLabel);
   });
 });

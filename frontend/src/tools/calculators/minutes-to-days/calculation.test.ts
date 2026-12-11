@@ -12,6 +12,7 @@ import {
   secondsToHms,
   shareResultText,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 12): void {
   const eps = 10 ** -digits;
@@ -57,5 +58,10 @@ const result = calculateMinutesToDays({
 assert.equal(result.days, 1);
 assert.match(shareResultText(result), /Minutes to Days/);
 assert.equal(formatDuration(0), '0');
+
+{
+  const example = minutesToDays(WORKED_EXAMPLE.inputs.minutes);
+  assert.equal(example, WORKED_EXAMPLE.outputs.days);
+}
 
 console.log('minutes-to-days calculation.test.ts: ok');

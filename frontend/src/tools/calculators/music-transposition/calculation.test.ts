@@ -11,6 +11,7 @@ import {
   type MusicTranspositionInput,
   type NoteId,
 } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function withNotes(
   notes: NoteId[],
@@ -148,6 +149,24 @@ assert.equal(signedInterval('interval', 'down', 5, 'C', 'C'), -5);
   // '99' fails octave regex
   assert.equal(bad.result, null);
   assert.ok(bad.errors.notes);
+}
+
+{
+  const example = calculateMusicTransposition(
+    withNotes([...WORKED_EXAMPLE.inputs.notes], {
+      method: WORKED_EXAMPLE.inputs.method,
+      intervalSemitones: WORKED_EXAMPLE.inputs.intervalSemitones,
+      direction: WORKED_EXAMPLE.inputs.direction,
+      originalKey: WORKED_EXAMPLE.inputs.originalKey,
+      targetKey: WORKED_EXAMPLE.inputs.targetKey,
+    }),
+  );
+  assert.equal(example.method, WORKED_EXAMPLE.outputs.method);
+  assert.equal(example.direction, WORKED_EXAMPLE.outputs.direction);
+  assert.equal(example.signedSemitones, WORKED_EXAMPLE.outputs.signedSemitones);
+  assert.equal(example.intervalLabel, WORKED_EXAMPLE.outputs.intervalLabel);
+  assert.equal(example.originalJoined, WORKED_EXAMPLE.outputs.originalJoined);
+  assert.equal(example.transposedJoined, WORKED_EXAMPLE.outputs.transposedJoined);
 }
 
 console.log('music-transposition calculation.test.ts: ok');

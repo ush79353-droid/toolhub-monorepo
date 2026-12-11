@@ -11,6 +11,7 @@ import {
   shareResultText,
 } from './calculation';
 import { validateOunceToKg } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-12) {
   const scale = Math.max(1, Math.abs(expected));
@@ -80,5 +81,14 @@ assert.match(
   shareResultText(calculateOunceToKg({ source: 'oz', oz: 8, kg: null, lb: null })),
   /\/tools\/ounce-to-kg-converter/,
 );
+
+{
+  const example = calculateOunceToKg({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(example.oz, WORKED_EXAMPLE.outputs.oz);
+  assertClose(example.kg, WORKED_EXAMPLE.outputs.kg);
+  assert.equal(example.lb, WORKED_EXAMPLE.outputs.lb);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('ounce-to-kg calculation.test.ts: ok');

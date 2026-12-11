@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateLm317 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const VREF = 1.25;
 const IADJ = 50e-6;
@@ -110,5 +111,16 @@ describe('lm317', () => {
     assert.equal(errors.form, undefined);
     assert.ok(result);
     assert.ok(Math.abs(result.vout - 7.56) < 1e-6);
+  });
+
+  it('locks WORKED_EXAMPLE to engine output', () => {
+    const r = convertLm317({ ...WORKED_EXAMPLE.inputs });
+    assert.ok(!('error' in r));
+    assert.ok(Math.abs(r.vout - WORKED_EXAMPLE.outputs.vout) < 1e-6);
+    assert.ok(Math.abs(r.voutIdeal - WORKED_EXAMPLE.outputs.voutIdeal) < 1e-6);
+    assert.ok(
+      Math.abs(r.iadjContributionV - WORKED_EXAMPLE.outputs.iadjContributionV) < 1e-6,
+    );
+    assert.equal(r.primaryValue, WORKED_EXAMPLE.outputs.primaryValue);
   });
 });

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { convertLength, formatLength, shareResultText } from './calculation';
 import { metersFromField, parseLengthInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -48,5 +49,14 @@ assert.ok(!metersFromField(-1, 'km').ok);
 
 assert.match(shareResultText(1000), /Kilometer Calculator/);
 assert.ok(formatLength(convertLength(1, 'km', 'mi')).startsWith('0.621'));
+
+{
+  const example = convertLength(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.fromUnit,
+    WORKED_EXAMPLE.inputs.toUnit,
+  );
+  assert.equal(example, WORKED_EXAMPLE.outputs.value);
+}
 
 console.log('kilometer-calculator calculation.test.ts: ok');

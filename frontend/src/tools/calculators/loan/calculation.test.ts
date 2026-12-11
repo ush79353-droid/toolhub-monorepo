@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultLoanInput, type LoanInput } from './types';
 import { validateLoanInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function runSuite(name: string, fn: () => void): void {
   fn();
@@ -308,6 +309,16 @@ runSuite('14. Amortization CSV export consistency & safe escaping', () => {
   assert.match(yearlyLines[0], /^Year,Payments,Beginning Balance \(USD\)/);
   assert.equal(escapeCsvCell('hello, "world"'), '"hello, ""world"""');
 });
+
+{
+  const example = calculateLoan({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.regularPayment, WORKED_EXAMPLE.outputs.regularPayment);
+  assert.equal(example.actualPaymentsCount, WORKED_EXAMPLE.outputs.actualPaymentsCount);
+  assert.equal(example.totalInterest, WORKED_EXAMPLE.outputs.totalInterest);
+  assert.equal(example.totalPaid, WORKED_EXAMPLE.outputs.totalPaid);
+  assert.equal(example.remainingBalanceAtEnd, WORKED_EXAMPLE.outputs.remainingBalanceAtEnd);
+  assert.equal(example.payoffDate, WORKED_EXAMPLE.outputs.payoffDate);
+}
 
 console.log('loan calculation.test ok (14 test suites passed)');
 

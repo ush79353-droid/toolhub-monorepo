@@ -8,6 +8,7 @@ import {
   shareResultText,
 } from './calculation';
 import { parseDollarsInput, parseNickelsInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const cases: Array<[bigint, string]> = [
   [1n, '0.05'],
@@ -85,6 +86,14 @@ assert.ok(parseDollarsInput('1.234').error);
   assert.match(share, /Mathematical nickel units: 20\.4/);
   assert.match(share, /Whole nickels: 20/);
   assert.match(share, /Remaining amount: \$0\.02/);
+}
+
+{
+  const cents = nickelsToCents(WORKED_EXAMPLE.inputs.nickels);
+  assert.equal(cents, WORKED_EXAMPLE.outputs.cents);
+  assert.equal(formatDollarsDisplay(cents), WORKED_EXAMPLE.outputs.dollarsDisplay);
+  const b = breakdownFromCents(cents);
+  assert.equal(b.exact, WORKED_EXAMPLE.outputs.exact);
 }
 
 console.log('nickels-to-dollars calculation.test.ts: ok');

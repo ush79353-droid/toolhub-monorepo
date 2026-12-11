@@ -7,6 +7,7 @@ import {
   toMeters,
 } from './calculation';
 import { parseLengthInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -46,5 +47,8 @@ assert.match(shareResultText(1), /Meter Converter/);
 assert.equal(parseLengthInput('').blank, true);
 assert.equal(parseLengthInput('1.').incomplete, true);
 assert.ok(parseLengthInput('abc').value === null);
+
+const example = fromMeters(WORKED_EXAMPLE.inputs.meters, WORKED_EXAMPLE.inputs.unit);
+assert.equal(example, WORKED_EXAMPLE.outputs.value);
 
 console.log('meter-converter calculation.test.ts: ok');

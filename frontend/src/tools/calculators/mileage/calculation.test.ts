@@ -14,6 +14,7 @@ import {
 } from './calculation';
 import { METERS_PER_KM, METERS_PER_MILE, createDefaultInput } from './types';
 import { validateLocations } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(METERS_PER_MILE, 1609.344);
 assert.equal(METERS_PER_KM, 1000);
@@ -91,6 +92,36 @@ assert.equal(formatDrivingDuration(0), '0 minutes');
   const alt = selectRoute(payload, 1);
   assert.equal(alt.selectedIndex, 1);
   assert.ok(alt.summaryText.includes('Alt') || alt.routes[1]);
+}
+
+{
+  const example = formatRoutePayload({
+    from: WORKED_EXAMPLE.inputs.from,
+    to: WORKED_EXAMPLE.inputs.to,
+    routes: [
+      {
+        distanceMeters: WORKED_EXAMPLE.inputs.distanceMeters,
+        durationSeconds: WORKED_EXAMPLE.inputs.durationSeconds,
+        geometry: {
+          type: 'LineString',
+          coordinates: [
+            [2, 1],
+            [4, 3],
+          ],
+        },
+        summary: 'Main',
+      },
+    ],
+    attribution: 'test',
+    provider: 'osrm',
+  });
+  const primary = example.routes[0]!;
+  assert.equal(primary.miles, WORKED_EXAMPLE.outputs.miles);
+  assert.ok(
+    Math.abs(primary.kilometers - WORKED_EXAMPLE.outputs.kilometers) < 1e-6,
+  );
+  assert.equal(primary.durationLabel, WORKED_EXAMPLE.outputs.durationLabel);
+  assert.equal(example.summaryText, WORKED_EXAMPLE.outputs.summaryText);
 }
 
 console.log('mileage calculation.test.ts: ok');

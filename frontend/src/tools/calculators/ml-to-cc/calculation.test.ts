@@ -9,6 +9,7 @@ import {
   shareResultText,
   valuesFromMl,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(mlToCc(1), 1);
 assert.equal(mlToCc(10), 10);
@@ -40,5 +41,12 @@ assert.equal(v.liters, 0.25);
 assert.match(shareResultText(250), /mL to cc Converter/);
 assert.match(shareResultText(250), /250 mL = 250 cc/);
 assert.match(shareResultText(250), /0\.25 L/);
+
+{
+  const example = valuesFromMl(WORKED_EXAMPLE.inputs.ml);
+  assert.equal(example.ml, WORKED_EXAMPLE.outputs.ml);
+  assert.equal(example.cc, WORKED_EXAMPLE.outputs.cc);
+  assert.ok(Math.abs(example.liters - WORKED_EXAMPLE.outputs.liters) < 1e-6);
+}
 
 console.log('ml-to-cc calculation.test.ts: ok');

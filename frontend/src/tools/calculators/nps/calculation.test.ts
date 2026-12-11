@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
 import { validateNPSInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 6): void {
   const eps = 10 ** -digits;
@@ -184,6 +185,21 @@ function emptyLike(): Record<string, string> {
   const c: Record<string, string> = {};
   for (let i = 0; i <= 10; i += 1) c[String(i)] = '';
   return c;
+}
+
+{
+  const example = calculateNPS(WORKED_EXAMPLE.inputs.responses);
+  assert.ok(example);
+  assert.equal(example!.promoters, WORKED_EXAMPLE.outputs.promoters);
+  assert.equal(example!.passives, WORKED_EXAMPLE.outputs.passives);
+  assert.equal(example!.detractors, WORKED_EXAMPLE.outputs.detractors);
+  assert.equal(example!.totalResponses, WORKED_EXAMPLE.outputs.totalResponses);
+  assertClose(example!.promoterPercentage, WORKED_EXAMPLE.outputs.promoterPercentage);
+  assertClose(example!.passivePercentage, WORKED_EXAMPLE.outputs.passivePercentage);
+  assertClose(example!.detractorPercentage, WORKED_EXAMPLE.outputs.detractorPercentage);
+  assertClose(example!.netPromoterScore, WORKED_EXAMPLE.outputs.netPromoterScore);
+  assertClose(example!.averageScore, WORKED_EXAMPLE.outputs.averageScore);
+  assert.equal(formatNps(example!.netPromoterScore), WORKED_EXAMPLE.outputs.formattedNps);
 }
 
 console.log('nps calculation.test.ts: all assertions passed');

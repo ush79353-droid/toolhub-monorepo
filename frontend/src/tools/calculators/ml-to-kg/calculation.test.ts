@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { findSubstance } from './substances';
 import { WATER_DENSITY_KG_PER_M3 } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -68,5 +69,18 @@ assertClose(reverse.volumeMl, 2000);
 
 assert.match(shareResultText(water), /mL to kg Converter/);
 assert.match(shareResultText(water), /Water/);
+
+{
+  const example = calculateMlToKg({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(example.substanceId, WORKED_EXAMPLE.outputs.substanceId);
+  assert.equal(example.substanceName, WORKED_EXAMPLE.outputs.substanceName);
+  assert.equal(example.densityKgPerM3, WORKED_EXAMPLE.outputs.densityKgPerM3);
+  assert.equal(example.volumeMl, WORKED_EXAMPLE.outputs.volumeMl);
+  assert.equal(example.volumeValue, WORKED_EXAMPLE.outputs.volumeValue);
+  assert.equal(example.massKg, WORKED_EXAMPLE.outputs.massKg);
+  assert.equal(example.massValue, WORKED_EXAMPLE.outputs.massValue);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('ml-to-kg calculation.test.ts: ok');

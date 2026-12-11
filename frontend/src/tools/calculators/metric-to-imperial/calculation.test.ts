@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { convertMeasurement, formatValue, shareResultText } from './calculation';
 import { LENGTH_TO_METERS, MASS_TO_KILOGRAMS } from './units';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -59,5 +60,15 @@ assert.match(
   }),
   /Metric to Imperial/,
 );
+
+const example = convertMeasurement(
+  WORKED_EXAMPLE.inputs.value,
+  WORKED_EXAMPLE.inputs.category,
+  WORKED_EXAMPLE.inputs.from,
+  WORKED_EXAMPLE.inputs.to,
+);
+assert.equal(example.ok, WORKED_EXAMPLE.outputs.ok);
+assert.ok(example.ok);
+assert.ok(Math.abs(example.value - WORKED_EXAMPLE.outputs.value) < 1e-6);
 
 console.log('metric-to-imperial calculation.test.ts: ok');

@@ -13,6 +13,7 @@ import {
   createExampleInput,
 } from './types';
 import { validateOkunsLawInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('okun math', () => {
   it('output gap −4%', () => {
@@ -102,3 +103,17 @@ describe('validateOkunsLawInput', () => {
     assert.equal(v.result?.unemploymentChange, 2);
   });
 });
+
+{
+  const unemploymentGap = calculateUnemploymentGap(
+    WORKED_EXAMPLE.inputs.unemploymentRate,
+    WORKED_EXAMPLE.inputs.naturalUnemploymentRate,
+  );
+  const outputGap = calculateOutputGap(
+    WORKED_EXAMPLE.inputs.unemploymentRate,
+    WORKED_EXAMPLE.inputs.naturalUnemploymentRate,
+    WORKED_EXAMPLE.inputs.okunCoefficient,
+  );
+  assert.equal(unemploymentGap, WORKED_EXAMPLE.outputs.unemploymentGap);
+  assert.equal(outputGap, WORKED_EXAMPLE.outputs.outputGap);
+}

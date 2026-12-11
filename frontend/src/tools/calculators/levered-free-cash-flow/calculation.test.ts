@@ -5,6 +5,7 @@ import {
 } from './calculation';
 import { validateLeveredFreeCashFlowInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Basic identity: Levered FCF = EBITDA − CapEx − ΔWC − Debt repayments
 {
@@ -166,6 +167,11 @@ import { createDefaultInput } from './types';
   // EBITDA = 100 USD → 28,000 PKR; CapEx 5,600; ΔWC 2,800; Debt 1,400 → 18,200
   assert.equal(mixed.result.leveredFcf, 18_200);
   assert.equal(mixed.result.currency, 'PKR');
+}
+
+{
+  const fcf = calculateLeveredFreeCashFlow(WORKED_EXAMPLE.inputs);
+  assert.equal(fcf, WORKED_EXAMPLE.outputs.leveredFcf);
 }
 
 console.log('levered-free-cash-flow calculation.test.ts: ok');

@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { convertMass } from '../weight-converter/calculation';
 import { validateKgToLbs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -53,5 +54,13 @@ assert.ok(!validateKgToLbs({ source: 'kg', kg: -1, lbs: null }).isValid);
 assert.ok(!validateKgToLbs({ source: 'lbs', kg: null, lbs: -0.01 }).isValid);
 assert.ok(!validateKgToLbs({ source: 'kg', kg: Number.NaN, lbs: null }).isValid);
 assert.ok(formatMass(kgToLbs(1)).startsWith('2.204'));
+
+{
+  const result = calculateKgToLbs(WORKED_EXAMPLE.inputs);
+  assert.equal(result.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(result.kg, WORKED_EXAMPLE.outputs.kg);
+  assert.ok(Math.abs(result.lbs - WORKED_EXAMPLE.outputs.lbs) < 1e-6);
+  assert.equal(result.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('kg-to-lbs calculation.test.ts: ok');

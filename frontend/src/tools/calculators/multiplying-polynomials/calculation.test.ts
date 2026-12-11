@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createDefaultInput, resizeCoeffs } from './types';
 import { evaluateMultiplyingPolynomials } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(
   formatPolynomial(multiplyPolynomials([2, 1], [3, 1])),
@@ -101,6 +102,15 @@ assert.equal(getPolynomialDegree([1, 3, 2]), 2);
   const e = evaluateMultiplyingPolynomials(input);
   assert.equal(e.result, null);
   assert.ok(e.errors.coeffsP1);
+}
+
+{
+  const coeffs = multiplyPolynomials(
+    [...WORKED_EXAMPLE.inputs.p],
+    [...WORKED_EXAMPLE.inputs.q],
+  );
+  assert.deepEqual(coeffs, [...WORKED_EXAMPLE.outputs.coeffs]);
+  assert.equal(formatPolynomial(coeffs), WORKED_EXAMPLE.outputs.formatted);
 }
 
 console.log('multiplying-polynomials calculation.test.ts: all assertions passed');

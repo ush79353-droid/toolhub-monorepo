@@ -21,6 +21,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { validateMpgInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('MPG Calculator engine', () => {
   const mpgCases: Array<[number, number, number]> = [
@@ -224,3 +225,10 @@ describe('MPG Calculator engine', () => {
     assert.ok(Math.abs(r!.distanceValue - 360) < 1e-9);
   });
 });
+
+{
+  const mpg = calculateMPG(WORKED_EXAMPLE.inputs.miles, WORKED_EXAMPLE.inputs.usGallons);
+  assert.equal(mpg, WORKED_EXAMPLE.outputs.mpg);
+}
+
+console.log('mpg calculation.test.ts: ok');

@@ -9,6 +9,7 @@ import {
   toMeters,
 } from './calculation';
 import { metersFromField, parseLengthInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -53,5 +54,11 @@ assert.ok(parseLengthInput('abc').value === null);
 assert.match(shareResultText(toMeters(1000, 'mm')), /mm to Foot Converter/);
 assert.match(shareResultText(toMeters(1000, 'mm')), /\/tools\/mm-to-foot-converter/);
 assert.ok(formatLength(millimetersToFeet(1000)).startsWith('3.280'));
+
+{
+  const feet = millimetersToFeet(WORKED_EXAMPLE.inputs.millimeters);
+  assert.equal(feet, WORKED_EXAMPLE.outputs.feet);
+  assert.equal(formatLength(feet), WORKED_EXAMPLE.outputs.display);
+}
 
 console.log('mm-to-foot calculation.test.ts: ok');

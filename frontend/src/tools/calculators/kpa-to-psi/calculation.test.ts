@@ -7,6 +7,7 @@ import {
   shareResultText,
 } from './calculation';
 import { validateKpaToPsi } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 8): void {
   const eps = 10 ** -digits;
@@ -55,5 +56,13 @@ assert.ok(
 );
 
 assert.ok(formatPressure(kPaToPsi(100)).startsWith('14.5'));
+
+{
+  const example = calculateKpaToPsi(WORKED_EXAMPLE.inputs);
+  assert.equal(example.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(example.kPa, WORKED_EXAMPLE.outputs.kPa);
+  assert.ok(Math.abs(example.psi - WORKED_EXAMPLE.outputs.psi) < 1e-6);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('kpa-to-psi calculation.test.ts: ok');

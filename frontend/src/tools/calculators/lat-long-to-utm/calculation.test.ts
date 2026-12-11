@@ -11,6 +11,7 @@ import {
   latLongToUTM,
 } from './calculation';
 import { dmsToDecimalDegrees } from '../coordinates/calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps: number): void {
   assert.ok(
@@ -102,6 +103,19 @@ assert.throws(() => latLongToUTM(-81, 0));
   assertClose(lon, -74.006, 1e-10);
   const r = latLongToUTM(lat, lon);
   assert.equal(r.zone, 18);
+}
+
+{
+  const r = latLongToUTM(
+    WORKED_EXAMPLE.inputs.latitude,
+    WORKED_EXAMPLE.inputs.longitude,
+  );
+  assert.equal(r.zone, WORKED_EXAMPLE.outputs.zone);
+  assert.equal(r.hemisphere, WORKED_EXAMPLE.outputs.hemisphere);
+  assert.equal(r.epsg, WORKED_EXAMPLE.outputs.epsg);
+  assert.equal(r.centralMeridian, WORKED_EXAMPLE.outputs.centralMeridian);
+  assert.ok(Math.abs(r.easting - WORKED_EXAMPLE.outputs.easting) < 1e-6);
+  assert.ok(Math.abs(r.northing - WORKED_EXAMPLE.outputs.northing) < 1e-6);
 }
 
 console.log('lat-long-to-utm calculation.test.ts: ok');

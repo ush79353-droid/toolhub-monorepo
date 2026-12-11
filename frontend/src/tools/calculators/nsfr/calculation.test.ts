@@ -6,6 +6,8 @@ import {
   calculateFundingGap,
   calculateFundingShortfall,
   calculateNSFR,
+  formatPercent,
+  interpretNsfr,
 } from './calculation';
 import {
   createAsfHelperExampleInput,
@@ -14,6 +16,7 @@ import {
   createExampleInput,
 } from './types';
 import { validateNsfrInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('nsfr math', () => {
   it('170M / 150M → 113.333…%', () => {
@@ -96,3 +99,19 @@ describe('validateNsfrInput', () => {
     assert.ok(v.result?.asfHelper);
   });
 });
+
+{
+  const asf = WORKED_EXAMPLE.inputs.availableStableFunding;
+  const rsf = WORKED_EXAMPLE.inputs.requiredStableFunding;
+  const nsfr = calculateNSFR(asf, rsf);
+  assert.ok(nsfr != null);
+  assert.ok(Math.abs(nsfr! - WORKED_EXAMPLE.outputs.nsfrPercent) < 1e-6);
+  assert.equal(calculateFundingGap(asf, rsf), WORKED_EXAMPLE.outputs.fundingGap);
+  assert.ok(
+    Math.abs(
+      calculateCoverageMultiple(asf, rsf)! - WORKED_EXAMPLE.outputs.coverageMultiple,
+    ) < 1e-6,
+  );
+  assert.equal(formatPercent(nsfr!), WORKED_EXAMPLE.outputs.formattedNsfr);
+  assert.equal(interpretNsfr(nsfr!).status, WORKED_EXAMPLE.outputs.status);
+}

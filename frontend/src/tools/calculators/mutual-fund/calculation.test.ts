@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateMutualFund } from './calculation';
 import { createDefaultInput } from './types';
 import { validateMutualFundInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const res = calculateMutualFund('sip', 1000, 12, 1, 0, 'PKR');
@@ -74,4 +75,25 @@ import { validateMutualFundInput } from './validation';
   assert.ok(neg.errors.investmentAmount);
 }
 
+{
+  const example = calculateMutualFund(
+    WORKED_EXAMPLE.inputs.mode,
+    WORKED_EXAMPLE.inputs.investmentAmount,
+    WORKED_EXAMPLE.inputs.expectedAnnualReturnPercent,
+    WORKED_EXAMPLE.inputs.years,
+    WORKED_EXAMPLE.inputs.months,
+    WORKED_EXAMPLE.inputs.currency,
+  );
+  assert.ok(example);
+  assert.equal(example.periods, WORKED_EXAMPLE.outputs.periods);
+  assert.ok(
+    Math.abs(example.maturityValue - WORKED_EXAMPLE.outputs.maturityValue) < 1e-6,
+  );
+  assert.equal(
+    example.formattedMaturityValue,
+    WORKED_EXAMPLE.outputs.formattedMaturityValue,
+  );
+}
+
 console.log('mutual-fund calculation.test ok');
+

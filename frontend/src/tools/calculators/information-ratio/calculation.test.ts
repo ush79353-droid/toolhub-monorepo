@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateInformationRatio } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const r = calculateInformationRatio({
@@ -34,6 +35,32 @@ import { calculateInformationRatio } from './calculation';
       trackingErrorPercent: 0,
     }),
     null
+  );
+}
+
+{
+  const example = calculateInformationRatio({
+    beginningValue: WORKED_EXAMPLE.inputs.beginningValue,
+    endingValue: WORKED_EXAMPLE.inputs.endingValue,
+    benchmarkReturnPercent: WORKED_EXAMPLE.inputs.benchmarkReturnPercent,
+    trackingErrorPercent: WORKED_EXAMPLE.inputs.trackingErrorPercent,
+  });
+  assert.ok(example);
+  assert.equal(
+    example.portfolioReturnPercent,
+    WORKED_EXAMPLE.outputs.portfolioReturnPercent
+  );
+  assert.ok(
+    Math.abs(example.informationRatio - WORKED_EXAMPLE.outputs.informationRatio) <
+      1e-6
+  );
+  assert.equal(
+    example.formattedPortfolioReturn,
+    WORKED_EXAMPLE.outputs.formattedPortfolioReturn
+  );
+  assert.equal(
+    example.formattedInformationRatio,
+    WORKED_EXAMPLE.outputs.formattedInformationRatio
   );
 }
 

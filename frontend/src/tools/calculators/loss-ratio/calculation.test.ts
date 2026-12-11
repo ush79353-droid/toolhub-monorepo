@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
 import { validateLossRatioInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 6): void {
   const eps = 10 ** -digits;
@@ -144,6 +145,26 @@ assert.equal(calculateLossRatio(1000, 0, -1), null);
   );
   assert.equal(formatPercent(formatted.lossRatio), '53.00');
   assert.equal(formatted.formattedTotalLossRelatedCosts, '530.00');
+}
+
+{
+  const example = calculateLossRatio(
+    WORKED_EXAMPLE.inputs.premiumsEarned,
+    WORKED_EXAMPLE.inputs.claimsPaid,
+    WORKED_EXAMPLE.inputs.lossAdjustmentExpenses,
+  );
+  assert.ok(example);
+  assert.equal(
+    example!.totalLossRelatedCosts,
+    WORKED_EXAMPLE.outputs.totalLossRelatedCosts,
+  );
+  assert.ok(
+    Math.abs(example!.lossRatio - WORKED_EXAMPLE.outputs.lossRatio) < 1e-6,
+  );
+  assert.equal(
+    example!.premiumsRemaining,
+    WORKED_EXAMPLE.outputs.premiumsRemaining,
+  );
 }
 
 console.log('loss-ratio calculation.test.ts: all assertions passed');

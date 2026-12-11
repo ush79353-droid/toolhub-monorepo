@@ -4,6 +4,7 @@ import {
   convertPopulationDisplay,
   populationToPeople,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // 2M frictional + 3M structural / 100M labor force → 5%
 {
@@ -64,6 +65,30 @@ import {
   const converted = convertPopulationDisplay(2, 'million', 'thousand');
   assert.equal(converted, 2000);
   assert.equal(convertPopulationDisplay(2000, 'thousand', 'people'), 2_000_000);
+}
+
+{
+  const frictionalPeople = populationToPeople(
+    WORKED_EXAMPLE.inputs.frictional,
+    WORKED_EXAMPLE.inputs.frictionalUnit,
+  );
+  const structuralPeople = populationToPeople(
+    WORKED_EXAMPLE.inputs.structural,
+    WORKED_EXAMPLE.inputs.structuralUnit,
+  );
+  const laborForcePeople = populationToPeople(
+    WORKED_EXAMPLE.inputs.laborForce,
+    WORKED_EXAMPLE.inputs.laborForceUnit,
+  );
+  assert.equal(frictionalPeople, WORKED_EXAMPLE.outputs.frictionalPeople);
+  assert.equal(structuralPeople, WORKED_EXAMPLE.outputs.structuralPeople);
+  assert.equal(laborForcePeople, WORKED_EXAMPLE.outputs.laborForcePeople);
+  const rate = calculateNaturalUnemploymentRate({
+    frictionalPeople,
+    structuralPeople,
+    laborForcePeople,
+  });
+  assert.equal(rate, WORKED_EXAMPLE.outputs.rate);
 }
 
 console.log('natural-rate-of-unemployment/calculation.test.ts: ok');

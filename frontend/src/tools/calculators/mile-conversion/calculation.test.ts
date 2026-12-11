@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { METERS_PER_NAUTICAL_MILE } from './types';
 import { metersFromField, parseLengthInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -50,5 +51,14 @@ assert.ok(metersFromField(1, 'mi').ok);
 
 assert.match(shareResultText(milesToMeters(10)), /Mile Conversion/);
 assert.ok(formatLength(convertLength(1, 'km', 'mi')).startsWith('0.621'));
+
+{
+  const meters = convertLength(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.from,
+    WORKED_EXAMPLE.inputs.to,
+  );
+  assert.ok(Math.abs(meters - WORKED_EXAMPLE.outputs.meters) < 1e-6);
+}
 
 console.log('mile-conversion calculation.test.ts: ok');

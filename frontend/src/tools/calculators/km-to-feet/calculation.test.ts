@@ -9,6 +9,7 @@ import {
   shareResultText,
 } from './calculation';
 import { metersFromField, parseLengthInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -54,5 +55,10 @@ assert.ok(!metersFromField(-1, 'ft').ok);
 
 assert.match(shareResultText(1000), /km to Feet/);
 assert.ok(formatLength(kilometersToFeet(1)).startsWith('3280'));
+
+{
+  const example = kilometersToFeet(WORKED_EXAMPLE.inputs.kilometers);
+  assert.ok(Math.abs(example - WORKED_EXAMPLE.outputs.feet) < 1e-6);
+}
 
 console.log('km-to-feet calculation.test.ts: ok');

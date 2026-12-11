@@ -19,6 +19,7 @@ import {
 } from './calculation';
 import { SYNODIC_MONTH, createEmptyInput } from './types';
 import { evaluateMoonPhase, isValidCalendarDate } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('moon-phase-calculator', () => {
   it('classifies eight phases by phase angle', () => {
@@ -160,5 +161,20 @@ describe('moon-phase-calculator', () => {
       assert.ok(next >= prev - 1e-12);
       prev = next;
     }
+  });
+
+  it('worked example matches engine', () => {
+    const example = calculateMoonPhase(WORKED_EXAMPLE.inputs.dateIso);
+    assert.equal(example.phaseName, WORKED_EXAMPLE.outputs.phaseName);
+    assert.ok(Math.abs(example.illumination - WORKED_EXAMPLE.outputs.illumination) < 1e-6);
+    assert.ok(Math.abs(example.ageInDays - WORKED_EXAMPLE.outputs.ageInDays) < 1e-6);
+    assert.ok(Math.abs(example.phaseAngle - WORKED_EXAMPLE.outputs.phaseAngle) < 1e-6);
+    assert.equal(example.isWaxing, WORKED_EXAMPLE.outputs.isWaxing);
+    assert.equal(example.previousNewMoonIso, WORKED_EXAMPLE.outputs.previousNewMoonIso);
+    assert.equal(example.nextNewMoonIso, WORKED_EXAMPLE.outputs.nextNewMoonIso);
+    assert.equal(example.previousFullMoonIso, WORKED_EXAMPLE.outputs.previousFullMoonIso);
+    assert.equal(example.nextFullMoonIso, WORKED_EXAMPLE.outputs.nextFullMoonIso);
+    assert.equal(example.selectedDateLabel, WORKED_EXAMPLE.outputs.selectedDateLabel);
+    assert.equal(example.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
   });
 });

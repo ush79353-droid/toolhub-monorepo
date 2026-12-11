@@ -5,6 +5,7 @@ import {
   RIEGEL_EXPONENT,
   calculatePace,
   classifyLevel,
+  formatDuration,
   fromKm,
   paceSecPerKm,
   riegelPredict,
@@ -13,6 +14,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { syncPrevRace, validatePaceInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('pace and speed identities', () => {
   it('5 km in 25:00 → 5:00 min/km and 12 km/h', () => {
@@ -105,3 +107,26 @@ describe('validation', () => {
     assert.ok(v.errors.prevTime);
   });
 });
+
+{
+  const example = calculatePace(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example!.paceSecPerKm, WORKED_EXAMPLE.outputs.paceSecPerKm);
+  assert.equal(example!.speedKmh, WORKED_EXAMPLE.outputs.speedKmh);
+  assert.ok(
+    Math.abs(
+      example!.predicted.totalSeconds - WORKED_EXAMPLE.outputs.predictedTotalSeconds,
+    ) < 1e-6,
+  );
+  assert.equal(
+    formatDuration(example!.predicted.totalSeconds),
+    WORKED_EXAMPLE.outputs.predictedLabel,
+  );
+  assert.ok(
+    Math.abs(
+      example!.adjustedPaceSecPerKm - WORKED_EXAMPLE.outputs.adjustedPaceSecPerKm,
+    ) < 1e-6,
+  );
+  assert.equal(example!.level, WORKED_EXAMPLE.outputs.level);
+  assert.equal(example!.levelLabel, WORKED_EXAMPLE.outputs.levelLabel);
+}

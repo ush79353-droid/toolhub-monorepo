@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateNetOperatingAssetsInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null, expected: number, eps = 1e-9) {
   assert.ok(actual !== null, 'expected a number');
@@ -144,3 +145,21 @@ describe('validateNetOperatingAssetsInput', () => {
     nearly(result!.netOperatingAssets, 620_000);
   });
 });
+
+{
+  const oa = calculateOperatingAssets(
+    WORKED_EXAMPLE.inputs.cash,
+    WORKED_EXAMPLE.inputs.accountsReceivable,
+    WORKED_EXAMPLE.inputs.inventory,
+    WORKED_EXAMPLE.inputs.prepaidExpenses,
+    WORKED_EXAMPLE.inputs.fixedAssets,
+  );
+  const ol = calculateOperatingLiabilities(
+    WORKED_EXAMPLE.inputs.accountsPayable,
+    WORKED_EXAMPLE.inputs.accruedOperatingExpenses,
+  );
+  const noa = calculateNetOperatingAssets(oa!, ol!);
+  assert.equal(oa, WORKED_EXAMPLE.outputs.operatingAssets);
+  assert.equal(ol, WORKED_EXAMPLE.outputs.operatingLiabilities);
+  assert.equal(noa, WORKED_EXAMPLE.outputs.netOperatingAssets);
+}

@@ -13,6 +13,7 @@ import {
   NEWTON_METERS_PER_KGF_M,
 } from './types';
 import { validateNmToFtLbs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-9): void {
   assert.ok(
@@ -82,5 +83,16 @@ assertClose(ftLbsToNm(1000), 1000 * NEWTON_METERS_PER_FOOT_POUND);
 
 assert.equal(formatTorque(0), '0');
 assertClose(nmToFtLbs(-10), -10 / NEWTON_METERS_PER_FOOT_POUND);
+
+{
+  const worked = calculateNmToFtLbs({
+    source: WORKED_EXAMPLE.inputs.source,
+    nm: WORKED_EXAMPLE.inputs.nm,
+    ftlbf: WORKED_EXAMPLE.inputs.ftlbf,
+  });
+  assert.equal(worked.nm, WORKED_EXAMPLE.outputs.nm);
+  assert.ok(Math.abs(worked.ftlbf - WORKED_EXAMPLE.outputs.ftlbf) < 1e-6);
+  assert.equal(formatTorque(worked.ftlbf), WORKED_EXAMPLE.outputs.ftlbfDisplay);
+}
 
 console.log('nm-to-ft-lbs calculation.test.ts: ok');

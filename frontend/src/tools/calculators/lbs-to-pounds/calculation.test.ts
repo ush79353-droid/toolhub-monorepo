@@ -8,6 +8,7 @@ import {
   shareResultText,
 } from './calculation';
 import { validateLbsToPounds } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(LBS_TO_POUNDS_FACTOR, 1);
 assert.equal(lbsToPounds(1), 1);
@@ -38,5 +39,13 @@ assert.ok(!validateLbsToPounds({ source: 'pounds', lbs: null, pounds: Number.NaN
 
 assert.equal(formatMass(22.5), '22.5');
 assert.equal(formatMass(1), '1');
+
+{
+  const example = calculateLbsToPounds(WORKED_EXAMPLE.inputs);
+  assert.equal(example.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(example.lbs, WORKED_EXAMPLE.outputs.lbs);
+  assert.equal(example.pounds, WORKED_EXAMPLE.outputs.pounds);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('lbs-to-pounds calculation.test.ts: ok');

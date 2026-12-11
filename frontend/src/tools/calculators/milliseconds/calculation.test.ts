@@ -8,6 +8,7 @@ import {
   MS_PER_WEEK,
 } from './types';
 import { parseTimeInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -54,5 +55,14 @@ assert.ok(parseTimeInput('-1').value);
 
 const oneSecond = toSeconds({ sign: 1, digits: '1000', exp: 0 }, 'milliseconds');
 assert.match(shareResultText(oneSecond), /Milliseconds Converter/);
+
+{
+  const example = convertTime(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.fromUnit,
+    WORKED_EXAMPLE.inputs.toUnit
+  );
+  assert.ok(Math.abs(example - WORKED_EXAMPLE.outputs.result) < 1e-6);
+}
 
 console.log('milliseconds calculation.test.ts: ok');

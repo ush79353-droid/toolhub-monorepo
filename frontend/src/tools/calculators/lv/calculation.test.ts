@@ -2,6 +2,7 @@
  * LV Calculator — assert-based engine check.
  * Run: npx tsx src/tools/calculators/lv/calculation.test.ts
  */
+import assertStrict from 'node:assert/strict';
 import {
   aseLvMassG,
   calculateLv,
@@ -12,6 +13,7 @@ import {
 } from './calculation';
 import { validateLvInput } from './validation';
 import { createExampleInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -73,6 +75,17 @@ assert(Math.abs(mostellerBsaM2(170, 70) - Math.sqrt((170 * 70) / 3600)) < 1e-12,
   const s = formatResultSummary('LV Calculator', createExampleInput(), v.result);
   assert(s.startsWith('LV Calculator | Omega Calculators'), 'summary title');
   assert(s.includes('Left ventricular mass:'), 'summary mass');
+}
+
+{
+  const worked = calculateLv(WORKED_EXAMPLE.inputs);
+  assertStrict.equal(worked.lvMassG, WORKED_EXAMPLE.outputs.lvMassG);
+  assertStrict.equal(worked.lvmiGPerM2, WORKED_EXAMPLE.outputs.lvmiGPerM2);
+  assertStrict.equal(worked.rwt, WORKED_EXAMPLE.outputs.rwt);
+  assertStrict.equal(worked.bsaM2, WORKED_EXAMPLE.outputs.bsaM2);
+  assertStrict.equal(worked.formattedMass, WORKED_EXAMPLE.outputs.formattedMass);
+  assertStrict.equal(worked.formattedLvmi, WORKED_EXAMPLE.outputs.formattedLvmi);
+  assertStrict.equal(worked.formattedRwt, WORKED_EXAMPLE.outputs.formattedRwt);
 }
 
 console.log('lv calculation.test.ts: ok');

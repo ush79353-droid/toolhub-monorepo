@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createEmptyInput, createExampleInput } from './types';
 import { validateOxygenationIndexInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -52,6 +53,14 @@ function assert(cond: unknown, msg: string): asserts cond {
   });
   assert(r.oi === 5, 'no double conversion');
   assert(r.pfRatio === 200, 'pf no double');
+}
+
+{
+  const example = calculateOxygenationIndex(WORKED_EXAMPLE.inputs);
+  assert(example.pfRatio === WORKED_EXAMPLE.outputs.pfRatio, 'worked pf');
+  assert(example.oi === WORKED_EXAMPLE.outputs.oi, 'worked oi');
+  assert(example.formattedPf === WORKED_EXAMPLE.outputs.formattedPf, 'worked fmt pf');
+  assert(example.formattedOi === WORKED_EXAMPLE.outputs.formattedOi, 'worked fmt oi');
 }
 
 console.log('oxygenation-index calculation.test.ts: ok');

@@ -8,6 +8,7 @@ import {
   shareResultText,
 } from './calculation';
 import { parseAmountInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-10): void {
   assert.ok(
@@ -55,6 +56,15 @@ assert.equal(parseAmountInput('-2.5').value, -2.5);
   assert.match(share, /50 J = 50 N·m/);
   assert.match(share, /1 N = 1 J\/m/);
   assert.match(share, /1 J = 1 N·m/);
+}
+
+{
+  const worked = calculateWork(
+    WORKED_EXAMPLE.inputs.forceN,
+    WORKED_EXAMPLE.inputs.distanceM,
+    WORKED_EXAMPLE.inputs.angleDeg,
+  );
+  assert.equal(worked, WORKED_EXAMPLE.outputs.workJoules);
 }
 
 console.log('nm-to-joules calculation.test.ts: ok');

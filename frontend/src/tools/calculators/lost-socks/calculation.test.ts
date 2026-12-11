@@ -3,6 +3,7 @@
  * Run: npx tsx src/tools/calculators/lost-socks/calculation.test.ts
  */
 
+import assertEqual from 'node:assert/strict';
 import {
   calculateAnnualWashes,
   calculateAnnualReplacementCost,
@@ -16,6 +17,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { parseLostSocksInput, validateLostSocksInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -96,6 +98,14 @@ assert(approx(calculateSockLossIndex(0.015), 1.5), 'SLI = 100p');
       Number.isFinite(v.result!.expectedAnnualLoss),
     'no NaN/Infinity annual loss',
   );
+}
+
+{
+  const example = calculateWeeklySocksWashed(
+    WORKED_EXAMPLE.inputs.people,
+    WORKED_EXAMPLE.inputs.socksPerPersonPerDay,
+  );
+  assertEqual.equal(example, WORKED_EXAMPLE.outputs.weeklySocksWashed);
 }
 
 console.log('lost-socks calculation.test.ts: ok');

@@ -3,6 +3,7 @@ import {
   calculatePreciseNopat,
   calculateSimpleNopat,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Simple: PKR 500,000 × (1 − 0.30) = 350,000
 assert.equal(calculateSimpleNopat(500_000, 30), 350_000);
@@ -24,5 +25,13 @@ assert.equal(
   calculatePreciseNopat(Number.NaN, 0, 0, 0, 0, 30),
   null
 );
+
+{
+  const worked = calculateSimpleNopat(
+    WORKED_EXAMPLE.inputs.operatingProfit,
+    WORKED_EXAMPLE.inputs.taxRatePercent,
+  );
+  assert.equal(worked, WORKED_EXAMPLE.outputs.nopat);
+}
 
 console.log('nopat/calculation.test.ts: ok');

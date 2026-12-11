@@ -1,4 +1,6 @@
+import nodeAssert from 'node:assert/strict';
 import { calculateInvestment, inflationAdjustedValue } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(condition: boolean, message: string): void {
   if (!condition) throw new Error(message);
@@ -46,6 +48,17 @@ function approx(actual: number, expected: number, tol = 0.02): boolean {
       currency: 'PKR',
     }) === null,
     'zero term fails'
+  );
+}
+
+{
+  const worked = calculateInvestment({ ...WORKED_EXAMPLE.inputs });
+  nodeAssert.ok(worked);
+  nodeAssert.ok(
+    Math.abs(worked.finalBalance - WORKED_EXAMPLE.outputs.finalBalance) < 1e-6,
+  );
+  nodeAssert.ok(
+    Math.abs(worked.investmentReturn - WORKED_EXAMPLE.outputs.investmentReturn) < 1e-6,
   );
 }
 

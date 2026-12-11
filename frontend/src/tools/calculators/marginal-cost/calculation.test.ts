@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import { calculateMarginalCost } from './calculation';
 import { validateMarginalCostInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const TOL = 1e-9;
 
@@ -113,3 +114,13 @@ describe('validateMarginalCostInput', () => {
     assert.equal(v.result, null);
   });
 });
+
+{
+  const example = calculateMarginalCost(
+    WORKED_EXAMPLE.inputs.changeInTotalCost,
+    WORKED_EXAMPLE.inputs.changeInQuantity,
+  );
+  assert.equal(example, WORKED_EXAMPLE.outputs.marginalCost);
+}
+
+console.log('marginal-cost/calculation.test.ts: ok');

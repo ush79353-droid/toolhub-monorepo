@@ -1,8 +1,10 @@
 /**
  * Assert self-check. Run: npx tsx src/tools/calculators/money-counter/calculation.test.ts
  */
+import assertStrict from 'node:assert/strict';
 import { calculateMoneyTotal, candyExampleTotalUsd } from './calculation';
 import { faceToMinorUnits, getDenominationSet } from './denominations';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -47,5 +49,24 @@ const notesOnly = calculateMoneyTotal({
   counts: candyCounts,
 });
 assert(notesOnly.total === 2600, 'coins excluded when toggle off');
+
+{
+  const counts: Record<string, number> = Object.fromEntries(
+    [...usd.notes, ...usd.coins].map((d) => [d.id, 0]),
+  );
+  for (const [id, count] of Object.entries(WORKED_EXAMPLE.inputs.counts)) {
+    counts[id] = count;
+  }
+  const example = calculateMoneyTotal({
+    currency: WORKED_EXAMPLE.inputs.currency,
+    includeCoins: WORKED_EXAMPLE.inputs.includeCoins,
+    counts,
+  });
+  assertStrict.equal(example.total, WORKED_EXAMPLE.outputs.total);
+  assertStrict.equal(example.totalMinor, WORKED_EXAMPLE.outputs.totalMinor);
+  assertStrict.equal(example.pieceCount, WORKED_EXAMPLE.outputs.pieceCount);
+  assertStrict.equal(example.formattedTotal, WORKED_EXAMPLE.outputs.formattedTotal);
+  assertStrict.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('money-counter calculation.test.ts: ok');

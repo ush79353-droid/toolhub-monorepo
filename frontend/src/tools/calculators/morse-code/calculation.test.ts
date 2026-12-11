@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {
+  buildMorseResult,
   expandMorseToToneEvents,
   getMorseCharacterCount,
   getMorseWordCount,
@@ -11,6 +12,7 @@ import {
 import { MORSE_PUNCTUATION_MAP } from './mappings';
 import { createBlankInput, createDefaultInput } from './types';
 import { evaluateMorseTranslator } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // TEST 1 — SOS
 assert.equal(translateTextToMorse('SOS'), '... --- ...');
@@ -114,6 +116,22 @@ assert.equal(getMorseWordCount('.... . .-.. .-.. --- / .-- --- .-. .-.. -..'), 2
   });
   assert.equal(evaled.result?.output, 'SOS');
   assert.equal(evaled.result?.morseForAudio, '... --- ...');
+}
+
+{
+  const example = buildMorseResult({
+    mode: WORKED_EXAMPLE.inputs.mode,
+    text: WORKED_EXAMPLE.inputs.text,
+  });
+  assert.ok(example);
+  assert.equal(example.mode, WORKED_EXAMPLE.outputs.mode);
+  assert.equal(example.input, WORKED_EXAMPLE.outputs.input);
+  assert.equal(example.output, WORKED_EXAMPLE.outputs.output);
+  assert.equal(example.morseForAudio, WORKED_EXAMPLE.outputs.morseForAudio);
+  assert.equal(example.characterCount, WORKED_EXAMPLE.outputs.characterCount);
+  assert.equal(example.wordCount, WORKED_EXAMPLE.outputs.wordCount);
+  assert.equal(example.summaryText, WORKED_EXAMPLE.outputs.summaryText);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
 }
 
 console.log('morse-code calculation.test.ts: ok');

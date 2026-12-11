@@ -1,6 +1,7 @@
 /**
  * Run: npx tsx src/tools/calculators/mca/calculation.test.ts
  */
+import assertStrict from 'node:assert/strict';
 import {
   calculateMcaMoM,
   formatMom,
@@ -12,6 +13,7 @@ import {
 import { MARI_SINGLETON_MEDIAN_CMS } from './reference-data';
 import { createEmptyInput } from './types';
 import { validateMcaInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -63,5 +65,22 @@ assert(
 );
 
 assert(formatMom(1.23456).includes('1.235') || formatMom(1.23456) === '1.235', 'mom format');
+
+{
+  const example = calculateMcaMoM(
+    WORKED_EXAMPLE.inputs.plurality,
+    WORKED_EXAMPLE.inputs.gaWeeks,
+    WORKED_EXAMPLE.inputs.measuredPsvCm,
+  );
+  assertStrict.ok(example);
+  assertStrict.ok(
+    Math.abs(example.measuredPsvCm - WORKED_EXAMPLE.outputs.measuredPsvCm) < 1e-6,
+  );
+  assertStrict.ok(Math.abs(example.medianPsvCm - WORKED_EXAMPLE.outputs.medianPsvCm) < 1e-6);
+  assertStrict.ok(Math.abs(example.mom - WORKED_EXAMPLE.outputs.mom) < 1e-6);
+  assertStrict.equal(example.formattedMeasured, WORKED_EXAMPLE.outputs.formattedMeasured);
+  assertStrict.equal(example.formattedMedian, WORKED_EXAMPLE.outputs.formattedMedian);
+  assertStrict.equal(example.formattedMom, WORKED_EXAMPLE.outputs.formattedMom);
+}
 
 console.log('mca calculation.test.ts: ok');

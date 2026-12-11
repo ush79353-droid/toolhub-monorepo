@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {
   calculateMgToCc,
+  formatMeasure,
   massToVolumeCc,
   normalizeConcentration,
   normalizeDensity,
@@ -10,6 +11,7 @@ import {
 } from './calculation';
 import { EMPTY_MG_TO_CC_INPUT, WATER_DENSITY_MG_PER_ML, type MgToCcInput } from './types';
 import { validateMgToCc } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-12): void {
   assert.ok(Math.abs(actual - expected) <= eps, `expected ${expected}, got ${actual}`);
@@ -114,5 +116,23 @@ assert.equal(
   resolveFactorMgPerMl(base({ mode: 'medication', concentrationValue: null })),
   null,
 );
+
+{
+  const example = calculateMgToCc(
+    base({
+      mode: WORKED_EXAMPLE.inputs.mode,
+      source: WORKED_EXAMPLE.inputs.source,
+      massMg: WORKED_EXAMPLE.inputs.massMg,
+      concentrationValue: WORKED_EXAMPLE.inputs.concentrationValue,
+      concentrationUnit: WORKED_EXAMPLE.inputs.concentrationUnit,
+    }),
+  );
+  assert.equal(example.massMg, WORKED_EXAMPLE.outputs.massMg);
+  assert.equal(example.volumeCc, WORKED_EXAMPLE.outputs.volumeCc);
+  assert.equal(example.volumeMl, WORKED_EXAMPLE.outputs.volumeMl);
+  assert.equal(example.factorMgPerMl, WORKED_EXAMPLE.outputs.factorMgPerMl);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+  assert.equal(formatMeasure(example.volumeCc), WORKED_EXAMPLE.outputs.displayVolume);
+}
 
 console.log('mg-to-cc calculation.test.ts: ok');

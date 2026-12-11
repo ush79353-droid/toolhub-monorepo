@@ -23,6 +23,7 @@ import {
   evaluatePaperWeight,
   resetPaperWeightCalculator,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function almost(a: number, b: number, eps = 1e-9) {
   assert.ok(Math.abs(a - b) <= eps, `${a} ≈ ${b}`);
@@ -176,6 +177,35 @@ function base(partial: Partial<PaperWeightInput> = {}): PaperWeightInput {
 {
   almost(sheetWeightForGsmA4(80), 4.9896);
   almost(sheetWeightForGsmA4(60), 3.7422);
+}
+
+{
+  const example = calculatePaperWeight(
+    base({
+      method: WORKED_EXAMPLE.inputs.method,
+      gsmCategory: WORKED_EXAMPLE.inputs.gsmCategory,
+      paperSize: WORKED_EXAMPLE.inputs.paperSize,
+      quantity: WORKED_EXAMPLE.inputs.quantity,
+      outputUnit: WORKED_EXAMPLE.inputs.outputUnit,
+    }),
+  );
+  assert.equal(example.gsm, WORKED_EXAMPLE.outputs.gsm);
+  assert.ok(Math.abs(example.areaM2 - WORKED_EXAMPLE.outputs.areaM2) < 1e-6);
+  assert.ok(
+    Math.abs(example.sheetWeightG - WORKED_EXAMPLE.outputs.sheetWeightG) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.totalWeightG - WORKED_EXAMPLE.outputs.totalWeightG) < 1e-6,
+  );
+  assert.equal(
+    example.sheetWeightFormatted,
+    WORKED_EXAMPLE.outputs.sheetWeightFormatted,
+  );
+  assert.equal(
+    example.totalWeightFormatted,
+    WORKED_EXAMPLE.outputs.totalWeightFormatted,
+  );
+  assert.equal(example.totalKgFormatted, WORKED_EXAMPLE.outputs.totalKgFormatted);
 }
 
 console.log('paper-weight calculation.test.ts: ok');

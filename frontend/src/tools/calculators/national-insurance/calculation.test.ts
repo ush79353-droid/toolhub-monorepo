@@ -9,6 +9,7 @@ import {
 import { NI_YEAR_PARAMS } from './ni-parameters';
 import { createDefaultInput, createExampleInput } from './types';
 import { validateNationalInsuranceInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const y2627 = NI_YEAR_PARAMS['2026-27'];
 
@@ -86,6 +87,22 @@ describe('UK National Insurance', () => {
 
   it('roundGbp', () => {
     assert.equal(roundGbp(10.005), 10.01);
+  });
+
+  it('worked example matches engine', () => {
+    const example = calculateNationalInsurance(WORKED_EXAMPLE.inputs);
+    assert.ok(example);
+    assert.equal(example.totalAnnualIncome, WORKED_EXAMPLE.outputs.totalAnnualIncome);
+    assert.equal(example.class1Employee, WORKED_EXAMPLE.outputs.class1Employee);
+    assert.equal(example.class4, WORKED_EXAMPLE.outputs.class4);
+    assert.equal(
+      example.totalNationalInsurance,
+      WORKED_EXAMPLE.outputs.totalNationalInsurance,
+    );
+    assert.equal(
+      example.formattedTotalNationalInsurance,
+      WORKED_EXAMPLE.outputs.formattedTotalNationalInsurance,
+    );
   });
 });
 

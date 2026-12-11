@@ -2,6 +2,7 @@
  * Lidocaine Dose — assert-based engine check.
  * Run: npx tsx src/tools/calculators/lidocaine-dose/calculation.test.ts
  */
+import assertStrict from 'node:assert/strict';
 import {
   calculateLidocaineDose,
   concentrationToMgPerMl,
@@ -12,6 +13,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateLidocaineDoseInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -137,6 +139,19 @@ function approx(a: number, b: number, eps = 1e-9): boolean {
       calculateLidocaineDose(createDefaultInput()),
     ) === '',
     'unscored empty summary',
+  );
+}
+
+{
+  const example = calculateLidocaineDose(WORKED_EXAMPLE.inputs);
+  assertStrict.equal(example.maxDoseMg, WORKED_EXAMPLE.outputs.maxDoseMg);
+  assertStrict.ok(
+    example.maxDoseMl != null &&
+      Math.abs(example.maxDoseMl - WORKED_EXAMPLE.outputs.maxDoseMl) < 1e-6,
+  );
+  assertStrict.ok(
+    example.mgPerMl != null &&
+      Math.abs(example.mgPerMl - WORKED_EXAMPLE.outputs.mgPerMl) < 1e-6,
   );
 }
 

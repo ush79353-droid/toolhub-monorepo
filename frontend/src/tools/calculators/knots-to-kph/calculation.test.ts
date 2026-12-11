@@ -8,6 +8,7 @@ import {
   shareResultText,
 } from './calculation';
 import { parseSpeedInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, digits = 5): void {
   const eps = 10 ** -digits;
@@ -40,5 +41,10 @@ close(metersPerSecondToKnots(1852 / 3600), 1);
 assert.equal(parseSpeedInput('').blank, true);
 assert.ok(parseSpeedInput('-1').error);
 assert.match(shareResultText(allFromKnotsField(10, 'knot')), /18\.52/);
+
+{
+  const example = knotsToKph(WORKED_EXAMPLE.inputs.knots);
+  assert.ok(Math.abs(example - WORKED_EXAMPLE.outputs.kph) < 1e-6);
+}
 
 console.log('knots-to-kph calculation.test.ts: ok');

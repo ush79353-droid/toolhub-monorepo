@@ -5,12 +5,14 @@
 
 import assert from 'node:assert/strict';
 import {
+  buildPercentToGoalResult,
   calculatePercentToGoal,
   calculateRemainingAmount,
   calculateRemainingPercentage,
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluatePercentToGoal } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number | null, expected: number, eps = 1e-2) {
   assert.ok(actual != null, `expected ${expected}, got null`);
@@ -67,6 +69,37 @@ approx(calculateRemainingPercentage(54.8387), 45.1613);
   const e = evaluatePercentToGoal(input);
   assert.equal(e.result, null);
   assert.ok(e.errors.progress);
+}
+
+{
+  const example = calculatePercentToGoal(
+    WORKED_EXAMPLE.inputs.progress,
+    WORKED_EXAMPLE.inputs.goal,
+  );
+  assert.ok(example != null);
+  assert.ok(
+    Math.abs(example! - WORKED_EXAMPLE.outputs.percentToGoal) < 1e-6,
+  );
+  assert.equal(
+    calculateRemainingAmount(
+      WORKED_EXAMPLE.inputs.progress,
+      WORKED_EXAMPLE.inputs.goal,
+    ),
+    WORKED_EXAMPLE.outputs.remainingAmount,
+  );
+  assert.ok(
+    Math.abs(
+      calculateRemainingPercentage(example!)! -
+        WORKED_EXAMPLE.outputs.remainingPercentage,
+    ) < 1e-6,
+  );
+  const built = buildPercentToGoalResult({
+    progress: WORKED_EXAMPLE.inputs.progress,
+    goal: WORKED_EXAMPLE.inputs.goal,
+    precision: 2,
+  });
+  assert.ok(built);
+  assert.equal(built!.formattedPrimary, WORKED_EXAMPLE.outputs.formattedPrimary);
 }
 
 console.log('percent-to-goal calculation.test.ts: all assertions passed');

@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
 import { validateNavyBodyFatInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -82,5 +83,19 @@ assert(
   inches && nearly(inches.bodyFatPercent, navyM!, 0.05),
   'inch equivalence',
 );
+
+{
+  const example = calculateNavyBodyFat({ ...WORKED_EXAMPLE.inputs });
+  assert(example, 'worked example result');
+  assert(
+    nearly(example.bodyFatPercent, WORKED_EXAMPLE.outputs.bodyFatPercent),
+    'worked example bodyFatPercent',
+  );
+  assert(
+    example.formattedBodyFatPercent ===
+      WORKED_EXAMPLE.outputs.formattedBodyFatPercent,
+    'worked example formattedBodyFatPercent',
+  );
+}
 
 console.log('navy-body-fat calculation.test.ts: ok');

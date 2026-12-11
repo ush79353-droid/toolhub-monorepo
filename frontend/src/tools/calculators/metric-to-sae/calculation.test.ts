@@ -7,6 +7,7 @@ import {
   WRENCH_CHART,
 } from './calculation';
 import { convertLength } from './units';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -55,6 +56,20 @@ assert.ok(!formatLength(Number.POSITIVE_INFINITY));
   const row13 = WRENCH_CHART.find((r) => r.metricMm === 13)!;
   assertClose(row13.saeMm, 12.7, 10);
   assertClose(row13.differenceMm, 0.3, 10);
+}
+
+{
+  const meters = metersFromUnit(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.unit,
+  );
+  const values = allFromMeters(meters);
+  assert.ok(Math.abs(meters - WORKED_EXAMPLE.outputs.meters) < 1e-6);
+  assert.ok(Math.abs(values.in - WORKED_EXAMPLE.outputs.in) < 1e-6);
+  assert.ok(Math.abs(values.cm - WORKED_EXAMPLE.outputs.cm) < 1e-6);
+  assert.ok(Math.abs(values.mm - WORKED_EXAMPLE.outputs.mm) < 1e-6);
+  assert.equal(formatLength(values.in), WORKED_EXAMPLE.outputs.displayIn);
+  assert.equal(formatLength(values.mm), WORKED_EXAMPLE.outputs.displayMm);
 }
 
 console.log('metric-to-sae calculation.test.ts: ok');

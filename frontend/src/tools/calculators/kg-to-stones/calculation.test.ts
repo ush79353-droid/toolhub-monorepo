@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { convertMass } from '../weight-converter/calculation';
 import { validateKgToStones } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -58,5 +59,12 @@ assert.ok(!validateKgToStones({ source: 'kg', kg: -1, st: null }).isValid);
 assert.ok(!validateKgToStones({ source: 'st', kg: null, st: -0.01 }).isValid);
 assert.ok(!validateKgToStones({ source: 'kg', kg: Number.NaN, st: null }).isValid);
 assert.ok(formatMass(kilogramsToStones(1)).startsWith('0.157'));
+
+{
+  const example = calculateKgToStones({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.kg, WORKED_EXAMPLE.outputs.kg);
+  assert.ok(Math.abs(example.st - WORKED_EXAMPLE.outputs.st) < 1e-6);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('kg-to-stones calculation.test.ts: ok');

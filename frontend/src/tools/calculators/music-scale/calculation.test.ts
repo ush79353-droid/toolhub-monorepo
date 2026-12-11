@@ -6,6 +6,7 @@ import {
   type MusicScaleInput,
   type ScaleId,
 } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function run(
   root: MusicScaleInput['root'],
@@ -96,6 +97,17 @@ assert.equal(notes(run('Ds', 'major')), 'Eb – F – G – Ab – Bb – C – 
   const ev = evaluateMusicScale(createEmptyInput());
   assert.ok(ev.result);
   assert.equal(notes(ev.result!), 'C – D – E – F – G – A – B');
+}
+
+{
+  const example = calculateMusicScale(WORKED_EXAMPLE.inputs);
+  assert.equal(example.scaleName, WORKED_EXAMPLE.outputs.scaleName);
+  assert.equal(example.notesJoined, WORKED_EXAMPLE.outputs.notesJoined);
+  assert.equal(example.notesPrettyJoined, WORKED_EXAMPLE.outputs.notesPrettyJoined);
+  assert.equal(example.formulaDegrees, WORKED_EXAMPLE.outputs.formulaDegrees);
+  assert.equal(example.intervalPattern, WORKED_EXAMPLE.outputs.intervalPattern);
+  assert.equal(example.toneCount, WORKED_EXAMPLE.outputs.toneCount);
+  assert.equal(example.variation, WORKED_EXAMPLE.outputs.variation);
 }
 
 console.log('music-scale calculation.test.ts: ok');

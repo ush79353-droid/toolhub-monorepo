@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { validateInfantTylenolDosageInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // 160 mg / 5 mL ↔ 32 mg/mL
 {
@@ -88,6 +89,20 @@ import { validateInfantTylenolDosageInput } from './validation';
   const v = validateInfantTylenolDosageInput(createEmptyInput());
   assert.equal(v.isValid, true);
   assert.equal(v.result?.status, 'awaiting_product');
+}
+
+{
+  const example = calculateInfantTylenolDosage({
+    ...createEmptyInput(),
+    weightText: WORKED_EXAMPLE.inputs.weightText,
+    weightUnit: WORKED_EXAMPLE.inputs.weightUnit,
+    productId: WORKED_EXAMPLE.inputs.productId,
+  });
+  assert.equal(example.status, WORKED_EXAMPLE.outputs.status);
+  assert.equal(example.doseLine, WORKED_EXAMPLE.outputs.doseLine);
+  assert.equal(example.doseMg, WORKED_EXAMPLE.outputs.doseMg);
+  assert.equal(example.doseMl, WORKED_EXAMPLE.outputs.doseMl);
+  assert.ok(Math.abs((example.weightLb ?? NaN) - WORKED_EXAMPLE.outputs.weightLb) < 1e-6);
 }
 
 console.log('infant-tylenol-dosage calculation.test.ts: ok');

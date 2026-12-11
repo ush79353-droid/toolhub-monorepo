@@ -2,9 +2,11 @@ import assert from 'node:assert/strict';
 import {
   calculatePeriodicInterestOnlyPayment,
   calculateTotalInterestOnlyPaid,
+  formatInterestOnlyMoney,
   parseInterestOnlyPeriodYears,
   paymentLabelFor,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Omni example: $350,000 at 4% monthly → $1,166.666...
 {
@@ -83,5 +85,33 @@ assert.equal(
   }),
   null
 );
+
+{
+  const payment = calculatePeriodicInterestOnlyPayment({
+    loanAmount: WORKED_EXAMPLE.inputs.loanAmount,
+    annualInterestRatePercent: WORKED_EXAMPLE.inputs.annualInterestRatePercent,
+    paymentFrequency: WORKED_EXAMPLE.inputs.paymentFrequency,
+  });
+  assert.ok(payment !== null);
+  assert.ok(
+    Math.abs(payment - WORKED_EXAMPLE.outputs.periodicPayment) < 1e-6,
+  );
+  assert.equal(
+    formatInterestOnlyMoney(payment, 'USD'),
+    WORKED_EXAMPLE.outputs.formattedPeriodicPayment,
+  );
+
+  const total = calculateTotalInterestOnlyPaid({
+    loanAmount: WORKED_EXAMPLE.inputs.loanAmount,
+    annualInterestRatePercent: WORKED_EXAMPLE.inputs.annualInterestRatePercent,
+    periodYears: WORKED_EXAMPLE.inputs.periodYears,
+  });
+  assert.ok(total !== null);
+  assert.equal(total, WORKED_EXAMPLE.outputs.totalInterestPaid);
+  assert.equal(
+    formatInterestOnlyMoney(total, 'USD'),
+    WORKED_EXAMPLE.outputs.formattedTotalInterestPaid,
+  );
+}
 
 console.log('interest-only-mortgage/calculation.test.ts: ok');

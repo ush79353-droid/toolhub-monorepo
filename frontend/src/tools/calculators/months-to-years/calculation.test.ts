@@ -9,6 +9,7 @@ import {
   yearsMonthsToMonths,
   yearsToMonths,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 12): void {
   const eps = 10 ** -digits;
@@ -72,5 +73,21 @@ assert.match(
   shareResultText(calculateMonthsToYears({ source: 'months', months: 42, years: null, yearsPart: null, monthsPart: null })),
   /\/tools\/months-to-years-calculator/,
 );
+
+{
+  const example = calculateMonthsToYears({
+    source: WORKED_EXAMPLE.inputs.source,
+    months: null,
+    years: null,
+    yearsPart: WORKED_EXAMPLE.inputs.yearsPart,
+    monthsPart: WORKED_EXAMPLE.inputs.monthsPart,
+  });
+  assert.equal(example.months, WORKED_EXAMPLE.outputs.months);
+  assert.ok(Math.abs(example.years - WORKED_EXAMPLE.outputs.years) < 1e-6);
+  assert.equal(example.yearsPart, WORKED_EXAMPLE.outputs.yearsPart);
+  assert.equal(example.monthsPart, WORKED_EXAMPLE.outputs.monthsPart);
+  assert.equal(example.mixedLabel, WORKED_EXAMPLE.outputs.mixedLabel);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('months-to-years calculation.test.ts: ok');

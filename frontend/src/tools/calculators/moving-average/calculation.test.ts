@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { buildMovingAverageResult, calculateSma } from './calculation';
 import { createDefaultInput } from './types';
 import { ensureTrailingPrices, validateMovingAverage } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   assert.equal(calculateSma([100, 120, 140], 3), 120);
@@ -67,6 +68,18 @@ import { ensureTrailingPrices, validateMovingAverage } from './validation';
   });
   assert.equal(withFourth.prices.length, 4);
   assert.equal(withFourth.prices[3], '');
+}
+
+{
+  const res = buildMovingAverageResult(
+    [...WORKED_EXAMPLE.inputs.prices],
+    WORKED_EXAMPLE.inputs.length,
+    WORKED_EXAMPLE.inputs.currency,
+  );
+  assert.ok(res);
+  assert.equal(res.sma, WORKED_EXAMPLE.outputs.sma);
+  assert.equal(res.smaDisplay, WORKED_EXAMPLE.outputs.smaDisplay);
+  assert.deepEqual(res.usedPrices, [...WORKED_EXAMPLE.outputs.usedPrices]);
 }
 
 console.log('moving-average calculation.test ok');

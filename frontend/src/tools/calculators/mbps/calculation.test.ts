@@ -7,6 +7,7 @@ import {
   parseDecimalString,
 } from './calculation';
 import { parseRateInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(convertDataRate(8, 'Mbit/s', 'MB/s'), 1);
 assert.equal(convertDataRate(100, 'Mbit/s', 'MB/s'), 12.5);
@@ -45,5 +46,14 @@ assert.ok(parseRateInput('-1').error);
 assert.ok(parseRateInput('abc').error);
 assert.equal(parseRateInput('12.').value, null);
 assert.equal(parseRateInput('12.').blank, false);
+
+{
+  const example = convertDataRate(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.fromUnit,
+    WORKED_EXAMPLE.inputs.toUnit,
+  );
+  assert.equal(example, WORKED_EXAMPLE.outputs.result);
+}
 
 console.log('mbps calculation.test.ts: ok');

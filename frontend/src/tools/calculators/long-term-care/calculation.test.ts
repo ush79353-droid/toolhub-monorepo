@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
 import {
   calculateFutureCareCost,
+  calculateLongTermCareResults,
   calculateTotalCareCost,
   generateAnnualCareProjection,
   normalizeAnnualCareCost,
 } from './calculation';
 import { validateLongTermCareInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Test 1 — Daily conversion
 assert.equal(normalizeAnnualCareCost(250, 'daily'), 91_250);
@@ -103,6 +105,21 @@ assert.notEqual(
   assert.ok(v.result);
   assert.ok(Math.abs(v.result!.totalEstimatedCost - 487_469.03) < 0.01);
   assert.ok(Math.abs(v.result!.finalYearCost - 105_287.27) < 0.01);
+}
+
+{
+  const example = calculateLongTermCareResults({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example.projectionYears, WORKED_EXAMPLE.outputs.projectionYears);
+  assert.ok(
+    Math.abs(example.finalYearCost - WORKED_EXAMPLE.outputs.finalYearCost) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.totalEstimatedCost - WORKED_EXAMPLE.outputs.totalEstimatedCost,
+    ) < 1e-6,
+  );
+  assert.equal(example.summaryText, WORKED_EXAMPLE.outputs.summaryText);
 }
 
 console.log('long-term-care/calculation.test.ts: all assertions passed');

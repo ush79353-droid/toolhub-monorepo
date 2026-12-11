@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { CM_PER_INCH, createBlankInput, createEmptyInput } from './types';
 import { evaluateLinearInches } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('linear-inches', () => {
   it('30+20+12 = 62', () => {
@@ -110,5 +111,12 @@ describe('linear-inches', () => {
     const ev = evaluateLinearInches(input);
     assert.equal(ev.result, null);
     assert.ok(ev.errors.width);
+  });
+
+  it('locks WORKED_EXAMPLE outputs', () => {
+    const r = calculateLinearInches({ ...WORKED_EXAMPLE.inputs });
+    assert.equal(r.totalLinearInches, WORKED_EXAMPLE.outputs.totalLinearInches);
+    assert.ok(Math.abs(r.totalLinearCm - WORKED_EXAMPLE.outputs.totalLinearCm) < 1e-6);
+    assert.equal(r.vs62Label, WORKED_EXAMPLE.outputs.vs62Label);
   });
 });

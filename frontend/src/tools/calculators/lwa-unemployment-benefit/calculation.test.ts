@@ -5,6 +5,7 @@ import {
 } from './calculation';
 import { createDefaultInput, LOAN_CALCULATOR_HREF } from './types';
 import { validateLwaUnemploymentBenefitInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const href = getLoanCalculatorHref();
@@ -33,6 +34,15 @@ import { validateLwaUnemploymentBenefitInput } from './validation';
   assert.equal(validation.isValid, true);
   assert.ok(validation.result);
   assert.equal(validation.result.loanCalculatorHref, '/tools/loan-calculator');
+}
+
+{
+  const summary = buildLwaUnemploymentNoticeSummary(WORKED_EXAMPLE.inputs.title);
+  assert.equal(summary, WORKED_EXAMPLE.outputs.summaryText);
+  assert.equal(
+    getLoanCalculatorHref(),
+    WORKED_EXAMPLE.outputs.loanCalculatorHref,
+  );
 }
 
 console.log('lwa-unemployment-benefit calculation.test.ts: all assertions passed');

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateLlama } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('llama gestation', () => {
   it('mating + 342 → due; window 332–352', () => {
@@ -26,5 +27,16 @@ describe('llama gestation', () => {
     });
     assert.equal(r.matingDateIso, '2026-01-01');
     assert.equal(r.daysUntilDue, 0);
+  });
+
+  it('locks WORKED_EXAMPLE to engine output', () => {
+    const r = calculateLlama({ ...WORKED_EXAMPLE.inputs });
+    assert.equal(r.matingDateIso, WORKED_EXAMPLE.outputs.matingDateIso);
+    assert.equal(r.dueDateIso, WORKED_EXAMPLE.outputs.dueDateIso);
+    assert.equal(r.earliestIso, WORKED_EXAMPLE.outputs.earliestIso);
+    assert.equal(r.latestIso, WORKED_EXAMPLE.outputs.latestIso);
+    assert.equal(r.daysUntilDue, WORKED_EXAMPLE.outputs.daysUntilDue);
+    assert.equal(r.pregnancyDay, WORKED_EXAMPLE.outputs.pregnancyDay);
+    assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
   });
 });

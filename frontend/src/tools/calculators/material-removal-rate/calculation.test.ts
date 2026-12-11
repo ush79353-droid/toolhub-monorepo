@@ -4,6 +4,7 @@ import {
   calculateMaterialRemovalRate,
   calculateMrrMm3PerMin,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Material removal rate', () => {
   it('turning Dp×Fr×Vc', () => {
@@ -20,3 +21,11 @@ describe('Material removal rate', () => {
     assert.ok(Math.abs(r.mrrDisplay - 50 / 60) < 1e-6);
   });
 });
+
+{
+  const worked = calculateMrrMm3PerMin(
+    WORKED_EXAMPLE.inputs.operation,
+    WORKED_EXAMPLE.inputs.params,
+  );
+  assert.equal(worked, WORKED_EXAMPLE.outputs.mrrMm3PerMin);
+}

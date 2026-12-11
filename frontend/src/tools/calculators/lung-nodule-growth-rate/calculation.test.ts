@@ -6,6 +6,8 @@ import {
   sizeTransformMm,
 } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
+
 
 // 4 mm size → transform 0
 assert.ok(Math.abs(sizeTransformMm(4) - 0) < 1e-9);
@@ -32,5 +34,21 @@ filled.sizeText = '4';
 const r = calculateLungNoduleGrowthRate(filled);
 assert.equal(r.formattedProbability !== '', true);
 assert.ok(r.probabilityPercent !== null && r.probabilityPercent < 1);
+
+const worked = calculateLungNoduleGrowthRate(WORKED_EXAMPLE.inputs);
+assert.ok(
+  Math.abs((worked.logOdds as number) - WORKED_EXAMPLE.outputs.logOdds) < 1e-6,
+);
+assert.ok(
+  Math.abs(
+    (worked.probabilityPercent as number) -
+      WORKED_EXAMPLE.outputs.probabilityPercent,
+  ) < 1e-6,
+);
+assert.equal(worked.formattedLogOdds, WORKED_EXAMPLE.outputs.formattedLogOdds);
+assert.equal(
+  worked.formattedProbability,
+  WORKED_EXAMPLE.outputs.formattedProbability,
+);
 
 console.log('lung-nodule-growth-rate calculation.test.ts: ok');

@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateLordOfTheRings } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Reading example: 1200 pages @ 0.5 ppm, 60 min/day → 40 days
 {
@@ -165,6 +166,24 @@ assert.deepEqual(
   const { result, errors } = evaluateLordOfTheRings(input);
   assert.ok(errors.books);
   assert.equal(result, null);
+}
+
+{
+  const example = calculateReading(WORKED_EXAMPLE.inputs);
+  assert.equal(example.totalPages, WORKED_EXAMPLE.outputs.totalPages);
+  assert.equal(
+    example.totalReadingMinutes,
+    WORKED_EXAMPLE.outputs.totalReadingMinutes,
+  );
+  assert.equal(
+    example.requiredReadingDays,
+    WORKED_EXAMPLE.outputs.requiredReadingDays,
+  );
+  assert.equal(
+    example.readingCompletionDate,
+    WORKED_EXAMPLE.outputs.readingCompletionDate,
+  );
+  assert.equal(example.avgDaysPerBook, WORKED_EXAMPLE.outputs.avgDaysPerBook);
 }
 
 console.log('lord-of-the-rings calculation.test.ts: ok');

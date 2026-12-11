@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateOptimalPriceInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null, expected: number, eps = 1e-6) {
   assert.ok(actual !== null, 'expected a number');
@@ -142,3 +143,26 @@ describe('validateOptimalPriceInput', () => {
     nearly(result!.optimalPrice, 80);
   });
 });
+
+{
+  const e = calculateConstantElasticity(
+    WORKED_EXAMPLE.inputs.initialPrice,
+    WORKED_EXAMPLE.inputs.initialQuantity,
+    WORKED_EXAMPLE.inputs.finalPrice,
+    WORKED_EXAMPLE.inputs.finalQuantity,
+  );
+  nearly(e, WORKED_EXAMPLE.outputs.constantElasticity);
+  const p = calculateOptimalPrice(WORKED_EXAMPLE.inputs.marginalCost, e!);
+  nearly(p, WORKED_EXAMPLE.outputs.optimalPrice);
+  const q = calculateOptimalQuantity(
+    WORKED_EXAMPLE.inputs.initialPrice,
+    WORKED_EXAMPLE.inputs.initialQuantity,
+    p!,
+    e!,
+  );
+  nearly(q, WORKED_EXAMPLE.outputs.optimalQuantity);
+  nearly(
+    calculateProfitAtPrice(p!, q!, WORKED_EXAMPLE.inputs.marginalCost),
+    WORKED_EXAMPLE.outputs.profitAtOptimal,
+  );
+}

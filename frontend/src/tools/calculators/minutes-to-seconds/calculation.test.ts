@@ -7,6 +7,7 @@ import {
   shareResultText,
   valuesFromSeconds,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -59,5 +60,10 @@ assert.equal(v.combinedSeconds, 30);
 
 assert.match(shareResultText(150), /Minutes to Seconds/);
 assert.match(shareResultText(150), /2\.5 minutes = 150 seconds/);
+
+{
+  const example = minutesToSeconds(WORKED_EXAMPLE.inputs.minutes);
+  assert.equal(example, WORKED_EXAMPLE.outputs.seconds);
+}
 
 console.log('minutes-to-seconds calculation.test.ts: ok');

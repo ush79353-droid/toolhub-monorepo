@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { convertMass } from '../weight-converter/calculation';
 import { validateLbsToKg } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 8): void {
   const eps = 10 ** -digits;
@@ -47,5 +48,10 @@ assert.ok(!validateLbsToKg({ source: 'pounds', pounds: -1, kilograms: null }).is
 assert.ok(!validateLbsToKg({ source: 'kilograms', pounds: null, kilograms: Number.NaN }).isValid);
 
 assert.equal(formatMass(poundsToKilograms(1)), '0.45359237');
+
+{
+  const kilograms = poundsToKilograms(WORKED_EXAMPLE.inputs.pounds);
+  assert.ok(Math.abs(kilograms - WORKED_EXAMPLE.outputs.kilograms) < 1e-6);
+}
 
 console.log('lbs-to-kg calculation.test.ts: ok');

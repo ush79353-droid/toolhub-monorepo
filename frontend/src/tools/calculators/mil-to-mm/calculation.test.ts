@@ -10,6 +10,7 @@ import {
   toMeters,
 } from './calculation';
 import { metersFromField, parseLengthInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 12): void {
   const eps = 10 ** -digits;
@@ -56,5 +57,10 @@ assert.ok(metersFromField(1, 'mil').ok);
 
 assert.match(shareResultText(toMeters(12, 'mil')), /Mil to mm/);
 assert.equal(formatLength(milToMm(12)), '0.3048');
+
+{
+  const mm = milToMm(WORKED_EXAMPLE.inputs.mils);
+  assert.ok(Math.abs(mm - WORKED_EXAMPLE.outputs.mm) < 1e-6);
+}
 
 console.log('mil-to-mm calculation.test.ts: ok');

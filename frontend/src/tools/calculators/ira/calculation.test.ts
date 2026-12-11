@@ -7,6 +7,7 @@ import {
   traditionalContributionFromRoth,
 } from './calculation';
 import { IRA_BASE_LIMIT_USD, IRA_CATCH_UP_USD, iraAnnualLimitUsd } from './ira-limits';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('ira calculator', () => {
   it('Test 1: FV ordinary annuity reference 7500 @ 7% × 35y', () => {
@@ -38,7 +39,7 @@ describe('ira calculator', () => {
     assert.equal(iraAnnualLimitUsd(50), IRA_BASE_LIMIT_USD + IRA_CATCH_UP_USD);
   });
 
-  it('Test 6: reject invalid return ≤ −100%', () => {
+  it('Test 6: reject invalid return <= -100%', () => {
     assert.equal(futureValueOrdinaryAnnuity(1000, -1, 5), null);
   });
 
@@ -46,3 +47,12 @@ describe('ira calculator', () => {
     assert.equal(amortizedAnnualWithdrawal(1000, 0.05, 0), null);
   });
 });
+
+const workedFv = futureValueOrdinaryAnnuity(
+  WORKED_EXAMPLE.inputs.annualContribution,
+  WORKED_EXAMPLE.inputs.annualReturnDecimal,
+  WORKED_EXAMPLE.inputs.years,
+);
+assert.ok(workedFv != null);
+assert.ok(Math.abs(workedFv - WORKED_EXAMPLE.outputs.futureValue) < 1e-6);
+console.log('ira/calculation.test.ts: ok');

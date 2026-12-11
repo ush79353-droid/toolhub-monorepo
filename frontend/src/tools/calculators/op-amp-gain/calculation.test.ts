@@ -8,6 +8,8 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateOpAmpGain } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
+
 
 describe('op-amp gain', () => {
   it('TEST 1 — inverting 1 kΩ / 10 kΩ → −10', () => {
@@ -80,3 +82,15 @@ describe('op-amp gain', () => {
     assert.match(r.phaseNote, /Same phase/i);
   });
 });
+
+{
+  const example = convertOpAmpGain(
+    WORKED_EXAMPLE.inputs.type,
+    WORKED_EXAMPLE.inputs.rinOhm,
+    WORKED_EXAMPLE.inputs.rfOhm,
+  );
+  assert.ok(Math.abs(example.gain - WORKED_EXAMPLE.outputs.gain) < 1e-6);
+  assert.equal(example.primaryValue, WORKED_EXAMPLE.outputs.primaryValue);
+  assert.equal(example.formula, WORKED_EXAMPLE.outputs.formula);
+  assert.equal(example.substitution, WORKED_EXAMPLE.outputs.substitution);
+}

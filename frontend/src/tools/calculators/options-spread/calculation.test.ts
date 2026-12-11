@@ -9,6 +9,7 @@ import {
 import { createDefaultInput } from './types';
 import { validateOptionsSpreadInput } from './validation';
 import type { CurrencyRatesSnapshot } from '@/tools/shared/currency-rates';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const rates: CurrencyRatesSnapshot = {
   available: true,
@@ -118,5 +119,17 @@ assert.equal(validated.result?.potentialProfit, 500);
 
 const blank = validateOptionsSpreadInput(createDefaultInput(), rates);
 assert.equal(blank.isValid, false);
+
+{
+  const example = calculateOptionsSpread(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example.netKind, WORKED_EXAMPLE.outputs.netKind);
+  assert.equal(example.netPerShare, WORKED_EXAMPLE.outputs.netPerShare);
+  assert.equal(example.netSpreadTotal, WORKED_EXAMPLE.outputs.netSpreadTotal);
+  assert.equal(example.maxLoss, WORKED_EXAMPLE.outputs.maxLoss);
+  assert.equal(example.maxProfit, WORKED_EXAMPLE.outputs.maxProfit);
+  assert.equal(example.breakevenPrice, WORKED_EXAMPLE.outputs.breakevenPrice);
+  assert.equal(example.potentialProfit, WORKED_EXAMPLE.outputs.potentialProfit);
+}
 
 console.log('options-spread calculation.test.ts: all assertions passed');

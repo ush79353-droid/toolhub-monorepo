@@ -12,6 +12,7 @@ import {
   createExampleInput,
 } from './types';
 import { validateIvfDueDateInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   assert.equal(daysAddedForTransferType('day3_transfer'), 263);
@@ -75,6 +76,15 @@ import { validateIvfDueDateInput } from './validation';
   });
   assert.equal(v.isValid, false);
   assert.ok(v.errors.eventDate);
+}
+
+{
+  const example = calculateIvfDueDate(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example.dueDateIso, WORKED_EXAMPLE.outputs.dueDateIso);
+  assert.equal(example.formattedDueDate, WORKED_EXAMPLE.outputs.formattedDueDate);
+  assert.equal(example.eventDateIso, WORKED_EXAMPLE.outputs.eventDateIso);
+  assert.equal(example.daysAdded, WORKED_EXAMPLE.outputs.daysAdded);
 }
 
 console.log('ivf-due-date calculation.test.ts: ok');

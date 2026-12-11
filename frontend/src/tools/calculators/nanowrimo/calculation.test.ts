@@ -15,6 +15,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateNano } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('nanowrimo-calculator', () => {
   it('Nov 1–30 inclusive = 30 days; Nov 10 elapsed = 10; left = 20', () => {
@@ -101,3 +102,20 @@ describe('nanowrimo-calculator', () => {
     );
   });
 });
+
+{
+  const example = generateNanoResult(WORKED_EXAMPLE.inputs);
+  assert.equal(example.progressPercent, WORKED_EXAMPLE.outputs.progressPercent);
+  assert.equal(example.wordsLeft, WORKED_EXAMPLE.outputs.wordsLeft);
+  assert.equal(example.elapsedDays, WORKED_EXAMPLE.outputs.elapsedDays);
+  assert.equal(example.daysLeft, WORKED_EXAMPLE.outputs.daysLeft);
+  assert.equal(example.averagePerDay, WORKED_EXAMPLE.outputs.averagePerDay);
+  assert.equal(
+    example.requiredDailyWordsDisplay,
+    WORKED_EXAMPLE.outputs.requiredDailyWordsDisplay,
+  );
+  assert.equal(example.status, WORKED_EXAMPLE.outputs.status);
+  assert.equal(example.statusLabel, WORKED_EXAMPLE.outputs.statusLabel);
+}
+
+console.log('nanowrimo calculation.test.ts: ok');

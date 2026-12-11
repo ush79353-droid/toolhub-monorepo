@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateManHoursInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Reference: 5 people × 8 hrs × PKR 500
 {
@@ -78,6 +79,28 @@ import { validateManHoursInput } from './validation';
   assert.ok(summary.startsWith('Man-hours Calculator | Omega Calculators'));
   assert.ok(summary.includes('People: 5'));
   assert.ok(summary.includes('Total cost:'));
+}
+
+{
+  const example = calculateManHoursResult(
+    WORKED_EXAMPLE.inputs.people,
+    WORKED_EXAMPLE.inputs.hoursPerPerson,
+    WORKED_EXAMPLE.inputs.hourlyPay,
+    WORKED_EXAMPLE.inputs.currency,
+  );
+  assert.ok(example);
+  assert.equal(example.manHours, WORKED_EXAMPLE.outputs.manHours);
+  assert.equal(example.costPerPerson, WORKED_EXAMPLE.outputs.costPerPerson);
+  assert.equal(example.totalCost, WORKED_EXAMPLE.outputs.totalCost);
+  assert.equal(example.manHoursDisplay, WORKED_EXAMPLE.outputs.manHoursDisplay);
+  assert.equal(
+    example.costPerPersonDisplay,
+    WORKED_EXAMPLE.outputs.costPerPersonDisplay,
+  );
+  assert.equal(
+    example.totalCostDisplay,
+    WORKED_EXAMPLE.outputs.totalCostDisplay,
+  );
 }
 
 console.log('man-hours calculation.test.ts: ok');

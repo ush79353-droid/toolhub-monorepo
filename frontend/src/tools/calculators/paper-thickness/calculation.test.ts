@@ -11,12 +11,14 @@ import {
   calculateSheetThickness,
   calculateStackThickness,
   caliperToMm,
+  computePaperThickness,
   estimateThicknessFromGsm,
   mmToSheetEquivalents,
   stackToMm,
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluatePaperThickness, validatePaperThicknessInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(a: number, b: number, eps = 1e-9): void {
   assert.ok(Math.abs(a - b) <= eps, `${a} ≉ ${b}`);
@@ -80,5 +82,16 @@ nearly(estimateThicknessFromGsm(80, 0.8), 0.1);
 
 // Test 13 — 1 inch = 25.4 mm
 nearly(stackToMm(1, 'in'), MM_PER_INCH);
+
+{
+  const example = computePaperThickness({
+    mode: WORKED_EXAMPLE.inputs.mode,
+    stackMm: WORKED_EXAMPLE.inputs.stackMm,
+    sheets: WORKED_EXAMPLE.inputs.sheets,
+  });
+  assert.ok(Math.abs(example.sheetMm! - WORKED_EXAMPLE.outputs.sheetMm) < 1e-6);
+  assert.ok(Math.abs(example.caliperPt! - WORKED_EXAMPLE.outputs.caliperPt) < 1e-6);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('paper-thickness calculation.test.ts: ok');

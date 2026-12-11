@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateMoneyMarketAccount } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const term = normalizeTerm(1, 14);
@@ -114,6 +115,19 @@ import { validateMoneyMarketAccount } from './validation';
   });
   assert.equal(blank.isValid, false);
   assert.equal(blank.result, null);
+}
+
+{
+  const example = calculateMoneyMarketAccount({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example.totalDeposit, WORKED_EXAMPLE.outputs.totalDeposit);
+  assert.ok(Math.abs(example.totalInterest - WORKED_EXAMPLE.outputs.totalInterest) < 1e-6);
+  assert.ok(Math.abs(example.futureValue - WORKED_EXAMPLE.outputs.futureValue) < 1e-6);
+  assert.equal(example.periods, WORKED_EXAMPLE.outputs.periods);
+  assert.ok(Math.abs(example.periodRate - WORKED_EXAMPLE.outputs.periodRate) < 1e-6);
+  assert.equal(example.formattedTotalDeposit, WORKED_EXAMPLE.outputs.formattedTotalDeposit);
+  assert.equal(example.formattedTotalInterest, WORKED_EXAMPLE.outputs.formattedTotalInterest);
+  assert.equal(example.formattedFutureValue, WORKED_EXAMPLE.outputs.formattedFutureValue);
 }
 
 console.log('money-market-account calculation.test ok');

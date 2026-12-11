@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { evaluateOhmsLaw } from './validation';
 import { createBlankInput, createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(a: number, b: number, eps = 1e-9) {
   assert.ok(Math.abs(a - b) <= eps, `${a} ≈ ${b}`);
@@ -172,6 +173,33 @@ function nearly(a: number, b: number, eps = 1e-9) {
 {
   const d = detectOhmsPair({ V: true, I: true, R: false, P: false });
   assert.equal(d.ok && d.pair, 'VI');
+}
+
+{
+  const r = calculateOhmsLaw({
+    pair: WORKED_EXAMPLE.inputs.pair,
+    known: [...WORKED_EXAMPLE.inputs.known],
+    calculated: [...WORKED_EXAMPLE.inputs.calculated],
+    voltage: WORKED_EXAMPLE.inputs.voltage,
+    voltageUnit: WORKED_EXAMPLE.inputs.voltageUnit,
+    current: WORKED_EXAMPLE.inputs.current,
+    currentUnit: WORKED_EXAMPLE.inputs.currentUnit,
+    resistanceUnit: WORKED_EXAMPLE.inputs.resistanceUnit,
+    powerUnit: WORKED_EXAMPLE.inputs.powerUnit,
+  });
+  assert.ok(
+    Math.abs(r.si.resistanceOhm - WORKED_EXAMPLE.outputs.resistanceOhm) < 1e-6,
+  );
+  assert.ok(Math.abs(r.si.powerW - WORKED_EXAMPLE.outputs.powerW) < 1e-6);
+  assert.ok(
+    Math.abs(r.display.resistance - WORKED_EXAMPLE.outputs.displayResistance) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(r.display.power - WORKED_EXAMPLE.outputs.displayPower) < 1e-6,
+  );
+  assert.equal(r.formulaUsed, WORKED_EXAMPLE.outputs.formulaUsed);
+  assert.equal(r.summaryText, WORKED_EXAMPLE.outputs.summaryText);
 }
 
 console.log('ohms-law calculation.test.ts: ok');

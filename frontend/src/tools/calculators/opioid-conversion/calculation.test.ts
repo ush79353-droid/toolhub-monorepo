@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateOpioidConversionInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -153,6 +154,41 @@ function approx(a: number, b: number, eps = 1e-9): boolean {
   assert(summary.startsWith('Opioid Conversion Calculator | Omega Calculators'), 'summary header');
   assert(summary.includes('Source dose: 30 mg Morphine (oral)'), 'source line');
   assert(summary.includes('Not medical advice'), 'disclaimer');
+}
+
+{
+  const input = {
+    ...createDefaultInput(),
+    crossToleranceText: String(WORKED_EXAMPLE.inputs.crossTolerancePercent),
+    doses: {
+      ...createDefaultInput().doses,
+      [WORKED_EXAMPLE.inputs.sourceId]: String(WORKED_EXAMPLE.inputs.sourceAmount),
+    },
+  };
+  const example = calculateOpioidConversion(input);
+  assert(example.activeSourceId === WORKED_EXAMPLE.inputs.sourceId, 'worked source');
+  assert(
+    approx(
+      example.oralMorphineEquivalentMg!,
+      WORKED_EXAMPLE.outputs.oralMorphineEquivalentMg,
+    ),
+    'worked OME',
+  );
+  assert(
+    approx(example.convertedDoses.morphine_sc!, WORKED_EXAMPLE.outputs.morphine_sc),
+    'worked morphine SC',
+  );
+  assert(
+    approx(
+      example.convertedDoses.oxycodone_oral!,
+      WORKED_EXAMPLE.outputs.oxycodone_oral,
+    ),
+    'worked oxycodone',
+  );
+  assert(
+    approx(example.convertedDoses.alfentanil_sc!, WORKED_EXAMPLE.outputs.alfentanil_sc),
+    'worked alfentanil',
+  );
 }
 
 console.log('opioid-conversion calculation.test.ts: ok');

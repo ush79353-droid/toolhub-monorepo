@@ -12,6 +12,7 @@ import {
   type MlToCupsInput,
 } from './types';
 import { validateMlToCups } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-10): void {
   assert.ok(
@@ -127,6 +128,15 @@ function base(overrides: Partial<MlToCupsInput> = {}): MlToCupsInput {
 {
   assert.equal(formatVolume(0), '0');
   assert.equal(formatVolume(236.5882365), '236.5882365');
+}
+
+{
+  const example = calculateMlToCups({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.source, WORKED_EXAMPLE.outputs.source);
+  assert.ok(Math.abs(example.ml - WORKED_EXAMPLE.outputs.ml) < 1e-6);
+  assert.equal(example.cups, WORKED_EXAMPLE.outputs.cups);
+  assert.equal(example.cupStandard, WORKED_EXAMPLE.outputs.cupStandard);
+  assert.ok(Math.abs(example.mlPerCup - WORKED_EXAMPLE.outputs.mlPerCup) < 1e-6);
 }
 
 console.log('ml-to-cups calculation.test.ts: ok');

@@ -15,6 +15,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateNoiInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Test 1: Annual rental income
 assert.equal(calculateAnnualRentalIncome(2000, 25, 'annually'), 50_000);
@@ -251,6 +252,42 @@ assert.equal(calculateVacancyLoss(50_000, 0), 50_000);
   assert.ok(v.result);
   assert.equal(v.result!.potentialGrossIncome, 55_000);
   assert.equal(v.result!.formattedNoi, '');
+}
+
+{
+  const ari = calculateAnnualRentalIncome(
+    WORKED_EXAMPLE.inputs.area,
+    WORKED_EXAMPLE.inputs.rentalRatePerArea,
+    WORKED_EXAMPLE.inputs.rentalPeriod,
+  );
+  assert.ok(ari !== null);
+  assert.equal(ari, WORKED_EXAMPLE.outputs.annualRentalIncome);
+  const pgi = calculatePotentialGrossIncome(ari, WORKED_EXAMPLE.inputs.otherIncome);
+  assert.ok(pgi !== null);
+  assert.equal(pgi, WORKED_EXAMPLE.outputs.potentialGrossIncome);
+  const vr = calculateVacancyRatePercent(WORKED_EXAMPLE.inputs.occupancyRate);
+  assert.ok(vr !== null);
+  assert.equal(vr, WORKED_EXAMPLE.outputs.vacancyRatePercent);
+  const vl = calculateVacancyLoss(ari, WORKED_EXAMPLE.inputs.occupancyRate);
+  assert.ok(vl !== null);
+  assert.equal(vl, WORKED_EXAMPLE.outputs.vacancyLoss);
+  const egi = calculateEffectiveGrossIncome(pgi, vl);
+  assert.ok(egi !== null);
+  assert.equal(egi, WORKED_EXAMPLE.outputs.effectiveGrossIncome);
+  const opex = calculateTotalOperatingExpenses([
+    ...WORKED_EXAMPLE.inputs.operatingExpenseAmounts,
+  ]);
+  assert.ok(opex !== null);
+  assert.equal(opex, WORKED_EXAMPLE.outputs.operatingExpenses);
+  const noi = calculateNetOperatingIncome(egi, opex);
+  assert.ok(noi !== null);
+  assert.equal(noi, WORKED_EXAMPLE.outputs.noi);
+  const margin = calculateNoiMargin(noi, egi);
+  assert.ok(margin !== null);
+  assert.ok(Math.abs(margin - WORKED_EXAMPLE.outputs.noiMargin) < 1e-6);
+  const oer = calculateOperatingExpenseRatio(opex, egi);
+  assert.ok(oer !== null);
+  assert.ok(Math.abs(oer - WORKED_EXAMPLE.outputs.operatingExpenseRatio) < 1e-6);
 }
 
 console.log('net-operating-income/calculation.test.ts: all assertions passed');

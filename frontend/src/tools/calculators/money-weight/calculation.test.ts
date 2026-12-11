@@ -25,6 +25,7 @@ import {
 } from './calculation';
 import { createEmptyInput, emptyQuantities } from './types';
 import { evaluateMoneyWeight, validateMoneyWeightInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(a: number, b: number, eps = 1e-9): void {
   assert.ok(Math.abs(a - b) <= eps, `${a} ≉ ${b}`);
@@ -181,5 +182,13 @@ nearly(calculateWeightGrams(40, DIME.weightGrams), 90.72);
 
 // Bill 100 value
 assert.equal(BILL_100.valueCents, 10000);
+
+{
+  const example = calculateWeightGrams(
+    WORKED_EXAMPLE.inputs.quantity,
+    WORKED_EXAMPLE.inputs.weightPerPieceGrams,
+  );
+  assert.equal(example, WORKED_EXAMPLE.outputs.weightGrams);
+}
 
 console.log('money-weight calculation.test.ts: ok');

@@ -10,6 +10,7 @@ import {
   shareResultText,
 } from './calculation';
 import { metersFromField, parseLengthInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -48,5 +49,14 @@ assert.ok(metersFromField(-1, 'mm').ok);
 
 assert.match(shareResultText(milToMeters(100)), /Mil Conversion/);
 assert.ok(formatLength(convertLength(1, 'mm', 'mil')).startsWith('39.37'));
+
+{
+  const inches = convertLength(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.from,
+    WORKED_EXAMPLE.inputs.to,
+  );
+  assert.ok(Math.abs(inches - WORKED_EXAMPLE.outputs.inches) < 1e-6);
+}
 
 console.log('mil-conversion calculation.test.ts: ok');

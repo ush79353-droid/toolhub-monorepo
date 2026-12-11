@@ -8,6 +8,7 @@ import {
   martinHopkinsNovelFactor,
   FRIEDEWALD_MAX_TG_MGDL,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Omni reference example (Friedewald): TC 230, HDL 47, TG 133 → LDL 156.4 mg/dL
 const omni = calculateLdl({
@@ -70,5 +71,15 @@ assert.equal(
   }),
   null,
 );
+
+{
+  const example = calculateLdl(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.ok(Math.abs(example.ldlMgDl - WORKED_EXAMPLE.outputs.ldlMgDl) < 1e-6);
+  assert.equal(example.formattedLdl, WORKED_EXAMPLE.outputs.formattedLdl);
+  assert.equal(example.unit, WORKED_EXAMPLE.outputs.unit);
+  assert.equal(example.method, WORKED_EXAMPLE.outputs.method);
+  assert.equal(example.novelFactor, WORKED_EXAMPLE.outputs.novelFactor);
+}
 
 console.log('ldl calculation tests ok');

@@ -6,6 +6,7 @@ import {
   mmHgToAtm,
   shareResultText,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 12): void {
   const eps = 10 ** -digits;
@@ -49,5 +50,17 @@ assert.equal(reverse.mmHg, 1520);
 
 assert.match(shareResultText(oneAtm), /mmHg to atm Conversion/);
 assert.match(shareResultText(oneAtm), /760/);
+
+{
+  const worked = calculateMmhgToAtm({
+    source: WORKED_EXAMPLE.inputs.source,
+    mmHg: WORKED_EXAMPLE.inputs.mmHg,
+    atm: WORKED_EXAMPLE.inputs.atm,
+  });
+  assert.equal(worked.mmHg, WORKED_EXAMPLE.outputs.mmHg);
+  assert.equal(worked.atm, WORKED_EXAMPLE.outputs.atm);
+  assert.equal(worked.pascals, WORKED_EXAMPLE.outputs.pascals);
+  assert.equal(worked.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('mmhg-to-atm calculation.test.ts: ok');

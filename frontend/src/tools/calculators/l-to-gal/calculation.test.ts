@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { LITERS_PER_IMPERIAL_GALLON, LITERS_PER_US_GALLON } from './types';
 import { parseOptionalNumber, validateLToGal } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -99,5 +100,16 @@ assert.ok(
     otherUnit: 'usFlOz',
   }).isValid,
 );
+
+{
+  const example = calculateLToGal(WORKED_EXAMPLE.inputs);
+  assert.equal(example.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(example.liters, WORKED_EXAMPLE.outputs.liters);
+  assert.ok(Math.abs(example.gallons - WORKED_EXAMPLE.outputs.gallons) < 1e-6);
+  assert.ok(Math.abs(example.other - WORKED_EXAMPLE.outputs.other) < 1e-6);
+  assert.equal(example.gallonKind, WORKED_EXAMPLE.outputs.gallonKind);
+  assert.equal(example.otherUnit, WORKED_EXAMPLE.outputs.otherUnit);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('l-to-gal calculation.test.ts: ok');

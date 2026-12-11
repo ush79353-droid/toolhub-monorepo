@@ -17,6 +17,7 @@ import {
   type LumpsumInput,
 } from './types';
 import { validateLumpsumInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number | null | undefined, expected: number, tol = 0.05) {
   assert.ok(actual != null, `expected ${expected}, got null`);
@@ -174,3 +175,18 @@ describe('Lumpsum Calculator engine', () => {
     approx(r.schedule[4]!.closingBalance, r.finalBalance, 0.02);
   });
 });
+
+{
+  const example = calculateFutureValue(
+    WORKED_EXAMPLE.inputs.presentValue,
+    WORKED_EXAMPLE.inputs.annualReturnPercent,
+    WORKED_EXAMPLE.inputs.termYears,
+    WORKED_EXAMPLE.inputs.frequency,
+  );
+  assert.ok(example != null);
+  assert.ok(
+    Math.abs(example - WORKED_EXAMPLE.outputs.futureValue) < 1e-6,
+  );
+}
+
+console.log('lumpsum calculation.test.ts: ok');

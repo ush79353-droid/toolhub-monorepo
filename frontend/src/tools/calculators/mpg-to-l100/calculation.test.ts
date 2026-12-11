@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {
   allFromKmPerLiter,
+  formatFuel,
   fromKmPerLiter,
   shareResultText,
   toKmPerLiter,
@@ -9,6 +10,7 @@ import {
 } from './calculation';
 import { UK_MPG_TO_KM_PER_L, US_MPG_TO_KM_PER_L } from './types';
 import { kmPerLiterFromUnit, parseFuelInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-9): void {
   assert.ok(
@@ -72,6 +74,14 @@ assert.ok(kmPerLiterFromUnit(30, 'usMpg').ok);
   const share = shareResultText(toKmPerLiter(30, 'usMpg'), 'usMpg');
   assert.match(share, /MPG to L\/100 km Converter/);
   assert.match(share, /30 US mpg/);
+}
+
+{
+  const kmL = toKmPerLiter(WORKED_EXAMPLE.inputs.value, WORKED_EXAMPLE.inputs.unit);
+  const lPer100Km = fromKmPerLiter(kmL, 'lPer100Km');
+  assert.ok(Math.abs(kmL - WORKED_EXAMPLE.outputs.kmPerLiter) < 1e-6);
+  assert.ok(Math.abs(lPer100Km - WORKED_EXAMPLE.outputs.lPer100Km) < 1e-6);
+  assert.equal(formatFuel(lPer100Km), WORKED_EXAMPLE.outputs.display);
 }
 
 console.log('mpg-to-l100 calculation.test.ts: ok');

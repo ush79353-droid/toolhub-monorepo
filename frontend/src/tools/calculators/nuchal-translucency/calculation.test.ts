@@ -4,6 +4,7 @@
  * componentKey: NuchalTranslucencyCalculator
  */
 import {
+  calculateNuchalTranslucency,
   centileNtAtCrl,
   centileSnapshotAtCrl,
   expectedNtMmFromCrl,
@@ -11,6 +12,7 @@ import {
   percentileFromNtAtCrl,
 } from './calculation';
 import { validateNuchalTranslucencyInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -116,6 +118,47 @@ assert(gestationalAgeDaysFromCrlMm(45) === 78, 'Robinson 45 → 78 days');
   );
   const p = v.result?.assess?.percentile;
   assert(p != null && p > 75 && p < 95, 'example NT percentile band');
+}
+
+{
+  const example = calculateNuchalTranslucency(
+    {
+      crlMm: String(WORKED_EXAMPLE.inputs.crlMm),
+      estimateGaDays: String(WORKED_EXAMPLE.inputs.estimateGaDays),
+      gaDisplayUnit: 'days',
+      estimateLastEdit: 'crl',
+      measuredNtMm: String(WORKED_EXAMPLE.inputs.measuredNtMm),
+      assessGaDays: String(WORKED_EXAMPLE.inputs.assessGaDays),
+      assessGaDisplayUnit: 'days',
+      assessGaMode: 'synced',
+      estimateSectionOpen: true,
+      assessSectionOpen: true,
+    },
+    {
+      crlMm: WORKED_EXAMPLE.inputs.crlMm,
+      estimateGaDays: WORKED_EXAMPLE.inputs.estimateGaDays,
+      measuredNtMm: WORKED_EXAMPLE.inputs.measuredNtMm,
+      assessGaDays: WORKED_EXAMPLE.inputs.assessGaDays,
+    },
+  );
+  assert(
+    example.estimate != null &&
+      Math.abs(example.estimate.expectedNtMm - WORKED_EXAMPLE.outputs.expectedNtMm) < 1e-6,
+    'worked example expected NT',
+  );
+  assert(
+    example.estimate!.formattedExpectedNt === WORKED_EXAMPLE.outputs.formattedExpectedNt,
+    'worked example formatted expected NT',
+  );
+  assert(
+    example.assess != null &&
+      Math.abs(example.assess.percentile - WORKED_EXAMPLE.outputs.percentile) < 1e-6,
+    'worked example percentile',
+  );
+  assert(
+    example.assess!.withinNormalRange === WORKED_EXAMPLE.outputs.withinNormalRange,
+    'worked example within normal range',
+  );
 }
 
 console.log('nuchal-translucency calculation.test.ts: ok');

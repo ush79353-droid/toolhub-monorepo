@@ -14,6 +14,7 @@ import {
   weeksToMinutes,
   yearsToMinutes,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -89,5 +90,10 @@ assertClose(minutesToYears(-525_960), -1);
 
 assert.match(shareResultText(oneYear), /Minutes to Years/);
 assert.match(shareResultText(oneYear), /525960 minutes = 1 average/);
+
+{
+  const example = minutesToYears(WORKED_EXAMPLE.inputs.minutes);
+  assert.equal(example, WORKED_EXAMPLE.outputs.years);
+}
 
 console.log('minutes-to-years calculation.test.ts: ok');

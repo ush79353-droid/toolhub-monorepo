@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateKoreanAge } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('korean-age', () => {
   it('birth year 2000 / 2026 = 27', () => {
@@ -95,4 +96,15 @@ describe('korean-age', () => {
     assert.equal(ev.result, null);
     assert.ok(ev.errors.currentYear);
   });
+
 });
+
+{
+  const example = calculateKoreanAgeFromBirthYear(
+    WORKED_EXAMPLE.inputs.currentYear,
+    WORKED_EXAMPLE.inputs.birthYear,
+  );
+  assert.equal(example, WORKED_EXAMPLE.outputs.koreanAge);
+}
+
+console.log('korean-age calculation.test.ts: ok');

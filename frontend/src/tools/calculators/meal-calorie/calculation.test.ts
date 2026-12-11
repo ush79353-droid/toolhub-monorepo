@@ -1,6 +1,7 @@
 /**
  * Run: npx tsx src/tools/calculators/meal-calorie/calculation.test.ts
  */
+import assertStrict from 'node:assert/strict';
 import {
   buildMealRows,
   calculateMealCalorieFromInput,
@@ -8,6 +9,7 @@ import {
   reconcileMealCenters,
 } from './calculation';
 import { createDefaultInput, createThreeMealFixtureInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -104,6 +106,20 @@ function rowByLabel(
     formatResultSummary('Meal Calorie Calculator', input, null) === '',
     'null result empty',
   );
+}
+
+{
+  const example = calculateMealCalorieFromInput(
+    WORKED_EXAMPLE.inputs,
+    WORKED_EXAMPLE.dailyKcalOverride,
+  );
+  assertStrict.ok(example);
+  assertStrict.equal(example.dailyKcal, WORKED_EXAMPLE.outputs.dailyKcal);
+  assertStrict.equal(example.formattedDaily, WORKED_EXAMPLE.outputs.formattedDaily);
+  assertStrict.equal(example.rows[0]?.centerKcal, WORKED_EXAMPLE.outputs.rows[0].centerKcal);
+  assertStrict.equal(example.rows[1]?.centerKcal, WORKED_EXAMPLE.outputs.rows[1].centerKcal);
+  assertStrict.equal(example.rows[2]?.centerKcal, WORKED_EXAMPLE.outputs.rows[2].centerKcal);
+  assertStrict.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
 }
 
 console.log('meal-calorie calculation.test.ts: ok');

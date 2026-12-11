@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateNedocs, toHours } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(toHours(120, 'min'), 2);
 assert.equal(toHours(2, 'hrs'), 2);
@@ -31,6 +32,13 @@ assert.equal(toHours(2, 'hrs'), 2);
     longestWrWaitHours: 0,
   });
   assert.ok('error' in z);
+}
+
+{
+  const example = calculateNedocs({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(!('error' in example));
+  assert.equal(example.score, WORKED_EXAMPLE.outputs.score);
+  assert.equal(example.bandLabel, WORKED_EXAMPLE.outputs.bandLabel);
 }
 
 console.log('nedocs calculation.test.ts: ok');

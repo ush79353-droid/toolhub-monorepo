@@ -17,6 +17,7 @@ import {
 import { OSCAR_CATALOG, getMovieById, searchMovies } from './catalog';
 import { evaluateOscarMarathon } from './validation';
 import { createDefaultInput, createBlankInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.ok(OSCAR_CATALOG.length >= 20);
 assert.ok(getMovieById('the-godfather'));
@@ -97,6 +98,35 @@ assert.equal(calculateMealBreakDuration('both', 1), 105);
   const blank = evaluateOscarMarathon(createBlankInput());
   assert.equal(blank.result, null);
   assert.ok(blank.errors.selection);
+}
+
+{
+  const example = buildOscarMarathonResult({
+    selectedIds: [...WORKED_EXAMPLE.inputs.selectedIds],
+    includeBreaks: WORKED_EXAMPLE.inputs.includeBreaks,
+    breakMinutes: WORKED_EXAMPLE.inputs.breakMinutes,
+    mealBreaks: WORKED_EXAMPLE.inputs.mealBreaks,
+    dailyWatchMinutes: WORKED_EXAMPLE.inputs.dailyWatchMinutes,
+    startDate: WORKED_EXAMPLE.inputs.startDate,
+    startTime: WORKED_EXAMPLE.inputs.startTime,
+  });
+  assert.ok(example);
+  assert.equal(example.selectedCount, WORKED_EXAMPLE.outputs.selectedCount);
+  assert.equal(
+    example.movieRuntimeMinutes,
+    WORKED_EXAMPLE.outputs.movieRuntimeMinutes,
+  );
+  assert.equal(
+    example.betweenBreakMinutes,
+    WORKED_EXAMPLE.outputs.betweenBreakMinutes,
+  );
+  assert.equal(example.mealBreakMinutes, WORKED_EXAMPLE.outputs.mealBreakMinutes);
+  assert.equal(
+    example.totalMarathonMinutes,
+    WORKED_EXAMPLE.outputs.totalMarathonMinutes,
+  );
+  assert.equal(example.viewingDays, WORKED_EXAMPLE.outputs.viewingDays);
+  assert.equal(example.completionDate, WORKED_EXAMPLE.outputs.completionDate);
 }
 
 console.log('oscar-marathon calculation.test.ts: ok');
