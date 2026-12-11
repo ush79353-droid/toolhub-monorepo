@@ -1,4 +1,8 @@
-﻿## 2026-12-10 — Copy result / Share result text
+﻿## 2026-12-11 — Google Tag Manager (GTM-NVXLXR67)
+
+Root `app/layout.tsx` loads Google Tag Manager via `components/analytics/GoogleTagManager.tsx`: dataLayer + `gtag` bootstrap, then `gtm.js?id=GTM-NVXLXR67` (`NEXT_PUBLIC_GTM_ID` override), plus the standard noscript iframe. Privacy policy §3 states GTM is loaded. `.env.example` documents the public container ID. Tags (GA4, ads) stay configured in the GTM container.
+
+## 2026-12-10 — Copy result / Share result text
 
 `CalculatorActionsBar` now labels **Copy result** and copies the calculator’s professional summary (`copyText`, falling back to `shareText`). **Share result** sends the same text through `navigator.share` with the page URL. Per-tool wiring continues; inventory is tracked in a temp folder outside the repo.
 

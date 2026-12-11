@@ -8,7 +8,7 @@ export const STATIC_SITEMAP_PAGES = [
   { path: '/categories', lastModified: '2026-11-25', priority: 0.7 },
   { path: '/about', lastModified: '2026-11-25', priority: 0.4 },
   { path: '/contact', lastModified: '2026-11-25', priority: 0.4 },
-  { path: '/privacy-policy', lastModified: '2026-11-25', priority: 0.3 },
+  { path: '/privacy-policy', lastModified: '2026-12-11', priority: 0.3 },
   { path: '/terms-of-service', lastModified: '2026-11-25', priority: 0.3 },
   { path: '/disclaimer', lastModified: '2026-11-25', priority: 0.3 },
   { path: '/dmca-policy', lastModified: '2026-11-25', priority: 0.3 },

@@ -1,6 +1,10 @@
 import type { Metadata } from 'next';
 import { Fraunces, JetBrains_Mono, Source_Sans_3 } from 'next/font/google';
 import './globals.css';
+import {
+  GoogleTagManager,
+  GoogleTagManagerNoscript,
+} from '@/components/analytics/GoogleTagManager';
 import { siteConfig } from '@/config/site';
 
 const sourceSans = Source_Sans_3({
@@ -63,6 +67,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${sourceSans.variable} ${fraunces.variable} ${jetbrainsMono.variable} h-full`}>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased selection:bg-secondary selection:text-foreground">
+        <GoogleTagManagerNoscript />
+        <GoogleTagManager />
         {children}
       </body>
     </html>

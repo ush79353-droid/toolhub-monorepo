@@ -1,4 +1,6 @@
-﻿> **2026-12-10 Copy/Share result:** `CalculatorActionsBar` is **Copy result** (not Copy link). Copy and Share both use the tool’s professional multi-line result text. Catalog wiring in progress (~2006/2199 hosts have `copyText`; remaining ~192 tracked outside the repo).
+﻿> **2026-12-11 Google Tag Manager:** Root layout loads GTM container `GTM-NVXLXR67` (`NEXT_PUBLIC_GTM_ID` override). Privacy policy §3 updated. Configure GA4/ads tags inside the GTM UI — not in app code.
+
+> **2026-12-10 Copy/Share result:** `CalculatorActionsBar` is **Copy result** (not Copy link). Copy and Share both use the tool’s professional multi-line result text. Catalog wiring in progress (~2006/2199 hosts have `copyText`; remaining ~192 tracked outside the repo).
 
 > **2026-12-10 SEO prompt:** articles must include a verified formula or factor and at least 3 FAQs. Meta title adds a real output before ` | Omega Calculators` (max 70). Meta description names that output (max 160) and cannot be "Get started now".
 

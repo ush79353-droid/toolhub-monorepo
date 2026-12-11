@@ -115,8 +115,9 @@ export default function PrivacyPolicyPage() {
             <div>
               <h2 className="text-2xl font-semibold tracking-tight text-accent">3. Analytics</h2>
               <p className="mt-4">
-                The Site does not currently load Google Analytics. If we add it, it collects information such as pages
-                viewed and approximate location. You can opt out of Google Analytics with the{' '}
+                The Site loads Google Tag Manager (GTM). Through GTM we may run Google Analytics and similar tags that
+                collect information such as pages viewed, device type, and approximate location. You can opt out of
+                Google Analytics with the{' '}
                 <a
                   href="https://tools.google.com/dlpage/gaoptout"
                   className={linkClass}
