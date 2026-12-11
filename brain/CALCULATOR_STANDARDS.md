@@ -46,6 +46,15 @@ Reference screenshot / Omni page also owns **visible copy density** and **explan
 - **Never scrape** copyrighted photos, logos, ads, or article art from the reference (ADR-023).
 - Agents: `.cursor/rules/tool-page-copy-standards.mdc`, `.agents/rules/tool-page-copy-standards.md`.
 
+## 1d. Copy result / Share result text (ADR-029)
+
+`CalculatorActionsBar` **Copy result** and **Share result** both carry the tool’s professional multi-line summary — not a bare page URL.
+
+- Export `formatResultSummary` from pure `calculation.ts` (`''` when no result; title line; key inputs; primary outputs; optional URL last line).
+- Pass the **same** string to `copyText` and `shareText`. Never `copyText={pageUrl}`.
+- Cover with at least one empty + one non-empty assert in `calculation.test.ts`.
+- Agents: `.cursor/rules/calculator-copy-share-standards.mdc`, `.agents/rules/calculator-copy-share-standards.md`.
+
 ### Required files
 
 ```text
@@ -102,7 +111,7 @@ Reuse `StickyCalculatorAside` and `TableOfContents` from `calculators/auto-loan/
 - The pure `calculation.ts` receives numbers. It does not import Mongo, HTTP, or React.
 - Copy/download helpers: `tools/shared/clipboard.ts`, `tools/shared/download.ts`
 - **Primary Calculate CTA (locked visual):** When a form has an explicit Calculate submit, use the compact left-aligned primary style — `h-11 min-w-[8.5rem] rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-[hsl(var(--primary-hover))]` — sitting under the last field, left-aligned (not `flex-1` / full-width), no Calculator icon. Do not invent a second Clear/Reset beside it; reset is ActionsBar **Reload calculator**.
-- Calculator actions strip (Copy link / Share result / Reload / Write feedback + Yes/No): reuse `tools/shared/CalculatorActionsBar.tsx` — do not hardcode a second copy of the strip. Wire `onReload` / `shareUrl` per tool; medical tools must pass URL-only copy/share (no measurements). Pass `toolSlug` so Yes/No saves via Server Action → Mongo (`ToolFeedbackVote` / `ToolFeedbackStat`); admin view `/admin/tool-feedback`. Optional `feedbackStorageKey` mirrors the choice in `localStorage`.
+- Calculator actions strip (**Copy result** / **Share result** / Reload / Write feedback + Yes/No): reuse `tools/shared/CalculatorActionsBar.tsx` — do not hardcode a second copy of the strip. **ADR-029:** both Copy and Share use the same professional multi-line `formatResultSummary` from pure `calculation.ts` (`copyText` + `shareText`); never URL-only as the body (`copyText={pageUrl}` forbidden). Page URL may be the last summary line and/or `shareUrl`. Wire `onReload` / `shareUrl` / `toolSlug` per tool. Pass `toolSlug` so Yes/No saves via Server Action → Mongo (`ToolFeedbackVote` / `ToolFeedbackStat`); admin view `/admin/tool-feedback`. Optional `feedbackStorageKey` mirrors the choice in `localStorage`. Details: `.cursor/rules/calculator-copy-share-standards.mdc` / `.agents/rules/calculator-copy-share-standards.md`.
 
 ## 5. Results Simplicity (ADR-023)
 

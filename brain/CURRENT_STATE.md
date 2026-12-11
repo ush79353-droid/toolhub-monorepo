@@ -1,4 +1,6 @@
-﻿> **2026-12-11 Google Tag Manager:** Root layout loads GTM container `GTM-NVXLXR67` (`NEXT_PUBLIC_GTM_ID` override). Privacy policy §3 updated. Configure GA4/ads tags inside the GTM UI — not in app code.
+﻿> **2026-12-11 ADR-029 Copy/Share standard:** New calculators must ship `formatResultSummary` + identical `copyText`/`shareText` (never URL-only body). Locked in `.cursor/rules/calculator-copy-share-standards.mdc`, `.agents/rules/calculator-copy-share-standards.md`, playbook checklist, `CALCULATOR_STANDARDS.md`.
+
+> **2026-12-11 Google Tag Manager:** Root layout loads GTM container `GTM-NVXLXR67` (`NEXT_PUBLIC_GTM_ID` override). Privacy policy §3 updated. Configure GA4/ads tags inside the GTM UI — not in app code.
 
 > **2026-12-10 Copy/Share result:** `CalculatorActionsBar` is **Copy result** (not Copy link). Copy and Share both use the tool’s professional multi-line result text. Catalog wiring in progress (~2006/2199 hosts have `copyText`; remaining ~192 tracked outside the repo).
 

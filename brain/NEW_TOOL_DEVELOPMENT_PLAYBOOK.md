@@ -294,6 +294,7 @@ A new calculator is **not** done when the form merely renders. The first items a
 - [ ] Responsive check at 375, 768, 1024, 1280
 - [ ] UI matches the Auto Loan visual shell (not Auto Loan functional scope)
 - [ ] Calculate CTA matches locked compact primary (or live auto-calc with no Calculate); no form Clear/Reset — reload via shared `CalculatorActionsBar` only
+- [ ] Copy result / Share result (ADR-029): `formatResultSummary` in `calculation.ts`; host passes the same string to `copyText` and `shareText` (not URL-only); summary tested in `calculation.test.ts`
 - [ ] Guide/article content relies on the page-owned white card (no plain page text; do not double-wrap)
 - [ ] Results spot-checked against the engine and kept compact
 - [ ] Topic-specific guide, FAQ, and related links — short, tool-related, reference density (ADR-028); original figures when the reference shows them

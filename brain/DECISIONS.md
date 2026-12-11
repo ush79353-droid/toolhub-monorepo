@@ -217,3 +217,10 @@
 - **Consequences:** Does not supersede ADR-016 (shell), ADR-023 (functional fields/results), ADR-019 (commits), or ADR-027 (published drafts). Extends screenshot-first delivery to copy and media. Enforced by `.cursor/rules/tool-page-copy-standards.mdc`, `.agents/rules/tool-page-copy-standards.md`, `brain/CALCULATOR_STANDARDS.md` §1c, and the New Tool playbook checklist.
 - **Status:** Accepted
 
+## ADR-029: Professional Copy result / Share result text
+- **Date:** 2026-12-11
+- **Decision:** Every calculator that mounts `CalculatorActionsBar` in `full` mode must pass the **same professional multi-line result summary** to both `copyText` and `shareText`. The shared bar labels the control **Copy result** (not Copy link). Summary text is produced by a pure `formatResultSummary` helper in that tool’s `calculation.ts` (title line, key inputs, primary outputs, optional page URL as last line). Share may also attach the live page URL via `navigator.share` / `shareUrl`. **Forbidden:** `copyText={pageUrl}` / URL-only payloads as the copied “result,” custom per-tool Copy/Share strips, and shipping without a summary test. Privacy-sensitive tools may omit named sensitive inputs when the task says so, but still ship a professional result summary unless the task explicitly requires URL-only.
+- **Reason:** Catalog tools were inconsistent (URL-only, empty Copy, mismatched share text). Users expect clipboard/share to carry the calculated answer, not just a link.
+- **Consequences:** Supersedes the older “medical = URL-only copy/share” note in calculator standards. Does not change ActionsBar visuals (ADR-016), module layout (ADR-018), or commit rules (ADR-019). Enforced by `.cursor/rules/calculator-copy-share-standards.mdc`, `.agents/rules/calculator-copy-share-standards.md`, `brain/CALCULATOR_STANDARDS.md`, and the New Tool playbook checklist.
+- **Status:** Accepted
+

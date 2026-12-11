@@ -1,4 +1,8 @@
-﻿## 2026-12-11 — Google Tag Manager (GTM-NVXLXR67)
+﻿## 2026-12-11 — ADR-029 Copy result / Share result standards
+
+Locked professional multi-line Copy/Share for every new calculator: pure `formatResultSummary`, same string on `copyText` and `shareText`, no URL-only body. Added `.cursor/rules/calculator-copy-share-standards.mdc` + `.agents/rules/calculator-copy-share-standards.md`; updated `CALCULATOR_STANDARDS.md`, New Tool playbook checklist, `AGENTS.md`, and calculator-standards rules. Supersedes the old “medical = URL-only” ActionsBar note.
+
+## 2026-12-11 — Google Tag Manager (GTM-NVXLXR67)
 
 Root `app/layout.tsx` loads Google Tag Manager via `components/analytics/GoogleTagManager.tsx`: dataLayer + `gtag` bootstrap, then `gtm.js?id=GTM-NVXLXR67` (`NEXT_PUBLIC_GTM_ID` override), plus the standard noscript iframe. Privacy policy §3 states GTM is loaded. `.env.example` documents the public container ID. Tags (GA4, ads) stay configured in the GTM container.
 
