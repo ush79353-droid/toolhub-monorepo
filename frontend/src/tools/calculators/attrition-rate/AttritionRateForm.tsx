@@ -9,10 +9,7 @@ interface AttritionRateFormProps {
   input: AttritionRateInput;
   errors: AttritionRateFieldErrors;
   result: AttritionRateResult | null;
-  copied: boolean;
   onInputChange: (field: keyof AttritionRateInput, value: string) => void;
-  onReset: () => void;
-  onShare: () => void;
 }
 
 const inputClass =
@@ -46,10 +43,7 @@ export function AttritionRateForm({
   input,
   errors,
   result,
-  copied,
   onInputChange,
-  onReset,
-  onShare,
 }: AttritionRateFormProps) {
 
   return (

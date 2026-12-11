@@ -1,13 +1,11 @@
 'use client';
 
-
-import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import * as React from 'react';
+import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import type { ToolComponentProps } from '@/tools/types';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { AttritionRateForm } from './AttritionRateForm';
 import { AttritionRateResults } from './AttritionRateResults';
-import { calculateAttritionRate } from './calculation';
+import { calculateAttritionRate, formatResultSummary } from './calculation';
 import type { AttritionRateFieldErrors, AttritionRateInput, AttritionRateResult } from './types';
 import { validateAttritionRateInput } from './validation';
 
@@ -27,9 +25,7 @@ export function AttritionRateCalculator({
   const [input, setInput] = React.useState<AttritionRateInput>(INITIAL_INPUT);
   const [errors, setErrors] = React.useState<AttritionRateFieldErrors>({});
   const [result, setResult] = React.useState<AttritionRateResult | null>(null);
-  const [copied, setCopied] = React.useState(false);
 
-  // Automatic calculation whenever inputs change
   const handleInputChange = (field: keyof AttritionRateInput, value: string) => {
     const nextInput = { ...input, [field]: value };
     setInput(nextInput);
@@ -39,8 +35,7 @@ export function AttritionRateCalculator({
 
     if (validation.isValid && validation.parsedValues) {
       const { start, end, left } = validation.parsedValues;
-      const res = calculateAttritionRate(start, end, left);
-      setResult(res);
+      setResult(calculateAttritionRate(start, end, left));
     } else {
       setResult(null);
     }
@@ -52,23 +47,9 @@ export function AttritionRateCalculator({
     setResult(null);
   };
 
-  const handleShare = async () => {
-    const summary = result
-      ? [
-          `${metadata.title} | Omega Calculators`,
-          `Employees at start: ${input.startEmployees}`,
-          `Employees at end: ${input.endEmployees}`,
-          `Employees that left: ${input.leftEmployees}`,
-          `Average headcount: ${result.averageEmployees}`,
-          `Attrition rate: ${result.formattedRate}%`,
-        ].join('\n')
-      : `${metadata.title}; Calculate employee attrition rate accurately at Omega Calculators`;
-
-    if (await copyTextToClipboard(summary)) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    }
-  };
+  const pageUrl =
+    typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, input, result, pageUrl);
 
   return (
     <section
@@ -82,30 +63,22 @@ export function AttritionRateCalculator({
           <h2 className="text-[15px] font-semibold text-accent">Calculator</h2>
           <p className="text-xs font-normal text-muted-foreground">Employee attrition rate calculation</p>
         </div>
-        {headerActions ? <div className="ml-auto flex shrink-0 items-center justify-end gap-2">{headerActions}</div> : null}
+        {headerActions ? (
+          <div className="ml-auto flex shrink-0 items-center justify-end gap-2">{headerActions}</div>
+        ) : null}
       </div>
 
       <div className="p-4 sm:p-5">
-        <AttritionRateForm
-          input={input}
-          errors={errors}
-          result={result}
-          copied={copied}
-          onInputChange={handleInputChange}
-          onReset={handleReset}
-          onShare={handleShare}
-        />
+        <AttritionRateForm input={input} errors={errors} result={result} onInputChange={handleInputChange} />
         <AttritionRateResults input={input} result={result} />
 
         <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareUrl={pageUrl}
           shareTitle={metadata.title}
           shareText={summary}
           copyText={summary}
           onReload={handleReset}
-          onClear={handleReset}
-          clearDisabled={false}
           feedbackStorageKey={`tool-feedback:${metadata.slug}`}
         />
       </div>
