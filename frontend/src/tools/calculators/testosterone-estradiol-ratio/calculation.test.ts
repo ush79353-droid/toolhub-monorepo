@@ -3,6 +3,7 @@ import {
   calculateTe2Ratio,
   estradiolToPgMl,
   formatRatio,
+  formatResultSummary,
   parseConcentration,
   sameMassNgMlRatio,
   testosteroneToNgDl,
@@ -115,5 +116,27 @@ const invalidE = validateTe2Input({
 });
 assert.ok(invalidE.errors.estradiol);
 assert.equal(invalidE.result, null);
+
+const fixtureInput = {
+  testosterone: '500',
+  testosteroneUnit: 'ng_dl' as const,
+  estradiol: '25',
+  estradiolUnit: 'pg_ml' as const,
+};
+const fixtureResult = calculateTe2Ratio(fixtureInput);
+const summary = formatResultSummary(
+  'Testosterone to Estradiol Ratio',
+  fixtureInput,
+  fixtureResult,
+  'https://example.com/tools/testosterone-estradiol-ratio',
+);
+assert.ok(summary.startsWith('Testosterone to Estradiol Ratio | Omega Calculators'));
+assert.ok(summary.includes('Testosterone (T): 500 ng/dL'));
+assert.ok(summary.includes('Ratio (T/E2): 20'));
+assert.equal(
+  formatResultSummary('T', createDefaultInput(), null),
+  '',
+  'empty when no result',
+);
 
 console.log('testosterone-estradiol-ratio calculation.test.ts: ok');

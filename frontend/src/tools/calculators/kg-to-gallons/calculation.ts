@@ -1,8 +1,12 @@
 import { CUSTOM_SUBSTANCE_ID, findSubstance } from './substances';
 import {
+  CATEGORY_OPTIONS,
+  GALLON_STANDARD_OPTIONS,
   KG_PER_L_PER_DENSITY_UNIT,
   KG_PER_MASS_UNIT,
   LITERS_PER_VOLUME_UNIT,
+  MASS_UNIT_OPTIONS,
+  VOLUME_UNIT_OPTIONS,
   type DensityUnit,
   type KgToGallonsInput,
   type KgToGallonsResult,
@@ -10,6 +14,13 @@ import {
   type OtherUnitRow,
   type VolumeUnit,
 } from './types';
+
+function optionLabel(
+  options: readonly { value: string; label: string }[],
+  value: string
+): string {
+  return options.find((o) => o.value === value)?.label ?? value;
+}
 
 /** Readable measure display without ugly trailing zeros. */
 export function formatMeasure(value: number): string {
@@ -97,6 +108,42 @@ function otherMassUnits(massKg: number): readonly OtherUnitRow[] {
     { unit: 'lb', label: 'Pounds (lb)', value: kilogramsToMass(massKg, 'lb') },
     { unit: 't', label: 'Metric tonnes', value: kilogramsToMass(massKg, 'tonne') },
   ];
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: KgToGallonsResult | null,
+  pageUrl?: string
+): string {
+  if (
+    !result ||
+    !Number.isFinite(result.mass) ||
+    !Number.isFinite(result.volume) ||
+    !Number.isFinite(result.densityKgPerL)
+  ) {
+    return '';
+  }
+
+  const massLabel = optionLabel(MASS_UNIT_OPTIONS, result.massUnit);
+  const volLabel = optionLabel(VOLUME_UNIT_OPTIONS, result.volumeUnit);
+  const densitySuffix = result.densityApproximate ? ' (approx.)' : '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Category: ${optionLabel(CATEGORY_OPTIONS, result.category)}`,
+    `Item: ${result.substanceName}`,
+    `Density: ${formatMeasure(result.densityKgPerL)} kg/L${densitySuffix}`,
+    `Gallon standard: ${optionLabel(GALLON_STANDARD_OPTIONS, result.gallonStandard)}`,
+    `Weight: ${formatMeasure(result.mass)} ${massLabel}`,
+    `Volume: ${formatMeasure(result.volume)} ${volLabel}`,
+    `Volume (L): ${formatMeasure(result.volumeL)} L`,
+  ];
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }
 
 export function calculateKgToGallons(input: KgToGallonsInput): KgToGallonsResult {

@@ -6,21 +6,11 @@ import { GRAMS_PER_AVOIRDUPOIS_OUNCE, type GramsToOuncesResult } from './types';
 interface GramsToOuncesResultsProps {
   result: GramsToOuncesResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function GramsToOuncesResults({
   result,
   invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: GramsToOuncesResultsProps) {
   if (invalid) {
     return (
@@ -56,7 +46,6 @@ export function GramsToOuncesResults({
           Avoirdupois ounces (mass). Not fluid ounces.
         </p>
       </div>
-
-</div>
+    </div>
   );
 }

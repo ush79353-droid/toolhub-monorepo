@@ -3,6 +3,7 @@ import {
   calculateOzToCups,
   cupsToMl,
   flOzToMl,
+  formatResultSummary,
   mlToCups,
   mlToFlOz,
 } from './calculation';
@@ -173,6 +174,19 @@ function base(overrides: Partial<OzToCupsInput> = {}): OzToCupsInput {
   assertClose(def.cups, 1);
   assertClose(def.volumeMl, 236.5882365);
   assert.ok(def.otherUnits.length > 0);
+}
+
+{
+  const def = calculateOzToCups(DEFAULT_OZ_TO_CUPS_INPUT);
+  const summary = formatResultSummary(
+    'Oz to Cups Converter',
+    DEFAULT_OZ_TO_CUPS_INPUT,
+    def,
+    'https://example.com/tools/oz-to-cups',
+  );
+  assert.ok(summary.includes('Oz to Cups Converter | Omega Calculators'));
+  assert.ok(summary.includes('Conversion: 8 US fl oz = 1 cup'));
+  assert.equal(formatResultSummary('T', DEFAULT_OZ_TO_CUPS_INPUT, null, ''), '');
 }
 
 console.log('oz-to-cups calculation.test.ts: ok');

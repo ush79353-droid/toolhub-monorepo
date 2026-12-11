@@ -1,3 +1,4 @@
+import { formatCurrencyValue } from '@/tools/shared/currency';
 import type { PriceQuantityInput, PriceQuantityResult } from './types';
 
 export function roundMoney(value: number): number {
@@ -61,4 +62,46 @@ export function calculatePriceQuantity(
     youSave,
     currency: input.currency,
   };
+}
+
+/** Multi-line copy/share text matching form labels and computed outputs. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: PriceQuantityResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+
+  const money = (value: number) => formatCurrencyValue(value, result.currency);
+  const ppu = (value: number) => {
+    const digits = Math.max(
+      new Intl.NumberFormat('en-US', { style: 'currency', currency: result.currency })
+        .resolvedOptions().maximumFractionDigits ?? 2,
+      6,
+    );
+    return `${new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: result.currency,
+      minimumFractionDigits: 0,
+      maximumFractionDigits: digits,
+    }).format(value)} / unit`;
+  };
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Currency: ${result.currency}`,
+    `Smaller quantity: ${result.smallerQuantity}`,
+    `Smaller price: ${money(result.smallerPrice)}`,
+    `Smaller price / unit: ${ppu(result.smallerPricePerUnit)}`,
+    `Larger quantity: ${result.largerQuantity}`,
+    `Larger price: ${money(result.largerPrice)}`,
+    `Larger price / unit: ${ppu(result.largerPricePerUnit)}`,
+    `Would have cost: ${money(result.wouldHaveCost)}`,
+    `You save: ${money(result.youSave)}`,
+  ];
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

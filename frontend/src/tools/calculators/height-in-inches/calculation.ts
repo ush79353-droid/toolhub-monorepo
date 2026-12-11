@@ -61,6 +61,48 @@ function buildExplanation(feet: number, inches: number, totalInches: number, cm:
   ].join('\n');
 }
 
+function formatInputLine(input: HeightInInchesInput): string {
+  switch (input.source) {
+    case 'feetInches': {
+      const feet = input.feet ?? 0;
+      const inches = input.inches ?? 0;
+      return `${formatLength(feet)} ft ${formatLength(inches)} in`;
+    }
+    case 'totalInches':
+      return `${formatLength(input.totalInches ?? 0)} in`;
+    case 'centimeters':
+      return `${formatLength(input.centimeters ?? 0)} cm`;
+    case 'meters':
+      return `${formatLength(input.meters ?? 0)} m`;
+    default:
+      return '';
+  }
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: HeightInInchesInput | null,
+  result: HeightInInchesResult | null,
+  pageUrl?: string
+): string {
+  if (!result || !input) return '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Input: ${formatInputLine(input)}`,
+    `Total inches: ${formatLength(result.totalInches)} in`,
+    `Feet and inches: ${formatLength(result.feet)} ft ${formatLength(result.inches)} in`,
+    `Centimeters: ${formatLength(result.centimeters)} cm`,
+    `Meters: ${formatLength(result.meters)} m`,
+  ];
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}
+
 export function calculateHeightInInches(input: HeightInInchesInput): HeightInInchesResult {
   let totalInches: number;
 

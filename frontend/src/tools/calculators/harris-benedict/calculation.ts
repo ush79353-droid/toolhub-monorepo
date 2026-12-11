@@ -138,3 +138,27 @@ export function calculateHarrisBenedict(
     disclaimer: DISCLAIMER,
   };
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: HarrisBenedictInput,
+  result: HarrisBenedictResult,
+  pageUrl: string,
+): string {
+  if (result.bmrKcalPerDay == null) {
+    return '';
+  }
+
+  const sexLabel = input.sex === 'male' ? 'Male' : 'Female';
+
+  return [
+    `${toolTitle} | Omega Calculators`,
+    `Sex: ${sexLabel}`,
+    `Age: ${input.ageYearsText.trim()} years`,
+    `Height: ${input.heightText.trim()} ${input.heightUnit}`,
+    `Weight: ${input.weightText.trim()} ${input.weightUnit}`,
+    `Basal metabolic rate: ${result.bmrDisplay} kcal/day`,
+    pageUrl,
+  ].join('\n');
+}

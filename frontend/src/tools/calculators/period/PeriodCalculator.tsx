@@ -11,6 +11,7 @@ import {
   type PeriodInput,
   type PeriodResult,
 } from './types';
+import { formatResultSummary } from './calculation';
 import { validatePeriodInput } from './validation';
 
 export function PeriodCalculator({
@@ -26,7 +27,6 @@ export function PeriodCalculator({
   const [errors, setErrors] = React.useState<PeriodFieldErrors>({});
   const [result, setResult] = React.useState<PeriodResult | null>(null);
   const [detailsOpen, setDetailsOpen] = React.useState(true);
-  const [shared, setShared] = React.useState(false);
 
   const apply = (next: PeriodInput) => {
     const validation = validatePeriodInput(next);
@@ -42,14 +42,12 @@ export function PeriodCalculator({
     setErrors({});
     setResult(null);
     setDetailsOpen(true);
-    setShared(false);
   };
 
   const handleClear = () => {
     setInput(createEmptyInput());
     setErrors({});
     setResult(null);
-    setShared(false);
   };
 
   const dirty = !inputsEqual(input, baseline);
@@ -57,6 +55,11 @@ export function PeriodCalculator({
     typeof window !== 'undefined'
       ? `${window.location.origin}/tools/${metadata.slug}`
       : '/tools/' + metadata.slug;
+
+  const summary = React.useMemo(
+    () => formatResultSummary(metadata.title, input, result, pageUrl),
+    [metadata.title, input, result, pageUrl],
+  );
 
   return (
     <section
@@ -87,12 +90,12 @@ export function PeriodCalculator({
           onChange={apply}
         />
 
-                <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareTitle={metadata.title}
-          shareText="Period Calculator on Omega Calculators"
-          copyText={pageUrl}
+          copyText={summary}
+          shareText={summary}
           onReload={handleReload}
           onClear={handleClear}
           clearDisabled={!dirty && !result}

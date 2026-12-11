@@ -1,4 +1,6 @@
 import {
+  CUP_STANDARD_OPTIONS,
+  FL_OZ_STANDARD_OPTIONS,
   ML_PER_CUP,
   ML_PER_FL_OZ,
   ML_PER_IMPERIAL_FL_OZ,
@@ -104,4 +106,48 @@ export function calculateOzToCups(input: OzToCupsInput): OzToCupsResult {
     mlPerCup: mlPerCup(input.cupStandard),
     otherUnits: otherUnitsFromMl(volumeMl),
   };
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: OzToCupsInput,
+  result: OzToCupsResult | null,
+  pageUrl: string,
+): string {
+  if (
+    !result ||
+    !Number.isFinite(result.flOz) ||
+    !Number.isFinite(result.cups) ||
+    !Number.isFinite(result.volumeMl)
+  ) {
+    return '';
+  }
+
+  const flOpt = FL_OZ_STANDARD_OPTIONS.find((o) => o.value === result.flOzStandard);
+  const cupOpt = CUP_STANDARD_OPTIONS.find((o) => o.value === result.cupStandard);
+  const flShort = flOpt?.shortLabel ?? 'fl oz';
+  const cupShort = cupOpt?.shortLabel ?? 'cup';
+  const cupWord = result.cups === 1 ? 'cup' : 'cups';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Fluid ounce standard: ${flOpt?.label ?? result.flOzStandard}`,
+    `Cup standard: ${cupOpt?.label ?? result.cupStandard}`,
+  ];
+
+  if (input.source === 'flOz' && input.flOz != null && Number.isFinite(input.flOz)) {
+    lines.push(`Input: ${formatVolume(input.flOz)} ${flShort}`);
+  } else if (input.source === 'cups' && input.cups != null && Number.isFinite(input.cups)) {
+    lines.push(`Input: ${formatVolume(input.cups)} ${cupWord} (${cupShort})`);
+  }
+
+  lines.push(
+    `Conversion: ${formatVolume(result.flOz)} ${flShort} = ${formatVolume(result.cups)} ${cupWord}`,
+    `${cupShort} · ${formatVolume(result.volumeMl)} mL · 1 ${flShort} = ${formatVolume(result.mlPerFlOz)} mL · 1 cup = ${formatVolume(result.mlPerCup)} mL`,
+  );
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+  return lines.join('\n');
 }

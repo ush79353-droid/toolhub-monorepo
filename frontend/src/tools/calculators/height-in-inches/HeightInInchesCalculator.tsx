@@ -3,8 +3,7 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { calculateHeightInInches, formatLength } from './calculation';
+import { calculateHeightInInches, formatLength, formatResultSummary } from './calculation';
 import {
   HeightInInchesForm,
   draftToInput,
@@ -18,15 +17,6 @@ import {
   type HeightInInchesResult,
 } from './types';
 import { validateHeightInInches } from './validation';
-
-function summaryText(result: HeightInInchesResult): string {
-  return [
-    'Height in Inches Calculator | Omega Calculators',
-    `${formatLength(result.feet)} ft ${formatLength(result.inches)} in = ${formatLength(result.totalInches)} in`,
-    `${formatLength(result.centimeters)} cm · ${formatLength(result.meters)} m`,
-    '1 foot = 12 inches · 1 inch = 2.54 cm',
-  ].join('\n');
-}
 
 function syncDraftFromResult(
   draft: HeightInInchesDraft,
@@ -79,13 +69,6 @@ export function HeightInInchesCalculator({
   const [result, setResult] = React.useState<HeightInInchesResult | null>(() =>
     calculateHeightInInches(DEFAULT_HEIGHT_IN_INCHES_INPUT)
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback((next: HeightInInchesDraft) => {
     const parsed = draftToInput(next);
@@ -101,7 +84,16 @@ export function HeightInInchesCalculator({
     setDraft(syncDraftFromResult(next, nextResult));
   }, []);
 
-  const sharePayload = result ? summaryText(result) : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(
+    metadata.title,
+    result ? draftToInput(draft) : null,
+    result,
+    pageUrl
+  );
 
   return (
     <section
@@ -137,57 +129,28 @@ export function HeightInInchesCalculator({
             });
             setErrors({});
             setResult(initial);
-            setCopied(false);
-            setShared(false);
           }}
         />
         <HeightInInchesResults
           result={result}
           invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+        />
+      </div>
     </section>
   );
 }

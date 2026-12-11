@@ -7,6 +7,7 @@ import {
   COEF_WBC,
   calculateMipi,
   computeContinuousMipi,
+  formatResultSummary,
   riskGroupForScore,
   wbcPerUlFromScreenshotThousands,
 } from './calculation';
@@ -106,6 +107,26 @@ function approx(actual: number, expected: number, eps = 1e-6) {
   input.ki67PercentText = '';
   const r = calculateMipi(input);
   assert.equal(r.score, null);
+}
+
+// formatResultSummary
+{
+  const empty = createEmptyInput();
+  assert.equal(formatResultSummary('MIPI Calculator', empty, calculateMipi(empty), ''), '');
+  const input = createEmptyInput();
+  input.ageYearsText = '60';
+  input.serumLdhText = '160';
+  input.ldhUlnText = '160';
+  input.wbcThousandPerUlText = '7';
+  const r = calculateMipi(input);
+  const summary = formatResultSummary(
+    'MIPI Calculator',
+    input,
+    r,
+    'https://example.com/tools/mipi-calculator',
+  );
+  assert.ok(summary.startsWith('MIPI Calculator | Omega Calculators'));
+  assert.ok(summary.includes(`MIPI: ${r.formattedScore}`));
 }
 
 console.log('mipi calculation.test.ts: ok');

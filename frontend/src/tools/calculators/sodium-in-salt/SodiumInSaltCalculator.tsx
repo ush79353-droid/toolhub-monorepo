@@ -1,13 +1,11 @@
 'use client';
 
 import * as React from 'react';
-import { Share2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import {
   formatAmount,
+  formatResultSummary,
   gramsToPureAmount,
   gramsToSaltAmount,
   mgToSodiumAmount,
@@ -43,13 +41,6 @@ export function SodiumInSaltCalculator({
   const [result, setResult] = React.useState<SodiumInSaltResult | null>(() =>
     validateSodiumInSaltInput(initial).result,
   );
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
-
   const apply = (next: SodiumInSaltInput) => {
     const v = validateSodiumInSaltInput(next);
     setInput(next);
@@ -142,7 +133,6 @@ export function SodiumInSaltCalculator({
     setBaseline(fresh);
     setErrors({});
     setResult(validateSodiumInSaltInput(fresh).result);
-    setShared(false);
   };
 
   const clear = () => {
@@ -150,7 +140,6 @@ export function SodiumInSaltCalculator({
     setInput(fresh);
     setErrors({});
     setResult(validateSodiumInSaltInput(fresh).result);
-    setShared(false);
   };
 
   const dirty = !inputsEqual(input, baseline);
@@ -159,27 +148,7 @@ export function SodiumInSaltCalculator({
       ? `${window.location.origin}/tools/${metadata.slug}`
       : '/tools/' + metadata.slug;
 
-  // Nutrition privacy: share public page URL only — never salt/sodium intakes.
-  const handleShare = async () => {
-    if (canShare) {
-      try {
-        await navigator.share({
-          title: metadata.title,
-          text: 'Sodium in Salt Calculator | Omega Calculators',
-          url: pageUrl,
-        });
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2000);
-        return;
-      } catch {
-        // fall through to clipboard
-      }
-    }
-    if (await copyTextToClipboard(pageUrl)) {
-      setShared(true);
-      window.setTimeout(() => setShared(false), 2000);
-    }
-  };
+  const summary = formatResultSummary(metadata.title, input, result, pageUrl);
 
   return (
     <section
@@ -210,9 +179,11 @@ export function SodiumInSaltCalculator({
 
         
         <CalculatorActionsBar
-          toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
+          toolSlug={metadata.slug}
           shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
-          shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={reload}
           onClear={reload}
           clearDisabled={inputsEqual(input, baseline)}

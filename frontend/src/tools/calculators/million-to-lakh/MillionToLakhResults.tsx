@@ -5,21 +5,11 @@ import type { MillionLakhResult } from './types';
 interface MillionToLakhResultsProps {
   result: MillionLakhResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function MillionToLakhResults({
   result,
   invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: MillionToLakhResultsProps) {
   if (invalid) {
     return (
@@ -59,7 +49,6 @@ export function MillionToLakhResults({
           </p>
         </div>
       </div>
-
-</div>
+    </div>
   );
 }

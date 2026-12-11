@@ -1,4 +1,4 @@
-import type { SupportedCurrency } from '@/tools/shared/currency';
+import { formatCurrencyValue, type SupportedCurrency } from '@/tools/shared/currency';
 import type { LernerIndexResult } from './types';
 
 /**
@@ -28,4 +28,25 @@ export function calculateLernerIndex(
     currency,
     formattedIndex,
   };
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: LernerIndexResult | null,
+  pageUrl?: string
+): string {
+  if (!result) return '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Price: ${formatCurrencyValue(result.price, result.currency)}`,
+    `Marginal cost: ${formatCurrencyValue(result.marginalCost, result.currency)}`,
+    `Lerner index: ${result.formattedIndex}`,
+  ];
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

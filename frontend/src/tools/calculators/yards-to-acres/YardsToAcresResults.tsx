@@ -6,22 +6,9 @@ import type { YardsToAcresResult } from './types';
 interface YardsToAcresResultsProps {
   result: YardsToAcresResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-export function YardsToAcresResults({
-  result,
-  invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: YardsToAcresResultsProps) {
+export function YardsToAcresResults({ result, invalid }: YardsToAcresResultsProps) {
   if (invalid) {
     return (
       <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
@@ -53,7 +40,6 @@ export function YardsToAcresResults({
             : 'Square yards = acres × 4840'}
         </p>
       </div>
-
-</div>
+    </div>
   );
 }

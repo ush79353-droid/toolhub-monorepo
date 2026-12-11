@@ -3,16 +3,16 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { convertDraftMoneyFields } from '@/tools/shared/convert-currency';
 import { CURRENCY_CONVERSION_UNAVAILABLE_NOTE } from '@/tools/shared/currency-rates';
 import {
   useCurrencyRates,
   useCurrencyRatesStatus,
 } from '@/tools/shared/CurrencyRatesProvider';
-import { formatCurrencyValue, type SupportedCurrency } from '@/tools/shared/currency';
+import type { SupportedCurrency } from '@/tools/shared/currency';
 import { ManHoursForm } from './ManHoursForm';
 import { ManHoursResults } from './ManHoursResults';
+import { formatResultSummary } from './calculation';
 import {
   createDefaultInput,
   type ManHoursFieldErrors,
@@ -25,19 +25,6 @@ const MONEY_FIELDS = ['hourlyPay'] as const;
 
 const CURRENCY_CONVERSION_NOTE =
   'Changing currency converts hourly pay and labor cost outputs using stored exchange rates. People, hours, and man-hours stay the same.';
-
-function buildShareText(metadataTitle: string, result: ManHoursResult, currencyNote: string): string {
-  return [
-    `${metadataTitle} | Omega Calculators`,
-    `People: ${result.people}`,
-    `Hours per person: ${result.hoursPerPerson}`,
-    `Man-hours: ${result.shareManHours}`,
-    `Hourly pay: ${formatCurrencyValue(result.hourlyPay, result.currency)}`,
-    `Cost per person: ${result.shareCostPerPerson}`,
-    `Total cost: ${result.shareTotalCost}`,
-    currencyNote,
-  ].join('\n');
-}
 
 export function ManHoursCalculator({
   metadata,
@@ -52,14 +39,7 @@ export function ManHoursCalculator({
   const [errors, setErrors] = React.useState<ManHoursFieldErrors>({});
   const [result, setResult] = React.useState<ManHoursResult | null>(null);
   const [incomplete, setIncomplete] = React.useState(true);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
   const [conversionError, setConversionError] = React.useState<string | null>(null);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const currencyNote = ratesStatus.available
     ? CURRENCY_CONVERSION_NOTE
@@ -105,13 +85,13 @@ export function ManHoursCalculator({
     setErrors({});
     setResult(null);
     setIncomplete(true);
-    setCopied(false);
-    setShared(false);
     setConversionError(null);
   };
 
-  const sharePayload = result ? buildShareText(metadata.title, result, currencyNote) : '';
   const hasBlockingErrors = Object.keys(errors).length > 0;
+  const pageUrl =
+    typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, result, pageUrl);
 
   return (
     <section
@@ -152,50 +132,19 @@ export function ManHoursCalculator({
           hasResult={Boolean(result)}
           incomplete={incomplete}
           invalid={hasBlockingErrors && !incomplete}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(buildShareText(metadata.title, result, currencyNote)).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          onReload={resetAll}
+          onClear={resetAll}
+          clearDisabled={false}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+        />
+      </div>
     </section>
   );
 }

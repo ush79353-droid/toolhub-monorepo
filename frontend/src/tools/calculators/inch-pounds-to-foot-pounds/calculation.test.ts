@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {
   calculateInchPoundsToFootPounds,
   footPoundsToInchPounds,
+  formatResultSummary,
   formatTorque,
   inchPoundsToFootPounds,
 } from './calculation';
@@ -84,5 +85,22 @@ assert.equal(footPoundsToInchPounds(100), 1200);
 }
 
 assert.equal(formatTorque(0), '0');
+
+{
+  const result = calculateInchPoundsToFootPounds(DEFAULT_INCH_POUNDS_TO_FOOT_POUNDS_INPUT);
+  const summary = formatResultSummary(
+    'Inch-Pounds to Foot-Pounds Converter',
+    DEFAULT_INCH_POUNDS_TO_FOOT_POUNDS_INPUT,
+    result,
+    'https://example.com/tools/inch-pounds-to-foot-pounds',
+  );
+  assert.equal(
+    summary.split('\n')[0],
+    'Inch-Pounds to Foot-Pounds Converter | Omega Calculators',
+  );
+  assert.match(summary, /Inch-pounds: 120 in·lbf/);
+  assert.match(summary, /Foot-pounds: 10 ft·lbf/);
+  assert.equal(formatResultSummary('Title', null, null, ''), '');
+}
 
 console.log('inch-pounds-to-foot-pounds calculation.test.ts: ok');

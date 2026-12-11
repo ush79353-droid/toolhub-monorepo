@@ -11,11 +11,6 @@ import {
 interface KgToGallonsResultsProps {
   result: KgToGallonsResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 function unitLabel(
@@ -25,15 +20,7 @@ function unitLabel(
   return options.find((o) => o.value === value)?.label ?? value;
 }
 
-export function KgToGallonsResults({
-  result,
-  invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: KgToGallonsResultsProps) {
+export function KgToGallonsResults({ result, invalid }: KgToGallonsResultsProps) {
   if (invalid) {
     return (
       <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
@@ -76,7 +63,6 @@ export function KgToGallonsResults({
             : 'Mass = volume × density (canonical L and kg).'}
         </p>
       </div>
-
-</div>
+    </div>
   );
 }

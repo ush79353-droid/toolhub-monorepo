@@ -13,7 +13,7 @@ import {
   zonedClockToInstant,
 } from '../time-zones/calculation';
 import { UTC_ZONE, isIanaSupported } from '../time-zones/zones';
-import type { ClockSource, Disambiguation, ZuluConversion } from './types';
+import type { ClockSource, Disambiguation, HourCycle, ZuluConversion } from './types';
 
 export {
   calendarDayDelta,
@@ -170,39 +170,61 @@ export function conversionFromInstant(
   };
 }
 
-export function shareResultText(input: {
-  dateLabel: string;
-  country?: string;
-  iana: string;
-  zulu: string;
-  local: string;
-  offset: string;
-  dst: string;
-}): string {
-  return [
-    'Zulu Time Converter',
-    'Omega Calculators',
-    '',
-    `Date: ${input.dateLabel}`,
-    '',
-    'Selected Country:',
-    input.country ?? '—',
-    '',
-    'Time Zone:',
-    input.iana,
-    '',
-    'Zulu Time:',
-    input.zulu,
-    '',
-    'Local Time:',
-    input.local,
-    '',
-    'UTC Offset:',
-    input.offset,
-    '',
-    'Daylight Saving Time:',
-    input.dst,
-  ].join('\n');
+function dayDeltaNote(dayDelta: number): string {
+  if (dayDelta === 1) return ' · next day';
+  if (dayDelta === -1) return ' · previous day';
+  if (dayDelta > 1) return ` · +${dayDelta} days`;
+  if (dayDelta < -1) return ` · ${dayDelta} days`;
+  return '';
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  conversion: ZuluConversion | null,
+  options?: {
+    hourCycle?: HourCycle;
+    countryName?: string;
+    pageUrl?: string;
+  },
+): string {
+  if (
+    !conversion ||
+    conversion.status === 'invalid' ||
+    conversion.status === 'nonexistent' ||
+    !Number.isFinite(conversion.instant.getTime())
+  ) {
+    return '';
+  }
+
+  const hourCycle = options?.hourCycle ?? 'h24';
+  const zuluDisplay =
+    hourCycle === 'h12' ? conversion.zuluTime12 : formatZuluLabel(conversion.zuluTime);
+  const localDisplay =
+    hourCycle === 'h12' ? conversion.localTime12 : conversion.localTime;
+  const dayNote = dayDeltaNote(conversion.dayDelta);
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Conversion: ${zuluDisplay} UTC = ${localDisplay} ${conversion.abbreviation}${dayNote}`,
+    `Selected time zone: ${conversion.iana}`,
+    `Abbreviation: ${conversion.abbreviation}`,
+    `UTC offset: ${conversion.offsetLabel}`,
+    `Daylight saving time: ${conversion.dstActive ? 'Active' : 'Inactive'}`,
+    `Zulu date: ${formatLongDate(conversion.zuluDate)}`,
+    `Local date: ${formatLongDate(conversion.localDate)}`,
+    `ISO 8601: ${formatZuluIso(conversion.zuluDate, conversion.zuluTime)}`,
+  ];
+
+  const country = options?.countryName?.trim();
+  if (country) {
+    lines.splice(2, 0, `Country: ${country}`);
+  }
+
+  const url = options?.pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }
 
 export function sourceDate(conversion: ZuluConversion, source: ClockSource): string {

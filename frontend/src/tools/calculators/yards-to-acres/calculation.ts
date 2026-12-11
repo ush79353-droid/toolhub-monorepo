@@ -62,3 +62,29 @@ export function calculateYardsToAcres(input: YardsToAcresInput): YardsToAcresRes
     otherUnits: otherUnitsFromSquareYards(squareYards),
   };
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: YardsToAcresResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Square yards: ${formatArea(result.squareYards)} yd²`,
+    `Acres: ${formatArea(result.acres)} ac`,
+    `Conversion: ${formatArea(result.squareYards)} yd² = ${formatArea(result.acres)} ac`,
+    '1 acre = 4840 square yards',
+  ];
+
+  for (const row of result.otherUnits) {
+    lines.push(`${row.label}: ${formatArea(row.value)} ${row.unit}`);
+  }
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}

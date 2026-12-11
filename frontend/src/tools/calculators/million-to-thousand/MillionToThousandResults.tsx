@@ -5,21 +5,11 @@ import type { MillionThousandResult } from './types';
 interface MillionToThousandResultsProps {
   result: MillionThousandResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function MillionToThousandResults({
   result,
   invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: MillionToThousandResultsProps) {
   if (invalid) {
     return (
@@ -55,7 +45,6 @@ export function MillionToThousandResults({
           <p>E notation: {result.scientificE}</p>
         </div>
       </div>
-
-</div>
+    </div>
   );
 }

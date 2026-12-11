@@ -8,7 +8,7 @@ import {
   combineRatings,
   combineTwo,
   roundCombinedRating,
-  shareVaDisabilityText,
+  formatResultSummary,
 } from './calculation';
 import { monthlyCompensation, VA_COMPENSATION_YEAR } from './rates';
 import {
@@ -115,7 +115,15 @@ const single = calculateVaDisability({
 assert(single?.combinedBeforeRounding === 50 && single.combinedRating === 50, 'one rating');
 
 assert(hasVaDisabilityChanges(defaults) === false, 'clean default');
-const share = shareVaDisabilityText(example!, defaults.dependents);
-assert(share.includes('70%') && share.includes('2026'), 'share text');
+const share = formatResultSummary(
+  'VA Disability Calculator',
+  {
+    conditions: [cond('a', 50), cond('b', 30), cond('c', 20)],
+    dependents: defaults.dependents,
+  },
+  example!,
+);
+assert(share.includes('Combined rating: 70%') && share.includes('2026'), 'share text');
+assert(formatResultSummary('VA Disability Calculator', defaults, null) === '', 'null result → empty');
 
 console.log('va-disability calculation.test.ts: all asserts passed');

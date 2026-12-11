@@ -27,6 +27,6 @@ export const QUIZ_FFMI_FAQS: readonly FAQItem[] = [
   {
     question: 'Does Share send my answers?',
     answer:
-      'No. Share/copy uses only the public quiz page URL so selections stay out of share payloads, URLs, and logs.',
+      'After you finish all eight questions, copy and share include your score summary and the quiz page link. Individual answer choices are not included.',
   },
 ];

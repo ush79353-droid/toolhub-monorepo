@@ -1,6 +1,8 @@
 import {
+  FIELD_LABELS,
   LIGHT_YEAR_UNIT_BY_ID,
   type LightYearConversionResult,
+  type LightYearFieldId,
   type LightYearUnitId,
 } from './types';
 
@@ -65,4 +67,29 @@ export function buildResult(
     values: valuesFromMeters(meters, units),
     units,
   };
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  title: string,
+  result: LightYearConversionResult | null,
+  pageUrl?: string
+): string {
+  if (!result || !Number.isFinite(result.meters)) return '';
+
+  const lines = [`${title} | Omega Calculators`];
+
+  result.values.forEach((value, index) => {
+    if (!Number.isFinite(value)) return;
+    const fieldId = index as LightYearFieldId;
+    const unit = LIGHT_YEAR_UNIT_BY_ID[result.units[fieldId]!];
+    lines.push(`${FIELD_LABELS[fieldId]}: ${formatDistance(value)} ${unit.symbol}`);
+  });
+
+  lines.push(`Canonical: ${formatDistance(result.meters)} m`);
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

@@ -97,6 +97,30 @@ export function buildResult(absolute: DecimalValue): MillionLakhResult {
   };
 }
 
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: MillionLakhResult | null,
+  pageUrl: string
+): string {
+  if (!result) return '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Rate: 1 million = ${LAKHS_PER_MILLION} lakh`,
+    `Million: ${result.millionDisplay}`,
+    `Lakh: ${result.lakhDisplay}`,
+    `${result.millionDisplay} million = ${result.lakhDisplay} lakh`,
+    `International: ${result.absoluteInternational}`,
+    `Indian: ${result.absoluteIndian}`,
+  ];
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}
+
 /** Default: 1 million = 10 lakh. */
 export function defaultAbsolute(): DecimalValue {
   return absoluteFromMillion({ sign: 1, digits: '1', exp: 0 });

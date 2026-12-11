@@ -3,8 +3,11 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { calculatePintToPound, formatMeasure } from './calculation';
+import {
+  calculatePintToPound,
+  formatMeasure,
+  formatResultSummary,
+} from './calculation';
 import {
   draftToInput,
   inputToDraft,
@@ -15,33 +18,10 @@ import { PintToPoundResults } from './PintToPoundResults';
 import {
   DEFAULT_PINT_TO_POUND_INPUT,
   EMPTY_PINT_TO_POUND_INPUT,
-  MASS_UNIT_OPTIONS,
-  PINT_STANDARD_OPTIONS,
-  VOLUME_UNIT_OPTIONS,
   type PintToPoundFieldErrors,
   type PintToPoundResult,
 } from './types';
 import { validatePintToPound } from './validation';
-
-function unitLabel(
-  options: readonly { value: string; label: string }[],
-  value: string
-): string {
-  return options.find((o) => o.value === value)?.label ?? value;
-}
-
-function summaryText(result: PintToPoundResult): string {
-  return [
-    'Pint to Pound Conversion | Omega Calculators',
-    `Ingredient: ${result.ingredientName}`,
-    `Density: ${formatMeasure(result.densityGPerMl)} g/mL${
-      result.densityApproximate ? ' (approx.)' : ''
-    }`,
-    `Pint standard: ${unitLabel(PINT_STANDARD_OPTIONS, result.pintStandard)}`,
-    `Volume: ${formatMeasure(result.volume)} ${unitLabel(VOLUME_UNIT_OPTIONS, result.volumeUnit)}`,
-    `Mass: ≈ ${formatMeasure(result.mass)} ${unitLabel(MASS_UNIT_OPTIONS, result.massUnit)}`,
-  ].join('\n');
-}
 
 function syncDraftFromResult(
   draft: PintToPoundDraft,
@@ -72,13 +52,6 @@ export function PintToPoundCalculator({
   const [result, setResult] = React.useState<PintToPoundResult | null>(() =>
     calculatePintToPound(DEFAULT_PINT_TO_POUND_INPUT)
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback(
     (next: PintToPoundDraft) => {
@@ -114,7 +87,13 @@ export function PintToPoundCalculator({
     [draft]
   );
 
-  const sharePayload = result ? summaryText(result) : '';
+  const invalid = Object.keys(errors).length > 0;
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary =
+    invalid || !result ? '' : formatResultSummary(metadata.title, result, pageUrl);
 
   return (
     <section
@@ -147,57 +126,25 @@ export function PintToPoundCalculator({
             setDraft(inputToDraft(EMPTY_PINT_TO_POUND_INPUT));
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
         />
-        <PintToPoundResults
-          result={result}
-          invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
+        <PintToPoundResults result={result} invalid={invalid} />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
+          clearDisabled={false}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+      </div>
     </section>
   );
 }

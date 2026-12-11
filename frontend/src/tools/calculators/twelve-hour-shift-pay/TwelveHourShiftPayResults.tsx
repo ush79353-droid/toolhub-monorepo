@@ -1,30 +1,13 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
-import type { SupportedCurrency } from '@/tools/shared/currency';
+import { formatShiftPay } from './calculation';
 import type { TwelveHourShiftPayResult } from './types';
-
-/**
- * Wage lines stay at hundredths. Intl gives PKR 0 fraction digits in this runtime,
- * which would show 23.33 as 23.
- */
-export function formatShiftPay(amount: number, currency: SupportedCurrency): string {
-  if (!Number.isFinite(amount)) return '—';
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency,
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }).format(amount);
-}
 
 interface TwelveHourShiftPayResultsProps {
   result: TwelveHourShiftPayResult | null;
-  copied: boolean;
-  onCopy: () => void;
 }
 
-export function TwelveHourShiftPayResults({ result, copied, onCopy }: TwelveHourShiftPayResultsProps) {
+export function TwelveHourShiftPayResults({ result }: TwelveHourShiftPayResultsProps) {
   if (!result) {
     return (
       <div className="flex min-h-[120px] flex-col items-center justify-center rounded-xl border border-dashed border-border bg-background p-5 text-center">
@@ -47,11 +30,6 @@ export function TwelveHourShiftPayResults({ result, copied, onCopy }: TwelveHour
 
   return (
     <div className="space-y-3" aria-live="polite">
-      <div className="flex justify-end">
-        <Button type="button" variant="outline" size="sm" onClick={onCopy} className="h-8 bg-white px-2.5 text-xs font-medium">
-          {copied ? 'Copied' : 'Copy results'}
-        </Button>
-      </div>
       <dl className="overflow-hidden rounded-xl border border-border bg-white">
         {rows.map(([label, value]) => (
           <div key={label} className="flex items-baseline justify-between gap-3 border-b border-border px-3 py-2.5 last:border-b-0">

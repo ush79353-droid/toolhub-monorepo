@@ -3,6 +3,7 @@ import {
   buildResult,
   convertDistance,
   formatDistance,
+  formatResultSummary,
   fromMeters,
   toMeters,
 } from './calculation';
@@ -83,5 +84,14 @@ assert.equal(distanceValueState(-1), 'negative');
 assert.equal(distanceValueState(null), 'blank');
 assert.equal(distanceValueState(Number.NaN), 'bad');
 assert.equal(distanceValueState(1), 'ok');
+
+{
+  const defaultResult = buildResult(DEFAULT_METERS, [...DEFAULT_FIELD_UNITS]);
+  const summary = formatResultSummary('Light Year Conversion', defaultResult);
+  assert.ok(summary.startsWith('Light Year Conversion | Omega Calculators'));
+  assert.ok(summary.includes('Distance in light-years: 1 ly'));
+  assert.ok(summary.includes('Canonical: 9.4607304726e15 m'));
+  assert.equal(formatResultSummary('Light Year Conversion', null), '');
+}
 
 console.log('light-year-conversion calculation.test.ts: ok');

@@ -28,3 +28,29 @@ export function calculateInchLbsToNm(input: InchLbsToNmInput): InchLbsToNmResult
     otherUnits: otherTorqueUnitsFromNm(nm),
   };
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  title: string,
+  result: InchLbsToNmResult,
+  pageUrl?: string
+): string {
+  const lines = [`${title} | Omega Calculators`];
+
+  if (result.source === 'inlbf') {
+    lines.push(`Input: ${formatTorque(result.inlbf)} in·lbf`);
+  } else {
+    lines.push(`Input: ${formatTorque(result.nm)} N·m`);
+  }
+
+  lines.push(`Inch-pounds: ${formatTorque(result.inlbf)} in·lbf`);
+  lines.push(`Newton-meters: ${formatTorque(result.nm)} N·m`);
+  lines.push(
+    `Conversion: ${formatTorque(result.inlbf)} in·lbf ≈ ${formatTorque(result.nm)} N·m`
+  );
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}

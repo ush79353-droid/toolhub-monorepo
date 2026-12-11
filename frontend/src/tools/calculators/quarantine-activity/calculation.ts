@@ -224,3 +224,103 @@ export function calculateQuarantineActivity(
     disclaimer: DISCLAIMER,
   };
 }
+
+const WORK_LEVEL_LABELS: Record<QuarantineActivityInput['work'], string> = {
+  0: 'Does watching Netflix count?',
+  1: 'Home office',
+  2: "I'm moving around for the whole day",
+  3: 'I have a physical job',
+};
+
+const HOME_LEVEL_LABELS: Record<QuarantineActivityInput['home'], string> = {
+  0: 'Still trying to avoid them',
+  1: 'Basic stuff (e.g. cooking, cleaning)',
+  2: 'Never done so much cleaning',
+  3: "I'm very active (e.g. gardening, renovation)",
+};
+
+const EXERCISE_LEVEL_LABELS: Record<QuarantineActivityInput['exercise'], string> = {
+  0: 'Trips to the fridge',
+  1: 'Light (e.g. yoga, stretching)',
+  2: 'Moderate (e.g. cardio, interval)',
+  3: 'Strenuous (e.g. garden marathon)',
+};
+
+function formatSlotSummary(
+  prefix: string,
+  slot: ActivitySlot,
+): string | null {
+  if (!slot.activityId || slot.timeText.trim() === '') return null;
+  const act = activityById(slot.activityId);
+  if (!act) return null;
+  const timeRaw = parseNumber(slot.timeText);
+  if (timeRaw == null || !(timeRaw > 0)) return null;
+  const unitLabel = slot.timeUnit === 'min' ? 'min' : 'hrs';
+  return `${prefix}: ${act.label} — ${slot.timeText.trim()} ${unitLabel}`;
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: QuarantineActivityInput,
+  result: QuarantineActivityResult | null,
+  pageUrl?: string,
+): string {
+  if (!result || result.pal == null || result.palDisplay === '') {
+    return '';
+  }
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Sex: ${input.sex === 'female' ? 'Female' : 'Male'}`,
+  ];
+
+  if (input.ageYearsText.trim() !== '') {
+    lines.push(`Age: ${input.ageYearsText.trim()} years`);
+  }
+  if (input.heightText.trim() !== '') {
+    lines.push(
+      `Height: ${input.heightText.trim()} ${input.heightUnit === 'cm' ? 'cm' : 'in'}`,
+    );
+  }
+  if (input.weightText.trim() !== '') {
+    lines.push(
+      `Weight: ${input.weightText.trim()} ${input.weightUnit === 'kg' ? 'kg' : 'lb'}`,
+    );
+  }
+
+  lines.push(`Work: ${WORK_LEVEL_LABELS[input.work]}`);
+  lines.push(`Home: ${HOME_LEVEL_LABELS[input.home]}`);
+  lines.push(`Exercises: ${EXERCISE_LEVEL_LABELS[input.exercise]}`);
+  lines.push(`∑ PAL: ${result.palDisplay}`);
+
+  if (result.maintenanceDisplay !== '') {
+    lines.push(
+      `Calories to maintain weight: ${result.maintenanceDisplay} kcal/day`,
+    );
+  }
+
+  for (const row of input.removed) {
+    const line = formatSlotSummary('Given up', row);
+    if (line) lines.push(line);
+  }
+  for (const row of input.added) {
+    const line = formatSlotSummary('Added', row);
+    if (line) lines.push(line);
+  }
+
+  if (result.removedKcal != null) {
+    lines.push(`Given-up activities: ${formatKcal(result.removedKcal)} kcal`);
+  }
+  if (result.addedKcal != null) {
+    lines.push(`Added activities: ${formatKcal(result.addedKcal)} kcal`);
+  }
+  if (result.deltaDisplay !== '') {
+    lines.push(result.deltaDisplay);
+  }
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}

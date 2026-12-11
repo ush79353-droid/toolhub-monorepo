@@ -4,6 +4,7 @@
 import {
   buildMealRows,
   calculateMealCalorieFromInput,
+  formatResultSummary,
   reconcileMealCenters,
 } from './calculation';
 import { createDefaultInput, createThreeMealFixtureInput } from './types';
@@ -84,6 +85,25 @@ function rowByLabel(
   const r = calculateMealCalorieFromInput(input, null);
   assert(r != null && r.fromMaintenance, 'maintenance path');
   assert(r!.maintenanceKcal != null && r!.maintenanceKcal > 0, 'maintenance kcal');
+}
+
+{
+  const input = createThreeMealFixtureInput();
+  const r = calculateMealCalorieFromInput(input, 2000);
+  assert(r != null, 'summary fixture');
+  const summary = formatResultSummary(
+    'Meal Calorie Calculator',
+    input,
+    r,
+    'https://example.com/tools/meal-calorie-calculator',
+  );
+  assert(summary.startsWith('Meal Calorie Calculator | Omega Calculators'), 'summary head');
+  assert(summary.includes('Daily calories: 2,000 kcal'), 'summary daily');
+  assert(summary.includes('Breakfast: 650 kcal'), 'summary breakfast');
+  assert(
+    formatResultSummary('Meal Calorie Calculator', input, null) === '',
+    'null result empty',
+  );
 }
 
 console.log('meal-calorie calculation.test.ts: ok');

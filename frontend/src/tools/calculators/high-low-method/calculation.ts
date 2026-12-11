@@ -108,3 +108,36 @@ export function calculateHighLowMethod(
     shareTotal: formatCurrencyValue(totalCost, input.currency),
   };
 }
+
+function formatUnits(value: number): string {
+  if (!Number.isFinite(value)) return '';
+  return new Intl.NumberFormat('en-US', { maximumFractionDigits: 10 }).format(value);
+}
+
+/** Multi-line copy/share text matching form labels and result fields. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: HighLowMethodInput,
+  result: HighLowMethodResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+
+  const money = (value: number) => formatCurrencyValue(value, input.currency);
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `High cost: ${money(input.highCost)}`,
+    `High unit volume: ${formatUnits(input.highVolume)} units`,
+    `Low cost: ${money(input.lowCost)}`,
+    `Low unit volume: ${formatUnits(input.lowVolume)} units`,
+    `Number of units (x): ${formatUnits(input.unitsX)}`,
+    `Variable cost per unit: ${result.shareVariable}`,
+    `Total fixed cost: ${result.shareFixed}`,
+    `Total cost: ${result.shareTotal}`,
+  ];
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}

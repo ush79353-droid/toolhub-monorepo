@@ -12,6 +12,7 @@ import {
   type TpaStrokeInput,
   type TpaStrokeResult,
 } from './types';
+import { formatResultSummary } from './calculation';
 import { validateTpaStrokeInput } from './validation';
 
 export function TpaStrokeCalculator({
@@ -28,8 +29,6 @@ export function TpaStrokeCalculator({
   const [result, setResult] = React.useState<TpaStrokeResult | null>(() =>
     validateTpaStrokeInput(initial).result,
   );
-  const [shared, setShared] = React.useState(false);
-
   const apply = (next: TpaStrokeInput) => {
     const validation = validateTpaStrokeInput(next);
     setInput(next);
@@ -43,7 +42,6 @@ export function TpaStrokeCalculator({
     setBaseline(fresh);
     setErrors({});
     setResult(validateTpaStrokeInput(fresh).result);
-    setShared(false);
   };
 
   const handleClear = () => {
@@ -51,7 +49,6 @@ export function TpaStrokeCalculator({
     setInput(fresh);
     setErrors({});
     setResult(validateTpaStrokeInput(fresh).result);
-    setShared(false);
   };
 
   const dirty = !inputsEqual(input, baseline);
@@ -59,6 +56,7 @@ export function TpaStrokeCalculator({
     typeof window !== 'undefined'
       ? `${window.location.origin}/tools/${metadata.slug}`
       : '/tools/' + metadata.slug;
+  const summary = formatResultSummary(metadata.title, input, result, pageUrl);
 
   return (
     <section
@@ -87,12 +85,12 @@ export function TpaStrokeCalculator({
           onChange={apply}
         />
 
-                <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareTitle={metadata.title}
-          shareText="tPA Calculator – Stroke Dosing on Omega Calculators"
-          copyText={pageUrl}
+          shareText={summary}
+          copyText={summary}
           onReload={handleReload}
           onClear={handleClear}
           clearDisabled={!dirty}

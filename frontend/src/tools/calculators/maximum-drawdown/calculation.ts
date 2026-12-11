@@ -184,23 +184,47 @@ export function formatMoney(amount: number, currency: SupportedCurrency): string
   return formatCurrencyValue(amount, currency);
 }
 
-export function shareDrawdownText(
-  drawdown: MaximumDrawdownResult,
+function formatRecoveryTimeForSummary(recovery: RecoveryResult): string {
+  if (recovery.status === 'ok' || recovery.status === 'zero_drawdown') {
+    return recovery.formattedRecoveryTime;
+  }
+  if (recovery.status === 'zero_growth') return 'Undefined (0% growth)';
+  if (recovery.status === 'complete_loss') return 'Not finite (complete loss)';
+  return 'Not available';
+}
+
+export function formatResultSummary(
+  toolTitle: string,
+  drawdown: MaximumDrawdownResult | null,
   recovery: RecoveryResult | null,
+  pageUrl?: string,
 ): string {
+  if (!drawdown) return '';
+
+  const requiredGain = Number.isFinite(drawdown.requiredRecoveryGainPercent)
+    ? `${formatPercent(drawdown.requiredRecoveryGainPercent)}%`
+    : 'Not finite (complete loss)';
+
   const lines = [
-    'Maximum Drawdown Calculator | Omega Calculators',
-    `Peak value: ${formatMoney(drawdown.peakValue, drawdown.currency)} ${drawdown.currency}`,
-    `Lowest value after peak: ${formatMoney(drawdown.lowestValueAfterPeak, drawdown.currency)} ${drawdown.currency}`,
-    `Absolute loss: ${formatMoney(drawdown.absoluteLoss, drawdown.currency)}`,
+    `${toolTitle} | Omega Calculators`,
+    `Display currency: ${drawdown.currency}`,
+    `Peak value: ${formatMoney(drawdown.peakValue, drawdown.currency)}`,
+    `Lowest value after peak: ${formatMoney(drawdown.lowestValueAfterPeak, drawdown.currency)}`,
     `Maximum drawdown: ${formatPercent(drawdown.maximumDrawdownPercent)}%`,
-    `Required recovery gain: ${formatPercent(drawdown.requiredRecoveryGainPercent)}%`,
+    `Absolute loss: ${formatMoney(drawdown.absoluteLoss, drawdown.currency)}`,
+    `Required recovery gain: ${requiredGain}`,
+    `Remaining portfolio value: ${formatPercent(drawdown.remainingValuePercent)}%`,
   ];
+
   if (recovery) {
     lines.push(
       `Expected annual growth rate: ${formatPercent(recovery.expectedAnnualGrowthRatePercent)}%`,
-      `Estimated recovery: ${recovery.formattedRecoveryTime}`,
+      `Estimated time for recovery: ${formatRecoveryTimeForSummary(recovery)}`,
     );
   }
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
   return lines.join('\n');
 }

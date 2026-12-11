@@ -5,21 +5,11 @@ import type { NumberMillionResult } from './types';
 interface NumberToMillionResultsProps {
   result: NumberMillionResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function NumberToMillionResults({
   result,
   invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: NumberToMillionResultsProps) {
   if (invalid) {
     return (
@@ -51,7 +41,6 @@ export function NumberToMillionResults({
           <p>E notation: {result.scientificE}</p>
         </div>
       </div>
-
-</div>
+    </div>
   );
 }

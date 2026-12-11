@@ -7,23 +7,9 @@ import { formatWatts } from './calculation';
 interface WaveformResultsProps {
   rms: number | null;
   peak: number | null;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-export function WaveformResults({
-  rms,
-  peak,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: WaveformResultsProps) {
-
+export function WaveformResults({ rms, peak }: WaveformResultsProps) {
   if (rms == null || peak == null) {
     return (
       <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
@@ -53,8 +39,6 @@ export function WaveformResults({
           conversion.
         </p>
       </div>
-
-
     </div>
   );
 }

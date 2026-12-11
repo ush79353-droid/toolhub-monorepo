@@ -1,12 +1,41 @@
-import { getCurrencyFractionDigits, type SupportedCurrency } from '@/tools/shared/currency';
+import {
+  getCurrencyFractionDigits,
+  getCurrencySymbol,
+  type SupportedCurrency,
+} from '@/tools/shared/currency';
 import {
   MONEY_FIELDS,
   OMC_FIELDS,
   PERCENT_FIELDS,
+  type OmcDraft,
   type OmcField,
+  type OmcFieldErrors,
   type OmcSolveResult,
   type OmcValues,
 } from './types';
+
+const OMC_SUMMARY_LABELS: Record<OmcField, string> = {
+  impressions: 'Impressions',
+  ctr: 'Click-through-rate (CTR)',
+  visits: 'Visits',
+  visitsToLeads: 'Visits to leads',
+  leads: 'Leads',
+  leadsToCustomers: 'Leads to customers',
+  customers: 'Customers',
+  totalCost: 'Total cost',
+  cpm: 'Cost per mille or thousand (CPM)',
+  cpc: 'Cost per click (CPC)',
+  costPerLead: 'Cost per lead',
+  costPerCustomer: 'Cost per customer',
+  revenue: 'Revenue',
+  roi: 'Return on investment (ROI)',
+  revenuePerClick: 'Revenue per click',
+  revenuePerLead: 'Revenue per lead',
+  revenuePerCustomer: 'Revenue per customer',
+  ordersPerCustomer: 'Number of orders per customer',
+  customerLtv: 'Customer LTV',
+  totalLifetimeRevenue: 'Total revenue (lifetime)',
+};
 
 function finite(n: number | undefined): n is number {
   return typeof n === 'number' && Number.isFinite(n);
@@ -238,4 +267,45 @@ export function formatOmcField(
   return Number(value.toFixed(6)).toLocaleString('en-US', {
     maximumFractionDigits: 6,
   });
+}
+
+function summaryLineForField(draft: OmcDraft, key: OmcField): string | null {
+  const raw = draft[key].trim();
+  if (!raw) return null;
+  const label = OMC_SUMMARY_LABELS[key];
+  if (PERCENT_FIELDS.has(key)) return `${label}: ${raw}%`;
+  if (MONEY_FIELDS.has(key)) {
+    return `${label}: ${getCurrencySymbol(draft.currency)} ${raw}`;
+  }
+  return `${label}: ${raw}`;
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  draft: OmcDraft,
+  errors: OmcFieldErrors,
+  pageUrl: string,
+): string {
+  if (Object.keys(draft.manual).length === 0 || Object.keys(errors).length > 0) {
+    return '';
+  }
+  const valueLines = OMC_FIELDS.map((key) => summaryLineForField(draft, key)).filter(
+    (line): line is string => line !== null,
+  );
+  if (valueLines.length === 0) {
+    return '';
+  }
+
+  const hasMoney = OMC_FIELDS.some(
+    (key) => MONEY_FIELDS.has(key) && draft[key].trim() !== '',
+  );
+  const lines = [`${toolTitle} | Omega Calculators`];
+  if (hasMoney) {
+    lines.push(`Currency: ${draft.currency}`);
+  }
+  lines.push(...valueLines);
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+  return lines.join('\n');
 }

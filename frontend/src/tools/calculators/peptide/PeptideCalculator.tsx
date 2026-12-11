@@ -3,7 +3,7 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
+import { formatResultSummary } from './calculation';
 import { PeptideForm } from './PeptideForm';
 import {
   createEmptyInput,
@@ -27,13 +27,6 @@ export function PeptideCalculator({
   const [input, setInput] = React.useState(initial);
   const [errors, setErrors] = React.useState<PeptideFieldErrors>(initialValidation.errors);
   const [result, setResult] = React.useState<PeptideResult | null>(initialValidation.result);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const apply = (next: PeptideInput) => {
     const validation = validatePeptideInput(next);
@@ -49,36 +42,13 @@ export function PeptideCalculator({
     setBaseline(fresh);
     setErrors(v.errors);
     setResult(v.result);
-    setCopied(false);
-    setShared(false);
   };
 
   const pageUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}/tools/${metadata.slug}`
-      : '/tools/' + metadata.slug;
-  const summary = ['Peptide Calculator', '', pageUrl, '', 'Omega Calculators'].join('\n');
-
-  const handleCopy = async () => {
-    if (await copyTextToClipboard(summary)) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    }
-  };
-
-  const handleShare = async () => {
-    if (canShare) {
-      try {
-        await navigator.share({ title: metadata.title, url: pageUrl });
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2000);
-        return;
-      } catch {
-        /* noop */
-      }
-    }
-    await handleCopy();
-  };
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, input, result, pageUrl);
 
   return (
     <section
@@ -95,10 +65,12 @@ export function PeptideCalculator({
       <div className="space-y-4 p-4 sm:p-5">
         <PeptideForm input={input} errors={errors} result={result} onChange={apply} />
 
-                <CalculatorActionsBar
-          toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
           shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
-          shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={reload}
           onClear={reload}
           clearDisabled={false}

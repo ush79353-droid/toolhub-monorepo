@@ -13,6 +13,7 @@ import {
   type FishOilInput,
   type FishOilResult,
 } from './types';
+import { formatResultSummary } from './calculation';
 import { validateFishOilInput } from './validation';
 
 export function FishOilCalculator({
@@ -29,8 +30,6 @@ export function FishOilCalculator({
   const [result, setResult] = React.useState<FishOilResult | null>(() =>
     validateFishOilInput(initial).result,
   );
-  const [shared, setShared] = React.useState(false);
-
   const apply = (next: FishOilInput) => {
     const validation = validateFishOilInput(next);
     setInput(next);
@@ -44,7 +43,6 @@ export function FishOilCalculator({
     setBaseline(fresh);
     setErrors({});
     setResult(validateFishOilInput(fresh).result);
-    setShared(false);
   };
 
   const handleClear = () => {
@@ -52,7 +50,6 @@ export function FishOilCalculator({
     setInput(fresh);
     setErrors({});
     setResult(validateFishOilInput(fresh).result);
-    setShared(false);
   };
 
   const dirty = !inputsEqual(input, baseline);
@@ -61,7 +58,10 @@ export function FishOilCalculator({
       ? `${window.location.origin}/tools/${metadata.slug}`
       : '/tools/' + metadata.slug;
 
-  // Nutrition/clinical privacy: share public page URL only — never age or condition.
+  const summary = React.useMemo(
+    () => formatResultSummary(metadata.title, input, result, pageUrl),
+    [metadata.title, input, result, pageUrl],
+  );
 
   return (
     <section
@@ -92,12 +92,12 @@ export function FishOilCalculator({
 
         <FishOilResults result={result} />
 
-                <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareTitle={metadata.title}
-          shareText="Fish Oil Calculator on Omega Calculators"
-          copyText={pageUrl}
+          copyText={summary}
+          shareText={summary}
           onReload={handleReload}
           onClear={handleClear}
           clearDisabled={!dirty}

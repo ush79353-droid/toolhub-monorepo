@@ -6,21 +6,11 @@ import { LIGHT_YEAR_UNIT_BY_ID, type LightYearConversionResult } from './types';
 interface LightYearConversionResultsProps {
   result: LightYearConversionResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function LightYearConversionResults({
   result,
   invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: LightYearConversionResultsProps) {
   if (invalid) {
     return (

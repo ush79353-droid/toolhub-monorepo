@@ -4,6 +4,7 @@
  */
 import {
   calculateQuizResult,
+  formatResultSummary,
   isQuestionCorrect,
   isQuizComplete,
   scoreQuizAnswers,
@@ -114,5 +115,19 @@ assert(
   QUIZ_QUESTIONS[4].options.find((o) => o.id === 'B')?.label === 'Urine sample',
   'Q5 correct label',
 );
+
+assert(
+  formatResultSummary('Quiz Protein Creatinine Ratio', incompleteResult, '') ===
+    '',
+  'incomplete summary empty',
+);
+const summary = formatResultSummary(
+  'Quiz Protein Creatinine Ratio',
+  perfectResult,
+  'https://example.com/tools/quiz-protein-creatinine-ratio',
+);
+assert(summary.startsWith('Quiz Protein Creatinine Ratio | Omega Calculators'), 'summary title');
+assert(summary.includes('Result: Score 5/5'), 'summary score');
+assert(summary.includes('Not medical advice'), 'summary disclaimer');
 
 console.log('quiz-protein-creatinine-ratio calculation.test.ts: ok');

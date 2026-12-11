@@ -3,8 +3,7 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { calculatePixelsToInches, formatMeasure } from './calculation';
+import { calculatePixelsToInches, formatMeasure, formatResultSummary } from './calculation';
 import {
   PixelsToInchesForm,
   draftToInput,
@@ -19,19 +18,6 @@ import {
   type PixelsToInchesResult,
 } from './types';
 import { validatePixelsToInches } from './validation';
-
-function summaryText(result: PixelsToInchesResult): string {
-  const lines = [
-    'Pixels to Inches Converter | Omega Calculators',
-    `Pixels: ${formatMeasure(result.pixels)} px`,
-    `PPI: ${formatMeasure(result.ppi)}`,
-    `Inches: ${formatMeasure(result.inches)} in`,
-  ];
-  for (const row of result.otherUnits) {
-    lines.push(`${row.label}: ${formatMeasure(row.value)} ${row.unit}`);
-  }
-  return lines.join('\n');
-}
 
 function syncDraftFromResult(
   draft: PixelsToInchesDraft,
@@ -57,13 +43,6 @@ export function PixelsToInchesConverter({
   const [result, setResult] = React.useState<PixelsToInchesResult | null>(() =>
     calculatePixelsToInches(DEFAULT_PIXELS_TO_INCHES_INPUT)
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback((next: PixelsToInchesDraft) => {
     const parsed = draftToInput(next);
@@ -79,7 +58,13 @@ export function PixelsToInchesConverter({
     setDraft(syncDraftFromResult(next, nextResult));
   }, []);
 
-  const sharePayload = result ? summaryText(result) : '';
+  const invalid = Object.keys(errors).length > 0;
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary =
+    invalid || !result ? '' : formatResultSummary(metadata.title, result, pageUrl);
 
   return (
     <section
@@ -112,57 +97,25 @@ export function PixelsToInchesConverter({
             setDraft(fresh);
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
         />
-        <PixelsToInchesResults
-          result={result}
-          invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
+        <PixelsToInchesResults result={result} invalid={invalid} />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
+          clearDisabled={false}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+      </div>
     </section>
   );
 }

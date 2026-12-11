@@ -3,6 +3,7 @@ import {
   getCurrencyFractionDigits,
   type SupportedCurrency,
 } from '@/tools/shared/currency';
+import { CUP_SIZE_OPTIONS, type LemonadeStandDraft, type LemonadeStandResult } from './types';
 
 export function calculateCupsCost(
   servings: number,
@@ -112,4 +113,41 @@ export function buildExplanation(input: {
   }
   const shortfall = Math.abs(input.totalProfit);
   return `So close! You’ll be just ${money(shortfall)} away from breaking even. Try selling more or price each serving near ${money(input.breakEvenPrice)} to cover costs.`;
+}
+
+/** Multi-line copy/share text matching form labels and result fields. */
+export function formatResultSummary(
+  toolTitle: string,
+  draft: LemonadeStandDraft,
+  result: LemonadeStandResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+
+  const money = (amount: number) => formatCurrencyValue(amount, result.currency);
+  const cupLabel =
+    CUP_SIZE_OPTIONS.find((opt) => opt.id === draft.cupSize)?.label ?? draft.cupSize;
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Servings: ${result.servings}`,
+    `Cup size: ${cupLabel}`,
+    `Total cost of cups: ${money(result.cupsCost)}`,
+    `Cost of ingredients: ${money(result.ingredientsCost)}`,
+    `Permit: ${money(result.permitCost)}`,
+    `Other costs: ${money(result.otherCosts)}`,
+    `Total cost: ${result.shareTotalCost}`,
+    `Cost per serving: ${money(result.costPerServing)}`,
+    `Selling price per serving: ${money(result.sellingPrice)}`,
+    `Total profit: ${result.shareProfit}`,
+  ];
+
+  if (draft.hasTargetGoal === 'yes' && result.targetProfit !== null) {
+    lines.push(`Target profit: ${money(result.targetProfit)}`);
+  }
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

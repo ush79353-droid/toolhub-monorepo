@@ -1,4 +1,4 @@
-import type { SupportedCurrency } from '@/tools/shared/currency';
+import { formatCurrencyValue, type SupportedCurrency } from '@/tools/shared/currency';
 import type { RoasResult } from './types';
 
 function formatPercent(value: number): string {
@@ -44,4 +44,29 @@ export function calculateRoas(
     formattedRoasRatio: formatRatio(roasRatio),
     formattedAdOnlyRoiPercent: formatPercent(adOnlyRoiPercent),
   };
+}
+
+/** Multi-line copy/share text matching form labels and computed outputs. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: RoasResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+
+  const money = (value: number) => formatCurrencyValue(value, result.currency);
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Ad spend: ${money(result.adSpend)}`,
+    `Ad revenue: ${money(result.adRevenue)}`,
+    `ROAS: ${result.formattedRoasPercent}%`,
+    `ROAS ratio: ${result.formattedRoasRatio}`,
+    `Ad-only ROI: ${result.formattedAdOnlyRoiPercent}%`,
+  ];
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

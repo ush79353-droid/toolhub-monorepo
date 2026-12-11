@@ -1,13 +1,11 @@
 'use client';
 
 import * as React from 'react';
-import { Share2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import {
   formatAmount,
+  formatResultSummary,
   fromGrams,
   parseNumber,
   toGrams,
@@ -15,7 +13,6 @@ import {
 import { WeightWatchersPointsForm } from './WeightWatchersPointsForm';
 import {
   createDefaultInput,
-  createEmptyInput,
   inputsEqual,
   type MassUnit,
   type WeightWatchersPointsFieldErrors,
@@ -51,12 +48,6 @@ export function WeightWatchersPointsCalculator({
   const [result, setResult] = React.useState<WeightWatchersPointsResult | null>(
     () => validateWeightWatchersPointsInput(initial).result,
   );
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const apply = (next: WeightWatchersPointsInput) => {
     const v = validateWeightWatchersPointsInput(next);
@@ -107,44 +98,19 @@ export function WeightWatchersPointsCalculator({
     setBaseline(fresh);
     setErrors({});
     setResult(validateWeightWatchersPointsInput(fresh).result);
-    setShared(false);
   };
 
-  const clear = () => {
-    const fresh = createEmptyInput();
-    setInput(fresh);
-    setErrors({});
-    setResult(validateWeightWatchersPointsInput(fresh).result);
-    setShared(false);
-  };
-
-  const dirty = !inputsEqual(input, baseline);
   const pageUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}/tools/${metadata.slug}`
-      : '/tools/' + metadata.slug;
+      : `/tools/${metadata.slug}`;
 
-  // Nutrition privacy: share public page URL only — never label intakes.
-  const handleShare = async () => {
-    if (canShare) {
-      try {
-        await navigator.share({
-          title: metadata.title,
-          text: 'Weight Watchers Points Calculator | Omega Calculators',
-          url: pageUrl,
-        });
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2000);
-        return;
-      } catch {
-        // fall through to clipboard
-      }
-    }
-    if (await copyTextToClipboard(pageUrl)) {
-      setShared(true);
-      window.setTimeout(() => setShared(false), 2000);
-    }
-  };
+  const summary = formatResultSummary(
+    metadata.title,
+    input,
+    result,
+    pageUrl,
+  );
 
   return (
     <section
@@ -175,9 +141,13 @@ export function WeightWatchersPointsCalculator({
 
         
         <CalculatorActionsBar
-          toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
-          shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}
+          toolSlug={metadata.slug}
+          shareUrl={
+            typeof window !== 'undefined' ? window.location.href : undefined
+          }
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={reload}
           onClear={reload}
           clearDisabled={inputsEqual(input, baseline)}

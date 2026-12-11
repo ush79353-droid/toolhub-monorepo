@@ -1,3 +1,4 @@
+import { formatCurrencyValue } from '@/tools/shared/currency';
 import type {
   SoftwareContractValueInput,
   SoftwareContractValueResult,
@@ -102,4 +103,33 @@ export function calculateSoftwareContractValue(
     durationMonths,
     currency: input.currency,
   };
+}
+
+/** Multi-line copy/share text matching form labels and computed outputs. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: SoftwareContractValueResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+
+  const money = (value: number) => formatCurrencyValue(value, result.currency);
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Currency: ${result.currency}`,
+    `Retail price: ${money(result.retailPrice)}`,
+    `Seats: ${result.seats}`,
+    `Discount: ${result.discountPercent}%`,
+    `Discount amount: ${money(result.discountAmount)}`,
+    `Contract duration: ${result.durationYears} yrs ${result.durationMonths} mos (${result.contractMonths} months)`,
+    `Discounted price: ${money(result.discountedPrice)}`,
+    `Monthly cost: ${money(result.monthlyCost)}`,
+    `Annual cost: ${money(result.annualCost)}`,
+    `Contract value: ${money(result.contractValue)}`,
+  ];
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

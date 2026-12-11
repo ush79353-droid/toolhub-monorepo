@@ -9,6 +9,7 @@ import {
   PROBABLE_LINE_4H_UG_PER_ML,
   TREATMENT_LINE_4H_UG_PER_ML,
   calculateTylenolOverdose,
+  formatResultSummary,
   lineConcentrationAtHours,
   mgPerLToUgPerMl,
   probableLineAtHours,
@@ -223,6 +224,45 @@ function approx(a: number, b: number, eps = 1e-9): boolean {
     serumLevelText: '-1',
   });
   assert(v.errors.serumLevelText, 'negative level error');
+}
+
+{
+  assert(
+    formatResultSummary('Tylenol Overdose Calculator', createDefaultInput(), null) ===
+      '',
+    'null result → empty summary',
+  );
+  assert(
+    formatResultSummary(
+      'Tylenol Overdose Calculator',
+      createDefaultInput(),
+      calculateTylenolOverdose(createDefaultInput()),
+    ) === '',
+    'incomplete → empty summary',
+  );
+  const nomogramInput = {
+    weightText: '70',
+    weightUnit: 'kg' as const,
+    route: 'oral' as const,
+    hoursAfterIngestionText: '4',
+    serumLevelText: '150',
+  };
+  const nomogramResult = calculateTylenolOverdose(nomogramInput);
+  const summary = formatResultSummary(
+    'Tylenol Overdose Calculator',
+    nomogramInput,
+    nomogramResult,
+    'https://example.com/tools/tylenol-overdose',
+  );
+  assert(
+    summary.startsWith('Tylenol Overdose Calculator | Omega Calculators'),
+    'summary header',
+  );
+  assert(summary.includes('Weight: 70 kg'), 'weight line');
+  assert(summary.includes('Route: Oral (PO)'), 'route line');
+  assert(summary.includes('Your level: 150 µg/mL'), 'level line');
+  assert(summary.includes('Not medical advice'), 'disclaimer');
+  assert(summary.includes('https://example.com/tools/tylenol-overdose'), 'url');
 }
 
 console.log('tylenol-overdose calculation.test.ts: ok');

@@ -3,14 +3,14 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { convertDraftMoneyFields } from '@/tools/shared/convert-currency';
 import { CURRENCY_CONVERSION_UNAVAILABLE_NOTE } from '@/tools/shared/currency-rates';
 import {
   useCurrencyRates,
   useCurrencyRatesStatus,
 } from '@/tools/shared/CurrencyRatesProvider';
-import { formatCurrencyValue, type SupportedCurrency } from '@/tools/shared/currency';
+import type { SupportedCurrency } from '@/tools/shared/currency';
+import { formatResultSummary } from './calculation';
 import { RoasForm } from './RoasForm';
 import { RoasResults } from './RoasResults';
 import {
@@ -38,14 +38,7 @@ export function RoasCalculator({
   const [input, setInput] = React.useState<RoasInput>(() => createDefaultInput());
   const [errors, setErrors] = React.useState<RoasFieldErrors>({});
   const [result, setResult] = React.useState<RoasResult | null>(null);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
   const [conversionError, setConversionError] = React.useState<string | null>(null);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const currencyNote = ratesStatus.available
     ? CURRENCY_CONVERSION_NOTE
@@ -89,21 +82,14 @@ export function RoasCalculator({
     setInput(fresh);
     setErrors({});
     setResult(null);
-    setCopied(false);
-    setShared(false);
     setConversionError(null);
   };
 
-  const shareText = result
-    ? [
-        `${metadata.title} | Omega Calculators`,
-        `Ad spend: ${formatCurrencyValue(result.adSpend, result.currency)}`,
-        `Ad revenue: ${formatCurrencyValue(result.adRevenue, result.currency)}`,
-        `ROAS: ${result.formattedRoasPercent}% (${result.formattedRoasRatio})`,
-        `Ad-only ROI: ${result.formattedAdOnlyRoiPercent}% (not overall business profit)`,
-        currencyNote,
-      ].join('\n')
-    : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, result, pageUrl);
 
   return (
     <section
@@ -137,52 +123,19 @@ export function RoasCalculator({
           onCurrencyChange={handleCurrencyChange}
           onReset={handleReset}
         />
-        <RoasResults
-          hasResult={Boolean(result)}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!shareText) return;
-            void copyTextToClipboard(shareText).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!shareText || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: shareText,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${shareText}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
-        />
-            <CalculatorActionsBar
+        <RoasResults hasResult={Boolean(result)} />
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareUrl={pageUrl}
           shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={handleReset}
           onClear={handleReset}
           clearDisabled={false}
           feedbackStorageKey={`tool-feedback:${metadata.slug}`}
         />
-</div>
+      </div>
     </section>
   );
 }

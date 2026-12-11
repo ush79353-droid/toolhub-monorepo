@@ -3,7 +3,6 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { convertDraftMoneyFields } from '@/tools/shared/convert-currency';
 import { CURRENCY_CONVERSION_UNAVAILABLE_NOTE } from '@/tools/shared/currency-rates';
 import {
@@ -11,7 +10,7 @@ import {
   useCurrencyRatesStatus,
 } from '@/tools/shared/CurrencyRatesProvider';
 import { type SupportedCurrency } from '@/tools/shared/currency';
-import { formatOmcField } from './calculation';
+import { formatOmcField, formatResultSummary } from './calculation';
 import { OnlineMarketingConversionForm } from './OnlineMarketingConversionForm';
 import { OnlineMarketingConversionResults } from './OnlineMarketingConversionResults';
 import { createDefaultDraft, type OmcDraft, type OmcFieldErrors } from './types';
@@ -45,14 +44,7 @@ export function OnlineMarketingConversionCalculator({
   const ratesStatus = useCurrencyRatesStatus();
   const [draft, setDraft] = React.useState<OmcDraft>(() => createDefaultDraft());
   const [errors, setErrors] = React.useState<OmcFieldErrors>({});
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
   const [conversionError, setConversionError] = React.useState<string | null>(null);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const currencyNote = ratesStatus.available
     ? CURRENCY_CONVERSION_NOTE
@@ -96,8 +88,6 @@ export function OnlineMarketingConversionCalculator({
   const handleReset = () => {
     setDraft(createDefaultDraft());
     setErrors({});
-    setCopied(false);
-    setShared(false);
     setConversionError(null);
   };
 
@@ -105,21 +95,11 @@ export function OnlineMarketingConversionCalculator({
   const hasResult =
     Object.keys(draft.manual).length > 0 && Object.keys(errors).length === 0;
 
-  const shareText = hasResult
-    ? [
-        `${metadata.title} | Omega Calculators`,
-        draft.visits ? `Visits: ${draft.visits}` : '',
-        draft.leads ? `Leads: ${draft.leads}` : '',
-        draft.customers ? `Customers: ${draft.customers}` : '',
-        draft.totalCost ? `Total cost: ${draft.totalCost}` : '',
-        draft.revenue ? `Revenue: ${draft.revenue}` : '',
-        draft.roi ? `ROI: ${draft.roi}%` : '',
-        draft.customerLtv ? `Customer LTV: ${draft.customerLtv}` : '',
-        currencyNote,
-      ]
-        .filter(Boolean)
-        .join('\n')
-    : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, draft, errors, pageUrl);
 
   return (
     <section
@@ -154,50 +134,19 @@ export function OnlineMarketingConversionCalculator({
         />
         <OnlineMarketingConversionResults
           hasResult={hasResult && Object.keys(solved.values).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!shareText) return;
-            void copyTextToClipboard(shareText).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!shareText || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: shareText,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${shareText}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareUrl={pageUrl}
           shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={handleReset}
           onClear={handleReset}
           clearDisabled={false}
           feedbackStorageKey={`tool-feedback:${metadata.slug}`}
         />
-</div>
+      </div>
     </section>
   );
 }

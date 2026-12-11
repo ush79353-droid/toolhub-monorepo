@@ -12,6 +12,7 @@ import {
   type SteroidConversionResult,
   type SteroidFieldErrors,
 } from './types';
+import { formatResultSummary } from './calculation';
 import { validateSteroidConversionInput } from './validation';
 
 export function SteroidConversionCalculator({
@@ -28,8 +29,6 @@ export function SteroidConversionCalculator({
   const [result, setResult] = React.useState<SteroidConversionResult | null>(
     () => validateSteroidConversionInput(initial).result,
   );
-  const [shared, setShared] = React.useState(false);
-
   const apply = (next: SteroidConversionInput) => {
     const validation = validateSteroidConversionInput(next);
     setInput(next);
@@ -43,7 +42,6 @@ export function SteroidConversionCalculator({
     setBaseline(fresh);
     setErrors({});
     setResult(validateSteroidConversionInput(fresh).result);
-    setShared(false);
   };
 
   const handleClear = () => {
@@ -51,7 +49,6 @@ export function SteroidConversionCalculator({
     setInput(fresh);
     setErrors({});
     setResult(validateSteroidConversionInput(fresh).result);
-    setShared(false);
   };
 
   const dirty = !inputsEqual(input, baseline);
@@ -59,6 +56,7 @@ export function SteroidConversionCalculator({
     typeof window !== 'undefined'
       ? `${window.location.origin}/tools/${metadata.slug}`
       : '/tools/' + metadata.slug;
+  const summary = formatResultSummary(metadata.title, input, result, pageUrl);
 
   return (
     <section
@@ -97,12 +95,12 @@ export function SteroidConversionCalculator({
           consultation.
         </p>
 
-                <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareTitle={metadata.title}
-          shareText="Steroid Conversion Calculator on Omega Calculators"
-          copyText={pageUrl}
+          shareText={summary}
+          copyText={summary}
           onReload={handleReload}
           onClear={handleClear}
           clearDisabled={!dirty}

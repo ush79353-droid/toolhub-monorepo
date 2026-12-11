@@ -3,12 +3,11 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import {
   calculateAddition,
   calculateEquivalence,
   formatMeasure,
-  formatMixed,
+  formatResultSummary,
 } from './calculation';
 import {
   defaultDraftFromResult,
@@ -75,40 +74,6 @@ function syncEquivDraft(
   return next;
 }
 
-function summaryText(
-  equiv: EquivalenceResult | null,
-  add: AdditionResult | null,
-  draft: PoundsAndOuncesDraft
-): string {
-  const lines = ['Pounds and Ounces Calculator', 'Omega Calculators', ''];
-  if (equiv) {
-    lines.push(
-      `Pounds: ${formatMeasure(equiv.decimalPounds)} lb`,
-      `Ounces: ${formatMeasure(equiv.totalOuncesDisplay)} oz`,
-      `Mixed Weight: ${formatMixed(equiv.mixed)}`,
-      `Grams: ${formatMeasure(equiv.grams)} g`,
-      `Kilograms: ${formatMeasure(equiv.grams / 1000)} kg`,
-      `Stones: ${formatMeasure(equiv.stones)} st`,
-      ''
-    );
-  }
-  if (add) {
-    draft.addRows.forEach((row, i) => {
-      const lb = row.pounds || '0';
-      const oz = row.ounces || '0';
-      if (row.pounds || row.ounces) {
-        lines.push(`Measurement ${i + 1}: ${lb} lb ${oz} oz`);
-      }
-    });
-    lines.push(
-      `Total: ${formatMixed(add.mixed)}`,
-      `Total Ounces: ${formatMeasure(add.totalOunces)} oz`,
-      `Decimal Pounds: ${formatMeasure(add.decimalPounds)} lb`
-    );
-  }
-  return lines.join('\n');
-}
-
 export function PoundsAndOuncesCalculator({
   metadata,
   className = '',
@@ -127,13 +92,6 @@ export function PoundsAndOuncesCalculator({
   const [addResult, setAddResult] = React.useState<AdditionResult | null>(() =>
     calculateAddition(DEFAULT_ADDITION_INPUT)
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback(
     (next: PoundsAndOuncesDraft) => {
@@ -178,7 +136,20 @@ export function PoundsAndOuncesCalculator({
     [draft]
   );
 
-  const sharePayload = summaryText(equivResult, addResult, draft);
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const equivInput = draftToEquivalence(draft);
+  const addInput = draftToAddition(draft);
+  const summary = formatResultSummary(
+    metadata.title,
+    equivResult ? equivInput : null,
+    equivResult,
+    addResult ? addInput : null,
+    addResult,
+    pageUrl,
+  );
 
   return (
     <section
@@ -214,8 +185,6 @@ export function PoundsAndOuncesCalculator({
             setAddErrors({});
             setEquivResult(null);
             setAddResult(null);
-            setCopied(false);
-            setShared(false);
           }}
         />
         <PoundsAndOuncesResults
@@ -223,51 +192,22 @@ export function PoundsAndOuncesCalculator({
           addResult={addResult}
           equivInvalid={Object.keys(equivErrors).length > 0}
           addInvalid={Object.keys(addErrors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!equivResult && !addResult) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if ((!equivResult && !addResult) || typeof navigator.share !== 'function') {
-              return;
-            }
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+        />
 </div>
     </section>
   );

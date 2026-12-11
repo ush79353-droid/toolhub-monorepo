@@ -2,21 +2,9 @@
 
 interface YoutubeMoneyResultsProps {
   hasResult: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-export function YoutubeMoneyResults({
-  hasResult,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: YoutubeMoneyResultsProps) {
+export function YoutubeMoneyResults({ hasResult }: YoutubeMoneyResultsProps) {
   if (!hasResult) {
     return (
       <p className="text-sm text-muted-foreground">

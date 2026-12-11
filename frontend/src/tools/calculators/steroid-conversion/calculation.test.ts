@@ -5,6 +5,7 @@
 import {
   calculateSteroidConversion,
   convertSteroidDose,
+  formatResultSummary,
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateSteroidConversionInput } from './validation';
@@ -92,6 +93,34 @@ function approx(a: number, b: number, eps = 1e-9): boolean {
 {
   const v = validateSteroidConversionInput(createDefaultInput());
   assert(v.result != null && v.result.activeSourceId == null, 'blank');
+}
+
+// Result summary
+{
+  const input = {
+    doses: { ...createDefaultInput().doses, prednisone: '5' },
+  };
+  const r = calculateSteroidConversion(input);
+  const summary = formatResultSummary(
+    'Steroid Conversion Calculator',
+    input,
+    r,
+    'https://example.com/tools/steroid-conversion-calculator',
+  );
+  assert(
+    summary.startsWith('Steroid Conversion Calculator | Omega Calculators'),
+    'summary title',
+  );
+  assert(summary.includes('Source dose: 5 mg Prednisone'), 'summary source');
+  assert(summary.includes('Hydrocortisone: 20 mg'), 'summary HC');
+  assert(
+    formatResultSummary('T', createDefaultInput(), r, '') === '',
+    'empty without active',
+  );
+  assert(
+    formatResultSummary('T', input, null, '') === '',
+    'empty when no result',
+  );
 }
 
 // Invalid

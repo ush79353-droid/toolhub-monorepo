@@ -3,8 +3,12 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { buildResult, defaultAbsolute, millionToNumber } from './calculation';
+import {
+  buildResult,
+  defaultAbsolute,
+  formatResultSummary,
+  millionToNumber,
+} from './calculation';
 import {
   NumberToMillionForm,
   defaultDraft,
@@ -19,20 +23,6 @@ import type {
 } from './types';
 import { parseFieldInput } from './validation';
 
-function summaryText(result: NumberMillionResult): string {
-  return [
-    'Number to Million Converter',
-    'Omega Calculators',
-    '',
-    `Number: ${result.numberGrouped}`,
-    `Millions: ${result.millionDisplay}`,
-    '',
-    `${result.numberGrouped} = ${result.millionDisplay} million`,
-    '',
-    `Scientific: ${result.scientificNotation}`,
-  ].join('\n');
-}
-
 function draftFromAbsolute(
   absolute: DecimalValue,
   sourceField: NumberToMillionDraft['sourceField'],
@@ -44,6 +34,10 @@ function draftFromAbsolute(
     number: preserveRaw?.number ?? result.numberDisplay,
     million: preserveRaw?.million ?? result.millionDisplay,
   };
+}
+
+function inputRawForDraft(draft: NumberToMillionDraft): string {
+  return draft.sourceField === 'number' ? draft.number : draft.million;
 }
 
 export function NumberToMillionConverter({
@@ -58,13 +52,6 @@ export function NumberToMillionConverter({
   const [result, setResult] = React.useState<NumberMillionResult | null>(() =>
     buildResult(defaultAbsolute())
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback((next: NumberToMillionDraft) => {
     const field = next.sourceField;
@@ -112,7 +99,21 @@ export function NumberToMillionConverter({
     [evaluate]
   );
 
-  const sharePayload = result ? summaryText(result) : '';
+  const invalid = Object.keys(errors).length > 0;
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary =
+    invalid || !result
+      ? ''
+      : formatResultSummary(
+          metadata.title,
+          result,
+          pageUrl,
+          draft.sourceField,
+          inputRawForDraft(draft),
+        );
 
   return (
     <section
@@ -143,65 +144,31 @@ export function NumberToMillionConverter({
             setDraft(defaultDraft());
             setErrors({});
             setResult(buildResult(defaultAbsolute()));
-            setCopied(false);
-            setShared(false);
           }}
           onReset={() => {
             setDraft(emptyDraft());
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
           onApplyExample={applyExample}
         />
-        <NumberToMillionResults
-          result={result}
-          invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
+        <NumberToMillionResults result={result} invalid={invalid} />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          shareText={summary}
+          copyText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
+          clearDisabled={false}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+      </div>
     </section>
   );
 }

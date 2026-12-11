@@ -3,8 +3,7 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { calculateOzToCups, formatVolume } from './calculation';
+import { calculateOzToCups, formatResultSummary, formatVolume } from './calculation';
 import {
   draftToInput,
   inputToDraft,
@@ -13,37 +12,12 @@ import {
 } from './OzToCupsForm';
 import { OzToCupsResults } from './OzToCupsResults';
 import {
-  CUP_STANDARD_OPTIONS,
   DEFAULT_OZ_TO_CUPS_INPUT,
   EMPTY_OZ_TO_CUPS_INPUT,
-  FL_OZ_STANDARD_OPTIONS,
   type OzToCupsFieldErrors,
   type OzToCupsResult,
 } from './types';
 import { validateOzToCups } from './validation';
-
-function summaryText(result: OzToCupsResult): string {
-  const flLabel =
-    FL_OZ_STANDARD_OPTIONS.find((o) => o.value === result.flOzStandard)?.label ??
-    result.flOzStandard;
-  const cupLabel =
-    CUP_STANDARD_OPTIONS.find((o) => o.value === result.cupStandard)?.label ??
-    result.cupStandard;
-  if (result.source === 'flOz') {
-    return [
-      'oz to Cups Converter – Omega Calculators',
-      `Source: ${formatVolume(result.flOz)} ${flLabel}`,
-      `Cup Standard: ${cupLabel}`,
-      `Result: ${formatVolume(result.cups)} cups`,
-    ].join('\n');
-  }
-  return [
-    'oz to Cups Converter – Omega Calculators',
-    `Source: ${formatVolume(result.cups)} (${cupLabel})`,
-    `Fluid Ounce Standard: ${flLabel}`,
-    `Result: ${formatVolume(result.flOz)} fl oz`,
-  ].join('\n');
-}
 
 function syncDraftFromResult(
   draft: OzToCupsDraft,
@@ -74,13 +48,6 @@ export function OzToCupsConverter({
   const [result, setResult] = React.useState<OzToCupsResult | null>(() =>
     calculateOzToCups(DEFAULT_OZ_TO_CUPS_INPUT)
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback(
     (next: OzToCupsDraft) => {
@@ -111,7 +78,9 @@ export function OzToCupsConverter({
     [draft]
   );
 
-  const sharePayload = result ? summaryText(result) : '';
+  const pageUrl =
+    typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, draftToInput(draft), result, pageUrl);
 
   return (
     <section
@@ -143,57 +112,25 @@ export function OzToCupsConverter({
             setDraft(inputToDraft(EMPTY_OZ_TO_CUPS_INPUT));
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
         />
-        <OzToCupsResults
-          result={result}
-          invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
+        <OzToCupsResults result={result} invalid={Object.keys(errors).length > 0} />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
+          clearDisabled={false}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+      </div>
     </section>
   );
 }

@@ -5,6 +5,7 @@ import {
   buildDecimalToHex,
   buildHexToBoth,
   decimalToHexadecimal,
+  formatResultSummary,
   hexadecimalToBinary,
   hexadecimalToDecimal,
   isValidBinary,
@@ -116,5 +117,22 @@ assert.equal(isValidHexadecimal('G'), false);
 assert.equal(hexadecimalToBinary('000F'), '1111');
 assert.equal(decimalToHexadecimal('000255'), 'FF');
 assert.equal(binaryToHexadecimal('00001010'), 'A');
+
+assert.equal(
+  formatResultSummary('Hexadecimal Converter', {
+    decimalResult: null,
+    binaryResult: null,
+    hexResult: null,
+  }),
+  ''
+);
+const summary255 = formatResultSummary(
+  'Hexadecimal Converter',
+  { decimalResult: buildDecimalToHex('255'), binaryResult: null, hexResult: null },
+  'https://example.com/tools/hexadecimal-converter'
+);
+assert.ok(summary255.startsWith('Hexadecimal Converter | Omega Calculators'));
+assert.ok(summary255.includes('Decimal number: 255'));
+assert.ok(summary255.includes('Hexadecimal: FF'));
 
 console.log('hexadecimal calculation.test.ts: ok');

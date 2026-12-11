@@ -105,3 +105,24 @@ export function normalizedFfmi(
 ): number {
   return ffmi + coefficient * (referenceHeightM - heightM);
 }
+
+/** Multi-line copy/share text: score only (never individual answers). */
+export function formatResultSummary(
+  toolTitle: string,
+  result: QuizFfmiResult,
+  pageUrl?: string,
+): string {
+  if (!result.complete || result.score === null) return '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Questions answered: ${result.maxScore}/${result.maxScore}`,
+    `Your score: ${result.formattedScore}`,
+    'Educational only — not medical advice.',
+  ];
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}

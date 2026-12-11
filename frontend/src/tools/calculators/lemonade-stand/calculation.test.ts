@@ -5,6 +5,7 @@ import {
   calculateIngredientsCost,
   calculateTotalCost,
   calculateTotalProfit,
+  formatResultSummary,
 } from './calculation';
 import { createDefaultDraft } from './types';
 import { validateLemonadeStandDraft } from './validation';
@@ -37,6 +38,21 @@ import { validateLemonadeStandDraft } from './validation';
   assert.equal(v.isValid, true);
   assert.equal(v.result!.totalCost, 50);
   assert.equal(v.result!.totalProfit, 30);
+  const draft = {
+    ...createDefaultDraft(),
+    costPerCup: '2',
+    ingredientsCost: '30',
+    sellingPrice: '8',
+    servings: '10',
+  };
+  const summary = formatResultSummary(
+    'Lemonade Stand Calculator',
+    draft,
+    v.result,
+    'https://example.com/tools/lemonade-stand-calculator',
+  );
+  assert.ok(summary.startsWith('Lemonade Stand Calculator | Omega Calculators'));
+  assert.ok(summary.includes('Total profit:'));
 }
 
 {

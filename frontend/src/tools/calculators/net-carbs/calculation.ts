@@ -168,3 +168,56 @@ export function calculateNetCarbs(input: NetCarbsInput): NetCarbsResult {
     disclaimer: DISCLAIMER,
   };
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: NetCarbsInput,
+  result: NetCarbsResult,
+  pageUrl: string,
+): string {
+  if (result.netCarbsG == null) {
+    return '';
+  }
+
+  const amountUnit =
+    input.basis === 'serving' ? 'g per serving' : 'g per 100 g';
+  const basisLabel =
+    input.basis === 'serving' ? 'Per serving' : 'Per 100 g';
+  const usaLabel = input.usaCanada === 'yes' ? 'Yes' : 'No';
+  const polyolsLabel = input.approvedPolyolsOnly === 'yes' ? 'Yes' : 'No';
+
+  const totalG = parseNumber(input.totalCarbsText) ?? 0;
+  const fiberG = parseNumber(input.fiberText) ?? 0;
+  const sugarG = parseNumber(input.sugarAlcoholText) ?? 0;
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Basis: ${basisLabel}`,
+    `USA or Canada label: ${usaLabel}`,
+    `Total carbohydrates: ${formatGrams(totalG)} ${amountUnit}`,
+    `Fiber: ${formatGrams(fiberG)} ${amountUnit}`,
+    `Sugar alcohol: ${formatGrams(sugarG)} ${amountUnit}`,
+    `Approved polyols only: ${polyolsLabel}`,
+    `Net carbohydrates: ${formatGrams(result.netCarbsG)} ${amountUnit}`,
+  ];
+
+  if (result.totalNetCarbsG != null) {
+    const servingsLine =
+      input.servingsText.trim() !== ''
+        ? input.servingsText.trim()
+        : String(result.servings ?? 1);
+    lines.push(`Servings consumed: ${servingsLine}`);
+    lines.push(
+      `Total net carbohydrates: ${formatGrams(result.totalNetCarbsG)} g`,
+    );
+    if (result.caloriesFromNetCarbsKcal != null) {
+      lines.push(
+        `Calories from net carbs: ${formatKcal(result.caloriesFromNetCarbsKcal)} kcal`,
+      );
+    }
+  }
+
+  lines.push(pageUrl);
+  return lines.join('\n');
+}

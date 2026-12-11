@@ -6,21 +6,11 @@ import { NEWTON_METERS_PER_INCH_POUND, type InchLbsToNmResult } from './types';
 interface InchLbsToNmResultsProps {
   result: InchLbsToNmResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function InchLbsToNmResults({
   result,
   invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: InchLbsToNmResultsProps) {
   if (invalid) {
     return (
@@ -56,7 +46,6 @@ export function InchLbsToNmResults({
           Torque (inch-pound-force). Not energy (joules) and not force (newtons alone).
         </p>
       </div>
-
-</div>
+    </div>
   );
 }

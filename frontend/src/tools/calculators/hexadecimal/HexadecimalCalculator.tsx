@@ -3,8 +3,7 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { buildBinaryToHex, buildDecimalToHex, buildHexToBoth } from './calculation';
+import { buildBinaryToHex, buildDecimalToHex, buildHexToBoth, formatResultSummary } from './calculation';
 import {
   HexadecimalForm,
   defaultDraft,
@@ -20,46 +19,6 @@ import type {
 } from './types';
 import { parseBinaryInput, parseDecimalInput, parseHexInput } from './validation';
 
-function summaryText(args: {
-  decimalResult: DecimalToHexResult | null;
-  binaryResult: BinaryToHexResult | null;
-  hexResult: HexToBothResult | null;
-}): string {
-  const lines = ['Hexadecimal Converter | Omega Calculators', ''];
-  if (args.decimalResult) {
-    lines.push('Conversion: Decimal to Hexadecimal');
-    lines.push(`Decimal: ${args.decimalResult.decimal}`);
-    lines.push(`Hexadecimal: ${args.decimalResult.hexadecimal}`);
-    lines.push('');
-    lines.push(`${args.decimalResult.decimal}₁₀ = ${args.decimalResult.hexadecimal}₁₆`);
-    lines.push('');
-  }
-  if (args.binaryResult) {
-    lines.push('Conversion: Binary to Hexadecimal');
-    lines.push(`Binary: ${args.binaryResult.binaryNormalized}`);
-    lines.push(`Hexadecimal: ${args.binaryResult.hexadecimal}`);
-    lines.push('');
-    lines.push(
-      `${args.binaryResult.binaryNormalized}₂ = ${args.binaryResult.hexadecimal}₁₆`
-    );
-    lines.push('');
-  }
-  if (args.hexResult) {
-    lines.push('Conversion: Hexadecimal to Decimal/Binary');
-    lines.push(`Hexadecimal: ${args.hexResult.hexadecimalNormalized}`);
-    lines.push(`Decimal: ${args.hexResult.decimal}`);
-    lines.push(`Binary: ${args.hexResult.binary}`);
-    lines.push('');
-    lines.push(
-      `${args.hexResult.hexadecimalNormalized}₁₆ = ${args.hexResult.decimal}₁₀ = ${args.hexResult.binary}₂`
-    );
-  }
-  if (typeof window !== 'undefined') {
-    lines.push('', `Explore: ${window.location.href}`);
-  }
-  return lines.join('\n').trimEnd();
-}
-
 export function HexadecimalConverter({
   metadata,
   className = '',
@@ -72,13 +31,6 @@ export function HexadecimalConverter({
   const [decimalResult, setDecimalResult] = React.useState<DecimalToHexResult | null>(null);
   const [binaryResult, setBinaryResult] = React.useState<BinaryToHexResult | null>(null);
   const [hexResult, setHexResult] = React.useState<HexToBothResult | null>(null);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback((next: HexadecimalDraft) => {
     const nextErrors: HexFieldErrors = {};
@@ -161,8 +113,15 @@ export function HexadecimalConverter({
     [draft, evaluate]
   );
 
-  const sharePayload = summaryText({ decimalResult, binaryResult, hexResult });
-  const canCopyShare = Boolean(decimalResult || binaryResult || hexResult);
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(
+    metadata.title,
+    { decimalResult, binaryResult, hexResult },
+    pageUrl
+  );
 
   const clearAll = () => {
     setDraft(emptyDraft());
@@ -170,8 +129,6 @@ export function HexadecimalConverter({
     setDecimalResult(null);
     setBinaryResult(null);
     setHexResult(null);
-    setCopied(false);
-    setShared(false);
   };
 
   return (
@@ -210,51 +167,20 @@ export function HexadecimalConverter({
             decimalResult={decimalResult}
             binaryResult={binaryResult}
             hexResult={hexResult}
-            copied={copied}
-            shared={shared}
-            canShare={canShare && canCopyShare}
-            onCopy={() => {
-              if (!canCopyShare) return;
-              void copyTextToClipboard(sharePayload).then((ok) => {
-                if (!ok) return;
-                setCopied(true);
-                window.setTimeout(() => setCopied(false), 2000);
-              });
-            }}
-            onShare={() => {
-              if (!canCopyShare || typeof navigator.share !== 'function') return;
-              void navigator
-                .share({
-                  title: metadata.title,
-                  text: sharePayload,
-                  url: typeof window !== 'undefined' ? window.location.href : undefined,
-                })
-                .then(() => {
-                  setShared(true);
-                  window.setTimeout(() => setShared(false), 2000);
-                })
-                .catch(() => {
-                  void copyTextToClipboard(
-                    `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                  ).then((ok) => {
-                    if (!ok) return;
-                    setCopied(true);
-                    window.setTimeout(() => setCopied(false), 2000);
-                  });
-                });
-            }}
           />
         </HexadecimalForm>
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+        />
+      </div>
     </section>
   );
 }

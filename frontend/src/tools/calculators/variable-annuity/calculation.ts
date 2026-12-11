@@ -1,12 +1,18 @@
 import {
   getCurrencyFractionDigits,
+  getCurrencySymbol,
   type SupportedCurrency,
 } from '@/tools/shared/currency';
 import {
+  ANNUITY_TYPE_OPTIONS,
+  FILING_STATUS_OPTIONS,
   FREQUENCY_OPTIONS,
+  TAX_METHOD_OPTIONS,
   type AnnuityType,
   type FilingStatus,
   type Frequency,
+  type VariableAnnuityInput,
+  type VariableAnnuityResult,
 } from './types';
 
 export function periodsPerYear(frequency: Frequency): number {
@@ -300,4 +306,63 @@ export function calculateTaxableAccumulation(
   }
 
   return Number.isFinite(balance) ? balance : null;
+}
+
+function frequencyLabel(frequency: Frequency): string {
+  return FREQUENCY_OPTIONS.find((o) => o.value === frequency)?.label ?? frequency;
+}
+
+function formatInputMoney(raw: string, currency: SupportedCurrency): string {
+  const cleaned = raw.trim().replace(/,/g, '');
+  const value = Number(cleaned);
+  const symbol = getCurrencySymbol(currency);
+  if (!Number.isFinite(value)) return `${symbol}${raw.trim()}`;
+  return `${symbol}${formatVaMoney(value, currency)}`;
+}
+
+/** Multi-line copy/share text matching form labels and computed outputs. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: VariableAnnuityInput,
+  result: VariableAnnuityResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+
+  const resultSym = getCurrencySymbol(result.currency);
+  const outMoney = (formatted: string) => `${resultSym}${formatted}`;
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Starting balance: ${formatInputMoney(input.startingBalance, input.startingBalanceCurrency)}`,
+    `Current age: ${input.currentAge.trim()} years`,
+    `Withdrawal age: ${input.withdrawalAge.trim()} years`,
+    `Length of annuity: ${input.lengthYears.trim()} yrs`,
+    `Contribution: ${formatInputMoney(input.contribution, input.contributionCurrency)} (${frequencyLabel(input.paymentFrequency)})`,
+    `Annuity type: ${ANNUITY_TYPE_OPTIONS.find((o) => o.value === input.annuityType)?.label ?? input.annuityType}`,
+    `Rate of return: ${input.rateOfReturnPercent.trim()}%`,
+    `Compounding: ${frequencyLabel(input.compoundingFrequency)}`,
+    `Annual contribution growth: ${input.annualGrowthPercent.trim()}%`,
+    `Tax method: ${TAX_METHOD_OPTIONS.find((o) => o.value === input.taxMethod)?.label ?? input.taxMethod}`,
+    `Filing status: ${FILING_STATUS_OPTIONS.find((o) => o.value === input.filingStatus)?.label ?? input.filingStatus}`,
+    `Annual income: ${formatInputMoney(input.annualIncome, input.annualIncomeCurrency)}`,
+    `Expected annual growth in income: ${input.incomeGrowthPercent.trim()}%`,
+    `Inflation rate: ${input.inflationPercent.trim()}%`,
+    `Opening Balance: ${outMoney(result.formattedOpeningBalance)}`,
+    `Final balance Before tax: ${outMoney(result.formattedFinalBalanceBeforeTax)}`,
+    `Final balance if it were taxable: ${
+      result.taxableAvailable
+        ? outMoney(result.formattedFinalBalanceTaxable)
+        : result.formattedFinalBalanceTaxable
+    }`,
+    `Total return: ${outMoney(result.formattedTotalReturn)}`,
+    `Number of contributions: ${result.numberOfContributions}`,
+    `Annual contribution: ${outMoney(result.formattedAnnualContribution)}`,
+    `Total contribution: ${outMoney(result.formattedTotalContribution)}`,
+  ];
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

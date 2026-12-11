@@ -3,7 +3,7 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
+import { formatResultSummary } from './calculation';
 import { BloodPregnancyHcgForm } from './BloodPregnancyHcgForm';
 import { BloodPregnancyHcgResults } from './BloodPregnancyHcgResults';
 import {
@@ -32,9 +32,6 @@ export function BloodPregnancyHcgCalculator({
   const [result, setResult] = React.useState<BloodPregnancyHcgResult | null>(
     () => validateBloodPregnancyHcgInput(initial).result,
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-
   const apply = (next: BloodPregnancyHcgInput) => {
     const validation = validateBloodPregnancyHcgInput(next);
     setInput(next);
@@ -48,8 +45,6 @@ export function BloodPregnancyHcgCalculator({
     setBaseline(fresh);
     setErrors({});
     setResult(validateBloodPregnancyHcgInput(fresh).result);
-    setCopied(false);
-    setShared(false);
   };
 
   const handleClear = () => {
@@ -57,8 +52,6 @@ export function BloodPregnancyHcgCalculator({
     setInput(fresh);
     setErrors({});
     setResult(validateBloodPregnancyHcgInput(fresh).result);
-    setCopied(false);
-    setShared(false);
   };
 
   const dirty = !inputsEqual(input, baseline);
@@ -66,18 +59,7 @@ export function BloodPregnancyHcgCalculator({
     typeof window !== 'undefined'
       ? `${window.location.origin}/tools/${metadata.slug}`
       : '/tools/' + metadata.slug;
-  const shareText = [
-    'Blood Pregnancy Test: What Do HCG Results Mean? — Omega Calculators',
-    'Educational test-timing reference (not medical advice).',
-    pageUrl,
-  ].join('\n');
-
-  const handleCopy = async () => {
-    if (await copyTextToClipboard(shareText)) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    }
-  };
+  const summary = formatResultSummary(metadata.title, input, result, pageUrl);
 
   return (
     <section
@@ -107,12 +89,12 @@ export function BloodPregnancyHcgCalculator({
         />
         <BloodPregnancyHcgResults result={result} />
 
-                <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareTitle={metadata.title}
-          shareText="Educational pregnancy-test timing — Omega Calculators"
-          copyText={pageUrl}
+          copyText={summary}
+          shareText={summary}
           onReload={handleReload}
           onClear={handleClear}
           clearDisabled={!dirty}

@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
-import { calculateBenadrylDosage, parseAgeYears } from './calculation';
+import {
+  calculateBenadrylDosage,
+  formatResultSummary,
+  parseAgeYears,
+} from './calculation';
 import { createEmptyInput } from './types';
 
 function run() {
@@ -53,6 +57,22 @@ function run() {
     ageYearsText: '40',
   });
   assert.equal(liquidAdult.status, 'not_labeled_for_age');
+
+  assert.equal(
+    formatResultSummary('Benadryl Dosage Calculator', createEmptyInput(), empty),
+    '',
+  );
+  const adultInput = { ...createEmptyInput(), ageYearsText: '30' };
+  const adultSummary = formatResultSummary(
+    'Benadryl Dosage Calculator',
+    adultInput,
+    adult,
+    'https://example.com/tools/benadryl-dosage',
+  );
+  assert.match(adultSummary, /^Benadryl Dosage Calculator \| Omega Calculators/);
+  assert.match(adultSummary, /Age: 30 yrs/);
+  assert.match(adultSummary, /Label dose: 1 to 2 tablets/);
+  assert.match(adultSummary, /Not medical advice/);
 
   console.log('benadryl-dosage calculation.test.ts: ok');
 }

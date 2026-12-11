@@ -92,3 +92,30 @@ export function calculatePeptide(input: PeptideInput): PeptideResult {
     disclaimer: DISCLAIMER,
   };
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: PeptideInput,
+  result: PeptideResult | null,
+  pageUrl?: string,
+): string {
+  if (!result || result.drawVolumeMl == null || result.syringeUnits == null) {
+    return '';
+  }
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Vial capacity: ${input.vialMassText.trim()} ${input.vialMassUnit}`,
+    `Bacteriostatic water: ${input.diluentMlText.trim()} ml`,
+    `Dose: ${input.doseText.trim()} ${input.doseUnit}`,
+    `Syringe scale: ${input.syringeUnitsPerMlText.trim()} marks/ml`,
+    `Syringe pull: ${result.formattedUnits} units`,
+    `Concentration: ${formatFixed(result.concentrationMcgPerMl!, 2)} mcg/mL`,
+    `Draw volume: ${result.formattedDrawMl} mL`,
+  ];
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+  return lines.join('\n');
+}

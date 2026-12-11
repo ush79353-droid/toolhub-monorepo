@@ -4,6 +4,7 @@
 
 import {
   calculateLungCancerRisk,
+  formatResultSummary,
   packYears,
   prognosticIndex16,
   risk16FromXb,
@@ -72,6 +73,19 @@ const lbIn = calculateLungCancerRisk({
 });
 assert(Math.abs(lbIn.bmi - example.bmi) < 0.15, 'lb/in ≈ kg/cm BMI');
 assert(Math.abs(lbIn.risk16Percent - example.risk16Percent) < 0.5, 'unit parity');
+
+const exampleInput = createExampleInput();
+const summary = formatResultSummary(
+  'Lung Cancer Risk Calculator',
+  exampleInput,
+  example,
+  'https://example.com/tools/lung-cancer-risk',
+);
+assert(summary.startsWith('Lung Cancer Risk Calculator | Omega Calculators'), 'summary title');
+assert(summary.includes('Risk after 6 years: 2.15%'), 'summary 6y');
+assert(summary.includes('Risk after 16 years: 9.45%'), 'summary 16y');
+assert(summary.endsWith('https://example.com/tools/lung-cancer-risk'), 'summary url');
+assert(formatResultSummary('T', createDefaultInput(), null) === '', 'empty when no result');
 
 console.log('lung-cancer-risk calculation.test.ts: ok');
 console.log(

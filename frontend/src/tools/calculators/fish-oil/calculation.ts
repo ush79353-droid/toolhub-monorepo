@@ -12,13 +12,15 @@
  * fish-oil mg-by-age guidance are reported explicitly — no invented clinical tables.
  */
 
-import type {
-  FishOilAgeBandId,
-  FishOilAgeGuidance,
-  FishOilInput,
-  FishOilResult,
-  FishOilSpecialGuidance,
-  FishOilSpecialRequirementId,
+import {
+  AGE_BAND_OPTIONS,
+  SPECIAL_REQUIREMENT_OPTIONS,
+  type FishOilAgeBandId,
+  type FishOilAgeGuidance,
+  type FishOilInput,
+  type FishOilResult,
+  type FishOilSpecialGuidance,
+  type FishOilSpecialRequirementId,
 } from './types';
 
 export const SOURCE_NOTE =
@@ -213,4 +215,60 @@ export function formatMg(value: number | null): string {
     maximumFractionDigits: 0,
     useGrouping: false,
   }).format(value);
+}
+
+function ageBandLabel(id: FishOilAgeBandId | ''): string {
+  if (!id) return '';
+  return AGE_BAND_OPTIONS.find((o) => o.id === id)?.label ?? id;
+}
+
+function specialRequirementLabel(id: FishOilSpecialRequirementId | ''): string {
+  if (!id) return '';
+  return SPECIAL_REQUIREMENT_OPTIONS.find((o) => o.id === id)?.label ?? id;
+}
+
+/** Multi-line copy/share text matching on-screen inputs and results. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: FishOilInput,
+  result: FishOilResult | null,
+  pageUrl?: string,
+): string {
+  if (!result || (!result.ageGuidance && !result.specialGuidance)) {
+    return '';
+  }
+
+  const lines: string[] = [`${toolTitle} | Omega Calculators`];
+
+  const ageLabel = ageBandLabel(input.ageBand);
+  if (ageLabel) {
+    lines.push(`Age band: ${ageLabel}`);
+  }
+
+  const specialLabel = specialRequirementLabel(input.specialRequirement);
+  if (specialLabel) {
+    lines.push(`Special requirement: ${specialLabel}`);
+  }
+
+  if (result.ageGuidance) {
+    lines.push(
+      `Recommended fish oil dosage (age): ${result.ageGuidance.recommendedFishOilDosageLabel}`,
+    );
+  }
+
+  if (result.specialGuidance) {
+    const mg = result.specialGuidance.fishOilDosageMg;
+    if (mg != null) {
+      lines.push(`Fish oil dosage: ${formatMg(mg)} ${input.dosageUnit}`);
+    } else {
+      lines.push('Fish oil dosage: (no validated EPA/DHA mg)');
+    }
+  }
+
+  lines.push('Not medical advice — educational reference only.');
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

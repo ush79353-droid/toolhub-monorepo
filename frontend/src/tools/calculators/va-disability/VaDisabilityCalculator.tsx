@@ -1,12 +1,9 @@
 'use client';
 
 import * as React from 'react';
-import { Share2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { shareVaDisabilityText } from './calculation';
+import { formatResultSummary } from './calculation';
 import { VaDisabilityForm } from './VaDisabilityForm';
 import {
   createDefaultInput,
@@ -27,9 +24,6 @@ export function VaDisabilityCalculator({
   const [input, setInput] = React.useState<VaDisabilityInput>(() => createDefaultInput());
   const [errors, setErrors] = React.useState<VaDisabilityFieldErrors>({});
   const [result, setResult] = React.useState<VaDisabilityResult | null>(null);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
 
   const run = (next: VaDisabilityInput) => {
     const validation = validateVaDisabilityInput(next);
@@ -38,7 +32,6 @@ export function VaDisabilityCalculator({
   };
 
   React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
     run(createDefaultInput());
   }, []);
 
@@ -46,29 +39,13 @@ export function VaDisabilityCalculator({
     const next = createDefaultInput();
     setInput(next);
     run(next);
-    setCopied(false);
-    setShared(false);
   };
 
-  const summary = result ? shareVaDisabilityText(result, input.dependents) : '';
-
-  const handleShare = async () => {
-    if (!summary) return;
-    if (canShare) {
-      try {
-        await navigator.share({ title: metadata.title, text: summary });
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2000);
-        return;
-      } catch {
-        // clipboard fallback
-      }
-    }
-    if (await copyTextToClipboard(summary)) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    }
-  };
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? `${window.location.origin}/tools/${metadata.slug}`
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, input, result, pageUrl);
 
   return (
     <section
@@ -105,11 +82,21 @@ export function VaDisabilityCalculator({
           }}
         />
         <CalculatorActionsBar
-          toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
-          shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}
-          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
+          toolSlug={metadata.slug}
+          shareUrl={
+            typeof window !== 'undefined'
+              ? window.location.href
+              : `/tools/${metadata.slug}`
+          }
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
           clearDisabled={false}
         />
       </div>

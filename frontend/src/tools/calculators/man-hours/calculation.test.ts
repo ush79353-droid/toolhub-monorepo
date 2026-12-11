@@ -4,6 +4,7 @@ import {
   calculateManHours,
   calculateManHoursResult,
   calculateTotalCost,
+  formatResultSummary,
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateManHoursInput } from './validation';
@@ -63,6 +64,20 @@ import { validateManHoursInput } from './validation';
   });
   assert.equal(fractionalPeople.isValid, false);
   assert.ok(fractionalPeople.errors.people);
+}
+
+// formatResultSummary
+{
+  assert.equal(formatResultSummary('Man-hours Calculator', null, 'https://example.com'), '');
+  const sample = calculateManHoursResult(5, 8, 500, 'PKR');
+  const summary = formatResultSummary(
+    'Man-hours Calculator',
+    sample,
+    'https://example.com/tools/man-hours-calculator',
+  );
+  assert.ok(summary.startsWith('Man-hours Calculator | Omega Calculators'));
+  assert.ok(summary.includes('People: 5'));
+  assert.ok(summary.includes('Total cost:'));
 }
 
 console.log('man-hours calculation.test.ts: ok');

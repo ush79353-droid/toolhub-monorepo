@@ -2,20 +2,10 @@
 
 interface OnlineMarketingConversionResultsProps {
   hasResult: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function OnlineMarketingConversionResults({
   hasResult,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: OnlineMarketingConversionResultsProps) {
   if (!hasResult) {
     return (

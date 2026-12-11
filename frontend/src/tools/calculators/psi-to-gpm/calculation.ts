@@ -11,6 +11,7 @@ import {
   type PressureUnit,
   type PsiToGpmInput,
   type PsiToGpmResult,
+  type PsiToGpmSummaryUnits,
 } from './types';
 
 export function formatFlowNumber(value: number): string {
@@ -137,6 +138,87 @@ export function resolveGeometry(input: PsiToGpmInput): {
   }
   const diameterM = input.diameterM!;
   return { diameterM, areaM2: calculatePipeArea(diameterM) };
+}
+
+const FLOW_UNIT_LABEL: Record<FlowUnit, string> = {
+  usGpm: 'US gpm',
+  Lmin: 'L/min',
+  Ls: 'L/s',
+  m3s: 'm³/s',
+  m3h: 'm³/h',
+  usGalH: 'US gal/h',
+  impGpm: 'Imp gpm',
+};
+
+const PRESSURE_UNIT_LABEL: Record<PressureUnit, string> = {
+  psi: 'psi',
+  Pa: 'Pa',
+  kPa: 'kPa',
+  bar: 'bar',
+  atm: 'atm',
+};
+
+const AREA_UNIT_LABEL: Record<AreaUnit, string> = {
+  mm2: 'mm²',
+  cm2: 'cm²',
+  m2: 'm²',
+  in2: 'in²',
+  ft2: 'ft²',
+};
+
+function displayPressurePsi(psi: number, unit: PressureUnit): string {
+  return formatFlowNumber(fromPascals(psiToPascal(psi), unit));
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: PsiToGpmInput,
+  result: PsiToGpmResult | null,
+  units: PsiToGpmSummaryUnits,
+  pageUrl: string,
+): string {
+  if (
+    !result ||
+    input.inletPsi === null ||
+    input.outletPsi === null ||
+    !Number.isFinite(result.flowUsGpm) ||
+    !Number.isFinite(result.velocityMs)
+  ) {
+    return '';
+  }
+
+  const refLabel =
+    input.pressureReference === 'absolute' ? 'absolute (psia)' : 'gauge (psig)';
+  const inletLine = `Inlet pressure: ${displayPressurePsi(input.inletPsi, units.inletUnit)} ${PRESSURE_UNIT_LABEL[units.inletUnit]} (${refLabel})`;
+  const outletLine = `Exit pressure: ${displayPressurePsi(input.outletPsi, units.outletUnit)} ${PRESSURE_UNIT_LABEL[units.outletUnit]}`;
+
+  const geometryLine =
+    input.geometrySource === 'area' && input.areaM2 !== null
+      ? `Flow area: ${formatFlowNumber(fromSquareMeters(input.areaM2, units.areaUnit))} ${AREA_UNIT_LABEL[units.areaUnit]}`
+      : input.diameterM !== null
+        ? `Pipe diameter: ${formatFlowNumber(fromMeters(input.diameterM, units.lengthUnit))} ${units.lengthUnit}`
+        : `Pipe diameter: ${formatFlowNumber(fromMeters(result.diameterM, units.lengthUnit))} ${units.lengthUnit}`;
+
+  const flowInUnit = formatFlowNumber(fromM3s(result.flowM3s, units.flowUnit));
+  const flowLabel = FLOW_UNIT_LABEL[units.flowUnit];
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    inletLine,
+    outletLine,
+    geometryLine,
+    `Fluid density: ${formatFlowNumber(result.densityKgM3)} kg/m³`,
+    `Discharge coefficient (Cd): ${formatFlowNumber(result.dischargeCoefficient)}`,
+    `Pressure difference (ΔP): ${formatFlowNumber(result.deltaPPa)} Pa`,
+    `Ideal flow: ${formatFlowNumber(result.flowUsGpm)} US gpm`,
+    `Flow (${flowLabel}): ${flowInUnit} ${flowLabel}`,
+    `Velocity: ${formatFlowNumber(result.velocityMs)} m/s`,
+  ];
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+  return lines.join('\n');
 }
 
 export function calculatePsiToGpm(input: PsiToGpmInput): PsiToGpmResult {

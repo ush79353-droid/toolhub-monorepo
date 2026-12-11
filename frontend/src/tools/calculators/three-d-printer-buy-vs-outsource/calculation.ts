@@ -1,3 +1,4 @@
+import { formatCurrencyValue } from '@/tools/shared/currency';
 import type { PrinterCostPoint, ThreeDPrinterInput, ThreeDPrinterResult } from './types';
 import { validateThreeDPrinterInput } from './validation';
 
@@ -140,4 +141,60 @@ export function calculateThreeDPrinter(input: ThreeDPrinterInput): ThreeDPrinter
     breakEvenDependsOnTimeline: input.maintenancePerMonth > 0 || input.shippingPerOrder > 0,
     points,
   };
+}
+
+function formatCount(value: number): string {
+  return new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(value);
+}
+
+/** Multi-line copy/share text matching form labels and computed outputs. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: ThreeDPrinterInput,
+  result: ThreeDPrinterResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+
+  const money = (value: number) => formatCurrencyValue(value, result.currency);
+  const perPart = (value: number | null) => (value === null ? 'n/a' : money(value));
+  const recommendation =
+    result.recommendation === 'buy'
+      ? 'Buying is cheaper under these assumptions'
+      : result.recommendation === 'outsource'
+        ? 'Outsourcing is cheaper under these assumptions'
+        : 'The two options cost the same under these assumptions';
+  const savingsLabel =
+    result.netSavings > 0
+      ? 'Savings from buying'
+      : result.netSavings < 0
+        ? 'Extra cost of buying'
+        : 'Cost difference';
+  const breakEven =
+    result.breakEvenParts === null
+      ? 'No break-even under current assumptions'
+      : `${formatCount(result.breakEvenParts)} successful parts (${formatCount(result.breakEvenMonths ?? 0)} months)`;
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Currency: ${input.currency}`,
+    `Parts per month: ${formatCount(input.partsPerMonth)}`,
+    `Months to compare: ${formatCount(input.months)}`,
+    `Material per part: ${formatCount(input.materialGramsPerPart)} g`,
+    `Print failure rate: ${formatCount(input.failureRatePercent)}%`,
+    `Printer price: ${money(input.printerPrice)}`,
+    `Price per part (outsource): ${money(input.pricePerPart)}`,
+    recommendation,
+    `${savingsLabel}: ${money(Math.abs(result.netSavings))}`,
+    `Buy and operate: ${money(result.totalInHouseCost)}`,
+    `Outsource: ${money(result.totalOutsourcingCost)}`,
+    `In-house cost per part: ${perPart(result.inHouseCostPerPart)}`,
+    `Outsource cost per part: ${perPart(result.outsourceCostPerPart)}`,
+    `Break-even: ${breakEven}`,
+  ];
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

@@ -1,4 +1,7 @@
-import type { AnnualizedReturnResult } from './types';
+import type {
+  AnnualizedReturnDraft,
+  AnnualizedReturnResult,
+} from './types';
 
 function formatPercent(value: number): string {
   if (!Number.isFinite(value)) return '';
@@ -74,4 +77,34 @@ export function calculateFromValues(
     annualizedReturnPercent: annualized,
     display: formatPercent(annualized),
   };
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  draft: AnnualizedReturnDraft,
+  result: AnnualizedReturnResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+
+  const lines = [`${toolTitle} | Omega Calculators`];
+  if (draft.mode === 'total-return') {
+    lines.push(
+      'Method: Total return (%)',
+      `Total return (R): ${draft.totalReturnPercent}%`,
+      `Holding period (n): ${draft.holdingPeriodYears} years`,
+    );
+  } else {
+    lines.push(
+      'Method: Beginning and ending values',
+      `Beginning value: ${draft.currency} ${draft.beginningValue}`,
+      `Ending value: ${draft.currency} ${draft.endingValue}`,
+      `Holding period (n): ${draft.holdingPeriodYears} years`,
+    );
+  }
+  lines.push(`Annualized return: ${result.display}%`);
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+  return lines.join('\n');
 }

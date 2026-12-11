@@ -3,16 +3,16 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { convertDraftMoneyFields } from '@/tools/shared/convert-currency';
 import { CURRENCY_CONVERSION_UNAVAILABLE_NOTE } from '@/tools/shared/currency-rates';
 import {
   useCurrencyRates,
   useCurrencyRatesStatus,
 } from '@/tools/shared/CurrencyRatesProvider';
-import { formatCurrencyValue, type SupportedCurrency } from '@/tools/shared/currency';
+import { type SupportedCurrency } from '@/tools/shared/currency';
 import { ProfitabilityIndexForm } from './ProfitabilityIndexForm';
 import { ProfitabilityIndexResults } from './ProfitabilityIndexResults';
+import { formatResultSummary } from './calculation';
 import {
   createDefaultInput,
   type ProfitabilityIndexFieldErrors,
@@ -25,21 +25,6 @@ const MONEY_FIELDS = ['initialInvestment', 'pvFutureCashFlow'] as const;
 
 const CURRENCY_CONVERSION_NOTE =
   'Changing currency converts the initial investment and PV of future cash flow using stored exchange rates. Profitability index ratio is unchanged when only currency changes.';
-
-function buildShareText(
-  metadataTitle: string,
-  result: ProfitabilityIndexResult,
-  note: string
-): string {
-  return [
-    `${metadataTitle} | Omega Calculators`,
-    `Initial investment: ${formatCurrencyValue(result.initialInvestment, result.currency)}`,
-    `PV of future cash flow: ${formatCurrencyValue(result.pvFutureCashFlow, result.currency)}`,
-    `Profitability index (PI): ${result.piDisplay}`,
-    result.interpretation,
-    note,
-  ].join('\n');
-}
 
 export function ProfitabilityIndexCalculator({
   metadata,
@@ -54,14 +39,7 @@ export function ProfitabilityIndexCalculator({
   const [errors, setErrors] = React.useState<ProfitabilityIndexFieldErrors>({});
   const [result, setResult] = React.useState<ProfitabilityIndexResult | null>(null);
   const [incomplete, setIncomplete] = React.useState(true);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
   const [conversionError, setConversionError] = React.useState<string | null>(null);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const currencyNote = ratesStatus.available
     ? CURRENCY_CONVERSION_NOTE
@@ -106,12 +84,14 @@ export function ProfitabilityIndexCalculator({
     setErrors({});
     setResult(null);
     setIncomplete(true);
-    setCopied(false);
-    setShared(false);
     setConversionError(null);
   };
 
-  const sharePayload = result ? buildShareText(metadata.title, result, currencyNote) : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, result, pageUrl);
   const hasBlockingErrors = Object.keys(errors).length > 0;
 
   return (
@@ -152,50 +132,19 @@ export function ProfitabilityIndexCalculator({
           hasResult={Boolean(result)}
           incomplete={incomplete}
           invalid={hasBlockingErrors && !incomplete}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(buildShareText(metadata.title, result, currencyNote)).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareUrl={pageUrl}
           shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={handleReset}
           onClear={handleReset}
           clearDisabled={false}
           feedbackStorageKey={`tool-feedback:${metadata.slug}`}
         />
-</div>
+      </div>
     </section>
   );
 }

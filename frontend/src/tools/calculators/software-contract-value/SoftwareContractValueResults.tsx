@@ -7,22 +7,12 @@ interface SoftwareContractValueResultsProps {
   result: SoftwareContractValueResult | null;
   invalid: boolean;
   incomplete: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function SoftwareContractValueResults({
   result,
   invalid,
   incomplete,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: SoftwareContractValueResultsProps) {
   if (invalid) {
     return (
@@ -47,7 +37,6 @@ export function SoftwareContractValueResults({
         Retail price is the monthly list price per seat. Contract value multiplies discounted seat
         cost by seats and total months ({result.contractMonths}). {CURRENCY_DENOMINATION_NOTE}
       </p>
-
-</div>
+    </div>
   );
 }

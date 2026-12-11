@@ -2,21 +2,9 @@
 
 interface RoasResultsProps {
   hasResult: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-export function RoasResults({
-  hasResult,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: RoasResultsProps) {
+export function RoasResults({ hasResult }: RoasResultsProps) {
   if (!hasResult) {
     return (
       <p className="text-sm text-muted-foreground">

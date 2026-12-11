@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
-import { calculateTwelveHourShiftPay, roundMoney } from './calculation';
-import { formatShiftPay } from './TwelveHourShiftPayResults';
+import { calculateTwelveHourShiftPay, formatShiftPay, roundMoney } from './calculation';
 import {
   DEFAULT_TWELVE_HOUR_SHIFT_PAY_INPUT,
   SHIFT_HOURS,

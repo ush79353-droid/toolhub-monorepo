@@ -3,8 +3,7 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { calculateNewtonMeter, formatTorque } from './calculation';
+import { calculateNewtonMeter, formatResultSummary, formatTorque } from './calculation';
 import {
   NewtonMeterForm,
   draftToInput,
@@ -18,36 +17,8 @@ import {
   NEWTON_METERS_PER_FOOT_POUND,
   type NewtonMeterFieldErrors,
   type NewtonMeterResult,
-  type TorqueUnit,
 } from './types';
 import { validateNewtonMeter } from './validation';
-
-const UNIT_LABEL: Record<TorqueUnit, string> = {
-  Nm: 'N·m',
-  kNm: 'kN·m',
-  mNm: 'mN·m',
-  Ncm: 'N·cm',
-  Nmm: 'N·mm',
-  ftlbf: 'ft·lbf',
-  inlbf: 'in·lbf',
-  kgfm: 'kgf·m',
-  kgfcm: 'kgf·cm',
-};
-
-function summaryText(result: NewtonMeterResult): string {
-  return [
-    'Newton Meter Calculator',
-    'Omega Calculators',
-    '',
-    `Torque: ${formatTorque(result.first)} ${UNIT_LABEL[result.firstUnit]}`,
-    `Equivalent: ${formatTorque(result.second)} ${UNIT_LABEL[result.secondUnit]}`,
-    `Canonical: ${formatTorque(result.nm)} N·m`,
-    '',
-    result.source === 'first'
-      ? `Formula: convert via N·m (1 ft·lbf = ${formatTorque(NEWTON_METERS_PER_FOOT_POUND)} N·m)`
-      : `Formula: convert via N·m (1 ft·lbf = ${formatTorque(NEWTON_METERS_PER_FOOT_POUND)} N·m)`,
-  ].join('\n');
-}
 
 function syncDraftFromResult(
   draft: NewtonMeterDraft,
@@ -74,13 +45,6 @@ export function NewtonMeterCalculator({
   const [result, setResult] = React.useState<NewtonMeterResult | null>(() =>
     calculateNewtonMeter(DEFAULT_NEWTON_METER_INPUT)
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback(
     (next: NewtonMeterDraft) => {
@@ -111,7 +75,11 @@ export function NewtonMeterCalculator({
     [draft]
   );
 
-  const sharePayload = result ? summaryText(result) : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = result ? formatResultSummary(metadata.title, result, pageUrl) : '';
 
   return (
     <section
@@ -143,57 +111,28 @@ export function NewtonMeterCalculator({
             setDraft(inputToDraft(EMPTY_NEWTON_METER_INPUT));
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
         />
         <NewtonMeterResults
           result={result}
           invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+        />
+      </div>
     </section>
   );
 }

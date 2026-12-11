@@ -137,6 +137,48 @@ export function resolveSourcePair(
   return { iu: mcgToIu(raeRaw, option.mcgPerIu), raeMcg: raeRaw };
 }
 
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: VitaminAInput,
+  result: VitaminAResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) {
+    return '';
+  }
+
+  const sexLabel = input.sex === 'female' ? 'Female' : 'Male';
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Gender: ${sexLabel}`,
+    `Age: ${result.ageBandLabel}`,
+  ];
+
+  for (const row of result.sources) {
+    const short =
+      SOURCE_OPTIONS.find((option) => option.id === row.id)?.shortLabel ?? row.label;
+    lines.push(
+      `${short}: ${formatMeasure(row.iu)} IU · ${formatMeasure(row.raeMcg)} mcg RAE`,
+    );
+  }
+
+  lines.push(`Total RAE: ${formatMeasure(result.totalRaeMcg)} mcg`);
+  lines.push(
+    `${result.rdaKind.toUpperCase()}: ${formatMeasure(result.rdaMcgRae)} mcg RAE/day`,
+  );
+  if (result.vsRdaPercent != null) {
+    lines.push(`% of ${result.rdaKind.toUpperCase()}: ${formatMeasure(result.vsRdaPercent)}%`);
+  }
+
+  const url = pageUrl?.trim();
+  if (url) {
+    lines.push(url);
+  }
+
+  return lines.join('\n');
+}
+
 export function calculateVitaminA(input: VitaminAInput): VitaminAResult {
   const rda = lookupRda(input.sex, input.ageBand);
   const sources: VitaminASourceResult[] = [];

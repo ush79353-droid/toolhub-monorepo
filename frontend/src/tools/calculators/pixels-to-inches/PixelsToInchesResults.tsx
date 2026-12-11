@@ -6,22 +6,9 @@ import type { PixelsToInchesResult } from './types';
 interface PixelsToInchesResultsProps {
   result: PixelsToInchesResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-export function PixelsToInchesResults({
-  result,
-  invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: PixelsToInchesResultsProps) {
+export function PixelsToInchesResults({ result, invalid }: PixelsToInchesResultsProps) {
   if (invalid) {
     return (
       <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
@@ -52,7 +39,6 @@ export function PixelsToInchesResults({
           {result.source === 'inches' ? 'pixels = inches × PPI' : 'inches = pixels ÷ PPI'}
         </p>
       </div>
-
-</div>
+    </div>
   );
 }

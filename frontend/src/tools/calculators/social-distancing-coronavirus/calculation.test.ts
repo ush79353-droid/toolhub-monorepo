@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
-import { buildSocialDistancingNoticeSummary } from './calculation';
+import {
+  buildSocialDistancingNoticeSummary,
+  formatResultSummary,
+} from './calculation';
 import {
   ARCHIVE_NOTICE,
   RELATED_SIR_HREF,
@@ -16,8 +19,35 @@ const summary = buildSocialDistancingNoticeSummary(
 );
 assert.match(summary, /no longer available/i);
 assert.match(summary, /SIR Model/i);
-assert.doesNotMatch(summary, /live risk/i);
-assert.match(summary, /does not estimate distancing risk/i);
+assert.match(summary, /No editable distancing controls/i);
+
+assert.equal(formatResultSummary('T', null), '');
+assert.equal(formatResultSummary('T', undefined), '');
+assert.equal(
+  formatResultSummary('T', {
+    summaryText: '',
+    archiveNotice: '',
+    relatedSirHref: RELATED_SIR_HREF,
+    relatedSirLabel: 'SIR',
+  }),
+  '',
+);
+
+const withUrl = formatResultSummary(
+  'Social Distancing Calculator - Coronavirus',
+  {
+    summaryText: '',
+    archiveNotice: ARCHIVE_NOTICE,
+    relatedSirHref: RELATED_SIR_HREF,
+    relatedSirLabel: 'Infectious Disease and Epidemic Calculator (SIR Model)',
+  },
+  'https://example.com/tools/social-distancing-coronavirus',
+);
+assert.match(withUrl, /Omega Calculators/);
+assert.match(
+  withUrl,
+  /https:\/\/example\.com\/tools\/social-distancing-coronavirus$/,
+);
 
 const v = validateSocialDistancingCoronavirusInput(createDefaultInput());
 assert.equal(v.result.archiveNotice, ARCHIVE_NOTICE);

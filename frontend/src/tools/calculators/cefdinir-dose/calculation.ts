@@ -190,3 +190,59 @@ export function ageYearsEligibleForAdultRegimen(years: number): boolean {
 export function ageYearsEligibleForPediatricRegimen(years: number): boolean {
   return Number.isFinite(years) && years >= 0.5 && years <= 12;
 }
+
+const AGE_GROUP_LABELS: Record<CefdinirAgeGroup, string> = {
+  adult: 'Adults and adolescents >13 years',
+  pediatric: 'Children 6 months – 12 years old',
+};
+
+function indicationDisplayLabel(indication: CefdinirIndicationId): string {
+  const row =
+    ADULT_REGIMENS.find((r) => r.id === indication) ??
+    PEDIATRIC_REGIMENS.find((r) => r.id === indication);
+  return row?.label ?? indication;
+}
+
+/** Multi-line copy/share text matching on-screen inputs and labeled dose results. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: CefdinirDoseInput,
+  result: CefdinirDoseResult | null,
+  pageUrl?: string,
+): string {
+  if (!result || !result.dosingSentence || result.doseMgPerAdministration == null) {
+    return '';
+  }
+
+  const ageGroup = input.ageGroup as CefdinirAgeGroup;
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Patient: ${AGE_GROUP_LABELS[ageGroup]}`,
+  ];
+
+  if (ageGroup === 'pediatric') {
+    const w = parseWeightKg(input.weightKgText);
+    if (w != null && w > 0) {
+      lines.push(`Weight: ${formatDoseMg(w)} kg`);
+    }
+  }
+
+  if (input.indication) {
+    lines.push(
+      `Indication: ${indicationDisplayLabel(input.indication as CefdinirIndicationId)}`,
+    );
+  }
+
+  lines.push(`Regimen: ${result.dosingSentence}`);
+
+  if (result.renalNote.trim()) {
+    lines.push(result.renalNote);
+  }
+
+  lines.push('Not medical advice — educational reference only.');
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}

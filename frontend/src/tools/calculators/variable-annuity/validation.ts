@@ -8,6 +8,7 @@ import {
   TAX_BRACKET_CITATION,
   calculatePretaxAccumulation,
   calculateTaxableAccumulation,
+  formatResultSummary,
   formatVaMoney,
 } from './calculation';
 import type {
@@ -233,8 +234,14 @@ export function validateVariableAnnuityInput(
     formattedTotalReturn: money(pretax.totalReturn),
     formattedAnnualContribution: money(pretax.annualContribution),
     formattedTotalContribution: money(pretax.totalContribution),
-    summaryText: `The final balance of your annuity is estimated to be ${money(pretax.finalBalance)}`,
+    summaryText: '',
   };
+
+  result.summaryText = formatResultSummary(
+    'Variable Annuity Calculator',
+    input,
+    result
+  );
 
   return { isValid: true, errors: {}, result };
 }

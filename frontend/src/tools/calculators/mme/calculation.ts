@@ -94,6 +94,50 @@ export function formatMme(value: number | null | undefined): string {
   }).format(value);
 }
 
+function formatDoseForSummary(input: MmeInput): string {
+  const option = opioidOption(input.opioidId);
+  const dose = input.doseText.trim();
+  if (option.doseBasis === 'mcg_per_hr') return `${dose} mcg/hr`;
+  const unit = input.doseUnit === 'mcg' ? 'mcg' : 'mg';
+  return `${dose} ${unit}/day`;
+}
+
+/** Multi-line copy/share text matching on-screen opioid, dose, and MME result. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: MmeInput,
+  result: MmeResult | null,
+  pageUrl?: string,
+): string {
+  if (result?.mme == null || !Number.isFinite(result.mme)) return '';
+
+  const option = opioidOption(input.opioidId);
+  const factor =
+    result.conversionFactor != null
+      ? formatMme(result.conversionFactor)
+      : null;
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Opioid: ${option.label}`,
+    `Dose: ${formatDoseForSummary(input)}`,
+    `Morphine equivalents: ${formatMme(result.mme)} MME/day`,
+  ];
+
+  if (factor != null) {
+    lines.push(`CDC 2022 conversion factor: ${factor}`);
+  }
+
+  lines.push(
+    'Educational MME comparison only — not medical advice; not for opioid switching or prescribing.',
+  );
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}
+
 function unscored(headline: string, detail: string): MmeResult {
   return {
     opioidId: null,

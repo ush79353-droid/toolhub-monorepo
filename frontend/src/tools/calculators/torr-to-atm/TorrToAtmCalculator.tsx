@@ -3,8 +3,7 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { calculateTorrToAtm, formatPressure } from './calculation';
+import { calculateTorrToAtm, formatPressure, formatResultSummary } from './calculation';
 import {
   TorrToAtmForm,
   draftToInput,
@@ -20,21 +19,6 @@ import {
   type TorrToAtmResult,
 } from './types';
 import { validateTorrToAtm } from './validation';
-
-function summaryText(result: TorrToAtmResult): string {
-  return [
-    'Torr to atm Conversion',
-    'Omega Calculators',
-    '',
-    result.source === 'Torr'
-      ? `Pressure: ${formatPressure(result.torr)} Torr\nEquivalent: ${formatPressure(result.atm)} atm`
-      : `Pressure: ${formatPressure(result.atm)} atm\nEquivalent: ${formatPressure(result.torr)} Torr`,
-    '',
-    result.source === 'Torr'
-      ? `Formula:\natm = Torr / ${TORR_PER_ATMOSPHERE}`
-      : `Formula:\nTorr = atm × ${TORR_PER_ATMOSPHERE}`,
-  ].join('\n');
-}
 
 function syncDraftFromResult(
   draft: TorrToAtmDraft,
@@ -63,13 +47,6 @@ export function TorrToAtmConverter({
   const [result, setResult] = React.useState<TorrToAtmResult | null>(() =>
     calculateTorrToAtm(DEFAULT_TORR_TO_ATM_INPUT)
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback(
     (next: TorrToAtmDraft) => {
@@ -98,7 +75,9 @@ export function TorrToAtmConverter({
     [draft]
   );
 
-  const sharePayload = result ? summaryText(result) : '';
+  const pageUrl =
+    typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, result, pageUrl);
 
   return (
     <section
@@ -131,64 +110,30 @@ export function TorrToAtmConverter({
             setDraft(next);
             setErrors({});
             setResult(calculateTorrToAtm(DEFAULT_TORR_TO_ATM_INPUT));
-            setCopied(false);
-            setShared(false);
           }}
           onReset={() => {
             setDraft(inputToDraft(EMPTY_TORR_TO_ATM_INPUT));
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
         />
-        <TorrToAtmResults
-          result={result}
-          invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
+        <TorrToAtmResults result={result} invalid={Object.keys(errors).length > 0} />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
+          clearDisabled={false}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+      </div>
     </section>
   );
 }

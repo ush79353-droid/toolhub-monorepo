@@ -13,6 +13,7 @@ import {
   type VitaminDInput,
   type VitaminDResult,
 } from './types';
+import { formatResultSummary } from './calculation';
 import { validateVitaminDInput } from './validation';
 
 export function VitaminDCalculator({
@@ -29,8 +30,6 @@ export function VitaminDCalculator({
   const [result, setResult] = React.useState<VitaminDResult | null>(() =>
     validateVitaminDInput(initial).result,
   );
-  const [shared, setShared] = React.useState(false);
-
   const apply = (next: VitaminDInput) => {
     const validation = validateVitaminDInput(next);
     setInput(next);
@@ -44,7 +43,6 @@ export function VitaminDCalculator({
     setBaseline(fresh);
     setErrors({});
     setResult(validateVitaminDInput(fresh).result);
-    setShared(false);
   };
 
   const handleClear = () => {
@@ -52,7 +50,6 @@ export function VitaminDCalculator({
     setInput(fresh);
     setErrors({});
     setResult(validateVitaminDInput(fresh).result);
-    setShared(false);
   };
 
   const dirty = !inputsEqual(input, baseline);
@@ -61,7 +58,7 @@ export function VitaminDCalculator({
       ? `${window.location.origin}/tools/${metadata.slug}`
       : '/tools/' + metadata.slug;
 
-  // Clinical/nutrition privacy: share public page URL only — never age or serum.
+  const summary = formatResultSummary(metadata.title, input, result, pageUrl);
 
   return (
     <section
@@ -92,12 +89,12 @@ export function VitaminDCalculator({
 
         <VitaminDResults result={result} />
 
-                <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareTitle={metadata.title}
-          shareText="Vitamin D Calculator on Omega Calculators"
-          copyText={pageUrl}
+          copyText={summary}
+          shareText={summary}
           onReload={handleReload}
           onClear={handleClear}
           clearDisabled={!dirty}

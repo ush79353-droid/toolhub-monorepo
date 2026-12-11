@@ -6,6 +6,7 @@ import {
   ageYearsEligibleForAdultRegimen,
   ageYearsEligibleForPediatricRegimen,
   calculateCefdinirDose,
+  formatResultSummary,
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateCefdinirDoseInput } from './validation';
@@ -100,6 +101,18 @@ function assert(cond: unknown, msg: string): asserts cond {
   });
   assert(!v.errors.weightKgText, 'adult no weight required');
   assert(v.result?.doseMgPerAdministration === 300, 'adult sinusitis 300 mg');
+}
+
+{
+  const input = createDefaultInput();
+  const result = calculateCefdinirDose(input);
+  const summary = formatResultSummary('Cefdinir Dose Calculator', input, result);
+  assert(summary.startsWith('Cefdinir Dose Calculator | Omega Calculators'), 'summary title');
+  assert(summary.includes('300 mg'), 'summary dose');
+  assert(
+    formatResultSummary('Cefdinir Dose Calculator', createEmptyInput(), null) === '',
+    'empty input summary',
+  );
 }
 
 console.log('cefdinir-dose calculation.test.ts: ok');

@@ -18,21 +18,11 @@ const UNIT_LABEL: Record<TorqueUnit, string> = {
 interface NewtonMeterResultsProps {
   result: NewtonMeterResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function NewtonMeterResults({
   result,
   invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: NewtonMeterResultsProps) {
   if (invalid) {
     return (
@@ -68,7 +58,6 @@ export function NewtonMeterResults({
           Torque units only. Not joules, not newtons of force, not shaft power.
         </p>
       </div>
-
-</div>
+    </div>
   );
 }

@@ -223,3 +223,60 @@ export function calculateKatchMcardle(
   const lbmKg = boerLeanBodyMassKg(input.sex, weightKg, heightCm);
   return finishFromLbm(lbmKg, `Boer ${input.sex}`);
 }
+
+const LBM_METHOD_LABEL: Record<KatchMcardleInput['lbmMode'], string> = {
+  unknown: 'Unknown (Boer estimate)',
+  known_lbm: 'Known LBM',
+  body_fat: 'Body fat %',
+};
+
+/** Multi-line copy/share text matching form labels and result fields. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: KatchMcardleInput,
+  result: KatchMcardleResult | null,
+  pageUrl?: string,
+): string {
+  if (
+    !result ||
+    result.bmrKcalPerDay == null ||
+    !result.bmrDisplay ||
+    result.lbmKg == null
+  ) {
+    return '';
+  }
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `LBM method: ${LBM_METHOD_LABEL[input.lbmMode]}`,
+  ];
+
+  if (input.lbmMode === 'unknown') {
+    lines.push(`Sex: ${input.sex === 'male' ? 'Male' : 'Female'}`);
+    if (input.weightText.trim()) {
+      lines.push(`Weight: ${input.weightText.trim()} ${input.weightUnit}`);
+    }
+    if (input.heightText.trim()) {
+      lines.push(`Height: ${input.heightText.trim()} ${input.heightUnit}`);
+    }
+  } else if (input.lbmMode === 'body_fat') {
+    if (input.weightText.trim()) {
+      lines.push(`Weight: ${input.weightText.trim()} ${input.weightUnit}`);
+    }
+    if (input.bodyFatText.trim()) {
+      lines.push(`Body fat: ${input.bodyFatText.trim()}%`);
+    }
+  } else if (input.leanMassText.trim()) {
+    lines.push(
+      `Lean body mass: ${input.leanMassText.trim()} ${input.leanMassUnit}`,
+    );
+  }
+
+  lines.push(`Lean body mass (used): ${result.lbmDisplay} kg`);
+  lines.push(`Basal metabolic rate (BMR): ${result.bmrDisplay} kcal/day`);
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}

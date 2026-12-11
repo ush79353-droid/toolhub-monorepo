@@ -2,8 +2,10 @@ import assert from 'node:assert/strict';
 import {
   calculateAverageTenure,
   calculateSpecificTenure,
+  formatResultSummary,
   formatYmdDuration,
 } from './calculation';
+import type { TenureDraft } from './types';
 
 assert.equal(calculateAverageTenure(100, 650, 'years')?.display, '6.5');
 assert.equal(calculateAverageTenure(0, 650, 'years'), null);
@@ -24,5 +26,26 @@ assert.ok(sameDay);
 assert.equal(sameDay.display, '0 days');
 
 assert.equal(formatYmdDuration(1, 2, 3), '1 year, 2 months, 3 days');
+
+const avgDraft: TenureDraft = {
+  employeeCount: '100',
+  combinedDuration: '650',
+  combinedUnit: 'years',
+  startDate: '',
+  endDate: '',
+};
+const avgResult = calculateAverageTenure(100, 650, 'years');
+assert.ok(avgResult);
+const avgSummary = formatResultSummary('Tenure Calculator', avgDraft, {
+  average: avgResult,
+  specific: null,
+});
+assert.ok(avgSummary.startsWith('Tenure Calculator | Omega Calculators'));
+assert.match(avgSummary, /Average tenure: 6\.5 yrs/);
+
+assert.equal(
+  formatResultSummary('Tenure Calculator', avgDraft, { average: null, specific: null }),
+  '',
+);
 
 console.log('tenure/calculation.test.ts: ok');

@@ -64,3 +64,28 @@ export function isCorrectAnswer(
   const question = QUIZ_QUESTIONS.find((item) => item.id === questionId);
   return question ? question.correctAnswer === answer : false;
 }
+
+/** Multi-line copy/share text: score and labels only — not individual answer selections. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: QuizProteinCreatinineRatioResult | null,
+  pageUrl?: string,
+): string {
+  if (!result?.complete || result.score === null) {
+    return '';
+  }
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Questions answered: ${result.maxScore}/${result.maxScore}`,
+    `Result: Score ${result.formattedScore}`,
+    'Not medical advice — educational reference only.',
+  ];
+
+  const url = pageUrl?.trim();
+  if (url) {
+    lines.push(url);
+  }
+
+  return lines.join('\n');
+}

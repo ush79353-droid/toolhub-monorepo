@@ -81,11 +81,28 @@ export function calculateMcgToIu(input: McgToIuInput): McgToIuResult {
   };
 }
 
-export function shareResultText(result: McgToIuResult): string {
-  return [
-    'mcg to IU Converter | Omega Calculators',
-    result.substanceLabel,
-    `${formatMeasure(result.massMcg)} mcg ↔ ${formatMeasure(result.iu)} IU`,
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: McgToIuResult | null,
+  massUnit: MassUnit,
+  pageUrl: string,
+): string {
+  if (!result) return '';
+
+  const massDisplay = formatMeasure(fromMcg(result.massMcg, massUnit));
+  const iuDisplay = formatMeasure(result.iu);
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Substance: ${result.substanceLabel}`,
+    `Mass: ${massDisplay} ${massUnit}`,
+    `International units: ${iuDisplay} IU`,
+    `Conversion: ${massDisplay} ${massUnit} = ${iuDisplay} IU`,
     result.factorNote,
-  ].join('\n');
+  ];
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+  return lines.join('\n');
 }

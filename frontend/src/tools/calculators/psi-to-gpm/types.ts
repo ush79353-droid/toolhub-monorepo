@@ -60,6 +60,15 @@ export type PsiToGpmFieldErrors = {
   deltaP?: string;
 };
 
+/** Display units for copy/share summary (matches form selectors). */
+export interface PsiToGpmSummaryUnits {
+  inletUnit: PressureUnit;
+  outletUnit: PressureUnit;
+  lengthUnit: LengthUnit;
+  areaUnit: AreaUnit;
+  flowUnit: FlowUnit;
+}
+
 export const PRESSURE_UNIT_TO_PA: Record<PressureUnit, number> = {
   Pa: 1,
   kPa: 1000,

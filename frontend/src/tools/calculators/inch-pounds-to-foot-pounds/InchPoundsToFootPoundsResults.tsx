@@ -9,21 +9,11 @@ import {
 interface InchPoundsToFootPoundsResultsProps {
   result: InchPoundsToFootPoundsResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function InchPoundsToFootPoundsResults({
   result,
   invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: InchPoundsToFootPoundsResultsProps) {
   if (invalid) {
     return (

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {
   calculateLbsToNewtons,
+  formatResultSummary,
   newtonsToPoundsForce,
   poundsForceToNewtons,
 } from './calculation';
@@ -81,6 +82,19 @@ assertClose(newtonsToPoundsForce(1000), 1000 / NEWTONS_PER_POUND_FORCE);
     newtons: Number.NaN,
   });
   assert.equal(bad.isValid, false);
+}
+
+{
+  const r = calculateLbsToNewtons(DEFAULT_LBS_TO_NEWTONS_INPUT);
+  const summary = formatResultSummary('Lbs to Newtons', r, 'https://example.com/tools/lbs-to-newtons');
+  assert.ok(summary.startsWith('Lbs to Newtons | Omega Calculators'));
+  assert.ok(summary.includes('Input (pounds-force): 10 lbf'));
+  assert.ok(summary.includes('Conversion: 10 lbf = 44.482216152605 N'));
+  assert.ok(summary.endsWith('https://example.com/tools/lbs-to-newtons'));
+  assert.equal(
+    formatResultSummary('Lbs to Newtons', r, '   ').endsWith('Conversion: 10 lbf = 44.482216152605 N'),
+    true
+  );
 }
 
 console.log('lbs-to-newtons calculation.test.ts: ok');

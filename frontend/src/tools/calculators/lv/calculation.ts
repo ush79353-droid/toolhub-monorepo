@@ -12,7 +12,7 @@
  * Source: Lang et al. ASE chamber quantification (JASE 2015) / Devereux cube formula.
  */
 
-import type { DimensionUnit, Sex } from './types';
+import type { DimensionUnit, LvInput, LvResult, Sex } from './types';
 
 export const SOURCE_LABEL =
   'ASE recommended cube formula for linear LV mass (Devereux); Mosteller BSA when height/weight used. Educational ranges only.';
@@ -96,4 +96,46 @@ export function calculateLv(params: {
     explanation: `ASE cube LVM = 0.8×1.04×[(${params.lveddCm}+${params.ivsdCm}+${params.pwdCm})³−${params.lveddCm}³]+0.6 → ${massR} g; LVMI = ${massR}/${params.bsaM2} → ${lvmiR} g/m²; RWT = 2×${params.pwdCm}/${params.lveddCm} → ${rwtR}.`,
     disclaimer: DISCLAIMER,
   };
+}
+
+export function formatResultSummary(
+  toolTitle: string,
+  input: LvInput,
+  result: LvResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+
+  const sexLabel = input.sex === 'female' ? 'Female' : 'Male';
+  const unit = input.dimensionUnit;
+  const dim = (raw: string) => `${raw.trim()} ${unit}`;
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Sex: ${sexLabel}`,
+  ];
+
+  if (input.knowBsa === 'yes') {
+    lines.push(`Body surface area: ${input.bsaM2.trim()} m²`);
+  } else {
+    lines.push(`Height: ${input.heightCm.trim()} cm`);
+    lines.push(`Weight: ${input.weightKg.trim()} kg`);
+  }
+
+  lines.push(`LVEDD: ${dim(input.lvedd)}`);
+  lines.push(`IVSd: ${dim(input.ivsd)}`);
+  lines.push(`PWd: ${dim(input.pwd)}`);
+  lines.push(`Left ventricular mass: ${result.formattedMass} g`);
+  lines.push(`LVMI: ${result.formattedLvmi} g/m²`);
+  lines.push(`Relative wall thickness (RWT): ${result.formattedRwt}`);
+  lines.push(result.massIndexCategory);
+  lines.push(result.rwtCategory);
+  lines.push(
+    'Not medical advice — educational echocardiographic reference only.',
+  );
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

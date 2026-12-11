@@ -6,22 +6,9 @@ import { NEWTON_METERS_PER_INCH_POUND, type NmToInLbsResult } from './types';
 interface NmToInLbsResultsProps {
   result: NmToInLbsResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-export function NmToInLbsResults({
-  result,
-  invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: NmToInLbsResultsProps) {
+export function NmToInLbsResults({ result, invalid }: NmToInLbsResultsProps) {
   if (invalid) {
     return (
       <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
@@ -56,7 +43,6 @@ export function NmToInLbsResults({
           Torque (inch-pound-force). Not energy (joules) and not force (newtons alone).
         </p>
       </div>
-
-</div>
+    </div>
   );
 }

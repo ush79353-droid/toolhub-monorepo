@@ -6,21 +6,11 @@ import type { LitersToCentilitersResult } from './types';
 interface LitersToCentilitersResultsProps {
   result: LitersToCentilitersResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function LitersToCentilitersResults({
   result,
   invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: LitersToCentilitersResultsProps) {
   if (invalid) {
     return (
@@ -53,7 +43,6 @@ export function LitersToCentilitersResults({
             : 'Liters = centiliters ÷ 100'}
         </p>
       </div>
-
-</div>
+    </div>
   );
 }

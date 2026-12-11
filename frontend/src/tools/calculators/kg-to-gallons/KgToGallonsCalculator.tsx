@@ -3,8 +3,7 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { calculateKgToGallons, formatMeasure } from './calculation';
+import { calculateKgToGallons, formatMeasure, formatResultSummary } from './calculation';
 import {
   draftToInput,
   inputToDraft,
@@ -13,40 +12,12 @@ import {
 } from './KgToGallonsForm';
 import { KgToGallonsResults } from './KgToGallonsResults';
 import {
-  CATEGORY_OPTIONS,
   DEFAULT_KG_TO_GALLONS_INPUT,
   EMPTY_KG_TO_GALLONS_INPUT,
-  GALLON_STANDARD_OPTIONS,
-  MASS_UNIT_OPTIONS,
-  VOLUME_UNIT_OPTIONS,
   type KgToGallonsFieldErrors,
   type KgToGallonsResult,
 } from './types';
 import { validateKgToGallons } from './validation';
-
-function unitLabel(
-  options: readonly { value: string; label: string }[],
-  value: string
-): string {
-  return options.find((o) => o.value === value)?.label ?? value;
-}
-
-function summaryText(result: KgToGallonsResult): string {
-  return [
-    'kg to Gallons Converter',
-    'Omega Calculators',
-    '',
-    `Category: ${unitLabel(CATEGORY_OPTIONS, result.category)}`,
-    `Item: ${result.substanceName}`,
-    `Density: ${formatMeasure(result.densityKgPerL)} kg/L${
-      result.densityApproximate ? ' (approximate)' : ''
-    }`,
-    `Gallon standard: ${unitLabel(GALLON_STANDARD_OPTIONS, result.gallonStandard)}`,
-    `Weight: ${formatMeasure(result.mass)} ${unitLabel(MASS_UNIT_OPTIONS, result.massUnit)}`,
-    `Volume: ${formatMeasure(result.volume)} ${unitLabel(VOLUME_UNIT_OPTIONS, result.volumeUnit)}`,
-    `Volume (L): ${formatMeasure(result.volumeL)} L`,
-  ].join('\n');
-}
 
 function syncDraftFromResult(
   draft: KgToGallonsDraft,
@@ -77,13 +48,6 @@ export function KgToGallonsConverter({
   const [result, setResult] = React.useState<KgToGallonsResult | null>(() =>
     calculateKgToGallons(DEFAULT_KG_TO_GALLONS_INPUT)
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback(
     (next: KgToGallonsDraft) => {
@@ -120,7 +84,11 @@ export function KgToGallonsConverter({
     [draft]
   );
 
-  const sharePayload = result ? summaryText(result) : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, result, pageUrl);
 
   return (
     <section
@@ -153,57 +121,28 @@ export function KgToGallonsConverter({
             setDraft(inputToDraft(EMPTY_KG_TO_GALLONS_INPUT, { showDensity: false }));
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
         />
         <KgToGallonsResults
           result={result}
           invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+        />
+      </div>
     </section>
   );
 }

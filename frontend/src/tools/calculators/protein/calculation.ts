@@ -300,3 +300,106 @@ export function calculateProtein(input: ProteinInput): ProteinResult {
     disclaimer: DISCLAIMER,
   };
 }
+
+function formatGramsSummary(n: number): string {
+  return n.toLocaleString('en-US', {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
+}
+
+function hasCopyableProteinResult(result: ProteinResult): boolean {
+  return (
+    result.amdrRows.length > 0 ||
+    result.rdaGramsPerDay != null ||
+    result.sportBand != null
+  );
+}
+
+const SPORT_FOCUS_SUMMARY_LABEL: Record<SportFocus, string> = {
+  endurance: 'Endurance (1.2–1.4 g/kg)',
+  strength: 'Strength / power (1.6–1.7 g/kg)',
+  athletic: 'Broad athletic (1.2–2.0 g/kg)',
+};
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: ProteinInput,
+  result: ProteinResult,
+  pageUrl: string,
+): string {
+  if (!hasCopyableProteinResult(result)) {
+    return '';
+  }
+
+  const activity = activityById(input.activityId);
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    input.mode === 'sport'
+      ? 'Show protein intake: Recommendations for sport'
+      : 'Show protein intake: General recommendations',
+    `Sex: ${input.sex === 'male' ? 'Male' : 'Female'}`,
+  ];
+
+  if (input.heightText.trim()) {
+    lines.push(`Height: ${input.heightText.trim()} ${input.heightUnit}`);
+  }
+  if (input.weightText.trim()) {
+    lines.push(
+      `Current weight: ${input.weightText.trim()} ${input.weightUnit}`,
+    );
+  }
+  if (input.ageYearsText.trim()) {
+    lines.push(`Age: ${input.ageYearsText.trim()} years`);
+  }
+
+  lines.push(`Activity level: ${activity.label}`);
+
+  if (input.caloriesText.trim()) {
+    lines.push(`Calories: ${input.caloriesText.trim()} kcal/day`);
+  }
+
+  if (input.mode === 'sport') {
+    lines.push(`Training focus: ${SPORT_FOCUS_SUMMARY_LABEL[input.sportFocus]}`);
+  }
+
+  if (result.rdaGramsPerDay != null && result.rdaGPerKg != null) {
+    const kg =
+      result.weightKg != null
+        ? formatGramsSummary(result.weightKg)
+        : input.weightText.trim();
+    lines.push(
+      `IOM RDA: ${formatGramsSummary(result.rdaGramsPerDay)} g/day (${result.rdaGPerKg.toFixed(2)} g/kg × ${kg} kg)`,
+    );
+  }
+
+  if (result.sportBand) {
+    lines.push(
+      `${result.sportBand.label}: ${formatGramsSummary(result.sportBand.minGramsPerDay)}–${formatGramsSummary(result.sportBand.maxGramsPerDay)} g/day (${result.sportBand.minGPerKg}–${result.sportBand.maxGPerKg} g/kg)`,
+    );
+  }
+
+  if (result.totalKcalPerDay != null && result.tdeeSource) {
+    lines.push(
+      `Energy base: ${Math.round(result.totalKcalPerDay).toLocaleString('en-US')} kcal/day (${result.tdeeSource})`,
+    );
+  }
+
+  if (result.amdrRows.length > 0) {
+    const minRow = result.amdrRows[0];
+    const maxRow = result.amdrRows[result.amdrRows.length - 1];
+    lines.push(
+      `AMDR protein (10–35%): ${formatGramsSummary(minRow.proteinGramsPerDay)}–${formatGramsSummary(maxRow.proteinGramsPerDay)} g/day`,
+    );
+    const mid = result.amdrRows.find((r) => r.sharePercent === 20);
+    if (mid) {
+      lines.push(
+        `AMDR at 20% protein: ${formatGramsSummary(mid.proteinGramsPerDay)} g/day`,
+      );
+    }
+  }
+
+  lines.push(pageUrl);
+  return lines.join('\n');
+}

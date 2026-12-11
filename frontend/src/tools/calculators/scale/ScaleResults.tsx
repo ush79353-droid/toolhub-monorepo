@@ -6,22 +6,9 @@ import type { ScaleCalculatorResult } from './types';
 interface ScaleResultsProps {
   result: ScaleCalculatorResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-export function ScaleResults({
-  result,
-  invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: ScaleResultsProps) {
+export function ScaleResults({ result, invalid }: ScaleResultsProps) {
   if (invalid) {
     return (
       <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
@@ -65,7 +52,6 @@ export function ScaleResults({
           </p>
         </div>
       </div>
-
-</div>
+    </div>
   );
 }

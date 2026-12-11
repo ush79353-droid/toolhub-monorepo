@@ -1,9 +1,11 @@
 import {
+  formatCurrencyValue,
   getCurrencyFractionDigits,
   type SupportedCurrency,
 } from '@/tools/shared/currency';
 import {
   DAYS_PER_YEAR,
+  PERIOD_LABEL,
   WEEKS_PER_YEAR,
   type Period,
   type YoutubeMoneyResult,
@@ -73,4 +75,29 @@ export function calculateYoutubeMoney(
     formattedGrossRevenue: formatMoney(grossRevenue),
     formattedNetRevenue: formatMoney(netRevenue),
   };
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: YoutubeMoneyResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+
+  const periodSuffix = (period: Period) => PERIOD_LABEL[period].trim();
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `RPM: ${formatCurrencyValue(result.rpm, result.currency)} per 1,000 views`,
+    `Views: ${result.views.toLocaleString('en-US')} ${periodSuffix(result.viewsPeriod)}`,
+    `Gross revenue: ${formatCurrencyValue(result.grossRevenue, result.currency)} ${periodSuffix(result.grossPeriod)}`,
+    `Net revenue: ${formatCurrencyValue(result.netRevenue, result.currency)} ${periodSuffix(result.netPeriod)}`,
+  ];
+
+  if (pageUrl?.trim()) {
+    lines.push(pageUrl.trim());
+  }
+
+  return lines.join('\n');
 }

@@ -10,7 +10,10 @@
  */
 
 import { computeMaintenanceCalorie } from '../maintenance-calorie/calculation';
-import type { MaintenanceCalorieInput } from '../maintenance-calorie/types';
+import {
+  ACTIVITY_OPTIONS,
+  type MaintenanceCalorieInput,
+} from '../maintenance-calorie/types';
 import type {
   MealAllocationRow,
   MealCalorieInput,
@@ -229,4 +232,49 @@ export function calculateMealCalorieFromInput(
     disclaimer:
       'Educational meal-split guide using common percentage bands. Not personalised medical nutrition advice—adjust for hunger, training, and clinician guidance.',
   };
+}
+
+function activityLabel(activityId: MealCalorieInput['activityId']): string {
+  return ACTIVITY_OPTIONS.find((o) => o.id === activityId)?.label ?? activityId;
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: MealCalorieInput,
+  result: MealCalorieResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+
+  const lines = [`${toolTitle} | Omega Calculators`];
+
+  if (input.calculateRequiredCalories) {
+    lines.push('Mode: Calculate required calories (maintenance estimate)');
+    lines.push(`Sex: ${input.sex === 'female' ? 'Female' : 'Male'}`);
+    lines.push(`Age: ${input.ageYears.trim()} years`);
+    lines.push(
+      `Height: ${input.heightValue.trim()} ${input.heightUnit}`,
+      `Weight: ${input.weightValue.trim()} ${input.weightUnit}`,
+      `Activity: ${activityLabel(input.activityId)}`,
+      `Estimated daily total: ${result.formattedDaily} kcal`,
+    );
+  } else {
+    lines.push(`Daily calories: ${result.formattedDaily} kcal`);
+  }
+
+  lines.push(`Meals per day: ${result.mealsPerDayLabel}`);
+
+  for (const row of result.rows) {
+    lines.push(
+      `${row.label}: ${row.formattedCenter} kcal (range ${row.formattedRange})`,
+    );
+  }
+
+  lines.push(result.disclaimer);
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

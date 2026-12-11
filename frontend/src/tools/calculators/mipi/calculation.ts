@@ -11,7 +11,13 @@
  * WBC screenshot unit is ×1000/µL → multiply by 1000 for per-µL (10⁶/L) count.
  */
 
-import type { MipiInput, MipiResult, MipiRiskGroup, MipiVariant } from './types';
+import type {
+  EcogBand,
+  MipiInput,
+  MipiResult,
+  MipiRiskGroup,
+  MipiVariant,
+} from './types';
 
 export const COEF_AGE = 0.03535;
 export const COEF_ECOG = 0.6978;
@@ -122,6 +128,47 @@ export function medianOsNote(group: MipiRiskGroup, variant: MipiVariant): string
     default:
       return '';
   }
+}
+
+function ecogSummaryLabel(ecog: EcogBand): string {
+  return ecog === 'two_four' ? '2–4' : '0–1';
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: MipiInput,
+  result: MipiResult,
+  pageUrl: string,
+): string {
+  if (result.score == null || result.formattedScore === '') {
+    return '';
+  }
+
+  const scoreLabel = result.variant === 'mipi_b' ? 'MIPI-b' : 'MIPI';
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Age: ${input.ageYearsText.trim()} yrs`,
+    `ECOG: ${ecogSummaryLabel(input.ecog)}`,
+    `Serum LDH: ${input.serumLdhText.trim()} U/l`,
+    `LDH upper normal limit: ${input.ldhUlnText.trim()} U/l`,
+    `White Blood Cells: ${input.wbcThousandPerUlText.trim()} × 1000/µl`,
+  ];
+
+  if (input.knowKi67 && input.ki67PercentText.trim() !== '') {
+    lines.push(`Ki-67: ${input.ki67PercentText.trim()} %`);
+  }
+
+  lines.push(`${scoreLabel}: ${result.formattedScore}`);
+  if (result.riskGroupLabel) {
+    lines.push(`Risk group: ${result.riskGroupLabel}`);
+  }
+  if (result.medianOsNote) {
+    lines.push(result.medianOsNote);
+  }
+  lines.push(pageUrl);
+
+  return lines.join('\n');
 }
 
 export function calculateMipi(input: MipiInput): MipiResult {

@@ -12,6 +12,7 @@ import {
   type OpioidConversionResult,
   type OpioidFieldErrors,
 } from './types';
+import { formatResultSummary } from './calculation';
 import { validateOpioidConversionInput } from './validation';
 
 export function OpioidConversionCalculator({
@@ -28,8 +29,6 @@ export function OpioidConversionCalculator({
   const [result, setResult] = React.useState<OpioidConversionResult | null>(() =>
     validateOpioidConversionInput(initial).result,
   );
-  const [shared, setShared] = React.useState(false);
-
   const apply = (next: OpioidConversionInput) => {
     const validation = validateOpioidConversionInput(next);
     setInput(next);
@@ -43,7 +42,6 @@ export function OpioidConversionCalculator({
     setBaseline(fresh);
     setErrors({});
     setResult(validateOpioidConversionInput(fresh).result);
-    setShared(false);
   };
 
   const handleClear = () => {
@@ -51,7 +49,6 @@ export function OpioidConversionCalculator({
     setInput(fresh);
     setErrors({});
     setResult(validateOpioidConversionInput(fresh).result);
-    setShared(false);
   };
 
   const dirty = !inputsEqual(input, baseline);
@@ -59,6 +56,8 @@ export function OpioidConversionCalculator({
     typeof window !== 'undefined'
       ? `${window.location.origin}/tools/${metadata.slug}`
       : '/tools/' + metadata.slug;
+
+  const summary = formatResultSummary(metadata.title, input, result, pageUrl);
 
   return (
     <section
@@ -87,12 +86,12 @@ export function OpioidConversionCalculator({
           onChange={apply}
         />
 
-                <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareTitle={metadata.title}
-          shareText="Opioid Conversion Calculator on Omega Calculators"
-          copyText={pageUrl}
+          shareText={summary}
+          copyText={summary}
           onReload={handleReload}
           onClear={handleClear}
           clearDisabled={!dirty}

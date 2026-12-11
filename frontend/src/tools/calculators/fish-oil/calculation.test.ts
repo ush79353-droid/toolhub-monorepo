@@ -7,6 +7,7 @@ import {
   VERY_HIGH_TG_RX_OMEGA3_MG,
   ageGuidanceForBand,
   calculateFishOil,
+  formatResultSummary,
   specialGuidanceForRequirement,
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
@@ -111,5 +112,31 @@ describe('Fish Oil Calculator engine', () => {
     assert.deepEqual(v.errors, {});
     assert.ok(v.result);
     assert.equal(v.result?.ageGuidance, null);
+  });
+
+  it('formatResultSummary is empty until a guidance selection exists', () => {
+    const empty = validateFishOilInput(createDefaultInput()).result;
+    assert.equal(
+      formatResultSummary('Fish Oil Calculator', createDefaultInput(), empty),
+      '',
+    );
+
+    const input = {
+      ageBand: '4_6_years' as const,
+      specialRequirement: 'adult_seafood_pattern' as const,
+      dosageUnit: 'mg' as const,
+    };
+    const result = calculateFishOil(input);
+    const summary = formatResultSummary(
+      'Fish Oil Calculator',
+      input,
+      result,
+      'https://example.com/tools/fish-oil-calculator',
+    );
+    assert.match(summary, /^Fish Oil Calculator \| Omega Calculators/);
+    assert.match(summary, /Age band: 4 - 6 years/);
+    assert.match(summary, /Fish oil dosage: 250 mg/);
+    assert.match(summary, /Not medical advice/);
+    assert.match(summary, /example\.com\/tools\/fish-oil-calculator$/);
   });
 });

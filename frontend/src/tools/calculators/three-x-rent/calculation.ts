@@ -1,3 +1,4 @@
+import { formatCurrencyValue } from '@/tools/shared/currency';
 import {
   RESULT_CAP,
   type TenantLine,
@@ -5,6 +6,14 @@ import {
   type ThreeXRentResult,
 } from './types';
 import { validateThreeXRent } from './validation';
+
+function formatMultiple(value: number): string {
+  return new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(value);
+}
+
+function modeLabel(mode: ThreeXRentInput['mode']): string {
+  return mode === 'required-income' ? 'Required income' : 'Affordable rent';
+}
 
 /** Money is rounded to the nearest hundredth. Display currency does not convert it. */
 export function roundMoney(value: number): number {
@@ -157,4 +166,78 @@ export function calculateThreeXRent(input: ThreeXRentInput): ThreeXRentResult | 
     split: multiple ? 'custom' : 'single',
     tenantLines,
   };
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: ThreeXRentInput,
+  result: ThreeXRentResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+
+  const money = (value: number) => formatCurrencyValue(value, result.currency);
+  const lines = [`${toolTitle} | Omega Calculators`, `Mode: ${modeLabel(input.mode)}`];
+
+  if (input.multiplier !== null && Number.isFinite(input.multiplier)) {
+    lines.push(`Rent multiplier: ${formatMultiple(input.multiplier)}×`);
+  }
+
+  if (input.mode === 'required-income' && input.monthlyRent !== null) {
+    lines.push(`Monthly rent: ${money(input.monthlyRent)}`);
+  } else if (input.mode === 'affordable-rent') {
+    if (input.multipleTenants) {
+      const incomes = input.tenantIncomes
+        .slice(0, input.tenantCount ?? 0)
+        .map((income, index) =>
+          income !== null && Number.isFinite(income)
+            ? `Tenant ${index + 1}: ${money(income)}`
+            : null,
+        )
+        .filter((line): line is string => line !== null);
+      if (incomes.length > 0) lines.push(...incomes);
+    } else if (input.grossMonthlyIncome !== null) {
+      lines.push(`Gross monthly income before taxes: ${money(input.grossMonthlyIncome)}`);
+    }
+  }
+
+  if (input.multipleTenants && input.tenantCount !== null) {
+    lines.push(`Number of tenants: ${input.tenantCount}`);
+    if (input.mode === 'required-income' && result.split !== 'single') {
+      lines.push(`Income split: ${input.split === 'custom' ? 'Custom shares' : 'Equal shares'}`);
+    }
+  }
+
+  if (result.mode === 'required-income') {
+    if (result.requiredMonthlyIncome !== null) {
+      lines.push(`Required gross monthly income: ${money(result.requiredMonthlyIncome)}`);
+    }
+    if (result.requiredAnnualIncome !== null) {
+      lines.push(`Required gross annual income: ${money(result.requiredAnnualIncome)}`);
+    }
+  } else {
+    if (result.maximumMonthlyRent !== null) {
+      lines.push(`Maximum monthly rent: ${money(result.maximumMonthlyRent)}`);
+    }
+    if (result.maximumAnnualRent !== null) {
+      lines.push(`Maximum annual rent: ${money(result.maximumAnnualRent)}`);
+    }
+    if (result.grossMonthlyIncome !== null) {
+      lines.push(`Gross monthly income before taxes: ${money(result.grossMonthlyIncome)}`);
+    }
+  }
+
+  lines.push(`Rent-to-income: ${formatMultiple(result.rentToIncomePercent)}%`);
+
+  for (const line of result.tenantLines) {
+    lines.push(
+      `${line.label}: ${money(line.monthly)} / month, ${money(line.annual)} / year (${formatMultiple(line.sharePercent)}%)`,
+    );
+  }
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

@@ -206,3 +206,58 @@ export function buildHexToBoth(hex: string): HexToBothResult {
     nibbleSteps: getHexToBinarySteps(normalized),
   };
 }
+
+export type HexConversionSummaryArgs = {
+  decimalResult: DecimalToHexResult | null;
+  binaryResult: BinaryToHexResult | null;
+  hexResult: HexToBothResult | null;
+};
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  title: string,
+  args: HexConversionSummaryArgs,
+  pageUrl?: string
+): string {
+  const { decimalResult, binaryResult, hexResult } = args;
+  if (!decimalResult && !binaryResult && !hexResult) {
+    return '';
+  }
+
+  const lines = [`${title} | Omega Calculators`, ''];
+
+  if (decimalResult) {
+    lines.push('Decimal to hexadecimal');
+    lines.push(`Decimal number: ${decimalResult.decimal}`);
+    lines.push(`Hexadecimal: ${decimalResult.hexadecimal}`);
+    lines.push(`${decimalResult.decimal} (base 10) = ${decimalResult.hexadecimal} (base 16)`);
+    lines.push('');
+  }
+
+  if (binaryResult) {
+    lines.push('Binary to hexadecimal');
+    lines.push(`Binary number: ${binaryResult.binaryNormalized}`);
+    lines.push(`Hexadecimal: ${binaryResult.hexadecimal}`);
+    lines.push(
+      `${binaryResult.binaryNormalized} (base 2) = ${binaryResult.hexadecimal} (base 16)`
+    );
+    lines.push('');
+  }
+
+  if (hexResult) {
+    lines.push('Hexadecimal to decimal/binary');
+    lines.push(`Hexadecimal number: ${hexResult.hexadecimalNormalized}`);
+    lines.push(`Decimal: ${hexResult.decimal}`);
+    lines.push(`Binary: ${hexResult.binary}`);
+    lines.push(
+      `${hexResult.hexadecimalNormalized} (base 16) = ${hexResult.decimal} (base 10) = ${hexResult.binary} (base 2)`
+    );
+  }
+
+  const url = pageUrl?.trim();
+  if (url) {
+    lines.push('', url);
+  }
+
+  return lines.join('\n').trimEnd();
+}

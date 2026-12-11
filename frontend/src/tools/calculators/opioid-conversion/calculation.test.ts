@@ -5,6 +5,7 @@
 import {
   calculateOpioidConversion,
   convertOpioidDose,
+  formatResultSummary,
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateOpioidConversionInput } from './validation';
@@ -124,6 +125,34 @@ function approx(a: number, b: number, eps = 1e-9): boolean {
     threw = true;
   }
   assert(threw, 'fentanyl TD rejects mass unit');
+}
+
+// Copy/share summary
+{
+  const input = {
+    ...createDefaultInput(),
+    doses: { ...createDefaultInput().doses, morphine_oral: '30' },
+  };
+  const r = calculateOpioidConversion(input);
+  assert(
+    formatResultSummary('Opioid Conversion Calculator', createDefaultInput(), null) === '',
+    'null result → empty summary',
+  );
+  const blankResult = calculateOpioidConversion(createDefaultInput());
+  assert(
+    formatResultSummary('Opioid Conversion Calculator', createDefaultInput(), blankResult) ===
+      '',
+    'no active source → empty summary',
+  );
+  const summary = formatResultSummary(
+    'Opioid Conversion Calculator',
+    input,
+    r,
+    'https://example.com/tools/opioid-conversion',
+  );
+  assert(summary.startsWith('Opioid Conversion Calculator | Omega Calculators'), 'summary header');
+  assert(summary.includes('Source dose: 30 mg Morphine (oral)'), 'source line');
+  assert(summary.includes('Not medical advice'), 'disclaimer');
 }
 
 console.log('opioid-conversion calculation.test.ts: ok');

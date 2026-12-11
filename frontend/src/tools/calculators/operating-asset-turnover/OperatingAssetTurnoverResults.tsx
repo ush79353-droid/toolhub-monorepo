@@ -7,22 +7,12 @@ interface OperatingAssetTurnoverResultsProps {
   result: OperatingAssetTurnoverResult | null;
   invalid: boolean;
   incomplete: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function OperatingAssetTurnoverResults({
   result,
   invalid,
   incomplete,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: OperatingAssetTurnoverResultsProps) {
   if (invalid) {
     return (
@@ -51,7 +41,6 @@ export function OperatingAssetTurnoverResults({
             : 'Turnover is how many times sales cover the operating asset base in the period.'}{' '}
         {CURRENCY_DENOMINATION_NOTE}
       </p>
-
-</div>
+    </div>
   );
 }

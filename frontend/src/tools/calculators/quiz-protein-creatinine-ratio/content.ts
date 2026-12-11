@@ -22,7 +22,7 @@ export const QUIZ_PCR_FAQS: readonly FAQItem[] = [
   {
     question: 'Does Share send my answers?',
     answer:
-      'No. Share/copy uses only the public quiz page URL so selections stay out of share payloads, URLs, and logs.',
+      'Copy and share include your score summary and the quiz page link, not which answer you picked on each question.',
   },
   {
     question: 'Is this medical advice?',

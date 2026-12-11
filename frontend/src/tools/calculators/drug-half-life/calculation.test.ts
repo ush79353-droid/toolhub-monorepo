@@ -5,6 +5,7 @@
 import {
   calculateDrugHalfLife,
   concentrationFraction,
+  formatResultSummary,
   massToMg,
   mgToMass,
   minutesToTime,
@@ -125,6 +126,28 @@ function approx(a: number, b: number, eps = 1e-9): boolean {
   const viaPow2 = a0 * Math.pow(2, -t / tHalf);
   assert(approx(viaHalf, viaPow2), '0.5^(t/t½) ≡ 2^(-t/t½)');
   assert(approx(viaHalf, 8), 'three half-lives → 12.5% of 64 = 8');
+}
+
+// Copy/share summary
+{
+  const input = {
+    halfLifeText: '60',
+    halfLifeUnit: 'min' as const,
+    dosageText: '100',
+    dosageUnit: 'mg' as const,
+  };
+  const r = calculateDrugHalfLife(input);
+  const summary = formatResultSummary('Drug Half-Life Calculator', input, r, 'https://example.com/tools/drug-half-life');
+  assert(summary.startsWith('Drug Half-Life Calculator | Omega Calculators'), 'summary title');
+  assert(summary.includes('Half-life (t½): 60 min'), 'summary half-life');
+  assert(summary.includes('Initial dosage (A₀): 100 mg'), 'summary dosage');
+  assert(summary.includes('Cycle 2'), 'summary cycle row');
+  assert(summary.includes('Educational estimate only — not medical advice.'), 'summary disclaimer');
+  assert(formatResultSummary('Drug Half-Life Calculator', createDefaultInput(), r) !== '', 'valid result');
+  assert(
+    formatResultSummary('Drug Half-Life Calculator', createDefaultInput(), calculateDrugHalfLife(createDefaultInput())) === '',
+    'empty cycles → empty summary',
+  );
 }
 
 console.log('drug-half-life calculation.test.ts: ok');

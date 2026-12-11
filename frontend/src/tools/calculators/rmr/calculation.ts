@@ -131,3 +131,32 @@ export function calculateRmr(input: RmrInput): RmrResult {
     disclaimer: DISCLAIMER,
   };
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: RmrInput,
+  result: RmrResult | null,
+  pageUrl?: string,
+): string {
+  if (!result || result.rmrKcalPerDay == null || result.rmrDisplay === '') {
+    return '';
+  }
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Sex: ${input.sex === 'female' ? 'Female' : 'Male'}`,
+    `Age: ${input.ageYearsText.trim()} years`,
+    `Height: ${input.heightText.trim()} ${input.heightUnit}`,
+    `Weight: ${input.weightText.trim()} ${input.weightUnit}`,
+    `Resting metabolic rate: ${result.rmrDisplay} kcal/day`,
+    `Equation: ${result.equationLabel}`,
+  ];
+
+  const url = pageUrl?.trim();
+  if (url) {
+    lines.push(url);
+  }
+
+  return lines.join('\n');
+}

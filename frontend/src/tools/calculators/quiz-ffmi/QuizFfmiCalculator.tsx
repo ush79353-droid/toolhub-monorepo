@@ -11,6 +11,7 @@ import {
   type QuizFfmiInput,
   type QuizFfmiResult,
 } from './types';
+import { formatResultSummary } from './calculation';
 import { validateQuizFfmiInput } from './validation';
 
 export function QuizFfmiCalculator({
@@ -25,8 +26,6 @@ export function QuizFfmiCalculator({
   const [result, setResult] = React.useState<QuizFfmiResult>(() =>
     validateQuizFfmiInput(defaults).result,
   );
-  const [shared, setShared] = React.useState(false);
-
   const dirty = hasQuizChanges(input);
 
   const apply = (next: QuizFfmiInput) => {
@@ -38,21 +37,23 @@ export function QuizFfmiCalculator({
     const fresh = createDefaultInput();
     setInput(fresh);
     setResult(validateQuizFfmiInput(fresh).result);
-    setShared(false);
   };
 
   const handleClear = () => {
     const fresh = createEmptyInput();
     setInput(fresh);
     setResult(validateQuizFfmiInput(fresh).result);
-    setShared(false);
   };
 
-  // Educational privacy: share public page URL only — never quiz answers.
   const pageUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}/tools/${metadata.slug}`
       : '/tools/' + metadata.slug;
+
+  const summary = React.useMemo(
+    () => formatResultSummary(metadata.title, result, pageUrl),
+    [metadata.title, pageUrl, result],
+  );
 
   return (
     <section
@@ -77,12 +78,12 @@ export function QuizFfmiCalculator({
       <div className="space-y-4 p-4 sm:p-5">
         <QuizFfmiForm input={input} result={result} onChange={apply} />
 
-                <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareTitle={metadata.title}
-          shareText={metadata.title}
-          copyText={pageUrl}
+          shareText={summary}
+          copyText={summary}
           onReload={handleReload}
           onClear={handleClear}
           clearDisabled={!dirty}

@@ -165,6 +165,33 @@ function otherUnitsFromInches(inches: number): readonly OtherUnitRow[] {
   ];
 }
 
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: InchesToFractionResult | null,
+  pageUrl: string
+): string {
+  if (!result) return '';
+
+  const unitWord = Math.abs(result.roundedInches) === 1 ? 'inch' : 'inches';
+  const exactOrRounded = result.isApproximate
+    ? `Rounded to ${formatDecimal(result.roundedInches)} in (nearest 1/${result.precision})`
+    : `Exact at 1/${result.precision}`;
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Distance: ${formatDecimal(result.inches)} in`,
+    `Precision: 1/${result.precision} inch`,
+    `Fraction: ${result.fractionLabel} ${unitWord}`,
+    `Decimal: ${formatDecimal(result.inches)} in · ${exactOrRounded}`,
+  ];
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}
+
 export function calculateInchesToFraction(
   input: InchesToFractionInput
 ): InchesToFractionResult {

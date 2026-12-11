@@ -1,4 +1,5 @@
 import {
+  DENSITY_UNIT_OPTIONS,
   MG_PER_ML_PER_DENSITY_UNIT,
   WATER_DENSITY_MG_PER_ML,
   type DensityUnit,
@@ -127,4 +128,56 @@ export function calculateMgToMl(input: MgToMlInput): MgToMlResult {
     otherMassUnits: otherMassUnits(massMg),
     otherVolumeUnits: otherVolumeUnits(volumeMl),
   };
+}
+
+function densityUnitLabel(unit: DensityUnit): string {
+  return DENSITY_UNIT_OPTIONS.find((row) => row.value === unit)?.label ?? unit;
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: MgToMlInput,
+  result: MgToMlResult | null,
+  pageUrl?: string
+): string {
+  if (!result) return '';
+
+  const lines = [`${toolTitle} | Omega Calculators`];
+
+  if (result.mode === 'medication') {
+    lines.push('Mode: Medication concentration');
+    if (input.concentrationFormat === 'mgPerMl' && input.concentrationMgPerMl != null) {
+      lines.push(`Concentration: ${formatMeasure(input.concentrationMgPerMl)} mg/mL`);
+    } else if (
+      input.labelMassMg != null &&
+      input.labelVolumeMl != null &&
+      input.labelVolumeMl > 0
+    ) {
+      lines.push(
+        `Label strength: ${formatMeasure(input.labelMassMg)} mg per ${formatMeasure(input.labelVolumeMl)} mL`
+      );
+    }
+  } else {
+    lines.push('Mode: Density-based conversion');
+    if (input.substance === 'water') {
+      lines.push('Substance: Water (approx. 1 g/mL)');
+    } else if (input.densityValue != null && input.densityValue > 0) {
+      lines.push(
+        `Density: ${formatMeasure(input.densityValue)} ${densityUnitLabel(input.densityUnit)}`
+      );
+    }
+  }
+
+  lines.push(`Mass: ${formatMeasure(result.massMg)} mg`);
+  lines.push(`Volume: ${formatMeasure(result.volumeMl)} mL`);
+  lines.push(
+    `Result: ${formatMeasure(result.massMg)} mg = ${formatMeasure(result.volumeMl)} mL`
+  );
+  lines.push(result.factorLabel);
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

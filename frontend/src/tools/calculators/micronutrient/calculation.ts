@@ -157,3 +157,51 @@ export function calculateMicronutrient(input: MicronutrientInput): Micronutrient
     disclaimer: DISCLAIMER,
   };
 }
+
+function summaryKindLabel(kind: RecommendationKind | null): string {
+  if (kind === 'rda') return 'RDA';
+  if (kind === 'ai') return 'AI';
+  if (kind === 'cdrr') return 'CDRR';
+  return 'Recommendation';
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: MicronutrientInput,
+  result: MicronutrientResult,
+  pageUrl: string,
+): string {
+  if (result.recommendationAmount == null) {
+    return '';
+  }
+
+  const sexLabel = input.sex === 'male' ? 'Male' : 'Female';
+  const ageUnitLabel = input.ageUnit === 'years' ? 'years' : 'months';
+  const kind = summaryKindLabel(result.recommendationKind);
+  let recLine = `${kind}: ${result.recommendationDisplay}`;
+  if (result.unit) recLine += ` ${result.unit}`;
+  recLine += ' / day';
+  if (result.populationLabel) {
+    recLine += ` (${result.populationLabel})`;
+  }
+
+  let ulLine = 'Tolerable Upper Intake Level (UL): ';
+  if (result.ulAmount != null) {
+    ulLine += result.ulDisplay;
+    if (result.unit) ulLine += ` ${result.unit}`;
+    ulLine += ' / day';
+  } else {
+    ulLine += result.ulDisplay || 'Not established';
+  }
+
+  return [
+    `${toolTitle} | Omega Calculators`,
+    `Element: ${result.elementLabel}`,
+    `Sex: ${sexLabel}`,
+    `Age: ${input.ageText.trim()} ${ageUnitLabel}`,
+    recLine,
+    ulLine,
+    pageUrl,
+  ].join('\n');
+}

@@ -29,21 +29,11 @@ function speedUnitLabel(unit: SpeedUnit): string {
 interface TorqueToHpResultsProps {
   result: TorqueToHpResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function TorqueToHpResults({
   result,
   invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: TorqueToHpResultsProps) {
   if (invalid) {
     return (

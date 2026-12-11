@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
-import { calculateGabapentinDosage, parseAgeYears } from './calculation';
+import {
+  calculateGabapentinDosage,
+  formatResultSummary,
+  parseAgeYears,
+} from './calculation';
 import { createEmptyInput } from './types';
 
 function run() {
@@ -57,6 +61,22 @@ function run() {
   });
   assert.equal(anxiety.scope, 'off_label_informational');
   assert.equal(anxiety.doseLines.length, 0);
+
+  assert.equal(
+    formatResultSummary('Gabapentin Dosage Calculator', createEmptyInput(), empty),
+    '',
+  );
+
+  const phnInput = { indication: 'phn' as const, ageYearsText: '55' };
+  const phnSummary = formatResultSummary(
+    'Gabapentin Dosage Calculator',
+    phnInput,
+    phn,
+    'https://example.com/tools/gabapentin-dosage',
+  );
+  assert.ok(phnSummary.startsWith('Gabapentin Dosage Calculator | Omega Calculators'));
+  assert.match(phnSummary, /Indication: Postherpetic neuralgia/);
+  assert.match(phnSummary, /Not medical advice/);
 
   console.log('gabapentin-dosage calculation.test.ts: ok');
 }

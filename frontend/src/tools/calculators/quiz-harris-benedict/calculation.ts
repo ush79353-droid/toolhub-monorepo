@@ -99,3 +99,25 @@ export function sexSpecificBeeDiffer(
   );
   return male !== female;
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar (score only — not per-answer). */
+export function formatResultSummary(
+  toolTitle: string,
+  result: QuizHarrisBenedictResult,
+  pageUrl?: string,
+): string {
+  if (!result.complete || result.score === null) return '';
+
+  const lines: string[] = [
+    `${toolTitle} | Omega Calculators`,
+    `Quiz: Harris–Benedict BMR (${result.maxScore} questions)`,
+    `Questions answered: ${result.maxScore}/${result.maxScore}`,
+    `Your score: ${result.formattedScore}`,
+    'Not medical advice — educational reference only.',
+  ];
+
+  const url = (pageUrl ?? '').trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}

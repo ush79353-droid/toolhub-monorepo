@@ -4,7 +4,7 @@
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
-import { formatMeasure } from './calculation';
+import { formatMeasure, formatResultSummary } from './calculation';
 import {
   MmollToMgdlForm,
   draftToInput,
@@ -108,6 +108,13 @@ export function MmollToMgdlCalculator({
   };
 
   const dirty = !draftsEqual(draft, baseline);
+  const invalid = Object.keys(errors).length > 0;
+  const pageUrl =
+    typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`;
+  const summary =
+    invalid || !result
+      ? ''
+      : formatResultSummary(metadata.title, draftToInput(draft), result, pageUrl);
 
   return (
     <section
@@ -131,7 +138,7 @@ export function MmollToMgdlCalculator({
 
         <MmollToMgdlResults
           result={result}
-          invalid={Object.keys(errors).length > 0}
+          invalid={invalid}
           isEmbed={isEmbed}
           onReload={handleReload}
           onClear={handleClear}
@@ -140,8 +147,10 @@ export function MmollToMgdlCalculator({
 
         <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareUrl={pageUrl}
           shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={handleReload}
           onClear={handleClear}
           clearDisabled={false}

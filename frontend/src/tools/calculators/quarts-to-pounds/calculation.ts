@@ -1,8 +1,12 @@
 import { CUSTOM_INGREDIENT_ID, findIngredient } from './ingredients';
 import {
+  DENSITY_UNIT_OPTIONS,
   G_PER_ML_PER_DENSITY_UNIT,
   GRAMS_PER_MASS_UNIT,
+  MASS_UNIT_OPTIONS,
   ML_PER_VOLUME_UNIT,
+  QUART_STANDARD_OPTIONS,
+  VOLUME_UNIT_OPTIONS,
   type DensityUnit,
   type MassUnit,
   type OtherUnitRow,
@@ -10,6 +14,13 @@ import {
   type QuartsToPoundsResult,
   type VolumeUnit,
 } from './types';
+
+function unitLabel(
+  options: readonly { value: string; label: string }[],
+  value: string
+): string {
+  return options.find((o) => o.value === value)?.label ?? value;
+}
 
 /** Readable measure display without ugly trailing zeros. */
 export function formatMeasure(value: number): string {
@@ -127,4 +138,56 @@ export function calculateQuartsToPounds(input: QuartsToPoundsInput): QuartsToPou
     otherVolumeUnits: otherVolumeUnits(volumeMl),
     otherMassUnits: otherMassUnits(massG),
   };
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: QuartsToPoundsInput,
+  result: QuartsToPoundsResult | null,
+  pageUrl: string
+): string {
+  if (
+    !result ||
+    !Number.isFinite(result.volume) ||
+    !Number.isFinite(result.mass) ||
+    !Number.isFinite(result.densityGPerMl)
+  ) {
+    return '';
+  }
+
+  const volLabel = unitLabel(VOLUME_UNIT_OPTIONS, result.volumeUnit);
+  const massLabel = unitLabel(MASS_UNIT_OPTIONS, result.massUnit);
+  const standardLabel = unitLabel(QUART_STANDARD_OPTIONS, result.quartStandard);
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Ingredient: ${result.ingredientName}`,
+    `Quart standard: ${standardLabel}`,
+  ];
+
+  if (input.source === 'volume' && input.volume != null && Number.isFinite(input.volume)) {
+    lines.push(`Volume: ${formatMeasure(input.volume)} ${volLabel}`);
+  } else if (input.source === 'mass' && input.mass != null && Number.isFinite(input.mass)) {
+    lines.push(`Mass: ${formatMeasure(input.mass)} ${massLabel}`);
+  }
+
+  if (input.densityValue != null && Number.isFinite(input.densityValue)) {
+    const densityUnit =
+      DENSITY_UNIT_OPTIONS.find((o) => o.value === input.densityUnit)?.label ??
+      input.densityUnit;
+    lines.push(
+      `Density: ${formatMeasure(input.densityValue)} ${densityUnit}${
+        result.densityApproximate ? ' (approx.)' : ''
+      }`
+    );
+  }
+
+  lines.push(
+    `Conversion: ${formatMeasure(result.volume)} ${volLabel} ≈ ${formatMeasure(result.mass)} ${massLabel}`
+  );
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+  return lines.join('\n');
 }

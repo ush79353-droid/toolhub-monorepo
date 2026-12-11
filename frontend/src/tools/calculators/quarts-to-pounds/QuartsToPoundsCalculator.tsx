@@ -3,8 +3,11 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { calculateQuartsToPounds, formatMeasure } from './calculation';
+import {
+  calculateQuartsToPounds,
+  formatMeasure,
+  formatResultSummary,
+} from './calculation';
 import {
   draftToInput,
   inputToDraft,
@@ -15,34 +18,10 @@ import { QuartsToPoundsResults } from './QuartsToPoundsResults';
 import {
   DEFAULT_QUARTS_TO_POUNDS_INPUT,
   EMPTY_QUARTS_TO_POUNDS_INPUT,
-  MASS_UNIT_OPTIONS,
-  QUART_STANDARD_OPTIONS,
-  VOLUME_UNIT_OPTIONS,
   type QuartsToPoundsFieldErrors,
   type QuartsToPoundsResult,
 } from './types';
 import { validateQuartsToPounds } from './validation';
-
-function unitLabel(
-  options: readonly { value: string; label: string }[],
-  value: string
-): string {
-  return options.find((o) => o.value === value)?.label ?? value;
-}
-
-function summaryText(result: QuartsToPoundsResult): string {
-  return [
-    'Quarts to Pounds Conversion | Omega Calculators',
-    `Ingredient: ${result.ingredientName}`,
-    `Density: ${formatMeasure(result.densityGPerMl)} kg/L${
-      result.densityApproximate ? ' (approximate assumption)' : ''
-    }`,
-    `Quart standard: ${unitLabel(QUART_STANDARD_OPTIONS, result.quartStandard)}`,
-    `Volume: ${formatMeasure(result.volume)} ${unitLabel(VOLUME_UNIT_OPTIONS, result.volumeUnit)}`,
-    `Mass: ≈ ${formatMeasure(result.mass)} ${unitLabel(MASS_UNIT_OPTIONS, result.massUnit)}`,
-    `Mass (kg): ${formatMeasure(result.massG / 1000)} kg`,
-  ].join('\n');
-}
 
 function syncDraftFromResult(
   draft: QuartsToPoundsDraft,
@@ -73,13 +52,6 @@ export function QuartsToPoundsConverter({
   const [result, setResult] = React.useState<QuartsToPoundsResult | null>(() =>
     calculateQuartsToPounds(DEFAULT_QUARTS_TO_POUNDS_INPUT)
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback(
     (next: QuartsToPoundsDraft) => {
@@ -115,7 +87,9 @@ export function QuartsToPoundsConverter({
     [draft]
   );
 
-  const sharePayload = result ? summaryText(result) : '';
+  const pageUrl =
+    typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, draftToInput(draft), result, pageUrl);
 
   return (
     <section
@@ -148,57 +122,25 @@ export function QuartsToPoundsConverter({
             setDraft(inputToDraft(EMPTY_QUARTS_TO_POUNDS_INPUT, { showDensity: false }));
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
         />
-        <QuartsToPoundsResults
-          result={result}
-          invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
+        <QuartsToPoundsResults result={result} invalid={Object.keys(errors).length > 0} />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
+          clearDisabled={false}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+      </div>
     </section>
   );
 }

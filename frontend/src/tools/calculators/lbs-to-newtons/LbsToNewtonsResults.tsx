@@ -6,21 +6,11 @@ import { NEWTONS_PER_POUND_FORCE, type LbsToNewtonsResult } from './types';
 interface LbsToNewtonsResultsProps {
   result: LbsToNewtonsResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function LbsToNewtonsResults({
   result,
   invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: LbsToNewtonsResultsProps) {
   if (invalid) {
     return (

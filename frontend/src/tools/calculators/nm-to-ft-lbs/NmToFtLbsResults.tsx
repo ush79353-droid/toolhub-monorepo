@@ -6,22 +6,9 @@ import { NEWTON_METERS_PER_FOOT_POUND, type NmToFtLbsResult } from './types';
 interface NmToFtLbsResultsProps {
   result: NmToFtLbsResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-export function NmToFtLbsResults({
-  result,
-  invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: NmToFtLbsResultsProps) {
+export function NmToFtLbsResults({ result, invalid }: NmToFtLbsResultsProps) {
   if (invalid) {
     return (
       <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
@@ -56,7 +43,6 @@ export function NmToFtLbsResults({
           Torque (foot-pound-force). Not energy (joules) and not force (newtons alone).
         </p>
       </div>
-
-</div>
+    </div>
   );
 }

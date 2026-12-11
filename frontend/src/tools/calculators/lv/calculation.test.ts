@@ -5,6 +5,7 @@
 import {
   aseLvMassG,
   calculateLv,
+  formatResultSummary,
   mostellerBsaM2,
   relativeWallThickness,
   toCm,
@@ -64,6 +65,14 @@ assert(Math.abs(mostellerBsaM2(170, 70) - Math.sqrt((170 * 70) / 3600)) < 1e-12,
     weightKg: '70',
   });
   assert(v.isValid && v.result, 'Mosteller path');
+}
+
+{
+  assert(formatResultSummary('LV Calculator', createExampleInput(), null) === '', 'empty');
+  const v = validateLvInput(createExampleInput());
+  const s = formatResultSummary('LV Calculator', createExampleInput(), v.result);
+  assert(s.startsWith('LV Calculator | Omega Calculators'), 'summary title');
+  assert(s.includes('Left ventricular mass:'), 'summary mass');
 }
 
 console.log('lv calculation.test.ts: ok');

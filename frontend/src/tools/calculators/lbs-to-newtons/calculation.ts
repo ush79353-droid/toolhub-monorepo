@@ -32,3 +32,29 @@ export function calculateLbsToNewtons(input: LbsToNewtonsInput): LbsToNewtonsRes
     newtons,
   };
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  title: string,
+  result: LbsToNewtonsResult,
+  pageUrl?: string
+): string {
+  const lines = [`${title} | Omega Calculators`];
+
+  if (result.source === 'lbf') {
+    lines.push(`Input (pounds-force): ${formatForce(result.lbf)} lbf`);
+  } else {
+    lines.push(`Input (newtons): ${formatForce(result.newtons)} N`);
+  }
+
+  lines.push(`Pounds-force: ${formatForce(result.lbf)} lbf`);
+  lines.push(`Newtons: ${formatForce(result.newtons)} N`);
+  lines.push(
+    `Conversion: ${formatForce(result.lbf)} lbf = ${formatForce(result.newtons)} N`
+  );
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}

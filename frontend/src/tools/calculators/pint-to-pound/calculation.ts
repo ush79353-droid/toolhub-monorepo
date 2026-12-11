@@ -2,7 +2,10 @@ import { CUSTOM_INGREDIENT_ID, findIngredient } from './ingredients';
 import {
   G_PER_ML_PER_DENSITY_UNIT,
   GRAMS_PER_MASS_UNIT,
+  MASS_UNIT_OPTIONS,
   ML_PER_VOLUME_UNIT,
+  PINT_STANDARD_OPTIONS,
+  VOLUME_UNIT_OPTIONS,
   type DensityUnit,
   type MassUnit,
   type OtherUnitRow,
@@ -10,6 +13,13 @@ import {
   type PintToPoundResult,
   type VolumeUnit,
 } from './types';
+
+function unitLabel(
+  options: readonly { value: string; label: string }[],
+  value: string
+): string {
+  return options.find((o) => o.value === value)?.label ?? value;
+}
 
 /** Readable measure display without ugly trailing zeros. */
 export function formatMeasure(value: number): string {
@@ -126,4 +136,42 @@ export function calculatePintToPound(input: PintToPoundInput): PintToPoundResult
     otherVolumeUnits: otherVolumeUnits(volumeMl),
     otherMassUnits: otherMassUnits(massG),
   };
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: PintToPoundResult | null,
+  pageUrl: string
+): string {
+  if (!result) return '';
+
+  const volLabel = unitLabel(VOLUME_UNIT_OPTIONS, result.volumeUnit);
+  const massLabel = unitLabel(MASS_UNIT_OPTIONS, result.massUnit);
+  const standardLabel = unitLabel(PINT_STANDARD_OPTIONS, result.pintStandard);
+  const densitySuffix = result.densityApproximate ? ' (approx.)' : '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Ingredient: ${result.ingredientName}`,
+    `Density: ${formatMeasure(result.densityGPerMl)} g/mL${densitySuffix}`,
+    `Pint standard: ${standardLabel}`,
+  ];
+
+  if (result.source === 'volume') {
+    lines.push(`Volume: ${formatMeasure(result.volume)} ${volLabel}`);
+    lines.push(`Mass: ≈ ${formatMeasure(result.mass)} ${massLabel}`);
+  } else {
+    lines.push(`Mass: ${formatMeasure(result.mass)} ${massLabel}`);
+    lines.push(`Volume: ≈ ${formatMeasure(result.volume)} ${volLabel}`);
+  }
+
+  lines.push(
+    `Result: ${formatMeasure(result.volume)} ${volLabel} ≈ ${formatMeasure(result.mass)} ${massLabel}`
+  );
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

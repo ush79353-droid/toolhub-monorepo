@@ -1,4 +1,4 @@
-import { calculateRoas } from './calculation';
+import { calculateRoas, formatResultSummary } from './calculation';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -19,5 +19,11 @@ const zeroRev = calculateRoas(10_000, 0, 'PKR');
 assert(zeroRev, 'zero revenue ok');
 assert(zeroRev.roasPercent === 0, 'roas 0');
 assert(zeroRev.adOnlyRoiPercent === -100, 'roi -100');
+
+assert(formatResultSummary('ROAS Calculator', null) === '', 'null result → empty summary');
+const summary = formatResultSummary('ROAS Calculator', example, 'https://example.com/tools/roas-calculator');
+assert(summary.includes('ROAS Calculator | Omega Calculators'), 'summary title');
+assert(summary.includes('400%'), 'summary roas');
+assert(summary.endsWith('https://example.com/tools/roas-calculator'), 'summary url');
 
 console.log('roas calculation.test.ts: ok');

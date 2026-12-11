@@ -3,7 +3,7 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
+import { formatResultSummary } from './calculation';
 import { BenadrylDosageForm } from './BenadrylDosageForm';
 import { BenadrylDosageResults } from './BenadrylDosageResults';
 import {
@@ -38,8 +38,6 @@ export function BenadrylDosageCalculator({
   const [result, setResult] = React.useState<BenadrylDosageResult | null>(() =>
     validateBenadrylDosageInput(initial).result,
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
 
   const apply = (next: BenadrylDosageInput) => {
     const validation = validateBenadrylDosageInput(next);
@@ -54,8 +52,6 @@ export function BenadrylDosageCalculator({
     setBaseline(fresh);
     setErrors({});
     setResult(validateBenadrylDosageInput(fresh).result);
-    setCopied(false);
-    setShared(false);
   };
 
   const handleClear = () => {
@@ -63,29 +59,15 @@ export function BenadrylDosageCalculator({
     setInput(fresh);
     setErrors({});
     setResult(validateBenadrylDosageInput(fresh).result);
-    setCopied(false);
-    setShared(false);
   };
 
   const dirty = !inputsEqual(input, baseline);
 
-  // Medical privacy: share only the public page URL — never age or dose payload.
   const pageUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}/tools/${metadata.slug}`
       : '/tools/' + metadata.slug;
-  const shareText = [
-    'Benadryl Dosage Calculator — Omega Calculators',
-    'Label-based educational dosing reference (not medical advice).',
-    pageUrl,
-  ].join('\n');
-
-  const handleCopy = async () => {
-    if (await copyTextToClipboard(shareText)) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    }
-  };
+  const summary = formatResultSummary(metadata.title, input, result, pageUrl);
 
   return (
     <section
@@ -110,12 +92,12 @@ export function BenadrylDosageCalculator({
         <BenadrylDosageForm input={input} errors={errors} onChange={apply} />
         <BenadrylDosageResults result={result} />
 
-                <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareTitle={metadata.title}
-          shareText="Benadryl Dosage Calculator — Omega Calculators (educational label reference)."
-          copyText={pageUrl}
+          copyText={summary}
+          shareText={summary}
           onReload={handleReload}
           onClear={handleClear}
           clearDisabled={!dirty}

@@ -2,9 +2,10 @@ import assert from 'node:assert/strict';
 import {
   calculateBirthControlCost,
   durationToDays,
+  formatResultSummary,
   usageToPerDay,
 } from './calculation';
-import { CYCLE_DAYS, DAYS_PER_YEAR } from './types';
+import { CYCLE_DAYS, createDefaultInput, DAYS_PER_YEAR } from './types';
 
 // Screenshot fixture: Pill · 20 PKR / 28-day cycle · 1 year · no condoms → 260.89
 {
@@ -109,6 +110,36 @@ import { CYCLE_DAYS, DAYS_PER_YEAR } from './types';
     currency: 'USD',
   });
   assert.equal(result.total, 600);
+}
+
+// formatResultSummary — defaults pill fixture
+{
+  const input = createDefaultInput();
+  const horizonDays = durationToDays(1, 'years');
+  const result = calculateBirthControlCost({
+    sex: 'female',
+    femaleMethod: 'pill',
+    maleMethod: 'condoms',
+    costPerCycle: 20,
+    longActingPrice: 0,
+    longevityDays: 1,
+    procedureCost: 0,
+    buyCondoms: false,
+    amountInPackage: 1,
+    usagePerDay: 0,
+    pricePerPackage: 0,
+    horizonDays,
+    currency: 'PKR',
+  });
+  const summary = formatResultSummary(
+    'Birth Control Calculator',
+    input,
+    result,
+    'https://example.com/tools/birth-control-calculator',
+  );
+  assert.ok(summary.startsWith('Birth Control Calculator | Omega Calculators'));
+  assert.ok(summary.includes('You will spend: PKR 260.89'));
+  assert.equal(formatResultSummary('Birth Control Calculator', input, null), '');
 }
 
 console.log('birth-control calculation.test.ts: ok');

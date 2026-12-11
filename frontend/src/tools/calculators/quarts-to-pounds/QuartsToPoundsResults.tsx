@@ -11,11 +11,6 @@ import {
 interface QuartsToPoundsResultsProps {
   result: QuartsToPoundsResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 function unitLabel(
@@ -25,15 +20,7 @@ function unitLabel(
   return options.find((o) => o.value === value)?.label ?? value;
 }
 
-export function QuartsToPoundsResults({
-  result,
-  invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: QuartsToPoundsResultsProps) {
+export function QuartsToPoundsResults({ result, invalid }: QuartsToPoundsResultsProps) {
   if (invalid) {
     return (
       <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
@@ -76,7 +63,6 @@ export function QuartsToPoundsResults({
             : 'Volume = mass ÷ density (canonical g and mL).'}
         </p>
       </div>
-
-</div>
+    </div>
   );
 }

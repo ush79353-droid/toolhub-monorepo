@@ -3,31 +3,20 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { calculateMlToCups, formatVolume } from './calculation';
+import {
+  calculateMlToCups,
+  formatResultSummary,
+  formatVolume,
+} from './calculation';
 import { MlToCupsForm, draftToInput, inputToDraft, type MlToCupsDraft } from './MlToCupsForm';
 import { MlToCupsResults } from './MlToCupsResults';
 import {
-  CUP_STANDARD_OPTIONS,
   DEFAULT_ML_TO_CUPS_INPUT,
   EMPTY_ML_TO_CUPS_INPUT,
   type MlToCupsFieldErrors,
   type MlToCupsResult,
 } from './types';
 import { validateMlToCups } from './validation';
-
-function summaryText(result: MlToCupsResult): string {
-  const standard =
-    CUP_STANDARD_OPTIONS.find((o) => o.value === result.cupStandard)?.label ??
-    result.cupStandard;
-  const lines = [
-    'mL to Cups Converter | Omega Calculators',
-    `Milliliters: ${formatVolume(result.ml)} mL`,
-    `Cup standard: ${standard}`,
-    `Cups: ${formatVolume(result.cups)}`,
-  ];
-  return lines.join('\n');
-}
 
 function syncDraftFromResult(draft: MlToCupsDraft, result: MlToCupsResult): MlToCupsDraft {
   if (draft.source === 'ml') {
@@ -57,13 +46,6 @@ export function MlToCupsConverter({
   const [result, setResult] = React.useState<MlToCupsResult | null>(() =>
     calculateMlToCups(DEFAULT_ML_TO_CUPS_INPUT)
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback(
     (next: MlToCupsDraft) => {
@@ -93,7 +75,13 @@ export function MlToCupsConverter({
     [draft]
   );
 
-  const sharePayload = result ? summaryText(result) : '';
+  const invalid = Object.keys(errors).length > 0;
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary =
+    invalid || !result ? '' : formatResultSummary(metadata.title, result, pageUrl);
 
   return (
     <section
@@ -125,57 +113,25 @@ export function MlToCupsConverter({
             setDraft(inputToDraft(EMPTY_ML_TO_CUPS_INPUT));
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
         />
-        <MlToCupsResults
-          result={result}
-          invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
+        <MlToCupsResults result={result} invalid={invalid} />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
+          clearDisabled={false}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+      </div>
     </section>
   );
 }

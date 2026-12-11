@@ -3,8 +3,7 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { calculateTorqueToHp, formatPowerNumber } from './calculation';
+import { calculateTorqueToHp, formatPowerNumber, formatResultSummary } from './calculation';
 import {
   TorqueToHpForm,
   draftToInput,
@@ -20,21 +19,6 @@ import {
   type TorqueToHpResult,
 } from './types';
 import { validateTorqueToHp } from './validation';
-
-function summaryText(result: TorqueToHpResult): string {
-  const hpLabel = result.hpUnit === 'PS' ? 'PS (metric)' : 'hp (mechanical)';
-  return [
-    'Torque to HP Calculator',
-    'Omega Calculators',
-    '',
-    `Torque: ${formatPowerNumber(result.torqueDisplay)} (${formatPowerNumber(result.torqueNm)} N·m)`,
-    `Speed: ${formatPowerNumber(result.speedDisplay)} (${formatPowerNumber(result.angularSpeedRadS)} rad/s)`,
-    `Power: ${formatPowerNumber(result.powerDisplay)} ${result.powerUnit} (${formatPowerNumber(result.powerW)} W)`,
-    `Horsepower: ${formatPowerNumber(result.horsepowerDisplay)} ${hpLabel}`,
-    '',
-    'Formula: Power = Torque × Angular Velocity',
-  ].join('\n');
-}
 
 function syncDraftFromResult(
   draft: TorqueToHpDraft,
@@ -83,13 +67,6 @@ export function TorqueToHpCalculator({
   const [result, setResult] = React.useState<TorqueToHpResult | null>(() =>
     calculateTorqueToHp(DEFAULT_TORQUE_TO_HP_INPUT)
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback((next: TorqueToHpDraft) => {
     const parsed = draftToInput(next);
@@ -105,7 +82,11 @@ export function TorqueToHpCalculator({
     setDraft(syncDraftFromResult(next, nextResult));
   }, []);
 
-  const sharePayload = result ? summaryText(result) : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? `${window.location.origin}/tools/${metadata.slug}`
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, result, pageUrl);
 
   return (
     <section
@@ -136,57 +117,32 @@ export function TorqueToHpCalculator({
             setDraft(inputToDraft(EMPTY_TORQUE_TO_HP_INPUT));
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
         />
         <TorqueToHpResults
           result={result}
           invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={
+            typeof window !== 'undefined'
+              ? window.location.href
+              : `/tools/${metadata.slug}`
+          }
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+        />
+      </div>
     </section>
   );
 }

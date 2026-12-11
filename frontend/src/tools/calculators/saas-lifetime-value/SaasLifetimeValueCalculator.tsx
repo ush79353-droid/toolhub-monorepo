@@ -3,14 +3,13 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { convertDraftMoneyFields } from '@/tools/shared/convert-currency';
 import { CURRENCY_CONVERSION_UNAVAILABLE_NOTE } from '@/tools/shared/currency-rates';
 import {
   useCurrencyRates,
   useCurrencyRatesStatus,
 } from '@/tools/shared/CurrencyRatesProvider';
-import { formatCurrencyValue, type SupportedCurrency } from '@/tools/shared/currency';
+import type { SupportedCurrency } from '@/tools/shared/currency';
 import {
   draftToInput,
   emptyDraft,
@@ -18,7 +17,7 @@ import {
   type SaasLifetimeValueDraft,
 } from './SaasLifetimeValueForm';
 import { SaasLifetimeValueResults } from './SaasLifetimeValueResults';
-import { calculateSaasLifetimeValue } from './calculation';
+import { calculateSaasLifetimeValue, formatResultSummary } from './calculation';
 import type { SaasLifetimeValueFieldErrors, SaasLifetimeValueResult } from './types';
 import { validateSaasLifetimeValue } from './validation';
 
@@ -26,24 +25,6 @@ const MONEY_FIELDS = ['arpa', 'recurringRevenue', 'accountExpansion'] as const;
 
 const CURRENCY_CONVERSION_NOTE =
   'Changing currency converts ARPA, recurring revenue, expansion, and LTV using stored exchange rates. Gross margin %, churn %, and account counts stay the same.';
-
-function summaryText(metadataTitle: string, result: SaasLifetimeValueResult, currencyNote: string): string {
-  const money = (value: number) => formatCurrencyValue(value, result.currency);
-  return [
-    `${metadataTitle} | Omega Calculators`,
-    `Currency: ${result.currency}`,
-    `ARPA: ${money(result.arpa)}${result.derivedFromRevenue ? ' (derived)' : ''}`,
-    `Gross margin: ${result.grossMarginPercent}%`,
-    `Churn: ${result.churnPercent}%`,
-    `Account expansion: ${money(result.accountExpansion)}`,
-    `Customer LTV: ${
-      result.customerLifetimeValue === null
-        ? 'No finite estimate'
-        : money(result.customerLifetimeValue)
-    }`,
-    currencyNote,
-  ].join('\n');
-}
 
 export function SaasLifetimeValueCalculator({
   metadata,
@@ -58,14 +39,7 @@ export function SaasLifetimeValueCalculator({
   const [errors, setErrors] = React.useState<SaasLifetimeValueFieldErrors>({});
   const [result, setResult] = React.useState<SaasLifetimeValueResult | null>(null);
   const [incomplete, setIncomplete] = React.useState(true);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
   const [conversionError, setConversionError] = React.useState<string | null>(null);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const currencyNote = ratesStatus.available
     ? CURRENCY_CONVERSION_NOTE
@@ -111,12 +85,15 @@ export function SaasLifetimeValueCalculator({
     setErrors({});
     setResult(null);
     setIncomplete(true);
-    setCopied(false);
-    setShared(false);
     setConversionError(null);
   };
 
-  const sharePayload = result ? summaryText(metadata.title, result, currencyNote) : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const input = draftToInput(draft);
+  const summary = formatResultSummary(metadata.title, input, result, pageUrl);
   const hasFieldErrors = Object.keys(errors).length > 0;
 
   return (
@@ -160,52 +137,21 @@ export function SaasLifetimeValueCalculator({
           result={result}
           invalid={hasFieldErrors}
           incomplete={incomplete}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result || result.customerLifetimeValue === null) return;
-            void copyTextToClipboard(summaryText(metadata.title, result, currencyNote)).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!result || result.customerLifetimeValue === null || typeof navigator.share !== 'function') {
-              return;
-            }
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`,
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={resetAll}
+          clearDisabled={false}
+        />
+      </div>
     </section>
   );
 }

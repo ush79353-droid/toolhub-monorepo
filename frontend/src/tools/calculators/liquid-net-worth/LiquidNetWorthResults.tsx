@@ -7,22 +7,12 @@ interface LiquidNetWorthResultsProps {
   result: LiquidNetWorthResult | null;
   invalid: boolean;
   incomplete: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function LiquidNetWorthResults({
   result,
   invalid,
   incomplete,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: LiquidNetWorthResultsProps) {
   if (invalid) {
     return (
@@ -51,7 +41,6 @@ export function LiquidNetWorthResults({
             : 'Positive liquid net worth means liquid assets exceed liabilities.'}{' '}
         {CURRENCY_DENOMINATION_NOTE}
       </p>
-
-</div>
+    </div>
   );
 }

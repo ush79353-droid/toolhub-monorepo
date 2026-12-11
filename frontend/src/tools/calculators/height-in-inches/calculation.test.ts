@@ -3,6 +3,7 @@ import {
   calculateHeightInInches,
   centimetersFromInches,
   formatLength,
+  formatResultSummary,
   inchesFromCentimeters,
   inchesFromMeters,
   metersFromInches,
@@ -183,6 +184,20 @@ assert.equal(metersFromInches(1), 0.0254);
     meters: null,
   });
   assert.equal(bad.isValid, false);
+}
+
+{
+  const result = calculateHeightInInches(DEFAULT_HEIGHT_IN_INCHES_INPUT);
+  const summary = formatResultSummary(
+    'Height in Inches Calculator',
+    DEFAULT_HEIGHT_IN_INCHES_INPUT,
+    result,
+    'https://example.com/tools/height-in-inches'
+  );
+  assert.equal(summary.split('\n')[0], 'Height in Inches Calculator | Omega Calculators');
+  assert.match(summary, /Input: 2 ft 4 in/);
+  assert.match(summary, /Total inches: 28 in/);
+  assert.equal(formatResultSummary('Title', null, null, ''), '');
 }
 
 console.log('height-in-inches calculation.test.ts: ok');

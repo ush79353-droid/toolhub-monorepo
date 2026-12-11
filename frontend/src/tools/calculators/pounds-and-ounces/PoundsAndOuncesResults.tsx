@@ -8,11 +8,6 @@ interface PoundsAndOuncesResultsProps {
   addResult: AdditionResult | null;
   equivInvalid: boolean;
   addInvalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function PoundsAndOuncesResults({
@@ -20,11 +15,6 @@ export function PoundsAndOuncesResults({
   addResult,
   equivInvalid,
   addInvalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: PoundsAndOuncesResultsProps) {
   if (!equivResult && !addResult && !equivInvalid && !addInvalid) {
     return (

@@ -68,3 +68,32 @@ export function calculateMcgToMg(input: McgToMgInput): McgToMgResult {
     otherUnits: otherUnitsFromMcg(mcg),
   };
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: McgToMgResult | null,
+  pageUrl: string
+): string {
+  if (!result) return '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Conversion: 1 mg = ${MICROGRAMS_PER_MILLIGRAM} mcg`,
+  ];
+
+  if (result.source === 'mcg') {
+    lines.push(`Micrograms: ${formatMass(result.mcg)} mcg`);
+    lines.push(`Milligrams: ${formatMass(result.mg)} mg`);
+  } else {
+    lines.push(`Milligrams: ${formatMass(result.mg)} mg`);
+    lines.push(`Micrograms: ${formatMass(result.mcg)} mcg`);
+  }
+
+  lines.push(`Result: ${formatMass(result.mcg)} mcg = ${formatMass(result.mg)} mg`);
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}

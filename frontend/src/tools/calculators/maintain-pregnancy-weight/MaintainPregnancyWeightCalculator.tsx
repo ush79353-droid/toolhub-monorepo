@@ -3,7 +3,7 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
+import { formatResultSummary } from './calculation';
 import { MaintainPregnancyWeightForm } from './MaintainPregnancyWeightForm';
 import { MaintainPregnancyWeightResults } from './MaintainPregnancyWeightResults';
 import {
@@ -28,13 +28,6 @@ export function MaintainPregnancyWeightCalculator({
   const [input, setInput] = React.useState<MaintainPregnancyWeightInput>(() => initial);
   const [errors, setErrors] = React.useState<MaintainPregnancyWeightFieldErrors>({});
   const [result, setResult] = React.useState<MaintainPregnancyWeightResult | null>(null);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const apply = (next: MaintainPregnancyWeightInput) => {
     const v = validateMaintainPregnancyWeightInput(next);
@@ -51,30 +44,11 @@ export function MaintainPregnancyWeightCalculator({
     setResult(null);
   };
 
-  const dirty = !inputsEqual(input, baseline);
   const pageUrl =
-    typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug;
-
-  const handleCopy = async () => {
-    if (await copyTextToClipboard(`${metadata.title}\n\n${pageUrl}`)) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    }
-  };
-
-  const handleShare = async () => {
-    if (canShare) {
-      try {
-        await navigator.share({ title: metadata.title, url: pageUrl });
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2000);
-        return;
-      } catch {
-        // fall through
-      }
-    }
-    await handleCopy();
-  };
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, input, result, pageUrl);
 
   return (
     <section
@@ -102,10 +76,12 @@ export function MaintainPregnancyWeightCalculator({
         />
         <MaintainPregnancyWeightResults result={result} />
 
-                <CalculatorActionsBar
-          toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
-          shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={handleReload}
           onClear={handleReload}
           clearDisabled={inputsEqual(input, baseline)}

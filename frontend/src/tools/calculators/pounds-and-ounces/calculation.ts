@@ -2,6 +2,7 @@ import {
   GRAMS_PER_METRIC_UNIT,
   GRAMS_PER_OUNCE,
   GRAMS_PER_POUND,
+  METRIC_UNIT_OPTIONS,
   OUNCES_PER_POUND,
   OUNCES_PER_STONE,
   POUNDS_PER_STONE,
@@ -156,6 +157,89 @@ export function calculateAddition(input: AdditionInput): AdditionResult {
 
 export function formatMixed(mixed: MixedWeight): string {
   return `${formatMeasure(mixed.pounds)} lb ${formatMeasure(mixed.ounces)} oz`;
+}
+
+function metricUnitLabel(unit: MetricUnit): string {
+  return METRIC_UNIT_OPTIONS.find((o) => o.value === unit)?.label ?? unit;
+}
+
+function formatEquivalenceInputLine(input: EquivalenceInput): string | null {
+  switch (input.source) {
+    case 'pounds':
+      return input.pounds != null
+        ? `Pounds: ${formatMeasure(input.pounds)} lb`
+        : null;
+    case 'ounces':
+      return input.ounces != null
+        ? `Ounces: ${formatMeasure(input.ounces)} oz`
+        : null;
+    case 'mixed':
+      if (input.mixedPounds == null && input.mixedOunces == null) return null;
+      return `Mixed: ${formatMeasure(input.mixedPounds ?? 0)} lb ${formatMeasure(input.mixedOunces ?? 0)} oz`;
+    case 'metric':
+      return input.metric != null
+        ? `Metric: ${formatMeasure(input.metric)} ${metricUnitLabel(input.metricUnit)}`
+        : null;
+    case 'stones':
+      return input.stones != null
+        ? `Stones: ${formatMeasure(input.stones)} st`
+        : null;
+  }
+}
+
+function formatAdditionRows(input: AdditionInput): string[] {
+  const lines: string[] = [];
+  let index = 0;
+  for (const row of input.rows) {
+    if (row.pounds == null && row.ounces == null) continue;
+    index += 1;
+    const lb = formatMeasure(row.pounds ?? 0);
+    const oz = formatMeasure(row.ounces ?? 0);
+    lines.push(`  Measurement ${index}: ${lb} lb ${oz} oz`);
+  }
+  return lines;
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  equivInput: EquivalenceInput | null,
+  equivResult: EquivalenceResult | null,
+  addInput: AdditionInput | null,
+  addResult: AdditionResult | null,
+  pageUrl: string,
+): string {
+  if (!equivResult && !addResult) {
+    return '';
+  }
+
+  const lines: string[] = [`${toolTitle} | Omega Calculators`];
+
+  if (equivResult && equivInput) {
+    const inputLine = formatEquivalenceInputLine(equivInput);
+    if (inputLine) lines.push(inputLine);
+    lines.push(
+      `${formatMeasure(equivResult.decimalPounds)} lb = ${formatMeasure(equivResult.totalOuncesDisplay)} oz`,
+      `Mixed: ${formatMixed(equivResult.mixed)} · ${formatMeasure(equivResult.grams)} g · ${formatMeasure(equivResult.stones)} st`,
+    );
+  }
+
+  if (addResult && addInput) {
+    const rowLines = formatAdditionRows(addInput);
+    if (rowLines.length > 0) {
+      lines.push(`Addition (${addResult.rowCount} measurement${addResult.rowCount === 1 ? '' : 's'}):`);
+      lines.push(...rowLines);
+    }
+    lines.push(
+      `Total: ${formatMeasure(addResult.mixed.pounds)} lb ${formatMeasure(addResult.mixed.ounces)} oz`,
+      `${formatMeasure(addResult.totalOunces)} oz total · ${formatMeasure(addResult.decimalPounds)} lb decimal`,
+    );
+  }
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }
 
 /** Self-check constants used by educational content. */

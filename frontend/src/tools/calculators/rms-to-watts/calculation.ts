@@ -123,30 +123,49 @@ export function computeAdvanced(
   }
 }
 
-export function shareWaveformText(rms: number, peak: number): string {
+export function shareWaveformText(rms: number, peak: number, toolTitle = 'RMS to Watts Converter'): string {
   return [
-    'RMS to Watts Converter | Omega Calculators',
-    '',
+    `${toolTitle} | Omega Calculators`,
     'Mode: sinusoidal power waveform (RMS ↔ peak)',
     `RMS: ${formatWatts(rms)} W`,
     `Peak: ${formatWatts(peak)} W`,
-    '',
     'Assumption: P_peak = P_RMS × √2 for a sinusoidal power waveform.',
     'Not a universal amplifier RMS↔peak rating conversion.',
-    '',
-    'Calculated with Omega Calculators',
   ].join('\n');
 }
 
-export function shareAdvancedText(mode: AdvancedMode, result: AdvancedResult): string {
+export function shareAdvancedText(
+  mode: AdvancedMode,
+  result: AdvancedResult,
+  toolTitle = 'RMS to Watts Converter',
+): string {
   return [
-    'RMS to Watts Converter | Omega Calculators',
-    '',
+    `${toolTitle} | Omega Calculators`,
     `Mode: electrical power (${mode})`,
     ...result.lines,
-    '',
     ...result.assumptions,
-    '',
-    'Calculated with Omega Calculators',
   ].join('\n');
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  options: {
+    rms: number | null;
+    peak: number | null;
+    advancedMode: AdvancedMode;
+    advancedResult: AdvancedResult | null;
+    pageUrl?: string;
+  },
+): string {
+  const { rms, peak, advancedMode, advancedResult, pageUrl } = options;
+  let body = '';
+  if (rms != null && peak != null) {
+    body = shareWaveformText(rms, peak, toolTitle);
+  } else if (advancedResult != null) {
+    body = shareAdvancedText(advancedMode, advancedResult, toolTitle);
+  }
+  if (!body) return '';
+  const url = pageUrl?.trim();
+  return url ? `${body}\n${url}` : body;
 }

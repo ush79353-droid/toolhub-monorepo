@@ -1,5 +1,11 @@
 import assert from 'node:assert/strict';
-import { calculateMcgToMg, formatMass, mcgToMg, mgToMcg } from './calculation';
+import {
+  calculateMcgToMg,
+  formatMass,
+  formatResultSummary,
+  mcgToMg,
+  mgToMcg,
+} from './calculation';
 import {
   DEFAULT_MCG_TO_MG_INPUT,
   MICROGRAMS_PER_MILLIGRAM,
@@ -98,6 +104,18 @@ for (const [mcg, mg] of cases) {
   const neg = validateMcgToMg({ source: 'mcg', mcg: -1, mg: null });
   assert.equal(neg.isValid, false);
   assert.ok(neg.errors.mcg);
+}
+
+{
+  assert.equal(formatResultSummary('mcg to mg Converter', null, 'https://example.com/tools/mcg-to-mg'), '');
+  const summary = formatResultSummary(
+    'mcg to mg Converter',
+    calculateMcgToMg(DEFAULT_MCG_TO_MG_INPUT),
+    'https://example.com/tools/mcg-to-mg'
+  );
+  assert.ok(summary.startsWith('mcg to mg Converter | Omega Calculators'));
+  assert.ok(summary.includes('Micrograms: 250 mcg'));
+  assert.ok(summary.includes('Result: 250 mcg = 0.25 mg'));
 }
 
 console.log('mcg-to-mg calculation.test.ts: ok');

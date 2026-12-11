@@ -11,6 +11,7 @@ import {
   type QuizProteinCreatinineRatioInput,
   type QuizProteinCreatinineRatioResult,
 } from './types';
+import { formatResultSummary } from './calculation';
 import { validateQuizProteinCreatinineRatioInput } from './validation';
 
 export function QuizProteinCreatinineRatioCalculator({
@@ -27,8 +28,6 @@ export function QuizProteinCreatinineRatioCalculator({
   const [result, setResult] = React.useState<QuizProteinCreatinineRatioResult>(
     () => validateQuizProteinCreatinineRatioInput(defaults).result,
   );
-  const [shared, setShared] = React.useState(false);
-
   const dirty = hasQuizChanges(input);
 
   const apply = (next: QuizProteinCreatinineRatioInput) => {
@@ -40,21 +39,20 @@ export function QuizProteinCreatinineRatioCalculator({
     const fresh = createDefaultInput();
     setInput(fresh);
     setResult(validateQuizProteinCreatinineRatioInput(fresh).result);
-    setShared(false);
   };
 
   const handleClear = () => {
     const fresh = createEmptyInput();
     setInput(fresh);
     setResult(validateQuizProteinCreatinineRatioInput(fresh).result);
-    setShared(false);
   };
 
-  // Educational privacy: share public page URL only — never quiz answers.
   const pageUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}/tools/${metadata.slug}`
-      : '/tools/' + metadata.slug;
+      : `/tools/${metadata.slug}`;
+
+  const summary = formatResultSummary(metadata.title, result, pageUrl);
 
   return (
     <section
@@ -83,12 +81,12 @@ export function QuizProteinCreatinineRatioCalculator({
           onChange={apply}
         />
 
-                <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareTitle={metadata.title}
-          shareText={metadata.title}
-          copyText={pageUrl}
+          shareText={summary}
+          copyText={summary}
           onReload={handleReload}
           onClear={handleClear}
           clearDisabled={!dirty}

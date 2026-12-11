@@ -68,3 +68,34 @@ export function calculateLitersToCentiliters(
     otherUnits: otherUnitsFromLiters(liters),
   };
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: LitersToCentilitersResult | null,
+  pageUrl: string
+): string {
+  if (!result) return '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Conversion: 1 L = ${CENTILITERS_PER_LITER} cL`,
+  ];
+
+  if (result.source === 'liters') {
+    lines.push(`Liters: ${formatVolume(result.liters)} L`);
+    lines.push(`Centiliters: ${formatVolume(result.centiliters)} cL`);
+  } else {
+    lines.push(`Centiliters: ${formatVolume(result.centiliters)} cL`);
+    lines.push(`Liters: ${formatVolume(result.liters)} L`);
+  }
+
+  lines.push(
+    `Result: ${formatVolume(result.liters)} L = ${formatVolume(result.centiliters)} cL`
+  );
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}

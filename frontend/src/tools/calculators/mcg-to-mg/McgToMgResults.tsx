@@ -6,22 +6,9 @@ import type { McgToMgResult } from './types';
 interface McgToMgResultsProps {
   result: McgToMgResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-export function McgToMgResults({
-  result,
-  invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: McgToMgResultsProps) {
+export function McgToMgResults({ result, invalid }: McgToMgResultsProps) {
   if (invalid) {
     return (
       <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
@@ -51,7 +38,6 @@ export function McgToMgResults({
           {result.source === 'mcg' ? 'mg = mcg ÷ 1000' : 'mcg = mg × 1000'}
         </p>
       </div>
-
-</div>
+    </div>
   );
 }

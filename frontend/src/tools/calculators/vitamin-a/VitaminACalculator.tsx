@@ -1,11 +1,9 @@
 'use client';
 
 import * as React from 'react';
-import { Share2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
+import { formatResultSummary } from './calculation';
 import { VitaminAForm } from './VitaminAForm';
 import { VitaminAResults } from './VitaminAResults';
 import {
@@ -32,12 +30,6 @@ export function VitaminACalculator({
   const [result, setResult] = React.useState<VitaminAResult | null>(() =>
     validateVitaminA(initial).result
   );
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const apply = (next: VitaminAInput) => {
     const v = validateVitaminA(next);
@@ -52,7 +44,6 @@ export function VitaminACalculator({
     setBaseline(fresh);
     setErrors({});
     setResult(validateVitaminA(fresh).result);
-    setShared(false);
   };
 
   const clear = () => {
@@ -60,38 +51,18 @@ export function VitaminACalculator({
     setInput(fresh);
     setErrors({});
     setResult(validateVitaminA(fresh).result);
-    setShared(false);
   };
 
-  const dirty = !inputsEqual(input, baseline);
   const pageUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}/tools/${metadata.slug}`
       : '/tools/' + metadata.slug;
 
-  // Nutrition privacy: share public page URL only — never intakes or demographics.
-  const handleShare = async () => {
-    if (canShare) {
-      try {
-        await navigator.share({
-          title: metadata.title,
-          text: 'Vitamin A Calculator | Omega Calculators',
-          url: pageUrl,
-        });
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2000);
-        return;
-      } catch {
-        /* fall through */
-      }
-    }
-    if (await copyTextToClipboard(pageUrl)) {
-      setShared(true);
-      window.setTimeout(() => setShared(false), 2000);
-    }
-  };
-
   const invalid = Object.keys(errors).length > 0;
+  const summary =
+    result && !invalid
+      ? formatResultSummary(metadata.title, input, result, pageUrl)
+      : '';
 
   return (
     <section
@@ -122,6 +93,8 @@ export function VitaminACalculator({
           toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
           shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
           shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}
+          copyText={summary}
+          shareText={summary}
           onReload={reload}
           onClear={reload}
           clearDisabled={inputsEqual(input, baseline)}

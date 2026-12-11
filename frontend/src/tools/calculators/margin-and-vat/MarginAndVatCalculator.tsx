@@ -16,6 +16,7 @@ import {
   type MarginVatInput,
   type MarginVatResult,
 } from './types';
+import { formatResultSummary } from './calculation';
 import { validateMarginVatInput } from './validation';
 
 const FX_NOTE =
@@ -99,6 +100,10 @@ export function MarginAndVatCalculator({
     input.grossPrice === defaults.grossPrice &&
     input.profit === defaults.profit;
 
+  const pageUrl =
+    typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, result, pageUrl);
+
   return (
     <section
       aria-label={`${metadata.title} calculator panel`}
@@ -118,8 +123,10 @@ export function MarginAndVatCalculator({
         <MarginAndVatForm input={input} errors={errors} onChange={apply} />
         <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`}
+          shareUrl={pageUrl}
           shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={handleReload}
           onClear={handleReload}
           clearDisabled={isDefault}

@@ -78,6 +78,64 @@ export function nearestSieve(um: number): ReverseLookupResult {
   };
 }
 
+function wireUnitLabel(unit: WireDiameterUnit): string {
+  if (unit === 'um') return 'µm';
+  if (unit === 'in') return 'in';
+  return 'mm';
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: MeshToMicronInput,
+  result: MeshToMicronResult | null,
+  pageUrl: string,
+): string {
+  if (!result || !Number.isFinite(result.openingUm)) return '';
+
+  const lines = [`${toolTitle} | Omega Calculators`];
+
+  if (result.mode === 'standard') {
+    const sieve = lookupSieve(input.sieveDesignation);
+    lines.push('Mode: Standard sieve (ASTM E11)');
+    lines.push(`Mesh / sieve size: ${sieve?.label ?? input.sieveDesignation}`);
+    lines.push(`Nominal opening: ${formatLength(result.openingUm)} µm`);
+    lines.push(`Equivalent: ${formatLength(result.equivalents.mm)} mm`);
+    lines.push(`Standard: ${result.standard}`);
+  } else if (result.mode === 'reverse') {
+    lines.push('Mode: Micron → nearest sieve');
+    if (input.reverseUm !== null && Number.isFinite(input.reverseUm)) {
+      lines.push(`Opening in micrometers: ${formatLength(input.reverseUm)} µm`);
+    }
+    lines.push(`Nearest standard sieve: ${formatLength(result.openingUm)} µm`);
+    if (result.sieveLabel) lines.push(`Sieve: ${result.sieveLabel}`);
+    if (result.reverse && !result.reverse.exact) {
+      lines.push(`Δ from entered value: ${formatLength(result.reverse.differenceUm)} µm`);
+    }
+    lines.push(`Standard: ${result.standard}`);
+  } else {
+    lines.push('Mode: Custom woven mesh');
+    if (input.meshCount !== null && Number.isFinite(input.meshCount)) {
+      lines.push(`Mesh count: ${formatLength(input.meshCount)} /in`);
+    }
+    if (input.wireDiameter !== null && Number.isFinite(input.wireDiameter)) {
+      lines.push(
+        `Wire diameter: ${formatLength(input.wireDiameter)} ${wireUnitLabel(input.wireUnit)}`,
+      );
+    }
+    lines.push(`Calculated opening: ${formatLength(result.openingUm)} µm`);
+    lines.push(`Equivalent: ${formatLength(result.equivalents.mm)} mm`);
+    if (result.pitchMm !== null) {
+      lines.push(`Pitch: ${formatLength(result.pitchMm)} mm`);
+    }
+    lines.push(`Standard: ${result.standard}`);
+  }
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+  return lines.join('\n');
+}
+
 export function calculateMeshToMicron(input: MeshToMicronInput): MeshToMicronResult {
   if (input.mode === 'standard') {
     const sieve = lookupSieve(input.sieveDesignation)!;

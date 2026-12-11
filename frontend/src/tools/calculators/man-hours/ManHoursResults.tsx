@@ -4,22 +4,12 @@ interface ManHoursResultsProps {
   hasResult: boolean;
   incomplete: boolean;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function ManHoursResults({
   hasResult,
   incomplete,
   invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: ManHoursResultsProps) {
   if (invalid) {
     return (

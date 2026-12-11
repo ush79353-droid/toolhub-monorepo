@@ -7,7 +7,7 @@ import {
   formatZuluLabel,
   isDaylightSaving,
   parseClockTime,
-  shareResultText,
+  formatResultSummary,
 } from './calculation';
 import { parseTimeField } from './validation';
 
@@ -179,19 +179,16 @@ assert.equal(isDaylightSaving(utc('2026-07-15T12:00:00Z'), 'America/New_York'), 
 assert.equal(isDaylightSaving(utc('2026-07-15T12:00:00Z'), 'America/Phoenix'), false);
 
 {
-  const share = shareResultText({
-    dateLabel: 'January 15, 2026',
-    country: 'United States',
-    iana: 'America/New_York',
-    zulu: '12:00 UTC',
-    local: '07:00 EST',
-    offset: 'UTC−05:00',
-    dst: 'Inactive',
+  const ny = convertFromZulu('2026-01-15', '12:00', 'America/New_York');
+  const share = formatResultSummary('Zulu Time Converter', ny, {
+    hourCycle: 'h24',
+    countryName: 'United States',
   });
-  assert.match(share, /Zulu Time Converter/);
+  assert.match(share, /Zulu Time Converter \| Omega Calculators/);
   assert.match(share, /America\/New_York/);
-  assert.match(share, /12:00 UTC/);
-  assert.match(share, /Inactive/);
+  assert.match(share, /12:00Z UTC = 07:00/);
+  assert.match(share, /Daylight saving time: Inactive/);
+  assert.equal(formatResultSummary('Zulu Time Converter', null), '');
 }
 
 console.log('zulu-time calculation.test.ts: ok');

@@ -12,6 +12,7 @@ import {
   type TylenolOverdoseInput,
   type TylenolOverdoseResult,
 } from './types';
+import { formatResultSummary } from './calculation';
 import { validateTylenolOverdoseInput } from './validation';
 
 export function TylenolOverdoseCalculator({
@@ -28,8 +29,6 @@ export function TylenolOverdoseCalculator({
   const [result, setResult] = React.useState<TylenolOverdoseResult | null>(() =>
     validateTylenolOverdoseInput(initial).result,
   );
-  const [shared, setShared] = React.useState(false);
-
   const apply = (next: TylenolOverdoseInput) => {
     const validation = validateTylenolOverdoseInput(next);
     setInput(next);
@@ -43,7 +42,6 @@ export function TylenolOverdoseCalculator({
     setBaseline(fresh);
     setErrors({});
     setResult(validateTylenolOverdoseInput(fresh).result);
-    setShared(false);
   };
 
   const handleClear = () => {
@@ -51,7 +49,6 @@ export function TylenolOverdoseCalculator({
     setInput(fresh);
     setErrors({});
     setResult(validateTylenolOverdoseInput(fresh).result);
-    setShared(false);
   };
 
   const dirty = !inputsEqual(input, baseline);
@@ -59,8 +56,7 @@ export function TylenolOverdoseCalculator({
     typeof window !== 'undefined'
       ? `${window.location.origin}/tools/${metadata.slug}`
       : '/tools/' + metadata.slug;
-
-  // Medical privacy: share public page URL only — never serialize clinical inputs.
+  const summary = formatResultSummary(metadata.title, input, result, pageUrl);
 
   return (
     <section
@@ -92,12 +88,12 @@ export function TylenolOverdoseCalculator({
           onChange={apply}
         />
 
-                <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareTitle={metadata.title}
-          shareText="Tylenol Overdose Calculator on Omega Calculators (educational)"
-          copyText={pageUrl}
+          shareText={summary}
+          copyText={summary}
           onReload={handleReload}
           onClear={handleClear}
           clearDisabled={!dirty}

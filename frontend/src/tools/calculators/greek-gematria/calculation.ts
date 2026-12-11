@@ -107,3 +107,32 @@ export function formatGreekGematriaBreakdown(result: GreekGematriaResult): strin
   );
   return `${parts.join(' + ')} = ${result.total}`;
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: GreekGematriaResult | null,
+  pageUrl: string,
+): string {
+  if (!result || result.letterCount === 0) return '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Text: ${result.originalText}`,
+    `Total numerical value: ${result.total}`,
+    `Letters counted: ${result.letterCount}`,
+  ];
+
+  if (result.additionFormula) {
+    lines.push(`Addition: ${result.additionFormula}`);
+  }
+
+  if (result.ignoredCharacters.length > 0) {
+    lines.push(`Ignored characters: ${result.ignoredCharacters.join(', ')}`);
+  }
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}

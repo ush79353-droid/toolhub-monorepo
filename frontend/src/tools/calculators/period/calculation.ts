@@ -133,3 +133,39 @@ export function calculateFromInput(
 ): PeriodResult {
   return calculatePeriodForecast(lastPeriodIso, cycleDays, periodDays);
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: PeriodInput,
+  result: PeriodResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+
+  const lines: string[] = [`${toolTitle} | Omega Calculators`];
+
+  const cycle = input.cycleDays.trim();
+  if (cycle) lines.push(`Cycle duration: ${cycle} days`);
+
+  const period = input.periodDays.trim();
+  if (period) lines.push(`Period duration: ${period} days`);
+
+  const lmp = input.lastPeriodIso.trim();
+  if (lmp) lines.push(`Last period started: ${formatDisplayDate(lmp)}`);
+
+  for (const p of result.nextPeriods) {
+    lines.push(`Next period: ${p.formattedStart} – ${p.formattedEnd}`);
+  }
+
+  lines.push(
+    `Fertile window (this cycle): ${result.formattedPrimaryFertileStart} – ${result.formattedPrimaryFertileEnd}`,
+  );
+  lines.push(`Ovulation day: ${result.formattedPrimaryOvulation}`);
+  lines.push('Not medical advice — educational forecast only.');
+
+  const url = (pageUrl ?? '').trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}

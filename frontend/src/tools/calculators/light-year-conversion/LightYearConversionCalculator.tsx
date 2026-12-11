@@ -3,8 +3,7 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { buildResult, formatDistance, fromMeters, toMeters } from './calculation';
+import { buildResult, formatDistance, formatResultSummary, fromMeters, toMeters } from './calculation';
 import {
   LightYearConversionForm,
   type LightYearConversionDraft,
@@ -13,7 +12,6 @@ import { LightYearConversionResults } from './LightYearConversionResults';
 import {
   DEFAULT_FIELD_UNITS,
   DEFAULT_METERS,
-  LIGHT_YEAR_UNIT_BY_ID,
   type LightYearConversionResult,
   type LightYearFieldErrors,
   type LightYearFieldId,
@@ -57,16 +55,6 @@ function draftFromMeters(
   };
 }
 
-function summaryText(result: LightYearConversionResult): string {
-  const lines = ['Light Year Conversion – Omega Calculators', ''];
-  result.values.forEach((value, index) => {
-    const symbol = LIGHT_YEAR_UNIT_BY_ID[result.units[index]!].symbol;
-    const prefix = index === 0 ? '' : '= ';
-    lines.push(`${prefix}${formatDistance(value)} ${symbol}`.trim());
-  });
-  return lines.join('\n');
-}
-
 export function LightYearConversion({
   metadata,
   className = '',
@@ -85,15 +73,7 @@ export function LightYearConversion({
   const [result, setResult] = React.useState<LightYearConversionResult | null>(() =>
     buildResult(DEFAULT_METERS, [...DEFAULT_FIELD_UNITS])
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
   const metersRef = React.useRef<number | null>(DEFAULT_METERS);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback(
     (next: LightYearConversionDraft) => {
@@ -174,7 +154,9 @@ export function LightYearConversion({
     [draft]
   );
 
-  const sharePayload = result ? summaryText(result) : '';
+  const pageUrl =
+    typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, result, pageUrl);
 
   return (
     <section
@@ -206,56 +188,27 @@ export function LightYearConversion({
             setDraft(emptyDraft());
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
         />
         <LightYearConversionResults
           result={result}
           invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+        />
 </div>
     </section>
   );

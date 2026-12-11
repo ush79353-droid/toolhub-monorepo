@@ -12,6 +12,7 @@ import {
   type CefdinirDoseInput,
   type CefdinirDoseResult,
 } from './types';
+import { formatResultSummary } from './calculation';
 import { validateCefdinirDoseInput } from './validation';
 
 export function CefdinirDoseCalculator({
@@ -28,8 +29,6 @@ export function CefdinirDoseCalculator({
   const [result, setResult] = React.useState<CefdinirDoseResult | null>(() =>
     validateCefdinirDoseInput(initial).result,
   );
-  const [shared, setShared] = React.useState(false);
-
   const apply = (next: CefdinirDoseInput) => {
     const validation = validateCefdinirDoseInput(next);
     setInput(next);
@@ -43,7 +42,6 @@ export function CefdinirDoseCalculator({
     setBaseline(fresh);
     setErrors({});
     setResult(validateCefdinirDoseInput(fresh).result);
-    setShared(false);
   };
 
   const handleClear = () => {
@@ -51,7 +49,6 @@ export function CefdinirDoseCalculator({
     setInput(fresh);
     setErrors({});
     setResult(validateCefdinirDoseInput(fresh).result);
-    setShared(false);
   };
 
   const dirty = !inputsEqual(input, baseline);
@@ -59,6 +56,8 @@ export function CefdinirDoseCalculator({
     typeof window !== 'undefined'
       ? `${window.location.origin}/tools/${metadata.slug}`
       : '/tools/' + metadata.slug;
+
+  const summary = formatResultSummary(metadata.title, input, result, pageUrl);
 
   return (
     <section
@@ -87,12 +86,12 @@ export function CefdinirDoseCalculator({
           onChange={apply}
         />
 
-                <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareTitle={metadata.title}
-          shareText="Cefdinir Dose Calculator on Omega Calculators"
-          copyText={pageUrl}
+          shareText={summary}
+          copyText={summary}
           onReload={handleReload}
           onClear={handleClear}
           clearDisabled={!dirty}

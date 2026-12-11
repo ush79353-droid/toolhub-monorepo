@@ -3,18 +3,17 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { convertDraftMoneyFields } from '@/tools/shared/convert-currency';
 import { CURRENCY_CONVERSION_UNAVAILABLE_NOTE } from '@/tools/shared/currency-rates';
 import {
   useCurrencyRates,
   useCurrencyRatesStatus,
 } from '@/tools/shared/CurrencyRatesProvider';
-import { formatCurrencyValue, type SupportedCurrency } from '@/tools/shared/currency';
+import { type SupportedCurrency } from '@/tools/shared/currency';
 import { YoutubeMoneyForm } from './YoutubeMoneyForm';
 import { YoutubeMoneyResults } from './YoutubeMoneyResults';
+import { formatResultSummary } from './calculation';
 import {
-  PERIOD_LABEL,
   createDefaultInput,
   type YoutubeMoneyFieldErrors,
   type YoutubeMoneyInput,
@@ -39,14 +38,7 @@ export function YoutubeMoneyCalculator({
   const [input, setInput] = React.useState<YoutubeMoneyInput>(() => createDefaultInput());
   const [errors, setErrors] = React.useState<YoutubeMoneyFieldErrors>({});
   const [result, setResult] = React.useState<YoutubeMoneyResult | null>(null);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
   const [conversionError, setConversionError] = React.useState<string | null>(null);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const currencyNote = ratesStatus.available
     ? CURRENCY_CONVERSION_NOTE
@@ -90,21 +82,14 @@ export function YoutubeMoneyCalculator({
     setInput(fresh);
     setErrors({});
     setResult(null);
-    setCopied(false);
-    setShared(false);
     setConversionError(null);
   };
 
-  const shareText = result
-    ? [
-        `${metadata.title} | Omega Calculators`,
-        `RPM: ${formatCurrencyValue(result.rpm, result.currency)} per 1,000 views`,
-        `Views: ${result.views.toLocaleString('en-US')} ${PERIOD_LABEL[result.viewsPeriod]}`,
-        `Gross revenue: ${formatCurrencyValue(result.grossRevenue, result.currency)} ${PERIOD_LABEL[result.grossPeriod]}`,
-        `Net revenue (creator estimate): ${formatCurrencyValue(result.netRevenue, result.currency)} ${PERIOD_LABEL[result.netPeriod]}`,
-        currencyNote,
-      ].join('\n')
-    : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? `${window.location.origin}/tools/${metadata.slug}`
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, result, pageUrl);
 
   return (
     <section
@@ -138,52 +123,19 @@ export function YoutubeMoneyCalculator({
           onCurrencyChange={handleCurrencyChange}
           onReset={handleReset}
         />
-        <YoutubeMoneyResults
-          hasResult={Boolean(result)}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!shareText) return;
-            void copyTextToClipboard(shareText).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!shareText || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: shareText,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${shareText}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
-        />
-            <CalculatorActionsBar
+        <YoutubeMoneyResults hasResult={Boolean(result)} />
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareUrl={typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`}
           shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={handleReset}
           onClear={handleReset}
           clearDisabled={false}
           feedbackStorageKey={`tool-feedback:${metadata.slug}`}
         />
-</div>
+      </div>
     </section>
   );
 }

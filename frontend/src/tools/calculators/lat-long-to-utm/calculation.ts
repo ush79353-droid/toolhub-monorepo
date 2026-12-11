@@ -16,6 +16,7 @@ import {
   UTM_MAX_LATITUDE,
   UTM_MIN_LATITUDE,
   WGS84,
+  type CoordinateType,
   type LatLongToUtmInput,
   type LatLongToUtmResult,
   type UtmHemisphere,
@@ -155,4 +156,38 @@ export function calculateLatLongToUtm(
     longitude,
     utm: latLongToUTM(latitude, longitude),
   };
+}
+
+function coordinateTypeLabel(coordinateType: CoordinateType): string {
+  return coordinateType === 'DMS' ? 'Degrees, minutes, seconds' : 'Decimal degrees';
+}
+
+/** Multi-line copy/share text matching form labels and UTM result fields. */
+export function formatResultSummary(
+  toolTitle: string,
+  coordinateType: CoordinateType,
+  result: LatLongToUtmResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+
+  const { utm } = result;
+  const hemisphereLabel = utm.hemisphere === 'N' ? 'Northern' : 'Southern';
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    'Datum: WGS84',
+    `Coordinate type: ${coordinateTypeLabel(coordinateType)}`,
+    `Latitude: ${formatDd(result.latitude)}°`,
+    `Longitude: ${formatDd(result.longitude)}°`,
+    `Zone: ${utm.zone} (${hemisphereLabel} hemisphere)`,
+    `Easting: ${formatUtmMeters(utm.easting)} m`,
+    `Northing: ${formatUtmMeters(utm.northing)} m`,
+    `EPSG: ${utm.epsg}`,
+    `Central meridian: ${utm.centralMeridian}°`,
+  ];
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

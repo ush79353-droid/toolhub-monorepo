@@ -6,6 +6,7 @@ import {
   CDC_2022_MME_FACTORS,
   calculateMme,
   formatMme,
+  formatResultSummary,
   mmeForDose,
   toCanonicalDose,
 } from './calculation';
@@ -202,6 +203,42 @@ function approx(a: number, b: number, eps = 1e-9): boolean {
   assert(formatMme(15) === '15', 'format int');
   assert(formatMme(47) === '47', 'format methadone');
   assert(formatMme(0.15) === '0.15', 'format fraction');
+}
+
+{
+  const input = {
+    opioidId: 'codeine' as const,
+    doseText: '100',
+    doseUnit: 'mg' as const,
+  };
+  const r = calculateMme(input);
+  const summary = formatResultSummary(
+    'MME Calculator',
+    input,
+    r,
+    'https://example.com/tools/mme-calculator',
+  );
+  assert(summary.startsWith('MME Calculator | Omega Calculators'), 'summary title');
+  assert(summary.includes('Codeine'), 'summary opioid');
+  assert(summary.includes('100 mg/day'), 'summary dose');
+  assert(summary.includes('15 MME/day'), 'summary mme');
+  assert(summary.includes('not medical advice'), 'summary disclaimer');
+  assert(
+    formatResultSummary('MME Calculator', createDefaultInput(), r) !== '',
+    'scored without url',
+  );
+  assert(
+    formatResultSummary('MME Calculator', createDefaultInput(), null) === '',
+    'null result empty',
+  );
+  assert(
+    formatResultSummary(
+      'MME Calculator',
+      createDefaultInput(),
+      calculateMme(createDefaultInput()),
+    ) === '',
+    'unscored empty',
+  );
 }
 
 console.log('mme calculation.test.ts: ok');

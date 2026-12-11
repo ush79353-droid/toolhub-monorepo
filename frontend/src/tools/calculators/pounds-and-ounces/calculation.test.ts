@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {
   calculateAddition,
   calculateEquivalence,
+  formatResultSummary,
   gramsFromOunces,
   mixedToOunces,
   normalizeOunces,
@@ -188,6 +189,26 @@ function base(overrides: Partial<EquivalenceInput> = {}): EquivalenceInput {
   const def = calculateEquivalence(DEFAULT_EQUIVALENCE_INPUT);
   assertClose(def.totalOunces, 40);
   assertClose(def.decimalPounds, 2.5);
+}
+
+{
+  const equiv = calculateEquivalence(DEFAULT_EQUIVALENCE_INPUT);
+  const add = calculateAddition(DEFAULT_ADDITION_INPUT);
+  const summary = formatResultSummary(
+    'Pounds and Ounces Calculator',
+    DEFAULT_EQUIVALENCE_INPUT,
+    equiv,
+    DEFAULT_ADDITION_INPUT,
+    add,
+    'https://example.com/tools/pounds-and-ounces-calculator',
+  );
+  assert.ok(summary.includes('Pounds and Ounces Calculator | Omega Calculators'));
+  assert.ok(summary.includes('2.5 lb = 40 oz'));
+  assert.ok(summary.includes('Total: 6 lb 3 oz'));
+  assert.equal(
+    formatResultSummary('T', null, null, null, null, ''),
+    '',
+  );
 }
 
 console.log('pounds-and-ounces calculation.test.ts: ok');

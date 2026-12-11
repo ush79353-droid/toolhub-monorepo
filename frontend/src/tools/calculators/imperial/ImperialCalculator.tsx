@@ -4,7 +4,7 @@
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
-import { calculateImperial, formatImperial } from './calculation';
+import { calculateImperial, formatImperial, formatResultSummary } from './calculation';
 import {
   ImperialForm,
   draftToValue,
@@ -107,6 +107,10 @@ export function ImperialCalculator({
     setResult(null);
   };
 
+  const pageUrl =
+    typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, result, pageUrl);
+
   return (
     <section
       aria-label={`${metadata.title} calculator panel`}
@@ -146,8 +150,10 @@ export function ImperialCalculator({
 
         <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareUrl={pageUrl}
           shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={handleReload}
           onClear={handleClear}
           clearDisabled={false}

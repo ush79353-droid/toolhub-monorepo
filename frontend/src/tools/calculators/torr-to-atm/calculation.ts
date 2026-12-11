@@ -59,3 +59,30 @@ export function calculateTorrToAtm(input: TorrToAtmInput): TorrToAtmResult {
     otherUnits: otherUnitsFromPascals(pascals),
   };
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: TorrToAtmResult | null,
+  pageUrl?: string,
+): string {
+  if (
+    !result ||
+    !Number.isFinite(result.torr) ||
+    !Number.isFinite(result.atm)
+  ) {
+    return '';
+  }
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Pressure in torrs: ${formatPressure(result.torr)} Torr`,
+    `Pressure in atmospheres: ${formatPressure(result.atm)} atm`,
+    `Conversion: ${formatPressure(result.torr)} Torr = ${formatPressure(result.atm)} atm`,
+  ];
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}

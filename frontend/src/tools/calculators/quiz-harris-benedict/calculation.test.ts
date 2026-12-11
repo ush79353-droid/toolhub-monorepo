@@ -5,6 +5,7 @@
 import { ACTIVITY_FACTORS } from '../bee-calculator/calculation';
 import {
   calculateQuizResult,
+  formatResultSummary,
   isQuestionCorrect,
   isQuizComplete,
   scoreQuizAnswers,
@@ -94,6 +95,21 @@ assert(
 assert(
   sexSpecificBeeDiffer(30, 175, 70),
   'male vs female revised HB BEE differ (Q4)',
+);
+
+const summary = formatResultSummary(
+  'Harris-Benedict BMR Quiz',
+  perfectResult,
+  'https://example.com/tools/quiz-harris-benedict',
+);
+assert(
+  summary.startsWith('Harris-Benedict BMR Quiz | Omega Calculators'),
+  'summary title line',
+);
+assert(summary.includes('Your score: 7/7'), 'summary includes score');
+assert(
+  formatResultSummary('Quiz', incompleteResult) === '',
+  'empty summary when incomplete',
 );
 
 console.log('quiz-harris-benedict calculation.test.ts: all assertions passed');

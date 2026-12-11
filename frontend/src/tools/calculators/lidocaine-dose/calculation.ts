@@ -20,6 +20,7 @@
  */
 
 import {
+  LIDOCAINE_CONCENTRATION_OPTIONS,
   LIDOCAINE_PLAIN_ABSOLUTE_MAX_MG,
   LIDOCAINE_PLAIN_MG_PER_KG,
   type LidocaineDoseInput,
@@ -126,4 +127,39 @@ export function calculateLidocaineDose(
     sourceNote: SOURCE_NOTE,
     disclaimer: DISCLAIMER,
   };
+}
+
+/** Multi-line copy/share text matching on-screen inputs and labeled dose results. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: LidocaineDoseInput,
+  result: LidocaineDoseResult | null,
+  pageUrl?: string,
+): string {
+  if (!result || result.maxDoseMg == null || result.maxDoseMl == null) {
+    return '';
+  }
+
+  const weightTrimmed = input.weightText.trim();
+  const concLabel =
+    LIDOCAINE_CONCENTRATION_OPTIONS.find(
+      (o) => o.value === input.concentrationPercent,
+    )?.label ?? `${input.concentrationPercent}%`;
+
+  const mgPerMl =
+    result.mgPerMl ??
+    concentrationToMgPerMl(Number(input.concentrationPercent));
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Weight: ${weightTrimmed} ${input.weightUnit}`,
+    `Concentration: ${concLabel} (${formatFixed(mgPerMl, 2)} mg/mL)`,
+    `Max allowable subQ dose: ${formatMl(result.maxDoseMl)} mL / ${formatMg(result.maxDoseMg)} mg`,
+    'Not medical advice — educational reference only.',
+  ];
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

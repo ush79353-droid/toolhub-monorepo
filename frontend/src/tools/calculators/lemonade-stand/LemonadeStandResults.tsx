@@ -6,22 +6,12 @@ interface LemonadeStandResultsProps {
   result: LemonadeStandResult | null;
   invalid: boolean;
   incomplete: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function LemonadeStandResults({
   result,
   invalid,
   incomplete,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: LemonadeStandResultsProps) {
   if (invalid) {
     return (

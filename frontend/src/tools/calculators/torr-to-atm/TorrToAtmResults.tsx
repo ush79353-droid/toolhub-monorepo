@@ -6,22 +6,9 @@ import { TORR_PER_ATMOSPHERE, type TorrToAtmResult } from './types';
 interface TorrToAtmResultsProps {
   result: TorrToAtmResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-export function TorrToAtmResults({
-  result,
-  invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: TorrToAtmResultsProps) {
+export function TorrToAtmResults({ result, invalid }: TorrToAtmResultsProps) {
   if (invalid) {
     return (
       <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
@@ -56,7 +43,6 @@ export function TorrToAtmResults({
           Exact: 1 atm = {TORR_PER_ATMOSPHERE} Torr. Torr ≠ conventional mmHg.
         </p>
       </div>
-
-</div>
+    </div>
   );
 }

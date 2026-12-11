@@ -13,6 +13,7 @@ import {
   type MealCalorieInput,
   type MealCalorieResult,
 } from './types';
+import { formatResultSummary } from './calculation';
 import { validateMealCalorieInput } from './validation';
 
 export function MealCalorieCalculator({
@@ -61,6 +62,7 @@ export function MealCalorieCalculator({
     typeof window !== 'undefined'
       ? `${window.location.origin}/tools/${metadata.slug}`
       : '/tools/' + metadata.slug;
+  const summary = formatResultSummary(metadata.title, input, result, pageUrl);
 
   return (
     <section
@@ -91,12 +93,12 @@ export function MealCalorieCalculator({
         />
         <MealCalorieResults result={result} />
 
-                <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareTitle={metadata.title}
-          shareText="Meal calorie calculator on Omega Calculators"
-          copyText={pageUrl}
+          copyText={summary}
+          shareText={summary}
           onReload={handleReload}
           onClear={handleClear}
           clearDisabled={!dirty && !result}

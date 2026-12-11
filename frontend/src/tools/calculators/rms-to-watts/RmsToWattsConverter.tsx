@@ -4,14 +4,12 @@
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import {
   computeAdvanced,
+  formatResultSummary,
   formatWatts,
   peakToRms,
   rmsToPeak,
-  shareAdvancedText,
-  shareWaveformText,
   type AdvancedResult,
 } from './calculation';
 import { emptyDraft, RmsToWattsForm, type RmsToWattsDraft } from './RmsToWattsForm';
@@ -35,13 +33,6 @@ export function RmsToWattsConverter({
   const [rms, setRms] = React.useState<number | null>(null);
   const [peak, setPeak] = React.useState<number | null>(null);
   const [advancedResult, setAdvancedResult] = React.useState<AdvancedResult | null>(null);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluateAdvanced = (next: RmsToWattsDraft, nextErrors: RmsToWattsFieldErrors) => {
     const mode = next.advancedMode;
@@ -174,8 +165,6 @@ export function RmsToWattsConverter({
     setPeak(null);
     setAdvancedResult(null);
     setErrors({});
-    setCopied(false);
-    setShared(false);
   };
 
   const reload = () => {
@@ -184,49 +173,17 @@ export function RmsToWattsConverter({
     setPeak(null);
     setAdvancedResult(null);
     setErrors({});
-    setCopied(false);
-    setShared(false);
   };
 
-  const waveformPayload = rms != null && peak != null ? shareWaveformText(rms, peak) : '';
-  const advancedPayload =
-    advancedResult != null
-      ? shareAdvancedText(draft.advancedMode, advancedResult)
-      : '';
-  const payload = waveformPayload || advancedPayload;
-
-  const shareOrCopy = (text: string, markShared: boolean) => {
-    if (typeof navigator.share === 'function' && markShared) {
-      void navigator
-        .share({
-          title: metadata.title,
-          text,
-          url: typeof window !== 'undefined' ? window.location.href : undefined,
-        })
-        .then(() => {
-          setShared(true);
-          window.setTimeout(() => setShared(false), 2000);
-        })
-        .catch(() => {
-          void copyTextToClipboard(text).then((ok) => {
-            if (!ok) return;
-            setCopied(true);
-            window.setTimeout(() => setCopied(false), 2000);
-          });
-        });
-      return;
-    }
-    void copyTextToClipboard(text).then((ok) => {
-      if (!ok) return;
-      if (markShared) {
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2000);
-      } else {
-        setCopied(true);
-        window.setTimeout(() => setCopied(false), 2000);
-      }
-    });
-  };
+  const pageUrl =
+    typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, {
+    rms,
+    peak,
+    advancedMode: draft.advancedMode,
+    advancedResult,
+    pageUrl,
+  });
 
   return (
     <section
@@ -257,39 +214,17 @@ export function RmsToWattsConverter({
           onReset={clearFields}
           advancedChildren={<AdvancedResults result={advancedResult} />}
         >
-          <WaveformResults
-            rms={rms}
-            peak={peak}
-            copied={copied}
-            shared={shared}
-            canShare={canShare && Boolean(payload)}
-            onCopy={() => {
-              if (!payload) return;
-              const text =
-                typeof window !== 'undefined'
-                  ? `${payload}\n\nExplore: ${window.location.href}`
-                  : payload;
-              shareOrCopy(text, false);
-            }}
-            onShare={() => {
-              if (!payload) return;
-              const text =
-                typeof window !== 'undefined'
-                  ? `${payload}\n\nExplore: ${window.location.href}`
-                  : payload;
-              shareOrCopy(text, true);
-            }}
-          />
+          <WaveformResults rms={rms} peak={peak} />
         </RmsToWattsForm>
 
         <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareUrl={pageUrl}
           shareTitle={metadata.title}
-          shareText={payload}
-          copyText={payload}
-          onReload={() => { if (typeof window !== 'undefined') window.location.reload(); }}
-          onClear={() => { if (typeof window !== 'undefined') window.location.reload(); }}
+          shareText={summary}
+          copyText={summary}
+          onReload={reload}
+          onClear={clearFields}
           clearDisabled={false}
           feedbackStorageKey={`tool-feedback:${metadata.slug}`}
         />

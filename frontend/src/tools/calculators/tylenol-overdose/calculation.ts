@@ -229,3 +229,84 @@ export function formatHours(n: number): string {
   const f = n.toFixed(2);
   return f.replace(/\.?0+$/, '');
 }
+
+/** Multi-line copy/share text matching on-screen inputs and educational nomogram results. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: TylenolOverdoseInput,
+  result: TylenolOverdoseResult | null,
+  pageUrl?: string,
+): string {
+  if (!result || result.pathway === 'incomplete') {
+    return '';
+  }
+
+  const lines = [`${toolTitle} | Omega Calculators`];
+
+  const weightTrim = input.weightText.trim();
+  if (weightTrim) {
+    lines.push(`Weight: ${weightTrim} ${input.weightUnit}`);
+  }
+
+  const routeLabel =
+    input.route === 'iv' ? 'Intravenous (IV)' : 'Oral (PO)';
+  lines.push(`Route: ${routeLabel}`);
+
+  if (result.hoursAfterIngestion != null) {
+    lines.push(
+      `Hours after ingestion: ${formatHours(result.hoursAfterIngestion)} h`,
+    );
+  } else if (input.hoursAfterIngestionText.trim() !== '') {
+    lines.push(
+      `Hours after ingestion: ${input.hoursAfterIngestionText.trim()} h`,
+    );
+  }
+
+  if (result.serumLevelUgPerMl != null) {
+    lines.push(
+      `Serum level: ${formatUgPerMl(result.serumLevelUgPerMl)} µg/mL`,
+    );
+  } else if (input.serumLevelText.trim() !== '') {
+    lines.push(`Serum level: ${input.serumLevelText.trim()} µg/mL`);
+  }
+
+  lines.push(`Status: ${result.statusHeadline}`);
+
+  if (
+    result.pathway === 'nomogram_eligible' &&
+    result.hoursAfterIngestion != null &&
+    result.serumLevelUgPerMl != null &&
+    result.treatmentLineUgPerMl != null &&
+    result.probableLineUgPerMl != null
+  ) {
+    const h = formatHours(result.hoursAfterIngestion);
+    lines.push(
+      `Your level: ${formatUgPerMl(result.serumLevelUgPerMl)} µg/mL`,
+    );
+    lines.push(
+      `US treatment line @ ${h} h: ${formatUgPerMl(result.treatmentLineUgPerMl)} µg/mL`,
+    );
+    lines.push(
+      `Rumack–Matthew probable line @ ${h} h: ${formatUgPerMl(result.probableLineUgPerMl)} µg/mL`,
+    );
+    if (result.aboveTreatmentLine != null) {
+      lines.push(
+        `At/above US treatment line: ${result.aboveTreatmentLine ? 'Yes' : 'No'}`,
+      );
+    }
+    if (result.aboveProbableLine != null) {
+      lines.push(
+        `At/above probable hepatotoxicity line: ${result.aboveProbableLine ? 'Yes' : 'No'}`,
+      );
+    }
+  }
+
+  lines.push(
+    'Not medical advice — educational reference only. Suspected overdose: contact Poison Control or emergency services.',
+  );
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}

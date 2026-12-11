@@ -3,7 +3,7 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
+import { formatResultSummary } from './calculation';
 import { AnnualizedReturnForm } from './AnnualizedReturnForm';
 import { AnnualizedReturnResults } from './AnnualizedReturnResults';
 import {
@@ -13,30 +13,6 @@ import {
   type AnnualizedReturnResult,
 } from './types';
 import { validateAnnualizedReturnDraft } from './validation';
-
-function summaryText(
-  metadataTitle: string,
-  draft: AnnualizedReturnDraft,
-  result: AnnualizedReturnResult
-): string {
-  const lines = [`${metadataTitle} | Omega Calculators`];
-  if (draft.mode === 'total-return') {
-    lines.push(
-      `Method: Total return (%)`,
-      `Total return (R): ${draft.totalReturnPercent}%`,
-      `Holding period (n): ${draft.holdingPeriodYears} years`
-    );
-  } else {
-    lines.push(
-      `Method: Beginning and ending values`,
-      `Beginning value: ${draft.currency} ${draft.beginningValue}`,
-      `Ending value: ${draft.currency} ${draft.endingValue}`,
-      `Holding period (n): ${draft.holdingPeriodYears} years`
-    );
-  }
-  lines.push(`Annualized return: ${result.display}%`);
-  return lines.join('\n');
-}
 
 export function AnnualizedReturnCalculator({
   metadata,
@@ -49,13 +25,6 @@ export function AnnualizedReturnCalculator({
   const [errors, setErrors] = React.useState<AnnualizedReturnFieldErrors>({});
   const [result, setResult] = React.useState<AnnualizedReturnResult | null>(null);
   const [incomplete, setIncomplete] = React.useState(true);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = (next: AnnualizedReturnDraft) => {
     const validation = validateAnnualizedReturnDraft(next);
@@ -70,11 +39,11 @@ export function AnnualizedReturnCalculator({
     setErrors({});
     setResult(null);
     setIncomplete(true);
-    setCopied(false);
-    setShared(false);
   };
 
-  const sharePayload = result ? summaryText(metadata.title, draft, result) : '';
+  const pageUrl =
+    typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, draft, result, pageUrl);
   const hasFieldErrors = Object.keys(errors).length > 0;
 
   return (
@@ -110,50 +79,19 @@ export function AnnualizedReturnCalculator({
           result={result}
           hasErrors={hasFieldErrors}
           incomplete={incomplete}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(summaryText(metadata.title, draft, result)).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          onReload={resetAll}
+          onClear={resetAll}
+          clearDisabled={false}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+        />
+      </div>
     </section>
   );
 }

@@ -3,8 +3,7 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { calculateRref } from './calculation';
+import { calculateRref, formatResultSummary } from './calculation';
 import { RrefForm, draftToInput, inputToDraft, type RrefDraft } from './RrefForm';
 import { RrefResults } from './RrefResults';
 import {
@@ -15,34 +14,6 @@ import {
   type RrefResult,
 } from './types';
 import { validateRrefInput } from './validation';
-
-function buildSummaryText(result: RrefResult): string {
-  const lines = [
-    'RREF (Reduced Row Echelon Form) Calculator | Omega Calculators',
-    '',
-    'Original:',
-    ...result.original.map((row) => `[ ${row.join('  ')} ]`),
-    '',
-    'RREF:',
-    ...result.rref.map((row) => `[ ${row.join('  ')} ]`),
-    '',
-    `Rank: ${result.rank}`,
-    `Nullity: ${result.nullity}`,
-    `Pivot columns: ${result.pivotColumns.join(', ') || 'None'}`,
-    `Free columns: ${result.freeColumns.join(', ') || 'None'}`,
-  ];
-  if (result.augmented) {
-    lines.push('', `System: ${result.augmentedAnalysis.message}`);
-    if (result.augmentedAnalysis.uniqueSolution) {
-      lines.push(
-        `Solution: ${result.augmentedAnalysis.uniqueSolution
-          .map((v, i) => `x${i + 1}=${v}`)
-          .join(', ')}`
-      );
-    }
-  }
-  return lines.join('\n');
-}
 
 export function RrefCalculator({
   metadata,
@@ -58,8 +29,6 @@ export function RrefCalculator({
   const [result, setResult] = React.useState<RrefResult | null>(() =>
     calculateRref(createDefaultRrefInput())
   );
-  const [copied, setCopied] = React.useState(false);
-
   const evaluateDraft = React.useCallback((nextDraft: RrefDraft) => {
     const parsed = draftToInput(nextDraft);
     const validation = validateRrefInput(parsed);
@@ -90,16 +59,21 @@ export function RrefCalculator({
     setDraft(inputToDraft(fresh));
     setErrors({});
     setResult(calculateRref(fresh));
-    setCopied(false);
   };
 
-  const handleCopy = async () => {
-    if (!result) return;
-    const ok = await copyTextToClipboard(buildSummaryText(result));
-    if (!ok) return;
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 2000);
-  };
+  const parsedInput = React.useMemo(() => draftToInput(draft), [draft]);
+  const isValid = React.useMemo(
+    () => validateRrefInput(parsedInput).isValid,
+    [parsedInput]
+  );
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary =
+    isValid && result
+      ? formatResultSummary(metadata.title, parsedInput, result, pageUrl)
+      : '';
 
   return (
     <section
@@ -128,11 +102,13 @@ export function RrefCalculator({
           onSubmit={handleSubmit}
           onReset={handleReset}
         />
-        <RrefResults result={result} copied={copied} onCopy={handleCopy} />
-            <CalculatorActionsBar
+        <RrefResults result={result} />
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareUrl={pageUrl}
           shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={handleReset}
           onClear={handleReset}
           clearDisabled={false}

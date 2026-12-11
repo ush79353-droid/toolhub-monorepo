@@ -102,17 +102,48 @@ export function calculateMmollToMgdl(input: MmollToMgdlInput): MmollToMgdlResult
   return { preset, custom };
 }
 
-export function shareResultText(result: MmollToMgdlResult): string {
-  const lines = ['mmol/L to mg/dL Calculator | Omega Calculators'];
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: MmollToMgdlInput,
+  result: MmollToMgdlResult | null,
+  pageUrl?: string
+): string {
+  if (!result || (!result.preset && !result.custom)) return '';
+
+  const analyte = getAnalyteOption(input.analyte);
+  const lines = [`${toolTitle} | Omega Calculators`, `Analyte: ${analyte.label}`];
+
   if (result.preset) {
+    const p = result.preset;
+    if (input.preset.source === 'mmolL' && isUsableConcentration(input.preset.mmolL)) {
+      lines.push(`Preset: ${formatMeasure(input.preset.mmolL)} mmol/L`);
+    } else if (input.preset.source === 'mgDl' && isUsableConcentration(input.preset.mgDl)) {
+      lines.push(`Preset: ${formatMeasure(input.preset.mgDl)} mg/dL`);
+    }
+    lines.push(`Molar mass: ${formatMeasure(p.molarMassGPerMol)} g/mol`);
     lines.push(
-      `${result.preset.label}: ${formatMeasure(result.preset.mmolL)} mmol/L ↔ ${formatMeasure(result.preset.mgDl)} mg/dL (MW ${formatMeasure(result.preset.molarMassGPerMol)} g/mol)`
+      `Result: ${formatMeasure(p.mmolL)} mmol/L = ${formatMeasure(p.mgDl)} mg/dL`
     );
   }
+
   if (result.custom) {
+    const c = result.custom;
+    if (isPositiveMolarMass(input.customMolarMass)) {
+      lines.push(`Custom molar mass: ${formatMeasure(input.customMolarMass)} g/mol`);
+    }
+    if (input.custom.source === 'mmolL' && isUsableConcentration(input.custom.mmolL)) {
+      lines.push(`Custom: ${formatMeasure(input.custom.mmolL)} mmol/L`);
+    } else if (input.custom.source === 'mgDl' && isUsableConcentration(input.custom.mgDl)) {
+      lines.push(`Custom: ${formatMeasure(input.custom.mgDl)} mg/dL`);
+    }
     lines.push(
-      `Custom MW ${formatMeasure(result.custom.molarMassGPerMol)} g/mol: ${formatMeasure(result.custom.mmolL)} mmol/L ↔ ${formatMeasure(result.custom.mgDl)} mg/dL`
+      `Result: ${formatMeasure(c.mmolL)} mmol/L = ${formatMeasure(c.mgDl)} mg/dL`
     );
   }
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
   return lines.join('\n');
 }

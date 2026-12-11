@@ -3,7 +3,6 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { CurrencySelect } from '@/tools/shared/CurrencySelect';
 import {
   convertDraftMoneyFields,
@@ -16,8 +15,8 @@ import {
   useCurrencyRates,
   useCurrencyRatesStatus,
 } from '@/tools/shared/CurrencyRatesProvider';
-import { formatCurrencyValue, type SupportedCurrency } from '@/tools/shared/currency';
-import { calculateThreeXRent } from './calculation';
+import type { SupportedCurrency } from '@/tools/shared/currency';
+import { calculateThreeXRent, formatResultSummary } from './calculation';
 import { ThreeXRentForm, draftToInput, inputToDraft, type ThreeXRentDraft } from './ThreeXRentForm';
 import { ThreeXRentResults } from './ThreeXRentResults';
 import {
@@ -28,38 +27,6 @@ import {
 import { validateThreeXRent } from './validation';
 
 const MONEY_FIELDS = ['monthlyRent', 'grossMonthlyIncome'] as const;
-
-const CURRENCY_CONVERSION_NOTE =
-  'Changing currency converts rent and income amounts using stored exchange rates. Multiplier and share percents stay the same.';
-
-function formatMultiple(value: number): string {
-  return new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(value);
-}
-
-function summaryText(result: ThreeXRentResult, note: string): string {
-  const money = (value: number) => formatCurrencyValue(value, result.currency);
-  const lines = ['3x Rent Calculator | Omega Calculators'];
-  if (result.mode === 'required-income' && result.requiredMonthlyIncome !== null && result.requiredAnnualIncome !== null) {
-    lines.push(`Required gross monthly income: ${money(result.requiredMonthlyIncome)}`);
-    lines.push(`Required gross annual income: ${money(result.requiredAnnualIncome)}`);
-    if (result.monthlyRent !== null) lines.push(`Monthly rent: ${money(result.monthlyRent)}`);
-  } else if (result.maximumMonthlyRent !== null && result.maximumAnnualRent !== null && result.grossMonthlyIncome !== null) {
-    lines.push(`Maximum monthly rent: ${money(result.maximumMonthlyRent)}`);
-    lines.push(`Maximum annual rent: ${money(result.maximumAnnualRent)}`);
-    lines.push(`Gross monthly income before taxes: ${money(result.grossMonthlyIncome)}`);
-  }
-  lines.push(`Rent-to-income: ${formatMultiple(result.rentToIncomePercent)}%`);
-  lines.push(`Multiplier: ${formatMultiple(result.multiplier)}×`);
-  for (const line of result.tenantLines) {
-    lines.push(`${line.label}: ${money(line.monthly)} / month, ${money(line.annual)} / year (${formatMultiple(line.sharePercent)}%)`);
-  }
-  lines.push('The 3× figure is a common screening guideline, not a legal requirement.');
-  if (result.split === 'equal') {
-    lines.push('Equal tenant shares are an assumption. Landlords may assess combined household income.');
-  }
-  lines.push(note);
-  return lines.join('\n');
-}
 
 export function ThreeXRentCalculator({
   metadata,
@@ -73,18 +40,7 @@ export function ThreeXRentCalculator({
   const [draft, setDraft] = React.useState<ThreeXRentDraft>(() => inputToDraft(DEFAULT_THREE_X_RENT_INPUT));
   const [errors, setErrors] = React.useState<ThreeXRentFieldErrors>({});
   const [result, setResult] = React.useState<ThreeXRentResult | null>(null);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
   const [conversionError, setConversionError] = React.useState<string | null>(null);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
-
-  const currencyNote = ratesStatus.available
-    ? CURRENCY_CONVERSION_NOTE
-    : CURRENCY_CONVERSION_UNAVAILABLE_NOTE;
 
   const evaluate = React.useCallback((next: ThreeXRentDraft) => {
     const parsed = draftToInput(next);
@@ -131,7 +87,12 @@ export function ThreeXRentCalculator({
     evaluate(next);
   };
 
-  const sharePayload = result ? summaryText(result, currencyNote) : '';
+  const parsedInput = draftToInput(draft);
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? `${window.location.origin}/tools/${metadata.slug}`
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, parsedInput, result, pageUrl);
 
   return (
     <section
@@ -186,48 +147,28 @@ export function ThreeXRentCalculator({
             setDraft(fresh);
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
             setConversionError(null);
           }}
         />
-        <ThreeXRentResults
-          result={result}
-          invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
+        <ThreeXRentResults result={result} invalid={Object.keys(errors).length > 0} />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          shareUrl={
+            typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`
+          }
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({ title: metadata.title, text: sharePayload })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                // The user dismissed the share sheet. Leave the results in place.
-              });
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
+          clearDisabled={false}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+      </div>
     </section>
   );
 }

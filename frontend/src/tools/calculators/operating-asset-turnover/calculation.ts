@@ -1,3 +1,4 @@
+import { formatCurrencyValue } from '@/tools/shared/currency';
 import type {
   OperatingAssetTurnoverInput,
   OperatingAssetTurnoverResult,
@@ -75,4 +76,47 @@ export function calculateOperatingAssetTurnover(
     operatingAssetTurnover,
     currency: input.currency,
   };
+}
+
+function formatTurnoverSummary(value: number | null): string {
+  if (value === null) return '—';
+  return `${new Intl.NumberFormat('en-US', {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 4,
+  }).format(value)}×`;
+}
+
+/** Multi-line copy/share text matching form labels and computed outputs. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: OperatingAssetTurnoverResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+
+  const money = (value: number) => formatCurrencyValue(value, result.currency);
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Currency: ${result.currency}`,
+    `Cash: ${money(result.cash)}`,
+    `Accounts receivable: ${money(result.accountsReceivable)}`,
+    `Inventory: ${money(result.inventory)}`,
+    `Prepaid expenses: ${money(result.prepaidExpenses)}`,
+    `Fixed assets: ${money(result.fixedAssets)}`,
+    `Operating assets: ${money(result.operatingAssets)}`,
+  ];
+
+  if (result.sales !== null) {
+    lines.push(`Sales: ${money(result.sales)}`);
+  }
+
+  lines.push(
+    `Operating asset turnover: ${formatTurnoverSummary(result.operatingAssetTurnover)}`,
+  );
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

@@ -121,28 +121,44 @@ function pickHighlights(
   return [fmt('fahrenheit', '°F'), fmt('celsius', '°C'), fmt('kelvin', 'K')];
 }
 
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  title: string,
+  result: ImperialResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+
+  const fields = fieldsForCategory(result.category);
+  const sourceField = fields.find((f) => f.key === result.sourceKey);
+  const sourceVal = result.values[result.sourceKey];
+  if (sourceVal === undefined || !Number.isFinite(sourceVal)) return '';
+
+  const lines = [`${title} | Omega Calculators`];
+  lines.push(`Category: ${labelForCategory(result.category)}`);
+  lines.push(
+    `${sourceField?.label ?? 'Input'}: ${formatImperial(sourceVal, result.category)} ${sourceField?.symbol ?? result.sourceKey}`,
+  );
+
+  const preview = fields.filter((f) => f.section !== 'other').slice(0, 4);
+  for (const field of preview) {
+    if (field.key === result.sourceKey) continue;
+    const value = result.values[field.key];
+    if (value === undefined || !Number.isFinite(value)) continue;
+    lines.push(`${field.label}: ${formatImperial(value, result.category)} ${field.symbol}`);
+  }
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}
+
 export function shareResultText(
   result: ImperialResult,
   brand = 'Imperial Calculator',
 ): string {
-  const fields = fieldsForCategory(result.category);
-  const lines = fields
-    .filter((f) => f.section !== 'other')
-    .slice(0, 8)
-    .map(
-      (f) =>
-        `${formatImperial(result.values[f.key]!, result.category)} ${f.symbol}`,
-    );
-
-  return [
-    `${brand} | Omega Calculators`,
-    '',
-    `Measurement: ${labelForCategory(result.category)}`,
-    '',
-    ...lines,
-    '',
-    'Calculated using Omega Calculators',
-  ].join('\n');
+  return formatResultSummary(brand, result);
 }
 
 /** Exact helpers used by tests / tables. */

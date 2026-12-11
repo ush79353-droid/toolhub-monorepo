@@ -4,6 +4,8 @@ import * as React from 'react';
 import Link from 'next/link';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
+import { formatResultSummary, getStudentLoanRepaymentCovidStatus } from './calculation';
+import { validateStudentLoanRepaymentCovidInput } from './validation';
 
 export function StudentLoanRepaymentCovidCalculator({
   metadata,
@@ -12,6 +14,11 @@ export function StudentLoanRepaymentCovidCalculator({
   headerActions,
 }: ToolComponentProps) {
   const isEmbed = presentation === 'embed';
+  const pageUrl =
+    typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`;
+  const validation = validateStudentLoanRepaymentCovidInput();
+  const status = validation.isValid ? getStudentLoanRepaymentCovidStatus() : null;
+  const summary = formatResultSummary(metadata.title, status, pageUrl);
 
   const handleReload = () => {
     if (typeof window !== 'undefined') window.location.reload();
@@ -65,8 +72,10 @@ export function StudentLoanRepaymentCovidCalculator({
 
         <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`}
+          shareUrl={pageUrl}
           shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={handleReload}
           onClear={handleReload}
           clearDisabled={false}

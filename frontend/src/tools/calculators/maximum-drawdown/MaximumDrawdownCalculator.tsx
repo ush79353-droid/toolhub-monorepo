@@ -1,12 +1,9 @@
 'use client';
 
 import * as React from 'react';
-import { Share2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { formatPercent, shareDrawdownText } from './calculation';
+import { formatPercent, formatResultSummary } from './calculation';
 import { MaximumDrawdownForm } from './MaximumDrawdownForm';
 import {
   createDefaultInput,
@@ -32,13 +29,6 @@ export function MaximumDrawdownCalculator({
   const [errors, setErrors] = React.useState<MaximumDrawdownFieldErrors>({});
   const [drawdown, setDrawdown] = React.useState<MaximumDrawdownResult | null>(null);
   const [recovery, setRecovery] = React.useState<RecoveryResult | null>(null);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const handleCalculate = () => {
     const validation = validateMaximumDrawdownInput(input);
@@ -97,25 +87,11 @@ export function MaximumDrawdownCalculator({
     setRecovery(side.result);
   };
 
-  const summary = drawdown ? shareDrawdownText(drawdown, recovery) : '';
-
-  const handleShare = async () => {
-    if (!summary) return;
-    if (canShare) {
-      try {
-        await navigator.share({ title: metadata.title, text: summary });
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2000);
-        return;
-      } catch {
-        // fall through
-      }
-    }
-    if (await copyTextToClipboard(summary)) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    }
-  };
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, drawdown, recovery, pageUrl);
 
   return (
     <section
@@ -153,9 +129,12 @@ export function MaximumDrawdownCalculator({
           }}
         />
         <CalculatorActionsBar
-          toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
-          shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          shareText={summary}
+          copyText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
           onReload={handleClear}
           onClear={handleClear}
           clearDisabled={false}

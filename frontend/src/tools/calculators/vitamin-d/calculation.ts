@@ -169,6 +169,7 @@ export function interpretSerum25OhdNgPerMl(
 export function formatMeasure(value: number, digits = 2): string {
   if (!Number.isFinite(value)) return '';
   if (Object.is(value, -0) || value === 0) return '0';
+  if (digits === 0) return String(Math.round(value));
   const fixed = value.toFixed(digits);
   return fixed.replace(/\.?0+$/, '');
 }
@@ -264,4 +265,61 @@ export function serumBandShortLabel(band: SerumStatusBand): string {
     case 'potential_adverse':
       return 'Potential adverse (>50 ng/mL)';
   }
+}
+
+/** Multi-line copy/share text matching on-screen inputs and labeled DRI / serum results. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: VitaminDInput,
+  result: VitaminDResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+  const { dri, serum } = result;
+  if (!dri && !serum) return '';
+
+  const lines = [`${toolTitle} | Omega Calculators`];
+
+  const ageEntered = input.ageText.trim();
+  if (ageEntered) {
+    const ageUnitLabel = input.ageUnit === 'mo' ? 'months' : 'years';
+    lines.push(`Age: ${ageEntered} ${ageUnitLabel}`);
+  }
+
+  lines.push(
+    `Serum 25(OH)D known: ${input.serumKnown === 'yes' ? 'Yes' : 'No'}`,
+  );
+
+  if (input.serumKnown === 'yes' && input.serumValueText.trim() !== '' && serum) {
+    const unitLabel = input.serumUnit === 'ng_mL' ? 'ng/mL' : 'nmol/L';
+    lines.push(
+      `Serum 25(OH)D entered: ${input.serumValueText.trim()} ${unitLabel}`,
+    );
+  }
+
+  if (dri) {
+    lines.push(`Life stage: ${dri.lifeStageLabel}`);
+    lines.push(
+      `DRI (${dri.kind.toUpperCase()}): ${formatMeasure(dri.mcgPerDay)} mcg/day (${formatMeasure(dri.iuPerDay, 0)} IU/day)`,
+    );
+    if (dri.ulMcgPerDay != null) {
+      lines.push(
+        `Tolerable upper intake (UL): ${formatMeasure(dri.ulMcgPerDay)} mcg/day (${formatMeasure(dri.ulIuPerDay ?? 0, 0)} IU/day) — not a target dose`,
+      );
+    }
+  }
+
+  if (serum) {
+    lines.push(
+      `Serum 25(OH)D: ${formatMeasure(serum.valueNgPerMl)} ng/mL (${formatMeasure(serum.valueNmolPerL)} nmol/L)`,
+    );
+    lines.push(`Serum status: ${serum.bandLabel}`);
+  }
+
+  lines.push('Not medical advice — educational reference only.');
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

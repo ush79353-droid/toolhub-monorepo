@@ -3,7 +3,7 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
+import { formatResultSummary } from './calculation';
 import { GabapentinDosageForm } from './GabapentinDosageForm';
 import { GabapentinDosageResults } from './GabapentinDosageResults';
 import {
@@ -32,9 +32,6 @@ export function GabapentinDosageCalculator({
   const [result, setResult] = React.useState<GabapentinDosageResult | null>(() =>
     validateGabapentinDosageInput(initial).result,
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-
   const apply = (next: GabapentinDosageInput) => {
     const validation = validateGabapentinDosageInput(next);
     setInput(next);
@@ -48,8 +45,6 @@ export function GabapentinDosageCalculator({
     setBaseline(fresh);
     setErrors({});
     setResult(validateGabapentinDosageInput(fresh).result);
-    setCopied(false);
-    setShared(false);
   };
 
   const handleClear = () => {
@@ -57,27 +52,14 @@ export function GabapentinDosageCalculator({
     setInput(fresh);
     setErrors({});
     setResult(validateGabapentinDosageInput(fresh).result);
-    setCopied(false);
-    setShared(false);
   };
 
   const dirty = !inputsEqual(input, baseline);
   const pageUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}/tools/${metadata.slug}`
-      : '/tools/' + metadata.slug;
-  const shareText = [
-    'Gabapentin Dosage Calculator — Omega Calculators',
-    'Educational FDA label reference (not medical advice).',
-    pageUrl,
-  ].join('\n');
-
-  const handleCopy = async () => {
-    if (await copyTextToClipboard(shareText)) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    }
-  };
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, input, result, pageUrl);
 
   return (
     <section
@@ -102,12 +84,12 @@ export function GabapentinDosageCalculator({
         <GabapentinDosageForm input={input} errors={errors} onChange={apply} />
         <GabapentinDosageResults result={result} />
 
-                <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareTitle={metadata.title}
-          shareText="Gabapentin Dosage Calculator — educational label reference."
-          copyText={pageUrl}
+          copyText={summary}
+          shareText={summary}
           onReload={handleReload}
           onClear={handleClear}
           clearDisabled={!dirty}

@@ -265,3 +265,48 @@ export function calculateVitamin(input: VitaminInput): VitaminResult {
     disclaimer: DISCLAIMER,
   };
 }
+
+function recommendationKindLabel(kind: RecommendationKind | null): string {
+  if (kind === 'rda') return 'RDA';
+  if (kind === 'ai') return 'AI';
+  return 'Recommendation';
+}
+
+/** Multi-line copy/share text matching on-screen inputs and results. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: VitaminInput,
+  result: VitaminResult | null,
+  pageUrl?: string,
+): string {
+  if (!result || result.recommendationAmount == null) {
+    return '';
+  }
+
+  const ageUnitLabel = input.ageUnit === 'years' ? 'yrs' : 'mo';
+  const sexLabel = input.sex === 'male' ? 'Male' : 'Female';
+  const kind = recommendationKindLabel(result.recommendationKind);
+  const recLine =
+    result.populationLabel !== ''
+      ? `${kind} (${result.populationLabel}): ${result.recommendationDisplay} ${result.unit}/day`
+      : `${kind}: ${result.recommendationDisplay} ${result.unit}/day`;
+
+  const ulLine =
+    result.ulAmount != null
+      ? `UL: ${result.ulDisplay} ${result.unit}/day`
+      : `UL: ${result.ulDisplay || 'Not established'}`;
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Age: ${input.ageText.trim()} ${ageUnitLabel}`,
+    `Sex: ${sexLabel}`,
+    `Vitamin: ${result.vitaminLabel}`,
+    recLine,
+    ulLine,
+  ];
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}

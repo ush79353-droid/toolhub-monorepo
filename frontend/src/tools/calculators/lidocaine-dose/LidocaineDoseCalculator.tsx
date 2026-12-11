@@ -12,6 +12,7 @@ import {
   type LidocaineDoseInput,
   type LidocaineDoseResult,
 } from './types';
+import { formatResultSummary } from './calculation';
 import { validateLidocaineDoseInput } from './validation';
 
 export function LidocaineDoseCalculator({
@@ -28,8 +29,6 @@ export function LidocaineDoseCalculator({
   const [result, setResult] = React.useState<LidocaineDoseResult | null>(() =>
     validateLidocaineDoseInput(initial).result,
   );
-  const [shared, setShared] = React.useState(false);
-
   const apply = (next: LidocaineDoseInput) => {
     const validation = validateLidocaineDoseInput(next);
     setInput(next);
@@ -43,7 +42,6 @@ export function LidocaineDoseCalculator({
     setBaseline(fresh);
     setErrors({});
     setResult(validateLidocaineDoseInput(fresh).result);
-    setShared(false);
   };
 
   const handleClear = () => {
@@ -51,7 +49,6 @@ export function LidocaineDoseCalculator({
     setInput(fresh);
     setErrors({});
     setResult(validateLidocaineDoseInput(fresh).result);
-    setShared(false);
   };
 
   const dirty = !inputsEqual(input, baseline);
@@ -59,6 +56,8 @@ export function LidocaineDoseCalculator({
     typeof window !== 'undefined'
       ? `${window.location.origin}/tools/${metadata.slug}`
       : '/tools/' + metadata.slug;
+
+  const summary = formatResultSummary(metadata.title, input, result, pageUrl);
 
   return (
     <section
@@ -87,12 +86,12 @@ export function LidocaineDoseCalculator({
           onChange={apply}
         />
 
-                <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareTitle={metadata.title}
-          shareText="Lidocaine Dose Calculator on Omega Calculators"
-          copyText={pageUrl}
+          shareText={summary}
+          copyText={summary}
           onReload={handleReload}
           onClear={handleClear}
           clearDisabled={!dirty}

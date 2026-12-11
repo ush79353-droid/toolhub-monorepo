@@ -21,7 +21,12 @@ import type {
   SodiumInSaltResult,
   SodiumUnit,
 } from './types';
-import { getSaltTypeOption } from './types';
+import {
+  getSaltTypeOption,
+  PURE_UNIT_OPTIONS,
+  SALT_UNIT_OPTIONS,
+  SODIUM_UNIT_OPTIONS,
+} from './types';
 
 /** Atomic mass of sodium (published). */
 export const NA_ATOMIC_MASS = 22.99;
@@ -281,4 +286,69 @@ export function calculateSodiumInSalt(input: SodiumInSaltInput): SodiumInSaltRes
     sodiumMg,
     pureNaClGrams,
   });
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: SodiumInSaltInput,
+  result: SodiumInSaltResult | null,
+  pageUrl: string,
+): string {
+  if (!result || result.sodiumMg === null || result.pureNaClGrams === null) {
+    return '';
+  }
+
+  const saltOpt = getSaltTypeOption(result.saltType);
+  const saltUnitLabel =
+    SALT_UNIT_OPTIONS.find((o) => o.value === input.saltUnit)?.label ?? input.saltUnit;
+  const sodiumUnitLabel =
+    SODIUM_UNIT_OPTIONS.find((o) => o.value === input.sodiumUnit)?.label ??
+    input.sodiumUnit;
+  const pureUnitLabel =
+    PURE_UNIT_OPTIONS.find((o) => o.value === input.pureUnit)?.label ?? input.pureUnit;
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Type of salt: ${saltOpt.label}`,
+  ];
+
+  if (input.source === 'salt' && input.saltAmountText.trim() !== '') {
+    lines.push(`Salt (entered): ${input.saltAmountText.trim()} ${saltUnitLabel}`);
+  } else if (input.source === 'sodium' && input.sodiumAmountText.trim() !== '') {
+    lines.push(
+      `Sodium (entered): ${input.sodiumAmountText.trim()} ${sodiumUnitLabel}`,
+    );
+  } else if (input.source === 'pure' && input.pureSaltText.trim() !== '') {
+    lines.push(`Pure NaCl (entered): ${input.pureSaltText.trim()} ${pureUnitLabel}`);
+  }
+
+  if (result.saltGrams != null) {
+    const saltDisplay = gramsToSaltAmount(
+      result.saltGrams,
+      input.saltUnit,
+      input.saltType,
+    );
+    if (saltDisplay != null) {
+      lines.push(`Amount of salt: ${formatAmount(saltDisplay)} ${saltUnitLabel}`);
+    }
+  }
+
+  const sodiumDisplay = mgToSodiumAmount(result.sodiumMg, input.sodiumUnit);
+  if (sodiumDisplay != null) {
+    lines.push(
+      `Amount of sodium: ${formatAmount(sodiumDisplay, input.sodiumUnit === 'mg' ? 2 : 4)} ${sodiumUnitLabel}`,
+    );
+  }
+
+  const pureDisplay = gramsToPureAmount(result.pureNaClGrams, input.pureUnit);
+  if (pureDisplay != null) {
+    lines.push(
+      `Pure salt (NaCl): ${formatAmount(pureDisplay, input.pureUnit === 'mg' ? 2 : 4)} ${pureUnitLabel}`,
+    );
+  }
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+  return lines.join('\n');
 }

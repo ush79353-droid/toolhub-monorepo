@@ -3,7 +3,6 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { convertCurrency } from '@/tools/shared/convert-currency';
 import type { SupportedCurrency } from '@/tools/shared/currency';
 import { isCurrencyRateUsable } from '@/tools/shared/currency-rates';
@@ -15,6 +14,7 @@ import {
   moneyAmountToInputString,
   parseMoneyInput,
 } from '@/tools/shared/money-value';
+import { formatResultSummary } from './calculation';
 import { BirthControlForm } from './BirthControlForm';
 import {
   createDefaultInput,
@@ -23,7 +23,7 @@ import {
 import { validateBirthControlInput } from './validation';
 
 const FX_NOTE =
-  'Each money field keeps its own currency. Totals convert into the result currency with stored Phase 2 rates. Same-currency math needs no quote; missing rates block conversion; stale rates warn but still convert. Inputs stay on-device — share uses only the public page URL.';
+  'Each money field keeps its own currency. Totals convert into the result currency with stored Phase 2 rates. Same-currency math needs no quote; missing rates block conversion; stale rates warn but still convert.';
 
 function inputsEqual(a: BirthControlInput, b: BirthControlInput): boolean {
   return JSON.stringify(a) === JSON.stringify(b);
@@ -42,15 +42,9 @@ export function BirthControlCalculator({
   const [baseline] = React.useState<BirthControlInput>(() => defaults);
   const [input, setInput] = React.useState<BirthControlInput>(() => defaults);
   const [condomsOpen, setCondomsOpen] = React.useState(true);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
   const [conversionError, setConversionError] = React.useState<string | null>(
     null
   );
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const validation = React.useMemo(
     () => validateBirthControlInput(input, rates),
@@ -124,7 +118,6 @@ export function BirthControlCalculator({
 
   const handleReload = () => {
     setInput(defaults);
-    setShared(false);
     setConversionError(null);
   };
 
@@ -140,13 +133,17 @@ export function BirthControlCalculator({
       pricePerPackage: '',
       horizon: '',
     });
-    setShared(false);
   };
 
   const pageUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}/tools/${metadata.slug}`
       : '/tools/' + metadata.slug;
+
+  const summary = React.useMemo(
+    () => formatResultSummary(metadata.title, input, result, pageUrl),
+    [metadata.title, input, result, pageUrl],
+  );
 
   const dirty = !inputsEqual(input, baseline);
 
@@ -185,8 +182,8 @@ export function BirthControlCalculator({
         toolSlug={metadata.slug}
         shareUrl={pageUrl}
         shareTitle={metadata.title}
-        shareText={metadata.title}
-        copyText={pageUrl}
+        shareText={summary}
+        copyText={summary}
         onReload={handleReload}
         onClear={handleClear}
         clearDisabled={!dirty && !result}

@@ -6,22 +6,9 @@ import type { MgToMlResult } from './types';
 interface MgToMlResultsProps {
   result: MgToMlResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-export function MgToMlResults({
-  result,
-  invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: MgToMlResultsProps) {
+export function MgToMlResults({ result, invalid }: MgToMlResultsProps) {
   if (invalid) {
     return (
       <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
@@ -58,7 +45,6 @@ export function MgToMlResults({
         </p>
         <p className="mt-1 text-xs text-muted-foreground">{result.substanceLabel}</p>
       </div>
-
-</div>
+    </div>
   );
 }

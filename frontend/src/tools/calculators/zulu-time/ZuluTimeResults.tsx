@@ -7,22 +7,9 @@ import type { HourCycle, ZuluConversion } from './types';
 interface ZuluTimeResultsProps {
   conversion: ZuluConversion | null;
   hourCycle: HourCycle;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-export function ZuluTimeResults({
-  conversion,
-  hourCycle,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: ZuluTimeResultsProps) {
+export function ZuluTimeResults({ conversion, hourCycle }: ZuluTimeResultsProps) {
 
   if (!conversion || conversion.status === 'invalid' || conversion.status === 'nonexistent') {
     return (

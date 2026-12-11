@@ -12,6 +12,7 @@ import {
   type MmeInput,
   type MmeResult,
 } from './types';
+import { formatResultSummary } from './calculation';
 import { validateMmeInput } from './validation';
 
 export function MmeCalculator({
@@ -28,8 +29,6 @@ export function MmeCalculator({
   const [result, setResult] = React.useState<MmeResult | null>(() =>
     validateMmeInput(initial).result,
   );
-  const [shared, setShared] = React.useState(false);
-
   const apply = (next: MmeInput) => {
     const validation = validateMmeInput(next);
     setInput(next);
@@ -43,7 +42,6 @@ export function MmeCalculator({
     setBaseline(fresh);
     setErrors({});
     setResult(validateMmeInput(fresh).result);
-    setShared(false);
   };
 
   const handleClear = () => {
@@ -51,7 +49,6 @@ export function MmeCalculator({
     setInput(fresh);
     setErrors({});
     setResult(validateMmeInput(fresh).result);
-    setShared(false);
   };
 
   const dirty = !inputsEqual(input, baseline);
@@ -59,6 +56,7 @@ export function MmeCalculator({
     typeof window !== 'undefined'
       ? `${window.location.origin}/tools/${metadata.slug}`
       : '/tools/' + metadata.slug;
+  const summary = formatResultSummary(metadata.title, input, result, pageUrl);
 
   return (
     <section
@@ -87,12 +85,12 @@ export function MmeCalculator({
           onChange={apply}
         />
 
-                <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareTitle={metadata.title}
-          shareText="MME Calculator on Omega Calculators"
-          copyText={pageUrl}
+          shareText={summary}
+          copyText={summary}
           onReload={handleReload}
           onClear={handleClear}
           clearDisabled={!dirty}

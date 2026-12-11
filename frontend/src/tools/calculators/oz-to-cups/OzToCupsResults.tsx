@@ -10,22 +10,9 @@ import {
 interface OzToCupsResultsProps {
   result: OzToCupsResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-export function OzToCupsResults({
-  result,
-  invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: OzToCupsResultsProps) {
+export function OzToCupsResults({ result, invalid }: OzToCupsResultsProps) {
   if (invalid) {
     return (
       <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
@@ -66,7 +53,6 @@ export function OzToCupsResults({
           mL
         </p>
       </div>
-
-</div>
+    </div>
   );
 }

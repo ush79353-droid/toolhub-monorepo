@@ -10,22 +10,12 @@ interface HexadecimalResultsProps {
   decimalResult: DecimalToHexResult | null;
   binaryResult: BinaryToHexResult | null;
   hexResult: HexToBothResult | null;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function HexadecimalResults({
   decimalResult,
   binaryResult,
   hexResult,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: HexadecimalResultsProps) {
   const hasAny = Boolean(decimalResult || binaryResult || hexResult);
 
@@ -71,7 +61,6 @@ export function HexadecimalResults({
           ) : null}
         </div>
       </div>
-
-</div>
+    </div>
   );
 }

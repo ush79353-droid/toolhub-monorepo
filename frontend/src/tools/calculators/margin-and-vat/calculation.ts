@@ -1,8 +1,9 @@
 import {
   getCurrencyFractionDigits,
+  getCurrencySymbol,
   type SupportedCurrency,
 } from '@/tools/shared/currency';
-import type { MarginVatDriver, PricingPin } from './types';
+import type { MarginVatDriver, MarginVatResult, PricingPin } from './types';
 
 export function formatMarginVatMoney(
   amount: number,
@@ -353,4 +354,65 @@ export function calculateMarginVatCanonical(
   const value = completePair(vat, netCost, netPrice);
   if (!value) return { ok: false, error: 'zero_denominator' };
   return { ok: true, value };
+}
+
+function appendSummaryMoneyLine(
+  lines: string[],
+  label: string,
+  formatted: string,
+  currency: SupportedCurrency
+): void {
+  const value = formatted.trim();
+  if (!value) return;
+  lines.push(`${label}: ${getCurrencySymbol(currency)} ${value}`);
+}
+
+function appendSummaryPercentLine(
+  lines: string[],
+  label: string,
+  formatted: string
+): void {
+  const value = formatted.trim();
+  if (!value) return;
+  lines.push(`${label}: ${value}%`);
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: MarginVatResult | null,
+  pageUrl?: string
+): string {
+  if (!result) return '';
+
+  const lines: string[] = [`${toolTitle} | Omega Calculators`];
+
+  appendSummaryPercentLine(lines, 'VAT', result.formattedVatPercent);
+  appendSummaryMoneyLine(lines, 'Net cost', result.formattedNetCost, result.netCostCurrency);
+  appendSummaryMoneyLine(
+    lines,
+    'Gross cost',
+    result.formattedGrossCost,
+    result.grossCostCurrency
+  );
+  appendSummaryPercentLine(lines, 'Margin', result.formattedMarginPercent);
+  appendSummaryPercentLine(lines, 'Markup', result.formattedMarkupPercent);
+  appendSummaryMoneyLine(
+    lines,
+    'My net price',
+    result.formattedNetPrice,
+    result.netPriceCurrency
+  );
+  appendSummaryMoneyLine(
+    lines,
+    'My gross price',
+    result.formattedGrossPrice,
+    result.grossPriceCurrency
+  );
+  appendSummaryMoneyLine(lines, 'Profit', result.formattedProfit, result.profitCurrency);
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

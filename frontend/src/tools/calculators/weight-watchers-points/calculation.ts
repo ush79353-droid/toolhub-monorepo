@@ -138,3 +138,50 @@ export function calculateWeightWatchersPoints(
     disclaimer: DISCLAIMER,
   };
 }
+
+function massInputLine(
+  label: string,
+  text: string,
+  unit: MassUnit,
+): string {
+  const t = text.trim();
+  const display = t === '' ? '0' : t;
+  return `${label}: ${display} ${unit}`;
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: WeightWatchersPointsInput,
+  result: WeightWatchersPointsResult | null,
+  pageUrl?: string,
+): string {
+  if (
+    !result ||
+    result.smartPoints == null ||
+    result.rawPoints == null
+  ) {
+    return '';
+  }
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Calories: ${input.caloriesText.trim()} kcal`,
+    massInputLine('Sugar', input.sugarText, input.sugarUnit),
+    massInputLine('Protein', input.proteinText, input.proteinUnit),
+    massInputLine(
+      'Saturated fat',
+      input.saturatedFatText,
+      input.saturatedFatUnit,
+    ),
+    `Smart points: ${result.smartPoints}`,
+    `Raw points (unrounded): ${formatAmount(result.rawPoints, 3)}`,
+  ];
+
+  const url = pageUrl?.trim();
+  if (url) {
+    lines.push(url);
+  }
+
+  return lines.join('\n');
+}

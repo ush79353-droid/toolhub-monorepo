@@ -1,3 +1,4 @@
+import { formatCurrencyValue } from '@/tools/shared/currency';
 import type { SaasLifetimeValueInput, SaasLifetimeValueResult } from './types';
 
 export function roundMoney(value: number): number {
@@ -64,4 +65,45 @@ export function calculateSaasLifetimeValue(
     currency: input.currency,
     derivedFromRevenue: input.dontKnowArpa,
   };
+}
+
+/** Multi-line copy/share text matching form labels and computed outputs. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: SaasLifetimeValueInput,
+  result: SaasLifetimeValueResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+
+  const money = (value: number) => formatCurrencyValue(value, result.currency);
+  const lines = [`${toolTitle} | Omega Calculators`, `Currency: ${result.currency}`];
+
+  if (
+    input.dontKnowArpa &&
+    input.recurringRevenue != null &&
+    input.numberOfAccounts != null &&
+    Number.isFinite(input.recurringRevenue) &&
+    Number.isFinite(input.numberOfAccounts)
+  ) {
+    lines.push(`Recurring revenue: ${money(input.recurringRevenue)}`);
+    lines.push(`Number of accounts: ${input.numberOfAccounts}`);
+    lines.push(`ARPA (derived): ${money(result.arpa)}`);
+  } else {
+    lines.push(`ARPA: ${money(result.arpa)}`);
+  }
+
+  lines.push(
+    `Gross margin: ${result.grossMarginPercent}%`,
+    `Churn: ${result.churnPercent}%`,
+    `Account expansion: ${money(result.accountExpansion)}`,
+    `Customer lifetime value (LTV): ${
+      result.customerLifetimeValue === null ? 'No finite estimate' : money(result.customerLifetimeValue)
+    }`,
+  );
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

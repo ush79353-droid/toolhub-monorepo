@@ -7,6 +7,7 @@ import {
   calculatePeriodForecast,
   cycleStartIso,
   fertileWindowForCycle,
+  formatResultSummary,
   ovulationIso,
 } from './calculation';
 import { validatePeriodInput } from './validation';
@@ -58,6 +59,22 @@ assert(cycleStartIso('2026-12-20', 28, 1) === '2027-01-17', 'year boundary');
     lastPeriodIso: '',
   });
   assert(!v.isValid && !v.result, 'blank LMP');
+}
+
+{
+  const input = createExampleInput();
+  const v = validatePeriodInput(input);
+  const summary = formatResultSummary(
+    'Period Calculator',
+    input,
+    v.result!,
+    'https://example.com/tools/period',
+  );
+  assert(
+    summary.startsWith('Period Calculator | Omega Calculators'),
+    'summary header',
+  );
+  assert(formatResultSummary('Period Calculator', input, null) === '', 'null result');
 }
 
 console.log('period calculation.test.ts: ok');

@@ -7,6 +7,7 @@ import {
   concentrationToMgPerMl,
   formatMg,
   formatMl,
+  formatResultSummary,
   weightToKg,
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
@@ -107,6 +108,36 @@ function approx(a: number, b: number, eps = 1e-9): boolean {
   assert(formatMl(90) === '90', 'format ml');
   assert(formatMg(225) === '225', 'format mg');
   assert(formatMl(22.5) === '22.5', 'format ml decimal');
+}
+
+{
+  const input = {
+    weightText: '50',
+    weightUnit: 'kg' as const,
+    concentrationPercent: '0.25' as const,
+  };
+  const r = calculateLidocaineDose(input);
+  const summary = formatResultSummary(
+    'Lidocaine Dose Calculator',
+    input,
+    r,
+    'https://example.com/tools/lidocaine-dose',
+  );
+  assert(summary.startsWith('Lidocaine Dose Calculator | Omega Calculators'), 'summary title');
+  assert(summary.includes('Weight: 50 kg'), 'summary weight');
+  assert(summary.includes('90 mL / 225 mg'), 'summary doses');
+  assert(
+    formatResultSummary('Lidocaine Dose Calculator', createDefaultInput(), r) !== '',
+    'scored without url',
+  );
+  assert(
+    formatResultSummary(
+      'Lidocaine Dose Calculator',
+      createDefaultInput(),
+      calculateLidocaineDose(createDefaultInput()),
+    ) === '',
+    'unscored empty summary',
+  );
 }
 
 console.log('lidocaine-dose calculation.test.ts: ok');

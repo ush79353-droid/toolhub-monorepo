@@ -4,32 +4,16 @@
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import {
   convertFromLocal,
   convertFromZulu,
-  formatLongDate,
-  formatZuluLabel,
-  shareResultText,
+  formatResultSummary,
 } from './calculation';
 import { COUNTRY_BY_ID, countryForIana } from './countries';
 import { ZuluTimeForm, defaultDraft, emptyDraft, type ZuluTimeDraft } from './ZuluTimeForm';
 import { ZuluTimeResults } from './ZuluTimeResults';
 import type { ZuluConversion, ZuluTimeFieldErrors } from './types';
 import { parseDateField, parseTimeField } from './validation';
-
-function payloadFrom(draft: ZuluTimeDraft, conversion: ZuluConversion): string {
-  const country = COUNTRY_BY_ID[draft.countryId]?.name;
-  return shareResultText({
-    dateLabel: formatLongDate(conversion.zuluDate),
-    country,
-    iana: conversion.iana,
-    zulu: `${conversion.zuluTime} UTC (${formatZuluLabel(conversion.zuluTime)})`,
-    local: `${conversion.localTime} ${conversion.abbreviation}`,
-    offset: conversion.offsetLabel,
-    dst: conversion.dstActive ? 'Active' : 'Inactive',
-  });
-}
 
 export function ZuluTimeConverter({
   metadata,
@@ -41,10 +25,6 @@ export function ZuluTimeConverter({
   const [draft, setDraft] = React.useState<ZuluTimeDraft>(() => defaultDraft());
   const [conversion, setConversion] = React.useState<ZuluConversion | null>(null);
   const [errors, setErrors] = React.useState<ZuluTimeFieldErrors>({});
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
   const evaluate = React.useCallback((next: ZuluTimeDraft) => {
     const dateParsed = parseDateField(next.date);
     const zuluParsed = parseTimeField(next.zuluTime);
@@ -113,7 +93,6 @@ export function ZuluTimeConverter({
   }, []);
 
   React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
     evaluate(defaultDraft(new Date()));
   }, [evaluate]);
 
@@ -125,11 +104,15 @@ export function ZuluTimeConverter({
       setConversion(null);
       setErrors({});
     }
-    setCopied(false);
-    setShared(false);
   };
 
-  const shareBody = conversion ? payloadFrom(draft, conversion) : '';
+  const pageUrl =
+    typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, conversion, {
+    hourCycle: draft.hourCycle,
+    countryName: COUNTRY_BY_ID[draft.countryId]?.name,
+    pageUrl,
+  });
 
   return (
     <section
@@ -159,59 +142,15 @@ export function ZuluTimeConverter({
           onReload={() => clearAll(true)}
           onReset={() => clearAll(false)}
         >
-          <ZuluTimeResults
-            conversion={conversion}
-            hourCycle={draft.hourCycle}
-            copied={copied}
-            shared={shared}
-            canShare={canShare && Boolean(conversion)}
-            onCopy={() => {
-              if (!shareBody) return;
-              const text =
-                typeof window !== 'undefined' ? `${shareBody}\n\nExplore: ${window.location.href}` : shareBody;
-              void copyTextToClipboard(text).then((ok) => {
-                if (!ok) return;
-                setCopied(true);
-                window.setTimeout(() => setCopied(false), 2000);
-              });
-            }}
-            onShare={() => {
-              if (!shareBody) return;
-              const text =
-                typeof window !== 'undefined' ? `${shareBody}\n\nExplore: ${window.location.href}` : shareBody;
-              if (typeof navigator.share === 'function') {
-                void navigator
-                  .share({
-                    title: metadata.title,
-                    text,
-                    url: typeof window !== 'undefined' ? window.location.href : undefined,
-                  })
-                  .then(() => {
-                    setShared(true);
-                    window.setTimeout(() => setShared(false), 2000);
-                  })
-                  .catch(() => {
-                    void copyTextToClipboard(text).then((ok) => {
-                      if (!ok) return;
-                      setCopied(true);
-                      window.setTimeout(() => setCopied(false), 2000);
-                    });
-                  });
-                return;
-              }
-              void copyTextToClipboard(text).then((ok) => {
-                if (!ok) return;
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              });
-            }}
-          />
+          <ZuluTimeResults conversion={conversion} hourCycle={draft.hourCycle} />
         </ZuluTimeForm>
 
         <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareUrl={pageUrl}
           shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={() => clearAll(true)}
           onClear={() => clearAll(false)}
           clearDisabled={false}

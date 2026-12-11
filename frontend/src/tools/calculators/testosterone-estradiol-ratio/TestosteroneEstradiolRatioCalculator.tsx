@@ -10,6 +10,7 @@ import {
   inputsEqual,
   type Te2Input,
 } from './types';
+import { formatResultSummary } from './calculation';
 import { validateTe2Input } from './validation';
 
 export function TestosteroneEstradiolRatioCalculator({
@@ -28,8 +29,6 @@ export function TestosteroneEstradiolRatioCalculator({
   const [result, setResult] = React.useState(
     () => validateTe2Input(initial).result
   );
-  const [shared, setShared] = React.useState(false);
-
   const apply = (next: Te2Input) => {
     const validation = validateTe2Input(next);
     setInput(next);
@@ -44,7 +43,6 @@ export function TestosteroneEstradiolRatioCalculator({
     setBaseline(fresh);
     setErrors(validation.errors);
     setResult(validation.result);
-    setShared(false);
   };
 
   const handleClear = () => {
@@ -53,7 +51,6 @@ export function TestosteroneEstradiolRatioCalculator({
     setInput(empty);
     setErrors(validation.errors);
     setResult(validation.result);
-    setShared(false);
   };
 
   const dirty = !inputsEqual(input, baseline);
@@ -63,6 +60,8 @@ export function TestosteroneEstradiolRatioCalculator({
     typeof window !== 'undefined'
       ? window.location.href.split('?')[0]
       : '/tools/' + metadata.slug;
+
+  const summary = formatResultSummary(metadata.title, input, result, pageUrl);
 
   return (
     <section
@@ -81,8 +80,8 @@ export function TestosteroneEstradiolRatioCalculator({
         toolSlug={metadata.slug}
         shareUrl={pageUrl}
         shareTitle={metadata.title}
-        shareText={metadata.title}
-        copyText={pageUrl}
+        shareText={summary}
+        copyText={summary}
         onReload={handleReload}
         onClear={handleClear}
         clearDisabled={!dirty && !hasResult}

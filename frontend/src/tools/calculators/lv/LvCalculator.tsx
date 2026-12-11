@@ -11,6 +11,7 @@ import {
   type LvInput,
   type LvResult,
 } from './types';
+import { formatResultSummary } from './calculation';
 import { validateLvInput } from './validation';
 
 export function LvCalculator({
@@ -25,7 +26,6 @@ export function LvCalculator({
   const [input, setInput] = React.useState<LvInput>(() => initial);
   const [errors, setErrors] = React.useState<LvFieldErrors>({});
   const [result, setResult] = React.useState<LvResult | null>(null);
-  const [shared, setShared] = React.useState(false);
 
   const apply = (next: LvInput) => {
     const validation = validateLvInput(next);
@@ -40,14 +40,12 @@ export function LvCalculator({
     setBaseline(fresh);
     setErrors({});
     setResult(null);
-    setShared(false);
   };
 
   const handleClear = () => {
     setInput(createEmptyInput());
     setErrors({});
     setResult(null);
-    setShared(false);
   };
 
   const dirty = !inputsEqual(input, baseline);
@@ -55,6 +53,8 @@ export function LvCalculator({
     typeof window !== 'undefined'
       ? `${window.location.origin}/tools/${metadata.slug}`
       : '/tools/' + metadata.slug;
+
+  const summary = formatResultSummary(metadata.title, input, result, pageUrl);
 
   return (
     <section
@@ -78,12 +78,12 @@ export function LvCalculator({
       <div className="space-y-4 p-4 sm:p-5">
         <LvForm input={input} errors={errors} result={result} onChange={apply} />
 
-                <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareTitle={metadata.title}
-          shareText="LV Calculator on Omega Calculators"
-          copyText={pageUrl}
+          copyText={summary}
+          shareText={summary}
           onReload={handleReload}
           onClear={handleClear}
           clearDisabled={!dirty && !result}

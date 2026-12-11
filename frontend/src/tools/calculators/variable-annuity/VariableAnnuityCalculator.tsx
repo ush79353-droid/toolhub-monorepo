@@ -15,6 +15,7 @@ import {
   type VariableAnnuityInput,
   type VariableAnnuityResult,
 } from './types';
+import { formatResultSummary } from './calculation';
 import { validateVariableAnnuityInput } from './validation';
 
 const FX_NOTE =
@@ -64,6 +65,12 @@ export function VariableAnnuityCalculator({
 
   const currencyNote = ratesStatus.available ? FX_NOTE : CURRENCY_CONVERSION_UNAVAILABLE_NOTE;
 
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, input, result, pageUrl);
+
   return (
     <section
       aria-label={`${metadata.title} calculator panel`}
@@ -88,8 +95,10 @@ export function VariableAnnuityCalculator({
         />
         <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`}
+          shareUrl={pageUrl}
           shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={handleReload}
           onClear={handleReload}
           clearDisabled={inputsEqual(input, baseline)}

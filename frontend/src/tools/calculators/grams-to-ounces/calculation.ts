@@ -50,6 +50,35 @@ function otherUnitsFromGrams(g: number): readonly OtherUnitRow[] {
   ];
 }
 
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: GramsToOuncesResult | null,
+  pageUrl: string
+): string {
+  if (!result) return '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Conversion: 1 oz = ${GRAMS_PER_AVOIRDUPOIS_OUNCE} g (avoirdupois mass)`,
+  ];
+
+  if (result.source === 'g') {
+    lines.push(`Grams: ${formatMass(result.g)} g`);
+    lines.push(`Ounces: ≈ ${formatMass(result.oz)} oz`);
+  } else {
+    lines.push(`Ounces: ${formatMass(result.oz)} oz`);
+    lines.push(`Grams: ≈ ${formatMass(result.g)} g`);
+  }
+
+  lines.push(`Result: ${formatMass(result.g)} g ≈ ${formatMass(result.oz)} oz`);
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}
+
 export function calculateGramsToOunces(input: GramsToOuncesInput): GramsToOuncesResult {
   let g: number;
   let oz: number;

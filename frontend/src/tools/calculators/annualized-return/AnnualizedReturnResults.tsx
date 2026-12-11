@@ -6,23 +6,13 @@ interface AnnualizedReturnResultsProps {
   result: AnnualizedReturnResult | null;
   hasErrors: boolean;
   incomplete: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-/** Share/copy actions only — annualized % stays inline (ADR-023). */
+/** Status copy only — annualized % stays inline on the form (ADR-023). */
 export function AnnualizedReturnResults({
   result,
   hasErrors,
   incomplete,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: AnnualizedReturnResultsProps) {
   if (hasErrors) {
     return (

@@ -1,15 +1,12 @@
 'use client';
 
 import * as React from 'react';
-import { Share2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
+import { formatResultSummary } from './calculation';
 import { NetCarbsForm } from './NetCarbsForm';
 import {
   createDefaultInput,
-  createEmptyInput,
   inputsEqual,
   type NetCarbsFieldErrors,
   type NetCarbsInput,
@@ -31,12 +28,6 @@ export function NetCarbsCalculator({
   const [result, setResult] = React.useState<NetCarbsResult | null>(() =>
     validateNetCarbsInput(initial).result,
   );
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const apply = (next: NetCarbsInput) => {
     const v = validateNetCarbsInput(next);
@@ -51,44 +42,16 @@ export function NetCarbsCalculator({
     setBaseline(fresh);
     setErrors({});
     setResult(validateNetCarbsInput(fresh).result);
-    setShared(false);
   };
 
-  const clear = () => {
-    const fresh = createEmptyInput();
-    setInput(fresh);
-    setErrors({});
-    setResult(validateNetCarbsInput(fresh).result);
-    setShared(false);
-  };
-
-  const dirty = !inputsEqual(input, baseline);
   const pageUrl =
     typeof window !== 'undefined'
-      ? `${window.location.origin}/tools/${metadata.slug}`
-      : '/tools/' + metadata.slug;
-
-  // Nutrition privacy: share public page URL only — never label intakes.
-  const handleShare = async () => {
-    if (canShare) {
-      try {
-        await navigator.share({
-          title: metadata.title,
-          text: 'Net Carbs Calculator | Omega Calculators',
-          url: pageUrl,
-        });
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2000);
-        return;
-      } catch {
-        // fall through to clipboard
-      }
-    }
-    if (await copyTextToClipboard(pageUrl)) {
-      setShared(true);
-      window.setTimeout(() => setShared(false), 2000);
-    }
-  };
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary =
+    result?.netCarbsG != null
+      ? formatResultSummary(metadata.title, input, result, pageUrl)
+      : '';
 
   return (
     <section
@@ -112,11 +75,12 @@ export function NetCarbsCalculator({
       <div className="space-y-4 p-4 sm:p-5">
         <NetCarbsForm input={input} errors={errors} result={result} onChange={apply} />
 
-        
         <CalculatorActionsBar
-          toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
-          shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={reload}
           onClear={reload}
           clearDisabled={inputsEqual(input, baseline)}

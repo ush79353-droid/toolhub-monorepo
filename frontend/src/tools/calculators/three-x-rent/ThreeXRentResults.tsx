@@ -6,26 +6,13 @@ import type { ThreeXRentResult } from './types';
 interface ThreeXRentResultsProps {
   result: ThreeXRentResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 function formatMultiple(value: number): string {
   return new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(value);
 }
 
-export function ThreeXRentResults({
-  result,
-  invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: ThreeXRentResultsProps) {
+export function ThreeXRentResults({ result, invalid }: ThreeXRentResultsProps) {
   if (!result) {
     return (
       <div className="flex min-h-[160px] flex-col items-center justify-center rounded-xl border border-dashed border-border bg-background p-5 text-center">

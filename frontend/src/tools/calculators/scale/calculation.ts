@@ -281,3 +281,44 @@ export function calculateScale(input: ScaleCalculatorInput): ScaleCalculatorResu
     calculatedUnit: input.realUnit,
   };
 }
+
+function scaleModeLabel(mode: ScaleCalculatorResult['mode']): string {
+  if (mode === 'scaled-measurement') return 'Scaled measurement';
+  if (mode === 'real-measurement') return 'Real measurement';
+  return 'Scale factor';
+}
+
+function dimensionNoun(dimension: ScaleDimension): string {
+  if (dimension === 'area') return 'area';
+  if (dimension === 'volume') return 'volume';
+  return 'length';
+}
+
+/** Multi-line copy/share text matching form labels and computed outputs. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: ScaleCalculatorResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+
+  const noun = dimensionNoun(result.dimension);
+  const dimLabel = `${result.dimension[0].toUpperCase()}${result.dimension.slice(1)}`;
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Conversion type: ${dimLabel}`,
+    `Calculation: ${scaleModeLabel(result.mode)}`,
+    `Scaled ${noun}: ${formatMeasure(result.scaledValue, result.dimension)} ${unitLabel(result.scaledUnit, result.dimension)}`,
+    `Real ${noun}: ${formatMeasure(result.realValue, result.dimension)} ${unitLabel(result.realUnit, result.dimension)}`,
+    `Scale factor (k): ${formatMeasure(result.scaleFactor, 'length')}`,
+    `Scale ratio: ${result.scaleRatio}`,
+    `Scale type: ${scaleKindLabel(result.scaleKind)}`,
+    `Measurement multiplier (k^${result.exponent}): ${formatMeasure(result.measurementMultiplier, 'length')}`,
+  ];
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}

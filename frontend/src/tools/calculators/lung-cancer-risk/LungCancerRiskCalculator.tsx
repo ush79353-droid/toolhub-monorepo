@@ -3,8 +3,8 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { LungCancerRiskForm } from './LungCancerRiskForm';
+import { formatResultSummary } from './calculation';
 import {
   createEmptyInput,
   createExampleInput,
@@ -35,9 +35,6 @@ export function LungCancerRiskCalculator({
   const [previewBmi, setPreviewBmi] = React.useState<number | null>(
     () => initialValidation.previewBmi,
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-
   const apply = (next: LungCancerRiskInput) => {
     const validation = validateLungCancerRiskInput(next);
     setInput(next);
@@ -54,8 +51,6 @@ export function LungCancerRiskCalculator({
     setErrors(validation.errors);
     setResult(validation.result);
     setPreviewBmi(validation.previewBmi);
-    setCopied(false);
-    setShared(false);
   };
 
   const handleClear = () => {
@@ -65,8 +60,6 @@ export function LungCancerRiskCalculator({
     setErrors(validation.errors);
     setResult(validation.result);
     setPreviewBmi(validation.previewBmi);
-    setCopied(false);
-    setShared(false);
   };
 
   const dirty = !inputsEqual(input, baseline);
@@ -74,13 +67,7 @@ export function LungCancerRiskCalculator({
     typeof window !== 'undefined'
       ? `${window.location.origin}/tools/${metadata.slug}`
       : '/tools/' + metadata.slug;
-
-  const handleCopy = async () => {
-    if (await copyTextToClipboard(pageUrl)) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    }
-  };
+  const summary = formatResultSummary(metadata.title, input, result, pageUrl);
 
   return (
     <section
@@ -113,12 +100,12 @@ export function LungCancerRiskCalculator({
           onLoadExample={() => apply(createExampleInput())}
         />
 
-                <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareTitle={metadata.title}
-          shareText="Lung Cancer Risk Calculator on Omega Calculators"
-          copyText={pageUrl}
+          copyText={summary}
+          shareText={summary}
           onReload={handleReload}
           onClear={handleClear}
           clearDisabled={!dirty}

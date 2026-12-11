@@ -190,3 +190,38 @@ export function calculateLungCancerRisk(
     sourceLabel: SOURCE_LABEL,
   };
 }
+
+/** Multi-line copy/share text aligned with on-screen inputs and risk results. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: LungCancerRiskInput,
+  result: LungCancerRiskResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+
+  const sexLabel = input.sex === 'male' ? 'Male' : 'Female';
+  const coughLabel = input.dailyCough === 'yes' ? 'Yes' : 'No';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Sex: ${sexLabel}`,
+    `Age: ${input.ageYears} years`,
+    `Weight: ${input.weight} ${input.weightUnit}`,
+    `Height: ${input.height} ${input.heightUnit}`,
+    `BMI: ${result.formattedBmi} kg/m²`,
+    `Smoking years: ${input.smokingYears}`,
+    `Cigarettes per day: ${input.cigarettesPerDay}`,
+    `Years since quitting: ${input.yearsSinceQuitting}`,
+    `Hours in smoke-filled rooms: ${input.smokeRoomHours}/day`,
+    `Daily cough: ${coughLabel}`,
+    `Risk after 6 years: ${result.formattedRisk6}%`,
+    `Risk after 16 years: ${result.formattedRisk16}%`,
+    'Not medical advice — educational reference only. Ever-smokers only.',
+  ];
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}

@@ -1,4 +1,5 @@
 import {
+  FIELD_LABELS,
   PRESSURE_UNIT_BY_ID,
   OTHER_UNIT_IDS,
   type PressureConverterResult,
@@ -86,4 +87,27 @@ export function buildResult(
     units,
     otherUnits: otherUnitsFromPascals(pascals),
   };
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  title: string,
+  result: PressureConverterResult,
+  pageUrl?: string
+): string {
+  if (!Number.isFinite(result.pascals)) return '';
+
+  const lines = [`${title} | Omega Calculators`];
+
+  result.values.forEach((value, index) => {
+    const unit = PRESSURE_UNIT_BY_ID[result.units[index]!];
+    lines.push(`${FIELD_LABELS[index]}: ${formatPressure(value)} ${unit.symbol}`);
+  });
+
+  lines.push(`Canonical: ${formatPressure(result.pascals)} Pa`);
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

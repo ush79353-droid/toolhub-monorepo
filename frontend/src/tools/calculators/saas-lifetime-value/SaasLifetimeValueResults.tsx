@@ -7,22 +7,12 @@ interface SaasLifetimeValueResultsProps {
   result: SaasLifetimeValueResult | null;
   invalid: boolean;
   incomplete: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function SaasLifetimeValueResults({
   result,
   invalid,
   incomplete,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: SaasLifetimeValueResultsProps) {
   if (invalid) {
     return (

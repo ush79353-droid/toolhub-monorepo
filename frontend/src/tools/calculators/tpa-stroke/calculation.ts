@@ -101,3 +101,50 @@ export function calculateTpaStroke(input: TpaStrokeInput): TpaStrokeResult {
     disclaimer: DISCLAIMER,
   };
 }
+
+/** Multi-line copy/share text matching on-screen weight input and labeled dose results. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: TpaStrokeInput,
+  result: TpaStrokeResult | null,
+  pageUrl?: string,
+): string {
+  if (!result || result.totalDoseMg == null || result.bolusMg == null || result.infusionMg == null) {
+    return '';
+  }
+
+  const weightEntered = input.weightText.trim();
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    'Product: Activase (alteplase), acute ischemic stroke',
+  ];
+
+  if (weightEntered && result.weightKg != null) {
+    if (input.weightUnit === 'kg') {
+      lines.push(`Weight: ${weightEntered} kg`);
+    } else {
+      lines.push(
+        `Weight: ${weightEntered} lb (${formatFixed(result.weightKg, 2)} kg)`,
+      );
+    }
+  } else if (result.weightKg != null) {
+    lines.push(`Weight: ${formatFixed(result.weightKg, 2)} kg`);
+  }
+
+  lines.push(`tPA needed: ${formatMg(result.totalDoseMg)} mg`);
+  lines.push(
+    `IV bolus (1 min): ${formatMg(result.bolusMg)} mg (10% of total)`,
+  );
+  lines.push(
+    `IV infusion (60 min): ${formatMg(result.infusionMg)} mg (remainder)`,
+  );
+  if (result.cappedAtMax) {
+    lines.push(`Note: dose capped at labeled maximum of ${ALTEPLASE_AIS_MAX_TOTAL_MG} mg`);
+  }
+  lines.push('Not medical advice — educational reference only.');
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}

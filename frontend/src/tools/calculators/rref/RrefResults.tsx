@@ -1,18 +1,15 @@
 'use client';
 
 import * as React from 'react';
-import { Button } from '@/components/ui/button';
 import { ChevronDown, ChevronUp, Info } from 'lucide-react';
 import { MatrixDisplay } from './MatrixDisplay';
 import type { RrefResult } from './types';
 
 interface RrefResultsProps {
   result: RrefResult | null;
-  copied: boolean;
-  onCopy: () => void;
 }
 
-export function RrefResults({ result, copied, onCopy }: RrefResultsProps) {
+export function RrefResults({ result }: RrefResultsProps) {
   const [stepsOpen, setStepsOpen] = React.useState(false);
   const [expanded, setExpanded] = React.useState<Record<number, boolean>>({});
 
@@ -45,21 +42,11 @@ export function RrefResults({ result, copied, onCopy }: RrefResultsProps) {
   return (
     <div className="space-y-3.5">
       <div className="rounded-xl border border-primary/20 bg-brand-softTeal/70 p-4">
-        <div className="flex flex-wrap items-start justify-between gap-2">
-          <div>
-            <p className="text-[13px] font-medium text-accent">Reduced Row Echelon Form</p>
-            <p className="mt-0.5 text-xs font-normal text-muted-foreground">
-              Exact rational arithmetic · Gauss–Jordan elimination
-            </p>
-          </div>
-          <Button
-            type="button"
-            variant="outline"
-            className="h-8 bg-white px-2.5 text-xs font-medium"
-            onClick={onCopy}
-          >
-            {copied ? 'Copied' : 'Copy Results'}
-          </Button>
+        <div>
+          <p className="text-[13px] font-medium text-accent">Reduced Row Echelon Form</p>
+          <p className="mt-0.5 text-xs font-normal text-muted-foreground">
+            Exact rational arithmetic · Gauss–Jordan elimination
+          </p>
         </div>
         <div className="mt-3">
           <MatrixDisplay

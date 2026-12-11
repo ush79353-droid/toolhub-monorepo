@@ -6,22 +6,9 @@ import { CUP_STANDARD_OPTIONS, type MlToCupsResult } from './types';
 interface MlToCupsResultsProps {
   result: MlToCupsResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-export function MlToCupsResults({
-  result,
-  invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: MlToCupsResultsProps) {
+export function MlToCupsResults({ result, invalid }: MlToCupsResultsProps) {
   if (invalid) {
     return (
       <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
@@ -58,7 +45,6 @@ export function MlToCupsResults({
           {result.source === 'ml' ? ' · cups = mL ÷ mL per cup' : ' · mL = cups × mL per cup'}
         </p>
       </div>
-
-</div>
+    </div>
   );
 }

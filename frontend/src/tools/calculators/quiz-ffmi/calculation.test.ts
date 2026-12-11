@@ -6,6 +6,7 @@ import {
   calculateQuizResult,
   fatFreeMassKg,
   ffmiKgPerM2,
+  formatResultSummary,
   isQuestionCorrect,
   isQuestionUnlocked,
   isQuizComplete,
@@ -115,5 +116,24 @@ assert(
 const retake: QuizAnswers = { ...perfect, q3: 'A' };
 assert(scoreQuizAnswers(retake) === 7, 'retake wrong Q3 scores 7');
 assert(isQuizComplete(retake), 'retake remains complete');
+
+const completeResult = calculateQuizResult({ answers: perfect });
+const summary = formatResultSummary(
+  'FFMI Quiz',
+  completeResult,
+  'https://example.com/tools/quiz-ffmi',
+);
+assert(
+  summary.startsWith('FFMI Quiz | Omega Calculators'),
+  'summary first line',
+);
+assert(summary.includes('Your score: 8/8'), 'summary includes score');
+assert(
+  formatResultSummary(
+    'FFMI Quiz',
+    calculateQuizResult(createDefaultInput()),
+  ) === '',
+  'incomplete quiz summary empty',
+);
 
 console.log('quiz-ffmi calculation.test.ts: all assertions passed');

@@ -191,3 +191,58 @@ export function calculateTorqueToHp(input: TorqueToHpInput): TorqueToHpResult {
     horsepowerDisplay: horsepower,
   };
 }
+
+function torqueUnitLabel(unit: TorqueUnit): string {
+  const map: Record<TorqueUnit, string> = {
+    Nm: 'N·m',
+    kNm: 'kN·m',
+    Ncm: 'N·cm',
+    ftlbf: 'ft·lbf',
+    inlbf: 'in·lbf',
+    kgfm: 'kgf·m',
+    kgfcm: 'kgf·cm',
+  };
+  return map[unit];
+}
+
+function speedUnitLabel(unit: SpeedUnit): string {
+  const map: Record<SpeedUnit, string> = {
+    rpm: 'rpm',
+    revs: 'rev/s',
+    rads: 'rad/s',
+    degs: '°/s',
+  };
+  return map[unit];
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: TorqueToHpResult | null,
+  pageUrl?: string,
+): string {
+  if (
+    !result ||
+    !Number.isFinite(result.powerW) ||
+    !Number.isFinite(result.horsepowerDisplay)
+  ) {
+    return '';
+  }
+
+  const hpLabel = result.hpUnit === 'PS' ? 'PS (metric)' : 'hp (mechanical)';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Torque: ${formatPowerNumber(result.torqueDisplay)} ${torqueUnitLabel(result.torqueUnit)}`,
+    `Speed: ${formatPowerNumber(result.speedDisplay)} ${speedUnitLabel(result.speedUnit)}`,
+    `Power: ${formatPowerNumber(result.powerDisplay)} ${result.powerUnit} (${formatPowerNumber(result.powerW)} W)`,
+    `Shaft power: ${formatPowerNumber(result.horsepowerDisplay)} ${hpLabel}`,
+  ];
+
+  const url = pageUrl?.trim();
+  if (url) {
+    lines.push(url);
+  }
+
+  return lines.join('\n');
+}

@@ -1,4 +1,5 @@
 import {
+  CUP_STANDARD_OPTIONS,
   ML_PER_CUP,
   ML_PER_US_FL_OZ,
   ML_PER_US_GALLON,
@@ -71,4 +72,38 @@ export function calculateMlToCups(input: MlToCupsInput): MlToCupsResult {
     mlPerCup: mlPerCup(input.cupStandard),
     otherUnits: otherUnitsFromMl(ml),
   };
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: MlToCupsResult | null,
+  pageUrl: string
+): string {
+  if (!result) return '';
+
+  const standard =
+    CUP_STANDARD_OPTIONS.find((o) => o.value === result.cupStandard)?.label ??
+    result.cupStandard;
+
+  const lines = [`${toolTitle} | Omega Calculators`, `Cup standard: ${standard}`];
+
+  if (result.source === 'ml') {
+    lines.push(`Milliliters: ${formatVolume(result.ml)} mL`);
+    lines.push(`Cups: ${formatVolume(result.cups)}`);
+  } else {
+    lines.push(`Cups: ${formatVolume(result.cups)}`);
+    lines.push(`Milliliters: ${formatVolume(result.ml)} mL`);
+  }
+
+  const cupWord = result.cups === 1 ? 'cup' : 'cups';
+  lines.push(
+    `Result: ${formatVolume(result.ml)} mL = ${formatVolume(result.cups)} ${cupWord}`
+  );
+  lines.push(`1 cup = ${formatVolume(result.mlPerCup)} mL`);
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

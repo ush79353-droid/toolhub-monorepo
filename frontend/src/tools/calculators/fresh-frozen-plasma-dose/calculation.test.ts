@@ -7,6 +7,7 @@ import {
   AABB_TYPICAL_UNIT_VOLUME_ML,
   calculateFreshFrozenPlasmaDose,
   equivalentUnitsFromVolume,
+  formatResultSummary,
   totalPlasmaDoseMl,
   weightToKg,
 } from './calculation';
@@ -152,6 +153,31 @@ function approx(a: number, b: number, eps = 1e-9): boolean {
     doseMlPerKgText: '',
   });
   assert(v.errors.doseMlPerKgText, 'missing dose flagged');
+}
+
+{
+  const input = { ...createDefaultInput(), weightText: '70' };
+  const r = calculateFreshFrozenPlasmaDose(input);
+  const summary = formatResultSummary(
+    'Fresh Frozen Plasma Dose Calculator',
+    input,
+    r,
+    'https://example.com/tools/fresh-frozen-plasma-dose',
+  );
+  assert(summary.includes('Total plasma dose: 1,050 mL'), 'summary total');
+  assert(summary.includes('Units needed: 5.25'), 'summary units');
+  assert(
+    summary.startsWith('Fresh Frozen Plasma Dose Calculator | Omega Calculators'),
+    'summary title line',
+  );
+  assert(
+    formatResultSummary(
+      'Fresh Frozen Plasma Dose Calculator',
+      createDefaultInput(),
+      calculateFreshFrozenPlasmaDose(createDefaultInput()),
+    ) === '',
+    'blank weight → empty summary',
+  );
 }
 
 console.log('fresh-frozen-plasma-dose calculation.test.ts: all assertions passed');

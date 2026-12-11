@@ -1,4 +1,4 @@
-import { buildSocialDistancingNoticeSummary } from './calculation';
+import { formatResultSummary } from './calculation';
 import {
   ARCHIVE_NOTICE,
   RELATED_SIR_HREF,
@@ -21,7 +21,12 @@ export function validateSocialDistancingCoronavirusInput(
   return {
     errors: {},
     result: {
-      summaryText: buildSocialDistancingNoticeSummary(title),
+      summaryText: formatResultSummary(title, {
+        summaryText: '',
+        archiveNotice: ARCHIVE_NOTICE,
+        relatedSirHref: RELATED_SIR_HREF,
+        relatedSirLabel: RELATED_SIR_LABEL,
+      }),
       archiveNotice: ARCHIVE_NOTICE,
       relatedSirHref: RELATED_SIR_HREF,
       relatedSirLabel: RELATED_SIR_LABEL,

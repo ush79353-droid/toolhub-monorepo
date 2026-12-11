@@ -8,22 +8,9 @@ const CHART_ROWS = ['10', '20', '40', '60', '100', '200', '325', '400'] as const
 interface MeshToMicronResultsProps {
   result: MeshToMicronResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-export function MeshToMicronResults({
-  result,
-  invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: MeshToMicronResultsProps) {
+export function MeshToMicronResults({ result, invalid }: MeshToMicronResultsProps) {
   if (invalid) {
     return (
       <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">

@@ -7,22 +7,12 @@ interface PriceQuantityResultsProps {
   result: PriceQuantityResult | null;
   invalid: boolean;
   incomplete: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function PriceQuantityResults({
   result,
   invalid,
   incomplete,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: PriceQuantityResultsProps) {
   if (invalid) {
     return (
@@ -51,7 +41,6 @@ export function PriceQuantityResults({
             : 'Positive savings means buying the larger product is cheaper per unit.'}{' '}
         {CURRENCY_DENOMINATION_NOTE}
       </p>
-
-</div>
+    </div>
   );
 }

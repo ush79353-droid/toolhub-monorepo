@@ -3,7 +3,6 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { CurrencySelect } from '@/tools/shared/CurrencySelect';
 import { convertDraftMoneyFields } from '@/tools/shared/convert-currency';
 import {
@@ -14,7 +13,7 @@ import {
   useCurrencyRatesStatus,
 } from '@/tools/shared/CurrencyRatesProvider';
 import type { SupportedCurrency } from '@/tools/shared/currency';
-import { calculateTwelveHourShiftPay } from './calculation';
+import { calculateTwelveHourShiftPay, formatResultSummary } from './calculation';
 import {
   DEFAULT_TWELVE_HOUR_SHIFT_PAY_INPUT,
   type TwelveHourShiftPayFieldErrors,
@@ -27,26 +26,12 @@ import {
   TwelveHourShiftPayForm,
   type TwelveHourShiftPayDraft,
 } from './TwelveHourShiftPayForm';
-import { formatShiftPay, TwelveHourShiftPayResults } from './TwelveHourShiftPayResults';
+import { TwelveHourShiftPayResults } from './TwelveHourShiftPayResults';
 
 const MONEY_FIELDS = ['hourlyWage', 'overtimeHourlyWage'] as const;
 
 const CURRENCY_CONVERSION_NOTE =
   'Changing currency converts wage amounts using stored exchange rates. Hours stay the same.';
-
-function summaryText(result: TwelveHourShiftPayResult, note: string): string {
-  const money = (value: number) => formatShiftPay(value, result.currency);
-  return [
-    '12-Hour Shift Pay Calculator | Omega Calculators',
-    `Average wage per hour: ${money(result.averageHourlyPay)}`,
-    `Pay per day: ${money(result.payPerDay)}`,
-    `Pay per week: ${money(result.payPerWeek)}`,
-    `Pay per month: ${money(result.payPerMonth)}`,
-    `Pay per year: ${money(result.payPerYear)}`,
-    'Assumes a 12-hour shift, 5 workdays per week, 4.4 weeks per month, and 52 weeks per year.',
-    note,
-  ].join('\n');
-}
 
 export function TwelveHourShiftPayCalculator({
   metadata,
@@ -64,7 +49,6 @@ export function TwelveHourShiftPayCalculator({
   const [result, setResult] = React.useState<TwelveHourShiftPayResult | null>(() =>
     calculateTwelveHourShiftPay(DEFAULT_TWELVE_HOUR_SHIFT_PAY_INPUT)
   );
-  const [copied, setCopied] = React.useState(false);
   const [conversionError, setConversionError] = React.useState<string | null>(null);
 
   const currencyNote = ratesStatus.available
@@ -104,6 +88,14 @@ export function TwelveHourShiftPayCalculator({
     setDraft(next);
     evaluate(next);
   };
+
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = result
+    ? formatResultSummary(metadata.title, draftToInput(draft), result, pageUrl)
+    : '';
 
   return (
     <section
@@ -158,32 +150,26 @@ export function TwelveHourShiftPayCalculator({
             setDraft(fresh);
             setErrors({});
             setResult(calculateTwelveHourShiftPay(DEFAULT_TWELVE_HOUR_SHIFT_PAY_INPUT));
-            setCopied(false);
             setConversionError(null);
           }}
         />
-        <TwelveHourShiftPayResults
-          result={result}
-          copied={copied}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(summaryText(result, currencyNote)).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
+        <TwelveHourShiftPayResults result={result} />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+      </div>
     </section>
   );
 }

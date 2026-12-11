@@ -5,6 +5,7 @@ import {
   VITAMIN_D_MCG_PER_IU,
   ageToYears,
   calculateVitaminD,
+  formatResultSummary,
   interpretSerum25OhdNgPerMl,
   iuToVitaminDMcg,
   lookupVitaminDDri,
@@ -143,6 +144,41 @@ describe('Vitamin D Calculator engine', () => {
     });
     assert.ok(badSerum.errors.serumValueText);
     assert.equal(badSerum.result, null);
+  });
+
+  it('formatResultSummary is empty without DRI or serum', () => {
+    assert.equal(
+      formatResultSummary('Vitamin D Calculator', createDefaultInput(), null),
+      '',
+    );
+    const empty = calculateVitaminD(createDefaultInput());
+    assert.equal(
+      formatResultSummary('Vitamin D Calculator', createDefaultInput(), empty),
+      '',
+    );
+  });
+
+  it('formatResultSummary includes DRI, serum, disclaimer, and URL', () => {
+    const input = {
+      ...createDefaultInput(),
+      ageText: '30',
+      serumKnown: 'yes' as const,
+      serumValueText: '25',
+      serumUnit: 'nmol_L' as const,
+    };
+    const result = calculateVitaminD(input);
+    const summary = formatResultSummary(
+      'Vitamin D Calculator',
+      input,
+      result,
+      'https://example.com/tools/vitamin-d-calculator',
+    );
+    assert.match(summary, /^Vitamin D Calculator \| Omega Calculators/);
+    assert.match(summary, /Age: 30 years/);
+    assert.match(summary, /DRI \(RDA\): 15 mcg\/day \(600 IU\/day\)/);
+    assert.match(summary, /Serum status:/);
+    assert.match(summary, /Not medical advice/);
+    assert.match(summary, /https:\/\/example\.com\/tools\/vitamin-d-calculator$/);
   });
 
   it('never invents a treatment dose field from serum alone', () => {

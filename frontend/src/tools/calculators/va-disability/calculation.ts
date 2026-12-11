@@ -7,9 +7,24 @@ import {
 import type {
   DisabilityCondition,
   LimbSide,
+  VaDisabilityInput,
   VaDisabilityResult,
-  VaDependents,
 } from './types';
+
+function formatLimbLabel(limb: LimbSide): string {
+  switch (limb) {
+    case 'left-arm':
+      return 'Left arm';
+    case 'right-arm':
+      return 'Right arm';
+    case 'left-leg':
+      return 'Left leg';
+    case 'right-leg':
+      return 'Right leg';
+    default:
+      return 'Not a paired limb';
+  }
+}
 
 /** 38 CFR 4.25 whole-person combine. Order does not change the result; VA lists highest first. */
 export function combineTwo(a: number, b: number): number {
@@ -106,18 +121,39 @@ export function calculateVaDisability(input: {
   };
 }
 
-export function shareVaDisabilityText(result: VaDisabilityResult, dependents: VaDependents): string {
-  return [
-    'VA Disability Calculator',
-    `Ratings: ${result.ratingsUsed.join(', ') || 'none'}`,
-    `Combined before rounding: ${result.combinedBeforeRounding}%`,
-    `Combined rating: ${result.combinedRating}%`,
-    `Bilateral factor: ${result.bilateralApplied ? 'applied' : 'not applied'}`,
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: VaDisabilityInput,
+  result: VaDisabilityResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) {
+    return '';
+  }
+
+  const { dependents } = input;
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    ...input.conditions.map(
+      (condition, index) =>
+        `Condition #${index + 1}: ${condition.rating}% (${formatLimbLabel(condition.limb)})`,
+    ),
     `Marital status: ${dependents.maritalStatus}`,
     `Children under 18: ${dependents.childrenUnder18}`,
     `Children over 18 in school: ${dependents.childrenOver18InSchool}`,
     `Dependent parents: ${dependents.dependentParents}`,
+    `Combined before rounding: ${result.combinedBeforeRounding}%`,
+    `Combined rating: ${result.combinedRating}%`,
+    `Bilateral factor: ${result.bilateralApplied ? 'applied' : 'not applied'}`,
     `Estimated monthly compensation: ${formatCurrencyValue(result.monthlyCompensation, 'USD')}`,
-    `Compensation year: ${result.compensationYear} (effective ${result.effectiveDate})`,
-  ].join('\n');
+    `VA compensation rates: ${result.compensationYear} (effective ${result.effectiveDate})`,
+  ];
+
+  const url = pageUrl?.trim();
+  if (url) {
+    lines.push(url);
+  }
+
+  return lines.join('\n');
 }

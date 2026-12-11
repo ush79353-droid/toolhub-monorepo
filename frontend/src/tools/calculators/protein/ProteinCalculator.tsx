@@ -1,15 +1,12 @@
 'use client';
 
 import * as React from 'react';
-import { Share2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
+import { formatResultSummary } from './calculation';
 import { ProteinForm } from './ProteinForm';
 import {
   createDefaultInput,
-  createEmptyInput,
   inputsEqual,
   type ProteinFieldErrors,
   type ProteinInput,
@@ -31,13 +28,6 @@ export function ProteinCalculator({
   const [result, setResult] = React.useState<ProteinResult | null>(() =>
     validateProteinInput(initial).result,
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const apply = (next: ProteinInput) => {
     const v = validateProteinInput(next);
@@ -52,53 +42,16 @@ export function ProteinCalculator({
     setBaseline(fresh);
     setErrors({});
     setResult(validateProteinInput(fresh).result);
-    setCopied(false);
-    setShared(false);
   };
-
-  const clear = () => {
-    const fresh = createEmptyInput();
-    setInput(fresh);
-    setErrors({});
-    setResult(validateProteinInput(fresh).result);
-    setCopied(false);
-    setShared(false);
-  };
-
-  const dirty = !inputsEqual(input, baseline);
   const pageUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}/tools/${metadata.slug}`
-      : '/tools/' + metadata.slug;
+      : `/tools/${metadata.slug}`;
 
-  // Nutrition privacy: share public page URL only — never anthropometrics or intakes.
-  const summary = [
-    metadata.title,
-    '',
-    'Estimate IOM/AMDR protein targets and ACSM sport bands on Omega Calculators.',
-    pageUrl,
-  ].join('\n');
-
-  const handleShare = async () => {
-    if (canShare) {
-      try {
-        await navigator.share({
-          title: metadata.title,
-          text: 'Protein Calculator | Omega Calculators',
-          url: pageUrl,
-        });
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2000);
-        return;
-      } catch {
-        // fall through to clipboard
-      }
-    }
-    if (await copyTextToClipboard(summary)) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    }
-  };
+  const summary =
+    result != null
+      ? formatResultSummary(metadata.title, input, result, pageUrl)
+      : '';
 
   return (
     <section
@@ -122,11 +75,12 @@ export function ProteinCalculator({
       <div className="space-y-4 p-4 sm:p-5">
         <ProteinForm input={input} errors={errors} result={result} onChange={apply} />
 
-        
         <CalculatorActionsBar
-          toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
-          shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={reload}
           onClear={reload}
           clearDisabled={inputsEqual(input, baseline)}

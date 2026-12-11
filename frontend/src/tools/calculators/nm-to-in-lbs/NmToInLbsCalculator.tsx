@@ -3,8 +3,11 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { calculateNmToInLbs, formatTorque } from './calculation';
+import {
+  calculateNmToInLbs,
+  formatResultSummary,
+  formatTorque,
+} from './calculation';
 import {
   NmToInLbsForm,
   draftToInput,
@@ -20,20 +23,6 @@ import {
   type NmToInLbsResult,
 } from './types';
 import { validateNmToInLbs } from './validation';
-
-function summaryText(result: NmToInLbsResult): string {
-  return [
-    'Nm to in-lbs Converter',
-    'Omega Calculators',
-    '',
-    `Newton-meters: ${formatTorque(result.nm)} N·m`,
-    `Inch-pounds: ≈ ${formatTorque(result.inlbf)} in·lbf`,
-    '',
-    result.source === 'nm'
-      ? `Formula: in·lbf = N·m / ${NEWTON_METERS_PER_INCH_POUND}`
-      : `Formula: N·m = in·lbf × ${NEWTON_METERS_PER_INCH_POUND}`,
-  ].join('\n');
-}
 
 function syncDraftFromResult(
   draft: NmToInLbsDraft,
@@ -65,13 +54,6 @@ export function NmToInLbsConverter({
   const [result, setResult] = React.useState<NmToInLbsResult | null>(() =>
     calculateNmToInLbs(DEFAULT_NM_TO_IN_LBS_INPUT)
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback(
     (next: NmToInLbsDraft) => {
@@ -100,7 +82,15 @@ export function NmToInLbsConverter({
     [draft]
   );
 
-  const sharePayload = result ? summaryText(result) : '';
+  const invalid = Object.keys(errors).length > 0;
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary =
+    invalid || !result
+      ? ''
+      : formatResultSummary(metadata.title, result, pageUrl);
 
   return (
     <section
@@ -132,57 +122,25 @@ export function NmToInLbsConverter({
             setDraft(inputToDraft(EMPTY_NM_TO_IN_LBS_INPUT));
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
         />
-        <NmToInLbsResults
-          result={result}
-          invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
+        <NmToInLbsResults result={result} invalid={invalid} />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          shareText={summary}
+          copyText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
+          clearDisabled={false}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+      </div>
     </section>
   );
 }

@@ -76,3 +76,26 @@ export function calculateManHoursResult(
     shareTotalCost: formatCurrencyValue(totalCost, currency),
   };
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: ManHoursResult | null,
+  pageUrl: string,
+): string {
+  if (!result) return '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `People: ${result.people}`,
+    `Hours per person: ${result.hoursPerPerson} hrs`,
+    `Hourly pay: ${formatCurrencyValue(result.hourlyPay, result.currency)}`,
+    `Man-hours: ${result.shareManHours}`,
+    `Cost per person: ${result.shareCostPerPerson}`,
+    `Total cost: ${result.shareTotalCost}`,
+  ];
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+  return lines.join('\n');
+}

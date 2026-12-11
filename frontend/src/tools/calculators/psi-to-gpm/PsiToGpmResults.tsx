@@ -6,22 +6,9 @@ import type { PsiToGpmResult } from './types';
 interface PsiToGpmResultsProps {
   result: PsiToGpmResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-export function PsiToGpmResults({
-  result,
-  invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: PsiToGpmResultsProps) {
+export function PsiToGpmResults({ result, invalid }: PsiToGpmResultsProps) {
   if (invalid) {
     return (
       <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
@@ -55,7 +42,6 @@ export function PsiToGpmResults({
         </p>
         <p className="mt-1 text-xs text-muted-foreground">{result.modelNote}</p>
       </div>
-
-</div>
+    </div>
   );
 }

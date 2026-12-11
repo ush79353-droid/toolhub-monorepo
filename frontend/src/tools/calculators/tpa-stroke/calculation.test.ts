@@ -7,6 +7,7 @@
 import {
   calculateTpaStroke,
   formatMg,
+  formatResultSummary,
   weightToKg,
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
@@ -107,6 +108,25 @@ function approx(a: number, b: number, eps = 1e-9): boolean {
 {
   assert(formatMg(63) === '63', 'format mg int');
   assert(formatMg(6.3) === '6.3', 'format mg decimal');
+}
+
+{
+  const input = { weightText: '70', weightUnit: 'kg' as const };
+  const result = calculateTpaStroke(input);
+  const summary = formatResultSummary(
+    'tPA Calculator – Stroke Dosing',
+    input,
+    result,
+    'https://example.com/tools/tpa-stroke-calculator',
+  );
+  assert(summary.startsWith('tPA Calculator – Stroke Dosing | Omega Calculators'), 'summary title');
+  assert(summary.includes('Weight: 70 kg'), 'summary weight');
+  assert(summary.includes('tPA needed: 63 mg'), 'summary total');
+  assert(summary.includes('Not medical advice'), 'summary disclaimer');
+  assert(
+    formatResultSummary('tPA', createDefaultInput(), calculateTpaStroke(createDefaultInput())) === '',
+    'empty when unscored',
+  );
 }
 
 console.log('tpa-stroke calculation.test.ts: ok');

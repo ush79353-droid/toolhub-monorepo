@@ -1,20 +1,17 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
 import { formatCurrencyValue } from '@/tools/shared/currency';
 import type { ThreeDPrinterResult } from './types';
 
 interface ThreeDPrinterResultsProps {
   result: ThreeDPrinterResult | null;
-  copied: boolean;
-  onCopy: () => void;
 }
 
 function formatCount(value: number): string {
   return new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(value);
 }
 
-export function ThreeDPrinterBuyVsOutsourceResults({ result, copied, onCopy }: ThreeDPrinterResultsProps) {
+export function ThreeDPrinterBuyVsOutsourceResults({ result }: ThreeDPrinterResultsProps) {
   if (!result) {
     return (
       <div className="flex min-h-[160px] flex-col items-center justify-center rounded-xl border border-dashed border-border bg-background p-5 text-center">
@@ -43,17 +40,12 @@ export function ThreeDPrinterBuyVsOutsourceResults({ result, copied, onCopy }: T
   return (
     <div className="space-y-3.5" aria-live="polite">
       <div className="rounded-xl border border-primary/20 bg-brand-softTeal/70 p-4">
-        <div className="flex flex-wrap items-start justify-between gap-2.5">
-          <div>
-            <p className="text-xs font-medium text-primary">{recommendation}</p>
-            <p className="mt-1 text-[28px] font-bold leading-tight tracking-tight text-accent tabular-nums sm:text-[32px]">
-              {money(Math.abs(result.netSavings))}
-            </p>
-            <p className="mt-1 text-xs text-muted-foreground">{savingsLabel}</p>
-          </div>
-          <Button type="button" variant="outline" size="sm" onClick={onCopy} className="h-8 bg-white px-2.5 text-xs font-medium">
-            {copied ? 'Copied' : 'Copy results'}
-          </Button>
+        <div>
+          <p className="text-xs font-medium text-primary">{recommendation}</p>
+          <p className="mt-1 text-[28px] font-bold leading-tight tracking-tight text-accent tabular-nums sm:text-[32px]">
+            {money(Math.abs(result.netSavings))}
+          </p>
+          <p className="mt-1 text-xs text-muted-foreground">{savingsLabel}</p>
         </div>
         <p className="mt-2 text-xs font-normal leading-relaxed text-muted-foreground">
           A financial estimate from the amounts you entered, not a guarantee of print quality, delivery time, or resale.

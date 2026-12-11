@@ -6,21 +6,11 @@ import { PRESSURE_UNIT_BY_ID, type PressureConverterResult } from './types';
 interface PressureConverterResultsProps {
   result: PressureConverterResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function PressureConverterResults({
   result,
   invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: PressureConverterResultsProps) {
   if (invalid) {
     return (
@@ -56,10 +46,9 @@ export function PressureConverterResults({
           Canonical: {formatPressure(result.pascals)} Pa
         </p>
         <p className="mt-1 text-xs text-muted-foreground">
- Pressure = force / area. Unit conversion only; not gauge↔absolute.
+          Pressure = force / area. Unit conversion only; not gauge↔absolute.
         </p>
       </div>
-
-</div>
+    </div>
   );
 }

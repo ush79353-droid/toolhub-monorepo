@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {
   calculatePixelsToInches,
   formatMeasure,
+  formatResultSummary,
   inchesToPixels,
   pixelsToInches,
 } from './calculation';
@@ -129,6 +130,18 @@ for (const [pixels, inches] of at300) {
   assert.equal(formatMeasure(11.25), '11.25');
   assert.equal(formatMeasure(0), '0');
   assert.equal(formatMeasure(3.6), '3.6');
+}
+
+{
+  assert.equal(formatResultSummary('Pixels to Inches', null, ''), '');
+  const summary = formatResultSummary(
+    'Pixels to Inches',
+    calculatePixelsToInches(DEFAULT_PIXELS_TO_INCHES_INPUT),
+    '/tools/pixels-to-inches'
+  );
+  assert.ok(summary.startsWith('Pixels to Inches | Omega Calculators'));
+  assert.ok(summary.includes('Result: 192 px = 2 in'));
+  assert.ok(summary.endsWith('/tools/pixels-to-inches'));
 }
 
 {

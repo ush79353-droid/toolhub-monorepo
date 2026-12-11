@@ -258,6 +258,55 @@ export function parseInputMatrix(
   return { ok: true, matrix };
 }
 
+function formatMatrixBlock(matrix: string[][]): string[] {
+  return matrix.map((row) => `[ ${row.join('  ')} ]`);
+}
+
+/** Professional multi-line text for Copy result / Share. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: RrefInput,
+  result: RrefResult | null,
+  pageUrl?: string
+): string {
+  if (!result) return '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Size: ${input.rows}×${input.cols}`,
+    `Augmented: ${input.augmented ? 'Yes' : 'No'}`,
+    'Original:',
+    ...formatMatrixBlock(result.original),
+    'RREF:',
+    ...formatMatrixBlock(result.rref),
+    `Rank: ${result.rank}`,
+    `Nullity: ${result.nullity}`,
+    `Pivot columns: ${result.pivotColumns.length ? result.pivotColumns.join(', ') : 'None'}`,
+    `Free columns: ${result.freeColumns.length ? result.freeColumns.join(', ') : 'None'}`,
+  ];
+
+  if (result.augmented && result.augmentedAnalysis.kind !== 'not_augmented') {
+    lines.push(`Linear system: ${result.augmentedAnalysis.message}`);
+    if (result.augmentedAnalysis.uniqueSolution) {
+      lines.push(
+        `Solution: ${result.augmentedAnalysis.uniqueSolution
+          .map((v, i) => `x${i + 1} = ${v}`)
+          .join(', ')}`
+      );
+    }
+    if (result.augmentedAnalysis.freeVariables.length > 0) {
+      lines.push(
+        `Free variables: ${result.augmentedAnalysis.freeVariables.map((v) => `x${v}`).join(', ')}`
+      );
+    }
+  }
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}
+
 export function calculateRref(input: RrefInput): RrefResult {
   const parsed = parseInputMatrix(input);
   if (!parsed.ok) {

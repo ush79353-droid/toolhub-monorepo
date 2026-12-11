@@ -2,6 +2,10 @@ import type { SupportedCurrency } from '@/tools/shared/currency';
 import {
   CYCLE_DAYS,
   DAYS_PER_YEAR,
+  DURATION_UNIT_LABELS,
+  FEMALE_METHOD_OPTIONS,
+  MALE_METHOD_OPTIONS,
+  type BirthControlInput,
   type BirthControlResult,
   type DurationUnit,
   type FemaleMethod,
@@ -194,4 +198,87 @@ export function formatBirthControlMoney(
     minimumFractionDigits: DISPLAY_MONEY_DIGITS,
     maximumFractionDigits: DISPLAY_MONEY_DIGITS,
   }).format(amount);
+}
+
+function methodLabel(input: BirthControlInput): string {
+  if (input.sex === 'female') {
+    return (
+      FEMALE_METHOD_OPTIONS.find((o) => o.value === input.femaleMethod)?.label ??
+      input.femaleMethod
+    );
+  }
+  return (
+    MALE_METHOD_OPTIONS.find((o) => o.value === input.maleMethod)?.label ??
+    input.maleMethod
+  );
+}
+
+/** Multi-line copy/share text matching on-screen inputs and results. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: BirthControlInput,
+  result: BirthControlResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Birth control for: ${input.sex === 'female' ? 'Females' : 'Males'}`,
+    `Method: ${methodLabel(input)}`,
+  ];
+
+  if (input.sex === 'female' && isCycleMethod(input.femaleMethod)) {
+    lines.push(
+      `Cost per cycle: ${input.costPerCycleCurrency} ${input.costPerCycle.trim()}`,
+    );
+  }
+  if (input.sex === 'female' && isLongActingMethod(input.femaleMethod)) {
+    lines.push(
+      `Price: ${input.longActingPriceCurrency} ${input.longActingPrice.trim()}`,
+      `Longevity: ${input.longevity.trim()} ${DURATION_UNIT_LABELS[input.longevityUnit]}`,
+    );
+  }
+  if (
+    (input.sex === 'female' && input.femaleMethod === 'sterilization') ||
+    (input.sex === 'male' && input.maleMethod === 'vasectomy')
+  ) {
+    lines.push(
+      `Cost of the procedure: ${input.procedureCostCurrency} ${input.procedureCost.trim()}`,
+    );
+  }
+
+  const condomContext = {
+    sex: input.sex,
+    femaleMethod: input.femaleMethod,
+    maleMethod: input.maleMethod,
+    buyCondoms: input.buyCondoms,
+  };
+  if (
+    showsCondomAddon({
+      sex: input.sex,
+      femaleMethod: input.femaleMethod,
+      maleMethod: input.maleMethod,
+    })
+  ) {
+    lines.push(`Also buy condoms: ${input.buyCondoms ? 'Yes' : 'No'}`);
+  }
+  if (needsCondomFields(condomContext)) {
+    lines.push(
+      `Amount in package: ${input.amountInPackage.trim()}`,
+      `Condom usage: ${input.condomUsage.trim()} per ${DURATION_UNIT_LABELS[input.condomUsageUnit]}`,
+      `Price per package: ${input.pricePerPackageCurrency} ${input.pricePerPackage.trim()}`,
+    );
+  }
+
+  lines.push(
+    `Spending horizon: ${input.horizon.trim()} ${DURATION_UNIT_LABELS[input.horizonUnit]}`,
+    `You will spend: ${result.currency} ${result.formattedTotal}`,
+    'Cost estimate only — not medical advice about which method to use.',
+  );
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

@@ -136,3 +136,41 @@ export function formatDoseMg(value: number | null | undefined): string {
     useGrouping: false,
   }).format(value);
 }
+
+/** Multi-line copy/share text; empty when there is no single valid source dose. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: SteroidConversionInput,
+  result: SteroidConversionResult | null,
+  pageUrl?: string,
+): string {
+  if (!result?.activeSourceId) return '';
+
+  const sourceId = result.activeSourceId;
+  const sourceRaw = input.doses[sourceId].trim();
+  const sourceMg = parseNumber(sourceRaw);
+  if (sourceMg === null || sourceMg < 0) return '';
+
+  const source = drugById(sourceId);
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Source dose: ${formatDoseMg(sourceMg)} mg ${source.label}`,
+    'Approximate anti-inflammatory equivalents (mg):',
+  ];
+
+  for (const drug of STEROID_DRUGS) {
+    if (drug.id === sourceId) continue;
+    const mg = result.convertedDoses[drug.id];
+    if (mg == null) continue;
+    lines.push(`${drug.label}: ${formatDoseMg(mg)} mg`);
+  }
+
+  lines.push(
+    'Not medical advice — educational reference only. Systemic table; not for prescribing or tapering.',
+  );
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}

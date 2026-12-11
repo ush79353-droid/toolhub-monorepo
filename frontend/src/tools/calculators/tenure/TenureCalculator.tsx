@@ -3,7 +3,7 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
+import { formatResultSummary } from './calculation';
 import { TenureForm } from './TenureForm';
 import { TenureResults } from './TenureResults';
 import {
@@ -13,25 +13,6 @@ import {
   type TenureResult,
 } from './types';
 import { validateTenureDraft } from './validation';
-
-function summaryText(metadataTitle: string, draft: TenureDraft, result: TenureResult): string {
-  const lines = [`${metadataTitle} | Omega Calculators`];
-  if (result.average) {
-    lines.push(
-      `Employees: ${draft.employeeCount}`,
-      `Combined service: ${draft.combinedDuration} ${draft.combinedUnit}`,
-      `Average tenure: ${result.average.display} years`
-    );
-  }
-  if (result.specific) {
-    lines.push(
-      `Starting date: ${draft.startDate}`,
-      `Ending date: ${draft.endDate}`,
-      `Service duration: ${result.specific.display}`
-    );
-  }
-  return lines.join('\n');
-}
 
 export function TenureCalculator({
   metadata,
@@ -46,13 +27,6 @@ export function TenureCalculator({
     average: null,
     specific: null,
   });
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = (next: TenureDraft) => {
     const validation = validateTenureDraft(next);
@@ -65,12 +39,13 @@ export function TenureCalculator({
     setDraft(emptyTenureDraft());
     setErrors({});
     setResult({ average: null, specific: null });
-    setCopied(false);
-    setShared(false);
   };
 
-  const hasResult = Boolean(result.average || result.specific);
-  const sharePayload = hasResult ? summaryText(metadata.title, draft, result) : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, draft, result, pageUrl);
   const hasFieldErrors = Object.keys(errors).length > 0;
 
   return (
@@ -102,53 +77,19 @@ export function TenureCalculator({
           }}
           onReset={resetAll}
         />
-        <TenureResults
-          result={result}
-          hasErrors={hasFieldErrors}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!hasResult) return;
-            void copyTextToClipboard(summaryText(metadata.title, draft, result)).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!hasResult || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
+        <TenureResults result={result} hasErrors={hasFieldErrors} />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          onReload={resetAll}
+          onClear={resetAll}
+          clearDisabled={false}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+      </div>
     </section>
   );
 }

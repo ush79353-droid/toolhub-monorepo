@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
-import { buildReopeningCoronavirusNoticeSummary } from './calculation';
+import {
+  buildReopeningCoronavirusNoticeSummary,
+  formatResultSummary,
+} from './calculation';
 import {
   ARCHIVE_NOTICE,
   RELATED_SIR_HREF,
@@ -16,7 +19,32 @@ const summary = buildReopeningCoronavirusNoticeSummary(
 );
 assert.match(summary, /no longer available/i);
 assert.match(summary, /SIR Model/i);
-assert.match(summary, /does not project cases/i);
+assert.match(summary, /No inputs, projection outputs/i);
+
+assert.equal(formatResultSummary('T', null), '');
+assert.equal(formatResultSummary('T', undefined), '');
+assert.equal(
+  formatResultSummary('T', {
+    summaryText: '',
+    archiveNotice: '',
+    relatedSirHref: RELATED_SIR_HREF,
+    relatedSirLabel: 'SIR',
+  }),
+  '',
+);
+
+const withUrl = formatResultSummary(
+  'Reopening Calculator – Coronavirus',
+  {
+    summaryText: '',
+    archiveNotice: ARCHIVE_NOTICE,
+    relatedSirHref: RELATED_SIR_HREF,
+    relatedSirLabel: 'Infectious Disease and Epidemic Calculator (SIR Model)',
+  },
+  'https://example.com/tools/reopening-coronavirus',
+);
+assert.match(withUrl, /Omega Calculators/);
+assert.match(withUrl, /https:\/\/example\.com\/tools\/reopening-coronavirus$/);
 
 const v = validateReopeningCoronavirusInput(createDefaultInput());
 assert.equal(v.result.archiveNotice, ARCHIVE_NOTICE);

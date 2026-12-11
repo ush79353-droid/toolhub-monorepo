@@ -57,3 +57,32 @@ export function calculatePixelsToInches(input: PixelsToInchesInput): PixelsToInc
     otherUnits: otherUnitsFromInches(inches),
   };
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: PixelsToInchesResult | null,
+  pageUrl: string
+): string {
+  if (!result) return '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `PPI: ${formatMeasure(result.ppi)}`,
+    `Pixels: ${formatMeasure(result.pixels)} px`,
+    `Inches: ${formatMeasure(result.inches)} in`,
+    `Result: ${formatMeasure(result.pixels)} px = ${formatMeasure(result.inches)} in`,
+    `At ${formatMeasure(result.ppi)} PPI · ${
+      result.source === 'inches' ? 'pixels = inches × PPI' : 'inches = pixels ÷ PPI'
+    }`,
+  ];
+
+  for (const row of result.otherUnits) {
+    lines.push(`${row.label}: ${formatMeasure(row.value)} ${row.unit}`);
+  }
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}

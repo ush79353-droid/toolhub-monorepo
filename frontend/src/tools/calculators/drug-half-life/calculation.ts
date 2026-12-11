@@ -10,12 +10,14 @@
  * (educational framing — see Omni Drug Half-Life Calculator reference UX).
  */
 
-import type {
-  DosageMassUnit,
-  DrugHalfLifeCycleRow,
-  DrugHalfLifeInput,
-  DrugHalfLifeResult,
-  HalfLifeTimeUnit,
+import {
+  DOSAGE_MASS_UNIT_LABELS,
+  HALF_LIFE_TIME_UNIT_LABELS,
+  type DosageMassUnit,
+  type DrugHalfLifeCycleRow,
+  type DrugHalfLifeInput,
+  type DrugHalfLifeResult,
+  type HalfLifeTimeUnit,
 } from './types';
 
 export const SOURCE_NOTE =
@@ -184,4 +186,63 @@ export function calculateDrugHalfLife(input: DrugHalfLifeInput): DrugHalfLifeRes
     disclaimer: DISCLAIMER,
     assumptions: ASSUMPTIONS,
   };
+}
+
+function summaryFormatMass(value: number): string {
+  if (!Number.isFinite(value)) return '—';
+  const abs = Math.abs(value);
+  if (abs !== 0 && (abs < 0.001 || abs >= 1_000_000)) {
+    return value.toExponential(3);
+  }
+  const digits = abs >= 100 ? 2 : abs >= 1 ? 4 : 6;
+  return Number(value.toPrecision(digits)).toLocaleString('en-US', {
+    maximumFractionDigits: 8,
+  });
+}
+
+function summaryFormatConcentrationPct(fraction: number): string {
+  if (!Number.isFinite(fraction)) return '—';
+  const pct = fraction * 100;
+  if (pct >= 1) return `${pct.toFixed(2)}%`;
+  if (pct >= 0.01) return `${pct.toFixed(4)}%`;
+  return `${pct.toExponential(2)}%`;
+}
+
+function summaryFormatElapsed(value: number): string {
+  if (!Number.isFinite(value)) return '—';
+  if (Number.isInteger(value)) return String(value);
+  return Number(value.toPrecision(8)).toString();
+}
+
+/** Multi-line copy/share text matching on-screen inputs and elimination table. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: DrugHalfLifeInput,
+  result: DrugHalfLifeResult | null,
+  pageUrl?: string,
+): string {
+  if (!result || result.cycles.length === 0) return '';
+
+  const timeLabel = HALF_LIFE_TIME_UNIT_LABELS[result.timeUnit];
+  const doseLabel = DOSAGE_MASS_UNIT_LABELS[result.dosageUnit];
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Half-life (t½): ${input.halfLifeText.trim()} ${timeLabel}`,
+    `Initial dosage (A₀): ${input.dosageText.trim()} ${doseLabel}`,
+    'Remaining mass by half-life cycle:',
+  ];
+
+  for (const row of result.cycles) {
+    lines.push(
+      `  Cycle ${row.cycleIndex} — t=${summaryFormatElapsed(row.elapsedTime)} ${timeLabel} — ${summaryFormatMass(row.remainingDosage)} ${doseLabel} — ${summaryFormatConcentrationPct(row.concentrationFraction)}`,
+    );
+  }
+
+  lines.push('Educational estimate only — not medical advice.');
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

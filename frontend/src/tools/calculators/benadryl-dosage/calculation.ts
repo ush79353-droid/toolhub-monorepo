@@ -115,3 +115,50 @@ export function calculateBenadrylDosage(
     sourceNote: product.sourceNote,
   };
 }
+
+function labelDoseLine(result: BenadrylDosageResult): string {
+  if (result.doseLine) {
+    return `Label dose: ${result.doseLine}`;
+  }
+  switch (result.status) {
+    case 'do_not_use':
+      return 'Label dose: Do not use at this age';
+    case 'doctor_directed_only':
+      return 'Label dose: Do not use unless directed by a doctor';
+    case 'not_labeled_for_age':
+      return 'Label dose: Not labeled for this age — see interpretation';
+    default:
+      return '';
+  }
+}
+
+export function formatResultSummary(
+  toolTitle: string,
+  input: BenadrylDosageInput,
+  result: BenadrylDosageResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+
+  const parsed = parseAgeYears(input.ageYearsText);
+  if (parsed === null || parsed === 'invalid') return '';
+  if (result.status === 'awaiting_age') return '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Age: ${parsed} yrs`,
+    `Product: ${result.productLabel}`,
+    labelDoseLine(result),
+    result.frequencyNote ? `Frequency: ${result.frequencyNote}` : '',
+    result.maxDosesPer24Hours != null
+      ? `Max: ${result.maxDosesPer24Hours} doses per 24 hours`
+      : '',
+    `Note: ${result.interpretation}`,
+    'Not medical advice — educational Drug Facts reference only.',
+  ].filter((line) => line.length > 0);
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}

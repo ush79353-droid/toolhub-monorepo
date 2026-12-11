@@ -3,7 +3,6 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { CurrencySelect } from '@/tools/shared/CurrencySelect';
 import { convertDraftMoneyFields } from '@/tools/shared/convert-currency';
 import { CURRENCY_CONVERSION_UNAVAILABLE_NOTE } from '@/tools/shared/currency-rates';
@@ -11,8 +10,8 @@ import {
   useCurrencyRates,
   useCurrencyRatesStatus,
 } from '@/tools/shared/CurrencyRatesProvider';
-import { formatCurrencyValue, type SupportedCurrency } from '@/tools/shared/currency';
-import { calculateThreeDPrinter } from './calculation';
+import type { SupportedCurrency } from '@/tools/shared/currency';
+import { calculateThreeDPrinter, formatResultSummary } from './calculation';
 import {
   DEFAULT_THREE_D_PRINTER_INPUT,
   type ThreeDPrinterFieldErrors,
@@ -44,27 +43,6 @@ const MONEY_FIELDS = [
 const CURRENCY_CONVERSION_NOTE =
   'Changing currency converts buy and outsource cost inputs using stored exchange rates. Quantities, hours, and failure rate stay the same.';
 
-function summaryText(result: ThreeDPrinterResult, note: string): string {
-  const money = (value: number) => formatCurrencyValue(value, result.currency);
-  const perPart = (value: number | null) => (value === null ? 'n/a' : money(value));
-  const choice =
-    result.recommendation === 'buy'
-      ? 'Buying is cheaper'
-      : result.recommendation === 'outsource'
-        ? 'Outsourcing is cheaper'
-        : 'Costs match';
-  return [
-    '3D Printer Buy vs Outsource | Omega Calculators',
-    `${choice} by ${money(Math.abs(result.netSavings))}.`,
-    `In-house: ${money(result.totalInHouseCost)} (${perPart(result.inHouseCostPerPart)} per successful part)`,
-    `Outsource: ${money(result.totalOutsourcingCost)} (${perPart(result.outsourceCostPerPart)} per successful part)`,
-    result.breakEvenParts === null
-      ? 'No break-even under current assumptions.'
-      : `Break-even: ${result.breakEvenParts} successful parts, about ${result.breakEvenMonths} months.`,
-    note,
-  ].join('\n');
-}
-
 export function ThreeDPrinterBuyVsOutsourceCalculator({
   metadata,
   className = '',
@@ -81,8 +59,18 @@ export function ThreeDPrinterBuyVsOutsourceCalculator({
   const [result, setResult] = React.useState<ThreeDPrinterResult | null>(() =>
     calculateThreeDPrinter(DEFAULT_THREE_D_PRINTER_INPUT)
   );
-  const [copied, setCopied] = React.useState(false);
   const [conversionError, setConversionError] = React.useState<string | null>(null);
+
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = React.useMemo(() => {
+    if (!result) return '';
+    const parsed = draftToInput(draft);
+    if (!validateThreeDPrinterInput(parsed).isValid) return '';
+    return formatResultSummary(metadata.title, parsed, result, pageUrl);
+  }, [metadata.title, draft, result, pageUrl]);
 
   const currencyNote = ratesStatus.available
     ? CURRENCY_CONVERSION_NOTE
@@ -175,31 +163,25 @@ export function ThreeDPrinterBuyVsOutsourceCalculator({
             setDraft(fresh);
             setErrors({});
             setResult(calculateThreeDPrinter(DEFAULT_THREE_D_PRINTER_INPUT));
-            setCopied(false);
             setConversionError(null);
           }}
         />
-        <ThreeDPrinterBuyVsOutsourceResults
-          result={result}
-          copied={copied}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(summaryText(result, currencyNote)).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
+        <ThreeDPrinterBuyVsOutsourceResults result={result} />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
 </div>
     </section>
   );

@@ -1,12 +1,10 @@
 'use client';
 
 import * as React from 'react';
-import { Share2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { QuarantineActivityForm } from './QuarantineActivityForm';
+import { formatResultSummary } from './calculation';
 import {
   createDefaultInput,
   createEmptyInput,
@@ -31,17 +29,10 @@ export function QuarantineActivityCalculator({
   const [result, setResult] = React.useState<QuarantineActivityResult | null>(
     () => validateQuarantineActivityInput(initial).result,
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
   const [openPersonal, setOpenPersonal] = React.useState(true);
   const [openActivity, setOpenActivity] = React.useState(true);
   const [openRemoved, setOpenRemoved] = React.useState(true);
   const [openAdded, setOpenAdded] = React.useState(true);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const apply = (next: QuarantineActivityInput) => {
     const v = validateQuarantineActivityInput(next);
@@ -56,8 +47,6 @@ export function QuarantineActivityCalculator({
     setBaseline(fresh);
     setErrors({});
     setResult(validateQuarantineActivityInput(fresh).result);
-    setCopied(false);
-    setShared(false);
   };
 
   const clear = () => {
@@ -65,44 +54,14 @@ export function QuarantineActivityCalculator({
     setInput(fresh);
     setErrors({});
     setResult(validateQuarantineActivityInput(fresh).result);
-    setCopied(false);
-    setShared(false);
   };
 
   const dirty = !inputsEqual(input, baseline);
   const pageUrl =
     typeof window !== 'undefined'
-      ? `${window.location.origin}/tools/${metadata.slug}`
-      : '/tools/' + metadata.slug;
-
-  // Anthropometric privacy: share public page URL only.
-  const summary = [
-    metadata.title,
-    '',
-    'Estimate quarantine-era maintenance calories on Omega Calculators.',
-    pageUrl,
-  ].join('\n');
-
-  const handleShare = async () => {
-    if (canShare) {
-      try {
-        await navigator.share({
-          title: metadata.title,
-          text: 'Quarantine Activity Calculator | Omega Calculators',
-          url: pageUrl,
-        });
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2000);
-        return;
-      } catch {
-        // fall through to clipboard
-      }
-    }
-    if (await copyTextToClipboard(summary)) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    }
-  };
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, input, result, pageUrl);
 
   return (
     <section
@@ -141,9 +100,11 @@ export function QuarantineActivityCalculator({
 
         
         <CalculatorActionsBar
-          toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
-          shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={reload}
           onClear={reload}
           clearDisabled={inputsEqual(input, baseline)}

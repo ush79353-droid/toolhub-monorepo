@@ -3,8 +3,7 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { calculateMeshToMicron, formatLength } from './calculation';
+import { calculateMeshToMicron, formatResultSummary } from './calculation';
 import { MeshToMicronForm, draftToInput, type MeshToMicronDraft } from './MeshToMicronForm';
 import { MeshToMicronResults } from './MeshToMicronResults';
 import {
@@ -14,25 +13,6 @@ import {
   type MeshToMicronResult,
 } from './types';
 import { validateMeshToMicron } from './validation';
-
-function summaryText(result: MeshToMicronResult): string {
-  const lines = ['Mesh to Micron Converter – Omega Calculators', ''];
-  if (result.mode === 'standard') {
-    lines.push(`Standard: ${result.standard}`);
-    lines.push(`Sieve: ${result.sieveLabel}`);
-    lines.push(`Nominal Opening: ${formatLength(result.openingUm)} µm`);
-    lines.push(`Equivalent: ${formatLength(result.equivalents.mm)} mm`);
-  } else if (result.mode === 'custom') {
-    lines.push('Mode: Custom Woven Mesh');
-    lines.push(result.explanation);
-    lines.push(`Calculated Opening: ${formatLength(result.openingUm)} µm`);
-  } else {
-    lines.push(`Standard: ${result.standard}`);
-    lines.push(result.explanation);
-    lines.push(`Nominal Opening: ${formatLength(result.openingUm)} µm`);
-  }
-  return lines.join('\n');
-}
 
 const EMPTY_DRAFT: MeshToMicronDraft = {
   mode: 'standard',
@@ -57,15 +37,8 @@ export function MeshToMicronConverter({
   }));
   const [errors, setErrors] = React.useState<MeshToMicronFieldErrors>({});
   const [result, setResult] = React.useState<MeshToMicronResult | null>(() =>
-    calculateMeshToMicron(DEFAULT_MESH_TO_MICRON_INPUT)
+    calculateMeshToMicron(DEFAULT_MESH_TO_MICRON_INPUT),
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback(
     (next: MeshToMicronDraft) => {
@@ -93,10 +66,12 @@ export function MeshToMicronConverter({
       setResult(calculateMeshToMicron(input));
       setDraft(next);
     },
-    [draft]
+    [draft],
   );
 
-  const sharePayload = result ? summaryText(result) : '';
+  const pageUrl =
+    typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, draftToInput(draft), result, pageUrl);
 
   return (
     <section
@@ -128,57 +103,28 @@ export function MeshToMicronConverter({
             setDraft(EMPTY_DRAFT);
             setErrors({});
             setResult(calculateMeshToMicron(DEFAULT_MESH_TO_MICRON_INPUT));
-            setCopied(false);
-            setShared(false);
           }}
         />
         <MeshToMicronResults
           result={result}
           invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+        />
+      </div>
     </section>
   );
 }

@@ -4,6 +4,7 @@ import {
   calculateTotalCost,
   calculateTotalFixedCost,
   calculateVariableCostPerUnit,
+  formatResultSummary,
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateHighLowMethod } from './validation';
@@ -51,6 +52,23 @@ import { validateHighLowMethod } from './validation';
   });
   assert.equal(v.isValid, false);
   assert.ok(v.errors.highVolume);
+}
+
+// formatResultSummary empty when no result
+{
+  const input = {
+    highCost: 30_000,
+    highVolume: 1_000,
+    lowCost: 18_000,
+    lowVolume: 400,
+    unitsX: 700,
+    currency: 'PKR' as const,
+  };
+  assert.equal(formatResultSummary('High-Low Method', input, null), '');
+  const r = calculateHighLowMethod(input);
+  const summary = formatResultSummary('High-Low Method', input, r, '/tools/high-low-method');
+  assert.ok(summary.includes('High-Low Method | Omega Calculators'));
+  assert.ok(summary.includes('Variable cost per unit:'));
 }
 
 console.log('high-low-method calculation.test.ts: ok');

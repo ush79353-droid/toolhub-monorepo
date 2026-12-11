@@ -68,3 +68,34 @@ export function calculateSquareKilometersToAcres(
     otherUnits: otherUnitsFromSquareMeters(squareMeters),
   };
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: SquareKilometersToAcresResult,
+  pageUrl: string,
+): string {
+  const inputLine =
+    result.source === 'squareKilometers'
+      ? `Square kilometers entered: ${formatArea(result.squareKilometers)} km²`
+      : `Acres entered: ${formatArea(result.acres)} ac`;
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    inputLine,
+    `Square kilometers: ${formatArea(result.squareKilometers)} km²`,
+    `Acres: ${formatArea(result.acres)} ac`,
+    `Conversion: ${formatArea(result.squareKilometers)} km² ≈ ${formatArea(result.acres)} ac`,
+  ];
+
+  for (const row of result.otherUnits) {
+    lines.push(`${row.label}: ${formatArea(row.value)} ${row.unit}`);
+  }
+
+  lines.push(
+    '1 km² = 1,000,000 m² · 1 international acre = 4,046.8564224 m²',
+    pageUrl,
+  );
+
+  return lines.join('\n');
+}

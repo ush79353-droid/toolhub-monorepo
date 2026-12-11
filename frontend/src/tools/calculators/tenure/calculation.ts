@@ -1,7 +1,10 @@
-import type {
-  AverageTenureResult,
-  DurationUnit,
-  SpecificTenureResult,
+import {
+  DURATION_UNITS,
+  type AverageTenureResult,
+  type DurationUnit,
+  type SpecificTenureResult,
+  type TenureDraft,
+  type TenureResult,
 } from './types';
 
 /** Mean Gregorian year length for day→year conversion of combined service totals. */
@@ -138,4 +141,43 @@ export function formatYmdDuration(years: number, months: number, days: number): 
     parts.push(`${days} ${days === 1 ? 'day' : 'days'}`);
   }
   return parts.join(', ');
+}
+
+function combinedUnitLabel(unit: DurationUnit): string {
+  return DURATION_UNITS.find((entry) => entry.value === unit)?.label ?? unit;
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  draft: TenureDraft,
+  result: TenureResult,
+  pageUrl?: string,
+): string {
+  if (!result.average && !result.specific) {
+    return '';
+  }
+
+  const lines = [`${toolTitle} | Omega Calculators`];
+
+  if (result.average) {
+    lines.push(`Total number of employees: ${draft.employeeCount.trim()}`);
+    lines.push(
+      `Combined duration of service: ${draft.combinedDuration.trim()} ${combinedUnitLabel(draft.combinedUnit)}`,
+    );
+    lines.push(`Average tenure: ${result.average.display} yrs`);
+  }
+
+  if (result.specific) {
+    lines.push(`Starting date: ${draft.startDate.trim()}`);
+    lines.push(`Ending date: ${draft.endDate.trim()}`);
+    lines.push(`Result: ${result.specific.display}`);
+  }
+
+  const url = pageUrl?.trim();
+  if (url) {
+    lines.push(url);
+  }
+
+  return lines.join('\n');
 }

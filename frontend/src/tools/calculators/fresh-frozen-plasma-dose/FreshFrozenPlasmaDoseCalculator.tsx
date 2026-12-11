@@ -12,6 +12,7 @@ import {
   type FreshFrozenPlasmaDoseInput,
   type FreshFrozenPlasmaDoseResult,
 } from './types';
+import { formatResultSummary } from './calculation';
 import { validateFreshFrozenPlasmaDoseInput } from './validation';
 
 export function FreshFrozenPlasmaDoseCalculator({
@@ -30,8 +31,6 @@ export function FreshFrozenPlasmaDoseCalculator({
   const [result, setResult] = React.useState<FreshFrozenPlasmaDoseResult | null>(
     () => validateFreshFrozenPlasmaDoseInput(initial).result,
   );
-  const [shared, setShared] = React.useState(false);
-
   const apply = (next: FreshFrozenPlasmaDoseInput) => {
     const validation = validateFreshFrozenPlasmaDoseInput(next);
     setInput(next);
@@ -45,7 +44,6 @@ export function FreshFrozenPlasmaDoseCalculator({
     setBaseline(fresh);
     setErrors({});
     setResult(validateFreshFrozenPlasmaDoseInput(fresh).result);
-    setShared(false);
   };
 
   const handleClear = () => {
@@ -53,7 +51,6 @@ export function FreshFrozenPlasmaDoseCalculator({
     setInput(fresh);
     setErrors({});
     setResult(validateFreshFrozenPlasmaDoseInput(fresh).result);
-    setShared(false);
   };
 
   const dirty = !inputsEqual(input, baseline);
@@ -61,6 +58,7 @@ export function FreshFrozenPlasmaDoseCalculator({
     typeof window !== 'undefined'
       ? `${window.location.origin}/tools/${metadata.slug}`
       : '/tools/' + metadata.slug;
+  const summary = formatResultSummary(metadata.title, input, result, pageUrl);
 
   return (
     <section
@@ -91,12 +89,12 @@ export function FreshFrozenPlasmaDoseCalculator({
           onChange={apply}
         />
 
-                <CalculatorActionsBar
+        <CalculatorActionsBar
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareTitle={metadata.title}
-          shareText="Fresh Frozen Plasma Dose Calculator on Omega Calculators"
-          copyText={pageUrl}
+          copyText={summary}
+          shareText={summary}
           onReload={handleReload}
           onClear={handleClear}
           clearDisabled={!dirty}

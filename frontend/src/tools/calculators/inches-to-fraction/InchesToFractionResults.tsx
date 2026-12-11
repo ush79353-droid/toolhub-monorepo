@@ -6,21 +6,11 @@ import type { InchesToFractionResult } from './types';
 interface InchesToFractionResultsProps {
   result: InchesToFractionResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function InchesToFractionResults({
   result,
   invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: InchesToFractionResultsProps) {
   if (invalid) {
     return (
@@ -55,11 +45,10 @@ export function InchesToFractionResults({
         </p>
         {result.isApproximate ? (
           <p className="mt-2 text-xs text-amber-800">
- Approximate: the fractional display is rounded to the selected precision.
+            Approximate: the fractional display is rounded to the selected precision.
           </p>
         ) : null}
       </div>
-
-</div>
+    </div>
   );
 }

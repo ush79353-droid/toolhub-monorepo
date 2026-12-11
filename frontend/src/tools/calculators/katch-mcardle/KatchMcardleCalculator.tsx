@@ -1,15 +1,12 @@
 'use client';
 
 import * as React from 'react';
-import { Share2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
+import { formatResultSummary } from './calculation';
 import { KatchMcardleForm } from './KatchMcardleForm';
 import {
   createDefaultInput,
-  createEmptyInput,
   inputsEqual,
   type KatchMcardleFieldErrors,
   type KatchMcardleInput,
@@ -31,14 +28,6 @@ export function KatchMcardleCalculator({
   const [result, setResult] = React.useState<KatchMcardleResult | null>(() =>
     validateKatchMcardleInput(initial).result,
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
-
   const apply = (next: KatchMcardleInput) => {
     const v = validateKatchMcardleInput(next);
     setInput(next);
@@ -52,53 +41,13 @@ export function KatchMcardleCalculator({
     setBaseline(fresh);
     setErrors({});
     setResult(validateKatchMcardleInput(fresh).result);
-    setCopied(false);
-    setShared(false);
   };
 
-  const clear = () => {
-    const fresh = createEmptyInput();
-    setInput(fresh);
-    setErrors({});
-    setResult(validateKatchMcardleInput(fresh).result);
-    setCopied(false);
-    setShared(false);
-  };
-
-  const dirty = !inputsEqual(input, baseline);
   const pageUrl =
     typeof window !== 'undefined'
-      ? `${window.location.origin}/tools/${metadata.slug}`
-      : '/tools/' + metadata.slug;
-
-  // Anthropometric privacy: share public page URL only — never body measures.
-  const summary = [
-    metadata.title,
-    '',
-    'Estimate basal metabolic rate with the Katch–McArdle equation on Omega Calculators.',
-    pageUrl,
-  ].join('\n');
-
-  const handleShare = async () => {
-    if (canShare) {
-      try {
-        await navigator.share({
-          title: metadata.title,
-          text: 'Katch–McArdle Calculator | Omega Calculators',
-          url: pageUrl,
-        });
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2000);
-        return;
-      } catch {
-        // fall through to clipboard
-      }
-    }
-    if (await copyTextToClipboard(summary)) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    }
-  };
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, input, result, pageUrl);
 
   return (
     <section
@@ -129,9 +78,11 @@ export function KatchMcardleCalculator({
 
         
         <CalculatorActionsBar
-          toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
-          shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={reload}
           onClear={reload}
           clearDisabled={inputsEqual(input, baseline)}

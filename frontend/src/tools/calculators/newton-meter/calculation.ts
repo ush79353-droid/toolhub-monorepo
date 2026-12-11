@@ -10,6 +10,18 @@ import {
   type TorqueUnit,
 } from './types';
 
+const TORQUE_UNIT_LABEL: Record<TorqueUnit, string> = {
+  Nm: 'N·m',
+  kNm: 'kN·m',
+  mNm: 'mN·m',
+  Ncm: 'N·cm',
+  Nmm: 'N·mm',
+  ftlbf: 'ft·lbf',
+  inlbf: 'in·lbf',
+  kgfm: 'kgf·m',
+  kgfcm: 'kgf·cm',
+};
+
 export { formatTorque, NEWTON_METERS_PER_FOOT_POUND };
 
 export function toNewtonMeters(value: number, unit: TorqueUnit): number {
@@ -50,4 +62,34 @@ export function calculateNewtonMeter(input: NewtonMeterInput): NewtonMeterResult
     secondUnit: input.secondUnit,
     otherUnits: otherTorqueUnitsFromNm(nm),
   };
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  title: string,
+  result: NewtonMeterResult,
+  pageUrl?: string
+): string {
+  if (!Number.isFinite(result.nm)) return '';
+
+  const firstLabel = TORQUE_UNIT_LABEL[result.firstUnit];
+  const secondLabel = TORQUE_UNIT_LABEL[result.secondUnit];
+  const lines = [`${title} | Omega Calculators`];
+
+  if (result.source === 'first') {
+    lines.push(`Input: ${formatTorque(result.first)} ${firstLabel}`);
+  } else {
+    lines.push(`Input: ${formatTorque(result.second)} ${secondLabel}`);
+  }
+
+  lines.push(
+    `Conversion: ${formatTorque(result.first)} ${firstLabel} = ${formatTorque(result.second)} ${secondLabel}`
+  );
+  lines.push(`Canonical: ${formatTorque(result.nm)} N·m`);
+  lines.push(`Reference: 1 ft·lbf = ${formatTorque(NEWTON_METERS_PER_FOOT_POUND)} N·m`);
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

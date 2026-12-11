@@ -3,14 +3,13 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import { convertDraftMoneyFields } from '@/tools/shared/convert-currency';
 import { CURRENCY_CONVERSION_UNAVAILABLE_NOTE } from '@/tools/shared/currency-rates';
 import {
   useCurrencyRates,
   useCurrencyRatesStatus,
 } from '@/tools/shared/CurrencyRatesProvider';
-import { formatCurrencyValue, type SupportedCurrency } from '@/tools/shared/currency';
+import type { SupportedCurrency } from '@/tools/shared/currency';
 import {
   draftToInput,
   emptyDraft,
@@ -18,7 +17,7 @@ import {
   type PriceQuantityDraft,
 } from './PriceQuantityForm';
 import { PriceQuantityResults } from './PriceQuantityResults';
-import { calculatePriceQuantity } from './calculation';
+import { calculatePriceQuantity, formatResultSummary } from './calculation';
 import type { PriceQuantityFieldErrors, PriceQuantityResult } from './types';
 import { validatePriceQuantity } from './validation';
 
@@ -26,19 +25,6 @@ const MONEY_FIELDS = ['smallerPrice', 'largerPrice'] as const;
 
 const CURRENCY_CONVERSION_NOTE =
   'Changing currency converts product prices and derived monetary results using stored exchange rates. Quantities and per-unit comparisons scale consistently.';
-
-function summaryText(metadataTitle: string, result: PriceQuantityResult, note: string): string {
-  const money = (value: number) => formatCurrencyValue(value, result.currency);
-  return [
-    `${metadataTitle} | Omega Calculators`,
-    `Currency: ${result.currency}`,
-    `Smaller: ${result.smallerQuantity} units for ${money(result.smallerPrice)} (${money(result.smallerPricePerUnit)} / unit)`,
-    `Larger: ${result.largerQuantity} units for ${money(result.largerPrice)} (${money(result.largerPricePerUnit)} / unit)`,
-    `Would have cost: ${money(result.wouldHaveCost)}`,
-    `You save: ${money(result.youSave)}`,
-    note,
-  ].join('\n');
-}
 
 export function PriceQuantityCalculator({
   metadata,
@@ -53,14 +39,7 @@ export function PriceQuantityCalculator({
   const [errors, setErrors] = React.useState<PriceQuantityFieldErrors>({});
   const [result, setResult] = React.useState<PriceQuantityResult | null>(null);
   const [incomplete, setIncomplete] = React.useState(true);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
   const [conversionError, setConversionError] = React.useState<string | null>(null);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const currencyNote = ratesStatus.available
     ? CURRENCY_CONVERSION_NOTE
@@ -106,12 +85,14 @@ export function PriceQuantityCalculator({
     setErrors({});
     setResult(null);
     setIncomplete(true);
-    setCopied(false);
-    setShared(false);
     setConversionError(null);
   };
 
-  const sharePayload = result ? summaryText(metadata.title, result, currencyNote) : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, result, pageUrl);
   const hasFieldErrors = Object.keys(errors).length > 0;
 
   return (
@@ -155,50 +136,21 @@ export function PriceQuantityCalculator({
           result={result}
           invalid={hasFieldErrors}
           incomplete={incomplete}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(summaryText(metadata.title, result, currencyNote)).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`,
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={resetAll}
+          clearDisabled={false}
+        />
+      </div>
     </section>
   );
 }

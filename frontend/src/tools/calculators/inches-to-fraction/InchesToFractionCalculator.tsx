@@ -3,8 +3,7 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { calculateInchesToFraction, formatDecimal } from './calculation';
+import { calculateInchesToFraction, formatResultSummary } from './calculation';
 import {
   InchesToFractionForm,
   defaultDraft,
@@ -18,15 +17,6 @@ import {
 } from './types';
 import { validateInchesToFraction } from './validation';
 
-function summaryText(result: InchesToFractionResult): string {
-  const eq = result.isApproximate ? '≈' : '=';
-  return [
-    'Inches to Fraction Calculator | Omega Calculators',
-    `${formatDecimal(result.inches)} inches ${eq} ${result.fractionLabel} inches`,
-    `Precision: 1/${result.precision} inch`,
-  ].join('\n');
-}
-
 export function InchesToFractionCalculator({
   metadata,
   className = '',
@@ -39,13 +29,6 @@ export function InchesToFractionCalculator({
   const [result, setResult] = React.useState<InchesToFractionResult | null>(() =>
     calculateInchesToFraction(DEFAULT_INCHES_TO_FRACTION_INPUT)
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback((next: InchesToFractionDraft) => {
     const validation = validateInchesToFraction(next.distance);
@@ -63,7 +46,13 @@ export function InchesToFractionCalculator({
     );
   }, []);
 
-  const sharePayload = result ? summaryText(result) : '';
+  const invalid = Object.keys(errors).length > 0;
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary =
+    invalid || !result ? '' : formatResultSummary(metadata.title, result, pageUrl);
 
   return (
     <section
@@ -95,57 +84,25 @@ export function InchesToFractionCalculator({
             setDraft(defaultDraft(''));
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
         />
-        <InchesToFractionResults
-          result={result}
-          invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
+        <InchesToFractionResults result={result} invalid={invalid} />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
+          clearDisabled={false}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+      </div>
     </section>
   );
 }

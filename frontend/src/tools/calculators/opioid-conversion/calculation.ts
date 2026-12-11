@@ -11,6 +11,7 @@
 
 import {
   OPIOID_DRUGS,
+  UNIT_LABEL,
   drugById,
   fromBaseAmount,
   toBaseAmount,
@@ -20,6 +21,7 @@ import type {
   OpioidConversionInput,
   OpioidConversionResult,
 } from './types';
+import { formatDose } from './types';
 
 export const DISCLAIMER =
   'Approximate educational equianalgesic comparison only—not for patient-specific opioid rotation, automatic dosing, or prescribing. Patch rows follow CDC/FDA caveats and are not bidirectional clinical switch tables.';
@@ -181,4 +183,49 @@ export function calculateOpioidConversion(
     cautionNotes: uniqueCautions,
     disclaimer: DISCLAIMER,
   };
+}
+
+/** Multi-line copy/share text matching on-screen doses and equianalgesic equivalents. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: OpioidConversionInput,
+  result: OpioidConversionResult | null,
+  pageUrl?: string,
+): string {
+  if (!result || result.activeSourceId === null) return '';
+
+  const sourceId = result.activeSourceId;
+  const source = drugById(sourceId);
+  const sourceUnit = input.units[sourceId];
+  const sourceDoseText = input.doses[sourceId].trim();
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Incomplete cross-tolerance: ${input.crossToleranceText.trim()}%`,
+    `Source dose: ${sourceDoseText} ${UNIT_LABEL[sourceUnit]} ${source.label}`,
+  ];
+
+  if (result.oralMorphineEquivalentMg != null) {
+    lines.push(
+      `Oral morphine equivalent: ${formatDose(result.oralMorphineEquivalentMg, 'mass')} mg (before ICT)`,
+    );
+  }
+
+  lines.push('Equianalgesic equivalents:');
+  for (const drug of OPIOID_DRUGS) {
+    if (drug.id === sourceId) continue;
+    const val = result.convertedDoses[drug.id];
+    if (val == null) continue;
+    const u = input.units[drug.id];
+    lines.push(
+      `  ${drug.label}: ${formatDose(val, drug.unitKind)} ${UNIT_LABEL[u]}`,
+    );
+  }
+
+  lines.push('Not medical advice — educational reference only.');
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

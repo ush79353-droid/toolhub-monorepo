@@ -185,4 +185,41 @@ export function calculateGabapentinDosage(
   };
 }
 
+/** Multi-line copy/share text matching on-screen inputs and label guidance. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: GabapentinDosageInput,
+  result: GabapentinDosageResult | null,
+  pageUrl?: string,
+): string {
+  if (!result || result.scope === 'awaiting_input') {
+    return '';
+  }
+
+  const ageText = input.ageYearsText.trim();
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Indication: ${result.indicationLabel}`,
+    `Age: ${ageText} years`,
+    `Label guidance: ${result.approvalNote}`,
+  ];
+
+  for (const dose of result.doseLines) {
+    lines.push(`• ${dose}`);
+  }
+
+  if (result.interpretation.trim()) {
+    lines.push(`Note: ${result.interpretation}`);
+  }
+
+  lines.push('Not medical advice — educational FDA label reference only.');
+
+  const url = pageUrl?.trim();
+  if (url) {
+    lines.push(url);
+  }
+
+  return lines.join('\n');
+}
+
 export type { LabelScope };

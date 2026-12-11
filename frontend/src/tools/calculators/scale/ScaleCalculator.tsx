@@ -3,47 +3,16 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import {
   calculateScale,
   formatMeasure,
+  formatResultSummary,
   scaleKindLabel,
-  unitLabel,
 } from './calculation';
 import { ScaleForm, emptyDraft, type ScaleDraft } from './ScaleForm';
 import { ScaleResults } from './ScaleResults';
 import type { ScaleCalculatorResult, ScaleFieldErrors } from './types';
 import { validateScaleDraft } from './validation';
-
-function modeLabel(mode: ScaleDraft['mode']): string {
-  if (mode === 'scaled-measurement') return 'Scaled measurement';
-  if (mode === 'real-measurement') return 'Real measurement';
-  return 'Scale factor';
-}
-
-function summaryText(result: ScaleCalculatorResult): string {
-  const noun =
-    result.dimension === 'area'
-      ? 'area'
-      : result.dimension === 'volume'
-        ? 'volume'
-        : 'length';
-  return [
-    'Scale Calculator',
-    'Omega Calculators',
-    '',
-    `Conversion type: ${result.dimension[0].toUpperCase()}${result.dimension.slice(1)}`,
-    `Calculation: ${modeLabel(result.mode)}`,
-    '',
-    `Scaled ${noun}: ${formatMeasure(result.scaledValue, result.dimension)} ${unitLabel(result.scaledUnit, result.dimension)}`,
-    `Real ${noun}: ${formatMeasure(result.realValue, result.dimension)} ${unitLabel(result.realUnit, result.dimension)}`,
-    '',
-    `Scale factor: ${formatMeasure(result.scaleFactor, 'length')}`,
-    `Scale ratio: ${result.scaleRatio}`,
-    '',
-    `Scale type: ${scaleKindLabel(result.scaleKind)}`,
-  ].join('\n');
-}
 
 export function ScaleCalculator({
   metadata,
@@ -55,13 +24,6 @@ export function ScaleCalculator({
   const [draft, setDraft] = React.useState<ScaleDraft>(emptyDraft);
   const [errors, setErrors] = React.useState<ScaleFieldErrors>({});
   const [result, setResult] = React.useState<ScaleCalculatorResult | null>(null);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback((next: ScaleDraft) => {
     const validated = validateScaleDraft({
@@ -131,7 +93,11 @@ export function ScaleCalculator({
     });
   }, [evaluate]);
 
-  const sharePayload = result ? summaryText(result) : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, result, pageUrl);
 
   return (
     <section
@@ -177,65 +143,34 @@ export function ScaleCalculator({
             setDraft(emptyDraft());
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
           onReset={() => {
             setDraft(emptyDraft());
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
           onApplyExample={applyExample}
         />
         <ScaleResults
           result={result}
           invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+        />
+      </div>
     </section>
   );
 }

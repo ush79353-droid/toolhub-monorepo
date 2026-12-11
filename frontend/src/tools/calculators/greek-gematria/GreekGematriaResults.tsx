@@ -6,11 +6,6 @@ interface GreekGematriaResultsProps {
   result: GreekGematriaResult | null;
   stepsOpen: boolean;
   onToggleSteps: () => void;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 function ResultRow({ label, value }: { label: string; value: string }) {
@@ -28,11 +23,6 @@ export function GreekGematriaResults({
   result,
   stepsOpen,
   onToggleSteps,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: GreekGematriaResultsProps) {
   if (!result) {
     return (

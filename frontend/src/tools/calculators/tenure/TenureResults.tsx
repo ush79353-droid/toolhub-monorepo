@@ -5,23 +5,10 @@ import type { TenureResult } from './types';
 interface TenureResultsProps {
   result: TenureResult;
   hasErrors: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-/** Share/copy actions only — metrics stay inline (ADR-023). */
-export function TenureResults({
-  result,
-  hasErrors,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: TenureResultsProps) {
+/** Helper copy only — metrics stay inline (ADR-023). */
+export function TenureResults({ result, hasErrors }: TenureResultsProps) {
   const hasResult = Boolean(result.average || result.specific);
 
   if (hasErrors) {

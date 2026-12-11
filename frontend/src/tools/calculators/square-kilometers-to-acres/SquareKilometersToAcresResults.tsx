@@ -6,21 +6,11 @@ import type { SquareKilometersToAcresResult } from './types';
 interface SquareKilometersToAcresResultsProps {
   result: SquareKilometersToAcresResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function SquareKilometersToAcresResults({
   result,
   invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: SquareKilometersToAcresResultsProps) {
   if (invalid) {
     return (
@@ -53,7 +43,6 @@ export function SquareKilometersToAcresResults({
             : 'km² = acres × 0.0040468564224'}
         </p>
       </div>
-
-</div>
+    </div>
   );
 }

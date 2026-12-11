@@ -1,15 +1,12 @@
 'use client';
 
 import * as React from 'react';
-import { Share2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
+import { formatResultSummary } from './calculation';
 import { HarrisBenedictForm } from './HarrisBenedictForm';
 import {
   createDefaultInput,
-  createEmptyInput,
   inputsEqual,
   type HarrisBenedictFieldErrors,
   type HarrisBenedictInput,
@@ -31,13 +28,6 @@ export function HarrisBenedictCalculator({
   const [result, setResult] = React.useState<HarrisBenedictResult | null>(() =>
     validateHarrisBenedictInput(initial).result,
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const apply = (next: HarrisBenedictInput) => {
     const v = validateHarrisBenedictInput(next);
@@ -52,53 +42,16 @@ export function HarrisBenedictCalculator({
     setBaseline(fresh);
     setErrors({});
     setResult(validateHarrisBenedictInput(fresh).result);
-    setCopied(false);
-    setShared(false);
   };
 
-  const clear = () => {
-    const fresh = createEmptyInput();
-    setInput(fresh);
-    setErrors({});
-    setResult(validateHarrisBenedictInput(fresh).result);
-    setCopied(false);
-    setShared(false);
-  };
-
-  const dirty = !inputsEqual(input, baseline);
   const pageUrl =
     typeof window !== 'undefined'
-      ? `${window.location.origin}/tools/${metadata.slug}`
-      : '/tools/' + metadata.slug;
-
-  // Anthropometric privacy: share public page URL only — never age/height/weight.
-  const summary = [
-    metadata.title,
-    '',
-    'Estimate basal metabolic rate with the revised Harris–Benedict equation on Omega Calculators.',
-    pageUrl,
-  ].join('\n');
-
-  const handleShare = async () => {
-    if (canShare) {
-      try {
-        await navigator.share({
-          title: metadata.title,
-          text: 'Harris–Benedict Calculator | Omega Calculators',
-          url: pageUrl,
-        });
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2000);
-        return;
-      } catch {
-        // fall through to clipboard
-      }
-    }
-    if (await copyTextToClipboard(summary)) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    }
-  };
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary =
+    result?.bmrKcalPerDay != null
+      ? formatResultSummary(metadata.title, input, result, pageUrl)
+      : '';
 
   return (
     <section
@@ -127,11 +80,12 @@ export function HarrisBenedictCalculator({
           onChange={apply}
         />
 
-        
         <CalculatorActionsBar
-          toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
-          shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={reload}
           onClear={reload}
           clearDisabled={inputsEqual(input, baseline)}

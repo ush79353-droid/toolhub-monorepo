@@ -4,22 +4,12 @@ interface ProfitabilityIndexResultsProps {
   hasResult: boolean;
   incomplete: boolean;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 export function ProfitabilityIndexResults({
   hasResult,
   incomplete,
   invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: ProfitabilityIndexResultsProps) {
   if (invalid) {
     return (

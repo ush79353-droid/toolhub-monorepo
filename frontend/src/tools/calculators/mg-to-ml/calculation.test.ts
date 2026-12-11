@@ -4,6 +4,7 @@ import {
   concentrationFromLabel,
   densityToMgPerMl,
   formatMeasure,
+  formatResultSummary,
   massToVolume,
   mgPerMlToDensity,
   resolveFactorMgPerMl,
@@ -158,6 +159,20 @@ function base(overrides: Partial<MgToMlInput>): MgToMlInput {
   assert.equal(r.mode, 'medication');
   assert.ok(r.otherMassUnits.some((row) => row.unit === 'mcg' && row.value === 100_000));
   assert.ok(r.otherVolumeUnits.some((row) => row.unit === 'µL' && row.value === 5000));
+}
+
+{
+  const r = calculateMgToMl(DEFAULT_MG_TO_ML_INPUT);
+  const summary = formatResultSummary(
+    'mg to mL Calculator',
+    DEFAULT_MG_TO_ML_INPUT,
+    r,
+    'https://example.com/tools/mg-to-ml'
+  );
+  assert.ok(summary.startsWith('mg to mL Calculator | Omega Calculators'));
+  assert.match(summary, /Concentration: 20 mg\/mL/);
+  assert.match(summary, /Result: 100 mg = 5 mL/);
+  assert.equal(formatResultSummary('mg to mL Calculator', DEFAULT_MG_TO_ML_INPUT, null), '');
 }
 
 {

@@ -1,16 +1,13 @@
 'use client';
 
 import * as React from 'react';
-import { Share2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
+import { formatResultSummary } from './calculation';
 import { MicronutrientForm } from './MicronutrientForm';
 import { MicronutrientResults } from './MicronutrientResults';
 import {
   createDefaultInput,
-  createEmptyInput,
   inputsEqual,
   type MicronutrientFieldErrors,
   type MicronutrientInput,
@@ -32,12 +29,6 @@ export function MicronutrientCalculator({
   const [result, setResult] = React.useState<MicronutrientResult | null>(() =>
     validateMicronutrientInput(initial).result,
   );
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const apply = (next: MicronutrientInput) => {
     const v = validateMicronutrientInput(next);
@@ -52,44 +43,16 @@ export function MicronutrientCalculator({
     setBaseline(fresh);
     setErrors({});
     setResult(validateMicronutrientInput(fresh).result);
-    setShared(false);
   };
 
-  const clear = () => {
-    const fresh = createEmptyInput();
-    setInput(fresh);
-    setErrors({});
-    setResult(validateMicronutrientInput(fresh).result);
-    setShared(false);
-  };
-
-  const dirty = !inputsEqual(input, baseline);
   const pageUrl =
     typeof window !== 'undefined'
-      ? `${window.location.origin}/tools/${metadata.slug}`
-      : '/tools/' + metadata.slug;
-
-  // Nutrition privacy: share public page URL only — never age/sex/element payload.
-  const handleShare = async () => {
-    if (canShare) {
-      try {
-        await navigator.share({
-          title: metadata.title,
-          text: 'Micronutrient Calculator | Omega Calculators',
-          url: pageUrl,
-        });
-        setShared(true);
-        window.setTimeout(() => setShared(false), 2000);
-        return;
-      } catch {
-        // fall through to clipboard
-      }
-    }
-    if (await copyTextToClipboard(pageUrl)) {
-      setShared(true);
-      window.setTimeout(() => setShared(false), 2000);
-    }
-  };
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary =
+    result?.recommendationAmount != null
+      ? formatResultSummary(metadata.title, input, result, pageUrl)
+      : '';
 
   return (
     <section
@@ -116,9 +79,11 @@ export function MicronutrientCalculator({
 
         
         <CalculatorActionsBar
-          toolSlug={typeof metadata !== 'undefined' ? metadata.slug : undefined}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : undefined}
-          shareTitle={typeof metadata !== 'undefined' ? metadata.title : undefined}
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
           onReload={reload}
           onClear={reload}
           clearDisabled={inputsEqual(input, baseline)}

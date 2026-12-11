@@ -6,22 +6,9 @@ import type { HeightInInchesResult } from './types';
 interface HeightInInchesResultsProps {
   result: HeightInInchesResult | null;
   invalid: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-export function HeightInInchesResults({
-  result,
-  invalid,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
-}: HeightInInchesResultsProps) {
+export function HeightInInchesResults({ result, invalid }: HeightInInchesResultsProps) {
   if (invalid) {
     return (
       <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
@@ -57,7 +44,6 @@ export function HeightInInchesResults({
           {result.explanation}
         </pre>
       </div>
-
-</div>
+    </div>
   );
 }

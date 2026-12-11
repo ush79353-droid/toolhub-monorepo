@@ -6,23 +6,13 @@ interface HighLowMethodResultsProps {
   result: HighLowMethodResult | null;
   invalid: boolean;
   incomplete: boolean;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
-/** Compact share actions — VC/FC/TC stay in the results section (ADR-023). */
+/** Placeholder hints when inputs are incomplete or invalid (ADR-023). */
 export function HighLowMethodResults({
   result,
   invalid,
   incomplete,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: HighLowMethodResultsProps) {
   if (invalid) {
     return (

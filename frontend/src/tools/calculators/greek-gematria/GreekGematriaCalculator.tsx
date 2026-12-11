@@ -3,11 +3,7 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import {
-  calculateGreekGematria,
-  formatGreekGematriaBreakdown,
-} from './calculation';
+import { calculateGreekGematria, formatResultSummary } from './calculation';
 import {
   GreekGematriaForm,
   defaultDraft,
@@ -17,24 +13,6 @@ import {
 import { GreekGematriaResults } from './GreekGematriaResults';
 import type { GreekGematriaResult } from './types';
 import { normalizeGreekGematriaInput } from './validation';
-
-function summaryText(result: GreekGematriaResult): string {
-  const lines = [
-    'Greek Gematria Calculator',
-    'Omega Calculators',
-    '',
-    `Text: ${result.originalText}`,
-    `Greek Gematria Value: ${result.total}`,
-    `Letters Counted: ${result.letterCount}`,
-    '',
-    `Breakdown:`,
-    formatGreekGematriaBreakdown(result),
-  ];
-  if (typeof window !== 'undefined') {
-    lines.push('', `Explore: ${window.location.href}`);
-  }
-  return lines.join('\n');
-}
 
 export function GreekGematriaCalculator({
   metadata,
@@ -46,13 +24,6 @@ export function GreekGematriaCalculator({
   const [draft, setDraft] = React.useState<GreekGematriaDraft>(defaultDraft);
   const [error, setError] = React.useState<string | undefined>();
   const [result, setResult] = React.useState<GreekGematriaResult | null>(null);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback((next: GreekGematriaDraft) => {
     const parsed = normalizeGreekGematriaInput(next.text);
@@ -91,8 +62,9 @@ export function GreekGematriaCalculator({
     [draft, evaluate]
   );
 
-  const canCopyShare = Boolean(result && result.letterCount > 0);
-  const sharePayload = result && canCopyShare ? summaryText(result) : '';
+  const pageUrl =
+    typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, result, pageUrl);
 
   return (
     <section
@@ -123,15 +95,11 @@ export function GreekGematriaCalculator({
             setDraft(defaultDraft());
             setError(undefined);
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
           onReset={() => {
             setDraft(emptyDraft());
             setError(undefined);
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
           onApplyExample={applyExample}
         >
@@ -141,49 +109,24 @@ export function GreekGematriaCalculator({
             onToggleSteps={() =>
               evaluate({ ...draft, stepsOpen: !draft.stepsOpen })
             }
-            copied={copied}
-            shared={shared}
-            canShare={canShare && canCopyShare}
-            onCopy={() => {
-              if (!canCopyShare) return;
-              void copyTextToClipboard(sharePayload).then((ok) => {
-                if (!ok) return;
-                setCopied(true);
-                window.setTimeout(() => setCopied(false), 2000);
-              });
-            }}
-            onShare={() => {
-              if (!canCopyShare || typeof navigator.share !== 'function') return;
-              void navigator
-                .share({
-                  title: metadata.title,
-                  text: sharePayload,
-                  url: typeof window !== 'undefined' ? window.location.href : undefined,
-                })
-                .then(() => {
-                  setShared(true);
-                  window.setTimeout(() => setShared(false), 2000);
-                })
-                .catch(() => {
-                  void copyTextToClipboard(sharePayload).then((ok) => {
-                    if (!ok) return;
-                    setCopied(true);
-                    window.setTimeout(() => setCopied(false), 2000);
-                  });
-                });
-            }}
           />
         </GreekGematriaForm>
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+        />
+      </div>
     </section>
   );
 }

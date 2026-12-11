@@ -23,6 +23,10 @@ import type {
   Te2Result,
   TestosteroneUnit,
 } from './types';
+import {
+  ESTRADIOL_UNIT_LABELS,
+  TESTOSTERONE_UNIT_LABELS,
+} from './types';
 
 /** nmol/L per ng/mL testosterone. */
 export const TESTOSTERONE_NMOL_PER_NG_ML = 3.467;
@@ -146,4 +150,27 @@ export function sameMassNgMlRatio(tNgDl: number, ePgMl: number): number {
   const tNgMl = tNgDl / 100;
   const eNgMl = ePgMl / 1000;
   return tNgMl / eNgMl;
+}
+
+/** Multi-line copy/share text aligned with on-screen inputs and T/E2 ratio. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: Te2Input,
+  result: Te2Result | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Testosterone (T): ${input.testosterone.trim()} ${TESTOSTERONE_UNIT_LABELS[input.testosteroneUnit]}`,
+    `Estradiol (E2): ${input.estradiol.trim()} ${ESTRADIOL_UNIT_LABELS[input.estradiolUnit]}`,
+    `Ratio (T/E2): ${result.formattedRatio}`,
+    'Not medical advice — educational reference only.',
+  ];
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
 }

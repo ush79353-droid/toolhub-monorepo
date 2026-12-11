@@ -65,8 +65,7 @@ export function LungCancerRiskForm({
       autoComplete="off"
     >
       <p className="rounded-lg border border-border bg-muted/20 px-3 py-2.5 text-xs leading-relaxed text-muted-foreground">
-        {DISCLAIMER} Share uses this page URL only — never your entries or risk
-        percentages.
+        {DISCLAIMER}
       </p>
 
       <p className="text-xs">

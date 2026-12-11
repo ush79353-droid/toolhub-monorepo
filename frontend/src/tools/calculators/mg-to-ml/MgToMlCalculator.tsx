@@ -3,8 +3,7 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { calculateMgToMl, formatMeasure } from './calculation';
+import { calculateMgToMl, formatMeasure, formatResultSummary } from './calculation';
 import {
   MgToMlForm,
   draftToInput,
@@ -16,26 +15,10 @@ import {
   DEFAULT_MG_TO_ML_INPUT,
   EMPTY_MG_TO_ML_INPUT,
   type MgToMlFieldErrors,
+  type MgToMlInput,
   type MgToMlResult,
 } from './types';
 import { validateMgToMl } from './validation';
-
-function summaryText(result: MgToMlResult): string {
-  const lines = [
-    'mg to mL Calculator | Omega Calculators',
-    result.mode === 'medication'
-      ? 'Mode: Medication Concentration'
-      : 'Mode: Density-Based Conversion',
-    result.substanceLabel,
-    result.factorLabel,
-    `Mass: ${formatMeasure(result.massMg)} mg`,
-    `Volume: ${formatMeasure(result.volumeMl)} mL`,
-  ];
-  if (result.mode === 'medication') {
-    lines.push('Mathematical conversion only.');
-  }
-  return lines.join('\n');
-}
 
 function syncDraftFromResult(draft: MgToMlDraft, result: MgToMlResult): MgToMlDraft {
   if (draft.source === 'mass') {
@@ -60,16 +43,10 @@ export function MgToMlCalculator({
     };
   });
   const [errors, setErrors] = React.useState<MgToMlFieldErrors>({});
+  const [lastInput, setLastInput] = React.useState<MgToMlInput>(DEFAULT_MG_TO_ML_INPUT);
   const [result, setResult] = React.useState<MgToMlResult | null>(() =>
     calculateMgToMl(DEFAULT_MG_TO_ML_INPUT)
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback(
     (next: MgToMlDraft) => {
@@ -101,13 +78,18 @@ export function MgToMlCalculator({
         return;
       }
       const nextResult = calculateMgToMl(parsed);
+      setLastInput(parsed);
       setResult(nextResult);
       setDraft(syncDraftFromResult(next, nextResult));
     },
     [draft]
   );
 
-  const sharePayload = result ? summaryText(result) : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, lastInput, result, pageUrl);
 
   return (
     <section
@@ -140,57 +122,25 @@ export function MgToMlCalculator({
             setDraft(inputToDraft(EMPTY_MG_TO_ML_INPUT));
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
         />
-        <MgToMlResults
-          result={result}
-          invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
+        <MgToMlResults result={result} invalid={Object.keys(errors).length > 0} />
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
           }}
+          clearDisabled={false}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+      </div>
     </section>
   );
 }

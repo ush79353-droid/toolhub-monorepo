@@ -159,3 +159,33 @@ export function calculateMaintainPregnancyWeight(
     sourceNote: SOURCE_NOTE,
   };
 }
+
+export function formatResultSummary(
+  toolTitle: string,
+  input: MaintainPregnancyWeightInput,
+  result: MaintainPregnancyWeightResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+
+  const lines = [`${toolTitle} | Omega Calculators`];
+
+  if (input.height.trim()) {
+    lines.push(`Height: ${input.height.trim()} ${input.heightUnit}`);
+  }
+  if (input.weight.trim()) {
+    lines.push(`Weight: ${input.weight.trim()} ${input.weightUnit}`);
+  }
+  lines.push(`BMI: ${result.formattedBmi} (${result.bmiCategoryLabel})`);
+  lines.push(`Week: ${result.week}`);
+  lines.push(`Twins: ${result.twins ? 'Yes' : 'No'}`);
+  lines.push(`Min. recommended weight: ${result.formattedMinWeight}`);
+  lines.push(`Max. weight: ${result.formattedMaxWeight}`);
+  lines.push(`Min. weight gain: ${result.formattedMinGain}`);
+  lines.push(`Max. weight gain: ${result.formattedMaxGain}`);
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}

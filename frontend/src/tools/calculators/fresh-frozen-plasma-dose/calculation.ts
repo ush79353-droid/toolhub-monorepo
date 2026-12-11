@@ -192,3 +192,34 @@ export function formatPresentationUnits(value: number): string {
     useGrouping: false,
   }).format(value);
 }
+
+/** Multi-line copy/share text matching on-screen inputs and results. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: FreshFrozenPlasmaDoseInput,
+  result: FreshFrozenPlasmaDoseResult | null,
+  pageUrl?: string,
+): string {
+  if (
+    !result ||
+    result.totalPlasmaDoseMl == null ||
+    result.equivalentUnits == null
+  ) {
+    return '';
+  }
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Patient weight: ${input.weightText.trim()} ${input.weightUnit}`,
+    `Unit volume: ${input.unitVolumeText.trim()} mL`,
+    `Dose: ${input.doseMlPerKgText.trim()} mL/kg`,
+    `Total plasma dose: ${formatPresentationMl(result.totalPlasmaDoseMl)} mL`,
+    `Units needed: ${formatPresentationUnits(result.equivalentUnits)}`,
+    'Not medical advice — educational reference only.',
+  ];
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}

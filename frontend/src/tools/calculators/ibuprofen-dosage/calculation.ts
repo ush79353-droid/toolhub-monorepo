@@ -136,3 +136,61 @@ export function calculateIbuprofenDosage(
     interpretation: `${band.productLabel} · chart band ${band.labelLbRange}: ${doseLine} per dose. ${FREQUENCY_NOTE}`,
   });
 }
+
+function formatWeightDisplay(n: number): string {
+  if (Math.abs(n - Math.round(n)) < 1e-9) return String(Math.round(n));
+  const one = n.toFixed(1);
+  return one.endsWith('.0') ? one.slice(0, -2) : one;
+}
+
+/** Multi-line copy/share text matching on-screen inputs and labeled dose results. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: IbuprofenDosageInput,
+  result: IbuprofenDosageResult | null,
+  pageUrl?: string,
+): string {
+  if (!result || result.status !== 'labeled_dose' || !result.doseLine) {
+    return '';
+  }
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    input.isSixMonthsOrOlder
+      ? 'Age: 6 months or older (confirmed)'
+      : 'Age: under 6 months',
+  ];
+
+  if (result.weightKg != null && result.weightLb != null) {
+    const entered = input.weightText.trim();
+    if (entered && input.weightUnit === 'kg') {
+      lines.push(
+        `Weight: ${entered} kg (${formatWeightDisplay(result.weightLb)} lb)`,
+      );
+    } else if (entered && input.weightUnit === 'lb') {
+      lines.push(
+        `Weight: ${entered} lb (${formatWeightDisplay(result.weightKg)} kg)`,
+      );
+    } else {
+      lines.push(
+        `Weight: ${formatWeightDisplay(result.weightKg)} kg (${formatWeightDisplay(result.weightLb)} lb)`,
+      );
+    }
+  }
+
+  if (result.productLabel) {
+    lines.push(`Product: ${result.productLabel}`);
+  }
+  if (result.concentrationNote) {
+    lines.push(result.concentrationNote);
+  }
+  lines.push(`Label dose: ${result.doseLine}`);
+  lines.push(`Frequency: ${result.frequencyNote}`);
+  lines.push(`Maximum ${result.maxDosesPer24Hours} doses in 24 hours.`);
+  lines.push('Not medical advice — educational reference only.');
+
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {
   calculateQuartsToPounds,
   densityToGPerMl,
+  formatResultSummary,
   gramsToMass,
   massToGrams,
   mlToVolume,
@@ -117,6 +118,20 @@ function assertClose(actual: number, expected: number, eps = 1e-9): void {
   assert.equal(bad.isValid, false);
   const ok = validateQuartsToPounds(DEFAULT_QUARTS_TO_POUNDS_INPUT);
   assert.equal(ok.isValid, true);
+}
+
+{
+  const defaultResult = calculateQuartsToPounds(DEFAULT_QUARTS_TO_POUNDS_INPUT);
+  const summary = formatResultSummary(
+    'Quarts to Pounds',
+    DEFAULT_QUARTS_TO_POUNDS_INPUT,
+    defaultResult,
+    'https://example.com/tools/quarts-to-pounds'
+  );
+  assert.ok(summary.includes('Quarts to Pounds | Omega Calculators'));
+  assert.ok(summary.includes('Conversion:'));
+  assert.ok(summary.endsWith('https://example.com/tools/quarts-to-pounds'));
+  assert.equal(formatResultSummary('Quarts to Pounds', DEFAULT_QUARTS_TO_POUNDS_INPUT, null, ''), '');
 }
 
 console.log('quarts-to-pounds calculation.test.ts: ok');

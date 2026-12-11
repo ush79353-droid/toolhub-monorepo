@@ -7,11 +7,6 @@ interface LatLongToUtmResultsProps {
   result: LatLongToUtmResult | null;
   invalid: boolean;
   coverageMessage?: string;
-  copied: boolean;
-  shared: boolean;
-  canShare: boolean;
-  onCopy: () => void;
-  onShare: () => void;
 }
 
 const labelClass = 'mb-1.5 block text-[13px] font-medium text-accent';
@@ -24,11 +19,6 @@ export function LatLongToUtmResults({
   result,
   invalid,
   coverageMessage,
-  copied,
-  shared,
-  canShare,
-  onCopy,
-  onShare,
 }: LatLongToUtmResultsProps) {
   if (coverageMessage) {
     return (
@@ -101,7 +91,6 @@ export function LatLongToUtmResults({
           </p>
         </div>
       </div>
-
-</div>
+    </div>
   );
 }

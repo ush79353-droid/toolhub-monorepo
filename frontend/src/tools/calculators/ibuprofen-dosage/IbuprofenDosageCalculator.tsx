@@ -5,6 +5,7 @@ import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
 import { IbuprofenDosageForm } from './IbuprofenDosageForm';
 import { IbuprofenDosageResults } from './IbuprofenDosageResults';
+import { formatResultSummary } from './calculation';
 import { createDefaultInput, type IbuprofenDosageInput } from './types';
 import { validateIbuprofenDosageInput } from './validation';
 
@@ -53,11 +54,16 @@ export function IbuprofenDosageCalculator({
     });
   };
 
-  // Medical privacy: share only the public page URL — never weight or dose.
   const pageUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}/tools/${metadata.slug}`
-      : '/tools/' + metadata.slug;
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(
+    metadata.title,
+    input,
+    validation.result,
+    pageUrl,
+  );
 
   const dirty = !inputsEqual(input, baseline);
 
@@ -96,8 +102,8 @@ export function IbuprofenDosageCalculator({
           toolSlug={metadata.slug}
           shareUrl={pageUrl}
           shareTitle={metadata.title}
-          shareText={metadata.title}
-          copyText={pageUrl}
+          copyText={summary}
+          shareText={summary}
           onReload={handleReload}
           onClear={handleClear}
           clearDisabled={!dirty}

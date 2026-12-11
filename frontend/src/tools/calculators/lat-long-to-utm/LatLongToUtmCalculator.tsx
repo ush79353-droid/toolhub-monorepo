@@ -3,11 +3,9 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
 import {
   calculateLatLongToUtm,
-  formatDd,
-  formatUtmMeters,
+  formatResultSummary,
   signFromLatitudeHemisphere,
   signFromLongitudeHemisphere,
 } from './calculation';
@@ -21,28 +19,6 @@ import { LatLongToUtmResults } from './LatLongToUtmResults';
 import type { LatLongToUtmFieldErrors, LatLongToUtmResult } from './types';
 import { validateLatLongToUtm } from './validation';
 
-function summaryText(result: LatLongToUtmResult, coordinateType: string): string {
-  const { utm } = result;
-  return [
-    'Lat Long to UTM Converter',
-    'Omega Calculators',
-    '',
-    'Datum: WGS84',
-    `Coordinate type: ${coordinateType === 'DMS' ? 'Degrees, minutes, seconds' : 'Decimal degrees'}`,
-    '',
-    `Latitude: ${formatDd(result.latitude)}°`,
-    `Longitude: ${formatDd(result.longitude)}°`,
-    '',
-    `UTM Zone: ${utm.zone}`,
-    `Hemisphere: ${utm.hemisphere === 'N' ? 'North' : 'South'}`,
-    `Easting: ${formatUtmMeters(utm.easting)} m`,
-    `Northing: ${formatUtmMeters(utm.northing)} m`,
-    '',
-    'Coordinate Reference System:',
-    utm.epsg,
-  ].join('\n');
-}
-
 export function LatLongToUtmConverter({
   metadata,
   className = '',
@@ -53,13 +29,6 @@ export function LatLongToUtmConverter({
   const [draft, setDraft] = React.useState<LatLongToUtmDraft>(emptyDraft);
   const [errors, setErrors] = React.useState<LatLongToUtmFieldErrors>({});
   const [result, setResult] = React.useState<LatLongToUtmResult | null>(null);
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback(
     (next: LatLongToUtmDraft) => {
@@ -193,7 +162,11 @@ export function LatLongToUtmConverter({
     [draft]
   );
 
-  const sharePayload = result ? summaryText(result, draft.coordinateType) : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = formatResultSummary(metadata.title, draft.coordinateType, result, pageUrl);
 
   return (
     <section
@@ -222,65 +195,34 @@ export function LatLongToUtmConverter({
             setDraft(emptyDraft());
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
           onReset={() => {
             setDraft(emptyDraft());
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
         />
         <LatLongToUtmResults
           result={result}
           invalid={Object.keys(errors).length > 0 && !errors.coverage}
           coverageMessage={errors.coverage}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+        />
+      </div>
     </section>
   );
 }

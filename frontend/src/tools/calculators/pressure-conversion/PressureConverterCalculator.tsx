@@ -3,8 +3,13 @@
 import * as React from 'react';
 import type { ToolComponentProps } from '@/tools/types';
 import { CalculatorActionsBar } from '@/tools/shared/CalculatorActionsBar';
-import { copyTextToClipboard } from '@/tools/shared/clipboard';
-import { buildResult, formatPressure, fromPascals, toPascals } from './calculation';
+import {
+  buildResult,
+  formatPressure,
+  formatResultSummary,
+  fromPascals,
+  toPascals,
+} from './calculation';
 import {
   PressureConverterForm,
   type PressureConverterDraft,
@@ -13,7 +18,6 @@ import { PressureConverterResults } from './PressureConverterResults';
 import {
   DEFAULT_FIELD_UNITS,
   DEFAULT_PASCALS,
-  PRESSURE_UNIT_BY_ID,
   type PressureConverterFieldErrors,
   type PressureConverterResult,
   type PressureFieldId,
@@ -55,16 +59,6 @@ function draftFromPascals(
   };
 }
 
-function summaryText(result: PressureConverterResult): string {
-  const lines = ['Pressure Conversion', 'Omega Calculators', ''];
-  result.values.forEach((value, index) => {
-    const symbol = PRESSURE_UNIT_BY_ID[result.units[index]!].symbol;
-    lines.push(`${formatPressure(value)} ${symbol}`);
-  });
-  lines.push('', `Canonical: ${formatPressure(result.pascals)} Pa`);
-  return lines.join('\n');
-}
-
 export function PressureConversion({
   metadata,
   className = '',
@@ -79,15 +73,8 @@ export function PressureConversion({
   const [result, setResult] = React.useState<PressureConverterResult | null>(() =>
     buildResult(DEFAULT_PASCALS, [...DEFAULT_FIELD_UNITS])
   );
-  const [copied, setCopied] = React.useState(false);
-  const [shared, setShared] = React.useState(false);
-  const [canShare, setCanShare] = React.useState(false);
 
   const pascalsRef = React.useRef<number | null>(DEFAULT_PASCALS);
-
-  React.useEffect(() => {
-    setCanShare(typeof navigator.share === 'function');
-  }, []);
 
   const evaluate = React.useCallback(
     (next: PressureConverterDraft) => {
@@ -165,7 +152,11 @@ export function PressureConversion({
     [draft]
   );
 
-  const sharePayload = result ? summaryText(result) : '';
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : `/tools/${metadata.slug}`;
+  const summary = result ? formatResultSummary(metadata.title, result, pageUrl) : '';
 
   return (
     <section
@@ -198,57 +189,28 @@ export function PressureConversion({
             setDraft(emptyDraft());
             setErrors({});
             setResult(null);
-            setCopied(false);
-            setShared(false);
           }}
         />
         <PressureConverterResults
           result={result}
           invalid={Object.keys(errors).length > 0}
-          copied={copied}
-          shared={shared}
-          canShare={canShare}
-          onCopy={() => {
-            if (!result) return;
-            void copyTextToClipboard(sharePayload).then((ok) => {
-              if (!ok) return;
-              setCopied(true);
-              window.setTimeout(() => setCopied(false), 2000);
-            });
-          }}
-          onShare={() => {
-            if (!result || typeof navigator.share !== 'function') return;
-            void navigator
-              .share({
-                title: metadata.title,
-                text: sharePayload,
-                url: typeof window !== 'undefined' ? window.location.href : undefined,
-              })
-              .then(() => {
-                setShared(true);
-                window.setTimeout(() => setShared(false), 2000);
-              })
-              .catch(() => {
-                void copyTextToClipboard(
-                  `${sharePayload}\n${typeof window !== 'undefined' ? window.location.href : ''}`
-                ).then((ok) => {
-                  if (!ok) return;
-                  setCopied(true);
-                  window.setTimeout(() => setCopied(false), 2000);
-                });
-              });
-          }}
         />
-            <CalculatorActionsBar toolSlug={metadata.slug} feedbackStorageKey={`tool-feedback:${metadata.slug}`}
-        onReload={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        onClear={() => {
-          if (typeof window !== 'undefined') window.location.reload();
-        }}
-        clearDisabled={false}
-      />
-</div>
+        <CalculatorActionsBar
+          toolSlug={metadata.slug}
+          shareUrl={pageUrl}
+          shareTitle={metadata.title}
+          copyText={summary}
+          shareText={summary}
+          feedbackStorageKey={`tool-feedback:${metadata.slug}`}
+          onReload={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          onClear={() => {
+            if (typeof window !== 'undefined') window.location.reload();
+          }}
+          clearDisabled={false}
+        />
+      </div>
     </section>
   );
 }

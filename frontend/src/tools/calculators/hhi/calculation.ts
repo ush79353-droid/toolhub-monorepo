@@ -33,3 +33,35 @@ export function calculateHhi(shares: readonly number[]): HhiResult | null {
     formattedShareTotal,
   };
 }
+
+function formatSharePercent(share: number): string {
+  return Number(share.toFixed(4)).toLocaleString('en-US', {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 4,
+  });
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  result: HhiResult | null,
+  pageUrl: string
+): string {
+  if (!result) return '';
+
+  const lines = [`${toolTitle} | Omega Calculators`];
+  result.shares.forEach((share, index) => {
+    lines.push(`Firm ${index + 1}: ${formatSharePercent(share)}%`);
+  });
+  lines.push(`Share total: ${result.formattedShareTotal}%`);
+  lines.push(`HHI: ${result.formattedHhi}`);
+  if (result.coversPartialMarket) {
+    lines.push(
+      `Note: Based on ${result.firmCount} listed firm${result.firmCount === 1 ? '' : 's'} totaling ${result.formattedShareTotal}% of the market (not a full 100%).`
+    );
+  }
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+  return lines.join('\n');
+}

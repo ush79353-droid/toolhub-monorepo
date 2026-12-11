@@ -188,3 +188,72 @@ export function calculateBloodPregnancyHcg(
     disclaimer: DISCLAIMER,
   };
 }
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: BloodPregnancyHcgInput,
+  result: BloodPregnancyHcgResult | null,
+  pageUrl: string,
+): string {
+  if (!result || (!result.naturalReady && !result.ivfReady)) return '';
+
+  const lines: string[] = [`${toolTitle} | Omega Calculators`];
+
+  if (result.naturalReady) {
+    if (input.cycleLengthDaysText.trim()) {
+      lines.push(
+        `Menstrual cycle length: ${input.cycleLengthDaysText.trim()} days`,
+      );
+    }
+    if (result.lastPeriodIso) {
+      lines.push(`Last period: ${formatDisplayDate(result.lastPeriodIso)}`);
+    }
+    if (result.ovulationIso) {
+      lines.push(`Ovulation day: ${formatDisplayDate(result.ovulationIso)}`);
+    }
+    if (result.naturalBloodIso) {
+      lines.push(
+        `Natural — blood test date: ${formatDisplayDate(result.naturalBloodIso)}`,
+      );
+    }
+    if (result.naturalUrineIso) {
+      lines.push(
+        `Natural — urine test date: ${formatDisplayDate(result.naturalUrineIso)}`,
+      );
+    }
+  }
+
+  if (result.ivfReady) {
+    if (result.ivfTransferIso) {
+      lines.push(
+        `IVF transfer day: ${formatDisplayDate(result.ivfTransferIso)}`,
+      );
+    }
+    lines.push(
+      `Embryo age: ${result.embryoAgeDays} day${result.embryoAgeDays === 1 ? '' : 's'}`,
+    );
+    if (result.ivfBloodIso) {
+      lines.push(
+        `IVF — blood test date: ${formatDisplayDate(result.ivfBloodIso)}`,
+      );
+    }
+    if (result.ivfUrineIso) {
+      lines.push(
+        `IVF — urine test date: ${formatDisplayDate(result.ivfUrineIso)}`,
+      );
+    }
+  }
+
+  if (input.selectTestSensitivity) {
+    lines.push(`Urine test sensitivity: ${input.testSensitivityMiu} mIU/mL`);
+  }
+
+  lines.push(result.interpretation);
+  lines.push('Not medical advice — educational timing reference only.');
+
+  const url = pageUrl.trim();
+  if (url) lines.push(url);
+
+  return lines.join('\n');
+}

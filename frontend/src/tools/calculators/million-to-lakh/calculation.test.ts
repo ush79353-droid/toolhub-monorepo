@@ -6,6 +6,7 @@ import {
   formatIndianGrouped,
   formatInternationalGrouped,
   formatPlain,
+  formatResultSummary,
   lakhToMillion,
   millionToLakh,
   parseDecimalString,
@@ -106,5 +107,19 @@ for (const raw of ['1', '0.5', '2.5', '10', '0.1', '-7', '12.345678901234567']) 
 }
 
 assert.equal(parseDecimalString('abc'), null);
+
+{
+  assert.equal(formatResultSummary('Million to Lakh Converter', null, ''), '');
+  const summary = formatResultSummary(
+    'Million to Lakh Converter',
+    buildResult(defaultAbsolute()),
+    'https://example.com/tools/million-to-lakh'
+  );
+  assert.ok(summary.startsWith('Million to Lakh Converter | Omega Calculators'));
+  assert.match(summary, /1 million = 10 lakh/);
+  assert.match(summary, /International: 1,000,000/);
+  assert.match(summary, /Indian: 10,00,000/);
+  assert.ok(summary.endsWith('https://example.com/tools/million-to-lakh'));
+}
 
 console.log('million-to-lakh calculation.test.ts: ok');
