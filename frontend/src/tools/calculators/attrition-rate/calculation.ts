@@ -1,4 +1,4 @@
-import type { AttritionRateResult } from './types';
+import type { AttritionRateInput, AttritionRateResult } from './types';
 
 export function calculateAttritionRate(
   start: number,
@@ -32,4 +32,26 @@ export function calculateAttritionRate(
     attritionRatePercent,
     formattedRate,
   };
+}
+
+/** Multi-line copy/share text for CalculatorActionsBar. */
+export function formatResultSummary(
+  toolTitle: string,
+  input: AttritionRateInput,
+  result: AttritionRateResult | null,
+  pageUrl?: string,
+): string {
+  if (!result) return '';
+
+  const lines = [
+    `${toolTitle} | Omega Calculators`,
+    `Employees at start: ${input.startEmployees}`,
+    `Employees at end: ${input.endEmployees}`,
+    `Employees that left: ${input.leftEmployees}`,
+    `Average headcount: ${result.averageEmployees}`,
+    `Attrition rate: ${result.formattedRate}%`,
+  ];
+  const url = pageUrl?.trim();
+  if (url) lines.push(url);
+  return lines.join('\n');
 }

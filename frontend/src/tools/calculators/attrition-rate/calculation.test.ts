@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { calculateAttritionRate } from './calculation';
+import { calculateAttritionRate, formatResultSummary } from './calculation';
 import { validateAttritionRateInput } from './validation';
 import { WORKED_EXAMPLE } from './worked-example';
 
@@ -65,6 +65,16 @@ import { WORKED_EXAMPLE } from './worked-example';
     Math.abs(example.attritionRatePercent - WORKED_EXAMPLE.outputs.attritionRatePercent) < 1e-6,
   );
   assert.equal(example.formattedRate, WORKED_EXAMPLE.outputs.formattedRate);
+}
+
+{
+  const input = { startEmployees: '100', endEmployees: '90', leftEmployees: '10' };
+  const res = calculateAttritionRate(100, 90, 10);
+  assert.ok(res);
+  const summary = formatResultSummary('Attrition Rate Calculator', input, res, 'https://example.com/tools/attrition-rate');
+  assert.match(summary, /Attrition Rate Calculator \| Omega Calculators/);
+  assert.match(summary, /Attrition rate: 10\.53%/);
+  assert.equal(formatResultSummary('Attrition Rate Calculator', input, null), '');
 }
 
 console.log('attrition rate calculation.test ok');

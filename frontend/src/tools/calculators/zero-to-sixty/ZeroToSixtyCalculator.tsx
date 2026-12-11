@@ -94,9 +94,10 @@ export function ZeroToSixtyCalculator({
     setCopied(false);
   };
 
+  const summary = result ? buildZeroToSixtySummaryText(draftToInput(draft), result) : '';
+
   const handleCopy = async () => {
-    if (!result) return;
-    const summary = buildZeroToSixtySummaryText(draftToInput(draft), result);
+    if (!summary) return;
     const ok = await copyTextToClipboard(summary);
     if (!ok) return;
     setCopied(true);

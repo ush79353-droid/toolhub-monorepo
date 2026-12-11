@@ -23,6 +23,7 @@ import { calculateCompoundInterestRate, formatResultSummary } from './calculatio
 import {
   createDefaultCompoundInterestRateInput,
   type CompoundInterestRateFieldErrors,
+  type CompoundInterestRateResult,
 } from './types';
 import { validateCompoundInterestRate } from './validation';
 
@@ -44,7 +45,7 @@ export function CompoundInterestRateCalculator({
     inputToDraft(createDefaultCompoundInterestRateInput())
   );
   const [errors, setErrors] = React.useState<CompoundInterestRateFieldErrors>({});
-  const [result, setResult] = React.useState(() =>
+  const [result, setResult] = React.useState<CompoundInterestRateResult | null>(() =>
     calculateCompoundInterestRate(createDefaultCompoundInterestRateInput())
   );
   const [conversionError, setConversionError] = React.useState<string | null>(null);

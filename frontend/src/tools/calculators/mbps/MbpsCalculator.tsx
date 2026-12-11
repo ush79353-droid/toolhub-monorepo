@@ -174,6 +174,7 @@ export function MbpsCalculator({
         {} as Record<DataRateUnit, string>,
       ))
     : null;
+  const sharePayload = values ? summaryText(values) : '';
 
   return (
     <section
@@ -253,8 +254,8 @@ export function MbpsCalculator({
           toolSlug={metadata.slug}
           shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
           shareTitle={metadata.title}
-          shareText={payload}
-          copyText={payload}
+          shareText={sharePayload}
+          copyText={sharePayload}
           onReload={() => clearAll(true)}
           onClear={() => clearAll(false)}
           clearDisabled={false}

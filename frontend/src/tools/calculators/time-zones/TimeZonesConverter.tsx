@@ -202,6 +202,8 @@ export function TimeZonesConverter({
     setShared(false);
   };
 
+  const sharePayload = instant ? summaryText(draft, views) : '';
+
   return (
     <section
       aria-label={`${metadata.title} calculator panel`}
@@ -322,8 +324,8 @@ export function TimeZonesConverter({
           toolSlug={metadata.slug}
           shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
           shareTitle={metadata.title}
-          shareText={payload}
-          copyText={payload}
+          shareText={sharePayload}
+          copyText={sharePayload}
           onReload={() => clearAll(true)}
           onClear={() => clearAll(false)}
           clearDisabled={false}

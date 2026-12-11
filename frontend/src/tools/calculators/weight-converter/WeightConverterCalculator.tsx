@@ -17,6 +17,7 @@ import {
   DEFAULT_FIELD_UNITS,
   DEFAULT_KILOGRAMS,
   type WeightConverterFieldErrors,
+  type WeightConverterResult,
   type WeightFieldId,
 } from './types';
 import { massErrorMessage, massValueState, parseOptionalNumber } from './validation';

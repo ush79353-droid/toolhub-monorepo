@@ -7,6 +7,7 @@ import {
 import type {
   DisabilityCondition,
   LimbSide,
+  VaDependents,
   VaDisabilityInput,
   VaDisabilityResult,
 } from './types';
