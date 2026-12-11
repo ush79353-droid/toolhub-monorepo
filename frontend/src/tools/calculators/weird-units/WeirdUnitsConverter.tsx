@@ -134,6 +134,9 @@ export function WeirdUnitsConverter({
             setShared(false);
           };
 
+  const shareNote = weird?.approximate ? 'Reference is approximate.' : weird?.sourceNote;
+  const sharePayload = sentence ? shareResultText(sentence, shareNote) : '';
+
   return (
     <section
       aria-label={`${metadata.title} calculator panel`}
@@ -178,8 +181,8 @@ export function WeirdUnitsConverter({
           toolSlug={metadata.slug}
           shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
           shareTitle={metadata.title}
-          shareText={payload}
-          copyText={payload}
+          shareText={sharePayload}
+          copyText={sharePayload}
           onReload={handleReload}
           onClear={handleClear}
           clearDisabled={false}

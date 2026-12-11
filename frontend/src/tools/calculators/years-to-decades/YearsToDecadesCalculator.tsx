@@ -117,6 +117,9 @@ export function YearsToDecadesCalculator({
     setShared(false);
   };
 
+  const shownYears = groupedFields(yearsRef.current, draft);
+  const sharePayload = hasResult ? summaryText(shownYears.years, shownYears.decades) : '';
+
   return (
     <section
       aria-label={`${metadata.title} calculator panel`}
@@ -195,8 +198,8 @@ export function YearsToDecadesCalculator({
           toolSlug={metadata.slug}
           shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
           shareTitle={metadata.title}
-          shareText={payload}
-          copyText={payload}
+          shareText={sharePayload}
+          copyText={sharePayload}
           onReload={() => clearAll(true)}
           onClear={() => clearAll(false)}
           clearDisabled={false}

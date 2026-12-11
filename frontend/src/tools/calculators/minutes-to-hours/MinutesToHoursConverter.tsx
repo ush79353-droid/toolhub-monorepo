@@ -185,6 +185,8 @@ export function MinutesToHoursConverter({
       })
     : null;
 
+  const sharePayload = timeLabel ? summaryText(draft, timeLabel) : '';
+
   return (
     <section
       aria-label={`${metadata.title} calculator panel`}
@@ -263,8 +265,8 @@ export function MinutesToHoursConverter({
           toolSlug={metadata.slug}
           shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
           shareTitle={metadata.title}
-          shareText={payload}
-          copyText={payload}
+          shareText={sharePayload}
+          copyText={sharePayload}
           onReload={() => clearAll(true)}
           onClear={() => clearAll(false)}
           clearDisabled={false}

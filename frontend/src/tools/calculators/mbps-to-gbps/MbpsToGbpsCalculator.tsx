@@ -136,6 +136,7 @@ export function MbpsToGbpsConverter({
         GBps: draft.texts.GBps,
       } as Record<DataRateUnit, string>)
     : null;
+  const sharePayload = values ? summaryText(values) : '';
 
   return (
     <section
@@ -205,8 +206,8 @@ export function MbpsToGbpsConverter({
           toolSlug={metadata.slug}
           shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
           shareTitle={metadata.title}
-          shareText={payload}
-          copyText={payload}
+          shareText={sharePayload}
+          copyText={sharePayload}
           feedbackStorageKey={`tool-feedback:${metadata.slug}`}
         onReload={() => {
           if (typeof window !== 'undefined') window.location.reload();

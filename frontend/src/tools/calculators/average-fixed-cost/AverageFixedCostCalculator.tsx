@@ -104,17 +104,20 @@ export function AverageFixedCostCalculator({
     setConversionError(null);
   };
 
-  const handleShare = async () => {
-    const summary = result
-      ? [
-          `${metadata.title} | Omega Calculators`,
-          `Total fixed cost: ${formatCurrencyValue(result.totalFixedCost, result.currency)}`,
-          `Number of units: ${result.numberOfUnits}`,
-          `Average fixed cost: ${result.shareAverage} per unit`,
-          currencyNote,
-        ].join('\n')
-      : `${metadata.title}; Calculate average fixed cost per unit at Omega Calculators`;
+  const pageUrl =
+    typeof window !== 'undefined' ? window.location.href : `/tools/${metadata.slug}`;
+  const summary = result
+    ? [
+        `${metadata.title} | Omega Calculators`,
+        `Total fixed cost: ${formatCurrencyValue(result.totalFixedCost, result.currency)}`,
+        `Number of units: ${result.numberOfUnits}`,
+        `Average fixed cost: ${result.shareAverage} per unit`,
+        currencyNote,
+      ].join('\n')
+    : '';
 
+  const handleShare = async () => {
+    if (!summary) return;
     if (await copyTextToClipboard(summary)) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
@@ -159,7 +162,7 @@ export function AverageFixedCostCalculator({
 
         <CalculatorActionsBar
           toolSlug={metadata.slug}
-          shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
+          shareUrl={pageUrl}
           shareTitle={metadata.title}
           shareText={summary}
           copyText={summary}

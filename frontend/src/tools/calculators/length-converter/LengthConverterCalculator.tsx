@@ -10,6 +10,7 @@ import {
   DEFAULT_FIELD_UNITS,
   DEFAULT_METERS,
   type LengthConverterFieldErrors,
+  type LengthConverterResult,
   type LengthFieldId,
 } from './types';
 import { lengthErrorMessage, lengthValueState, parseOptionalNumber } from './validation';

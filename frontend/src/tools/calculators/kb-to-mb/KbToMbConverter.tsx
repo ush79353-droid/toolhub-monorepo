@@ -143,6 +143,7 @@ export function KbToMbConverter({
   };
 
   const values = hasResult ? draft.texts : null;
+  const sharePayload = values ? summaryText(values, draft.kiloUnit) : '';
 
   return (
     <section
@@ -217,8 +218,8 @@ export function KbToMbConverter({
           toolSlug={metadata.slug}
           shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
           shareTitle={metadata.title}
-          shareText={payload}
-          copyText={payload}
+          shareText={sharePayload}
+          copyText={sharePayload}
           onReload={() => clearAll(true)}
           onClear={() => clearAll(false)}
           clearDisabled={false}

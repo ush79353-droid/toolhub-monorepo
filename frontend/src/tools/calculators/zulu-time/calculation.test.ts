@@ -181,7 +181,7 @@ assert.equal(isDaylightSaving(utc('2026-07-15T12:00:00Z'), 'America/Phoenix'), f
 {
   const ny = convertFromZulu('2026-01-15', '12:00', 'America/New_York');
   const share = formatResultSummary('Zulu Time Converter', ny, {
-    hourCycle: 'h24',
+    hourCycle: 'h23',
     countryName: 'United States',
   });
   assert.match(share, /Zulu Time Converter \| Omega Calculators/);

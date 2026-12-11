@@ -1,4 +1,8 @@
-﻿## 2026-12-11 — Worked-example rollout tracker (not executed)
+﻿## 2026-12-11 — Frontend type-check: copy/share scope fixes
+
+31 calculator hosts failed `tsc` because Copy/Share used `summary` or `payload` declared inside a callback, or a result type was missing. Those strings are now computed in the component body, and the five unrelated type errors (compound-interest null result, length/weight result types, VA dependents, Zulu hour cycle) are fixed. `npm run type-check` passes.
+
+## 2026-12-11 — Worked-example rollout tracker (not executed)
 
 `worked-example-rollout/` holds `tracker.json` (2264 folders: 2251 pending, annualized-return done, 12 vaccine-queue folders skipped), `STANDARD.md` (literal `WORKED_EXAMPLE`, numbers copied from an engine run, test must pass), and `README.md` (6×8 subagent waves for the other laptop). No further examples were generated here.
 

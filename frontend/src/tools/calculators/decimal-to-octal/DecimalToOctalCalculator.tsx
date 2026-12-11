@@ -102,6 +102,8 @@ export function DecimalToOctalConverter({
     setShared(false);
   };
 
+  const sharePayload = result ? summaryText(result) : '';
+
   return (
     <section
       aria-label={`${metadata.title} calculator panel`}
@@ -174,8 +176,8 @@ export function DecimalToOctalConverter({
           toolSlug={metadata.slug}
           shareUrl={typeof window !== 'undefined' ? window.location.href : '/tools/' + metadata.slug}
           shareTitle={metadata.title}
-          shareText={payload}
-          copyText={payload}
+          shareText={sharePayload}
+          copyText={sharePayload}
           feedbackStorageKey={`tool-feedback:${metadata.slug}`}
         onReload={() => {
           if (typeof window !== 'undefined') window.location.reload();
