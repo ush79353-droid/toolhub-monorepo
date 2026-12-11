@@ -5,11 +5,13 @@
 
 import assert from 'node:assert/strict';
 import {
+  buildBinomialResult,
   calculateBinomialCoefficient,
   formatBigIntGrouped,
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluateBinomialCoefficient } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(calculateBinomialCoefficient(5, 2), 10n);
 assert.equal(calculateBinomialCoefficient(10, 3), 120n);
@@ -65,6 +67,13 @@ assert.equal(formatBigIntGrouped(10n), '10');
     e.result!.value,
     100891344545564193334812497256n,
   );
+}
+
+{
+  const example = buildBinomialResult(WORKED_EXAMPLE.inputs.n, WORKED_EXAMPLE.inputs.k);
+  assert.equal(example.value.toString(), WORKED_EXAMPLE.outputs.value);
+  assert.equal(example.formatted, WORKED_EXAMPLE.outputs.formatted);
+  assert.equal(example.expression, WORKED_EXAMPLE.outputs.expression);
 }
 
 console.log('binomial-coefficient calculation.test.ts: all assertions passed');

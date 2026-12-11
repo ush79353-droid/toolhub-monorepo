@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { validateBudgetInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approxEqual(actual: number, expected: number, eps = 1e-9) {
   assert.ok(
@@ -177,6 +178,24 @@ function approxEqual(actual: number, expected: number, eps = 1e-9) {
   assert.equal(ok.isValid, true);
   assert.ok(ok.result);
   assert.equal(ok.result.monthlyIncome, 95_000); // 90k net + 5k pension
+}
+
+{
+  const worked = calculateBudget(WORKED_EXAMPLE.inputs);
+  assert.ok(worked);
+  assert.equal(worked.currency, WORKED_EXAMPLE.outputs.currency);
+  assert.equal(worked.monthlyIncome, WORKED_EXAMPLE.outputs.monthlyIncome);
+  assert.equal(worked.monthlySavings, WORKED_EXAMPLE.outputs.monthlySavings);
+  assert.equal(worked.monthlyExpenses, WORKED_EXAMPLE.outputs.monthlyExpenses);
+  assert.equal(worked.annualExpenses, WORKED_EXAMPLE.outputs.annualExpenses);
+  assert.equal(
+    worked.monthlyBudgetBalance,
+    WORKED_EXAMPLE.outputs.monthlyBudgetBalance,
+  );
+  assert.equal(
+    worked.annualBudgetBalance,
+    WORKED_EXAMPLE.outputs.annualBudgetBalance,
+  );
 }
 
 console.log('budget calculation.test.ts: all assertions passed');

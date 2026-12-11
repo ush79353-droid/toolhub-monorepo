@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { cgsToSi, shareResultText, siToCgs } from './calculation';
 import { QUANTITIES } from './types';
 import { parseAmountInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-10): void {
   assert.ok(
@@ -51,6 +52,11 @@ assert.ok(parseAmountInput('abc').error);
   assert.match(share, /9\.80665 m\/s²/);
   assert.match(share, /980\.665 Gal/);
   assert.match(share, /1 m\/s² = 100 Gal/);
+}
+
+{
+  const cgs = siToCgs(WORKED_EXAMPLE.inputs.si, WORKED_EXAMPLE.inputs.quantity);
+  assert.equal(cgs, WORKED_EXAMPLE.outputs.cgs);
 }
 
 console.log('cgs-system calculation.test.ts: ok');

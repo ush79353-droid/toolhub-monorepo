@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateBidensTaxPlan } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 /** Manual check: single, AGI $80,000, no kids — baseline vs AFP ordinary tax only. */
 {
@@ -86,6 +87,28 @@ import { calculateBidensTaxPlan } from './calculation';
   });
   assert.ok(young && aged);
   assert.ok(aged!.baselineTaxUsd < young!.baselineTaxUsd);
+}
+
+{
+  const example = calculateBidensTaxPlan({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example.baselineTaxUsd, WORKED_EXAMPLE.outputs.baselineTaxUsd);
+  assert.equal(example.bidenTaxUsd, WORKED_EXAMPLE.outputs.bidenTaxUsd);
+  assert.equal(
+    example.baselineTaxableIncome,
+    WORKED_EXAMPLE.outputs.baselineTaxableIncome,
+  );
+  assert.equal(
+    example.bidenTaxableIncome,
+    WORKED_EXAMPLE.outputs.bidenTaxableIncome,
+  );
+  assert.ok(example.baselineEffectiveRatePct !== null);
+  assert.ok(
+    Math.abs(
+      example.baselineEffectiveRatePct! -
+        WORKED_EXAMPLE.outputs.baselineEffectiveRatePct,
+    ) < 1e-6,
+  );
 }
 
 console.log('bidens-tax-plan calculation.test.ts: all assertions passed');

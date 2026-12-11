@@ -5,6 +5,7 @@ import {
   calculateGambrelHalfCircleFromLower,
   calculateGambrelTwoPitch,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('gambrel roof', () => {
   it('half-circle classic 22.5° / 67.5° on W=20 L=40', () => {
@@ -81,3 +82,20 @@ describe('gambrel roof', () => {
     );
   });
 });
+
+{
+  const example = calculateGambrelHalfCircle({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.heightM, WORKED_EXAMPLE.outputs.heightM);
+  assert.ok(Math.abs(example.lowerAngleDeg - WORKED_EXAMPLE.outputs.lowerAngleDeg) < 1e-6);
+  assert.ok(Math.abs(example.upperRunM - WORKED_EXAMPLE.outputs.upperRunM) < 1e-6);
+  assert.ok(Math.abs(example.upperRiseM - WORKED_EXAMPLE.outputs.upperRiseM) < 1e-6);
+  assert.ok(Math.abs(example.lowerRunM - WORKED_EXAMPLE.outputs.lowerRunM) < 1e-6);
+  assert.ok(Math.abs(example.lowerRiseM - WORKED_EXAMPLE.outputs.lowerRiseM) < 1e-6);
+  assert.ok(Math.abs(example.upperRafterM - WORKED_EXAMPLE.outputs.upperRafterM) < 1e-6);
+  assert.ok(Math.abs(example.lowerRafterM - WORKED_EXAMPLE.outputs.lowerRafterM) < 1e-6);
+  assert.ok(Math.abs(example.totalAreaM2 - WORKED_EXAMPLE.outputs.totalAreaM2) < 1e-6);
+  assert.ok(Math.abs(example.atticVolumeM3 - WORKED_EXAMPLE.outputs.atticVolumeM3) < 1e-6);
+  assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}
+
+console.log('gambrel-roof calculation.test.ts: ok');

@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { validateAnorexicBmiInput } from './validation';
 import { createDefaultInput, createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Screenshot fixture: 180 cm, 60 kg → 18.52
 {
@@ -80,6 +81,24 @@ assert.ok(Math.abs(usHeightToMeters(5, 10.866) - 1.8) < 0.001);
   });
   assert.equal(v.isValid, true);
   assert.ok(v.result && Math.abs(v.result.bmi - 18.5185185185) < 1e-6);
+}
+
+{
+  const example = calculateAnorexicBmi({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(Math.abs(example.bmi - WORKED_EXAMPLE.outputs.bmi) < 1e-6);
+  assert.equal(example.formattedBmi, WORKED_EXAMPLE.outputs.formattedBmi);
+  assert.equal(example.age, WORKED_EXAMPLE.outputs.age);
+  assert.equal(example.sex, WORKED_EXAMPLE.outputs.sex);
+  assert.equal(example.heightMeters, WORKED_EXAMPLE.outputs.heightMeters);
+  assert.equal(example.weightKg, WORKED_EXAMPLE.outputs.weightKg);
+  assert.equal(
+    example.adultReferenceApplicable,
+    WORKED_EXAMPLE.outputs.adultReferenceApplicable,
+  );
+  assert.equal(
+    example.healthyRangeLabel,
+    WORKED_EXAMPLE.outputs.healthyRangeLabel,
+  );
 }
 
 console.log('anorexic-bmi calculation.test.ts: ok');

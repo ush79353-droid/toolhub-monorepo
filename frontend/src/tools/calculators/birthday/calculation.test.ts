@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateBirthday } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('birthday', () => {
   it('exact age fixture Jan 15 2000 → Dec 3 2026', () => {
@@ -161,5 +162,40 @@ describe('birthday', () => {
 
   it('Dec–Jan transition day count', () => {
     assert.equal(calculateTotalDays('2025-12-31', '2026-01-01', false), 1);
+  });
+
+  it('worked example matches engine', () => {
+    const example = calculateBirthday(
+      WORKED_EXAMPLE.inputs.birthIso,
+      WORKED_EXAMPLE.inputs.referenceIso,
+      WORKED_EXAMPLE.inputs.outputUnit,
+      WORKED_EXAMPLE.inputs.includeTime,
+    );
+    assert.equal(example.years, WORKED_EXAMPLE.outputs.years);
+    assert.equal(example.months, WORKED_EXAMPLE.outputs.months);
+    assert.equal(example.days, WORKED_EXAMPLE.outputs.days);
+    assert.equal(example.totalMonths, WORKED_EXAMPLE.outputs.totalMonths);
+    assert.equal(example.totalWeeks, WORKED_EXAMPLE.outputs.totalWeeks);
+    assert.equal(example.weekRemainderDays, WORKED_EXAMPLE.outputs.weekRemainderDays);
+    assert.equal(example.totalDays, WORKED_EXAMPLE.outputs.totalDays);
+    assert.equal(example.totalHours, WORKED_EXAMPLE.outputs.totalHours);
+    assert.equal(example.totalMinutes, WORKED_EXAMPLE.outputs.totalMinutes);
+    assert.equal(example.totalSeconds, WORKED_EXAMPLE.outputs.totalSeconds);
+    assert.equal(example.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+    assert.equal(example.birthDateLabel, WORKED_EXAMPLE.outputs.birthDateLabel);
+    assert.equal(example.referenceDateLabel, WORKED_EXAMPLE.outputs.referenceDateLabel);
+    assert.equal(example.weekdayOfBirth, WORKED_EXAMPLE.outputs.weekdayOfBirth);
+    assert.equal(example.nextBirthdayIso, WORKED_EXAMPLE.outputs.nextBirthdayIso);
+    assert.equal(example.nextBirthdayLabel, WORKED_EXAMPLE.outputs.nextBirthdayLabel);
+    assert.equal(example.nextBirthdayWeekday, WORKED_EXAMPLE.outputs.nextBirthdayWeekday);
+    assert.equal(example.daysUntilNextBirthday, WORKED_EXAMPLE.outputs.daysUntilNextBirthday);
+    assert.equal(example.monthsUntilNextBirthday, WORKED_EXAMPLE.outputs.monthsUntilNextBirthday);
+    assert.equal(
+      example.daysPartUntilNextBirthday,
+      WORKED_EXAMPLE.outputs.daysPartUntilNextBirthday,
+    );
+    assert.equal(example.countdownLabel, WORKED_EXAMPLE.outputs.countdownLabel);
+    assert.equal(example.ageTurning, WORKED_EXAMPLE.outputs.ageTurning);
+    assert.equal(example.isBirthdayToday, WORKED_EXAMPLE.outputs.isBirthdayToday);
   });
 });

@@ -1,6 +1,7 @@
 /**
  * Run: cd frontend && npx tsx src/tools/calculators/body-type/calculation.test.ts
  */
+import nodeAssert from 'node:assert/strict';
 import {
   calculateBodyType,
   classifyBodyShape,
@@ -10,6 +11,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateBodyTypeInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -76,6 +78,14 @@ function assert(cond: unknown, msg: string): asserts cond {
     requireComplete: true,
   });
   assert(v.result?.shapeId === 'hourglass', 'default calc');
+}
+
+{
+  const worked = calculateBodyType(WORKED_EXAMPLE.inputs);
+  nodeAssert.equal(worked.shapeId, WORKED_EXAMPLE.outputs.shapeId);
+  nodeAssert.equal(worked.shapeLabel, WORKED_EXAMPLE.outputs.shapeLabel);
+  nodeAssert.ok(Math.abs((worked.whr ?? NaN) - WORKED_EXAMPLE.outputs.whr) < 1e-6);
+  nodeAssert.equal(worked.formattedWhr, WORKED_EXAMPLE.outputs.formattedWhr);
 }
 
 console.log('body-type calculation.test.ts: ok');

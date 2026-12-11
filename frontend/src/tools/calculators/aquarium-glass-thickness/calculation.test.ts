@@ -18,6 +18,7 @@ import {
 import { G, M3_PER_US_GAL, toMeters } from './units';
 import { evaluateAquariumGlass } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function almost(a: number, b: number, eps = 1e-9) {
   assert.ok(Math.abs(a - b) <= eps, `${a} ≉ ${b}`);
@@ -166,6 +167,48 @@ almost(roundUpStockThickness(0.006), 0.006);
   assert.ok(bad.errors.length);
   assert.ok(bad.errors.safetyFactor);
   assert.equal(bad.result, null);
+}
+
+{
+  const example = calculateAquariumGlass({
+    lengthM: toMeters(WORKED_EXAMPLE.inputs.lengthIn, 'in'),
+    widthM: toMeters(WORKED_EXAMPLE.inputs.widthIn, 'in'),
+    heightM: toMeters(WORKED_EXAMPLE.inputs.heightIn, 'in'),
+    waterDepthM: toMeters(WORKED_EXAMPLE.inputs.heightIn, 'in'),
+    safetyFactor: WORKED_EXAMPLE.inputs.safetyFactor,
+    glassType: WORKED_EXAMPLE.inputs.glassType,
+    strengthPa: WORKED_EXAMPLE.inputs.strengthPa,
+    waterDensity: WORKED_EXAMPLE.inputs.waterDensity,
+    glassDensity: WORKED_EXAMPLE.inputs.glassDensity,
+    bottomSupport: WORKED_EXAMPLE.inputs.bottomSupport,
+    extraWeightKg: WORKED_EXAMPLE.inputs.extraWeightKg,
+  });
+  assert.ok(
+    Math.abs(example.volumeM3 - WORKED_EXAMPLE.outputs.volumeM3) < 1e-6,
+  );
+  assert.ok(Math.abs(example.volumeL - WORKED_EXAMPLE.outputs.volumeL) < 1e-6);
+  assert.equal(
+    example.wallThicknessStockM,
+    WORKED_EXAMPLE.outputs.wallThicknessStockM,
+  );
+  assert.ok(
+    Math.abs(
+      example.panels[0]!.thicknessCalcM -
+        WORKED_EXAMPLE.outputs.wallThicknessCalcM,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.glassWeightKg - WORKED_EXAMPLE.outputs.glassWeightKg) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(example.waterWeightKg - WORKED_EXAMPLE.outputs.waterWeightKg) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(example.totalWeightKg - WORKED_EXAMPLE.outputs.totalWeightKg) <
+      1e-6,
+  );
 }
 
 console.log('aquarium-glass-thickness calculation.test.ts: ok');

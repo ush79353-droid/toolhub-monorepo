@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateAngleOfDepression } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('angle-of-depression', () => {
   it('Omni sample 1.5 m / 3.0 m → ≈26.565°', () => {
@@ -32,3 +33,17 @@ describe('angle-of-depression', () => {
     );
   });
 });
+
+{
+  const example = calculateAngleOfDepression({
+    verticalM: WORKED_EXAMPLE.inputs.verticalM,
+    horizontalM: WORKED_EXAMPLE.inputs.horizontalM,
+  });
+  assert.equal(example.verticalM, WORKED_EXAMPLE.outputs.verticalM);
+  assert.equal(example.horizontalM, WORKED_EXAMPLE.outputs.horizontalM);
+  assert.ok(Math.abs(example.angleDeg - WORKED_EXAMPLE.outputs.angleDeg) < 1e-6);
+  assert.equal(example.solvedField, WORKED_EXAMPLE.outputs.solvedField);
+  assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}
+
+console.log('angle-of-depression calculation.test.ts: ok');

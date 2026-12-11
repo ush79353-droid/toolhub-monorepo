@@ -7,6 +7,7 @@ import {
   fromGy,
   toGy,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('BED / EQD2', () => {
   it('short schedule: 60 Gy / 2 Gy, α/β=10 → BED 72, EQD2 60', () => {
@@ -100,5 +101,14 @@ describe('BED / EQD2', () => {
       }),
       null,
     );
+  });
+
+  it('worked example locks', () => {
+    const result = calculateBed({ ...WORKED_EXAMPLE.inputs });
+    assert.ok(result);
+    assert.equal(result.bedGy, WORKED_EXAMPLE.outputs.bedGy);
+    assert.equal(result.eqd2Gy, WORKED_EXAMPLE.outputs.eqd2Gy);
+    assert.equal(result.formattedBed, WORKED_EXAMPLE.outputs.formattedBed);
+    assert.equal(result.formattedEqd2, WORKED_EXAMPLE.outputs.formattedEqd2);
   });
 });

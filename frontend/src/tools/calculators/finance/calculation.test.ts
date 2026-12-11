@@ -10,6 +10,7 @@ import {
   periodRateFromAnnual,
   tvmResidual,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const timing = 'end' as const;
 const compounding = 'annually' as const;
@@ -152,6 +153,37 @@ const paymentFrequency = 'annually' as const;
   const r = periodRateFromAnnual(12, 'monthly', 'monthly');
   assert.ok(r !== null);
   assert.ok(Math.abs(r! - 0.01) < 1e-12);
+}
+
+{
+  const example = calculateFinance({
+    mode: WORKED_EXAMPLE.inputs.mode,
+    n: WORKED_EXAMPLE.inputs.n,
+    iy: WORKED_EXAMPLE.inputs.iy,
+    pv: WORKED_EXAMPLE.inputs.pv,
+    pmt: WORKED_EXAMPLE.inputs.pmt,
+    fv: WORKED_EXAMPLE.inputs.fv,
+    paymentFrequency: WORKED_EXAMPLE.inputs.paymentFrequency,
+    compoundingFrequency: WORKED_EXAMPLE.inputs.compoundingFrequency,
+    paymentTiming: WORKED_EXAMPLE.inputs.paymentTiming,
+    currency: WORKED_EXAMPLE.inputs.currency,
+  });
+  assert.ok(example);
+  assert.ok(Math.abs(example!.fv - WORKED_EXAMPLE.outputs.fv) < 1e-6);
+  assert.ok(
+    Math.abs(
+      example!.calculatedValue - WORKED_EXAMPLE.outputs.calculatedValue,
+    ) < 1e-6,
+  );
+  assert.equal(example!.totalPayments, WORKED_EXAMPLE.outputs.totalPayments);
+  assert.ok(
+    Math.abs(example!.totalInterest - WORKED_EXAMPLE.outputs.totalInterest) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(example!.periodRate - WORKED_EXAMPLE.outputs.periodRate) < 1e-6,
+  );
+  assert.equal(example!.summaryText, WORKED_EXAMPLE.outputs.summaryText);
 }
 
 console.log('finance/calculation.test.ts: all assertions passed');

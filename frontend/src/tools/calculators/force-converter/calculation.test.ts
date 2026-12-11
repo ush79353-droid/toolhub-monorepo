@@ -19,6 +19,7 @@ import {
   STANDARD_GRAVITY,
 } from './types';
 import { forceValueState, parseOptionalNumber } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-9): void {
   assert.ok(Math.abs(actual - expected) < eps, `expected ${expected}, got ${actual}`);
@@ -111,5 +112,18 @@ assert.equal(forceValueState(-1), 'ok');
 assert.equal(forceValueState(0), 'ok');
 assert.equal(forceValueState(null), 'blank');
 assert.equal(forceValueState(Number.NaN), 'bad');
+
+{
+  const example = buildResult(WORKED_EXAMPLE.inputs.newtons, [
+    ...WORKED_EXAMPLE.inputs.units,
+  ]);
+  assert.equal(example.newtons, WORKED_EXAMPLE.outputs.newtons);
+  for (let i = 0; i < WORKED_EXAMPLE.outputs.values.length; i++) {
+    assert.ok(
+      Math.abs(example.values[i]! - WORKED_EXAMPLE.outputs.values[i]!) < 1e-6,
+    );
+    assert.equal(formatForce(example.values[i]!), WORKED_EXAMPLE.outputs.displays[i]);
+  }
+}
 
 console.log('force-converter calculation.test.ts: ok');

@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { validateDividendPayoutRatioInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Company: 40,000 / 100,000 → 40%
 {
@@ -145,6 +146,11 @@ assert.equal(formatPayoutPercent(40.123456789), '40.12345679');
   assert.equal(neg.isValid, true);
   assert.ok(neg.result?.isNegative);
   assert.equal(neg.result?.payoutRatioPercent, -20);
+}
+
+{
+  const out = calculateCompanyPayoutRatio(WORKED_EXAMPLE.inputs);
+  assert.equal(out, WORKED_EXAMPLE.outputs.payoutRatioPercent);
 }
 
 console.log('dividend-payout-ratio calculation.test.ts: all assertions passed');

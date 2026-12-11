@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { calculateIncidenceRate } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // 10 / 10000 × 100000 = 100
 {
@@ -49,6 +50,24 @@ import { createDefaultInput } from './types';
     { cases: 10, population: 10_000, targetPopulation: 50_000 },
   );
   assert.equal(r.expectedCases, 50);
+}
+
+{
+  const actual = calculateIncidenceRate(
+    {
+      ...createDefaultInput(),
+      scaleK: WORKED_EXAMPLE.inputs.scaleK,
+      differentPopulation: WORKED_EXAMPLE.inputs.differentPopulation,
+    },
+    {
+      cases: WORKED_EXAMPLE.inputs.cases,
+      population: WORKED_EXAMPLE.inputs.population,
+      targetPopulation: WORKED_EXAMPLE.inputs.targetPopulation,
+    },
+  );
+  assert.equal(actual.ratePerK, WORKED_EXAMPLE.outputs.ratePerK);
+  assert.equal(actual.expectedCases, WORKED_EXAMPLE.outputs.expectedCases);
+  assert.equal(actual.unavailableReason, WORKED_EXAMPLE.outputs.unavailableReason);
 }
 
 console.log('incidence-rate calculation.test.ts: ok');

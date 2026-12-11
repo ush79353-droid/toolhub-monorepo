@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {
   a1cFromEagMgDl,
+  calculateA1cHemoglobin,
   categorizeA1c,
   eagMgDlFromA1c,
   mgDlToDisplay,
@@ -8,6 +9,7 @@ import {
 } from './calculation';
 import { validateA1cHemoglobinInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // ADA / ADAG fixture: A1c 7% → eAG ≈ 154 mg/dL
 const eag = eagMgDlFromA1c(7);
@@ -39,5 +41,15 @@ assert.equal(reverse.synced.a1cPercent, '7.0');
 
 const blank = validateA1cHemoglobinInput(createDefaultInput());
 assert.equal(blank.result, null);
+
+{
+  const example = calculateA1cHemoglobin(WORKED_EXAMPLE.inputs);
+  assert.ok(Math.abs(example.eagMgDl - WORKED_EXAMPLE.outputs.eagMgDl) < 1e-6);
+  assert.ok(Math.abs(example.eagDisplay - WORKED_EXAMPLE.outputs.eagDisplay) < 1e-6);
+  assert.equal(example.category, WORKED_EXAMPLE.outputs.category);
+  assert.equal(example.categoryLabel, WORKED_EXAMPLE.outputs.categoryLabel);
+  assert.equal(example.formattedA1c, WORKED_EXAMPLE.outputs.formattedA1c);
+  assert.equal(example.formattedEag, WORKED_EXAMPLE.outputs.formattedEag);
+}
 
 console.log('a1c-hemoglobin calculation.test.ts: ok');

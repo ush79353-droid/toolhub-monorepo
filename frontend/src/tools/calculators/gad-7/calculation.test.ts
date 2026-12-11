@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { validateGad7Input } from './validation';
 import { createDefaultInput, type Gad7Input } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function fullInput(score: 0 | 1 | 2 | 3): Gad7Input {
   return {
@@ -115,3 +116,14 @@ describe('GAD-7 scoring', () => {
     assert.equal(partial.answeredCount, 6);
   });
 });
+
+{
+  const example = calculateGad7(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example.total, WORKED_EXAMPLE.outputs.total);
+  assert.equal(example.formattedTotal, WORKED_EXAMPLE.outputs.formattedTotal);
+  assert.equal(example.severityBand, WORKED_EXAMPLE.outputs.severityBand);
+  assert.equal(example.severityLabel, WORKED_EXAMPLE.outputs.severityLabel);
+  assert.equal(example.screenPositive, WORKED_EXAMPLE.outputs.screenPositive);
+  assert.equal(example.screenLabel, WORKED_EXAMPLE.outputs.screenLabel);
+}

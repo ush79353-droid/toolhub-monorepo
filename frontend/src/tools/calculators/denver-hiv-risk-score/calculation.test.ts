@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { calculateDenverHivRiskScore } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Screenshot fixture → 37 moderate 0.99%
 {
@@ -28,6 +29,16 @@ import { createDefaultInput, createEmptyInput } from './types';
   assert.equal(calculateDenverHivRiskScore({
     ageBand: 'lt22', sex: 'female', sexualPractice: 'none', otherRisk: 'neither', race: '',
   }).riskLevel, 'very low');
+}
+
+{
+  const result = calculateDenverHivRiskScore(WORKED_EXAMPLE.inputs);
+  assert.equal(result.score, WORKED_EXAMPLE.outputs.score);
+  assert.equal(result.riskLevel, WORKED_EXAMPLE.outputs.riskLevel);
+  assert.ok(
+    Math.abs(result.prevalencePercent - WORKED_EXAMPLE.outputs.prevalencePercent) < 1e-6
+  );
+  assert.equal(result.recommendation, WORKED_EXAMPLE.outputs.recommendation);
 }
 
 console.log('denver-hiv-risk-score calculation.test.ts: ok');

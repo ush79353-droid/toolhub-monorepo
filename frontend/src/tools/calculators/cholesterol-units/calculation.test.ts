@@ -7,6 +7,7 @@ import {
   trigMgToMmol,
   trigMmolToMg,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Cholesterol unit conversion', () => {
   it('matches screenshot 200 mg/dL → ~5.172 mmol/L', () => {
@@ -31,3 +32,9 @@ describe('Cholesterol unit conversion', () => {
     assert.equal(trigMgToMmol(0), 0);
   });
 });
+
+{
+  const mmol = cholMgToMmol(WORKED_EXAMPLE.inputs.mgDl);
+  assert.ok(Math.abs(mmol - WORKED_EXAMPLE.outputs.mmol) < 1e-6);
+  assert.equal(formatConcentration(mmol), WORKED_EXAMPLE.outputs.display);
+}

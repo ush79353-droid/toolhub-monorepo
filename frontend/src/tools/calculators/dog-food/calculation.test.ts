@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateDogFood } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('dog-food', () => {
   it('intact 10 kg → RER≈394, MER≈709', () => {
@@ -34,3 +35,11 @@ describe('dog-food', () => {
     );
   });
 });
+
+const worked = calculateDogFood(WORKED_EXAMPLE.inputs);
+assert.ok(Math.abs(worked.restingCalories - WORKED_EXAMPLE.outputs.restingCalories) < 1e-6);
+assert.ok(Math.abs(worked.totalCalories - WORKED_EXAMPLE.outputs.totalCalories) < 1e-6);
+assert.ok(Math.abs(worked.factor - WORKED_EXAMPLE.outputs.factor) < 1e-6);
+assert.equal(worked.typeLabel, WORKED_EXAMPLE.outputs.typeLabel);
+assert.equal(worked.cupsPerDay, WORKED_EXAMPLE.outputs.cupsPerDay);
+assert.equal(worked.interpretation, WORKED_EXAMPLE.outputs.interpretation);

@@ -7,6 +7,7 @@ import {
   formatPlain,
 } from './calculation';
 import { parseStorageInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(convertDataSize('1000', 'B', 'KB'), '1');
 assert.equal(convertDataSize('1000000', 'B', 'MB'), '1');
@@ -58,5 +59,14 @@ assert.ok(parseStorageInput('abc').error);
 assert.ok(parseStorageInput('1.2.3').error);
 assert.ok(parseStorageInput('1e6').value); // scientific allowed via parseDecimalString
 assert.equal(parseStorageInput('5').value?.digits, '5');
+
+assert.equal(
+  convertDataSize(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.fromUnit,
+    WORKED_EXAMPLE.inputs.toUnit,
+  ),
+  WORKED_EXAMPLE.outputs.result,
+);
 
 console.log('byte-conversion calculation.test.ts: ok');

@@ -5,6 +5,7 @@ import {
   classifyDose,
 } from './calculation';
 import { getChocolateType } from './chocolates';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('cat-chocolate-toxicity', () => {
   it('4 kg cat + 10 g milk → 5.75 mg/kg (likely_ok)', () => {
@@ -41,3 +42,28 @@ describe('cat-chocolate-toxicity', () => {
     );
   });
 });
+
+{
+  const r = calculateCatChocolateToxicity(WORKED_EXAMPLE.inputs);
+  assert.ok(
+    Math.abs(
+      r.totalMethylxanthinesMg - WORKED_EXAMPLE.outputs.totalMethylxanthinesMg,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(r.doseMgPerKg - WORKED_EXAMPLE.outputs.doseMgPerKg) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      r.theobromineDoseMgPerKg - WORKED_EXAMPLE.outputs.theobromineDoseMgPerKg,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      r.caffeineDoseMgPerKg - WORKED_EXAMPLE.outputs.caffeineDoseMgPerKg,
+    ) < 1e-6,
+  );
+  assert.equal(r.band, WORKED_EXAMPLE.outputs.band);
+  assert.equal(r.prognosis, WORKED_EXAMPLE.outputs.prognosis);
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}

@@ -81,3 +81,28 @@ describe('christmas-tree-calculator', () => {
     assert.equal(r.baubleCount, Math.round(18 * area));
   });
 });
+
+import { WORKED_EXAMPLE } from './worked-example';
+
+{
+  const r = generateChristmasTreeResult({
+    heightM: WORKED_EXAMPLE.inputs.heightM,
+    diameterM: WORKED_EXAMPLE.inputs.diameterM,
+    lengthUnit: WORKED_EXAMPLE.inputs.lengthUnit,
+    rotations: WORKED_EXAMPLE.inputs.rotations,
+    baubleDiameterM: WORKED_EXAMPLE.inputs.baubleDiameterM,
+    baubleDensity: WORKED_EXAMPLE.inputs.baubleDensity,
+    customBaubleCount: WORKED_EXAMPLE.inputs.customBaubleCount,
+  });
+  assert.ok(Math.abs(r.lateralAreaM2 - WORKED_EXAMPLE.outputs.lateralAreaM2) < 1e-6);
+  assert.equal(r.lateralAreaFormatted, WORKED_EXAMPLE.outputs.lateralAreaFormatted);
+  assert.ok(Math.abs(r.coneVolumeM3 - WORKED_EXAMPLE.outputs.coneVolumeM3) < 1e-6);
+  assert.equal(r.coneVolumeFormatted, WORKED_EXAMPLE.outputs.coneVolumeFormatted);
+  assert.ok(Math.abs(r.strandLengthM - WORKED_EXAMPLE.outputs.strandLengthM) < 1e-6);
+  assert.equal(r.strandLengthFormatted, WORKED_EXAMPLE.outputs.strandLengthFormatted);
+  assert.equal(r.baubleCount, WORKED_EXAMPLE.outputs.baubleCount);
+  assert.ok(
+    Math.abs(r.baubleCoveragePercent - WORKED_EXAMPLE.outputs.baubleCoveragePercent) < 1e-6
+  );
+  assert.equal(r.baubleSummary, WORKED_EXAMPLE.outputs.baubleSummary);
+}

@@ -5,6 +5,7 @@ import {
 } from './calculation';
 import { validateDiscountInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Basic: Discount = Price × Rate / 100; Final = Price − Discount; Savings = Discount
 {
@@ -179,6 +180,24 @@ import { createDefaultInput } from './types';
   assert.equal(mixed.result.youPay, 252_000);
   assert.equal(mixed.result.youPayCurrency, 'PKR');
   assert.equal(mixed.result.youSaveCurrency, 'PKR');
+}
+
+{
+  const example = calculatePercentOffDiscount({
+    originalPrice: WORKED_EXAMPLE.inputs.originalPrice,
+    discountPercent: WORKED_EXAMPLE.inputs.discountPercent,
+  });
+  assert.ok(example);
+  assert.equal(example.discountAmount, WORKED_EXAMPLE.outputs.discountAmount);
+  assert.equal(example.finalPrice, WORKED_EXAMPLE.outputs.finalPrice);
+  assert.equal(
+    formatDiscountMoney(example.discountAmount, 'PKR'),
+    WORKED_EXAMPLE.outputs.formattedDiscount,
+  );
+  assert.equal(
+    formatDiscountMoney(example.finalPrice, 'PKR'),
+    WORKED_EXAMPLE.outputs.formattedFinal,
+  );
 }
 
 console.log('discount calculation.test.ts: ok');

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateDogOnionToxicity } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('dog-onion-toxicity', () => {
   it('10 kg → toxic 25 g, serious 50 g', () => {
@@ -32,3 +33,14 @@ describe('dog-onion-toxicity', () => {
     );
   });
 });
+
+const example = calculateDogOnionToxicity(WORKED_EXAMPLE.inputs);
+assert.equal(example.weightKg, WORKED_EXAMPLE.outputs.weightKg);
+assert.equal(example.consumedGrams, WORKED_EXAMPLE.outputs.consumedGrams);
+assert.equal(example.toxicDoseGrams, WORKED_EXAMPLE.outputs.toxicDoseGrams);
+assert.equal(
+  example.seriousToxicityGrams,
+  WORKED_EXAMPLE.outputs.seriousToxicityGrams,
+);
+assert.equal(example.risk, WORKED_EXAMPLE.outputs.risk);
+assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);

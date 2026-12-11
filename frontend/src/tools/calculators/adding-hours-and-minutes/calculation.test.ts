@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createEmptyInput, resizeEntries } from './types';
 import { evaluateAddingHoursMinutes } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('adding-hours-and-minutes', () => {
   it('2h + 3h = 5h', () => {
@@ -148,3 +149,12 @@ describe('adding-hours-and-minutes', () => {
     assert.equal(r.totalHoursWhole, 150);
   });
 });
+
+{
+  const example = calculateAddingHoursMinutes(WORKED_EXAMPLE.inputs.entries);
+  assert.equal(example.totalMinutes, WORKED_EXAMPLE.outputs.totalMinutes);
+  assert.equal(example.totalHoursWhole, WORKED_EXAMPLE.outputs.totalHoursWhole);
+  assert.equal(example.remainingMinutes, WORKED_EXAMPLE.outputs.remainingMinutes);
+  assert.equal(example.formattedTotal, WORKED_EXAMPLE.outputs.formattedTotal);
+  assert.equal(example.formattedCompact, WORKED_EXAMPLE.outputs.formattedCompact);
+}

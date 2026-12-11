@@ -1,6 +1,7 @@
 /**
  * Run: cd frontend && npx tsx src/tools/calculators/feurea/calculation.test.ts
  */
+import assert from 'node:assert/strict';
 import {
   calculateFeurea,
   computeFeureaPercent,
@@ -9,10 +10,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateFeureaInput } from './validation';
-
-function assert(cond: unknown, msg: string): asserts cond {
-  if (!cond) throw new Error(msg);
-}
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   // Prompt fixture: urea 120/20 and creatinine 100/2 (urine/serum) → 12%
@@ -142,6 +140,23 @@ function assert(cond: unknown, msg: string): asserts cond {
 {
   const band = interpretFeureaBand(30);
   assert(band.bandLabel === '≤35%', 'interpret low');
+}
+
+{
+  const worked = calculateFeurea({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(worked.feureaPercent, WORKED_EXAMPLE.outputs.feureaPercent);
+  assert.equal(worked.bandLabel, WORKED_EXAMPLE.outputs.bandLabel);
+  assert.equal(worked.statusHeadline, WORKED_EXAMPLE.outputs.statusHeadline);
+  assert.equal(
+    worked.serumCreatinineMgDl,
+    WORKED_EXAMPLE.outputs.serumCreatinineMgDl,
+  );
+  assert.equal(worked.serumUreaMgDl, WORKED_EXAMPLE.outputs.serumUreaMgDl);
+  assert.equal(
+    worked.urineCreatinineMgDl,
+    WORKED_EXAMPLE.outputs.urineCreatinineMgDl,
+  );
+  assert.equal(worked.urineUreaMgDl, WORKED_EXAMPLE.outputs.urineUreaMgDl);
 }
 
 console.log('feurea calculation.test.ts: ok');

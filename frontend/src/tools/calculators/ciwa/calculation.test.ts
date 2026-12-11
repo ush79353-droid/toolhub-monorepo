@@ -10,6 +10,7 @@ import {
   createExampleInput,
 } from './types';
 import { validateCiwaInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(CIWA_ITEMS.length, 10);
 assert.equal(
@@ -63,5 +64,15 @@ assert.ok(bad.errors.orientation);
 const ok = validateCiwaInput(createDefaultInput());
 assert.equal(ok.isValid, true);
 assert.equal(ok.result?.total, 0);
+
+{
+  const worked = calculateCiwa({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(worked.total, WORKED_EXAMPLE.outputs.total);
+  assert.equal(worked.maxTotal, WORKED_EXAMPLE.outputs.maxTotal);
+  assert.equal(worked.assessedCount, WORKED_EXAMPLE.outputs.assessedCount);
+  assert.equal(worked.allAssessed, WORKED_EXAMPLE.outputs.allAssessed);
+  assert.equal(worked.band, WORKED_EXAMPLE.outputs.band);
+  assert.equal(worked.formattedTotal, WORKED_EXAMPLE.outputs.formattedTotal);
+}
 
 console.log('ciwa calculation.test.ts: ok');

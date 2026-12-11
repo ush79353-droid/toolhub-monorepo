@@ -11,6 +11,7 @@ import {
 import { AMT_PARAMS } from './amt-parameters';
 import { createDefaultInput, createExampleInput } from './types';
 import { validateAmtInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(suggestAmtiFromParts(180_000, 20_000), 200_000);
 assert.equal(roundAmtDollar(10.4), 10);
@@ -155,6 +156,24 @@ assert.equal(formatUsd(32266), '32,266');
   const empty = validateAmtInput(createDefaultInput());
   assert.equal(empty.isValid, false);
   assert.ok(empty.errors.amti);
+}
+
+{
+  const example = calculateAmt({
+    taxYear: WORKED_EXAMPLE.inputs.taxYear,
+    filingStatus: WORKED_EXAMPLE.inputs.filingStatus,
+    amti: WORKED_EXAMPLE.inputs.amti,
+    taxCredits: WORKED_EXAMPLE.inputs.taxCredits,
+  });
+  assert.equal(example.exemptionAllowed, WORKED_EXAMPLE.outputs.exemptionAllowed);
+  assert.equal(example.taxableExcess, WORKED_EXAMPLE.outputs.taxableExcess);
+  assert.equal(example.tentativeMinimumTax, WORKED_EXAMPLE.outputs.tentativeMinimumTax);
+  assert.equal(example.tentativeAmtAfterCredits, WORKED_EXAMPLE.outputs.tentativeAmtAfterCredits);
+  assert.equal(example.mfsAddon, WORKED_EXAMPLE.outputs.mfsAddon);
+  assert.equal(
+    example.formattedTentativeMinimumTax,
+    WORKED_EXAMPLE.outputs.formattedTentativeMinimumTax,
+  );
 }
 
 console.log('amt calculation.test.ts: all assertions passed');

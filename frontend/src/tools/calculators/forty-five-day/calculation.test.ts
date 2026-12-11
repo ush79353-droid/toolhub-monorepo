@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { createEmptyInput, EXAMPLES } from './types';
 import { evaluateFortyFiveDay, resolveMode } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('forty-five-day', () => {
   it('exclusive 45 from 2024-12-20 → 2025-02-03', () => {
@@ -152,5 +153,23 @@ describe('forty-five-day', () => {
     const { result, errors } = evaluateFortyFiveDay(input);
     assert.equal(result, null);
     assert.ok(errors.amount);
+  });
+
+  it('worked example matches engine', () => {
+    const example = calculateFortyFiveDay({
+      amount: WORKED_EXAMPLE.inputs.amount,
+      unit: WORKED_EXAMPLE.inputs.unit,
+      fromDate: WORKED_EXAMPLE.inputs.fromDate,
+      toDate: WORKED_EXAMPLE.inputs.toDate,
+      includeEndDate: WORKED_EXAMPLE.inputs.includeEndDate,
+      mode: WORKED_EXAMPLE.inputs.mode,
+    });
+    assert.equal(example.startDate, WORKED_EXAMPLE.outputs.startDate);
+    assert.equal(example.endDate, WORKED_EXAMPLE.outputs.endDate);
+    assert.equal(example.resultDate, WORKED_EXAMPLE.outputs.resultDate);
+    assert.equal(example.resultLong, WORKED_EXAMPLE.outputs.resultLong);
+    assert.equal(example.resultHeadline, WORKED_EXAMPLE.outputs.resultHeadline);
+    assert.equal(example.appliedDayOffset, WORKED_EXAMPLE.outputs.appliedDayOffset);
+    assert.equal(example.totalCalendarDays, WORKED_EXAMPLE.outputs.totalCalendarDays);
   });
 });

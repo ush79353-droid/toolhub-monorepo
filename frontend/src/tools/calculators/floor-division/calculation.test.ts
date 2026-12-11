@@ -7,6 +7,7 @@ import {
   parseScaled,
 } from './calculation';
 import { evaluateFloorDivision } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function expectFloor(
   aStr: string,
@@ -88,3 +89,16 @@ describe('evaluateFloorDivision', () => {
     assert.ok(e.errors.a);
   });
 });
+
+const workedA = parseScaled(WORKED_EXAMPLE.inputs.a);
+const workedB = parseScaled(WORKED_EXAMPLE.inputs.b);
+assert.equal(workedA.ok, true);
+assert.equal(workedB.ok, true);
+if (workedA.ok && workedB.ok) {
+  const worked = buildFloorDivisionResult(workedA, workedB);
+  assert.ok(worked);
+  assert.equal(worked!.quotientFormatted, WORKED_EXAMPLE.outputs.quotientFormatted);
+  assert.equal(worked!.remainderFormatted, WORKED_EXAMPLE.outputs.remainderFormatted);
+  assert.equal(worked!.ordinaryFormatted, WORKED_EXAMPLE.outputs.ordinaryFormatted);
+  assert.equal(worked!.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
+}

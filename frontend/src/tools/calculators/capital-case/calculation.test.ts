@@ -14,6 +14,7 @@ import {
 } from './calculation';
 import { evaluateCapitalCase } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('capital case', () => {
   it('TEST 1 — welcome to omega calculators', () => {
@@ -151,3 +152,8 @@ describe('evaluateCapitalCase', () => {
     );
   });
 });
+
+assert.equal(
+  convertToCapitalCase(WORKED_EXAMPLE.inputs.text),
+  WORKED_EXAMPLE.outputs.result
+);

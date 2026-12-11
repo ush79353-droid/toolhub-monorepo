@@ -68,3 +68,23 @@ describe('calculateChristmasTreeFootprint', () => {
     assert.equal(r.bookCount, 31);
   });
 });
+
+import { WORKED_EXAMPLE } from './worked-example';
+
+{
+  const input = createDefaultInput();
+  assert.equal(input.desire, WORKED_EXAMPLE.inputs.desire);
+  assert.equal(input.treeType, WORKED_EXAMPLE.inputs.treeType);
+  assert.equal(input.treeSize, WORKED_EXAMPLE.inputs.treeSize);
+  assert.equal(input.drive, WORKED_EXAMPLE.inputs.drive);
+  assert.equal(input.pickupDistanceKm, WORKED_EXAMPLE.inputs.pickupDistanceKm);
+  assert.equal(input.endOfLife, WORKED_EXAMPLE.inputs.endOfLife);
+  assert.equal(input.altType, WORKED_EXAMPLE.inputs.altType);
+  assert.equal(input.diySize, WORKED_EXAMPLE.inputs.diySize);
+  const r = calculateChristmasTreeFootprint(input);
+  assert.equal(r.currentKg, WORKED_EXAMPLE.outputs.currentKg);
+  assert.equal(r.alternativeKg, WORKED_EXAMPLE.outputs.alternativeKg);
+  assert.equal(r.savedKg, WORKED_EXAMPLE.outputs.savedKg);
+  assert.equal(r.bookCount, WORKED_EXAMPLE.outputs.bookCount);
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}

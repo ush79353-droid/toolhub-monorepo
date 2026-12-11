@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateFatIntakeInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -101,6 +102,26 @@ assert(
   assert(s.startsWith('Fat Intake Calculator | Omega Calculators\n'), 'summary title line');
   assert(s.includes('Calories: 2000 kcal/day'), 'summary calories input');
   assert(s.includes('Energy base: 2,000 kcal/day'), 'summary energy base');
+}
+
+{
+  const r = calculateFatIntake({
+    ...createDefaultInput(),
+    caloriesText: WORKED_EXAMPLE.inputs.caloriesText,
+  });
+  assert(r.totalKcalPerDay === WORKED_EXAMPLE.outputs.totalKcalPerDay, 'kcal');
+  const row30 = r.fatRows.find((x) => x.sharePercent === 30);
+  assert(row30 != null, '30% row');
+  assert(
+    Math.abs(row30!.fatGramsPerDay - WORKED_EXAMPLE.outputs.fatGramsAt30Percent) < 1e-6,
+    '30% grams',
+  );
+  assert(
+    r.saturatedFatMaxGrams != null &&
+      Math.abs(r.saturatedFatMaxGrams - WORKED_EXAMPLE.outputs.saturatedFatMaxGrams) < 1e-6,
+    'sat grams',
+  );
+  assert(r.statusDetail === WORKED_EXAMPLE.outputs.statusDetail, 'status detail');
 }
 
 console.log('fat-intake calculation.test.ts: ok');

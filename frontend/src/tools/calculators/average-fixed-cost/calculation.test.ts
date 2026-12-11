@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { buildAverageFixedCostResult, calculateAverageFixedCost } from './calculation';
 import { validateAverageFixedCostInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Reference: 10,000 / 200 → 50.00
 {
@@ -98,6 +99,18 @@ import { createDefaultInput } from './types';
     numberOfUnits: 200,
     currency: 'PKR',
   });
+}
+
+{
+  const example = buildAverageFixedCostResult(
+    WORKED_EXAMPLE.inputs.totalFixedCost,
+    WORKED_EXAMPLE.inputs.numberOfUnits,
+    WORKED_EXAMPLE.inputs.currency
+  );
+  assert.ok(example);
+  assert.equal(example!.averageFixedCost, WORKED_EXAMPLE.outputs.averageFixedCost);
+  assert.equal(example!.formattedAverage, WORKED_EXAMPLE.outputs.formattedAverage);
+  assert.equal(example!.shareAverage, WORKED_EXAMPLE.outputs.shareAverage);
 }
 
 console.log('average-fixed-cost calculation.test.ts: ok');

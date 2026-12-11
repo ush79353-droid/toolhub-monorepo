@@ -9,10 +9,12 @@ import {
   calculateRequiredNoi,
   calculateVacancyLoss,
   convertIncomePeriodDisplay,
+  formatCapRatePercent,
   toAnnualIncome,
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateCapRateInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-9) {
   assert.ok(
@@ -172,6 +174,16 @@ function approxCap(noi: number, pv: number) {
 // Expense ratio unavailable when EGI = 0
 {
   assert.equal(calculateOperatingExpenseRatio(1_000, 0), null);
+}
+
+{
+  const rate = calculateCapRate(
+    WORKED_EXAMPLE.inputs.noi,
+    WORKED_EXAMPLE.inputs.propertyValue
+  );
+  assert.ok(rate !== null);
+  assert.equal(rate, WORKED_EXAMPLE.outputs.capRatePercent);
+  assert.equal(formatCapRatePercent(rate), WORKED_EXAMPLE.outputs.display);
 }
 
 console.log('cap-rate/calculation.test.ts: all assertions passed');

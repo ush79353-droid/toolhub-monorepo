@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { CENTIMETERS_PER_FOOT } from './types';
 import { parseOptionalNumber, validateFootToCm } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -68,5 +69,15 @@ assert.equal(parseOptionalNumber(''), null);
 assert.ok(validateFootToCm({ source: 'feet', value: -9 }).isValid);
 assert.ok(!validateFootToCm({ source: 'feet', value: null }).isValid);
 assert.ok(!validateFootToCm({ source: 'feet', value: Number.NaN }).isValid);
+
+{
+  const example = calculateFootToCm({
+    source: WORKED_EXAMPLE.inputs.source,
+    value: WORKED_EXAMPLE.inputs.value,
+  });
+  assert.equal(example.feet, WORKED_EXAMPLE.outputs.feet);
+  assert.ok(Math.abs(example.centimeters - WORKED_EXAMPLE.outputs.centimeters) < 1e-6);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('foot-to-centimeter calculation.test.ts: ok');

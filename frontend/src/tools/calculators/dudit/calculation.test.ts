@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateDudit } from './calculation';
 import { createDefaultInput } from './types';
 import { validateDuditInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Omitted item → no result
 {
@@ -38,6 +39,12 @@ import { validateDuditInput } from './validation';
   });
   assert.equal(r.total, 2);
   assert.match(r.interpretation, /screening cut/i);
+}
+
+{
+  const r = calculateDudit(WORKED_EXAMPLE.inputs);
+  assert.equal(r.total, WORKED_EXAMPLE.outputs.total);
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
 }
 
 console.log('dudit calculation.test.ts: ok');

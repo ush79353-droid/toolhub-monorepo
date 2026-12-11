@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
 import { validateHeartScoreInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -72,6 +73,31 @@ assert(agePoints(65) === 2, 'age 65 → 2');
   const c = componentPoints(createExampleInput(), age);
   assert(totalHeartScore(c) === totalHeartScore(c), 'sum stable');
   assert(calculateHeartScore(createExampleInput(), age).totalScore === 5, 'direct calc');
+}
+
+{
+  const example = calculateHeartScore(
+    {
+      ageYears: WORKED_EXAMPLE.inputs.ageYears,
+      ecg: WORKED_EXAMPLE.inputs.ecg,
+      history: WORKED_EXAMPLE.inputs.history,
+      troponin: WORKED_EXAMPLE.inputs.troponin,
+      riskFactors: WORKED_EXAMPLE.inputs.riskFactors,
+    },
+    WORKED_EXAMPLE.inputs.ageYearsNumber,
+  );
+  assert(
+    example.totalScore === WORKED_EXAMPLE.outputs.totalScore,
+    'worked totalScore',
+  );
+  assert(
+    example.formattedTotalScore === WORKED_EXAMPLE.outputs.formattedTotalScore,
+    'worked formattedTotalScore',
+  );
+  assert(
+    example.componentSummary === WORKED_EXAMPLE.outputs.componentSummary,
+    'worked componentSummary',
+  );
 }
 
 console.log('heart-score calculation.test.ts: ok');

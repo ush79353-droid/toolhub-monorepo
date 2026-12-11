@@ -17,6 +17,7 @@ import {
   evaluateImpactFactor,
   resetImpactFactorCalculator,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // TEST 1 — basic 98 / 74 → 1.324
 {
@@ -159,6 +160,23 @@ import {
 // FAQ example 67/75
 {
   assert.equal(formatImpactFactor(67 / 75), '0.893');
+}
+
+{
+  const example = buildImpactFactorResult({
+    citations: WORKED_EXAMPLE.inputs.citations,
+    previousYearPubs: WORKED_EXAMPLE.inputs.previousYearPubs,
+    twoYearsBeforePubs: WORKED_EXAMPLE.inputs.twoYearsBeforePubs,
+  });
+  assert.ok(example);
+  assert.equal(example.totalCitable, WORKED_EXAMPLE.outputs.totalCitable);
+  assert.ok(
+    Math.abs(example.impactFactor - WORKED_EXAMPLE.outputs.impactFactor) < 1e-6,
+  );
+  assert.equal(
+    example.impactFactorDisplay,
+    WORKED_EXAMPLE.outputs.impactFactorDisplay,
+  );
 }
 
 console.log('impact-factor calculation.test.ts: all fixtures passed');

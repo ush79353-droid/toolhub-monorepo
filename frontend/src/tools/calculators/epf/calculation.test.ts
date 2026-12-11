@@ -17,6 +17,7 @@ import {
   type EpfInput,
 } from './types';
 import { validateEpfInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number | null | undefined, expected: number, tol = 0.05) {
   assert.ok(actual != null, `expected ${expected}, got null`);
@@ -229,3 +230,33 @@ describe('EPF Calculator engine', () => {
     );
   });
 });
+
+// Worked example lock (SEO) — top-level so plain `npx tsx` verifies it
+{
+  const r = splitMonthlyContributions({ ...WORKED_EXAMPLE.inputs })!;
+  assert.equal(r.epfSalary, WORKED_EXAMPLE.outputs.epfSalary);
+  assert.equal(
+    r.employeeContribution,
+    WORKED_EXAMPLE.outputs.employeeContribution
+  );
+  assert.equal(
+    r.employerTotalContribution,
+    WORKED_EXAMPLE.outputs.employerTotalContribution
+  );
+  assert.ok(
+    Math.abs(r.epsContribution - WORKED_EXAMPLE.outputs.epsContribution) < 1e-6
+  );
+  assert.ok(
+    Math.abs(
+      r.employerEPFContribution - WORKED_EXAMPLE.outputs.employerEPFContribution
+    ) < 1e-6
+  );
+  assert.equal(r.vpfContribution, WORKED_EXAMPLE.outputs.vpfContribution);
+  assert.ok(
+    Math.abs(
+      r.totalMonthlyEPFDeposit - WORKED_EXAMPLE.outputs.totalMonthlyEPFDeposit
+    ) < 1e-6
+  );
+}
+
+console.log('epf calculation.test.ts: ok');

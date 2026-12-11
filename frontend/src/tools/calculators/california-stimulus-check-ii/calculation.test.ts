@@ -5,6 +5,7 @@ import {
   assessFilingDeadline,
   CA_AGI_MAX_USD,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Payment matrix (non-MFS) from FTB PSB 2021-18 / §8150.2(c)
 assert.equal(
@@ -105,5 +106,13 @@ assert.equal(
   assessFilingDeadline({ taxFileId: 'itin', taxFilingDate: '2022-02-01' }).status,
   'ok'
 );
+
+{
+  const we = WORKED_EXAMPLE;
+  const actual = calculateGssIi(we.inputs);
+  assert.equal(actual.eligibilityStatus, we.outputs.eligibilityStatus);
+  assert.equal(actual.paymentAmountUsd, we.outputs.paymentAmountUsd);
+  assert.equal(actual.formattedPaymentAmount, we.outputs.formattedPaymentAmount);
+}
 
 console.log('california-stimulus-check-ii calculation.test.ts: ok');

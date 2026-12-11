@@ -18,6 +18,7 @@ import {
   createDefaultUniversityScale,
 } from './types';
 import { addCourse, evaluatePkGpa, removeCourse } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // TEST 1 — four-point: 4×3 + 3.3×3 + 3.7×4 + 3×2 = 42.7/12 ≈ 3.5583 → 3.56
 {
@@ -151,6 +152,30 @@ import { addCourse, evaluatePkGpa, removeCourse } from './validation';
   const def = evaluatePkGpa(createDefaultInput());
   assert.ok(def.result);
   assert.equal(formatGPAResult(def.result!.gpa), '3.56');
+}
+
+{
+  const example = buildPkGpaResult({
+    mode: WORKED_EXAMPLE.inputs.mode,
+    scale: WORKED_EXAMPLE.inputs.scale,
+    universityScale: createDefaultUniversityScale(),
+    courses: WORKED_EXAMPLE.inputs.courses.map((c) =>
+      createCourseRow(c.grade, c.credits),
+    ),
+    previousCgpa: null,
+    previousCredits: 0,
+    semesterGpa: null,
+    semesterCredits: 0,
+  });
+  assert.ok(example);
+  assert.ok(Math.abs(example.gpa - WORKED_EXAMPLE.outputs.gpa) < 1e-6);
+  assert.ok(
+    Math.abs(
+      example.totalQualityPoints - WORKED_EXAMPLE.outputs.totalQualityPoints,
+    ) < 1e-6,
+  );
+  assert.equal(example.totalCredits, WORKED_EXAMPLE.outputs.totalCredits);
+  assert.equal(formatGPAResult(example.gpa), WORKED_EXAMPLE.outputs.display);
 }
 
 console.log('gpa-pakistan calculation.test.ts: ok');

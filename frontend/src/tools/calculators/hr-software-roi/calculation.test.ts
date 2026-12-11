@@ -13,6 +13,7 @@ import {
   createExampleInput,
 } from './types';
 import { validateHrSoftwareRoiInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const r = calculateHRSoftwareROI(500_000, 750_000);
@@ -127,6 +128,26 @@ assert.equal(amountOverPeriod(100, 'one-time', 36), 100);
   assert.equal(advanced.isValid, true);
   assert.ok(advanced.result!.fromAdvanced);
   assert.ok(advanced.result!.investmentCost > 0);
+}
+
+{
+  const r = calculateHRSoftwareROI(
+    WORKED_EXAMPLE.inputs.investmentCost,
+    WORKED_EXAMPLE.inputs.grossBenefit,
+  );
+  assert.ok(r);
+  assert.equal(r!.investmentCost, WORKED_EXAMPLE.outputs.investmentCost);
+  assert.equal(r!.grossBenefit, WORKED_EXAMPLE.outputs.grossBenefit);
+  assert.equal(r!.netBenefit, WORKED_EXAMPLE.outputs.netBenefit);
+  assert.equal(r!.roiPercentage, WORKED_EXAMPLE.outputs.roiPercentage);
+  assert.ok(
+    Math.abs(r!.benefitCostRatio - WORKED_EXAMPLE.outputs.benefitCostRatio) <
+      1e-6,
+  );
+  assert.equal(
+    formatPercent(r!.roiPercentage),
+    WORKED_EXAMPLE.outputs.formattedRoiPercentage,
+  );
 }
 
 console.log('hr-software-roi calculation.test.ts: ok');

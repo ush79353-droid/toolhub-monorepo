@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateAsphalt } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('asphalt', () => {
   it('Omni sample 7×6 m × 5 cm @ 2300 → 4.83 t', () => {
@@ -36,5 +37,25 @@ describe('asphalt', () => {
       densityKgM3: 2300,
     });
     assert.ok(r.widthM !== null && Math.abs(r.widthM - 6) < 1e-9);
+  });
+
+  it('locks WORKED_EXAMPLE', () => {
+    const example = calculateAsphalt({ ...WORKED_EXAMPLE.inputs });
+    assert.equal(example.areaM2, WORKED_EXAMPLE.outputs.areaM2);
+    assert.ok(
+      Math.abs(example.volumeM3 - WORKED_EXAMPLE.outputs.volumeM3) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(example.weightT - WORKED_EXAMPLE.outputs.weightT) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(
+        (example.totalCostPkr ?? 0) - WORKED_EXAMPLE.outputs.totalCostPkr,
+      ) < 1e-6,
+    );
+    assert.equal(
+      example.interpretation,
+      WORKED_EXAMPLE.outputs.interpretation,
+    );
   });
 });

@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateCurrencyForwardInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('yearFraction / accumulation', () => {
   it('90/365', () => {
@@ -154,3 +155,27 @@ describe('validateCurrencyForwardInput', () => {
     assert.ok(v.result!.settlementPayoffQuote != null);
   });
 });
+
+const worked = calculateCurrencyForward(
+  WORKED_EXAMPLE.inputs.spotRate,
+  WORKED_EXAMPLE.inputs.annualBaseRateDecimal,
+  WORKED_EXAMPLE.inputs.annualQuoteRateDecimal,
+  WORKED_EXAMPLE.inputs.contractDays,
+  WORKED_EXAMPLE.inputs.dayCountBasis,
+  WORKED_EXAMPLE.inputs.compounding,
+);
+assert.ok(worked);
+assert.ok(Math.abs(worked.yearFraction - WORKED_EXAMPLE.outputs.yearFraction) < 1e-6);
+assert.ok(Math.abs(worked.periodBaseRate - WORKED_EXAMPLE.outputs.periodBaseRate) < 1e-6);
+assert.ok(Math.abs(worked.periodQuoteRate - WORKED_EXAMPLE.outputs.periodQuoteRate) < 1e-6);
+assert.ok(Math.abs(worked.forwardRate - WORKED_EXAMPLE.outputs.forwardRate) < 1e-6);
+assert.ok(Math.abs(worked.forwardPoints - WORKED_EXAMPLE.outputs.forwardPoints) < 1e-6);
+assert.ok(
+  Math.abs(worked.forwardPremiumPercent - WORKED_EXAMPLE.outputs.forwardPremiumPercent) < 1e-6,
+);
+assert.ok(
+  Math.abs(
+    worked.annualizedForwardPremiumPercent -
+      WORKED_EXAMPLE.outputs.annualizedForwardPremiumPercent,
+  ) < 1e-6,
+);

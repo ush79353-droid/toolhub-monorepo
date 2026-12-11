@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateCmToRingSize } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('cm-to-ring-size', () => {
   it('cm ↔ mm', () => {
@@ -71,5 +72,29 @@ describe('cm-to-ring-size', () => {
     const input = applyDiameterCm(createEmptyInput(), '0');
     const { errors } = evaluateCmToRingSize(input);
     assert.ok(errors.diameterCm);
+  });
+
+  it('worked example matches engine', () => {
+    const worked = buildResultFromDiameterMm(WORKED_EXAMPLE.inputs.diameterMm);
+    assert.ok(worked);
+    assert.equal(worked!.diameterMm, WORKED_EXAMPLE.outputs.diameterMm);
+    assert.ok(
+      Math.abs(worked!.circumferenceMm - WORKED_EXAMPLE.outputs.circumferenceMm) < 1e-6,
+    );
+    assert.ok(Math.abs(worked!.diameterCm - WORKED_EXAMPLE.outputs.diameterCm) < 1e-6);
+    assert.ok(
+      Math.abs(worked!.circumferenceCm - WORKED_EXAMPLE.outputs.circumferenceCm) < 1e-6,
+    );
+    assert.equal(worked!.usCanada, WORKED_EXAMPLE.outputs.usCanada);
+    assert.equal(worked!.ukAustralia, WORKED_EXAMPLE.outputs.ukAustralia);
+    assert.equal(worked!.franceRussia, WORKED_EXAMPLE.outputs.franceRussia);
+    assert.equal(worked!.germany, WORKED_EXAMPLE.outputs.germany);
+    assert.equal(worked!.switzerland, WORKED_EXAMPLE.outputs.switzerland);
+    assert.equal(worked!.japan, WORKED_EXAMPLE.outputs.japan);
+    assert.equal(worked!.matchedApproximate, WORKED_EXAMPLE.outputs.matchedApproximate);
+    assert.equal(worked!.diameterDeltaMm, WORKED_EXAMPLE.outputs.diameterDeltaMm);
+    assert.equal(worked!.chartSource, WORKED_EXAMPLE.outputs.chartSource);
+    assert.equal(worked!.modelNote, WORKED_EXAMPLE.outputs.modelNote);
+    assert.equal(worked!.disclaimer, WORKED_EXAMPLE.outputs.disclaimer);
   });
 });

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { convertInches, formatLength, shareResultText, toMeters } from './calculation';
 import { METERS_PER_LIGHT_YEAR, METERS_PER_NAUTICAL_MILE, METERS_PER_SOLAR_RADIUS } from './types';
 import { parseLengthInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -40,5 +41,11 @@ assert.equal(parseLengthInput('').blank, true);
 assert.equal(parseLengthInput('-10').value, -10);
 assert.equal(parseLengthInput('1.5').value, 1.5);
 assert.throws(() => convertInches(Number.NaN, 'in', 'm'));
+
+{
+  const { value, fromUnit, toUnit } = WORKED_EXAMPLE.inputs;
+  const actual = convertInches(value, fromUnit, toUnit);
+  assert.ok(Math.abs(actual - WORKED_EXAMPLE.outputs.result) < 1e-6);
+}
 
 console.log('inch-converter calculation.test.ts: ok');

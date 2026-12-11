@@ -13,6 +13,7 @@ import {
   NEWTON_METERS_PER_KGF_M,
 } from './types';
 import { validateInchLbsToNm } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-9): void {
   assert.ok(
@@ -76,6 +77,12 @@ assert.equal(formatTorque(0), '0');
   assert.ok(summary.startsWith('Inch-lbs to Nm Converter | Omega Calculators'));
   assert.ok(summary.includes('Input: 100 in·lbf'));
   assert.ok(summary.includes('Conversion: 100 in·lbf ≈ 11.298482902762 N·m'));
+}
+
+{
+  const actual = calculateInchLbsToNm(WORKED_EXAMPLE.inputs);
+  assert.equal(actual.inlbf, WORKED_EXAMPLE.outputs.inlbf);
+  assert.ok(Math.abs(actual.nm - WORKED_EXAMPLE.outputs.nm) < 1e-6);
 }
 
 console.log('inch-lbs-to-nm calculation.test.ts: ok');

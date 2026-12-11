@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateAmdahl } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe("Amdahl's Law core", () => {
   it('TEST 1 — P=0.9 N=4 → speedup ≈ 3.076923', () => {
@@ -127,3 +128,34 @@ describe('evaluateAmdahl defaults', () => {
     assert.match(r.displaySpeedup, /3\.076/);
   });
 });
+
+{
+  const example = generateAmdahlResult({
+    parallelFraction: WORKED_EXAMPLE.inputs.parallelFraction,
+    processors: WORKED_EXAMPLE.inputs.processors,
+    originalTime: WORKED_EXAMPLE.inputs.originalTime,
+    timeUnit: WORKED_EXAMPLE.inputs.timeUnit,
+    seqOptEnabled: WORKED_EXAMPLE.inputs.seqOptEnabled,
+    seqOptFactor: WORKED_EXAMPLE.inputs.seqOptFactor,
+    multiEnabled: WORKED_EXAMPLE.inputs.multiEnabled,
+    portions: [...WORKED_EXAMPLE.inputs.portions],
+  });
+  assert.equal(example.sequentialFraction, WORKED_EXAMPLE.outputs.sequentialFraction);
+  assert.ok(Math.abs(example.speedup - WORKED_EXAMPLE.outputs.speedup) < 1e-6);
+  assert.equal(example.maxSpeedup, WORKED_EXAMPLE.outputs.maxSpeedup);
+  assert.equal(example.improvedTime, WORKED_EXAMPLE.outputs.improvedTime);
+  assert.equal(example.timeReductionPercent, WORKED_EXAMPLE.outputs.timeReductionPercent);
+  assert.ok(
+    Math.abs(
+      example.performanceImprovementPercent -
+        WORKED_EXAMPLE.outputs.performanceImprovementPercent,
+    ) < 1e-6,
+  );
+  assert.equal(example.displaySpeedup, WORKED_EXAMPLE.outputs.displaySpeedup);
+  assert.equal(example.displayMaxSpeedup, WORKED_EXAMPLE.outputs.displayMaxSpeedup);
+  assert.equal(example.displayImprovedTime, WORKED_EXAMPLE.outputs.displayImprovedTime);
+  assert.equal(example.displayTimeReduction, WORKED_EXAMPLE.outputs.displayTimeReduction);
+  assert.equal(example.displayPerfImprovement, WORKED_EXAMPLE.outputs.displayPerfImprovement);
+}
+
+console.log('amdahls-law calculation.test.ts: ok');

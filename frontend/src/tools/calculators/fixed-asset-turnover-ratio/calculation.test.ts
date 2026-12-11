@@ -4,9 +4,11 @@ import {
   calculateAverageFixedAssets,
   calculateFixedAssetIntensity,
   calculateFixedAssetTurnover,
+  formatFat,
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateFixedAssetTurnoverRatioInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null, expected: number, eps = 1e-9) {
   assert.ok(actual !== null, 'expected a number');
@@ -121,3 +123,27 @@ describe('validateFixedAssetTurnoverRatioInput', () => {
     assert.equal(result, null);
   });
 });
+
+const workedAvg = calculateAverageFixedAssets(
+  WORKED_EXAMPLE.inputs.startingFixedAssets,
+  WORKED_EXAMPLE.inputs.finalFixedAssets
+);
+assert.ok(workedAvg !== null);
+assert.equal(workedAvg, WORKED_EXAMPLE.outputs.averageFixedAssets);
+const workedFat = calculateFixedAssetTurnover(
+  WORKED_EXAMPLE.inputs.revenue,
+  workedAvg
+);
+assert.ok(workedFat !== null);
+assert.ok(
+  Math.abs(workedFat - WORKED_EXAMPLE.outputs.fixedAssetTurnover) < 1e-6
+);
+const workedIntensity = calculateFixedAssetIntensity(
+  workedAvg,
+  WORKED_EXAMPLE.inputs.revenue
+);
+assert.ok(workedIntensity !== null);
+assert.ok(
+  Math.abs(workedIntensity - WORKED_EXAMPLE.outputs.fixedAssetIntensity) < 1e-6
+);
+assert.equal(formatFat(workedFat), WORKED_EXAMPLE.outputs.fatDisplay);

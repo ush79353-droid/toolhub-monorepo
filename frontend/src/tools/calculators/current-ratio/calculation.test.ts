@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateCurrentRatioInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(calculateCurrentRatio(400_000, 200_000), 2);
 assert.equal(calculateCurrentRatio(150_000, 200_000), 0.75);
@@ -114,5 +115,11 @@ assert.equal(faq.result?.currentRatio, 2);
 
 const blank = validateCurrentRatioInput(createDefaultInput());
 assert.equal(blank.result, null);
+
+const worked = calculateCurrentRatio(
+  WORKED_EXAMPLE.inputs.currentAssets,
+  WORKED_EXAMPLE.inputs.currentLiabilities,
+);
+assert.equal(worked, WORKED_EXAMPLE.outputs.currentRatio);
 
 console.log('current-ratio/calculation.test.ts: all assertions passed');

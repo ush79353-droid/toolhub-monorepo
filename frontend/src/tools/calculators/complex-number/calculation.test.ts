@@ -20,6 +20,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluateComplexNumber } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const z = (re: number, im: number) => ({ re, im });
 
@@ -180,6 +181,41 @@ assert.equal(formatComplex(9, 0, 0), '9');
   });
   assert.equal(e.result, null);
   assert.ok(e.errors.a);
+}
+
+{
+  const built = buildComplexNumberResult({
+    z1: { re: WORKED_EXAMPLE.inputs.z1Re, im: WORKED_EXAMPLE.inputs.z1Im },
+    z2: { re: WORKED_EXAMPLE.inputs.z2Re, im: WORKED_EXAMPLE.inputs.z2Im },
+    operation: WORKED_EXAMPLE.inputs.operation,
+    precision: WORKED_EXAMPLE.inputs.precision,
+    angleUnit: WORKED_EXAMPLE.inputs.angleUnit,
+  });
+  assert.ok(built.ok);
+  if (built.ok) {
+    assert.equal(built.result.resultReal, WORKED_EXAMPLE.outputs.resultReal);
+    assert.equal(built.result.resultImag, WORKED_EXAMPLE.outputs.resultImag);
+    assert.equal(
+      built.result.resultFormatted,
+      WORKED_EXAMPLE.outputs.resultFormatted,
+    );
+    assert.ok(
+      Math.abs(built.result.modulus - WORKED_EXAMPLE.outputs.modulus) < 1e-6,
+    );
+    assert.equal(
+      built.result.modulusFormatted,
+      WORKED_EXAMPLE.outputs.modulusFormatted,
+    );
+    assert.ok(
+      Math.abs(
+        (built.result.argumentDeg ?? 0) - WORKED_EXAMPLE.outputs.argumentDeg,
+      ) < 1e-6,
+    );
+    assert.equal(
+      built.result.argumentFormatted,
+      WORKED_EXAMPLE.outputs.argumentFormatted,
+    );
+  }
 }
 
 console.log('complex-number calculation.test.ts: all assertions passed');

@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { validateCellPhonePlanInput } from './validation';
 import { createDefaultInput, createExampleInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approxEqual(actual: number, expected: number, tol = 0.02) {
   assert.ok(
@@ -177,6 +178,26 @@ function approxEqual(actual: number, expected: number, tol = 0.02) {
 
   const empty = validateCellPhonePlanInput(createDefaultInput());
   assert.equal(empty.isValid, false);
+}
+
+{
+  const r = calculateCellPhonePlan({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(r);
+  assert.equal(r.outrightTotalCost, WORKED_EXAMPLE.outputs.outrightTotalCost);
+  assert.equal(r.carrierTotalPayments, WORKED_EXAMPLE.outputs.carrierTotalPayments);
+  assert.ok(Math.abs(r.interestEarned - WORKED_EXAMPLE.outputs.interestEarned) < 1e-6);
+  assert.ok(
+    Math.abs(
+      r.carrierEffectiveTotalCost - WORKED_EXAMPLE.outputs.carrierEffectiveTotalCost,
+    ) < 1e-6,
+  );
+  assert.equal(r.monthlyDifference, WORKED_EXAMPLE.outputs.monthlyDifference);
+  assert.ok(
+    Math.abs(
+      r.absoluteCostDifference - WORKED_EXAMPLE.outputs.absoluteCostDifference,
+    ) < 1e-6,
+  );
+  assert.equal(r.recommendedOption, WORKED_EXAMPLE.outputs.recommendedOption);
 }
 
 console.log('cell-phone-plan/calculation.test.ts: all assertions passed');

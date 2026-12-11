@@ -2,6 +2,7 @@
  * Blood Pressure — assert-based engine check (no test framework).
  * Run: npx tsx src/tools/calculators/blood-pressure/calculation.test.ts
  */
+import nodeAssert from 'node:assert/strict';
 import {
   classifyAccAha,
   classifyAccAhaDiastolic,
@@ -11,6 +12,7 @@ import {
 } from './calculation';
 import { createExampleInput } from './types';
 import { validateBloodPressureInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -104,6 +106,17 @@ assert(classifyEscEsh2018(135, 95) === 'grade1', 'ESC high-normal SBP + grade1 D
   const r = calculateBloodPressure({ guideline: 'escEsh2018' }, 145, 88);
   assert(r.categoryId === 'ishGrade1', 'calc ISH');
   assert(r.guidelineLabel.includes('ESC/ESH'), 'label');
+}
+
+{
+  const worked = calculateBloodPressure(
+    { guideline: WORKED_EXAMPLE.inputs.guideline },
+    WORKED_EXAMPLE.inputs.systolicMmHg,
+    WORKED_EXAMPLE.inputs.diastolicMmHg,
+  );
+  nodeAssert.equal(worked.categoryId, WORKED_EXAMPLE.outputs.categoryId);
+  nodeAssert.equal(worked.categoryLabel, WORKED_EXAMPLE.outputs.categoryLabel);
+  nodeAssert.equal(worked.readingLabel, WORKED_EXAMPLE.outputs.readingLabel);
 }
 
 console.log('blood-pressure calculation.test.ts: ok');

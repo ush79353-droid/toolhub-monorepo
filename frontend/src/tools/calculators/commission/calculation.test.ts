@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateCommissionInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Screenshot default: $200,000 × 3% → $6,000
 {
@@ -146,6 +147,15 @@ import { validateCommissionInput } from './validation';
   });
   assert.equal(validation.isValid, false);
   assert.ok(validation.errors.commissionRate);
+}
+
+{
+  const example = solveCommission(
+    WORKED_EXAMPLE.inputs.salesPrice,
+    WORKED_EXAMPLE.inputs.commissionRate,
+  );
+  assert.equal(example, WORKED_EXAMPLE.outputs.commission);
+  assert.equal(formatCommissionUsd(example!), WORKED_EXAMPLE.outputs.display);
 }
 
 console.log('commission calculation.test.ts: ok');

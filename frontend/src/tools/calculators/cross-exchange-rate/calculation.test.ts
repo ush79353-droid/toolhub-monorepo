@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createExampleInput, type CrossExchangeRateInput } from './types';
 import { validateCrossExchangeRateInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(
   patch: Partial<CrossExchangeRateInput> = {},
@@ -102,3 +103,23 @@ describe('cross rate formula', () => {
     assert.equal(formatRate(1.1363636363636365).startsWith('1.13636'), true);
   });
 });
+
+const worked = calculateCrossExchangeRate({
+  rateAC: WORKED_EXAMPLE.inputs.rateAC,
+  rateCA: '',
+  rateBC: WORKED_EXAMPLE.inputs.rateBC,
+  rateCB: '',
+});
+assert.ok(worked);
+assert.ok(Math.abs(worked.rateAC - WORKED_EXAMPLE.outputs.rateAC) < 1e-6);
+assert.ok(Math.abs(worked.rateCA - WORKED_EXAMPLE.outputs.rateCA) < 1e-6);
+assert.ok(Math.abs(worked.rateBC - WORKED_EXAMPLE.outputs.rateBC) < 1e-6);
+assert.ok(Math.abs(worked.rateCB - WORKED_EXAMPLE.outputs.rateCB) < 1e-6);
+assert.ok(Math.abs(worked.crossAB - WORKED_EXAMPLE.outputs.crossAB) < 1e-6);
+assert.ok(Math.abs(worked.crossBA - WORKED_EXAMPLE.outputs.crossBA) < 1e-6);
+assert.equal(worked.formattedAB, WORKED_EXAMPLE.outputs.formattedAB);
+assert.equal(worked.formattedBA, WORKED_EXAMPLE.outputs.formattedBA);
+assert.equal(worked.pairASource, WORKED_EXAMPLE.outputs.pairASource);
+assert.equal(worked.pairBSource, WORKED_EXAMPLE.outputs.pairBSource);
+
+console.log('cross-exchange-rate/calculation.test.ts: ok');

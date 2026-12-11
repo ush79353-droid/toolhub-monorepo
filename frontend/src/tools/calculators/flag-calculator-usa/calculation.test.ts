@@ -17,6 +17,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateFlag, reexpressInputUnit, syncPairedDraft } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('flag-calculator-usa', () => {
   it('official 10:19 length from width', () => {
@@ -142,3 +143,19 @@ describe('flag-calculator-usa', () => {
     assert.equal(calculateUnionLength(19), 7.6);
   });
 });
+
+const worked = calculateFlagDimensions(
+  WORKED_EXAMPLE.inputs.width,
+  WORKED_EXAMPLE.inputs.length,
+  WORKED_EXAMPLE.inputs.unit
+);
+assert.ok(Math.abs(worked.stripeHeight - WORKED_EXAMPLE.outputs.stripeHeight) < 1e-6);
+assert.ok(Math.abs(worked.unionHeight - WORKED_EXAMPLE.outputs.unionHeight) < 1e-6);
+assert.ok(Math.abs(worked.unionLength - WORKED_EXAMPLE.outputs.unionLength) < 1e-6);
+assert.ok(Math.abs(worked.starDiameter - WORKED_EXAMPLE.outputs.starDiameter) < 1e-6);
+assert.ok(Math.abs(worked.starRowGap - WORKED_EXAMPLE.outputs.starRowGap) < 1e-6);
+assert.ok(Math.abs(worked.starColGap - WORKED_EXAMPLE.outputs.starColGap) < 1e-6);
+assert.ok(Math.abs(worked.aspectRatio - WORKED_EXAMPLE.outputs.aspectRatio) < 1e-6);
+assert.equal(worked.officialRatio, WORKED_EXAMPLE.outputs.officialRatio);
+assert.equal(worked.ratioMatchesOfficial, WORKED_EXAMPLE.outputs.ratioMatchesOfficial);
+assert.equal(worked.proportionCoefficient, WORKED_EXAMPLE.outputs.proportionCoefficient);

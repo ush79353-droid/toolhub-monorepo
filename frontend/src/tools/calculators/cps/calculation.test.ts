@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { allFromCps, formatCps, fromCps, shareResultText, toCps } from './calculation';
 import { cpsFromUnit, parseCpsInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, tol = 1e-12) {
   assert.ok(
@@ -66,6 +67,19 @@ assert.equal(parseCpsInput('1e3').value, 1000);
   assert.match(share, /Cycles per second: 1 cps/);
   assert.match(share, /Revolutions per minute: 60 RPM/);
   assert.match(share, /Hertz: 1 Hz/);
+}
+
+{
+  const a = allFromCps(WORKED_EXAMPLE.inputs.cps);
+  assert.equal(a.cps, WORKED_EXAMPLE.outputs.cps);
+  assert.equal(a.cpm, WORKED_EXAMPLE.outputs.cpm);
+  assert.equal(a.rpm, WORKED_EXAMPLE.outputs.rpm);
+  assert.equal(a.hz, WORKED_EXAMPLE.outputs.hz);
+  assert.ok(Math.abs(a.khz - WORKED_EXAMPLE.outputs.khz) < 1e-6);
+  assert.ok(Math.abs(a.mhz - WORKED_EXAMPLE.outputs.mhz) < 1e-6);
+  assert.ok(Math.abs(a.ghz - WORKED_EXAMPLE.outputs.ghz) < 1e-6);
+  assert.equal(a.degPerSec, WORKED_EXAMPLE.outputs.degPerSec);
+  assert.ok(Math.abs(a.radPerSec - WORKED_EXAMPLE.outputs.radPerSec) < 1e-6);
 }
 
 console.log('cps calculation.test.ts: ok');

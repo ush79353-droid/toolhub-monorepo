@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { formatRgbTuple, hexToRgb, rgbToHex } from './calculation';
 import { parseHexField, parseRgbFields } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.deepEqual(hexToRgb('#FF0000'), { r: 255, g: 0, b: 0 });
 assert.deepEqual(hexToRgb('#FFFFFF'), { r: 255, g: 255, b: 255 });
@@ -42,6 +43,14 @@ assert.equal(formatRgbTuple({ r: 255, g: 131, b: 0 }), '(255, 131, 0)');
   const ok = parseRgbFields({ r: '255', g: '131', b: '0' });
   assert.equal(ok.ok, true);
   if (ok.ok) assert.equal(ok.hex, '#FF8300');
+}
+
+{
+  const example = hexToRgb(WORKED_EXAMPLE.inputs.hex);
+  assert.equal(example.r, WORKED_EXAMPLE.outputs.r);
+  assert.equal(example.g, WORKED_EXAMPLE.outputs.g);
+  assert.equal(example.b, WORKED_EXAMPLE.outputs.b);
+  assert.equal(formatRgbTuple(example), WORKED_EXAMPLE.outputs.display);
 }
 
 console.log('hex-to-rgb calculation.test.ts: ok');

@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateCostOfDoingBusiness } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Reference: 1,200,000 / 240 → 5,000
 {
@@ -78,6 +79,17 @@ import { validateCostOfDoingBusiness } from './validation';
   assert.match(summary, /Total annual cost: PKR/);
   assert.match(summary, /240 days/);
   assert.match(summary, /per billable day/);
+}
+
+{
+  const result = calculateCostOfDoingBusiness({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(result);
+  assert.equal(
+    result.costPerBillableDay,
+    WORKED_EXAMPLE.outputs.costPerBillableDay
+  );
+  assert.equal(result.costDisplay, WORKED_EXAMPLE.outputs.costDisplay);
+  assert.equal(result.shareCost, WORKED_EXAMPLE.outputs.shareCost);
 }
 
 console.log('cost-of-doing-business calculation.test.ts: ok');

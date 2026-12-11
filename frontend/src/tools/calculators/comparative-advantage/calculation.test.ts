@@ -13,6 +13,7 @@ import {
   createExampleInput,
 } from './types';
 import { validateComparativeAdvantageInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('opportunity costs', () => {
   it('X: 80/100=0.8 and 100/80=1.25', () => {
@@ -136,3 +137,14 @@ describe('validateComparativeAdvantageInput', () => {
     assert.equal(validateComparativeAdvantageInput(input).isValid, false);
   });
 });
+
+{
+  const example = opportunityCostOfA(
+    WORKED_EXAMPLE.inputs.outputA,
+    WORKED_EXAMPLE.inputs.outputB,
+  );
+  assert.ok(example != null);
+  assert.ok(
+    Math.abs(example! - WORKED_EXAMPLE.outputs.opportunityCostOfA) < 1e-6,
+  );
+}

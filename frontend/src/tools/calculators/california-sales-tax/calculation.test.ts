@@ -6,6 +6,7 @@ import {
   isValidCaliforniaZip,
   roundMoney,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(isValidCaliforniaZip('95814'), true);
 assert.equal(isValidCaliforniaZip('90001'), true);
@@ -78,6 +79,28 @@ assert.equal(
   assert.equal(u.kind, 'unavailable');
   assert.equal(u.candidates.length, 2);
   assert.equal(u.formattedPurchaseAmount, '50.00');
+}
+
+{
+  const we = WORKED_EXAMPLE;
+  const actual = applyCaliforniaSalesTaxRate(we.inputs.purchaseAmount, we.inputs.rateFraction, {
+    streetAddress: we.inputs.streetAddress,
+    city: we.inputs.city,
+    zipCode: we.inputs.zipCode,
+    jurisdiction: we.inputs.jurisdiction,
+    county: we.inputs.county,
+    tac: we.inputs.tac,
+    formattedAddress: we.inputs.formattedAddress,
+    lookedUpAt: we.inputs.lookedUpAt,
+  });
+  assert.ok(actual);
+  assert.equal(actual.kind, we.outputs.kind);
+  assert.ok(Math.abs(actual.taxRatePercent - we.outputs.taxRatePercent) < 1e-6);
+  assert.ok(Math.abs(actual.salesTax - we.outputs.salesTax) < 1e-6);
+  assert.ok(Math.abs(actual.totalAmount - we.outputs.totalAmount) < 1e-6);
+  assert.equal(actual.formattedTaxRatePercent, we.outputs.formattedTaxRatePercent);
+  assert.equal(actual.formattedSalesTax, we.outputs.formattedSalesTax);
+  assert.equal(actual.formattedTotalAmount, we.outputs.formattedTotalAmount);
 }
 
 console.log('california-sales-tax calculation.test.ts: all assertions passed');

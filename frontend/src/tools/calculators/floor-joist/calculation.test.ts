@@ -6,6 +6,7 @@ import {
   joistQuantity,
   resolveEPsi,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Floor joist', () => {
   it('Omni FAQ: 120 in @ 16 in OC, 1.5 in thick → 9 joists', () => {
@@ -54,3 +55,12 @@ describe('Floor joist', () => {
     assert.ok(stiff.maxSpanFt > 10 && stiff.maxSpanFt < 13);
   });
 });
+
+{
+  const worked = calculateFloorJoistCost({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(worked.joistQty, WORKED_EXAMPLE.outputs.joistQty);
+  assert.equal(worked.endJoistQty, WORKED_EXAMPLE.outputs.endJoistQty);
+  assert.equal(worked.purchaseJoists, WORKED_EXAMPLE.outputs.purchaseJoists);
+  assert.equal(worked.purchaseEnds, WORKED_EXAMPLE.outputs.purchaseEnds);
+  assert.equal(worked.totalCost, WORKED_EXAMPLE.outputs.totalCost);
+}

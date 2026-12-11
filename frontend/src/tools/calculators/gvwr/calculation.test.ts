@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createCapacityExample, createEmptyInput } from './types';
 import { validateGvwrInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('GVWR Calculator engine', () => {
   it('1000 + 500 → 1500 kg GVW', () => {
@@ -124,3 +125,14 @@ describe('GVWR Calculator engine', () => {
     assert.equal(r.isOverloaded, true);
   });
 });
+
+{
+  const example = calculateGvwrFromInput({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example.mode, WORKED_EXAMPLE.outputs.mode);
+  assert.equal(
+    example.grossVehicleWeightKg,
+    WORKED_EXAMPLE.outputs.grossVehicleWeightKg,
+  );
+  assert.equal(example.formattedGvw, WORKED_EXAMPLE.outputs.formattedGvw);
+}

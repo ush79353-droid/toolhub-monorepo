@@ -9,6 +9,7 @@ import {
 import { CHORD_TYPES } from './chord-types';
 import { createEmptyInput, type ChordTypeId, type RootNoteId } from './types';
 import { evaluateChord } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function notes(root: RootNoteId, type: ChordTypeId): string[] {
   return buildChordTones(root, type).map((t) => t.note);
@@ -152,3 +153,18 @@ describe('evaluateChord / key membership', () => {
     );
   });
 });
+
+{
+  const result = calculateChord(WORKED_EXAMPLE.inputs);
+  assert.equal(result.chordName, WORKED_EXAMPLE.outputs.chordName);
+  assert.equal(result.rootLabel, WORKED_EXAMPLE.outputs.rootLabel);
+  assert.equal(result.typeLabel, WORKED_EXAMPLE.outputs.typeLabel);
+  assert.deepEqual(result.notes, [...WORKED_EXAMPLE.outputs.notes]);
+  assert.equal(result.notesJoined, WORKED_EXAMPLE.outputs.notesJoined);
+  assert.equal(result.formula, WORKED_EXAMPLE.outputs.formula);
+  assert.deepEqual(result.intervals, [...WORKED_EXAMPLE.outputs.intervals]);
+  assert.equal(result.intervalsJoined, WORKED_EXAMPLE.outputs.intervalsJoined);
+  assert.deepEqual(result.pitchClasses, [...WORKED_EXAMPLE.outputs.pitchClasses]);
+  assert.equal(result.inSelectedKey, WORKED_EXAMPLE.outputs.inSelectedKey);
+  assert.equal(result.keyLabel, WORKED_EXAMPLE.outputs.keyLabel);
+}

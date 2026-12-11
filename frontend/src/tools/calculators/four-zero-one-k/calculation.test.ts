@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateFourZeroOneK, periodRate, periodsPerYear } from './calculation';
 import type { FourZeroOneKInput, FourZeroOneKResult } from './types';
 import { validateFourZeroOneK } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(overrides: Partial<FourZeroOneKInput> = {}): FourZeroOneKInput {
   return {
@@ -316,6 +317,34 @@ function reconciled(input: FourZeroOneKInput, result: FourZeroOneKResult): void 
   assert.equal(ok.isValid, true);
   const progress = must(base({ targetBalance: 14_400, mode: 'balance' }));
   assert.equal(progress.fundingProgress, 0.5);
+}
+
+{
+  const example = calculateFourZeroOneK({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example.finalBalance, WORKED_EXAMPLE.outputs.finalBalance);
+  assert.equal(
+    example.employeeContributions,
+    WORKED_EXAMPLE.outputs.employeeContributions,
+  );
+  assert.equal(
+    example.employerContributions,
+    WORKED_EXAMPLE.outputs.employerContributions,
+  );
+  assert.equal(
+    example.firstYearEmployeeContribution,
+    WORKED_EXAMPLE.outputs.firstYearEmployeeContribution,
+  );
+  assert.equal(
+    example.firstYearEmployerContribution,
+    WORKED_EXAMPLE.outputs.firstYearEmployerContribution,
+  );
+  assert.equal(
+    example.investmentGrowth,
+    WORKED_EXAMPLE.outputs.investmentGrowth,
+  );
+  assert.equal(example.fees, WORKED_EXAMPLE.outputs.fees);
+  assert.equal(example.years, WORKED_EXAMPLE.outputs.years);
 }
 
 console.log('four-zero-one-k calculation tests passed');

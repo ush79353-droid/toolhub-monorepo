@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { buildBidensVaccinePlanNoticeSummary, formatResultSummary } from './calculation';
 import { ARCHIVE_NOTICE, createDefaultInput } from './types';
 import { validateBidensVaccinePlanInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   assert.match(
@@ -38,6 +39,18 @@ import { validateBidensVaccinePlanInput } from './validation';
   assert.ok(withUrl.endsWith('https://example.com/tools/bidens-vaccine-plan'));
   assert.match(withUrl, /Inputs: None/i);
   assert.match(withUrl, /Live outputs: None/i);
+}
+
+{
+  assert.equal(ARCHIVE_NOTICE, WORKED_EXAMPLE.outputs.archiveNotice);
+  const summary = buildBidensVaccinePlanNoticeSummary(
+    WORKED_EXAMPLE.inputs.toolTitle,
+  );
+  assert.match(summary, /70%/);
+  assert.match(summary, /100 million/i);
+  assert.equal(WORKED_EXAMPLE.outputs.summaryIncludes70Percent, true);
+  assert.equal(WORKED_EXAMPLE.outputs.summaryIncludes100Million, true);
+  assert.ok(summary.includes(WORKED_EXAMPLE.outputs.archiveNotice));
 }
 
 console.log('bidens-vaccine-plan calculation.test.ts: ok');

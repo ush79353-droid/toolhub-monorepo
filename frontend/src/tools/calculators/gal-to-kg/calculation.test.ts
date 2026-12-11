@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { LITERS_PER_UK_GALLON, LITERS_PER_US_GALLON } from './types';
 import { parseOptionalNumber, validateGalToKg } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -70,5 +71,15 @@ assert.ok(
     otherMassUnit: 'metricTon',
   }).isValid,
 );
+
+{
+  const example = calculateGalToKg(WORKED_EXAMPLE.inputs);
+  assert.equal(example.materialName, WORKED_EXAMPLE.outputs.materialName);
+  assert.ok(Math.abs(example.kg - WORKED_EXAMPLE.outputs.kg) < 1e-6);
+  assert.ok(Math.abs(example.otherMass - WORKED_EXAMPLE.outputs.otherMass) < 1e-6);
+  assert.ok(Math.abs(example.densityKgPerL - WORKED_EXAMPLE.outputs.densityKgPerL) < 1e-6);
+  assert.equal(example.gallons, WORKED_EXAMPLE.outputs.gallons);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('gal-to-kg calculation.test.ts: ok');

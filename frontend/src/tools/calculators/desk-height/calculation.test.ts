@@ -19,6 +19,7 @@ import {
 } from './calculation';
 import { evaluateDeskHeight, validateDeskHeightInputs } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(a: number, b: number, eps = 1e-6): void {
   assert.ok(Math.abs(a - b) <= eps, `${a} ≉ ${b}`);
@@ -168,6 +169,17 @@ nearly(deskFromElbow(108, 2), 106);
   assert.ok(result);
   nearly(result!.desk.mid, roundCm(estimateElbowFloor(170, 'sitting') - 2, 1));
   nearly(result!.chair!.mid, roundCm(estimateChairSeat(170), 1));
+}
+
+{
+  const worked = computeDeskHeight({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(worked.chair);
+  assert.ok(Math.abs(worked.chair!.mid - WORKED_EXAMPLE.outputs.chairMid) < 1e-6);
+  assert.ok(Math.abs(worked.desk.mid - WORKED_EXAMPLE.outputs.deskMid) < 1e-6);
+  assert.ok(Math.abs(worked.monitorTop.mid - WORKED_EXAMPLE.outputs.monitorTopMid) < 1e-6);
+  assert.ok(Math.abs(worked.elbowFloor.mid - WORKED_EXAMPLE.outputs.elbowFloorMid) < 1e-6);
+  assert.ok(Math.abs(worked.eyeFloor.mid - WORKED_EXAMPLE.outputs.eyeFloorMid) < 1e-6);
+  assert.equal(worked.explanation, WORKED_EXAMPLE.outputs.explanation);
 }
 
 console.log('desk-height calculation.test.ts: ok');

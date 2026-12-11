@@ -26,6 +26,7 @@ import {
   removeCourse,
   resetCalculator,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const emptyCustom = createDefaultCustomScale();
 const defaultBonuses = createDefaultBonuses();
@@ -228,6 +229,22 @@ const defaultBonuses = createDefaultBonuses();
   assert.equal(result!.unweightedGpa, 4);
   assert.equal(result!.primaryGpa, 4);
   assert.equal(result!.breakdown[0]!.bonus, 0);
+}
+
+{
+  const worked = buildHsGpaResult({
+    method: WORKED_EXAMPLE.inputs.method,
+    scale: WORKED_EXAMPLE.inputs.scale,
+    bonuses: defaultBonuses,
+    customScale: emptyCustom,
+    courses: WORKED_EXAMPLE.inputs.courses.map((c) =>
+      createCourseRow(c.grade, c.grade, c.credits, c.type),
+    ),
+  });
+  assert.ok(worked);
+  assert.equal(worked!.unweightedGpa, WORKED_EXAMPLE.outputs.unweightedGpa);
+  assert.equal(formatGPAResult(worked!.unweightedGpa), WORKED_EXAMPLE.outputs.display);
+  assert.equal(worked!.showsWeighted, WORKED_EXAMPLE.outputs.showsWeighted);
 }
 
 console.log('high-school-gpa calculation.test.ts: all fixtures passed');

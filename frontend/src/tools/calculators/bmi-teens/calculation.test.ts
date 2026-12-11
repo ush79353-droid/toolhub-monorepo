@@ -2,6 +2,7 @@
  * Assert self-check for BMI Calculator for Teens.
  * Run: npx tsx src/tools/calculators/bmi-teens/calculation.test.ts
  */
+import nodeAssert from 'node:assert/strict';
 import {
   ageYearsToAgemos,
   bmiToZScore,
@@ -17,6 +18,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
 import { validateBmiTeensInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -131,5 +133,25 @@ assert(share.includes('bmi-calculator-for-teens'), 'share has URL');
 // Blank defaults
 const blank = validateBmiTeensInput(createDefaultInput());
 assert(!blank.isValid, 'blank invalid');
+
+{
+  const worked = calculateBmiTeens({ ...WORKED_EXAMPLE.inputs });
+  nodeAssert.ok(worked);
+  nodeAssert.ok(Math.abs(worked.bmi - WORKED_EXAMPLE.outputs.bmi) < 1e-6);
+  nodeAssert.ok(Math.abs(worked.bmiPrime - WORKED_EXAMPLE.outputs.bmiPrime) < 1e-6);
+  nodeAssert.equal(worked.formattedBmi, WORKED_EXAMPLE.outputs.formattedBmi);
+  nodeAssert.equal(worked.formattedBmiPrime, WORKED_EXAMPLE.outputs.formattedBmiPrime);
+  nodeAssert.ok(
+    Math.abs((worked.percentile ?? NaN) - WORKED_EXAMPLE.outputs.percentile) < 1e-6,
+  );
+  nodeAssert.ok(Math.abs((worked.zScore ?? NaN) - WORKED_EXAMPLE.outputs.zScore) < 1e-6);
+  nodeAssert.equal(worked.formattedPercentile, WORKED_EXAMPLE.outputs.formattedPercentile);
+  nodeAssert.equal(worked.category?.id, WORKED_EXAMPLE.outputs.categoryId);
+  nodeAssert.equal(worked.category?.label, WORKED_EXAMPLE.outputs.categoryLabel);
+  nodeAssert.equal(
+    worked.interpretationStatus,
+    WORKED_EXAMPLE.outputs.interpretationStatus,
+  );
+}
 
 console.log('bmi-teens calculation.test.ts: ok');

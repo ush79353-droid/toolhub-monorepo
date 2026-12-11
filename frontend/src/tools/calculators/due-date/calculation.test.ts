@@ -6,10 +6,12 @@
 import {
   dueDateFromConception,
   dueDateFromLmp,
+  formatDueDateDisplay,
   lmpGestationDays,
 } from './calculation';
 import { validateDueDateInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -63,6 +65,23 @@ assert(
   input.lmpDate = '2024-13-40';
   const v = validateDueDateInput(input);
   assert(!v.isValid, 'invalid date rejected');
+}
+
+{
+  const due = dueDateFromLmp(
+    WORKED_EXAMPLE.inputs.lmpDate,
+    WORKED_EXAMPLE.inputs.cycleDays,
+  );
+  assert(due === WORKED_EXAMPLE.outputs.dueDateIso, 'worked example due date');
+  assert(
+    lmpGestationDays(WORKED_EXAMPLE.inputs.cycleDays) ===
+      WORKED_EXAMPLE.outputs.gestationDays,
+    'worked example gestation days',
+  );
+  assert(
+    formatDueDateDisplay(due!) === WORKED_EXAMPLE.outputs.formattedDueDate,
+    'worked example formatted date',
+  );
 }
 
 console.log('due-date calculation.test.ts: ok');

@@ -6,6 +6,7 @@ import {
   WHO_BMI_LMS_BOYS,
   WHO_BMI_LMS_GIRLS,
 } from './datasets';
+import nodeAssert from 'node:assert/strict';
 import {
   calculateBmiPercentile,
   computeBmiFromAnthropometry,
@@ -14,6 +15,7 @@ import {
   whoAdjustedZScore,
   zToPercentile,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -81,5 +83,23 @@ assert(zToPercentile(10) > 99.9, 'far right');
 // Girl table distinct
 const girl24 = lookupLms(24, 'girl');
 assert(!approx(girl24.M, boy24.M, 1e-6), 'sex-specific M');
+
+{
+  const worked = calculateBmiPercentile({ ...WORKED_EXAMPLE.inputs });
+  nodeAssert.ok(Math.abs(worked.bmi - WORKED_EXAMPLE.outputs.bmi) < 1e-6);
+  nodeAssert.ok(Math.abs(worked.zScore - WORKED_EXAMPLE.outputs.zScore) < 1e-6);
+  nodeAssert.ok(
+    Math.abs(worked.percentile - WORKED_EXAMPLE.outputs.percentile) < 1e-6,
+  );
+  nodeAssert.ok(
+    Math.abs(worked.medianBmi - WORKED_EXAMPLE.outputs.medianBmi) < 1e-6,
+  );
+  nodeAssert.equal(worked.formattedBmi, WORKED_EXAMPLE.outputs.formattedBmi);
+  nodeAssert.equal(worked.formattedZScore, WORKED_EXAMPLE.outputs.formattedZScore);
+  nodeAssert.equal(
+    worked.formattedPercentile,
+    WORKED_EXAMPLE.outputs.formattedPercentile,
+  );
+}
 
 console.log('bmi-percentile calculation.test.ts: ok');

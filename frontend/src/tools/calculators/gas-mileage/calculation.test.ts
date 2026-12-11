@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { evaluateGasMileage } from './validation';
 import { createBlankInput, createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(a: number, b: number, eps = 1e-6) {
   assert.ok(Math.abs(a - b) <= eps, `${a} ≈ ${b}`);
@@ -126,6 +127,29 @@ function nearly(a: number, b: number, eps = 1e-6) {
   assert.equal(metric.fuelUnit, 'L');
   nearly(Number(metric.currentOdometer), convertDistance(12000, 'mi', 'km'), 1e-3);
   nearly(Number(metric.fuelAdded), convertFuelVolume(10, 'us_gal', 'L'), 1e-3);
+}
+
+{
+  const example = calculateGasMileage({
+    tab: WORKED_EXAMPLE.inputs.tab,
+    currentOdometer: WORKED_EXAMPLE.inputs.currentOdometer,
+    previousOdometer: WORKED_EXAMPLE.inputs.previousOdometer,
+    distanceUnit: WORKED_EXAMPLE.inputs.distanceUnit,
+    fuelAdded: WORKED_EXAMPLE.inputs.fuelAdded,
+    fuelUnit: WORKED_EXAMPLE.inputs.fuelUnit,
+    fuelPrice: WORKED_EXAMPLE.inputs.fuelPrice,
+  });
+  assert.equal(example.distance, WORKED_EXAMPLE.outputs.distance);
+  assert.ok(
+    Math.abs(example.litersPer100Km - WORKED_EXAMPLE.outputs.litersPer100Km) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(example.primaryValue - WORKED_EXAMPLE.outputs.primaryValue) < 1e-6,
+  );
+  assert.equal(example.primaryUnit, WORKED_EXAMPLE.outputs.primaryUnit);
+  assert.equal(example.fuelCost, WORKED_EXAMPLE.outputs.fuelCost);
+  assert.equal(example.summaryText, WORKED_EXAMPLE.outputs.summaryText);
 }
 
 console.log('gas-mileage calculation.test.ts: ok');

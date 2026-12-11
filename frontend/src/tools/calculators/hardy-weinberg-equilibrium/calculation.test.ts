@@ -4,6 +4,7 @@ import {
   calculateHardyWeinberg,
   genotypeFrequencies,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('hardy-weinberg-equilibrium', () => {
   it('2-allele genotypes', () => {
@@ -25,3 +26,14 @@ describe('hardy-weinberg-equilibrium', () => {
     assert.ok(Math.abs(r.carrierFrequency - 2 * 0.99 * 0.01) < 1e-9);
   });
 });
+
+{
+  const r = calculateHardyWeinberg({
+    mode: WORKED_EXAMPLE.inputs.mode,
+    alleleCount: WORKED_EXAMPLE.inputs.alleleCount,
+    frequencies: [...WORKED_EXAMPLE.inputs.frequencies],
+  });
+  assert.equal(r.genotypes.find((x) => x.label === 'pp')?.frequency, WORKED_EXAMPLE.outputs.pp);
+  assert.equal(r.genotypes.find((x) => x.label === 'pq')?.frequency, WORKED_EXAMPLE.outputs.pq);
+  assert.equal(r.genotypes.find((x) => x.label === 'qq')?.frequency, WORKED_EXAMPLE.outputs.qq);
+}

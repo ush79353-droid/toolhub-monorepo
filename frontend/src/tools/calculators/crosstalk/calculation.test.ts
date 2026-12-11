@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { evaluateCrosstalk } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('geometry K', () => {
   it('microstrip s=h → K_geom = 0.5', () => {
@@ -128,3 +129,19 @@ describe('evaluateCrosstalk', () => {
     assert.equal(result!.conductorType, 'microstrip');
   });
 });
+
+{
+  const we = WORKED_EXAMPLE;
+  const r = generateCrosstalkResult({ ...we.inputs });
+  assert.ok(
+    Math.abs(r.couplingCoefficient - we.outputs.couplingCoefficient) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(r.coupledVoltageV - we.outputs.coupledVoltageV) < 1e-6,
+  );
+  assert.ok(Math.abs(r.geometryK - we.outputs.geometryK) < 1e-6);
+  assert.ok(Math.abs(r.lengthFactor - we.outputs.lengthFactor) < 1e-6);
+  assert.equal(r.saturated, we.outputs.saturated);
+  assert.equal(r.displayK, we.outputs.displayK);
+  assert.equal(r.displayVc, we.outputs.displayVc);
+}

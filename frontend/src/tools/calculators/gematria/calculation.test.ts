@@ -7,6 +7,7 @@ import {
   JEWISH_ENGLISH_GEMATRIA,
   SIMPLE_GEMATRIA,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Simple
 {
@@ -99,6 +100,16 @@ import {
   assert.equal(result.countedCount, 0);
   assert.equal(result.total, 0);
   assert.ok(result.ignored.length > 0);
+}
+
+{
+  const result = calculateGematria(
+    WORKED_EXAMPLE.inputs.text,
+    WORKED_EXAMPLE.inputs.system
+  );
+  assert.equal(result.system, WORKED_EXAMPLE.outputs.system);
+  assert.equal(result.total, WORKED_EXAMPLE.outputs.total);
+  assert.equal(result.countedCount, WORKED_EXAMPLE.outputs.countedCount);
 }
 
 console.log('gematria calculation.test.ts: ok');

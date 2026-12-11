@@ -164,3 +164,18 @@ describe('Compression Ratio Calculator engine', () => {
     assert.ok(validateCompressionInputs(input).errors.rodLength);
   });
 });
+
+import { WORKED_EXAMPLE } from './worked-example';
+
+{
+  const r = calculateCompressionFromInput({
+    ...createExampleKnownVolumes(),
+    ...WORKED_EXAMPLE.inputs,
+  });
+  assert.ok(r);
+  assert.equal(r.sweptVolumePerCylinderCc, WORKED_EXAMPLE.outputs.sweptVolumePerCylinderCc);
+  assert.equal(r.clearanceVolumeCc, WORKED_EXAMPLE.outputs.clearanceVolumeCc);
+  assert.equal(r.volumeAtBDCCc, WORKED_EXAMPLE.outputs.volumeAtBDCCc);
+  assert.equal(r.staticCompressionRatio, WORKED_EXAMPLE.outputs.staticCompressionRatio);
+  assert.equal(r.formattedPrimary, WORKED_EXAMPLE.outputs.formattedPrimary);
+}

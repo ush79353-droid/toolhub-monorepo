@@ -8,6 +8,7 @@ import {
   flowRateGttsPerMin,
 } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base() {
   return createDefaultInput();
@@ -81,6 +82,19 @@ function base() {
   };
   const { result } = calculateDripRate(input);
   assert.equal(result.dripRateMlPerH, null);
+}
+
+{
+  const { result } = calculateDripRate(WORKED_EXAMPLE.inputs);
+  assert.equal(result.dripRateMlPerH, WORKED_EXAMPLE.outputs.dripRateMlPerH);
+  assert.equal(result.flowRateGttsPerMin, WORKED_EXAMPLE.outputs.flowRateGttsPerMin);
+  assert.equal(result.concentrationMgPerL, WORKED_EXAMPLE.outputs.concentrationMgPerL);
+  assert.ok(
+    Math.abs((result.bagDurationH ?? 0) - WORKED_EXAMPLE.outputs.bagDurationH) < 1e-6,
+  );
+  assert.equal(result.formattedDripRate, WORKED_EXAMPLE.outputs.formattedDripRate);
+  assert.equal(result.formattedFlowRate, WORKED_EXAMPLE.outputs.formattedFlowRate);
+  assert.equal(result.formattedBagDuration, WORKED_EXAMPLE.outputs.formattedBagDuration);
 }
 
 console.log('drip-rate calculation.test.ts: ok');

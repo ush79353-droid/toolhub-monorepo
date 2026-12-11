@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateBirthYear } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('birth-year', () => {
   it('age 52 before birthday → 1973 (ref 2026)', () => {
@@ -141,6 +142,30 @@ describe('birth-year', () => {
     assert.equal(
       calculateBirthYearFromCompletedAge(2023, 52, 'before-birthday'),
       1970
+    );
+  });
+
+  it('worked example matches engine', () => {
+    const example = calculateBirthYear(
+      WORKED_EXAMPLE.inputs.referenceIso,
+      WORKED_EXAMPLE.inputs.age,
+      WORKED_EXAMPLE.inputs.ageUnit,
+      WORKED_EXAMPLE.inputs.birthdayRelation,
+    );
+    assert.equal(example.birthYear, WORKED_EXAMPLE.outputs.birthYear);
+    assert.equal(example.referenceYear, WORKED_EXAMPLE.outputs.referenceYear);
+    assert.equal(example.referenceDateIso, WORKED_EXAMPLE.outputs.referenceDateIso);
+    assert.equal(example.referenceDateLabel, WORKED_EXAMPLE.outputs.referenceDateLabel);
+    assert.equal(example.ageValue, WORKED_EXAMPLE.outputs.ageValue);
+    assert.equal(example.ageUnit, WORKED_EXAMPLE.outputs.ageUnit);
+    assert.equal(example.ageLabel, WORKED_EXAMPLE.outputs.ageLabel);
+    assert.equal(example.birthdayRelation, WORKED_EXAMPLE.outputs.birthdayRelation);
+    assert.equal(example.relationLabel, WORKED_EXAMPLE.outputs.relationLabel);
+    assert.equal(example.methodLabel, WORKED_EXAMPLE.outputs.methodLabel);
+    assert.equal(example.isApproximate, WORKED_EXAMPLE.outputs.isApproximate);
+    assert.equal(
+      example.estimatedBirthDateIso,
+      WORKED_EXAMPLE.outputs.estimatedBirthDateIso,
     );
   });
 });

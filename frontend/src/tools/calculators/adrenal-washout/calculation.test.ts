@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateAdrenalWashoutInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -68,6 +69,48 @@ function assert(cond: unknown, msg: string): asserts cond {
   });
   assert(v.errors.preContrastHuText, 'invalid pre HU');
   assert(v.result === null, 'no result on field error');
+}
+
+{
+  const example = calculateAdrenalWashout({
+    preContrastHuText: WORKED_EXAMPLE.inputs.preContrastHuText,
+    enhancedHuText: WORKED_EXAMPLE.inputs.enhancedHuText,
+    delayedHuText: WORKED_EXAMPLE.inputs.delayedHuText,
+  });
+  assert(
+    example.absoluteWashoutPercent !== null &&
+      Math.abs(
+        example.absoluteWashoutPercent -
+          WORKED_EXAMPLE.outputs.absoluteWashoutPercent,
+      ) < 1e-6,
+    'worked APW',
+  );
+  assert(
+    example.relativeWashoutPercent !== null &&
+      Math.abs(
+        example.relativeWashoutPercent -
+          WORKED_EXAMPLE.outputs.relativeWashoutPercent,
+      ) < 1e-6,
+    'worked RPW',
+  );
+  assert(
+    example.formattedAbsolute === WORKED_EXAMPLE.outputs.formattedAbsolute,
+    'fmt APW',
+  );
+  assert(
+    example.formattedRelative === WORKED_EXAMPLE.outputs.formattedRelative,
+    'fmt RPW',
+  );
+  assert(
+    example.absoluteSuggestsAdenoma ===
+      WORKED_EXAMPLE.outputs.absoluteSuggestsAdenoma,
+    'APW adenoma',
+  );
+  assert(
+    example.relativeSuggestsAdenoma ===
+      WORKED_EXAMPLE.outputs.relativeSuggestsAdenoma,
+    'RPW adenoma',
+  );
 }
 
 console.log('adrenal-washout calculation.test.ts: ok');

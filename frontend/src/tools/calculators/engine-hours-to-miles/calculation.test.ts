@@ -7,6 +7,7 @@ import {
   calculateEngineHoursFromInput,
   calculateMaintenanceEquivalentMiles,
   convertTime,
+  fmt,
   toMiles,
 } from './calculation';
 import {
@@ -15,6 +16,7 @@ import {
   createExampleStationary,
 } from './types';
 import { validateEngineHoursInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Engine Hours to Miles Converter engine', () => {
   it('1000 h · 30 mph → 30000 mi', () => {
@@ -92,5 +94,14 @@ describe('Engine Hours to Miles Converter engine', () => {
     const input = createExampleReverse();
     input.averageSpeed = '0';
     assert.ok(validateEngineHoursInputs(input).errors.averageSpeed);
+  });
+
+  it('WORKED_EXAMPLE locked to engine output', () => {
+    const miles = calculateDistanceFromEngineHours(
+      WORKED_EXAMPLE.inputs.hours,
+      WORKED_EXAMPLE.inputs.speedMph,
+    );
+    assert.equal(miles, WORKED_EXAMPLE.outputs.miles);
+    assert.equal(fmt(miles!, 0), WORKED_EXAMPLE.outputs.display);
   });
 });

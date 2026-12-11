@@ -10,6 +10,7 @@ import {
   parseDecimalString,
   trillionToBillion,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertPlain(value: ReturnType<typeof parseDecimalString>, expected: string): void {
   assert.ok(value);
@@ -105,5 +106,15 @@ assertPlain(parseDecimalString('2.5 × 10^12'), '2500000000000');
 
 assert.equal(parseDecimalString('abc'), null);
 assert.equal(parseDecimalString('1.2.3'), null);
+
+{
+  const billion = parseDecimalString(WORKED_EXAMPLE.inputs.billion)!;
+  const example = buildResult(absoluteFromBillion(billion));
+  assert.equal(example.billionDisplay, WORKED_EXAMPLE.outputs.billionDisplay);
+  assert.equal(example.trillionDisplay, WORKED_EXAMPLE.outputs.trillionDisplay);
+  assert.equal(example.absoluteGrouped, WORKED_EXAMPLE.outputs.absoluteGrouped);
+  assert.equal(example.scientificNotation, WORKED_EXAMPLE.outputs.scientificNotation);
+  assert.equal(example.scientificE, WORKED_EXAMPLE.outputs.scientificE);
+}
 
 console.log('billion-to-trillion calculation.test.ts: ok');

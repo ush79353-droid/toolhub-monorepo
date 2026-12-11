@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { validateAstAltInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('AST/ALT ratio calculation', () => {
   it('computes AST=ALT → 1', () => {
@@ -44,5 +45,20 @@ describe('AST/ALT validation', () => {
     const v = validateAstAltInput({ ast: '-1', alt: '-2', unit: 'U/L' });
     assert.ok(v.errors.ast);
     assert.ok(v.errors.alt);
+  });
+
+  it('locks WORKED_EXAMPLE', () => {
+    const example = calculateAstAltRatio({
+      ast: WORKED_EXAMPLE.inputs.ast,
+      alt: WORKED_EXAMPLE.inputs.alt,
+    });
+    assert.ok(example);
+    assert.ok(
+      Math.abs(example!.ratio - WORKED_EXAMPLE.outputs.ratio) < 1e-6,
+    );
+    assert.equal(
+      example!.formattedRatio,
+      WORKED_EXAMPLE.outputs.formattedRatio,
+    );
   });
 });

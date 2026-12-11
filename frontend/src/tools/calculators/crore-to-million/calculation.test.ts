@@ -11,6 +11,7 @@ import {
   millionToCrore,
   parseDecimalString,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertPlain(
   value: NonNullable<ReturnType<typeof parseDecimalString>>,
@@ -105,6 +106,19 @@ assert.equal(parseDecimalString('abc'), null);
   assert.ok(summary.startsWith('Crore to Million Converter | Omega Calculators'));
   assert.ok(summary.includes('Conversion: 1 crore = 10 million'));
   assert.equal(formatResultSummary('T', null, ''), '');
+}
+
+{
+  const worked = buildResult(
+    absoluteFromCrore(parseDecimalString(WORKED_EXAMPLE.inputs.crore)!),
+  );
+  assert.equal(worked.croreDisplay, WORKED_EXAMPLE.outputs.croreDisplay);
+  assert.equal(worked.millionDisplay, WORKED_EXAMPLE.outputs.millionDisplay);
+  assert.equal(
+    worked.absoluteInternational,
+    WORKED_EXAMPLE.outputs.absoluteInternational,
+  );
+  assert.equal(worked.absoluteIndian, WORKED_EXAMPLE.outputs.absoluteIndian);
 }
 
 console.log('crore-to-million calculation.test.ts: ok');

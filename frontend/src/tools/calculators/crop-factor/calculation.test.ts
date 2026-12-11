@@ -7,15 +7,18 @@ import assert from 'node:assert/strict';
 import {
   FULL_FRAME_DIAGONAL_MM,
   actualFocalFromEquivalent,
+  buildCropFactorResult,
   cropFactorFromDimensions,
   equivalentAperture,
   equivalentFocalLength,
+  formatCropFactor,
   horizontalCropFactor,
   sensorDiagonal,
   verticalCropFactor,
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluateCropFactor, validateCropFactorInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-3) {
   assert.ok(
@@ -102,6 +105,39 @@ function approx(actual: number, expected: number, eps = 1e-3) {
   assert.ok(result);
   approx(result!.cropFactor, 1.5, 0.05);
   approx(result!.equivalentFocalMm, 50 * result!.cropFactor, 1e-6);
+}
+
+{
+  const worked = buildCropFactorResult({
+    widthMm: WORKED_EXAMPLE.inputs.widthMm,
+    heightMm: WORKED_EXAMPLE.inputs.heightMm,
+    mode: WORKED_EXAMPLE.inputs.mode,
+    actualFocalMm: WORKED_EXAMPLE.inputs.actualFocalMm,
+    equivalentFocalMm: null,
+    aperture: WORKED_EXAMPLE.inputs.aperture,
+  });
+  assert.ok(
+    Math.abs(worked.diagonalMm - WORKED_EXAMPLE.outputs.diagonalMm) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(worked.cropFactor - WORKED_EXAMPLE.outputs.cropFactor) < 1e-6,
+  );
+  assert.equal(
+    formatCropFactor(worked.cropFactor),
+    WORKED_EXAMPLE.outputs.cropFactorDisplay,
+  );
+  assert.ok(
+    Math.abs(
+      worked.equivalentFocalMm - WORKED_EXAMPLE.outputs.equivalentFocalMm,
+    ) < 1e-6,
+  );
+  assert.ok(worked.equivalentAperture != null);
+  assert.ok(
+    Math.abs(
+      worked.equivalentAperture! - WORKED_EXAMPLE.outputs.equivalentAperture,
+    ) < 1e-6,
+  );
+  assert.equal(worked.explanation, WORKED_EXAMPLE.outputs.explanation);
 }
 
 console.log('crop-factor calculation.test.ts: ok');

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateGdu } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('gdu', () => {
   it('Omni Celsius day with defaults caps', () => {
@@ -38,4 +39,11 @@ describe('gdu', () => {
       }),
     );
   });
+});
+
+it('worked example matches engine', () => {
+  const r = calculateGdu(WORKED_EXAMPLE.inputs);
+  assert.equal(r.gdu, WORKED_EXAMPLE.outputs.gdu);
+  assert.equal(r.unit, WORKED_EXAMPLE.outputs.unit);
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
 });

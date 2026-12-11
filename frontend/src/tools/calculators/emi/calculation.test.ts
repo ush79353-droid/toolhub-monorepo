@@ -14,6 +14,7 @@ import {
   type EmiInput,
 } from './types';
 import { validateEmiInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number | null | undefined, expected: number, tol = 0.02) {
   assert.ok(actual != null, `expected ${expected}, got null`);
@@ -148,3 +149,13 @@ describe('EMI Calculator engine', () => {
     assert.equal(validateEmiInput(createDefaultInput()).result, null);
   });
 });
+
+{
+  const r = calculateEMI({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(r);
+  assert.ok(Math.abs(r.monthlyEMI - WORKED_EXAMPLE.outputs.monthlyEMI) < 1e-6);
+  assert.ok(Math.abs(r.totalInterest - WORKED_EXAMPLE.outputs.totalInterest) < 1e-6);
+  assert.ok(Math.abs(r.totalPayable - WORKED_EXAMPLE.outputs.totalPayable) < 1e-6);
+  assert.equal(r.principal, WORKED_EXAMPLE.outputs.principal);
+  assert.equal(r.totalPayments, WORKED_EXAMPLE.outputs.totalPayments);
+}

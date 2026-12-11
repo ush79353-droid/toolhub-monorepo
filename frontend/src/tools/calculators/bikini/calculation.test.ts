@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { validateBikiniInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, tol = 0.02) {
   assert.ok(
@@ -135,3 +136,27 @@ describe('Bikini Calculator engine', () => {
     assert.equal(sorted.length, base.recommendedTops.length);
   });
 });
+
+{
+  const example = calculateBikiniRecommendations({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.bodyShape, WORKED_EXAMPLE.outputs.bodyShape);
+  assert.equal(example.bodyShapeLabel, WORKED_EXAMPLE.outputs.bodyShapeLabel);
+  assert.ok(
+    Math.abs(
+      example.metrics.bustToHipRatio - WORKED_EXAMPLE.outputs.bustToHipRatio,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.metrics.waistToHipRatio - WORKED_EXAMPLE.outputs.waistToHipRatio,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.metrics.waistDefinitionCm -
+        WORKED_EXAMPLE.outputs.waistDefinitionCm,
+    ) < 1e-6,
+  );
+}
+
+console.log('bikini calculation.test.ts: ok');

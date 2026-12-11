@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { validateDressMeasurements } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, tol = 0.02) {
   assert.ok(
@@ -129,5 +130,22 @@ describe('Dress Size Calculator engine', () => {
       reg.hipsMatch,
     );
     assert.match(g, /Close fit/i);
+  });
+
+  it('locks WORKED_EXAMPLE to engine output', () => {
+    const r = calculateDressSizeResults({
+      bustCm: WORKED_EXAMPLE.inputs.bustCm,
+      waistCm: WORKED_EXAMPLE.inputs.waistCm,
+      hipsCm: WORKED_EXAMPLE.inputs.hipsCm,
+      fitPreference: WORKED_EXAMPLE.inputs.fitPreference,
+    });
+    assert.ok(r.recommended);
+    assert.equal(r.recommended!.usSize, WORKED_EXAMPLE.outputs.usSize);
+    assert.equal(r.recommended!.ukSize, WORKED_EXAMPLE.outputs.ukSize);
+    assert.equal(r.recommended!.euSize, WORKED_EXAMPLE.outputs.euSize);
+    assert.equal(
+      r.recommended!.internationalSize,
+      WORKED_EXAMPLE.outputs.internationalSize
+    );
   });
 });

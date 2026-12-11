@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { validateBladderVolumeInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('bladder-volume', () => {
   it('5×4×3 cm ellipsoid 0.81 → 48.6 mL', () => {
@@ -53,3 +54,16 @@ describe('bladder-volume', () => {
     assert.ok(errors.dim1);
   });
 });
+
+{
+  const ml = volumeMlFromCm(
+    WORKED_EXAMPLE.inputs.dim1Cm,
+    WORKED_EXAMPLE.inputs.dim2Cm,
+    WORKED_EXAMPLE.inputs.dim3Cm,
+    WORKED_EXAMPLE.inputs.coefficient,
+  );
+  assert.equal(ml, WORKED_EXAMPLE.outputs.volumeMl);
+  assert.equal(formatVolume(ml, 'mL'), WORKED_EXAMPLE.outputs.formattedVolumeMl);
+}
+
+console.log('bladder-volume/calculation.test.ts: ok');

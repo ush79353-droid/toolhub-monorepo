@@ -6,6 +6,7 @@ import {
   LITERS_PER_US_GALLON,
 } from './types';
 import { parseOptionalNumber, validateGalToCuFt } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 9): void {
   const eps = 10 ** -digits;
@@ -56,5 +57,14 @@ assert.equal(parseOptionalNumber(''), null);
 assert.ok(validateGalToCuFt({ source: 'usGal', value: 0 }).isValid);
 assert.ok(!validateGalToCuFt({ source: 'usGal', value: -1 }).isValid);
 assert.ok(!validateGalToCuFt({ source: 'ft3', value: null }).isValid);
+
+{
+  const example = calculateGalToCuFt(WORKED_EXAMPLE.inputs);
+  assert.equal(example.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(example.usGal, WORKED_EXAMPLE.outputs.usGal);
+  assert.ok(Math.abs(example.ukGal - WORKED_EXAMPLE.outputs.ukGal) < 1e-6);
+  assert.ok(Math.abs(example.ft3 - WORKED_EXAMPLE.outputs.ft3) < 1e-6);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('gallons-to-cubic-feet calculation.test.ts: ok');

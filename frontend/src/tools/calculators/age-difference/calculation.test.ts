@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateAgeDifference } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('age-difference', () => {
   it('from ages: 30y vs 25y → 5y; person1 older', () => {
@@ -114,4 +115,17 @@ describe('age-difference', () => {
     });
     assert.equal(bad.result, null);
   });
+
+  it('locks WORKED_EXAMPLE to the engine', () => {
+    const example = calculateDifferenceFromAges(
+      WORKED_EXAMPLE.inputs.age1,
+      WORKED_EXAMPLE.inputs.age2,
+    );
+    assert.equal(example.difference.years, WORKED_EXAMPLE.outputs.years);
+    assert.equal(example.difference.months, WORKED_EXAMPLE.outputs.months);
+    assert.equal(example.difference.days, WORKED_EXAMPLE.outputs.days);
+    assert.equal(example.older, WORKED_EXAMPLE.outputs.older);
+    assert.equal(example.younger, WORKED_EXAMPLE.outputs.younger);
+  });
 });
+

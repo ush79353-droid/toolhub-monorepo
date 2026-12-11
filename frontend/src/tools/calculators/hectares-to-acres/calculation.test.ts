@@ -8,6 +8,7 @@ import {
   SQUARE_METERS_PER_HECTARE,
 } from './calculation';
 import { parseOptionalNumber, validateHectaresToAcres } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 9): void {
   const eps = 10 ** -digits;
@@ -70,5 +71,14 @@ assert.ok(
 assert.ok(
   !validateHectaresToAcres({ source: 'hectares', hectares: -1, acres: null }).isValid,
 );
+
+{
+  const example = calculateHectaresToAcres(WORKED_EXAMPLE.inputs);
+  assert.equal(example.hectares, WORKED_EXAMPLE.outputs.hectares);
+  assert.ok(
+    Math.abs(example.acres - WORKED_EXAMPLE.outputs.acres) < 1e-6,
+  );
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('hectares-to-acres calculation.test.ts: ok');

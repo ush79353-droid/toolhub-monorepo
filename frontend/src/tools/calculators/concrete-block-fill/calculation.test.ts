@@ -38,3 +38,15 @@ describe('concrete-block-fill', () => {
     assert.ok(r.fillVolumeM3 > 0.4 && r.fillVolumeM3 < 0.7);
   });
 });
+
+import { WORKED_EXAMPLE } from './worked-example';
+
+{
+  const r = calculateConcreteBlockFill({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(Math.abs(r.coreVolumeCm3 - WORKED_EXAMPLE.outputs.coreVolumeCm3) < 1e-6);
+  assert.ok(Math.abs(r.coreVolumeM3 - WORKED_EXAMPLE.outputs.coreVolumeM3) < 1e-6);
+  assert.equal(r.blocksNeeded, WORKED_EXAMPLE.outputs.blocksNeeded);
+  assert.ok(Math.abs(r.fillVolumeM3 - WORKED_EXAMPLE.outputs.fillVolumeM3) < 1e-6);
+  assert.ok(Math.abs(r.finalVolumeM3 - WORKED_EXAMPLE.outputs.finalVolumeM3) < 1e-6);
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}

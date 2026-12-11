@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateCostPerMinute } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('cost-per-minute', () => {
   it('basic cost per minute fixtures', () => {
@@ -80,5 +81,16 @@ describe('cost-per-minute', () => {
     const { errors, result } = evaluateCostPerMinute(input);
     assert.ok(errors.duration);
     assert.equal(result, null);
+  });
+
+  it('worked example locked outputs', () => {
+    const costPerMinute = calculateCostPerMinute(
+      WORKED_EXAMPLE.inputs.cost,
+      WORKED_EXAMPLE.inputs.duration,
+      WORKED_EXAMPLE.inputs.unit
+    );
+    assert.ok(
+      Math.abs(costPerMinute - WORKED_EXAMPLE.outputs.costPerMinute) < 1e-6
+    );
   });
 });

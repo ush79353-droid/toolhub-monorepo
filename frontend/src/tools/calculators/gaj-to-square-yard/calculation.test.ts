@@ -17,6 +17,7 @@ import {
   YARDS_PER_LINEAR_GAJ,
 } from './types';
 import { parseOptionalNumber, validateArea, validateLength } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -73,5 +74,14 @@ assert.ok(validateArea({ source: 'gaj', gaj: 0, squareYards: null }).isValid);
 assert.ok(!validateArea({ source: 'gaj', gaj: null, squareYards: null }).isValid);
 assert.ok(!validateLength({ source: 'linearGaj', linearGaj: -2, yards: null }).isValid);
 assert.ok(validateLength({ source: 'yards', linearGaj: null, yards: 3 }).isValid);
+
+{
+  const example = calculateArea(WORKED_EXAMPLE.inputs);
+  assert.equal(example.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(example.gaj, WORKED_EXAMPLE.outputs.gaj);
+  assert.equal(example.squareYards, WORKED_EXAMPLE.outputs.squareYards);
+  assert.equal(example.squareFeet, WORKED_EXAMPLE.outputs.squareFeet);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('gaj-to-square-yard calculation.test.ts: ok');

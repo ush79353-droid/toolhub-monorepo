@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { PA_PER_ATM } from './types';
 import { parseOptionalNumber, validateAtmToPascals } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(PA_PER_ATM, 101_325);
 assert.equal(atmToPascals(1), 101_325);
@@ -33,5 +34,13 @@ assert.equal(parseOptionalNumber(''), null);
 assert.ok(
   !validateAtmToPascals({ source: 'atm', atm: -1, pascals: null }).isValid,
 );
+
+{
+  const example = calculateAtmToPascals(WORKED_EXAMPLE.inputs);
+  assert.equal(example.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(example.atm, WORKED_EXAMPLE.outputs.atm);
+  assert.equal(example.pascals, WORKED_EXAMPLE.outputs.pascals);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('atm-to-pascals calculation.test.ts: ok');

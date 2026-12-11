@@ -13,6 +13,7 @@ import {
   createExampleInput,
 } from './types';
 import { validateGdpDeflatorInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('GDP deflator formulas', () => {
   it('basic deflator 25/20 → 125', () => {
@@ -123,3 +124,11 @@ describe('validateGdpDeflatorInput', () => {
     assert.equal(validateGdpDeflatorInput(input).isValid, false);
   });
 });
+
+{
+  const deflator = calculateGDPDeflator(
+    WORKED_EXAMPLE.inputs.nominalGdp,
+    WORKED_EXAMPLE.inputs.realGdp,
+  );
+  assert.equal(deflator, WORKED_EXAMPLE.outputs.deflator);
+}

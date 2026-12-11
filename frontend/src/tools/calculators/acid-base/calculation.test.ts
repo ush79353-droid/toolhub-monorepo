@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateAcidBaseInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -63,6 +64,20 @@ function assert(cond: unknown, msg: string): asserts cond {
   });
   assert(v.errors.sodiumText, 'bad na');
   assert(v.result == null, 'no result on error');
+}
+
+{
+  const r = calculateAcidBase({
+    ...createDefaultInput(),
+    sodiumText: WORKED_EXAMPLE.inputs.sodiumText,
+    chlorideText: WORKED_EXAMPLE.inputs.chlorideText,
+    bicarbonateText: WORKED_EXAMPLE.inputs.bicarbonateText,
+  });
+  assert(r.anionGap === WORKED_EXAMPLE.outputs.anionGap, 'worked AG');
+  assert(
+    r.formattedAnionGap === WORKED_EXAMPLE.outputs.formattedAnionGap,
+    'worked AG format',
+  );
 }
 
 console.log('acid-base calculation.test.ts: ok');

@@ -14,6 +14,7 @@ import {
 } from './calculation';
 import { createCourseRow } from './types';
 import { evaluateCollegeGpa } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(convertLetterGradeToPoints('A', 'scale4'), 4);
 assert.equal(convertLetterGradeToPoints('A+', 'scale4'), 4);
@@ -99,6 +100,27 @@ assert.equal(calculateSemesterGPA(10, 0), null);
     previousCredits: '',
   });
   assert.ok(badCredits.errors.courses);
+}
+
+{
+  const result = buildCollegeGpaResult({
+    mode: WORKED_EXAMPLE.inputs.mode,
+    scale: WORKED_EXAMPLE.inputs.scale,
+    courses: WORKED_EXAMPLE.inputs.courses.map((c) =>
+      createCourseRow(c.name, c.grade, c.credits),
+    ),
+    previousGpa: WORKED_EXAMPLE.inputs.previousGpa,
+    previousCredits: WORKED_EXAMPLE.inputs.previousCredits,
+  });
+  assert.ok(result);
+  assert.equal(result!.semesterCredits, WORKED_EXAMPLE.outputs.semesterCredits);
+  assert.ok(
+    Math.abs(
+      result!.semesterQualityPoints - WORKED_EXAMPLE.outputs.semesterQualityPoints,
+    ) < 1e-6,
+  );
+  assert.ok(Math.abs(result!.gpa - WORKED_EXAMPLE.outputs.gpa) < 1e-6);
+  assert.equal(result!.summaryText, WORKED_EXAMPLE.outputs.summaryText);
 }
 
 console.log('college-gpa calculation.test.ts: all fixtures passed');

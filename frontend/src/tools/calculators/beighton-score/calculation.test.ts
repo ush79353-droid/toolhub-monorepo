@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateBeighton, pointsFromAnswer } from './calculation';
 import { validateBeightonInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(pointsFromAnswer(''), null);
 assert.equal(pointsFromAnswer('yes'), 1);
@@ -39,5 +40,10 @@ assert.equal(partial.answeredCount, 1);
 
 const blank = validateBeightonInput(createDefaultInput());
 assert.equal(blank.result, null);
+
+const worked = calculateBeighton({ ...WORKED_EXAMPLE.inputs });
+assert.ok(worked);
+assert.equal(worked.total, WORKED_EXAMPLE.outputs.total);
+assert.equal(worked.positives, WORKED_EXAMPLE.outputs.positives);
 
 console.log('beighton-score calculation.test.ts: ok');

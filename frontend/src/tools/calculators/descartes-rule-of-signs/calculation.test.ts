@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluateDescartesRuleOfSigns } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.deepEqual(possibleRootCounts(3), [3, 1]);
 assert.deepEqual(possibleRootCounts(2), [2, 0]);
@@ -95,6 +96,21 @@ assert.deepEqual(possibleRootCounts(1), [1]);
   });
   assert.equal(e.result, null);
   assert.ok(e.errors.leading);
+}
+
+{
+  const worked = analyzeDescartes([...WORKED_EXAMPLE.inputs.coeffs]);
+  assert.equal(worked.degree, WORKED_EXAMPLE.outputs.degree);
+  assert.equal(worked.formattedP, WORKED_EXAMPLE.outputs.formattedP);
+  assert.equal(worked.formattedNegP, WORKED_EXAMPLE.outputs.formattedNegP);
+  assert.equal(worked.positiveSignChanges, WORKED_EXAMPLE.outputs.positiveSignChanges);
+  assert.equal(worked.negativeSignChanges, WORKED_EXAMPLE.outputs.negativeSignChanges);
+  assert.deepEqual([...worked.possiblePositive], [...WORKED_EXAMPLE.outputs.possiblePositive]);
+  assert.deepEqual([...worked.possibleNegative], [...WORKED_EXAMPLE.outputs.possibleNegative]);
+  assert.equal(worked.zeroMultiplicity, WORKED_EXAMPLE.outputs.zeroMultiplicity);
+  assert.equal(worked.maxReal, WORKED_EXAMPLE.outputs.maxReal);
+  assert.equal(worked.minNonReal, WORKED_EXAMPLE.outputs.minNonReal);
+  assert.equal(worked.explanation, WORKED_EXAMPLE.outputs.explanation);
 }
 
 console.log('descartes-rule-of-signs calculation.test.ts: all assertions passed');

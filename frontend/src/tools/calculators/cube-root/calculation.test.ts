@@ -7,6 +7,7 @@ import {
   simplifyCubeRoot,
 } from './calculation';
 import { evaluateCubeRoot } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateCubeRoot', () => {
   const cases: [number, number][] = [
@@ -84,3 +85,12 @@ describe('validation', () => {
     assert.equal(e.result?.isPerfectCube, true);
   });
 });
+
+{
+  const res = buildCubeRootResult(WORKED_EXAMPLE.inputs.x);
+  assert.ok(res);
+  assert.equal(res.root, WORKED_EXAMPLE.outputs.root);
+  assert.equal(res.formattedRoot, WORKED_EXAMPLE.outputs.formattedRoot);
+  assert.equal(res.isPerfectCube, WORKED_EXAMPLE.outputs.isPerfectCube);
+  assert.equal(res.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
+}

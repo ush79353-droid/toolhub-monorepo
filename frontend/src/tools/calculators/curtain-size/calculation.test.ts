@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { validateCurtainSizeInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, tol = 0.02) {
   assert.ok(
@@ -109,3 +110,11 @@ describe('Curtain Size Calculator engine', () => {
     assert.equal(v.result, null);
   });
 });
+
+{
+  const rod = calculateEffectiveRodWidth(
+    WORKED_EXAMPLE.inputs.windowWidthCm,
+    WORKED_EXAMPLE.inputs.rodExtensionPerSideCm,
+  );
+  assert.equal(rod, WORKED_EXAMPLE.outputs.effectiveRodWidthCm);
+}

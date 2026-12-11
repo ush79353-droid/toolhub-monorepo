@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateHarryPotterCurrency } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(SICKLES_PER_GALLEON, 17n);
 assert.equal(KNUTS_PER_SICKLE, 29n);
@@ -134,6 +135,23 @@ assert.equal(calculateFromParts(0n, 0n, 0n).totalKnuts, 0n);
   input.mode = 'fromDenomination';
   input.fromAmount = '';
   assert.equal(evaluateHarryPotterCurrency(input).result, null);
+}
+
+{
+  const r = calculateFromParts(
+    WORKED_EXAMPLE.inputs.galleons,
+    WORKED_EXAMPLE.inputs.sickles,
+    WORKED_EXAMPLE.inputs.knuts,
+  );
+  assert.equal(r.totalKnuts, WORKED_EXAMPLE.outputs.totalKnuts);
+  assert.equal(r.normalized.galleons, WORKED_EXAMPLE.outputs.normalizedGalleons);
+  assert.equal(r.normalized.sickles, WORKED_EXAMPLE.outputs.normalizedSickles);
+  assert.equal(r.normalized.knuts, WORKED_EXAMPLE.outputs.normalizedKnuts);
+  assert.equal(r.totalSicklesExact, WORKED_EXAMPLE.outputs.totalSicklesExact);
+  assert.equal(r.totalGalleonsExact, WORKED_EXAMPLE.outputs.totalGalleonsExact);
+  assert.equal(r.totalSicklesApprox, WORKED_EXAMPLE.outputs.totalSicklesApprox);
+  assert.equal(r.totalGalleonsApprox, WORKED_EXAMPLE.outputs.totalGalleonsApprox);
+  assert.equal(r.displayNormalized, WORKED_EXAMPLE.outputs.displayNormalized);
 }
 
 console.log('harry-potter-currency calculation.test.ts: ok');

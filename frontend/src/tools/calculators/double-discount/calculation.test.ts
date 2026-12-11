@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { validateDoubleDiscountInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Example: two 20% discounts → 36% effective, not 40%
 {
@@ -197,6 +198,17 @@ import { createDefaultInput } from './types';
   assert.equal(mixed.result.totalSavings, 53_200);
   assert.equal(mixed.result.finalPriceCurrency, 'PKR');
   assert.equal(mixed.result.totalSavingsCurrency, 'PKR');
+}
+
+{
+  const out = calculateDoubleDiscount(WORKED_EXAMPLE.inputs);
+  assert.ok(out);
+  assert.equal(out!.finalPrice, WORKED_EXAMPLE.outputs.finalPrice);
+  assert.equal(out!.totalSavings, WORKED_EXAMPLE.outputs.totalSavings);
+  assert.equal(
+    out!.effectiveDiscountPercent,
+    WORKED_EXAMPLE.outputs.effectiveDiscountPercent,
+  );
 }
 
 console.log('double-discount calculation.test.ts: ok');

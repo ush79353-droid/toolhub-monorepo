@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createExampleInput, emptyCounts } from './types';
 import { validateCESInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 6): void {
   const eps = 10 ** -digits;
@@ -122,6 +123,37 @@ assert.equal(calculateCES(5, { 1: -1, 2: 0, 3: 0, 4: 0, 5: 0 }), null);
     analysisOpen: false,
   });
   assert.equal(switchScale.isValid, false);
+}
+
+{
+  const r = calculateCES(
+    WORKED_EXAMPLE.inputs.scale,
+    WORKED_EXAMPLE.inputs.responses,
+  );
+  assert.ok(r);
+  assert.equal(r!.totalResponses, WORKED_EXAMPLE.outputs.totalResponses);
+  assert.equal(r!.weightedSum, WORKED_EXAMPLE.outputs.weightedSum);
+  assert.ok(Math.abs(r!.ces - WORKED_EXAMPLE.outputs.ces) < 1e-6);
+  assert.equal(r!.lowEffortCount, WORKED_EXAMPLE.outputs.lowEffortCount);
+  assert.equal(r!.neutralCount, WORKED_EXAMPLE.outputs.neutralCount);
+  assert.equal(r!.highEffortCount, WORKED_EXAMPLE.outputs.highEffortCount);
+  assert.ok(
+    Math.abs(r!.lowEffortPercentage - WORKED_EXAMPLE.outputs.lowEffortPercentage) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(r!.neutralPercentage - WORKED_EXAMPLE.outputs.neutralPercentage) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      r!.highEffortPercentage - WORKED_EXAMPLE.outputs.highEffortPercentage,
+    ) < 1e-6,
+  );
+  assert.equal(r!.median, WORKED_EXAMPLE.outputs.median);
+  assert.deepEqual(r!.modes, [...WORKED_EXAMPLE.outputs.modes]);
+  assert.equal(r!.band, WORKED_EXAMPLE.outputs.band);
+  assert.equal(formatCes(r!.ces), WORKED_EXAMPLE.outputs.formattedCes);
 }
 
 console.log('customer-effort-score calculation.test.ts: ok');

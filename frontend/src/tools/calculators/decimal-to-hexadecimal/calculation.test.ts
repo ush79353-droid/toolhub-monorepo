@@ -7,6 +7,7 @@ import {
   toSigned16BitHex,
 } from './calculation';
 import { parseDecimalHexInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(decimalToHexadecimal('0'), '0');
 assert.equal(decimalToHexadecimal('1'), '1');
@@ -87,5 +88,17 @@ assert.equal(parseDecimalHexInput('abcd', 'hex-to-decimal', 'signed-16').value, 
 
 assert.throws(() => toSigned16BitHex(32768));
 assert.throws(() => toSigned16BitHex(-32769));
+
+{
+  const { inputs, outputs } = WORKED_EXAMPLE;
+  const example = calculateDecimalHex(
+    inputs.value,
+    inputs.direction,
+    inputs.representation,
+    inputs.fixedWidth
+  );
+  assert.equal(example.output, outputs.output);
+  assert.equal(example.formula, outputs.formula);
+}
 
 console.log('decimal-to-hexadecimal calculation.test.ts: ok');

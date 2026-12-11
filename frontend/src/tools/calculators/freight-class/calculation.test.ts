@@ -12,6 +12,7 @@ import {
   massToKg,
 } from './calculation';
 import { evaluateFreightClass } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('fixture 4×4×3 ft / 960 lb → class 70', () => {
   it('volume 48 ft³, density 20, class 70', () => {
@@ -106,5 +107,30 @@ describe('cost and edges', () => {
     assert.equal(Object.keys(errors).length, 0);
     assert.equal(result?.freightClass, 70);
     assert.equal(result?.totalFreightCost, 480);
+  });
+});
+
+describe('worked example', () => {
+  it('matches WORKED_EXAMPLE literals', () => {
+    const r = generateFreightClassResult({
+      lengthM: lengthToMeters(WORKED_EXAMPLE.inputs.lengthFt, 'ft'),
+      widthM: lengthToMeters(WORKED_EXAMPLE.inputs.widthFt, 'ft'),
+      heightM: lengthToMeters(WORKED_EXAMPLE.inputs.heightFt, 'ft'),
+      massKg: massToKg(WORKED_EXAMPLE.inputs.massLb, 'lb'),
+      ratePerCwt: WORKED_EXAMPLE.inputs.ratePerCwt,
+      currency: WORKED_EXAMPLE.inputs.currency,
+    });
+    assert.ok(Math.abs(r.lengthM - WORKED_EXAMPLE.outputs.lengthM) < 1e-6);
+    assert.ok(Math.abs(r.widthM - WORKED_EXAMPLE.outputs.widthM) < 1e-6);
+    assert.ok(Math.abs(r.heightM - WORKED_EXAMPLE.outputs.heightM) < 1e-6);
+    assert.ok(Math.abs(r.massKg - WORKED_EXAMPLE.outputs.massKg) < 1e-6);
+    assert.ok(Math.abs(r.volumeM3 - WORKED_EXAMPLE.outputs.volumeM3) < 1e-6);
+    assert.ok(Math.abs(r.volumeFt3 - WORKED_EXAMPLE.outputs.volumeFt3) < 1e-6);
+    assert.equal(r.weightLb, WORKED_EXAMPLE.outputs.weightLb);
+    assert.ok(Math.abs(r.densityLbFt3 - WORKED_EXAMPLE.outputs.densityLbFt3) < 1e-6);
+    assert.equal(r.freightClass, WORKED_EXAMPLE.outputs.freightClass);
+    assert.equal(r.densityBandLabel, WORKED_EXAMPLE.outputs.densityBandLabel);
+    assert.equal(r.totalFreightCost, WORKED_EXAMPLE.outputs.totalFreightCost);
+    assert.equal(r.summaryText, WORKED_EXAMPLE.outputs.summaryText);
   });
 });

@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createDefaultInput, EXAMPLE_TEN_YEARS } from './types';
 import { validateGratuityInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   assert.equal(eligibleServiceYears(5, 0), 5);
@@ -117,6 +118,15 @@ assert.equal(
   });
   assert.equal(badMonths.isValid, false);
   assert.ok(badMonths.errors.months);
+}
+
+{
+  const example = calculateGratuity(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example.eligibleYears, WORKED_EXAMPLE.outputs.eligibleYears);
+  assert.equal(example.totalServiceMonths, WORKED_EXAMPLE.outputs.totalServiceMonths);
+  assert.equal(example.qualifies, WORKED_EXAMPLE.outputs.qualifies);
+  assert.ok(Math.abs(example.gratuity - WORKED_EXAMPLE.outputs.gratuity) < 1e-6);
 }
 
 console.log('gratuity calculation.test.ts: all assertions passed');

@@ -18,6 +18,7 @@ import {
   type CubicYardsToTonsInput,
 } from './types';
 import { validateCubicYardsToTons } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-10): void {
   assert.ok(
@@ -160,6 +161,16 @@ function base(overrides: Partial<CubicYardsToTonsInput> = {}): CubicYardsToTonsI
   assert.equal(def.materialName, 'Water');
   assert.ok(def.otherVolumeUnits.some((row) => row.unit === 'ft³'));
   assert.ok(def.otherMassUnits.some((row) => row.unit === 'US ton'));
+}
+
+{
+  const result = calculateCubicYardsToTons(WORKED_EXAMPLE.inputs);
+  assert.ok(
+    Math.abs(result.volumeCubicMeters - WORKED_EXAMPLE.outputs.volumeCubicMeters) < 1e-6
+  );
+  assert.ok(Math.abs(result.massKg - WORKED_EXAMPLE.outputs.massKg) < 1e-6);
+  assert.equal(result.volume, WORKED_EXAMPLE.outputs.volume);
+  assert.ok(Math.abs(result.mass - WORKED_EXAMPLE.outputs.mass) < 1e-6);
 }
 
 console.log('cubic-yards-to-tons calculation.test.ts: ok');

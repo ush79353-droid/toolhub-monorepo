@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { M3_TO_BUSHELS, calculateGrainBin } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('grain-bin', () => {
   it('round flat roof cylinder', () => {
@@ -56,3 +57,25 @@ describe('grain-bin', () => {
     );
   });
 });
+
+{
+  const example = calculateGrainBin({
+    shape: WORKED_EXAMPLE.inputs.shape,
+    roof: WORKED_EXAMPLE.inputs.roof,
+    hasHopper: WORKED_EXAMPLE.inputs.hasHopper,
+    diameterM: WORKED_EXAMPLE.inputs.diameterM,
+    sidewallHeightM: WORKED_EXAMPLE.inputs.sidewallHeightM,
+    roofHeightM: WORKED_EXAMPLE.inputs.roofHeightM,
+    hopperHeightM: WORKED_EXAMPLE.inputs.hopperHeightM,
+    lengthM: WORKED_EXAMPLE.inputs.lengthM,
+    widthM: WORKED_EXAMPLE.inputs.widthM,
+    grainDensityKgM3: WORKED_EXAMPLE.inputs.grainDensityKgM3,
+  });
+  assert.ok(Math.abs(example.volumeM3 - WORKED_EXAMPLE.outputs.volumeM3) < 1e-6);
+  assert.ok(
+    Math.abs(example.volumeBushels - WORKED_EXAMPLE.outputs.volumeBushels) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.totalWeightKg - WORKED_EXAMPLE.outputs.totalWeightKg) < 1e-6,
+  );
+}

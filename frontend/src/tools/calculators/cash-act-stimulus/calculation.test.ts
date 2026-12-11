@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateCashActStimulus } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Single, full CASH payment at threshold
 {
@@ -94,6 +95,20 @@ import { calculateCashActStimulus } from './calculation';
   assert.equal(r?.paymentUsd, 0);
   assert.equal(r?.additionalUsd, 0);
   assert.equal(r?.ineligibleNoFiling, true);
+}
+
+{
+  const r = calculateCashActStimulus(WORKED_EXAMPLE.inputs);
+  assert.ok(r);
+  assert.equal(r.paymentUsd, WORKED_EXAMPLE.outputs.paymentUsd);
+  assert.equal(r.baseAmount, WORKED_EXAMPLE.outputs.baseAmount);
+  assert.equal(r.dependentAmount, WORKED_EXAMPLE.outputs.dependentAmount);
+  assert.equal(r.phaseoutReduction, WORKED_EXAMPLE.outputs.phaseoutReduction);
+  assert.equal(r.phaseoutThreshold, WORKED_EXAMPLE.outputs.phaseoutThreshold);
+  assert.equal(r.enactedPaymentUsd, WORKED_EXAMPLE.outputs.enactedPaymentUsd);
+  assert.equal(r.additionalUsd, WORKED_EXAMPLE.outputs.additionalUsd);
+  assert.equal(r.ineligibleNoFiling, WORKED_EXAMPLE.outputs.ineligibleNoFiling);
+  assert.equal(r.hasAdditionalComparison, WORKED_EXAMPLE.outputs.hasAdditionalComparison);
 }
 
 console.log('cash-act-stimulus/calculation.test.ts: ok');

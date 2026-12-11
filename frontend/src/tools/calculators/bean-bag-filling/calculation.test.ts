@@ -3,6 +3,7 @@
  */
 
 import {
+  calculateBeanBagFilling,
   calculateCylindricalVolume,
   calculateFillingCost,
   calculateFillingWeight,
@@ -19,6 +20,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { validateBeanBagInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -73,5 +75,31 @@ refill.currentFillPercent = '50';
 refill.targetFillPercent = '85';
 const rr = validateBeanBagInputs(refill).result!;
 assert(nearly(rr.refillMassKg!, 1.47), `refill ${rr.refillMassKg}`);
+
+const worked = calculateBeanBagFilling({ ...WORKED_EXAMPLE.inputs });
+assert(worked != null, 'worked example result');
+assert(
+  nearly(worked.geometricVolumeM3, WORKED_EXAMPLE.outputs.geometricVolumeM3),
+  'worked volume',
+);
+assert(
+  nearly(
+    worked.geometricVolumeLiters,
+    WORKED_EXAMPLE.outputs.geometricVolumeLiters,
+  ),
+  'worked liters',
+);
+assert(
+  nearly(worked.requiredFillMassKg, WORKED_EXAMPLE.outputs.requiredFillMassKg),
+  'worked mass',
+);
+assert(
+  nearly(worked.exactPackageCount, WORKED_EXAMPLE.outputs.exactPackageCount),
+  'worked exact packs',
+);
+assert(
+  worked.purchasePackageCount === WORKED_EXAMPLE.outputs.purchasePackageCount,
+  'worked purchase packs',
+);
 
 console.log('bean-bag-filling calculation.test.ts: ok');

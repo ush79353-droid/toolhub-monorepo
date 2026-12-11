@@ -9,6 +9,7 @@ import {
   scoreRunSec,
   scoreSdcSec,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('ACFT MOS scale fixtures', () => {
   it('matches Omni Dave example totals', () => {
@@ -58,3 +59,12 @@ describe('ACFT MOS scale fixtures', () => {
     assert.equal(scoreDeadliftLb(139), 50);
   });
 });
+
+{
+  const result = calculateAcft(WORKED_EXAMPLE.inputs);
+  assert.ok(result);
+  assert.equal(result!.total, WORKED_EXAMPLE.outputs.total);
+  assert.equal(result!.minRequired, WORKED_EXAMPLE.outputs.minRequired);
+  assert.equal(result!.allEventsPassed, WORKED_EXAMPLE.outputs.allEventsPassed);
+  assert.equal(result!.categoryPassed, WORKED_EXAMPLE.outputs.categoryPassed);
+}

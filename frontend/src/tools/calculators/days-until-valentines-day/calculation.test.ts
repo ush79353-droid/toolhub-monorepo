@@ -5,6 +5,7 @@ import {
   nextValentinesDay,
 } from './calculation';
 import { evaluateDaysUntilValentinesDay } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('days-until-valentines-day calculation', () => {
   it('table fixtures', () => {
@@ -73,5 +74,19 @@ describe('days-until-valentines-day calculation', () => {
     assert.ok(empty.errors.fromDate);
     const ok = evaluateDaysUntilValentinesDay({ fromDate: '2027-01-06' });
     assert.equal(ok.result?.totalDays, 39);
+  });
+
+  it('worked example matches engine', () => {
+    const worked = calculateDaysUntilValentinesDay(
+      WORKED_EXAMPLE.inputs.fromIso,
+    );
+    assert.equal(worked.totalDays, WORKED_EXAMPLE.outputs.totalDays);
+    assert.equal(worked.targetDateIso, WORKED_EXAMPLE.outputs.targetDateIso);
+    assert.equal(worked.targetYear, WORKED_EXAMPLE.outputs.targetYear);
+    assert.equal(worked.isToday, WORKED_EXAMPLE.outputs.isToday);
+    assert.equal(worked.usesNextYear, WORKED_EXAMPLE.outputs.usesNextYear);
+    assert.equal(worked.fromLabel, WORKED_EXAMPLE.outputs.fromLabel);
+    assert.equal(worked.targetLabel, WORKED_EXAMPLE.outputs.targetLabel);
+    assert.equal(worked.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
   });
 });

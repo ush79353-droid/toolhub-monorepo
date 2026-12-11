@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { ENERGY_TO_JOULES } from './types';
 import { joulesFromUnit, parseEnergyInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-9): void {
   assert.ok(
@@ -76,5 +77,23 @@ assert.ok(parseEnergyInput('abc').error);
 
 assert.ok(formatEnergy(1.602176634e-19).toLowerCase().includes('e'));
 assert.equal(formatEnergy(1000), '1,000');
+
+{
+  const joules = toJoules(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.unit,
+  );
+  assert.equal(joules, WORKED_EXAMPLE.outputs.joules);
+  const all = allFromJoules(joules);
+  assert.equal(all.kilojoule, WORKED_EXAMPLE.outputs.kilojoule);
+  assert.ok(Math.abs(all.megajoule - WORKED_EXAMPLE.outputs.megajoule) < 1e-6);
+  assert.equal(all.wattHour, WORKED_EXAMPLE.outputs.wattHour);
+  assert.equal(all.kilowattHour, WORKED_EXAMPLE.outputs.kilowattHour);
+  assert.equal(formatEnergy(joules), WORKED_EXAMPLE.outputs.jouleDisplay);
+  assert.equal(
+    formatEnergy(all.megajoule),
+    WORKED_EXAMPLE.outputs.megajouleDisplay,
+  );
+}
 
 console.log('energy calculation.test.ts: ok');

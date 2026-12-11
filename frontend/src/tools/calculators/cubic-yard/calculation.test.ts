@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateCubicYard } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('cubic-yard', () => {
   it('box 20×3×0.25 ft → ≈0.5556 yd³', () => {
@@ -23,5 +24,14 @@ describe('cubic-yard', () => {
       heightFt: 6.5,
     });
     assert.ok(Math.abs(r.volumeYd3 - 1.284) < 0.002);
+  });
+
+  it('worked example matches engine', () => {
+    const r = calculateCubicYard(WORKED_EXAMPLE.inputs);
+    assert.ok(Math.abs(r.volumeYd3 - WORKED_EXAMPLE.outputs.volumeYd3) < 1e-6);
+    assert.ok(
+      Math.abs(r.totalPricePkr - WORKED_EXAMPLE.outputs.totalPricePkr) < 1e-6
+    );
+    assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
   });
 });

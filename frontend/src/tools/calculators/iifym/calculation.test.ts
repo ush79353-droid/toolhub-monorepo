@@ -12,6 +12,7 @@ import {
 import type { IifymInput } from './types';
 import { CARB_SHARE, FAT_SHARE, PROTEIN_SHARE } from './types';
 import { validateIifymInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(amdrSharesTotalOk(), true);
 assert.equal(
@@ -108,5 +109,57 @@ const changeMissingTarget = validateIifymInput({
   targetWeightValue: '',
 });
 assert.equal(changeMissingTarget.isValid, false);
+
+{
+  const example = calculateIifym(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.ok(
+    Math.abs(example.bmrKcal - WORKED_EXAMPLE.outputs.bmrKcal) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.maintenanceKcal - WORKED_EXAMPLE.outputs.maintenanceKcal,
+    ) < 1e-6,
+  );
+  assert.equal(
+    example.formattedMaintenance,
+    WORKED_EXAMPLE.outputs.formattedMaintenance,
+  );
+  assert.ok(
+    Math.abs(example.targetKcal - WORKED_EXAMPLE.outputs.targetKcal) < 1e-6,
+  );
+  assert.equal(
+    example.formattedTarget,
+    WORKED_EXAMPLE.outputs.formattedTarget,
+  );
+  assert.ok(
+    Math.abs(
+      example.macros.proteinMinG - WORKED_EXAMPLE.outputs.macros.proteinMinG,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.macros.proteinMaxG - WORKED_EXAMPLE.outputs.macros.proteinMaxG,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.macros.carbMinG - WORKED_EXAMPLE.outputs.macros.carbMinG,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.macros.carbMaxG - WORKED_EXAMPLE.outputs.macros.carbMaxG,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.macros.fatMinG - WORKED_EXAMPLE.outputs.macros.fatMinG) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(example.macros.fatMaxG - WORKED_EXAMPLE.outputs.macros.fatMaxG) <
+      1e-6,
+  );
+}
 
 console.log('iifym calculation.test.ts: ok');

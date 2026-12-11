@@ -14,6 +14,7 @@ import {
   DEFAULT_CUBIC_METER_INPUT,
 } from './types';
 import { validateCubicMeter, validateMissingDimension } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-9): void {
   assert.ok(Math.abs(actual - expected) < eps, `expected ${expected}, got ${actual}`);
@@ -214,6 +215,14 @@ assertClose(CUBIC_METERS_PER_CUBIC_FOOT, 0.3048 ** 3);
     resultUnit: 'm',
   });
   assert.equal(zeroDiv.isValid, false);
+}
+
+{
+  const result = calculateCubicMeter(WORKED_EXAMPLE.inputs);
+  assert.equal(result.cubicMeters, WORKED_EXAMPLE.outputs.cubicMeters);
+  assert.ok(
+    Math.abs(result.cubicFeet - WORKED_EXAMPLE.outputs.cubicFeet) < 1e-6
+  );
 }
 
 console.log('cubic-meter calculation.test.ts: ok');

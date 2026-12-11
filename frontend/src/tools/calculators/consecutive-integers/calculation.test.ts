@@ -13,6 +13,7 @@ import {
   startFromSumStepTwo,
 } from './calculation';
 import { evaluateCi } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('helpers', () => {
   it('parse / parity', () => {
@@ -111,3 +112,24 @@ describe('validation', () => {
     assert.equal(e.result?.noSolution, true);
   });
 });
+
+{
+  const r = buildGenerateResult(
+    WORKED_EXAMPLE.inputs.mode,
+    WORKED_EXAMPLE.inputs.kind,
+    WORKED_EXAMPLE.inputs.start,
+    WORKED_EXAMPLE.inputs.count,
+  );
+  assert.equal(r.mode, WORKED_EXAMPLE.outputs.mode);
+  assert.equal(r.kind, WORKED_EXAMPLE.outputs.kind);
+  assert.equal(r.start, WORKED_EXAMPLE.outputs.start);
+  assert.equal(r.end, WORKED_EXAMPLE.outputs.end);
+  assert.equal(r.count, WORKED_EXAMPLE.outputs.count);
+  assert.equal(r.commonDifference, WORKED_EXAMPLE.outputs.commonDifference);
+  assert.deepEqual([...r.sequence], [...WORKED_EXAMPLE.outputs.sequence]);
+  assert.equal(r.sum, WORKED_EXAMPLE.outputs.sum);
+  assert.equal(r.average, WORKED_EXAMPLE.outputs.average);
+  assert.equal(r.formattedSequence, WORKED_EXAMPLE.outputs.formattedSequence);
+  assert.equal(r.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
+  assert.equal(r.explanation, WORKED_EXAMPLE.outputs.explanation);
+}

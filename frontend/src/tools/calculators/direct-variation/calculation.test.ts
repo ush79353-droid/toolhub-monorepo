@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { solveDirectVariation } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluateDirectVariation } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const r = solveDirectVariation({ y: null, x: 8, k: 12 });
@@ -84,6 +85,25 @@ import { evaluateDirectVariation } from './validation';
   const e = evaluateDirectVariation({ y: '', x: '', k: '' });
   assert.equal(e.result, null);
   assert.equal(e.incomplete, true);
+}
+
+{
+  const example = solveDirectVariation({
+    y: WORKED_EXAMPLE.inputs.y,
+    x: WORKED_EXAMPLE.inputs.x,
+    k: WORKED_EXAMPLE.inputs.k,
+  });
+  assert.ok(example.ok);
+  if (example.ok) {
+    assert.equal(example.result.solved, WORKED_EXAMPLE.outputs.solved);
+    assert.equal(example.result.y, WORKED_EXAMPLE.outputs.y);
+    assert.equal(example.result.x, WORKED_EXAMPLE.outputs.x);
+    assert.equal(example.result.k, WORKED_EXAMPLE.outputs.k);
+    assert.equal(example.result.formattedY, WORKED_EXAMPLE.outputs.formattedY);
+    assert.equal(example.result.formattedX, WORKED_EXAMPLE.outputs.formattedX);
+    assert.equal(example.result.formattedK, WORKED_EXAMPLE.outputs.formattedK);
+    assert.equal(example.result.equation, WORKED_EXAMPLE.outputs.equation);
+  }
 }
 
 console.log('direct-variation calculation.test.ts: all assertions passed');

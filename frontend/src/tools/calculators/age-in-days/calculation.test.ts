@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateAgeInDays } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('age-in-days', () => {
   it('Jan 1→Jan 2 2024 = 1 day', () => {
@@ -94,4 +95,20 @@ describe('age-in-days', () => {
     assert.deepEqual(errors, {});
     assert.equal(result!.totalDays, 9132);
   });
+
+  it('locks WORKED_EXAMPLE to the engine', () => {
+    const example = calculateAgeInDays(
+      WORKED_EXAMPLE.inputs.dateOfBirth,
+      WORKED_EXAMPLE.inputs.asOfDate,
+    );
+    assert.equal(example.totalDays, WORKED_EXAMPLE.outputs.totalDays);
+    assert.equal(example.totalWeeks, WORKED_EXAMPLE.outputs.totalWeeks);
+    assert.equal(example.remainingDays, WORKED_EXAMPLE.outputs.remainingDays);
+    assert.equal(example.years, WORKED_EXAMPLE.outputs.years);
+    assert.equal(example.months, WORKED_EXAMPLE.outputs.months);
+    assert.equal(example.days, WORKED_EXAMPLE.outputs.days);
+    assert.equal(example.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+    assert.equal(example.exactAgeLabel, WORKED_EXAMPLE.outputs.exactAgeLabel);
+  });
 });
+

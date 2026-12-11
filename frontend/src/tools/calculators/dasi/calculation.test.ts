@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateDasi, calculateDasiFromInput, DASI_WEIGHTS } from './calculation';
 import { validateDasiInput } from './validation';
 import { createDefaultInput, type DasiInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const allNo = calculateDasi(Array(12).fill(0));
 assert.equal(allNo.dasi, 0);
@@ -25,5 +26,13 @@ const partial = validateDasiInput({
 });
 assert.equal(partial.result, null);
 assert.equal(partial.answeredCount, 1);
+
+const worked = calculateDasi([...WORKED_EXAMPLE.inputs.weightsYes]);
+assert.equal(worked.dasi, WORKED_EXAMPLE.outputs.dasi);
+assert.ok(Math.abs(worked.vo2Peak - WORKED_EXAMPLE.outputs.vo2Peak) < 1e-6);
+assert.ok(Math.abs(worked.mets - WORKED_EXAMPLE.outputs.mets) < 1e-6);
+assert.equal(worked.formattedDasi, WORKED_EXAMPLE.outputs.formattedDasi);
+assert.equal(worked.formattedVo2, WORKED_EXAMPLE.outputs.formattedVo2);
+assert.equal(worked.formattedMets, WORKED_EXAMPLE.outputs.formattedMets);
 
 console.log('dasi calculation.test.ts: ok');

@@ -14,6 +14,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluateDoublingTime } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number | null, expected: number, tol = 0.01) {
   assert.ok(actual != null);
@@ -111,6 +112,14 @@ assert.equal(calculateDoublingTime(-0.05), null);
   });
   assert.ok(r);
   assert.equal(r!.periodUnit, 'years');
+}
+
+{
+  const actual = calculateDoublingTime(WORKED_EXAMPLE.inputs.rateDecimal);
+  assert.ok(actual != null);
+  assert.ok(
+    Math.abs(actual! - WORKED_EXAMPLE.outputs.doublingTime) < 1e-6,
+  );
 }
 
 console.log('doubling-time calculation.test.ts: all assertions passed');

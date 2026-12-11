@@ -145,4 +145,21 @@ assert.equal(lookupTotalPercentile(999), null);
   assert.equal(result!.averageSection, (82 + 81 + 80) / 3);
 }
 
+import { WORKED_EXAMPLE } from './worked-example';
+
+assert.equal(
+  estimateTotalLinear(
+    WORKED_EXAMPLE.inputs.quant,
+    WORKED_EXAMPLE.inputs.verbal,
+    WORKED_EXAMPLE.inputs.dataInsights,
+  ),
+  WORKED_EXAMPLE.outputs.estimatedTotal,
+);
+assert.ok(
+  Math.abs(
+    (lookupTotalPercentile(WORKED_EXAMPLE.outputs.estimatedTotal) ?? NaN) -
+      WORKED_EXAMPLE.outputs.percentile,
+  ) < 1e-6,
+);
+
 console.log('gmat-score calculation.test.ts: ok');

@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateHexToText } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('hex to text core', () => {
   it('TEST 1 — Hi', () => {
@@ -137,3 +138,13 @@ describe('hex to text core', () => {
     assert.equal(decodeHexExample('48 69'), 'Hi');
   });
 });
+
+const worked = convertHexToText(
+  WORKED_EXAMPLE.inputs.hex,
+  WORKED_EXAMPLE.inputs.encoding,
+);
+assert.ok(!('error' in worked));
+assert.equal(worked.text, WORKED_EXAMPLE.outputs.text);
+assert.deepEqual(worked.pairs, [...WORKED_EXAMPLE.outputs.pairs]);
+assert.deepEqual(worked.decimals, [...WORKED_EXAMPLE.outputs.decimals]);
+console.log('hex-to-text/calculation.test.ts: ok');

@@ -16,6 +16,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateAudiobooksDeadTime } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Daily activities
 assert.equal(calculateDailyDeadTime(45, 30, 30, 15), 120);
@@ -108,6 +109,33 @@ assert.equal(fractionalProgress(5.7), 70);
   const { result, errors } = evaluateAudiobooksDeadTime(input);
   assert.ok(errors.audiobookLength);
   assert.equal(result, null);
+}
+
+{
+  const example = calculateAudiobooksDeadTime(WORKED_EXAMPLE.inputs);
+  assert.equal(example.dailyDeadMinutes, WORKED_EXAMPLE.outputs.dailyDeadMinutes);
+  assert.equal(example.dailyDeadHours, WORKED_EXAMPLE.outputs.dailyDeadHours);
+  assert.equal(example.weeklyDeadHours, WORKED_EXAMPLE.outputs.weeklyDeadHours);
+  assert.ok(
+    Math.abs(example.monthlyDeadHours - WORKED_EXAMPLE.outputs.monthlyDeadHours) < 1e-6,
+  );
+  assert.equal(example.yearlyDeadHours, WORKED_EXAMPLE.outputs.yearlyDeadHours);
+  assert.ok(
+    Math.abs(example.effectiveDailyHours - WORKED_EXAMPLE.outputs.effectiveDailyHours) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(example.monthlyEquivalents - WORKED_EXAMPLE.outputs.monthlyEquivalents) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(example.yearlyEquivalents - WORKED_EXAMPLE.outputs.yearlyEquivalents) < 1e-6,
+  );
+  assert.equal(
+    example.fullAudiobooksPerYear,
+    WORKED_EXAMPLE.outputs.fullAudiobooksPerYear,
+  );
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
 }
 
 console.log('audiobooks-dead-time calculation.test.ts: ok');

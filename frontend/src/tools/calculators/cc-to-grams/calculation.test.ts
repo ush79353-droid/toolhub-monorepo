@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { WATER_DENSITY_G_PER_CM3 } from './types';
 import { parseOptionalNumber, validateCcToGrams } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -78,5 +79,17 @@ assert.ok(
     massUnit: 'g',
   }).isValid,
 );
+
+{
+  const result = calculateCcToGrams(WORKED_EXAMPLE.inputs);
+  assert.equal(result.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(result.substanceId, WORKED_EXAMPLE.outputs.substanceId);
+  assert.equal(result.substanceName, WORKED_EXAMPLE.outputs.substanceName);
+  assert.equal(result.densityGPerCm3, WORKED_EXAMPLE.outputs.densityGPerCm3);
+  assert.equal(result.densityApproximate, WORKED_EXAMPLE.outputs.densityApproximate);
+  assert.equal(result.volumeCc, WORKED_EXAMPLE.outputs.volumeCc);
+  assert.equal(result.massG, WORKED_EXAMPLE.outputs.massG);
+  assert.equal(result.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('cc-to-grams calculation.test.ts: ok');

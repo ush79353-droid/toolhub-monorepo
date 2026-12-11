@@ -8,6 +8,7 @@ import {
   shareResultText,
 } from './calculation';
 import { parseDollarsInput, parseDimesInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const cases: Array<[bigint, string]> = [
   [0n, '0.00'],
@@ -82,6 +83,18 @@ assert.ok(parseDollarsInput('1.234').error);
   assert.match(share, /Dime-equivalents: 12\.5/);
   assert.match(share, /Whole dimes: 12/);
   assert.match(share, /Remaining amount: \$0\.05/);
+}
+
+{
+  const cents = dimesToCents(BigInt(WORKED_EXAMPLE.inputs.dimes));
+  assert.equal(Number(cents), WORKED_EXAMPLE.outputs.cents);
+  assert.equal(formatDollarsDisplay(cents), WORKED_EXAMPLE.outputs.dollarsDisplay);
+  assert.equal(formatDollarsCurrency(cents), WORKED_EXAMPLE.outputs.dollarsCurrency);
+  const breakdown = breakdownFromCents(cents);
+  assert.equal(Number(breakdown.wholeDimes), WORKED_EXAMPLE.outputs.wholeDimes);
+  assert.equal(Number(breakdown.remainderCents), WORKED_EXAMPLE.outputs.remainderCents);
+  assert.equal(breakdown.exact, WORKED_EXAMPLE.outputs.exact);
+  assert.equal(breakdown.dimesDisplay, WORKED_EXAMPLE.outputs.dimesDisplay);
 }
 
 console.log('dimes-to-dollars calculation.test.ts: ok');

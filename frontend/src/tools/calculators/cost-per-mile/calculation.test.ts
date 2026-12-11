@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateCostPerMile } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('cost-per-mile', () => {
   it('basic cost per mile fixtures', () => {
@@ -89,5 +90,14 @@ describe('cost-per-mile', () => {
     const { errors, result } = evaluateCostPerMile(input);
     assert.ok(errors['optionA.distance']);
     assert.equal(result, null);
+  });
+
+  it('worked example locked outputs', () => {
+    const costPerMile = calculateCostPerMile(
+      WORKED_EXAMPLE.inputs.cost,
+      WORKED_EXAMPLE.inputs.distance,
+      WORKED_EXAMPLE.inputs.unit
+    );
+    assert.ok(Math.abs(costPerMile - WORKED_EXAMPLE.outputs.costPerMile) < 1e-6);
   });
 });

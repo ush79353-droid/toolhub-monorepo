@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { calculateFinnegan } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Defaults → 0
 {
@@ -60,5 +61,10 @@ assert.equal(
   calculateFinnegan({ ...createDefaultInput(), stools: 'watery' }).totalScore,
   3,
 );
+
+{
+  const example = calculateFinnegan(WORKED_EXAMPLE.inputs);
+  assert.equal(example.totalScore, WORKED_EXAMPLE.outputs.totalScore);
+}
 
 console.log('finnegan calculation.test.ts: ok');

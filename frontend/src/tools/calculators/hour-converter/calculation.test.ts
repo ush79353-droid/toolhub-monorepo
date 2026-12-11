@@ -143,4 +143,23 @@ assert.ok(
   }).isValid,
 );
 
+import { WORKED_EXAMPLE } from './worked-example';
+
+{
+  const example = calculateHour({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.source, WORKED_EXAMPLE.outputs.source);
+  assert.ok(Math.abs(example.hours - WORKED_EXAMPLE.outputs.hours) < 1e-6);
+  assert.ok(Math.abs(example.years - WORKED_EXAMPLE.outputs.years) < 1e-6);
+  assert.ok(Math.abs(example.months - WORKED_EXAMPLE.outputs.months) < 1e-6);
+  assert.ok(Math.abs(example.weeks - WORKED_EXAMPLE.outputs.weeks) < 1e-6);
+  assert.ok(Math.abs(example.days - WORKED_EXAMPLE.outputs.days) < 1e-6);
+  assert.equal(example.minutes, WORKED_EXAMPLE.outputs.minutes);
+  assert.equal(example.seconds, WORKED_EXAMPLE.outputs.seconds);
+  assert.equal(example.combined.hours, WORKED_EXAMPLE.outputs.combined.hours);
+  assert.equal(example.combined.minutes, WORKED_EXAMPLE.outputs.combined.minutes);
+  assert.equal(example.combined.seconds, WORKED_EXAMPLE.outputs.combined.seconds);
+  assert.equal(example.combined.label, WORKED_EXAMPLE.outputs.combined.label);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
+
 console.log('hour-converter calculation.test.ts: ok');

@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import {
   calendarWeeksFromActive,
   completionDateIso,
+  computeEnglishLearningTime,
   lessonWeeklyHours,
   remainingHoursWithProgress,
   roundN,
@@ -17,6 +18,7 @@ import {
 } from './calculation';
 import { evaluateEnglishLearningTime, validateEnglishLearningTimeInputs } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(a: number, b: number, eps = 1e-6): void {
   assert.ok(Math.abs(a - b) <= eps, `${a} ≉ ${b}`);
@@ -117,6 +119,32 @@ nearly(weeksExact(300, 12)!, 25);
   // A1→B2 typical: 550-95 = 455 hours / 6 ≈ 75.833 weeks
   nearly(result!.remainingHours, transitionHours('A1', 'B2', 'typical'));
   assert.equal(result!.weeksCeil, weeksCeil(result!.remainingHours, 6));
+}
+
+// Worked example lock (SEO)
+{
+  const r = computeEnglishLearningTime({
+    ...WORKED_EXAMPLE.inputs,
+    allocation: {
+      vocabulary: 15,
+      grammar: 15,
+      listening: 15,
+      speaking: 20,
+      reading: 15,
+      writing: 10,
+      review: 10,
+    },
+  });
+  assert.equal(r.totalWeeklyHours, WORKED_EXAMPLE.outputs.totalWeeklyHours);
+  assert.equal(r.remainingHours, WORKED_EXAMPLE.outputs.remainingHours);
+  assert.ok(
+    Math.abs(r.weeksExact! - WORKED_EXAMPLE.outputs.weeksExact) < 1e-6
+  );
+  assert.equal(r.weeksCeil, WORKED_EXAMPLE.outputs.weeksCeil);
+  assert.ok(
+    Math.abs(r.monthsApprox! - WORKED_EXAMPLE.outputs.monthsApprox) < 1e-6
+  );
+  assert.equal(r.completionDate, WORKED_EXAMPLE.outputs.completionDate);
 }
 
 console.log('english-learning-time calculation.test.ts: ok');

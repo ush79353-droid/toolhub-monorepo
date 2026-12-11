@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { calculateFreeCashFlow } from './calculation';
 import { createDefaultInput } from './types';
 import { validateFreeCashFlowInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const r = calculateFreeCashFlow({
@@ -146,6 +147,24 @@ assert.equal(
   assert.ok(badShares.result);
   assert.equal(badShares.result.fcfPerShare, null);
   assert.ok(badShares.errors.sharesOutstanding);
+}
+
+{
+  const example = calculateFreeCashFlow({
+    operatingCashFlow: WORKED_EXAMPLE.inputs.operatingCashFlow,
+    capex: WORKED_EXAMPLE.inputs.capex,
+  });
+  assert.ok(example);
+  assert.equal(example!.fcf, WORKED_EXAMPLE.outputs.fcf);
+  assert.equal(example!.fcfPerShare, WORKED_EXAMPLE.outputs.fcfPerShare);
+  assert.equal(
+    example!.fcfYieldPercent,
+    WORKED_EXAMPLE.outputs.fcfYieldPercent,
+  );
+  assert.equal(
+    example!.fcfMarginPercent,
+    WORKED_EXAMPLE.outputs.fcfMarginPercent,
+  );
 }
 
 console.log('free-cash-flow calculation.test.ts: all assertions passed');

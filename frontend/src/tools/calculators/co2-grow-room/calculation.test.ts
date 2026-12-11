@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateCo2GrowRoom } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('co2-grow-room', () => {
   it('dims 2×3×2.5 → V=15; 420→1200 ppm → required=(780/1e6)*15', () => {
@@ -41,5 +42,22 @@ describe('co2-grow-room', () => {
         targetPpm: 400,
       }),
     );
+  });
+
+  it('worked example matches engine', () => {
+    const worked = calculateCo2GrowRoom(WORKED_EXAMPLE.inputs);
+    assert.equal(worked.areaM2, WORKED_EXAMPLE.outputs.areaM2);
+    assert.ok(Math.abs(worked.volumeM3 - WORKED_EXAMPLE.outputs.volumeM3) < 1e-6);
+    assert.ok(
+      Math.abs(worked.requiredCo2M3 - WORKED_EXAMPLE.outputs.requiredCo2M3) < 1e-6,
+    );
+    assert.ok(worked.flowRateM3PerHr != null);
+    assert.ok(
+      Math.abs(worked.flowRateM3PerHr! - WORKED_EXAMPLE.outputs.flowRateM3PerHr!) < 1e-6,
+    );
+    assert.equal(worked.safetyNote, WORKED_EXAMPLE.outputs.safetyNote);
+    assert.equal(worked.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+    assert.equal(worked.sourceNote, WORKED_EXAMPLE.outputs.sourceNote);
+    assert.equal(worked.disclaimer, WORKED_EXAMPLE.outputs.disclaimer);
   });
 });

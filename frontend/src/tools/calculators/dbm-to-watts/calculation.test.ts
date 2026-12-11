@@ -9,6 +9,7 @@ import {
   wattsToDbm,
 } from './calculation';
 import { parseDbmInput, validateAndConvert } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approxEqual(actual: number, expected: number, rel = 1e-12): void {
   if (expected === 0) {
@@ -113,5 +114,14 @@ assert.ok(parseDbmInput('1e30', 'wattsToDbm').error);
 }
 assert.equal(formatResultSummary('Tool', 'dbmToWatts', '', '1'), '');
 assert.equal(formatResultSummary('Tool', 'dbmToWatts', '30', ''), '');
+
+{
+  const example = convert(WORKED_EXAMPLE.inputs.mode, WORKED_EXAMPLE.inputs.dbm);
+  assert.equal(example.ok, true);
+  if (example.ok) {
+    assert.ok(Math.abs(example.value - WORKED_EXAMPLE.outputs.value) < 1e-6);
+    assert.equal(formatPower(example.value), WORKED_EXAMPLE.outputs.display);
+  }
+}
 
 console.log('dbm-to-watts calculation.test.ts: ok');

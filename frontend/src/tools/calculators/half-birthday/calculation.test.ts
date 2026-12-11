@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateHalfBirthday } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('half-birthday', () => {
   it('adds six calendar months', () => {
@@ -84,5 +85,12 @@ describe('half-birthday', () => {
     const blank = evaluateHalfBirthday(createEmptyInput(), '2026-12-03');
     assert.equal(blank.result, null);
     assert.ok(blank.errors.birthDate);
+  });
+
+  it('worked example matches engine', () => {
+    assert.equal(
+      getHalfBirthday(WORKED_EXAMPLE.inputs.birthIso),
+      WORKED_EXAMPLE.outputs.halfBirthday,
+    );
   });
 });

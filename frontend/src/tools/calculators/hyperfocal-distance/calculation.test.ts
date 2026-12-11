@@ -18,6 +18,7 @@ import {
   resolveCocMm,
   validateHyperfocalInput,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-3) {
   assert.ok(
@@ -158,6 +159,21 @@ function approx(actual: number, expected: number, eps = 1e-3) {
   assert.ok(r.focusedAtHyperfocal);
   assert.ok(Number.isFinite(r.nearLimitMm));
   assert.ok(!Number.isNaN(r.hyperfocalMm));
+}
+
+{
+  const H = hyperfocalDistanceMm(
+    WORKED_EXAMPLE.inputs.focalLengthMm,
+    WORKED_EXAMPLE.inputs.aperture,
+    WORKED_EXAMPLE.inputs.cocMm,
+  );
+  assert.ok(
+    Math.abs(H - WORKED_EXAMPLE.outputs.hyperfocalDistanceMm) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(mmToUnit(H, 'm') - WORKED_EXAMPLE.outputs.hyperfocalDistanceM) <
+      1e-6,
+  );
 }
 
 console.log('hyperfocal-distance calculation.test.ts: ok');

@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { CC_PER_UK_FL_OZ, CC_PER_US_FL_OZ } from './types';
 import { parseOptionalNumber, validateCcToOz } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -47,5 +48,14 @@ assert.equal(parseOptionalNumber(''), null);
 assert.ok(
   !validateCcToOz({ source: 'cc', system: 'us', cc: -1, oz: null }).isValid,
 );
+
+{
+  const result = calculateCcToOz(WORKED_EXAMPLE.inputs);
+  assert.equal(result.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(result.system, WORKED_EXAMPLE.outputs.system);
+  assert.equal(result.cc, WORKED_EXAMPLE.outputs.cc);
+  assert.ok(Math.abs(result.oz - WORKED_EXAMPLE.outputs.oz) < 1e-6);
+  assert.equal(result.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('cc-to-oz calculation.test.ts: ok');

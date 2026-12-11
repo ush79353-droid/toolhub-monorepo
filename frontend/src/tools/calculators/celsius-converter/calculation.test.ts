@@ -2,11 +2,13 @@ import assert from 'node:assert/strict';
 import {
   allFromCelsius,
   convertTemperature,
+  formatTemp,
   fromCelsius,
   shareResultText,
   toCelsius,
 } from './calculation';
 import { celsiusFromUnit, parseTempInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -58,5 +60,15 @@ assert.ok(!celsiusFromUnit(-1, 'rankine').ok);
 assert.equal(parseTempInput('').blank, true);
 assert.ok(parseTempInput('1e').incomplete);
 assert.match(shareResultText(allFromCelsius(25)), /Celsius Converter/);
+
+{
+  const result = convertTemperature(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.from,
+    WORKED_EXAMPLE.inputs.to,
+  );
+  assert.ok(Math.abs(result - WORKED_EXAMPLE.outputs.result) < 1e-6);
+  assert.equal(formatTemp(result), WORKED_EXAMPLE.outputs.display);
+}
 
 console.log('celsius-converter calculation.test.ts: ok');

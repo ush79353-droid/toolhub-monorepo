@@ -5,6 +5,7 @@ import {
   getTablets1mg,
   getTablets25mg,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('dog-metacam', () => {
   it('15 kg solution 0.5 mg/mL → 3 mg / 6 mL day1; 1.5 mg / 3 mL maintain', () => {
@@ -43,3 +44,15 @@ describe('dog-metacam', () => {
     assert.equal(r.use1mgBand, true);
   });
 });
+
+const example = calculateDogMetacam(WORKED_EXAMPLE.inputs);
+assert.equal(example.kind, WORKED_EXAMPLE.outputs.kind);
+assert.equal(example.weightKg, WORKED_EXAMPLE.outputs.weightKg);
+assert.equal(example.firstDayMg, WORKED_EXAMPLE.outputs.firstDayMg);
+assert.equal(example.maintenanceMg, WORKED_EXAMPLE.outputs.maintenanceMg);
+if (example.kind === 'solution') {
+  assert.equal(example.strengthMgPerMl, WORKED_EXAMPLE.outputs.strengthMgPerMl);
+  assert.equal(example.firstDayMl, WORKED_EXAMPLE.outputs.firstDayMl);
+  assert.equal(example.maintenanceMl, WORKED_EXAMPLE.outputs.maintenanceMl);
+}
+assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);

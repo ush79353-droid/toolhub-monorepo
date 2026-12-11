@@ -13,6 +13,7 @@ import {
   type DefensiveIntervalRatioInput,
 } from './types';
 import { validateDefensiveIntervalRatioInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(
   patch: Partial<DefensiveIntervalRatioInput> = {},
@@ -154,5 +155,34 @@ describe('defensive interval invalid inputs', () => {
     assert.equal(calculateDefensiveAssets(-1, 0, 0), null);
     assert.equal(calculateAverageDailyCashExpenditure(10, 20), null);
     assert.equal(calculateDefensiveIntervalDays(100, 0), null);
+  });
+});
+
+describe('worked example lock', () => {
+  it('locks WORKED_EXAMPLE to the engine', () => {
+    const result = calculateDefensiveIntervalRatio(WORKED_EXAMPLE.inputs);
+    assert.ok(result);
+    assert.equal(result!.defensiveAssets, WORKED_EXAMPLE.outputs.defensiveAssets);
+    assert.equal(
+      result!.annualCashOperatingExpenditure,
+      WORKED_EXAMPLE.outputs.annualCashOperatingExpenditure,
+    );
+    assert.equal(
+      result!.averageDailyCashExpenditure,
+      WORKED_EXAMPLE.outputs.averageDailyCashExpenditure,
+    );
+    assert.equal(
+      result!.defensiveIntervalDays,
+      WORKED_EXAMPLE.outputs.defensiveIntervalDays,
+    );
+    assert.equal(
+      result!.formattedDefensiveAssets,
+      WORKED_EXAMPLE.outputs.formattedDefensiveAssets,
+    );
+    assert.equal(
+      result!.formattedDailyExpenditure,
+      WORKED_EXAMPLE.outputs.formattedDailyExpenditure,
+    );
+    assert.equal(result!.formattedDirDays, WORKED_EXAMPLE.outputs.formattedDirDays);
   });
 });

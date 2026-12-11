@@ -12,6 +12,7 @@ import {
 import { findSubstance } from './substances';
 import { METRIC_TEASPOON_ML, SALT_DENSITY_G_PER_ML, SALT_DENSITY_KG_PER_M3 } from './types';
 import { parseOptionalNumber, validateGToTsp } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 6): void {
   const eps = 10 ** -digits;
@@ -117,5 +118,14 @@ assert.ok(
     volumeUnit: 'usTsp',
   }).isValid,
 );
+
+{
+  const example = calculateGToTsp({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(Math.abs(example.densityGPerMl - WORKED_EXAMPLE.outputs.densityGPerMl) < 1e-6);
+  assert.equal(example.massG, WORKED_EXAMPLE.outputs.massG);
+  assert.ok(Math.abs(example.volume - WORKED_EXAMPLE.outputs.volume) < 1e-6);
+  assert.ok(Math.abs(example.volumeMl - WORKED_EXAMPLE.outputs.volumeMl) < 1e-6);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('g-to-tsp calculation.test.ts: ok');

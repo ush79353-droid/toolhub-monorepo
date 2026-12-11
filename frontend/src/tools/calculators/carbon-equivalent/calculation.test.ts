@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateCarbonEquivalent } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Carbon equivalent', () => {
   it('Engineering Bible S355-style fixture', () => {
@@ -37,3 +38,17 @@ describe('Carbon equivalent', () => {
     );
   });
 });
+
+{
+  const example = calculateCarbonEquivalent({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.ceAws, WORKED_EXAMPLE.outputs.ceAws);
+  assert.equal(example.ceIiw, WORKED_EXAMPLE.outputs.ceIiw);
+  assert.ok(Math.abs(example.ceJwes - WORKED_EXAMPLE.outputs.ceJwes) < 1e-6);
+  assert.ok(Math.abs(example.pcm - WORKED_EXAMPLE.outputs.pcm) < 1e-6);
+  assert.equal(
+    example.interpretation,
+    WORKED_EXAMPLE.outputs.interpretation,
+  );
+}
+
+console.log('carbon-equivalent/calculation.test.ts: ok');

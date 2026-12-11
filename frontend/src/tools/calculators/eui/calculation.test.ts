@@ -3,6 +3,7 @@
  * Run: npx tsx src/tools/calculators/eui/calculation.test.ts
  */
 
+import assert from 'node:assert/strict';
 import {
   calculateAnnualEnergy,
   calculateEnergySavings,
@@ -18,10 +19,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateEui, validateEUIInputs } from './validation';
-
-function assert(cond: boolean, msg: string): void {
-  if (!cond) throw new Error(msg);
-}
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(a: number, b: number, eps = 1e-9): boolean {
   return Math.abs(a - b) <= eps * Math.max(1, Math.abs(b));
@@ -175,6 +173,24 @@ assert(approx(calculateEUIPercentageDifference(100, 80), -20), 'T8');
 {
   const { result } = evaluateEui(createEmptyInput());
   assert(result != null && approx(result.displayEui, 20), 'default eval');
+}
+
+{
+  const we = calculateEui({
+    ...createEmptyInput(),
+    ...WORKED_EXAMPLE.inputs,
+  })!;
+  assert.ok(Math.abs(we.annualEnergyKWh - WORKED_EXAMPLE.outputs.annualEnergyKWh) < 1e-6);
+  assert.ok(Math.abs(we.floorAreaM2 - WORKED_EXAMPLE.outputs.floorAreaM2) < 1e-6);
+  assert.ok(Math.abs(we.euiKWhPerM2 - WORKED_EXAMPLE.outputs.euiKWhPerM2) < 1e-6);
+  assert.ok(Math.abs(we.euiKBtuPerFt2 - WORKED_EXAMPLE.outputs.euiKBtuPerFt2) < 1e-6);
+  assert.ok(Math.abs(we.euiMJPerM2 - WORKED_EXAMPLE.outputs.euiMJPerM2) < 1e-6);
+  assert.equal(we.displayEui, WORKED_EXAMPLE.outputs.displayEui);
+  assert.equal(we.displayEuiUnit, WORKED_EXAMPLE.outputs.displayEuiUnit);
+  assert.equal(we.displayEnergy, WORKED_EXAMPLE.outputs.displayEnergy);
+  assert.equal(we.displayEnergyUnit, WORKED_EXAMPLE.outputs.displayEnergyUnit);
+  assert.equal(we.displayArea, WORKED_EXAMPLE.outputs.displayArea);
+  assert.equal(we.displayAreaUnit, WORKED_EXAMPLE.outputs.displayAreaUnit);
 }
 
 console.log('eui calculation.test.ts: ok');

@@ -16,6 +16,7 @@ import {
   evaluateGraduationYear,
   resetGraduationCalculator,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(getStartingGradeIndex('K'), 0);
 assert.equal(getStartingGradeIndex('12'), 12);
@@ -90,6 +91,15 @@ assert.equal(calculateGraduationYear(2026, 13), null);
   const cleared = evaluateGraduationYear(clearGraduationCalculator());
   assert.equal(cleared.result, null);
   assert.equal(cleared.incomplete, true);
+}
+
+{
+  const example = calculateGraduationYear(
+    WORKED_EXAMPLE.inputs.schoolYearBegins,
+    WORKED_EXAMPLE.inputs.startingGradeIndex,
+  );
+  assert.ok(example != null);
+  assert.equal(example, WORKED_EXAMPLE.outputs.graduationYear);
 }
 
 console.log('graduation-year calculation.test.ts: ok');

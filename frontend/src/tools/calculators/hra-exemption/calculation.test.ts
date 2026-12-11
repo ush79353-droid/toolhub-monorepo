@@ -17,6 +17,7 @@ import {
   type HraInput,
 } from './types';
 import { validateHraInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number | null | undefined, expected: number, tol = 0.02) {
   assert.ok(actual != null, `expected ${expected}, got null`);
@@ -186,3 +187,45 @@ describe('HRA Exemption Calculator engine', () => {
     approx(r.salaryPercentageLimitMonthly, 27500);
   });
 });
+
+{
+  const r = calculateHraFromInput({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(r);
+  assert.ok(
+    Math.abs(
+      r!.qualifyingSalaryMonthly - WORKED_EXAMPLE.outputs.qualifyingSalaryMonthly,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(r!.exemptHRAMonthly - WORKED_EXAMPLE.outputs.exemptHRAMonthly) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(r!.taxableHRAMonthly - WORKED_EXAMPLE.outputs.taxableHRAMonthly) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(r!.annualExemptHRA - WORKED_EXAMPLE.outputs.annualExemptHRA) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(r!.annualTaxableHRA - WORKED_EXAMPLE.outputs.annualTaxableHRA) <
+      1e-6,
+  );
+  assert.equal(
+    r!.applicableCityPercentage,
+    WORKED_EXAMPLE.outputs.applicableCityPercentage,
+  );
+  assert.equal(
+    r!.limitingCondition,
+    WORKED_EXAMPLE.outputs.limitingCondition,
+  );
+  assert.equal(
+    r!.formattedAnnualExempt,
+    WORKED_EXAMPLE.outputs.formattedAnnualExempt,
+  );
+  assert.equal(
+    r!.formattedAnnualTaxable,
+    WORKED_EXAMPLE.outputs.formattedAnnualTaxable,
+  );
+}

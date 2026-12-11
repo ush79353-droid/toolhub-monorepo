@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { validateHappinessInput } from './validation';
 import { createDefaultInput, type ShsInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const allSevens: ShsInput = {
   generalHappy: 7,
@@ -123,3 +124,16 @@ describe('Subjective Happiness Scale (SHS) scoring', () => {
     assert.equal(ok.result!.formattedMean, '7.00');
   });
 });
+
+{
+  const example = calculateHappiness({
+    generalHappy: WORKED_EXAMPLE.inputs.generalHappy,
+    comparedToPeers: WORKED_EXAMPLE.inputs.comparedToPeers,
+    happyCharacterization: WORKED_EXAMPLE.inputs.happyCharacterization,
+    unhappyCharacterization: WORKED_EXAMPLE.inputs.unhappyCharacterization,
+  });
+  assert.ok(example);
+  assert.equal(example.item4Adjusted, WORKED_EXAMPLE.outputs.item4Adjusted);
+  assert.ok(Math.abs(example.mean - WORKED_EXAMPLE.outputs.mean) < 1e-6);
+  assert.equal(example.formattedMean, WORKED_EXAMPLE.outputs.formattedMean);
+}

@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { validateCdaiInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const noComplications = {
   arthritis: false,
@@ -149,3 +150,13 @@ describe('CDAI validation', () => {
     assert.ok(v.errors.sex);
   });
 });
+
+{
+  const result = calculateCdai(WORKED_EXAMPLE.inputs);
+  assert.ok(result);
+  assert.equal(result.score, WORKED_EXAMPLE.outputs.score);
+  assert.equal(result.formattedScore, WORKED_EXAMPLE.outputs.formattedScore);
+  assert.equal(result.band, WORKED_EXAMPLE.outputs.band);
+  assert.equal(result.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+  assert.equal(result.disclaimer, WORKED_EXAMPLE.outputs.disclaimer);
+}

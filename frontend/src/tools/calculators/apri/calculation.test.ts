@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import { calculateApri, computeApri, roundApriDisplay } from './calculation';
 import { validateApriInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('APRI calculation', () => {
   it('matches Wai-style worked example AST 110 / ULN 40 / platelets 110 → 2.5', () => {
@@ -68,3 +69,10 @@ describe('APRI validation', () => {
     assert.ok(!roundApriDisplay(computeApri(50, 40, 200)).includes('NaN'));
   });
 });
+
+{
+  const example = calculateApri({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example.apri, WORKED_EXAMPLE.outputs.apri);
+  assert.equal(example.formattedApri, WORKED_EXAMPLE.outputs.formattedApri);
+}

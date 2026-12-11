@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateDogPregnancy } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('dog-pregnancy', () => {
   it('mating 2026-01-01 → due 2026-03-05', () => {
@@ -35,3 +36,11 @@ describe('dog-pregnancy', () => {
     );
   });
 });
+
+const example = calculateDogPregnancy(WORKED_EXAMPLE.inputs);
+assert.equal(example.matingDateIso, WORKED_EXAMPLE.outputs.matingDateIso);
+assert.equal(example.dueDateIso, WORKED_EXAMPLE.outputs.dueDateIso);
+assert.equal(example.matingDateLabel, WORKED_EXAMPLE.outputs.matingDateLabel);
+assert.equal(example.dueDateLabel, WORKED_EXAMPLE.outputs.dueDateLabel);
+assert.equal(example.daysUntilDue, WORKED_EXAMPLE.outputs.daysUntilDue);
+assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);

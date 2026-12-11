@@ -11,6 +11,7 @@ import {
   lakhToCrore,
   parseDecimalString,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertPlain(
   value: NonNullable<ReturnType<typeof parseDecimalString>>,
@@ -110,6 +111,17 @@ assert.equal(parseDecimalString('abc'), null);
   assert.ok(summary.includes('Conversion: 1 crore = 100 lakh'));
   assert.ok(summary.includes('International: 10,000,000'));
   assert.ok(summary.includes('Indian: 1,00,00,000'));
+}
+
+{
+  const worked = buildResult(absoluteFromCrore(parseDecimalString(WORKED_EXAMPLE.inputs.crore)!));
+  assert.equal(worked.croreDisplay, WORKED_EXAMPLE.outputs.croreDisplay);
+  assert.equal(worked.lakhDisplay, WORKED_EXAMPLE.outputs.lakhDisplay);
+  assert.equal(
+    worked.absoluteInternational,
+    WORKED_EXAMPLE.outputs.absoluteInternational,
+  );
+  assert.equal(worked.absoluteIndian, WORKED_EXAMPLE.outputs.absoluteIndian);
 }
 
 console.log('crore-to-lakh calculation.test.ts: ok');

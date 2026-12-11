@@ -12,6 +12,7 @@ import {
   createDefaultInput,
   createExampleInput,
 } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approxEqual(actual: number, expected: number, tol = 0.05) {
   assert.ok(
@@ -187,6 +188,69 @@ function approxEqual(actual: number, expected: number, tol = 0.05) {
   const cleared = createDefaultInput();
   cleared.annualCollegeCost = '';
   assert.equal(validateCollegeCostInput(cleared).isValid, false);
+}
+
+{
+  const worked = calculateCollegeCost(WORKED_EXAMPLE.inputs);
+  assert.ok(worked);
+  assert.ok(
+    Math.abs(worked!.firstYearFutureCost - WORKED_EXAMPLE.outputs.firstYearFutureCost) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      worked!.totalProjectedCollegeCost - WORKED_EXAMPLE.outputs.totalProjectedCollegeCost,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(worked!.savingsFundedTarget - WORKED_EXAMPLE.outputs.savingsFundedTarget) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(worked!.otherFundingTarget - WORKED_EXAMPLE.outputs.otherFundingTarget) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      worked!.afterTaxInvestmentReturnPercent -
+        WORKED_EXAMPLE.outputs.afterTaxInvestmentReturnPercent,
+    ) < 1e-6,
+  );
+  assert.equal(
+    worked!.projectedCurrentSavings,
+    WORKED_EXAMPLE.outputs.projectedCurrentSavings,
+  );
+  assert.ok(Math.abs(worked!.fundingGap - WORKED_EXAMPLE.outputs.fundingGap) < 1e-6);
+  assert.equal(worked!.savingsSurplus, WORKED_EXAMPLE.outputs.savingsSurplus);
+  assert.ok(
+    Math.abs(
+      worked!.requiredMonthlySavings - WORKED_EXAMPLE.outputs.requiredMonthlySavings,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      worked!.requiredAnnualSavings - WORKED_EXAMPLE.outputs.requiredAnnualSavings,
+    ) < 1e-6,
+  );
+  assert.equal(
+    worked!.savingsCoveragePercentage,
+    WORKED_EXAMPLE.outputs.savingsCoveragePercentage,
+  );
+  assert.equal(worked!.annualCostBreakdown.length, 4);
+  for (let i = 0; i < 4; i += 1) {
+    const actual = worked!.annualCostBreakdown[i]!;
+    const expected = WORKED_EXAMPLE.outputs.annualCostBreakdown[i]!;
+    assert.equal(actual.academicYear, expected.academicYear);
+    assert.ok(Math.abs(actual.projectedAnnualCost - expected.projectedAnnualCost) < 1e-6);
+    assert.ok(Math.abs(actual.savingsFundedAmount - expected.savingsFundedAmount) < 1e-6);
+    assert.ok(Math.abs(actual.otherFundingAmount - expected.otherFundingAmount) < 1e-6);
+  }
+  assert.equal(worked!.financialStatus, WORKED_EXAMPLE.outputs.financialStatus);
+  assert.equal(worked!.explanation, WORKED_EXAMPLE.outputs.explanation);
+  assert.equal(worked!.yearsUntilCollege, WORKED_EXAMPLE.outputs.yearsUntilCollege);
+  assert.equal(worked!.attendanceDuration, WORKED_EXAMPLE.outputs.attendanceDuration);
+  assert.equal(worked!.percentFromSavings, WORKED_EXAMPLE.outputs.percentFromSavings);
+  assert.equal(worked!.currency, WORKED_EXAMPLE.outputs.currency);
 }
 
 console.log('college-cost/calculation.test.ts: all assertions passed');

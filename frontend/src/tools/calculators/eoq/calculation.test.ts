@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateEoqInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null, expected: number, eps = 1e-4) {
   assert.ok(actual !== null, 'expected a number');
@@ -124,3 +125,33 @@ describe('validateEoqInput', () => {
     assert.equal(result, null);
   });
 });
+
+// Worked example lock (SEO) — top-level so plain `npx tsx` verifies it
+{
+  const { demand, orderCost, holdingCostPerUnit } = WORKED_EXAMPLE.inputs;
+  const eoq = calculateEoq(demand, orderCost, holdingCostPerUnit)!;
+  assert.equal(eoq, WORKED_EXAMPLE.outputs.economicOrderQuantity);
+  assert.equal(
+    calculateAnnualOrderingCost(demand, eoq, orderCost),
+    WORKED_EXAMPLE.outputs.annualOrderingCost
+  );
+  assert.equal(
+    calculateAnnualHoldingCost(eoq, holdingCostPerUnit),
+    WORKED_EXAMPLE.outputs.annualHoldingCost
+  );
+  assert.equal(
+    calculateTotalVariableInventoryCost(
+      demand,
+      eoq,
+      orderCost,
+      holdingCostPerUnit
+    ),
+    WORKED_EXAMPLE.outputs.totalAnnualVariableCost
+  );
+  assert.equal(
+    calculateOrdersPerYear(demand, eoq),
+    WORKED_EXAMPLE.outputs.ordersPerYear
+  );
+}
+
+console.log('eoq calculation.test.ts: ok');

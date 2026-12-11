@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { validateCarDepreciationInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approxEqual(actual: number, expected: number, eps = 1e-9) {
   assert.ok(
@@ -155,6 +156,27 @@ function approxEqual(actual: number, expected: number, eps = 1e-9) {
   approxEqual(mixed.result.reducedValue, 238_000);
   approxEqual(mixed.result.after1YearCanonical, 850 * 0.85);
   approxEqual(mixed.result.after1Year, 850 * 0.85 * 280);
+}
+
+{
+  const example = calculateCarDepreciation({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.ok(
+    Math.abs(example.reducedValue - WORKED_EXAMPLE.outputs.reducedValue) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(example.after1Year - WORKED_EXAMPLE.outputs.after1Year) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.totalDepreciationToDate -
+        WORKED_EXAMPLE.outputs.totalDepreciationToDate,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.annualRate - WORKED_EXAMPLE.outputs.annualRate) < 1e-6,
+  );
 }
 
 console.log('car-depreciation calculation.test.ts: ok');

@@ -11,6 +11,7 @@ import {
   sexColumn,
   toSeconds,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('AFT scoring (effective 1 June 2025)', () => {
   it('uses M|C for combat regardless of sex', () => {
@@ -95,4 +96,16 @@ describe('AFT scoring (effective 1 June 2025)', () => {
       false,
     );
   });
+
+  it('locks WORKED_EXAMPLE to the engine', () => {
+    const example = calculateAft({
+      ...WORKED_EXAMPLE.inputs,
+      altSec: WORKED_EXAMPLE.inputs.altSec,
+    });
+    assert.equal(example.total, WORKED_EXAMPLE.outputs.total);
+    assert.equal(example.minRequired, WORKED_EXAMPLE.outputs.minRequired);
+    assert.equal(example.standardPassed, WORKED_EXAMPLE.outputs.standardPassed);
+    assert.equal(example.allEventsPassed, WORKED_EXAMPLE.outputs.allEventsPassed);
+  });
 });
+

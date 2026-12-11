@@ -9,6 +9,7 @@ import {
   shareResultText,
 } from './calculation';
 import { parseOptionalNumber, validateDegreesToSeconds } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(ARCSECONDS_PER_DEGREE, 3600);
 
@@ -75,5 +76,16 @@ assert.throws(() => arcsecondsToDegrees(Number.POSITIVE_INFINITY));
 assert.equal(parseOptionalNumber(''), null);
 assert.ok(!validateDegreesToSeconds({ source: 'degrees', value: null }).isValid);
 assert.ok(validateDegreesToSeconds({ source: 'arcseconds', value: -1 }).isValid);
+
+{
+  const result = calculateDegreesToSeconds(WORKED_EXAMPLE.inputs);
+  assert.equal(result.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(result.degrees, WORKED_EXAMPLE.outputs.degrees);
+  assert.equal(result.arcseconds, WORKED_EXAMPLE.outputs.arcseconds);
+  assert.equal(result.arcminutes, WORKED_EXAMPLE.outputs.arcminutes);
+  assert.ok(Math.abs(result.radians - WORKED_EXAMPLE.outputs.radians) < 1e-6);
+  assert.ok(Math.abs(result.gradians - WORKED_EXAMPLE.outputs.gradians) < 1e-6);
+  assert.ok(Math.abs(result.revolutions - WORKED_EXAMPLE.outputs.revolutions) < 1e-6);
+}
 
 console.log('degrees-to-seconds calculation.test.ts: ok');

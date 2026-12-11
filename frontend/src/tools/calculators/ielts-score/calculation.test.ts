@@ -18,6 +18,7 @@ import {
 } from './calculation';
 import { createBlankInput, createDefaultInput } from './types';
 import { evaluateIeltsScore, resetIELTSCalculator } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // TEST 1 — overall 7.0 from 7.5/7.0/6.5/7.0
 {
@@ -185,6 +186,24 @@ import { evaluateIeltsScore, resetIELTSCalculator } from './validation';
   const def = evaluateIeltsScore(createDefaultInput());
   assert.ok(def.result);
   assert.equal(def.result!.overallBand, 7.0);
+}
+
+{
+  const example = buildIeltsScoreResult(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example.listeningBand, WORKED_EXAMPLE.outputs.listeningBand);
+  assert.equal(example.readingBand, WORKED_EXAMPLE.outputs.readingBand);
+  assert.equal(example.writingBand, WORKED_EXAMPLE.outputs.writingBand);
+  assert.equal(example.speakingBand, WORKED_EXAMPLE.outputs.speakingBand);
+  assert.ok(
+    Math.abs(example.averageExact - WORKED_EXAMPLE.outputs.averageExact) < 1e-6,
+  );
+  assert.equal(example.overallBand, WORKED_EXAMPLE.outputs.overallBand);
+  assert.equal(
+    example.descriptorLabel,
+    WORKED_EXAMPLE.outputs.descriptorLabel,
+  );
+  assert.equal(example.summaryText, WORKED_EXAMPLE.outputs.summaryText);
 }
 
 console.log('ielts-score calculation.test.ts: all fixtures passed');

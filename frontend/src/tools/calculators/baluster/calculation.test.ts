@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateBalusterInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Omni baluster fixture', () => {
   it('20 ft · 5 posts × 2 in · bal 2 in · gap 3 in → 46', () => {
@@ -52,3 +53,9 @@ describe('validation', () => {
     assert.equal(validateBalusterInput(createDefaultInput()).result, null);
   });
 });
+
+const worked = calculateBaluster(WORKED_EXAMPLE.inputs);
+assert.ok(Math.abs(worked.clearLengthM - WORKED_EXAMPLE.outputs.clearLengthM) < 1e-6);
+assert.ok(Math.abs(worked.unitPitchM - WORKED_EXAMPLE.outputs.unitPitchM) < 1e-6);
+assert.equal(worked.balustersNeeded, WORKED_EXAMPLE.outputs.balustersNeeded);
+assert.equal(worked.spacingWarning, WORKED_EXAMPLE.outputs.spacingWarning);

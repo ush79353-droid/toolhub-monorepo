@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { validateAnnualSalaryPerHourInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Hourly 500 · 40h → annual 1,040,000; weekly 20,000; daily 4,000; monthly ≈ 86,666.67
 {
@@ -142,6 +143,19 @@ assert.equal(formatWageMoney(0, 'PKR'), '0.00');
   });
   assert.equal(neg.isValid, false);
   assert.ok(neg.errors.hourly);
+}
+
+{
+  const worked = calculateWagePeriods(WORKED_EXAMPLE.inputs);
+  assert.ok(worked);
+  assert.equal(worked.annualHours, WORKED_EXAMPLE.outputs.annualHours);
+  assert.equal(worked.hourly, WORKED_EXAMPLE.outputs.hourly);
+  assert.equal(worked.daily, WORKED_EXAMPLE.outputs.daily);
+  assert.equal(worked.weekly, WORKED_EXAMPLE.outputs.weekly);
+  assert.ok(
+    Math.abs(worked.monthly - WORKED_EXAMPLE.outputs.monthly) < 1e-6,
+  );
+  assert.equal(worked.annual, WORKED_EXAMPLE.outputs.annual);
 }
 
 console.log('annual-salary-per-hour calculation.test.ts: all assertions passed');

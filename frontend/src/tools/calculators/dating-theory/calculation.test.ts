@@ -5,11 +5,13 @@ import {
   calculateOptimalRejectionCount,
   calculateSelectionProbability,
   calculateSelectionThreshold,
+  formatPercent,
   generateDatingTheoryResult,
   rejectCountFromPercent,
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateDatingTheory } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('dating-theory-calculator', () => {
   it('optimal r = floor(n/e) and selection start', () => {
@@ -81,5 +83,28 @@ describe('dating-theory-calculator', () => {
       candidates: '5.5',
     });
     assert.equal(dec.result, null);
+  });
+
+  it('worked example', () => {
+    const worked = generateDatingTheoryResult({
+      n: WORKED_EXAMPLE.inputs.n,
+      strategy: WORKED_EXAMPLE.inputs.strategy,
+      rejectPercent: WORKED_EXAMPLE.inputs.rejectPercent,
+      rejectCountCustom: WORKED_EXAMPLE.inputs.rejectCountCustom,
+    });
+    assert.equal(worked.rejectCount, WORKED_EXAMPLE.outputs.rejectCount);
+    assert.equal(worked.selectionStart, WORKED_EXAMPLE.outputs.selectionStart);
+    assert.ok(
+      Math.abs(worked.probability - WORKED_EXAMPLE.outputs.probability) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(
+        worked.probabilityPercent - WORKED_EXAMPLE.outputs.probabilityPercent,
+      ) < 1e-6,
+    );
+    assert.equal(
+      formatPercent(worked.probability),
+      WORKED_EXAMPLE.outputs.formattedProbability,
+    );
   });
 });

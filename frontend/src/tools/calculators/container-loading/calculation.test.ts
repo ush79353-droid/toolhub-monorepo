@@ -11,6 +11,7 @@ import {
   generateContainerLoadingResult,
   getPackageOrientations,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('conversions', () => {
   it('length and volume units', () => {
@@ -140,3 +141,70 @@ describe('payload warning', () => {
     }
   });
 });
+
+{
+  const r = generateContainerLoadingResult({
+    ...WORKED_EXAMPLE.inputs,
+    packages: WORKED_EXAMPLE.inputs.packages.map((pkg) => ({ ...pkg })),
+  });
+  assert.equal(r.containerLabel, WORKED_EXAMPLE.outputs.containerLabel);
+  assert.ok(
+    Math.abs(r.containerLengthM - WORKED_EXAMPLE.outputs.containerLengthM) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(r.containerWidthM - WORKED_EXAMPLE.outputs.containerWidthM) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(r.containerHeightM - WORKED_EXAMPLE.outputs.containerHeightM) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(r.containerVolumeM3 - WORKED_EXAMPLE.outputs.containerVolumeM3) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(r.containerVolumeFt3 - WORKED_EXAMPLE.outputs.containerVolumeFt3) <
+      1e-6,
+  );
+  assert.equal(r.payloadLimitKg, WORKED_EXAMPLE.outputs.payloadLimitKg);
+  assert.equal(r.totalLoaded, WORKED_EXAMPLE.outputs.totalLoaded);
+  assert.equal(r.totalRequested, WORKED_EXAMPLE.outputs.totalRequested);
+  assert.equal(r.totalUnloaded, WORKED_EXAMPLE.outputs.totalUnloaded);
+  assert.ok(
+    Math.abs(r.usedVolumeM3 - WORKED_EXAMPLE.outputs.usedVolumeM3) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(r.remainingVolumeM3 - WORKED_EXAMPLE.outputs.remainingVolumeM3) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(r.utilizationPct - WORKED_EXAMPLE.outputs.utilizationPct) < 1e-6,
+  );
+  assert.equal(
+    r.theoreticalVolumeCap,
+    WORKED_EXAMPLE.outputs.theoreticalVolumeCap,
+  );
+  assert.equal(r.totalCargoWeightKg, WORKED_EXAMPLE.outputs.totalCargoWeightKg);
+  assert.equal(r.remainingPayloadKg, WORKED_EXAMPLE.outputs.remainingPayloadKg);
+  assert.equal(r.overPayload, WORKED_EXAMPLE.outputs.overPayload);
+  assert.equal(r.packages[0]!.loaded, WORKED_EXAMPLE.outputs.packageLoaded);
+  assert.equal(
+    r.packages[0]!.arrangement!.alongL,
+    WORKED_EXAMPLE.outputs.arrangementAlongL,
+  );
+  assert.equal(
+    r.packages[0]!.arrangement!.alongW,
+    WORKED_EXAMPLE.outputs.arrangementAlongW,
+  );
+  assert.equal(
+    r.packages[0]!.arrangement!.alongH,
+    WORKED_EXAMPLE.outputs.arrangementAlongH,
+  );
+  assert.equal(
+    r.packages[0]!.arrangement!.total,
+    WORKED_EXAMPLE.outputs.arrangementTotal,
+  );
+  assert.equal(r.summaryText, WORKED_EXAMPLE.outputs.summaryText);
+}

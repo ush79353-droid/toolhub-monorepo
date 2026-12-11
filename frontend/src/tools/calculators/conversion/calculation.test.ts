@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { convertValue, formatAmount, shareResultText } from './calculation';
 import { parseAmountInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, tol = 1e-9) {
   assert.ok(
@@ -92,6 +93,19 @@ assert.equal(parseAmountInput('1e3').value, 1000);
   assert.match(share, /Category: Length/);
   assert.match(share, /From: 1 Meter/);
   assert.match(share, /To: 100 Centimeter/);
+}
+
+{
+  const r = convertValue(
+    WORKED_EXAMPLE.inputs.categoryId,
+    WORKED_EXAMPLE.inputs.sourceUnitId,
+    WORKED_EXAMPLE.inputs.destUnitId,
+    WORKED_EXAMPLE.inputs.value,
+  );
+  assert.equal(r.ok, true);
+  if (!r.ok) throw new Error('unreachable');
+  assert.equal(r.value, WORKED_EXAMPLE.outputs.value);
+  assert.equal(formatAmount(r.value), WORKED_EXAMPLE.outputs.display);
 }
 
 console.log('conversion calculation.test.ts: ok');

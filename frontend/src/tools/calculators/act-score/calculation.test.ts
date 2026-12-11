@@ -4,12 +4,14 @@
  */
 
 import {
+  buildActScoreResult,
   compositeFromScaled,
   convertRawToScaled,
 } from './calculation';
 import { SECTION_MAX } from './conversion-tables';
 import { applyActScoreEdit, evaluateActScore } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -115,6 +117,26 @@ function assert(cond: boolean, msg: string): void {
   assert(full.result != null, 'shareable');
   assert(full.result!.summaryText.includes('Composite'), 'summary');
   assert(full.result!.composite >= 1 && full.result!.composite <= 36, 'range');
+}
+
+{
+  const result = buildActScoreResult({
+    englishRaw: WORKED_EXAMPLE.inputs.englishRaw,
+    mathRaw: WORKED_EXAMPLE.inputs.mathRaw,
+    readingRaw: WORKED_EXAMPLE.inputs.readingRaw,
+    scienceRaw: WORKED_EXAMPLE.inputs.scienceRaw,
+  });
+  assert(result != null, 'worked example result');
+  assert(result!.english.scaled === WORKED_EXAMPLE.outputs.englishScaled, 'worked E');
+  assert(result!.math.scaled === WORKED_EXAMPLE.outputs.mathScaled, 'worked M');
+  assert(result!.reading.scaled === WORKED_EXAMPLE.outputs.readingScaled, 'worked R');
+  assert(result!.science.scaled === WORKED_EXAMPLE.outputs.scienceScaled, 'worked S');
+  assert(
+    Math.abs(result!.averageExact - WORKED_EXAMPLE.outputs.averageExact) < 1e-6,
+    'worked avg',
+  );
+  assert(result!.composite === WORKED_EXAMPLE.outputs.composite, 'worked composite');
+  assert(result!.summaryText === WORKED_EXAMPLE.outputs.summaryText, 'worked summary');
 }
 
 console.log('act-score calculation.test.ts: all fixtures passed');

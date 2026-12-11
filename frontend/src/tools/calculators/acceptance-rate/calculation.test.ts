@@ -17,6 +17,7 @@ import {
 } from './calculation';
 import { validateAcceptanceRateInputs } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Test 1
 assert.equal(calculateAcceptanceRate(10000, 1500), 15);
@@ -85,6 +86,14 @@ assert.equal(relativePercentChange(15, 20), -25);
   const { ok, errors } = validateAcceptanceRateInputs(input);
   assert.equal(ok, false);
   assert.ok(errors.rate);
+}
+
+{
+  const rate = calculateAcceptanceRate(
+    WORKED_EXAMPLE.inputs.total,
+    WORKED_EXAMPLE.inputs.accepted,
+  );
+  assert.equal(rate, WORKED_EXAMPLE.outputs.acceptanceRatePercent);
 }
 
 console.log('acceptance-rate calculation.test.ts: ok');

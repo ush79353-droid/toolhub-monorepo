@@ -5,6 +5,7 @@ import {
   labradorDogToHuman,
   otherDogToHuman,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('dog-age', () => {
   it('Labrador 5y ≈ 16*ln(5)+31', () => {
@@ -34,3 +35,8 @@ describe('dog-age', () => {
     );
   });
 });
+
+const worked = calculateDogAge(WORKED_EXAMPLE.inputs);
+assert.equal(worked.dogYears, WORKED_EXAMPLE.outputs.dogYears);
+assert.ok(Math.abs(worked.humanYears - WORKED_EXAMPLE.outputs.humanYears) < 1e-6);
+assert.equal(worked.interpretation, WORKED_EXAMPLE.outputs.interpretation);

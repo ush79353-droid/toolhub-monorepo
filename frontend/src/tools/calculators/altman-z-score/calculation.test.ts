@@ -14,6 +14,7 @@ import {
   createExampleInput,
   type AltmanZScoreInput,
 } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(overrides: Partial<AltmanZScoreInput> = {}): AltmanZScoreInput {
   return { ...createExampleInput(), ...overrides };
@@ -147,3 +148,23 @@ describe('altman z-score', () => {
     assert.equal(v.result.riskZone, 'grey');
   });
 });
+
+{
+  const example = calculateAltmanZScore(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.ok(
+    Math.abs(example.zScore - WORKED_EXAMPLE.outputs.zScore) < 1e-6,
+  );
+  assert.equal(example.riskZone, WORKED_EXAMPLE.outputs.riskZone);
+  assert.equal(
+    example.formattedZScore,
+    WORKED_EXAMPLE.outputs.formattedZScore,
+  );
+  assert.ok(Math.abs(example.x1 - WORKED_EXAMPLE.outputs.x1) < 1e-6);
+  assert.ok(Math.abs(example.x2 - WORKED_EXAMPLE.outputs.x2) < 1e-6);
+  assert.ok(Math.abs(example.x3 - WORKED_EXAMPLE.outputs.x3) < 1e-6);
+  assert.ok(Math.abs(example.x4 - WORKED_EXAMPLE.outputs.x4) < 1e-6);
+  assert.ok(Math.abs(example.x5 - WORKED_EXAMPLE.outputs.x5) < 1e-6);
+}
+
+console.log('altman-z-score calculation.test.ts: ok');

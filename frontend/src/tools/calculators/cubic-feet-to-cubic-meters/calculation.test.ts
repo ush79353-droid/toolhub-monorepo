@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { CUBIC_FEET_TO_CUBIC_METERS } from './types';
 import { validateCuFtToCuM } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -55,5 +56,15 @@ assert.ok(validateCuFtToCuM({ source: 'cubicFeet', value: 0 }).isValid);
 assert.ok(!validateCuFtToCuM({ source: 'cubicFeet', value: -1 }).isValid);
 assert.ok(!validateCuFtToCuM({ source: 'cubicFeet', value: null }).isValid);
 assert.ok(!validateCuFtToCuM({ source: 'cubicMeters', value: Number.NaN }).isValid);
+
+{
+  const result = calculateCuFtToCuM({
+    source: WORKED_EXAMPLE.inputs.source,
+    value: WORKED_EXAMPLE.inputs.value,
+  });
+  assert.equal(result.cubicFeet, WORKED_EXAMPLE.outputs.cubicFeet);
+  assert.ok(Math.abs(result.cubicMeters - WORKED_EXAMPLE.outputs.cubicMeters) < 1e-6);
+  assert.equal(result.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('cubic-feet-to-cubic-meters calculation.test.ts: ok');

@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { EXAMPLE_LATITUDE, EXAMPLE_LONGITUDE } from './types';
 import { validateAxisComponents } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-10): void {
   assert.ok(
@@ -142,5 +143,28 @@ assert.equal(longitudeHemisphereFromSigned(-1), 'W');
 
 assert.equal(formatDd(0), '0');
 assert.ok(decimalDegreesToDdmDisplay(40.7128).decimalMinutes < 60);
+
+{
+  const r = buildCoordinatesResult(
+    WORKED_EXAMPLE.inputs.latitude,
+    WORKED_EXAMPLE.inputs.longitude,
+  );
+  assert.equal(r.latitudeHemisphere, WORKED_EXAMPLE.outputs.latitudeHemisphere);
+  assert.equal(r.longitudeHemisphere, WORKED_EXAMPLE.outputs.longitudeHemisphere);
+  assert.equal(r.latitudeDms.degrees, WORKED_EXAMPLE.outputs.latitudeDms.degrees);
+  assert.equal(r.latitudeDms.minutes, WORKED_EXAMPLE.outputs.latitudeDms.minutes);
+  assert.ok(Math.abs(r.latitudeDms.seconds - WORKED_EXAMPLE.outputs.latitudeDms.seconds) < 1e-6);
+  assert.equal(r.longitudeDms.degrees, WORKED_EXAMPLE.outputs.longitudeDms.degrees);
+  assert.equal(r.longitudeDms.minutes, WORKED_EXAMPLE.outputs.longitudeDms.minutes);
+  assert.ok(Math.abs(r.longitudeDms.seconds - WORKED_EXAMPLE.outputs.longitudeDms.seconds) < 1e-6);
+  assert.equal(r.latitudeDdm.degrees, WORKED_EXAMPLE.outputs.latitudeDdm.degrees);
+  assert.ok(
+    Math.abs(r.latitudeDdm.decimalMinutes - WORKED_EXAMPLE.outputs.latitudeDdm.decimalMinutes) < 1e-6,
+  );
+  assert.equal(r.longitudeDdm.degrees, WORKED_EXAMPLE.outputs.longitudeDdm.degrees);
+  assert.ok(
+    Math.abs(r.longitudeDdm.decimalMinutes - WORKED_EXAMPLE.outputs.longitudeDdm.decimalMinutes) < 1e-6,
+  );
+}
 
 console.log('coordinates calculation.test.ts: ok');

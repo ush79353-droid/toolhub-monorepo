@@ -16,6 +16,7 @@ import {
   evaluateFcp,
   removeStage,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('parsePositiveInt', () => {
   it('accepts positives', () => {
@@ -92,5 +93,17 @@ describe('evaluate / stages', () => {
     let input = { stages: [makeStage('5')] };
     input = removeStage(input, input.stages[0]!.id);
     assert.equal(input.stages.length, 1);
+  });
+});
+
+describe('worked example', () => {
+  it('matches engine', () => {
+    const r = buildFcpResult([...WORKED_EXAMPLE.inputs.values]);
+    assert.equal(r.product, WORKED_EXAMPLE.outputs.product);
+    assert.equal(r.productGrouped, WORKED_EXAMPLE.outputs.productGrouped);
+    assert.equal(r.formula, WORKED_EXAMPLE.outputs.formula);
+    assert.equal(r.stageCount, WORKED_EXAMPLE.outputs.stageCount);
+    assert.equal(r.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
+    assert.equal(r.explanation, WORKED_EXAMPLE.outputs.explanation);
   });
 });

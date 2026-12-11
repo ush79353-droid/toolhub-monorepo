@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateBoardFoot } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('board-foot', () => {
   it('Omni sample 5 × 1.25×10×8 ft → ≈41.6667 BF', () => {
@@ -37,3 +38,8 @@ describe('board-foot', () => {
     );
   });
 });
+
+const worked = calculateBoardFoot({ ...WORKED_EXAMPLE.inputs });
+assert.ok(Math.abs(worked.boardFeetPerBoard - WORKED_EXAMPLE.outputs.boardFeetPerBoard) < 1e-6);
+assert.ok(Math.abs(worked.totalBoardFeet - WORKED_EXAMPLE.outputs.totalBoardFeet) < 1e-6);
+assert.ok(Math.abs((worked.totalCostPkr ?? 0) - WORKED_EXAMPLE.outputs.totalCostPkr) < 1e-6);

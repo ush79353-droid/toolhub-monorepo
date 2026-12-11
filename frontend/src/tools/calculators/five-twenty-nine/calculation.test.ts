@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateFiveTwentyNine } from './calculation';
 import { DEFAULT_FIVE_TWENTY_NINE_INPUT, type FiveTwentyNineInput } from './types';
 import { validateFiveTwentyNineInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function test(description: string, fn: () => void): void {
   try {
@@ -465,5 +466,20 @@ test('a user-entered contribution alert is not treated as an IRS limit', () => {
   const result = must(withInput({ monthlyContribution: 100, annualContributionAlert: 1000, initialLumpSum: 0 }));
   assert.equal(result.contributionExceedsAlert, true);
 });
+
+{
+  const r = calculateFiveTwentyNine(WORKED_EXAMPLE.inputs);
+  assert.ok(r);
+  assert.equal(r.yearsUntilCollege, WORKED_EXAMPLE.outputs.yearsUntilCollege);
+  assert.equal(r.balanceAtCollegeStart, WORKED_EXAMPLE.outputs.balanceAtCollegeStart);
+  assert.equal(r.firstYearCost, WORKED_EXAMPLE.outputs.firstYearCost);
+  assert.equal(r.totalEducationCost, WORKED_EXAMPLE.outputs.totalEducationCost);
+  assert.equal(r.coveredByPlan, WORKED_EXAMPLE.outputs.coveredByPlan);
+  assert.equal(r.fundingGap, WORKED_EXAMPLE.outputs.fundingGap);
+  assert.equal(r.surplusBalance, WORKED_EXAMPLE.outputs.surplusBalance);
+  assert.equal(r.percentFunded, WORKED_EXAMPLE.outputs.percentFunded);
+  assert.equal(r.requiredMonthlyContribution, WORKED_EXAMPLE.outputs.requiredMonthlyContribution);
+  assert.equal(r.requiredContributionImpossible, WORKED_EXAMPLE.outputs.requiredContributionImpossible);
+}
 
 console.log('All 529 Calculator tests passed.');

@@ -8,6 +8,7 @@ import {
   toAgeYears,
 } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(toAgeYears(24, 'mos'), 2);
 assert.equal(coleUncuffedMm(4), 5);
@@ -34,5 +35,19 @@ assert.equal(adult.uncuffedMm, null);
 const edge = calculateEndotrachealTubeSize({ ageText: '1', ageUnit: 'yrs' });
 assert.equal(edge.uncuffedMm, 4.5); // 1/4+4 = 4.25 → 4.5
 assert.equal(edge.cuffedMm, 3.5); // 1/4+3 = 3.25 → 3.5
+
+{
+  const r = calculateEndotrachealTubeSize({
+    ageText: WORKED_EXAMPLE.inputs.ageText,
+    ageUnit: WORKED_EXAMPLE.inputs.ageUnit,
+  });
+  assert.equal(r.uncuffedMm, WORKED_EXAMPLE.outputs.uncuffedMm);
+  assert.equal(r.cuffedMm, WORKED_EXAMPLE.outputs.cuffedMm);
+  assert.equal(r.insertionDepthCm, WORKED_EXAMPLE.outputs.insertionDepthCm);
+  assert.equal(r.formattedUncuffed, WORKED_EXAMPLE.outputs.formattedUncuffed);
+  assert.equal(r.formattedCuffed, WORKED_EXAMPLE.outputs.formattedCuffed);
+  assert.equal(r.formattedDepth, WORKED_EXAMPLE.outputs.formattedDepth);
+  assert.equal(r.ageYears, WORKED_EXAMPLE.outputs.ageYears);
+}
 
 console.log('endotracheal-tube-size calculation.test.ts: ok');

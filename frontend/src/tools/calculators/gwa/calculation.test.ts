@@ -25,6 +25,7 @@ import {
   removeCourse,
   resetGWACalculator,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // TEST 1 — basic weighted average → 1.75
 {
@@ -200,6 +201,26 @@ import {
   const evalDefault = evaluateGwa(createDefaultInput());
   assert.ok(evalDefault.result);
   assert.ok(Number.isFinite(evalDefault.result!.gwa));
+}
+
+{
+  const example = buildGwaResult({
+    system: WORKED_EXAMPLE.inputs.system,
+    courses: WORKED_EXAMPLE.inputs.courses.map((c) => ({ ...c })),
+  });
+  assert.ok(example);
+  assert.equal(example.system, WORKED_EXAMPLE.outputs.system);
+  assert.equal(example.systemLabel, WORKED_EXAMPLE.outputs.systemLabel);
+  assert.equal(example.coursesUsed, WORKED_EXAMPLE.outputs.coursesUsed);
+  assert.equal(example.totalUnits, WORKED_EXAMPLE.outputs.totalUnits);
+  assert.equal(example.totalWeighted, WORKED_EXAMPLE.outputs.totalWeighted);
+  assert.ok(Math.abs(example.gwa - WORKED_EXAMPLE.outputs.gwa) < 1e-6);
+  assert.equal(example.summaryText, WORKED_EXAMPLE.outputs.summaryText);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+  assert.equal(
+    formatGWAResult(example.gwa),
+    WORKED_EXAMPLE.outputs.formattedGwa,
+  );
 }
 
 console.log('gwa calculation.test.ts: all fixtures passed');

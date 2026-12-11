@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { CUPS_PER_US_GALLON } from './types';
 import { parseOptionalNumber, validateGalToCups } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -50,5 +51,13 @@ assert.equal(parseOptionalNumber(''), null);
 assert.ok(validateGalToCups({ source: 'gallons', gallons: 0, cups: null }).isValid);
 assert.ok(!validateGalToCups({ source: 'gallons', gallons: -1, cups: null }).isValid);
 assert.ok(!validateGalToCups({ source: 'cups', gallons: null, cups: null }).isValid);
+
+{
+  const example = calculateGalToCups(WORKED_EXAMPLE.inputs);
+  assert.equal(example.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(example.gallons, WORKED_EXAMPLE.outputs.gallons);
+  assert.equal(example.cups, WORKED_EXAMPLE.outputs.cups);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('gallons-to-cups calculation.test.ts: ok');

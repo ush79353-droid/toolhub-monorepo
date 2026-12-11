@@ -25,6 +25,7 @@ import {
   WEEKS_PER_YEAR,
 } from './types';
 import { evaluateGrocery, validateGroceryInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -197,6 +198,17 @@ assert(approx(calculateMonthlyGrocerySpending(1000, 'weekly'), 4348.125, 1e-3), 
   assert(approx(result!.budget!.monthlyBudgetTarget!, 15000), 'T20 target');
   assert(approx(result!.budget!.budgetDifference!, 3000), 'T20 diff');
   assert(approx(result!.budget!.potentialAnnualSavings!, 36000), 'T20 annual');
+}
+
+{
+  const example = calculateGroceryBudgetFromIncome(
+    WORKED_EXAMPLE.inputs.monthlyIncome,
+    WORKED_EXAMPLE.inputs.budgetPercentage,
+  );
+  assert(
+    Math.abs(example - WORKED_EXAMPLE.outputs.monthlyBudgetTarget) < 1e-6,
+    'WORKED_EXAMPLE',
+  );
 }
 
 console.log('grocery calculation.test.ts: ok');

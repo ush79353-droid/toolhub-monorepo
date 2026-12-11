@@ -5,6 +5,7 @@ import {
   parseAgeYears,
 } from './calculation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function run() {
   assert.equal(parseAgeYears(''), null);
@@ -73,6 +74,20 @@ function run() {
   assert.match(adultSummary, /Age: 30 yrs/);
   assert.match(adultSummary, /Label dose: 1 to 2 tablets/);
   assert.match(adultSummary, /Not medical advice/);
+
+  const worked = calculateBenadrylDosage({
+    ...createEmptyInput(),
+    productId: WORKED_EXAMPLE.inputs.productId,
+    ageYearsText: WORKED_EXAMPLE.inputs.ageYearsText,
+  });
+  assert.equal(worked.status, WORKED_EXAMPLE.outputs.status);
+  assert.equal(worked.doseLine, WORKED_EXAMPLE.outputs.doseLine);
+  assert.equal(worked.ageYears, WORKED_EXAMPLE.outputs.ageYears);
+  assert.equal(worked.productLabel, WORKED_EXAMPLE.outputs.productLabel);
+  assert.equal(
+    worked.maxDosesPer24Hours,
+    WORKED_EXAMPLE.outputs.maxDosesPer24Hours,
+  );
 
   console.log('benadryl-dosage calculation.test.ts: ok');
 }

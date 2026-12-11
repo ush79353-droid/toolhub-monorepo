@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateCalendarCountdown } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calendar-countdown', () => {
   it('one-day difference', () => {
@@ -85,3 +86,12 @@ describe('calendar-countdown', () => {
     assert.equal(result?.totalDays, 369);
   });
 });
+
+{
+  const we = WORKED_EXAMPLE;
+  const actual = calculateCalendarCountdown(we.inputs.fromIso, we.inputs.toIso);
+  assert.equal(actual.totalDays, we.outputs.totalDays);
+  assert.equal(actual.direction, we.outputs.direction);
+  assert.equal(actual.primaryLabel, we.outputs.primaryLabel);
+  assert.equal(actual.directionLabel, we.outputs.directionLabel);
+}

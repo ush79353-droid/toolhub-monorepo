@@ -14,6 +14,7 @@ import {
   US_CPI_U_ANNUAL,
 } from './us-cpi-u-annual';
 import { validateBuyingPowerInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateBuyingPower', () => {
   it('rising prices 1000 · 200 → 250 = 1250', () => {
@@ -188,3 +189,20 @@ describe('validateBuyingPowerInput', () => {
     assert.equal(formatPercent(-5), '-5.00%');
   });
 });
+
+{
+  const example = calculateBuyingPower(
+    WORKED_EXAMPLE.inputs.amount,
+    WORKED_EXAMPLE.inputs.referenceCPI,
+    WORKED_EXAMPLE.inputs.targetCPI,
+  );
+  assert.ok(example);
+  assert.equal(example.adjustedAmount, WORKED_EXAMPLE.outputs.adjustedAmount);
+  assert.ok(Math.abs(example.cpiRatio - WORKED_EXAMPLE.outputs.cpiRatio) < 1e-6);
+  assert.equal(example.inflationChangePercent, WORKED_EXAMPLE.outputs.inflationChangePercent);
+  assert.ok(
+    Math.abs(
+      example.purchasingPowerChangePercent - WORKED_EXAMPLE.outputs.purchasingPowerChangePercent,
+    ) < 1e-6,
+  );
+}

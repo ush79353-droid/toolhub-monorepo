@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { calculateBurndown, formatPoints } from './calculation';
 import { validateBurndownDraft, createDefaultDraft } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const res = calculateBurndown(
@@ -51,6 +52,18 @@ import { validateBurndownDraft, createDefaultDraft } from './validation';
 {
   assert.equal(formatPoints(70), '70');
   assert.equal(formatPoints(33.333), '33.33');
+}
+
+{
+  const { actualThroughDay, ...input } = WORKED_EXAMPLE.inputs;
+  const result = calculateBurndown({ ...input, dailyBurn: [...input.dailyBurn] }, actualThroughDay);
+  assert.ok(result);
+  assert.equal(result.totalBurned, WORKED_EXAMPLE.outputs.totalBurned);
+  assert.equal(result.remainingPoints, WORKED_EXAMPLE.outputs.remainingPoints);
+  assert.equal(result.actualThroughDay, WORKED_EXAMPLE.outputs.actualThroughDay);
+  assert.equal(result.points[0]?.idealRemaining, WORKED_EXAMPLE.outputs.day0IdealRemaining);
+  assert.equal(result.points[0]?.actualRemaining, WORKED_EXAMPLE.outputs.day0ActualRemaining);
+  assert.equal(result.points[10]?.idealRemaining, WORKED_EXAMPLE.outputs.day10IdealRemaining);
 }
 
 console.log('burndown-chart calculation.test ok');

@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateHoursToDecimal } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('hours-to-decimal-calculator', () => {
   it('1h 30m → 1.5 decimal hours', () => {
@@ -108,3 +109,30 @@ describe('hours-to-decimal-calculator', () => {
     assert.equal(result, null);
   });
 });
+
+{
+  const example = calculateHoursToDecimal(
+    WORKED_EXAMPLE.inputs.hours,
+    WORKED_EXAMPLE.inputs.minutes,
+    WORKED_EXAMPLE.inputs.seconds,
+  );
+  assert.equal(example.decimalHours, WORKED_EXAMPLE.outputs.decimalHours);
+  assert.equal(example.decimalMinutes, WORKED_EXAMPLE.outputs.decimalMinutes);
+  assert.equal(example.decimalSeconds, WORKED_EXAMPLE.outputs.decimalSeconds);
+  assert.equal(
+    example.formattedDecimalHours,
+    WORKED_EXAMPLE.outputs.formattedDecimalHours,
+  );
+  assert.equal(
+    example.formattedDecimalMinutes,
+    WORKED_EXAMPLE.outputs.formattedDecimalMinutes,
+  );
+  assert.equal(
+    example.formattedDecimalSeconds,
+    WORKED_EXAMPLE.outputs.formattedDecimalSeconds,
+  );
+  assert.equal(example.formattedClock, WORKED_EXAMPLE.outputs.formattedClock);
+  assert.equal(example.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+}
+
+console.log('hours-to-decimal calculation.test.ts: ok');

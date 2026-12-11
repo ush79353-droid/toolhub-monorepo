@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateHsi, levelForScore } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(calculateHsi({ timeToFirst: '', cigarettesPerDay: '' }), null);
 
@@ -50,5 +51,13 @@ assert.equal(
   calculateHsi({ timeToFirst: 'after60', cigarettesPerDay: 'ge31' })?.totalScore,
   3,
 );
+
+{
+  const r = calculateHsi(WORKED_EXAMPLE.inputs);
+  assert.ok(r);
+  assert.equal(r!.totalScore, WORKED_EXAMPLE.outputs.totalScore);
+  assert.equal(r!.level, WORKED_EXAMPLE.outputs.level);
+  assert.equal(r!.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}
 
 console.log('hsi calculation.test.ts: ok');

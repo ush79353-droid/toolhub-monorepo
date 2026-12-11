@@ -1,6 +1,7 @@
 /**
  * Run: npx tsx calculation.test.ts
  */
+import assert from 'node:assert/strict';
 import {
   calculateCorrectedReticulocyteCount,
   formatResultSummary,
@@ -8,10 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateCorrectedReticulocyteCountInput } from './validation';
-
-function assert(cond: unknown, msg: string): asserts cond {
-  if (!cond) throw new Error(msg);
-}
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const r = calculateCorrectedReticulocyteCount(createDefaultInput());
@@ -83,6 +81,22 @@ assert(
   const summary = formatResultSummary('Corrected Reticulocyte Count', input, r);
   assert(summary.startsWith('Corrected Reticulocyte Count | Omega Calculators'), 'summary title');
   assert(summary.includes('Corrected reticulocyte count (CRC): 2%'), 'summary CRC');
+}
+
+{
+  const r = calculateCorrectedReticulocyteCount({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(
+    r.correctedReticulocytePercent,
+    WORKED_EXAMPLE.outputs.correctedReticulocytePercent
+  );
+  assert.equal(
+    r.referenceHematocritUsed,
+    WORKED_EXAMPLE.outputs.referenceHematocritUsed
+  );
+  assert.equal(
+    r.formattedCorrectedPercent,
+    WORKED_EXAMPLE.outputs.formattedCorrectedPercent
+  );
 }
 
 console.log('corrected-reticulocyte-count calculation.test.ts: ok');

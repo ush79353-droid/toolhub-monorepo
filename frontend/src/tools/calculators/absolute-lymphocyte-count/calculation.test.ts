@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateAbsoluteLymphocyteCountInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -100,6 +101,31 @@ function assert(cond: unknown, msg: string): asserts cond {
   assert(r.absoluteCount === 1.5, 'calc path 6 @ 25%');
   assert(r.absoluteCountPerLiter === 1.5, 'per-liter equiv');
   assert(r.absoluteCountCellsPerMicroliter === 1500, 'cells per µL');
+}
+
+{
+  const example = calculateAbsoluteLymphocyteCount(WORKED_EXAMPLE.inputs);
+  assert(
+    example.absoluteCount != null &&
+      Math.abs(example.absoluteCount - WORKED_EXAMPLE.outputs.absoluteCount) < 1e-6,
+    'worked absoluteCount',
+  );
+  assert(
+    example.absoluteCountPerLiter != null &&
+      Math.abs(
+        example.absoluteCountPerLiter - WORKED_EXAMPLE.outputs.absoluteCountPerLiter,
+      ) < 1e-6,
+    'worked absoluteCountPerLiter',
+  );
+  assert(
+    example.absoluteCountCellsPerMicroliter ===
+      WORKED_EXAMPLE.outputs.absoluteCountCellsPerMicroliter,
+    'worked cells/µL',
+  );
+  assert(
+    example.statusDetail === WORKED_EXAMPLE.outputs.statusDetail,
+    'worked statusDetail',
+  );
 }
 
 console.log('absolute-lymphocyte-count calculation.test.ts: ok');

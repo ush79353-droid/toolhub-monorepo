@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { QUIZ_QUESTIONS, scoreQuiz } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Beam load quiz', () => {
   it('scores 5/5 for all correct answers', () => {
@@ -22,3 +23,9 @@ describe('Beam load quiz', () => {
     assert.equal(QUIZ_QUESTIONS[3].correct, 'The weight is split equally between both supports');
   });
 });
+
+const worked = scoreQuiz([...WORKED_EXAMPLE.inputs.answers]);
+assert.equal(worked.score, WORKED_EXAMPLE.outputs.score);
+assert.equal(worked.total, WORKED_EXAMPLE.outputs.total);
+assert.equal(worked.allAnswered, WORKED_EXAMPLE.outputs.allAnswered);
+assert.equal(worked.interpretation, WORKED_EXAMPLE.outputs.interpretation);

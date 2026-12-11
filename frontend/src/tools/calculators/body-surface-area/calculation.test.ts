@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateBodySurfaceAreaInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, tol = 0.01) {
   assert.ok(
@@ -56,5 +57,17 @@ const metric = validateBodySurfaceAreaInput(
 );
 assert.ok(metric.result);
 approx(metric.result!.methods.mosteller, 1.85, 0.005);
+
+const worked = calculateBodySurfaceArea(WORKED_EXAMPLE.inputs);
+assert.ok(worked);
+assert.ok(Math.abs(worked.weightKg - WORKED_EXAMPLE.outputs.weightKg) < 1e-6);
+assert.ok(Math.abs(worked.heightCm - WORKED_EXAMPLE.outputs.heightCm) < 1e-6);
+assert.ok(
+  Math.abs(worked.methods.mosteller - WORKED_EXAMPLE.outputs.mosteller) < 1e-6,
+);
+assert.equal(
+  worked.formatted.mosteller,
+  WORKED_EXAMPLE.outputs.formattedMosteller,
+);
 
 console.log('body-surface-area calculation.test.ts: ok');

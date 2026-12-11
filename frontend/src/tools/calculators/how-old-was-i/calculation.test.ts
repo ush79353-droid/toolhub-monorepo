@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import { calculateExactAge, calculateHowOldWasI } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateHowOldWasI } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('how-old-was-i-calculator', () => {
   it('same day = 0/0/0', () => {
@@ -105,3 +106,23 @@ describe('how-old-was-i-calculator', () => {
     assert.ok((days.result?.totalDays ?? 0) > 9000);
   });
 });
+
+{
+  const r = calculateHowOldWasI(
+    WORKED_EXAMPLE.inputs.dateOfBirth,
+    WORKED_EXAMPLE.inputs.calculateOn,
+    WORKED_EXAMPLE.inputs.format,
+  );
+  assert.equal(r.years, WORKED_EXAMPLE.outputs.years);
+  assert.equal(r.months, WORKED_EXAMPLE.outputs.months);
+  assert.equal(r.days, WORKED_EXAMPLE.outputs.days);
+  assert.equal(r.totalMonths, WORKED_EXAMPLE.outputs.totalMonths);
+  assert.equal(r.totalDays, WORKED_EXAMPLE.outputs.totalDays);
+  assert.equal(r.completeWeeks, WORKED_EXAMPLE.outputs.completeWeeks);
+  assert.equal(r.remainingDays, WORKED_EXAMPLE.outputs.remainingDays);
+  assert.equal(r.format, WORKED_EXAMPLE.outputs.format);
+  assert.equal(r.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+  assert.equal(r.exactAgeLabel, WORKED_EXAMPLE.outputs.exactAgeLabel);
+  assert.equal(r.birthDateLabel, WORKED_EXAMPLE.outputs.birthDateLabel);
+  assert.equal(r.calculateOnLabel, WORKED_EXAMPLE.outputs.calculateOnLabel);
+}

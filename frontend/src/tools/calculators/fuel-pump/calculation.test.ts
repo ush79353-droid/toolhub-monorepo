@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { validateFuelPumpInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Fuel Pump Calculator engine', () => {
   it('300 hp · 0.50 → 150 lb/hr', () => {
@@ -114,5 +115,53 @@ describe('Fuel Pump Calculator engine', () => {
     const input = createEmptyInput();
     input.bsfc = '-0.1';
     assert.ok(validateFuelPumpInputs(input).errors.bsfc);
+  });
+
+  it('worked example matches engine', () => {
+    const r = calculateFuelPumpFromInput({ ...WORKED_EXAMPLE.inputs })!;
+    assert.ok(r);
+    assert.equal(r.horsepower, WORKED_EXAMPLE.outputs.horsepower);
+    assert.ok(Math.abs(r.bsfcUsed - WORKED_EXAMPLE.outputs.bsfcUsed) < 1e-6);
+    assert.ok(
+      Math.abs(r.densityUsed - WORKED_EXAMPLE.outputs.densityUsed) < 1e-6,
+    );
+    assert.equal(
+      r.fuelMassFlowLbPerHour,
+      WORKED_EXAMPLE.outputs.fuelMassFlowLbPerHour,
+    );
+    assert.ok(
+      Math.abs(
+        r.fuelMassFlowKgPerHour - WORKED_EXAMPLE.outputs.fuelMassFlowKgPerHour,
+      ) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(
+        r.requiredFuelFlowLitersPerHour -
+          WORKED_EXAMPLE.outputs.requiredFuelFlowLitersPerHour,
+      ) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(
+        r.targetPumpFlowLitersPerHour -
+          WORKED_EXAMPLE.outputs.targetPumpFlowLitersPerHour,
+      ) < 1e-6,
+    );
+    assert.equal(r.formattedFlow, WORKED_EXAMPLE.outputs.formattedFlow);
+    assert.equal(
+      r.fuelRailPressureBar,
+      WORKED_EXAMPLE.outputs.fuelRailPressureBar,
+    );
+    assert.equal(
+      r.estimatedPumpOutletPressureBar,
+      WORKED_EXAMPLE.outputs.estimatedPumpOutletPressureBar,
+    );
+    assert.equal(
+      r.formattedRailPressure,
+      WORKED_EXAMPLE.outputs.formattedRailPressure,
+    );
+    assert.equal(
+      r.formattedOutletPressure,
+      WORKED_EXAMPLE.outputs.formattedOutletPressure,
+    );
   });
 });

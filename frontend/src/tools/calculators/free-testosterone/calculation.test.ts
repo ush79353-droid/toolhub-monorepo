@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateFreeTestosteroneInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.ok(Math.abs(NGDL_TO_NMOL_L - 0.03467) < 1e-4);
 
@@ -60,5 +61,47 @@ const zeroTt = validateFreeTestosteroneInput({
   shbg: '40',
 });
 assert.equal(zeroTt.isValid, false);
+
+{
+  const example = calculateFreeTestosterone({
+    albumin: WORKED_EXAMPLE.inputs.albumin,
+    albuminUnit: WORKED_EXAMPLE.inputs.albuminUnit,
+    totalTestosterone: WORKED_EXAMPLE.inputs.totalTestosterone,
+    testosteroneUnit: WORKED_EXAMPLE.inputs.testosteroneUnit,
+    shbg: WORKED_EXAMPLE.inputs.shbg,
+    shbgUnit: WORKED_EXAMPLE.inputs.shbgUnit,
+  });
+  assert.ok(example);
+  assert.ok(
+    Math.abs(example!.freeNgDl - WORKED_EXAMPLE.outputs.freeNgDl) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example!.freePercent - WORKED_EXAMPLE.outputs.freePercent) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example!.bioavailableNgDl - WORKED_EXAMPLE.outputs.bioavailableNgDl,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example!.bioavailablePercent -
+        WORKED_EXAMPLE.outputs.bioavailablePercent,
+    ) < 1e-6,
+  );
+  assert.equal(example!.formattedFree, WORKED_EXAMPLE.outputs.formattedFree);
+  assert.equal(
+    example!.formattedBioavailable,
+    WORKED_EXAMPLE.outputs.formattedBioavailable,
+  );
+  assert.equal(
+    example!.formattedFreePercent,
+    WORKED_EXAMPLE.outputs.formattedFreePercent,
+  );
+  assert.equal(
+    example!.formattedBioavailablePercent,
+    WORKED_EXAMPLE.outputs.formattedBioavailablePercent,
+  );
+}
 
 console.log('free-testosterone calculation.test.ts: ok');

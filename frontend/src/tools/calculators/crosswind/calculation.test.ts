@@ -19,6 +19,7 @@ import {
   createExampleTailwind,
 } from './types';
 import { validateCrosswindInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Crosswind Calculator engine', () => {
   it('runway 36 → heading 0°', () => {
@@ -141,5 +142,46 @@ describe('Crosswind Calculator engine', () => {
     assert.equal(calculateCrosswindDirection(-5), 'left');
     assert.equal(calculateSignedCrosswind(20, 90), 20);
     assert.ok(Math.abs(calculateHeadwindComponent(20, 30) - 17.3205080757) < 1e-6);
+  });
+
+  it('worked example matches engine', () => {
+    const we = WORKED_EXAMPLE;
+    const r = calculateWindComponentsFromInput({ ...we.inputs });
+    assert.ok(r);
+    assert.equal(r!.runwayHeadingDegrees, we.outputs.runwayHeadingDegrees);
+    assert.equal(
+      r!.windDirectionMagneticDegrees,
+      we.outputs.windDirectionMagneticDegrees,
+    );
+    assert.equal(r!.windSpeedKnots, we.outputs.windSpeedKnots);
+    assert.equal(
+      r!.relativeWindAngleDegrees,
+      we.outputs.relativeWindAngleDegrees,
+    );
+    assert.ok(
+      Math.abs(r!.signedCrosswindKnots - we.outputs.signedCrosswindKnots) <
+        1e-6,
+    );
+    assert.equal(
+      r!.crosswindMagnitudeKnots,
+      we.outputs.crosswindMagnitudeKnots,
+    );
+    assert.equal(r!.crosswindDirection, we.outputs.crosswindDirection);
+    assert.ok(
+      Math.abs(r!.signedHeadwindKnots - we.outputs.signedHeadwindKnots) <
+        1e-6,
+    );
+    assert.equal(
+      r!.headwindMagnitudeKnots,
+      we.outputs.headwindMagnitudeKnots,
+    );
+    assert.equal(
+      r!.tailwindMagnitudeKnots,
+      we.outputs.tailwindMagnitudeKnots,
+    );
+    assert.equal(
+      r!.longitudinalWindType,
+      we.outputs.longitudinalWindType,
+    );
   });
 });

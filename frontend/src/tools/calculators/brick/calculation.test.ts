@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateBrick } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Brick calculator', () => {
   it('5×2.5 m wall, 200×100×100 mm, 10 mm joint, 5% waste → 542 / 570', () => {
@@ -53,6 +54,24 @@ describe('Brick calculator', () => {
         wastePercent: 0,
         pricePerBrick: null,
       }),
+    );
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const worked = calculateBrick(WORKED_EXAMPLE.inputs);
+    assert.equal(worked.wallAreaM2, WORKED_EXAMPLE.outputs.wallAreaM2);
+    assert.ok(
+      Math.abs(worked.brickFaceM2 - WORKED_EXAMPLE.outputs.brickFaceM2) < 1e-6,
+    );
+    assert.equal(worked.layers, WORKED_EXAMPLE.outputs.layers);
+    assert.equal(worked.bricksNeeded, WORKED_EXAMPLE.outputs.bricksNeeded);
+    assert.equal(worked.wastePercent, WORKED_EXAMPLE.outputs.wastePercent);
+    assert.equal(worked.totalBricks, WORKED_EXAMPLE.outputs.totalBricks);
+    assert.equal(worked.pricePerBrick, WORKED_EXAMPLE.outputs.pricePerBrick);
+    assert.equal(worked.totalCost, WORKED_EXAMPLE.outputs.totalCost);
+    assert.equal(
+      worked.interpretation,
+      WORKED_EXAMPLE.outputs.interpretation,
     );
   });
 });

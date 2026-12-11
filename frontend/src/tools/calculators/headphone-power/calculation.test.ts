@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
   applyHeadroomMw,
+  buildHeadphonePowerResult,
   calculateAvailablePowerMw,
   calculateDampingFactor,
   calculateRequiredBundle,
@@ -15,6 +16,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateHeadphonePower } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('headphone-power', () => {
   it('required power from dB SPL / 1 mW', () => {
@@ -101,3 +103,36 @@ describe('headphone-power', () => {
     assert.ok(ev.errors.impedance);
   });
 });
+
+{
+  const example = buildHeadphonePowerResult(WORKED_EXAMPLE.inputs);
+  assert.equal(
+    example.equivalentSensitivityMw,
+    WORKED_EXAMPLE.outputs.equivalentSensitivityMw,
+  );
+  assert.ok(
+    Math.abs(
+      example.equivalentSensitivityV - WORKED_EXAMPLE.outputs.equivalentSensitivityV,
+    ) < 1e-6,
+  );
+  assert.equal(example.requiredPowerMw, WORKED_EXAMPLE.outputs.requiredPowerMw);
+  assert.ok(
+    Math.abs(example.requiredPowerW - WORKED_EXAMPLE.outputs.requiredPowerW) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.requiredPowerWithHeadroomMw -
+        WORKED_EXAMPLE.outputs.requiredPowerWithHeadroomMw,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.requiredVoltageRms - WORKED_EXAMPLE.outputs.requiredVoltageRms,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.requiredCurrentMa - WORKED_EXAMPLE.outputs.requiredCurrentMa) <
+      1e-6,
+  );
+  assert.equal(example.statusLabel, WORKED_EXAMPLE.outputs.statusLabel);
+}

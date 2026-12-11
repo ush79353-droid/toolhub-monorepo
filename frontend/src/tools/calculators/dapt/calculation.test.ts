@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateDaptScore, sumBreakdown, buildBreakdown } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
 import { validateDaptInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Defaults → 0
 {
@@ -73,6 +74,14 @@ import { validateDaptInput } from './validation';
   assert.equal(v.isValid, true);
   assert.equal(v.result?.totalScore, 0);
   assert.equal(sumBreakdown(buildBreakdown(createDefaultInput())), 0);
+}
+
+{
+  const r = calculateDaptScore(WORKED_EXAMPLE.inputs);
+  assert.equal(r.totalScore, WORKED_EXAMPLE.outputs.totalScore);
+  assert.equal(r.formattedScore, WORKED_EXAMPLE.outputs.formattedScore);
+  assert.equal(r.highScoreBand, WORKED_EXAMPLE.outputs.highScoreBand);
+  assert.equal(r.breakdown.agePoints, WORKED_EXAMPLE.outputs.agePoints);
 }
 
 console.log('dapt calculation.test.ts: ok');

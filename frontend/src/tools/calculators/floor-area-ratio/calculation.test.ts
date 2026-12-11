@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateFloorAreaRatio } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('floor-area-ratio', () => {
   it('Omni example: 1400 built-up @ 60% → carpet 840; FAR ≈ 0.8035', () => {
@@ -38,3 +39,27 @@ describe('floor-area-ratio', () => {
     assert.equal(r.floorAreaRatio, 0.5);
   });
 });
+
+const worked = calculateFloorAreaRatio({
+  carpetArea: WORKED_EXAMPLE.inputs.carpetArea,
+  builtUpArea: WORKED_EXAMPLE.inputs.builtUpArea,
+  carpetToBuiltUpRatio: WORKED_EXAMPLE.inputs.carpetToBuiltUpRatio,
+  numberOfUnits: WORKED_EXAMPLE.inputs.numberOfUnits,
+  commonArea: WORKED_EXAMPLE.inputs.commonArea,
+  openSpaceArea: WORKED_EXAMPLE.inputs.openSpaceArea,
+  totalLandArea: WORKED_EXAMPLE.inputs.totalLandArea,
+  indoorArea: WORKED_EXAMPLE.inputs.indoorArea,
+  wallsArea: WORKED_EXAMPLE.inputs.wallsArea,
+});
+assert.equal(worked.carpetArea, WORKED_EXAMPLE.outputs.carpetArea);
+assert.equal(worked.builtUpArea, WORKED_EXAMPLE.outputs.builtUpArea);
+assert.equal(
+  worked.carpetToBuiltUpRatioPct,
+  WORKED_EXAMPLE.outputs.carpetToBuiltUpRatioPct
+);
+assert.equal(worked.totalBuiltUpArea, WORKED_EXAMPLE.outputs.totalBuiltUpArea);
+assert.equal(worked.wallsArea, WORKED_EXAMPLE.outputs.wallsArea);
+assert.ok(worked.floorAreaRatio !== null);
+assert.ok(
+  Math.abs(worked.floorAreaRatio! - WORKED_EXAMPLE.outputs.floorAreaRatio) < 1e-6
+);

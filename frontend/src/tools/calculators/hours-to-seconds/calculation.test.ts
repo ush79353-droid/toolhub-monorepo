@@ -8,6 +8,7 @@ import {
   shareResultText,
 } from './calculation';
 import { parseOptionalNumber, validateHoursToSeconds } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 9): void {
   const eps = 10 ** -digits;
@@ -107,5 +108,19 @@ assert.ok(
     hmsSeconds: null,
   }).isValid,
 );
+
+{
+  const example = calculateHoursToSeconds({
+    source: WORKED_EXAMPLE.inputs.source,
+    hours: WORKED_EXAMPLE.inputs.hours,
+    seconds: null,
+    hmsHours: null,
+    hmsMinutes: null,
+    hmsSeconds: null,
+  });
+  assert.equal(example.hours, WORKED_EXAMPLE.outputs.hours);
+  assert.equal(example.minutes, WORKED_EXAMPLE.outputs.minutes);
+  assert.equal(example.seconds, WORKED_EXAMPLE.outputs.seconds);
+}
 
 console.log('hours-to-seconds calculation.test.ts: ok');

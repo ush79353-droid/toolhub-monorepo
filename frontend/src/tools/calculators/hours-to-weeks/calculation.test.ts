@@ -11,6 +11,7 @@ import {
   weeksToHours,
 } from './calculation';
 import { parseOptionalNumber, validateHoursToWeeks } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 9): void {
   const eps = 10 ** -digits;
@@ -181,5 +182,29 @@ assert.ok(
     hmsSeconds: null,
   }).isValid,
 );
+
+{
+  const example = calculateHoursToWeeks({
+    source: WORKED_EXAMPLE.inputs.source,
+    hours: WORKED_EXAMPLE.inputs.hours,
+    weeks: null,
+    years: null,
+    months: null,
+    days: null,
+    minutes: null,
+    seconds: null,
+    hmsHours: null,
+    hmsMinutes: null,
+    hmsSeconds: null,
+  });
+  assert.equal(example.hours, WORKED_EXAMPLE.outputs.hours);
+  assert.equal(example.weeks, WORKED_EXAMPLE.outputs.weeks);
+  assert.ok(Math.abs(example.years - WORKED_EXAMPLE.outputs.years) < 1e-6);
+  assert.ok(Math.abs(example.months - WORKED_EXAMPLE.outputs.months) < 1e-6);
+  assert.equal(example.days, WORKED_EXAMPLE.outputs.days);
+  assert.equal(example.minutes, WORKED_EXAMPLE.outputs.minutes);
+  assert.equal(example.seconds, WORKED_EXAMPLE.outputs.seconds);
+  assert.equal(example.weekFractionLabel, WORKED_EXAMPLE.outputs.weekFractionLabel);
+}
 
 console.log('hours-to-weeks calculation.test.ts: ok');

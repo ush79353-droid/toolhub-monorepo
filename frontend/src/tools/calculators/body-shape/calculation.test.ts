@@ -1,6 +1,7 @@
 /**
  * Run: cd frontend && npx tsx src/tools/calculators/body-shape/calculation.test.ts
  */
+import nodeAssert from 'node:assert/strict';
 import {
   calculateBodyShape,
   classifyBodyShape,
@@ -11,6 +12,7 @@ import {
 } from './calculation';
 import type { BodyShapeInput } from './types';
 import { validateBodyShapeInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -54,6 +56,13 @@ const hourglassFixture: BodyShapeInput = {
 {
   const v = validateBodyShapeInput(hourglassFixture);
   assert(v.result?.shapeId === 'hourglass', 'live validate');
+}
+
+{
+  const worked = calculateBodyShape({ ...WORKED_EXAMPLE.inputs });
+  nodeAssert.equal(worked.shapeId, WORKED_EXAMPLE.outputs.shapeId);
+  nodeAssert.equal(worked.shapeLabel, WORKED_EXAMPLE.outputs.shapeLabel);
+  nodeAssert.equal(worked.resultHeadline, WORKED_EXAMPLE.outputs.resultHeadline);
 }
 
 console.log('body-shape calculation.test.ts: ok');

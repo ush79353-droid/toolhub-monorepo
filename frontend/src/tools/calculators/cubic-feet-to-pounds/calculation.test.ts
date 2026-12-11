@@ -15,6 +15,7 @@ import {
   WATER_DENSITY_LB_PER_FT3,
 } from './types';
 import { parseOptionalNumber, validateCubicFeetToPounds } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, digits = 8): void {
   const eps = 10 ** -digits;
@@ -127,5 +128,22 @@ assert.ok(
     pounds: null,
   }).isValid,
 );
+
+{
+  const result = calculateCubicFeetToPounds({
+    source: WORKED_EXAMPLE.inputs.source,
+    category: WORKED_EXAMPLE.inputs.category,
+    materialId: WORKED_EXAMPLE.inputs.materialId,
+    densityValue: WORKED_EXAMPLE.inputs.densityValue,
+    densityUnit: WORKED_EXAMPLE.inputs.densityUnit,
+    cubicFeet: WORKED_EXAMPLE.inputs.cubicFeet,
+    pounds: WORKED_EXAMPLE.inputs.pounds,
+  });
+  assert.equal(result.materialName, WORKED_EXAMPLE.outputs.materialName);
+  assert.ok(Math.abs(result.densityLbPerFt3 - WORKED_EXAMPLE.outputs.densityLbPerFt3) < 1e-6);
+  assert.equal(result.cubicFeet, WORKED_EXAMPLE.outputs.cubicFeet);
+  assert.ok(Math.abs(result.pounds - WORKED_EXAMPLE.outputs.pounds) < 1e-6);
+  assert.equal(result.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('cubic-feet-to-pounds calculation.test.ts: ok');

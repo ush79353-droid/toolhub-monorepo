@@ -4,6 +4,7 @@
 import { calculateFaceShape, classifyFaceShape, toCm } from './calculation';
 import type { FaceShapeInput } from './types';
 import { validateFaceShapeInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -71,6 +72,38 @@ function assert(cond: unknown, msg: string): asserts cond {
   const inches = 5;
   const cm = toCm(inches, 'in');
   assert(Math.abs(cm - inches * 2.54) < 1e-9, 'in→cm');
+}
+
+{
+  const example = calculateFaceShape({
+    sex: WORKED_EXAMPLE.inputs.sex,
+    foreheadText: WORKED_EXAMPLE.inputs.foreheadText,
+    foreheadUnit: WORKED_EXAMPLE.inputs.foreheadUnit,
+    cheeksText: WORKED_EXAMPLE.inputs.cheeksText,
+    cheeksUnit: WORKED_EXAMPLE.inputs.cheeksUnit,
+    jawlineText: WORKED_EXAMPLE.inputs.jawlineText,
+    jawlineUnit: WORKED_EXAMPLE.inputs.jawlineUnit,
+    faceLengthText: WORKED_EXAMPLE.inputs.faceLengthText,
+    faceLengthUnit: WORKED_EXAMPLE.inputs.faceLengthUnit,
+    sharpness: WORKED_EXAMPLE.inputs.sharpness,
+  });
+  assert(example.foreheadCm === WORKED_EXAMPLE.outputs.foreheadCm, 'foreheadCm');
+  assert(example.cheeksCm === WORKED_EXAMPLE.outputs.cheeksCm, 'cheeksCm');
+  assert(example.jawlineCm === WORKED_EXAMPLE.outputs.jawlineCm, 'jawlineCm');
+  assert(example.faceLengthCm === WORKED_EXAMPLE.outputs.faceLengthCm, 'faceLengthCm');
+  assert(
+    Math.abs((example.rLf ?? NaN) - WORKED_EXAMPLE.outputs.rLf) < 1e-6,
+    'rLf',
+  );
+  assert(example.formattedRLf === WORKED_EXAMPLE.outputs.formattedRLf, 'formattedRLf');
+  assert(example.widestZone === WORKED_EXAMPLE.outputs.widestZone, 'widestZone');
+  assert(example.shapeId === WORKED_EXAMPLE.outputs.shapeId, 'shapeId');
+  assert(example.shapeLabel === WORKED_EXAMPLE.outputs.shapeLabel, 'shapeLabel');
+  assert(example.matchedRule === WORKED_EXAMPLE.outputs.matchedRule, 'matchedRule');
+  assert(
+    example.statusHeadline === WORKED_EXAMPLE.outputs.statusHeadline,
+    'statusHeadline',
+  );
 }
 
 console.log('face-shape calculation.test.ts: ok');

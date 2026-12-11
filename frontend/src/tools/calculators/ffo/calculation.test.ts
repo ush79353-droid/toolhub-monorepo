@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateFfoInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null, expected: number, eps = 1e-9) {
   assert.ok(actual !== null, 'expected a number');
@@ -107,3 +108,13 @@ describe('validateFfoInput', () => {
     assert.equal(result, null);
   });
 });
+
+{
+  const example = calculateStandardFfo(
+    WORKED_EXAMPLE.inputs.netIncome,
+    WORKED_EXAMPLE.inputs.depreciationAmortization,
+    WORKED_EXAMPLE.inputs.gainsFromPropertySales,
+    WORKED_EXAMPLE.inputs.lossesFromPropertySales,
+  );
+  assert.equal(example, WORKED_EXAMPLE.outputs.ffo);
+}

@@ -4,6 +4,7 @@ import {
   presentValueAtRate,
   solveDiscountRate,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Zero CF closed form: PV=1000, FV=1500, 5y, yearly → ~8.447%
 {
@@ -57,6 +58,18 @@ import {
     cashFlowTiming: 'end',
   });
   assert.equal(solved, null);
+}
+
+{
+  const solved = solveDiscountRate(WORKED_EXAMPLE.inputs);
+  assert.ok(solved);
+  assert.ok(
+    Math.abs(solved.annualDiscountRatePercent - WORKED_EXAMPLE.outputs.annualDiscountRatePercent) <
+      1e-6
+  );
+  assert.equal(solved.formattedRate, WORKED_EXAMPLE.outputs.formattedRate);
+  assert.equal(solved.compoundsPerYear, WORKED_EXAMPLE.outputs.compoundsPerYear);
+  assert.equal(solved.termYears, WORKED_EXAMPLE.outputs.termYears);
 }
 
 console.log('discount-rate calculation.test.ts: ok');

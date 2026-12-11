@@ -3,6 +3,7 @@
  * Run: npx tsx src/tools/calculators/fundal-height/calculation.test.ts
  */
 import {
+  calculateFundalHeight,
   gestationalAgeFromSfhCm,
   intergrowthMedianSfhCm,
   intergrowthSdSfhCm,
@@ -12,6 +13,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateFundalHeightInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -48,6 +50,37 @@ assert(johnsonFetalWeightG(30, false, 'above') === (30 - 12) * 155, 'Johnson');
   });
   assert(v.result!.percentile != null, 'pct');
   assert(Math.abs(v.result!.percentile! - 50) < 0.2, 'near 50th');
+}
+
+{
+  const r = calculateFundalHeight({ ...WORKED_EXAMPLE.inputs });
+  assert(r.exactWeeks === WORKED_EXAMPLE.outputs.exactWeeks, 'worked weeks');
+  assert(
+    Math.abs((r.measuredSfhCm ?? 0) - WORKED_EXAMPLE.outputs.measuredSfhCm) <
+      1e-6,
+    'worked measured',
+  );
+  assert(
+    Math.abs((r.expectedSfhCm ?? 0) - WORKED_EXAMPLE.outputs.expectedSfhCm) <
+      1e-6,
+    'worked expected',
+  );
+  assert(
+    Math.abs((r.sdCm ?? 0) - WORKED_EXAMPLE.outputs.sdCm) < 1e-6,
+    'worked sd',
+  );
+  assert(
+    Math.abs((r.zScore ?? 0) - WORKED_EXAMPLE.outputs.zScore) < 1e-6,
+    'worked z',
+  );
+  assert(
+    Math.abs((r.percentile ?? 0) - WORKED_EXAMPLE.outputs.percentile) < 1e-6,
+    'worked percentile',
+  );
+  assert(
+    r.statusHeadline === WORKED_EXAMPLE.outputs.statusHeadline,
+    'worked headline',
+  );
 }
 
 console.log('fundal-height calculation.test.ts: ok');

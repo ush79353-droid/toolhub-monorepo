@@ -11,6 +11,7 @@ import {
   isUspsEligible,
   lengthToMeters,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('unit conversion', () => {
   it('converts length and weight', () => {
@@ -97,3 +98,14 @@ describe('full result fixture', () => {
     assert.equal(usps.dimensionalDisplay, 83);
   });
 });
+
+{
+  const example = generateDimensionalWeightResult({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(Math.abs(example.volumeIn3 - WORKED_EXAMPLE.outputs.volumeIn3) < 1e-6);
+  const ups = example.carriers.find((c) => c.carrierId === 'ups')!;
+  const usps = example.carriers.find((c) => c.carrierId === 'usps')!;
+  assert.equal(ups.dimensionalDisplay, WORKED_EXAMPLE.outputs.upsDimensionalDisplay);
+  assert.equal(ups.billableDisplay, WORKED_EXAMPLE.outputs.upsBillableDisplay);
+  assert.equal(usps.dimensionalDisplay, WORKED_EXAMPLE.outputs.uspsDimensionalDisplay);
+  assert.equal(usps.eligible, WORKED_EXAMPLE.outputs.uspsEligible);
+}

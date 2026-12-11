@@ -13,6 +13,7 @@ import {
   createExampleInput,
 } from './types';
 import { validateGdpPerCapitaInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('GDP per capita formulas', () => {
   it('$2T / 50M = 40000', () => {
@@ -112,4 +113,12 @@ describe('validateGdpPerCapitaInput', () => {
     input.population = '0';
     assert.equal(validateGdpPerCapitaInput(input).isValid, false);
   });
+});
+
+it('worked example matches engine', () => {
+  const gdpPerCapita = calculateGDPPerCapita(
+    WORKED_EXAMPLE.inputs.gdp,
+    WORKED_EXAMPLE.inputs.population
+  );
+  assert.equal(gdpPerCapita, WORKED_EXAMPLE.outputs.gdpPerCapita);
 });

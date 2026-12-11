@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluateGamma } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(a: number, b: number, tol = 1e-6) {
   assert.ok(Math.abs(a - b) <= tol, `expected ${b}, got ${a}`);
@@ -81,6 +82,11 @@ assert.ok(reflectionCheck(0.3));
   });
   assert.ok(e.result);
   assert.equal(e.result!.isPole, true);
+}
+
+{
+  const example = calculateRealGamma(WORKED_EXAMPLE.inputs.x);
+  assert.equal(example, WORKED_EXAMPLE.outputs.gamma);
 }
 
 console.log('gamma-function calculation.test.ts: all assertions passed');

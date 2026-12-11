@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createExampleInput } from './types';
 import { validateAorticValveAreaInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Prompt fixture: 20 mm, 20 cm, 80 cm → 0.7854 cm²
 {
@@ -59,6 +60,23 @@ import { validateAorticValveAreaInput } from './validation';
   const mm2 = calculateAorticValveArea(2, 20, 80, 'mm2');
   assert.ok(mm2);
   assert.equal(Number(mm2.avaDisplay.toFixed(2)), 78.54);
+}
+
+{
+  const example = calculateAorticValveArea(
+    WORKED_EXAMPLE.inputs.lvotCm,
+    WORKED_EXAMPLE.inputs.vtiLvotCm,
+    WORKED_EXAMPLE.inputs.vtiAvCm,
+    WORKED_EXAMPLE.inputs.avaUnit,
+  );
+  assert.ok(example);
+  assert.ok(Math.abs(example.avaCm2 - WORKED_EXAMPLE.outputs.avaCm2) < 1e-6);
+  assert.ok(
+    Math.abs(example.avaDisplay - WORKED_EXAMPLE.outputs.avaDisplay) < 1e-6,
+  );
+  assert.equal(example.formattedAva, WORKED_EXAMPLE.outputs.formattedAva);
+  assert.equal(example.severityBand, WORKED_EXAMPLE.outputs.severityBand);
+  assert.equal(example.severityLabel, WORKED_EXAMPLE.outputs.severityLabel);
 }
 
 console.log('aortic-valve-area calculation.test.ts: ok');

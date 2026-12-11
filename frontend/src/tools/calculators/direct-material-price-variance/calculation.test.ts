@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { validateDirectMaterialPriceVariance } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   assert.equal(calculatePriceVariance(100, 120, 500), 10_000);
@@ -49,6 +50,19 @@ import { createDefaultInput } from './types';
 
 {
   assert.equal(buildDirectMaterialPriceVarianceResult(1, 1, Number.NaN, 'PKR'), null);
+}
+
+{
+  const example = buildDirectMaterialPriceVarianceResult(
+    WORKED_EXAMPLE.inputs.standardRate,
+    WORKED_EXAMPLE.inputs.actualRate,
+    WORKED_EXAMPLE.inputs.quantity,
+    WORKED_EXAMPLE.inputs.currency,
+  );
+  assert.ok(example);
+  assert.equal(example.variance, WORKED_EXAMPLE.outputs.variance);
+  assert.equal(example.status, WORKED_EXAMPLE.outputs.status);
+  assert.equal(example.varianceDisplay, WORKED_EXAMPLE.outputs.varianceDisplay);
 }
 
 console.log('direct-material-price-variance calculation.test ok');

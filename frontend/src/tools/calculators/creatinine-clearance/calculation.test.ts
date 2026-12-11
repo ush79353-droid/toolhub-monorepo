@@ -1,6 +1,7 @@
 /**
  * Run: npx tsx calculation.test.ts
  */
+import nodeAssert from 'node:assert/strict';
 import {
   cockcroftGaultCrClMlMin,
   calculateCreatinineClearance,
@@ -10,6 +11,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateCreatinineClearanceInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -113,6 +115,16 @@ function approx(a: number, b: number, eps = 0.05): boolean {
     serumCreatinineText: '0',
   });
   assert(v.errors.serumCreatinineText, 'zero SCr rejected');
+}
+
+{
+  const d = directCrClMlMin(
+    WORKED_EXAMPLE.inputs.urineCreatinineMgDl,
+    WORKED_EXAMPLE.inputs.urineVolumeMl,
+    WORKED_EXAMPLE.inputs.serumCreatinineMgDl,
+    WORKED_EXAMPLE.inputs.collectionMinutes,
+  );
+  nodeAssert.equal(d, WORKED_EXAMPLE.outputs.directCrClMlMin);
 }
 
 console.log('creatinine-clearance calculation.test.ts: ok');

@@ -15,6 +15,7 @@ import {
 } from './calculation';
 import { createExampleInput } from './types';
 import { validateBishopScoreInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -100,6 +101,47 @@ assert(cmToDilationUnit(2, 'mm') === 20, '2 cm → 20 mm');
     dilationValue: String(MAX_DILATION_CM + 1),
   });
   assert(!v.isValid && v.errors.dilationValue, 'over max error');
+}
+
+{
+  const example = calculateBishopScore(
+    {
+      dilationValue: WORKED_EXAMPLE.inputs.dilationValue,
+      dilationUnit: WORKED_EXAMPLE.inputs.dilationUnit,
+      effacement: WORKED_EXAMPLE.inputs.effacement,
+      consistency: WORKED_EXAMPLE.inputs.consistency,
+      station: WORKED_EXAMPLE.inputs.station,
+      position: WORKED_EXAMPLE.inputs.position,
+    },
+    WORKED_EXAMPLE.inputs.dilationCm,
+    WORKED_EXAMPLE.inputs.dilationPoints,
+  );
+  assert(example.totalScore === WORKED_EXAMPLE.outputs.totalScore, 'worked total');
+  assert(example.dilationCm === WORKED_EXAMPLE.outputs.dilationCm, 'worked dilationCm');
+  assert(
+    example.formattedScore === WORKED_EXAMPLE.outputs.formattedScore,
+    'worked formattedScore',
+  );
+  assert(
+    example.breakdown.dilationPoints === WORKED_EXAMPLE.outputs.breakdown.dilationPoints,
+    'worked dilationPoints',
+  );
+  assert(
+    example.breakdown.effacementPoints === WORKED_EXAMPLE.outputs.breakdown.effacementPoints,
+    'worked effacementPoints',
+  );
+  assert(
+    example.breakdown.consistencyPoints === WORKED_EXAMPLE.outputs.breakdown.consistencyPoints,
+    'worked consistencyPoints',
+  );
+  assert(
+    example.breakdown.stationPoints === WORKED_EXAMPLE.outputs.breakdown.stationPoints,
+    'worked stationPoints',
+  );
+  assert(
+    example.breakdown.positionPoints === WORKED_EXAMPLE.outputs.breakdown.positionPoints,
+    'worked positionPoints',
+  );
 }
 
 console.log('bishop-score calculation.test.ts: ok');

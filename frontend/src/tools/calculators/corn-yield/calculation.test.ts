@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateCornYield } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('corn-yield', () => {
   it('800 KPE × 30 ears × medium → 266.666… bu/ac', () => {
@@ -36,5 +37,13 @@ describe('corn-yield', () => {
         kernelSize: 'small',
       }),
     );
+  });
+
+  it('worked example matches engine', () => {
+    const r = calculateCornYield({ ...WORKED_EXAMPLE.inputs });
+    assert.ok(Math.abs(r.yieldPerAcreBu - WORKED_EXAMPLE.outputs.yieldPerAcreBu) < 1e-6);
+    assert.ok(Math.abs(r.totalYieldBu - WORKED_EXAMPLE.outputs.totalYieldBu) < 1e-6);
+    assert.equal(r.profit, WORKED_EXAMPLE.outputs.profit);
+    assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
   });
 });

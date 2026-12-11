@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { calculateCashRatio, formatCashRatioMultiple } from './calculation';
 import { validateCashRatioInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(calculateCashRatio(75_000, 100_000), 0.75);
 assert.equal(calculateCashRatio(0, 50_000), 0);
@@ -50,5 +51,14 @@ const mixedNoRates = validateCashRatioInput(
   null
 );
 assert.equal(mixedNoRates.isValid, false);
+
+{
+  const ratio = calculateCashRatio(
+    WORKED_EXAMPLE.inputs.cashAndEquivalents,
+    WORKED_EXAMPLE.inputs.currentLiabilities,
+  );
+  assert.ok(Math.abs(ratio! - WORKED_EXAMPLE.outputs.cashRatio) < 1e-6);
+  assert.equal(formatCashRatioMultiple(ratio!), WORKED_EXAMPLE.outputs.display);
+}
 
 console.log('cash-ratio calculation.test.ts: all assertions passed');

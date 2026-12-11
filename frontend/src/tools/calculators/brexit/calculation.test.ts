@@ -14,6 +14,7 @@ import {
   MS_PER_WEEK,
   PRE_2020_WEEKLY_LOSS_GBP,
 } from './constants';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -70,5 +71,31 @@ assert(
 // France rubbish equivalence positive for large tonnes
 const fr = franceRubbishEquivalent(1_000_000_000);
 assert(fr != null && fr > 0, 'france equiv');
+
+// WORKED_EXAMPLE locked to engine
+const worked = calculateBrexitCost(WORKED_EXAMPLE.inputs);
+assert(
+  worked.pre2020LossGbp === WORKED_EXAMPLE.outputs.pre2020LossGbp,
+  'worked pre2020LossGbp'
+);
+assert(
+  worked.post2020LossGbp === WORKED_EXAMPLE.outputs.post2020LossGbp,
+  'worked post2020LossGbp'
+);
+assert(
+  worked.costSoFarGbp === WORKED_EXAMPLE.outputs.costSoFarGbp,
+  'worked costSoFarGbp'
+);
+assert(
+  worked.franceRubbishEquiv != null &&
+    Math.abs(
+      worked.franceRubbishEquiv - WORKED_EXAMPLE.outputs.franceRubbishEquiv
+    ) < 1e-6,
+  'worked franceRubbishEquiv'
+);
+assert(
+  worked.explanation === WORKED_EXAMPLE.outputs.explanation,
+  'worked explanation'
+);
 
 console.log('brexit calculation.test.ts: ok');

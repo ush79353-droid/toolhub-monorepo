@@ -5,6 +5,7 @@ import {
   lookupAlzheimersStage,
 } from './calculation';
 import { validateAlzheimersInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Alzheimer GDS lookup', () => {
   it('maps stage 1 to not applicable', () => {
@@ -38,3 +39,14 @@ describe('Alzheimer validation', () => {
     assert.equal(v.result?.duration, 'Not applicable');
   });
 });
+
+{
+  const example = lookupAlzheimersStage(WORKED_EXAMPLE.inputs.stage);
+  assert.ok(example);
+  assert.equal(example.stage, WORKED_EXAMPLE.outputs.stage);
+  assert.equal(example.stageLabel, WORKED_EXAMPLE.outputs.stageLabel);
+  assert.equal(example.duration, WORKED_EXAMPLE.outputs.duration);
+  assert.equal(example.lifeExpectancy, WORKED_EXAMPLE.outputs.lifeExpectancy);
+}
+
+console.log('alzheimers-life-expectancy calculation.test.ts: ok');

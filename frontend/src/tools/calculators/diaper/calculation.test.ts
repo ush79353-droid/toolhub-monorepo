@@ -14,6 +14,7 @@ import {
 } from './calculation';
 import { AVG_DAYS_PER_MONTH, createBlankInput, createEmptyInput } from './types';
 import { evaluateDiaper } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('diaper-calculator', () => {
   it('normalizes age, period, weight', () => {
@@ -112,3 +113,33 @@ describe('diaper-calculator', () => {
     assert.ok(badBox.errors.diapersPerBox);
   });
 });
+
+{
+  const actual = calculateDiaperRequirements(WORKED_EXAMPLE.inputs);
+  assert.equal(
+    actual.recommendedDiaperSize,
+    WORKED_EXAMPLE.outputs.recommendedDiaperSize
+  );
+  assert.equal(
+    actual.estimatedDailyUsage,
+    WORKED_EXAMPLE.outputs.estimatedDailyUsage
+  );
+  assert.equal(
+    actual.totalEstimatedDiapers,
+    WORKED_EXAMPLE.outputs.totalEstimatedDiapers
+  );
+  assert.equal(
+    actual.additionalDiapersRequired,
+    WORKED_EXAMPLE.outputs.additionalDiapersRequired
+  );
+  assert.equal(actual.boxesRequired, WORKED_EXAMPLE.outputs.boxesRequired);
+  assert.equal(
+    actual.estimatedTotalCost,
+    WORKED_EXAMPLE.outputs.estimatedTotalCost
+  );
+  assert.equal(
+    actual.formattedTotalCost,
+    WORKED_EXAMPLE.outputs.formattedTotalCost
+  );
+  assert.equal(actual.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+}

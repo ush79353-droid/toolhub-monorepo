@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { calculateCoronavirusSwissCheese } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Defaults → no reduction
 {
@@ -40,6 +41,16 @@ import { createDefaultInput } from './types';
     });
     assert.equal(r.activeLayers.length, 1);
   }
+}
+
+{
+  const r = calculateCoronavirusSwissCheese({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(r.activeLayers.length, WORKED_EXAMPLE.outputs.activeLayerCount);
+  assert.equal(
+    r.inactiveLayers.length,
+    WORKED_EXAMPLE.outputs.inactiveLayerCount
+  );
+  assert.equal(r.headline, WORKED_EXAMPLE.outputs.headline);
 }
 
 console.log('coronavirus-swiss-cheese calculation.test.ts: ok');

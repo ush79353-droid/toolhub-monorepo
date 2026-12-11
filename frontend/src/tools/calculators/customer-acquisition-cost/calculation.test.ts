@@ -1,6 +1,8 @@
+import nodeAssert from 'node:assert/strict';
 import { calculateCustomerAcquisitionCost } from './calculation';
 import { createDefaultInput } from './types';
 import { validateCustomerAcquisitionCostInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -29,5 +31,20 @@ const ok = validateCustomerAcquisitionCostInput({
   newCustomers: '200',
 });
 assert(ok.isValid && ok.parsed, 'valid example');
+
+const worked = calculateCustomerAcquisitionCost(
+  WORKED_EXAMPLE.inputs.costOfMarketing,
+  WORKED_EXAMPLE.inputs.costOfSales,
+  WORKED_EXAMPLE.inputs.newCustomers,
+  WORKED_EXAMPLE.inputs.currency,
+);
+nodeAssert.ok(worked);
+nodeAssert.equal(worked.costOfMarketing, WORKED_EXAMPLE.outputs.costOfMarketing);
+nodeAssert.equal(worked.costOfSales, WORKED_EXAMPLE.outputs.costOfSales);
+nodeAssert.equal(worked.newCustomers, WORKED_EXAMPLE.outputs.newCustomers);
+nodeAssert.equal(worked.cac, WORKED_EXAMPLE.outputs.cac);
+nodeAssert.equal(worked.currency, WORKED_EXAMPLE.outputs.currency);
+nodeAssert.equal(worked.formattedCac, WORKED_EXAMPLE.outputs.formattedCac);
+nodeAssert.equal(worked.shareCac, WORKED_EXAMPLE.outputs.shareCac);
 
 console.log('customer-acquisition-cost calculation.test.ts: ok');

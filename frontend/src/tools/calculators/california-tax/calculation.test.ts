@@ -15,6 +15,7 @@ import {
 } from './tax-parameters';
 import { validateCaliforniaTaxInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(annualizeAgi(1000, 'month'), 12_000);
 assert.equal(annualizeAgi(1000, 'week'), 52_000);
@@ -84,5 +85,20 @@ assert.equal(validated.result?.federalTaxableIncome, 64_250);
 
 const blank = validateCaliforniaTaxInput(createDefaultInput());
 assert.equal(blank.isValid, false);
+
+{
+  const we = WORKED_EXAMPLE;
+  const actual = calculateCaliforniaTax(we.inputs);
+  assert.ok(actual);
+  assert.equal(actual.federalTaxableIncome, we.outputs.federalTaxableIncome);
+  assert.equal(actual.californiaTaxableIncome, we.outputs.californiaTaxableIncome);
+  assert.equal(actual.federalIncomeTax, we.outputs.federalIncomeTax);
+  assert.ok(Math.abs(actual.californiaIncomeTax - we.outputs.californiaIncomeTax) < 1e-6);
+  assert.equal(actual.payrollTaxes, we.outputs.payrollTaxes);
+  assert.ok(
+    Math.abs(actual.totalIncomeAndPayrollTax - we.outputs.totalIncomeAndPayrollTax) < 1e-6
+  );
+  assert.ok(Math.abs(actual.estimatedPropertyTax - we.outputs.estimatedPropertyTax) < 1e-6);
+}
 
 console.log('california-tax calculation.test.ts: all assertions passed');

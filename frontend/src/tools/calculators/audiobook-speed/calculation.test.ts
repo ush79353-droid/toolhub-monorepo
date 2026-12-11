@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateAudiobookSpeed } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('audiobook-speed-calculator', () => {
   it('10h at 1× / 1.25× / 1.5× / 1.75× / 2×', () => {
@@ -112,3 +113,42 @@ describe('audiobook-speed-calculator', () => {
     assert.ok(zeroSpeed.errors.playbackSpeed);
   });
 });
+
+{
+  const example = calculateAudiobookSpeed(WORKED_EXAMPLE.inputs);
+  assert.equal(
+    example.originalDurationHours,
+    WORKED_EXAMPLE.outputs.originalDurationHours,
+  );
+  assert.ok(
+    Math.abs(
+      example.listeningDurationHours - WORKED_EXAMPLE.outputs.listeningDurationHours,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.timeSavedHours - WORKED_EXAMPLE.outputs.timeSavedHours) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.timeSavedPercentage - WORKED_EXAMPLE.outputs.timeSavedPercentage,
+    ) < 1e-6,
+  );
+  assert.equal(
+    example.formattedOriginalDuration,
+    WORKED_EXAMPLE.outputs.formattedOriginalDuration,
+  );
+  assert.equal(
+    example.formattedListeningDuration,
+    WORKED_EXAMPLE.outputs.formattedListeningDuration,
+  );
+  assert.equal(
+    example.formattedTimeSaved,
+    WORKED_EXAMPLE.outputs.formattedTimeSaved,
+  );
+  assert.equal(
+    example.formattedPercentage,
+    WORKED_EXAMPLE.outputs.formattedPercentage,
+  );
+  assert.equal(example.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+  assert.equal(example.isExtraTime, WORKED_EXAMPLE.outputs.isExtraTime);
+}

@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { validateEmergencyFundInput } from './validation';
 import { createDefaultInput, createExampleInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Test 1 — Reference example
 {
@@ -82,6 +83,14 @@ assert.equal(calculateEmergencyFund(2500, -1), null);
   const bad = createExampleInput();
   bad.monthlyExpenses = '0';
   assert.equal(validateEmergencyFundInput(bad).isValid, false);
+}
+
+{
+  const r = calculateEmergencyFundResults({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(r);
+  assert.equal(r.emergencyFund, WORKED_EXAMPLE.outputs.emergencyFund);
+  assert.equal(r.annualExpenses, WORKED_EXAMPLE.outputs.annualExpenses);
+  assert.ok(Math.abs(r.dailyExpenses - WORKED_EXAMPLE.outputs.dailyExpenses) < 1e-6);
 }
 
 console.log('emergency-fund/calculation.test.ts: all assertions passed');

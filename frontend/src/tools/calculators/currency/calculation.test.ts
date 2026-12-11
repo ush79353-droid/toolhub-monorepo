@@ -6,6 +6,7 @@ import { convertAmountWithRates, formatFxRate } from './calculation';
 import { createDefaultInput } from './types';
 import { validateCurrencyCalculatorInput } from './validation';
 import type { CurrencyRatesSnapshot } from '@/tools/shared/currency-rates';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const rates: CurrencyRatesSnapshot = {
   available: true,
@@ -69,5 +70,22 @@ const jpy = convertAmountWithRates(1, 'USD', 'JPY', rates);
 assert.ok(jpy);
 assert.equal(jpy.convertedAmount, 150);
 assert.ok(formatFxRate(0.85).includes('0.85'));
+
+const workedRates: CurrencyRatesSnapshot = {
+  ...rates,
+  rates: { ...WORKED_EXAMPLE.inputs.rates },
+};
+const worked = convertAmountWithRates(
+  WORKED_EXAMPLE.inputs.amount,
+  WORKED_EXAMPLE.inputs.from,
+  WORKED_EXAMPLE.inputs.to,
+  workedRates,
+);
+assert.ok(worked);
+assert.equal(worked.amount, WORKED_EXAMPLE.outputs.amount);
+assert.equal(worked.convertedAmount, WORKED_EXAMPLE.outputs.convertedAmount);
+assert.ok(Math.abs(worked.rateFromTo - WORKED_EXAMPLE.outputs.rateFromTo) < 1e-6);
+assert.ok(Math.abs(worked.rateToFrom - WORKED_EXAMPLE.outputs.rateToFrom) < 1e-6);
+assert.equal(worked.sameCurrency, WORKED_EXAMPLE.outputs.sameCurrency);
 
 console.log('currency calculation.test.ts: all assertions passed');

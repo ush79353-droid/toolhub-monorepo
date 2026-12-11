@@ -1,6 +1,7 @@
 /**
  * Run: cd frontend && npx tsx src/tools/calculators/corrected-calcium/calculation.test.ts
  */
+import assert from 'node:assert/strict';
 import {
   albuminToGDl,
   calculateCorrectedCalcium,
@@ -9,10 +10,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateCorrectedCalciumInput } from './validation';
-
-function assert(cond: unknown, msg: string): asserts cond {
-  if (!cond) throw new Error(msg);
-}
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   // Albumin 4 → correction 0 → equals measured
@@ -91,6 +89,15 @@ function assert(cond: unknown, msg: string): asserts cond {
     resultUnit: 'mg_dl',
   });
   assert(v.errors.albuminText != null, 'zero albumin');
+}
+
+{
+  const r = calculateCorrectedCalcium({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(r.calciumMgDl, WORKED_EXAMPLE.outputs.calciumMgDl);
+  assert.equal(r.albuminGDl, WORKED_EXAMPLE.outputs.albuminGDl);
+  assert.equal(r.correctedMgDl, WORKED_EXAMPLE.outputs.correctedMgDl);
+  assert.equal(r.correctedDisplay, WORKED_EXAMPLE.outputs.correctedDisplay);
+  assert.equal(r.formattedCorrected, WORKED_EXAMPLE.outputs.formattedCorrected);
 }
 
 console.log('corrected-calcium calculation.test.ts: ok');

@@ -15,6 +15,7 @@ import {
 } from './calculation';
 import { createExampleInput, type CyberMondayInput } from './types';
 import { validateCyberMondayInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(patch: Partial<CyberMondayInput> = {}): CyberMondayInput {
   return { ...createExampleInput(), ...patch };
@@ -127,5 +128,13 @@ describe('cyber monday calculator', () => {
   it('Cyber Monday 2026 is Nov 30', () => {
     const cm = getCyberMondayDate(2026);
     assert.equal(cm.isoDate, '2026-11-30');
+  });
+
+  it('worked example matches engine', () => {
+    const discounted = calculatePercentageDiscount(
+      WORKED_EXAMPLE.inputs.price,
+      WORKED_EXAMPLE.inputs.percentage,
+    );
+    assert.equal(discounted, WORKED_EXAMPLE.outputs.discountedPrice);
   });
 });

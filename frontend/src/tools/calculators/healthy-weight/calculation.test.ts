@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateHealthyWeightInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -67,6 +68,30 @@ function assert(cond: unknown, msg: string): asserts cond {
     { requireComplete: true },
   );
   assert(v.errors.height != null, 'zero height');
+}
+
+{
+  const example = calculateHealthyWeight(WORKED_EXAMPLE.inputs);
+  assert(example != null, 'worked example result');
+  assert(
+    Math.abs(example!.heightMeters - WORKED_EXAMPLE.outputs.heightMeters) <
+      1e-6,
+    'worked heightMeters',
+  );
+  assert(
+    Math.abs(example!.minKg - WORKED_EXAMPLE.outputs.minKg) < 1e-6,
+    'worked minKg',
+  );
+  assert(
+    Math.abs(
+      example!.maxExclusiveKg - WORKED_EXAMPLE.outputs.maxExclusiveKg,
+    ) < 1e-6,
+    'worked maxExclusiveKg',
+  );
+  assert(
+    example!.formattedRange === WORKED_EXAMPLE.outputs.formattedRange,
+    'worked formattedRange',
+  );
 }
 
 console.log('healthy-weight calculation.test.ts: ok');

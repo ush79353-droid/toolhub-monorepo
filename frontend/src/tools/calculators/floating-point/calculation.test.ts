@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateFloatingPoint } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function bits32(n: number): string {
   return float32ToBits(n).toString(2).padStart(32, '0');
@@ -147,3 +148,25 @@ describe('evaluateFloatingPoint', () => {
     assert.ok(r.absoluteError !== 0);
   });
 });
+
+const workedBits = valueToBits(
+  WORKED_EXAMPLE.inputs.value,
+  WORKED_EXAMPLE.inputs.format
+);
+const worked = generateFloatingPointResult({
+  format: WORKED_EXAMPLE.inputs.format,
+  bits: workedBits,
+  originalValue: WORKED_EXAMPLE.inputs.value,
+});
+assert.equal(
+  workedBits.toString(2).padStart(32, '0'),
+  WORKED_EXAMPLE.outputs.bitString
+);
+assert.equal(worked.hex, WORKED_EXAMPLE.outputs.hex);
+assert.equal(worked.displayHex, WORKED_EXAMPLE.outputs.displayHex);
+assert.equal(worked.classification, WORKED_EXAMPLE.outputs.classification);
+assert.equal(worked.representedValue, WORKED_EXAMPLE.outputs.representedValue);
+assert.equal(worked.signBit, WORKED_EXAMPLE.outputs.signBit);
+assert.equal(worked.exponentBits, WORKED_EXAMPLE.outputs.exponentBits);
+assert.equal(worked.fractionBits, WORKED_EXAMPLE.outputs.fractionBits);
+assert.equal(worked.absoluteError, WORKED_EXAMPLE.outputs.absoluteError);

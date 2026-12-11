@@ -11,6 +11,7 @@ import {
   resizeTimeValues,
 } from './types';
 import { evaluateCountHours } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('count-hours', () => {
   it('unit conversions', () => {
@@ -105,5 +106,22 @@ describe('count-hours', () => {
     assert.equal(r.hours, 1);
     assert.equal(r.minutes, 30);
     assert.equal(r.seconds, 0);
+  });
+
+  it('worked example locked outputs', () => {
+    const r = calculateTotalTime(
+      WORKED_EXAMPLE.inputs.values.map((v) => ({ value: v.value, unit: v.unit })),
+      {
+        value: WORKED_EXAMPLE.inputs.additional.value,
+        unit: WORKED_EXAMPLE.inputs.additional.unit,
+      }
+    );
+    assert.equal(r.totalSeconds, WORKED_EXAMPLE.outputs.totalSeconds);
+    assert.ok(Math.abs(r.totalHours - WORKED_EXAMPLE.outputs.totalHours) < 1e-6);
+    assert.ok(Math.abs(r.totalMinutes - WORKED_EXAMPLE.outputs.totalMinutes) < 1e-6);
+    assert.equal(r.hours, WORKED_EXAMPLE.outputs.hours);
+    assert.equal(r.minutes, WORKED_EXAMPLE.outputs.minutes);
+    assert.equal(r.seconds, WORKED_EXAMPLE.outputs.seconds);
+    assert.equal(r.formattedResult, WORKED_EXAMPLE.outputs.formattedResult);
   });
 });

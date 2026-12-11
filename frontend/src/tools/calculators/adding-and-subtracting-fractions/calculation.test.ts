@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { evaluateAddSubFractions } from './validation';
 import type { FractionParts } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function simple(n: string, d: string): FractionParts {
   return { whole: '', numerator: n, denominator: d };
@@ -126,3 +127,19 @@ describe('validation', () => {
     assert.equal(formatFraction(0, 1), '0');
   });
 });
+
+{
+  const example = buildAddSubFractionsResult(
+    WORKED_EXAMPLE.inputs.operation,
+    WORKED_EXAMPLE.inputs.format,
+    WORKED_EXAMPLE.inputs.first,
+    WORKED_EXAMPLE.inputs.second,
+  );
+  assert.ok(!('error' in example));
+  if (!('error' in example)) {
+    assert.equal(example.simplifiedLabel, WORKED_EXAMPLE.outputs.simplifiedLabel);
+    assert.equal(example.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
+    assert.equal(example.expression, WORKED_EXAMPLE.outputs.expression);
+    assert.equal(example.lcd, WORKED_EXAMPLE.outputs.lcd);
+  }
+}

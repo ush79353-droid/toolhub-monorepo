@@ -21,6 +21,7 @@ import {
   createDefaultLetterBands,
 } from './types';
 import { evaluateGrade } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const bands = createDefaultLetterBands();
 const gps = createDefaultGradePoints();
@@ -121,6 +122,15 @@ assert.equal(calculatePercentage(72, 80), 90);
   assert.ok(pct.result);
   assert.equal(formatGradeResult(pct.result!.percentage!), '85.00');
   assert.equal(pct.result!.letterGrade, 'B');
+}
+
+{
+  const example = calculatePercentage(
+    WORKED_EXAMPLE.inputs.obtained,
+    WORKED_EXAMPLE.inputs.possible,
+  );
+  assert.ok(example != null);
+  assert.equal(example, WORKED_EXAMPLE.outputs.percentage);
 }
 
 console.log('grade calculation.test.ts: ok');

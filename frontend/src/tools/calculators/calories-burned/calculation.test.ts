@@ -2,8 +2,10 @@
  * Calories Burned Calculator — engine self-check.
  * Run: npx tsx src/tools/calculators/calories-burned/calculation.test.ts
  */
+import nodeAssert from 'node:assert/strict';
 import { activityById } from './activities';
 import {
+  calculateCaloriesBurned,
   caloriesFromMet,
   LB_TO_KG,
   minutesFromDistance,
@@ -12,6 +14,7 @@ import {
 } from './calculation';
 import { createDefaultInput, type CaloriesBurnedInput } from './types';
 import { validateCaloriesBurnedInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -90,5 +93,15 @@ const lightWeight: CaloriesBurnedInput = {
 };
 const w = validateCaloriesBurnedInput(lightWeight);
 assert(!w.isValid && Boolean(w.errors.weightValue), 'weight range');
+
+{
+  const r = calculateCaloriesBurned(WORKED_EXAMPLE.inputs);
+  nodeAssert.ok(r);
+  nodeAssert.ok(Math.abs(r.caloriesKcal - WORKED_EXAMPLE.outputs.caloriesKcal) < 1e-6);
+  nodeAssert.ok(Math.abs(r.caloriesPerHour - WORKED_EXAMPLE.outputs.caloriesPerHour) < 1e-6);
+  nodeAssert.equal(r.formattedCalories, WORKED_EXAMPLE.outputs.formattedCalories);
+  nodeAssert.equal(r.formattedCaloriesPerHour, WORKED_EXAMPLE.outputs.formattedCaloriesPerHour);
+  nodeAssert.equal(r.formattedDuration, WORKED_EXAMPLE.outputs.formattedDuration);
+}
 
 console.log('calories-burned calculation.test.ts ok');

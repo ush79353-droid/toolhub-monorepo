@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { calculateConsultingFees, computeBillableDays, sumOperatingCosts } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const input = createDefaultInput();
@@ -39,6 +40,27 @@ import { createDefaultInput } from './types';
   input.targetIncome = 50_000;
   input.workingHoursPerDay = 0;
   assert.equal(calculateConsultingFees(input), null);
+}
+
+{
+  const res = calculateConsultingFees({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(res);
+  assert.equal(res.currency, WORKED_EXAMPLE.outputs.currency);
+  assert.equal(res.billableDays, WORKED_EXAMPLE.outputs.billableDays);
+  assert.equal(
+    res.annualOperatingCosts,
+    WORKED_EXAMPLE.outputs.annualOperatingCosts,
+  );
+  assert.equal(
+    res.requiredAnnualRevenue,
+    WORKED_EXAMPLE.outputs.requiredAnnualRevenue,
+  );
+  assert.equal(res.dailyBillableRate, WORKED_EXAMPLE.outputs.dailyBillableRate);
+  assert.equal(res.hourlyRate, WORKED_EXAMPLE.outputs.hourlyRate);
+  assert.equal(
+    res.averageProjectValue,
+    WORKED_EXAMPLE.outputs.averageProjectValue,
+  );
 }
 
 console.log('consulting-fees calculation.test ok');

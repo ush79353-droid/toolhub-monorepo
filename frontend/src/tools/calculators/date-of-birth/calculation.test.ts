@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { evaluateDateOfBirth } from './validation';
 import type { DateOfBirthInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(partial: Partial<DateOfBirthInput> = {}): DateOfBirthInput {
   return {
@@ -121,5 +122,18 @@ describe('date-of-birth calculation', () => {
 
     assert.equal(isValidDate('2024-02-29'), true);
     assert.equal(isValidDate('2025-02-29'), false);
+  });
+
+  it('worked example', () => {
+    const worked = calculateAgeFromDateOfBirth(
+      WORKED_EXAMPLE.inputs.dateOfBirth,
+      WORKED_EXAMPLE.inputs.referenceDate,
+      WORKED_EXAMPLE.inputs.countHoursAndMinutes,
+    );
+    assert.equal(worked.exactAge.years, WORKED_EXAMPLE.outputs.years);
+    assert.equal(worked.exactAge.months, WORKED_EXAMPLE.outputs.months);
+    assert.equal(worked.exactAge.days, WORKED_EXAMPLE.outputs.days);
+    assert.equal(worked.totalDays, WORKED_EXAMPLE.outputs.totalDays);
+    assert.equal(worked.formattedAge, WORKED_EXAMPLE.outputs.formattedAge);
   });
 });

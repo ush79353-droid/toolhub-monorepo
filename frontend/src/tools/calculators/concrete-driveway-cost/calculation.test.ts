@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateConcreteDrivewayCost } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('concrete-driveway-cost', () => {
   it('Omni 100×4 m ×15 cm → 60/32 m³, ~2556 m rebar, 426 pcs, 208 m forms', () => {
@@ -28,3 +29,18 @@ describe('concrete-driveway-cost', () => {
     assert.equal(r.costFormsPkr, 166.4);
   });
 });
+
+{
+  const r = calculateConcreteDrivewayCost({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(r.concreteM3, WORKED_EXAMPLE.outputs.concreteM3);
+  assert.equal(r.gravelM3, WORKED_EXAMPLE.outputs.gravelM3);
+  assert.ok(Math.abs(r.rebarLengthM - WORKED_EXAMPLE.outputs.rebarLengthM) < 1e-6);
+  assert.ok(Math.abs(r.rebarPieces - WORKED_EXAMPLE.outputs.rebarPieces) < 1e-6);
+  assert.equal(r.formsLengthM, WORKED_EXAMPLE.outputs.formsLengthM);
+  assert.equal(r.costConcretePkr, WORKED_EXAMPLE.outputs.costConcretePkr);
+  assert.equal(r.costGravelPkr, WORKED_EXAMPLE.outputs.costGravelPkr);
+  assert.equal(r.costRebarPkr, WORKED_EXAMPLE.outputs.costRebarPkr);
+  assert.equal(r.costFormsPkr, WORKED_EXAMPLE.outputs.costFormsPkr);
+  assert.equal(r.totalCostPkr, WORKED_EXAMPLE.outputs.totalCostPkr);
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}

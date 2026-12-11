@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateCellDilution } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('cell-dilution', () => {
   it('solves V1 from C1,C2,V2 (Omni-style)', () => {
@@ -35,5 +36,18 @@ describe('cell-dilution', () => {
         finalVolume: 1,
       }),
     );
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const r = calculateCellDilution({ ...WORKED_EXAMPLE.inputs });
+    assert.equal(r.solvedField, WORKED_EXAMPLE.outputs.solvedField);
+    assert.equal(r.initialConcentration, WORKED_EXAMPLE.outputs.initialConcentration);
+    assert.ok(
+      Math.abs(r.volumeForSuspension - WORKED_EXAMPLE.outputs.volumeForSuspension) < 1e-6,
+    );
+    assert.equal(r.finalConcentration, WORKED_EXAMPLE.outputs.finalConcentration);
+    assert.equal(r.finalVolume, WORKED_EXAMPLE.outputs.finalVolume);
+    assert.ok(Math.abs(r.diluentVolume - WORKED_EXAMPLE.outputs.diluentVolume) < 1e-6);
+    assert.equal(r.dilutionFactor, WORKED_EXAMPLE.outputs.dilutionFactor);
   });
 });

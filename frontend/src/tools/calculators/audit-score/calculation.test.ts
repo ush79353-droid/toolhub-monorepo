@@ -1,21 +1,23 @@
 /**
  * Run: cd frontend && npx tsx src/tools/calculators/audit-score/calculation.test.ts
  */
+import assert from 'node:assert/strict';
 import { calculateAuditScore } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
-function assert(cond: unknown, msg: string): asserts cond {
+function check(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
 }
 
 {
   const r = calculateAuditScore(createDefaultInput());
-  assert(r.consumption === 2, `c ${r.consumption}`);
-  assert(r.dependence === 0, `d ${r.dependence}`);
-  assert(r.harm === 0, `h ${r.harm}`);
-  assert(r.total === 2, `t ${r.total}`);
-  assert(r.interpretation.includes('2 points'), 'interp');
-  assert(r.interpretation.includes('probably do not'), 'low risk copy');
+  check(r.consumption === 2, `c ${r.consumption}`);
+  check(r.dependence === 0, `d ${r.dependence}`);
+  check(r.harm === 0, `h ${r.harm}`);
+  check(r.total === 2, `t ${r.total}`);
+  check(r.interpretation.includes('2 points'), 'interp');
+  check(r.interpretation.includes('probably do not'), 'low risk copy');
 }
 
 {
@@ -33,7 +35,7 @@ function assert(cond: unknown, msg: string): asserts cond {
     q9: 0,
     q10: 0,
   });
-  assert(r.total === 0, 'zero');
+  check(r.total === 0, 'zero');
 }
 
 {
@@ -51,10 +53,10 @@ function assert(cond: unknown, msg: string): asserts cond {
     q9: 4,
     q10: 4,
   });
-  assert(r.total === 40, `max ${r.total}`);
-  assert(r.consumption === 12, 'c12');
-  assert(r.dependence === 12, 'd12');
-  assert(r.harm === 16, 'h16');
+  check(r.total === 40, `max ${r.total}`);
+  check(r.consumption === 12, 'c12');
+  check(r.dependence === 12, 'd12');
+  check(r.harm === 16, 'h16');
 }
 
 {
@@ -64,8 +66,17 @@ function assert(cond: unknown, msg: string): asserts cond {
     q9: 2,
     q10: 4,
   });
-  assert(r.harm === 6, `harm ${r.harm}`);
-  assert(r.total === 8, `t ${r.total}`);
+  check(r.harm === 6, `harm ${r.harm}`);
+  check(r.total === 8, `t ${r.total}`);
+}
+
+{
+  const example = calculateAuditScore(WORKED_EXAMPLE.inputs);
+  assert.equal(example.consumption, WORKED_EXAMPLE.outputs.consumption);
+  assert.equal(example.dependence, WORKED_EXAMPLE.outputs.dependence);
+  assert.equal(example.harm, WORKED_EXAMPLE.outputs.harm);
+  assert.equal(example.total, WORKED_EXAMPLE.outputs.total);
+  assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
 }
 
 console.log('audit-score calculation.test.ts: ok');

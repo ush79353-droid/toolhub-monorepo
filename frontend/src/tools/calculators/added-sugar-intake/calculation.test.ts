@@ -13,6 +13,7 @@ import {
   createScreenshotFixtureInput,
 } from './types';
 import { validateAddedSugarIntakeInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -85,6 +86,20 @@ assert(GRAMS_PER_TEASPOON === 4, '4 g per tsp');
     otherHidden: 0,
   };
   assert(totalAddedSugarGrams(input, qty) === 75, 'direct sum');
+}
+
+{
+  const example = calculateAddedSugarIntake(WORKED_EXAMPLE.inputs);
+  assert(example.totalGrams === WORKED_EXAMPLE.outputs.totalGrams, 'worked totalGrams');
+  assert(
+    Math.abs(
+      (example.approximateTeaspoons ?? NaN) -
+        WORKED_EXAMPLE.outputs.approximateTeaspoons,
+    ) < 1e-6,
+    'worked teaspoons',
+  );
+  assert(example.guidelineGrams === WORKED_EXAMPLE.outputs.guidelineGrams, 'worked guideline');
+  assert(example.overGuideline === WORKED_EXAMPLE.outputs.overGuideline, 'worked overGuideline');
 }
 
 console.log('added-sugar-intake calculation.test.ts: ok');

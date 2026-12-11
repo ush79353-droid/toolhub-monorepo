@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateAbsiInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -109,6 +110,37 @@ function assert(cond: unknown, msg: string): asserts cond {
   const b = lookupAbsiReference(85, 'female');
   assert(a != null && b != null, '85+');
   assert(a.mean === b.mean && a.sd === b.sd, '85+ same row');
+}
+
+{
+  const example = calculateAbsi(WORKED_EXAMPLE.inputs);
+  assert(example.bmiKgM2 != null, 'worked bmi');
+  assert(
+    Math.abs(example.bmiKgM2 - WORKED_EXAMPLE.outputs.bmiKgM2) < 1e-6,
+    'worked bmiKgM2',
+  );
+  assert(example.absi != null, 'worked absi present');
+  assert(Math.abs(example.absi - WORKED_EXAMPLE.outputs.absi) < 1e-6, 'worked absi');
+  assert(example.absiZScore != null, 'worked z present');
+  assert(
+    Math.abs(example.absiZScore - WORKED_EXAMPLE.outputs.absiZScore) < 1e-6,
+    'worked absiZScore',
+  );
+  assert(example.formattedAbsi === WORKED_EXAMPLE.outputs.formattedAbsi, 'worked formattedAbsi');
+  assert(
+    example.formattedZScore === WORKED_EXAMPLE.outputs.formattedZScore,
+    'worked formattedZScore',
+  );
+  assert(
+    example.referenceMean != null &&
+      Math.abs(example.referenceMean - WORKED_EXAMPLE.outputs.referenceMean) < 1e-6,
+    'worked referenceMean',
+  );
+  assert(
+    example.referenceSd != null &&
+      Math.abs(example.referenceSd - WORKED_EXAMPLE.outputs.referenceSd) < 1e-6,
+    'worked referenceSd',
+  );
 }
 
 console.log('absi calculation.test.ts: ok');

@@ -6,6 +6,7 @@
 import {
   calculateAdditionalTablesNeeded,
   calculateChairRentalCost,
+  calculateHowManyTables,
   calculateMixedTableCapacity,
   calculateOccupancyPercentage,
   calculateRectangularTableSeats,
@@ -23,6 +24,7 @@ import {
   evaluateHowManyTables,
   validateTableInputs,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -186,5 +188,44 @@ assert(calculateTablesNeeded(0, 8) === 0, 'T14');
 
 // Round diameter display rounding
 assert(approx(roundCm(152.788745), 152.79), 'roundCm');
+
+// WORKED_EXAMPLE lock
+{
+  const input = createEmptyInput();
+  input.mode = WORKED_EXAMPLE.inputs.mode;
+  input.shape = WORKED_EXAMPLE.inputs.shape;
+  input.length = WORKED_EXAMPLE.inputs.length;
+  input.lengthUnit = WORKED_EXAMPLE.inputs.lengthUnit;
+  input.width = WORKED_EXAMPLE.inputs.width;
+  input.widthUnit = WORKED_EXAMPLE.inputs.widthUnit;
+  input.comfort = WORKED_EXAMPLE.inputs.comfort;
+  input.sideConfig = WORKED_EXAMPLE.inputs.sideConfig;
+  input.guests = WORKED_EXAMPLE.inputs.guests;
+  const r = calculateHowManyTables(input);
+  assert(
+    r.breakdown.seatsPerTable === WORKED_EXAMPLE.outputs.seatsPerTable,
+    'WE seatsPerTable',
+  );
+  assert(
+    r.breakdown.tablesNeeded === WORKED_EXAMPLE.outputs.tablesNeeded,
+    'WE tablesNeeded',
+  );
+  assert(
+    r.breakdown.totalSeats === WORKED_EXAMPLE.outputs.totalSeats,
+    'WE totalSeats',
+  );
+  assert(
+    r.breakdown.emptySeats === WORKED_EXAMPLE.outputs.emptySeats,
+    'WE emptySeats',
+  );
+  assert(r.breakdown.guests === WORKED_EXAMPLE.outputs.guests, 'WE guests');
+  assert(
+    Math.abs(
+      r.breakdown.occupancyPercent - WORKED_EXAMPLE.outputs.occupancyPercent,
+    ) < 1e-6,
+    'WE occupancyPercent',
+  );
+  assert(r.explanation === WORKED_EXAMPLE.outputs.explanation, 'WE explanation');
+}
 
 console.log('how-many-tables calculation.test.ts: ok');

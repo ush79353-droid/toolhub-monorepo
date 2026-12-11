@@ -6,6 +6,7 @@ import {
   weightToKg,
 } from './calculation';
 import { validateGeriatricBmiInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(classifyGeriatricBmi(22.9), 'underweight');
 assert.equal(classifyGeriatricBmi(23), 'normal');
@@ -39,5 +40,15 @@ const blank = validateGeriatricBmiInput({
   heightUnit: 'cm',
 });
 assert.equal(blank.isValid, false);
+
+{
+  const bmi = queteletBmi(
+    WORKED_EXAMPLE.inputs.weightKg,
+    WORKED_EXAMPLE.inputs.heightM
+  );
+  assert.ok(bmi != null);
+  assert.ok(Math.abs(bmi! - WORKED_EXAMPLE.outputs.bmi) < 1e-6);
+  assert.equal(classifyGeriatricBmi(bmi!), WORKED_EXAMPLE.outputs.category);
+}
 
 console.log('geriatric-bmi calculation.test.ts: ok');

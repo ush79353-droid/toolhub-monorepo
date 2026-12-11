@@ -9,10 +9,12 @@ import {
   calculateErfc,
   calculateInverseErf,
   calculateInverseErfc,
+  formatNum,
   generateErrorFunctionTable,
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluateErrorFunction } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const TOL = 1.5e-7;
 
@@ -104,6 +106,12 @@ approx(calculateErfc(0.5), 1 - calculateErf(0.5));
   const e = evaluateErrorFunction({ mode: 'erfc', value: '0' });
   assert.ok(e.result);
   assert.equal(e.result!.output, 1);
+}
+
+{
+  const we = calculateErf(WORKED_EXAMPLE.inputs.x);
+  assert.ok(Math.abs(we - WORKED_EXAMPLE.outputs.output) < 1e-6);
+  assert.equal(formatNum(we), WORKED_EXAMPLE.outputs.formattedOutput);
 }
 
 console.log('error-function calculation.test.ts: all assertions passed');

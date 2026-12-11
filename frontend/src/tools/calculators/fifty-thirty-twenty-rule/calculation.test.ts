@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateBudgetAllocation, splitMonthlyIncome } from './calculation';
 import { validateFiftyThirtyTwentyInput } from './validation';
 import { createDefaultInput, createExampleInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Test Case 1 — Standard monthly income $4,500
 {
@@ -84,6 +85,33 @@ assert.equal(splitMonthlyIncome(Number.NaN, 'USD'), null);
   assert.equal(example.isValid, true);
   assert.ok(example.result);
   assert.equal(example.result.necessities.monthlyAmount, 2250);
+}
+
+{
+  const example = calculateBudgetAllocation(
+    WORKED_EXAMPLE.inputs.monthlyAfterTaxIncome,
+    WORKED_EXAMPLE.inputs.currency,
+  );
+  assert.ok(example);
+  assert.equal(example.monthlyIncome, WORKED_EXAMPLE.outputs.monthlyIncome);
+  assert.equal(example.annualIncome, WORKED_EXAMPLE.outputs.annualIncome);
+  assert.equal(
+    example.necessities.monthlyAmount,
+    WORKED_EXAMPLE.outputs.necessitiesMonthly,
+  );
+  assert.equal(example.wants.monthlyAmount, WORKED_EXAMPLE.outputs.wantsMonthly);
+  assert.equal(
+    example.savings.monthlyAmount,
+    WORKED_EXAMPLE.outputs.savingsMonthly,
+  );
+  assert.equal(
+    example.totalMonthlyAllocated,
+    WORKED_EXAMPLE.outputs.totalMonthlyAllocated,
+  );
+  assert.equal(
+    example.monthlyRemainingBalance,
+    WORKED_EXAMPLE.outputs.monthlyRemainingBalance,
+  );
 }
 
 console.log('fifty-thirty-twenty-rule/calculation.test.ts: all assertions passed');

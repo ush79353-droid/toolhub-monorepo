@@ -3,6 +3,7 @@ import {
   calculateChildTaxCredit,
   isQualifyingChildAge,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(isQualifyingChildAge(0), true);
 assert.equal(isQualifyingChildAge(16), true);
@@ -57,6 +58,19 @@ assert.equal(isQualifyingChildAge(-1), false);
     }),
     null
   );
+}
+
+{
+  const result = calculateChildTaxCredit(WORKED_EXAMPLE.inputs);
+  assert.ok(result);
+  assert.equal(result.eligibleChildren, WORKED_EXAMPLE.outputs.eligibleChildren);
+  assert.equal(
+    result.maxCreditBeforePhaseout,
+    WORKED_EXAMPLE.outputs.maxCreditBeforePhaseout,
+  );
+  assert.equal(result.phaseoutThreshold, WORKED_EXAMPLE.outputs.phaseoutThreshold);
+  assert.equal(result.phaseoutReduction, WORKED_EXAMPLE.outputs.phaseoutReduction);
+  assert.equal(result.estimatedCredit, WORKED_EXAMPLE.outputs.estimatedCredit);
 }
 
 console.log('child-tax-credit calculation.test.ts: all assertions passed');

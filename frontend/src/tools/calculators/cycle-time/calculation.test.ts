@@ -18,6 +18,7 @@ import {
 } from './calculation';
 import { validateCycleTimeInputs } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Test 1
 assert.equal(calculateCycleTime(480, 120), 4);
@@ -98,6 +99,14 @@ assert.equal(rateIncreasePercent(5, 4), 25);
     { timeMinutes: 240, units: 80 },
   ]);
   assert.ok(Math.abs(c - 480 / 140) < 1e-12);
+}
+
+{
+  const ct = calculateCycleTime(
+    WORKED_EXAMPLE.inputs.netTimeMinutes,
+    WORKED_EXAMPLE.inputs.units,
+  );
+  assert.equal(ct, WORKED_EXAMPLE.outputs.cycleTimeMinutes);
 }
 
 console.log('cycle-time calculation.test.ts: ok');

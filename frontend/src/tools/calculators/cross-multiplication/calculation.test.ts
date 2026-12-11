@@ -9,6 +9,7 @@ import {
   solveForD,
 } from './calculation';
 import { evaluateXm } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('solve formulas', () => {
   it('prompt table', () => {
@@ -81,3 +82,24 @@ describe('validation', () => {
     assert.equal(e.incomplete, true);
   });
 });
+
+const worked = buildSolveResult(
+  WORKED_EXAMPLE.inputs.mode,
+  WORKED_EXAMPLE.inputs.unknown,
+  {
+    a: WORKED_EXAMPLE.inputs.a,
+    b: WORKED_EXAMPLE.inputs.b,
+    d: WORKED_EXAMPLE.inputs.d,
+  },
+);
+assert.ok(worked);
+assert.equal(worked.solvedValue, WORKED_EXAMPLE.outputs.solvedValue);
+assert.equal(worked.formattedSolved, WORKED_EXAMPLE.outputs.formattedSolved);
+assert.equal(worked.c, WORKED_EXAMPLE.outputs.c);
+assert.equal(worked.crossAD, WORKED_EXAMPLE.outputs.crossAD);
+assert.equal(worked.crossBC, WORKED_EXAMPLE.outputs.crossBC);
+assert.equal(worked.proportionLabel, WORKED_EXAMPLE.outputs.proportionLabel);
+assert.equal(worked.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
+assert.equal(worked.verified, WORKED_EXAMPLE.outputs.verified);
+
+console.log('cross-multiplication/calculation.test.ts: ok');

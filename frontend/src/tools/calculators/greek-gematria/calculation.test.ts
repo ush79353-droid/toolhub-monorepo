@@ -4,6 +4,7 @@ import {
   getGreekLetterValue,
   normalizeGreekText,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Letter values
 {
@@ -94,6 +95,13 @@ import {
     [1, 30, 500, 1]
   );
   assert.equal(result.additionFormula, '1 + 30 + 500 + 1 = 532');
+}
+
+{
+  const example = calculateGreekGematria(WORKED_EXAMPLE.inputs.text);
+  assert.equal(example.total, WORKED_EXAMPLE.outputs.total);
+  assert.equal(example.letterCount, WORKED_EXAMPLE.outputs.letterCount);
+  assert.equal(example.additionFormula, WORKED_EXAMPLE.outputs.additionFormula);
 }
 
 console.log('greek-gematria calculation.test.ts: ok');

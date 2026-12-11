@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateDayOfWeek } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('day-of-the-week-calculator', () => {
   it('maps fixture dates to weekdays', () => {
@@ -57,5 +58,19 @@ describe('day-of-the-week-calculator', () => {
     const blank = evaluateDayOfWeek(createBlankInput());
     assert.equal(blank.result, null);
     assert.ok(blank.errors.selectedDate);
+  });
+
+  it('worked example matches engine', () => {
+    const worked = getDayOfWeekResult(WORKED_EXAMPLE.inputs.selectedIso);
+    assert.equal(
+      worked.selectedDateLabel,
+      WORKED_EXAMPLE.outputs.selectedDateLabel
+    );
+    assert.equal(worked.weekday, WORKED_EXAMPLE.outputs.weekday);
+    assert.equal(worked.weekdayIndex, WORKED_EXAMPLE.outputs.weekdayIndex);
+    assert.equal(worked.year, WORKED_EXAMPLE.outputs.year);
+    assert.equal(worked.month, WORKED_EXAMPLE.outputs.month);
+    assert.equal(worked.day, WORKED_EXAMPLE.outputs.day);
+    assert.equal(worked.isLeapYear, WORKED_EXAMPLE.outputs.isLeapYear);
   });
 });

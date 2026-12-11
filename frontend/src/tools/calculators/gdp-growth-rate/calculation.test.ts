@@ -13,6 +13,7 @@ import {
   createExampleInput,
 } from './types';
 import { validateGdpGrowthInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('GDP growth formulas', () => {
   it('+5% for 21/20', () => {
@@ -102,4 +103,12 @@ describe('validateGdpGrowthInput', () => {
     input.growthPercent = '-100';
     assert.equal(validateGdpGrowthInput(input).isValid, false);
   });
+});
+
+it('worked example matches engine', () => {
+  const growthPercent = calculateGDPGrowth(
+    WORKED_EXAMPLE.inputs.currentGDP,
+    WORKED_EXAMPLE.inputs.previousGDP
+  );
+  assert.equal(growthPercent, WORKED_EXAMPLE.outputs.growthPercent);
 });

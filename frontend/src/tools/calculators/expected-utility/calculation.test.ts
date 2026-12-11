@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { calculateExpectedUtility } from './calculation';
 import { validateExpectedUtilityInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Example: 40% × 1000 + 60% × 2000 = 1600
 {
@@ -40,6 +41,22 @@ import { validateExpectedUtilityInput } from './validation';
   });
   assert.ok(r);
   assert.equal(r.expectedUtility, 50);
+}
+
+{
+  const example = calculateExpectedUtility({
+    probability1: WORKED_EXAMPLE.inputs.probability1,
+    value1: WORKED_EXAMPLE.inputs.value1,
+    probability2: WORKED_EXAMPLE.inputs.probability2,
+    value2: WORKED_EXAMPLE.inputs.value2,
+    currency: WORKED_EXAMPLE.inputs.currency,
+  });
+  assert.ok(example);
+  assert.equal(example.expectedUtility, WORKED_EXAMPLE.outputs.expectedUtility);
+  assert.equal(
+    example.formattedExpectedUtility,
+    WORKED_EXAMPLE.outputs.formattedExpectedUtility,
+  );
 }
 
 console.log('expected-utility/calculation.test.ts: ok');

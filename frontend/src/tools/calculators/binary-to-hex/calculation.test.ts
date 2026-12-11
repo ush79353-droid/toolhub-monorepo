@@ -10,6 +10,7 @@ import {
   hexToBinary,
 } from './calculation';
 import { parseBinaryInput, parseHexInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Binary → hex
 {
@@ -112,6 +113,13 @@ for (const bin of ['0', '1', '1010', '11111111', '10110110', '1' + '0'.repeat(80
   assert.match(summary, /Decimal \(Base 10\): 182/);
   assert.match(summary, /Octal \(Base 8\): 266/);
   assert.ok(summary.endsWith('https://example.com/tools/binary-to-hex'));
+}
+
+{
+  const example = buildBinaryConversion(WORKED_EXAMPLE.inputs.binary);
+  assert.equal(example.hexadecimal, WORKED_EXAMPLE.outputs.hexadecimal);
+  assert.equal(example.decimal, WORKED_EXAMPLE.outputs.decimal);
+  assert.equal(example.octal, WORKED_EXAMPLE.outputs.octal);
 }
 
 console.log('binary-to-hex calculation.test.ts: ok');

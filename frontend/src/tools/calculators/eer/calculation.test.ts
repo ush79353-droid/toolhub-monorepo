@@ -15,6 +15,7 @@ import {
 } from './calculation';
 import { PREGNANCY_LACTATION_OFFSETS, createDefaultInput } from './types';
 import { validateEerCalculatorInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -150,4 +151,23 @@ function nearly(a: number, b: number, tol = 1.5): void {
   assert(formatEerKcal(2201.5) === '2,202', 'round display');
 }
 
+{
+  const eer = adultEerKcalPerDay(
+    WORKED_EXAMPLE.inputs.sex,
+    WORKED_EXAMPLE.inputs.ageYears,
+    WORKED_EXAMPLE.inputs.heightM,
+    WORKED_EXAMPLE.inputs.weightKg,
+    WORKED_EXAMPLE.inputs.activity,
+  );
+  assert(
+    Math.abs(eer - WORKED_EXAMPLE.outputs.eerKcalPerDay) < 1e-6,
+    'worked eer',
+  );
+  assert(
+    formatEerKcal(eer) === WORKED_EXAMPLE.outputs.display,
+    'worked eer display',
+  );
+}
+
 console.log('eer calculation.test.ts: ok');
+

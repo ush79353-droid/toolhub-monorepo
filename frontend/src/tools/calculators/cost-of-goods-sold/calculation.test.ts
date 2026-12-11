@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateCogs, buildCostOfGoodsSoldResult } from './calculation';
 import { validateCostOfGoodsSold } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   assert.equal(calculateCogs(50_000, 30_000, 20_000), 60_000);
@@ -40,6 +41,18 @@ import { createDefaultInput } from './types';
   const v = validateCostOfGoodsSold(input);
   assert.equal(v.isValid, false);
   assert.ok(v.errors.beginningInventory);
+}
+
+{
+  const res = buildCostOfGoodsSoldResult(
+    WORKED_EXAMPLE.inputs.beginningInventory,
+    WORKED_EXAMPLE.inputs.purchases,
+    WORKED_EXAMPLE.inputs.endingInventory,
+    WORKED_EXAMPLE.inputs.currency
+  );
+  assert.equal(res.cogs, WORKED_EXAMPLE.outputs.cogs);
+  assert.equal(res.cogsDisplay, WORKED_EXAMPLE.outputs.cogsDisplay);
+  assert.equal(res.currency, WORKED_EXAMPLE.outputs.currency);
 }
 
 console.log('cost-of-goods-sold calculation.test ok');

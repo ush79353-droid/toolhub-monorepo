@@ -15,6 +15,7 @@ import {
   createDefaultCashFlowInput,
 } from './types';
 import { validateAverageSection, validateCashFlowSection } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 6): void {
   const eps = 10 ** -digits;
@@ -145,6 +146,14 @@ assert.equal(
     ],
   });
   assert.equal(bad.isValid, false);
+}
+
+{
+  const example = calculateCumulativeReturn(WORKED_EXAMPLE.inputs.periodReturnsDecimal);
+  assert.ok(example !== null);
+  assert.ok(
+    Math.abs(example! - WORKED_EXAMPLE.outputs.cumulativeReturnDecimal) < 1e-6
+  );
 }
 
 console.log('average-return calculation.test.ts: all assertions passed');

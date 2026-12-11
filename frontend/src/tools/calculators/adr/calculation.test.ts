@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateAdr, formatResultSummary, roundMoney } from './calculation';
 import { DEFAULT_ADR_CURRENCY, type AdrInput } from './types';
 import { validateAdr } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function test(description: string, fn: () => void): void {
   try {
@@ -148,5 +149,23 @@ test('formatResultSummary lists inputs, outputs, and page URL', () => {
   assert.match(summary, /Average daily rate \(ADR\): PKR.1,500\.00/);
   assert.match(summary, /https:\/\/example\.com\/tools\/adr-calculator$/);
 });
+
+{
+  const example = calculateAdr({
+    solveFor: WORKED_EXAMPLE.inputs.solveFor,
+    roomRevenue: WORKED_EXAMPLE.inputs.roomRevenue,
+    roomsSold: WORKED_EXAMPLE.inputs.roomsSold,
+    adr: WORKED_EXAMPLE.inputs.adr,
+    availableRoomNights: WORKED_EXAMPLE.inputs.availableRoomNights,
+    daysInPeriod: WORKED_EXAMPLE.inputs.daysInPeriod,
+    physicalRooms: WORKED_EXAMPLE.inputs.physicalRooms,
+    currency: WORKED_EXAMPLE.inputs.currency,
+  });
+  assert.ok(example);
+  assert.equal(example!.roomRevenue, WORKED_EXAMPLE.outputs.roomRevenue);
+  assert.equal(example!.roomsSold, WORKED_EXAMPLE.outputs.roomsSold);
+  assert.equal(example!.adr, WORKED_EXAMPLE.outputs.adr);
+  assert.equal(example!.currency, WORKED_EXAMPLE.outputs.currency);
+}
 
 console.log('ADR Calculator unit tests passed.');

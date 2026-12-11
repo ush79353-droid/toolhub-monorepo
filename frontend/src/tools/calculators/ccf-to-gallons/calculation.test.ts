@@ -17,6 +17,7 @@ import {
   US_GALLONS_PER_CCF,
 } from './types';
 import { validateCcfToGallons } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-9): void {
   assert.ok(Math.abs(actual - expected) < eps, `expected ${expected}, got ${actual}`);
@@ -112,6 +113,22 @@ assertClose(ccfToUsGallons(12.4), 12.4 * (172_800 / 231));
   const neg = validateCcfToGallons({ source: 'ccf', ccf: -1, usGallons: null });
   assert.equal(neg.isValid, false);
   assert.ok(neg.errors.ccf);
+}
+
+{
+  const result = calculateCcfToGallons(WORKED_EXAMPLE.inputs);
+  assert.equal(result.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(result.ccf, WORKED_EXAMPLE.outputs.ccf);
+  assert.ok(Math.abs(result.usGallons - WORKED_EXAMPLE.outputs.usGallons) < 1e-6);
+  assert.equal(result.cubicFeet, WORKED_EXAMPLE.outputs.cubicFeet);
+  assert.equal(result.otherUnits.length, WORKED_EXAMPLE.outputs.otherUnits.length);
+  for (let i = 0; i < WORKED_EXAMPLE.outputs.otherUnits.length; i += 1) {
+    const actual = result.otherUnits[i]!;
+    const expected = WORKED_EXAMPLE.outputs.otherUnits[i]!;
+    assert.equal(actual.unit, expected.unit);
+    assert.equal(actual.label, expected.label);
+    assert.ok(Math.abs(actual.value - expected.value) < 1e-6);
+  }
 }
 
 console.log('ccf-to-gallons calculation.test.ts: ok');

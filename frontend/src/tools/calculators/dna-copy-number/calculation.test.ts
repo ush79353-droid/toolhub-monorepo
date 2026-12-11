@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateDnaCopyNumber } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('dna-copy-number', () => {
   it('Omni genome example ≈ 2.91×10^7 copies/µL', () => {
@@ -39,5 +40,21 @@ describe('dna-copy-number', () => {
         pcrCycles: null,
       }),
     );
+  });
+});
+
+describe('worked example lock', () => {
+  it('matches WORKED_EXAMPLE literals', () => {
+    const r = calculateDnaCopyNumber({ ...WORKED_EXAMPLE.inputs });
+    assert.ok(
+      Math.abs(r.copiesPerUl - WORKED_EXAMPLE.outputs.copiesPerUl) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(r.displayMantissa - WORKED_EXAMPLE.outputs.displayMantissa) <
+        1e-6,
+    );
+    assert.equal(r.resultExponent, WORKED_EXAMPLE.outputs.resultExponent);
+    assert.equal(r.pcrCopiesAfter, WORKED_EXAMPLE.outputs.pcrCopiesAfter);
+    assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
   });
 });

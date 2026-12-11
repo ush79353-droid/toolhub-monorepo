@@ -1,8 +1,13 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { calculateEpsGrowth, formatGrowthPercent } from './calculation';
+import {
+  calculateEpsGrowth,
+  formatEpsAmount,
+  formatGrowthPercent,
+} from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateEpsGrowthInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null | undefined, expected: number, eps = 1e-6) {
   assert.ok(actual != null, `expected ~${expected}, got ${actual}`);
@@ -153,3 +158,34 @@ describe('validateEpsGrowthInput', () => {
     );
   });
 });
+
+{
+  const r = calculateEpsGrowth(WORKED_EXAMPLE.inputs);
+  assert.ok(r);
+  assert.equal(
+    r.absoluteEpsChange,
+    WORKED_EXAMPLE.outputs.absoluteEpsChange,
+  );
+  assert.equal(
+    r.totalGrowthPercentage,
+    WORKED_EXAMPLE.outputs.totalGrowthPercentage,
+  );
+  assert.ok(
+    Math.abs(
+      r.compoundGrowthRate! - WORKED_EXAMPLE.outputs.compoundGrowthRate,
+    ) < 1e-6,
+  );
+  assert.equal(r.warning, WORKED_EXAMPLE.outputs.warning);
+  assert.equal(
+    formatEpsAmount(r.absoluteEpsChange, 'USD'),
+    WORKED_EXAMPLE.outputs.formattedAbsoluteChange,
+  );
+  assert.equal(
+    formatGrowthPercent(r.totalGrowthPercentage!),
+    WORKED_EXAMPLE.outputs.formattedTotalGrowth,
+  );
+  assert.equal(
+    formatGrowthPercent(r.compoundGrowthRate!),
+    WORKED_EXAMPLE.outputs.formattedCagr,
+  );
+}

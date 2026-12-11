@@ -14,6 +14,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
 import { validateFourTScoreInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -85,6 +86,46 @@ assert(interpretationForBand('high').includes('~64%'), 'high wording');
   const v = validateFourTScoreInput(createExampleInput());
   assert(v.isValid && v.result != null, 'example validates');
   assert(v.result!.score >= 4, 'example intermediate-ish');
+}
+
+{
+  const example = calculateFourTScore({
+    plateletFall: WORKED_EXAMPLE.inputs.plateletFall,
+    timing: WORKED_EXAMPLE.inputs.timing,
+    plateletNadir: WORKED_EXAMPLE.inputs.plateletNadir,
+    thrombosis: WORKED_EXAMPLE.inputs.thrombosis,
+    otherCauses: WORKED_EXAMPLE.inputs.otherCauses,
+  });
+  assert(example.score === WORKED_EXAMPLE.outputs.score, 'worked score');
+  assert(
+    example.formattedScore === WORKED_EXAMPLE.outputs.formattedScore,
+    'worked formattedScore',
+  );
+  assert(
+    example.thrombocytopeniaPoints ===
+      WORKED_EXAMPLE.outputs.thrombocytopeniaPoints,
+    'worked thrombocytopeniaPoints',
+  );
+  assert(
+    example.timingPoints === WORKED_EXAMPLE.outputs.timingPoints,
+    'worked timingPoints',
+  );
+  assert(
+    example.thrombosisPoints === WORKED_EXAMPLE.outputs.thrombosisPoints,
+    'worked thrombosisPoints',
+  );
+  assert(
+    example.otherCausesPoints === WORKED_EXAMPLE.outputs.otherCausesPoints,
+    'worked otherCausesPoints',
+  );
+  assert(
+    example.probabilityBand === WORKED_EXAMPLE.outputs.probabilityBand,
+    'worked probabilityBand',
+  );
+  assert(
+    example.interpretation === WORKED_EXAMPLE.outputs.interpretation,
+    'worked interpretation',
+  );
 }
 
 console.log('four-t-score calculation.test.ts: ok');

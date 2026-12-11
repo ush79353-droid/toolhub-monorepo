@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createEmptyInput, EXAMPLE_PATCH } from './types';
 import { evaluateCoronavirusMask } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('coronavirus-mask', () => {
   it('disposable: 20 active days × 2 masks = 40', () => {
@@ -167,5 +168,34 @@ describe('coronavirus-mask', () => {
     });
     assert.ok(result?.boxPlan);
     assert.equal(result!.boxPlan!.boxesToBuy, 0);
+  });
+
+  it('worked example matches engine', () => {
+    const { result } = evaluateCoronavirusMask({
+      ...createEmptyInput(),
+      ...EXAMPLE_PATCH,
+    });
+    assert.ok(result);
+    assert.ok(
+      Math.abs(result.activeUsageDays - WORKED_EXAMPLE.outputs.activeUsageDays) <
+        1e-6
+    );
+    assert.equal(result.totalMaskUsage, WORKED_EXAMPLE.outputs.totalMaskUsage);
+    assert.equal(
+      result.additionalMasksToBuy,
+      WORKED_EXAMPLE.outputs.additionalMasksToBuy
+    );
+    assert.equal(
+      result.totalPurchaseCost,
+      WORKED_EXAMPLE.outputs.totalPurchaseCost
+    );
+    assert.equal(
+      result.estimatedWeeklyUsage,
+      WORKED_EXAMPLE.outputs.estimatedWeeklyUsage
+    );
+    assert.equal(
+      result.estimatedAnnualUsage,
+      WORKED_EXAMPLE.outputs.estimatedAnnualUsage
+    );
   });
 });

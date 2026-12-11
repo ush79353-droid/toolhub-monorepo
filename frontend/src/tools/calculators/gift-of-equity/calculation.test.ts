@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateGiftOfEquityInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Test 1: Standard Gift of Equity
 {
@@ -152,6 +153,14 @@ import { validateGiftOfEquityInput } from './validation';
   });
   assert.ok(invalidSales.errors.giftOfEquity);
   assert.equal(invalidSales.result, null);
+}
+
+{
+  const gift = calculateGiftOfEquity(
+    WORKED_EXAMPLE.inputs.marketValue,
+    WORKED_EXAMPLE.inputs.salesPrice,
+  );
+  assert.equal(gift, WORKED_EXAMPLE.outputs.giftOfEquity);
 }
 
 console.log('gift-of-equity/calculation.test.ts: all assertions passed');

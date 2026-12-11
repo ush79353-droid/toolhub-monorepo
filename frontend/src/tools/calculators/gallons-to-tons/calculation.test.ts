@@ -14,6 +14,7 @@ import {
   KG_PER_US_SHORT_TON,
 } from './types';
 import { parseOptionalNumber, validateGalToTons } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -71,5 +72,15 @@ assert.ok(
     massUnit: 'usTon',
   }).isValid,
 );
+
+{
+  const example = calculateGalToTons({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.densityKgPerM3, WORKED_EXAMPLE.outputs.densityKgPerM3);
+  assert.equal(example.volume, WORKED_EXAMPLE.outputs.volume);
+  assert.ok(Math.abs(example.volumeM3 - WORKED_EXAMPLE.outputs.volumeM3) < 1e-6);
+  assert.ok(Math.abs(example.mass - WORKED_EXAMPLE.outputs.mass) < 1e-6);
+  assert.ok(Math.abs(example.massKg - WORKED_EXAMPLE.outputs.massKg) < 1e-6);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('gallons-to-tons calculation.test.ts: ok');

@@ -6,6 +6,7 @@ import {
   tenYearSurvivalFromScore,
   zeroScoreFixture,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const zero = calculateCharlson(zeroScoreFixture());
 assert.ok(zero);
@@ -54,5 +55,18 @@ const diabetesComp = calculateCharlson({
 });
 assert.ok(diabetesComp);
 assert.equal(diabetesComp.score, 2);
+
+{
+  const r = calculateCharlson(WORKED_EXAMPLE.inputs);
+  assert.ok(r);
+  assert.equal(r.score, WORKED_EXAMPLE.outputs.score);
+  assert.ok(
+    Math.abs(r.tenYearSurvival - WORKED_EXAMPLE.outputs.tenYearSurvival) < 1e-6,
+  );
+  assert.equal(
+    r.formattedTenYearSurvivalPercent,
+    WORKED_EXAMPLE.outputs.formattedTenYearSurvivalPercent,
+  );
+}
 
 console.log('charlson calculation.test.ts: ok');

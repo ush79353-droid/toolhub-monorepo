@@ -3,11 +3,13 @@ import {
   barToPsi,
   calculateBarToPsi,
   convertPressure,
+  formatPressure,
   psiToBar,
   shareResultText,
 } from './calculation';
 import { PASCALS_PER_BAR, PASCALS_PER_PSI, PSI_PER_BAR } from './types';
 import { parseOptionalNumber, validateBarToPsi } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -88,5 +90,18 @@ assert.ok(
     secondaryUnit: 'psi',
   }).isValid,
 );
+
+{
+  const example = calculateBarToPsi({
+    source: WORKED_EXAMPLE.inputs.source,
+    primary: WORKED_EXAMPLE.inputs.primary,
+    secondary: WORKED_EXAMPLE.inputs.secondary,
+    primaryUnit: WORKED_EXAMPLE.inputs.primaryUnit,
+    secondaryUnit: WORKED_EXAMPLE.inputs.secondaryUnit,
+  });
+  assert.equal(example.bar, WORKED_EXAMPLE.outputs.bar);
+  assert.ok(Math.abs(example.psi - WORKED_EXAMPLE.outputs.psi) < 1e-6);
+  assert.equal(formatPressure(example.psi), WORKED_EXAMPLE.outputs.display);
+}
 
 console.log('bar-to-psi calculation.test.ts: ok');

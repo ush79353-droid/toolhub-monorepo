@@ -8,6 +8,7 @@ import {
 import { validateCalorieDeficitInput } from './validation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { mifflinStJeorBmrKcal } from '../calorie/calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const days = calendarDaysBetween('2026-11-22', '2026-11-29');
@@ -89,6 +90,19 @@ import { mifflinStJeorBmrKcal } from '../calorie/calculation';
 {
   const asOf = todayUtcDateOnly(new Date(Date.UTC(2026, 10, 22)));
   assert.equal(asOf, '2026-11-22');
+}
+
+{
+  const r = calculateCalorieDeficit(WORKED_EXAMPLE.inputs);
+  assert.equal(r.weightDeltaKg, WORKED_EXAMPLE.outputs.weightDeltaKg);
+  assert.equal(r.dailyDeficitKcal, WORKED_EXAMPLE.outputs.dailyDeficitKcal);
+  assert.equal(r.totalKcal, WORKED_EXAMPLE.outputs.totalKcal);
+  assert.ok(Math.abs(r.bmrKcal - WORKED_EXAMPLE.outputs.bmrKcal) < 1e-6);
+  assert.ok(Math.abs(r.maintenanceKcal - WORKED_EXAMPLE.outputs.maintenanceKcal) < 1e-6);
+  assert.ok(Math.abs(r.plannedIntakeKcal - WORKED_EXAMPLE.outputs.plannedIntakeKcal) < 1e-6);
+  assert.equal(r.formattedDailyDeficit, WORKED_EXAMPLE.outputs.formattedDailyDeficit);
+  assert.equal(r.formattedMaintenance, WORKED_EXAMPLE.outputs.formattedMaintenance);
+  assert.equal(r.formattedPlannedIntake, WORKED_EXAMPLE.outputs.formattedPlannedIntake);
 }
 
 console.log('calorie-deficit calculation.test.ts: ok');

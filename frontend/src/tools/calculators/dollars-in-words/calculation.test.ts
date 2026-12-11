@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { evaluateDollarsInWords } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function words(
   amount: string,
@@ -200,6 +201,23 @@ assert.equal(words('.75'), 'seventy-five cents');
   const { result, errors } = evaluateDollarsInWords(createEmptyInput());
   assert.equal(result, null);
   assert.equal(Object.keys(errors).length, 0);
+}
+
+{
+  const { result, error } = convertAmountToWords(WORKED_EXAMPLE.inputs);
+  assert.equal(error, null);
+  assert.ok(result);
+  assert.equal(result!.currency, WORKED_EXAMPLE.outputs.currency);
+  assert.equal(result!.currencyName, WORKED_EXAMPLE.outputs.currencyName);
+  assert.equal(result!.formattedAmount, WORKED_EXAMPLE.outputs.formattedAmount);
+  assert.equal(result!.words, WORKED_EXAMPLE.outputs.words);
+  assert.equal(result!.wordsRawLower, WORKED_EXAMPLE.outputs.wordsRawLower);
+  assert.equal(result!.format, WORKED_EXAMPLE.outputs.format);
+  assert.equal(result!.letterCase, WORKED_EXAMPLE.outputs.letterCase);
+  assert.equal(result!.numbering, WORKED_EXAMPLE.outputs.numbering);
+  assert.equal(result!.major, WORKED_EXAMPLE.outputs.major);
+  assert.equal(result!.minor, WORKED_EXAMPLE.outputs.minor);
+  assert.equal(result!.explanation, WORKED_EXAMPLE.outputs.explanation);
 }
 
 console.log('dollars-in-words calculation.test.ts: ok');

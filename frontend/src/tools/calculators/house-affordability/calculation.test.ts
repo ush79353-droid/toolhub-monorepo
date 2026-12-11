@@ -19,6 +19,7 @@ import {
   validateFixedBudgetInput,
   validateIncomeBasedInput,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Test 1: Monthly Gross Income
 assert.equal(calculateMonthlyGrossIncome(120_000), 10_000);
@@ -248,6 +249,48 @@ assert.equal(monthlyCostFromMode(400_000, 1.5, 'annualPercentage'), 500);
     monthlyDebtPayments: '2500',
   });
   assert.ok(v.errors.form || !v.result);
+}
+
+{
+  const solved = solveFixedBudgetAffordability({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(solved.ok, true);
+  if (solved.ok) {
+    assert.ok(Math.abs(solved.result.housePrice - WORKED_EXAMPLE.outputs.housePrice) < 1e-6);
+    assert.ok(Math.abs(solved.result.loanAmount - WORKED_EXAMPLE.outputs.loanAmount) < 1e-6);
+    assert.ok(Math.abs(solved.result.downPayment - WORKED_EXAMPLE.outputs.downPayment) < 1e-6);
+    assert.ok(Math.abs(solved.result.monthlyPi - WORKED_EXAMPLE.outputs.monthlyPi) < 1e-6);
+    assert.ok(Math.abs(solved.result.monthlyTax - WORKED_EXAMPLE.outputs.monthlyTax) < 1e-6);
+    assert.ok(
+      Math.abs(solved.result.monthlyInsurance - WORKED_EXAMPLE.outputs.monthlyInsurance) < 1e-6,
+    );
+    assert.equal(solved.result.monthlyHoa, WORKED_EXAMPLE.outputs.monthlyHoa);
+    assert.ok(
+      Math.abs(solved.result.monthlyMaintenance - WORKED_EXAMPLE.outputs.monthlyMaintenance) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(
+        solved.result.totalMonthlyHousingCosts - WORKED_EXAMPLE.outputs.totalMonthlyHousingCosts,
+      ) < 1e-6,
+    );
+    assert.equal(
+      solved.result.monthlyHousingBudget,
+      WORKED_EXAMPLE.outputs.monthlyHousingBudget,
+    );
+    assert.ok(
+      Math.abs(solved.result.budgetDifference - WORKED_EXAMPLE.outputs.budgetDifference) < 1e-6,
+    );
+    assert.equal(
+      solved.result.formattedHousePrice,
+      WORKED_EXAMPLE.outputs.formattedHousePrice,
+    );
+    assert.equal(solved.result.formattedLoanAmount, WORKED_EXAMPLE.outputs.formattedLoanAmount);
+    assert.equal(solved.result.formattedDownPayment, WORKED_EXAMPLE.outputs.formattedDownPayment);
+    assert.equal(solved.result.formattedMonthlyPi, WORKED_EXAMPLE.outputs.formattedMonthlyPi);
+    assert.equal(
+      solved.result.formattedTotalHousing,
+      WORKED_EXAMPLE.outputs.formattedTotalHousing,
+    );
+  }
 }
 
 console.log('house-affordability/calculation.test.ts: all assertions passed');

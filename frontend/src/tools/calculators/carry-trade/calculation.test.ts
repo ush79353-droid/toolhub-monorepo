@@ -11,6 +11,7 @@ import {
   createExampleInput,
 } from './types';
 import { validateCarryTradeInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateCarryTrade', () => {
   it('worked example ≈ profit 222.68 · return 4.45%', () => {
@@ -155,3 +156,53 @@ describe('validateCarryTradeInput', () => {
     assert.equal(v.result!.carryTradeProfit, 0);
   });
 });
+
+{
+  const r = calculateCarryTrade(
+    WORKED_EXAMPLE.inputs.initialExchangeRate,
+    WORKED_EXAMPLE.inputs.futureExchangeRate,
+    WORKED_EXAMPLE.inputs.days,
+    WORKED_EXAMPLE.inputs.lendingInterestRate,
+    WORKED_EXAMPLE.inputs.borrowingInterestRate,
+    WORKED_EXAMPLE.inputs.amountInvested,
+    WORKED_EXAMPLE.inputs.dayCountBasis,
+  )!;
+  assert.ok(
+    Math.abs(
+      r.spotRateDifferentialPercent -
+        WORKED_EXAMPLE.outputs.spotRateDifferentialPercent,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(r.lendingPeriodReturn - WORKED_EXAMPLE.outputs.lendingPeriodReturn) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      r.borrowingPeriodCost - WORKED_EXAMPLE.outputs.borrowingPeriodCost,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      r.netInterestDifferential - WORKED_EXAMPLE.outputs.netInterestDifferential,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(r.investmentProceeds - WORKED_EXAMPLE.outputs.investmentProceeds) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      r.borrowingRepayment - WORKED_EXAMPLE.outputs.borrowingRepayment,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(r.carryTradeProfit - WORKED_EXAMPLE.outputs.carryTradeProfit) <
+      1e-6,
+  );
+  assert.ok(Math.abs(r.totalReturn - WORKED_EXAMPLE.outputs.totalReturn) < 1e-6);
+  assert.ok(
+    Math.abs(r.approximateReturn - WORKED_EXAMPLE.outputs.approximateReturn) <
+      1e-6,
+  );
+}

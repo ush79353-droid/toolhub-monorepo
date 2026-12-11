@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateCellDoublingTime } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('cell-doubling-time', () => {
   it('Omni fixture: 10400→27600 in 72 h → Td≈51.11 h, r≈0.01356', () => {
@@ -50,5 +51,17 @@ describe('cell-doubling-time', () => {
     });
     assert.ok(r.growthRate < 0);
     assert.equal(r.doublingHours, null);
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const r = calculateCellDoublingTime({ ...WORKED_EXAMPLE.inputs });
+    assert.equal(r.n0, WORKED_EXAMPLE.outputs.n0);
+    assert.equal(r.nt, WORKED_EXAMPLE.outputs.nt);
+    assert.equal(r.timeHours, WORKED_EXAMPLE.outputs.timeHours);
+    assert.ok(Math.abs(r.growthRate - WORKED_EXAMPLE.outputs.growthRate) < 1e-6);
+    assert.ok(r.doublingHours != null);
+    assert.ok(
+      Math.abs(r.doublingHours! - WORKED_EXAMPLE.outputs.doublingHours) < 1e-6,
+    );
   });
 });

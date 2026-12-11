@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { validateAutoLeaseInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const screenshot = calculateLeaseFromAutoPrice({
   autoPrice: 50_000,
@@ -95,5 +96,32 @@ const overAllowance = validateAutoLeaseInput({
   tradeInValue: '3000',
 });
 assert.equal(overAllowance.isValid, false);
+
+{
+  const example = calculateLeaseFromAutoPrice({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example.capitalizedCost, WORKED_EXAMPLE.outputs.capitalizedCost);
+  assert.ok(
+    Math.abs(example.monthlyDepreciation - WORKED_EXAMPLE.outputs.monthlyDepreciation) < 1e-6
+  );
+  assert.ok(
+    Math.abs(example.monthlyFinanceCharge - WORKED_EXAMPLE.outputs.monthlyFinanceCharge) < 1e-6
+  );
+  assert.ok(
+    Math.abs(example.baseMonthlyPayment - WORKED_EXAMPLE.outputs.baseMonthlyPayment) < 1e-6
+  );
+  assert.ok(Math.abs(example.monthlySalesTax - WORKED_EXAMPLE.outputs.monthlySalesTax) < 1e-6);
+  assert.ok(Math.abs(example.monthlyPayment - WORKED_EXAMPLE.outputs.monthlyPayment) < 1e-6);
+  assert.ok(
+    Math.abs(example.totalLeasePayments - WORKED_EXAMPLE.outputs.totalLeasePayments) < 1e-6
+  );
+  assert.equal(example.totalDepreciation, WORKED_EXAMPLE.outputs.totalDepreciation);
+  assert.ok(
+    Math.abs(example.totalFinanceCharge - WORKED_EXAMPLE.outputs.totalFinanceCharge) < 1e-6
+  );
+  assert.ok(Math.abs(example.totalSalesTax - WORKED_EXAMPLE.outputs.totalSalesTax) < 1e-6);
+  assert.equal(example.upfrontCost, WORKED_EXAMPLE.outputs.upfrontCost);
+  assert.ok(Math.abs(example.totalLeaseCost - WORKED_EXAMPLE.outputs.totalLeaseCost) < 1e-6);
+}
 
 console.log('auto-lease calculation.test.ts: all assertions passed');

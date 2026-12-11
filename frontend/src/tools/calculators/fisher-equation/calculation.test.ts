@@ -5,11 +5,13 @@ import {
   calculateExactRealRate,
   calculateExpectedInflation,
   calculateNominalRate,
+  formatRatePercent,
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateFisherEquationInput } from './validation';
 // Shared path still used by Fisher Effect
 import { calculateRealRate } from '@/tools/shared/fisher-equation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('exact real rate (8% / 3%)', () => {
   it('→ ≈ 4.8543689%', () => {
@@ -104,3 +106,20 @@ describe('validateFisherEquationInput', () => {
     assert.ok(v.result && Math.abs(v.result.nominalRate - 5.06) < 1e-10);
   });
 });
+
+{
+  const r = calculateExactRealRate(
+    WORKED_EXAMPLE.inputs.nominalRate,
+    WORKED_EXAMPLE.inputs.inflationRate,
+  );
+  assert.ok(r != null);
+  assert.ok(Math.abs(r - WORKED_EXAMPLE.outputs.realRate) < 1e-6);
+  assert.equal(
+    calculateApproximateRealRate(
+      WORKED_EXAMPLE.inputs.nominalRate,
+      WORKED_EXAMPLE.inputs.inflationRate,
+    ),
+    WORKED_EXAMPLE.outputs.approximateValue,
+  );
+  assert.equal(formatRatePercent(r), WORKED_EXAMPLE.outputs.display);
+}

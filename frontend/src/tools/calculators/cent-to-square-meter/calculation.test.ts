@@ -6,6 +6,7 @@ import {
   shareResultText,
 } from './calculation';
 import { validateCentToSquareMeter } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 8): void {
   const eps = 10 ** -digits;
@@ -56,5 +57,14 @@ assert.ok(
 );
 assert.equal(formatArea(0), '0');
 assert.ok(!formatArea(Number.NaN));
+
+{
+  const result = calculateCentToSquareMeter(WORKED_EXAMPLE.inputs);
+  assert.equal(result.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(result.cent, WORKED_EXAMPLE.outputs.cent);
+  assert.ok(Math.abs(result.m2 - WORKED_EXAMPLE.outputs.m2) < 1e-6);
+  assert.ok(Math.abs(result.ft2 - WORKED_EXAMPLE.outputs.ft2) < 1e-6);
+  assert.equal(result.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('cent-to-square-meter calculation.test.ts: ok');

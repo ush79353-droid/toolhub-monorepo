@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import { calculateCreditUtilization, formatCuPercent } from './calculation';
 import { createDefaultInput, createLineId } from './types';
 import { validateCreditUtilizationInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null | undefined, expected: number, eps = 1e-6) {
   assert.ok(actual != null, `expected ~${expected}, got ${actual}`);
@@ -207,3 +208,36 @@ describe('validateCreditUtilizationInput', () => {
     assert.match(v.errors.lines![id]!.moneyUsed!, /money used/i);
   });
 });
+
+const worked = calculateCreditUtilization(
+  WORKED_EXAMPLE.inputs.creditLines.map((line) => ({ ...line })),
+  WORKED_EXAMPLE.inputs.targetUtilization,
+);
+assert.ok(worked);
+assert.equal(worked.totalCreditUsed, WORKED_EXAMPLE.outputs.totalCreditUsed);
+assert.equal(worked.totalCreditLimit, WORKED_EXAMPLE.outputs.totalCreditLimit);
+assert.ok(
+  Math.abs(worked.overallUtilization - WORKED_EXAMPLE.outputs.overallUtilization) < 1e-6,
+);
+assert.equal(
+  worked.remainingAvailableCredit,
+  WORKED_EXAMPLE.outputs.remainingAvailableCredit,
+);
+assert.equal(worked.overLimitAmount, WORKED_EXAMPLE.outputs.overLimitAmount);
+assert.equal(worked.creditLineCount, WORKED_EXAMPLE.outputs.creditLineCount);
+assert.equal(worked.targetBalance, WORKED_EXAMPLE.outputs.targetBalance);
+assert.equal(
+  worked.requiredBalanceReduction,
+  WORKED_EXAMPLE.outputs.requiredBalanceReduction,
+);
+assert.equal(
+  worked.additionalCreditLimitNeeded,
+  WORKED_EXAMPLE.outputs.additionalCreditLimitNeeded,
+);
+assert.equal(worked.interpretationBand, WORKED_EXAMPLE.outputs.interpretationBand);
+assert.equal(
+  formatCuPercent(worked.overallUtilization),
+  WORKED_EXAMPLE.outputs.overallUtilizationDisplay,
+);
+
+console.log('credit-utilization/calculation.test.ts: ok');

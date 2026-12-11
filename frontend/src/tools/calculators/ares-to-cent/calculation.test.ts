@@ -13,6 +13,7 @@ import {
   SQUARE_METERS_PER_CENT,
 } from './types';
 import { validateAresToCent } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(SQUARE_METERS_PER_ACRE, 4046.8564224);
 assert.equal(SQUARE_METERS_PER_ARE, 100);
@@ -78,6 +79,14 @@ assertClose(centsToAres(100), 40.468564224);
   assert.match(neg.errors.ares ?? '', /negative/i);
   const bad = validateAresToCent({ source: 'cents', ares: null, cents: Number.NaN });
   assert.equal(bad.isValid, false);
+}
+
+{
+  const example = calculateAresToCent(WORKED_EXAMPLE.inputs);
+  assert.equal(example.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(example.ares, WORKED_EXAMPLE.outputs.ares);
+  assert.ok(Math.abs(example.cents - WORKED_EXAMPLE.outputs.cents) < 1e-6);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
 }
 
 console.log('ares-to-cent calculation.test.ts: ok');

@@ -14,6 +14,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateCalendar } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calendar', () => {
   it('add years and Feb 29 clamp', () => {
@@ -90,3 +91,21 @@ describe('calendar', () => {
     assert.equal(ok.result!.endDateIso, '2027-04-05');
   });
 });
+
+{
+  const we = WORKED_EXAMPLE;
+  const actual = calculateCalendar(
+    we.inputs.startIso,
+    we.inputs.operation,
+    we.inputs.years,
+    we.inputs.months,
+    we.inputs.weeks,
+    we.inputs.days
+  );
+  assert.equal(actual.endDateIso, we.outputs.endDateIso);
+  assert.equal(actual.totalDays, we.outputs.totalDays);
+  assert.equal(actual.totalWeeks, we.outputs.totalWeeks);
+  assert.equal(actual.weekRemainderDays, we.outputs.weekRemainderDays);
+  assert.equal(actual.dayOfWeek, we.outputs.dayOfWeek);
+  assert.equal(actual.formattedDate, we.outputs.formattedDate);
+}

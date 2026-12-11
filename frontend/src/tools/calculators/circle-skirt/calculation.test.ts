@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { validateCircleSkirtInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, tol = 0.02) {
   assert.ok(
@@ -134,3 +135,38 @@ describe('Circle Skirt Calculator engine', () => {
     approx(v.result!.waistRadiusCm, 75 / (2 * Math.PI), 0.01);
   });
 });
+
+{
+  const example = calculateCircleSkirtResults({
+    skirtType: WORKED_EXAMPLE.inputs.skirtType,
+    waistCm: WORKED_EXAMPLE.inputs.waistCm,
+    skirtLengthCm: WORKED_EXAMPLE.inputs.skirtLengthCm,
+    waistSeamAllowanceCm: WORKED_EXAMPLE.inputs.waistSeamAllowanceCm,
+    hemAllowanceCm: WORKED_EXAMPLE.inputs.hemAllowanceCm,
+    fabricWidthCm: WORKED_EXAMPLE.inputs.fabricWidthCm,
+  });
+  assert.equal(example.circleFraction, WORKED_EXAMPLE.outputs.circleFraction);
+  assert.ok(
+    Math.abs(example.waistRadiusCm - WORKED_EXAMPLE.outputs.waistRadiusCm) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.outerRadiusCm - WORKED_EXAMPLE.outputs.outerRadiusCm) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.radialCuttingDimensionCm -
+        WORKED_EXAMPLE.outputs.radialCuttingDimensionCm,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.hemCircumferenceCm - WORKED_EXAMPLE.outputs.hemCircumferenceCm,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.finishedOuterRadiusCm -
+        WORKED_EXAMPLE.outputs.finishedOuterRadiusCm,
+    ) < 1e-6,
+  );
+}

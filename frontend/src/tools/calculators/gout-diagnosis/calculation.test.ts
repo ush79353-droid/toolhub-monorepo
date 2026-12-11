@@ -9,6 +9,7 @@ import {
   sumBreakdown,
 } from './calculation';
 import type { GoutDiagnosisInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const zero = calculateGoutDiagnosis(femaleAllNoFixture());
 assert.ok(zero);
@@ -121,6 +122,21 @@ function createPartial(): GoutDiagnosisInput {
     hypertensionOrCvd: '',
     serumUricAcidAboveThreshold: '',
   };
+}
+
+{
+  const example = calculateGoutDiagnosis({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example.score, WORKED_EXAMPLE.outputs.score);
+  assert.equal(example.formattedScore, WORKED_EXAMPLE.outputs.formattedScore);
+  assert.equal(example.band, WORKED_EXAMPLE.outputs.band);
+  assert.equal(example.bandLabel, WORKED_EXAMPLE.outputs.bandLabel);
+  assert.ok(
+    Math.abs(
+      example.cohortPrevalencePercent -
+        WORKED_EXAMPLE.outputs.cohortPrevalencePercent,
+    ) < 1e-6,
+  );
 }
 
 console.log('gout-diagnosis calculation.test.ts: ok');

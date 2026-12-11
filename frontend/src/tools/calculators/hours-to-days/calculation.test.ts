@@ -11,6 +11,7 @@ import {
   shareResultText,
 } from './calculation';
 import { parseOptionalNumber, validateHoursToDays } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 9): void {
   const eps = 10 ** -digits;
@@ -131,5 +132,29 @@ assert.ok(
     hmsSeconds: null,
   }).isValid,
 );
+
+{
+  const example = calculateHoursToDays({
+    source: WORKED_EXAMPLE.inputs.source,
+    hours: WORKED_EXAMPLE.inputs.hours,
+    days: null,
+    years: null,
+    months: null,
+    weeks: null,
+    minutes: null,
+    seconds: null,
+    hmsHours: null,
+    hmsMinutes: null,
+    hmsSeconds: null,
+  });
+  assert.equal(example.hours, WORKED_EXAMPLE.outputs.hours);
+  assert.equal(example.days, WORKED_EXAMPLE.outputs.days);
+  assert.ok(Math.abs(example.years - WORKED_EXAMPLE.outputs.years) < 1e-6);
+  assert.ok(Math.abs(example.months - WORKED_EXAMPLE.outputs.months) < 1e-6);
+  assert.ok(Math.abs(example.weeks - WORKED_EXAMPLE.outputs.weeks) < 1e-6);
+  assert.equal(example.minutes, WORKED_EXAMPLE.outputs.minutes);
+  assert.equal(example.seconds, WORKED_EXAMPLE.outputs.seconds);
+  assert.equal(example.dayFractionLabel, WORKED_EXAMPLE.outputs.dayFractionLabel);
+}
 
 console.log('hours-to-days calculation.test.ts: ok');

@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput, MAX_HOLIDAYS } from './types';
 import { evaluateBusinessDays } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('business-days', () => {
   it('same-day include/exclude end', () => {
@@ -199,5 +200,26 @@ describe('business-days', () => {
     });
     assert.equal(tooMany.result, null);
     assert.ok(tooMany.errors.holidays);
+  });
+
+  it('worked example matches engine', () => {
+    const result = calculateBusinessDays(
+      WORKED_EXAMPLE.inputs.startIso,
+      WORKED_EXAMPLE.inputs.endIso,
+      WORKED_EXAMPLE.inputs.includeEndDate,
+      WORKED_EXAMPLE.inputs.mode,
+      [...WORKED_EXAMPLE.inputs.holidays]
+    );
+    assert.equal(result.totalCalendarDays, WORKED_EXAMPLE.outputs.totalCalendarDays);
+    assert.equal(result.businessDays, WORKED_EXAMPLE.outputs.businessDays);
+    assert.equal(result.saturdayCount, WORKED_EXAMPLE.outputs.saturdayCount);
+    assert.equal(result.sundayCount, WORKED_EXAMPLE.outputs.sundayCount);
+    assert.equal(result.weekendDays, WORKED_EXAMPLE.outputs.weekendDays);
+    assert.equal(result.holidayCount, WORKED_EXAMPLE.outputs.holidayCount);
+    assert.equal(result.excludedDays, WORKED_EXAMPLE.outputs.excludedDays);
+    assert.equal(result.startDateLabel, WORKED_EXAMPLE.outputs.startDateLabel);
+    assert.equal(result.endDateLabel, WORKED_EXAMPLE.outputs.endDateLabel);
+    assert.equal(result.modeLabel, WORKED_EXAMPLE.outputs.modeLabel);
+    assert.equal(result.rangeLabel, WORKED_EXAMPLE.outputs.rangeLabel);
   });
 });

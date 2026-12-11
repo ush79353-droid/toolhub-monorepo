@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateFreeWaterDeficitInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -111,6 +112,24 @@ function assert(cond: unknown, msg: string): asserts cond {
     sodiumText: '0',
   });
   assert(v.errors.sodiumText != null, 'zero sodium');
+}
+
+{
+  const example = calculateFreeWaterDeficit(WORKED_EXAMPLE.inputs);
+  assert(example.tbwFraction === WORKED_EXAMPLE.outputs.tbwFraction, 'we tbwFraction');
+  assert(example.weightKg === WORKED_EXAMPLE.outputs.weightKg, 'we weightKg');
+  assert(example.tbwL === WORKED_EXAMPLE.outputs.tbwL, 'we tbwL');
+  assert(example.sodiumMeqL === WORKED_EXAMPLE.outputs.sodiumMeqL, 'we sodium');
+  assert(example.desiredMeqL === WORKED_EXAMPLE.outputs.desiredMeqL, 'we desired');
+  assert(
+    Math.abs((example.deficitL ?? NaN) - WORKED_EXAMPLE.outputs.deficitL) < 1e-6,
+    'we deficitL',
+  );
+  assert(example.deficitDisplay === WORKED_EXAMPLE.outputs.deficitDisplay, 'we display');
+  assert(
+    example.formattedDeficit === WORKED_EXAMPLE.outputs.formattedDeficit,
+    'we formatted',
+  );
 }
 
 console.log('free-water-deficit calculation.test.ts: ok');

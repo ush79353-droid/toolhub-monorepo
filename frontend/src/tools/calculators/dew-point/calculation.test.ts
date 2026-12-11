@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluateDewPoint } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const TOL = 0.15;
 
@@ -125,6 +126,18 @@ assert.equal(detectSolveTarget({ air: true, humidity: false, dew: false }).ok, f
   assert.equal(r.dewUnit, 'F');
   // 20°C ≈ 68°F → Td ≈ 13.2°C ≈ 55.8°F
   assert.ok(Math.abs(r.dewPointDisplay - 55.8) < 0.5);
+}
+
+{
+  const worked = solveDewPointTrio({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(worked.target, WORKED_EXAMPLE.outputs.target);
+  assert.equal(worked.airTempC, WORKED_EXAMPLE.outputs.airTempC);
+  assert.equal(worked.humidity, WORKED_EXAMPLE.outputs.humidity);
+  assert.ok(Math.abs(worked.dewPointC - WORKED_EXAMPLE.outputs.dewPointC) < 1e-6);
+  assert.ok(Math.abs(worked.dewPointDisplay - WORKED_EXAMPLE.outputs.dewPointDisplay) < 1e-6);
+  assert.equal(worked.primaryFormatted, WORKED_EXAMPLE.outputs.primaryFormatted);
+  assert.equal(worked.summaryText, WORKED_EXAMPLE.outputs.summaryText);
+  assert.equal(worked.explanation, WORKED_EXAMPLE.outputs.explanation);
 }
 
 console.log('dew-point calculation.test.ts: ok');

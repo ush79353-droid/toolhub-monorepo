@@ -16,6 +16,7 @@ import {
   rgbaToHsla,
 } from './calculation';
 import { parseColorFields } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.deepEqual(hexToRgb('#FF0000'), { r: 255, g: 0, b: 0 });
 assert.deepEqual(hexToRgb('#FFFFFF'), { r: 255, g: 255, b: 255 });
@@ -101,6 +102,14 @@ assert.deepEqual(hsvToRgb(0, 100, 100), { r: 255, g: 0, b: 0 });
   const ok = parseColorFields('HEX', { hex: '#FF643280' }, 1);
   assert.equal(ok.ok, true);
   if (ok.ok) assert.ok(Math.abs(ok.color.a - 0.502) < 0.01);
+}
+
+{
+  const example = hexToRgb(WORKED_EXAMPLE.inputs.hex);
+  assert.ok(example);
+  assert.equal(example!.r, WORKED_EXAMPLE.outputs.r);
+  assert.equal(example!.g, WORKED_EXAMPLE.outputs.g);
+  assert.equal(example!.b, WORKED_EXAMPLE.outputs.b);
 }
 
 console.log('color calculation.test.ts: ok');

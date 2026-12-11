@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { LITERS_PER_CUP, LITERS_PER_QUART } from './types';
 import { parseOptionalNumber, validateCupsToQuarts } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, digits = 8): void {
   const eps = 10 ** -digits;
@@ -62,5 +63,13 @@ assert.ok(
     quartUnit: 'usLiquid',
   }).isValid,
 );
+
+{
+  const result = calculateCupsToQuarts(WORKED_EXAMPLE.inputs);
+  assert.equal(result.cups, WORKED_EXAMPLE.outputs.cups);
+  assert.equal(result.quarts, WORKED_EXAMPLE.outputs.quarts);
+  assert.ok(Math.abs(result.liters - WORKED_EXAMPLE.outputs.liters) < 1e-6);
+  assert.equal(result.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('cups-to-quarts calculation.test.ts: ok');

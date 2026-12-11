@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { evaluateAudioFileSize } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('PCM audio size math', () => {
   it('TEST 1 — CD stereo bit rate 1,411.2 kbps', () => {
@@ -102,3 +103,17 @@ describe('evaluateAudioFileSize', () => {
     assert.ok(Number.isFinite(result!.totalBytes));
   });
 });
+
+{
+  const example = calculatePcmAudioSize(WORKED_EXAMPLE.inputs);
+  assert.equal(example.bitDepthBits, WORKED_EXAMPLE.outputs.bitDepthBits);
+  assert.equal(example.sampleRateHz, WORKED_EXAMPLE.outputs.sampleRateHz);
+  assert.equal(example.durationSeconds, WORKED_EXAMPLE.outputs.durationSeconds);
+  assert.equal(example.channels, WORKED_EXAMPLE.outputs.channels);
+  assert.equal(example.bitRateBps, WORKED_EXAMPLE.outputs.bitRateBps);
+  assert.equal(example.totalBits, WORKED_EXAMPLE.outputs.totalBits);
+  assert.equal(example.totalBytes, WORKED_EXAMPLE.outputs.totalBytes);
+  assert.equal(example.bitRateLabel, WORKED_EXAMPLE.outputs.bitRateLabel);
+  assert.equal(example.fileSizeLabel, WORKED_EXAMPLE.outputs.fileSizeLabel);
+  assert.equal(example.unitSystemLabel, WORKED_EXAMPLE.outputs.unitSystemLabel);
+}

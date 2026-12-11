@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateCarLease } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Guide example: MSRP 50k, negotiated 48k, 36 mo, 5% tax, 58% residual, MF 0.001
 {
@@ -91,6 +92,37 @@ import { calculateCarLease } from './calculation';
       otherReductions: 0,
     }),
     null
+  );
+}
+
+{
+  const example = calculateCarLease({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example.residualValue, WORKED_EXAMPLE.outputs.residualValue);
+  assert.equal(
+    example.netCapitalizedCost,
+    WORKED_EXAMPLE.outputs.netCapitalizedCost,
+  );
+  assert.ok(
+    Math.abs(
+      example.monthlyDepreciation - WORKED_EXAMPLE.outputs.monthlyDepreciation,
+    ) < 1e-6,
+  );
+  assert.equal(example.monthlyLeaseFee, WORKED_EXAMPLE.outputs.monthlyLeaseFee);
+  assert.ok(
+    Math.abs(
+      example.monthlyBasePayment - WORKED_EXAMPLE.outputs.monthlyBasePayment,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.monthlySalesTax - WORKED_EXAMPLE.outputs.monthlySalesTax,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.monthlyLeasePayment - WORKED_EXAMPLE.outputs.monthlyLeasePayment,
+    ) < 1e-6,
   );
 }
 

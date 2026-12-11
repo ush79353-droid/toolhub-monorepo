@@ -2,12 +2,14 @@
  * Blood Type Calculator — assert-based engine check.
  * Run: npx tsx src/tools/calculators/blood-type/calculation.test.ts
  */
+import nodeAssert from 'node:assert/strict';
 import { calculateBloodType, formatPercent } from './calculation';
 import {
   createDefaultInput,
   createEmptyInput,
   SCREENSHOT_DEFAULT_INPUT,
 } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -60,6 +62,24 @@ function approx(a: number, b: number, tol = 0.05): boolean {
   assert(
     formatPercent(r.abo!.A) === '50%',
     `formatPercent A: ${formatPercent(r.abo!.A)}`,
+  );
+}
+
+{
+  const worked = calculateBloodType({
+    motherBloodType: WORKED_EXAMPLE.inputs.motherBloodType,
+    fatherBloodType: WORKED_EXAMPLE.inputs.fatherBloodType,
+  });
+  nodeAssert.ok(worked.abo && worked.rh);
+  nodeAssert.ok(Math.abs(worked.abo.A - WORKED_EXAMPLE.outputs.abo.A) < 1e-6);
+  nodeAssert.ok(Math.abs(worked.abo.B - WORKED_EXAMPLE.outputs.abo.B) < 1e-6);
+  nodeAssert.ok(Math.abs(worked.abo.AB - WORKED_EXAMPLE.outputs.abo.AB) < 1e-6);
+  nodeAssert.ok(Math.abs(worked.abo.O - WORKED_EXAMPLE.outputs.abo.O) < 1e-6);
+  nodeAssert.ok(
+    Math.abs(worked.rh.positive - WORKED_EXAMPLE.outputs.rh.positive) < 1e-6,
+  );
+  nodeAssert.ok(
+    Math.abs(worked.rh.negative - WORKED_EXAMPLE.outputs.rh.negative) < 1e-6,
   );
 }
 

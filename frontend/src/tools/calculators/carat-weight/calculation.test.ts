@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createEmptyInput, SHAPE_COEFFICIENT } from './types';
 import { evaluateCaratWeight } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('carat-weight-calculator', () => {
   it('round 6.5 × 3.9 ≈ 1.005 ct', () => {
@@ -91,3 +92,22 @@ describe('carat-weight-calculator', () => {
     assert.ok(evaluateCaratWeight(createEmptyInput()).errors.depth);
   });
 });
+
+{
+  const carats = calculateRoundDiamondWeight(
+    WORKED_EXAMPLE.inputs.diameterMm,
+    WORKED_EXAMPLE.inputs.depthMm,
+  );
+  assert.ok(Math.abs(carats - WORKED_EXAMPLE.outputs.carats) < 1e-6);
+  assert.ok(
+    Math.abs(convertCaratsToGrams(carats) - WORKED_EXAMPLE.outputs.grams) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      convertCaratsToMilligrams(carats) - WORKED_EXAMPLE.outputs.milligrams,
+    ) < 1e-6,
+  );
+}
+
+console.log('carat-weight/calculation.test.ts: ok');

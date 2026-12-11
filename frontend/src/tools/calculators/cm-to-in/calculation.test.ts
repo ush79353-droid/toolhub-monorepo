@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { CM_PER_INCH } from './types';
 import { validateCmToIn } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -65,5 +66,12 @@ assert.ok(
     inches: null,
   }).isValid,
 );
+
+{
+  const result = calculateCmToIn(WORKED_EXAMPLE.inputs);
+  assert.equal(result.centimeters, WORKED_EXAMPLE.outputs.centimeters);
+  assert.ok(Math.abs(result.inches - WORKED_EXAMPLE.outputs.inches) < 1e-6);
+  assert.equal(result.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('cm-to-in calculation.test.ts: ok');

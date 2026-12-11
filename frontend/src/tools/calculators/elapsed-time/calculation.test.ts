@@ -11,6 +11,7 @@ import {
   createEmptyDurationInput,
 } from './types';
 import { evaluateClock, evaluateDuration } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('elapsed-time-calculator', () => {
   it('table fixtures (HMS duration)', () => {
@@ -139,3 +140,17 @@ describe('elapsed-time-calculator', () => {
     );
   });
 });
+
+{
+  const r = calculateElapsedTime(
+    WORKED_EXAMPLE.inputs.start,
+    WORKED_EXAMPLE.inputs.end
+  );
+  assert.equal(r.isValid, WORKED_EXAMPLE.outputs.isValid);
+  assert.equal(r.totalSeconds, WORKED_EXAMPLE.outputs.totalSeconds);
+  assert.equal(r.hours, WORKED_EXAMPLE.outputs.hours);
+  assert.equal(r.minutes, WORKED_EXAMPLE.outputs.minutes);
+  assert.equal(r.seconds, WORKED_EXAMPLE.outputs.seconds);
+  assert.equal(r.overnight, WORKED_EXAMPLE.outputs.overnight);
+  assert.equal(r.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+}

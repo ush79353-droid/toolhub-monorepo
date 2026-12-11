@@ -30,6 +30,7 @@ import {
   SAQ_TOTAL_MAX,
 } from './types';
 import { evaluateApWorld, resetApWorldCalculator } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(validateMcqScore(0), true);
 assert.equal(validateMcqScore(55), true);
@@ -290,6 +291,34 @@ assert.equal(getAPScoreClassification(1), 'No recommendation');
   const evalClear = evaluateApWorld(cleared);
   assert.equal(evalClear.result, null);
   assert.equal(evalClear.incomplete, true);
+}
+
+{
+  const example = buildApWorldResult(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example.saqTotal, WORKED_EXAMPLE.outputs.saqTotal);
+  assert.ok(
+    Math.abs(example.mcqContribution - WORKED_EXAMPLE.outputs.mcqContribution) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(example.saqContribution - WORKED_EXAMPLE.outputs.saqContribution) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(example.dbqContribution - WORKED_EXAMPLE.outputs.dbqContribution) <
+      1e-6,
+  );
+  assert.equal(example.leqContribution, WORKED_EXAMPLE.outputs.leqContribution);
+  assert.ok(
+    Math.abs(example.composite - WORKED_EXAMPLE.outputs.composite) < 1e-6,
+  );
+  assert.equal(
+    example.compositeDisplay,
+    WORKED_EXAMPLE.outputs.compositeDisplay,
+  );
+  assert.equal(example.apScore, WORKED_EXAMPLE.outputs.apScore);
+  assert.equal(example.qualification, WORKED_EXAMPLE.outputs.qualification);
 }
 
 console.log('ap-world calculation.test.ts: ok');

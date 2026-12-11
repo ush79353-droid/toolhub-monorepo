@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { calculateBounceRate } from './calculation';
 import { validateBounceRateInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Example: 1,000 visits and 350 one-page visits → 35%
 {
@@ -79,6 +80,19 @@ import { validateBounceRateInput } from './validation';
   const v = validateBounceRateInput({ websiteVisits: '10', onePageVisits: '11' });
   assert.equal(v.isValid, false);
   assert.ok(v.errors.onePageVisits);
+}
+
+{
+  const worked = calculateBounceRate(
+    WORKED_EXAMPLE.inputs.websiteVisits,
+    WORKED_EXAMPLE.inputs.onePageVisits
+  );
+  assert.ok(worked !== null);
+  assert.equal(
+    worked!.bounceRatePercent,
+    WORKED_EXAMPLE.outputs.bounceRatePercent
+  );
+  assert.equal(worked!.formattedRate, WORKED_EXAMPLE.outputs.formattedRate);
 }
 
 console.log('bounce rate calculation.test ok');

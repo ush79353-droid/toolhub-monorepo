@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { SQUARE_FEET_PER_ACRE } from './types';
 import { parseOptionalNumber, validateAcresToSquareFeet } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, digits = 9): void {
   const eps = 10 ** -digits;
@@ -43,5 +44,16 @@ assert.equal(parseOptionalNumber(''), null);
 assert.ok(
   !validateAcresToSquareFeet({ source: 'acres', acres: -1, squareFeet: null }).isValid,
 );
+
+{
+  const result = calculateAcresToSquareFeet({
+    source: WORKED_EXAMPLE.inputs.source,
+    acres: WORKED_EXAMPLE.inputs.acres,
+    squareFeet: WORKED_EXAMPLE.inputs.squareFeet,
+  });
+  assert.equal(result.acres, WORKED_EXAMPLE.outputs.acres);
+  assert.equal(result.squareFeet, WORKED_EXAMPLE.outputs.squareFeet);
+  assert.equal(result.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('acres-to-square-feet calculation.test.ts: ok');

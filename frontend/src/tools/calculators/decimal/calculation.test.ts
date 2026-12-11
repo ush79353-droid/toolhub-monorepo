@@ -11,6 +11,7 @@ import {
   subtractDecimals,
 } from './calculation';
 import { evaluateDecimal } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('arithmetic', () => {
   it('add', () => {
@@ -84,5 +85,21 @@ describe('validation', () => {
       precision: '2',
     });
     assert.ok(e.errors.b);
+  });
+});
+
+describe('worked example', () => {
+  it('matches WORKED_EXAMPLE literals', () => {
+    const { inputs, outputs } = WORKED_EXAMPLE;
+    const result = buildDecimalResult(
+      inputs.mode,
+      inputs.a,
+      inputs.b,
+      inputs.precision
+    );
+    assert.ok(result);
+    assert.ok(Math.abs(result!.value - outputs.value) < 1e-6);
+    assert.equal(result!.formattedValue, outputs.formattedValue);
+    assert.equal(result!.primaryResult, outputs.primaryResult);
   });
 });

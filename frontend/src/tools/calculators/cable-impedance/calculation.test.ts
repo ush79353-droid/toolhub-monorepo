@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateCableImpedance } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('coaxial impedance', () => {
   it('EXAMPLE 1 — d=1, D=5, εr=2.25 → ≈64.38 Ω', () => {
@@ -81,3 +82,12 @@ describe('evaluateCableImpedance', () => {
     assert.ok(errors.relativePermittivity);
   });
 });
+
+{
+  const example = calculateCoaxialImpedance(
+    WORKED_EXAMPLE.inputs.outerInnerDiameter,
+    WORKED_EXAMPLE.inputs.innerDiameter,
+    WORKED_EXAMPLE.inputs.relativePermittivity,
+  );
+  assert.ok(Math.abs(example - WORKED_EXAMPLE.outputs.impedanceOhm) < 1e-6);
+}

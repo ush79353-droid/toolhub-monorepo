@@ -1,6 +1,7 @@
 /**
  * Run: npx tsx src/tools/calculators/gastric-sleeve-weight-loss/calculation.test.ts
  */
+import assertEqual from 'node:assert/strict';
 import {
   SLEEVE_YEAR1_OBS_EWL_PERCENT,
   bmiKgM2,
@@ -11,6 +12,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateGastricSleeveWeightLossInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -109,6 +111,45 @@ function approx(a: number, b: number, tol = 1e-6): boolean {
     weightText: '100',
   });
   assert(v.errors.heightText && v.result === null, 'bad height');
+}
+
+{
+  const example = calculateGastricSleeveWeightLoss({
+    heightText: WORKED_EXAMPLE.inputs.heightText,
+    heightUnit: WORKED_EXAMPLE.inputs.heightUnit,
+    weightText: WORKED_EXAMPLE.inputs.weightText,
+    weightUnit: WORKED_EXAMPLE.inputs.weightUnit,
+    surgeryType: WORKED_EXAMPLE.inputs.surgeryType,
+  });
+  assertEqual.ok(example.ready);
+  assertEqual.ok(
+    Math.abs(
+      (example.excessWeightKg ?? NaN) - WORKED_EXAMPLE.outputs.excessWeightKg,
+    ) < 1e-6,
+  );
+  assertEqual.equal(
+    example.percentEwlApplied,
+    WORKED_EXAMPLE.outputs.percentEwlApplied,
+  );
+  assertEqual.ok(
+    Math.abs(
+      (example.estimatedLossKg ?? NaN) - WORKED_EXAMPLE.outputs.estimatedLossKg,
+    ) < 1e-6,
+  );
+  assertEqual.ok(
+    Math.abs(
+      (example.predictedWeightKg ?? NaN) -
+        WORKED_EXAMPLE.outputs.predictedWeightKg,
+    ) < 1e-6,
+  );
+  assertEqual.ok(
+    Math.abs(
+      (example.percentTwlImplied ?? NaN) -
+        WORKED_EXAMPLE.outputs.percentTwlImplied,
+    ) < 1e-6,
+  );
+  assertEqual.equal(example.formattedBmi, WORKED_EXAMPLE.outputs.formattedBmi);
+  assertEqual.equal(example.metricLabel, WORKED_EXAMPLE.outputs.metricLabel);
 }
 
 console.log('gastric-sleeve-weight-loss calculation.test.ts: ok');

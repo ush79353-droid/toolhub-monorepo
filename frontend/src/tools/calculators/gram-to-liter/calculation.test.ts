@@ -14,6 +14,7 @@ import {
 import { findSubstance } from './substances';
 import { WATER_DENSITY_KG_PER_M3 } from './types';
 import { parseOptionalNumber, validateGramToLiter } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 6): void {
   const eps = 10 ** -digits;
@@ -129,5 +130,13 @@ assert.ok(
     volumeUnit: 'L',
   }).isValid,
 );
+
+{
+  const example = gramsToLiters(
+    WORKED_EXAMPLE.inputs.grams,
+    WORKED_EXAMPLE.inputs.densityKgPerM3,
+  );
+  assert.ok(Math.abs(example - WORKED_EXAMPLE.outputs.liters) < 1e-6);
+}
 
 console.log('gram-to-liter calculation.test.ts: ok');

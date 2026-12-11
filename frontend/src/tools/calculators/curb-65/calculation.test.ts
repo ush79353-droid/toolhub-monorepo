@@ -1,5 +1,7 @@
+import nodeAssert from 'node:assert/strict';
 import { calculateCurb65, bunToUreaMmol } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -53,5 +55,19 @@ const urea = calculateCurb65({
   bunText: '20',
 });
 assert(urea.points?.urea === 1, 'BUN 20 > 19.6 threshold');
+
+const worked = calculateCurb65({
+  ...createDefaultInput(),
+  ...WORKED_EXAMPLE.inputs,
+});
+nodeAssert.equal(worked.score, WORKED_EXAMPLE.outputs.score);
+nodeAssert.equal(worked.points?.confusion, WORKED_EXAMPLE.outputs.points.confusion);
+nodeAssert.equal(worked.points?.urea, WORKED_EXAMPLE.outputs.points.urea);
+nodeAssert.equal(worked.points?.respiratory, WORKED_EXAMPLE.outputs.points.respiratory);
+nodeAssert.equal(worked.points?.bloodPressure, WORKED_EXAMPLE.outputs.points.bloodPressure);
+nodeAssert.equal(worked.points?.age, WORKED_EXAMPLE.outputs.points.age);
+nodeAssert.equal(worked.bandLabel, WORKED_EXAMPLE.outputs.bandLabel);
+nodeAssert.equal(worked.statusHeadline, WORKED_EXAMPLE.outputs.statusHeadline);
+nodeAssert.equal(worked.statusDetail, WORKED_EXAMPLE.outputs.statusDetail);
 
 console.log('curb-65 calculation.test.ts: ok');

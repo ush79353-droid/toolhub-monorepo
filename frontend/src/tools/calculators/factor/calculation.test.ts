@@ -10,6 +10,7 @@ import {
   parseInteger,
 } from './calculation';
 import { evaluateFactor } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('parseInteger', () => {
   it('accepts integers and rejects decimals', () => {
@@ -104,5 +105,16 @@ describe('evaluateFactor', () => {
   it('incomplete empty', () => {
     const e = evaluateFactor({ n: '', view: 'all' });
     assert.equal(e.incomplete, true);
+  });
+});
+
+describe('worked example', () => {
+  it('locks WORKED_EXAMPLE to engine output', () => {
+    const r = buildFactorResult(WORKED_EXAMPLE.inputs.n);
+    assert.deepEqual(r.factors, [...WORKED_EXAMPLE.outputs.factors]);
+    assert.equal(r.factorCount, WORKED_EXAMPLE.outputs.factorCount);
+    assert.equal(r.factorizationLabel, WORKED_EXAMPLE.outputs.factorizationLabel);
+    assert.equal(r.numberClass, WORKED_EXAMPLE.outputs.numberClass);
+    assert.equal(r.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
   });
 });

@@ -8,6 +8,7 @@ import {
   parseNumber,
 } from './calculation';
 import { evaluateAbsoluteChange } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('parseNumber', () => {
   it('parses decimals and rejects invalid', () => {
@@ -86,3 +87,16 @@ describe('buildAbsoluteChangeResult / validation', () => {
     assert.equal(e.result, null);
   });
 });
+
+{
+  const example = buildAbsoluteChangeResult(
+    WORKED_EXAMPLE.inputs.initial,
+    WORKED_EXAMPLE.inputs.final,
+  );
+  assert.ok(example);
+  assert.equal(example!.change, WORKED_EXAMPLE.outputs.change);
+  assert.equal(example!.magnitude, WORKED_EXAMPLE.outputs.magnitude);
+  assert.equal(example!.direction, WORKED_EXAMPLE.outputs.direction);
+  assert.equal(example!.signedLabel, WORKED_EXAMPLE.outputs.signedLabel);
+  assert.equal(example!.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
+}

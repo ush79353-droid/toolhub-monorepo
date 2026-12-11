@@ -12,6 +12,7 @@ import {
   resizeEntries,
 } from './types';
 import { evaluateAddMinutes } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('add-minutes', () => {
   it('42 + 16 = 58 minutes', () => {
@@ -155,4 +156,15 @@ describe('add-minutes', () => {
     assert.equal(formatTimeResult(-15, 'minutes'), '−15 minutes');
     assert.equal(formatTimeResult(1.5, 'hours'), '1.5 hours');
   });
+
 });
+
+{
+  const example = calculateTimeTotal(
+    WORKED_EXAMPLE.inputs.entries,
+    WORKED_EXAMPLE.inputs.resultUnit,
+  );
+  assert.equal(example.totalSeconds, WORKED_EXAMPLE.outputs.totalSeconds);
+  assert.equal(example.totalValue, WORKED_EXAMPLE.outputs.totalValue);
+  assert.equal(example.formattedResult, WORKED_EXAMPLE.outputs.formattedResult);
+}

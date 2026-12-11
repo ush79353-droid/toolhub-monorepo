@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultAmortizationInput } from './types';
 import { validateAmortizationInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approxEqual(actual: number, expected: number, tolerance = 0.02, message = ''): void {
   const diff = Math.abs(actual - expected);
@@ -356,6 +357,19 @@ console.log('--- Running Amortization Calculation Tests ---');
   approxEqual(ear * 100, 12.6825, 0.01, 'EAR 12% monthly');
 
   console.log('✓ Test 14: Effective Annual Rate passed');
+}
+
+{
+  const example = calculateAmortization({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(Math.abs(example.regularPayment - WORKED_EXAMPLE.outputs.regularPayment) < 1e-6);
+  assert.equal(example.scheduledPaymentsCount, WORKED_EXAMPLE.outputs.scheduledPaymentsCount);
+  assert.equal(example.actualPaymentsCount, WORKED_EXAMPLE.outputs.actualPaymentsCount);
+  assert.equal(example.paymentsSaved, WORKED_EXAMPLE.outputs.paymentsSaved);
+  assert.ok(Math.abs(example.totalInterestPaid - WORKED_EXAMPLE.outputs.totalInterestPaid) < 1e-6);
+  assert.ok(Math.abs(example.totalAmountPaid - WORKED_EXAMPLE.outputs.totalAmountPaid) < 1e-6);
+  assert.equal(example.payoffDate, WORKED_EXAMPLE.outputs.payoffDate);
+  assert.equal(example.principalRatioPercent, WORKED_EXAMPLE.outputs.principalRatioPercent);
+  assert.equal(example.interestRatioPercent, WORKED_EXAMPLE.outputs.interestRatioPercent);
 }
 
 console.log('=== All Amortization Calculator Tests Passed Successfully! ===');

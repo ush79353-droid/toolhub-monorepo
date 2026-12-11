@@ -6,9 +6,11 @@ import {
   calculateEffectiveRentalIncome,
   calculateNetOperatingIncome,
   calculateVacancyLoss,
+  formatCashOnCashPercent,
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateCashOnCashInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Test 1: Standard Cash-on-Cash Return
 {
@@ -178,6 +180,15 @@ import { validateCashOnCashInput } from './validation';
   assert.equal(v.result?.noi, 42_000);
   assert.equal(v.result?.annualCashFlow, 24_000);
   assert.equal(v.result?.cashOnCashReturnPercent, null);
+}
+
+{
+  const percent = calculateCashOnCashReturn(
+    WORKED_EXAMPLE.inputs.annualCashFlow,
+    WORKED_EXAMPLE.inputs.totalCashInvestment,
+  );
+  assert.equal(percent, WORKED_EXAMPLE.outputs.cashOnCashReturnPercent);
+  assert.equal(formatCashOnCashPercent(percent!), WORKED_EXAMPLE.outputs.display);
 }
 
 console.log('cash-on-cash-return/calculation.test.ts: all assertions passed');

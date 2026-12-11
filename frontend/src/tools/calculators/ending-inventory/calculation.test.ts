@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateEndingInventoryInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null, expected: number, eps = 1e-6) {
   assert.ok(actual !== null, 'expected a number');
@@ -120,5 +121,28 @@ describe('validateEndingInventoryInput', () => {
     );
     assert.equal(isValid, false);
     assert.equal(result, null);
+  });
+});
+
+describe('WORKED_EXAMPLE', () => {
+  it('locks outputs to engine', () => {
+    const ending = calculateEndingInventory(
+      WORKED_EXAMPLE.inputs.startingInventory,
+      WORKED_EXAMPLE.inputs.netPurchases,
+      WORKED_EXAMPLE.inputs.cogs,
+    );
+    assert.equal(ending, WORKED_EXAMPLE.outputs.endingInventory);
+    const avg = calculateAverageInventory(
+      WORKED_EXAMPLE.inputs.startingInventory,
+      ending!,
+    );
+    assert.equal(avg, WORKED_EXAMPLE.outputs.averageInventory);
+    const turnover = calculateInventoryTurnover(
+      WORKED_EXAMPLE.inputs.cogs,
+      avg!,
+    );
+    assert.ok(
+      Math.abs(turnover! - WORKED_EXAMPLE.outputs.inventoryTurnover) < 1e-6,
+    );
   });
 });

@@ -3,6 +3,7 @@
  * Run: npx tsx src/tools/calculators/appliance-wattage/calculation.test.ts
  */
 
+import nodeAssert from 'node:assert/strict';
 import {
   calculateAnnualEnergy,
   calculateApplianceLine,
@@ -19,8 +20,9 @@ import {
   MAX_APPLIANCES,
 } from './types';
 import { validateApplianceWattageInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
-function assert(cond: boolean, msg: string): void {
+function check(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
 }
 
@@ -30,15 +32,15 @@ function approx(a: number, b: number, eps = 1e-9): boolean {
 
 // W ↔ kW
 {
-  assert(approx(convertWattsToKilowatts(500), 0.5), '500W');
-  assert(approx(convertKilowattsToWatts(0.5), 500), '0.5kW');
+  check(approx(convertWattsToKilowatts(500), 0.5), '500W');
+  check(approx(convertKilowattsToWatts(0.5), 500), '0.5kW');
 }
 
 // Daily / monthly / annual
 {
-  assert(approx(calculateDailyEnergy({ powerWatts: 1000, quantity: 1, hoursPerDay: 1, dutyCycleFraction: 1 }), 1), '1kWh');
-  assert(approx(calculateMonthlyEnergy(1, 30), 30), '30');
-  assert(approx(calculateAnnualEnergy(10), 120), '120');
+  check(approx(calculateDailyEnergy({ powerWatts: 1000, quantity: 1, hoursPerDay: 1, dutyCycleFraction: 1 }), 1), '1kWh');
+  check(approx(calculateMonthlyEnergy(1, 30), 30), '30');
+  check(approx(calculateAnnualEnergy(10), 120), '120');
 }
 
 // Example household
@@ -55,7 +57,7 @@ function approx(a: number, b: number, eps = 1e-9): boolean {
     useStandby: false,
     pricePerKWh: 0.12,
   });
-  assert(approx(fridge.monthlyKWh, 43.2), `fridge ${fridge.monthlyKWh}`);
+  check(approx(fridge.monthlyKWh, 43.2), `fridge ${fridge.monthlyKWh}`);
 
   const tv = calculateApplianceLine({
     id: '2',
@@ -69,7 +71,7 @@ function approx(a: number, b: number, eps = 1e-9): boolean {
     useStandby: false,
     pricePerKWh: 0.12,
   });
-  assert(approx(tv.monthlyKWh, 15), 'tv');
+  check(approx(tv.monthlyKWh, 15), 'tv');
 
   const fans = calculateApplianceLine({
     id: '3',
@@ -83,7 +85,7 @@ function approx(a: number, b: number, eps = 1e-9): boolean {
     useStandby: false,
     pricePerKWh: 0.12,
   });
-  assert(approx(fans.monthlyKWh, 36), 'fans');
+  check(approx(fans.monthlyKWh, 36), 'fans');
 
   const house = calculateApplianceWattage({
     lines: [
@@ -126,15 +128,15 @@ function approx(a: number, b: number, eps = 1e-9): boolean {
     fixedMonthlyCharges: 0,
     currency: 'USD',
   });
-  assert(approx(house.monthlyKWh, 94.2), `total ${house.monthlyKWh}`);
-  assert(approx(house.monthlyEnergyCost, 11.304, 1e-9), `cost ${house.monthlyEnergyCost}`);
-  assert(house.highestConsumerName === 'Refrigerator', 'highest');
-  assert(approx(house.totalRunningWatts, 150 + 100 + 150), 'running');
+  check(approx(house.monthlyKWh, 94.2), `total ${house.monthlyKWh}`);
+  check(approx(house.monthlyEnergyCost, 11.304, 1e-9), `cost ${house.monthlyEnergyCost}`);
+  check(house.highestConsumerName === 'Refrigerator', 'highest');
+  check(approx(house.totalRunningWatts, 150 + 100 + 150), 'running');
 }
 
 // Minutes
 {
-  assert(approx(normalizeHoursPerDay(1, 30), 1.5), '1.5h');
+  check(approx(normalizeHoursPerDay(1, 30), 1.5), '1.5h');
 }
 
 // Validation: negative power
@@ -142,7 +144,7 @@ function approx(a: number, b: number, eps = 1e-9): boolean {
   const input = createEmptyInput();
   input.appliances[0]!.power = '-10';
   const v = validateApplianceWattageInputs(input);
-  assert(v.result == null, 'neg');
+  check(v.result == null, 'neg');
 }
 
 // Validation: hours > 24
@@ -151,18 +153,18 @@ function approx(a: number, b: number, eps = 1e-9): boolean {
   input.appliances[0]!.hoursPerDay = '25';
   input.appliances[0]!.dutyCyclePercent = '100';
   const v = validateApplianceWattageInputs(input);
-  assert(v.result == null, '24h');
+  check(v.result == null, '24h');
 }
 
 // Max appliances constant
 {
-  assert(MAX_APPLIANCES === 10, 'max10');
+  check(MAX_APPLIANCES === 10, 'max10');
 }
 
 // Defaults validate
 {
   const v = validateApplianceWattageInputs(createEmptyInput());
-  assert(v.result != null, 'defaults');
+  check(v.result != null, 'defaults');
 }
 
 // Zero rate allowed → zero cost
@@ -171,7 +173,7 @@ function approx(a: number, b: number, eps = 1e-9): boolean {
     ...createEmptyInput(),
     pricePerKWh: '0',
   });
-  assert(v.result != null && approx(v.result.monthlyEnergyCost, 0), 'rate0');
+  check(v.result != null && approx(v.result.monthlyEnergyCost, 0), 'rate0');
 }
 
 // Fixed charges
@@ -181,7 +183,7 @@ function approx(a: number, b: number, eps = 1e-9): boolean {
     fixedMonthlyCharges: '5',
     showAdvanced: true,
   });
-  assert(
+  check(
     v.result != null &&
       approx(v.result.monthlyTotalCost, v.result.monthlyEnergyCost + 5),
     'fixed',
@@ -192,7 +194,27 @@ function approx(a: number, b: number, eps = 1e-9): boolean {
 {
   const a = createApplianceRow();
   const b = createApplianceRow();
-  assert(a.id !== b.id, 'ids');
+  check(a.id !== b.id, 'ids');
+}
+
+{
+  const example = calculateApplianceWattage(WORKED_EXAMPLE.inputs);
+  nodeAssert.ok(
+    Math.abs(example.monthlyKWh - WORKED_EXAMPLE.outputs.monthlyKWh) < 1e-6,
+  );
+  nodeAssert.ok(
+    Math.abs(
+      example.monthlyEnergyCost - WORKED_EXAMPLE.outputs.monthlyEnergyCost,
+    ) < 1e-6,
+  );
+  nodeAssert.equal(
+    example.totalRunningWatts,
+    WORKED_EXAMPLE.outputs.totalRunningWatts,
+  );
+  nodeAssert.equal(
+    example.highestConsumerName,
+    WORKED_EXAMPLE.outputs.highestConsumerName,
+  );
 }
 
 console.log('appliance-wattage calculation.test.ts: ok');

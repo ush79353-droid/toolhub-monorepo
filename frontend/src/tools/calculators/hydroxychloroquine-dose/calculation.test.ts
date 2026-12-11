@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateHydroxychloroquineDoseInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -96,6 +97,26 @@ assert(doseToMg(0.4, 'g') === 400, 'g → mg');
     dailyDoseText: '0',
   });
   assert(v.errors.dailyDoseText, 'zero dose guarded');
+}
+
+{
+  const example = calculateHydroxychloroquineDose(WORKED_EXAMPLE.inputs);
+  assert(example.weightKg === WORKED_EXAMPLE.outputs.weightKg, 'worked weightKg');
+  assert(example.dailyDoseMg === WORKED_EXAMPLE.outputs.dailyDoseMg, 'worked dailyDoseMg');
+  assert(
+    example.mgPerKgPerDay != null &&
+      Math.abs(example.mgPerKgPerDay - WORKED_EXAMPLE.outputs.mgPerKgPerDay) < 1e-6,
+    'worked mgPerKgPerDay',
+  );
+  assert(
+    example.thresholdMgPerKg === WORKED_EXAMPLE.outputs.thresholdMgPerKg,
+    'worked threshold',
+  );
+  assert(example.band === WORKED_EXAMPLE.outputs.band, 'worked band');
+  assert(
+    example.statusHeadline === WORKED_EXAMPLE.outputs.statusHeadline,
+    'worked headline',
+  );
 }
 
 console.log('hydroxychloroquine-dose calculation.test.ts: ok');

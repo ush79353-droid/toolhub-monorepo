@@ -51,3 +51,17 @@ describe('concrete-cylinder', () => {
     );
   });
 });
+
+import { WORKED_EXAMPLE } from './worked-example';
+
+{
+  const r = calculateConcreteCylinder({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(Math.abs(r.volumeCm3 - WORKED_EXAMPLE.outputs.volumeCm3) < 1e-6);
+  assert.ok(
+    Math.abs(r.volumeWithWasteCm3 - WORKED_EXAMPLE.outputs.volumeWithWasteCm3) <
+      1e-6,
+  );
+  assert.ok(Math.abs(r.weightKg - WORKED_EXAMPLE.outputs.weightKg) < 1e-6);
+  assert.equal(r.bagsNeeded, WORKED_EXAMPLE.outputs.bagsNeeded);
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}

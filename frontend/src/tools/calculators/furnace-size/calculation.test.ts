@@ -4,6 +4,7 @@ import {
   calculateFurnaceSize,
   zoneFromOutdoorTempC,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('furnace-size', () => {
   it('Zone 5 sample factors: 1500 ft² heavy sunny 90%', () => {
@@ -23,5 +24,12 @@ describe('furnace-size', () => {
     assert.equal(zoneFromOutdoorTempC(22), 1);
     assert.equal(zoneFromOutdoorTempC(0), 5);
     assert.equal(zoneFromOutdoorTempC(-30), 9);
+  });
+
+  it('locks WORKED_EXAMPLE to engine output', () => {
+    const example = calculateFurnaceSize({ ...WORKED_EXAMPLE.inputs });
+    assert.ok(Math.abs(example.minCapacityBtuH - WORKED_EXAMPLE.outputs.minCapacityBtuH) < 1e-6);
+    assert.equal(example.maxCapacityBtuH, WORKED_EXAMPLE.outputs.maxCapacityBtuH);
+    assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
   });
 });

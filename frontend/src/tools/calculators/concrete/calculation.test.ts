@@ -197,4 +197,20 @@ function stairs(partial: Partial<StairsInput> = {}): StairsInput {
   assert.equal(createDefaultCylinder().diameter, '2.5');
 }
 
+import { WORKED_EXAMPLE } from './worked-example';
+
+{
+  const r = calculateSlab({
+    ...createDefaultSlab(),
+    ...WORKED_EXAMPLE.inputs,
+  });
+  assert.ok(Math.abs(r.volumeOneM3 - WORKED_EXAMPLE.outputs.volumeOneM3) < 1e-6);
+  assert.equal(r.quantity, WORKED_EXAMPLE.outputs.quantity);
+  assert.ok(Math.abs(r.volumeM3 - WORKED_EXAMPLE.outputs.volumeM3) < 1e-6);
+  assert.ok(Math.abs(r.volumeFt3 - WORKED_EXAMPLE.outputs.volumeFt3) < 1e-6);
+  assert.ok(Math.abs(r.volumeYd3 - WORKED_EXAMPLE.outputs.volumeYd3) < 1e-6);
+  assert.equal(r.volumeL, WORKED_EXAMPLE.outputs.volumeL);
+  assert.equal(r.primaryValue, WORKED_EXAMPLE.outputs.primaryValue);
+}
+
 console.log('concrete calculation.test.ts: ok');

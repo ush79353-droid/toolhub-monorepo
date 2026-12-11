@@ -30,6 +30,7 @@ import {
   switchChildUnitSystem,
   switchParentUnitSystem,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Test 1 — Male mid-parental
 {
@@ -182,6 +183,29 @@ assert.ok(Math.abs(convertHeightToCm(65, 'in') - 165.1) < 1e-9);
   const fi = convertCmToFeetInches(165.1);
   assert.equal(fi.feet, 5);
   assert.ok(Math.abs(fi.inches - 5) < 0.01);
+}
+
+{
+  const example = buildPrediction(
+    WORKED_EXAMPLE.inputs.motherCm,
+    WORKED_EXAMPLE.inputs.fatherCm,
+    WORKED_EXAMPLE.inputs.sex,
+  );
+  assert.ok(
+    Math.abs(example.predictedCm - WORKED_EXAMPLE.outputs.predictedCm) < 1e-6,
+  );
+  assert.equal(example.rangeLowCm, WORKED_EXAMPLE.outputs.rangeLowCm);
+  assert.equal(example.rangeHighCm, WORKED_EXAMPLE.outputs.rangeHighCm);
+  assert.equal(example.feet, WORKED_EXAMPLE.outputs.feet);
+  assert.ok(
+    Math.abs(example.inches - WORKED_EXAMPLE.outputs.inches) < 1e-6,
+  );
+  assert.equal(
+    example.displayImperial,
+    WORKED_EXAMPLE.outputs.displayImperial,
+  );
+  assert.equal(example.displayMetric, WORKED_EXAMPLE.outputs.displayMetric);
+  assert.equal(example.formula, WORKED_EXAMPLE.outputs.formula);
 }
 
 console.log('height calculation.test.ts: ok');

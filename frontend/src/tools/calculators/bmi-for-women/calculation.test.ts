@@ -15,6 +15,7 @@ import {
   createExampleInput,
 } from './types';
 import { validateBmiForWomenInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Fixture: 80 kg / 2 m → BMI 20, Prime 0.80
 {
@@ -83,6 +84,30 @@ import { validateBmiForWomenInput } from './validation';
   });
   assert.equal(v.isValid, false);
   assert.ok(v.errors.age);
+}
+
+{
+  const worked = calculateBmiForWomen({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(worked);
+  assert.equal(worked.bmi, WORKED_EXAMPLE.outputs.bmi);
+  assert.ok(Math.abs(worked.bmiPrime - WORKED_EXAMPLE.outputs.bmiPrime) < 1e-6);
+  assert.equal(worked.formattedBmi, WORKED_EXAMPLE.outputs.formattedBmi);
+  assert.equal(worked.formattedBmiPrime, WORKED_EXAMPLE.outputs.formattedBmiPrime);
+  assert.equal(worked.category?.id, WORKED_EXAMPLE.outputs.categoryId);
+  assert.equal(worked.category?.label, WORKED_EXAMPLE.outputs.categoryLabel);
+  assert.ok(
+    Math.abs((worked.healthyWeightMinKg ?? NaN) - WORKED_EXAMPLE.outputs.healthyWeightMinKg) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs((worked.healthyWeightMaxKg ?? NaN) - WORKED_EXAMPLE.outputs.healthyWeightMaxKg) <
+      1e-6,
+  );
+  assert.equal(
+    worked.formattedHealthyWeightRange,
+    WORKED_EXAMPLE.outputs.formattedHealthyWeightRange,
+  );
+  assert.equal(worked.ageInterpretation, WORKED_EXAMPLE.outputs.ageInterpretation);
 }
 
 console.log('bmi-for-women calculation.test.ts: ok');

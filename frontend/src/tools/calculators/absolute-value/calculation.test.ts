@@ -7,6 +7,8 @@ import {
   parseNumber,
 } from './calculation';
 import { evaluateAbsoluteValue } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
+
 
 describe('parseNumber', () => {
   it('parses and rejects invalid', () => {
@@ -74,3 +76,12 @@ describe('validation', () => {
     assert.equal(e.result?.abs, 25);
   });
 });
+
+{
+  const r = buildAbsoluteValueResult(WORKED_EXAMPLE.inputs.x);
+  assert.ok(r);
+  assert.equal(r!.abs, WORKED_EXAMPLE.outputs.abs);
+  assert.equal(r!.signKind, WORKED_EXAMPLE.outputs.signKind);
+  assert.equal(r!.formattedX, WORKED_EXAMPLE.outputs.formattedX);
+  assert.equal(r!.formattedAbs, WORKED_EXAMPLE.outputs.formattedAbs);
+}

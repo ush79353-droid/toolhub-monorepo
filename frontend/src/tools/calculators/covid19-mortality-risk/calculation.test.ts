@@ -5,6 +5,7 @@ import {
   calculateCovid19MortalityRisk,
 } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Blank age → note, no age CFR
 {
@@ -51,6 +52,17 @@ import { createDefaultInput } from './types';
   assert.equal(r.sexCfrPercent, 2.8);
   assert.ok(r.comorbidityBars.some((b) => b.label.includes('Cardiovascular') && b.highlight));
   assert.doesNotMatch(JSON.stringify(r), /combined personal risk/i);
+}
+
+{
+  const r = calculateCovid19MortalityRisk({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(r.ageBandLabel, WORKED_EXAMPLE.outputs.ageBandLabel);
+  assert.ok(
+    Math.abs(r.ageCfrPercent! - WORKED_EXAMPLE.outputs.ageCfrPercent) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(r.sexCfrPercent! - WORKED_EXAMPLE.outputs.sexCfrPercent) < 1e-6,
+  );
 }
 
 console.log('covid19-mortality-risk calculation.test.ts: ok');

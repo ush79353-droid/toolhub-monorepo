@@ -4,10 +4,12 @@ import {
   barToAtm,
   calculateBarToAtm,
   convertPressure,
+  formatPressure,
   shareResultText,
 } from './calculation';
 import { BAR_PER_ATM, PA_PER_ATM, PA_PER_BAR } from './types';
 import { parseOptionalNumber, validateBarToAtm } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -43,5 +45,16 @@ assertClose(convertPressure(1, PA_PER_BAR, PA_PER_ATM), barToAtm(1), 12);
 assert.equal(parseOptionalNumber(''), null);
 assert.ok(!validateBarToAtm({ source: 'bar', bar: -1, atm: null }).isValid);
 assert.ok(validateBarToAtm({ source: 'bar', bar: 0, atm: null }).isValid);
+
+{
+  const example = calculateBarToAtm({
+    source: WORKED_EXAMPLE.inputs.source,
+    bar: WORKED_EXAMPLE.inputs.bar,
+    atm: WORKED_EXAMPLE.inputs.atm,
+  });
+  assert.equal(example.bar, WORKED_EXAMPLE.outputs.bar);
+  assert.ok(Math.abs(example.atm - WORKED_EXAMPLE.outputs.atm) < 1e-6);
+  assert.equal(formatPressure(example.atm), WORKED_EXAMPLE.outputs.display);
+}
 
 console.log('bar-to-atm calculation.test.ts: ok');

@@ -13,6 +13,7 @@ import {
   NEWTON_METERS_PER_INCH_POUND,
 } from './types';
 import { validateInchPoundsToFootPounds } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-12): void {
   assert.ok(
@@ -101,6 +102,12 @@ assert.equal(formatTorque(0), '0');
   assert.match(summary, /Inch-pounds: 120 in·lbf/);
   assert.match(summary, /Foot-pounds: 10 ft·lbf/);
   assert.equal(formatResultSummary('Title', null, null, ''), '');
+}
+
+{
+  const actual = calculateInchPoundsToFootPounds(WORKED_EXAMPLE.inputs);
+  assert.equal(actual.inlbf, WORKED_EXAMPLE.outputs.inlbf);
+  assert.equal(actual.ftlbf, WORKED_EXAMPLE.outputs.ftlbf);
 }
 
 console.log('inch-pounds-to-foot-pounds calculation.test.ts: ok');

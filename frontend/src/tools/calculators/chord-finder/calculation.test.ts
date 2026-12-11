@@ -9,6 +9,7 @@ import {
   type RootNoteId,
 } from './types';
 import { evaluateChordFinder } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function inputFrom(
   notes: NoteSlotValue[],
@@ -170,3 +171,27 @@ describe('Validation', () => {
     assert.equal(sharp.primary?.chordName, 'C♯ Major');
   });
 });
+
+{
+  const result = identifyChords(WORKED_EXAMPLE.inputs);
+  assert.equal(result.distinctCount, WORKED_EXAMPLE.outputs.distinctCount);
+  assert.deepEqual(result.inputLabels, [...WORKED_EXAMPLE.outputs.inputLabels]);
+  assert.equal(result.duplicateWarning, WORKED_EXAMPLE.outputs.duplicateWarning);
+  assert.ok(result.primary);
+  assert.equal(result.primary.chordName, WORKED_EXAMPLE.outputs.primary.chordName);
+  assert.equal(result.primary.rootId, WORKED_EXAMPLE.outputs.primary.rootId);
+  assert.equal(result.primary.rootLabel, WORKED_EXAMPLE.outputs.primary.rootLabel);
+  assert.equal(result.primary.quality, WORKED_EXAMPLE.outputs.primary.quality);
+  assert.equal(result.primary.typeLabel, WORKED_EXAMPLE.outputs.primary.typeLabel);
+  assert.equal(result.primary.formula, WORKED_EXAMPLE.outputs.primary.formula);
+  assert.deepEqual(result.primary.notesSpelled, [
+    ...WORKED_EXAMPLE.outputs.primary.notesSpelled,
+  ]);
+  assert.equal(result.primary.notesJoined, WORKED_EXAMPLE.outputs.primary.notesJoined);
+  assert.equal(result.primary.inversion, WORKED_EXAMPLE.outputs.primary.inversion);
+  assert.equal(result.primary.matchKind, WORKED_EXAMPLE.outputs.primary.matchKind);
+  assert.deepEqual(result.primary.missingDegrees, [
+    ...WORKED_EXAMPLE.outputs.primary.missingDegrees,
+  ]);
+  assert.ok(Math.abs(result.primary.score - WORKED_EXAMPLE.outputs.primary.score) < 1e-6);
+}

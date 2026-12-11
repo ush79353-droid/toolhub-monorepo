@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import { calculateBlendedRate } from './calculation';
 import { createDefaultInput, createEntryId } from './types';
 import { validateBlendedRateInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null | undefined, expected: number, eps = 1e-6) {
   assert.ok(actual != null, `expected ~${expected}, got ${actual}`);
@@ -141,3 +142,23 @@ describe('validateBlendedRateInput', () => {
     );
   });
 });
+
+{
+  const example = calculateBlendedRate([...WORKED_EXAMPLE.inputs.entries]);
+  assert.ok(example);
+  assert.equal(example.totalBalance, WORKED_EXAMPLE.outputs.totalBalance);
+  assert.ok(Math.abs(example.blendedRate - WORKED_EXAMPLE.outputs.blendedRate) < 1e-6);
+  assert.ok(
+    Math.abs(example.totalAnnualInterest - WORKED_EXAMPLE.outputs.totalAnnualInterest) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.estimatedMonthlyInterest - WORKED_EXAMPLE.outputs.estimatedMonthlyInterest,
+    ) < 1e-6,
+  );
+  assert.equal(example.includedLoans, WORKED_EXAMPLE.outputs.includedLoans);
+  assert.equal(example.minimumRate, WORKED_EXAMPLE.outputs.minimumRate);
+  assert.equal(example.maximumRate, WORKED_EXAMPLE.outputs.maximumRate);
+}
+
+console.log('blended-rate/calculation.test.ts: ok');

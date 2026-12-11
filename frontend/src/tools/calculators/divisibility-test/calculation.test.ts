@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { evaluateDivisibility } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('parseInteger / parseDivisor', () => {
   it('accepts integers and rejects decimals', () => {
@@ -145,5 +146,23 @@ describe('negatives, zero, large, multiple', () => {
   it('rejects decimal input', () => {
     const e = evaluateDivisibility({ ...createDefaultInput(), n: '12.5' });
     assert.ok(e.errors.n);
+  });
+});
+
+describe('worked example lock', () => {
+  it('matches WORKED_EXAMPLE literals', () => {
+    const p = parseInteger(WORKED_EXAMPLE.inputs.n);
+    assert.equal(p.ok, true);
+    if (!p.ok) return;
+    const row = buildDivisorCheck(
+      p.value,
+      p.display,
+      p.absoluteDigits,
+      WORKED_EXAMPLE.inputs.divisor,
+    );
+    assert.equal(row.divisible, WORKED_EXAMPLE.outputs.divisible);
+    assert.equal(row.remainder, WORKED_EXAMPLE.outputs.remainder);
+    assert.equal(row.quotient, WORKED_EXAMPLE.outputs.quotient);
+    assert.equal(row.ruleLabel, WORKED_EXAMPLE.outputs.ruleLabel);
   });
 });

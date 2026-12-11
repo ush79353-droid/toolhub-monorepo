@@ -1,6 +1,7 @@
 /**
  * Run: cd frontend && npx tsx src/tools/calculators/body-frame-size/calculation.test.ts
  */
+import nodeAssert from 'node:assert/strict';
 import {
   bodyFrameIndex,
   calculateBodyFrameSize,
@@ -10,6 +11,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateBodyFrameSizeInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -71,6 +73,13 @@ function assert(cond: unknown, msg: string): asserts cond {
     wristUnit: 'cm',
   });
   assert(v.errors.wristText != null, 'zero wrist');
+}
+
+{
+  const worked = calculateBodyFrameSize({ ...WORKED_EXAMPLE.inputs });
+  nodeAssert.ok(Math.abs((worked.index ?? NaN) - WORKED_EXAMPLE.outputs.index) < 1e-6);
+  nodeAssert.equal(worked.category, WORKED_EXAMPLE.outputs.category);
+  nodeAssert.equal(worked.formattedIndex, WORKED_EXAMPLE.outputs.formattedIndex);
 }
 
 console.log('body-frame-size calculation.test.ts: ok');

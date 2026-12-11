@@ -7,6 +7,7 @@ import {
   convertTimeAmount,
   SECONDS_PER_UNIT,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(SECONDS_PER_UNIT.minutes, 60);
 assert.equal(SECONDS_PER_UNIT.hours, 3600);
@@ -103,5 +104,14 @@ const zeroOk = calculateBillableHours({
 });
 assert.ok(zeroOk);
 assert.equal(zeroOk.value, 0);
+
+{
+  const example = calculateBillableHours({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example.value, WORKED_EXAMPLE.outputs.value);
+  assert.equal(example.solvedField, WORKED_EXAMPLE.outputs.solvedField);
+  assert.equal(example.rate, WORKED_EXAMPLE.outputs.rate);
+  assert.equal(example.time, WORKED_EXAMPLE.outputs.time);
+}
 
 console.log('billable-hours calculation.test.ts: all assertions passed');

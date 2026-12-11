@@ -8,6 +8,7 @@ import {
   recursiveIdentityHolds,
 } from './calculation';
 import { evaluateFactorial } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('parseNonNegInt', () => {
   it('accepts 0–n and rejects bad input', () => {
@@ -83,5 +84,15 @@ describe('build / evaluate', () => {
 
   it('incomplete empty', () => {
     assert.equal(evaluateFactorial({ n: '' }).incomplete, true);
+  });
+});
+
+describe('worked example', () => {
+  it('locks WORKED_EXAMPLE to engine output', () => {
+    const r = buildFactorialResult(WORKED_EXAMPLE.inputs.n);
+    assert.equal(r.value, WORKED_EXAMPLE.outputs.value);
+    assert.equal(r.notation, WORKED_EXAMPLE.outputs.notation);
+    assert.equal(r.expansion, WORKED_EXAMPLE.outputs.expansion);
+    assert.equal(r.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
   });
 });

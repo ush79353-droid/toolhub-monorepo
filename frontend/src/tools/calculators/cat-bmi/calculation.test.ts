@@ -5,6 +5,7 @@ import {
   calculateFbmiFromCm,
   categorizeFbmi,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('cat-bmi', () => {
   it('Omni example: 14 in rib + 2 in leg → FBMI ≈ 44.4 (obese)', () => {
@@ -47,3 +48,11 @@ describe('cat-bmi', () => {
     assert.throws(() => calculateFbmiFromCm(0, 10));
   });
 });
+
+{
+  const r = calculateCatBmi(WORKED_EXAMPLE.inputs);
+  assert.ok(Math.abs(r.fbmi - WORKED_EXAMPLE.outputs.fbmi) < 1e-6);
+  assert.equal(r.category, WORKED_EXAMPLE.outputs.category);
+  assert.equal(r.categoryLabel, WORKED_EXAMPLE.outputs.categoryLabel);
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}

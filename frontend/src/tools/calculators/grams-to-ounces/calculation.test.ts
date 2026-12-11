@@ -11,6 +11,7 @@ import {
   GRAMS_PER_POUND,
 } from './types';
 import { validateGramsToOunces } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-12): void {
   assert.ok(
@@ -66,6 +67,12 @@ function assertClose(actual: number, expected: number, eps = 1e-12): void {
 {
   assert.equal(formatMass(0), '0');
   assert.equal(formatMass(28.349523125), '28.349523125');
+}
+
+{
+  const example = calculateGramsToOunces(WORKED_EXAMPLE.inputs);
+  assert.equal(example.g, WORKED_EXAMPLE.outputs.g);
+  assert.ok(Math.abs(example.oz - WORKED_EXAMPLE.outputs.oz) < 1e-6);
 }
 
 console.log('grams-to-ounces calculation.test.ts: ok');

@@ -14,6 +14,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateDrugHalfLifeInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -150,4 +151,17 @@ function approx(a: number, b: number, eps = 1e-9): boolean {
   );
 }
 
+// Worked example locked to WORKED_EXAMPLE literals
+{
+  const r = calculateDrugHalfLife(WORKED_EXAMPLE.inputs);
+  assert(r.cycles.length === 6, 'worked example cycle count');
+  assert(r.cycles[0].remainingDosage === WORKED_EXAMPLE.outputs.cycle0Remaining, 'worked cycle 0');
+  assert(approx(r.cycles[1].remainingDosage, WORKED_EXAMPLE.outputs.cycle1Remaining), 'worked cycle 1');
+  assert(approx(r.cycles[2].remainingDosage, WORKED_EXAMPLE.outputs.cycle2Remaining), 'worked cycle 2');
+  assert(approx(r.cycles[2].concentrationFraction, WORKED_EXAMPLE.outputs.cycle2Fraction), 'worked cycle 2 fraction');
+  assert(r.cycles[2].elapsedTime === WORKED_EXAMPLE.outputs.cycle2Elapsed, 'worked cycle 2 elapsed');
+  assert(approx(r.cycles[5].remainingDosage, WORKED_EXAMPLE.outputs.cycle5Remaining), 'worked cycle 5');
+}
+
 console.log('drug-half-life calculation.test.ts: ok');
+

@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateClockDuration } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('clock-duration', () => {
   it('12 AM / 12 PM / 1 PM / 11 PM conversion', () => {
@@ -137,3 +138,20 @@ describe('clock-duration', () => {
     assert.ok(errors.startMinute);
   });
 });
+
+{
+  const result = calculateClockDurationResult(
+    WORKED_EXAMPLE.inputs.format,
+    WORKED_EXAMPLE.inputs.start,
+    WORKED_EXAMPLE.inputs.end,
+  );
+  assert.equal(result.totalSeconds, WORKED_EXAMPLE.outputs.totalSeconds);
+  assert.equal(result.hours, WORKED_EXAMPLE.outputs.hours);
+  assert.equal(result.minutes, WORKED_EXAMPLE.outputs.minutes);
+  assert.equal(result.seconds, WORKED_EXAMPLE.outputs.seconds);
+  assert.equal(result.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+  assert.equal(result.startLabel, WORKED_EXAMPLE.outputs.startLabel);
+  assert.equal(result.endLabel, WORKED_EXAMPLE.outputs.endLabel);
+  assert.equal(result.formatLabel, WORKED_EXAMPLE.outputs.formatLabel);
+  assert.equal(result.overnight, WORKED_EXAMPLE.outputs.overnight);
+}

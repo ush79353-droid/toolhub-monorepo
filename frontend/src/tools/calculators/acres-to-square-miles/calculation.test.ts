@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { ACRES_PER_SQUARE_MILE, DEFAULT_ACRES_TO_SQUARE_MILES_INPUT } from './types';
 import { validateAcresToSquareMiles } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(ACRES_PER_SQUARE_MILE, 640);
 assert.equal(acresToSquareMiles(640), 1);
@@ -70,6 +71,17 @@ assert.equal(acresToSquareMiles(1000), 1.5625);
   assert.match(neg.errors.acres ?? '', /negative/i);
   const bad = validateAcresToSquareMiles({ source: 'squareMiles', acres: null, squareMiles: Number.NaN });
   assert.equal(bad.isValid, false);
+}
+
+{
+  const result = calculateAcresToSquareMiles({
+    source: WORKED_EXAMPLE.inputs.source,
+    acres: WORKED_EXAMPLE.inputs.acres,
+    squareMiles: WORKED_EXAMPLE.inputs.squareMiles,
+  });
+  assert.equal(result.acres, WORKED_EXAMPLE.outputs.acres);
+  assert.ok(Math.abs(result.squareMiles - WORKED_EXAMPLE.outputs.squareMiles) < 1e-6);
+  assert.equal(result.explanation, WORKED_EXAMPLE.outputs.explanation);
 }
 
 console.log('acres-to-square-miles calculation.test.ts: ok');

@@ -122,3 +122,22 @@ describe('validateGoodwillInput', () => {
     assert.equal(result, null);
   });
 });
+
+import { WORKED_EXAMPLE } from './worked-example';
+
+{
+  const net = calculateNetIdentifiableAssets(
+    WORKED_EXAMPLE.inputs.fairValueOfAssets,
+    WORKED_EXAMPLE.inputs.fairValueOfLiabilities,
+  );
+  assert.equal(net, WORKED_EXAMPLE.outputs.netIdentifiableAssets);
+  const residual = calculateAcquisitionResidual(
+    WORKED_EXAMPLE.inputs.purchasePrice,
+    net!,
+  );
+  assert.equal(residual, WORKED_EXAMPLE.outputs.residual);
+  assert.equal(
+    calculateGoodwill(residual!),
+    WORKED_EXAMPLE.outputs.goodwill,
+  );
+}

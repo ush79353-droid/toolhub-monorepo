@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateEdpi } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('eDPI math', () => {
   it('TEST 1 — 800 × 0.5 → 400 (custom/decimal)', () => {
@@ -121,3 +122,17 @@ describe('generateEdpiResult', () => {
     assert.equal(r.displayEdpi, '400 eDPI');
   });
 });
+
+{
+  const r = generateEdpiResult({
+    game: WORKED_EXAMPLE.inputs.game,
+    dpi: WORKED_EXAMPLE.inputs.dpi,
+    sensitivity: WORKED_EXAMPLE.inputs.sensitivity,
+  });
+  assert.ok(Math.abs(r.edpi - WORKED_EXAMPLE.outputs.edpi) < 1e-6);
+  assert.equal(r.displayEdpi, WORKED_EXAMPLE.outputs.displayEdpi);
+  assert.equal(r.displayDpi, WORKED_EXAMPLE.outputs.displayDpi);
+  assert.equal(r.displaySensitivity, WORKED_EXAMPLE.outputs.displaySensitivity);
+}
+
+console.log('edpi calculation.test.ts: ok');

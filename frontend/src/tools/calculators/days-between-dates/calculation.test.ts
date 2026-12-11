@@ -7,6 +7,7 @@ import {
   isValidDate,
 } from './calculation';
 import { evaluateDaysBetweenDates } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('days-between-dates calculation', () => {
   it('Jul 4 → Jul 26 exclusive 22 / inclusive 23', () => {
@@ -125,5 +126,28 @@ describe('days-between-dates calculation', () => {
       unit: 'days',
     });
     assert.equal(ok.result?.signedDays, 23);
+  });
+
+  it('worked example matches engine', () => {
+    const worked = calculateDaysBetweenDates(
+      WORKED_EXAMPLE.inputs.fromIso,
+      WORKED_EXAMPLE.inputs.toIso,
+      WORKED_EXAMPLE.inputs.includeEndDate,
+      WORKED_EXAMPLE.inputs.unit
+    );
+    assert.equal(worked.signedDays, WORKED_EXAMPLE.outputs.signedDays);
+    assert.equal(worked.absoluteDays, WORKED_EXAMPLE.outputs.absoluteDays);
+    assert.equal(
+      worked.exclusiveSignedDays,
+      WORKED_EXAMPLE.outputs.exclusiveSignedDays
+    );
+    assert.equal(worked.direction, WORKED_EXAMPLE.outputs.direction);
+    assert.equal(worked.convertedValue, WORKED_EXAMPLE.outputs.convertedValue);
+    assert.equal(worked.completedWeeks, WORKED_EXAMPLE.outputs.completedWeeks);
+    assert.equal(worked.remainingDays, WORKED_EXAMPLE.outputs.remainingDays);
+    assert.equal(worked.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+    assert.equal(worked.fromLabel, WORKED_EXAMPLE.outputs.fromLabel);
+    assert.equal(worked.toLabel, WORKED_EXAMPLE.outputs.toLabel);
+    assert.equal(worked.countingLabel, WORKED_EXAMPLE.outputs.countingLabel);
   });
 });

@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateAgeInSeconds } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('age-in-seconds', () => {
   it('one day = 86400 seconds', () => {
@@ -83,5 +84,29 @@ describe('age-in-seconds', () => {
     assert.deepEqual(errors, {});
     assert.equal(result!.totalSeconds, 789_004_800);
     assert.ok(Number.isFinite(result!.totalMilliseconds));
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const r = calculateAgeInSeconds(
+      WORKED_EXAMPLE.inputs.dateOfBirth,
+      WORKED_EXAMPLE.inputs.currentDate
+    );
+    assert.equal(r.totalDays, WORKED_EXAMPLE.outputs.totalDays);
+    assert.equal(r.totalSeconds, WORKED_EXAMPLE.outputs.totalSeconds);
+    assert.equal(r.totalMilliseconds, WORKED_EXAMPLE.outputs.totalMilliseconds);
+    assert.equal(r.totalMinutes, WORKED_EXAMPLE.outputs.totalMinutes);
+    assert.equal(r.totalHours, WORKED_EXAMPLE.outputs.totalHours);
+    assert.equal(r.totalWeeks, WORKED_EXAMPLE.outputs.totalWeeks);
+    assert.equal(r.weekRemainderDays, WORKED_EXAMPLE.outputs.weekRemainderDays);
+    assert.ok(Math.abs(r.approxMonths - WORKED_EXAMPLE.outputs.approxMonths) < 1e-6);
+    assert.ok(Math.abs(r.approxYears - WORKED_EXAMPLE.outputs.approxYears) < 1e-6);
+    assert.equal(r.completedYears, WORKED_EXAMPLE.outputs.completedYears);
+    assert.equal(r.remainingMonths, WORKED_EXAMPLE.outputs.remainingMonths);
+    assert.equal(r.remainingDays, WORKED_EXAMPLE.outputs.remainingDays);
+    assert.equal(r.totalMonths, WORKED_EXAMPLE.outputs.totalMonths);
+    assert.equal(r.birthDateLabel, WORKED_EXAMPLE.outputs.birthDateLabel);
+    assert.equal(r.currentDateLabel, WORKED_EXAMPLE.outputs.currentDateLabel);
+    assert.equal(r.exactAgeLabel, WORKED_EXAMPLE.outputs.exactAgeLabel);
+    assert.equal(r.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
   });
 });

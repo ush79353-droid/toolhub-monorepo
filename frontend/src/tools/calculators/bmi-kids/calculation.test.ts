@@ -1,3 +1,4 @@
+import nodeAssert from 'node:assert/strict';
 import {
   bmiLmsZScore,
   calculateBmi,
@@ -10,6 +11,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
 import { validateBmiKidsInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -100,5 +102,24 @@ assert(classifyCdcPercentile(84.9).id === 'healthy_weight', 'hw84');
 assert(classifyCdcPercentile(85).id === 'overweight', 'ow');
 assert(classifyCdcPercentile(94.9).id === 'overweight', 'ow94');
 assert(classifyCdcPercentile(95).id === 'obesity', 'ob');
+
+{
+  const worked = calculateBmiKids({ ...WORKED_EXAMPLE.inputs });
+  nodeAssert.ok(worked);
+  nodeAssert.ok(Math.abs(worked.bmi - WORKED_EXAMPLE.outputs.bmi) < 1e-6);
+  nodeAssert.ok(Math.abs(worked.bmiPrime - WORKED_EXAMPLE.outputs.bmiPrime) < 1e-6);
+  nodeAssert.equal(worked.formattedBmi, WORKED_EXAMPLE.outputs.formattedBmi);
+  nodeAssert.equal(worked.formattedBmiPrime, WORKED_EXAMPLE.outputs.formattedBmiPrime);
+  nodeAssert.ok(
+    Math.abs((worked.zScore ?? NaN) - WORKED_EXAMPLE.outputs.zScore) < 1e-6,
+  );
+  nodeAssert.ok(
+    Math.abs((worked.percentile ?? NaN) - WORKED_EXAMPLE.outputs.percentile) < 1e-6,
+  );
+  nodeAssert.equal(worked.formattedPercentile, WORKED_EXAMPLE.outputs.formattedPercentile);
+  nodeAssert.equal(worked.category?.id, WORKED_EXAMPLE.outputs.categoryId);
+  nodeAssert.equal(worked.category?.label, WORKED_EXAMPLE.outputs.categoryLabel);
+  nodeAssert.equal(worked.healthStatus, WORKED_EXAMPLE.outputs.healthStatus);
+}
 
 console.log('bmi-kids calculation.test.ts: ok');

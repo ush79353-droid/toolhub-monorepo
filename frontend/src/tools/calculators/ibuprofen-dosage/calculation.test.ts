@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { calculateIbuprofenDosage, toKgAndLb } from './calculation';
 import { LB_PER_KG, findWeightBand } from './labels';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Screenshot example 1: 9.6 kg → Infants’ 18–23 lb → 1.875 mL
 {
@@ -78,6 +79,17 @@ import { LB_PER_KG, findWeightBand } from './labels';
   });
   assert.equal(justUnder.doseMl, 1.875);
   assert.equal(justUnder.productId, 'infants_drops');
+}
+
+{
+  const example = calculateIbuprofenDosage(WORKED_EXAMPLE.inputs);
+  assert.equal(example.status, WORKED_EXAMPLE.outputs.status);
+  assert.ok(Math.abs(example.weightKg! - WORKED_EXAMPLE.outputs.weightKg) < 1e-6);
+  assert.ok(Math.abs(example.weightLb! - WORKED_EXAMPLE.outputs.weightLb) < 1e-6);
+  assert.equal(example.productId, WORKED_EXAMPLE.outputs.productId);
+  assert.equal(example.doseMl, WORKED_EXAMPLE.outputs.doseMl);
+  assert.equal(example.doseMg, WORKED_EXAMPLE.outputs.doseMg);
+  assert.equal(example.doseLine, WORKED_EXAMPLE.outputs.doseLine);
 }
 
 console.log('ibuprofen-dosage calculation.test.ts: ok');

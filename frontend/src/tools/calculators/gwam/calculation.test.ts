@@ -20,6 +20,7 @@ import {
   evaluateGwam,
   validateGwamInputs,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(a: number, b: number, eps = 1e-9): void {
   assert.ok(Math.abs(a - b) <= eps, `${a} ≉ ${b}`);
@@ -143,5 +144,17 @@ nearly(wordsPerSecond(200, 90), 200 / 90);
 
 // Accuracy N/A at zero words
 assert.equal(wordLevelAccuracy(0, 0), null);
+
+{
+  const minutes = toMinutes(
+    WORKED_EXAMPLE.inputs.timeValue,
+    WORKED_EXAMPLE.inputs.timeUnit,
+  );
+  assert.ok(
+    Math.abs(minutes - WORKED_EXAMPLE.outputs.typingTimeMinutes) < 1e-6,
+  );
+  const gwam = calculateGWAM(WORKED_EXAMPLE.inputs.totalWords, minutes);
+  assert.ok(Math.abs(gwam - WORKED_EXAMPLE.outputs.gwam) < 1e-6);
+}
 
 console.log('gwam calculation.test.ts: ok');

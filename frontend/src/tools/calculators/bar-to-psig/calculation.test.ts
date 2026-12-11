@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {
   absoluteBarToPsig,
   calculateBarToPsig,
+  formatPressure,
   gaugeBarToPsig,
   psigToAbsoluteBar,
   psigToGaugeBar,
@@ -9,6 +10,7 @@ import {
 } from './calculation';
 import { PSI_PER_BAR, STANDARD_ATMOSPHERIC_BAR } from './types';
 import { parseOptionalNumber, validateBarToPsig } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -76,5 +78,18 @@ assert.ok(
     atmosphericBar: STANDARD_ATMOSPHERIC_BAR,
   }).isValid,
 );
+
+{
+  const example = calculateBarToPsig({
+    source: WORKED_EXAMPLE.inputs.source,
+    bar: WORKED_EXAMPLE.inputs.bar,
+    psig: WORKED_EXAMPLE.inputs.psig,
+    reference: WORKED_EXAMPLE.inputs.reference,
+    atmosphericBar: WORKED_EXAMPLE.inputs.atmosphericBar,
+  });
+  assert.equal(example.bar, WORKED_EXAMPLE.outputs.bar);
+  assert.ok(Math.abs(example.psig - WORKED_EXAMPLE.outputs.psig) < 1e-6);
+  assert.equal(formatPressure(example.psig), WORKED_EXAMPLE.outputs.display);
+}
 
 console.log('bar-to-psig calculation.test.ts: ok');

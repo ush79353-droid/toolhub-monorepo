@@ -5,6 +5,7 @@ import {
   classifyDogQolTotal,
 } from './calculation';
 import type { DogQualityOfLifeInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const all = (v: 0 | 1 | 2): DogQualityOfLifeInput => ({
   mobility: v,
@@ -35,3 +36,9 @@ describe('dog-quality-of-life', () => {
     assert.equal(classifyDogQolTotal(9).band, 'good');
   });
 });
+
+const example = calculateDogQualityOfLife(WORKED_EXAMPLE.inputs);
+assert.equal(example.total, WORKED_EXAMPLE.outputs.total);
+assert.equal(example.band, WORKED_EXAMPLE.outputs.band);
+assert.equal(example.bandLabel, WORKED_EXAMPLE.outputs.bandLabel);
+assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);

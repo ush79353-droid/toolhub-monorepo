@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateCanadaGstQst } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number) {
   assert.ok(
@@ -75,6 +76,16 @@ function approx(actual: number, expected: number) {
     calculateCanadaGstQst({ province: 'AB', amountBeforeTax: -1 }),
     null
   );
+}
+
+{
+  const result = calculateCanadaGstQst(WORKED_EXAMPLE.inputs);
+  assert.ok(result);
+  assert.equal(result.provinceName, WORKED_EXAMPLE.outputs.provinceName);
+  assert.equal(result.totalTax, WORKED_EXAMPLE.outputs.totalTax);
+  assert.equal(result.amountAfterTax, WORKED_EXAMPLE.outputs.amountAfterTax);
+  assert.equal(result.lines[0]!.amount, WORKED_EXAMPLE.outputs.gstAmount);
+  assert.equal(result.lines[0]!.rate, WORKED_EXAMPLE.outputs.gstRate);
 }
 
 console.log('canada-gst-qst calculation.test.ts: all assertions passed');

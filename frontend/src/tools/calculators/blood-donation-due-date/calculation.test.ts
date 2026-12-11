@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateBloodDonationDueDateInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Screenshot fixture: male · 12 weeks · 2026-11-21 → 2027-02-13
 assert.equal(periodToDays(12, 'weeks'), 84);
@@ -54,5 +55,25 @@ const badDate = validateBloodDonationDueDateInput({
   lastDonationDate: '2026-02-31',
 });
 assert.equal(badDate.isValid, false);
+
+{
+  const worked = calculateBloodDonationDueDate({
+    sexMode: WORKED_EXAMPLE.inputs.sexMode,
+    periodValue: WORKED_EXAMPLE.inputs.periodValue,
+    periodUnit: WORKED_EXAMPLE.inputs.periodUnit,
+    lastDonationDate: WORKED_EXAMPLE.inputs.lastDonationDate,
+  });
+  assert.ok(worked);
+  assert.equal(worked!.periodValue, WORKED_EXAMPLE.outputs.periodValue);
+  assert.equal(
+    worked!.periodDaysEquivalent,
+    WORKED_EXAMPLE.outputs.periodDaysEquivalent,
+  );
+  assert.equal(worked!.nextDonationIso, WORKED_EXAMPLE.outputs.nextDonationIso);
+  assert.equal(
+    worked!.formattedNextDonation,
+    WORKED_EXAMPLE.outputs.formattedNextDonation,
+  );
+}
 
 console.log('blood-donation-due-date calculation.test.ts: ok');

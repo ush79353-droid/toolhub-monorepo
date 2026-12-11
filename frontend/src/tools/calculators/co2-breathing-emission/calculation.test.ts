@@ -5,6 +5,7 @@ import {
   wellMixedConcentration,
 } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateCo2BreathingEmission', () => {
   it('well-mixed long stay asymptotes to E·N/(ACH·V) + residual init term', () => {
@@ -40,5 +41,40 @@ describe('calculateCo2BreathingEmission', () => {
         lengthM: '0',
       }),
     );
+  });
+
+  it('worked example matches engine', () => {
+    const worked = calculateCo2BreathingEmission(WORKED_EXAMPLE.inputs);
+    assert.equal(worked.floorAreaM2, WORKED_EXAMPLE.outputs.floorAreaM2);
+    assert.equal(worked.volumeM3, WORKED_EXAMPLE.outputs.volumeM3);
+    assert.equal(worked.ach, WORKED_EXAMPLE.outputs.ach);
+    assert.equal(worked.maxRecommendedPeople, WORKED_EXAMPLE.outputs.maxRecommendedPeople);
+    assert.equal(worked.crowded, WORKED_EXAMPLE.outputs.crowded);
+    assert.ok(
+      Math.abs(
+        worked.concentrationMinFraction - WORKED_EXAMPLE.outputs.concentrationMinFraction,
+      ) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(
+        worked.concentrationMaxFraction - WORKED_EXAMPLE.outputs.concentrationMaxFraction,
+      ) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(
+        worked.concentrationMinPercent - WORKED_EXAMPLE.outputs.concentrationMinPercent,
+      ) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(
+        worked.concentrationMaxPercent - WORKED_EXAMPLE.outputs.concentrationMaxPercent,
+      ) < 1e-6,
+    );
+    assert.equal(worked.concentrationMinPpm, WORKED_EXAMPLE.outputs.concentrationMinPpm);
+    assert.equal(worked.concentrationMaxPpm, WORKED_EXAMPLE.outputs.concentrationMaxPpm);
+    assert.equal(worked.abovePel5000, WORKED_EXAMPLE.outputs.abovePel5000);
+    assert.equal(worked.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+    assert.equal(worked.sourceNote, WORKED_EXAMPLE.outputs.sourceNote);
+    assert.equal(worked.disclaimer, WORKED_EXAMPLE.outputs.disclaimer);
   });
 });

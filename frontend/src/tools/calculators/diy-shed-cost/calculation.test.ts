@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateDiyShedCost } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('diy-shed-cost', () => {
   it('matches Omni slanted sample areas', () => {
@@ -39,5 +40,26 @@ describe('diy-shed-cost', () => {
     // Aw = 2(3+2)*2 + 0 = 20
     assert.equal(r.wallAreaM2, 20);
     assert.equal(r.floorAreaM2, 6);
+  });
+});
+
+describe('worked example lock', () => {
+  it('matches WORKED_EXAMPLE literals', () => {
+    const r = calculateDiyShedCost({ ...WORKED_EXAMPLE.inputs });
+    assert.ok(Math.abs(r.rafterSpanM - WORKED_EXAMPLE.outputs.rafterSpanM) < 1e-6);
+    assert.equal(r.floorAreaM2, WORKED_EXAMPLE.outputs.floorAreaM2);
+    assert.equal(r.wallAreaM2, WORKED_EXAMPLE.outputs.wallAreaM2);
+    assert.ok(Math.abs(r.roofAreaM2 - WORKED_EXAMPLE.outputs.roofAreaM2) < 1e-6);
+    assert.equal(r.costFloor, WORKED_EXAMPLE.outputs.costFloor);
+    assert.equal(r.costWall, WORKED_EXAMPLE.outputs.costWall);
+    assert.ok(
+      r.costRoof != null &&
+        Math.abs(r.costRoof - WORKED_EXAMPLE.outputs.costRoof) < 1e-6,
+    );
+    assert.ok(
+      r.totalCost != null &&
+        Math.abs(r.totalCost - WORKED_EXAMPLE.outputs.totalCost) < 1e-6,
+    );
+    assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
   });
 });

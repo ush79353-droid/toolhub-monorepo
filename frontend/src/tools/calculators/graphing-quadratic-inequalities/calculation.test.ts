@@ -14,6 +14,7 @@ import {
   parseNumber,
   solveQuadraticInequality,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('graphing-quadratic-inequalities', () => {
   it('parses fractions and formats quadratics', () => {
@@ -85,3 +86,26 @@ describe('graphing-quadratic-inequalities', () => {
     assert.ok(r.steps.length > 4);
   });
 });
+
+{
+  const example = buildQuadraticInequalityResult(
+    WORKED_EXAMPLE.inputs.a,
+    WORKED_EXAMPLE.inputs.b,
+    WORKED_EXAMPLE.inputs.c,
+    WORKED_EXAMPLE.inputs.op,
+  );
+  assert.equal(example.quadraticDisplay, WORKED_EXAMPLE.outputs.quadraticDisplay);
+  assert.equal(example.inequalityDisplay, WORKED_EXAMPLE.outputs.inequalityDisplay);
+  assert.equal(example.discriminant, WORKED_EXAMPLE.outputs.discriminant);
+  assert.equal(example.rootNature, WORKED_EXAMPLE.outputs.rootNature);
+  assert.deepEqual(example.roots, [...WORKED_EXAMPLE.outputs.roots]);
+  assert.deepEqual(example.rootLabels, [...WORKED_EXAMPLE.outputs.rootLabels]);
+  assert.ok(Math.abs(example.vertexX - WORKED_EXAMPLE.outputs.vertexX) < 1e-6);
+  assert.ok(Math.abs(example.vertexY - WORKED_EXAMPLE.outputs.vertexY) < 1e-6);
+  assert.equal(example.opensUp, WORKED_EXAMPLE.outputs.opensUp);
+  assert.equal(example.intervalNotation, WORKED_EXAMPLE.outputs.intervalNotation);
+  assert.equal(example.empty, WORKED_EXAMPLE.outputs.empty);
+  assert.equal(example.allReals, WORKED_EXAMPLE.outputs.allReals);
+  assert.equal(example.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}

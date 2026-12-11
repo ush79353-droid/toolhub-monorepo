@@ -7,6 +7,7 @@ import {
   squareMetersPerHourToRate,
   widthToMeters,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('acres-per-hour', () => {
   it('1 m width at 1 m/s with 10% overlap → 0.324 ha/hr', () => {
@@ -65,4 +66,20 @@ describe('acres-per-hour', () => {
     assert.ok(Math.abs(r.areaRateDisplay - 1) < 1e-9);
     assert.ok(r.timeHours != null && Math.abs(r.timeHours - 1) < 1e-9);
   });
+
+  it('worked example matches engine', () => {
+    const r = calculateAcresPerHour({ ...WORKED_EXAMPLE.inputs });
+    assert.ok(Math.abs(r.areaPerSecondM2 - WORKED_EXAMPLE.outputs.areaPerSecondM2) < 1e-6);
+    assert.ok(Math.abs(r.areaRateDisplay - WORKED_EXAMPLE.outputs.areaRateDisplay) < 1e-6);
+    assert.equal(r.areaRateUnit, WORKED_EXAMPLE.outputs.areaRateUnit);
+    assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+  });
 });
+
+{
+  const r = calculateAcresPerHour({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(Math.abs(r.areaPerSecondM2 - WORKED_EXAMPLE.outputs.areaPerSecondM2) < 1e-6);
+  assert.ok(Math.abs(r.areaRateDisplay - WORKED_EXAMPLE.outputs.areaRateDisplay) < 1e-6);
+  assert.equal(r.areaRateUnit, WORKED_EXAMPLE.outputs.areaRateUnit);
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}

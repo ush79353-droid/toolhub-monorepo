@@ -16,6 +16,7 @@ import {
 } from './calculation';
 import { COMPOSITE_MAX, FRQ_MAX, MC_MAX } from './types';
 import { evaluateApLangScore } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(validateReadingScore(0), true);
 assert.equal(validateReadingScore(45), true);
@@ -117,6 +118,22 @@ assert.equal(convertCompositeToAPLangScore(101), null);
   });
   assert.ok(bad.errors.reading);
   assert.equal(bad.result, null);
+}
+
+{
+  const example = buildApLangScoreResult({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example.reading, WORKED_EXAMPLE.outputs.reading);
+  assert.equal(example.synthesis, WORKED_EXAMPLE.outputs.synthesis);
+  assert.equal(example.rhetorical, WORKED_EXAMPLE.outputs.rhetorical);
+  assert.equal(example.argument, WORKED_EXAMPLE.outputs.argument);
+  assert.equal(example.frqTotal, WORKED_EXAMPLE.outputs.frqTotal);
+  assert.equal(example.mcWeighted, WORKED_EXAMPLE.outputs.mcWeighted);
+  assert.equal(example.frqWeighted, WORKED_EXAMPLE.outputs.frqWeighted);
+  assert.equal(example.composite, WORKED_EXAMPLE.outputs.composite);
+  assert.equal(example.apScore, WORKED_EXAMPLE.outputs.apScore);
+  assert.equal(example.qualification, WORKED_EXAMPLE.outputs.qualification);
+  assert.equal(example.summaryText, WORKED_EXAMPLE.outputs.summaryText);
 }
 
 console.log('ap-lang-score calculation.test.ts: all fixtures passed');

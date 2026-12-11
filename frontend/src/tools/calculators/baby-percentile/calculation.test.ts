@@ -24,6 +24,7 @@ import {
   createExampleInput,
 } from './types';
 import { validateBabyPercentileInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(a: number, b: number, tol = 1e-6): boolean {
   return Math.abs(a - b) <= tol;
@@ -156,3 +157,17 @@ describe('baby-percentile validation', () => {
     assert.ok(v.errors.form);
   });
 });
+
+const example = calculateIndicatorPercentile({
+  ageMonths: WORKED_EXAMPLE.inputs.ageMonths,
+  sex: WORKED_EXAMPLE.inputs.sex,
+  indicator: WORKED_EXAMPLE.inputs.indicator,
+  value: WORKED_EXAMPLE.inputs.value,
+});
+assert.ok(Math.abs(example.zScore - WORKED_EXAMPLE.outputs.zScore) < 1e-6);
+assert.ok(Math.abs(example.percentile - WORKED_EXAMPLE.outputs.percentile) < 1e-6);
+assert.ok(Math.abs(example.median - WORKED_EXAMPLE.outputs.median) < 1e-6);
+assert.equal(example.formattedValue, WORKED_EXAMPLE.outputs.formattedValue);
+assert.equal(example.formattedZScore, WORKED_EXAMPLE.outputs.formattedZScore);
+assert.equal(example.formattedPercentile, WORKED_EXAMPLE.outputs.formattedPercentile);
+assert.equal(example.formattedMedian, WORKED_EXAMPLE.outputs.formattedMedian);

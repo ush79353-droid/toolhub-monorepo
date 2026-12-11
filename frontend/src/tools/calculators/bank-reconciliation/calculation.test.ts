@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { validateBankReconciliationInput } from './validation';
 import { createDefaultInput, createExampleInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Test Case 1 — Fully reconciled example
 {
@@ -149,6 +150,33 @@ import { createDefaultInput, createExampleInput } from './types';
   assert.equal(example.result.adjustedCashbookBalance, 9900);
   assert.equal(example.result.adjustedBankStatementBalance, 9900);
   assert.equal(example.result.status, 'reconciled');
+}
+
+{
+  const example = calculateBankReconciliation({
+    cashbookBalance: WORKED_EXAMPLE.inputs.cashbookBalance,
+    bankStatementBalance: WORKED_EXAMPLE.inputs.bankStatementBalance,
+    interestEarned: WORKED_EXAMPLE.inputs.interestEarned,
+    bankCharges: WORKED_EXAMPLE.inputs.bankCharges,
+    nsfChecks: WORKED_EXAMPLE.inputs.nsfChecks,
+    automaticPayments: WORKED_EXAMPLE.inputs.automaticPayments,
+    depositsInTransit: WORKED_EXAMPLE.inputs.depositsInTransit,
+    outstandingChecks: WORKED_EXAMPLE.inputs.outstandingChecks,
+    cashbookExtras: WORKED_EXAMPLE.inputs.cashbookExtras,
+    bankExtras: WORKED_EXAMPLE.inputs.bankExtras,
+    currency: WORKED_EXAMPLE.inputs.currency,
+  });
+  assert.ok(example);
+  assert.equal(
+    example.adjustedCashbookBalance,
+    WORKED_EXAMPLE.outputs.adjustedCashbookBalance,
+  );
+  assert.equal(
+    example.adjustedBankStatementBalance,
+    WORKED_EXAMPLE.outputs.adjustedBankStatementBalance,
+  );
+  assert.equal(example.unreconciledAmount, WORKED_EXAMPLE.outputs.unreconciledAmount);
+  assert.equal(example.status, WORKED_EXAMPLE.outputs.status);
 }
 
 console.log('bank-reconciliation/calculation.test.ts: all assertions passed');

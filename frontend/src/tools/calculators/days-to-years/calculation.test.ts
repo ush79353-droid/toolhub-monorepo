@@ -7,6 +7,7 @@ import {
   yearsToDays,
 } from './calculation';
 import { parseOptionalNumber, validateDaysToYears } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, digits = 8): void {
   const eps = 10 ** -digits;
@@ -35,5 +36,12 @@ close(yearsToDays(2.5), 913.10625, 10);
 assert.throws(() => daysToYears(-1));
 assert.equal(parseOptionalNumber(''), null);
 assert.ok(!validateDaysToYears({ source: 'days', value: null }).isValid);
+
+{
+  const worked = calculateDaysToYears(WORKED_EXAMPLE.inputs);
+  assert.equal(worked.days, WORKED_EXAMPLE.outputs.days);
+  assert.ok(Math.abs(worked.years - WORKED_EXAMPLE.outputs.years) < 1e-6);
+  assert.equal(worked.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('days-to-years calculation.test.ts: ok');

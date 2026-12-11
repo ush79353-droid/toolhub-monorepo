@@ -14,6 +14,7 @@ import {
   pointsForCreatinineUmolL,
   type MaggicClinicalInput,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -122,6 +123,49 @@ assert(computeBmiKgM2(1.75, 70) != null && Math.abs(computeBmiKgM2(1.75, 70)! - 
   assert(s > 50, 'high risk exceeds 50');
   const r = calculateHeartFailureLifeExpectancy(high);
   assert(r.mortality1Year == null && r.survival1YearPercent == null, 'no table');
+}
+
+{
+  const example = calculateHeartFailureLifeExpectancy(WORKED_EXAMPLE.inputs);
+  assert(example.maggicScore === WORKED_EXAMPLE.outputs.maggicScore, 'worked score');
+  assert(
+    Math.abs(example.mortality1Year! - WORKED_EXAMPLE.outputs.mortality1Year) <
+      1e-6,
+    'worked mort1',
+  );
+  assert(
+    Math.abs(example.mortality3Year! - WORKED_EXAMPLE.outputs.mortality3Year) <
+      1e-6,
+    'worked mort3',
+  );
+  assert(
+    Math.abs(
+      example.survival1YearPercent! -
+        WORKED_EXAMPLE.outputs.survival1YearPercent,
+    ) < 1e-6,
+    'worked surv1',
+  );
+  assert(
+    Math.abs(
+      example.survival3YearPercent! -
+        WORKED_EXAMPLE.outputs.survival3YearPercent,
+    ) < 1e-6,
+    'worked surv3',
+  );
+  assert(
+    example.formattedScore === WORKED_EXAMPLE.outputs.formattedScore,
+    'worked formattedScore',
+  );
+  assert(
+    example.formattedSurvival1Year ===
+      WORKED_EXAMPLE.outputs.formattedSurvival1Year,
+    'worked formattedSurvival1Year',
+  );
+  assert(
+    example.formattedSurvival3Year ===
+      WORKED_EXAMPLE.outputs.formattedSurvival3Year,
+    'worked formattedSurvival3Year',
+  );
 }
 
 console.log('heart-failure-life-expectancy calculation.test ok');

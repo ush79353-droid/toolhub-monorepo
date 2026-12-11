@@ -30,4 +30,19 @@ import { calculateEar } from './calculation';
   assert.equal(calculateEar(-1200, 'monthly'), null);
 }
 
+import { WORKED_EXAMPLE } from './worked-example';
+
+{
+  const r = calculateEar(
+    WORKED_EXAMPLE.inputs.annualInterestRatePercent,
+    WORKED_EXAMPLE.inputs.compoundFrequency,
+  );
+  assert.ok(r);
+  assert.equal(r.periodicRatePercent, WORKED_EXAMPLE.outputs.periodicRatePercent);
+  assert.ok(Math.abs(r.earPercent - WORKED_EXAMPLE.outputs.earPercent) < 1e-6);
+  assert.equal(r.compoundsPerYear, WORKED_EXAMPLE.outputs.compoundsPerYear);
+  assert.equal(r.formattedPeriodicRate, WORKED_EXAMPLE.outputs.formattedPeriodicRate);
+  assert.equal(r.formattedEar, WORKED_EXAMPLE.outputs.formattedEar);
+}
+
 console.log('ear calculation.test.ts: ok');

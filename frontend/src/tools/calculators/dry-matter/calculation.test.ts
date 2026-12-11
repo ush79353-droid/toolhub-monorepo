@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { convertProductToDryMatter } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('dry-matter', () => {
   it('10% protein / 75% moisture → 40% DM protein', () => {
@@ -37,3 +38,16 @@ describe('dry-matter', () => {
     );
   });
 });
+
+{
+  const r = convertProductToDryMatter(WORKED_EXAMPLE.inputs);
+  assert.equal(r.proteinDmPct, WORKED_EXAMPLE.outputs.proteinDmPct);
+  assert.equal(r.fatDmPct, WORKED_EXAMPLE.outputs.fatDmPct);
+  assert.equal(r.fiberDmPct, WORKED_EXAMPLE.outputs.fiberDmPct);
+  assert.equal(r.othersDmPct, WORKED_EXAMPLE.outputs.othersDmPct);
+  assert.equal(r.othersAsFedPct, WORKED_EXAMPLE.outputs.othersAsFedPct);
+  assert.equal(r.dryMatterPct, WORKED_EXAMPLE.outputs.dryMatterPct);
+  assert.equal(r.finalTotalDmPct, WORKED_EXAMPLE.outputs.finalTotalDmPct);
+}
+
+console.log('dry-matter calculation.test.ts: ok');

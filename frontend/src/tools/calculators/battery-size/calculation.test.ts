@@ -6,9 +6,11 @@ import {
   calculateLoadCurrent,
   calculateRemainingCapacity,
   calculateRequiredCapacity,
+  generateBatterySizeResult,
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateBatterySize } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('load and capacity', () => {
   it('TEST 1 — 120 W / 12 V = 10 A', () => {
@@ -111,3 +113,23 @@ describe('evaluateBatterySize', () => {
     assert.equal(result!.requiredCapacityAh, 100);
   });
 });
+
+const worked = generateBatterySizeResult({
+  batteryType: WORKED_EXAMPLE.inputs.batteryType,
+  applicationLoadW: WORKED_EXAMPLE.inputs.applicationLoadW,
+  voltageV: WORKED_EXAMPLE.inputs.voltageV,
+  requiredDurationH: WORKED_EXAMPLE.inputs.requiredDurationH,
+  reservePercent: WORKED_EXAMPLE.inputs.reservePercent,
+  nominalCapacityAh: WORKED_EXAMPLE.inputs.nominalCapacityAh,
+});
+assert.equal(worked.loadCurrentA, WORKED_EXAMPLE.outputs.loadCurrentA);
+assert.equal(worked.idealCapacityAh, WORKED_EXAMPLE.outputs.idealCapacityAh);
+assert.ok(
+  Math.abs(worked.requiredCapacityAh - WORKED_EXAMPLE.outputs.requiredCapacityAh) < 1e-6,
+);
+assert.equal(
+  worked.usableDischargePercent,
+  WORKED_EXAMPLE.outputs.usableDischargePercent,
+);
+assert.equal(worked.displayRequiredAh, WORKED_EXAMPLE.outputs.displayRequiredAh);
+assert.equal(worked.displayLoadCurrent, WORKED_EXAMPLE.outputs.displayLoadCurrent);

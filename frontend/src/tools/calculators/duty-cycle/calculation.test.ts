@@ -141,3 +141,19 @@ describe('generateDutyCycleResult', () => {
     assert.equal(r.displayPulseOff, '6 ms');
   });
 });
+
+import { WORKED_EXAMPLE } from './worked-example';
+
+{
+  const r = generateDutyCycleResult(WORKED_EXAMPLE.inputs);
+  assert.equal(r.dutyCyclePct, WORKED_EXAMPLE.outputs.dutyCyclePct);
+  assert.equal(r.pulseOnNs, WORKED_EXAMPLE.outputs.pulseOnNs);
+  assert.equal(r.pulseOffNs, WORKED_EXAMPLE.outputs.pulseOffNs);
+  assert.equal(r.periodNs, WORKED_EXAMPLE.outputs.periodNs);
+  assert.equal(r.frequencyHz, WORKED_EXAMPLE.outputs.frequencyHz);
+  assert.equal(r.displayDuty, WORKED_EXAMPLE.outputs.displayDuty);
+  assert.equal(r.displayPulseOn, WORKED_EXAMPLE.outputs.displayPulseOn);
+  assert.equal(r.displayPulseOff, WORKED_EXAMPLE.outputs.displayPulseOff);
+  assert.equal(r.displayPeriod, WORKED_EXAMPLE.outputs.displayPeriod);
+  assert.equal(r.displayFrequency, WORKED_EXAMPLE.outputs.displayFrequency);
+}

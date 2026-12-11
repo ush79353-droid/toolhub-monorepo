@@ -1,6 +1,7 @@
 import { calculateFullTimeEquivalent } from './calculation';
 import { createDefaultInput } from './types';
 import { validateFullTimeEquivalentInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -29,5 +30,21 @@ const ok = validateFullTimeEquivalentInput({
   partTimeHours: '20',
 });
 assert(ok.isValid && ok.parsed, 'valid example');
+
+const worked = calculateFullTimeEquivalent(
+  WORKED_EXAMPLE.inputs.fullTimeEmployees,
+  WORKED_EXAMPLE.inputs.fullTimeHours,
+  WORKED_EXAMPLE.inputs.partTimeEmployees,
+  WORKED_EXAMPLE.inputs.partTimeHours,
+);
+assert(worked, 'worked example result');
+assert(
+  Math.abs(worked.fte - WORKED_EXAMPLE.outputs.fte) < 1e-6,
+  'worked example fte',
+);
+assert(
+  worked.formattedFte === WORKED_EXAMPLE.outputs.formattedFte,
+  'worked example formattedFte',
+);
 
 console.log('full-time-equivalent calculation.test.ts: ok');

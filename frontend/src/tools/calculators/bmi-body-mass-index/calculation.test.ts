@@ -3,6 +3,7 @@
  * Run: npx tsx src/tools/calculators/bmi-body-mass-index/calculation.test.ts
  */
 
+import nodeAssert from 'node:assert/strict';
 import {
   calculateBmi,
   calculateBmiBodyMassIndex,
@@ -17,6 +18,7 @@ import {
 } from './calculation';
 import { createExampleInput, createEmptyInput } from './types';
 import { validateBmiBodyMassIndexInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -102,5 +104,24 @@ assert(athlete?.percentileStatus === 'adult_who_path', 'adult age');
 // Unit switch preserves physical value helpers
 const meters = heightToMeters(72, 'in');
 assert(Math.abs(meters - 1.8288) < 1e-12, '72 in');
+
+const worked = calculateBmiBodyMassIndex({ ...WORKED_EXAMPLE.inputs });
+nodeAssert.ok(worked);
+nodeAssert.equal(worked.bmi, WORKED_EXAMPLE.outputs.bmi);
+nodeAssert.ok(Math.abs(worked.bmiPrime - WORKED_EXAMPLE.outputs.bmiPrime) < 1e-6);
+nodeAssert.equal(worked.formattedBmi, WORKED_EXAMPLE.outputs.formattedBmi);
+nodeAssert.equal(worked.formattedBmiPrime, WORKED_EXAMPLE.outputs.formattedBmiPrime);
+nodeAssert.equal(worked.category.id, WORKED_EXAMPLE.outputs.categoryId);
+nodeAssert.equal(worked.category.label, WORKED_EXAMPLE.outputs.categoryLabel);
+nodeAssert.ok(
+  Math.abs(worked.healthyWeightMinKg - WORKED_EXAMPLE.outputs.healthyWeightMinKg) < 1e-6,
+);
+nodeAssert.ok(
+  Math.abs(worked.healthyWeightMaxKg - WORKED_EXAMPLE.outputs.healthyWeightMaxKg) < 1e-6,
+);
+nodeAssert.equal(
+  worked.formattedHealthyWeightRange,
+  WORKED_EXAMPLE.outputs.formattedHealthyWeightRange,
+);
 
 console.log('bmi-body-mass-index calculation.test.ts: all asserts passed');

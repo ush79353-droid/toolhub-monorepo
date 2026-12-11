@@ -5,6 +5,7 @@ import {
   calculateDiscretionaryIncome,
   estimateMonthlyIdrPayment,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 import {
   lookupPovertyGuideline,
   regionForState,
@@ -211,3 +212,17 @@ describe('validateDiscretionaryIncomeInput', () => {
     assert.equal(validateDiscretionaryIncomeInput(input).isValid, false);
   });
 });
+
+{
+  const result = calculateDiscretionaryIncome(WORKED_EXAMPLE.inputs);
+  assert.ok(result);
+  assert.equal(result.protectedIncome, WORKED_EXAMPLE.outputs.protectedIncome);
+  assert.equal(
+    result.annualDiscretionaryIncome,
+    WORKED_EXAMPLE.outputs.annualDiscretionaryIncome
+  );
+  assert.equal(
+    result.monthlyDiscretionaryIncome,
+    WORKED_EXAMPLE.outputs.monthlyDiscretionaryIncome
+  );
+}

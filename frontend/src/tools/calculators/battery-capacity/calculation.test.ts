@@ -15,6 +15,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateBatteryCapacity } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('stored energy and capacity', () => {
   it('TEST 1 — 12 V × 100 Ah = 1200 Wh', () => {
@@ -114,3 +115,11 @@ describe('evaluateBatteryCapacity', () => {
     assert.equal(result!.storedEnergyWh, 24.42);
   });
 });
+
+{
+  const worked = calculateStoredEnergy(
+    WORKED_EXAMPLE.inputs.voltageV,
+    WORKED_EXAMPLE.inputs.capacityAh,
+  );
+  assert.equal(worked, WORKED_EXAMPLE.outputs.storedEnergyWh);
+}

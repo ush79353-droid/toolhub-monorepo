@@ -14,6 +14,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { validateImplantationInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -116,6 +117,48 @@ assert(formatDisplayDate('2026-07-04') === '07/04/2026', 'US display');
   input.natural.cycleLengthDaysText = '28';
   const v = validateImplantationInput(input);
   assert(!v.result, 'no LMP');
+}
+
+{
+  const example = calculateImplantation({
+    ...createEmptyInput(),
+    natural: {
+      knowsOvulation: WORKED_EXAMPLE.inputs.knowsOvulation,
+      ovulationIso: WORKED_EXAMPLE.inputs.ovulationIso,
+      cycleLengthDaysText: WORKED_EXAMPLE.inputs.cycleLengthDaysText,
+      lastPeriodIso: WORKED_EXAMPLE.inputs.lastPeriodIso,
+    },
+  });
+  assert(example.natural.ready, 'worked example ready');
+  assert(
+    example.natural.ovulationIso === WORKED_EXAMPLE.outputs.ovulationIso,
+    'worked ovulation',
+  );
+  assert(
+    example.natural.window?.startIso === WORKED_EXAMPLE.outputs.startIso,
+    'worked start',
+  );
+  assert(
+    example.natural.window?.endIso === WORKED_EXAMPLE.outputs.endIso,
+    'worked end',
+  );
+  assert(
+    example.natural.window?.typicalIso === WORKED_EXAMPLE.outputs.typicalIso,
+    'worked typical',
+  );
+  assert(
+    example.natural.window?.formattedStart === WORKED_EXAMPLE.outputs.formattedStart,
+    'worked formatted start',
+  );
+  assert(
+    example.natural.window?.formattedEnd === WORKED_EXAMPLE.outputs.formattedEnd,
+    'worked formatted end',
+  );
+  assert(
+    example.natural.window?.formattedTypical ===
+      WORKED_EXAMPLE.outputs.formattedTypical,
+    'worked formatted typical',
+  );
 }
 
 console.log('implantation calculation.test.ts: ok');

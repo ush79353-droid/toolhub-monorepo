@@ -7,6 +7,7 @@ import {
   reconstructFromPlaces,
 } from './calculation';
 import { evaluateExpandedForm } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function expand(raw: string, kind: 'whole' | 'decimal' = 'decimal') {
   const p = parseNumberInput(raw, kind);
@@ -87,3 +88,25 @@ describe('evaluateExpandedForm', () => {
     assert.equal(e.incomplete, true);
   });
 });
+
+{
+  const p = parseNumberInput(WORKED_EXAMPLE.inputs.raw, WORKED_EXAMPLE.inputs.kind);
+  assert.equal(p.ok, true);
+  if (!p.ok) throw new Error('parse');
+  const example = buildExpandedFormResult(p, WORKED_EXAMPLE.inputs.kind);
+  assert.equal(example.displayInput, WORKED_EXAMPLE.outputs.displayInput);
+  assert.equal(example.expandedSum, WORKED_EXAMPLE.outputs.expandedSum);
+  assert.equal(
+    example.expandedMultiplication,
+    WORKED_EXAMPLE.outputs.expandedMultiplication,
+  );
+  assert.equal(
+    example.expandedExponential,
+    WORKED_EXAMPLE.outputs.expandedExponential,
+  );
+  assert.equal(example.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
+  assert.equal(example.digitCount, WORKED_EXAMPLE.outputs.digitCount);
+  assert.equal(example.nonzeroCount, WORKED_EXAMPLE.outputs.nonzeroCount);
+  assert.equal(example.verified, WORKED_EXAMPLE.outputs.verified);
+  assert.equal(example.reconstructed, WORKED_EXAMPLE.outputs.reconstructed);
+}

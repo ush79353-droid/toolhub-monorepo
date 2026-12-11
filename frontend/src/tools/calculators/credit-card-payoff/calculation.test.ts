@@ -5,6 +5,7 @@ import {
 } from './calculation';
 import { validateCreditCardPayoffInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Default sample: 2,000 / 18% / 100 → 1y 11m 29d · total ≈ 2,395.65
 // (23 full months + ~0.957 of final month ≈ 29 days; total matches sibling)
@@ -147,6 +148,16 @@ import { createDefaultInput } from './types';
   });
   assert.equal(mixed.isValid, false);
   assert.ok(mixed.errors.form);
+}
+
+{
+  const out = calculateCreditCardPayoff({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(out);
+  assert.equal(out.years, WORKED_EXAMPLE.outputs.years);
+  assert.equal(out.months, WORKED_EXAMPLE.outputs.months);
+  assert.equal(out.days, WORKED_EXAMPLE.outputs.days);
+  assert.ok(Math.abs(out.totalPaid - WORKED_EXAMPLE.outputs.totalPaid) < 1e-6);
+  assert.equal(out.neverPaysOff, WORKED_EXAMPLE.outputs.neverPaysOff);
 }
 
 console.log('credit-card-payoff calculation tests passed');

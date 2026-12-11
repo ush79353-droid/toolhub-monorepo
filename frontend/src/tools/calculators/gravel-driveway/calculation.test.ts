@@ -4,6 +4,7 @@ import {
   calculateGravelDriveway,
   DEFAULT_DENSITY_T_PER_M3,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('gravel driveway', () => {
   it('Omni FAQ 100×3×15 cm → 45 m³, 56.25 t, $900', () => {
@@ -37,3 +38,19 @@ describe('gravel driveway', () => {
     );
   });
 });
+
+const example = calculateGravelDriveway({
+  lengthM: WORKED_EXAMPLE.inputs.lengthM,
+  widthM: WORKED_EXAMPLE.inputs.widthM,
+  depthCm: WORKED_EXAMPLE.inputs.depthCm,
+  pricePerM3: WORKED_EXAMPLE.inputs.pricePerM3,
+});
+assert.equal(example.areaM2, WORKED_EXAMPLE.outputs.areaM2);
+assert.equal(example.volumeM3, WORKED_EXAMPLE.outputs.volumeM3);
+assert.ok(Math.abs(example.densityTPerM3 - WORKED_EXAMPLE.outputs.densityTPerM3) < 1e-6);
+assert.ok(Math.abs(example.weightT - WORKED_EXAMPLE.outputs.weightT) < 1e-6);
+assert.equal(example.pricePerM3, WORKED_EXAMPLE.outputs.pricePerM3);
+assert.equal(example.totalCost, WORKED_EXAMPLE.outputs.totalCost);
+assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+
+console.log('gravel-driveway/calculation.test.ts: ok');

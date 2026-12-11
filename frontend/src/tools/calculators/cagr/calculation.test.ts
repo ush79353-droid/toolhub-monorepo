@@ -6,6 +6,7 @@ import {
   solveInitial,
   solvePeriods,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const cagr = solveCagr(10_000, 15_000, 5);
 assert.ok(cagr);
@@ -39,5 +40,15 @@ const system = solveCagrSystem({
 assert.ok(system);
 assert.equal(system.solvedField, 'cagrPercent');
 assert.ok(Math.abs(system.cagrPercent - 8.447) < 0.01);
+
+{
+  const example = solveCagr(
+    WORKED_EXAMPLE.inputs.initialValue,
+    WORKED_EXAMPLE.inputs.finalValue,
+    WORKED_EXAMPLE.inputs.periods,
+  );
+  assert.ok(example !== null);
+  assert.ok(Math.abs(example - WORKED_EXAMPLE.outputs.cagrPercent) < 1e-6);
+}
 
 console.log('cagr/calculation.test.ts: ok');

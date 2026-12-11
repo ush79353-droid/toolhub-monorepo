@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { CENTIMETERS_PER_INCH } from './types';
 import { parseOptionalNumber, validateInToCm } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -67,5 +68,16 @@ assert.equal(parseOptionalNumber('1e2'), 100);
 assert.ok(validateInToCm({ source: 'inches', inches: -9, centimeters: null }).isValid);
 assert.ok(!validateInToCm({ source: 'inches', inches: null, centimeters: null }).isValid);
 assert.ok(!validateInToCm({ source: 'inches', inches: Number.NaN, centimeters: null }).isValid);
+
+{
+  const example = calculateInToCm({
+    source: WORKED_EXAMPLE.inputs.source,
+    inches: WORKED_EXAMPLE.inputs.inches,
+    centimeters: WORKED_EXAMPLE.inputs.centimeters,
+  });
+  assert.equal(example.inches, WORKED_EXAMPLE.outputs.inches);
+  assert.ok(Math.abs(example.centimeters - WORKED_EXAMPLE.outputs.centimeters) < 1e-6);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('in-to-cm calculation.test.ts: ok');

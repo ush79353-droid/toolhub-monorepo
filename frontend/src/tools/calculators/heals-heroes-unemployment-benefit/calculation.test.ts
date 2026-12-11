@@ -5,6 +5,7 @@ import {
 } from './calculation';
 import { createDefaultInput, ANNUAL_SALARY_CALCULATOR_HREF } from './types';
 import { validateHealsHeroesUnemploymentBenefitInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const href = getAnnualSalaryCalculatorHref();
@@ -33,6 +34,15 @@ import { validateHealsHeroesUnemploymentBenefitInput } from './validation';
   assert.equal(
     validation.result.annualSalaryCalculatorHref,
     '/tools/annual-salary-calculator'
+  );
+}
+
+{
+  const summary = buildHealsHeroesUnemploymentNoticeSummary(WORKED_EXAMPLE.inputs.title);
+  assert.equal(summary, WORKED_EXAMPLE.outputs.summary);
+  assert.equal(
+    getAnnualSalaryCalculatorHref(),
+    WORKED_EXAMPLE.outputs.annualSalaryCalculatorHref,
   );
 }
 

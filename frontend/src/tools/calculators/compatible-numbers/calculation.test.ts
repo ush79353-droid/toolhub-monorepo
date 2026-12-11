@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { evaluateCompatible } from './validation';
 import type { CompatibleOp } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('parse / exact', () => {
   it('parses and rejects bad', () => {
@@ -73,3 +74,17 @@ describe('validation', () => {
     assert.ok(s.length >= 1);
   });
 });
+
+{
+  const example = buildCompatibleResult(
+    WORKED_EXAMPLE.inputs.operation,
+    WORKED_EXAMPLE.inputs.a,
+    WORKED_EXAMPLE.inputs.b,
+  );
+  assert.ok(example);
+  assert.equal(example!.aPrime, WORKED_EXAMPLE.outputs.aPrime);
+  assert.equal(example!.bPrime, WORKED_EXAMPLE.outputs.bPrime);
+  assert.equal(example!.estimated, WORKED_EXAMPLE.outputs.estimated);
+  assert.equal(example!.exact, WORKED_EXAMPLE.outputs.exact);
+  assert.equal(example!.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
+}

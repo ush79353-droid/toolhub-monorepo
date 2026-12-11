@@ -1,6 +1,7 @@
 /**
  * Run: cd frontend && npx tsx src/tools/calculators/corrected-magnesium/calculation.test.ts
  */
+import assert from 'node:assert/strict';
 import {
   calculateCorrectedMagnesium,
   correctedMagnesiumMmolL,
@@ -9,10 +10,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateCorrectedMagnesiumInput } from './validation';
-
-function assert(cond: unknown, msg: string): asserts cond {
-  if (!cond) throw new Error(msg);
-}
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   // Albumin 40 g/L → unchanged
@@ -85,6 +83,27 @@ function assert(cond: unknown, msg: string): asserts cond {
     resultUnit: 'meq_l',
   });
   assert(v.errors.magnesiumText != null, 'zero mg');
+}
+
+{
+  const r = calculateCorrectedMagnesium({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(
+    Math.abs(
+      (r.magnesiumMmolL ?? NaN) - WORKED_EXAMPLE.outputs.magnesiumMmolL
+    ) < 1e-6
+  );
+  assert.equal(r.albuminGL, WORKED_EXAMPLE.outputs.albuminGL);
+  assert.ok(
+    Math.abs(
+      (r.correctedMmolL ?? NaN) - WORKED_EXAMPLE.outputs.correctedMmolL
+    ) < 1e-6
+  );
+  assert.ok(
+    Math.abs(
+      (r.correctedDisplay ?? NaN) - WORKED_EXAMPLE.outputs.correctedDisplay
+    ) < 1e-6
+  );
+  assert.equal(r.formattedCorrected, WORKED_EXAMPLE.outputs.formattedCorrected);
 }
 
 console.log('corrected-magnesium calculation.test.ts: ok');

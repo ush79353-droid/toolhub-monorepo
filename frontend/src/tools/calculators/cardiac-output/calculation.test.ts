@@ -1,6 +1,7 @@
 /**
  * Self-check for Fick cardiac output (run: npx tsx calculation.test.ts).
  */
+import assert from 'node:assert/strict';
 import {
   cardiacIndex,
   fickCardiacOutputLPerMin,
@@ -9,8 +10,9 @@ import {
   oxygenContentMlPerL,
   estimateVo2MlPerMin,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
-function assert(cond: boolean, msg: string): void {
+function check(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
 }
 
@@ -19,25 +21,34 @@ function approx(a: number, b: number, eps = 1e-6): boolean {
 }
 
 // Prompt fixture: VO₂ 250, content difference 50 mL/L → 5 L/min
-assert(
+check(
   approx(fickCardiacOutputLPerMin(250, 200, 150)!, 5),
   'VO2 250 / AV 50 → CO 5'
 );
 
-assert(fickCardiacOutputLPerMin(250, 150, 150) == null, 'reject zero AV');
-assert(fickCardiacOutputLPerMin(250, 140, 150) == null, 'reject negative AV');
+check(fickCardiacOutputLPerMin(250, 150, 150) == null, 'reject zero AV');
+check(fickCardiacOutputLPerMin(250, 140, 150) == null, 'reject negative AV');
 
 const bsa = mostellerBsaM2(170, 70)!;
-assert(approx(bsa, Math.sqrt((170 * 70) / 3600), 1e-9), 'Mosteller BSA');
-assert(approx(estimateVo2MlPerMin(bsa)!, 125 * bsa, 1e-9), 'VO2 index 125');
+check(approx(bsa, Math.sqrt((170 * 70) / 3600), 1e-9), 'Mosteller BSA');
+check(approx(estimateVo2MlPerMin(bsa)!, 125 * bsa, 1e-9), 'VO2 index 125');
 
 const cao = oxygenContentMlPerDl(15, 100, 0)!;
-assert(approx(cao, 1.34 * 15, 1e-9), 'bound-only content');
-assert(approx(oxygenContentMlPerL(15, 100, 0)!, cao * 10, 1e-9), 'mL/L = ×10');
+check(approx(cao, 1.34 * 15, 1e-9), 'bound-only content');
+check(approx(oxygenContentMlPerL(15, 100, 0)!, cao * 10, 1e-9), 'mL/L = ×10');
 
-assert(approx(cardiacIndex(5, 2)!, 2.5), 'CI = CO/BSA');
+check(approx(cardiacIndex(5, 2)!, 2.5), 'CI = CO/BSA');
 
-assert(oxygenContentMlPerDl(15, 101, 0) == null, 'sat > 100 rejected');
-assert(oxygenContentMlPerDl(15, -1, 0) == null, 'sat < 0 rejected');
+check(oxygenContentMlPerDl(15, 101, 0) == null, 'sat > 100 rejected');
+check(oxygenContentMlPerDl(15, -1, 0) == null, 'sat < 0 rejected');
+
+{
+  const co = fickCardiacOutputLPerMin(
+    WORKED_EXAMPLE.inputs.vo2MlPerMin,
+    WORKED_EXAMPLE.inputs.arterialContentMlPerL,
+    WORKED_EXAMPLE.inputs.venousContentMlPerL,
+  );
+  assert.equal(co, WORKED_EXAMPLE.outputs.cardiacOutputLPerMin);
+}
 
 console.log('cardiac-output calculation.test.ts: ok');

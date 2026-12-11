@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateFcr } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('fcr', () => {
   it('meat FCR = feed / gain', () => {
@@ -38,3 +39,16 @@ describe('fcr', () => {
     );
   });
 });
+
+{
+  const example = calculateFcr({
+    totalFeedKg: WORKED_EXAMPLE.inputs.totalFeedKg,
+    productType: WORKED_EXAMPLE.inputs.productType,
+    startingWeightKg: WORKED_EXAMPLE.inputs.startingWeightKg,
+    finalWeightKg: WORKED_EXAMPLE.inputs.finalWeightKg,
+  });
+  assert.equal(example.totalProductKg, WORKED_EXAMPLE.outputs.totalProductKg);
+  assert.equal(example.fcr, WORKED_EXAMPLE.outputs.fcr);
+  assert.equal(example.fcrLabel, WORKED_EXAMPLE.outputs.fcrLabel);
+  assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}

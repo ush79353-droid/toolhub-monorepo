@@ -11,6 +11,7 @@ import {
   GRAMS_PER_DECAGRAM,
 } from './types';
 import { validateDecagramToGram } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-12): void {
   assert.ok(
@@ -101,6 +102,16 @@ function assertClose(actual: number, expected: number, eps = 1e-12): void {
   assert.ok(summary.includes('Grams: 30 g'));
   assert.ok(summary.includes('Conversion: 3 dag = 30 g'));
   assert.equal(formatResultSummary('T', null, ''), '');
+}
+
+{
+  const { inputs, outputs } = WORKED_EXAMPLE;
+  const example = calculateDecagramToGram(inputs);
+  assert.equal(example.source, outputs.source);
+  assert.ok(Math.abs(example.dag - outputs.dag) < 1e-6);
+  assert.ok(Math.abs(example.g - outputs.g) < 1e-6);
+  assert.equal(formatMass(example.dag), outputs.dagDisplay);
+  assert.equal(formatMass(example.g), outputs.gDisplay);
 }
 
 console.log('decagram-to-gram calculation.test.ts: ok');

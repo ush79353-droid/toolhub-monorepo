@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateBatteryLife } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('basic battery life', () => {
   it('TEST 1 — 5000 mAh, 20%, 500 mA → 8 h', () => {
@@ -144,3 +145,20 @@ describe('evaluateBatteryLife', () => {
     assert.ok(errors.form);
   });
 });
+
+{
+  const usable = calculateUsableCapacity(
+    WORKED_EXAMPLE.inputs.capacityMah,
+    WORKED_EXAMPLE.inputs.dischargeSafetyFraction,
+  );
+  const life = calculateBatteryLifeFromCurrent(
+    usable,
+    WORKED_EXAMPLE.inputs.averageCurrentMa,
+  );
+  assert.equal(usable, WORKED_EXAMPLE.outputs.usableCapacityMah);
+  assert.equal(life, WORKED_EXAMPLE.outputs.lifeHours);
+  assert.equal(
+    formatBatteryLifeResult(life),
+    WORKED_EXAMPLE.outputs.display,
+  );
+}

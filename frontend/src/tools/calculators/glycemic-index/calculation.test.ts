@@ -44,4 +44,13 @@ const selected = validateGlycemicIndexInput({
 assert.equal(selected.isValid, true);
 assert.equal(selected.results.length, 2);
 
+import { WORKED_EXAMPLE } from './worked-example';
+
+const worked = resultForFoodId(WORKED_EXAMPLE.inputs.foodId);
+assert.ok(worked);
+assert.equal(worked!.food.gi, WORKED_EXAMPLE.outputs.gi);
+assert.equal(worked!.band, WORKED_EXAMPLE.outputs.band);
+assert.equal(worked!.bandLabel, WORKED_EXAMPLE.outputs.bandLabel);
+assert.equal(worked!.food.name, WORKED_EXAMPLE.outputs.foodName);
+
 console.log('glycemic-index calculation.test.ts: ok');

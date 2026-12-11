@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateAgeAdjustedDDimerInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -50,6 +51,25 @@ function assert(cond: unknown, msg: string): asserts cond {
     threw = true;
   }
   assert(threw, 'negative age throws');
+}
+
+{
+  const example = calculateAgeAdjustedDDimer(WORKED_EXAMPLE.inputs);
+  if (example.cutoffMicrogPerLiter !== WORKED_EXAMPLE.outputs.cutoffMicrogPerLiter) {
+    throw new Error('WORKED_EXAMPLE cutoff µg/L mismatch');
+  }
+  if (
+    example.cutoffMicrogPerMilliliter == null ||
+    Math.abs(example.cutoffMicrogPerMilliliter - WORKED_EXAMPLE.outputs.cutoffMicrogPerMilliliter) >= 1e-6
+  ) {
+    throw new Error('WORKED_EXAMPLE cutoff µg/mL mismatch');
+  }
+  if (example.usesAgeAdjustment !== WORKED_EXAMPLE.outputs.usesAgeAdjustment) {
+    throw new Error('WORKED_EXAMPLE usesAgeAdjustment mismatch');
+  }
+  if (example.statusDetail !== WORKED_EXAMPLE.outputs.statusDetail) {
+    throw new Error('WORKED_EXAMPLE statusDetail mismatch');
+  }
 }
 
 console.log('age-adjusted-d-dimer calculation.test.ts: ok');

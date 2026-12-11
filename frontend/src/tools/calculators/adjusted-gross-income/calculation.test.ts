@@ -7,6 +7,7 @@ import {
   phaseoutFactor,
   studentLoanDeduction,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(phaseoutFactor(80_000, 85_000, 100_000), 1);
 assert.equal(phaseoutFactor(100_000, 85_000, 100_000), 0);
@@ -152,6 +153,32 @@ assert.ok(deductibleHalfSeTax(100_000) > 0);
   assert.ok(r);
   assert.equal(r.seHealthDeductionUsd, 0);
   assert.equal(r.agiUsd, 50_000);
+}
+
+{
+  const example = calculateAgiUsd({
+    filingStatus: WORKED_EXAMPLE.inputs.filingStatus,
+    age50OrOver: WORKED_EXAMPLE.inputs.age50OrOver,
+    age55OrOver: WORKED_EXAMPLE.inputs.age55OrOver,
+    coveredByWorkplacePlan: WORKED_EXAMPLE.inputs.coveredByWorkplacePlan,
+    hsaCoverage: WORKED_EXAMPLE.inputs.hsaCoverage,
+    selfEmployedHealthInsurance: WORKED_EXAMPLE.inputs.selfEmployedHealthInsurance,
+    alimonyReceivedPre2019: WORKED_EXAMPLE.inputs.alimonyReceivedPre2019,
+    alimonyPaidPre2019: WORKED_EXAMPLE.inputs.alimonyPaidPre2019,
+    armedForcesMove: WORKED_EXAMPLE.inputs.armedForcesMove,
+    includeMoreIncome: WORKED_EXAMPLE.inputs.includeMoreIncome,
+    includeMoreDeductions: WORKED_EXAMPLE.inputs.includeMoreDeductions,
+    income: { ...WORKED_EXAMPLE.inputs.income },
+    adjustments: { ...WORKED_EXAMPLE.inputs.adjustments },
+  });
+  assert.ok(example);
+  assert.equal(example!.grossIncomeUsd, WORKED_EXAMPLE.outputs.grossIncomeUsd);
+  assert.equal(
+    example!.totalAdjustmentsUsd,
+    WORKED_EXAMPLE.outputs.totalAdjustmentsUsd,
+  );
+  assert.equal(example!.agiUsd, WORKED_EXAMPLE.outputs.agiUsd);
+  assert.equal(example!.iraDeductionUsd, WORKED_EXAMPLE.outputs.iraDeductionUsd);
 }
 
 console.log('calculation.test.ts: ok');

@@ -23,6 +23,7 @@ import {
   Q5_MAX,
 } from './types';
 import { evaluateApBioScore } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(validateMultipleChoiceScore(0), true);
 assert.equal(validateMultipleChoiceScore(60), true);
@@ -141,6 +142,24 @@ assert.equal(convertCompositeToAPScore(121), null);
   });
   assert.ok(bad.errors.multipleChoice);
   assert.equal(bad.result, null);
+}
+
+{
+  const example = buildApBioScoreResult({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example.multipleChoice, WORKED_EXAMPLE.outputs.multipleChoice);
+  assert.equal(example.q1, WORKED_EXAMPLE.outputs.q1);
+  assert.equal(example.q2, WORKED_EXAMPLE.outputs.q2);
+  assert.equal(example.q3, WORKED_EXAMPLE.outputs.q3);
+  assert.equal(example.q4, WORKED_EXAMPLE.outputs.q4);
+  assert.equal(example.q5, WORKED_EXAMPLE.outputs.q5);
+  assert.equal(example.frqTotal, WORKED_EXAMPLE.outputs.frqTotal);
+  assert.equal(example.mcWeighted, WORKED_EXAMPLE.outputs.mcWeighted);
+  assert.equal(example.frqWeighted, WORKED_EXAMPLE.outputs.frqWeighted);
+  assert.equal(example.composite, WORKED_EXAMPLE.outputs.composite);
+  assert.equal(example.apScore, WORKED_EXAMPLE.outputs.apScore);
+  assert.equal(example.qualification, WORKED_EXAMPLE.outputs.qualification);
+  assert.equal(example.summaryText, WORKED_EXAMPLE.outputs.summaryText);
 }
 
 console.log('ap-bio-score calculation.test.ts: all fixtures passed');

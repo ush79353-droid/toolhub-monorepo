@@ -7,6 +7,7 @@ import {
   toKelvin,
 } from './calculation';
 import { celsiusFromUnit, parseTempInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -57,5 +58,21 @@ assert.equal(parseTempInput('-40').value, -40);
 assert.match(shareResultText(allFromCelsius(0)), /Fahrenheit/);
 assert.ok(formatTemp(98.6).length > 0);
 assert.equal(fromCelsius(0, 'fahrenheit'), 32);
+
+{
+  const celsius = convertTemperature(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.fromUnit,
+    WORKED_EXAMPLE.inputs.toUnit,
+  );
+  const kelvin = convertTemperature(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.fromUnit,
+    'kelvin',
+  );
+  assert.ok(Math.abs(celsius - WORKED_EXAMPLE.outputs.celsius) < 1e-6);
+  assert.ok(Math.abs(kelvin - WORKED_EXAMPLE.outputs.kelvin) < 1e-6);
+  assert.equal(formatTemp(celsius), WORKED_EXAMPLE.outputs.displayCelsius);
+}
 
 console.log('fahrenheit-converter calculation.test.ts: ok');

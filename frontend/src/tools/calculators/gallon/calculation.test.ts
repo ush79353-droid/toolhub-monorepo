@@ -14,6 +14,7 @@ import {
   LITERS_PER_US_LIQUID_GALLON,
 } from './types';
 import { validateWaterWeight } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-10): void {
   assert.ok(
@@ -107,6 +108,20 @@ function assertClose(actual: number, expected: number, eps = 1e-10): void {
   const impGal = fromLiters(liters, 'imperialGal');
   assertClose(impGal, LITERS_PER_US_LIQUID_GALLON / LITERS_PER_IMPERIAL_GALLON);
   assertClose(toLiters(impGal, 'imperialGal'), liters);
+}
+
+{
+  const example = buildVolumeResult(
+    WORKED_EXAMPLE.inputs.liters,
+    [...WORKED_EXAMPLE.inputs.units],
+  );
+  assert.ok(Math.abs(example.liters - WORKED_EXAMPLE.outputs.liters) < 1e-6);
+  for (let i = 0; i < WORKED_EXAMPLE.outputs.values.length; i++) {
+    assert.ok(
+      Math.abs(example.values[i]! - WORKED_EXAMPLE.outputs.values[i]!) < 1e-6,
+    );
+  }
+  assert.deepEqual([...example.units], [...WORKED_EXAMPLE.outputs.units]);
 }
 
 console.log('gallon calculation.test.ts: ok');

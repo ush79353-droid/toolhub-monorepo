@@ -3,6 +3,7 @@
  * Run: backend npx tsx path/to/calculation.test.ts
  */
 
+import nodeAssert from 'node:assert/strict';
 import {
   calculateCigarette,
   cigarettesFromPacks,
@@ -10,6 +11,7 @@ import {
   timeFrameToDays,
 } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -58,5 +60,21 @@ assert(
     approx(months.totalCigarettes, 10 * (365 / 12)),
   `1 month total ${months.totalCigarettes}`,
 );
+
+{
+  const example = calculateCigarette({
+    ...createDefaultInput(),
+    packsPerDayText: WORKED_EXAMPLE.inputs.packsPerDayText,
+    cigarettesInPackText: WORKED_EXAMPLE.inputs.cigarettesInPackText,
+    timeFrameText: WORKED_EXAMPLE.inputs.timeFrameText,
+    timeFrameUnit: WORKED_EXAMPLE.inputs.timeFrameUnit,
+    rateDriver: WORKED_EXAMPLE.inputs.rateDriver,
+  });
+  nodeAssert.equal(example.cigarettesPerDay, WORKED_EXAMPLE.outputs.cigarettesPerDay);
+  nodeAssert.equal(example.packsPerDay, WORKED_EXAMPLE.outputs.packsPerDay);
+  nodeAssert.equal(example.packSize, WORKED_EXAMPLE.outputs.packSize);
+  nodeAssert.equal(example.days, WORKED_EXAMPLE.outputs.days);
+  nodeAssert.equal(example.totalCigarettes, WORKED_EXAMPLE.outputs.totalCigarettes);
+}
 
 console.log('cigarette calculation.test.ts: ok');

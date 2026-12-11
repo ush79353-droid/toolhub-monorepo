@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { IN_TO_CM, calculateCompost } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('compost', () => {
   it('Omni garden heavy: 10×5 ft @ 2 in → ≈8.33 cu ft', () => {
@@ -40,3 +41,21 @@ describe('compost', () => {
     );
   });
 });
+
+{
+  const r = calculateCompost({
+    lengthM: WORKED_EXAMPLE.inputs.lengthM,
+    widthM: WORKED_EXAMPLE.inputs.widthM,
+    surfaceType: WORKED_EXAMPLE.inputs.surfaceType,
+  });
+  assert.ok(Math.abs(r.areaM2 - WORKED_EXAMPLE.outputs.areaM2) < 1e-6);
+  assert.ok(Math.abs(r.depthCm - WORKED_EXAMPLE.outputs.depthCm) < 1e-6);
+  assert.ok(Math.abs(r.volumeM3 - WORKED_EXAMPLE.outputs.volumeM3) < 1e-6);
+  assert.ok(Math.abs(r.volumeCuFt - WORKED_EXAMPLE.outputs.volumeCuFt) < 1e-6);
+  assert.ok(Math.abs(r.bags1CuFt - WORKED_EXAMPLE.outputs.bags1CuFt) < 1e-6);
+  assert.ok(Math.abs(r.weightKg - WORKED_EXAMPLE.outputs.weightKg) < 1e-6);
+  assert.ok(Math.abs(r.weightLb - WORKED_EXAMPLE.outputs.weightLb) < 1e-6);
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}
+
+console.log('compost calculation.test.ts: worked-example assertions passed');

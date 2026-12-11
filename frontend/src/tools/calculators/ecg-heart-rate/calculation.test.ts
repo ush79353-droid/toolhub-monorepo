@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createEmptyInput, createExampleInput } from './types';
 import { validateEcgHeartRateInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -86,6 +87,22 @@ assert(boxesToDistanceMm(4, 'big') === 20, '4 big=20');
     lastEdited: 'interval',
   });
   assert(v.result?.bpm === 150, '50mm/s → 150');
+}
+
+{
+  const r = calculateEcgHeartRate({
+    distanceMm: WORKED_EXAMPLE.inputs.distanceMm,
+    paperSpeed: WORKED_EXAMPLE.inputs.paperSpeed,
+  });
+  assert(r != null, 'worked example result');
+  assert(r.distanceMm === WORKED_EXAMPLE.outputs.distanceMm, 'worked distanceMm');
+  assert(Math.abs(r.durationSec - WORKED_EXAMPLE.outputs.durationSec) < 1e-6, 'worked durationSec');
+  assert(r.bpm === WORKED_EXAMPLE.outputs.bpm, 'worked bpm');
+  assert(r.formattedBpm === WORKED_EXAMPLE.outputs.formattedBpm, 'worked formattedBpm');
+  assert(
+    r.formattedDurationSec === WORKED_EXAMPLE.outputs.formattedDurationSec,
+    'worked formattedDurationSec'
+  );
 }
 
 console.log('ecg-heart-rate calculation.test.ts: ok');

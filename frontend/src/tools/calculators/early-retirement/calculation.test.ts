@@ -75,4 +75,25 @@ assert.equal(badWr!.unreachable, true);
 const rm = monthlyRateFromAnnualPercent(5);
 assert.ok(Math.abs(rm - (Math.pow(1.05, 1 / 12) - 1)) < 1e-12);
 
+import { WORKED_EXAMPLE } from './worked-example';
+
+{
+  const r = calculateEarlyRetirement(WORKED_EXAMPLE.inputs);
+  assert.ok(r);
+  assert.equal(r.monthlyDeposit, WORKED_EXAMPLE.outputs.monthlyDeposit);
+  assert.equal(r.requiredBalance, WORKED_EXAMPLE.outputs.requiredBalance);
+  assert.ok(Math.abs(r.monthsExact - WORKED_EXAMPLE.outputs.monthsExact) < 1e-6);
+  assert.equal(r.monthsWhole, WORKED_EXAMPLE.outputs.monthsWhole);
+  assert.equal(r.yearsPart, WORKED_EXAMPLE.outputs.yearsPart);
+  assert.equal(r.monthsPart, WORKED_EXAMPLE.outputs.monthsPart);
+  assert.ok(Math.abs(r.durationYears - WORKED_EXAMPLE.outputs.durationYears) < 1e-6);
+  assert.equal(r.durationMonths, WORKED_EXAMPLE.outputs.durationMonths);
+  assert.equal(r.totalContribution, WORKED_EXAMPLE.outputs.totalContribution);
+  assert.equal(r.totalInterest, WORKED_EXAMPLE.outputs.totalInterest);
+  assert.ok(Math.abs(r.finalBalance - WORKED_EXAMPLE.outputs.finalBalance) < 1e-6);
+  assert.equal(r.alreadyIndependent, WORKED_EXAMPLE.outputs.alreadyIndependent);
+  assert.equal(r.unreachable, WORKED_EXAMPLE.outputs.unreachable);
+  assert.equal(r.statusMessage, WORKED_EXAMPLE.outputs.statusMessage);
+}
+
 console.log('early-retirement calculation.test.ts: ok');

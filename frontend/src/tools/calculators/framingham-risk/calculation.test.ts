@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
 import { validateFraminghamRiskInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -125,6 +126,55 @@ assert(scoreAgePoints(25, 'female') === -7, 'woman 25 → -7');
   );
   assert(r != null, 'young man calc');
   assert(r!.totalPoints === -9, `young man total ${r!.totalPoints}`);
+}
+
+{
+  const example = calculateFraminghamRisk(
+    {
+      ...createDefaultInput(),
+      sex: WORKED_EXAMPLE.inputs.sex,
+      smoker: WORKED_EXAMPLE.inputs.smoker,
+      bpTreatment: WORKED_EXAMPLE.inputs.bpTreatment,
+    },
+    WORKED_EXAMPLE.inputs.ageYears,
+    WORKED_EXAMPLE.inputs.sbpMmHg,
+    WORKED_EXAMPLE.inputs.totalCholesterolMgDl,
+    WORKED_EXAMPLE.inputs.hdlCholesterolMgDl,
+  );
+  assert(example != null, 'worked example calc');
+  assert(
+    example!.totalPoints === WORKED_EXAMPLE.outputs.totalPoints,
+    'worked example totalPoints',
+  );
+  assert(
+    example!.breakdown.agePoints === WORKED_EXAMPLE.outputs.agePoints,
+    'worked example agePoints',
+  );
+  assert(
+    example!.breakdown.totalCholesterolPoints ===
+      WORKED_EXAMPLE.outputs.totalCholesterolPoints,
+    'worked example totalCholesterolPoints',
+  );
+  assert(
+    example!.breakdown.hdlPoints === WORKED_EXAMPLE.outputs.hdlPoints,
+    'worked example hdlPoints',
+  );
+  assert(
+    example!.breakdown.sbpPoints === WORKED_EXAMPLE.outputs.sbpPoints,
+    'worked example sbpPoints',
+  );
+  assert(
+    example!.breakdown.smokingPoints === WORKED_EXAMPLE.outputs.smokingPoints,
+    'worked example smokingPoints',
+  );
+  assert(
+    example!.formattedPoints === WORKED_EXAMPLE.outputs.formattedPoints,
+    'worked example formattedPoints',
+  );
+  assert(
+    example!.tenYearRiskLabel === WORKED_EXAMPLE.outputs.tenYearRiskLabel,
+    'worked example tenYearRiskLabel',
+  );
 }
 
 console.log('framingham-risk calculation.test.ts: ok');

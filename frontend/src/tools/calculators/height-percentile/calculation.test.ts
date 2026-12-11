@@ -20,6 +20,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
 import { validateHeightPercentileInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -125,5 +126,39 @@ const omni = calculateHeightPercentile({
   heightCm: 78,
 });
 check(omni.percentile > 48 && omni.percentile < 85, `14mo boy 78cm pct ${omni.percentile}`);
+
+{
+  const worked = calculateHeightPercentile({
+    ageMonths: WORKED_EXAMPLE.inputs.ageMonths,
+    sex: WORKED_EXAMPLE.inputs.sex,
+    heightCm: WORKED_EXAMPLE.inputs.heightCm,
+  });
+  check(worked.measurementMode === WORKED_EXAMPLE.outputs.measurementMode, 'worked mode');
+  check(worked.zScore === WORKED_EXAMPLE.outputs.zScore, 'worked z');
+  check(
+    nearly(worked.percentile, WORKED_EXAMPLE.outputs.percentile),
+    'worked percentile',
+  );
+  check(
+    nearly(worked.medianHeightCm, WORKED_EXAMPLE.outputs.medianHeightCm),
+    'worked median',
+  );
+  check(
+    worked.formattedHeightCm === WORKED_EXAMPLE.outputs.formattedHeightCm,
+    'worked formatted height',
+  );
+  check(
+    worked.formattedZScore === WORKED_EXAMPLE.outputs.formattedZScore,
+    'worked formatted z',
+  );
+  check(
+    worked.formattedPercentile === WORKED_EXAMPLE.outputs.formattedPercentile,
+    'worked formatted pct',
+  );
+  check(
+    worked.formattedMedian === WORKED_EXAMPLE.outputs.formattedMedian,
+    'worked formatted median',
+  );
+}
 
 console.log(`height-percentile calculation.test.ts: ok (${testCount} checks)`);

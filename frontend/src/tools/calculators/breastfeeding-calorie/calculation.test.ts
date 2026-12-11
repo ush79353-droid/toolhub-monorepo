@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
 import { validateBreastfeedingCalorieInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -116,5 +117,46 @@ assert(!partial.isValid && partial.errors.height && partial.errors.weight, 'part
 // parseNumber
 assert(parseNumber('1,953') === 1953, 'comma parse');
 assert(parseNumber('') === null, 'blank parse');
+
+// WORKED_EXAMPLE locked to engine
+const worked = calculateBreastfeedingCalorie(WORKED_EXAMPLE.inputs);
+assert(worked, 'worked example result');
+assert(worked.ageYears === WORKED_EXAMPLE.outputs.ageYears, 'worked ageYears');
+assert(
+  Math.abs(worked.heightMeters - WORKED_EXAMPLE.outputs.heightMeters) < 1e-6,
+  'worked heightMeters',
+);
+assert(worked.weightKg === WORKED_EXAMPLE.outputs.weightKg, 'worked weightKg');
+assert(worked.activityId === WORKED_EXAMPLE.outputs.activityId, 'worked activityId');
+assert(
+  worked.activityLabel === WORKED_EXAMPLE.outputs.activityLabel,
+  'worked activityLabel',
+);
+assert(
+  worked.paCoefficient === WORKED_EXAMPLE.outputs.paCoefficient,
+  'worked paCoefficient',
+);
+assert(worked.ageBand === WORKED_EXAMPLE.outputs.ageBand, 'worked ageBand');
+assert(worked.stateId === WORKED_EXAMPLE.outputs.stateId, 'worked stateId');
+assert(worked.stateLabel === WORKED_EXAMPLE.outputs.stateLabel, 'worked stateLabel');
+assert(
+  worked.energyAdditionKcal === WORKED_EXAMPLE.outputs.energyAdditionKcal,
+  'worked energyAdditionKcal',
+);
+assert(
+  Math.abs(
+    worked.nonPregnantEerKcal - WORKED_EXAMPLE.outputs.nonPregnantEerKcal,
+  ) < 1e-6,
+  'worked nonPregnantEerKcal',
+);
+assert(
+  worked.dailyEnergyNeedsKcal === WORKED_EXAMPLE.outputs.dailyEnergyNeedsKcal,
+  'worked dailyEnergyNeedsKcal',
+);
+assert(
+  worked.formattedDailyEnergyNeeds ===
+    WORKED_EXAMPLE.outputs.formattedDailyEnergyNeeds,
+  'worked formattedDailyEnergyNeeds',
+);
 
 console.log('breastfeeding-calorie calculation.test.ts: ok');

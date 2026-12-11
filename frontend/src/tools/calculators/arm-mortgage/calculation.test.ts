@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultArmInput, type ArmMortgageInput } from './types';
 import { validateArmInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function independentPayment(principal: number, annualPct: number, months: number): number {
   const cents = Math.round(principal * 100);
@@ -556,6 +557,29 @@ for (const structure of ['3/1', '5/1', '7/1', '10/1', '5/6', '7/6', '10/6'] as c
   assert.ok(Math.abs(outcome.totalInterestCents - 16298332) <= 10); // $162,983.32
   assert.equal(outcome.additionalCostsCents, 0); // $0.00
   assert.ok(Math.abs(outcome.totalPaymentsCents - 41298332) <= 10); // $412,983.32
+}
+
+{
+  const example = calculateArmMortgage(WORKED_EXAMPLE.inputs);
+  assert.equal(example.principalCents, WORKED_EXAMPLE.outputs.principalCents);
+  assert.equal(example.initialPaymentCents, WORKED_EXAMPLE.outputs.initialPaymentCents);
+  assert.equal(example.firstAdjustedPaymentCents, WORKED_EXAMPLE.outputs.firstAdjustedPaymentCents);
+  assert.equal(
+    example.firstAdjustmentPaymentNumber,
+    WORKED_EXAMPLE.outputs.firstAdjustmentPaymentNumber,
+  );
+  assert.ok(
+    Math.abs(example.projectedRateAfterFirstReset! - WORKED_EXAMPLE.outputs.projectedRateAfterFirstReset) <
+      1e-6,
+  );
+  assert.ok(Math.abs(example.fullyIndexedRate - WORKED_EXAMPLE.outputs.fullyIndexedRate) < 1e-6);
+  assert.equal(example.paymentDifferenceCents, WORKED_EXAMPLE.outputs.paymentDifferenceCents);
+  assert.equal(example.paymentRangeDisplay, WORKED_EXAMPLE.outputs.paymentRangeDisplay);
+  assert.ok(Math.abs(example.averageRate - WORKED_EXAMPLE.outputs.averageRate) < 1e-6);
+  assert.ok(Math.abs(example.actuarialApr - WORKED_EXAMPLE.outputs.actuarialApr) < 1e-6);
+  assert.equal(example.totalInterestCents, WORKED_EXAMPLE.outputs.totalInterestCents);
+  assert.equal(example.paymentCount, WORKED_EXAMPLE.outputs.paymentCount);
+  assert.equal(example.payoffDate, WORKED_EXAMPLE.outputs.payoffDate);
 }
 
 console.log('arm mortgage calculation.test ok');

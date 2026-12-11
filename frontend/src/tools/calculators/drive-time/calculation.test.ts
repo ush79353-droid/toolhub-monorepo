@@ -19,6 +19,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { validateDriveTimeInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Drive Time Calculator engine', () => {
   it('300 km / 60 km/h → 5 h', () => {
@@ -147,3 +148,18 @@ describe('Drive Time Calculator engine', () => {
     assert.ok(r.departureLabel?.includes('12:30'));
   });
 });
+
+{
+  const r = calculateDriveTimeFromInput(WORKED_EXAMPLE.inputs);
+  assert.ok(r);
+  assert.equal(r.drivingTimeHours, WORKED_EXAMPLE.outputs.drivingTimeHours);
+  assert.ok(Math.abs(r.breakHours - WORKED_EXAMPLE.outputs.breakHours) < 1e-6);
+  assert.ok(Math.abs(r.totalTripHours - WORKED_EXAMPLE.outputs.totalTripHours) < 1e-6);
+  assert.equal(r.drivingTimeLabel, WORKED_EXAMPLE.outputs.drivingTimeLabel);
+  assert.equal(r.totalTripLabel, WORKED_EXAMPLE.outputs.totalTripLabel);
+  assert.equal(r.fuelUsedLiters, WORKED_EXAMPLE.outputs.fuelUsedLiters);
+  assert.equal(r.fuelCost, WORKED_EXAMPLE.outputs.fuelCost);
+  assert.equal(r.totalTripCost, WORKED_EXAMPLE.outputs.totalTripCost);
+  assert.equal(r.costPerPerson, WORKED_EXAMPLE.outputs.costPerPerson);
+  assert.ok(Math.abs(r.costPerKm - WORKED_EXAMPLE.outputs.costPerKm) < 1e-6);
+}

@@ -5,6 +5,7 @@
 
 import assert from 'node:assert/strict';
 import {
+  buildDepthOfFieldResult,
   farLimitMm,
   hyperfocalDistanceMm,
   mmToUnit,
@@ -16,6 +17,7 @@ import {
   evaluateDepthOfField,
   validateDepthOfFieldInput,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-3) {
   assert.ok(
@@ -143,6 +145,22 @@ const COC_FF = 0.029;
   if (!result!.farIsInfinity) {
     assert.ok(result!.farLimitMm! > result!.subjectDistanceMm);
   }
+}
+
+{
+  const worked = buildDepthOfFieldResult({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(Math.abs(worked.hyperfocalMm - WORKED_EXAMPLE.outputs.hyperfocalMm) < 1e-6);
+  assert.ok(Math.abs(worked.nearLimitMm - WORKED_EXAMPLE.outputs.nearLimitMm) < 1e-6);
+  assert.ok(worked.farLimitMm != null);
+  assert.ok(Math.abs(worked.farLimitMm! - WORKED_EXAMPLE.outputs.farLimitMm) < 1e-6);
+  assert.equal(worked.farIsInfinity, WORKED_EXAMPLE.outputs.farIsInfinity);
+  assert.ok(worked.totalDofMm != null);
+  assert.ok(Math.abs(worked.totalDofMm! - WORKED_EXAMPLE.outputs.totalDofMm) < 1e-6);
+  assert.ok(Math.abs(worked.frontDofMm - WORKED_EXAMPLE.outputs.frontDofMm) < 1e-6);
+  assert.ok(worked.rearDofMm != null);
+  assert.ok(Math.abs(worked.rearDofMm! - WORKED_EXAMPLE.outputs.rearDofMm) < 1e-6);
+  assert.equal(worked.summaryText, WORKED_EXAMPLE.outputs.summaryText);
+  assert.equal(worked.explanation, WORKED_EXAMPLE.outputs.explanation);
 }
 
 console.log('depth-of-field calculation.test.ts: ok');

@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { validateEconomicProfitInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(
   calculateEconomicProfit({
@@ -96,4 +97,14 @@ assert.equal(mixedNoRates.isValid, false);
 const blank = validateEconomicProfitInput(createDefaultInput());
 assert.equal(blank.isValid, false);
 
+{
+  const profit = calculateEconomicProfit({
+    totalRevenue: WORKED_EXAMPLE.inputs.totalRevenue,
+    explicitCosts: WORKED_EXAMPLE.inputs.explicitCosts,
+    implicitCosts: WORKED_EXAMPLE.inputs.implicitCosts,
+  });
+  assert.equal(profit, WORKED_EXAMPLE.outputs.economicProfit);
+}
+
 console.log('economic-profit calculation.test.ts: all assertions passed');
+

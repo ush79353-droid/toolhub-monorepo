@@ -6,6 +6,7 @@
 import assert from 'node:assert/strict';
 import {
   atLeastOneSuccessProbability,
+  buildBlinkFreeResult,
   buildChartSeries,
   groupFailureProbability,
   groupSuccessProbability,
@@ -14,6 +15,7 @@ import {
 } from './calculation';
 import { createDefaultInput, defaultOpenProbability } from './types';
 import { evaluateBlinkFree, validateBlinkFreeInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-4) {
   assert.ok(
@@ -120,6 +122,25 @@ function approx(actual: number, expected: number, eps = 1e-4) {
   assert.ok(result);
   assert.equal(result!.photosNeeded, 3);
   approx(result!.ps, 0.8083, 5e-4);
+}
+
+{
+  const worked = buildBlinkFreeResult({
+    people: WORKED_EXAMPLE.inputs.people,
+    light: WORKED_EXAMPLE.inputs.light,
+    pOpen: WORKED_EXAMPLE.inputs.pOpen,
+    chartLower: WORKED_EXAMPLE.inputs.chartLower,
+    chartUpper: WORKED_EXAMPLE.inputs.chartUpper,
+    confidence: WORKED_EXAMPLE.inputs.confidence,
+  });
+  assert.ok(Math.abs(worked.pBlink - WORKED_EXAMPLE.outputs.pBlink) < 1e-6);
+  assert.ok(Math.abs(worked.ps - WORKED_EXAMPLE.outputs.ps) < 1e-6);
+  assert.ok(Math.abs(worked.pf - WORKED_EXAMPLE.outputs.pf) < 1e-6);
+  assert.equal(worked.photosNeeded, WORKED_EXAMPLE.outputs.photosNeeded);
+  assert.ok(
+    Math.abs(worked.atLeastOneSuccess - WORKED_EXAMPLE.outputs.atLeastOneSuccess) <
+      1e-6,
+  );
 }
 
 console.log('blink-free-photo calculation.test.ts: ok');

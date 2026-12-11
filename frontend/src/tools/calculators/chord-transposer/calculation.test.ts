@@ -212,3 +212,21 @@ describe('Chord Transposer engine', () => {
     assert.equal(mod12(-1), 11);
   });
 });
+
+import { WORKED_EXAMPLE } from './worked-example';
+
+{
+  const r = calculateTranspose({
+    root: WORKED_EXAMPLE.inputs.root as ChordTransposerInput['root'],
+    chordType: WORKED_EXAMPLE.inputs.chordType as ChordTransposerInput['chordType'],
+    method: WORKED_EXAMPLE.inputs.method,
+    intervalSemitones: WORKED_EXAMPLE.inputs.intervalSemitones,
+    destinationRoot: WORKED_EXAMPLE.inputs.destinationRoot as ChordTransposerInput['destinationRoot'],
+    direction: WORKED_EXAMPLE.inputs.direction,
+  });
+  assert.equal(r.transposedRoot, WORKED_EXAMPLE.outputs.transposedRoot);
+  assert.equal(r.transposedChordName, WORKED_EXAMPLE.outputs.transposedChordName);
+  assert.equal(r.transposedJoined, WORKED_EXAMPLE.outputs.transposedJoined);
+  assert.equal(r.appliedSemitones, WORKED_EXAMPLE.outputs.appliedSemitones);
+  assert.equal(r.intervalLabel, WORKED_EXAMPLE.outputs.intervalLabel);
+}

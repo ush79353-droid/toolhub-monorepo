@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { solveCubicEquation } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluateCubicEquation } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const approx = (a: number, b: number, eps = 1e-6) =>
   assert.ok(Math.abs(a - b) < eps, `${a} ≈ ${b}`);
@@ -136,6 +137,24 @@ function hasRoot(
     approx(root.residual, 0, 1e-6);
   }
   assert.ok(r.delta > 0);
+}
+
+{
+  const r = solveCubicEquation({
+    a: WORKED_EXAMPLE.inputs.a,
+    b: WORKED_EXAMPLE.inputs.b,
+    c: WORKED_EXAMPLE.inputs.c,
+    d: WORKED_EXAMPLE.inputs.d,
+    precision: WORKED_EXAMPLE.inputs.precision,
+  });
+  assert.equal(r.kind, WORKED_EXAMPLE.outputs.kind);
+  assert.equal(r.equation, WORKED_EXAMPLE.outputs.equation);
+  assert.equal(r.roots.length, WORKED_EXAMPLE.outputs.roots.length);
+  for (let i = 0; i < WORKED_EXAMPLE.outputs.roots.length; i++) {
+    assert.ok(Math.abs(r.roots[i]!.re - WORKED_EXAMPLE.outputs.roots[i]!.re) < 1e-6);
+    assert.ok(Math.abs(r.roots[i]!.im - WORKED_EXAMPLE.outputs.roots[i]!.im) < 1e-6);
+    assert.equal(r.roots[i]!.formatted, WORKED_EXAMPLE.outputs.roots[i]!.formatted);
+  }
 }
 
 console.log('cubic-equation calculation.test.ts: all assertions passed');

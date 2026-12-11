@@ -3,6 +3,7 @@
  * Run: npx tsx src/tools/calculators/eortc-bladder-cancer-recurrence-progression/calculation.test.ts
  */
 
+import { equal as assertEqual } from 'node:assert/strict';
 import {
   calculateEortcBladder,
   progressionProbabilities,
@@ -16,6 +17,7 @@ import {
   isCompleteInput,
 } from './types';
 import { validateEortcBladderInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -69,5 +71,40 @@ assert(recurrenceProbabilities(4).at1Year === 24, 'bin 1-4');
 assert(recurrenceProbabilities(10).at1Year === 61, 'bin 10-17');
 assert(progressionProbabilities(2).at1Year === 1, 'prog bin 2-6');
 assert(progressionProbabilities(14).at5Years === 45, 'prog bin 14-23');
+
+// Worked example lock (SEO)
+{
+  const r = calculateEortcBladder({ ...WORKED_EXAMPLE.inputs });
+  assertEqual(r.recurrencePoints, WORKED_EXAMPLE.outputs.recurrencePoints);
+  assertEqual(r.progressionPoints, WORKED_EXAMPLE.outputs.progressionPoints);
+  assertEqual(
+    r.recurrenceProb1YearPct,
+    WORKED_EXAMPLE.outputs.recurrenceProb1YearPct
+  );
+  assertEqual(
+    r.recurrenceProb5YearPct,
+    WORKED_EXAMPLE.outputs.recurrenceProb5YearPct
+  );
+  assert(
+    Math.abs(
+      r.progressionProb1YearPct - WORKED_EXAMPLE.outputs.progressionProb1YearPct
+    ) < 1e-6,
+    'progressionProb1YearPct'
+  );
+  assert(
+    Math.abs(
+      r.progressionProb5YearPct - WORKED_EXAMPLE.outputs.progressionProb5YearPct
+    ) < 1e-6,
+    'progressionProb5YearPct'
+  );
+  assertEqual(
+    r.formattedRecurrence1Year,
+    WORKED_EXAMPLE.outputs.formattedRecurrence1Year
+  );
+  assertEqual(
+    r.formattedProgression1Year,
+    WORKED_EXAMPLE.outputs.formattedProgression1Year
+  );
+}
 
 console.log('eortc-bladder-cancer-recurrence-progression calculation.test.ts: ok');

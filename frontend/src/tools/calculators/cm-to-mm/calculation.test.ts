@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { MM_PER_CM } from './types';
 import { validateCmToMm } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(MM_PER_CM, 10);
 assert.equal(centimetersToMillimeters(1), 10);
@@ -68,5 +69,13 @@ assert.ok(
     millimeters: null,
   }).isValid,
 );
+
+{
+  const worked = calculateCmToMm(WORKED_EXAMPLE.inputs);
+  assert.equal(worked.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(worked.centimeters, WORKED_EXAMPLE.outputs.centimeters);
+  assert.equal(worked.millimeters, WORKED_EXAMPLE.outputs.millimeters);
+  assert.equal(worked.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('cm-to-mm calculation.test.ts: ok');

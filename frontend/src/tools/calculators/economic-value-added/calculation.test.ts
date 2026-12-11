@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateEvaInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null | undefined, expected: number, eps = 1e-9) {
   assert.ok(actual != null, `expected ~${expected}, got ${actual}`);
@@ -144,3 +145,17 @@ describe('validateEvaInput', () => {
     assert.equal(formatEvaMoney(650000, 'USD'), '650,000.00');
   });
 });
+
+{
+  const r = calculateEva({
+    nopat: WORKED_EXAMPLE.inputs.nopat,
+    investedCapital: WORKED_EXAMPLE.inputs.investedCapital,
+    waccPercent: WORKED_EXAMPLE.inputs.waccPercent,
+  });
+  assert.ok(r);
+  assert.ok(Math.abs(r.eva - WORKED_EXAMPLE.outputs.eva) < 1e-6);
+  assert.ok(Math.abs(r.capitalCharge - WORKED_EXAMPLE.outputs.capitalCharge) < 1e-6);
+  assert.ok(Math.abs(r.waccDecimal - WORKED_EXAMPLE.outputs.waccDecimal) < 1e-6);
+}
+
+console.log('economic-value-added calculation.test.ts: ok');

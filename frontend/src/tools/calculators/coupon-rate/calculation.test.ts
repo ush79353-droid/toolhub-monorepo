@@ -7,6 +7,7 @@ import {
   createExampleInput,
   type CouponRateInput,
 } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(overrides: Partial<CouponRateInput> = {}): CouponRateInput {
   return { ...createExampleInput(), ...overrides };
@@ -138,3 +139,15 @@ describe('coupon rate', () => {
     );
   });
 });
+
+const worked = calculateCouponRate({ ...WORKED_EXAMPLE.inputs });
+assert.ok(worked);
+assert.equal(worked.paymentsPerYear, WORKED_EXAMPLE.outputs.paymentsPerYear);
+assert.equal(worked.faceValue, WORKED_EXAMPLE.outputs.faceValue);
+assert.equal(worked.couponPerPeriod, WORKED_EXAMPLE.outputs.couponPerPeriod);
+assert.equal(worked.annualCoupon, WORKED_EXAMPLE.outputs.annualCoupon);
+assert.equal(worked.couponRatePercent, WORKED_EXAMPLE.outputs.couponRatePercent);
+assert.equal(
+  worked.formattedCouponRate,
+  WORKED_EXAMPLE.outputs.formattedCouponRate
+);

@@ -15,6 +15,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { validateHSTInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, tol = 0.0001) {
   assert.ok(
@@ -90,5 +91,10 @@ describe('Half Square Triangle Calculator engine', () => {
       finishedSize: '0',
     });
     assert.ok(v.errors.finishedSize);
+  });
+
+  it('worked example matches engine', () => {
+    const diagonal = calculateSquareDiagonal(WORKED_EXAMPLE.inputs.side);
+    assert.ok(Math.abs(diagonal - WORKED_EXAMPLE.outputs.diagonal) < 1e-6);
   });
 });

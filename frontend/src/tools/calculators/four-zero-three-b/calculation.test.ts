@@ -7,6 +7,7 @@ import {
   type FourZeroThreeBResult,
 } from './types';
 import { validateFourZeroThreeB } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(overrides: Partial<FourZeroThreeBInput> = {}): FourZeroThreeBInput {
   return {
@@ -490,5 +491,33 @@ describe('403(b) projection', () => {
     const negative = validateFourZeroThreeB(base({ annualSalary: -1 }));
     assert.equal(negative.isValid, false);
     assert.equal(calculateFourZeroThreeB(base({ annualSalary: -1 })), null);
+  });
+
+  it('worked example matches engine', () => {
+    const example = calculateFourZeroThreeB({ ...WORKED_EXAMPLE.inputs });
+    assert.ok(example);
+    assert.equal(example.finalBalance, WORKED_EXAMPLE.outputs.finalBalance);
+    assert.equal(
+      example.employeeContributions,
+      WORKED_EXAMPLE.outputs.employeeContributions,
+    );
+    assert.equal(
+      example.employerContributions,
+      WORKED_EXAMPLE.outputs.employerContributions,
+    );
+    assert.equal(
+      example.firstYearEmployeeContribution,
+      WORKED_EXAMPLE.outputs.firstYearEmployeeContribution,
+    );
+    assert.equal(
+      example.firstYearEmployerContribution,
+      WORKED_EXAMPLE.outputs.firstYearEmployerContribution,
+    );
+    assert.equal(
+      example.investmentGrowth,
+      WORKED_EXAMPLE.outputs.investmentGrowth,
+    );
+    assert.equal(example.fees, WORKED_EXAMPLE.outputs.fees);
+    assert.equal(example.years, WORKED_EXAMPLE.outputs.years);
   });
 });

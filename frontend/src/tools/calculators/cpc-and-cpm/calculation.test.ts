@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { solveCpcCpm } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const res = solveCpcCpm({ impressions: 10_000, cpc: 20, ctr: 5 });
@@ -30,6 +31,14 @@ import { solveCpcCpm } from './calculation';
 {
   const res = solveCpcCpm({ cpc: -1 });
   assert.ok(res.errors.cpc);
+}
+
+{
+  const res = solveCpcCpm({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(res.inconsistent, WORKED_EXAMPLE.outputs.inconsistent);
+  assert.equal(res.values.clicks, WORKED_EXAMPLE.outputs.clicks);
+  assert.equal(res.values.totalCost, WORKED_EXAMPLE.outputs.totalCost);
+  assert.equal(res.values.cpm, WORKED_EXAMPLE.outputs.cpm);
 }
 
 console.log('cpc-and-cpm calculation.test ok');

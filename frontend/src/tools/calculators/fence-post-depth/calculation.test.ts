@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateFencePostDepth } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('fence-post-depth', () => {
   it('matches Omni 6 ft @ 0.33 example', () => {
@@ -18,3 +19,12 @@ describe('fence-post-depth', () => {
     assert.equal(r.postLengthM, 2.4339);
   });
 });
+
+const worked = calculateFencePostDepth({
+  heightM: WORKED_EXAMPLE.inputs.heightM,
+  ratio: WORKED_EXAMPLE.inputs.ratio,
+});
+assert.ok(Math.abs(worked.depthM - WORKED_EXAMPLE.outputs.depthM) < 1e-6);
+assert.ok(Math.abs(worked.postLengthM - WORKED_EXAMPLE.outputs.postLengthM) < 1e-6);
+assert.equal(worked.ratioUsed, WORKED_EXAMPLE.outputs.ratioUsed);
+assert.equal(worked.interpretation, WORKED_EXAMPLE.outputs.interpretation);

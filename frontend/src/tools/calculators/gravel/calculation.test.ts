@@ -28,6 +28,7 @@ import {
   evaluateGravel,
   resetGravelCalculator,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function almost(a: number, b: number, eps = 1e-9) {
   assert.ok(Math.abs(a - b) <= eps, `${a} ≈ ${b}`);
@@ -241,6 +242,22 @@ function base(partial: Partial<GravelInput> = {}): GravelInput {
 {
   const r = calculateGravel(base({ price: '0', priceUnit: 'm3' }));
   almost(r.cost!, 0);
+}
+
+{
+  const example = calculateGravel({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.areaM2, WORKED_EXAMPLE.outputs.areaM2);
+  assert.ok(Math.abs(example.depthM - WORKED_EXAMPLE.outputs.depthM) < 1e-6);
+  assert.equal(example.densityKgM3, WORKED_EXAMPLE.outputs.densityKgM3);
+  assert.ok(Math.abs(example.volumeM3 - WORKED_EXAMPLE.outputs.volumeM3) < 1e-6);
+  assert.ok(Math.abs(example.volumeFt3 - WORKED_EXAMPLE.outputs.volumeFt3) < 1e-6);
+  assert.ok(Math.abs(example.volumeYd3 - WORKED_EXAMPLE.outputs.volumeYd3) < 1e-6);
+  assert.equal(example.volumeL, WORKED_EXAMPLE.outputs.volumeL);
+  assert.ok(Math.abs(example.weightKg - WORKED_EXAMPLE.outputs.weightKg) < 1e-6);
+  assert.ok(Math.abs(example.weightTonne - WORKED_EXAMPLE.outputs.weightTonne) < 1e-6);
+  assert.ok(Math.abs(example.weightShortTon - WORKED_EXAMPLE.outputs.weightShortTon) < 1e-6);
+  assert.ok(Math.abs(example.weightLb - WORKED_EXAMPLE.outputs.weightLb) < 1e-6);
+  assert.equal(example.primaryValue, WORKED_EXAMPLE.outputs.primaryValue);
 }
 
 console.log('gravel calculation.test.ts: ok');

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { convertDm, formatLength, shareResultText, toMeters } from './calculation';
 import { parseLengthInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -38,5 +39,14 @@ assert.equal(parseLengthInput('-1').value, null);
 assert.equal(parseLengthInput('1.5').value, 1.5);
 
 assert.throws(() => convertDm(Number.NaN, 'dm', 'm'));
+
+{
+  const example = convertDm(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.fromUnit,
+    WORKED_EXAMPLE.inputs.toUnit,
+  );
+  assert.ok(Math.abs(example - WORKED_EXAMPLE.outputs.result) < 1e-6);
+}
 
 console.log('dm-converter calculation.test.ts: ok');

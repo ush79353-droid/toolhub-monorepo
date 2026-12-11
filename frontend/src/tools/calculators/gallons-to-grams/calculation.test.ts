@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { CUBIC_METERS_PER_US_GALLON, LITERS_PER_US_GALLON } from './types';
 import { parseOptionalNumber, validateGalToGrams } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 6): void {
   const eps = 10 ** -digits;
@@ -90,5 +91,13 @@ assert.ok(
     grams: null,
   }).isValid,
 );
+
+{
+  const example = calculateGalToGrams({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.densityKgPerM3, WORKED_EXAMPLE.outputs.densityKgPerM3);
+  assert.equal(example.gallons, WORKED_EXAMPLE.outputs.gallons);
+  assert.ok(Math.abs(example.grams - WORKED_EXAMPLE.outputs.grams) < 1e-6);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('gallons-to-grams calculation.test.ts: ok');

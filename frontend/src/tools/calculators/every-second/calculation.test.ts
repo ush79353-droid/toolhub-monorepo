@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { countActiveStatistics, getActiveCategories } from './data';
 import { MEAN_GREGORIAN_YEAR_SECONDS, type EverySecondStatistic } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function flowStat(
   baseValue: number,
@@ -114,3 +115,22 @@ describe('every-second', () => {
     assert.ok(Math.abs(a - 100) < 1e-9);
   });
 });
+
+{
+  const stat = flowStat(
+    WORKED_EXAMPLE.inputs.baseValue,
+    WORKED_EXAMPLE.inputs.periodSeconds,
+  );
+  assert.equal(stat.projection, WORKED_EXAMPLE.inputs.projection);
+  assert.ok(
+    Math.abs(
+      calculateRatePerSecond(stat) - WORKED_EXAMPLE.outputs.ratePerSecond,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      calculateCurrentEstimate(stat, WORKED_EXAMPLE.inputs.elapsedSeconds) -
+        WORKED_EXAMPLE.outputs.currentEstimate,
+    ) < 1e-6,
+  );
+}

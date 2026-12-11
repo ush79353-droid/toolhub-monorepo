@@ -18,6 +18,7 @@ import {
   createExampleInput,
 } from './types';
 import { validateBSFCInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('BSFC Calculator engine', () => {
   it('gasoline efficiency ≈ 33.18% for 250 g/kWh · 43.4 MJ/kg', () => {
@@ -144,5 +145,50 @@ describe('BSFC Calculator engine', () => {
     assert.ok(r);
     assert.ok(Math.abs(r.brakeThermalEfficiencyPercent - 33.18) < 0.02);
     assert.equal(r.powerKW, null);
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const worked = calculateBSFCFromInput(WORKED_EXAMPLE.inputs);
+    assert.ok(worked);
+    assert.equal(worked.mode, WORKED_EXAMPLE.outputs.mode);
+    assert.equal(worked.powerKW, WORKED_EXAMPLE.outputs.powerKW);
+    assert.equal(worked.bsfcGPerKWh, WORKED_EXAMPLE.outputs.bsfcGPerKWh);
+    assert.equal(worked.fuelType, WORKED_EXAMPLE.outputs.fuelType);
+    assert.ok(
+      Math.abs(
+        worked.fuelLHV_MJPerKg - WORKED_EXAMPLE.outputs.fuelLHV_MJPerKg,
+      ) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(
+        worked.brakeThermalEfficiencyPercent -
+          WORKED_EXAMPLE.outputs.brakeThermalEfficiencyPercent,
+      ) < 1e-6,
+    );
+    assert.equal(
+      worked.fuelConsumptionKgPerHour,
+      WORKED_EXAMPLE.outputs.fuelConsumptionKgPerHour,
+    );
+    assert.equal(
+      worked.fuelEnergyInputMJPerHour,
+      WORKED_EXAMPLE.outputs.fuelEnergyInputMJPerHour,
+    );
+    assert.equal(
+      worked.usefulEnergyOutputMJPerHour,
+      WORKED_EXAMPLE.outputs.usefulEnergyOutputMJPerHour,
+    );
+    assert.equal(
+      worked.volumetricConsumptionLPerHour,
+      WORKED_EXAMPLE.outputs.volumetricConsumptionLPerHour,
+    );
+    assert.equal(
+      worked.efficiencyWarning,
+      WORKED_EXAMPLE.outputs.efficiencyWarning,
+    );
+    assert.equal(
+      worked.formattedPrimary,
+      WORKED_EXAMPLE.outputs.formattedPrimary,
+    );
+    assert.equal(worked.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
   });
 });

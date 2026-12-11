@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { ML_PER_LITER } from './types';
 import { parseOptionalNumber, validateCcToMl } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(ML_PER_LITER, 1000);
 assert.equal(ccToMl(1), 1);
@@ -51,5 +52,14 @@ assert.equal(ccToMl(0), 0);
 assert.equal(parseOptionalNumber(''), null);
 assert.ok(!validateCcToMl({ source: 'cc', cc: -1, ml: null, liters: null }).isValid);
 assert.ok(!validateCcToMl({ source: 'cc', cc: null, ml: null, liters: null }).isValid);
+
+{
+  const result = calculateCcToMl(WORKED_EXAMPLE.inputs);
+  assert.equal(result.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(result.cc, WORKED_EXAMPLE.outputs.cc);
+  assert.equal(result.ml, WORKED_EXAMPLE.outputs.ml);
+  assert.ok(Math.abs(result.liters - WORKED_EXAMPLE.outputs.liters) < 1e-6);
+  assert.equal(result.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('cc-to-ml calculation.test.ts: ok');

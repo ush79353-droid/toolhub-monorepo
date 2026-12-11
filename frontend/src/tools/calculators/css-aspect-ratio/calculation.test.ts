@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateCssAspectRatio } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('css-aspect-ratio-calculator', () => {
   it('1920×1080 → 16:9', () => {
@@ -80,6 +81,14 @@ describe('css-aspect-ratio-calculator', () => {
     );
     assert.ok(
       evaluateCssAspectRatio(createEmptyInput()).errors.width
+    );
+  });
+
+  it('worked example matches engine', () => {
+    const we = WORKED_EXAMPLE;
+    assert.equal(
+      simplifyAspectRatio(we.inputs.width, we.inputs.height),
+      we.outputs.simplifiedRatio,
     );
   });
 });

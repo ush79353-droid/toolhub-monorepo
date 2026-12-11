@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateGrainConversion } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('grain-conversion', () => {
   it('1 t Corn Ear (husked) → bushels', () => {
@@ -25,3 +26,16 @@ describe('grain-conversion', () => {
     assert.equal(r.primary.priceTotal, 5);
   });
 });
+
+{
+  const example = calculateGrainConversion({
+    commodityId: WORKED_EXAMPLE.inputs.commodityId,
+    amount: WORKED_EXAMPLE.inputs.amount,
+    amountUnit: WORKED_EXAMPLE.inputs.amountUnit,
+  });
+  assert.equal(example.primary.kgPerBu, WORKED_EXAMPLE.outputs.kgPerBu);
+  assert.equal(example.primary.amountKg, WORKED_EXAMPLE.outputs.amountKg);
+  assert.ok(
+    Math.abs(example.primary.bushels - WORKED_EXAMPLE.outputs.bushels) < 1e-6,
+  );
+}

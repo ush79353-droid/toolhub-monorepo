@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateDogBmi, dogBmiFromMetric } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('dog-bmi', () => {
   it('Omni example 40 lb / 20.9 in ≈ 1.91', () => {
@@ -31,3 +32,12 @@ describe('dog-bmi', () => {
     );
   });
 });
+
+const worked = calculateDogBmi(WORKED_EXAMPLE.inputs);
+assert.ok(Math.abs(worked.bmi - WORKED_EXAMPLE.outputs.bmi) < 1e-6);
+assert.equal(worked.breedName, WORKED_EXAMPLE.outputs.breedName);
+assert.ok(Math.abs(worked.rangeLow - WORKED_EXAMPLE.outputs.rangeLow) < 1e-6);
+assert.ok(Math.abs(worked.rangeHigh - WORKED_EXAMPLE.outputs.rangeHigh) < 1e-6);
+assert.equal(worked.status, WORKED_EXAMPLE.outputs.status);
+assert.equal(worked.statusLabel, WORKED_EXAMPLE.outputs.statusLabel);
+assert.equal(worked.interpretation, WORKED_EXAMPLE.outputs.interpretation);

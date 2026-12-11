@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { validateDiabetesRiskInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Independent sanity: male, age 50, non-Latin, glucose 100, SBP 120, HDL 50, BMI 25, no FH
 const x = sternLinearPredictor({
@@ -63,5 +64,14 @@ const full = validateDiabetesRiskInput({
 });
 assert.equal(full.isValid, true);
 assert.ok(full.result);
+
+{
+  const worked = calculateDiabetesRisk({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(worked.bmi, WORKED_EXAMPLE.outputs.bmi);
+  assert.ok(Math.abs(worked.linearPredictor - WORKED_EXAMPLE.outputs.linearPredictor) < 1e-6);
+  assert.ok(Math.abs(worked.probability - WORKED_EXAMPLE.outputs.probability) < 1e-6);
+  assert.ok(Math.abs(worked.percentRisk - WORKED_EXAMPLE.outputs.percentRisk) < 1e-6);
+  assert.equal(worked.formattedPercent, WORKED_EXAMPLE.outputs.formattedPercent);
+}
 
 console.log('diabetes-risk calculation.test.ts: ok');

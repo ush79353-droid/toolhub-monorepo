@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { createDieselExample, createEmptyInput } from './types';
 import { validateIdlingInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Idling Fuel Consumption engine', () => {
   it('petrol 2.0 L → 1.2 L/h', () => {
@@ -125,3 +126,39 @@ describe('Idling Fuel Consumption engine', () => {
     assert.equal(r.fuelConsumedLiters, 4.5);
   });
 });
+
+{
+  const example = calculateIdlingFromInput(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.ok(
+    Math.abs(
+      example.estimatedConsumptionLph! -
+        WORKED_EXAMPLE.outputs.estimatedConsumptionLph,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.effectiveConsumptionLph -
+        WORKED_EXAMPLE.outputs.effectiveConsumptionLph,
+    ) < 1e-6,
+  );
+  assert.equal(example.isCustomRate, WORKED_EXAMPLE.outputs.isCustomRate);
+  assert.ok(
+    Math.abs(
+      example.totalIdlingHours - WORKED_EXAMPLE.outputs.totalIdlingHours,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.fuelConsumedLiters - WORKED_EXAMPLE.outputs.fuelConsumedLiters,
+    ) < 1e-6,
+  );
+  assert.equal(example.totalIdlingCost, WORKED_EXAMPLE.outputs.totalIdlingCost);
+  assert.equal(example.currency, WORKED_EXAMPLE.outputs.currency);
+  assert.equal(example.formattedRate, WORKED_EXAMPLE.outputs.formattedRate);
+  assert.equal(
+    example.formattedFuelConsumed,
+    WORKED_EXAMPLE.outputs.formattedFuelConsumed,
+  );
+  assert.equal(example.formattedCost, WORKED_EXAMPLE.outputs.formattedCost);
+}

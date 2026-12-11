@@ -5,6 +5,7 @@ import {
   defaultMixForColor,
 } from './types';
 import { validateBabyEyeColorInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Default brown × brown → 75 / 18.75 / 6.25
 {
@@ -41,6 +42,13 @@ import { validateBabyEyeColorInput } from './validation';
   const v = validateBabyEyeColorInput(createDefaultInput());
   assert.ok(v.result);
   assert.equal(v.result!.brownPercent + v.result!.greenPercent + v.result!.bluePercent, 100);
+}
+
+{
+  const example = calculateBabyEyeColor(WORKED_EXAMPLE.inputs);
+  assert.equal(example.brownPercent, WORKED_EXAMPLE.outputs.brownPercent);
+  assert.equal(example.greenPercent, WORKED_EXAMPLE.outputs.greenPercent);
+  assert.equal(example.bluePercent, WORKED_EXAMPLE.outputs.bluePercent);
 }
 
 console.log('baby-eye-color calculation.test.ts: ok');

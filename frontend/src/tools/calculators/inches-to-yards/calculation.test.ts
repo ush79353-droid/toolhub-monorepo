@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { INCHES_PER_YARD } from './types';
 import { parseOptionalNumber, validateInchesToYards } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -72,5 +73,12 @@ assert.ok(validateInchesToYards({ source: 'inches', inches: -9, yards: null }).i
 assert.ok(!validateInchesToYards({ source: 'inches', inches: null, yards: null }).isValid);
 assert.ok(!validateInchesToYards({ source: 'inches', inches: Number.NaN, yards: null }).isValid);
 assert.ok(!validateInchesToYards({ source: 'inches', inches: Number.POSITIVE_INFINITY, yards: null }).isValid);
+
+{
+  const actual = calculateInchesToYards(WORKED_EXAMPLE.inputs);
+  assert.equal(actual.inches, WORKED_EXAMPLE.outputs.inches);
+  assert.equal(actual.yards, WORKED_EXAMPLE.outputs.yards);
+  assert.equal(actual.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('inches-to-yards calculation.test.ts: ok');

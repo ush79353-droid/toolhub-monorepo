@@ -2,6 +2,7 @@
  * Focused engine self-check for Body Fat Calculator.
  * Run: npx tsx src/tools/calculators/body-fat/calculation.test.ts
  */
+import nodeAssert from 'node:assert/strict';
 import {
   adaCunBaePercent,
   computeBmi,
@@ -12,6 +13,7 @@ import {
 } from './calculation';
 import { validateBodyFatInput } from './validation';
 import type { BodyFatInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -106,5 +108,21 @@ assert(!badNavy.isValid, 'waist<=neck rejected');
 // Age under 18 blocked for ADA
 const young = validateBodyFatInput({ ...adaInput, age: '16' });
 assert(!young.isValid && young.errors.age, 'age 16 ada');
+
+const worked = computeBodyFat({ ...WORKED_EXAMPLE.inputs });
+nodeAssert.ok(worked != null);
+nodeAssert.ok(
+  Math.abs(worked.bodyFatPercent - WORKED_EXAMPLE.outputs.bodyFatPercent) < 1e-6,
+);
+nodeAssert.ok(
+  Math.abs(worked.fatMassKg - WORKED_EXAMPLE.outputs.fatMassKg) < 1e-6,
+);
+nodeAssert.ok(
+  Math.abs(worked.leanMassKg - WORKED_EXAMPLE.outputs.leanMassKg) < 1e-6,
+);
+nodeAssert.equal(
+  worked.formattedBodyFatPercent,
+  WORKED_EXAMPLE.outputs.formattedBodyFatPercent,
+);
 
 console.log('body-fat calculation.test.ts: ok');

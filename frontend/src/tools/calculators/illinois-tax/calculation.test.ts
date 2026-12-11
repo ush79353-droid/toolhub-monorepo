@@ -7,6 +7,7 @@ import { ILLINOIS_COUNTY_RATES } from './counties';
 import { illinoisExemptionAllowance, ILLINOIS_INCOME_TAX_RATE } from './tax-parameters';
 import { validateIllinoisTaxInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(ILLINOIS_COUNTY_RATES.length, 102);
 assert.equal(annualizeAgi(1000, 'month'), 12_000);
@@ -40,5 +41,38 @@ const validated = validateIllinoisTaxInput({
   agi: '80000',
 });
 assert.equal(validated.isValid, true);
+
+{
+  const worked = calculateIllinoisTax(WORKED_EXAMPLE.inputs);
+  assert.ok(worked);
+  assert.equal(worked.annualAgi, WORKED_EXAMPLE.outputs.annualAgi);
+  assert.equal(
+    worked.illinoisExemptionAllowance,
+    WORKED_EXAMPLE.outputs.illinoisExemptionAllowance,
+  );
+  assert.equal(
+    worked.illinoisTaxableIncome,
+    WORKED_EXAMPLE.outputs.illinoisTaxableIncome,
+  );
+  assert.ok(
+    Math.abs(
+      worked.illinoisIncomeTax - WORKED_EXAMPLE.outputs.illinoisIncomeTax,
+    ) < 1e-6,
+  );
+  assert.equal(
+    worked.federalIncomeTax,
+    WORKED_EXAMPLE.outputs.federalIncomeTax,
+  );
+  assert.ok(
+    Math.abs(
+      worked.combinedIncomeTax - WORKED_EXAMPLE.outputs.combinedIncomeTax,
+    ) < 1e-6,
+  );
+  assert.equal(
+    worked.estimatedPropertyTax,
+    WORKED_EXAMPLE.outputs.estimatedPropertyTax,
+  );
+  assert.equal(worked.countyLabel, WORKED_EXAMPLE.outputs.countyLabel);
+}
 
 console.log('illinois-tax calculation.test.ts: all assertions passed');

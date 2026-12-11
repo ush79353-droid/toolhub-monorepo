@@ -2,6 +2,7 @@
  * ANC without Bands — assert-based engine check.
  * Run: npx tsx src/tools/calculators/anc-without-bands/calculation.test.ts
  */
+import assert from 'node:assert/strict';
 import {
   absoluteNeutrophilCountCellsPerMicroliter,
   calculateAncWithoutBands,
@@ -9,20 +10,21 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateAncWithoutBandsInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
-function assert(cond: unknown, msg: string): asserts cond {
+function ok(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
 }
 
 // Authoritative: WBC 5 ×10³/µL, NEUT 40% → 2,000 cells/µL
 {
   const anc = absoluteNeutrophilCountCellsPerMicroliter(5, 40);
-  assert(anc === 2000, `fixture ${anc}`);
+  ok(anc === 2000, `fixture ${anc}`);
 }
 
 {
   const combined = combinedNeutrophilPercent('segs_plus_bands', 35, 5);
-  assert(combined === 40, 'segs+bands');
+  ok(combined === 40, 'segs+bands');
 }
 
 {
@@ -32,7 +34,7 @@ function assert(cond: unknown, msg: string): asserts cond {
   } catch {
     threw = true;
   }
-  assert(threw, 'sum > 100 throws');
+  ok(threw, 'sum > 100 throws');
 }
 
 {
@@ -42,12 +44,12 @@ function assert(cond: unknown, msg: string): asserts cond {
     primaryPercentText: '40',
     bandsPercentText: '',
   });
-  assert(r.ancCellsPerMicroliter === 2000, 'neut path');
+  ok(r.ancCellsPerMicroliter === 2000, 'neut path');
 }
 
 {
   const v = validateAncWithoutBandsInput(createDefaultInput());
-  assert(v.result != null && v.result.ancCellsPerMicroliter == null, 'blank');
+  ok(v.result != null && v.result.ancCellsPerMicroliter == null, 'blank');
 }
 
 {
@@ -63,10 +65,21 @@ function assert(cond: unknown, msg: string): asserts cond {
     bandsPercentText: '',
   };
   const partial = validateAncWithoutBandsInput(switched);
-  assert(
+  ok(
     partial.result != null && partial.result.ancCellsPerMicroliter == null,
     'bands required in segs mode',
   );
+}
+
+{
+  const example = calculateAncWithoutBands(WORKED_EXAMPLE.inputs);
+  assert.equal(example.ancCellsPerMicroliter, WORKED_EXAMPLE.outputs.ancCellsPerMicroliter);
+  assert.equal(
+    example.combinedNeutrophilPercent,
+    WORKED_EXAMPLE.outputs.combinedNeutrophilPercent,
+  );
+  assert.equal(example.statusHeadline, WORKED_EXAMPLE.outputs.statusHeadline);
+  assert.equal(example.statusDetail, WORKED_EXAMPLE.outputs.statusDetail);
 }
 
 console.log('anc-without-bands calculation.test.ts: ok');

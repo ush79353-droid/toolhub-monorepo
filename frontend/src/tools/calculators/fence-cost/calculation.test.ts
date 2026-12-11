@@ -4,6 +4,7 @@ import {
   calculateFenceCost,
   concreteVolumePerPostM3,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('fence-cost', () => {
   it('matches Omni FAQ money sample totals', () => {
@@ -51,3 +52,21 @@ describe('fence-cost', () => {
     assert.ok(Math.abs(v - 0.162) < 1e-9);
   });
 });
+
+{
+  const example = calculateFenceCost(WORKED_EXAMPLE.inputs);
+  assert.equal(example.posts, WORKED_EXAMPLE.outputs.posts);
+  assert.equal(example.sections, WORKED_EXAMPLE.outputs.sections);
+  assert.ok(Math.abs(example.postLengthM - WORKED_EXAMPLE.outputs.postLengthM) < 1e-6);
+  assert.equal(example.rails, WORKED_EXAMPLE.outputs.rails);
+  assert.equal(example.pickets, WORKED_EXAMPLE.outputs.pickets);
+  assert.ok(Math.abs(example.concreteVolumeM3 - WORKED_EXAMPLE.outputs.concreteVolumeM3) < 1e-6);
+  assert.equal(example.costPosts, WORKED_EXAMPLE.outputs.costPosts);
+  assert.equal(example.costRails, WORKED_EXAMPLE.outputs.costRails);
+  assert.equal(example.costPickets, WORKED_EXAMPLE.outputs.costPickets);
+  assert.equal(example.costConcrete, WORKED_EXAMPLE.outputs.costConcrete);
+  assert.equal(example.totalCost, WORKED_EXAMPLE.outputs.totalCost);
+  assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}
+
+console.log('fence-cost calculation.test.ts: ok');

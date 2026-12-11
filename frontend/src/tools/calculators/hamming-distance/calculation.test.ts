@@ -21,6 +21,7 @@ import {
   evaluateHammingDistance,
   resetHammingCalculator,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // TEST 1 — empty
 {
@@ -182,6 +183,19 @@ import {
   // differ at 2, 6 → distance 2? Let me recount
   // pos1:1=1, 2:1≠0, 3:1=1, 4:0=0, 5:1=1, 6:1≠0, 7:0=0, 8:1=1 → distance 2
   assert.equal(ex2!.distance, 2);
+}
+
+{
+  const example = calculateBinaryHammingDistance(
+    WORKED_EXAMPLE.inputs.message1,
+    WORKED_EXAMPLE.inputs.message2,
+  );
+  assert.ok(example);
+  assert.equal(example.distance, WORKED_EXAMPLE.outputs.distance);
+  assert.deepEqual(
+    example.positions,
+    [...WORKED_EXAMPLE.outputs.positions],
+  );
 }
 
 console.log('hamming-distance calculation.test.ts: all tests passed');

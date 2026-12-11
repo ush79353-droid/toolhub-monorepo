@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateCarVsBike } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateCarVsBike', () => {
   it('10 km, rush, petrol 2016, 5d, 10y → CO₂ and life days', () => {
@@ -45,3 +46,32 @@ describe('calculateCarVsBike', () => {
     );
   });
 });
+
+{
+  const example = calculateCarVsBike({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(
+    Math.abs(
+      example.lifeExpectancyDays - WORKED_EXAMPLE.outputs.lifeExpectancyDays,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.co2ReductionKg - WORKED_EXAMPLE.outputs.co2ReductionKg) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(example.noxReductionKg - WORKED_EXAMPLE.outputs.noxReductionKg) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.treesEquivalent - WORKED_EXAMPLE.outputs.treesEquivalent,
+    ) < 1e-6,
+  );
+  assert.equal(example.moneySavedPkr, WORKED_EXAMPLE.outputs.moneySavedPkr);
+  assert.equal(
+    example.interpretation,
+    WORKED_EXAMPLE.outputs.interpretation,
+  );
+}
+
+console.log('car-vs-bike/calculation.test.ts: ok');

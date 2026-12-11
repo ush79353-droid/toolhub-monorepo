@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateDaysUntil, isValidDate } from './calculation';
 import { evaluateDaysUntil } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('days-until calculation', () => {
   it('Jan 1 → Jan 2 2024 = 1 day', () => {
@@ -67,5 +68,20 @@ describe('days-until calculation', () => {
       toDate: '2024-09-30',
     });
     assert.equal(ok.result?.totalDays, 28);
+  });
+
+  it('worked example matches engine', () => {
+    const worked = calculateDaysUntil(
+      WORKED_EXAMPLE.inputs.fromIso,
+      WORKED_EXAMPLE.inputs.toIso,
+    );
+    assert.equal(worked.signedDays, WORKED_EXAMPLE.outputs.signedDays);
+    assert.equal(worked.totalDays, WORKED_EXAMPLE.outputs.totalDays);
+    assert.equal(worked.isPastDate, WORKED_EXAMPLE.outputs.isPastDate);
+    assert.equal(worked.direction, WORKED_EXAMPLE.outputs.direction);
+    assert.equal(worked.fromLabel, WORKED_EXAMPLE.outputs.fromLabel);
+    assert.equal(worked.toLabel, WORKED_EXAMPLE.outputs.toLabel);
+    assert.equal(worked.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+    assert.equal(worked.directionLabel, WORKED_EXAMPLE.outputs.directionLabel);
   });
 });

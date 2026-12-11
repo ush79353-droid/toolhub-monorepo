@@ -16,6 +16,7 @@ import {
   type DropsToMlInput,
 } from './types';
 import { validateCalibration, validateDropsToMl } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-10): void {
   assert.ok(
@@ -151,6 +152,15 @@ function base(overrides: Partial<DropsToMlInput> = {}): DropsToMlInput {
   assert.ok(summary.includes('Conversion: 100 drops ≈ 5 mL'));
   assert.ok(summary.includes('mL per drop: 0.05 mL'));
   assert.equal(formatResultSummary('T', null, ''), '');
+}
+
+{
+  const r = calculateDropsToMl(WORKED_EXAMPLE.inputs);
+  assert.equal(r.drops, WORKED_EXAMPLE.outputs.drops);
+  assert.ok(Math.abs(r.ml - WORKED_EXAMPLE.outputs.ml) < 1e-6);
+  assert.equal(r.dropsPerMl, WORKED_EXAMPLE.outputs.dropsPerMl);
+  assert.ok(Math.abs(r.mlPerDrop - WORKED_EXAMPLE.outputs.mlPerDrop) < 1e-6);
+  assert.equal(r.factorAssumed, WORKED_EXAMPLE.outputs.factorAssumed);
 }
 
 console.log('drops-to-ml calculation.test.ts: ok');

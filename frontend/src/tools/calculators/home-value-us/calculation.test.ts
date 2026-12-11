@@ -7,9 +7,12 @@ import {
   calculateRealDollarChange,
   calculateRealPercentageChange,
   findObservation,
+  formatPercent,
+  formatUsd,
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateHomeValueUsInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Test 1: Basic Indexed Home Value
 {
@@ -157,6 +160,37 @@ import { validateHomeValueUsInput } from './validation';
   assert.equal(v.result?.nominalPercentChange, 50);
   assert.equal(v.result?.inflationAdjustedPurchasePrice, 450_000);
   assert.equal(v.result?.realPercentChange, 0);
+}
+
+{
+  const estimated = calculateIndexedHomeValue(
+    WORKED_EXAMPLE.inputs.purchasePrice,
+    WORKED_EXAMPLE.inputs.purchaseIndex,
+    WORKED_EXAMPLE.inputs.valuationIndex,
+  );
+  assert.equal(estimated, WORKED_EXAMPLE.outputs.estimatedHomeValue);
+  const dollar = calculateNominalDollarChange(
+    estimated!,
+    WORKED_EXAMPLE.inputs.purchasePrice,
+  );
+  assert.equal(dollar, WORKED_EXAMPLE.outputs.nominalDollarChange);
+  const pct = calculateNominalPercentageChange(
+    estimated!,
+    WORKED_EXAMPLE.inputs.purchasePrice,
+  );
+  assert.equal(pct, WORKED_EXAMPLE.outputs.nominalPercentageChange);
+  assert.equal(
+    formatUsd(estimated!),
+    WORKED_EXAMPLE.outputs.formattedEstimatedHomeValue,
+  );
+  assert.equal(
+    formatUsd(dollar!),
+    WORKED_EXAMPLE.outputs.formattedNominalDollarChange,
+  );
+  assert.equal(
+    formatPercent(pct!),
+    WORKED_EXAMPLE.outputs.formattedNominalPercentageChange,
+  );
 }
 
 console.log('home-value-us/calculation.test.ts: all assertions passed');

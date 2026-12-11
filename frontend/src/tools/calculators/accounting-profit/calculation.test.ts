@@ -5,6 +5,7 @@ import {
 } from './calculation';
 import { validateAccountingProfitInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Screenshot defaults: 100k − (25k+12k+10k+15k) = 38k
 {
@@ -95,6 +96,13 @@ import { createDefaultInput } from './types';
   assert.equal(validated.result.totalExplicitCostsCanonical, 62_000);
   assert.equal(validated.result.accountingProfitCanonical, 38_000);
   assert.equal(validated.result.formattedAccountingProfit, '38,000.00');
+}
+
+{
+  const out = calculateAccountingProfit(WORKED_EXAMPLE.inputs);
+  assert.ok(out);
+  assert.equal(out!.totalExplicitCosts, WORKED_EXAMPLE.outputs.totalExplicitCosts);
+  assert.equal(out!.accountingProfit, WORKED_EXAMPLE.outputs.accountingProfit);
 }
 
 console.log('accounting-profit calculation tests passed');

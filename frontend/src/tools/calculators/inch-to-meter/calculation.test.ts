@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { METERS_PER_INCH } from './types';
 import { parseOptionalNumber, validateInchToMeter } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -135,5 +136,15 @@ assert.ok(
     inchesPart: null,
   }).isValid,
 );
+
+{
+  const actual = calculateInchToMeter(WORKED_EXAMPLE.inputs);
+  assert.equal(actual.inches, WORKED_EXAMPLE.outputs.inches);
+  assert.ok(Math.abs(actual.meters - WORKED_EXAMPLE.outputs.meters) < 1e-6);
+  assert.equal(actual.feetPart, WORKED_EXAMPLE.outputs.feetPart);
+  assert.ok(Math.abs(actual.inchesPart - WORKED_EXAMPLE.outputs.inchesPart) < 1e-6);
+  assert.equal(actual.mixedLabel, WORKED_EXAMPLE.outputs.mixedLabel);
+  assert.equal(actual.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('inch-to-meter calculation.test.ts: ok');

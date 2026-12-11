@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateCountdown } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function ms(isoLocal: string): number {
   const v = parseLocalDateTime(isoLocal);
@@ -106,5 +107,21 @@ describe('countdown', () => {
     assert.equal(result?.days, 2);
     assert.equal(result?.hours, 2);
     assert.equal(result?.minutes, 30);
+  });
+
+  it('worked example locked outputs', () => {
+    const r = calculateCountdown(
+      ms(WORKED_EXAMPLE.inputs.fromIsoLocal),
+      ms(WORKED_EXAMPLE.inputs.toIsoLocal)
+    );
+    assert.equal(r.days, WORKED_EXAMPLE.outputs.days);
+    assert.equal(r.hours, WORKED_EXAMPLE.outputs.hours);
+    assert.equal(r.minutes, WORKED_EXAMPLE.outputs.minutes);
+    assert.equal(r.seconds, WORKED_EXAMPLE.outputs.seconds);
+    assert.ok(Math.abs(r.totalHours - WORKED_EXAMPLE.outputs.totalHours) < 1e-6);
+    assert.equal(r.totalMinutes, WORKED_EXAMPLE.outputs.totalMinutes);
+    assert.equal(r.totalSeconds, WORKED_EXAMPLE.outputs.totalSeconds);
+    assert.equal(r.totalMilliseconds, WORKED_EXAMPLE.outputs.totalMilliseconds);
+    assert.equal(r.formattedCountdown, WORKED_EXAMPLE.outputs.formattedCountdown);
   });
 });

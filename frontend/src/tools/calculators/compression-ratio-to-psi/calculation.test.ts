@@ -131,3 +131,22 @@ describe('Compression Ratio to PSI Calculator engine', () => {
     assert.equal(validateCompressionRatioToPsiInputs(input).result, null);
   });
 });
+
+import { WORKED_EXAMPLE } from './worked-example';
+
+{
+  const r = calculateCompressionRatioToPsiFromInput({
+    ...createEmptyInput(),
+    ...WORKED_EXAMPLE.inputs,
+  });
+  assert.ok(r);
+  assert.equal(
+    r.normalizedCompressionRatio,
+    WORKED_EXAMPLE.outputs.normalizedCompressionRatio,
+  );
+  assert.equal(r.absolutePressurePsi, WORKED_EXAMPLE.outputs.absolutePressurePsi);
+  assert.ok(
+    Math.abs(r.gaugePressurePsi - WORKED_EXAMPLE.outputs.gaugePressurePsi) < 1e-6,
+  );
+  assert.equal(r.formattedPrimary, WORKED_EXAMPLE.outputs.formattedPrimary);
+}

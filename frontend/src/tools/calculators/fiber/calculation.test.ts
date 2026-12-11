@@ -2,6 +2,7 @@
  * Fiber Calculator — engine tests (run: npx tsx calculation.test.ts).
  */
 
+import nodeAssert from 'node:assert/strict';
 import {
   calculateFiber,
   energyToKcal,
@@ -12,6 +13,7 @@ import {
 } from './calculation';
 import { createDefaultInput, type FiberInput } from './types';
 import { validateFiberInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(`FAIL: ${msg}`);
@@ -184,6 +186,18 @@ assert(parseNumber('Infinity') === null, 'Infinity parse');
   });
   assert(Object.keys(v.errors).length === 0, 'valid calories');
   assert(v.result?.energyScaledFiberG != null, 'valid result');
+}
+
+{
+  const example = calculateFiber({ ...WORKED_EXAMPLE.inputs });
+  nodeAssert.ok(example.totalKcalPerDay != null);
+  nodeAssert.equal(example.totalKcalPerDay, WORKED_EXAMPLE.outputs.totalKcalPerDay);
+  nodeAssert.ok(example.energyScaledFiberG != null);
+  nodeAssert.ok(
+    Math.abs(example.energyScaledFiberG - WORKED_EXAMPLE.outputs.energyScaledFiberG) <
+      1e-6,
+  );
+  nodeAssert.equal(example.tdeeSource, WORKED_EXAMPLE.outputs.tdeeSource);
 }
 
 console.log('All fiber calculation tests passed.');

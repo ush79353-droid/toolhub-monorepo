@@ -85,4 +85,13 @@ const zeroLife = validateActualCashValueInput({
 });
 assert.ok(zeroLife.errors.expectedLife);
 
+import { WORKED_EXAMPLE } from './worked-example';
+
+const example = calculateActualCashValue(
+  WORKED_EXAMPLE.inputs.purchasePrice,
+  WORKED_EXAMPLE.inputs.expectedLife,
+  WORKED_EXAMPLE.inputs.currentAge,
+);
+assert.equal(example, WORKED_EXAMPLE.outputs.actualCashValue);
+
 console.log('actual-cash-value/calculation.test.ts: all assertions passed');

@@ -5,6 +5,7 @@ import {
   calculateRestingEnergyKcal,
 } from './calculation';
 import { getCondition } from './conditions';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('cat-calorie', () => {
   it('RER for 5 kg = 70 × 5^0.75', () => {
@@ -34,3 +35,21 @@ describe('cat-calorie', () => {
     assert.throws(() => calculateRestingEnergyKcal(0));
   });
 });
+
+{
+  const r = calculateCatCalorie(WORKED_EXAMPLE.inputs);
+  assert.ok(
+    Math.abs(r.restingEnergyKcal - WORKED_EXAMPLE.outputs.restingEnergyKcal) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      r.maintenanceEnergyKcal - WORKED_EXAMPLE.outputs.maintenanceEnergyKcal,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(r.coefficient - WORKED_EXAMPLE.outputs.coefficient) < 1e-6,
+  );
+  assert.equal(r.conditionLabel, WORKED_EXAMPLE.outputs.conditionLabel);
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}

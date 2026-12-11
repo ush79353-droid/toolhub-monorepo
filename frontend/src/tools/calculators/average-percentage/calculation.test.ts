@@ -18,6 +18,7 @@ import {
   evaluateAveragePercentage,
   removePercentageRow,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Simple average: 80, 90, 70 → 80
 {
@@ -153,6 +154,20 @@ assert.equal(formatPercent(82.5, 2), '82.50');
   const e = evaluateAveragePercentage(input);
   assert.ok(e.result);
   assert.equal(e.result!.formattedAverage, '78.00');
+}
+
+{
+  const example = buildAveragePercentageResult({
+    mode: WORKED_EXAMPLE.inputs.mode,
+    percentages: WORKED_EXAMPLE.inputs.percentages,
+    precision: WORKED_EXAMPLE.inputs.precision,
+  });
+  assert.ok(example);
+  assert.equal(example!.average, WORKED_EXAMPLE.outputs.average);
+  assert.equal(example!.formattedAverage, WORKED_EXAMPLE.outputs.formattedAverage);
+  assert.equal(example!.count, WORKED_EXAMPLE.outputs.count);
+  assert.equal(example!.sum, WORKED_EXAMPLE.outputs.sum);
+  assert.equal(example!.formattedSum, WORKED_EXAMPLE.outputs.formattedSum);
 }
 
 console.log('average-percentage calculation.test.ts: all assertions passed');

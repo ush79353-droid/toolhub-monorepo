@@ -88,3 +88,21 @@ describe('Glove Size Calculator engine', () => {
     assert.equal(r.numericSize, '9');
   });
 });
+
+import { WORKED_EXAMPLE } from './worked-example';
+
+const worked = calculateGloveSizeResults({
+  gloveStyle: WORKED_EXAMPLE.inputs.gloveStyle,
+  handCircumferenceCm: WORKED_EXAMPLE.inputs.handCircumferenceCm,
+});
+assert.equal(worked.recommendedSize, WORKED_EXAMPLE.outputs.recommendedSize);
+assert.equal(worked.numericSize, WORKED_EXAMPLE.outputs.numericSize);
+assert.equal(worked.handCircumferenceCm, WORKED_EXAMPLE.outputs.handCircumferenceCm);
+assert.ok(
+  Math.abs(worked.handCircumferenceInches - WORKED_EXAMPLE.outputs.handCircumferenceInches) < 1e-6,
+);
+assert.equal(worked.minimumCircumferenceCm, WORKED_EXAMPLE.outputs.minimumCircumferenceCm);
+assert.equal(worked.maximumCircumferenceCm, WORKED_EXAMPLE.outputs.maximumCircumferenceCm);
+assert.equal(worked.betweenSizes, WORKED_EXAMPLE.outputs.betweenSizes);
+assert.equal(worked.betweenLabels, WORKED_EXAMPLE.outputs.betweenLabels);
+assert.equal(worked.isOutOfRange, WORKED_EXAMPLE.outputs.isOutOfRange);

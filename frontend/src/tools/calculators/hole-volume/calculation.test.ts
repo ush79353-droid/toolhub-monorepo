@@ -4,6 +4,7 @@ import {
   calculateHoleVolume,
   circularHoleVolumeM3,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('hole volume', () => {
   it('Omni FAQ circular 10 cm × 50 cm → 0.015708 m³', () => {
@@ -44,3 +45,9 @@ describe('hole volume', () => {
     );
   });
 });
+
+const worked = calculateHoleVolume({ ...WORKED_EXAMPLE.inputs });
+assert.ok(Math.abs(worked.circVolumeM3! - WORKED_EXAMPLE.outputs.circVolumeM3) < 1e-6);
+assert.ok(Math.abs(worked.concreteVolumeM3! - WORKED_EXAMPLE.outputs.concreteVolumeM3) < 1e-6);
+assert.equal(worked.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+console.log('hole-volume/calculation.test.ts: ok');

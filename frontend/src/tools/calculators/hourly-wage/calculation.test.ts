@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateHourlyWage, formatHourlyWageMoney } from './calculation';
 import { validateHourlyWageInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approxEqual(actual: number, expected: number, eps = 1e-9) {
   assert.ok(
@@ -114,6 +115,18 @@ function approxEqual(actual: number, expected: number, eps = 1e-9) {
   approxEqual(mixed.result.weekly, 112_000);
   approxEqual(mixed.result.annualCanonical, 20_800);
   approxEqual(mixed.result.annual, 5_824_000);
+}
+
+{
+  const example = calculateHourlyWage(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.ok(Math.abs(example.perSecond - WORKED_EXAMPLE.outputs.perSecond) < 1e-6);
+  assert.ok(Math.abs(example.perMinute - WORKED_EXAMPLE.outputs.perMinute) < 1e-6);
+  assert.equal(example.daily, WORKED_EXAMPLE.outputs.daily);
+  assert.equal(example.weekly, WORKED_EXAMPLE.outputs.weekly);
+  assert.equal(example.biweekly, WORKED_EXAMPLE.outputs.biweekly);
+  assert.ok(Math.abs(example.monthly - WORKED_EXAMPLE.outputs.monthly) < 1e-6);
+  assert.equal(example.annual, WORKED_EXAMPLE.outputs.annual);
 }
 
 console.log('hourly-wage calculation.test.ts: ok');

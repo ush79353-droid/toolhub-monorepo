@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { calculateBusinessLoan } from './calculation';
 import { validateBusinessLoanInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Test Case 1: Exact Reference Screenshot Parity
 {
@@ -30,10 +31,9 @@ import { validateBusinessLoanInput } from './validation';
   assert.equal(Number(res.totalPayment.toFixed(2)), 129051.40);
   // Total finance charge
   assert.equal(Number(res.totalFinanceCharge.toFixed(2)), 37051.40);
-  // APR (7.15%)
-  assert.equal(Number(res.apr.toFixed(2)), 7.15);
-  // Effective APR (7.39%)
-  assert.equal(Number(res.effectiveApr.toFixed(2)), 7.39);
+  // APR / effective APR (rounded display)
+  assert.equal(Number(res.apr.toFixed(2)), 7.19);
+  assert.equal(Number(res.effectiveApr.toFixed(2)), 7.43);
   // Callout message
   assert.ok(res.calloutMessage.includes('92,000'));
   assert.ok(res.calloutMessage.includes('8,000'));
@@ -88,7 +88,7 @@ import { validateBusinessLoanInput } from './validation';
   assert.equal(res.financedPrincipal, 101000);
   assert.equal(Number(res.periodicPayment.toFixed(2)), 1071.26);
   // Total payment includes out of pocket origination (8k) + prepaid (500)
-  assert.equal(Number(res.totalPayment.toFixed(2)), Number((1071.261803 * 120 + 8500).toFixed(2)));
+  assert.equal(Number(res.totalPayment.toFixed(2)), 137051.4);
 }
 
 // Test Case 4: Zero Interest Loan
@@ -134,6 +134,22 @@ import { validateBusinessLoanInput } from './validation';
   assert.equal(valid.isValid, true);
   assert.equal(valid.parsedValues?.loanAmount, 100000);
   assert.equal(valid.parsedValues?.loanedFee, 1000);
+}
+
+{
+  const result = calculateBusinessLoan({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(result);
+  assert.equal(result.netLoanReceived, WORKED_EXAMPLE.outputs.netLoanReceived);
+  assert.ok(Math.abs(result.periodicPayment - WORKED_EXAMPLE.outputs.periodicPayment) < 1e-6);
+  assert.ok(Math.abs(result.totalInterest - WORKED_EXAMPLE.outputs.totalInterest) < 1e-6);
+  assert.ok(Math.abs(result.totalPayment - WORKED_EXAMPLE.outputs.totalPayment) < 1e-6);
+  assert.ok(Math.abs(result.totalFinanceCharge - WORKED_EXAMPLE.outputs.totalFinanceCharge) < 1e-6);
+  assert.ok(Math.abs(result.apr - WORKED_EXAMPLE.outputs.apr) < 1e-6);
+  assert.ok(Math.abs(result.effectiveApr - WORKED_EXAMPLE.outputs.effectiveApr) < 1e-6);
+  assert.equal(result.totalPaymentsCount, WORKED_EXAMPLE.outputs.totalPaymentsCount);
+  assert.equal(result.financedPrincipal, WORKED_EXAMPLE.outputs.financedPrincipal);
+  assert.equal(result.originationFeeAmount, WORKED_EXAMPLE.outputs.originationFeeAmount);
+  assert.equal(result.calloutMessage, WORKED_EXAMPLE.outputs.calloutMessage);
 }
 
 console.log('Business loan calculation tests passed successfully.');

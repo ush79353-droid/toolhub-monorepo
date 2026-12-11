@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateGrahamNumberInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null | undefined, expected: number, eps = 1e-6) {
   assert.ok(actual != null, `expected ~${expected}, got ${actual}`);
@@ -183,3 +184,14 @@ describe('validateGrahamNumberInput', () => {
     assert.equal(formatGrahamPercent(15.666), '15.67');
   });
 });
+
+{
+  const example = calculateGrahamNumber({
+    earningsPerShare: WORKED_EXAMPLE.inputs.earningsPerShare,
+    bookValuePerShare: WORKED_EXAMPLE.inputs.bookValuePerShare,
+  });
+  assert.ok(example);
+  assert.ok(
+    Math.abs(example.grahamNumber - WORKED_EXAMPLE.outputs.grahamNumber) < 1e-6,
+  );
+}

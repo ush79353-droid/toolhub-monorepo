@@ -6,10 +6,12 @@ import {
   calculateDPU,
   calculateSigmaLevel,
   calculateTotalOpportunities,
+  formatDpmo,
   generateDpmoResult,
   inverseNormalCDF,
 } from './calculation';
 import { evaluateDpmo } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('DPMO core fixture', () => {
   it('20 defects / 10000 units / 5 opp → 400 DPMO', () => {
@@ -109,5 +111,29 @@ describe('sigma approximation', () => {
 
   it('1e6 DPMO returns null', () => {
     assert.equal(calculateSigmaLevel(1_000_000), null);
+  });
+});
+
+describe('worked example', () => {
+  it('locks WORKED_EXAMPLE to engine output', () => {
+    const r = generateDpmoResult({
+      defects: WORKED_EXAMPLE.inputs.defects,
+      units: WORKED_EXAMPLE.inputs.units,
+      opportunitiesPerUnit: WORKED_EXAMPLE.inputs.opportunitiesPerUnit,
+    });
+    assert.equal(r.totalOpportunities, WORKED_EXAMPLE.outputs.totalOpportunities);
+    assert.ok(Math.abs(r.dpo - WORKED_EXAMPLE.outputs.dpo) < 1e-6);
+    assert.equal(r.dpmo, WORKED_EXAMPLE.outputs.dpmo);
+    assert.ok(Math.abs(r.dpu - WORKED_EXAMPLE.outputs.dpu) < 1e-6);
+    assert.ok(
+      Math.abs(r.defectPercentage - WORKED_EXAMPLE.outputs.defectPercentage) <
+        1e-6
+    );
+    assert.ok(
+      Math.abs(
+        r.defectFreePercentage - WORKED_EXAMPLE.outputs.defectFreePercentage
+      ) < 1e-6
+    );
+    assert.equal(formatDpmo(r.dpmo), WORKED_EXAMPLE.outputs.displayDpmo);
   });
 });

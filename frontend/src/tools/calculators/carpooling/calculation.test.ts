@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { createEmptyInput, createExampleInput } from './types';
 import { validateCarpoolingInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Carpooling Calculator engine', () => {
   it('100 km at 8 L/100 km → 8 L fuel', () => {
@@ -118,5 +119,22 @@ describe('Carpooling Calculator engine', () => {
     assert.ok(r);
     assert.ok(r.separateTravelCost != null);
     assert.ok(r.totalSavings != null && r.totalSavings > 0);
+  });
+
+  it('worked example lock', () => {
+    const input = {
+      ...createExampleInput(),
+      ...WORKED_EXAMPLE.inputs,
+    };
+    const r = calculateCarpoolingFromInput(input);
+    assert.ok(r);
+    assert.ok(Math.abs(r.fuelUsedLiters - WORKED_EXAMPLE.outputs.fuelUsedLiters) < 1e-6);
+    assert.ok(Math.abs(r.fuelCost - WORKED_EXAMPLE.outputs.fuelCost) < 1e-6);
+    assert.ok(Math.abs(r.totalTripCost - WORKED_EXAMPLE.outputs.totalTripCost) < 1e-6);
+    assert.ok(Math.abs(r.costPerPerson - WORKED_EXAMPLE.outputs.costPerPerson) < 1e-6);
+    assert.ok(
+      Math.abs(r.driverReimbursement - WORKED_EXAMPLE.outputs.driverReimbursement) < 1e-6,
+    );
+    assert.equal(r.formattedPrimary, WORKED_EXAMPLE.outputs.formattedPrimary);
   });
 });

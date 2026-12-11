@@ -7,6 +7,7 @@ import {
   thermsToCcf,
 } from './calculation';
 import { parseAmountInput, validateNonNegative, validatePositive } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-10): void {
   assert.ok(
@@ -60,6 +61,11 @@ assert.equal(validatePositive(1.038), null);
   assert.match(share, /1\.038 therms per CCF/);
   assert.match(share, /103\.8 therms/);
   assert.match(share, /Therms = CCF × Conversion Factor/);
+}
+
+{
+  const therms = ccfToTherms(WORKED_EXAMPLE.inputs.ccf, WORKED_EXAMPLE.inputs.factor);
+  assert.ok(Math.abs(therms - WORKED_EXAMPLE.outputs.therms) < 1e-6);
 }
 
 console.log('ccf-to-therms calculation.test.ts: ok');

@@ -126,4 +126,29 @@ assert.equal(calculateGoldMeltValue(7.5, 100), 750);
   assert.ok(Math.abs(v - expected) < 1e-9);
 }
 
+import { WORKED_EXAMPLE } from './worked-example';
+
+{
+  const worked = calculateGoldMeltPlan({
+    karat: WORKED_EXAMPLE.inputs.karat,
+    purityPercent: WORKED_EXAMPLE.inputs.purityPercent,
+    weight: WORKED_EXAMPLE.inputs.weight,
+    weightUnit: WORKED_EXAMPLE.inputs.weightUnit,
+    marketPrice: WORKED_EXAMPLE.inputs.marketPrice,
+    marketPriceUnit: WORKED_EXAMPLE.inputs.marketPriceUnit,
+    spreadPercent: WORKED_EXAMPLE.inputs.spreadPercent,
+    currency: WORKED_EXAMPLE.inputs.currency,
+    bidPriceOverride: WORKED_EXAMPLE.inputs.bidPriceOverride,
+    askPriceOverride: WORKED_EXAMPLE.inputs.askPriceOverride,
+  });
+  assert.ok(worked);
+  assert.equal(worked!.weightInGrams, WORKED_EXAMPLE.outputs.weightInGrams);
+  assert.equal(worked!.purityPercentage, WORKED_EXAMPLE.outputs.purityPercentage);
+  assert.equal(worked!.pureGoldWeight, WORKED_EXAMPLE.outputs.pureGoldWeight);
+  assert.equal(worked!.meltValue, WORKED_EXAMPLE.outputs.meltValue);
+  assert.ok(Math.abs(worked!.bidValue - WORKED_EXAMPLE.outputs.bidValue) < 1e-6);
+  assert.ok(Math.abs(worked!.askValue - WORKED_EXAMPLE.outputs.askValue) < 1e-6);
+  assert.equal(worked!.summaryText, WORKED_EXAMPLE.outputs.summaryText);
+}
+
 console.log('gold-melt/calculation.test.ts: all assertions passed');

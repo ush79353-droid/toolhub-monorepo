@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateCentor, calculateCentorFromInput } from './calculation';
 import { validateCentorInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const max = calculateCentor({
   fever: true,
@@ -47,5 +48,12 @@ const partial = validateCentorInput({
 });
 assert.equal(partial.result, null);
 assert.equal(partial.answeredCount, 1);
+
+{
+  const result = calculateCentor(WORKED_EXAMPLE.inputs);
+  assert.equal(result.total, WORKED_EXAMPLE.outputs.total);
+  assert.equal(result.bandLabel, WORKED_EXAMPLE.outputs.bandLabel);
+  assert.equal(result.disclaimer, WORKED_EXAMPLE.outputs.disclaimer);
+}
 
 console.log('centor-mcisaac calculation.test.ts: ok');

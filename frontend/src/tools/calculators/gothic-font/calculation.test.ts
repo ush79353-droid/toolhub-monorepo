@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateGothicFont } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Gothic Fraktur mapping', () => {
   it('TEST 1 — Hello World regular', () => {
@@ -93,3 +94,15 @@ describe('evaluateGothicFont', () => {
     assert.equal(r.output, convertToGothicBold('Hi'));
   });
 });
+
+{
+  const example = generateGothicFontResult({
+    text: WORKED_EXAMPLE.inputs.text,
+    bold: WORKED_EXAMPLE.inputs.bold,
+    style: WORKED_EXAMPLE.inputs.style,
+  });
+  assert.equal(example.style, WORKED_EXAMPLE.outputs.style);
+  assert.equal(example.styleLabel, WORKED_EXAMPLE.outputs.styleLabel);
+  assert.equal(example.bold, WORKED_EXAMPLE.outputs.bold);
+  assert.equal(example.output, WORKED_EXAMPLE.outputs.output);
+}

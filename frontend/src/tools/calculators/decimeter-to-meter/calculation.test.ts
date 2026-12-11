@@ -16,6 +16,7 @@ import {
   METERS_PER_YARD,
 } from './types';
 import { validateDecimeterToMeter } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const cases: readonly [number, number][] = [
   [0, 0],
@@ -151,6 +152,18 @@ for (const [dm, m] of cases) {
   assert.ok(summary.startsWith('Decimeter to Meter Converter | Omega Calculators'));
   assert.ok(summary.includes('Length in decimeters: 34.6 dm'));
   assert.ok(summary.includes('Conversion: 34.6 dm = 3.46 m'));
+}
+
+{
+  const result = calculateDecimeterToMeter(WORKED_EXAMPLE.inputs);
+  assert.equal(result.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(result.decimeters, WORKED_EXAMPLE.outputs.decimeters);
+  assert.ok(Math.abs(result.meters - WORKED_EXAMPLE.outputs.meters) < 1e-6);
+  for (const [unit, expected] of Object.entries(WORKED_EXAMPLE.outputs.otherUnits)) {
+    const row = result.otherUnits.find((u) => u.unit === unit);
+    assert.ok(row);
+    assert.ok(Math.abs(row!.value - expected) < 1e-6);
+  }
 }
 
 console.log('decimeter-to-meter calculation.test.ts: ok');

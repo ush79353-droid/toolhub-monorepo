@@ -6,6 +6,7 @@ import {
   sumQolScores,
 } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('cat-quality-of-life', () => {
   it('defaults sum to 70 excellent', () => {
@@ -37,3 +38,11 @@ describe('cat-quality-of-life', () => {
     assert.equal(r.band, 'unacceptable');
   });
 });
+
+{
+  const r = calculateCatQualityOfLife(WORKED_EXAMPLE.inputs);
+  assert.equal(r.total, WORKED_EXAMPLE.outputs.total);
+  assert.equal(r.band, WORKED_EXAMPLE.outputs.band);
+  assert.equal(r.bandLabel, WORKED_EXAMPLE.outputs.bandLabel);
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}

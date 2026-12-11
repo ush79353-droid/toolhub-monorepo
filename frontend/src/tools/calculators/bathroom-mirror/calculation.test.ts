@@ -18,6 +18,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { validateBathroomMirrorInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -73,5 +74,33 @@ assert(
   nearly(convertMmToLength(cr.recommendedDiameterMm!, 'in'), 32),
   'circ D',
 );
+
+{
+  const width = calculateSingleMirrorWidth(
+    WORKED_EXAMPLE.inputs.vanityWidth,
+    WORKED_EXAMPLE.inputs.sideMargin,
+  );
+  const bottom = calculateMirrorBottomHeight(
+    WORKED_EXAMPLE.inputs.vanityHeight,
+    WORKED_EXAMPLE.inputs.vanityGap,
+  );
+  const available = calculateAvailableHeight(
+    WORKED_EXAMPLE.inputs.ceilingHeight,
+    bottom,
+    WORKED_EXAMPLE.inputs.ceilingClearance,
+  );
+  const height = calculateRectangularMirrorHeight(
+    width,
+    WORKED_EXAMPLE.inputs.preferredAspectRatio,
+    available,
+  );
+  assert(width === WORKED_EXAMPLE.outputs.recommendedWidth, 'worked width');
+  assert(bottom === WORKED_EXAMPLE.outputs.bottomHeight, 'worked bottom');
+  assert(available === WORKED_EXAMPLE.outputs.availableHeight, 'worked avail');
+  assert(
+    nearly(height, WORKED_EXAMPLE.outputs.recommendedHeight),
+    'worked height',
+  );
+}
 
 console.log('bathroom-mirror calculation.test.ts: ok');

@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createEmptyInput, DECIMAL_RATIO } from './types';
 import { evaluateAspectRatio43 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('aspect-ratio-43-calculator', () => {
   it('1600 px → height 1200', () => {
@@ -81,5 +82,25 @@ describe('aspect-ratio-43-calculator', () => {
       }).errors.width
     );
     assert.ok(evaluateAspectRatio43(createEmptyInput()).errors.width);
+  });
+
+  it('locks WORKED_EXAMPLE', () => {
+    const example = pairFromWidth(
+      WORKED_EXAMPLE.inputs.width,
+      WORKED_EXAMPLE.inputs.unit,
+    );
+    assert.equal(example.height, WORKED_EXAMPLE.outputs.height);
+    assert.equal(example.ratioLabel, WORKED_EXAMPLE.outputs.ratioLabel);
+    assert.equal(
+      example.simplifiedRatioLabel,
+      WORKED_EXAMPLE.outputs.simplifiedRatioLabel,
+    );
+    assert.ok(
+      Math.abs(example.decimalRatio - WORKED_EXAMPLE.outputs.decimalRatio) <
+        1e-6,
+    );
+    assert.equal(example.widthLabel, WORKED_EXAMPLE.outputs.widthLabel);
+    assert.equal(example.heightLabel, WORKED_EXAMPLE.outputs.heightLabel);
+    assert.equal(example.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
   });
 });

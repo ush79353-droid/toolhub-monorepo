@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { validateCarAffordabilityInput } from './validation';
 import { createDefaultInput, createExampleInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approxEqual(actual: number, expected: number, tol = 0.02) {
   assert.ok(
@@ -248,6 +249,24 @@ function approxEqual(actual: number, expected: number, tol = 0.02) {
 {
   const v = validateCarAffordabilityInput(createDefaultInput());
   assert.equal(v.isValid, false);
+}
+
+{
+  const example = calculateCarAffordability({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.ok(
+    Math.abs(example.loanAmount - WORKED_EXAMPLE.outputs.loanAmount) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.maximumCarValue - WORKED_EXAMPLE.outputs.maximumCarValue,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.totalInterestPaid - WORKED_EXAMPLE.outputs.totalInterestPaid,
+    ) < 1e-6,
+  );
 }
 
 console.log('car-affordability/calculation.test.ts: all assertions passed');

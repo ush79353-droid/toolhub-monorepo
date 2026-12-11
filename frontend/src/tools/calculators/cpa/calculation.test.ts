@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateCpa } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Reference: 1,000 × 20 → 20,000; / 50 → 400
 {
@@ -82,6 +83,15 @@ import { validateCpa } from './validation';
   const s = formatResultSummary('CPA Calculator', r!);
   assert.ok(s.includes('Number of clicks: 1000'));
   assert.ok(s.includes('CPA:'));
+}
+
+{
+  const result = calculateCpaResult({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(result);
+  assert.equal(result.totalAdSpend, WORKED_EXAMPLE.outputs.totalAdSpend);
+  assert.equal(result.cpa, WORKED_EXAMPLE.outputs.cpa);
+  assert.equal(result.adSpendDisplay, WORKED_EXAMPLE.outputs.adSpendDisplay);
+  assert.equal(result.cpaDisplay, WORKED_EXAMPLE.outputs.cpaDisplay);
 }
 
 console.log('cpa calculation.test.ts: ok');

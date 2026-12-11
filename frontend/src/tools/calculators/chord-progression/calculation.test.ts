@@ -123,3 +123,19 @@ describe('Parser and evaluation', () => {
     assert.equal(g.chords[0]?.rootNote, 'G#');
   });
 });
+
+import { WORKED_EXAMPLE } from './worked-example';
+
+{
+  const g = generateProgression(
+    WORKED_EXAMPLE.inputs.key as 'C',
+    WORKED_EXAMPLE.inputs.mode as 'major',
+    WORKED_EXAMPLE.inputs.roman
+  );
+  assert.equal(g.error, undefined, g.error);
+  assert.equal(g.numeralsJoined, WORKED_EXAMPLE.outputs.numeralsJoined);
+  assert.deepEqual(
+    g.chords.map((c) => c.chordName),
+    WORKED_EXAMPLE.outputs.chordNames.slice()
+  );
+}

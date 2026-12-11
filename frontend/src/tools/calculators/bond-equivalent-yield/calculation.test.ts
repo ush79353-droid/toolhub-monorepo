@@ -11,6 +11,7 @@ import {
 import { validateBondEquivalentYieldInput } from './validation';
 import { createDefaultInput } from './types';
 import type { CurrencyRatesSnapshot } from '@/tools/shared/currency-rates';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(BEY_DAYS_PER_YEAR, 365);
 
@@ -96,5 +97,13 @@ const premium = validateBondEquivalentYieldInput(
 );
 assert.equal(premium.isValid, false);
 assert.ok(premium.errors.bondPrice);
+
+{
+  const worked = calculateBondEquivalentYield(WORKED_EXAMPLE.inputs);
+  assert.ok(worked !== null);
+  assert.ok(
+    Math.abs(worked! - WORKED_EXAMPLE.outputs.beyPercent) < 1e-6
+  );
+}
 
 console.log('bond-equivalent-yield calculation.self-check: ok');

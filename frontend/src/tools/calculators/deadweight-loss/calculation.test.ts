@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateDeadweightLossInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateTriangleDwl', () => {
   it('standard example → 400', () => {
@@ -147,3 +148,19 @@ describe('validateDeadweightLossInput', () => {
     assert.ok(Math.abs(v.result.deadweightLoss - 400) < 1e-6);
   });
 });
+
+{
+  const example = calculateTriangleDwl(
+    WORKED_EXAMPLE.inputs.originalPrice,
+    WORKED_EXAMPLE.inputs.newPrice,
+    WORKED_EXAMPLE.inputs.originalQuantity,
+    WORKED_EXAMPLE.inputs.newQuantity,
+  );
+  assert.ok(example);
+  assert.equal(example.priceDifference, WORKED_EXAMPLE.outputs.priceDifference);
+  assert.equal(example.quantityDifference, WORKED_EXAMPLE.outputs.quantityDifference);
+  assert.equal(example.deadweightLoss, WORKED_EXAMPLE.outputs.deadweightLoss);
+  assert.equal(formatMoney(example.deadweightLoss, 'USD'), WORKED_EXAMPLE.outputs.display);
+}
+
+console.log('deadweight-loss calculation.test.ts: ok');

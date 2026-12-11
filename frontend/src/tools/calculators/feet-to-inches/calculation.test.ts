@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { DEFAULT_FEET_TO_INCHES_INPUT, METERS_PER_FOOT } from './types';
 import { validateFeetToInches } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const cases: readonly [number, number][] = [
   [0, 0],
@@ -76,6 +77,16 @@ for (const [feet, inches] of cases) {
   const negative = validateFeetToInches({ source: 'feet', feet: -2, inches: null });
   assert.equal(negative.isValid, true);
   assert.equal(calculateFeetToInches({ source: 'feet', feet: -2, inches: null }).inches, -24);
+}
+
+{
+  const example = calculateFeetToInches({
+    source: WORKED_EXAMPLE.inputs.source,
+    feet: WORKED_EXAMPLE.inputs.feet,
+    inches: WORKED_EXAMPLE.inputs.inches,
+  });
+  assert.equal(example.feet, WORKED_EXAMPLE.outputs.feet);
+  assert.equal(example.inches, WORKED_EXAMPLE.outputs.inches);
 }
 
 console.log('feet-to-inches calculation.test.ts: ok');

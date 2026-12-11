@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { validateEcgBoxesToSecondsInput } from './validation';
 import type { EcgBoxesToSecondsInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -71,5 +72,36 @@ const ms = calculateEcgBoxesToSeconds(
   1
 )!;
 assert(ms.formattedDuration === '40', 'unit switch preserves interval as 40 ms');
+
+const worked = calculateEcgBoxesToSeconds(
+  {
+    boxType: WORKED_EXAMPLE.inputs.boxType,
+    paperSpeed: WORKED_EXAMPLE.inputs.paperSpeed,
+    durationUnit: WORKED_EXAMPLE.inputs.durationUnit,
+  },
+  WORKED_EXAMPLE.inputs.boxCount
+)!;
+assert(
+  nearlyEqual(worked.durationSeconds, WORKED_EXAMPLE.outputs.durationSeconds),
+  'worked durationSeconds'
+);
+assert(
+  nearlyEqual(worked.durationDisplay, WORKED_EXAMPLE.outputs.durationDisplay),
+  'worked durationDisplay'
+);
+assert(
+  worked.formattedDuration === WORKED_EXAMPLE.outputs.formattedDuration,
+  'worked formattedDuration'
+);
+assert(worked.boxWidthMm === WORKED_EXAMPLE.outputs.boxWidthMm, 'worked boxWidthMm');
+assert(
+  worked.paperSpeedMmPerSec === WORKED_EXAMPLE.outputs.paperSpeedMmPerSec,
+  'worked paperSpeed'
+);
+assert(worked.boxCount === WORKED_EXAMPLE.outputs.boxCount, 'worked boxCount');
+assert(
+  worked.durationUnit === WORKED_EXAMPLE.outputs.durationUnit,
+  'worked durationUnit'
+);
 
 console.log('ecg-boxes-to-seconds calculation.test.ts: ok');

@@ -141,4 +141,33 @@ assert(approx(calculateHotTubEnergy(0.05, 24), 1.2), 'T11');
   assert(approx(result!.monthly30.energyKWh, 60), 'T20f');
 }
 
+import { WORKED_EXAMPLE } from './worked-example';
+
+{
+  const example = calculateHotTub({
+    ...createEmptyInput(),
+    ...WORKED_EXAMPLE.inputs,
+  })!;
+  assert(example != null, 'worked-example null');
+  assert(approx(example.powerKW, WORKED_EXAMPLE.outputs.powerKW), 'we powerKW');
+  assert(approx(example.hoursPerDay, WORKED_EXAMPLE.outputs.hoursPerDay), 'we hours');
+  assert(approx(example.daily.energyKWh, WORKED_EXAMPLE.outputs.dailyEnergyKWh), 'we daily kWh');
+  assert(approx(example.daily.cost, WORKED_EXAMPLE.outputs.dailyCost), 'we daily cost');
+  assert(approx(example.weekly.energyKWh, WORKED_EXAMPLE.outputs.weeklyEnergyKWh), 'we weekly kWh');
+  assert(approx(example.weekly.cost, WORKED_EXAMPLE.outputs.weeklyCost), 'we weekly cost');
+  assert(
+    approx(example.monthly30.energyKWh, WORKED_EXAMPLE.outputs.monthly30EnergyKWh),
+    'we monthly kWh',
+  );
+  assert(approx(example.monthly30.cost, WORKED_EXAMPLE.outputs.monthly30Cost), 'we monthly cost');
+  assert(
+    approx(example.yearly365.energyKWh, WORKED_EXAMPLE.outputs.yearly365EnergyKWh),
+    'we yearly kWh',
+  );
+  assert(approx(example.yearly365.cost, WORKED_EXAMPLE.outputs.yearly365Cost), 'we yearly cost');
+  assert(example.explanation === WORKED_EXAMPLE.outputs.explanation, 'we explanation');
+  assert(example.currency === WORKED_EXAMPLE.outputs.currency, 'we currency');
+  assert(example.mode === WORKED_EXAMPLE.outputs.mode, 'we mode');
+}
+
 console.log('hot-tub-cost calculation.test.ts: ok');

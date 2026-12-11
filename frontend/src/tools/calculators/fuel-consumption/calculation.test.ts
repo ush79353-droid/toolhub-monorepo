@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateFuelConsumption } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('fuel-consumption-calculator', () => {
   it('1000 km · 75 L → 7.5 L/100 km and km/L / MPG', () => {
@@ -101,5 +102,33 @@ describe('fuel-consumption-calculator', () => {
     assert.ok(r);
     assert.equal(r!.litersPer100Km, 7.5);
     assert.ok(Math.abs(r!.kmPerLiter - 100 / 7.5) < 1e-9);
+  });
+
+  it('matches WORKED_EXAMPLE literals', () => {
+    const r = calculateFuelConsumption(WORKED_EXAMPLE.inputs);
+    assert.ok(r);
+    assert.equal(r!.distanceKm, WORKED_EXAMPLE.outputs.distanceKm);
+    assert.equal(r!.fuelLiters, WORKED_EXAMPLE.outputs.fuelLiters);
+    assert.ok(
+      Math.abs(r!.kmPerLiter - WORKED_EXAMPLE.outputs.kmPerLiter) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(r!.litersPer100Km - WORKED_EXAMPLE.outputs.litersPer100Km) < 1e-6,
+    );
+    assert.ok(Math.abs(r!.usMpg - WORKED_EXAMPLE.outputs.usMpg) < 1e-6);
+    assert.ok(Math.abs(r!.impMpg - WORKED_EXAMPLE.outputs.impMpg) < 1e-6);
+    assert.equal(r!.displayDistance, WORKED_EXAMPLE.outputs.displayDistance);
+    assert.equal(r!.displayFuel, WORKED_EXAMPLE.outputs.displayFuel);
+    assert.ok(
+      Math.abs(r!.displayEconomy - WORKED_EXAMPLE.outputs.displayEconomy) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(
+        r!.displayConsumption - WORKED_EXAMPLE.outputs.displayConsumption,
+      ) < 1e-6,
+    );
+    assert.equal(r!.tripFuelLiters, WORKED_EXAMPLE.outputs.tripFuelLiters);
+    assert.equal(r!.tripCost, WORKED_EXAMPLE.outputs.tripCost);
+    assert.equal(r!.pricePerLiter, WORKED_EXAMPLE.outputs.pricePerLiter);
   });
 });

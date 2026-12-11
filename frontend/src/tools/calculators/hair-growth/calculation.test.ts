@@ -20,6 +20,7 @@ import {
   EXAMPLE_PATCH,
 } from './types';
 import { evaluateHairGrowth } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('hair-growth', () => {
   it('1 cm/month × 6 months = 6 cm growth', () => {
@@ -139,5 +140,20 @@ describe('hair-growth', () => {
     assert.equal(result.haircutCount, 6);
     assert.ok(result.netGrowthAfterHaircutsCm != null);
     assert.ok(Math.abs(result.netGrowthAfterHaircutsCm! - 3) < 1e-9);
+  });
+
+  it('worked example matches engine', () => {
+    const rate = normalizeGrowthRateCmPerDay(
+      WORKED_EXAMPLE.inputs.growthRate,
+      WORKED_EXAMPLE.inputs.rateUnit,
+    );
+    const days = timeToDays(
+      WORKED_EXAMPLE.inputs.duration,
+      WORKED_EXAMPLE.inputs.durationUnit,
+    );
+    assert.ok(Math.abs(rate - WORKED_EXAMPLE.outputs.rateCmPerDay) < 1e-6);
+    assert.ok(Math.abs(days - WORKED_EXAMPLE.outputs.days) < 1e-6);
+    const growthCm = calculateHairGrowth(rate, days);
+    assert.equal(growthCm, WORKED_EXAMPLE.outputs.growthCm);
   });
 });

@@ -1,0 +1,58 @@
+/**
+ * Verified worked example for SEO articles and guides.
+ * Outputs are locked to calculation.ts in calculation.test.ts.
+ * Do not change these numbers without re-running that test.
+ */
+export const WORKED_EXAMPLE = {
+  title: '5/1 ARM on a $250,000 loan at 5.5%',
+  inputs: {
+    balanceMode: 'home-price' as const,
+    mortgageBalance: 250000,
+    homePrice: 250000,
+    downPaymentMode: 'amount' as const,
+    downPayment: 0,
+    termYears: 30,
+    initialAnnualRate: 5.5,
+    structure: '5/1' as const,
+    customFixedYears: 5,
+    customAdjustMonths: 12,
+    adjustmentMethod: 'index-margin' as const,
+    expectedAdjustment: 0.5,
+    rateCap: 10.5,
+    rateFloor: 0.5,
+    periodicCap: 2.0,
+    compounding: 'monthly' as const,
+    upfrontFees: 0,
+    scenario: 'constant' as const,
+    indexRate: 4.5,
+    margin: 2.0,
+    scenarioStepPercent: 0.25,
+    initialCap: 2.0,
+    subsequentCap: 2.0,
+    lifetimeIncreaseCap: 5.0,
+    lifetimeDecreaseCap: 5.0,
+    startDate: '2026-01-01',
+    propertyTaxMonthly: 0,
+    insuranceMonthly: 0,
+    hoaMonthly: 0,
+    mortgageInsuranceMonthly: 0,
+    currency: 'PKR' as const,
+  },
+  outputs: {
+    principalCents: 25000000,
+    initialPaymentCents: 141947,
+    firstAdjustedPaymentCents: 156075,
+    firstAdjustmentPaymentNumber: 61,
+    projectedRateAfterFirstReset: 6.5,
+    fullyIndexedRate: 6.5,
+    paymentDifferenceCents: 14128,
+    paymentRangeDisplay: '141947 – 156075',
+    averageRate: 6.3333,
+    actuarialApr: 6.1096,
+    totalInterestCents: 30339515,
+    paymentCount: 360,
+    payoffDate: '2056-01-01',
+  },
+  prose:
+    'A $250,000 5/1 ARM at 5.5% starts at 141947 cents/month, then rises to 156075 cents at payment 61 when the rate resets to 6.5%.',
+} as const;

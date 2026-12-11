@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { evaluateGuitarStringTension } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function near(actual: number, expected: number, eps = 1e-6) {
   assert.ok(
@@ -92,3 +93,33 @@ describe('Guitar string tension engine', () => {
     assert.ok(errors.density);
   });
 });
+
+{
+  const { result: example } = evaluateGuitarStringTension({
+    ...WORKED_EXAMPLE.inputs,
+  });
+  assert.ok(example);
+  assert.ok(
+    Math.abs(example.scaleLengthM - WORKED_EXAMPLE.outputs.scaleLengthM) < 1e-6,
+  );
+  assert.equal(example.scaleLengthLabel, WORKED_EXAMPLE.outputs.scaleLengthLabel);
+  assert.equal(example.noteLabel, WORKED_EXAMPLE.outputs.noteLabel);
+  assert.equal(example.midi, WORKED_EXAMPLE.outputs.midi);
+  assert.ok(
+    Math.abs(example.frequencyHz - WORKED_EXAMPLE.outputs.frequencyHz) < 1e-6,
+  );
+  assert.equal(example.frequencyLabel, WORKED_EXAMPLE.outputs.frequencyLabel);
+  assert.ok(Math.abs(example.gaugeM - WORKED_EXAMPLE.outputs.gaugeM) < 1e-6);
+  assert.equal(example.gaugeLabel, WORKED_EXAMPLE.outputs.gaugeLabel);
+  assert.ok(
+    Math.abs(example.densityKgPerM - WORKED_EXAMPLE.outputs.densityKgPerM) < 1e-6,
+  );
+  assert.equal(example.densityLabel, WORKED_EXAMPLE.outputs.densityLabel);
+  assert.equal(example.densitySource, WORKED_EXAMPLE.outputs.densitySource);
+  assert.ok(Math.abs(example.tensionN - WORKED_EXAMPLE.outputs.tensionN) < 1e-6);
+  assert.ok(
+    Math.abs(example.tensionDisplay - WORKED_EXAMPLE.outputs.tensionDisplay) < 1e-6,
+  );
+  assert.equal(example.tensionLabel, WORKED_EXAMPLE.outputs.tensionLabel);
+  assert.equal(example.tensionUnit, WORKED_EXAMPLE.outputs.tensionUnit);
+}

@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateBabyAge } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('baby-age', () => {
   it('exact age fixture Oct 10 2025 → Dec 3 2026', () => {
@@ -108,3 +109,16 @@ describe('baby-age', () => {
     assert.equal(ok.result.days, 23);
   });
 });
+
+const example = calculateBabyAge(
+  WORKED_EXAMPLE.inputs.birthIso,
+  WORKED_EXAMPLE.inputs.asOfIso,
+);
+assert.equal(example.years, WORKED_EXAMPLE.outputs.years);
+assert.equal(example.months, WORKED_EXAMPLE.outputs.months);
+assert.equal(example.days, WORKED_EXAMPLE.outputs.days);
+assert.equal(example.totalMonths, WORKED_EXAMPLE.outputs.totalMonths);
+assert.equal(example.totalDays, WORKED_EXAMPLE.outputs.totalDays);
+assert.equal(example.totalWeeks, WORKED_EXAMPLE.outputs.totalWeeks);
+assert.equal(example.weekRemainderDays, WORKED_EXAMPLE.outputs.weekRemainderDays);
+assert.equal(example.statusMessage, WORKED_EXAMPLE.outputs.statusMessage);

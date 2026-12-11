@@ -14,6 +14,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateBCToAD, validateADYear, validateBCYear } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('bc-to-ad', () => {
   it('BC to AD fixtures including missing year zero', () => {
@@ -95,3 +96,13 @@ describe('bc-to-ad', () => {
     assert.equal(centuries.result!.centuries, 21.21);
   });
 });
+
+const worked = calculateBCToAD(
+  WORKED_EXAMPLE.inputs.bcYear,
+  WORKED_EXAMPLE.inputs.adYear,
+  WORKED_EXAMPLE.inputs.outputUnit,
+);
+assert.equal(worked.totalYears, WORKED_EXAMPLE.outputs.totalYears);
+assert.ok(Math.abs(worked.centuries - WORKED_EXAMPLE.outputs.centuries) < 1e-6);
+assert.ok(Math.abs(worked.millennia - WORKED_EXAMPLE.outputs.millennia) < 1e-6);
+assert.equal(worked.formattedResult, WORKED_EXAMPLE.outputs.formattedResult);

@@ -9,6 +9,7 @@ import {
   calculateCoupons,
   calculateFiniteDifferenceConvexity,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const coupons = calculateCoupons({
   faceValue: 1000,
@@ -106,5 +107,16 @@ assert.equal(
   }),
   null
 );
+
+{
+  const worked = calculateBondConvexity(WORKED_EXAMPLE.inputs);
+  assert.ok(worked);
+  assert.equal(worked.couponPerPeriod, WORKED_EXAMPLE.outputs.couponPerPeriod);
+  assert.equal(worked.annualCoupon, WORKED_EXAMPLE.outputs.annualCoupon);
+  assert.ok(Math.abs(worked.bondPrice - WORKED_EXAMPLE.outputs.bondPrice) < 1e-6);
+  assert.ok(
+    Math.abs(worked.bondConvexity - WORKED_EXAMPLE.outputs.bondConvexity) < 1e-6,
+  );
+}
 
 console.log('bond-convexity calculation.self-check: ok');

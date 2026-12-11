@@ -3,6 +3,7 @@ import {
   calculateEarnestMoney,
   calculateEarnestMoneyPercentage,
   calculatePropertyPriceFromEarnestMoney,
+  formatEarnestMoneyMoney,
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateEarnestMoneyInput } from './validation';
@@ -141,6 +142,20 @@ import { validateEarnestMoneyInput } from './validation';
 
   assert.equal(calculateEarnestMoneyPercentage(1, 0), null);
   assert.equal(calculatePropertyPriceFromEarnestMoney(15_000, 0), null);
+}
+
+import { WORKED_EXAMPLE } from './worked-example';
+
+{
+  const amount = calculateEarnestMoney(
+    WORKED_EXAMPLE.inputs.propertyPrice,
+    WORKED_EXAMPLE.inputs.percentage,
+  );
+  assert.equal(amount, WORKED_EXAMPLE.outputs.earnestMoneyAmount);
+  assert.equal(
+    formatEarnestMoneyMoney(amount!, 'USD'),
+    WORKED_EXAMPLE.outputs.formattedEarnestMoneyAmount,
+  );
 }
 
 console.log('earnest-money/calculation.test.ts: all assertions passed');

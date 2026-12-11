@@ -12,6 +12,7 @@ import {
   solarRadiationFactor,
   weatherAttenuationFactor,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Hot car calculator', () => {
   it('Null/McLaren 60-min dark closed rise is 43 °F above ambient', () => {
@@ -114,3 +115,21 @@ describe('Hot car calculator', () => {
     assert.ok(cold?.outsideRangeWarning);
   });
 });
+
+const example = calculateHotCar({ ...WORKED_EXAMPLE.inputs })!;
+assert.ok(example);
+assert.ok(Math.abs(example.ambientTempC - WORKED_EXAMPLE.outputs.ambientTempC) < 1e-6);
+assert.ok(Math.abs(example.cabinTempC - WORKED_EXAMPLE.outputs.cabinTempC) < 1e-6);
+assert.ok(Math.abs(example.childCoreTempC - WORKED_EXAMPLE.outputs.childCoreTempC) < 1e-6);
+assert.equal(example.elapsedMinutes, WORKED_EXAMPLE.outputs.elapsedMinutes);
+assert.ok(Math.abs(example.cabinRiseC - WORKED_EXAMPLE.outputs.cabinRiseC) < 1e-6);
+assert.ok(Math.abs(example.childRiseC - WORKED_EXAMPLE.outputs.childRiseC) < 1e-6);
+assert.equal(example.formattedCabinTemp, WORKED_EXAMPLE.outputs.formattedCabinTemp);
+assert.equal(example.formattedChildTemp, WORKED_EXAMPLE.outputs.formattedChildTemp);
+assert.equal(example.formattedAmbientTemp, WORKED_EXAMPLE.outputs.formattedAmbientTemp);
+assert.ok(Math.abs(example.cabinTempF - WORKED_EXAMPLE.outputs.cabinTempF) < 1e-6);
+assert.ok(Math.abs(example.childCoreTempF - WORKED_EXAMPLE.outputs.childCoreTempF) < 1e-6);
+assert.equal(example.riskLabel, WORKED_EXAMPLE.outputs.riskLabel);
+assert.equal(example.childRiskLabel, WORKED_EXAMPLE.outputs.childRiskLabel);
+assert.equal(example.accessibleChartSummary, WORKED_EXAMPLE.outputs.accessibleChartSummary);
+assert.equal(example.outsideRangeWarning, WORKED_EXAMPLE.outputs.outsideRangeWarning);

@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateHarrisBenedictInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -108,6 +109,24 @@ function assert(cond: unknown, msg: string): asserts cond {
     weightText: '80',
   });
   assert(Math.abs((r.bmrKcalPerDay ?? 0) - shared) < 1e-9, 'shares BEE helper');
+}
+
+{
+  const r = calculateHarrisBenedict({
+    ...createDefaultInput(),
+    sex: WORKED_EXAMPLE.inputs.sex,
+    ageYearsText: WORKED_EXAMPLE.inputs.ageYearsText,
+    heightText: WORKED_EXAMPLE.inputs.heightText,
+    heightUnit: WORKED_EXAMPLE.inputs.heightUnit,
+    weightText: WORKED_EXAMPLE.inputs.weightText,
+    weightUnit: WORKED_EXAMPLE.inputs.weightUnit,
+  });
+  assert(r.bmrKcalPerDay != null, 'worked example result');
+  assert(
+    Math.abs((r.bmrKcalPerDay ?? 0) - WORKED_EXAMPLE.outputs.bmrKcalPerDay) < 1e-6,
+    'worked example bmr',
+  );
+  assert(r.bmrDisplay === WORKED_EXAMPLE.outputs.bmrDisplay, 'worked example display');
 }
 
 console.log('harris-benedict calculation.test.ts: ok');

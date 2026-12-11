@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateArvInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-6) {
   assert.ok(
@@ -178,6 +179,25 @@ function approx(actual: number, expected: number, eps = 1e-6) {
   assert.equal(calculateArv(100, -1), null);
   assert.equal(calculateMaximumBid(100, 70, -1), null);
   assert.equal(calculateRoi(100, -1, 0), null);
+}
+
+{
+  const arv = calculateArv(
+    WORKED_EXAMPLE.inputs.propertyValue,
+    WORKED_EXAMPLE.inputs.renovationValue,
+  );
+  assert.equal(arv, WORKED_EXAMPLE.outputs.arv);
+  const maximumBid = calculateMaximumBid(
+    arv!,
+    WORKED_EXAMPLE.inputs.purchaseRulePercent,
+    WORKED_EXAMPLE.inputs.renovationCost,
+  );
+  assert.equal(maximumBid, WORKED_EXAMPLE.outputs.maximumBid);
+  const roi = calculateRoi(arv!, maximumBid!, WORKED_EXAMPLE.inputs.renovationCost);
+  assert.ok(roi);
+  assert.ok(Math.abs(roi.roiPercent - WORKED_EXAMPLE.outputs.roiPercent) < 1e-6);
+  assert.equal(roi.totalInvestment, WORKED_EXAMPLE.outputs.totalInvestment);
+  assert.equal(roi.estimatedGrossProfit, WORKED_EXAMPLE.outputs.estimatedGrossProfit);
 }
 
 console.log('arv/calculation.test.ts: all assertions passed');

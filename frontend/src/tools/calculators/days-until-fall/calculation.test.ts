@@ -10,6 +10,7 @@ import {
   toDateOnlyIso,
 } from './calculation';
 import { evaluateDaysUntilFall } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('days-until-fall equinox engine', () => {
   it('September 2024 equinox lands on Sep 22 UTC calendar day', () => {
@@ -127,5 +128,28 @@ describe('days-until-fall equinox engine', () => {
     );
     assert.equal(ok.result?.equinoxKind, 'march');
     assert.ok(ok.result && ok.result.days < 100);
+  });
+
+  it('worked example matches engine', () => {
+    const worked = calculateDaysUntilFall(
+      WORKED_EXAMPLE.inputs.fromMs,
+      WORKED_EXAMPLE.inputs.equinoxMs,
+      WORKED_EXAMPLE.inputs.hemisphere,
+      WORKED_EXAMPLE.inputs.fromDateIso,
+    );
+    assert.equal(worked.days, WORKED_EXAMPLE.outputs.days);
+    assert.equal(worked.hours, WORKED_EXAMPLE.outputs.hours);
+    assert.equal(worked.minutes, WORKED_EXAMPLE.outputs.minutes);
+    assert.equal(worked.seconds, WORKED_EXAMPLE.outputs.seconds);
+    assert.equal(worked.totalSeconds, WORKED_EXAMPLE.outputs.totalSeconds);
+    assert.equal(
+      worked.totalMilliseconds,
+      WORKED_EXAMPLE.outputs.totalMilliseconds,
+    );
+    assert.equal(worked.isZero, WORKED_EXAMPLE.outputs.isZero);
+    assert.equal(worked.isPast, WORKED_EXAMPLE.outputs.isPast);
+    assert.equal(worked.equinoxKind, WORKED_EXAMPLE.outputs.equinoxKind);
+    assert.equal(worked.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+    assert.equal(worked.statusLabel, WORKED_EXAMPLE.outputs.statusLabel);
   });
 });

@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateEightHourShift } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('eight-hour-shift', () => {
   it('8 AM + 8h unpaid 0 → 4 PM', () => {
@@ -163,3 +164,32 @@ describe('eight-hour-shift', () => {
     assert.equal(evaluateEightHourShift(b).result, null);
   });
 });
+
+{
+  const input = createEmptyInput();
+  input.startHour = WORKED_EXAMPLE.inputs.startHour;
+  input.startMinute = WORKED_EXAMPLE.inputs.startMinute;
+  input.startPeriod = WORKED_EXAMPLE.inputs.startPeriod;
+  input.durationAmount = WORKED_EXAMPLE.inputs.durationAmount;
+  input.durationUnit = WORKED_EXAMPLE.inputs.durationUnit;
+  input.simpleBreakAmount = WORKED_EXAMPLE.inputs.simpleBreakAmount;
+  input.calculationMode = WORKED_EXAMPLE.inputs.calculationMode;
+  input.timeFormat = WORKED_EXAMPLE.inputs.timeFormat;
+  const { result } = evaluateEightHourShift(input);
+  assert.ok(result);
+  assert.equal(result.startTimeLabel, WORKED_EXAMPLE.outputs.startTimeLabel);
+  assert.equal(result.endTimeLabel, WORKED_EXAMPLE.outputs.endTimeLabel);
+  assert.equal(
+    result.paidWorkingMinutes,
+    WORKED_EXAMPLE.outputs.paidWorkingMinutes,
+  );
+  assert.equal(
+    result.unpaidBreakMinutes,
+    WORKED_EXAMPLE.outputs.unpaidBreakMinutes,
+  );
+  assert.equal(
+    result.totalElapsedMinutes,
+    WORKED_EXAMPLE.outputs.totalElapsedMinutes,
+  );
+  assert.equal(result.dayOffset, WORKED_EXAMPLE.outputs.dayOffset);
+}

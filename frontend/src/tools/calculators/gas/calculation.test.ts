@@ -17,6 +17,7 @@ import {
 } from './calculation';
 import { createEmptyInput, createRoundTripExample } from './types';
 import { validateGasInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Gas Calculator engine', () => {
   it('100 km · 5 L/100 → 5 L', () => {
@@ -146,3 +147,16 @@ describe('Gas Calculator engine', () => {
     assert.equal(r.improvementSavings, 1050);
   });
 });
+
+{
+  const example = calculateGasFromInput({ ...WORKED_EXAMPLE.inputs })!;
+  assert.equal(example.totalDistanceKm, WORKED_EXAMPLE.outputs.totalDistanceKm);
+  assert.equal(example.fuelRequiredLiters, WORKED_EXAMPLE.outputs.fuelRequiredLiters);
+  assert.equal(example.totalFuelCost, WORKED_EXAMPLE.outputs.totalFuelCost);
+  assert.equal(example.costPerPerson, WORKED_EXAMPLE.outputs.costPerPerson);
+  assert.equal(example.costPerKm, WORKED_EXAMPLE.outputs.costPerKm);
+  assert.ok(Math.abs(example.maximumRangeKm! - WORKED_EXAMPLE.outputs.maximumRangeKm) < 1e-6);
+  assert.equal(example.formattedFuelRequired, WORKED_EXAMPLE.outputs.formattedFuelRequired);
+}
+
+console.log('gas calculation.test.ts: ok');

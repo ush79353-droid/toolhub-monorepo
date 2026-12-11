@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateEvToSales } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const r = calculateEvToSales({
@@ -57,6 +58,14 @@ import { calculateEvToSales } from './calculation';
     }),
     null
   );
+}
+
+{
+  const example = calculateEvToSales(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example.enterpriseValue, WORKED_EXAMPLE.outputs.enterpriseValue);
+  assert.ok(Math.abs(example.evToSales! - WORKED_EXAMPLE.outputs.evToSales) < 1e-6);
+  assert.equal(example.ratioUndefined, WORKED_EXAMPLE.outputs.ratioUndefined);
 }
 
 console.log('ev-to-sales calculation.test.ts: all assertions passed');

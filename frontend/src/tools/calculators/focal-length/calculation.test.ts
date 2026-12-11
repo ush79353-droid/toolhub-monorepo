@@ -9,6 +9,7 @@ import {
   focalLengthFromDistances,
   focalLengthFromMagnification,
   focalLengthFromSizes,
+  formatLengthMm,
   imageDistanceFromFocal,
   magnification,
   mmToUnit,
@@ -20,6 +21,7 @@ import {
   evaluateFocalLength,
   validateFocalLengthInput,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-3) {
   assert.ok(
@@ -114,6 +116,15 @@ function approx(actual: number, expected: number, eps = 1e-3) {
   b.imageDistance = String(rA.imageDistanceMm);
   const rB = evaluateFocalLength(b).result!;
   approx(rA.focalLengthMm!, rB.focalLengthMm!, 1e-6);
+}
+
+{
+  const worked = focalLengthFromMagnification(
+    WORKED_EXAMPLE.inputs.magnification,
+    WORKED_EXAMPLE.inputs.objectDistanceMm,
+  );
+  assert.ok(Math.abs(worked - WORKED_EXAMPLE.outputs.focalLengthMm) < 1e-6);
+  assert.equal(formatLengthMm(worked, 'mm'), WORKED_EXAMPLE.outputs.display);
 }
 
 console.log('focal-length calculation.test.ts: ok');

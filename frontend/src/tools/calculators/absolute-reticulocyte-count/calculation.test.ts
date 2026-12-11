@@ -11,6 +11,8 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateAbsoluteReticulocyteCountInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
+
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -85,6 +87,20 @@ function assert(cond: unknown, msg: string): asserts cond {
   });
   assert(r.absoluteCountCellsPerMicroliter === 50_000, 'calc path 45/45 @ 1%');
   assert(r.correctedReticulocytePercent === 1, 'corrected pct');
+}
+
+{
+  const r = calculateAbsoluteReticulocyteCount(WORKED_EXAMPLE.inputs);
+  assert(
+    r.absoluteCountCellsPerMicroliter ===
+      WORKED_EXAMPLE.outputs.absoluteCountCellsPerMicroliter,
+    'WORKED_EXAMPLE ARC',
+  );
+  assert(
+    r.correctedReticulocytePercent ===
+      WORKED_EXAMPLE.outputs.correctedReticulocytePercent,
+    'WORKED_EXAMPLE corrected retic',
+  );
 }
 
 console.log('absolute-reticulocyte-count calculation.test.ts: ok');

@@ -6,9 +6,11 @@ import {
   calculateEBIT,
   calculateEBITChangeFromDOL,
   calculateSalesChangeFromDOL,
+  formatDol,
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateDegreeOfOperatingLeverageInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(calculateDegreeOfOperatingLeverage(30, 10), 3);
 assert.equal(calculateDegreeOfOperatingLeverage(10, 5), 2);
@@ -97,6 +99,16 @@ assert.equal(faq.result?.degreeOfOperatingLeverage, 2.5);
 
 const blank = validateDegreeOfOperatingLeverageInput(createDefaultInput());
 assert.equal(blank.result, null);
+
+{
+  const dol = calculateDegreeOfOperatingLeverage(
+    WORKED_EXAMPLE.inputs.ebitChangePercentage,
+    WORKED_EXAMPLE.inputs.salesChangePercentage,
+  );
+  assert.ok(dol !== null);
+  assert.equal(dol, WORKED_EXAMPLE.outputs.degreeOfOperatingLeverage);
+  assert.equal(formatDol(dol!), WORKED_EXAMPLE.outputs.display);
+}
 
 console.log(
   'degree-of-operating-leverage/calculation.test.ts: all assertions passed'

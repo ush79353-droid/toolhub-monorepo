@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateFcfeInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null | undefined, expected: number, eps = 1e-6) {
   assert.ok(actual !== null && actual !== undefined, 'expected a number');
@@ -146,3 +147,15 @@ describe('validateFcfeInput', () => {
     assert.equal(result, null);
   });
 });
+
+{
+  const example = calculateFcfeFromNetIncome(
+    WORKED_EXAMPLE.inputs.netIncome,
+    WORKED_EXAMPLE.inputs.depreciationAmortization,
+    WORKED_EXAMPLE.inputs.capex,
+    WORKED_EXAMPLE.inputs.workingCapitalInvestment,
+    WORKED_EXAMPLE.inputs.netBorrowing,
+  );
+  assert.ok(example !== null);
+  assert.equal(example, WORKED_EXAMPLE.outputs.fcfe);
+}

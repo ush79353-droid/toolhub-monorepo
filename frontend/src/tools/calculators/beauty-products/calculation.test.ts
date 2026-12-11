@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { createEmptyInput, EXAMPLE_PATCH, ML_PER_US_FL_OZ } from './types';
 import { evaluateBeautyProducts } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('beauty-products', () => {
   it('usable product: 10 mL × 90% = 9 mL', () => {
@@ -197,5 +198,32 @@ describe('beauty-products', () => {
     assert.ok(result);
     assert.equal(result.primary.theoreticalApplications, 100);
     assert.equal(result.primary.costPerApplication, 0);
+  });
+
+  it('worked example locks', () => {
+    const side = computeSide({ ...WORKED_EXAMPLE.inputs });
+    assert.equal(side.usableQuantity, WORKED_EXAMPLE.outputs.usableQuantity);
+    assert.equal(
+      side.theoreticalApplications,
+      WORKED_EXAMPLE.outputs.theoreticalApplications,
+    );
+    assert.equal(
+      side.completeApplications,
+      WORKED_EXAMPLE.outputs.completeApplications,
+    );
+    assert.equal(
+      side.estimatedCalendarLifespanDays,
+      WORKED_EXAMPLE.outputs.estimatedCalendarLifespanDays,
+    );
+    assert.ok(
+      Math.abs(
+        (side.costPerApplication as number) -
+          WORKED_EXAMPLE.outputs.costPerApplication,
+      ) < 1e-6,
+    );
+    assert.equal(
+      side.estimatedRunOutDate,
+      WORKED_EXAMPLE.outputs.estimatedRunOutDate,
+    );
   });
 });

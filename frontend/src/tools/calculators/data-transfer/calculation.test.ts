@@ -6,9 +6,12 @@ import {
   calculateTransferredData,
   convertFileSizeToBytes,
   convertSpeedToBitsPerSecond,
+  formatTransferDuration,
+  generateDataTransferResult,
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateDataTransfer } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('data transfer formulas (SI)', () => {
   it('600 MB @ 15 Mbps → 320 s', () => {
@@ -60,5 +63,34 @@ describe('validation defaults', () => {
     const { result, errors } = evaluateDataTransfer(createEmptyInput());
     assert.equal(Object.keys(errors).length, 0);
     assert.equal(result?.timeSeconds, 320);
+  });
+});
+
+describe('worked example', () => {
+  it('matches WORKED_EXAMPLE literals', () => {
+    const bytes = convertFileSizeToBytes(
+      WORKED_EXAMPLE.inputs.fileSize,
+      WORKED_EXAMPLE.inputs.fileSizeUnit,
+    );
+    const bps = convertSpeedToBitsPerSecond(
+      WORKED_EXAMPLE.inputs.speed,
+      WORKED_EXAMPLE.inputs.speedUnit,
+    );
+    const timeSeconds = calculateTransferTime(bytes, bps);
+    assert.equal(timeSeconds, WORKED_EXAMPLE.outputs.timeSeconds);
+    assert.equal(
+      formatTransferDuration(timeSeconds),
+      WORKED_EXAMPLE.outputs.displayTime,
+    );
+    const full = generateDataTransferResult({
+      solveFor: 'time',
+      sizeBytes: bytes,
+      speedBps: bps,
+      timeSeconds: 0,
+      fileSizeUnit: WORKED_EXAMPLE.inputs.fileSizeUnit,
+      speedUnit: WORKED_EXAMPLE.inputs.speedUnit,
+    });
+    assert.equal(full.timeSeconds, WORKED_EXAMPLE.outputs.timeSeconds);
+    assert.equal(full.displayTime, WORKED_EXAMPLE.outputs.displayTime);
   });
 });

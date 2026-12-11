@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createExampleInput, type CashBackInput } from './types';
 import { validateCashBackInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(patch: Partial<CashBackInput> = {}): CashBackInput {
   return { ...createExampleInput(), ...patch };
@@ -129,5 +130,17 @@ describe('cash back calculator', () => {
     assert.ok(calc);
     assert.equal(calc.actualCashback, 0);
     assert.equal(calc.effectiveCashbackRate, null);
+  });
+
+  it('worked example matches engine', () => {
+    const calc = calculateCashBack(WORKED_EXAMPLE.inputs);
+    assert.ok(calc);
+    assert.equal(calc.purchaseAmount, WORKED_EXAMPLE.outputs.purchaseAmount);
+    assert.equal(calc.cashbackPercentage, WORKED_EXAMPLE.outputs.cashbackPercentage);
+    assert.equal(calc.calculatedCashback, WORKED_EXAMPLE.outputs.calculatedCashback);
+    assert.equal(calc.actualCashback, WORKED_EXAMPLE.outputs.actualCashback);
+    assert.equal(calc.effectiveCashbackRate, WORKED_EXAMPLE.outputs.effectiveCashbackRate);
+    assert.equal(calc.effectivePurchaseCost, WORKED_EXAMPLE.outputs.effectivePurchaseCost);
+    assert.equal(calc.cashbackLimitApplied, WORKED_EXAMPLE.outputs.cashbackLimitApplied);
   });
 });

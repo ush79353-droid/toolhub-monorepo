@@ -8,6 +8,7 @@ import {
   parseNumber,
 } from './calculation';
 import { evaluateAddition } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('parseNumber / scale', () => {
   it('parses decimals and rejects invalid', () => {
@@ -60,3 +61,16 @@ describe('buildAdditionResult / validation', () => {
     assert.ok(e.errors.a);
   });
 });
+
+{
+  const example = buildAdditionResult(
+    WORKED_EXAMPLE.inputs.a,
+    WORKED_EXAMPLE.inputs.b,
+    WORKED_EXAMPLE.inputs.aRaw,
+    WORKED_EXAMPLE.inputs.bRaw,
+  );
+  assert.ok(example);
+  assert.equal(example!.sum, WORKED_EXAMPLE.outputs.sum);
+  assert.equal(example!.formattedSum, WORKED_EXAMPLE.outputs.formattedSum);
+  assert.equal(example!.explanation, WORKED_EXAMPLE.outputs.explanation);
+}

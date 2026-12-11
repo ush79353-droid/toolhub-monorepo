@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 
 import {
   anniversaryInYear,
+  calculateAge,
   calculateExactAge,
   calculateNextBirthday,
   calculateTotalDays,
@@ -14,6 +15,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateAge } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('age', () => {
   it('leap year detection and days in month', () => {
@@ -173,4 +175,22 @@ describe('age', () => {
     assert.equal(ok.result.exactAge.months, 5);
     assert.equal(ok.result.exactAge.days, 12);
   });
+
+  it('locks WORKED_EXAMPLE to the engine', () => {
+    const example = calculateAge(
+      WORKED_EXAMPLE.inputs.birthIso,
+      WORKED_EXAMPLE.inputs.calcIso,
+      WORKED_EXAMPLE.inputs.includeEndDate,
+      WORKED_EXAMPLE.inputs.resultFormat,
+    );
+    assert.equal(example.exactAge.years, WORKED_EXAMPLE.outputs.years);
+    assert.equal(example.exactAge.months, WORKED_EXAMPLE.outputs.months);
+    assert.equal(example.exactAge.days, WORKED_EXAMPLE.outputs.days);
+    assert.equal(example.totalDays, WORKED_EXAMPLE.outputs.totalDays);
+    assert.equal(example.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+    assert.ok(
+      Math.abs(example.decimalYearsApprox - WORKED_EXAMPLE.outputs.decimalYearsApprox) < 1e-6,
+    );
+  });
 });
+

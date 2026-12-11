@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateEbtInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null, expected: number, eps = 1e-9) {
   assert.ok(actual !== null, 'expected a number');
@@ -119,5 +120,17 @@ describe('validateEbtInput', () => {
     const { isValid, result } = validateEbtInput(createDefaultInput());
     assert.equal(isValid, false);
     assert.equal(result, null);
+  });
+});
+
+describe('worked example', () => {
+  it('matches engine', () => {
+    const ebt = calculateEbt(
+      WORKED_EXAMPLE.inputs.grossProfit,
+      WORKED_EXAMPLE.inputs.operatingExpenses,
+      WORKED_EXAMPLE.inputs.interestExpenses,
+      WORKED_EXAMPLE.inputs.otherIncome
+    );
+    assert.equal(ebt, WORKED_EXAMPLE.outputs.ebt);
   });
 });

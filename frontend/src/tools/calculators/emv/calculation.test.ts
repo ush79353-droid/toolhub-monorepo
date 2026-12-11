@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultDraft } from './types';
 import { resizeRisks, validateEmvDraft } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Reference: 10,000×30% + 5,000×20% = 4,000
 {
@@ -83,6 +84,19 @@ import { resizeRisks, validateEmvDraft } from './validation';
   const summary = formatResultSummary('EMV Calculator', result, '/tools/emv-calculator');
   assert.equal(summary.split('\n')[0], 'EMV Calculator | Omega Calculators');
   assert.ok(summary.includes('EMV: PKR'));
+}
+
+// WORKED_EXAMPLE locked to engine output
+{
+  const result = buildEmvResult(
+    WORKED_EXAMPLE.inputs.risks.map((r) => ({ ...r })),
+    WORKED_EXAMPLE.inputs.currency,
+  );
+  assert.ok(result);
+  assert.equal(result!.totalEmv, WORKED_EXAMPLE.outputs.totalEmv);
+  assert.equal(result!.currency, WORKED_EXAMPLE.outputs.currency);
+  assert.equal(result!.emvDisplay, WORKED_EXAMPLE.outputs.emvDisplay);
+  assert.equal(result!.shareEmv, WORKED_EXAMPLE.outputs.shareEmv);
 }
 
 console.log('emv calculation.test.ts: ok');

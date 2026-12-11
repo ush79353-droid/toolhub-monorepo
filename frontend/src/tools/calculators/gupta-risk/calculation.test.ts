@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createExampleInput } from './types';
 import { validateGuptaRiskInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -80,5 +81,25 @@ assert(creatinineCategoryCoef(true, null) === -0.1, 'not measured');
 // Logistic transform sanity
 assert(logOddsToRiskPercent(0) === 50, 'L=0 → 50%');
 assert(logOddsToRiskPercent(-10) < 1, 'very low');
+
+{
+  const example = validateGuptaRiskInput({ ...WORKED_EXAMPLE.inputs });
+  assert(example.isValid && example.result != null, 'worked example valid');
+  assert(
+    Math.abs(example.result.logOdds - WORKED_EXAMPLE.outputs.logOdds) < 1e-6,
+    'worked example logOdds',
+  );
+  assert(
+    Math.abs(
+      example.result.micaRiskPercent - WORKED_EXAMPLE.outputs.micaRiskPercent,
+    ) < 1e-6,
+    'worked example micaRiskPercent',
+  );
+  assert(
+    example.result.formattedMicaPercent ===
+      WORKED_EXAMPLE.outputs.formattedMicaPercent,
+    'worked example formattedMicaPercent',
+  );
+}
 
 console.log('gupta-risk calculation.test.ts: ok');

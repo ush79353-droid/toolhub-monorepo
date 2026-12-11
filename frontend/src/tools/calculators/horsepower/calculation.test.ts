@@ -115,3 +115,25 @@ describe('Horsepower Calculator engine', () => {
     assert.ok(b > a);
   });
 });
+
+import { WORKED_EXAMPLE } from './worked-example';
+
+const example = calculateHorsepowerFromInput({ ...WORKED_EXAMPLE.inputs })!;
+assert.ok(example);
+assert.equal(example.method, WORKED_EXAMPLE.outputs.method);
+assert.ok(Math.abs(example.vehicleWeightLb - WORKED_EXAMPLE.outputs.vehicleWeightLb) < 1e-6);
+assert.ok(
+  Math.abs(example.quarterMileTimeSeconds! - WORKED_EXAMPLE.outputs.quarterMileTimeSeconds) < 1e-6,
+);
+assert.equal(example.trapSpeedMph, WORKED_EXAMPLE.outputs.trapSpeedMph);
+assert.ok(
+  Math.abs(example.estimatedHorsepowerHp - WORKED_EXAMPLE.outputs.estimatedHorsepowerHp) < 1e-6,
+);
+assert.ok(
+  Math.abs(example.metricHorsepowerPs - WORKED_EXAMPLE.outputs.metricHorsepowerPs) < 1e-6,
+);
+assert.ok(Math.abs(example.watts - WORKED_EXAMPLE.outputs.watts) < 1e-6);
+assert.ok(Math.abs(example.kilowatts - WORKED_EXAMPLE.outputs.kilowatts) < 1e-6);
+assert.ok(Math.abs(example.displayValue - WORKED_EXAMPLE.outputs.displayValue) < 1e-6);
+assert.equal(example.displayUnit, WORKED_EXAMPLE.outputs.displayUnit);
+assert.equal(example.formattedPrimary, WORKED_EXAMPLE.outputs.formattedPrimary);

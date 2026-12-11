@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateAgeInMonths } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('age-in-months', () => {
   it('Jan 15→Feb 15 2024 = 1 month', () => {
@@ -90,5 +91,26 @@ describe('age-in-months', () => {
     assert.equal(result!.totalMonths, 300);
     assert.equal(result!.completedYears, 25);
     assert.equal(result!.remainingMonths, 0);
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const r = calculateAgeInMonths(
+      WORKED_EXAMPLE.inputs.dateOfBirth,
+      WORKED_EXAMPLE.inputs.currentDate
+    );
+    assert.equal(r.totalMonths, WORKED_EXAMPLE.outputs.totalMonths);
+    assert.equal(r.completedYears, WORKED_EXAMPLE.outputs.completedYears);
+    assert.equal(r.remainingMonths, WORKED_EXAMPLE.outputs.remainingMonths);
+    assert.equal(r.remainingDays, WORKED_EXAMPLE.outputs.remainingDays);
+    assert.equal(r.totalDays, WORKED_EXAMPLE.outputs.totalDays);
+    assert.equal(r.totalWeeks, WORKED_EXAMPLE.outputs.totalWeeks);
+    assert.equal(r.weekRemainderDays, WORKED_EXAMPLE.outputs.weekRemainderDays);
+    assert.equal(r.totalHours, WORKED_EXAMPLE.outputs.totalHours);
+    assert.equal(r.totalMinutes, WORKED_EXAMPLE.outputs.totalMinutes);
+    assert.equal(r.totalSeconds, WORKED_EXAMPLE.outputs.totalSeconds);
+    assert.equal(r.birthDateLabel, WORKED_EXAMPLE.outputs.birthDateLabel);
+    assert.equal(r.currentDateLabel, WORKED_EXAMPLE.outputs.currentDateLabel);
+    assert.equal(r.exactAgeLabel, WORKED_EXAMPLE.outputs.exactAgeLabel);
+    assert.equal(r.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
   });
 });

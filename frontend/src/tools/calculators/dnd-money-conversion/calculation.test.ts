@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateDndMoney } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('dnd-money-conversion', () => {
   it('base rates', () => {
@@ -106,5 +107,16 @@ describe('dnd-money-conversion', () => {
   it('calculateExchange helper', () => {
     const r = calculateExchange(10, 'gp', 'sp');
     assert.equal(r.result, 100);
+  });
+});
+
+describe('worked example lock', () => {
+  it('matches WORKED_EXAMPLE literals', () => {
+    const result = exchangeCoins(
+      WORKED_EXAMPLE.inputs.amount,
+      WORKED_EXAMPLE.inputs.from,
+      WORKED_EXAMPLE.inputs.to,
+    );
+    assert.equal(result, WORKED_EXAMPLE.outputs.result);
   });
 });

@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createExampleInput, type CheckDigitInput } from './types';
 import { validateCheckDigitInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(patch: Partial<CheckDigitInput> = {}): CheckDigitInput {
   return { ...createExampleInput(), ...patch };
@@ -128,5 +129,16 @@ describe('check digit calculator', () => {
       validateCheckDigitInput(base({ code: '12.34' })).isValid,
       false,
     );
+  });
+
+  it('worked example matches engine', () => {
+    const calc = calculateGS1CheckDigit(WORKED_EXAMPLE.inputs.payload);
+    assert.ok(calc);
+    assert.equal(calc.checkDigit, WORKED_EXAMPLE.outputs.checkDigit);
+    assert.equal(calc.weightedSum, WORKED_EXAMPLE.outputs.weightedSum);
+    assert.equal(calc.remainder, WORKED_EXAMPLE.outputs.remainder);
+    const r = generateCompleteGTIN(WORKED_EXAMPLE.inputs.payload, 'GTIN-13');
+    assert.ok(r);
+    assert.equal(r.completeGTIN, WORKED_EXAMPLE.outputs.completeGTIN);
   });
 });

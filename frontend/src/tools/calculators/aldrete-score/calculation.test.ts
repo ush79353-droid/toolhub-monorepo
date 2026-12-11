@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateAldreteScore, pointsFromSelect } from './calculation';
 import { validateAldreteInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(pointsFromSelect(''), null);
 assert.equal(pointsFromSelect('2'), 2);
@@ -66,4 +67,13 @@ const valid = validateAldreteInput({
 assert.equal(valid.isValid, true);
 assert.equal(valid.result?.total, 8);
 
+{
+  const example = calculateAldreteScore(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example.total, WORKED_EXAMPLE.outputs.total);
+  assert.equal(example.band, WORKED_EXAMPLE.outputs.band);
+  assert.equal(example.bandLabel, WORKED_EXAMPLE.outputs.bandLabel);
+}
+
 console.log('aldrete-score calculation.test.ts: ok');
+

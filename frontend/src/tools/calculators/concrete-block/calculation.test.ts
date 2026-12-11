@@ -28,3 +28,15 @@ describe('concrete-block', () => {
     assert.equal(r.blocksNeeded, 122);
   });
 });
+
+import { WORKED_EXAMPLE } from './worked-example';
+
+{
+  const r = calculateConcreteBlock({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(Math.abs(r.wallAreaM2 - WORKED_EXAMPLE.outputs.wallAreaM2) < 1e-6);
+  assert.ok(Math.abs(r.blockAreaM2 - WORKED_EXAMPLE.outputs.blockAreaM2) < 1e-6);
+  assert.equal(r.blocksNeeded, WORKED_EXAMPLE.outputs.blocksNeeded);
+  assert.equal(r.mortarBags, WORKED_EXAMPLE.outputs.mortarBags);
+  assert.ok(Math.abs((r.totalCostPkr ?? 0) - WORKED_EXAMPLE.outputs.totalCostPkr) < 1e-6);
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}

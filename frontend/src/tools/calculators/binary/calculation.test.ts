@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {
   binaryToDecimal,
+  buildDecimalToBinary,
   decimalToBinary,
   formatGroupedInt,
   formatRangeLabel,
@@ -9,6 +10,7 @@ import {
   unsignedBinary,
 } from './calculation';
 import { parseBinaryInput, parseDecimalInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // 8-bit signed
 {
@@ -135,6 +137,12 @@ for (const bits of [8, 16, 32, 64] as const) {
   assert.match(sample, /^Binary Converter \| Omega Calculators/);
   assert.match(sample, /Decimal input: 5/);
   assert.match(sample, /Binary \(decimal→binary\): 00000101/);
+}
+
+{
+  const example = buildDecimalToBinary(BigInt(WORKED_EXAMPLE.inputs.decimal), WORKED_EXAMPLE.inputs.bits);
+  assert.equal(example.binary, WORKED_EXAMPLE.outputs.binary);
+  assert.equal(example.decimalDisplay, WORKED_EXAMPLE.outputs.decimalDisplay);
 }
 
 console.log('binary calculation.test.ts: ok');

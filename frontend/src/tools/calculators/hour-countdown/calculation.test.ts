@@ -125,3 +125,27 @@ describe('hour-countdown-calculator', () => {
     assert.equal(input.toIsoLocal, '');
   });
 });
+
+import { WORKED_EXAMPLE } from './worked-example';
+
+{
+  const example = calculateHourCountdown(
+    ms(WORKED_EXAMPLE.inputs.fromIsoLocal),
+    ms(WORKED_EXAMPLE.inputs.toIsoLocal),
+  );
+  assert.equal(example.totalMilliseconds, WORKED_EXAMPLE.outputs.totalMilliseconds);
+  assert.equal(example.totalSeconds, WORKED_EXAMPLE.outputs.totalSeconds);
+  assert.equal(example.totalMinutes, WORKED_EXAMPLE.outputs.totalMinutes);
+  assert.equal(example.totalHours, WORKED_EXAMPLE.outputs.totalHours);
+  assert.ok(Math.abs(example.totalDays - WORKED_EXAMPLE.outputs.totalDays) < 1e-6);
+  assert.equal(example.days, WORKED_EXAMPLE.outputs.days);
+  assert.equal(example.hours, WORKED_EXAMPLE.outputs.hours);
+  assert.equal(example.minutes, WORKED_EXAMPLE.outputs.minutes);
+  assert.equal(example.seconds, WORKED_EXAMPLE.outputs.seconds);
+  assert.equal(example.isZero, WORKED_EXAMPLE.outputs.isZero);
+  assert.equal(example.isValid, WORKED_EXAMPLE.outputs.isValid);
+  assert.equal(example.formattedHours, WORKED_EXAMPLE.outputs.formattedHours);
+  assert.equal(example.formattedBreakdown, WORKED_EXAMPLE.outputs.formattedBreakdown);
+  assert.equal(example.fromLabel, WORKED_EXAMPLE.outputs.fromLabel);
+  assert.equal(example.toLabel, WORKED_EXAMPLE.outputs.toLabel);
+}

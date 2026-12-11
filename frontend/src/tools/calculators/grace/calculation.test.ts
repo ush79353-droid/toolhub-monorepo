@@ -16,6 +16,7 @@ import {
   CREATININE_UMOL_PER_MG_DL,
 } from './types';
 import { validateGraceInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Defaults: all unset → no result
 {
@@ -150,6 +151,26 @@ import { validateGraceInput } from './validation';
   );
   const direct = calculateGraceScore(68, 95, 110, 1.3, 'II', false, true, true);
   assert.equal(direct.totalScore, 188);
+}
+
+{
+  const example = calculateGraceScore(
+    WORKED_EXAMPLE.inputs.age,
+    WORKED_EXAMPLE.inputs.heartRateBpm,
+    WORKED_EXAMPLE.inputs.systolicBpMmHg,
+    WORKED_EXAMPLE.inputs.creatinineMgDl,
+    WORKED_EXAMPLE.inputs.killipClass,
+    WORKED_EXAMPLE.inputs.cardiacArrest,
+    WORKED_EXAMPLE.inputs.stDeviation,
+    WORKED_EXAMPLE.inputs.elevatedEnzymes,
+  );
+  assert.equal(example.totalScore, WORKED_EXAMPLE.outputs.totalScore);
+  assert.equal(example.formattedScore, WORKED_EXAMPLE.outputs.formattedScore);
+  assert.equal(example.riskCategory, WORKED_EXAMPLE.outputs.riskCategory);
+  assert.equal(
+    example.riskCategoryLabel,
+    WORKED_EXAMPLE.outputs.riskCategoryLabel,
+  );
 }
 
 console.log('grace calculation.test.ts: ok');

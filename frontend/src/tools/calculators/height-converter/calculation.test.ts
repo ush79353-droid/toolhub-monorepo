@@ -20,6 +20,7 @@ import {
   METERS_PER_INCH,
 } from './types';
 import { parseOptionalNumber, validateHeight } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 9): void {
   const eps = 10 ** -digits;
@@ -172,5 +173,33 @@ assert.ok(
     otherValue: null,
   }).isValid,
 );
+
+{
+  const example = calculateHeight({
+    source: WORKED_EXAMPLE.inputs.source,
+    centimeters: WORKED_EXAMPLE.inputs.centimeters,
+    meters: null,
+    metersPart: null,
+    centimetersPart: null,
+    inches: null,
+    feet: null,
+    feetPart: null,
+    inchesPart: null,
+    otherUnit: WORKED_EXAMPLE.inputs.otherUnit,
+    otherValue: null,
+  });
+  assert.equal(example.meters, WORKED_EXAMPLE.outputs.meters);
+  assert.equal(example.centimeters, WORKED_EXAMPLE.outputs.centimeters);
+  assert.equal(example.metersPart, WORKED_EXAMPLE.outputs.metersPart);
+  assert.ok(Math.abs(example.centimetersPart - WORKED_EXAMPLE.outputs.centimetersPart) < 1e-6);
+  assert.ok(Math.abs(example.inches - WORKED_EXAMPLE.outputs.inches) < 1e-6);
+  assert.ok(Math.abs(example.feet - WORKED_EXAMPLE.outputs.feet) < 1e-6);
+  assert.equal(example.feetPart, WORKED_EXAMPLE.outputs.feetPart);
+  assert.ok(Math.abs(example.inchesPart - WORKED_EXAMPLE.outputs.inchesPart) < 1e-6);
+  assert.equal(example.otherUnit, WORKED_EXAMPLE.outputs.otherUnit);
+  assert.equal(example.otherValue, WORKED_EXAMPLE.outputs.otherValue);
+  assert.equal(example.mixedMetricLabel, WORKED_EXAMPLE.outputs.mixedMetricLabel);
+  assert.equal(example.mixedImperialLabel, WORKED_EXAMPLE.outputs.mixedImperialLabel);
+}
 
 console.log('height-converter calculation.test.ts: ok');

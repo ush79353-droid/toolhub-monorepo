@@ -5,6 +5,7 @@ import {
   calculateCephalexinForCats,
   weightToKg,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('cephalexin-for-cats', () => {
   it('Omni example: 2 lb @ 15 mg/kg liquid 125 → ≈13.6 mg, 27 mg/day, ≈0.54 mL', () => {
@@ -54,5 +55,24 @@ describe('cephalexin-for-cats', () => {
         drugType: 'liquid_125',
       }),
     );
+  });
+
+  it('locks WORKED_EXAMPLE to engine output', () => {
+    const weightKg = weightToKg(WORKED_EXAMPLE.inputs.weightLb, 'lb');
+    const r = calculateCephalexinForCats({
+      weightKg,
+      doseBaseMgPerKg: WORKED_EXAMPLE.inputs.doseBaseMgPerKg,
+      drugType: WORKED_EXAMPLE.inputs.drugType,
+    });
+    assert.ok(Math.abs(r.weightKg - WORKED_EXAMPLE.outputs.weightKg) < 1e-6);
+    assert.equal(r.doseBaseMgPerKg, WORKED_EXAMPLE.outputs.doseBaseMgPerKg);
+    assert.ok(Math.abs(r.amountPerDoseMg - WORKED_EXAMPLE.outputs.amountPerDoseMg) < 1e-6);
+    assert.ok(Math.abs(r.dailyDosageMg - WORKED_EXAMPLE.outputs.dailyDosageMg) < 1e-6);
+    assert.ok(Math.abs(r.medicinePerDose - WORKED_EXAMPLE.outputs.medicinePerDose) < 1e-6);
+    assert.ok(Math.abs(r.medicinePerDay - WORKED_EXAMPLE.outputs.medicinePerDay) < 1e-6);
+    assert.equal(r.medicineUnit, WORKED_EXAMPLE.outputs.medicineUnit);
+    assert.equal(r.medicineLabel, WORKED_EXAMPLE.outputs.medicineLabel);
+    assert.equal(r.rangeWarning, WORKED_EXAMPLE.outputs.rangeWarning);
+    assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
   });
 });

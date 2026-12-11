@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { validateDreamComeTrueInput } from './validation';
 import { createDefaultInput, createExampleInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approxEqual(actual: number, expected: number, tol = 0.02) {
   assert.ok(
@@ -156,6 +157,27 @@ function approxEqual(actual: number, expected: number, tol = 0.02) {
   assert.equal(v.isValid, true);
   assert.ok(v.result);
   assert.equal(v.result.timeRequiredMonths, 45);
+}
+
+{
+  const r = calculateDreamComeTrue({
+    dreamPrice: WORKED_EXAMPLE.inputs.dreamPrice,
+    initialSavings: WORKED_EXAMPLE.inputs.initialSavings,
+    monthlySavings: WORKED_EXAMPLE.inputs.monthlySavings,
+    annualInterestRate: WORKED_EXAMPLE.inputs.annualInterestRate,
+    currency: WORKED_EXAMPLE.inputs.currency,
+  });
+  assert.ok(r);
+  assert.equal(
+    r.timeRequiredMonths,
+    WORKED_EXAMPLE.outputs.timeRequiredMonths
+  );
+  assert.equal(r.timeLabel, WORKED_EXAMPLE.outputs.timeLabel);
+  assert.equal(r.goalReachable, WORKED_EXAMPLE.outputs.goalReachable);
+  assert.equal(
+    r.finalSavingsBalance,
+    WORKED_EXAMPLE.outputs.finalSavingsBalance
+  );
 }
 
 console.log('dream-come-true/calculation.test.ts: all assertions passed');

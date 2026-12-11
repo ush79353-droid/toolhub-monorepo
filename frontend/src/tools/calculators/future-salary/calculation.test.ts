@@ -10,6 +10,7 @@ import {
   EXAMPLE_INFLATION_CHECK,
 } from './types';
 import { validateFutureSalaryInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const r = calculateFutureSalary({
@@ -166,6 +167,17 @@ assert.equal(
   });
   assert.equal(negYears.isValid, false);
   assert.ok(negYears.errors.years);
+}
+
+{
+  const example = calculateFutureSalary({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.ok(
+    Math.abs(example.futureSalary - WORKED_EXAMPLE.outputs.futureSalary) < 1e-6
+  );
+  assert.ok(
+    Math.abs(example.realSalary - WORKED_EXAMPLE.outputs.realSalary) < 1e-6
+  );
 }
 
 console.log('future-salary calculation.test.ts: all assertions passed');

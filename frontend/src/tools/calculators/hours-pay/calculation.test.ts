@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateHoursPay, formatHoursPayMoney } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Daily source — 8h/day · 5d/week · 52w
 {
@@ -136,5 +137,15 @@ assert.equal(
 }
 
 assert.equal(formatHoursPayMoney(500, 'PKR'), '500.00');
+
+{
+  const example = calculateHoursPay(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example.daily, WORKED_EXAMPLE.outputs.daily);
+  assert.equal(example.weekly, WORKED_EXAMPLE.outputs.weekly);
+  assert.ok(Math.abs(example.monthly - WORKED_EXAMPLE.outputs.monthly) < 1e-6);
+  assert.equal(example.annual, WORKED_EXAMPLE.outputs.annual);
+  assert.equal(example.hourly, WORKED_EXAMPLE.outputs.hourly);
+}
 
 console.log('calculation.test.ts: ok');

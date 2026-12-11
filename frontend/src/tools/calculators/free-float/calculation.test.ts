@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateFreeFloatInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateFreeFloat', () => {
   it('10k − 2k − 1k → 7k / 70%', () => {
@@ -189,5 +190,25 @@ describe('validateFreeFloatInput', () => {
       closelyHeldShares: '0',
     });
     assert.equal(v.isValid, false);
+  });
+});
+
+describe('worked example', () => {
+  it('locks WORKED_EXAMPLE to the engine', () => {
+    const example = calculateFreeFloat({
+      outstandingShares: WORKED_EXAMPLE.inputs.outstandingShares,
+      restrictedShares: WORKED_EXAMPLE.inputs.restrictedShares,
+      closelyHeldShares: WORKED_EXAMPLE.inputs.closelyHeldShares,
+    });
+    assert.ok(example);
+    assert.equal(example!.freeFloat, WORKED_EXAMPLE.outputs.freeFloat);
+    assert.equal(
+      example!.freeFloatPercentage,
+      WORKED_EXAMPLE.outputs.freeFloatPercentage,
+    );
+    assert.equal(
+      example!.totalExcluded,
+      WORKED_EXAMPLE.outputs.totalExcluded,
+    );
   });
 });

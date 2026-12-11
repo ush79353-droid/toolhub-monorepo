@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import { calculateFibonacci, formatFibPrice } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateFibonacciInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null | undefined, expected: number, eps = 1e-9) {
   assert.ok(actual != null, `expected ~${expected}, got ${actual}`);
@@ -131,3 +132,17 @@ describe('validateFibonacciInput', () => {
     assert.equal(formatFibPrice(138.2), '138.2');
   });
 });
+
+{
+  const example = calculateFibonacci({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example.priceDifference, WORKED_EXAMPLE.outputs.priceDifference);
+  assert.equal(example.levels.length, WORKED_EXAMPLE.outputs.levels.length);
+  for (let i = 0; i < WORKED_EXAMPLE.outputs.levels.length; i++) {
+    assert.equal(example.levels[i]!.ratio, WORKED_EXAMPLE.outputs.levels[i]!.ratio);
+    assert.ok(
+      Math.abs(example.levels[i]!.price - WORKED_EXAMPLE.outputs.levels[i]!.price) <
+        1e-6,
+    );
+  }
+}

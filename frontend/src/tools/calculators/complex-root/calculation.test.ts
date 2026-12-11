@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluateComplexRoot } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const approx = (a: number, b: number, eps = 1e-9) =>
   assert.ok(Math.abs(a - b) < eps, `${a} ≈ ${b}`);
@@ -196,6 +197,31 @@ assert.equal(formatComplex(0, 2, 4), '2.0000i');
   });
   assert.equal(e.result, null);
   assert.ok(e.errors.n);
+}
+
+{
+  const r = calculateComplexRoots({
+    re: WORKED_EXAMPLE.inputs.re,
+    im: WORKED_EXAMPLE.inputs.im,
+    n: WORKED_EXAMPLE.inputs.n,
+    outputForm: WORKED_EXAMPLE.inputs.outputForm,
+    precision: WORKED_EXAMPLE.inputs.precision,
+    angleUnit: WORKED_EXAMPLE.inputs.angleUnit,
+  });
+  assert.equal(r.roots.length, WORKED_EXAMPLE.outputs.roots.length);
+  assert.ok(
+    Math.abs(r.rootMagnitude - WORKED_EXAMPLE.outputs.rootMagnitude) < 1e-6,
+  );
+  for (let i = 0; i < WORKED_EXAMPLE.outputs.roots.length; i++) {
+    const expected = WORKED_EXAMPLE.outputs.roots[i]!;
+    const actual = r.roots[i]!;
+    assert.equal(actual.k, expected.k);
+    assert.ok(Math.abs(actual.re - expected.re) < 1e-6);
+    assert.ok(Math.abs(actual.im - expected.im) < 1e-6);
+    assert.ok(Math.abs(actual.argDeg - expected.argDeg) < 1e-6);
+    assert.equal(actual.cartesianFormatted, expected.cartesianFormatted);
+    assert.equal(actual.polarFormatted, expected.polarFormatted);
+  }
 }
 
 console.log('complex-root calculation.test.ts: all assertions passed');

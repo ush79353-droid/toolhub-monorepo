@@ -5,6 +5,7 @@ import {
 } from './calculation';
 import { createDefaultInput, GST_CALCULATOR_HREF } from './types';
 import { validateAustraliaTaxCutsInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const href = getGstCalculatorHref();
@@ -29,6 +30,12 @@ import { validateAustraliaTaxCutsInput } from './validation';
   assert.equal(validation.isValid, true);
   assert.ok(validation.result);
   assert.equal(validation.result.gstCalculatorHref, '/tools/gst-calculator');
+}
+
+{
+  const summary = buildAustraliaTaxCutsNoticeSummary(WORKED_EXAMPLE.inputs.title);
+  assert.equal(summary, WORKED_EXAMPLE.outputs.summary);
+  assert.equal(getGstCalculatorHref(), WORKED_EXAMPLE.outputs.gstCalculatorHref);
 }
 
 console.log('australia-federal-budget-tax-cuts calculation.test.ts: all assertions passed');

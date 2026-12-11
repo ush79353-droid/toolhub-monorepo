@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateCefdinirDoseInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -112,6 +113,30 @@ function assert(cond: unknown, msg: string): asserts cond {
   assert(
     formatResultSummary('Cefdinir Dose Calculator', createEmptyInput(), null) === '',
     'empty input summary',
+  );
+}
+
+{
+  const r = calculateCefdinirDose({ ...WORKED_EXAMPLE.inputs });
+  assert(
+    r.dosingSentence === WORKED_EXAMPLE.outputs.dosingSentence,
+    'worked example dosingSentence',
+  );
+  assert(
+    r.doseMgPerAdministration === WORKED_EXAMPLE.outputs.doseMgPerAdministration,
+    'worked example doseMgPerAdministration',
+  );
+  assert(
+    r.intervalHours === WORKED_EXAMPLE.outputs.intervalHours,
+    'worked example intervalHours',
+  );
+  assert(
+    r.durationLabel === WORKED_EXAMPLE.outputs.durationLabel,
+    'worked example durationLabel',
+  );
+  assert(
+    r.statusHeadline === WORKED_EXAMPLE.outputs.statusHeadline,
+    'worked example statusHeadline',
   );
 }
 

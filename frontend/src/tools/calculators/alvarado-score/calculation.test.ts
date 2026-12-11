@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateAlvaradoScore } from './calculation';
 import { createDefaultInput } from './types';
 import { validateAlvaradoScoreInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // All positive → 10
 {
@@ -66,6 +67,15 @@ import { validateAlvaradoScoreInput } from './validation';
   const nine = { ...seven, leukocytosis: 'yes' as const };
   assert.equal(calculateAlvaradoScore(nine).total, 9);
   assert.match(calculateAlvaradoScore(nine).interpretation, /highly suggestive/i);
+}
+
+{
+  const example = calculateAlvaradoScore({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.total, WORKED_EXAMPLE.outputs.total);
+  assert.equal(example.signs, WORKED_EXAMPLE.outputs.signs);
+  assert.equal(example.symptoms, WORKED_EXAMPLE.outputs.symptoms);
+  assert.equal(example.labs, WORKED_EXAMPLE.outputs.labs);
+  assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
 }
 
 console.log('alvarado-score calculation.test.ts: ok');

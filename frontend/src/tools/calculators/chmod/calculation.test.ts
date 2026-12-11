@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { evaluateChmod } from './validation';
 import { createEmptyInput, type PermissionBits } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const rwx: PermissionBits = { read: true, write: true, execute: true };
 const r_x: PermissionBits = { read: true, write: false, execute: true };
@@ -121,3 +122,23 @@ describe('conversions', () => {
     assert.equal(convertSymbolicToOctal('rwsr-xr-x'), '4755');
   });
 });
+
+{
+  const result = generateChmodResult(
+    WORKED_EXAMPLE.inputs.user,
+    WORKED_EXAMPLE.inputs.group,
+    WORKED_EXAMPLE.inputs.other,
+    WORKED_EXAMPLE.inputs.setuid,
+    WORKED_EXAMPLE.inputs.setgid,
+    WORKED_EXAMPLE.inputs.sticky,
+  );
+  assert.equal(result.octal, WORKED_EXAMPLE.outputs.octal);
+  assert.equal(result.octalDigits.special, WORKED_EXAMPLE.outputs.octalDigits.special);
+  assert.equal(result.octalDigits.user, WORKED_EXAMPLE.outputs.octalDigits.user);
+  assert.equal(result.octalDigits.group, WORKED_EXAMPLE.outputs.octalDigits.group);
+  assert.equal(result.octalDigits.other, WORKED_EXAMPLE.outputs.octalDigits.other);
+  assert.equal(result.symbolic, WORKED_EXAMPLE.outputs.symbolic);
+  assert.equal(result.binary, WORKED_EXAMPLE.outputs.binary);
+  assert.equal(result.binarySpecial, WORKED_EXAMPLE.outputs.binarySpecial);
+  assert.equal(result.command, WORKED_EXAMPLE.outputs.command);
+}

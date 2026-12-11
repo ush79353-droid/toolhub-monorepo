@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateExpenseRatio } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Zero fees: net FV equals gross FV
 {
@@ -44,6 +45,33 @@ import { calculateExpenseRatio } from './calculation';
       currency: 'USD',
     }),
     null
+  );
+}
+
+{
+  const example = calculateExpenseRatio({
+    initialInvestment: WORKED_EXAMPLE.inputs.initialInvestment,
+    yearlyInvestment: WORKED_EXAMPLE.inputs.yearlyInvestment,
+    durationYears: WORKED_EXAMPLE.inputs.durationYears,
+    expectedReturnPercent: WORKED_EXAMPLE.inputs.expectedReturnPercent,
+    expenseRatioPercent: WORKED_EXAMPLE.inputs.expenseRatioPercent,
+    currency: WORKED_EXAMPLE.inputs.currency,
+  });
+  assert.ok(example);
+  assert.equal(example.grossFutureValue, WORKED_EXAMPLE.outputs.grossFutureValue);
+  assert.equal(example.totalEtfCost, WORKED_EXAMPLE.outputs.totalEtfCost);
+  assert.equal(example.netFutureValue, WORKED_EXAMPLE.outputs.netFutureValue);
+  assert.equal(
+    example.formattedGrossFutureValue,
+    WORKED_EXAMPLE.outputs.formattedGrossFutureValue,
+  );
+  assert.equal(
+    example.formattedTotalEtfCost,
+    WORKED_EXAMPLE.outputs.formattedTotalEtfCost,
+  );
+  assert.equal(
+    example.formattedNetFutureValue,
+    WORKED_EXAMPLE.outputs.formattedNetFutureValue,
   );
 }
 

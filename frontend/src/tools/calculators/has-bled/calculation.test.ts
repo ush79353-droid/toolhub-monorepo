@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
 import { validateHasBledInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -71,5 +72,40 @@ assert(
   }) === 2,
   'renal+liver = 2'
 );
+
+{
+  const example = calculateHasBled(WORKED_EXAMPLE.inputs);
+  assert(example.score === WORKED_EXAMPLE.outputs.score, 'worked score');
+  assert(
+    example.formattedScore === WORKED_EXAMPLE.outputs.formattedScore,
+    'worked formattedScore',
+  );
+  assert(example.riskBand === WORKED_EXAMPLE.outputs.riskBand, 'worked riskBand');
+  assert(
+    example.riskBandLabel === WORKED_EXAMPLE.outputs.riskBandLabel,
+    'worked riskBandLabel',
+  );
+  assert(
+    Math.abs(
+      (example.bleedingRiskPercent ?? NaN) - WORKED_EXAMPLE.outputs.bleedingRiskPercent,
+    ) < 1e-6,
+    'worked bleedingRiskPercent',
+  );
+  assert(
+    example.formattedBleedingRisk === WORKED_EXAMPLE.outputs.formattedBleedingRisk,
+    'worked formattedBleedingRisk',
+  );
+  assert(
+    Math.abs(
+      (example.eventsPer100PatientYears ?? NaN) -
+        WORKED_EXAMPLE.outputs.eventsPer100PatientYears,
+    ) < 1e-6,
+    'worked eventsPer100PatientYears',
+  );
+  assert(
+    example.formattedEventsRate === WORKED_EXAMPLE.outputs.formattedEventsRate,
+    'worked formattedEventsRate',
+  );
+}
 
 console.log('has-bled calculation.test.ts: ok');

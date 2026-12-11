@@ -6,6 +6,7 @@ import {
   type AfnInput,
 } from './types';
 import { parseOptionalNumber, validateAfn } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function test(description: string, fn: () => void): void {
   try {
@@ -194,5 +195,20 @@ test('parseOptionalNumber treats blank and half-typed signs as empty', () => {
   assert.equal(parseOptionalNumber('12.5'), 12.5);
   assert.equal(parseOptionalNumber('-8'), -8);
 });
+
+{
+  const example = calculateAfn({
+    changeInAssets: WORKED_EXAMPLE.inputs.changeInAssets,
+    changeInLiabilities: WORKED_EXAMPLE.inputs.changeInLiabilities,
+    changeInRetainedEarnings: WORKED_EXAMPLE.inputs.changeInRetainedEarnings,
+    currency: WORKED_EXAMPLE.inputs.currency,
+  });
+  assert.ok(example);
+  assert.equal(
+    example!.additionalFundsNeeded,
+    WORKED_EXAMPLE.outputs.additionalFundsNeeded,
+  );
+  assert.equal(example!.currency, WORKED_EXAMPLE.outputs.currency);
+}
 
 console.log('All Additional Funds Needed Calculator unit tests passed.');

@@ -6,6 +6,7 @@ import {
   octalToBinary,
 } from './calculation';
 import { parseBinaryOctalInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Binary → octal
 {
@@ -102,6 +103,15 @@ for (const oct of ['0', '1', '12', '326', '472', '777', '1' + '0'.repeat(40)]) {
   assert.match(summary, /Binary input: 11010110 \(base 2\)/);
   assert.match(summary, /Octal \(Base 8\): 326/);
   assert.ok(summary.endsWith('https://example.com/tools/binary-to-octal-calculator'));
+}
+
+{
+  const example = calculateBinaryOctal(
+    WORKED_EXAMPLE.inputs.binary,
+    WORKED_EXAMPLE.inputs.direction,
+  );
+  assert.equal(example.output, WORKED_EXAMPLE.outputs.output);
+  assert.equal(example.paddedInput, WORKED_EXAMPLE.outputs.paddedInput);
 }
 
 console.log('binary-to-octal calculation.test.ts: ok');

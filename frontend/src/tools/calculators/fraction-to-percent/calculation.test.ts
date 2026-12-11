@@ -20,6 +20,7 @@ import {
   evaluateFractionToPercent,
   evaluatePercentToFraction,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Fraction → percent
 assert.equal(fractionToPercentage(1, 2), 50);
@@ -136,6 +137,30 @@ assert.equal(calculateGCD(75, 100), 25);
   });
   assert.ok(r);
   assert.equal(r!.formattedPercentage, '66.667');
+}
+
+{
+  const example = buildFractionToPercentResult({
+    numerator: WORKED_EXAMPLE.inputs.numerator,
+    denominator: WORKED_EXAMPLE.inputs.denominator,
+    precision: WORKED_EXAMPLE.inputs.precision,
+  });
+  assert.ok(example);
+  assert.equal(example!.percentage, WORKED_EXAMPLE.outputs.percentage);
+  assert.equal(
+    example!.formattedPercentage,
+    WORKED_EXAMPLE.outputs.formattedPercentage,
+  );
+  assert.ok(Math.abs(example!.decimal - WORKED_EXAMPLE.outputs.decimal) < 1e-6);
+  assert.equal(
+    example!.formattedDecimal,
+    WORKED_EXAMPLE.outputs.formattedDecimal,
+  );
+  assert.equal(example!.original.label, WORKED_EXAMPLE.outputs.originalLabel);
+  assert.equal(
+    example!.simplified.label,
+    WORKED_EXAMPLE.outputs.simplifiedLabel,
+  );
 }
 
 console.log('fraction-to-percent calculation.test.ts: all assertions passed');

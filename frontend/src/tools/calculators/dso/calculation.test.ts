@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateDsoInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null, expected: number, eps = 1e-9) {
   assert.ok(actual !== null, 'expected a number');
@@ -141,3 +142,27 @@ describe('validateDsoInput', () => {
     assert.equal(result, null);
   });
 });
+
+{
+  const avg = calculateAverageAccountsReceivable(
+    WORKED_EXAMPLE.inputs.beginningAccountsReceivable,
+    WORKED_EXAMPLE.inputs.endingAccountsReceivable,
+  );
+  assert.equal(avg, WORKED_EXAMPLE.outputs.averageAccountsReceivable);
+  const dso = calculateDaysSalesOutstanding(
+    WORKED_EXAMPLE.outputs.averageAccountsReceivable,
+    WORKED_EXAMPLE.inputs.sales,
+    WORKED_EXAMPLE.inputs.accountingPeriodDays,
+  );
+  assert.ok(dso !== null);
+  assert.ok(Math.abs(dso! - WORKED_EXAMPLE.outputs.daysSalesOutstanding) < 1e-6);
+  assert.equal(formatDays(dso!), WORKED_EXAMPLE.outputs.formattedDaysSalesOutstanding);
+  const turn = calculateAccountsReceivableTurnover(
+    WORKED_EXAMPLE.inputs.sales,
+    WORKED_EXAMPLE.outputs.averageAccountsReceivable,
+  );
+  assert.ok(turn !== null);
+  assert.ok(Math.abs(turn! - WORKED_EXAMPLE.outputs.accountsReceivableTurnover) < 1e-6);
+}
+
+console.log('dso calculation.test.ts: ok');

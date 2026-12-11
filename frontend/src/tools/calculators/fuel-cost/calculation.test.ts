@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createEmptyInput, createExampleOneWay } from './types';
 import { validateFuelCostInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Fuel Cost Calculator engine', () => {
   it('100 km · 8 L/100 → 8 L', () => {
@@ -102,5 +103,25 @@ describe('Fuel Cost Calculator engine', () => {
     input.vehicleEstimate = 'mediumGas';
     const r = calculateFuelCostFromInput(input)!;
     assert.equal(r.economyL100, 8.5);
+  });
+
+  it('worked example matches engine', () => {
+    const r = calculateFuelCostFromInput({ ...WORKED_EXAMPLE.inputs })!;
+    assert.ok(r);
+    assert.equal(r.totalDistanceKm, WORKED_EXAMPLE.outputs.totalDistanceKm);
+    assert.ok(
+      Math.abs(r.fuelUsedLiters - WORKED_EXAMPLE.outputs.fuelUsedLiters) < 1e-6,
+    );
+    assert.equal(r.totalFuelCost, WORKED_EXAMPLE.outputs.totalFuelCost);
+    assert.equal(r.costPerKm, WORKED_EXAMPLE.outputs.costPerKm);
+    assert.ok(
+      Math.abs((r.costPerMile ?? 0) - WORKED_EXAMPLE.outputs.costPerMile) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(r.economyL100 - WORKED_EXAMPLE.outputs.economyL100) < 1e-6,
+    );
+    assert.equal(r.pricePerLiter, WORKED_EXAMPLE.outputs.pricePerLiter);
+    assert.equal(r.formattedFuelUsed, WORKED_EXAMPLE.outputs.formattedFuelUsed);
+    assert.equal(r.formattedFuelCost, WORKED_EXAMPLE.outputs.formattedFuelCost);
   });
 });

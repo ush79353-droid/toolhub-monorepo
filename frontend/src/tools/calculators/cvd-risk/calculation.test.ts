@@ -3,10 +3,12 @@ import {
   calculateCvdRisk,
   cholToMgDl,
   computeFraminghamCvdRisk,
+  formatRiskPercent,
   MMOL_TO_MGDL,
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateCvdRiskInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(calculateCvdRisk(createDefaultInput()), null);
 assert.equal(validateCvdRiskInput(createDefaultInput()).incomplete, true);
@@ -115,6 +117,15 @@ assert.equal(cholToMgDl(50, 'mg_dl'), 50);
   });
   assert.ok(v.errors.ageYears);
   assert.equal(v.result, null);
+}
+
+{
+  const risk = computeFraminghamCvdRisk(WORKED_EXAMPLE.inputs);
+  assert.ok(Math.abs(risk - WORKED_EXAMPLE.outputs.riskPercent) < 1e-6);
+  assert.equal(
+    formatRiskPercent(risk),
+    WORKED_EXAMPLE.outputs.formattedRiskPercent,
+  );
 }
 
 console.log('cvd-risk calculation.test.ts: ok');

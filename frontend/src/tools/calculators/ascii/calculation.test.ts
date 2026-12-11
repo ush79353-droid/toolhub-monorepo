@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateAscii } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('ASCII encode', () => {
   it('TEST 1 — decimal ABC → 65 66 67', () => {
@@ -205,5 +206,24 @@ describe('evaluateAscii', () => {
     assert.ok(result);
     assert.equal(result!.output, '72 69 76 76 79');
     assert.equal(result!.rows.length, 5);
+  });
+});
+
+describe('WORKED_EXAMPLE', () => {
+  it('locks encode ABC decimal', () => {
+    const example = encodeTextToAscii(WORKED_EXAMPLE.inputs);
+    assert.ok(!('error' in example));
+    assert.equal(example.output, WORKED_EXAMPLE.outputs.output);
+    assert.equal(example.rows.length, WORKED_EXAMPLE.outputs.rows.length);
+    for (let i = 0; i < WORKED_EXAMPLE.outputs.rows.length; i++) {
+      const actual = example.rows[i]!;
+      const expected = WORKED_EXAMPLE.outputs.rows[i]!;
+      assert.equal(actual.char, expected.char);
+      assert.equal(actual.display, expected.display);
+      assert.equal(actual.decimal, expected.decimal);
+      assert.equal(actual.binary, expected.binary);
+      assert.equal(actual.octal, expected.octal);
+      assert.equal(actual.hex, expected.hex);
+    }
   });
 });

@@ -9,6 +9,7 @@ import {
   isValidEvenParity,
 } from './calculation';
 import { evaluateEvenParityBit } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('even-parity-bit calculation', () => {
   it('generate examples from brief', () => {
@@ -114,3 +115,16 @@ describe('even-parity-bit calculation', () => {
     assert.equal(chk.result?.isValid, true);
   });
 });
+
+{
+  const example = calculateGenerate(
+    WORKED_EXAMPLE.inputs.message,
+    WORKED_EXAMPLE.inputs.position,
+  );
+  assert.equal(example.onesCount, WORKED_EXAMPLE.outputs.onesCount);
+  assert.equal(example.parityBit, WORKED_EXAMPLE.outputs.parityBit);
+  assert.equal(example.finalMessage, WORKED_EXAMPLE.outputs.finalMessage);
+  assert.equal(example.totalOnes, WORKED_EXAMPLE.outputs.totalOnes);
+  assert.equal(example.isValid, WORKED_EXAMPLE.outputs.isValid);
+  assert.equal(example.statusLabel, WORKED_EXAMPLE.outputs.statusLabel);
+}

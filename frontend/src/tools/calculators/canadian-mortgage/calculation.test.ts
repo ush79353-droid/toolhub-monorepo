@@ -1,9 +1,11 @@
+import nodeAssert from 'node:assert/strict';
 import {
   amortizingMonthlyPayment,
   calculateCanadianMortgage,
   canadianEffectiveMonthlyRate,
   formatUsdAmount,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(condition: boolean, message: string): void {
   if (!condition) throw new Error(message);
@@ -80,6 +82,31 @@ function nearlyEqual(a: number, b: number, tol = 1e-6): boolean {
   assert(nearlyEqual(zero!.monthlyMortgagePayment, 90000 / 120, 1e-9), 'P/n');
   assert(zero!.monthlyPropertyTax === 0, 'optionals off');
   assert(zero!.totalInterest === 0, 'no interest');
+}
+
+{
+  const r = calculateCanadianMortgage(WORKED_EXAMPLE.inputs);
+  nodeAssert.ok(r);
+  nodeAssert.equal(r.downPayment, WORKED_EXAMPLE.outputs.downPayment);
+  nodeAssert.equal(r.loanAmount, WORKED_EXAMPLE.outputs.loanAmount);
+  nodeAssert.equal(r.paymentCount, WORKED_EXAMPLE.outputs.paymentCount);
+  nodeAssert.ok(
+    Math.abs(r.monthlyMortgagePayment - WORKED_EXAMPLE.outputs.monthlyMortgagePayment) < 1e-6
+  );
+  nodeAssert.ok(
+    Math.abs(r.totalMortgagePayments - WORKED_EXAMPLE.outputs.totalMortgagePayments) < 1e-6
+  );
+  nodeAssert.ok(Math.abs(r.totalInterest - WORKED_EXAMPLE.outputs.totalInterest) < 1e-6);
+  nodeAssert.equal(r.monthlyPropertyTax, WORKED_EXAMPLE.outputs.monthlyPropertyTax);
+  nodeAssert.ok(
+    Math.abs(r.monthlyHomeInsurance - WORKED_EXAMPLE.outputs.monthlyHomeInsurance) < 1e-6
+  );
+  nodeAssert.equal(r.monthlyOtherCosts, WORKED_EXAMPLE.outputs.monthlyOtherCosts);
+  nodeAssert.ok(
+    Math.abs(r.monthlyOutOfPocket - WORKED_EXAMPLE.outputs.monthlyOutOfPocket) < 1e-6
+  );
+  nodeAssert.equal(r.payoffMonth, WORKED_EXAMPLE.outputs.payoffMonth);
+  nodeAssert.equal(r.payoffYear, WORKED_EXAMPLE.outputs.payoffYear);
 }
 
 console.log('canadian-mortgage calculation.test.ts: ok');

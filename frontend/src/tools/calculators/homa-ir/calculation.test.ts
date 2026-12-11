@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateHomaIrInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(homaIrFromMgDl(90, 10), 900 / 405);
 assert.ok(Math.abs(homaIrFromMgDl(90, 10) - 2.222222) < 1e-6);
@@ -42,5 +43,15 @@ const zero = validateHomaIrInput({
   fastingInsulin: '10',
 });
 assert.equal(zero.isValid, false);
+
+const example = calculateHomaIr({
+  glucoseMgDl: WORKED_EXAMPLE.inputs.glucoseMgDl,
+  insulinUuMl: WORKED_EXAMPLE.inputs.insulinUuMl,
+});
+assert.ok(example);
+assert.ok(Math.abs(example.homaIr - WORKED_EXAMPLE.outputs.homaIr) < 1e-6);
+assert.ok(Math.abs(example.quicki - WORKED_EXAMPLE.outputs.quicki) < 1e-6);
+assert.equal(example.formattedHomaIr, WORKED_EXAMPLE.outputs.formattedHomaIr);
+assert.equal(example.formattedQuicki, WORKED_EXAMPLE.outputs.formattedQuicki);
 
 console.log('homa-ir calculation.test.ts: ok');

@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateBalanceTransferInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null | undefined, expected: number, eps = 0.02) {
   assert.ok(actual != null, `expected ~${expected}, got ${actual}`);
@@ -148,3 +149,19 @@ describe('validateBalanceTransferInput', () => {
     );
   });
 });
+
+const worked = simulateBalanceTransferCard({ ...WORKED_EXAMPLE.inputs })!;
+assert.ok(worked);
+assert.ok(
+  Math.abs(worked.remainingAfterPromotion - WORKED_EXAMPLE.outputs.remainingAfterPromotion) < 1e-6
+);
+assert.ok(Math.abs(worked.newCard.interest - WORKED_EXAMPLE.outputs.interest) < 1e-6);
+assert.ok(Math.abs(worked.newCard.totalPaid - WORKED_EXAMPLE.outputs.totalPaid) < 1e-6);
+assert.equal(worked.newCard.months, WORKED_EXAMPLE.outputs.months);
+assert.equal(worked.newCard.neverPaysOff, WORKED_EXAMPLE.outputs.neverPaysOff);
+assert.ok(
+  Math.abs(worked.newCard.interestDuringPromo - WORKED_EXAMPLE.outputs.interestDuringPromo) < 1e-6
+);
+assert.ok(
+  Math.abs(worked.newCard.interestAfterPromo - WORKED_EXAMPLE.outputs.interestAfterPromo) < 1e-6
+);

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { torqueFromForce, forceFromTorque } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Bolt torque', () => {
   it('Omni imperial example → 187.5 lbf·ft', () => {
@@ -30,3 +31,11 @@ describe('Bolt torque', () => {
     assert.ok(Math.abs(F - 10000) < 1e-9);
   });
 });
+
+{
+  const worked = torqueFromForce(WORKED_EXAMPLE.inputs);
+  assert.ok(Math.abs(worked - WORKED_EXAMPLE.outputs.torque) < 1e-6);
+  assert.equal(worked, WORKED_EXAMPLE.outputs.torque);
+}
+
+console.log('bolt-torque calculation.test.ts: ok');

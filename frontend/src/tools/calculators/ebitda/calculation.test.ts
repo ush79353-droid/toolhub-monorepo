@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateEbitdaInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null, expected: number, eps = 1e-9) {
   assert.ok(actual !== null, 'expected a number');
@@ -127,5 +128,16 @@ describe('validateEbitdaInput', () => {
     const { isValid, result } = validateEbitdaInput(createDefaultInput());
     assert.equal(isValid, false);
     assert.equal(result, null);
+  });
+});
+
+describe('worked example', () => {
+  it('matches engine', () => {
+    const ebitda = calculateEbitda(
+      WORKED_EXAMPLE.inputs.operatingProfit,
+      WORKED_EXAMPLE.inputs.amortization,
+      WORKED_EXAMPLE.inputs.depreciation
+    );
+    assert.equal(ebitda, WORKED_EXAMPLE.outputs.ebitda);
   });
 });

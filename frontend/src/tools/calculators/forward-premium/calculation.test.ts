@@ -15,6 +15,7 @@ import {
   type ForwardPremiumInput,
 } from './types';
 import { validateForwardPremiumInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(patch: Partial<ForwardPremiumInput> = {}): ForwardPremiumInput {
   return { ...createExampleInput(), ...patch };
@@ -121,5 +122,47 @@ describe('forward premium', () => {
       base({ spotRate: 'NaN', lastEdited: 'spotRate' }),
     );
     assert.equal(bad.isValid, false);
+  });
+
+  it('worked example matches engine', () => {
+    const example = calculateForwardPremiumFromInput({
+      spotRate: WORKED_EXAMPLE.inputs.spotRate,
+      forwardRate: WORKED_EXAMPLE.inputs.forwardRate,
+      forwardPremiumPercent: WORKED_EXAMPLE.inputs.forwardPremiumPercent,
+      durationDays: WORKED_EXAMPLE.inputs.durationDays,
+      annualizedForwardPremiumPercent:
+        WORKED_EXAMPLE.inputs.annualizedForwardPremiumPercent,
+      lastEdited: WORKED_EXAMPLE.inputs.lastEdited,
+    });
+    assert.ok(example);
+    assert.ok(
+      Math.abs(example.spotRate - WORKED_EXAMPLE.outputs.spotRate) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(example.forwardRate - WORKED_EXAMPLE.outputs.forwardRate) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(
+        example.forwardPremiumPercent -
+          WORKED_EXAMPLE.outputs.forwardPremiumPercent,
+      ) < 1e-6,
+    );
+    assert.equal(example.durationDays, WORKED_EXAMPLE.outputs.durationDays);
+    assert.ok(
+      Math.abs(
+        example.annualizedForwardPremiumPercent -
+          WORKED_EXAMPLE.outputs.annualizedForwardPremiumPercent,
+      ) < 1e-6,
+    );
+    assert.equal(example.dayCountBasis, WORKED_EXAMPLE.outputs.dayCountBasis);
+    assert.equal(example.isDiscount, WORKED_EXAMPLE.outputs.isDiscount);
+    assert.equal(
+      example.formattedPremium,
+      WORKED_EXAMPLE.outputs.formattedPremium,
+    );
+    assert.equal(
+      example.formattedAnnualized,
+      WORKED_EXAMPLE.outputs.formattedAnnualized,
+    );
   });
 });

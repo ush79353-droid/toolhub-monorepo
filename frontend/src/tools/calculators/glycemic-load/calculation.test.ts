@@ -39,4 +39,15 @@ const bad = validateGlycemicLoadInput({
 });
 assert.equal(bad.isValid, false);
 
+import { WORKED_EXAMPLE } from './worked-example';
+
+const worked = calculateGlycemicLoad({
+  gi: WORKED_EXAMPLE.inputs.gi,
+  carbsGrams: WORKED_EXAMPLE.inputs.carbsGrams,
+});
+assert.ok(Math.abs(worked.gl - WORKED_EXAMPLE.outputs.gl) < 1e-6);
+assert.equal(worked.band, WORKED_EXAMPLE.outputs.band);
+assert.equal(worked.bandLabel, WORKED_EXAMPLE.outputs.bandLabel);
+assert.equal(worked.formattedGl, WORKED_EXAMPLE.outputs.formattedGl);
+
 console.log('glycemic-load calculation.test.ts: ok');

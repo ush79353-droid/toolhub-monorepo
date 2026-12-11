@@ -6,6 +6,7 @@ import {
   formatResultSummary,
 } from './calculation';
 import { parseWholeNumber, validateAbsencePercentageDraft } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Reference example: 10 employees × 20 workdays, 8 absent → 4%
 {
@@ -189,6 +190,18 @@ import { parseWholeNumber, validateAbsencePercentageDraft } from './validation';
     totalWorkdays: 20,
     totalDaysAbsent: 8,
   });
+}
+
+{
+  const example = buildAbsencePercentageResult(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(
+    example!.availableEmployeeWorkdays,
+    WORKED_EXAMPLE.outputs.availableEmployeeWorkdays,
+  );
+  assert.equal(example!.absenteeismRate, WORKED_EXAMPLE.outputs.absenteeismRate);
+  assert.equal(example!.rateDisplay, WORKED_EXAMPLE.outputs.rateDisplay);
+  assert.equal(example!.summaryLine, WORKED_EXAMPLE.outputs.summaryLine);
 }
 
 console.log('absence-percentage calculation.test.ts: ok');

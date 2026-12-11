@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { DAYS_PER_MONTH, DAYS_PER_YEAR } from './types';
 import { parseOptionalNumber, validateDaysToMonths } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, digits = 8): void {
   const eps = 10 ** -digits;
@@ -58,5 +59,18 @@ assert.equal(convertTime(7, 'days', 'weeks'), 1);
 assert.throws(() => daysToMonths(-1));
 assert.equal(parseOptionalNumber(''), null);
 assert.ok(!validateDaysToMonths({ source: 'days', value: null }).isValid);
+
+{
+  const worked = calculateFromInput(WORKED_EXAMPLE.inputs);
+  assert.ok(Math.abs(worked.days - WORKED_EXAMPLE.outputs.days) < 1e-6);
+  assert.ok(Math.abs(worked.years - WORKED_EXAMPLE.outputs.years) < 1e-6);
+  assert.ok(Math.abs(worked.months - WORKED_EXAMPLE.outputs.months) < 1e-6);
+  assert.ok(Math.abs(worked.weeks - WORKED_EXAMPLE.outputs.weeks) < 1e-6);
+  assert.equal(worked.hours, WORKED_EXAMPLE.outputs.hours);
+  assert.ok(Math.abs(worked.minutes - WORKED_EXAMPLE.outputs.minutes) < 1e-6);
+  assert.equal(worked.seconds, WORKED_EXAMPLE.outputs.seconds);
+  assert.equal(worked.combined.label, WORKED_EXAMPLE.outputs.combinedLabel);
+  assert.equal(worked.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('days-to-months calculation.test.ts: ok');

@@ -8,6 +8,7 @@ import {
   retirementDuration,
   yearsUntilRetirement,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Test 1 — Traditional FIRE number
 {
@@ -166,6 +167,68 @@ assert.equal(retirementDuration(85, 45), 40);
   // real return ≈ 0 → FIRE ≈ E_R * T
   const eR = 40_000 * Math.pow(1.05, 15);
   assert.ok(Math.abs(result!.fireNumber - eR * 40) < 1);
+}
+
+{
+  const example = calculateFirePlan({
+    currentAge: WORKED_EXAMPLE.inputs.currentAge,
+    retirementAge: WORKED_EXAMPLE.inputs.retirementAge,
+    lifeExpectancy: WORKED_EXAMPLE.inputs.lifeExpectancy,
+    annualIncome: WORKED_EXAMPLE.inputs.annualIncome,
+    annualExpenses: WORKED_EXAMPLE.inputs.annualExpenses,
+    currentSavings: WORKED_EXAMPLE.inputs.currentSavings,
+    investmentReturnPercent: WORKED_EXAMPLE.inputs.investmentReturnPercent,
+    expenseInflationPercent: WORKED_EXAMPLE.inputs.expenseInflationPercent,
+    salaryGrowthPercent: WORKED_EXAMPLE.inputs.salaryGrowthPercent,
+    safeWithdrawalRatePercent: WORKED_EXAMPLE.inputs.safeWithdrawalRatePercent,
+    method: WORKED_EXAMPLE.inputs.method,
+    currency: WORKED_EXAMPLE.inputs.currency,
+  });
+  assert.ok(example);
+  assert.equal(
+    example!.yearsUntilRetirement,
+    WORKED_EXAMPLE.outputs.yearsUntilRetirement,
+  );
+  assert.equal(
+    example!.retirementDuration,
+    WORKED_EXAMPLE.outputs.retirementDuration,
+  );
+  assert.ok(
+    Math.abs(
+      example!.annualExpensesAtRetirement -
+        WORKED_EXAMPLE.outputs.annualExpensesAtRetirement,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example!.fireNumber - WORKED_EXAMPLE.outputs.fireNumber) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example!.futureValueOfCurrentSavings -
+        WORKED_EXAMPLE.outputs.futureValueOfCurrentSavings,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example!.requiredAnnualSavings -
+        WORKED_EXAMPLE.outputs.requiredAnnualSavings,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example!.requiredMonthlySavings -
+        WORKED_EXAMPLE.outputs.requiredMonthlySavings,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example!.requiredSavingsRatePercent -
+        WORKED_EXAMPLE.outputs.requiredSavingsRatePercent,
+    ) < 1e-6,
+  );
+  assert.equal(example!.status, WORKED_EXAMPLE.outputs.status);
+  assert.equal(example!.statusLabel, WORKED_EXAMPLE.outputs.statusLabel);
+  assert.equal(example!.summaryText, WORKED_EXAMPLE.outputs.summaryText);
 }
 
 console.log('fire/calculation.test.ts: all assertions passed');

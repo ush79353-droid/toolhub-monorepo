@@ -5,6 +5,7 @@ import {
   formatIsoDateDisplay,
   monthInterest,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Screenshot: 1,500 @ 18% APR, min 25 / 3% flat, Daily (360), due 2026-11-18
 // → 7y 2m, payoff 01/18/2034, total ≈ 2,510.83, interest ≈ 1,010.83
@@ -132,5 +133,20 @@ assert.ok(
   Math.abs(monthInterest(1500, 0.18, 'daily_360') - 1500 * (Math.pow(1 + 0.18 / 360, 30) - 1)) <
     1e-12
 );
+
+{
+  const res = calculateCreditCardMinimumPayment({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(res);
+  assert.equal(res.months, WORKED_EXAMPLE.outputs.months);
+  assert.equal(res.years, WORKED_EXAMPLE.outputs.years);
+  assert.equal(res.remainingMonths, WORKED_EXAMPLE.outputs.remainingMonths);
+  assert.equal(res.payoffDateIso, WORKED_EXAMPLE.outputs.payoffDateIso);
+  assert.equal(res.payoffDateDisplay, WORKED_EXAMPLE.outputs.payoffDateDisplay);
+  assert.ok(Math.abs(res.totalPaid - WORKED_EXAMPLE.outputs.totalPaid) < 1e-6);
+  assert.ok(Math.abs(res.totalInterest - WORKED_EXAMPLE.outputs.totalInterest) < 1e-6);
+  assert.equal(res.formattedTotalPaid, WORKED_EXAMPLE.outputs.formattedTotalPaid);
+  assert.equal(res.formattedTotalInterest, WORKED_EXAMPLE.outputs.formattedTotalInterest);
+  assert.equal(res.neverPaysOff, WORKED_EXAMPLE.outputs.neverPaysOff);
+}
 
 console.log('credit-card-minimum-payment calculation.test.ts: all assertions passed');

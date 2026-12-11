@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateFinanceChargeInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null | undefined, expected: number, eps = 1e-6) {
   assert.ok(actual != null, `expected ~${expected}, got ${actual}`);
@@ -203,3 +204,40 @@ describe('validateFinanceChargeInput', () => {
     nearly(v.result!.dailyRows![29]!.cumulativeInterest, v.result!.financeCharge);
   });
 });
+
+{
+  const example = calculateFinanceCharge({
+    balance: WORKED_EXAMPLE.inputs.balance,
+    apr: WORKED_EXAMPLE.inputs.apr,
+    days: WORKED_EXAMPLE.inputs.days,
+  });
+  assert.ok(example);
+  assert.ok(
+    Math.abs(example!.financeCharge - WORKED_EXAMPLE.outputs.financeCharge) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example!.totalBalanceWithCharge -
+        WORKED_EXAMPLE.outputs.totalBalanceWithCharge,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example!.dailyFinanceCharge - WORKED_EXAMPLE.outputs.dailyFinanceCharge,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example!.periodInterestRate - WORKED_EXAMPLE.outputs.periodInterestRate,
+    ) < 1e-6,
+  );
+  assert.equal(
+    formatFcMoney(example!.financeCharge, 'PKR'),
+    WORKED_EXAMPLE.outputs.formattedFinanceCharge,
+  );
+  assert.equal(
+    formatFcMoney(example!.totalBalanceWithCharge, 'PKR'),
+    WORKED_EXAMPLE.outputs.formattedTotal,
+  );
+}

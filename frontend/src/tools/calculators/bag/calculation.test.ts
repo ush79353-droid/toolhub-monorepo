@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { validateBagInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, tol = 1e-6) {
   assert.ok(
@@ -108,3 +109,12 @@ describe('Bag Calculator engine', () => {
     approx(convertLengthToMm(1, 'cm'), 10);
   });
 });
+
+const worked = computeBagFabric({ ...WORKED_EXAMPLE.inputs });
+assert.equal(worked.fabricWidthMm, WORKED_EXAMPLE.outputs.fabricWidthMm);
+assert.equal(worked.fabricHeightMm, WORKED_EXAMPLE.outputs.fabricHeightMm);
+assert.equal(worked.fabricAreaMm2, WORKED_EXAMPLE.outputs.fabricAreaMm2);
+assert.equal(worked.constructionType, WORKED_EXAMPLE.outputs.constructionType);
+assert.equal(worked.fabricWidthDisplay, WORKED_EXAMPLE.outputs.fabricWidthDisplay);
+assert.equal(worked.fabricHeightDisplay, WORKED_EXAMPLE.outputs.fabricHeightDisplay);
+assert.equal(worked.fabricAreaDisplay, WORKED_EXAMPLE.outputs.fabricAreaDisplay);

@@ -14,6 +14,7 @@ import {
 import { findSubstance } from './substances';
 import { WATER_DENSITY_G_PER_ML } from './types';
 import { parseOptionalNumber, validateGrToMl } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 6): void {
   const eps = 10 ** -digits;
@@ -117,5 +118,19 @@ assert.ok(
     volumeUnit: 'mL',
   }).isValid,
 );
+
+{
+  const example = calculateGrToMl({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.substanceName, WORKED_EXAMPLE.outputs.substanceName);
+  assert.ok(
+    Math.abs(example.densityGPerMl - WORKED_EXAMPLE.outputs.densityGPerMl) <
+      1e-6,
+  );
+  assert.equal(example.mass, WORKED_EXAMPLE.outputs.mass);
+  assert.equal(example.massG, WORKED_EXAMPLE.outputs.massG);
+  assert.equal(example.volume, WORKED_EXAMPLE.outputs.volume);
+  assert.equal(example.volumeMl, WORKED_EXAMPLE.outputs.volumeMl);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('gr-to-ml calculation.test.ts: ok');

@@ -4,6 +4,7 @@ import {
   calculateDogChocolateToxicity,
   classifyDose,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('dog-chocolate-toxicity', () => {
   it('milk chocolate dose = 2.26×g / kg', () => {
@@ -33,3 +34,12 @@ describe('dog-chocolate-toxicity', () => {
     );
   });
 });
+
+const worked = calculateDogChocolateToxicity(WORKED_EXAMPLE.inputs);
+assert.ok(
+  Math.abs(worked.totalMethylxanthinesMg - WORKED_EXAMPLE.outputs.totalMethylxanthinesMg) < 1e-6,
+);
+assert.ok(Math.abs(worked.doseMgPerKg - WORKED_EXAMPLE.outputs.doseMgPerKg) < 1e-6);
+assert.equal(worked.band, WORKED_EXAMPLE.outputs.band);
+assert.equal(worked.prognosis, WORKED_EXAMPLE.outputs.prognosis);
+assert.equal(worked.interpretation, WORKED_EXAMPLE.outputs.interpretation);

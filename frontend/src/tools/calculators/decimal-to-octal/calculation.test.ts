@@ -7,6 +7,7 @@ import {
   octalToDecimal,
 } from './calculation';
 import { parseDecimalOctalInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(decimalToOctal('0'), '0');
 assert.equal(decimalToOctal('1'), '1');
@@ -84,5 +85,12 @@ const bigOct = decimalToOctal(big);
 assert.equal(octalToDecimal(bigOct), big);
 const beyondSafe = (BigInt(Number.MAX_SAFE_INTEGER) + 2n).toString(10);
 assert.equal(octalToDecimal(decimalToOctal(beyondSafe)), beyondSafe);
+
+{
+  const { inputs, outputs } = WORKED_EXAMPLE;
+  const example = calculateDecimalOctal(inputs.value, inputs.direction);
+  assert.equal(example.output, outputs.output);
+  assert.equal(example.formula, outputs.formula);
+}
 
 console.log('decimal-to-octal calculation.test.ts: ok');

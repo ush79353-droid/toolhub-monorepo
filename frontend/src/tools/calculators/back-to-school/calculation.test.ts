@@ -17,6 +17,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { validateBackToSchoolInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -113,5 +114,14 @@ const over = calculateBackToSchoolBudget({
 })!;
 assert(over.budgetStatus === 'over', 'over status');
 assert(nearly(over.overBudgetAmount, 2000), 'over amount');
+
+const example = calculateBackToSchoolBudget(WORKED_EXAMPLE.inputs)!;
+assert(nearly(example.totalCost, WORKED_EXAMPLE.outputs.totalCost), 'worked totalCost');
+assert(nearly(example.remainingBudget, WORKED_EXAMPLE.outputs.remainingBudget), 'worked remaining');
+assert(nearly(example.overBudgetAmount, WORKED_EXAMPLE.outputs.overBudgetAmount), 'worked over');
+assert(nearly(example.utilizationPercent!, WORKED_EXAMPLE.outputs.utilizationPercent), 'worked util');
+assert(nearly(example.costPerStudent, WORKED_EXAMPLE.outputs.costPerStudent), 'worked cps');
+assert(example.budgetStatus === WORKED_EXAMPLE.outputs.budgetStatus, 'worked status');
+assert(example.statusMessage === WORKED_EXAMPLE.outputs.statusMessage, 'worked statusMessage');
 
 console.log('back-to-school calculation.test.ts: ok');

@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { validateBlackScholesInput } from './validation';
 import { createExampleInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Φ(0) = 0.5
 assert.ok(Math.abs(normalCdf(0) - 0.5) < 1e-12);
@@ -81,5 +82,15 @@ const validated = validateBlackScholesInput(createExampleInput(), null);
 assert.equal(validated.isValid, true);
 assert.ok(validated.result);
 assert.ok(Math.abs(validated.result!.callCanonical - 10.450575415) < 1e-4);
+
+{
+  const example = calculateBlackScholes({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.ok(example.d1 !== null && Math.abs(example.d1 - WORKED_EXAMPLE.outputs.d1) < 1e-6);
+  assert.ok(example.d2 !== null && Math.abs(example.d2 - WORKED_EXAMPLE.outputs.d2) < 1e-6);
+  assert.ok(Math.abs(example.call - WORKED_EXAMPLE.outputs.call) < 1e-6);
+  assert.ok(Math.abs(example.put - WORKED_EXAMPLE.outputs.put) < 1e-6);
+  assert.equal(example.boundaryNote, WORKED_EXAMPLE.outputs.boundaryNote);
+}
 
 console.log('black-scholes calculation.test.ts: ok');

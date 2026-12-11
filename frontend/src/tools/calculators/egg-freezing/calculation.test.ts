@@ -2,6 +2,7 @@
  * Egg Freezing — assert-based engine check (no test framework).
  * Run: npx tsx src/tools/calculators/egg-freezing/calculation.test.ts
  */
+import strictAssert from 'node:assert/strict';
 import {
   formatPercentDisplay,
   pBlastocyst,
@@ -11,6 +12,7 @@ import {
 } from './calculation';
 import { createExampleInput } from './types';
 import { validateEggFreezingInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -71,5 +73,20 @@ assert(pBlastocyst(35) > pBlastocyst(36), 'survival drop at 36');
 }
 
 assert(pPerMatureOocyte(35) != null && pPerMatureOocyte(35)! > 0, 'p>0');
+
+{
+  const p = probabilityAtLeastOneLiveBirth(
+    WORKED_EXAMPLE.inputs.ageYears,
+    WORKED_EXAMPLE.inputs.matureEggs,
+  );
+  strictAssert.ok(p != null);
+  strictAssert.ok(
+    Math.abs(p - WORKED_EXAMPLE.outputs.probabilityAtLeastOne) < 1e-6,
+  );
+  strictAssert.equal(
+    formatPercentDisplay(p),
+    WORKED_EXAMPLE.outputs.percentDisplay,
+  );
+}
 
 console.log('egg-freezing calculation.test.ts: ok');

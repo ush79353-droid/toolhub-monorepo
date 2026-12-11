@@ -18,6 +18,7 @@ import {
 } from './calculation';
 import { evaluateDeadline, validateDeadlineInputs } from './validation';
 import { createEmptyInput, type Weekday } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const satSun = weekendSet([0, 6] as Weekday[]);
 const noHolidays = holidaySet([]);
@@ -230,6 +231,26 @@ assert.equal(
     holidaySet(['2026-12-14'])
   );
   assert.equal(adj, '2026-12-15');
+}
+
+{
+  const example = computeDeadline({
+    startIso: WORKED_EXAMPLE.inputs.startIso,
+    duration: WORKED_EXAMPLE.inputs.duration,
+    unit: WORKED_EXAMPLE.inputs.unit,
+    dayType: WORKED_EXAMPLE.inputs.dayType,
+    direction: WORKED_EXAMPLE.inputs.direction,
+    includeStart: WORKED_EXAMPLE.inputs.includeStart,
+    weekends: weekendSet([...WORKED_EXAMPLE.inputs.weekendDays] as Weekday[]),
+    holidays: holidaySet([...WORKED_EXAMPLE.inputs.holidays]),
+    adjustment: WORKED_EXAMPLE.inputs.adjustment,
+    todayIso: WORKED_EXAMPLE.inputs.todayIso,
+  });
+  assert.equal(example.resultDateIso, WORKED_EXAMPLE.outputs.resultDateIso);
+  assert.equal(example.resultDateDisplay, WORKED_EXAMPLE.outputs.resultDateDisplay);
+  assert.equal(example.calendarDays, WORKED_EXAMPLE.outputs.calendarDays);
+  assert.equal(example.countdownDays, WORKED_EXAMPLE.outputs.countdownDays);
+  assert.equal(example.status, WORKED_EXAMPLE.outputs.status);
 }
 
 console.log('deadline calculation.test.ts: ok');

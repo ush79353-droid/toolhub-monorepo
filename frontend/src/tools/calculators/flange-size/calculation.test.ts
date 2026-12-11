@@ -3,11 +3,13 @@
  */
 import {
   MAX_SUPPORTED_MM,
+  calculateFlangeSize,
   diameterToMm,
   mmToDiameterUnit,
   suggestSpectraFlangeMm,
 } from './calculation';
 import { validateFlangeSizeInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -43,5 +45,16 @@ const high = validateFlangeSizeInput({
   diameterUnit: 'mm',
 });
 assert(high.isValid && high.result?.fitStatus === 'outOfRangeHigh', 'high');
+
+const worked = calculateFlangeSize(
+  { diameterUnit: WORKED_EXAMPLE.inputs.diameterUnit },
+  WORKED_EXAMPLE.inputs.diameterMm
+);
+assert(worked.flangeSizeMm === WORKED_EXAMPLE.outputs.flangeSizeMm, 'worked flangeSizeMm');
+assert(worked.fitStatus === WORKED_EXAMPLE.outputs.fitStatus, 'worked fitStatus');
+assert(
+  worked.formattedSuggestion === WORKED_EXAMPLE.outputs.formattedSuggestion,
+  'worked formattedSuggestion'
+);
 
 console.log('flange-size calculation.test.ts: ok');

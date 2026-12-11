@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { HOURS_PER_GREGORIAN_YEAR } from './types';
 import { parseOptionalNumber, validateHoursToYears } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 9): void {
   const eps = 10 ** -digits;
@@ -160,5 +161,28 @@ assert.ok(
     hmsSeconds: null,
   }).isValid,
 );
+
+{
+  const example = calculateHoursToYears({
+    source: WORKED_EXAMPLE.inputs.source,
+    hours: WORKED_EXAMPLE.inputs.hours,
+    years: null,
+    months: null,
+    weeks: null,
+    days: null,
+    minutes: null,
+    seconds: null,
+    hmsHours: null,
+    hmsMinutes: null,
+    hmsSeconds: null,
+  });
+  assert.ok(Math.abs(example.hours - WORKED_EXAMPLE.outputs.hours) < 1e-6);
+  assert.equal(example.years, WORKED_EXAMPLE.outputs.years);
+  assert.equal(example.months, WORKED_EXAMPLE.outputs.months);
+  assert.ok(Math.abs(example.weeks - WORKED_EXAMPLE.outputs.weeks) < 1e-6);
+  assert.ok(Math.abs(example.days - WORKED_EXAMPLE.outputs.days) < 1e-6);
+  assert.ok(Math.abs(example.minutes - WORKED_EXAMPLE.outputs.minutes) < 1e-6);
+  assert.equal(example.seconds, WORKED_EXAMPLE.outputs.seconds);
+}
 
 console.log('hours-to-years calculation.test.ts: ok');

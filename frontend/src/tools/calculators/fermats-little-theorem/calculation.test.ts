@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { evaluateFlt } from './validation';
 import { MAX_ABS_A } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('parse / primes', () => {
   it('parses integers', () => {
@@ -97,3 +98,18 @@ describe('evaluateFlt', () => {
     assert.equal(evaluateFlt({ a: '', p: '7' }).incomplete, true);
   });
 });
+
+const worked = buildFltResult(
+  BigInt(WORKED_EXAMPLE.inputs.a),
+  BigInt(WORKED_EXAMPLE.inputs.p),
+);
+assert.ok(!('error' in worked));
+if (!('error' in worked)) {
+  assert.equal(worked.powPm1, WORKED_EXAMPLE.outputs.powPm1);
+  assert.equal(worked.powP, WORKED_EXAMPLE.outputs.powP);
+  assert.equal(worked.inverse, WORKED_EXAMPLE.outputs.inverse);
+  assert.equal(worked.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
+  assert.equal(worked.verifiedBadge, WORKED_EXAMPLE.outputs.verifiedBadge);
+  assert.equal(worked.standardHolds, WORKED_EXAMPLE.outputs.standardHolds);
+  assert.equal(worked.explanation, WORKED_EXAMPLE.outputs.explanation);
+}

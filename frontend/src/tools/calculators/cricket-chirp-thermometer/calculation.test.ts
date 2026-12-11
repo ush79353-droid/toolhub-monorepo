@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateCricketChirpThermometer } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('cricket-chirp-thermometer', () => {
   it('Omni example: 120 chirps/min basic → 70 °F', () => {
@@ -33,3 +34,15 @@ describe('cricket-chirp-thermometer', () => {
     );
   });
 });
+
+const worked = calculateCricketChirpThermometer({
+  formula: WORKED_EXAMPLE.inputs.formula,
+  chirps: WORKED_EXAMPLE.inputs.chirps,
+  intervalSec: WORKED_EXAMPLE.inputs.intervalSec,
+});
+assert.equal(worked.chirpsPerMin, WORKED_EXAMPLE.outputs.chirpsPerMin);
+assert.ok(Math.abs(worked.tempF - WORKED_EXAMPLE.outputs.tempF) < 1e-6);
+assert.ok(Math.abs(worked.tempC - WORKED_EXAMPLE.outputs.tempC) < 1e-6);
+assert.equal(worked.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+
+console.log('cricket-chirp-thermometer/calculation.test.ts: ok');

@@ -2,6 +2,7 @@
  * Allowable Blood Loss — assert-based engine check.
  * Run: npx tsx src/tools/calculators/allowable-blood-loss/calculation.test.ts
  */
+import assert from 'node:assert/strict';
 import {
   allowableBloodLossMl,
   calculateAllowableBloodLoss,
@@ -9,14 +10,15 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateAllowableBloodLossInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
-function assert(cond: unknown, msg: string): asserts cond {
+function check(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
 }
 
 {
   const mabl = allowableBloodLossMl(4550, 12, 12);
-  assert(mabl === 0, `equal Hb MABL ${mabl}`);
+  check(mabl === 0, `equal Hb MABL ${mabl}`);
 }
 
 {
@@ -26,19 +28,19 @@ function assert(cond: unknown, msg: string): asserts cond {
   } catch {
     threw = true;
   }
-  assert(threw, 'lowest > initial throws');
+  check(threw, 'lowest > initial throws');
 }
 
 {
   const ebv = estimatedBloodVolumeMl(70, 'adult_female');
-  assert(ebv === 4550, `EBV ${ebv}`);
+  check(ebv === 4550, `EBV ${ebv}`);
   const mabl = allowableBloodLossMl(ebv, 14, 10);
-  assert(Math.round(mabl) === 1517, `MABL ${mabl}`);
+  check(Math.round(mabl) === 1517, `MABL ${mabl}`);
 }
 
 {
   const v = validateAllowableBloodLossInput(createDefaultInput());
-  assert(v.result != null && v.result.allowableBloodLossMl == null, 'blank');
+  check(v.result != null && v.result.allowableBloodLossMl == null, 'blank');
 }
 
 {
@@ -48,7 +50,7 @@ function assert(cond: unknown, msg: string): asserts cond {
     initialHemoglobinGPerDlText: '10',
     lowestAcceptableHemoglobinGPerDlText: '11',
   });
-  assert(
+  check(
     v.errors.lowestAcceptableHemoglobinGPerDlText != null,
     'ordering error',
   );
@@ -61,7 +63,21 @@ function assert(cond: unknown, msg: string): asserts cond {
     initialHemoglobinGPerDlText: '14',
     lowestAcceptableHemoglobinGPerDlText: '10',
   });
-  assert(r.allowableBloodLossMl != null && Math.round(r.allowableBloodLossMl) === 1517, 'calc path');
+  check(r.allowableBloodLossMl != null && Math.round(r.allowableBloodLossMl) === 1517, 'calc path');
+}
+
+{
+  const example = calculateAllowableBloodLoss(WORKED_EXAMPLE.inputs);
+  assert.equal(
+    example.estimatedBloodVolumeMl,
+    WORKED_EXAMPLE.outputs.estimatedBloodVolumeMl,
+  );
+  assert.ok(
+    Math.abs(
+      (example.allowableBloodLossMl ?? NaN) -
+        WORKED_EXAMPLE.outputs.allowableBloodLossMl,
+    ) < 1e-6,
+  );
 }
 
 console.log('allowable-blood-loss calculation.test.ts: ok');

@@ -14,6 +14,7 @@ import {
 } from './calculation';
 import { createDefaultAcInput, createDefaultGeneralInput } from './types';
 import { evaluateAcBtu, evaluateGeneralBtu } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Defaults AC: 18 m², 3 m, 2 people, all average factors
 {
@@ -150,6 +151,38 @@ assert.equal(roundToNearestBtu(5500), 5500);
   const ok = evaluateAcBtu(createDefaultAcInput());
   assert.ok(ok.result);
   assert.equal(ok.incomplete, false);
+}
+
+{
+  const worked = calculateAcBtu(WORKED_EXAMPLE.inputs);
+  assert.ok(
+    Math.abs(worked.areaSqFt - WORKED_EXAMPLE.outputs.areaSqFt) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(worked.ceilingFt - WORKED_EXAMPLE.outputs.ceilingFt) < 1e-6,
+  );
+  assert.equal(worked.people, WORKED_EXAMPLE.outputs.people);
+  assert.equal(worked.roomType, WORKED_EXAMPLE.outputs.roomType);
+  assert.equal(worked.insulation, WORKED_EXAMPLE.outputs.insulation);
+  assert.equal(worked.sunExposure, WORKED_EXAMPLE.outputs.sunExposure);
+  assert.equal(worked.climate, WORKED_EXAMPLE.outputs.climate);
+  assert.equal(worked.baseBtu, WORKED_EXAMPLE.outputs.baseBtu);
+  assert.ok(
+    Math.abs(worked.heightFactor - WORKED_EXAMPLE.outputs.heightFactor) < 1e-6,
+  );
+  assert.equal(worked.adjustedBaseBtu, WORKED_EXAMPLE.outputs.adjustedBaseBtu);
+  assert.equal(worked.occupancyBtu, WORKED_EXAMPLE.outputs.occupancyBtu);
+  assert.equal(worked.insulationFactor, WORKED_EXAMPLE.outputs.insulationFactor);
+  assert.equal(worked.sunFactor, WORKED_EXAMPLE.outputs.sunFactor);
+  assert.equal(worked.climateFactor, WORKED_EXAMPLE.outputs.climateFactor);
+  assert.equal(worked.roomTypeFactor, WORKED_EXAMPLE.outputs.roomTypeFactor);
+  assert.equal(worked.rawBtu, WORKED_EXAMPLE.outputs.rawBtu);
+  assert.equal(
+    worked.estimatedBtuPerHour,
+    WORKED_EXAMPLE.outputs.estimatedBtuPerHour,
+  );
+  assert.equal(worked.summaryText, WORKED_EXAMPLE.outputs.summaryText);
+  assert.equal(worked.explanation, WORKED_EXAMPLE.outputs.explanation);
 }
 
 console.log('btu calculation.test.ts: ok');

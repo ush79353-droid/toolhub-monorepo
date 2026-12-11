@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateFuelDistance } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('fuel-distance-calculator', () => {
   it('table fixtures', () => {
@@ -111,5 +112,24 @@ describe('fuel-distance-calculator', () => {
   it('default evaluate works', () => {
     const { result } = evaluateFuelDistance(createEmptyInput());
     assert.equal(result?.distanceKm, 600);
+  });
+
+  it('worked example matches engine', () => {
+    const r = calculateFuelDistance({ ...WORKED_EXAMPLE.inputs });
+    assert.ok(r);
+    assert.ok(Math.abs(r!.liters - WORKED_EXAMPLE.outputs.liters) < 1e-6);
+    assert.ok(
+      Math.abs(r!.kmPerLiter - WORKED_EXAMPLE.outputs.kmPerLiter) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(r!.distanceKm - WORKED_EXAMPLE.outputs.distanceKm) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(r!.distanceMi - WORKED_EXAMPLE.outputs.distanceMi) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(r!.displayDistance - WORKED_EXAMPLE.outputs.displayDistance) <
+        1e-6,
+    );
   });
 });

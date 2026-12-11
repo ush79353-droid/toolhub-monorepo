@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { validateFib4Input } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('FIB-4 / APRI math', () => {
   it('computes FIB-4 independently (age 50, AST 100, ALT 100, plt 200)', () => {
@@ -56,3 +57,16 @@ describe('FIB-4 validation', () => {
     assert.ok(v.errors.alt);
   });
 });
+
+{
+  const example = calculateFib4({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example.fib4, WORKED_EXAMPLE.outputs.fib4);
+  assert.equal(example.apri, WORKED_EXAMPLE.outputs.apri);
+  assert.equal(example.formattedFib4, WORKED_EXAMPLE.outputs.formattedFib4);
+  assert.equal(example.formattedApri, WORKED_EXAMPLE.outputs.formattedApri);
+  assert.equal(
+    example.ageOutsidePeakWindow,
+    WORKED_EXAMPLE.outputs.ageOutsidePeakWindow,
+  );
+}

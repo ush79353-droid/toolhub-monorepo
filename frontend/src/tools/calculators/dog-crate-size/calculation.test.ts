@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateDogCrateSize } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('dog-crate-size', () => {
   it('medium clearance adds 7.6 cm', () => {
@@ -32,3 +33,9 @@ describe('dog-crate-size', () => {
     );
   });
 });
+
+const worked = calculateDogCrateSize(WORKED_EXAMPLE.inputs);
+assert.ok(Math.abs(worked.clearanceCm - WORKED_EXAMPLE.outputs.clearanceCm) < 1e-6);
+assert.ok(Math.abs(worked.minHeightCm - WORKED_EXAMPLE.outputs.minHeightCm) < 1e-6);
+assert.ok(Math.abs(worked.minLengthCm - WORKED_EXAMPLE.outputs.minLengthCm) < 1e-6);
+assert.equal(worked.interpretation, WORKED_EXAMPLE.outputs.interpretation);

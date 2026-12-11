@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateHorseWeight } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('horse-weight', () => {
   it('Arabian estimated and ideal weights', () => {
@@ -28,3 +29,9 @@ describe('horse-weight', () => {
     );
   });
 });
+
+const example = calculateHorseWeight({ ...WORKED_EXAMPLE.inputs });
+assert.equal(example.horseType, WORKED_EXAMPLE.outputs.horseType);
+assert.ok(Math.abs(example.actualWeightKg - WORKED_EXAMPLE.outputs.actualWeightKg) < 1e-6);
+assert.ok(Math.abs(example.idealWeightKg - WORKED_EXAMPLE.outputs.idealWeightKg) < 1e-6);
+assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);

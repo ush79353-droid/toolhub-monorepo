@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { DEFAULT_BREED_ID, DOG_LIFE_EXPECTANCY_BREEDS } from './breeds';
 import { calculateDogLifeExpectancy } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('dog-life-expectancy', () => {
   it('Great Dane default is 7-10 years', () => {
@@ -29,3 +30,15 @@ describe('dog-life-expectancy', () => {
     );
   });
 });
+
+const example = calculateDogLifeExpectancy(WORKED_EXAMPLE.inputs);
+assert.equal(example.breedId, WORKED_EXAMPLE.outputs.breedId);
+assert.equal(example.breedName, WORKED_EXAMPLE.outputs.breedName);
+assert.equal(example.low, WORKED_EXAMPLE.outputs.low);
+assert.equal(example.high, WORKED_EXAMPLE.outputs.high);
+assert.equal(example.rangeLabel, WORKED_EXAMPLE.outputs.rangeLabel);
+assert.equal(
+  example.lifeExpectancyDisplay,
+  WORKED_EXAMPLE.outputs.lifeExpectancyDisplay,
+);
+assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);

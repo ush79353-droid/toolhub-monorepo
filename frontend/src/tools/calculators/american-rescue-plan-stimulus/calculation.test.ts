@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateAmericanRescuePlanStimulus } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Single, full payment at threshold
 {
@@ -107,6 +108,23 @@ import { calculateAmericanRescuePlanStimulus } from './calculation';
     agi: 200_000,
   });
   assert.equal(r?.paymentUsd, 0);
+}
+
+{
+  const example = calculateAmericanRescuePlanStimulus({
+    filed2019Or2020Taxes: WORKED_EXAMPLE.inputs.filed2019Or2020Taxes,
+    filingStatus: WORKED_EXAMPLE.inputs.filingStatus,
+    dependents: WORKED_EXAMPLE.inputs.dependents,
+    agi: WORKED_EXAMPLE.inputs.agi,
+  });
+  assert.ok(example);
+  assert.equal(example.paymentUsd, WORKED_EXAMPLE.outputs.paymentUsd);
+  assert.equal(example.baseAmount, WORKED_EXAMPLE.outputs.baseAmount);
+  assert.equal(example.dependentAmount, WORKED_EXAMPLE.outputs.dependentAmount);
+  assert.equal(example.phaseoutReduction, WORKED_EXAMPLE.outputs.phaseoutReduction);
+  assert.equal(example.phaseoutStart, WORKED_EXAMPLE.outputs.phaseoutStart);
+  assert.equal(example.phaseoutEnd, WORKED_EXAMPLE.outputs.phaseoutEnd);
+  assert.equal(example.ineligibleNoFiling, WORKED_EXAMPLE.outputs.ineligibleNoFiling);
 }
 
 console.log('american-rescue-plan-stimulus/calculation.test.ts: ok');

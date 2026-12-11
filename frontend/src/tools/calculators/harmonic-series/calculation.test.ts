@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { LN2, createEmptyInput } from './types';
 import { evaluateHarmonicSeries } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function near(actual: number, expected: number, eps = 1e-9) {
   assert.ok(
@@ -112,3 +113,27 @@ describe('Harmonic Series engine', () => {
     assert.ok(bad.errors.termCount);
   });
 });
+
+{
+  const r = calculateHarmonicSeries(
+    {
+      ...createEmptyInput(),
+      calcMode: WORKED_EXAMPLE.inputs.calcMode,
+      seriesFamily: WORKED_EXAMPLE.inputs.seriesFamily,
+      n: String(WORKED_EXAMPLE.inputs.n),
+      precision: WORKED_EXAMPLE.inputs.precision,
+    },
+    {
+      start: 1,
+      termCount: WORKED_EXAMPLE.inputs.n,
+      n: WORKED_EXAMPLE.inputs.n,
+      exponent: null,
+    },
+  );
+  assert.ok(Math.abs(r.sum - WORKED_EXAMPLE.outputs.sum) < 1e-6);
+  assert.equal(r.sumLabel, WORKED_EXAMPLE.outputs.sumLabel);
+  assert.equal(r.start, WORKED_EXAMPLE.outputs.start);
+  assert.equal(r.end, WORKED_EXAMPLE.outputs.end);
+  assert.ok(Math.abs(r.firstTerm - WORKED_EXAMPLE.outputs.firstTerm) < 1e-6);
+  assert.ok(Math.abs(r.lastTerm - WORKED_EXAMPLE.outputs.lastTerm) < 1e-6);
+}

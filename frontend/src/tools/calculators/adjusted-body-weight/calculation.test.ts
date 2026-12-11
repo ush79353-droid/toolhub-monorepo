@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateAdjustedBodyWeightInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -70,6 +71,34 @@ function assert(cond: unknown, msg: string): asserts cond {
 {
   const v = validateAdjustedBodyWeightInput(createDefaultInput());
   assert(v.result != null && v.result.ibwKg == null, 'blank');
+}
+
+{
+  const example = calculateAdjustedBodyWeight({
+    sex: WORKED_EXAMPLE.inputs.sex,
+    heightText: WORKED_EXAMPLE.inputs.heightText,
+    heightUnit: WORKED_EXAMPLE.inputs.heightUnit,
+    weightText: WORKED_EXAMPLE.inputs.weightText,
+    weightUnit: WORKED_EXAMPLE.inputs.weightUnit,
+    resultWeightUnit: WORKED_EXAMPLE.inputs.resultWeightUnit,
+  });
+  assert(
+    Math.abs((example.ibwKg ?? NaN) - WORKED_EXAMPLE.outputs.ibwKg) < 1e-6,
+    'worked ibw',
+  );
+  assert(
+    Math.abs((example.adjBwKg ?? NaN) - WORKED_EXAMPLE.outputs.adjBwKg) < 1e-6,
+    'worked adj',
+  );
+  assert(example.formattedIbw === WORKED_EXAMPLE.outputs.formattedIbw, 'fmt ibw');
+  assert(
+    example.formattedAdjBw === WORKED_EXAMPLE.outputs.formattedAdjBw,
+    'fmt adj',
+  );
+  assert(
+    example.adjustmentApplied === WORKED_EXAMPLE.outputs.adjustmentApplied,
+    'applied',
+  );
 }
 
 console.log('adjusted-body-weight calculation.test.ts: ok');

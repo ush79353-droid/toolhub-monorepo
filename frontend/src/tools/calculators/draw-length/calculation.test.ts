@@ -3,6 +3,7 @@
  * Run: npx tsx src/tools/calculators/draw-length/calculation.test.ts
  */
 
+import assert from 'node:assert/strict';
 import {
   calculateDrawLength,
   drawLengthFromWingspanCm,
@@ -13,8 +14,9 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateDrawLengthInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
-function assert(cond: boolean, msg: string): void {
+function check(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
 }
 
@@ -22,10 +24,10 @@ function nearly(a: number, b: number, eps = 1e-9): boolean {
   return Math.abs(a - b) <= eps;
 }
 
-assert(nearly(toCm(1, 'm'), 100), '1 m = 100 cm');
-assert(nearly(fromCm(100, 'm'), 1), '100 cm = 1 m');
-assert(nearly(drawLengthFromWingspanCm(toCm(70, 'in')), toCm(28, 'in')), '70→28 in');
-assert(nearly(wingspanFromDrawLengthCm(toCm(28, 'in')), toCm(70, 'in')), '28→70 in');
+check(nearly(toCm(1, 'm'), 100), '1 m = 100 cm');
+check(nearly(fromCm(100, 'm'), 1), '100 cm = 1 m');
+check(nearly(drawLengthFromWingspanCm(toCm(70, 'in')), toCm(28, 'in')), '70→28 in');
+check(nearly(wingspanFromDrawLengthCm(toCm(28, 'in')), toCm(70, 'in')), '28→70 in');
 
 const forward = calculateDrawLength({
   wingspanText: '70',
@@ -34,7 +36,7 @@ const forward = calculateDrawLength({
   drawLengthUnit: 'in',
   lastEdited: 'wingspan',
 });
-assert(forward.formattedDrawLength === '28', 'format 28');
+check(forward.formattedDrawLength === '28', 'format 28');
 
 const metric = calculateDrawLength({
   wingspanText: '1',
@@ -43,19 +45,48 @@ const metric = calculateDrawLength({
   drawLengthUnit: 'cm',
   lastEdited: 'wingspan',
 });
-assert(nearly(metric.drawLengthCm!, 40), '1 m → 40 cm draw');
-assert(metric.formattedDrawLength === '40', 'display 40 cm');
+check(nearly(metric.drawLengthCm!, 40), '1 m → 40 cm draw');
+check(metric.formattedDrawLength === '40', 'display 40 cm');
 
 const blank = calculateDrawLength(createDefaultInput());
-assert(blank.drawLengthCm === null, 'blank clears');
+check(blank.drawLengthCm === null, 'blank clears');
 
 const invalid = validateDrawLengthInput({
   ...createDefaultInput(),
   wingspanText: 'abc',
   lastEdited: 'wingspan',
 });
-assert(invalid.result === null, 'invalid blocks');
+check(invalid.result === null, 'invalid blocks');
 
-assert(formatLength(28) === '28', 'format int');
+check(formatLength(28) === '28', 'format int');
+
+{
+  const wingspanCm = toCm(
+    WORKED_EXAMPLE.inputs.wingspan,
+    WORKED_EXAMPLE.inputs.wingspanUnit
+  );
+  const drawLengthCm = drawLengthFromWingspanCm(wingspanCm);
+  assert.ok(Math.abs(wingspanCm - WORKED_EXAMPLE.outputs.wingspanCm) < 1e-6);
+  assert.ok(
+    Math.abs(drawLengthCm - WORKED_EXAMPLE.outputs.drawLengthCm) < 1e-6
+  );
+  assert.ok(
+    Math.abs(
+      fromCm(drawLengthCm, WORKED_EXAMPLE.inputs.drawLengthUnit) -
+        WORKED_EXAMPLE.outputs.drawLengthIn
+    ) < 1e-6
+  );
+  const r = calculateDrawLength({
+    wingspanText: String(WORKED_EXAMPLE.inputs.wingspan),
+    wingspanUnit: WORKED_EXAMPLE.inputs.wingspanUnit,
+    drawLengthText: '',
+    drawLengthUnit: WORKED_EXAMPLE.inputs.drawLengthUnit,
+    lastEdited: 'wingspan',
+  });
+  assert.equal(
+    r.formattedDrawLength,
+    WORKED_EXAMPLE.outputs.formattedDrawLength
+  );
+}
 
 console.log('draw-length calculation.test.ts: ok');

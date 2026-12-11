@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateDaysOld, isValidDate } from './calculation';
 import { evaluateDaysOld } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('days-old calculation', () => {
   it('worked example Sep 15 1987 → Jan 20 2021', () => {
@@ -67,5 +68,31 @@ describe('days-old calculation', () => {
       unit: 'days',
     });
     assert.equal(ok.result?.totalDays, 12181);
+  });
+
+  it('worked example matches engine', () => {
+    const worked = calculateDaysOld(
+      WORKED_EXAMPLE.inputs.dateOfBirth,
+      WORKED_EXAMPLE.inputs.currentDate,
+      WORKED_EXAMPLE.inputs.unit
+    );
+    assert.equal(worked.totalDays, WORKED_EXAMPLE.outputs.totalDays);
+    assert.equal(worked.completeWeeks, WORKED_EXAMPLE.outputs.completeWeeks);
+    assert.equal(worked.remainingDays, WORKED_EXAMPLE.outputs.remainingDays);
+    assert.equal(worked.calendarYears, WORKED_EXAMPLE.outputs.calendarYears);
+    assert.equal(worked.calendarMonths, WORKED_EXAMPLE.outputs.calendarMonths);
+    assert.equal(
+      worked.calendarDaysRemainder,
+      WORKED_EXAMPLE.outputs.calendarDaysRemainder
+    );
+    assert.equal(worked.totalMonths, WORKED_EXAMPLE.outputs.totalMonths);
+    assert.equal(worked.selectedValue, WORKED_EXAMPLE.outputs.selectedValue);
+    assert.equal(worked.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+    assert.equal(worked.exactAgeLabel, WORKED_EXAMPLE.outputs.exactAgeLabel);
+    assert.equal(worked.birthDateLabel, WORKED_EXAMPLE.outputs.birthDateLabel);
+    assert.equal(
+      worked.currentDateLabel,
+      WORKED_EXAMPLE.outputs.currentDateLabel
+    );
   });
 });

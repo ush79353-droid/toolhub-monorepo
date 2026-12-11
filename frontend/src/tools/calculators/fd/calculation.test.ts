@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateFd } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Example: 100,000 @ 8% for 2 years, monthly cumulative
 {
@@ -65,5 +66,37 @@ assert.equal(
   }),
   null,
 );
+
+{
+  const example = calculateFd({
+    depositType: WORKED_EXAMPLE.inputs.depositType,
+    principal: WORKED_EXAMPLE.inputs.principal,
+    interestRatePercent: WORKED_EXAMPLE.inputs.interestRatePercent,
+    termYears: WORKED_EXAMPLE.inputs.termYears,
+    compounding: WORKED_EXAMPLE.inputs.compounding,
+    currency: WORKED_EXAMPLE.inputs.currency,
+  });
+  assert.ok(example);
+  assert.equal(example.maturityAmount, WORKED_EXAMPLE.outputs.maturityAmount);
+  assert.equal(example.totalInterest, WORKED_EXAMPLE.outputs.totalInterest);
+  assert.equal(example.payoutPerPeriod, WORKED_EXAMPLE.outputs.payoutPerPeriod);
+  assert.equal(example.totalPayout, WORKED_EXAMPLE.outputs.totalPayout);
+  assert.equal(
+    example.formattedMaturityAmount,
+    WORKED_EXAMPLE.outputs.formattedMaturityAmount,
+  );
+  assert.equal(
+    example.formattedTotalInterest,
+    WORKED_EXAMPLE.outputs.formattedTotalInterest,
+  );
+  assert.equal(
+    example.formattedPayoutPerPeriod,
+    WORKED_EXAMPLE.outputs.formattedPayoutPerPeriod,
+  );
+  assert.equal(
+    example.formattedTotalPayout,
+    WORKED_EXAMPLE.outputs.formattedTotalPayout,
+  );
+}
 
 console.log('fd/calculation.test.ts: ok');

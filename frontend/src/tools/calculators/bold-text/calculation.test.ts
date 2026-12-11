@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { createEmptyInput, STYLE_META } from './types';
 import { evaluateBoldText } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(STYLE_META.length, 15);
 
@@ -120,6 +121,14 @@ assert.equal(transformText('a', 'squared'), 'a'); // lowercase unsupported
   const { errors, result } = evaluateBoldText(input);
   assert.ok(errors.text);
   assert.equal(result?.truncatedRejected, true);
+}
+
+{
+  const worked = transformText(
+    WORKED_EXAMPLE.inputs.text,
+    WORKED_EXAMPLE.inputs.styleId,
+  );
+  assert.equal(worked, WORKED_EXAMPLE.outputs.boldSerif);
 }
 
 console.log('bold-text calculation.test.ts: ok');

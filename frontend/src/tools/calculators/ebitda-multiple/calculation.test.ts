@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateEbitdaMultipleInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null | undefined, expected: number, eps = 1e-9) {
   assert.ok(actual != null, `expected ~${expected}, got ${actual}`);
@@ -152,5 +153,20 @@ describe('validateEbitdaMultipleInput', () => {
     assert.equal(v.isValid, true);
     assert.equal(v.result!.ebitdaMultiple, null);
     assert.match(v.result!.warningMessage!, /zero/i);
+  });
+});
+
+describe('worked example', () => {
+  it('matches engine', () => {
+    const r = calculateValuation(WORKED_EXAMPLE.inputs)!;
+    assert.equal(r.enterpriseValue, WORKED_EXAMPLE.outputs.enterpriseValue);
+    assert.ok(
+      Math.abs(r.ebitdaMultiple! - WORKED_EXAMPLE.outputs.ebitdaMultiple) < 1e-6
+    );
+    assert.equal(r.warning, WORKED_EXAMPLE.outputs.warning);
+    assert.equal(
+      formatMultiple(r.ebitdaMultiple!),
+      WORKED_EXAMPLE.outputs.multipleDisplay
+    );
   });
 });

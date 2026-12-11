@@ -1,6 +1,7 @@
 /**
  * Run: cd frontend && npx tsx src/tools/calculators/albumin-globulin-ratio/calculation.test.ts
  */
+import assert from 'node:assert/strict';
 import {
   agRatio,
   calculateAlbuminGlobulinRatio,
@@ -8,10 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateAlbuminGlobulinRatioInput } from './validation';
-
-function assert(cond: unknown, msg: string): asserts cond {
-  if (!cond) throw new Error(msg);
-}
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const g = globulinFromAlbuminAndTotal(4, 7);
@@ -58,6 +56,16 @@ function assert(cond: unknown, msg: string): asserts cond {
     totalProteinText: '4',
   });
   assert(v.errors.totalProteinText != null, 'total < albumin');
+}
+
+{
+  const example = calculateAlbuminGlobulinRatio(WORKED_EXAMPLE.inputs);
+  assert.equal(example.albumin, WORKED_EXAMPLE.outputs.albumin);
+  assert.equal(example.totalProtein, WORKED_EXAMPLE.outputs.totalProtein);
+  assert.equal(example.globulin, WORKED_EXAMPLE.outputs.globulin);
+  assert.ok(
+    Math.abs((example.agRatio ?? NaN) - WORKED_EXAMPLE.outputs.agRatio) < 1e-6,
+  );
 }
 
 console.log('albumin-globulin-ratio calculation.test.ts: ok');

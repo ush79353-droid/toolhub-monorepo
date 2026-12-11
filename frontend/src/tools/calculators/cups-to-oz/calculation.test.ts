@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { LITERS_PER_CUP, LITERS_PER_FLUID_OUNCE } from './types';
 import { parseOptionalNumber, validateCupsToOz } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, digits = 8): void {
   const eps = 10 ** -digits;
@@ -65,5 +66,13 @@ assert.ok(
     ounceUnit: 'usFlOz',
   }).isValid,
 );
+
+{
+  const result = calculateCupsToOz(WORKED_EXAMPLE.inputs);
+  assert.equal(result.cups, WORKED_EXAMPLE.outputs.cups);
+  assert.ok(Math.abs(result.ounces - WORKED_EXAMPLE.outputs.ounces) < 1e-6);
+  assert.ok(Math.abs(result.liters - WORKED_EXAMPLE.outputs.liters) < 1e-6);
+  assert.equal(result.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('cups-to-oz calculation.test.ts: ok');

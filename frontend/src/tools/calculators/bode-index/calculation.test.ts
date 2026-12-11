@@ -7,6 +7,7 @@ import {
   walkPoints,
 } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(fev1Points('ge65'), 0);
 assert.equal(fev1Points('50to64'), 1);
@@ -55,5 +56,9 @@ const boundaryWalk = calculateBodeIndex({
   mmrc: '0or1',
 });
 assert.equal(boundaryWalk.score, 1);
+
+const worked = calculateBodeIndex({ ...WORKED_EXAMPLE.inputs });
+assert.equal(worked.score, WORKED_EXAMPLE.outputs.score);
+assert.deepEqual(worked.points, WORKED_EXAMPLE.outputs.points);
 
 console.log('bode-index calculation.test.ts: ok');

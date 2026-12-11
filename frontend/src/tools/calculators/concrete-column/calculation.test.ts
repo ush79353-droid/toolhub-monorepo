@@ -40,3 +40,16 @@ describe('concrete-column', () => {
     assert.equal(r.gravelVolumeM3, Math.round(((4 * 1.5) / 7) * 1e6) / 1e6);
   });
 });
+
+import { WORKED_EXAMPLE } from './worked-example';
+
+{
+  const r = calculateConcreteColumn({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(Math.abs(r.volumeM3 - WORKED_EXAMPLE.outputs.volumeM3) < 1e-6);
+  assert.ok(
+    Math.abs(r.volumeWithWasteM3 - WORKED_EXAMPLE.outputs.volumeWithWasteM3) < 1e-6,
+  );
+  assert.ok(Math.abs(r.weightKg - WORKED_EXAMPLE.outputs.weightKg) < 1e-6);
+  assert.equal(r.bagsNeeded, WORKED_EXAMPLE.outputs.bagsNeeded);
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}

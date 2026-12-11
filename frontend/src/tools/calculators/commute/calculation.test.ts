@@ -16,6 +16,7 @@ import {
 } from './calculation';
 import { createEmptyInput, createExampleInput } from './types';
 import { validateCommuteInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Commute Calculator engine', () => {
   it('20 km one-way → 40 km round trip', () => {
@@ -141,5 +142,12 @@ describe('Commute Calculator engine', () => {
     assert.ok(r);
     assert.ok(Math.abs((r.monthlySavings ?? 0) - 2904) < 0.01);
     assert.equal(r.cheaperOption, 'publicTransport');
+  });
+
+  it('worked example locks round-trip distance', () => {
+    assert.equal(
+      calculateRoundTripDistance(WORKED_EXAMPLE.inputs.oneWayKm),
+      WORKED_EXAMPLE.outputs.roundTripKm,
+    );
   });
 });

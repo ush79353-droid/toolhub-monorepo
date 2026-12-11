@@ -15,6 +15,7 @@ import {
   createDefaultHumidityInput,
 } from './types';
 import { evaluateDewPointMode, evaluateHumidityMode } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Temperature conversions
 assert.equal(celsiusToFahrenheit(30), 86);
@@ -135,6 +136,34 @@ assert.equal(getHeatIndexClassification(130).category, 'extreme-danger');
   });
   assert.equal(r.displayUnit, 'F');
   assert.ok(Math.abs(r.heatIndexDisplay - r.heatIndexF) < 0.15);
+}
+
+{
+  const example = calculateHeatIndexFromHumidity(WORKED_EXAMPLE.inputs);
+  assert.ok(
+    Math.abs(example.airTempF - WORKED_EXAMPLE.outputs.airTempF) < 1e-6,
+  );
+  assert.equal(
+    example.relativeHumidity,
+    WORKED_EXAMPLE.outputs.relativeHumidity,
+  );
+  assert.ok(
+    Math.abs(example.dewPointC - WORKED_EXAMPLE.outputs.dewPointC) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.heatIndexF - WORKED_EXAMPLE.outputs.heatIndexF) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.heatIndexDisplay - WORKED_EXAMPLE.outputs.heatIndexDisplay,
+    ) < 1e-6,
+  );
+  assert.equal(
+    example.heatIndexFormatted,
+    WORKED_EXAMPLE.outputs.heatIndexFormatted,
+  );
+  assert.equal(example.category, WORKED_EXAMPLE.outputs.category);
+  assert.equal(example.categoryLabel, WORKED_EXAMPLE.outputs.categoryLabel);
 }
 
 console.log('heat-index calculation.test.ts: ok');

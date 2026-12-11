@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateAgeInHours } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('age-in-hours', () => {
   it('Jan 1→Jan 2 2024 = 24 hours', () => {
@@ -81,4 +82,18 @@ describe('age-in-hours', () => {
     assert.deepEqual(errors, {});
     assert.equal(result!.totalHours, 219_168);
   });
+
+  it('locks WORKED_EXAMPLE to the engine', () => {
+    const example = calculateAgeInHours(
+      WORKED_EXAMPLE.inputs.dateOfBirth,
+      WORKED_EXAMPLE.inputs.currentDate,
+    );
+    assert.equal(example.totalDays, WORKED_EXAMPLE.outputs.totalDays);
+    assert.equal(example.totalHours, WORKED_EXAMPLE.outputs.totalHours);
+    assert.equal(example.totalMinutes, WORKED_EXAMPLE.outputs.totalMinutes);
+    assert.equal(example.totalSeconds, WORKED_EXAMPLE.outputs.totalSeconds);
+    assert.equal(example.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+    assert.equal(example.exactAgeLabel, WORKED_EXAMPLE.outputs.exactAgeLabel);
+  });
 });
+

@@ -9,6 +9,7 @@ import {
   FLORIDA_ZIP_COUNTIES,
   lookupFloridaZipCounties,
 } from './florida-zip-counties';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(isValidFloridaZipFormat('33101'), true);
 assert.equal(isValidFloridaZipFormat('32003'), true);
@@ -62,5 +63,24 @@ assert.equal(collier!.formattedCountySurtax, '0.00');
 assert.equal(collier!.formattedStateTax, '12.00');
 
 assert.equal(formatFlUsd(107), '107.00');
+
+{
+  const worked = calculateFloridaSalesTax(
+    WORKED_EXAMPLE.inputs.purchaseAmount,
+    WORKED_EXAMPLE.inputs.zipCode,
+    WORKED_EXAMPLE.inputs.countyName,
+  );
+  assert.ok(worked);
+  assert.equal(worked.status, WORKED_EXAMPLE.outputs.status);
+  assert.equal(worked.countyName, WORKED_EXAMPLE.outputs.countyName);
+  assert.equal(worked.stateTax, WORKED_EXAMPLE.outputs.stateTax);
+  assert.equal(worked.countySurtax, WORKED_EXAMPLE.outputs.countySurtax);
+  assert.equal(worked.totalTax, WORKED_EXAMPLE.outputs.totalTax);
+  assert.equal(worked.totalAmount, WORKED_EXAMPLE.outputs.totalAmount);
+  assert.equal(worked.formattedStateTax, WORKED_EXAMPLE.outputs.formattedStateTax);
+  assert.equal(worked.formattedCountySurtax, WORKED_EXAMPLE.outputs.formattedCountySurtax);
+  assert.equal(worked.formattedTotalTax, WORKED_EXAMPLE.outputs.formattedTotalTax);
+  assert.equal(worked.formattedTotalAmount, WORKED_EXAMPLE.outputs.formattedTotalAmount);
+}
 
 console.log('florida-sales-tax calculation tests passed');

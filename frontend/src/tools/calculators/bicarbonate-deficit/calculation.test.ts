@@ -1,6 +1,7 @@
 /**
  * Run: cd frontend && npx tsx src/tools/calculators/bicarbonate-deficit/calculation.test.ts
  */
+import nodeAssert from 'node:assert/strict';
 import {
   bicarbonateDeficitMmol,
   calculateBicarbonateDeficit,
@@ -8,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateBicarbonateDeficitInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -78,6 +80,19 @@ function assert(cond: unknown, msg: string): asserts cond {
     desiredBicarbText: '24',
   });
   assert(r.deficitMmol === -160, `surplus ${r.deficitMmol}`);
+}
+
+{
+  const example = calculateBicarbonateDeficit({ ...WORKED_EXAMPLE.inputs });
+  nodeAssert.equal(example.deficitMmol, WORKED_EXAMPLE.outputs.deficitMmol);
+  nodeAssert.equal(
+    example.concentrationGapMmolL,
+    WORKED_EXAMPLE.outputs.concentrationGapMmolL,
+  );
+  nodeAssert.equal(
+    example.formattedDeficit,
+    WORKED_EXAMPLE.outputs.formattedDeficit,
+  );
 }
 
 console.log('bicarbonate-deficit calculation.test.ts: ok');

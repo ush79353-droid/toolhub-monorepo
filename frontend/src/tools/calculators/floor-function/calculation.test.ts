@@ -8,6 +8,7 @@ import {
   parseNumber,
 } from './calculation';
 import { evaluateFloor } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('parseNumber', () => {
   it('rejects invalid and Infinity', () => {
@@ -88,3 +89,13 @@ describe('build / validation', () => {
     assert.ok(e.errors.x);
   });
 });
+
+{
+  const worked = buildFloorResult(WORKED_EXAMPLE.inputs.x);
+  assert.ok(worked);
+  assert.equal(worked.floor, WORKED_EXAMPLE.outputs.floor);
+  assert.equal(worked.ceiling, WORKED_EXAMPLE.outputs.ceiling);
+  assert.equal(worked.formattedX, WORKED_EXAMPLE.outputs.formattedX);
+  assert.equal(worked.formattedFloor, WORKED_EXAMPLE.outputs.formattedFloor);
+  assert.equal(worked.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
+}

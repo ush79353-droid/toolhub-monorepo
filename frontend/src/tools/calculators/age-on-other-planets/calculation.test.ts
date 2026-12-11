@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateAgeOnOtherPlanets } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 0.005) {
   assert.ok(
@@ -115,5 +116,33 @@ describe('age-on-other-planets-calculator', () => {
     assert.ok(evaluation.result);
     assert.equal(evaluation.result!.planets.length, 8);
     approx(evaluation.result!.planets.find((p) => p.id === 'mars')!.ageYears, 15.95);
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const r = calculateAgeOnOtherPlanets({ ...WORKED_EXAMPLE.inputs });
+    assert.equal(r.mode, WORKED_EXAMPLE.outputs.mode);
+    assert.equal(r.earthAgeYears, WORKED_EXAMPLE.outputs.earthAgeYears);
+    assert.equal(r.earthAgeLabel, WORKED_EXAMPLE.outputs.earthAgeLabel);
+    assert.ok(
+      Math.abs(
+        (r.earthDaysApproximate ?? 0) - WORKED_EXAMPLE.outputs.earthDaysApproximate
+      ) < 1e-6
+    );
+    assert.equal(r.earthDaysExact, WORKED_EXAMPLE.outputs.earthDaysExact);
+    assert.equal(r.birthDateLabel, WORKED_EXAMPLE.outputs.birthDateLabel);
+    assert.equal(r.referenceDateLabel, WORKED_EXAMPLE.outputs.referenceDateLabel);
+    assert.equal(r.planets.length, WORKED_EXAMPLE.outputs.planets.length);
+    for (let i = 0; i < WORKED_EXAMPLE.outputs.planets.length; i++) {
+      const expected = WORKED_EXAMPLE.outputs.planets[i]!;
+      const actual = r.planets[i]!;
+      assert.equal(actual.id, expected.id);
+      assert.equal(actual.name, expected.name);
+      assert.ok(
+        Math.abs(actual.orbitalPeriodEarthYears - expected.orbitalPeriodEarthYears) < 1e-6
+      );
+      assert.ok(Math.abs(actual.ageYears - expected.ageYears) < 1e-6);
+      assert.equal(actual.ageYearsLabel, expected.ageYearsLabel);
+      assert.equal(actual.orbitalPeriodLabel, expected.orbitalPeriodLabel);
+    }
   });
 });

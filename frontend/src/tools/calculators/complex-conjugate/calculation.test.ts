@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluateComplexConjugate } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.deepEqual(calculateComplexConjugate(3, 4), { real: 3, imag: -4 });
 assert.deepEqual(calculateComplexConjugate(5, -7), { real: 5, imag: 7 });
@@ -56,6 +57,20 @@ assert.equal(formatComplex(0, -1), '−i');
   const e = evaluateComplexConjugate({ real: '5', imag: '' });
   assert.ok(e.result);
   assert.equal(e.result!.formattedConj, '5');
+}
+
+{
+  const r = buildComplexConjugateResult(
+    WORKED_EXAMPLE.inputs.real,
+    WORKED_EXAMPLE.inputs.imag,
+  );
+  assert.equal(r.conjReal, WORKED_EXAMPLE.outputs.conjReal);
+  assert.equal(r.conjImag, WORKED_EXAMPLE.outputs.conjImag);
+  assert.equal(r.formattedZ, WORKED_EXAMPLE.outputs.formattedZ);
+  assert.equal(r.formattedConj, WORKED_EXAMPLE.outputs.formattedConj);
+  assert.equal(r.product, WORKED_EXAMPLE.outputs.product);
+  assert.ok(Math.abs(r.modulus - WORKED_EXAMPLE.outputs.modulus) < 1e-6);
+  assert.equal(r.formattedModulus, WORKED_EXAMPLE.outputs.formattedModulus);
 }
 
 console.log('complex-conjugate calculation.test.ts: all assertions passed');

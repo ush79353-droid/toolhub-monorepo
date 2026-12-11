@@ -15,6 +15,7 @@ import {
 } from './calculation';
 import { COMPOSITE_MAX, FRQ_MAX, MC_MAX } from './types';
 import { evaluateApChemScore } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(validateMultipleChoiceScore(0), true);
 assert.equal(validateMultipleChoiceScore(60), true);
@@ -131,6 +132,26 @@ assert.equal(convertCompositeToAPChemScore(101), null);
   });
   assert.ok(bad.errors.multipleChoice);
   assert.equal(bad.result, null);
+}
+
+{
+  const example = buildApChemScoreResult({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example.multipleChoice, WORKED_EXAMPLE.outputs.multipleChoice);
+  assert.equal(example.lq1, WORKED_EXAMPLE.outputs.lq1);
+  assert.equal(example.lq2, WORKED_EXAMPLE.outputs.lq2);
+  assert.equal(example.lq3, WORKED_EXAMPLE.outputs.lq3);
+  assert.equal(example.sq1, WORKED_EXAMPLE.outputs.sq1);
+  assert.equal(example.sq2, WORKED_EXAMPLE.outputs.sq2);
+  assert.equal(example.sq3, WORKED_EXAMPLE.outputs.sq3);
+  assert.equal(example.sq4, WORKED_EXAMPLE.outputs.sq4);
+  assert.equal(example.frqTotal, WORKED_EXAMPLE.outputs.frqTotal);
+  assert.equal(example.mcWeighted, WORKED_EXAMPLE.outputs.mcWeighted);
+  assert.equal(example.frqWeighted, WORKED_EXAMPLE.outputs.frqWeighted);
+  assert.equal(example.composite, WORKED_EXAMPLE.outputs.composite);
+  assert.equal(example.apScore, WORKED_EXAMPLE.outputs.apScore);
+  assert.equal(example.qualification, WORKED_EXAMPLE.outputs.qualification);
+  assert.equal(example.summaryText, WORKED_EXAMPLE.outputs.summaryText);
 }
 
 console.log('ap-chem-score calculation.test.ts: all fixtures passed');

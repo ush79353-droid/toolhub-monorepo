@@ -1,6 +1,7 @@
 /**
  * Run: npx tsx src/tools/calculators/carb-calculator/calculation.test.ts
  */
+import nodeAssert from 'node:assert/strict';
 import {
   carbGramsFromKcalAndShare,
   calculateCarbCalculator,
@@ -8,12 +9,13 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateCarbCalculatorInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
-function assert(cond: unknown, msg: string): asserts cond {
+function check(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
 }
 
-assert(
+check(
   Math.abs(carbGramsFromKcalAndShare(2000, 50) - 250) < 0.01,
   '2000 kcal 50% → 250 g',
 );
@@ -24,8 +26,8 @@ assert(
     totalKcalText: '2000',
   });
   const row50 = r.carbRows.find((x) => x.sharePercent === 50);
-  assert(row50 != null && Math.abs(row50.carbGramsPerDay - 250) < 0.01, 'row 50%');
-  assert(r.rdaGrams === ADULT_RDA_G, 'rda');
+  check(row50 != null && Math.abs(row50.carbGramsPerDay - 250) < 0.01, 'row 50%');
+  check(r.rdaGrams === ADULT_RDA_G, 'rda');
 }
 
 {
@@ -37,7 +39,7 @@ assert(
     weightText: '60',
     activityId: 'light',
   });
-  assert(r.totalKcalPerDay != null && r.carbRows.length === 5, 'tdee path');
+  check(r.totalKcalPerDay != null && r.carbRows.length === 5, 'tdee path');
 }
 
 {
@@ -45,7 +47,27 @@ assert(
     ...createDefaultInput(),
     ageYearsText: '12',
   });
-  assert(v.errors.ageYearsText != null, 'invalid age');
+  check(v.errors.ageYearsText != null, 'invalid age');
+}
+
+{
+  const example = calculateCarbCalculator({ ...WORKED_EXAMPLE.inputs });
+  nodeAssert.equal(
+    example.totalKcalPerDay,
+    WORKED_EXAMPLE.outputs.totalKcalPerDay,
+  );
+  const row50 = example.carbRows.find((x) => x.sharePercent === 50);
+  nodeAssert.ok(row50);
+  nodeAssert.ok(
+    Math.abs(
+      row50.carbGramsPerDay - WORKED_EXAMPLE.outputs.carbGramsAt50Percent,
+    ) < 1e-6,
+  );
+  nodeAssert.equal(example.rdaGrams, WORKED_EXAMPLE.outputs.rdaGrams);
+  nodeAssert.equal(
+    example.statusDetail,
+    WORKED_EXAMPLE.outputs.statusDetail,
+  );
 }
 
 console.log('carb-calculator calculation.test.ts: ok');

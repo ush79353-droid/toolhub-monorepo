@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateImpermanentLoss } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Example: 50/50, deposit 10,000; A doubles, B unchanged
 {
@@ -31,5 +32,31 @@ assert.equal(
   }),
   null,
 );
+
+{
+  const example = calculateImpermanentLoss({
+    weights: WORKED_EXAMPLE.inputs.weights,
+    initialDeposit: WORKED_EXAMPLE.inputs.initialDeposit,
+    initialPriceA: WORKED_EXAMPLE.inputs.initialPriceA,
+    futurePriceA: WORKED_EXAMPLE.inputs.futurePriceA,
+    initialPriceB: WORKED_EXAMPLE.inputs.initialPriceB,
+    futurePriceB: WORKED_EXAMPLE.inputs.futurePriceB,
+    currency: WORKED_EXAMPLE.inputs.currency,
+  });
+  assert.ok(example);
+  assert.equal(example.hodlValue, WORKED_EXAMPLE.outputs.hodlValue);
+  assert.ok(Math.abs(example.poolValue - WORKED_EXAMPLE.outputs.poolValue) < 1e-6);
+  assert.ok(
+    Math.abs(example.impermanentLossPercent - WORKED_EXAMPLE.outputs.impermanentLossPercent) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(example.netLossVsHolding - WORKED_EXAMPLE.outputs.netLossVsHolding) < 1e-6,
+  );
+  assert.equal(
+    example.formattedImpermanentLoss,
+    WORKED_EXAMPLE.outputs.formattedImpermanentLoss,
+  );
+}
 
 console.log('impermanent-loss/calculation.test.ts: ok');

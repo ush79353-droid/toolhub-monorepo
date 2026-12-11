@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateDayOfYear } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('day-of-the-year', () => {
   it('validates dates including Feb 29', () => {
@@ -85,5 +86,29 @@ describe('day-of-the-year', () => {
     const ok = evaluateDayOfYear(createEmptyInput('2026-01-01'));
     assert.ok(ok.result);
     assert.equal(ok.result!.dayOfYear, 1);
+  });
+
+  it('worked example matches engine', () => {
+    const worked = getDayOfYearResult(WORKED_EXAMPLE.inputs.selectedIso);
+    assert.equal(
+      worked.selectedDateLabel,
+      WORKED_EXAMPLE.outputs.selectedDateLabel
+    );
+    assert.equal(worked.weekday, WORKED_EXAMPLE.outputs.weekday);
+    assert.equal(worked.dayOfYear, WORKED_EXAMPLE.outputs.dayOfYear);
+    assert.equal(
+      worked.totalDaysInYear,
+      WORKED_EXAMPLE.outputs.totalDaysInYear
+    );
+    assert.equal(worked.daysRemaining, WORKED_EXAMPLE.outputs.daysRemaining);
+    assert.equal(worked.daysElapsed, WORKED_EXAMPLE.outputs.daysElapsed);
+    assert.equal(worked.isLeapYear, WORKED_EXAMPLE.outputs.isLeapYear);
+    assert.equal(worked.year, WORKED_EXAMPLE.outputs.year);
+    assert.ok(
+      Math.abs(worked.progressPercent - WORKED_EXAMPLE.outputs.progressPercent) <
+        1e-6
+    );
+    assert.equal(worked.ordinalLabel, WORKED_EXAMPLE.outputs.ordinalLabel);
+    assert.equal(worked.remainingLabel, WORKED_EXAMPLE.outputs.remainingLabel);
   });
 });

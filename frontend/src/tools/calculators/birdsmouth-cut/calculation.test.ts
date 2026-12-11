@@ -4,6 +4,7 @@ import {
   calculateBirdsmouthCut,
   thetaFromPitch,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('birdsmouth-cut', () => {
   it('Omni FAQ: 4 in seat @ 25° → heel ≈ 1.865 in', () => {
@@ -40,5 +41,30 @@ describe('birdsmouth-cut', () => {
       angleDeg: (Math.atan(6 / 12) * 180) / Math.PI,
     });
     assert.ok(Math.abs(fromX - fromA) < 1e-12);
+  });
+
+  it('worked example matches engine', () => {
+    const theta = thetaFromPitch({
+      mode: 'angle',
+      angleDeg: WORKED_EXAMPLE.inputs.angleDeg,
+    });
+    const example = calculateBirdsmouthCut({
+      buildingWidthM: WORKED_EXAMPLE.inputs.buildingWidthM,
+      ridgeThicknessM: WORKED_EXAMPLE.inputs.ridgeThicknessM,
+      thetaRad: theta,
+      seatCutM: WORKED_EXAMPLE.inputs.seatCutM,
+      overhangM: WORKED_EXAMPLE.inputs.overhangM,
+    });
+    assert.equal(example.thetaDeg, WORKED_EXAMPLE.outputs.thetaDeg);
+    assert.ok(Math.abs(example.pitchPercent - WORKED_EXAMPLE.outputs.pitchPercent) < 1e-6);
+    assert.ok(Math.abs(example.pitchX12 - WORKED_EXAMPLE.outputs.pitchX12) < 1e-6);
+    assert.ok(Math.abs(example.runXM - WORKED_EXAMPLE.outputs.runXM) < 1e-6);
+    assert.ok(Math.abs(example.riseYM - WORKED_EXAMPLE.outputs.riseYM) < 1e-6);
+    assert.ok(Math.abs(example.segmentLengthM - WORKED_EXAMPLE.outputs.segmentLengthM) < 1e-6);
+    assert.ok(Math.abs(example.rafterLengthM - WORKED_EXAMPLE.outputs.rafterLengthM) < 1e-6);
+    assert.ok(Math.abs(example.heelCutCm - WORKED_EXAMPLE.outputs.heelCutCm) < 1e-6);
+    assert.ok(Math.abs(example.minRafterDepthCm - WORKED_EXAMPLE.outputs.minRafterDepthCm) < 1e-6);
+    assert.ok(Math.abs(example.minRidgeDepthCm - WORKED_EXAMPLE.outputs.minRidgeDepthCm) < 1e-6);
+    assert.ok(Math.abs(example.heightAbovePlateCm - WORKED_EXAMPLE.outputs.heightAbovePlateCm) < 1e-6);
   });
 });

@@ -9,6 +9,7 @@ import {
   scoreRunSec,
   toSeconds,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Legacy Air Force PT scoring', () => {
   it('scores AC 35 in at 20 for male <30', () => {
@@ -70,3 +71,14 @@ describe('Legacy Air Force PT scoring', () => {
     assert.equal(r.category, 'Unsatisfactory');
   });
 });
+
+const worked = calculateAfpt(WORKED_EXAMPLE.inputs);
+assert.equal(worked.composite, WORKED_EXAMPLE.outputs.composite);
+assert.equal(worked.bodyComposition, WORKED_EXAMPLE.outputs.bodyComposition);
+assert.equal(worked.pushUps, WORKED_EXAMPLE.outputs.pushUps);
+assert.equal(worked.sitUps, WORKED_EXAMPLE.outputs.sitUps);
+assert.equal(worked.aerobicPoints, WORKED_EXAMPLE.outputs.aerobicPoints);
+assert.equal(worked.aerobicLabel, WORKED_EXAMPLE.outputs.aerobicLabel);
+assert.equal(worked.category, WORKED_EXAMPLE.outputs.category);
+assert.equal(worked.componentsMet, WORKED_EXAMPLE.outputs.componentsMet);
+assert.equal(worked.passed, WORKED_EXAMPLE.outputs.passed);

@@ -4,6 +4,7 @@ import {
   LB_PER_1000SQFT_TO_KG_HA,
   calculateFertilizer,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('fertilizer', () => {
   it('sizes fertilizer from N rate (Omni 25-5-10 @ 1 lb/1000 ft² on 50 m²)', () => {
@@ -51,3 +52,19 @@ describe('fertilizer', () => {
     );
   });
 });
+
+const worked = calculateFertilizer({ ...WORKED_EXAMPLE.inputs });
+assert.ok(
+  Math.abs(worked.fertilizerRateKgHa - WORKED_EXAMPLE.outputs.fertilizerRateKgHa) < 1e-6,
+);
+assert.ok(
+  Math.abs(worked.fertilizerWeightKg - WORKED_EXAMPLE.outputs.fertilizerWeightKg) < 1e-6,
+);
+assert.ok(
+  Math.abs(worked.appliedPRateKgHa - WORKED_EXAMPLE.outputs.appliedPRateKgHa) < 1e-6,
+);
+assert.ok(
+  Math.abs(worked.appliedKRateKgHa - WORKED_EXAMPLE.outputs.appliedKRateKgHa) < 1e-6,
+);
+assert.equal(worked.bagCount, WORKED_EXAMPLE.outputs.bagCount);
+assert.equal(worked.interpretation, WORKED_EXAMPLE.outputs.interpretation);

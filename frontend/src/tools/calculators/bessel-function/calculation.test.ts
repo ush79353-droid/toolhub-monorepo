@@ -11,6 +11,7 @@ import {
   buildBesselResult,
 } from './calculation';
 import { c } from './complex';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number | null, expected: number, eps = 1e-6) {
   assert.ok(actual != null, `expected ${expected}, got null`);
@@ -71,6 +72,26 @@ approx(besselYReal(1, 1), -0.7812128213, 5e-5);
   assert.ok(r);
   approx(r!.j.re, 1);
   assert.equal(r!.y, null);
+}
+
+{
+  const worked = buildBesselResult({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(worked);
+  assert.ok(worked.y);
+  assert.ok(worked.jPrime);
+  assert.ok(worked.yPrime);
+  assert.ok(Math.abs(worked.j.re - WORKED_EXAMPLE.outputs.jRe) < 1e-6);
+  assert.ok(Math.abs(worked.y.re - WORKED_EXAMPLE.outputs.yRe) < 1e-6);
+  assert.ok(
+    Math.abs(worked.jPrime.re - WORKED_EXAMPLE.outputs.jPrimeRe) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(worked.yPrime.re - WORKED_EXAMPLE.outputs.yPrimeRe) < 1e-6,
+  );
+  assert.equal(worked.formattedJ, WORKED_EXAMPLE.outputs.formattedJ);
+  assert.equal(worked.formattedY, WORKED_EXAMPLE.outputs.formattedY);
+  assert.equal(worked.formattedJPrime, WORKED_EXAMPLE.outputs.formattedJPrime);
+  assert.equal(worked.formattedYPrime, WORKED_EXAMPLE.outputs.formattedYPrime);
 }
 
 console.log('bessel-function calculation.test.ts: all assertions passed');

@@ -17,6 +17,7 @@ import {
   M_PER_INCH,
 } from './types';
 import { validateHeightInInches } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(INCHES_PER_FOOT, 12);
 assert.equal(CM_PER_INCH, 2.54);
@@ -198,6 +199,22 @@ assert.equal(metersFromInches(1), 0.0254);
   assert.match(summary, /Input: 2 ft 4 in/);
   assert.match(summary, /Total inches: 28 in/);
   assert.equal(formatResultSummary('Title', null, null, ''), '');
+}
+
+{
+  const example = calculateHeightInInches({
+    source: WORKED_EXAMPLE.inputs.source,
+    feet: WORKED_EXAMPLE.inputs.feet,
+    inches: WORKED_EXAMPLE.inputs.inches,
+    totalInches: null,
+    centimeters: null,
+    meters: null,
+  });
+  assert.equal(example.feet, WORKED_EXAMPLE.outputs.feet);
+  assert.equal(example.inches, WORKED_EXAMPLE.outputs.inches);
+  assert.equal(example.totalInches, WORKED_EXAMPLE.outputs.totalInches);
+  assert.ok(Math.abs(example.centimeters - WORKED_EXAMPLE.outputs.centimeters) < 1e-6);
+  assert.ok(Math.abs(example.meters - WORKED_EXAMPLE.outputs.meters) < 1e-6);
 }
 
 console.log('height-in-inches calculation.test.ts: ok');

@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { DEFAULT_FEET_AND_INCHES_INPUT, DEFAULT_PRECISION } from './types';
 import { draftScalars } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-9): void {
   assert.ok(Math.abs(actual - expected) < eps, `expected ${expected}, got ${actual}`);
@@ -213,6 +214,27 @@ assert.equal(parseLengthInput('1/').kind, 'incomplete');
   assert.equal(frac.isValid, true);
   assert.equal(frac.input?.first.inches, 3.5);
   assert.equal(frac.input?.second.inches, 4.25);
+}
+
+{
+  const example = calculateFeetAndInches({
+    operation: WORKED_EXAMPLE.inputs.operation,
+    first: {
+      feet: WORKED_EXAMPLE.inputs.first.feet,
+      inches: WORKED_EXAMPLE.inputs.first.inches,
+    },
+    second: {
+      feet: WORKED_EXAMPLE.inputs.second.feet,
+      inches: WORKED_EXAMPLE.inputs.second.inches,
+    },
+    scalar: WORKED_EXAMPLE.inputs.scalar,
+    precision: WORKED_EXAMPLE.inputs.precision,
+  });
+  assert.equal(example.firstTotalInches, WORKED_EXAMPLE.outputs.firstTotalInches);
+  assert.equal(example.secondTotalInches, WORKED_EXAMPLE.outputs.secondTotalInches);
+  assert.equal(example.totalInches, WORKED_EXAMPLE.outputs.totalInches);
+  assert.equal(example.decimalFeet, WORKED_EXAMPLE.outputs.decimalFeet);
+  assert.equal(example.normalized.mixedLabel, WORKED_EXAMPLE.outputs.mixedLabel);
 }
 
 console.log('feet-and-inches calculation.test.ts: ok');

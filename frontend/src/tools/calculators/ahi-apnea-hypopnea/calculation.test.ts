@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { validateAhiInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Prompt fixture: 20 apneas + 10 hypopneas over 6 hours = 5 events/hour
 assert.equal(sleepDurationHours(6, 0), 6);
@@ -77,5 +78,13 @@ assert.ok(nonInteger.errors.apneas);
 
 const blank = validateAhiInput(createDefaultInput());
 assert.equal(blank.result, null);
+
+const worked = calculateAhi(WORKED_EXAMPLE.inputs);
+assert.equal(worked.ahi, WORKED_EXAMPLE.outputs.ahi);
+assert.equal(worked.totalEvents, WORKED_EXAMPLE.outputs.totalEvents);
+assert.equal(worked.sleepHoursExact, WORKED_EXAMPLE.outputs.sleepHoursExact);
+assert.equal(worked.severity, WORKED_EXAMPLE.outputs.severity);
+assert.equal(worked.severityLabel, WORKED_EXAMPLE.outputs.severityLabel);
+assert.equal(worked.formattedAhi, WORKED_EXAMPLE.outputs.formattedAhi);
 
 console.log('ahi-apnea-hypopnea calculation.test.ts: ok');

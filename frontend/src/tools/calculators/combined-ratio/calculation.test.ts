@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createExampleAInput } from './types';
 import { validateCombinedRatioInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 6): void {
   const eps = 10 ** -digits;
@@ -129,5 +130,22 @@ assert.equal(buildFromComponents(-1, 0, 100, 1), null);
 
 assert.equal(formatMoney(1_250_000, 'USD'), '1,250,000.00');
 assert.equal(formatPercent(70), '70.00');
+
+{
+  const example = buildFromComponents(
+    WORKED_EXAMPLE.inputs.claimLoss,
+    WORKED_EXAMPLE.inputs.lossAdjustments,
+    WORKED_EXAMPLE.inputs.premiums,
+    WORKED_EXAMPLE.inputs.underwritingExpense,
+  );
+  assert.ok(example);
+  assert.equal(example!.lossExpense, WORKED_EXAMPLE.outputs.lossExpense);
+  assert.equal(example!.lossRatio, WORKED_EXAMPLE.outputs.lossRatio);
+  assert.equal(example!.expenseRatio, WORKED_EXAMPLE.outputs.expenseRatio);
+  assert.equal(example!.combinedRatio, WORKED_EXAMPLE.outputs.combinedRatio);
+  assert.equal(example!.underwritingResult, WORKED_EXAMPLE.outputs.underwritingResult);
+  assert.equal(example!.underwritingMargin, WORKED_EXAMPLE.outputs.underwritingMargin);
+  assert.equal(example!.status, WORKED_EXAMPLE.outputs.status);
+}
 
 console.log('combined-ratio calculation.test.ts: ok');

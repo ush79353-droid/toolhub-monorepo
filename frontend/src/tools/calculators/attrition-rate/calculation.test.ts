@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { calculateAttritionRate } from './calculation';
 import { validateAttritionRateInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Example test case: Start = 100, End = 90, Left = 10 -> Attrition rate = 10.53%
 {
@@ -50,6 +51,20 @@ import { validateAttritionRateInput } from './validation';
 {
   const v = validateAttritionRateInput({ startEmployees: '', endEmployees: '90', leftEmployees: '10' });
   assert.equal(v.isValid, false);
+}
+
+{
+  const example = calculateAttritionRate(
+    WORKED_EXAMPLE.inputs.start,
+    WORKED_EXAMPLE.inputs.end,
+    WORKED_EXAMPLE.inputs.left,
+  );
+  assert.ok(example);
+  assert.equal(example.averageEmployees, WORKED_EXAMPLE.outputs.averageEmployees);
+  assert.ok(
+    Math.abs(example.attritionRatePercent - WORKED_EXAMPLE.outputs.attritionRatePercent) < 1e-6,
+  );
+  assert.equal(example.formattedRate, WORKED_EXAMPLE.outputs.formattedRate);
 }
 
 console.log('attrition rate calculation.test ok');

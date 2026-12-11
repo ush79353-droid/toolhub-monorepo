@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createExampleInput, type CreditSpreadInput } from './types';
 import { validateCreditSpreadInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(
   patch: Partial<CreditSpreadInput> = {},
@@ -168,3 +169,37 @@ describe('credit spread invalid inputs', () => {
     assert.equal(result.spreadBasisPoints, 25);
   });
 });
+
+const worked = calculateCreditSpread({
+  solveTarget: WORKED_EXAMPLE.inputs.solveTarget,
+  corporateBondYield: WORKED_EXAMPLE.inputs.corporateBondYield,
+  governmentBondYield: WORKED_EXAMPLE.inputs.governmentBondYield,
+  creditSpread: '',
+  spreadInputUnit: 'basisPoints',
+});
+assert.ok(worked);
+assert.ok(
+  Math.abs(worked.corporateBondYield - WORKED_EXAMPLE.outputs.corporateBondYield) < 1e-6,
+);
+assert.ok(
+  Math.abs(worked.governmentBondYield - WORKED_EXAMPLE.outputs.governmentBondYield) < 1e-6,
+);
+assert.ok(
+  Math.abs(
+    worked.spreadPercentagePoints - WORKED_EXAMPLE.outputs.spreadPercentagePoints,
+  ) < 1e-6,
+);
+assert.equal(worked.spreadBasisPoints, WORKED_EXAMPLE.outputs.spreadBasisPoints);
+assert.equal(
+  worked.formattedCorporateYield,
+  WORKED_EXAMPLE.outputs.formattedCorporateYield,
+);
+assert.equal(
+  worked.formattedGovernmentYield,
+  WORKED_EXAMPLE.outputs.formattedGovernmentYield,
+);
+assert.equal(worked.formattedSpreadPp, WORKED_EXAMPLE.outputs.formattedSpreadPp);
+assert.equal(worked.formattedSpreadBps, WORKED_EXAMPLE.outputs.formattedSpreadBps);
+assert.equal(worked.signLabel, WORKED_EXAMPLE.outputs.signLabel);
+
+console.log('credit-spread/calculation.test.ts: ok');

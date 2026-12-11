@@ -16,6 +16,7 @@ import {
   resizeEntries,
 } from './types';
 import { evaluateHoursAndMinutes } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('hours-and-minutes', () => {
   it('adds three example rows', () => {
@@ -112,5 +113,15 @@ describe('hours-and-minutes', () => {
     assert.equal(t.totalMinutes, 660);
     assert.equal(t.hours, 11);
     assert.equal(t.minutes, 0);
+  });
+
+  it('worked example matches engine', () => {
+    const example = calculateHoursAndMinutes(WORKED_EXAMPLE.inputs.entries);
+    assert.equal(example.totalMinutes, WORKED_EXAMPLE.outputs.totalMinutes);
+    assert.equal(example.hours, WORKED_EXAMPLE.outputs.hours);
+    assert.equal(example.minutes, WORKED_EXAMPLE.outputs.minutes);
+    assert.ok(
+      Math.abs(example.decimalHours - WORKED_EXAMPLE.outputs.decimalHours) < 1e-6
+    );
   });
 });

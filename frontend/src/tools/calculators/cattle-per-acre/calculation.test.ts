@@ -4,6 +4,7 @@ import {
   calculateCattlePerAcre,
   lookupAumPerAc,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('cattle-per-acre', () => {
   it('Omni default table: Good + 350–450 mm → 0.8 AUM/ac', () => {
@@ -40,3 +41,34 @@ describe('cattle-per-acre', () => {
     assert.ok(Math.abs(r.cattlePerAc - 0.476) < 0.002);
   });
 });
+
+{
+  const r = calculateCattlePerAcre(WORKED_EXAMPLE.inputs);
+  assert.ok(
+    Math.abs(r.estimatedAumPerAc - WORKED_EXAMPLE.outputs.estimatedAumPerAc) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(r.estimatedKgPerAc - WORKED_EXAMPLE.outputs.estimatedKgPerAc) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      r.monthlyForageKgPerAc - WORKED_EXAMPLE.outputs.monthlyForageKgPerAc,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(r.totalForageKg - WORKED_EXAMPLE.outputs.totalForageKg) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(r.totalForageAum - WORKED_EXAMPLE.outputs.totalForageAum) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(r.totalCattle - WORKED_EXAMPLE.outputs.totalCattle) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(r.cattlePerAc - WORKED_EXAMPLE.outputs.cattlePerAc) < 1e-6,
+  );
+  assert.equal(r.animalUnits, WORKED_EXAMPLE.outputs.animalUnits);
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}

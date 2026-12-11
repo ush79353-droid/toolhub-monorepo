@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createEmptyInput, createExampleShortFlight } from './types';
 import { validateFlightRadiationInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Flight Radiation Calculator engine', () => {
   it('3 h · 0.003 mSv/h → 0.009 mSv', () => {
@@ -99,3 +100,23 @@ describe('Flight Radiation Calculator engine', () => {
     assert.ok(validateFlightRadiationInputs(input).errors.numberOfFlights);
   });
 });
+
+const worked = calculateFlightRadiationFromInput({
+  flightDuration: WORKED_EXAMPLE.inputs.flightDuration,
+  flightDurationUnit: WORKED_EXAMPLE.inputs.flightDurationUnit,
+  doseRate: WORKED_EXAMPLE.inputs.doseRate,
+  doseRateUnit: WORKED_EXAMPLE.inputs.doseRateUnit,
+  doseUnit: WORKED_EXAMPLE.inputs.doseUnit,
+  numberOfFlights: WORKED_EXAMPLE.inputs.numberOfFlights,
+});
+assert.ok(worked);
+assert.equal(worked.doseMicrosieverts, WORKED_EXAMPLE.outputs.doseMicrosieverts);
+assert.equal(
+  worked.dosePerFlightMicrosieverts,
+  WORKED_EXAMPLE.outputs.dosePerFlightMicrosieverts
+);
+assert.equal(worked.numberOfFlights, WORKED_EXAMPLE.outputs.numberOfFlights);
+assert.equal(worked.flightHours, WORKED_EXAMPLE.outputs.flightHours);
+assert.equal(worked.doseRateUSvPerH, WORKED_EXAMPLE.outputs.doseRateUSvPerH);
+assert.equal(worked.formattedDose, WORKED_EXAMPLE.outputs.formattedDose);
+assert.equal(worked.formattedPerFlight, WORKED_EXAMPLE.outputs.formattedPerFlight);

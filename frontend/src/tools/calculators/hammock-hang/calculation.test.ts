@@ -15,6 +15,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateHammockHang } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Defaults → valid geometry
 {
@@ -96,6 +97,14 @@ assert.equal(roundN(toMeters(100, 'cm'), 6), 1);
   const input = createEmptyInput();
   input.occupantWeight = '-1';
   assert.ok(evaluateHammockHang(input).errors.occupantWeight);
+}
+
+{
+  const ratio = ridgelineRatio(
+    WORKED_EXAMPLE.inputs.ridgeline,
+    WORKED_EXAMPLE.inputs.hammockLength,
+  );
+  assert.ok(Math.abs(ratio - WORKED_EXAMPLE.outputs.ridgelineRatio) < 1e-6);
 }
 
 console.log('hammock-hang calculation.test.ts: ok');

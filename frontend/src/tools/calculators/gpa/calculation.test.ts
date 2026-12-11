@@ -19,6 +19,7 @@ import {
   createDefaultInput,
 } from './types';
 import { addCourse, evaluateGpa, removeCourse } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // TEST 1 — weighted semester: ΣQP/ΣCH; 45/12 = 3.75
 {
@@ -155,6 +156,16 @@ import { addCourse, evaluateGpa, removeCourse } from './validation';
   const def = evaluateGpa(createDefaultInput());
   assert.ok(def.result);
   assert.equal(formatGPAResult(def.result!.gpa), '3.48');
+}
+
+{
+  const example = calculateSemesterGPA(
+    WORKED_EXAMPLE.inputs.qualityPoints,
+    WORKED_EXAMPLE.inputs.credits,
+  );
+  assert.ok(example != null);
+  assert.ok(Math.abs(example - WORKED_EXAMPLE.outputs.gpa) < 1e-6);
+  assert.equal(formatGPAResult(example), WORKED_EXAMPLE.outputs.display);
 }
 
 console.log('gpa calculation.test.ts: ok');

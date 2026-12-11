@@ -4,12 +4,14 @@ import {
   calculateBeachPriceIndex,
   calculateBudget,
   calculateVacationCost,
+  formatMoney,
   percentageDifference,
   priceDifference,
   roundMoney,
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateBeachPriceIndex } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const sample = {
   sunscreen: 12,
@@ -102,6 +104,23 @@ assert.equal(percentageDifference(10, 0), null);
   assert.ok(result?.vacation);
   assert.equal(result!.vacation!.vacationTotal, 244);
   assert.equal(result!.budget!.remaining, 256);
+}
+
+{
+  const prices = {
+    sunscreen: WORKED_EXAMPLE.inputs.sunscreen,
+    water: WORKED_EXAMPLE.inputs.water,
+    beer: WORKED_EXAMPLE.inputs.beer,
+    iceCream: WORKED_EXAMPLE.inputs.iceCream,
+    lunch: WORKED_EXAMPLE.inputs.lunch,
+    facilityFee: WORKED_EXAMPLE.inputs.facilityFee,
+  };
+  const total = calculateBeachPriceIndex(prices);
+  assert.ok(Math.abs(total - WORKED_EXAMPLE.outputs.total) < 1e-6);
+  assert.equal(
+    formatMoney(total, WORKED_EXAMPLE.inputs.currency),
+    WORKED_EXAMPLE.outputs.display,
+  );
 }
 
 console.log('beach-price-index calculation.test.ts: ok');

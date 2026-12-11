@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateAluminumWeightInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('aluminum plate fixture', () => {
   it('4×8 ft × 1/4 in average ≈ 51 kg', () => {
@@ -51,3 +52,24 @@ describe('validation', () => {
     assert.ok(Math.abs(v.result!.totalWeightKg - 54) < 1e-9);
   });
 });
+
+{
+  const example = calculateAluminumWeight(WORKED_EXAMPLE.inputs);
+  assert.ok(
+    Math.abs(example.volumeM3 - WORKED_EXAMPLE.outputs.volumeM3) < 1e-6,
+  );
+  assert.equal(
+    example.densityKgPerM3,
+    WORKED_EXAMPLE.outputs.densityKgPerM3,
+  );
+  assert.ok(
+    Math.abs(example.totalWeightKg - WORKED_EXAMPLE.outputs.totalWeightKg) <
+      1e-6,
+  );
+  assert.equal(
+    example.formattedWeight,
+    WORKED_EXAMPLE.outputs.formattedWeight,
+  );
+}
+
+console.log('aluminum-weight calculation.test.ts: ok');

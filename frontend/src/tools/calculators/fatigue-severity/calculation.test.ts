@@ -3,6 +3,7 @@ import { calculateFss } from './calculation';
 import type { FssAnswer, FssInput } from './types';
 import { createDefaultInput } from './types';
 import { validateFssInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function fill(score: FssAnswer): FssInput {
   const base = createDefaultInput();
@@ -55,5 +56,12 @@ const partial = validateFssInput({
 });
 assert.equal(partial.isValid, false);
 assert.equal(partial.answeredCount, 2);
+
+const example = calculateFss(WORKED_EXAMPLE.inputs);
+assert.ok(example);
+assert.equal(example.mean, WORKED_EXAMPLE.outputs.mean);
+assert.equal(example.total, WORKED_EXAMPLE.outputs.total);
+assert.equal(example.aboveThreshold, WORKED_EXAMPLE.outputs.aboveThreshold);
+assert.equal(example.bandLabel, WORKED_EXAMPLE.outputs.bandLabel);
 
 console.log('fatigue-severity calculation.test.ts: ok');

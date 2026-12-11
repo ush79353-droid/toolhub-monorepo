@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { FEET_PER_YARD } from './types';
 import { parseOptionalNumber, validateFeetToYards } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -59,5 +60,13 @@ assert.equal(parseOptionalNumber(''), null);
 assert.ok(validateFeetToYards({ source: 'feet', feet: -9, yards: null }).isValid);
 assert.ok(!validateFeetToYards({ source: 'feet', feet: null, yards: null }).isValid);
 assert.ok(!validateFeetToYards({ source: 'feet', feet: Number.NaN, yards: null }).isValid);
+
+{
+  const example = calculateFeetToYards(WORKED_EXAMPLE.inputs);
+  assert.equal(example.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(example.feet, WORKED_EXAMPLE.outputs.feet);
+  assert.equal(example.yards, WORKED_EXAMPLE.outputs.yards);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('feet-to-yards calculation.test.ts: ok');

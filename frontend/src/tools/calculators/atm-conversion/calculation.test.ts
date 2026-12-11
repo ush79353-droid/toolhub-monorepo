@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { PA_PER_ATM, PA_PER_BAR, PA_PER_PSI } from './types';
 import { parseOptionalNumber, validateAtmConversion } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, digits = 6): void {
   const eps = 10 ** -digits;
@@ -66,5 +67,16 @@ assert.ok(
     Pa: null,
   }).isValid,
 );
+
+{
+  const example = calculateAtmConversion(WORKED_EXAMPLE.inputs);
+  assert.equal(example.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(example.atm, WORKED_EXAMPLE.outputs.atm);
+  assert.ok(Math.abs(example.bar - WORKED_EXAMPLE.outputs.bar) < 1e-6);
+  assert.ok(Math.abs(example.psi - WORKED_EXAMPLE.outputs.psi) < 1e-6);
+  assert.equal(example.Pa, WORKED_EXAMPLE.outputs.Pa);
+  assert.equal(example.isGaugeRelative, WORKED_EXAMPLE.outputs.isGaugeRelative);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('atm-conversion calculation.test.ts: ok');

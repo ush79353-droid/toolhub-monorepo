@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { JURISDICTIONS, getJurisdiction } from './jurisdictions';
 import { evaluateGraduation } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('jurisdictions dataset', () => {
   it('covers 50 states + DC', () => {
@@ -129,3 +130,19 @@ describe('validation', () => {
     assert.ok(ok.result!.graduationYear > 2020);
   });
 });
+
+{
+  const example = calculateGraduationYear(
+    WORKED_EXAMPLE.inputs.birthDateIso,
+    WORKED_EXAMPLE.inputs.jurisdictionId,
+  );
+  assert.equal(
+    example.kindergartenStartYear,
+    WORKED_EXAMPLE.outputs.kindergartenStartYear,
+  );
+  assert.equal(
+    example.highSchoolStartYear,
+    WORKED_EXAMPLE.outputs.highSchoolStartYear,
+  );
+  assert.equal(example.graduationYear, WORKED_EXAMPLE.outputs.graduationYear);
+}

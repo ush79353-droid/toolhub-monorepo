@@ -4,6 +4,7 @@
 import { calculateBri, thomasBri } from './calculation';
 import { createDefaultInput } from './types';
 import { validateBriInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -56,6 +57,27 @@ function assert(cond: unknown, msg: string): asserts cond {
 {
   const v = validateBriInput(createDefaultInput());
   assert(v.result != null && v.result.bri == null, 'blank');
+}
+
+{
+  const worked = calculateBri(WORKED_EXAMPLE.inputs);
+  assert(worked.bri != null, 'worked bri');
+  assert(
+    Math.abs(worked.bri - WORKED_EXAMPLE.outputs.bri) < 1e-6,
+    'worked bri value',
+  );
+  assert(
+    worked.formattedBri === WORKED_EXAMPLE.outputs.formattedBri,
+    'worked formattedBri',
+  );
+  assert(
+    worked.statusHeadline === WORKED_EXAMPLE.outputs.statusHeadline,
+    'worked statusHeadline',
+  );
+  assert(
+    worked.statusDetail === WORKED_EXAMPLE.outputs.statusDetail,
+    'worked statusDetail',
+  );
 }
 
 console.log('bri-body-roundness calculation.test.ts: ok');

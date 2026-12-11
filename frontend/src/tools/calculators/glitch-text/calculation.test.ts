@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateGlitchText } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Empty / intensity 0
 {
@@ -246,4 +247,25 @@ assert.ok(marksBudget(50) >= 5 && marksBudget(50) <= 10);
   assert.ok(r.outputCodePoints >= 2);
 }
 
+{
+  const g = generateGlitchText(WORKED_EXAMPLE.inputs.text, {
+    intensity: WORKED_EXAMPLE.inputs.intensity,
+    above: WORKED_EXAMPLE.inputs.above,
+    middle: WORKED_EXAMPLE.inputs.middle,
+    below: WORKED_EXAMPLE.inputs.below,
+    style: WORKED_EXAMPLE.inputs.style,
+    preserveSpaces: WORKED_EXAMPLE.inputs.preserveSpaces,
+    decoratePunctuation: WORKED_EXAMPLE.inputs.decoratePunctuation,
+    preserveLineBreaks: WORKED_EXAMPLE.inputs.preserveLineBreaks,
+    seed: WORKED_EXAMPLE.inputs.seed,
+  });
+  assert.equal(g.output, WORKED_EXAMPLE.outputs.output);
+  assert.equal(g.marksAdded, WORKED_EXAMPLE.outputs.marksAdded);
+  assert.equal(
+    g.truncatedByOutputLimit,
+    WORKED_EXAMPLE.outputs.truncatedByOutputLimit,
+  );
+}
+
 console.log('glitch-text calculation.test.ts: ok');
+

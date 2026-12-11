@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { ANGSTROMS_PER_NANOMETER, NANOMETERS_PER_MIL } from './types';
 import { parseOptionalNumber, validateAngstromToNm } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -54,5 +55,18 @@ assert.ok(
     mils: null,
   }).isValid,
 );
+
+{
+  const example = calculateAngstromToNm({
+    source: WORKED_EXAMPLE.inputs.source,
+    angstroms: WORKED_EXAMPLE.inputs.angstroms,
+    nanometers: WORKED_EXAMPLE.inputs.nanometers,
+    mils: WORKED_EXAMPLE.inputs.mils,
+  });
+  assert.equal(example.angstroms, WORKED_EXAMPLE.outputs.angstroms);
+  assert.ok(Math.abs(example.nanometers - WORKED_EXAMPLE.outputs.nanometers) < 1e-6);
+  assert.ok(Math.abs(example.mils - WORKED_EXAMPLE.outputs.mils) < 1e-6);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('angstrom-to-nm calculation.test.ts: ok');

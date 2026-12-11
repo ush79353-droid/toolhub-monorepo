@@ -17,6 +17,7 @@ import {
 } from './calculation';
 import { createEmptyInput, createExampleInput } from './types';
 import { validateBoostInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number | null | undefined, expected: number, tol = 0.05) {
   assert.ok(actual != null, `expected ${expected}, got null`);
@@ -149,6 +150,31 @@ describe('Boost Horsepower Calculator engine', () => {
       convertBoostPressure(convertBoostPressure(12, 'psi', 'bar'), 'bar', 'psi'),
       12,
       1e-6,
+    );
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const { originalHp, boostPsi, atmPsi } = WORKED_EXAMPLE.inputs;
+    const boosted = calculateBoostedHorsepower(originalHp, boostPsi, atmPsi);
+    assert.ok(boosted != null);
+    assert.ok(
+      Math.abs(boosted! - WORKED_EXAMPLE.outputs.boostedHorsepowerHp) < 1e-6
+    );
+    const ratio = calculatePressureRatio(boostPsi, atmPsi);
+    assert.ok(ratio != null);
+    assert.ok(
+      Math.abs(ratio! - WORKED_EXAMPLE.outputs.pressureRatio) < 1e-6
+    );
+    assert.ok(
+      Math.abs(
+        calculateHorsepowerGain(originalHp, boosted!) -
+          WORKED_EXAMPLE.outputs.horsepowerGainHp
+      ) < 1e-6
+    );
+    const pct = calculatePercentageIncrease(originalHp, boosted!);
+    assert.ok(pct != null);
+    assert.ok(
+      Math.abs(pct! - WORKED_EXAMPLE.outputs.percentageIncrease) < 1e-6
     );
   });
 });

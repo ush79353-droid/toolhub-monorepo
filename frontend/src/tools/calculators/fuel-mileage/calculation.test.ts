@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateFuelMileage } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('fuel-mileage-calculator', () => {
   it('example 1 — metric 500 km / 25 L = 20 km/L', () => {
@@ -171,5 +172,22 @@ describe('fuel-mileage-calculator', () => {
   it('default evaluate works', () => {
     const { result } = evaluateFuelMileage(createEmptyInput());
     assert.equal(result?.kmPerLiter, 20);
+  });
+
+  it('worked example matches engine', () => {
+    const r = calculateFuelMileage({ ...WORKED_EXAMPLE.inputs });
+    assert.ok(r);
+    assert.equal(r!.distanceKm, WORKED_EXAMPLE.outputs.distanceKm);
+    assert.ok(
+      Math.abs(r!.distanceMi - WORKED_EXAMPLE.outputs.distanceMi) < 1e-6,
+    );
+    assert.equal(r!.liters, WORKED_EXAMPLE.outputs.liters);
+    assert.equal(r!.kmPerLiter, WORKED_EXAMPLE.outputs.kmPerLiter);
+    assert.equal(r!.displayMileage, WORKED_EXAMPLE.outputs.displayMileage);
+    assert.equal(r!.litersPer100Km, WORKED_EXAMPLE.outputs.litersPer100Km);
+    assert.equal(
+      r!.displayConsumption,
+      WORKED_EXAMPLE.outputs.displayConsumption,
+    );
   });
 });

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateAlleleFrequency } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('allele-frequency', () => {
   it('1 in 2500 (cystic fibrosis sample) → q=0.02, p=0.98', () => {
@@ -36,3 +37,28 @@ describe('allele-frequency', () => {
     assert.ok(Math.abs(r.carrierOneIn! - 1 / (2 * 0.999 * 0.001)) < 1e-3);
   });
 });
+
+{
+  const example = calculateAlleleFrequency(WORKED_EXAMPLE.inputs);
+  assert.ok(
+    Math.abs(
+      example.diseaseFrequency - WORKED_EXAMPLE.outputs.diseaseFrequency,
+    ) < 1e-6,
+  );
+  assert.ok(Math.abs(example.p - WORKED_EXAMPLE.outputs.p) < 1e-6);
+  assert.ok(Math.abs(example.q - WORKED_EXAMPLE.outputs.q) < 1e-6);
+  assert.ok(
+    Math.abs(example.pSquared - WORKED_EXAMPLE.outputs.pSquared) < 1e-6,
+  );
+  assert.ok(Math.abs(example.twoPq - WORKED_EXAMPLE.outputs.twoPq) < 1e-6);
+  assert.ok(
+    Math.abs(example.qSquared - WORKED_EXAMPLE.outputs.qSquared) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      (example.carrierOneIn ?? NaN) - WORKED_EXAMPLE.outputs.carrierOneIn,
+    ) < 1e-6,
+  );
+}
+
+console.log('allele-frequency calculation.test.ts: ok');

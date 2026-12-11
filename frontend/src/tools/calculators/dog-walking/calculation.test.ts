@@ -8,6 +8,7 @@ import {
   calculateDogWalkingBenefits,
   formatDurationLabel,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Dog walking benefits', () => {
   it('Compendium MET formula: leisurely 3.0, 70 kg, 90 min', () => {
@@ -97,5 +98,64 @@ describe('Dog walking benefits', () => {
       }),
       null,
     );
+  });
+
+  it('locks WORKED_EXAMPLE to engine output', () => {
+    const result = calculateDogWalkingBenefits(WORKED_EXAMPLE.inputs);
+    assert.ok(result);
+    assert.ok(
+      Math.abs(result!.caloriesPerDay - WORKED_EXAMPLE.outputs.caloriesPerDay) <
+        1e-6,
+    );
+    assert.ok(
+      Math.abs(
+        result!.caloriesPerWeek - WORKED_EXAMPLE.outputs.caloriesPerWeek,
+      ) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(
+        result!.caloriesPerMonth - WORKED_EXAMPLE.outputs.caloriesPerMonth,
+      ) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(
+        result!.caloriesPerYear - WORKED_EXAMPLE.outputs.caloriesPerYear,
+      ) < 1e-6,
+    );
+    assert.equal(
+      result!.formattedCaloriesPerDay,
+      WORKED_EXAMPLE.outputs.formattedCaloriesPerDay,
+    );
+    assert.equal(
+      result!.formattedCaloriesPerWeek,
+      WORKED_EXAMPLE.outputs.formattedCaloriesPerWeek,
+    );
+    assert.equal(
+      result!.formattedCaloriesPerMonth,
+      WORKED_EXAMPLE.outputs.formattedCaloriesPerMonth,
+    );
+    assert.equal(
+      result!.formattedCaloriesPerYear,
+      WORKED_EXAMPLE.outputs.formattedCaloriesPerYear,
+    );
+    assert.equal(
+      result!.walkMinutesPerDay,
+      WORKED_EXAMPLE.outputs.walkMinutesPerDay,
+    );
+    assert.equal(
+      result!.annualHoursOutside,
+      WORKED_EXAMPLE.outputs.annualHoursOutside,
+    );
+    assert.equal(
+      result!.formattedAnnualHoursOutside,
+      WORKED_EXAMPLE.outputs.formattedAnnualHoursOutside,
+    );
+    assert.equal(
+      result!.dailyDurationLabel,
+      WORKED_EXAMPLE.outputs.dailyDurationLabel,
+    );
+    assert.equal(result!.walkMet, WORKED_EXAMPLE.outputs.walkMet);
+    assert.equal(result!.playMet, WORKED_EXAMPLE.outputs.playMet);
+    assert.equal(result!.playMinutes, WORKED_EXAMPLE.outputs.playMinutes);
   });
 });

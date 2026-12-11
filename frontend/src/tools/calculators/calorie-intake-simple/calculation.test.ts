@@ -1,8 +1,10 @@
 /**
  * Run: npx tsx src/tools/calculators/calorie-intake-simple/calculation.test.ts
  */
+import nodeAssert from 'node:assert/strict';
 import { calculateCalorieIntakeSimpleFromInput } from './calculation';
 import { createExampleInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -43,6 +45,17 @@ function approx(a: number, b: number, eps = 0.05): boolean {
     activityId: 'extra',
   });
   assert(r != null && r.pal === 2.0, 'extra pal');
+}
+
+{
+  const r = calculateCalorieIntakeSimpleFromInput(WORKED_EXAMPLE.inputs);
+  nodeAssert.ok(r);
+  nodeAssert.ok(Math.abs(r.bmrKcal - WORKED_EXAMPLE.outputs.bmrKcal) < 1e-6);
+  nodeAssert.ok(Math.abs(r.tdeeKcal - WORKED_EXAMPLE.outputs.tdeeKcal) < 1e-6);
+  nodeAssert.equal(r.pal, WORKED_EXAMPLE.outputs.pal);
+  nodeAssert.equal(r.activityLabel, WORKED_EXAMPLE.outputs.activityLabel);
+  nodeAssert.equal(r.formattedTdee, WORKED_EXAMPLE.outputs.formattedTdee);
+  nodeAssert.equal(r.formattedBmr, WORKED_EXAMPLE.outputs.formattedBmr);
 }
 
 console.log('calorie-intake-simple calculation.test.ts: ok');

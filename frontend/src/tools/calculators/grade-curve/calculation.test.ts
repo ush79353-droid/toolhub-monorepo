@@ -25,6 +25,7 @@ import {
   evaluateGradeCurve,
   removeStudent,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // TEST 1 — linear 50,60,70,80 → 0–100
 {
@@ -181,6 +182,18 @@ import {
   while (rows.length < MAX_STUDENTS) rows = addStudent(rows);
   assert.equal(rows.length, MAX_STUDENTS);
   assert.equal(addStudent(rows).length, MAX_STUDENTS);
+}
+
+{
+  const example = calculateLinearRescaling(
+    WORKED_EXAMPLE.inputs.oldGrade,
+    WORKED_EXAMPLE.inputs.oldMin,
+    WORKED_EXAMPLE.inputs.oldMax,
+    WORKED_EXAMPLE.inputs.newMin,
+    WORKED_EXAMPLE.inputs.newMax,
+  );
+  assert.ok(example != null);
+  assert.equal(example, WORKED_EXAMPLE.outputs.curved);
 }
 
 console.log('grade-curve calculation.test.ts: ok');

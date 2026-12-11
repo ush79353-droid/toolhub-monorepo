@@ -6,6 +6,7 @@ import {
   toCelsius,
 } from './calculation';
 import type { ApacheIiInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(over: Partial<ApacheIiInput> = {}): ApacheIiInput {
   return {
@@ -85,5 +86,21 @@ assert.equal(chronicHealthPoints(false, 'none'), 0);
 }
 
 assert.ok(Math.abs(toCelsius(98.6, 'F') - 37) < 0.05);
+
+{
+  const example = calculateApacheIi(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example.total, WORKED_EXAMPLE.outputs.total);
+  assert.equal(
+    example.acutePhysiology,
+    WORKED_EXAMPLE.outputs.acutePhysiology,
+  );
+  assert.equal(example.agePoints, WORKED_EXAMPLE.outputs.agePoints);
+  assert.equal(
+    example.chronicHealthPoints,
+    WORKED_EXAMPLE.outputs.chronicHealthPoints,
+  );
+  assert.equal(example.gcsPoints, WORKED_EXAMPLE.outputs.gcsPoints);
+}
 
 console.log('apache-ii calculation.test.ts: ok');

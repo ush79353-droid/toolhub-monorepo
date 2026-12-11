@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateAgeInYearsMonthsAndDays } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('age-in-years-months-and-days', () => {
   it('same date = 0/0/0', () => {
@@ -104,5 +105,23 @@ describe('age-in-years-months-and-days', () => {
     assert.equal(result!.years, 33);
     assert.equal(result!.months, 3);
     assert.equal(result!.days, 1);
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const r = calculateChronologicalAge(
+      WORKED_EXAMPLE.inputs.dateOfBirth,
+      WORKED_EXAMPLE.inputs.currentDate
+    );
+    assert.equal(r.years, WORKED_EXAMPLE.outputs.years);
+    assert.equal(r.months, WORKED_EXAMPLE.outputs.months);
+    assert.equal(r.days, WORKED_EXAMPLE.outputs.days);
+    assert.equal(r.totalDays, WORKED_EXAMPLE.outputs.totalDays);
+    assert.equal(r.totalMonths, WORKED_EXAMPLE.outputs.totalMonths);
+    assert.ok(Math.abs(r.decimalYears - WORKED_EXAMPLE.outputs.decimalYears) < 1e-6);
+    assert.equal(r.formattedAge, WORKED_EXAMPLE.outputs.formattedAge);
+    assert.equal(r.birthDateLabel, WORKED_EXAMPLE.outputs.birthDateLabel);
+    assert.equal(r.currentDateLabel, WORKED_EXAMPLE.outputs.currentDateLabel);
+    assert.equal(r.exactAgeLabel, WORKED_EXAMPLE.outputs.exactAgeLabel);
+    assert.equal(r.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
   });
 });

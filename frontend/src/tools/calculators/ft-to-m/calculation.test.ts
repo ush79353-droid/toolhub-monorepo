@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { METERS_PER_FOOT } from './types';
 import { parseOptionalNumber, validateFtToM } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -63,5 +64,13 @@ assert.equal(parseOptionalNumber(''), null);
 assert.ok(validateFtToM({ source: 'feet', feet: -9, meters: null }).isValid);
 assert.ok(!validateFtToM({ source: 'feet', feet: null, meters: null }).isValid);
 assert.ok(!validateFtToM({ source: 'feet', feet: Number.NaN, meters: null }).isValid);
+
+{
+  const example = calculateFtToM(WORKED_EXAMPLE.inputs);
+  assert.equal(example.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(example.feet, WORKED_EXAMPLE.outputs.feet);
+  assert.ok(Math.abs(example.meters - WORKED_EXAMPLE.outputs.meters) < 1e-6);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('ft-to-m calculation.test.ts: ok');

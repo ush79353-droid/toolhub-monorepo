@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { validateCrossStitchInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, tol = 0.02) {
   assert.ok(
@@ -139,5 +140,26 @@ describe('Cross-Stitch Calculator engine', () => {
     // N=4000, L=4000*1*2=8000, available=800*(6/2)=2400 → ceil(8000/2400)=4
     assert.equal(t.estimatedCompletedCrosses, 4000);
     assert.equal(t.estimatedSkeins, 4);
+  });
+
+  it('worked example matches engine', () => {
+    const we = WORKED_EXAMPLE;
+    const r = calculateCrossStitchResults({ ...we.inputs });
+    assert.equal(
+      r.effectiveStitchesPerInch,
+      we.outputs.effectiveStitchesPerInch,
+    );
+    assert.ok(
+      Math.abs(r.finishedWidthCm - we.outputs.finishedWidthCm) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(r.finishedHeightCm - we.outputs.finishedHeightCm) < 1e-6,
+    );
+    assert.ok(Math.abs(r.fabricWidthCm - we.outputs.fabricWidthCm) < 1e-6);
+    assert.ok(Math.abs(r.fabricHeightCm - we.outputs.fabricHeightCm) < 1e-6);
+    assert.equal(
+      r.totalPatternPositions,
+      we.outputs.totalPatternPositions,
+    );
   });
 });

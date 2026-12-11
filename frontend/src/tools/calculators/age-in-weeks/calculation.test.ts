@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateAgeInWeeks } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('age-in-weeks', () => {
   it('one day = 1/7 weeks', () => {
@@ -88,5 +89,25 @@ describe('age-in-weeks', () => {
     assert.deepEqual(errors, {});
     assert.equal(result!.completedWeeks, 1304);
     assert.equal(result!.remainingDays, 4);
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const r = calculateAgeInWeeks(
+      WORKED_EXAMPLE.inputs.dateOfBirth,
+      WORKED_EXAMPLE.inputs.currentDate
+    );
+    assert.equal(r.totalDays, WORKED_EXAMPLE.outputs.totalDays);
+    assert.ok(Math.abs(r.decimalWeeks - WORKED_EXAMPLE.outputs.decimalWeeks) < 1e-6);
+    assert.equal(r.completedWeeks, WORKED_EXAMPLE.outputs.completedWeeks);
+    assert.equal(r.remainingDays, WORKED_EXAMPLE.outputs.remainingDays);
+    assert.equal(r.totalMonths, WORKED_EXAMPLE.outputs.totalMonths);
+    assert.equal(r.completedYears, WORKED_EXAMPLE.outputs.completedYears);
+    assert.equal(r.remainingMonths, WORKED_EXAMPLE.outputs.remainingMonths);
+    assert.equal(r.remainingDaysInAge, WORKED_EXAMPLE.outputs.remainingDaysInAge);
+    assert.ok(Math.abs(r.approxMonths - WORKED_EXAMPLE.outputs.approxMonths) < 1e-6);
+    assert.equal(r.birthDateLabel, WORKED_EXAMPLE.outputs.birthDateLabel);
+    assert.equal(r.currentDateLabel, WORKED_EXAMPLE.outputs.currentDateLabel);
+    assert.equal(r.exactAgeLabel, WORKED_EXAMPLE.outputs.exactAgeLabel);
+    assert.equal(r.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
   });
 });

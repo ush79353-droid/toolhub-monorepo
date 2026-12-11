@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateDripFaucet, toMinutes } from './calculation';
 import { createDefaultInput, ML_PER_BATH, ML_PER_DRIP } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateDripFaucet', () => {
   it('1 drip/min × 1 month × 1 faucet → Omni volume and baths', () => {
@@ -26,3 +27,11 @@ describe('calculateDripFaucet', () => {
     assert.equal(r.potentialBaths, 0);
   });
 });
+
+{
+  const r = calculateDripFaucet(WORKED_EXAMPLE.inputs);
+  assert.equal(r.dripCount, WORKED_EXAMPLE.outputs.dripCount);
+  assert.ok(Math.abs(r.wastedWaterL - WORKED_EXAMPLE.outputs.wastedWaterL) < 1e-6);
+  assert.ok(Math.abs(r.potentialBaths - WORKED_EXAMPLE.outputs.potentialBaths) < 1e-6);
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}

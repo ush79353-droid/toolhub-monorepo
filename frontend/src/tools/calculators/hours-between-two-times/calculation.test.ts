@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import { calculateHoursBetweenTwoTimes } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateHoursBetweenTwoTimes } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('hours-between-two-times-calculator', () => {
   it('9 AM → 5 PM = 8 hours', () => {
@@ -125,5 +126,21 @@ describe('hours-between-two-times-calculator', () => {
     });
     assert.ok(errors.startHour);
     assert.equal(result, null);
+  });
+
+  it('worked example matches engine', () => {
+    const example = calculateHoursBetweenTwoTimes(
+      WORKED_EXAMPLE.inputs.format,
+      WORKED_EXAMPLE.inputs.start,
+      WORKED_EXAMPLE.inputs.end
+    );
+    assert.equal(example.totalSeconds, WORKED_EXAMPLE.outputs.totalSeconds);
+    assert.equal(example.hours, WORKED_EXAMPLE.outputs.hours);
+    assert.equal(example.minutes, WORKED_EXAMPLE.outputs.minutes);
+    assert.equal(example.seconds, WORKED_EXAMPLE.outputs.seconds);
+    assert.equal(example.durationLabel, WORKED_EXAMPLE.outputs.durationLabel);
+    assert.equal(example.startLabel, WORKED_EXAMPLE.outputs.startLabel);
+    assert.equal(example.endLabel, WORKED_EXAMPLE.outputs.endLabel);
+    assert.equal(example.overnight, WORKED_EXAMPLE.outputs.overnight);
   });
 });

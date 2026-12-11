@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluateFactoringTrinomials } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertFactored(a: number, b: number, c: number, expected: string) {
   const r = factorTrinomial(a, b, c, 'auto');
@@ -103,6 +104,20 @@ assertFactored(2, 10, 12, '2(x + 2)(x + 3)');
   assert.ok(e.result);
   assert.equal(e.result!.factorable, true);
   assert.equal(e.result!.verified, true);
+}
+
+{
+  const r = factorTrinomial(
+    WORKED_EXAMPLE.inputs.a,
+    WORKED_EXAMPLE.inputs.b,
+    WORKED_EXAMPLE.inputs.c,
+    WORKED_EXAMPLE.inputs.method,
+  );
+  assert.equal(r.polynomial, WORKED_EXAMPLE.outputs.polynomial);
+  assert.equal(r.factored, WORKED_EXAMPLE.outputs.factored);
+  assert.equal(r.methodUsed, WORKED_EXAMPLE.outputs.methodUsed);
+  assert.equal(r.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
+  assert.equal(r.verified, WORKED_EXAMPLE.outputs.verified);
 }
 
 console.log('factoring-trinomials calculation.test.ts: all assertions passed');

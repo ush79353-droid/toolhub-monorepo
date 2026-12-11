@@ -12,6 +12,7 @@ import {
   createExampleInput,
 } from './types';
 import { validateCobbDouglasInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateCobbDouglas', () => {
   it('worked example A=2 L=100 K=50 α=0.6 β=0.4 → Y≈151.57', () => {
@@ -156,3 +157,42 @@ describe('validateCobbDouglasInput', () => {
     assert.equal(v.isValid, false);
   });
 });
+
+{
+  const worked = calculateCobbDouglas(
+    WORKED_EXAMPLE.inputs.totalFactorProductivity,
+    WORKED_EXAMPLE.inputs.labor,
+    WORKED_EXAMPLE.inputs.laborElasticity,
+    WORKED_EXAMPLE.inputs.capital,
+    WORKED_EXAMPLE.inputs.capitalElasticity,
+  );
+  assert.ok(worked);
+  assert.ok(
+    Math.abs(worked!.totalProduction - WORKED_EXAMPLE.outputs.totalProduction) < 1e-6,
+  );
+  assert.equal(worked!.returnsToScaleSum, WORKED_EXAMPLE.outputs.returnsToScaleSum);
+  assert.equal(worked!.returnsToScaleType, WORKED_EXAMPLE.outputs.returnsToScaleType);
+  assert.ok(
+    Math.abs(
+      (worked!.marginalProductOfLabor ?? 0) -
+        WORKED_EXAMPLE.outputs.marginalProductOfLabor,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      (worked!.marginalProductOfCapital ?? 0) -
+        WORKED_EXAMPLE.outputs.marginalProductOfCapital,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      (worked!.averageProductOfLabor ?? 0) - WORKED_EXAMPLE.outputs.averageProductOfLabor,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      (worked!.averageProductOfCapital ?? 0) -
+        WORKED_EXAMPLE.outputs.averageProductOfCapital,
+    ) < 1e-6,
+  );
+}

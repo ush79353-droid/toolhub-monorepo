@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { evaluateDivision } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('parseNumber', () => {
   it('parses and rejects bad input', () => {
@@ -112,5 +113,19 @@ describe('evaluateDivision', () => {
   it('incomplete when empty', () => {
     const e = evaluateDivision({ ...createDefaultInput(), a: '' });
     assert.equal(e.incomplete, true);
+  });
+});
+
+describe('worked example lock', () => {
+  it('matches WORKED_EXAMPLE literals', () => {
+    const d = divideScaled(
+      WORKED_EXAMPLE.inputs.a,
+      WORKED_EXAMPLE.inputs.b,
+      WORKED_EXAMPLE.inputs.precision,
+    )!;
+    assert.ok(d);
+    assert.ok(Math.abs(d.value - WORKED_EXAMPLE.outputs.value) < 1e-6);
+    assert.equal(d.repeating, WORKED_EXAMPLE.outputs.repeating);
+    assert.equal(d.exact, WORKED_EXAMPLE.outputs.exact);
   });
 });

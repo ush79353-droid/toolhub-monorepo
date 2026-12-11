@@ -16,6 +16,8 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateSingleUsage, validateSingleUsageInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
+import nodeAssert from 'node:assert/strict';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -163,6 +165,18 @@ assert(approx(calculateRateFromCost(100, 2), 50), 'T9');
   });
   assert(result === null, 'T12 no result');
   assert(Number.isNaN(calculatePowerFromEnergy(1, 0)), 'T12 div0');
+}
+
+{
+  const r = calculateSingleUsage({
+    ...createEmptyInput(),
+    ...WORKED_EXAMPLE.inputs,
+  })!;
+  nodeAssert.equal(r.powerWatts, WORKED_EXAMPLE.outputs.powerWatts);
+  nodeAssert.equal(r.durationHours, WORKED_EXAMPLE.outputs.durationHours);
+  nodeAssert.ok(Math.abs(r.energyKWh - WORKED_EXAMPLE.outputs.energyKWh) < 1e-6);
+  nodeAssert.equal(r.ratePerKWh, WORKED_EXAMPLE.outputs.ratePerKWh);
+  nodeAssert.ok(Math.abs(r.totalCost - WORKED_EXAMPLE.outputs.totalCost) < 1e-6);
 }
 
 console.log('electricity-cost-single-usage calculation.test.ts: ok');

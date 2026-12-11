@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateAffo } from './calculation';
 import { DEFAULT_AFFO_INPUT, type AffoInput } from './types';
 import { parseOptionalNumber, validateAffo } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function test(description: string, fn: () => void): void {
   try {
@@ -228,4 +229,16 @@ test('invalid shares, huge amounts, and bad numbers are rejected', () => {
   assert.equal(Number.isNaN(parseOptionalNumber('abc')), true);
 });
 
+{
+  const example = calculateAffo({ ...DEFAULT_AFFO_INPUT, ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.ffo, WORKED_EXAMPLE.outputs.ffo);
+  assert.equal(example.affo, WORKED_EXAMPLE.outputs.affo);
+  assert.equal(example.affoAdjustment, WORKED_EXAMPLE.outputs.affoAdjustment);
+  assert.equal(example.ffoAdditions, WORKED_EXAMPLE.outputs.ffoAdditions);
+  assert.equal(example.ffoDeductions, WORKED_EXAMPLE.outputs.ffoDeductions);
+  assert.equal(example.affoAdditions, WORKED_EXAMPLE.outputs.affoAdditions);
+  assert.equal(example.affoDeductions, WORKED_EXAMPLE.outputs.affoDeductions);
+}
+
 console.log('AFFO calculator unit tests passed');
+

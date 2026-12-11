@@ -5,6 +5,7 @@
 
 import assert from 'node:assert/strict';
 import {
+  buildFilmResult,
   feetToMeters,
   framesFromLengthFt,
   framesFromRuntime,
@@ -17,6 +18,7 @@ import {
 } from './calculation';
 import { createDefaultInput, FILM_FORMATS } from './types';
 import { evaluateFilm, validateFilmInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-3) {
   assert.ok(
@@ -134,6 +136,33 @@ const fpf35 = 16;
   approx(result!.totalSeconds, 666.6667, 1e-3);
   assert.equal(result!.rolls1000, 1);
   assert.equal(result!.rolls400, 3);
+}
+
+{
+  const frames = framesFromLengthFt(
+    WORKED_EXAMPLE.inputs.lengthFt,
+    WORKED_EXAMPLE.inputs.framesPerFoot,
+  );
+  const totalSeconds = runtimeFromLengthFt(
+    WORKED_EXAMPLE.inputs.lengthFt,
+    WORKED_EXAMPLE.inputs.fps,
+    WORKED_EXAMPLE.inputs.framesPerFoot,
+  );
+  const example = buildFilmResult({
+    formatId: WORKED_EXAMPLE.inputs.formatId,
+    fps: WORKED_EXAMPLE.inputs.fps,
+    totalSeconds,
+    frames,
+    lengthFt: WORKED_EXAMPLE.inputs.lengthFt,
+  });
+  assert.equal(example.frames, WORKED_EXAMPLE.outputs.frames);
+  assert.ok(
+    Math.abs(example.totalSeconds - WORKED_EXAMPLE.outputs.totalSeconds) < 1e-6,
+  );
+  assert.ok(Math.abs(example.lengthM - WORKED_EXAMPLE.outputs.lengthM) < 1e-6);
+  assert.equal(example.rolls1000, WORKED_EXAMPLE.outputs.rolls1000);
+  assert.equal(example.rolls400, WORKED_EXAMPLE.outputs.rolls400);
+  assert.equal(example.runtimeLabel, WORKED_EXAMPLE.outputs.runtimeLabel);
 }
 
 console.log('film calculation.test.ts: ok');

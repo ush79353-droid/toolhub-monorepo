@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput, suggestedDecliningBalanceRatePercent } from './types';
 import { validateDepreciationInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(suggestedDecliningBalanceRatePercent(5), 40);
 
@@ -133,6 +134,18 @@ assert.equal(suggestedDecliningBalanceRatePercent(5), 40);
   const validation = validateDepreciationInput(input, null);
   assert.equal(validation.isValid, false);
   assert.ok(validation.errors.decliningBalanceRatePercent);
+}
+
+{
+  const worked = calculateDepreciation({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(worked);
+  assert.equal(worked!.method, WORKED_EXAMPLE.outputs.method);
+  assert.equal(worked!.lifetimeYears, WORKED_EXAMPLE.outputs.lifetimeYears);
+  assert.equal(worked!.endBookAfterYears, WORKED_EXAMPLE.outputs.endBookAfterYears);
+  assert.equal(worked!.decliningBalanceRate, WORKED_EXAMPLE.outputs.decliningBalanceRate);
+  assert.equal(worked!.depreciationExpense, WORKED_EXAMPLE.outputs.depreciationExpense);
+  assert.equal(worked!.endBookValue, WORKED_EXAMPLE.outputs.endBookValue);
+  assert.equal(worked!.accumulatedDepreciation, WORKED_EXAMPLE.outputs.accumulatedDepreciation);
 }
 
 console.log('depreciation calculation.test.ts: ok');

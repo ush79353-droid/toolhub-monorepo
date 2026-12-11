@@ -10,6 +10,7 @@ import {
 import { standardDeduction, dependentExemptionPer } from './tax-parameters';
 import { validateAlabamaTaxInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(annualizeAgi(1000, 'month'), 12_000);
 assert.equal(annualizeAgi(1000, 'week'), 52_000);
@@ -68,5 +69,15 @@ assert.equal(validated.result?.taxableIncome, 46_000);
 
 const blank = validateAlabamaTaxInput(createDefaultInput());
 assert.equal(blank.isValid, false);
+
+const worked = calculateAlabamaTax(WORKED_EXAMPLE.inputs);
+assert.ok(worked);
+assert.equal(worked.annualAgi, WORKED_EXAMPLE.outputs.annualAgi);
+assert.equal(worked.standardDeduction, WORKED_EXAMPLE.outputs.standardDeduction);
+assert.equal(worked.personalExemption, WORKED_EXAMPLE.outputs.personalExemption);
+assert.equal(worked.taxableIncome, WORKED_EXAMPLE.outputs.taxableIncome);
+assert.equal(worked.stateIncomeTax, WORKED_EXAMPLE.outputs.stateIncomeTax);
+assert.equal(worked.localOccupationalTax, WORKED_EXAMPLE.outputs.localOccupationalTax);
+assert.equal(worked.totalTax, WORKED_EXAMPLE.outputs.totalTax);
 
 console.log('alabama-tax calculation.test.ts: all assertions passed');

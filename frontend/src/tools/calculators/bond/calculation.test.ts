@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { validateBondInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const screenshot = {
   faceValue: 100,
@@ -189,6 +190,13 @@ assert.equal(formatBondUsd(screenshotPrice), '97.3270');
   });
   assert.equal(v.isValid, false);
   assert.ok(v.errors.timeToMaturityYears);
+}
+
+{
+  const worked = calculateBond(WORKED_EXAMPLE.inputs);
+  assert.ok(worked);
+  assert.ok(Math.abs(worked.price - WORKED_EXAMPLE.outputs.price) < 1e-6);
+  assert.equal(worked.formattedPrice, WORKED_EXAMPLE.outputs.formattedPrice);
 }
 
 console.log('bond calculation.test ok');

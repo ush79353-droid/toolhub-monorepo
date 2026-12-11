@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { evaluateDroneFlight } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('battery math', () => {
   it('usable capacity 5 Ah × 80% = 4 Ah', () => {
@@ -104,3 +105,20 @@ describe('evaluateDroneFlight', () => {
     assert.equal(result, null);
   });
 });
+
+{
+  const r = generateDroneFlightResult(WORKED_EXAMPLE.inputs);
+  assert.equal(r.ampDrawSource, WORKED_EXAMPLE.outputs.ampDrawSource);
+  assert.equal(r.usableCapacityAh, WORKED_EXAMPLE.outputs.usableCapacityAh);
+  assert.equal(r.batteryEnergyWh, WORKED_EXAMPLE.outputs.batteryEnergyWh);
+  assert.ok(
+    Math.abs((r.averageAmpDrawA ?? 0) - WORKED_EXAMPLE.outputs.averageAmpDrawA) < 1e-6,
+  );
+  assert.ok(
+    Math.abs((r.estimatedFlightMin ?? 0) - WORKED_EXAMPLE.outputs.estimatedFlightMin) < 1e-6,
+  );
+  assert.equal(r.displayUsableAh, WORKED_EXAMPLE.outputs.displayUsableAh);
+  assert.equal(r.displayAmpDraw, WORKED_EXAMPLE.outputs.displayAmpDraw);
+  assert.equal(r.displayFlightMin, WORKED_EXAMPLE.outputs.displayFlightMin);
+  assert.equal(r.displayEnergyWh, WORKED_EXAMPLE.outputs.displayEnergyWh);
+}

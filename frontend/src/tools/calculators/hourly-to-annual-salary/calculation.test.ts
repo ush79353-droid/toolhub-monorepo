@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { calculateHourlyToAnnual } from './calculation';
 import { createDefaultInput } from './types';
 import { validateHourlyToAnnualSalaryInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const r = calculateHourlyToAnnual({
@@ -135,6 +136,16 @@ assert.equal(
   });
   assert.equal(negWage.isValid, false);
   assert.ok(negWage.errors.hourlyWage);
+}
+
+{
+  const example = calculateHourlyToAnnual(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example.weekly, WORKED_EXAMPLE.outputs.weekly);
+  assert.equal(example.annual, WORKED_EXAMPLE.outputs.annual);
+  assert.ok(Math.abs(example.monthly - WORKED_EXAMPLE.outputs.monthly) < 1e-6);
+  assert.equal(example.daily, WORKED_EXAMPLE.outputs.daily);
+  assert.equal(example.hourly, WORKED_EXAMPLE.outputs.hourly);
 }
 
 console.log('hourly-to-annual-salary calculation.test.ts: all assertions passed');

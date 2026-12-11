@@ -17,6 +17,7 @@ import {
   createExampleFiveLiters,
 } from './types';
 import { validateGasOilInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Gas Oil Ratio Calculator engine', () => {
   it('1 L · 50:1 → 20 mL oil', () => {
@@ -152,5 +153,13 @@ describe('Gas Oil Ratio Calculator engine', () => {
   it('unit convert L ↔ mL', () => {
     assert.equal(toMilliliters(5, 'L'), 5000);
     assert.equal(fromMilliliters(5000, 'L'), 5);
+  });
+
+  it('worked example matches engine', () => {
+    const oilMl = calculateOilRequired(
+      WORKED_EXAMPLE.inputs.gasMl,
+      WORKED_EXAMPLE.inputs.ratio,
+    );
+    assert.equal(oilMl, WORKED_EXAMPLE.outputs.oilMl);
   });
 });

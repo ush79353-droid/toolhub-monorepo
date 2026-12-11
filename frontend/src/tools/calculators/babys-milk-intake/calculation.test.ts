@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { RATE_BY_BAND, calculateBabysMilkIntake } from './calculation';
 import { createDefaultInput } from './types';
 import { validateBabysMilkIntakeInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // 600 mL / 8 feeds → 75 mL
 {
@@ -40,6 +41,17 @@ import { validateBabysMilkIntakeInput } from './validation';
   assert.ok(v.result);
   assert.equal(v.result!.dailyMl, 600);
   assert.equal(v.result!.perFeedMl, null);
+}
+
+{
+  const example = calculateBabysMilkIntake(
+    { ...createDefaultInput(), ageBand: WORKED_EXAMPLE.inputs.ageBand },
+    WORKED_EXAMPLE.inputs.weightKg,
+    WORKED_EXAMPLE.inputs.feedings,
+  );
+  assert.equal(example.dailyMl, WORKED_EXAMPLE.outputs.dailyMl);
+  assert.equal(example.perFeedMl, WORKED_EXAMPLE.outputs.perFeedMl);
+  assert.equal(example.rateMlPerKg, WORKED_EXAMPLE.outputs.rateMlPerKg);
 }
 
 console.log('babys-milk-intake calculation.test.ts: ok');

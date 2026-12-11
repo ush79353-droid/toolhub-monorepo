@@ -9,6 +9,7 @@ import {
   calculateAcosh,
   calculateAcoth,
   calculateAcsch,
+  calculateAllHyperbolicFunctions,
   calculateAsinh,
   calculateAsech,
   calculateAtanh,
@@ -21,6 +22,7 @@ import {
   formatNum,
   parseNumber,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const approx = (a: number, b: number, tol = 1e-6) =>
   assert.ok(Math.abs(a - b) < tol, `${a} ≉ ${b}`);
@@ -97,5 +99,25 @@ describe('hyperbolic-functions', () => {
 
   it('formats precision', () => {
     assert.equal(formatNum(1.1752011936, 6), '1.175201');
+  });
+
+  it('locks WORKED_EXAMPLE to the engine', () => {
+    const rows = calculateAllHyperbolicFunctions(
+      WORKED_EXAMPLE.inputs.x,
+      WORKED_EXAMPLE.inputs.precision,
+    );
+    const byKey = Object.fromEntries(rows.map((r) => [r.key, r]));
+    assert.ok(Math.abs(byKey.sinh.value! - WORKED_EXAMPLE.outputs.sinh) < 1e-6);
+    assert.equal(byKey.sinh.formatted, WORKED_EXAMPLE.outputs.sinhFormatted);
+    assert.ok(Math.abs(byKey.cosh.value! - WORKED_EXAMPLE.outputs.cosh) < 1e-6);
+    assert.equal(byKey.cosh.formatted, WORKED_EXAMPLE.outputs.coshFormatted);
+    assert.ok(Math.abs(byKey.tanh.value! - WORKED_EXAMPLE.outputs.tanh) < 1e-6);
+    assert.equal(byKey.tanh.formatted, WORKED_EXAMPLE.outputs.tanhFormatted);
+    assert.ok(Math.abs(byKey.coth.value! - WORKED_EXAMPLE.outputs.coth) < 1e-6);
+    assert.equal(byKey.coth.formatted, WORKED_EXAMPLE.outputs.cothFormatted);
+    assert.ok(Math.abs(byKey.sech.value! - WORKED_EXAMPLE.outputs.sech) < 1e-6);
+    assert.equal(byKey.sech.formatted, WORKED_EXAMPLE.outputs.sechFormatted);
+    assert.ok(Math.abs(byKey.csch.value! - WORKED_EXAMPLE.outputs.csch) < 1e-6);
+    assert.equal(byKey.csch.formatted, WORKED_EXAMPLE.outputs.cschFormatted);
   });
 });

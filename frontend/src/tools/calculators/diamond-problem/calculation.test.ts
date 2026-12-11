@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluateDiamondProblem } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const r = solveTwoFactors(13, 4);
@@ -117,6 +118,27 @@ import { evaluateDiamondProblem } from './validation';
   const e = evaluateDiamondProblem(createDefaultInput());
   assert.ok(e.result);
   assert.equal(e.result!.noRealSolution, false);
+}
+
+{
+  const outcome = solveTwoFactors(
+    WORKED_EXAMPLE.inputs.factorA,
+    WORKED_EXAMPLE.inputs.factorB,
+  );
+  assert.ok(outcome.ok);
+  if (outcome.ok) {
+    const worked = outcome.result;
+    assert.equal(worked.mode, WORKED_EXAMPLE.outputs.mode);
+    assert.equal(worked.factorA, WORKED_EXAMPLE.outputs.factorA);
+    assert.equal(worked.factorB, WORKED_EXAMPLE.outputs.factorB);
+    assert.equal(worked.product, WORKED_EXAMPLE.outputs.product);
+    assert.equal(worked.sum, WORKED_EXAMPLE.outputs.sum);
+    assert.equal(worked.formattedA, WORKED_EXAMPLE.outputs.formattedA);
+    assert.equal(worked.formattedB, WORKED_EXAMPLE.outputs.formattedB);
+    assert.equal(worked.formattedProduct, WORKED_EXAMPLE.outputs.formattedProduct);
+    assert.equal(worked.formattedSum, WORKED_EXAMPLE.outputs.formattedSum);
+    assert.equal(worked.explanation, WORKED_EXAMPLE.outputs.explanation);
+  }
 }
 
 console.log('diamond-problem calculation.test.ts: all assertions passed');

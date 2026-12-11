@@ -8,6 +8,7 @@ import {
   suggestRegimen,
   volumeMlFromDoseMg,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -95,5 +96,27 @@ const fromReq = calculateAmoxicillinPediatricDosage({
 });
 assert(fromReq.doseMg === 200, 'clinician 20 mg/kg → 200 mg');
 assert(approx(fromReq.doseMl ?? NaN, 200 / 40), '200 mg at 200/5 → 5 mL');
+
+{
+  const example = calculateAmoxicillinPediatricDosage({
+    ageMonths: WORKED_EXAMPLE.inputs.ageMonths,
+    weightKg: WORKED_EXAMPLE.inputs.weightKg,
+    strength: WORKED_EXAMPLE.inputs.strength,
+    indication: WORKED_EXAMPLE.inputs.indication,
+    route: WORKED_EXAMPLE.inputs.route,
+    clinicianRequirement: WORKED_EXAMPLE.inputs.clinicianRequirement,
+    clinicianDoseMg: WORKED_EXAMPLE.inputs.clinicianDoseMg,
+    mode: WORKED_EXAMPLE.inputs.mode,
+    doseUnit: WORKED_EXAMPLE.inputs.doseUnit,
+  });
+  assert(example.requirementMgPerKg === WORKED_EXAMPLE.outputs.requirementMgPerKg, 'we req');
+  assert(example.doseMg === WORKED_EXAMPLE.outputs.doseMg, 'we doseMg');
+  assert(example.doseMl === WORKED_EXAMPLE.outputs.doseMl, 'we doseMl');
+  assert(example.cappedToMax === WORKED_EXAMPLE.outputs.cappedToMax, 'we capped');
+  assert(example.maxDoseMg === WORKED_EXAMPLE.outputs.maxDoseMg, 'we max');
+  assert(example.dosesPerDay === WORKED_EXAMPLE.outputs.dosesPerDay, 'we doses/day');
+  assert(example.formattedDoseMg === WORKED_EXAMPLE.outputs.formattedDoseMg, 'we fmt mg');
+  assert(example.formattedDoseMl === WORKED_EXAMPLE.outputs.formattedDoseMl, 'we fmt ml');
+}
 
 console.log('amoxicillin-pediatric-dosage calculation.test.ts: ok');

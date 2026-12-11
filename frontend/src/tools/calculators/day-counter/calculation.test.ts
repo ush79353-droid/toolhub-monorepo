@@ -14,6 +14,7 @@ import {
   DEFAULT_WORKING_DAYS,
 } from './types';
 import { evaluateDayCounter } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('day-counter', () => {
   it('validates calendar dates', () => {
@@ -204,5 +205,32 @@ describe('day-counter', () => {
     const ok = evaluateDayCounter(createEmptyInput('2027-01-01'));
     assert.ok(ok.result);
     assert.equal(ok.result!.totalDays, 0);
+  });
+
+  it('worked example matches engine', () => {
+    const worked = getDayCounterResult(
+      WORKED_EXAMPLE.inputs.fromIso,
+      WORKED_EXAMPLE.inputs.toIso,
+      WORKED_EXAMPLE.inputs.includeEndDate,
+      WORKED_EXAMPLE.inputs.unit,
+      WORKED_EXAMPLE.inputs.workingDays,
+      WORKED_EXAMPLE.inputs.excludeWeekends,
+      WORKED_EXAMPLE.inputs.excludeHolidays,
+      WORKED_EXAMPLE.inputs.holidays,
+      WORKED_EXAMPLE.inputs.customExcludedDates
+    );
+    assert.equal(worked.totalDays, WORKED_EXAMPLE.outputs.totalDays);
+    assert.equal(worked.completedWeeks, WORKED_EXAMPLE.outputs.completedWeeks);
+    assert.equal(worked.remainingDays, WORKED_EXAMPLE.outputs.remainingDays);
+    assert.equal(
+      worked.workingDaysCount,
+      WORKED_EXAMPLE.outputs.workingDaysCount
+    );
+    assert.equal(worked.weekendDays, WORKED_EXAMPLE.outputs.weekendDays);
+    assert.equal(worked.resultValue, WORKED_EXAMPLE.outputs.resultValue);
+    assert.equal(worked.resultLabel, WORKED_EXAMPLE.outputs.resultLabel);
+    assert.equal(worked.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+    assert.equal(worked.fromDateLabel, WORKED_EXAMPLE.outputs.fromDateLabel);
+    assert.equal(worked.toDateLabel, WORKED_EXAMPLE.outputs.toDateLabel);
   });
 });

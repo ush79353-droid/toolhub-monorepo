@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { validateCdInput } from './validation';
 import { createDefaultInput, createExampleInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number, expected: number, eps = 0.02) {
   assert.ok(
@@ -258,6 +259,30 @@ function nearly(actual: number, expected: number, eps = 0.02) {
   });
   const maturity = balanceAtYears(principal, nominal, n, years);
   nearly(schedule[schedule.length - 1]!.endingBalance, Math.round(maturity * 100) / 100);
+}
+
+{
+  const result = calculateCd(WORKED_EXAMPLE.inputs);
+  assert.ok(result);
+  assert.equal(result.grossFinalBalance, WORKED_EXAMPLE.outputs.grossFinalBalance);
+  assert.equal(result.grossInterest, WORKED_EXAMPLE.outputs.grossInterest);
+  assert.equal(result.estimatedTax, WORKED_EXAMPLE.outputs.estimatedTax);
+  assert.equal(result.afterTaxBalance, WORKED_EXAMPLE.outputs.afterTaxBalance);
+  assert.equal(result.durationLabel, WORKED_EXAMPLE.outputs.durationLabel);
+  assert.ok(
+    Math.abs(result.effectiveApyPercent - WORKED_EXAMPLE.outputs.effectiveApyPercent) < 1e-6,
+  );
+  assert.equal(result.annualSchedule.length, WORKED_EXAMPLE.outputs.annualSchedule.length);
+  assert.equal(result.monthlySchedule.length, WORKED_EXAMPLE.outputs.monthlyScheduleLength);
+  for (let i = 0; i < WORKED_EXAMPLE.outputs.annualSchedule.length; i += 1) {
+    const actual = result.annualSchedule[i]!;
+    const expected = WORKED_EXAMPLE.outputs.annualSchedule[i]!;
+    assert.equal(actual.period, expected.period);
+    assert.equal(actual.label, expected.label);
+    assert.equal(actual.deposit, expected.deposit);
+    assert.ok(Math.abs(actual.interest - expected.interest) < 1e-6);
+    assert.ok(Math.abs(actual.endingBalance - expected.endingBalance) < 1e-6);
+  }
 }
 
 console.log('cd/calculation.test.ts: all assertions passed');

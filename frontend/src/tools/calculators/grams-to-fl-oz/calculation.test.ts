@@ -18,6 +18,7 @@ import {
   WATER_DENSITY_G_PER_ML,
 } from './types';
 import { parseOptionalNumber, validateGramsToFlOz } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 6): void {
   const eps = 10 ** -digits;
@@ -166,5 +167,16 @@ assert.ok(
     volumeUnit: 'usFlOz',
   }).isValid,
 );
+
+{
+  const example = calculateGramsToFlOz(WORKED_EXAMPLE.inputs);
+  assert.equal(example.substanceName, WORKED_EXAMPLE.outputs.substanceName);
+  assert.equal(example.densityGPerMl, WORKED_EXAMPLE.outputs.densityGPerMl);
+  assert.equal(example.mass, WORKED_EXAMPLE.outputs.mass);
+  assert.equal(example.massG, WORKED_EXAMPLE.outputs.massG);
+  assert.ok(Math.abs(example.volume - WORKED_EXAMPLE.outputs.volume) < 1e-6);
+  assert.equal(example.volumeMl, WORKED_EXAMPLE.outputs.volumeMl);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('grams-to-fl-oz calculation.test.ts: ok');

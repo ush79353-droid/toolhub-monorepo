@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { createEmptyInput, STYLE_META } from './types';
 import { evaluateCursiveFont } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(STYLE_META.length, 20);
 
@@ -123,5 +124,10 @@ assert.equal(transformText('1', 'script'), '1'); // script has no digits
   assert.ok(errors.text);
   assert.equal(result?.truncatedRejected, true);
 }
+
+assert.equal(
+  transformText(WORKED_EXAMPLE.inputs.text, WORKED_EXAMPLE.inputs.styleId),
+  WORKED_EXAMPLE.outputs.value,
+);
 
 console.log('cursive-font calculation.test.ts: ok');

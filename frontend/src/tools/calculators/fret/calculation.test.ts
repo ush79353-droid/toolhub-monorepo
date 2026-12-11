@@ -2,12 +2,14 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
   buildFretRows,
+  calculateFrets,
   convertLength,
   distanceFromNut,
   fretSpacing,
   remainingLength,
   toMillimeters,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function near(actual: number, expected: number, eps = 0.005) {
   assert.ok(
@@ -72,5 +74,32 @@ describe('Fret Calculator engine', () => {
     near(convertLength(25.5, 'in', 'mm'), 647.7, 0.01);
     near(convertLength(647.7, 'mm', 'in'), 25.5, 0.001);
     near(convertLength(64.77, 'cm', 'in'), 25.5, 0.001);
+  });
+
+  it('matches WORKED_EXAMPLE literals', () => {
+    const r = calculateFrets(
+      {
+        scaleLength: WORKED_EXAMPLE.inputs.scaleLengthText,
+        unit: WORKED_EXAMPLE.inputs.unit,
+        fretCount: WORKED_EXAMPLE.inputs.fretCount,
+      },
+      WORKED_EXAMPLE.inputs.scaleLength,
+    );
+    assert.equal(r.scaleLength, WORKED_EXAMPLE.outputs.scaleLength);
+    assert.ok(
+      Math.abs(r.scaleLengthMm - WORKED_EXAMPLE.outputs.scaleLengthMm) < 1e-6,
+    );
+    assert.equal(r.unitLabel, WORKED_EXAMPLE.outputs.unitLabel);
+    assert.equal(r.fretCount, WORKED_EXAMPLE.outputs.fretCount);
+    assert.ok(
+      Math.abs(r.frets[0]!.fromNut - WORKED_EXAMPLE.outputs.fret1FromNut) < 1e-6,
+    );
+    assert.equal(r.frets[0]!.fromNutLabel, WORKED_EXAMPLE.outputs.fret1FromNutLabel);
+    assert.equal(r.frets[11]!.fromNut, WORKED_EXAMPLE.outputs.fret12FromNut);
+    assert.equal(
+      r.frets[11]!.fromNutLabel,
+      WORKED_EXAMPLE.outputs.fret12FromNutLabel,
+    );
+    assert.equal(r.summaryText, WORKED_EXAMPLE.outputs.summaryText);
   });
 });

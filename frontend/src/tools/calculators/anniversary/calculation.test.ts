@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateAnniversary } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('anniversary', () => {
   it('one / five / ten year observances', () => {
@@ -108,3 +109,39 @@ describe('anniversary', () => {
     assert.ok(blank.errors.anniversaryDate);
   });
 });
+
+{
+  const worked = calculateAnniversary(
+    WORKED_EXAMPLE.inputs.anniversaryIso,
+    WORKED_EXAMPLE.inputs.asOfIso,
+    WORKED_EXAMPLE.inputs.anniversaryType,
+    WORKED_EXAMPLE.inputs.isWeddingDate,
+  );
+  assert.equal(worked.yearsCompleted, WORKED_EXAMPLE.outputs.yearsCompleted);
+  assert.equal(worked.monthsCompleted, WORKED_EXAMPLE.outputs.monthsCompleted);
+  assert.equal(worked.daysCompleted, WORKED_EXAMPLE.outputs.daysCompleted);
+  assert.equal(
+    worked.currentAnniversaryNumber,
+    WORKED_EXAMPLE.outputs.currentAnniversaryNumber,
+  );
+  assert.equal(
+    worked.isTodayAnniversary,
+    WORKED_EXAMPLE.outputs.isTodayAnniversary,
+  );
+  assert.equal(
+    worked.nextAnniversaryNumber,
+    WORKED_EXAMPLE.outputs.nextAnniversaryNumber,
+  );
+  assert.equal(
+    worked.daysUntilNextAnniversary,
+    WORKED_EXAMPLE.outputs.daysUntilNextAnniversary,
+  );
+  assert.equal(worked.statusMessage, WORKED_EXAMPLE.outputs.statusMessage);
+  assert.equal(
+    worked.traditionalGiftNext,
+    WORKED_EXAMPLE.outputs.traditionalGiftNext,
+  );
+  assert.equal(worked.modernGiftNext, WORKED_EXAMPLE.outputs.modernGiftNext);
+}
+
+console.log('anniversary/calculation.test.ts: ok');

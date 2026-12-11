@@ -70,4 +70,25 @@ import { validateGmroiDraft, withAutoAverage } from './validation';
   assert.equal(v.result!.gmroi, 1.5);
 }
 
+import { WORKED_EXAMPLE } from './worked-example';
+
+{
+  const worked = buildGmroiResult({
+    startingInventory: WORKED_EXAMPLE.inputs.startingInventory,
+    finalInventory: WORKED_EXAMPLE.inputs.finalInventory,
+    averageInventory: WORKED_EXAMPLE.inputs.averageInventory,
+    grossProfit: WORKED_EXAMPLE.inputs.grossProfit,
+    currency: WORKED_EXAMPLE.inputs.currency,
+  });
+  assert.ok(worked);
+  assert.ok(Math.abs(worked!.gmroi - WORKED_EXAMPLE.outputs.gmroi) < 1e-6);
+  assert.equal(worked!.gmroiPercent, WORKED_EXAMPLE.outputs.gmroiPercent);
+  assert.equal(worked!.averageDisplay, WORKED_EXAMPLE.outputs.averageDisplay);
+  assert.equal(worked!.gmroiDisplay, WORKED_EXAMPLE.outputs.gmroiDisplay);
+  assert.equal(
+    worked!.gmroiPercentDisplay,
+    WORKED_EXAMPLE.outputs.gmroiPercentDisplay,
+  );
+}
+
 console.log('gmroi calculation.test.ts: ok');

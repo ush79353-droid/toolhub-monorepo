@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { evaluateCrt } from './validation';
 import { createDefaultInput, makeRow } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function sys(
   pairs: [bigint | number, bigint | number][],
@@ -112,3 +113,20 @@ describe('evaluateCrt', () => {
     assert.ok(e.errors.form || e.errors.rows);
   });
 });
+
+{
+  const result = buildCrtResult(
+    WORKED_EXAMPLE.inputs.congruences.map((c) => ({
+      a: BigInt(c.a),
+      m: BigInt(c.m),
+    })),
+  );
+  assert.equal(result.method, WORKED_EXAMPLE.outputs.method);
+  assert.equal(result.compatible, WORKED_EXAMPLE.outputs.compatible);
+  assert.equal(result.solution, WORKED_EXAMPLE.outputs.solution);
+  assert.equal(result.modulus, WORKED_EXAMPLE.outputs.modulus);
+  assert.equal(result.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
+  assert.equal(result.generalSolution, WORKED_EXAMPLE.outputs.generalSolution);
+  assert.equal(result.pairwiseCoprime, WORKED_EXAMPLE.outputs.pairwiseCoprime);
+  assert.equal(result.congruenceCount, WORKED_EXAMPLE.outputs.congruenceCount);
+}

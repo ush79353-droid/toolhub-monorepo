@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateDaysUntilJune, nextJuneFirst } from './calculation';
 import { evaluateDaysUntilJune } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('days-until-june calculation', () => {
   it('table fixtures', () => {
@@ -51,5 +52,17 @@ describe('days-until-june calculation', () => {
     assert.ok(empty.errors.fromDate);
     const ok = evaluateDaysUntilJune({ fromDate: '2023-03-01' });
     assert.equal(ok.result?.totalDays, 92);
+  });
+
+  it('worked example matches engine', () => {
+    const worked = calculateDaysUntilJune(WORKED_EXAMPLE.inputs.fromIso);
+    assert.equal(worked.totalDays, WORKED_EXAMPLE.outputs.totalDays);
+    assert.equal(worked.targetDateIso, WORKED_EXAMPLE.outputs.targetDateIso);
+    assert.equal(worked.targetYear, WORKED_EXAMPLE.outputs.targetYear);
+    assert.equal(worked.isToday, WORKED_EXAMPLE.outputs.isToday);
+    assert.equal(worked.usesNextYear, WORKED_EXAMPLE.outputs.usesNextYear);
+    assert.equal(worked.fromLabel, WORKED_EXAMPLE.outputs.fromLabel);
+    assert.equal(worked.targetLabel, WORKED_EXAMPLE.outputs.targetLabel);
+    assert.equal(worked.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
   });
 });

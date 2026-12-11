@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateDividendYieldInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(paymentsPerYearForFrequency(''), null);
 assert.equal(paymentsPerYearForFrequency('annually'), 1);
@@ -148,6 +149,16 @@ assert.equal(
   // 280 PKR → 1 USD share; annual 1 USD → yield 100%; annual display 280 PKR
   assert.equal(fx.result.dividendYieldPercent, 100);
   assert.equal(fx.result.annualDividends, 280);
+}
+
+{
+  const result = calculateDividendYield(WORKED_EXAMPLE.inputs);
+  assert.ok(result);
+  assert.equal(result.annualDividends, WORKED_EXAMPLE.outputs.annualDividends);
+  assert.equal(
+    result.dividendYieldPercent,
+    WORKED_EXAMPLE.outputs.dividendYieldPercent
+  );
 }
 
 console.log('dividend-yield calculation.test.ts: all assertions passed');

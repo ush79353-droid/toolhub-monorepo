@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import { calculateEnterpriseValue, formatEvMoney } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateEnterpriseValueInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null | undefined, expected: number, eps = 1e-9) {
   assert.ok(actual != null, `expected ~${expected}, got ${actual}`);
@@ -138,3 +139,13 @@ describe('validateEnterpriseValueInput', () => {
     assert.equal(formatEvMoney(585000000, 'USD'), '585,000,000.00');
   });
 });
+
+// Worked example lock (SEO) — top-level so plain `npx tsx` verifies it
+{
+  const r = calculateEnterpriseValue({ ...WORKED_EXAMPLE.inputs })!;
+  assert.equal(r.enterpriseValue, WORKED_EXAMPLE.outputs.enterpriseValue);
+  assert.equal(r.totalClaims, WORKED_EXAMPLE.outputs.totalClaims);
+  assert.equal(r.netDebt, WORKED_EXAMPLE.outputs.netDebt);
+}
+
+console.log('enterprise-value calculation.test.ts: ok');

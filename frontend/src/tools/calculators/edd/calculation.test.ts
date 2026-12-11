@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { validateEddInput } from './validation';
 import { createExampleInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -95,4 +96,51 @@ assert(dueDateFromUltrasound('2026-01-01', 10, 7) == null, 'days 7 invalid');
 // Leap day path: LMP 2024-02-29 + 280
 assert(dueDateFromLmp('2024-02-29', 28) === '2024-12-05', 'leap LMP');
 
+{
+  const r = calculateEdd({
+    currentDate: WORKED_EXAMPLE.inputs.currentDate,
+    lmpDate: WORKED_EXAMPLE.inputs.lmpDate,
+    cycleDays: WORKED_EXAMPLE.inputs.cycleDays,
+    ultrasoundDate: WORKED_EXAMPLE.inputs.ultrasoundDate,
+    ultrasoundWeeks: WORKED_EXAMPLE.inputs.ultrasoundWeeks,
+    ultrasoundDays: WORKED_EXAMPLE.inputs.ultrasoundDays,
+  });
+  assert(r.lmpEddIso === WORKED_EXAMPLE.outputs.lmpEddIso, 'worked lmpEdd');
+  assert(
+    r.ultrasoundEddIso === WORKED_EXAMPLE.outputs.ultrasoundEddIso,
+    'worked usEdd'
+  );
+  assert(r.lmpAge != null, 'worked lmpAge');
+  assert(r.lmpAge.totalDays === WORKED_EXAMPLE.outputs.lmpAge.totalDays, 'lmp totalDays');
+  assert(r.lmpAge.weeks === WORKED_EXAMPLE.outputs.lmpAge.weeks, 'lmp weeks');
+  assert(r.lmpAge.days === WORKED_EXAMPLE.outputs.lmpAge.days, 'lmp days');
+  assert(r.lmpAge.label === WORKED_EXAMPLE.outputs.lmpAge.label, 'lmp label');
+  assert(r.ultrasoundAge != null, 'worked usAge');
+  assert(
+    r.ultrasoundAge.totalDays === WORKED_EXAMPLE.outputs.ultrasoundAge.totalDays,
+    'us totalDays'
+  );
+  assert(
+    r.ultrasoundAge.weeks === WORKED_EXAMPLE.outputs.ultrasoundAge.weeks,
+    'us weeks'
+  );
+  assert(
+    r.ultrasoundAge.days === WORKED_EXAMPLE.outputs.ultrasoundAge.days,
+    'us days'
+  );
+  assert(
+    r.ultrasoundAge.label === WORKED_EXAMPLE.outputs.ultrasoundAge.label,
+    'us label'
+  );
+  assert(
+    r.differenceDays === WORKED_EXAMPLE.outputs.differenceDays,
+    'worked diffDays'
+  );
+  assert(
+    r.differenceLabel === WORKED_EXAMPLE.outputs.differenceLabel,
+    'worked diffLabel'
+  );
+}
+
 console.log('edd calculation.test.ts: ok');
+

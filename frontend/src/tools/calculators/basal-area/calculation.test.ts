@@ -5,6 +5,7 @@ import {
   basalAreaM2FromDbhCm,
   calculateBasalArea,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('basal-area', () => {
   it('DBH 40 cm → BA = π*(0.2)² ≈ 0.1256637 m²', () => {
@@ -22,3 +23,13 @@ describe('basal-area', () => {
     assert.ok(Math.abs(r.totalM2 - 5 * r.perTreeM2) < 1e-6);
   });
 });
+
+{
+  const example = calculateBasalArea({
+    dbhCm: WORKED_EXAMPLE.inputs.dbhCm,
+    treeCount: WORKED_EXAMPLE.inputs.treeCount,
+  });
+  assert.ok(Math.abs(example.perTreeM2 - WORKED_EXAMPLE.outputs.perTreeM2) < 1e-6);
+  assert.ok(Math.abs(example.totalM2 - WORKED_EXAMPLE.outputs.totalM2) < 1e-6);
+  assert.equal(example.treeCount, WORKED_EXAMPLE.outputs.treeCount);
+}

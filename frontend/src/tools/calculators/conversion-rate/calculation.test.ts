@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateConversionRate, formatResultSummary } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(
   formatResultSummary('Conversion Rate Calculator', { mode: 'ads', totalConversions: 0, totalClicksOrVisits: 0 }, null),
@@ -36,4 +37,12 @@ assert.equal(
   null
 );
 
+{
+  const result = calculateConversionRate({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(result);
+  assert.equal(result.conversionRatePercent, WORKED_EXAMPLE.outputs.conversionRatePercent);
+  assert.equal(result.rateDisplay, WORKED_EXAMPLE.outputs.rateDisplay);
+}
+
 console.log('conversion-rate calculation.test.ts: ok');
+

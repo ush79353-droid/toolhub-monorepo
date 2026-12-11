@@ -6,6 +6,7 @@ import {
   shareResultText,
 } from './calculation';
 import { parseCentsInput, parseDollarsInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(formatDollarsDisplay(0n), '0.00');
 assert.equal(formatDollarsDisplay(1n), '0.01');
@@ -53,6 +54,13 @@ assert.equal(parseDollarsInput('-4.75').cents, -475n);
   assert.match(share, /Cents: 250/);
   assert.match(share, /Dollars: \$2\.50/);
   assert.match(share, /Dollars = Cents ÷ 100/);
+}
+
+{
+  const cents = BigInt(WORKED_EXAMPLE.inputs.cents);
+  assert.equal(formatCentsDisplay(cents), WORKED_EXAMPLE.outputs.centsDisplay);
+  assert.equal(formatDollarsDisplay(cents), WORKED_EXAMPLE.outputs.dollarsDisplay);
+  assert.equal(formatDollarsCurrency(cents), WORKED_EXAMPLE.outputs.dollarsCurrency);
 }
 
 console.log('cents-to-dollars calculation.test.ts: ok');

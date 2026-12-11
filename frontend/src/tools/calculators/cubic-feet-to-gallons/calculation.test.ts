@@ -11,6 +11,7 @@ import {
   US_GALLON_IN_CUBIC_METERS,
 } from './types';
 import { validateCuFtToGal } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -65,5 +66,17 @@ assert.ok(
 assert.ok(
   !validateCuFtToGal({ source: 'cubicFeet', value: null, gallonUnit: 'us' }).isValid,
 );
+
+{
+  const result = calculateCuFtToGal({
+    source: WORKED_EXAMPLE.inputs.source,
+    value: WORKED_EXAMPLE.inputs.value,
+    gallonUnit: WORKED_EXAMPLE.inputs.gallonUnit,
+  });
+  assert.equal(result.cubicFeet, WORKED_EXAMPLE.outputs.cubicFeet);
+  assert.ok(Math.abs(result.gallons - WORKED_EXAMPLE.outputs.gallons) < 1e-6);
+  assert.equal(result.gallonUnit, WORKED_EXAMPLE.outputs.gallonUnit);
+  assert.equal(result.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('cubic-feet-to-gallons calculation.test.ts: ok');

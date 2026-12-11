@@ -5,9 +5,11 @@ import {
   convertBandwidthToBitsPerSecond,
   convertBitsToOutputUnit,
   convertRTTToSeconds,
+  generateBdpResult,
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateBdp } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('BDP formulas (SI decimal)', () => {
   it('100 Mbit/s × 50 ms → 5 Mbit', () => {
@@ -74,3 +76,19 @@ describe('validation defaults', () => {
     assert.equal(result?.bdpBits, 5e6);
   });
 });
+
+{
+  const bps = convertBandwidthToBitsPerSecond(
+    WORKED_EXAMPLE.inputs.bandwidth,
+    WORKED_EXAMPLE.inputs.bandwidthUnit,
+  );
+  const s = convertRTTToSeconds(
+    WORKED_EXAMPLE.inputs.rtt,
+    WORKED_EXAMPLE.inputs.rttUnit,
+  );
+  const example = generateBdpResult(bps, s, WORKED_EXAMPLE.inputs.bdpUnit);
+  assert.equal(example.bdpBits, WORKED_EXAMPLE.outputs.bdpBits);
+  assert.equal(example.displayValue, WORKED_EXAMPLE.outputs.displayValue);
+  assert.equal(example.displayUnit, WORKED_EXAMPLE.outputs.displayUnit);
+  assert.equal(example.equivalentBytes, WORKED_EXAMPLE.outputs.equivalentBytes);
+}

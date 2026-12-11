@@ -14,6 +14,7 @@ import {
   DEFAULT_CUBIC_FEET_INPUT,
 } from './types';
 import { validateCubicFeet, validateMissingDimension } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-9): void {
   assert.ok(Math.abs(actual - expected) < eps, `expected ${expected}, got ${actual}`);
@@ -182,6 +183,19 @@ assert.equal(CUBIC_FEET_PER_CUBIC_YARD, 27);
     resultUnit: 'ft',
   });
   assert.equal(zeroDiv.isValid, false);
+}
+
+{
+  const result = calculateCubicFeet({
+    length: WORKED_EXAMPLE.inputs.length,
+    width: WORKED_EXAMPLE.inputs.width,
+    height: WORKED_EXAMPLE.inputs.height,
+    lengthUnit: WORKED_EXAMPLE.inputs.lengthUnit,
+    widthUnit: WORKED_EXAMPLE.inputs.widthUnit,
+    heightUnit: WORKED_EXAMPLE.inputs.heightUnit,
+  });
+  assert.equal(result.cubicFeet, WORKED_EXAMPLE.outputs.cubicFeet);
+  assert.ok(Math.abs(result.cubicMeters - WORKED_EXAMPLE.outputs.cubicMeters) < 1e-6);
 }
 
 console.log('cubic-feet calculation.test.ts: ok');

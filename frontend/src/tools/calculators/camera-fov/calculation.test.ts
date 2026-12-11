@@ -6,6 +6,7 @@
 import assert from 'node:assert/strict';
 import {
   angleOfViewDegrees,
+  buildCameraFovResult,
   cropFactor,
   fieldOfView,
   mmToUnit,
@@ -16,6 +17,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluateCameraFov, validateCameraFovInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-6) {
   assert.ok(
@@ -134,6 +136,19 @@ function approx(actual: number, expected: number, eps = 1e-6) {
   const { result } = evaluateCameraFov(input);
   assert.ok(result);
   approx(result!.requiredFocalMm!, 50, 1e-3);
+}
+
+{
+  const r = buildCameraFovResult(WORKED_EXAMPLE.inputs);
+  assert.ok(Math.abs(r.sensorDiagonalMm - WORKED_EXAMPLE.outputs.sensorDiagonalMm) < 1e-6);
+  assert.ok(Math.abs(r.aovHDeg - WORKED_EXAMPLE.outputs.aovHDeg) < 1e-6);
+  assert.ok(Math.abs(r.aovVDeg - WORKED_EXAMPLE.outputs.aovVDeg) < 1e-6);
+  assert.ok(Math.abs(r.aovDDeg - WORKED_EXAMPLE.outputs.aovDDeg) < 1e-6);
+  assert.equal(r.fovHMm, WORKED_EXAMPLE.outputs.fovHMm);
+  assert.equal(r.fovVMm, WORKED_EXAMPLE.outputs.fovVMm);
+  assert.ok(Math.abs((r.fovDMm ?? 0) - WORKED_EXAMPLE.outputs.fovDMm) < 1e-6);
+  assert.ok(Math.abs(r.cropFactor - WORKED_EXAMPLE.outputs.cropFactor) < 1e-6);
+  assert.equal(r.summaryText, WORKED_EXAMPLE.outputs.summaryText);
 }
 
 console.log('camera-fov calculation.test.ts: ok');

@@ -7,6 +7,7 @@ import {
   solvePaymentCountFromPayment,
   termToMonths,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Screenshot defaults: 32,000 · 6 yrs · 8.5% vs 5 yrs · 4.5%
 {
@@ -100,5 +101,51 @@ assert.equal(termToMonths(6, 'yrs'), 72);
 assert.equal(termToMonths(18, 'mos'), 18);
 assert.equal(formatTermLabel(72), '6 yrs');
 assert.equal(formatTermLabel(5), '5 mos');
+
+{
+  const example = calculateCarRefinance({
+    balance: WORKED_EXAMPLE.inputs.balance,
+    currentRatePercent: WORKED_EXAMPLE.inputs.currentRatePercent,
+    currentPaymentCount: WORKED_EXAMPLE.inputs.currentPaymentCount,
+    newRatePercent: WORKED_EXAMPLE.inputs.newRatePercent,
+    newPaymentCount: WORKED_EXAMPLE.inputs.newPaymentCount,
+    cashInOut: WORKED_EXAMPLE.inputs.cashInOut,
+    fees: WORKED_EXAMPLE.inputs.fees,
+    financeFees: WORKED_EXAMPLE.inputs.financeFees,
+  });
+  assert.ok(example);
+  assert.ok(
+    Math.abs(
+      example.current.monthlyPayment -
+        WORKED_EXAMPLE.outputs.currentMonthlyPayment,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.neu.monthlyPayment - WORKED_EXAMPLE.outputs.newMonthlyPayment,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.current.totalInterest -
+        WORKED_EXAMPLE.outputs.currentTotalInterest,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.neu.totalInterest - WORKED_EXAMPLE.outputs.newTotalInterest,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.totalInterestDiff - WORKED_EXAMPLE.outputs.totalInterestDiff,
+    ) < 1e-6,
+  );
+  assert.equal(
+    example.current.termLabel,
+    WORKED_EXAMPLE.outputs.currentTermLabel,
+  );
+  assert.equal(example.neu.termLabel, WORKED_EXAMPLE.outputs.newTermLabel);
+}
 
 console.log('car-refinance calculation.test.ts: all assertions passed');

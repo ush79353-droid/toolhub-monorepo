@@ -2,12 +2,14 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
   btuToWatts,
+  calculateAcRoomSize,
   calculateRecommendedBtu,
   classifyCheck,
   energyStarBaseBtu,
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateAcRoomSizeInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('ENERGY STAR chart', () => {
   it('covers published rows', () => {
@@ -69,3 +71,9 @@ describe('validation', () => {
     assert.equal(v.result!.recommendedWatts, 1_758);
   });
 });
+
+const worked = calculateAcRoomSize(WORKED_EXAMPLE.inputs);
+assert.equal(worked.recommendedBtuPerHour, WORKED_EXAMPLE.outputs.recommendedBtuPerHour);
+assert.equal(worked.recommendedWatts, WORKED_EXAMPLE.outputs.recommendedWatts);
+assert.equal(worked.formattedBtu, WORKED_EXAMPLE.outputs.formattedBtu);
+assert.equal(worked.formattedWatts, WORKED_EXAMPLE.outputs.formattedWatts);

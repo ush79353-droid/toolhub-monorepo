@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateEffectiveInterestRate, roundRate4 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Example: 12% monthly → periodic 1%, EIR ≈ 12.6825%
 {
@@ -44,5 +45,21 @@ assert.equal(
 );
 
 assert.equal(roundRate4(12.682503013), 12.6825);
+
+{
+  const r = calculateEffectiveInterestRate({
+    annualInterestRatePercent: WORKED_EXAMPLE.inputs.annualInterestRatePercent,
+    compounding: WORKED_EXAMPLE.inputs.compounding,
+  });
+  assert.ok(r);
+  assert.equal(r.periodsPerYear, WORKED_EXAMPLE.outputs.periodsPerYear);
+  assert.equal(r.periodicRatePercent, WORKED_EXAMPLE.outputs.periodicRatePercent);
+  assert.equal(r.eirPercent, WORKED_EXAMPLE.outputs.eirPercent);
+  assert.equal(
+    r.formattedPeriodicRate,
+    WORKED_EXAMPLE.outputs.formattedPeriodicRate,
+  );
+  assert.equal(r.formattedEir, WORKED_EXAMPLE.outputs.formattedEir);
+}
 
 console.log('effective-interest-rate/calculation.test.ts: ok');

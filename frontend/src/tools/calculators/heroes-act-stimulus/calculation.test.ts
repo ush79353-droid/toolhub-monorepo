@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateHeroesStimulusPayment } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Single, full payment at threshold
 {
@@ -71,6 +72,21 @@ import { calculateHeroesStimulusPayment } from './calculation';
     agi: 160_500,
   });
   assert.equal(r?.paymentUsd, 0);
+}
+
+{
+  const example = calculateHeroesStimulusPayment({
+    filingStatus: WORKED_EXAMPLE.inputs.filingStatus,
+    dependents: WORKED_EXAMPLE.inputs.dependents,
+    agi: WORKED_EXAMPLE.inputs.agi,
+  });
+  assert.ok(example);
+  assert.equal(example!.paymentUsd, WORKED_EXAMPLE.outputs.paymentUsd);
+  assert.equal(example!.baseAmount, WORKED_EXAMPLE.outputs.baseAmount);
+  assert.equal(example!.dependentAmount, WORKED_EXAMPLE.outputs.dependentAmount);
+  assert.equal(example!.eligibleDependents, WORKED_EXAMPLE.outputs.eligibleDependents);
+  assert.equal(example!.phaseoutReduction, WORKED_EXAMPLE.outputs.phaseoutReduction);
+  assert.equal(example!.phaseoutThreshold, WORKED_EXAMPLE.outputs.phaseoutThreshold);
 }
 
 console.log('heroes-act-stimulus/calculation.test.ts: ok');

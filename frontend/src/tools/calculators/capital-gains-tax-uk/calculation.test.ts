@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { validateCapitalGainsTaxUkInput } from './validation';
 import { createExampleInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, tol = 0.005) {
   assert.ok(
@@ -136,5 +137,27 @@ function approx(actual: number, expected: number, tol = 0.005) {
 
 assert.equal(roundGbp(10.005), 10.01);
 assert.equal(formatGbp(1728), '1,728.00');
+
+{
+  const example = calculateUkCapitalGainsTax({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.ok(
+    Math.abs(example.chargeableGains - WORKED_EXAMPLE.outputs.chargeableGains) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.capitalGainsTax - WORKED_EXAMPLE.outputs.capitalGainsTax,
+    ) < 1e-6,
+  );
+  assert.equal(
+    example.formattedCapitalGainsTax,
+    WORKED_EXAMPLE.outputs.formattedCapitalGainsTax,
+  );
+  assert.equal(
+    example.formattedChargeableGains,
+    WORKED_EXAMPLE.outputs.formattedChargeableGains,
+  );
+}
 
 console.log('capital-gains-tax-uk calculation.test.ts: ok');

@@ -15,6 +15,7 @@ import {
   SQUARE_METERS_PER_HECTARE,
 } from './types';
 import { validateAresToHectares } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(SQUARE_METERS_PER_ARE, 100);
 assert.equal(SQUARE_METERS_PER_HECTARE, 10_000);
@@ -98,6 +99,15 @@ assert.equal(formatArea(2.5), '2.5');
   const neg = validateAresToHectares({ source: 'ares', ares: -1, hectares: null });
   assert.equal(neg.isValid, false);
   assert.match(neg.errors.ares ?? '', /negative/i);
+}
+
+{
+  const example = calculateAresToHectares(WORKED_EXAMPLE.inputs);
+  assert.equal(example.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(example.ares, WORKED_EXAMPLE.outputs.ares);
+  assert.ok(Math.abs(example.hectares - WORKED_EXAMPLE.outputs.hectares) < 1e-6);
+  assert.equal(example.squareMeters, WORKED_EXAMPLE.outputs.squareMeters);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
 }
 
 console.log('ares-to-hectares calculation.test.ts: ok');

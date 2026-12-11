@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createExampleInput, type CltvInput } from './types';
 import { validateCltvInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(patch: Partial<CltvInput> = {}): CltvInput {
   return { ...createExampleInput(), ...patch };
@@ -125,3 +126,39 @@ describe('cltv calculator', () => {
     assert.equal(calculateRevenueCLTV(250, 3), 750);
   });
 });
+
+{
+  const result = calculateCltvFromInput({
+    ...createExampleInput(),
+    ...WORKED_EXAMPLE.inputs,
+  });
+  assert.ok(result);
+  assert.equal(
+    result.averagePurchaseValue,
+    WORKED_EXAMPLE.outputs.averagePurchaseValue,
+  );
+  assert.equal(
+    result.annualPurchaseFrequency,
+    WORKED_EXAMPLE.outputs.annualPurchaseFrequency,
+  );
+  assert.equal(
+    result.averageCustomerValue,
+    WORKED_EXAMPLE.outputs.averageCustomerValue,
+  );
+  assert.equal(
+    result.averageCustomerLifespan,
+    WORKED_EXAMPLE.outputs.averageCustomerLifespan,
+  );
+  assert.equal(result.revenueCLTV, WORKED_EXAMPLE.outputs.revenueCLTV);
+  assert.equal(result.formattedApv, WORKED_EXAMPLE.outputs.formattedApv);
+  assert.equal(result.formattedApf, WORKED_EXAMPLE.outputs.formattedApf);
+  assert.equal(result.formattedAcv, WORKED_EXAMPLE.outputs.formattedAcv);
+  assert.equal(
+    result.formattedLifespan,
+    WORKED_EXAMPLE.outputs.formattedLifespan,
+  );
+  assert.equal(
+    result.formattedRevenueCltv,
+    WORKED_EXAMPLE.outputs.formattedRevenueCltv,
+  );
+}

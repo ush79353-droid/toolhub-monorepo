@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateDownloadTime } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('download time formulas (SI)', () => {
   it('1 GB @ 100 Mbps → 80 s', () => {
@@ -93,5 +94,25 @@ describe('validation defaults', () => {
     const { result, errors } = evaluateDownloadTime(createEmptyInput());
     assert.equal(Object.keys(errors).length, 0);
     assert.equal(result?.timeSeconds, 80);
+  });
+});
+
+describe('worked example', () => {
+  it('locks WORKED_EXAMPLE to engine output', () => {
+    const timeSeconds = calculateDownloadTime(
+      convertFileSizeToBytes(
+        WORKED_EXAMPLE.inputs.fileSize,
+        WORKED_EXAMPLE.inputs.fileSizeUnit
+      ),
+      convertSpeedToBitsPerSecond(
+        WORKED_EXAMPLE.inputs.speed,
+        WORKED_EXAMPLE.inputs.speedUnit
+      )
+    );
+    assert.equal(timeSeconds, WORKED_EXAMPLE.outputs.timeSeconds);
+    assert.equal(
+      formatDownloadDuration(timeSeconds),
+      WORKED_EXAMPLE.outputs.displayTime
+    );
   });
 });

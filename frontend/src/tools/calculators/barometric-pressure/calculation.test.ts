@@ -19,6 +19,7 @@ import {
   PRESSURE_TO_PASCALS,
 } from './types';
 import { pressureValueState } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-9): void {
   assert.ok(
@@ -77,5 +78,18 @@ assert.equal(pressureValueState(null), 'blank');
 assert.equal(pressureValueState(0), 'ok');
 assert.equal(pressureValueState(-1), 'ok');
 assert.equal(formatPressure(0), '0');
+
+{
+  const example = buildResult(
+    WORKED_EXAMPLE.inputs.pascals,
+    [...WORKED_EXAMPLE.inputs.units],
+    WORKED_EXAMPLE.inputs.sourceField,
+  );
+  assert.equal(example.values[0], WORKED_EXAMPLE.outputs.atm);
+  assert.equal(example.values[1], WORKED_EXAMPLE.outputs.bar);
+  assert.equal(example.values[2], WORKED_EXAMPLE.outputs.Pa);
+  assert.ok(Math.abs(example.values[3]! - WORKED_EXAMPLE.outputs.psi) < 1e-6);
+  assert.equal(formatPressure(example.values[3]!), WORKED_EXAMPLE.outputs.psiDisplay);
+}
 
 console.log('barometric-pressure calculation.test.ts: ok');

@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { validateBradenInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Braden Scale scoring', () => {
   it('maximum low-risk fixture → 23 average', () => {
@@ -89,3 +90,13 @@ describe('Braden validation', () => {
     assert.equal(v.errors.form, undefined);
   });
 });
+
+// WORKED_EXAMPLE lock
+{
+  const r = calculateBraden({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(r);
+  assert.equal(r.total, WORKED_EXAMPLE.outputs.total);
+  assert.equal(r.band, WORKED_EXAMPLE.outputs.band);
+  assert.equal(r.bandLabel, WORKED_EXAMPLE.outputs.bandLabel);
+  assert.equal(r.interpretationSentence, WORKED_EXAMPLE.outputs.interpretationSentence);
+}

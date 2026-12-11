@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { fromMgDl, MGDL_PER_MMOLL, toMgDl } from './calculation';
 import { validateBloodSugarInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(MGDL_PER_MMOLL, 18.018);
 const mg = toMgDl(5.55, 'mmol/L');
@@ -40,5 +41,13 @@ const neg = validateBloodSugarInput({
   driver: 'glucose',
 });
 assert.equal(neg.isValid, false);
+
+{
+  const worked = toMgDl(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.unit,
+  );
+  assert.ok(Math.abs(worked - WORKED_EXAMPLE.outputs.mgDl) < 1e-6);
+}
 
 console.log('blood-sugar-converter calculation.test.ts: ok');

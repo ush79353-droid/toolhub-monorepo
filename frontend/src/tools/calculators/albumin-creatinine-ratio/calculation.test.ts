@@ -1,6 +1,7 @@
 /**
  * Run: cd frontend && npx tsx src/tools/calculators/albumin-creatinine-ratio/calculation.test.ts
  */
+import nodeAssert from 'node:assert/strict';
 import {
   acrMgPerG,
   calculateAlbuminCreatinineRatio,
@@ -9,6 +10,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateAlbuminCreatinineRatioInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -82,6 +84,14 @@ function assert(cond: unknown, msg: string): asserts cond {
     creatinineUnit: 'mg_dl',
   });
   assert(v.errors.creatinineText != null, 'creatinine zero');
+}
+
+{
+  const worked = calculateAlbuminCreatinineRatio(WORKED_EXAMPLE.inputs);
+  nodeAssert.equal(worked.albuminMgDl, WORKED_EXAMPLE.outputs.albuminMgDl);
+  nodeAssert.equal(worked.creatinineMgDl, WORKED_EXAMPLE.outputs.creatinineMgDl);
+  nodeAssert.ok(Math.abs(worked.acrMgPerG - WORKED_EXAMPLE.outputs.acrMgPerG) < 1e-6);
+  nodeAssert.equal(worked.category, WORKED_EXAMPLE.outputs.category);
 }
 
 console.log('albumin-creatinine-ratio calculation.test.ts: ok');

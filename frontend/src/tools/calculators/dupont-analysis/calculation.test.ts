@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateDupontInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null | undefined, expected: number, eps = 1e-9) {
   assert.ok(actual != null, `expected ~${expected}, got ${actual}`);
@@ -162,3 +163,19 @@ describe('validateDupontInput', () => {
     assert.match(v.result!.warningMessage!, /negative/i);
   });
 });
+
+{
+  const r = calculateDupontAnalysis(WORKED_EXAMPLE.inputs)!;
+  assert.ok(Math.abs(r.netProfitMargin - WORKED_EXAMPLE.outputs.netProfitMargin) < 1e-6);
+  assert.ok(Math.abs(r.totalAssetTurnover - WORKED_EXAMPLE.outputs.totalAssetTurnover) < 1e-6);
+  assert.ok(Math.abs(r.financialLeverage - WORKED_EXAMPLE.outputs.financialLeverage) < 1e-6);
+  assert.ok(Math.abs(r.returnOnEquity - WORKED_EXAMPLE.outputs.returnOnEquity) < 1e-6);
+  assert.ok(Math.abs(r.directRoe - WORKED_EXAMPLE.outputs.directRoe) < 1e-6);
+  assert.equal(r.negativeEquity, WORKED_EXAMPLE.outputs.negativeEquity);
+  assert.equal(formatDupontPercent(r.netProfitMargin), WORKED_EXAMPLE.outputs.npmDisplay);
+  assert.equal(formatDupontRatio(r.totalAssetTurnover), WORKED_EXAMPLE.outputs.tatDisplay);
+  assert.equal(formatDupontRatio(r.financialLeverage), WORKED_EXAMPLE.outputs.flDisplay);
+  assert.equal(formatDupontPercent(r.returnOnEquity), WORKED_EXAMPLE.outputs.roeDisplay);
+}
+
+console.log('dupont-analysis calculation.test.ts: ok');

@@ -7,6 +7,7 @@ import {
   verifyEgyptian,
 } from './calculation';
 import { evaluateEgyptianFractions } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function expectUnits(num: bigint, den: bigint, units: bigint[], integer = 0n) {
   const g = greedyEgyptian(num, den);
@@ -72,3 +73,23 @@ describe('zero and evaluate', () => {
     assert.equal(r.expansionLabel, '4/5 = 1/2 + 1/4 + 1/20');
   });
 });
+
+{
+  const r = buildEgyptianResult(
+    BigInt(WORKED_EXAMPLE.inputs.numerator),
+    BigInt(WORKED_EXAMPLE.inputs.denominator),
+  );
+  assert.ok(!('error' in r));
+  if (!('error' in r)) {
+    assert.equal(r.originalLabel, WORKED_EXAMPLE.outputs.originalLabel);
+    assert.equal(r.simplifiedLabel, WORKED_EXAMPLE.outputs.simplifiedLabel);
+    assert.deepEqual(
+      r.unitDenominators,
+      WORKED_EXAMPLE.outputs.unitDenominators,
+    );
+    assert.equal(r.expansionLabel, WORKED_EXAMPLE.outputs.expansionLabel);
+    assert.equal(r.termCount, WORKED_EXAMPLE.outputs.termCount);
+    assert.equal(r.verified, WORKED_EXAMPLE.outputs.verified);
+    assert.equal(r.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
+  }
+}

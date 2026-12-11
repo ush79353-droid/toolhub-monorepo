@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateCostOfEquityDividend } from './calculation';
 import { createDefaultInput } from './types';
 import { validateCostOfEquityInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const example = calculateCostOfEquityDividend({
@@ -119,6 +120,19 @@ import { validateCostOfEquityInput } from './validation';
   const blank = validateCostOfEquityInput(createDefaultInput());
   assert.equal(blank.isValid, false);
   assert.equal(blank.result, null);
+}
+
+{
+  const example = calculateCostOfEquityDividend({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(
+    example.costOfEquityPercent,
+    WORKED_EXAMPLE.outputs.costOfEquityPercent
+  );
+  assert.equal(
+    example.formattedCostOfEquity,
+    WORKED_EXAMPLE.outputs.formattedCostOfEquity
+  );
 }
 
 console.log('cost-of-equity calculation.test.ts: ok');

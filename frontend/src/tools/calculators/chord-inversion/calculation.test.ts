@@ -126,3 +126,20 @@ describe('Notation and options', () => {
     assert.equal(result?.slashNotation, 'C');
   });
 });
+
+import { WORKED_EXAMPLE } from './worked-example';
+
+{
+  const r = calculateInversion({
+    root: WORKED_EXAMPLE.inputs.root as RootNoteId,
+    chordType: WORKED_EXAMPLE.inputs.chordType as ChordTypeId,
+    inversionIndex: WORKED_EXAMPLE.inputs.inversionIndex,
+  });
+  assert.equal(r.chordName, WORKED_EXAMPLE.outputs.chordName);
+  assert.equal(r.originalJoined, WORKED_EXAMPLE.outputs.originalJoined);
+  assert.equal(r.invertedJoined, WORKED_EXAMPLE.outputs.invertedJoined);
+  assert.equal(r.bassNote, WORKED_EXAMPLE.outputs.bassNote);
+  assert.equal(r.slashNotation, WORKED_EXAMPLE.outputs.slashNotation);
+  assert.equal(r.figuredBass, WORKED_EXAMPLE.outputs.figuredBass);
+  assert.equal(r.inversionLabel, WORKED_EXAMPLE.outputs.inversionLabel);
+}

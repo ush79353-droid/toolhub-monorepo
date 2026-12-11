@@ -21,6 +21,7 @@ import {
   evaluateDecimalToPercent,
   evaluatePercentToDecimal,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Decimal → percent
 assert.equal(decimalToPercentage(0.5), 50);
@@ -98,6 +99,16 @@ assert.equal(parseNumber(''), null);
   const r = buildDecimalToPercentResult({ decimal: 0.0001, precision: 6 });
   assert.ok(r);
   assert.equal(r!.formattedPercentage, '0.010000');
+}
+
+{
+  const r = buildDecimalToPercentResult(WORKED_EXAMPLE.inputs);
+  assert.ok(r);
+  assert.equal(r!.decimal, WORKED_EXAMPLE.outputs.decimal);
+  assert.equal(r!.formattedDecimal, WORKED_EXAMPLE.outputs.formattedDecimal);
+  assert.equal(r!.percentage, WORKED_EXAMPLE.outputs.percentage);
+  assert.equal(r!.formattedPercentage, WORKED_EXAMPLE.outputs.formattedPercentage);
+  assert.equal(r!.explanation, WORKED_EXAMPLE.outputs.explanation);
 }
 
 console.log('decimal-to-percent calculation.test.ts: all assertions passed');

@@ -14,6 +14,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateClayShrinkage } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Example 1 — 20 cm @ 12%
 assert.equal(roundN(finalFromOriginal(20, 12), 6), 17.6);
@@ -185,5 +186,33 @@ assert.equal(roundN(finalFromOriginal(100, 99), 6), 1);
 
 // formatLength
 assert.equal(formatLength(17.6, 'cm', 1), '17.6 cm');
+
+{
+  const example = calculateClayShrinkage({
+    mode: WORKED_EXAMPLE.inputs.mode,
+    lengthCm: WORKED_EXAMPLE.inputs.lengthCm,
+    heightCm: WORKED_EXAMPLE.inputs.heightCm,
+    widthCm: WORKED_EXAMPLE.inputs.widthCm,
+    shrinkagePct: WORKED_EXAMPLE.inputs.shrinkagePct,
+    unit: WORKED_EXAMPLE.inputs.unit,
+    clayPreset: WORKED_EXAMPLE.inputs.clayPreset,
+    stagesApplied: WORKED_EXAMPLE.inputs.stagesApplied,
+    combinedFromStages: WORKED_EXAMPLE.inputs.combinedFromStages,
+    testTile: WORKED_EXAMPLE.inputs.testTile,
+  });
+  assert.equal(example.final.length, WORKED_EXAMPLE.outputs.final.length);
+  assert.equal(example.final.height, WORKED_EXAMPLE.outputs.final.height);
+  assert.ok(
+    Math.abs(example.final.width - WORKED_EXAMPLE.outputs.final.width) < 1e-6,
+  );
+  assert.equal(example.originalVolumeCm3, WORKED_EXAMPLE.outputs.originalVolumeCm3);
+  assert.equal(example.finalVolumeCm3, WORKED_EXAMPLE.outputs.finalVolumeCm3);
+  assert.equal(example.volumeReductionCm3, WORKED_EXAMPLE.outputs.volumeReductionCm3);
+  assert.ok(
+    Math.abs(
+      example.volumetricShrinkagePct - WORKED_EXAMPLE.outputs.volumetricShrinkagePct,
+    ) < 1e-6,
+  );
+}
 
 console.log('clay-shrinkage calculation.test.ts: ok');

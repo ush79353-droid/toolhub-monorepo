@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createExampleInput, type ForwardRateInput } from './types';
 import { validateForwardRateInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(patch: Partial<ForwardRateInput> = {}): ForwardRateInput {
   return { ...createExampleInput(), ...patch };
@@ -82,5 +83,42 @@ describe('forward rate validation', () => {
     const v = validateForwardRateInput(createExampleInput());
     assert.equal(v.isValid, true);
     assert.ok(v.result);
+  });
+
+  it('worked example matches engine', () => {
+    const example = calculateForwardRate({
+      n1: WORKED_EXAMPLE.inputs.n1,
+      n1Unit: WORKED_EXAMPLE.inputs.n1Unit,
+      s1Percent: WORKED_EXAMPLE.inputs.s1Percent,
+      n2: WORKED_EXAMPLE.inputs.n2,
+      n2Unit: WORKED_EXAMPLE.inputs.n2Unit,
+      s2Percent: WORKED_EXAMPLE.inputs.s2Percent,
+      section1Open: true,
+      section2Open: true,
+      resultsOpen: true,
+    });
+    assert.ok(example);
+    assert.equal(example.n1Years, WORKED_EXAMPLE.outputs.n1Years);
+    assert.equal(example.n2Years, WORKED_EXAMPLE.outputs.n2Years);
+    assert.ok(
+      Math.abs(example.s1Decimal - WORKED_EXAMPLE.outputs.s1Decimal) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(example.s2Decimal - WORKED_EXAMPLE.outputs.s2Decimal) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(
+        example.forwardRateDecimal - WORKED_EXAMPLE.outputs.forwardRateDecimal,
+      ) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(
+        example.forwardRatePercent - WORKED_EXAMPLE.outputs.forwardRatePercent,
+      ) < 1e-6,
+    );
+    assert.equal(
+      example.formattedForwardRate,
+      WORKED_EXAMPLE.outputs.formattedForwardRate,
+    );
   });
 });

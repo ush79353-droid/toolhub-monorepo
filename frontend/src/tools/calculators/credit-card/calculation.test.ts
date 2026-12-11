@@ -3,6 +3,7 @@ import {
   calculateCreditCardPayoff,
   monthInterest,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Screenshot: 2,000 @ 18% APR, fixed 100, monthly compounding → 2y 0m, paid ≈ 2395.65, interest ≈ 395.65
 const screenshot = calculateCreditCardPayoff({
@@ -96,5 +97,20 @@ assert.ok(Math.abs(minMode.firstPayment - 60) < 1e-9); // 3% of 2000
 
 // Monthly interest helper
 assert.ok(Math.abs(monthInterest(2000, 0.18, 'monthly') - 30) < 1e-12);
+
+{
+  const res = calculateCreditCardPayoff({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(res);
+  assert.equal(res.months, WORKED_EXAMPLE.outputs.months);
+  assert.equal(res.years, WORKED_EXAMPLE.outputs.years);
+  assert.equal(res.remainingMonths, WORKED_EXAMPLE.outputs.remainingMonths);
+  assert.ok(Math.abs(res.totalPaid - WORKED_EXAMPLE.outputs.totalPaid) < 1e-6);
+  assert.ok(Math.abs(res.totalInterest - WORKED_EXAMPLE.outputs.totalInterest) < 1e-6);
+  assert.equal(res.firstPayment, WORKED_EXAMPLE.outputs.firstPayment);
+  assert.equal(res.formattedFirstPayment, WORKED_EXAMPLE.outputs.formattedFirstPayment);
+  assert.equal(res.formattedTotalPaid, WORKED_EXAMPLE.outputs.formattedTotalPaid);
+  assert.equal(res.formattedTotalInterest, WORKED_EXAMPLE.outputs.formattedTotalInterest);
+  assert.equal(res.neverPaysOff, WORKED_EXAMPLE.outputs.neverPaysOff);
+}
 
 console.log('credit-card calculation.test.ts: all assertions passed');

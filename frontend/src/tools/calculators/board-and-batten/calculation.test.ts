@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateBoardAndBattenInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Omni board-and-batten fixture', () => {
   it('3 m × 5 m · board 5 cm · spacing 8 cm → 24 / 23', () => {
@@ -65,5 +66,20 @@ describe('validation', () => {
       validateBoardAndBattenInput(createDefaultInput()).result,
       null,
     );
+  });
+});
+
+describe('worked example lock', () => {
+  it('matches WORKED_EXAMPLE literals', () => {
+    const worked = calculateBoardAndBatten({ ...WORKED_EXAMPLE.inputs });
+    assert.equal(worked.boards, WORKED_EXAMPLE.outputs.boards);
+    assert.equal(worked.battens, WORKED_EXAMPLE.outputs.battens);
+    assert.equal(worked.boardMaterialM, WORKED_EXAMPLE.outputs.boardMaterialM);
+    assert.equal(worked.battenMaterialM, WORKED_EXAMPLE.outputs.battenMaterialM);
+    assert.equal(worked.furringRows, WORKED_EXAMPLE.outputs.furringRows);
+    assert.equal(worked.furringMaterialM, WORKED_EXAMPLE.outputs.furringMaterialM);
+    assert.equal(worked.trimMaterialM, WORKED_EXAMPLE.outputs.trimMaterialM);
+    assert.equal(worked.wallAreaM2, WORKED_EXAMPLE.outputs.wallAreaM2);
+    assert.equal(worked.netAreaM2, WORKED_EXAMPLE.outputs.netAreaM2);
   });
 });

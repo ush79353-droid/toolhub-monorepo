@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateFifoCogs, calculateFifoInventory, formatResultSummary } from './calculation';
 import { createDefaultInput } from './types';
 import { validateFifoInventory } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Reference: 100@50 + 100@60, sell 150 @ 80 → rev 12000, COGS 8000, profit 4000, margin 33.33
 {
@@ -98,6 +99,24 @@ import { validateFifoInventory } from './validation';
   assert.equal(summary.split('\n')[0], 'FIFO Inventory Calculator | Omega Calculators');
   assert.ok(summary.includes('Revenues: PKR'));
   assert.ok(summary.includes('FIFO COGS: PKR'));
+}
+
+{
+  const example = calculateFifoInventory({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example.revenue, WORKED_EXAMPLE.outputs.revenue);
+  assert.equal(example.fifoCogs, WORKED_EXAMPLE.outputs.fifoCogs);
+  assert.equal(example.grossProfit, WORKED_EXAMPLE.outputs.grossProfit);
+  assert.ok(example.grossMarginPercent != null);
+  assert.ok(
+    Math.abs(
+      example.grossMarginPercent - WORKED_EXAMPLE.outputs.grossMarginPercent,
+    ) < 1e-6,
+  );
+  assert.equal(example.revenueDisplay, WORKED_EXAMPLE.outputs.revenueDisplay);
+  assert.equal(example.cogsDisplay, WORKED_EXAMPLE.outputs.cogsDisplay);
+  assert.equal(example.profitDisplay, WORKED_EXAMPLE.outputs.profitDisplay);
+  assert.equal(example.marginDisplay, WORKED_EXAMPLE.outputs.marginDisplay);
 }
 
 console.log('fifo-inventory calculation.test.ts: ok');

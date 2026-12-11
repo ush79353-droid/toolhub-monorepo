@@ -6,6 +6,7 @@ import {
   shareResultText,
 } from './calculation';
 import { parseAbvPercent, parseNonNegativeNumber } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-9): void {
   assert.ok(
@@ -161,5 +162,19 @@ assert.equal(parseAbvPercent('5').value, 5);
 }
 
 assert.equal(formatKcal(1250), '1,250');
+
+{
+  const example = calculateCalories(WORKED_EXAMPLE.inputs);
+  assert.equal(example.carbsKcal, WORKED_EXAMPLE.outputs.carbsKcal);
+  assert.equal(example.proteinKcal, WORKED_EXAMPLE.outputs.proteinKcal);
+  assert.equal(example.fatKcal, WORKED_EXAMPLE.outputs.fatKcal);
+  assert.equal(example.alcoholKcal, WORKED_EXAMPLE.outputs.alcoholKcal);
+  assert.equal(example.alcoholGramsUsed, WORKED_EXAMPLE.outputs.alcoholGramsUsed);
+  assert.equal(example.totalKcal, WORKED_EXAMPLE.outputs.totalKcal);
+  assert.equal(example.carbsPct, WORKED_EXAMPLE.outputs.carbsPct);
+  assert.equal(example.proteinPct, WORKED_EXAMPLE.outputs.proteinPct);
+  assert.equal(example.fatPct, WORKED_EXAMPLE.outputs.fatPct);
+  assert.equal(example.alcoholPct, WORKED_EXAMPLE.outputs.alcoholPct);
+}
 
 console.log('grams-to-calories calculation.test.ts: ok');

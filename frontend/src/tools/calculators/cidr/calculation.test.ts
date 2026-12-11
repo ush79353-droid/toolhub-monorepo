@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { evaluateCidr } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function octets(ip: string): number[] {
   return ip.split('.').map(Number);
@@ -165,3 +166,19 @@ describe('validation', () => {
     assert.ok(errors.form);
   });
 });
+
+{
+  const example = generateNetworkResults(
+    [...WORKED_EXAMPLE.inputs.octets],
+    WORKED_EXAMPLE.inputs.prefix,
+  );
+  assert.equal(example.cidrNotation, WORKED_EXAMPLE.outputs.cidrNotation);
+  assert.equal(example.networkAddress, WORKED_EXAMPLE.outputs.networkAddress);
+  assert.equal(example.broadcastAddress, WORKED_EXAMPLE.outputs.broadcastAddress);
+  assert.equal(example.subnetMask, WORKED_EXAMPLE.outputs.subnetMask);
+  assert.equal(example.wildcardMask, WORKED_EXAMPLE.outputs.wildcardMask);
+  assert.equal(example.firstUsable, WORKED_EXAMPLE.outputs.firstUsable);
+  assert.equal(example.lastUsable, WORKED_EXAMPLE.outputs.lastUsable);
+  assert.equal(example.totalAddresses, WORKED_EXAMPLE.outputs.totalAddresses);
+  assert.equal(example.usableHosts, WORKED_EXAMPLE.outputs.usableHosts);
+}

@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createEmptyInput, defaultDay } from './types';
 import { evaluateHours } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('hours-calculator', () => {
   it('adds hours and crosses midnight', () => {
@@ -87,5 +88,16 @@ describe('hours-calculator', () => {
     });
     assert.equal(bad.result, null);
     assert.ok(bad.errors.betweenStart);
+  });
+
+  it('worked example matches engine', () => {
+    const example = addHoursToTime(
+      WORKED_EXAMPLE.inputs.startHhMm,
+      WORKED_EXAMPLE.inputs.hours,
+      WORKED_EXAMPLE.inputs.minutes
+    );
+    assert.equal(example.clock, WORKED_EXAMPLE.outputs.clock);
+    assert.equal(example.daysAhead, WORKED_EXAMPLE.outputs.daysAhead);
+    assert.equal(example.endMinutes, WORKED_EXAMPLE.outputs.endMinutes);
   });
 });

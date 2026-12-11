@@ -6,6 +6,7 @@
 import assert from 'node:assert/strict';
 import {
   apertureStops,
+  buildExposureResult,
   combinedDeltaEv,
   ev100,
   evAtIso,
@@ -17,6 +18,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluateExposure, validateExposureInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-3) {
   assert.ok(
@@ -120,6 +122,33 @@ function approx(actual: number, expected: number, eps = 1e-3) {
   assert.ok(result);
   approx(result!.ev100, Math.log2(2000), 1e-6);
   assert.ok(Number.isFinite(result!.finalAdjustmentEv));
+}
+
+{
+  const example = buildExposureResult({
+    aperture: WORKED_EXAMPLE.inputs.aperture,
+    focalLengthMm: WORKED_EXAMPLE.inputs.focalLengthMm,
+    shutterSeconds: WORKED_EXAMPLE.inputs.shutterSeconds,
+    iso: WORKED_EXAMPLE.inputs.iso,
+    ndOpticalDensity: WORKED_EXAMPLE.inputs.ndOpticalDensity,
+    compensationEv: WORKED_EXAMPLE.inputs.compensationEv,
+  });
+  assert.ok(Math.abs(example.ev100 - WORKED_EXAMPLE.outputs.ev100) < 1e-6);
+  assert.ok(Math.abs(example.evIso - WORKED_EXAMPLE.outputs.evIso) < 1e-6);
+  assert.ok(
+    Math.abs(example.apertureStops - WORKED_EXAMPLE.outputs.apertureStops) < 1e-6,
+  );
+  assert.equal(example.shutterStops, WORKED_EXAMPLE.outputs.shutterStops);
+  assert.equal(example.isoStops, WORKED_EXAMPLE.outputs.isoStops);
+  assert.equal(example.ndStops, WORKED_EXAMPLE.outputs.ndStops);
+  assert.ok(Math.abs(example.deltaEv - WORKED_EXAMPLE.outputs.deltaEv) < 1e-6);
+  assert.ok(
+    Math.abs(
+      example.finalAdjustmentEv - WORKED_EXAMPLE.outputs.finalAdjustmentEv,
+    ) < 1e-6,
+  );
+  assert.equal(example.exposureBias, WORKED_EXAMPLE.outputs.exposureBias);
+  assert.equal(example.summaryText, WORKED_EXAMPLE.outputs.summaryText);
 }
 
 console.log('exposure calculation.test.ts: ok');

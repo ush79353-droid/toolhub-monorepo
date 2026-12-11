@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { DENSITY_TO_BASE } from './types';
 import { kgPerM3FromUnit, parseDensityInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, rel = 1e-12): void {
   const scale = Math.max(1, Math.abs(expected));
@@ -69,6 +70,27 @@ assert.equal(formatDensity(1000), '1,000');
   assert.match(share, /Results:/);
   assert.match(share, /kg\/dm³/);
   assert.match(share, /lb\/cu ft/);
+}
+
+{
+  const result = allFromKgPerM3(WORKED_EXAMPLE.inputs.kgPerM3);
+  assert.equal(
+    result.kilogramPerCubicDecimeter,
+    WORKED_EXAMPLE.outputs.kilogramPerCubicDecimeter
+  );
+  assert.equal(
+    result.kilogramPerCubicMeter,
+    WORKED_EXAMPLE.outputs.kilogramPerCubicMeter
+  );
+  assert.ok(
+    Math.abs(result.poundPerCubicFoot - WORKED_EXAMPLE.outputs.poundPerCubicFoot) < 1e-6
+  );
+  assert.ok(
+    Math.abs(result.poundPerCubicYard - WORKED_EXAMPLE.outputs.poundPerCubicYard) < 1e-6
+  );
+  assert.ok(
+    Math.abs(result.poundPerUSGallon - WORKED_EXAMPLE.outputs.poundPerUSGallon) < 1e-6
+  );
 }
 
 console.log('density calculation.test.ts: ok');

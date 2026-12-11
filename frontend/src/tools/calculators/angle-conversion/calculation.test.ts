@@ -5,6 +5,7 @@ import {
   degreesToRadians,
   degreesToTurns,
   dmsToRadians,
+  formatAngleDisplay,
   formatDmsLine,
   fromRadians,
   radiansToDegrees,
@@ -13,6 +14,7 @@ import {
   toRadians,
 } from './calculation';
 import { parseAngleField, parseDmsComponents } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-10): void {
   assert.ok(
@@ -107,6 +109,12 @@ assert.equal(parseAngleField('90').value, 90);
   assert.match(share, /Turns: 0\.25/);
   assert.match(share, /π radians: 0\.5/);
   assert.match(share, /NATO mils: 1600/);
+}
+
+{
+  const radians = degreesToRadians(WORKED_EXAMPLE.inputs.degrees);
+  assert.ok(Math.abs(radians - WORKED_EXAMPLE.outputs.radians) < 1e-6);
+  assert.equal(formatAngleDisplay(radians), WORKED_EXAMPLE.outputs.display);
 }
 
 console.log('angle-conversion calculation.test.ts: ok');

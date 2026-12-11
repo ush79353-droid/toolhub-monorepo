@@ -94,3 +94,21 @@ describe('chronological-age', () => {
     assert.equal(ok.result!.days, 14);
   });
 });
+
+import { WORKED_EXAMPLE } from './worked-example';
+
+{
+  const r = calculateChronologicalAge(
+    WORKED_EXAMPLE.inputs.dateOfBirth,
+    WORKED_EXAMPLE.inputs.comparisonDate
+  );
+  assert.equal(r.years, WORKED_EXAMPLE.outputs.years);
+  assert.equal(r.months, WORKED_EXAMPLE.outputs.months);
+  assert.equal(r.days, WORKED_EXAMPLE.outputs.days);
+  assert.equal(r.totalDays, WORKED_EXAMPLE.outputs.totalDays);
+  assert.equal(r.totalMonths, WORKED_EXAMPLE.outputs.totalMonths);
+  assert.equal(r.nextBirthdayIso, WORKED_EXAMPLE.outputs.nextBirthdayIso);
+  assert.equal(r.daysUntilBirthday, WORKED_EXAMPLE.outputs.daysUntilBirthday);
+  assert.equal(r.dateOfBirthLabel, WORKED_EXAMPLE.outputs.dateOfBirthLabel);
+  assert.equal(r.comparisonDateLabel, WORKED_EXAMPLE.outputs.comparisonDateLabel);
+}

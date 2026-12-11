@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { calculateHealsStimulusPayment } from './calculation';
+import { calculateHealsStimulusPayment, formatHealsUsd } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Single, full payment at threshold
 {
@@ -74,6 +75,21 @@ import { calculateHealsStimulusPayment } from './calculation';
   });
   assert.equal(r?.paymentUsd, 0);
   assert.equal(r?.ineligibleNoFiling, true);
+}
+
+{
+  const example = calculateHealsStimulusPayment(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example.paymentUsd, WORKED_EXAMPLE.outputs.paymentUsd);
+  assert.equal(example.baseAmount, WORKED_EXAMPLE.outputs.baseAmount);
+  assert.equal(example.dependentAmount, WORKED_EXAMPLE.outputs.dependentAmount);
+  assert.equal(example.phaseoutReduction, WORKED_EXAMPLE.outputs.phaseoutReduction);
+  assert.equal(example.phaseoutThreshold, WORKED_EXAMPLE.outputs.phaseoutThreshold);
+  assert.equal(example.ineligibleNoFiling, WORKED_EXAMPLE.outputs.ineligibleNoFiling);
+  assert.equal(
+    formatHealsUsd(example.paymentUsd),
+    WORKED_EXAMPLE.outputs.displayPayment,
+  );
 }
 
 console.log('heals-act-stimulus/calculation.test.ts: ok');

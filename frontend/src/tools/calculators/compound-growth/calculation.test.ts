@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateCompoundGrowth } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   // No contributions: 1000 at 8% monthly for 20y
@@ -59,6 +60,46 @@ import { calculateCompoundGrowth } from './calculation';
       currency: 'PKR',
     }),
     null
+  );
+}
+
+{
+  const res = calculateCompoundGrowth({
+    initialDeposit: WORKED_EXAMPLE.inputs.initialDeposit,
+    interestRatePercent: WORKED_EXAMPLE.inputs.interestRatePercent,
+    termYears: WORKED_EXAMPLE.inputs.termYears,
+    termMonths: WORKED_EXAMPLE.inputs.termMonths,
+    compoundFrequency: WORKED_EXAMPLE.inputs.compoundFrequency,
+    contributionFrequency: WORKED_EXAMPLE.inputs.contributionFrequency,
+    contributionAmount: WORKED_EXAMPLE.inputs.contributionAmount,
+    contributionTiming: WORKED_EXAMPLE.inputs.contributionTiming,
+    annualContributionGrowthPercent:
+      WORKED_EXAMPLE.inputs.annualContributionGrowthPercent,
+    periodicContributionGrowthPercent:
+      WORKED_EXAMPLE.inputs.periodicContributionGrowthPercent,
+    currency: WORKED_EXAMPLE.inputs.currency,
+  });
+  assert.ok(res);
+  assert.ok(
+    Math.abs(res.finalBalance - WORKED_EXAMPLE.outputs.finalBalance) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      res.totalCompoundedGrowth - WORKED_EXAMPLE.outputs.totalCompoundedGrowth,
+    ) < 1e-6,
+  );
+  assert.equal(res.totalDeposits, WORKED_EXAMPLE.outputs.totalDeposits);
+  assert.equal(
+    res.additionalPrincipal,
+    WORKED_EXAMPLE.outputs.additionalPrincipal,
+  );
+  assert.equal(
+    res.formattedFinalBalance,
+    WORKED_EXAMPLE.outputs.formattedFinalBalance,
+  );
+  assert.equal(
+    res.formattedTotalCompoundedGrowth,
+    WORKED_EXAMPLE.outputs.formattedTotalCompoundedGrowth,
   );
 }
 

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateCostOfOwningADog } from './calculation';
 import { createDefaultInput, defaultsForSize } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateCostOfOwningADog', () => {
   it('medium Omni defaults → independent fixture totals', () => {
@@ -47,5 +48,14 @@ describe('calculateCostOfOwningADog', () => {
         groomingVisits: '2.5',
       }),
     );
+  });
+
+  it('worked example locked outputs', () => {
+    const r = calculateCostOfOwningADog({ ...WORKED_EXAMPLE.inputs });
+    assert.ok(Math.abs(r.medicalTotal - WORKED_EXAMPLE.outputs.medicalTotal) < 1e-6);
+    assert.equal(r.foodTotal, WORKED_EXAMPLE.outputs.foodTotal);
+    assert.equal(r.groomingTotal, WORKED_EXAMPLE.outputs.groomingTotal);
+    assert.equal(r.equipmentTotal, WORKED_EXAMPLE.outputs.equipmentTotal);
+    assert.ok(Math.abs(r.grandTotal - WORKED_EXAMPLE.outputs.grandTotal) < 1e-6);
   });
 });

@@ -5,9 +5,11 @@ import {
   calculateDaysInventoryOutstanding,
   calculateInventoryTurnover,
   formatDays,
+  formatTurnover,
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateDioInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null, expected: number, eps = 1e-9) {
   assert.ok(actual !== null, 'expected a number');
@@ -158,3 +160,31 @@ describe('validateDioInput', () => {
     assert.equal(result, null);
   });
 });
+
+{
+  const avg = calculateAverageInventory(
+    WORKED_EXAMPLE.inputs.startingInventory,
+    WORKED_EXAMPLE.inputs.endingInventory,
+  );
+  assert.ok(avg !== null);
+  assert.equal(avg, WORKED_EXAMPLE.outputs.averageInventory);
+  const dio = calculateDaysInventoryOutstanding(
+    avg,
+    WORKED_EXAMPLE.inputs.costOfGoodsSold,
+    WORKED_EXAMPLE.inputs.accountingPeriodDays,
+  );
+  assert.ok(dio !== null);
+  assert.ok(
+    Math.abs(dio - WORKED_EXAMPLE.outputs.daysInventoryOutstanding) < 1e-6,
+  );
+  assert.equal(formatDays(dio), WORKED_EXAMPLE.outputs.formattedDays);
+  const turnover = calculateInventoryTurnover(
+    WORKED_EXAMPLE.inputs.costOfGoodsSold,
+    avg,
+  );
+  assert.ok(turnover !== null);
+  assert.ok(
+    Math.abs(turnover - WORKED_EXAMPLE.outputs.inventoryTurnover) < 1e-6,
+  );
+  assert.equal(formatTurnover(turnover), WORKED_EXAMPLE.outputs.formattedTurnover);
+}

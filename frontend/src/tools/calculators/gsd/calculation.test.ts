@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateGsd } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('GSD math', () => {
   it('TEST 1 — 100 m · 10 mm · 5000 px · 13 mm → 0.026 m/px', () => {
@@ -130,3 +131,15 @@ describe('generateGsdResult', () => {
     assert.ok(r.breakdownText.includes('130'));
   });
 });
+
+{
+  const example = generateGsdResult(WORKED_EXAMPLE.inputs);
+  assert.ok(Math.abs(example.gsdMPerPx - WORKED_EXAMPLE.outputs.gsdMPerPx) < 1e-6);
+  assert.ok(Math.abs(example.gsdCmPerPx - WORKED_EXAMPLE.outputs.gsdCmPerPx) < 1e-6);
+  assert.ok(Math.abs(example.gsdMmPerPx - WORKED_EXAMPLE.outputs.gsdMmPerPx) < 1e-6);
+  assert.equal(example.coverageWidthM, WORKED_EXAMPLE.outputs.coverageWidthM);
+  assert.equal(example.displayGsdCm, WORKED_EXAMPLE.outputs.displayGsdCm);
+  assert.equal(example.displayGsdM, WORKED_EXAMPLE.outputs.displayGsdM);
+  assert.equal(example.displayGsdMm, WORKED_EXAMPLE.outputs.displayGsdMm);
+  assert.equal(example.displayCoverage, WORKED_EXAMPLE.outputs.displayCoverage);
+}

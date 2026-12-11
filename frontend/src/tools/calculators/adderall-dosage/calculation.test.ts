@@ -8,6 +8,7 @@ import {
   tabletQuantity,
 } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function run() {
   assert.equal(tabletQuantity(10, 5), 2);
@@ -52,6 +53,20 @@ function run() {
   });
   assert.equal(frac.tabletQuantity, 1.5);
   assert.ok(frac.fractionalTabletNote);
+
+  const example = calculateAdderallDosage({
+    ...createDefaultInput(),
+    ageYearsText: WORKED_EXAMPLE.inputs.ageYearsText,
+    indication: WORKED_EXAMPLE.inputs.indication,
+    tabletStrengthMg: WORKED_EXAMPLE.inputs.tabletStrengthMg,
+  });
+  assert.equal(example.outcome, WORKED_EXAMPLE.outputs.outcome);
+  assert.equal(
+    example.educationalStartingDoseMg,
+    WORKED_EXAMPLE.outputs.educationalStartingDoseMg,
+  );
+  assert.equal(example.ageYears, WORKED_EXAMPLE.outputs.ageYears);
+  assert.equal(example.populationLabel, WORKED_EXAMPLE.outputs.populationLabel);
 
   console.log('adderall-dosage calculation.test.ts: ok');
 }

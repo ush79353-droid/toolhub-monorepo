@@ -3,6 +3,7 @@
  * Run: npx tsx src/tools/calculators/dilution-ratio/calculation.test.ts
  */
 
+import nodeAssert from 'node:assert/strict';
 import {
   calculateDilution,
   calculateDilutionFactor,
@@ -14,6 +15,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateDilution, validateDilutionInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -186,4 +188,40 @@ assert(simplifyDilutionRatio(2.5, 7.5).label === '1:3', 'simplify decimals');
   assert(approx(r.finalVolumeLiters, 1), 'solvent mode Vf');
 }
 
-console.log('dilution-ratio calculation.test.ts: ok');
+// Worked example lock (SEO)
+{
+  const input = {
+    ...createEmptyInput(),
+    ...WORKED_EXAMPLE.inputs,
+  };
+  const example = calculateDilution(input);
+  nodeAssert.ok(example);
+  nodeAssert.equal(example.concentrateParts, WORKED_EXAMPLE.outputs.concentrateParts);
+  nodeAssert.equal(example.otherParts, WORKED_EXAMPLE.outputs.otherParts);
+  nodeAssert.ok(
+    Math.abs(example.finalVolumeLiters - WORKED_EXAMPLE.outputs.finalVolumeLiters) < 1e-6,
+  );
+  nodeAssert.ok(
+    Math.abs(example.concentrateVolumeLiters - WORKED_EXAMPLE.outputs.concentrateVolumeLiters) < 1e-6,
+  );
+  nodeAssert.ok(
+    Math.abs(example.solventVolumeLiters - WORKED_EXAMPLE.outputs.solventVolumeLiters) < 1e-6,
+  );
+  nodeAssert.ok(
+    Math.abs(example.concentratePercentage - WORKED_EXAMPLE.outputs.concentratePercentage) < 1e-6,
+  );
+  nodeAssert.ok(
+    Math.abs(example.solventPercentage - WORKED_EXAMPLE.outputs.solventPercentage) < 1e-6,
+  );
+  nodeAssert.ok(
+    Math.abs(example.dilutionFactor - WORKED_EXAMPLE.outputs.dilutionFactor) < 1e-6,
+  );
+  nodeAssert.equal(
+    example.concentrateToSolventRatio,
+    WORKED_EXAMPLE.outputs.concentrateToSolventRatio,
+  );
+  nodeAssert.equal(
+    example.concentrateToFinalRatio,
+    WORKED_EXAMPLE.outputs.concentrateToFinalRatio,
+  );
+}

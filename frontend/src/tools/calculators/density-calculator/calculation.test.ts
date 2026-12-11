@@ -13,6 +13,7 @@ import {
   COMMON_DENSITY_UNITS,
   COMMON_MATERIAL_DENSITIES,
 } from './referenceTables';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(a: number, b: number, eps = 1e-9) {
   assert.ok(Math.abs(a - b) <= eps, `${a} ≈ ${b}`);
@@ -156,6 +157,19 @@ function nearly(a: number, b: number, eps = 1e-9) {
   assert.ok(
     COMMON_MATERIAL_DENSITIES.some((r) => r.material === 'Copper'),
   );
+}
+
+{
+  const result = calculateDensity(WORKED_EXAMPLE.inputs);
+  assert.equal(result.mode, WORKED_EXAMPLE.outputs.mode);
+  assert.equal(result.massKg, WORKED_EXAMPLE.outputs.massKg);
+  assert.equal(result.volumeM3, WORKED_EXAMPLE.outputs.volumeM3);
+  assert.equal(result.densityKgPerM3, WORKED_EXAMPLE.outputs.densityKgPerM3);
+  assert.equal(result.displayValue, WORKED_EXAMPLE.outputs.displayValue);
+  assert.equal(result.displayUnit, WORKED_EXAMPLE.outputs.displayUnit);
+  assert.equal(result.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+  assert.equal(result.formulaUsed, WORKED_EXAMPLE.outputs.formulaUsed);
+  assert.equal(result.summaryText, WORKED_EXAMPLE.outputs.summaryText);
 }
 
 console.log('density calculation.test.ts: ok');

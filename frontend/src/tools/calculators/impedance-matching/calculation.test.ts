@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateImpedanceMatching } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('impedance matching', () => {
   it('TEST 2 — frequency units', () => {
@@ -198,5 +199,34 @@ describe('impedance matching', () => {
     });
     assert.ok(!('error' in r));
     assert.ok(cAbs({ re: r.zinRe - 50, im: r.zinIm }) < 0.05);
+  });
+
+  it('WORKED_EXAMPLE lock', () => {
+    const r = convertImpedanceMatching({
+      circuitType: WORKED_EXAMPLE.inputs.circuitType,
+      freqHz: WORKED_EXAMPLE.inputs.freqHz,
+      rs: WORKED_EXAMPLE.inputs.rs,
+      xs: WORKED_EXAMPLE.inputs.xs,
+      rl: WORKED_EXAMPLE.inputs.rl,
+      xl: WORKED_EXAMPLE.inputs.xl,
+      qFactor: WORKED_EXAMPLE.inputs.qFactor,
+      dcMode: WORKED_EXAMPLE.inputs.dcMode,
+    });
+    assert.ok(!('error' in r));
+    assert.equal(r.qUsed, WORKED_EXAMPLE.outputs.qUsed);
+    assert.ok(
+      Math.abs(r.inductanceH! - WORKED_EXAMPLE.outputs.inductanceH) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(r.capacitanceF! - WORKED_EXAMPLE.outputs.capacitanceF) < 1e-6,
+    );
+    assert.equal(r.inductanceLabel, WORKED_EXAMPLE.outputs.inductanceLabel);
+    assert.equal(r.capacitanceLabel, WORKED_EXAMPLE.outputs.capacitanceLabel);
+    assert.ok(Math.abs(r.zinRe - WORKED_EXAMPLE.outputs.zinRe) < 1e-6);
+    assert.ok(Math.abs(r.zinIm - WORKED_EXAMPLE.outputs.zinIm) < 1e-6);
+    assert.ok(
+      Math.abs(r.matchingErrorOhm - WORKED_EXAMPLE.outputs.matchingErrorOhm) <
+        1e-6,
+    );
   });
 });

@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateHomeAffordabilityInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Test 1: Zero-Interest Mortgage
 {
@@ -303,6 +304,33 @@ import { validateHomeAffordabilityInput } from './validation';
     Math.abs(payment.result!.maximumHousingBudget - 2_800) < 1 ||
       Math.abs(income.result!.maximumHousingBudget - 2_800) < 1
   );
+}
+
+{
+  const solved = solveAffordableHomePrice({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(solved.ok, true);
+  if (solved.ok) {
+    assert.ok(
+      Math.abs(solved.result.affordableHomePrice - WORKED_EXAMPLE.outputs.affordableHomePrice) < 1e-6,
+    );
+    assert.ok(Math.abs(solved.result.loanAmount - WORKED_EXAMPLE.outputs.loanAmount) < 1e-6);
+    assert.equal(solved.result.downPayment, WORKED_EXAMPLE.outputs.downPayment);
+    assert.ok(
+      Math.abs(
+        solved.result.monthlyPrincipalAndInterest -
+          WORKED_EXAMPLE.outputs.monthlyPrincipalAndInterest,
+      ) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(
+        solved.result.totalMonthlyHousingPayment -
+          WORKED_EXAMPLE.outputs.totalMonthlyHousingPayment,
+      ) < 1e-6,
+    );
+    assert.equal(solved.result.formattedHomePrice, WORKED_EXAMPLE.outputs.formattedHomePrice);
+    assert.equal(solved.result.formattedLoanAmount, WORKED_EXAMPLE.outputs.formattedLoanAmount);
+    assert.equal(solved.result.formattedMonthlyPi, WORKED_EXAMPLE.outputs.formattedMonthlyPi);
+  }
 }
 
 console.log('home-affordability/calculation.test.ts: all assertions passed');

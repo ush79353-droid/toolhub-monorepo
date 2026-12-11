@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluateGraphingInequalities } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function interval(
   kind: Parameters<typeof buildInequalityResult>[0],
@@ -62,6 +63,23 @@ interval(
   const e = evaluateGraphingInequalities(createDefaultInput());
   assert.ok(e.result);
   assert.equal(e.result!.intervalNotation, '(−∞,3]');
+}
+
+{
+  const example = buildInequalityResult(WORKED_EXAMPLE.inputs.kind, {
+    coeff: WORKED_EXAMPLE.inputs.coeff,
+    bound: WORKED_EXAMPLE.inputs.bound,
+  });
+  assert.equal(example.inequalityDisplay, WORKED_EXAMPLE.outputs.inequalityDisplay);
+  assert.equal(example.simplifiedDisplay, WORKED_EXAMPLE.outputs.simplifiedDisplay);
+  assert.equal(example.intervalNotation, WORKED_EXAMPLE.outputs.intervalNotation);
+  assert.equal(example.setBuilder, WORKED_EXAMPLE.outputs.setBuilder);
+  assert.equal(example.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
+  assert.equal(example.empty, WORKED_EXAMPLE.outputs.empty);
+  assert.equal(example.allReals, WORKED_EXAMPLE.outputs.allReals);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+  assert.equal(example.viewMin, WORKED_EXAMPLE.outputs.viewMin);
+  assert.equal(example.viewMax, WORKED_EXAMPLE.outputs.viewMax);
 }
 
 console.log(

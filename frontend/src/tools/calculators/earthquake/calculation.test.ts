@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
+  buildEnergyResult,
   calculateEnergyRatio,
   calculateMomentMagnitude,
   calculateSeismicEnergyJoules,
@@ -10,6 +11,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateEarthquake } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('earthquake-calculator', () => {
   it('M 6.0 → E = 10^13.8 J', () => {
@@ -73,3 +75,21 @@ describe('earthquake-calculator', () => {
     assert.ok(/e[+-]?\d+/i.test(s));
   });
 });
+
+{
+  const r = buildEnergyResult(
+    WORKED_EXAMPLE.inputs.magnitude,
+    WORKED_EXAMPLE.inputs.energyUnit,
+  );
+  assert.equal(r.magnitude, WORKED_EXAMPLE.outputs.magnitude);
+  assert.ok(
+    Math.abs(r.energyJoules - WORKED_EXAMPLE.outputs.energyJoules) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      r.energyInSelectedUnit - WORKED_EXAMPLE.outputs.energyInSelectedUnit,
+    ) < 1e-6,
+  );
+  assert.equal(r.energyUnit, WORKED_EXAMPLE.outputs.energyUnit);
+  assert.equal(r.energyFormatted, WORKED_EXAMPLE.outputs.energyFormatted);
+}

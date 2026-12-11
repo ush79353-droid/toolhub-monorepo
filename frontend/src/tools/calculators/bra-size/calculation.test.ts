@@ -145,3 +145,20 @@ describe('Bra Size Calculator engine', () => {
     assert.ok(v.result!.disclaimer.length > 20);
   });
 });
+
+import { WORKED_EXAMPLE } from './worked-example';
+
+// WORKED_EXAMPLE lock
+{
+  const r = calculateBraSizeResults({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(r);
+  assert.equal(r.measurementDifferenceCm, WORKED_EXAMPLE.outputs.measurementDifferenceCm);
+  assert.equal(r.estimatedSize.fullSize, WORKED_EXAMPLE.outputs.fullSize);
+  assert.equal(r.estimatedSize.band, WORKED_EXAMPLE.outputs.band);
+  assert.equal(r.estimatedSize.cup, WORKED_EXAMPLE.outputs.cup);
+  assert.equal(r.sisterSizes.smallerBand?.fullSize, WORKED_EXAMPLE.outputs.sisterSmaller);
+  assert.equal(r.sisterSizes.largerBand?.fullSize, WORKED_EXAMPLE.outputs.sisterLarger);
+  assert.equal(r.regionalConversions.UK?.fullSize, WORKED_EXAMPLE.outputs.ukFullSize);
+  assert.equal(r.regionalConversions.EU?.fullSize, WORKED_EXAMPLE.outputs.euFullSize);
+  assert.equal(r.outOfRange, WORKED_EXAMPLE.outputs.outOfRange);
+}

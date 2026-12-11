@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateBirthFromDeath } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('birth-from-death-date', () => {
   it('age in years: 2025-01-10 − 80y → 1945-01-10', () => {
@@ -101,5 +102,26 @@ describe('birth-from-death-date', () => {
       ageUnit: 'days',
     });
     assert.ok(errors.age);
+  });
+
+  it('worked example matches engine', () => {
+    const example = calculateBirthFromDeath(
+      WORKED_EXAMPLE.inputs.deathIso,
+      WORKED_EXAMPLE.inputs.age,
+      WORKED_EXAMPLE.inputs.ageUnit,
+    );
+    assert.equal(example.birthDateIso, WORKED_EXAMPLE.outputs.birthDateIso);
+    assert.equal(example.birthDateLabel, WORKED_EXAMPLE.outputs.birthDateLabel);
+    assert.equal(example.deathDateIso, WORKED_EXAMPLE.outputs.deathDateIso);
+    assert.equal(example.deathDateLabel, WORKED_EXAMPLE.outputs.deathDateLabel);
+    assert.equal(example.ageValue, WORKED_EXAMPLE.outputs.ageValue);
+    assert.equal(example.ageUnit, WORKED_EXAMPLE.outputs.ageUnit);
+    assert.equal(example.ageLabel, WORKED_EXAMPLE.outputs.ageLabel);
+    assert.equal(example.isEstimated, WORKED_EXAMPLE.outputs.isEstimated);
+    assert.equal(example.calculationLabel, WORKED_EXAMPLE.outputs.calculationLabel);
+    assert.equal(example.ageInDays, WORKED_EXAMPLE.outputs.ageInDays);
+    assert.ok(
+      Math.abs(example.ageInYearsApprox - WORKED_EXAMPLE.outputs.ageInYearsApprox) < 1e-6,
+    );
   });
 });

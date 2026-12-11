@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateAngleCut } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 /** Omni article: A=40 cm, C=60 cm, t=10 cm */
 const A = 40;
@@ -58,3 +59,26 @@ describe('angle-cut', () => {
     );
   });
 });
+
+{
+  const example = calculateAngleCut({
+    thicknessCm: WORKED_EXAMPLE.inputs.thicknessCm,
+    dims: { ...WORKED_EXAMPLE.inputs.dims },
+    providedKeys: [...WORKED_EXAMPLE.inputs.providedKeys],
+  });
+  assert.equal(example.A, WORKED_EXAMPLE.outputs.A);
+  assert.ok(Math.abs(example.a - WORKED_EXAMPLE.outputs.a) < 1e-6);
+  assert.ok(Math.abs(example.ag - WORKED_EXAMPLE.outputs.ag) < 1e-6);
+  assert.ok(Math.abs(example.B - WORKED_EXAMPLE.outputs.B) < 1e-6);
+  assert.ok(Math.abs(example.b - WORKED_EXAMPLE.outputs.b) < 1e-6);
+  assert.equal(example.bp, WORKED_EXAMPLE.outputs.bp);
+  assert.ok(Math.abs(example.alphaDeg - WORKED_EXAMPLE.outputs.alphaDeg) < 1e-6);
+  assert.ok(Math.abs(example.betaDeg - WORKED_EXAMPLE.outputs.betaDeg) < 1e-6);
+  assert.equal(example.C, WORKED_EXAMPLE.outputs.C);
+  assert.ok(Math.abs(example.c - WORKED_EXAMPLE.outputs.c) < 1e-6);
+  assert.ok(Math.abs(example.CA - WORKED_EXAMPLE.outputs.CA) < 1e-6);
+  assert.ok(Math.abs(example.CB - WORKED_EXAMPLE.outputs.CB) < 1e-6);
+  assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}
+
+console.log('angle-cut calculation.test.ts: ok');

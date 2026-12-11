@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import { calculateDaysAlive, calculateTotalDays } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateDaysAlive } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('how-many-days-alive-calculator', () => {
   it('adjacent days = 1', () => {
@@ -77,3 +78,24 @@ describe('how-many-days-alive-calculator', () => {
     assert.equal(result?.totalDays, 366);
   });
 });
+
+{
+  const r = calculateDaysAlive(
+    WORKED_EXAMPLE.inputs.dateOfBirth,
+    WORKED_EXAMPLE.inputs.calculateOn,
+  );
+  assert.equal(r.totalDays, WORKED_EXAMPLE.outputs.totalDays);
+  assert.equal(r.completeWeeks, WORKED_EXAMPLE.outputs.completeWeeks);
+  assert.equal(r.remainingDays, WORKED_EXAMPLE.outputs.remainingDays);
+  assert.equal(r.calendarYears, WORKED_EXAMPLE.outputs.calendarYears);
+  assert.equal(r.calendarMonths, WORKED_EXAMPLE.outputs.calendarMonths);
+  assert.equal(
+    r.calendarDaysRemainder,
+    WORKED_EXAMPLE.outputs.calendarDaysRemainder,
+  );
+  assert.equal(r.totalMonths, WORKED_EXAMPLE.outputs.totalMonths);
+  assert.equal(r.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+  assert.equal(r.exactAgeLabel, WORKED_EXAMPLE.outputs.exactAgeLabel);
+  assert.equal(r.birthDateLabel, WORKED_EXAMPLE.outputs.birthDateLabel);
+  assert.equal(r.calculateOnLabel, WORKED_EXAMPLE.outputs.calculateOnLabel);
+}

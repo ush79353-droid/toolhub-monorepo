@@ -16,6 +16,7 @@ import {
   LITERS_PER_US_GALLON,
 } from './types';
 import { parseOptionalNumber, validateCuInToGal } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, digits = 8): void {
   const eps = 10 ** -digits;
@@ -117,5 +118,20 @@ assert.ok(
     otherUnit: 'L',
   }).isValid,
 );
+
+{
+  const result = calculateCuInToGal({
+    source: WORKED_EXAMPLE.inputs.source,
+    cubicInches: WORKED_EXAMPLE.inputs.cubicInches,
+    gallons: WORKED_EXAMPLE.inputs.gallons,
+    other: WORKED_EXAMPLE.inputs.other,
+    gallonKind: WORKED_EXAMPLE.inputs.gallonKind,
+    otherUnit: WORKED_EXAMPLE.inputs.otherUnit,
+  });
+  assert.equal(result.cubicInches, WORKED_EXAMPLE.outputs.cubicInches);
+  assert.equal(result.gallons, WORKED_EXAMPLE.outputs.gallons);
+  assert.ok(Math.abs(result.liters - WORKED_EXAMPLE.outputs.liters) < 1e-6);
+  assert.equal(result.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('cubic-inches-to-gallons calculation.test.ts: ok');

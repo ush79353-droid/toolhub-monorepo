@@ -1,6 +1,7 @@
 /**
  * Run: npx tsx calculation.test.ts
  */
+import assert from 'node:assert/strict';
 import {
   calculateDietRiskScore,
   formatResultSummary,
@@ -10,15 +11,16 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateDietRiskScoreInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
-function assert(cond: unknown, msg: string): asserts cond {
+function check(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
 }
 
 {
   const r = calculateDietRiskScore(createDefaultInput());
-  assert(!r.complete, 'all null incomplete');
-  assert(r.totalScore === null, 'no score when incomplete');
+  check(!r.complete, 'all null incomplete');
+  check(r.totalScore === null, 'no score when incomplete');
 }
 
 {
@@ -34,8 +36,8 @@ function assert(cond: unknown, msg: string): asserts cond {
     fruit: 'daily' as const,
   };
   const r = calculateDietRiskScore(input);
-  assert(r.totalScore === minimumDrsTotal(), 'published min profile');
-  assert(r.riskBand === 'low', 'min is low risk');
+  check(r.totalScore === minimumDrsTotal(), 'published min profile');
+  check(r.riskBand === 'low', 'min is low risk');
 }
 
 {
@@ -51,22 +53,33 @@ function assert(cond: unknown, msg: string): asserts cond {
     fruit: 'never' as const,
   };
   const r = calculateDietRiskScore(input);
-  assert(r.totalScore === maximumDrsTotal(), 'published max profile');
-  assert(r.riskBand === 'high', 'max is high risk');
+  check(r.totalScore === maximumDrsTotal(), 'published max profile');
+  check(r.riskBand === 'high', 'max is high risk');
 }
 
-assert(scoreForItem('vegetables', 'daily') === 0, 'daily veg 0 risk pts');
-assert(scoreForItem('fruit', 'never') === 3, 'never fruit 3 risk pts');
-assert(scoreForItem('processed_meats', 'once_week') === 3, 'processed meat any freq except never = 3');
+check(scoreForItem('vegetables', 'daily') === 0, 'daily veg 0 risk pts');
+check(scoreForItem('fruit', 'never') === 3, 'never fruit 3 risk pts');
+check(scoreForItem('processed_meats', 'once_week') === 3, 'processed meat any freq except never = 3');
 
 {
   const v = validateDietRiskScoreInput({
     ...createDefaultInput(),
     fast_food: 'daily',
   });
-  assert(v.errors.form, 'one answered still incomplete');
+  check(v.errors.form, 'one answered still incomplete');
 }
 
-assert(formatResultSummary('Diet Risk Score Calculator', createDefaultInput(), null, '') === '', 'empty when incomplete');
+check(formatResultSummary('Diet Risk Score Calculator', createDefaultInput(), null, '') === '', 'empty when incomplete');
+
+{
+  const actual = calculateDietRiskScore(WORKED_EXAMPLE.inputs);
+  assert.equal(actual.totalScore, WORKED_EXAMPLE.outputs.totalScore);
+  assert.equal(actual.formattedScore, WORKED_EXAMPLE.outputs.formattedScore);
+  assert.equal(actual.riskBand, WORKED_EXAMPLE.outputs.riskBand);
+  assert.equal(actual.riskLabel, WORKED_EXAMPLE.outputs.riskLabel);
+  assert.equal(actual.complete, WORKED_EXAMPLE.outputs.complete);
+  assert.equal(actual.statusHeadline, WORKED_EXAMPLE.outputs.statusHeadline);
+  assert.equal(actual.statusDetail, WORKED_EXAMPLE.outputs.statusDetail);
+}
 
 console.log('diet-risk-score calculation.test.ts: ok');

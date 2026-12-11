@@ -12,6 +12,7 @@ import {
   createExampleInput,
 } from './types';
 import { validateGdpGapInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('GDP gap formulas', () => {
   it('+10% when 22 / 20', () => {
@@ -112,3 +113,11 @@ describe('validateGdpGapInput', () => {
     assert.equal(validateGdpGapInput(input).isValid, false);
   });
 });
+
+{
+  const gapPercent = calculateGDPGap(
+    WORKED_EXAMPLE.inputs.actualGdp,
+    WORKED_EXAMPLE.inputs.potentialGdp,
+  );
+  assert.equal(gapPercent, WORKED_EXAMPLE.outputs.gapPercent);
+}

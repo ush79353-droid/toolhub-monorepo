@@ -168,3 +168,19 @@ describe('evaluateBpm', () => {
     assert.equal(result!.barDurationMs, 2000);
   });
 });
+
+import { WORKED_EXAMPLE } from './worked-example';
+
+// WORKED_EXAMPLE lock
+{
+  const r = calculateBpmResult({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(r.bpm, WORKED_EXAMPLE.outputs.bpm);
+  assert.ok(Math.abs(r.beatDurationSeconds - WORKED_EXAMPLE.outputs.beatDurationSeconds) < 1e-6);
+  assert.equal(r.beatDurationMs, WORKED_EXAMPLE.outputs.beatDurationMs);
+  assert.equal(r.barDurationSeconds, WORKED_EXAMPLE.outputs.barDurationSeconds);
+  assert.equal(r.barDurationMs, WORKED_EXAMPLE.outputs.barDurationMs);
+  assert.equal(r.tempoLabel, WORKED_EXAMPLE.outputs.tempoLabel);
+  const quarter = r.notes.find((n) => n.id === 'quarter');
+  assert.ok(quarter);
+  assert.equal(quarter.milliseconds, WORKED_EXAMPLE.outputs.quarterNoteMs);
+}

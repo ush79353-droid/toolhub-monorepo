@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { DEFAULT_ACREAGE_INPUT, SQUARE_METERS_PER_AREA_UNIT, type AcreageInput } from './types';
 import { validateAcreage } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function dims(partial: Partial<AcreageInput> = {}): AcreageInput {
   return { ...DEFAULT_ACREAGE_INPUT, mode: 'dimensions', ...partial };
@@ -124,6 +125,25 @@ function areaOnly(partial: Partial<AcreageInput> = {}): AcreageInput {
 
   const ok = validateAcreage(dims());
   assert.equal(ok.isValid, true);
+}
+
+{
+  const result = calculateAcreage(
+    dims({
+      width: WORKED_EXAMPLE.inputs.width,
+      length: WORKED_EXAMPLE.inputs.length,
+      widthUnit: WORKED_EXAMPLE.inputs.widthUnit,
+      lengthUnit: WORKED_EXAMPLE.inputs.lengthUnit,
+      areaUnit: WORKED_EXAMPLE.inputs.areaUnit,
+    }),
+  );
+  assert.equal(result.areaDisplay, WORKED_EXAMPLE.outputs.areaDisplay);
+  assert.equal(result.areaUnit, WORKED_EXAMPLE.outputs.areaUnit);
+  assert.ok(
+    Math.abs(result.areaSquareMeters - WORKED_EXAMPLE.outputs.areaSquareMeters) < 1e-6,
+  );
+  assert.equal(result.widthDisplay, WORKED_EXAMPLE.outputs.widthDisplay);
+  assert.equal(result.lengthDisplay, WORKED_EXAMPLE.outputs.lengthDisplay);
 }
 
 console.log('acreage calculation.test.ts: ok');

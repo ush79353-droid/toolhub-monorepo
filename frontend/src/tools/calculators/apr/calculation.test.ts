@@ -6,9 +6,11 @@ import {
   resolvePaymentCount,
   solvePeriodicAprRate,
   annualizePeriodicRate,
+  calculateEffectiveAnnualRate,
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateAprInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null, expected: number, eps = 0.02) {
   assert.ok(actual !== null, `expected ~${expected}, got null`);
@@ -201,3 +203,35 @@ describe('validateAprInput', () => {
     assert.equal(validateAprInput(createDefaultInput()).result, null);
   });
 });
+
+{
+  const pmt = calculatePeriodicPayment(
+    WORKED_EXAMPLE.inputs.principal,
+    WORKED_EXAMPLE.inputs.periodicRate,
+    WORKED_EXAMPLE.inputs.periods,
+  );
+  assert.ok(pmt !== null);
+  assert.ok(
+    Math.abs(pmt! - WORKED_EXAMPLE.outputs.periodicPayment) < 1e-6,
+  );
+  const r = solvePeriodicAprRate(
+    WORKED_EXAMPLE.inputs.netProceeds,
+    pmt!,
+    WORKED_EXAMPLE.inputs.periods,
+  );
+  assert.ok(r !== null);
+  assert.ok(
+    Math.abs(r! - WORKED_EXAMPLE.outputs.solvedPeriodicRate) < 1e-6,
+  );
+  const apr = annualizePeriodicRate(r!, WORKED_EXAMPLE.inputs.paymentsPerYear);
+  assert.ok(apr !== null);
+  assert.ok(Math.abs(apr! - WORKED_EXAMPLE.outputs.aprPercent) < 1e-6);
+  const ear = calculateEffectiveAnnualRate(
+    r!,
+    WORKED_EXAMPLE.inputs.paymentsPerYear,
+  );
+  assert.ok(ear !== null);
+  assert.ok(
+    Math.abs(ear! - WORKED_EXAMPLE.outputs.effectiveAnnualRatePercent) < 1e-6,
+  );
+}

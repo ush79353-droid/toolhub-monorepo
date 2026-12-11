@@ -7,6 +7,7 @@ import {
   parseNumberInput,
 } from './calculation';
 import { evaluateAverage } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('parseNumberInput', () => {
   it('parses commas, spaces, and newlines', () => {
@@ -107,3 +108,14 @@ describe('validation', () => {
     assert.equal(calculateAverage(60, 3), 20);
   });
 });
+
+{
+  const example = buildAverageResult(WORKED_EXAMPLE.inputs.numbers);
+  assert.ok(!('error' in example));
+  if ('error' in example) throw new Error(example.error);
+  assert.equal(example.sum, WORKED_EXAMPLE.outputs.sum);
+  assert.equal(example.count, WORKED_EXAMPLE.outputs.count);
+  assert.equal(example.average, WORKED_EXAMPLE.outputs.average);
+  assert.equal(example.formattedAverage, WORKED_EXAMPLE.outputs.formattedAverage);
+  assert.equal(example.formattedSum, WORKED_EXAMPLE.outputs.formattedSum);
+}

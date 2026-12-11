@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import { calculateCallOption, roundMoney } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateCallOptionInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateCallOption', () => {
   it('call · premium 5 · 1 contract → total 500', () => {
@@ -154,3 +155,16 @@ describe('validateCallOptionInput', () => {
     assert.ok(v.errors.optionPrice);
   });
 });
+
+{
+  const we = WORKED_EXAMPLE;
+  const actual = calculateCallOption(we.inputs);
+  assert.ok(actual);
+  assert.equal(actual.totalPremiumCost, we.outputs.totalPremiumCost);
+  assert.equal(actual.breakEvenPrice, we.outputs.breakEvenPrice);
+  assert.equal(actual.intrinsicPerShare, we.outputs.intrinsicPerShare);
+  assert.equal(actual.timeValuePerShare, we.outputs.timeValuePerShare);
+  assert.equal(actual.profitLossAtAsset, we.outputs.profitLossAtAsset);
+  assert.equal(actual.moneyness, we.outputs.moneyness);
+  assert.equal(actual.contractMultiplier, we.outputs.contractMultiplier);
+}

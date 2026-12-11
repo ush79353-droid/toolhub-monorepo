@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateAngleOfImpact } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 0.02) {
   assert.ok(
@@ -100,3 +101,13 @@ describe('angle-of-impact-calculator', () => {
     assert.equal(angleOfImpactDegrees(10, 10), 90);
   });
 });
+
+{
+  const example = calculateAngleOfImpact({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(Math.abs(example.ratio - WORKED_EXAMPLE.outputs.ratio) < 1e-6);
+  assert.ok(Math.abs(example.angleDegrees - WORKED_EXAMPLE.outputs.angleDegrees) < 1e-6);
+  assert.equal(example.angleLabel, WORKED_EXAMPLE.outputs.angleLabel);
+  assert.equal(example.ratioLabel, WORKED_EXAMPLE.outputs.ratioLabel);
+}
+
+console.log('angle-of-impact calculation.test.ts: ok');

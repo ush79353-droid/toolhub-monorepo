@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { calculateCustomerRetention, formatResultSummary } from './calculation';
 import { emptyDraft, validateCustomerRetentionDraft } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Reference: 1,000 existing, 200 new, 1,100 total → 90% retention, 10% attrition
 {
@@ -86,6 +87,16 @@ import { emptyDraft, validateCustomerRetentionDraft } from './validation';
   assert.equal(summary.split('\n')[0], 'Customer Retention Rate Calculator | Omega Calculators');
   assert.ok(summary.includes('Customer retention rate: 90%'));
   assert.equal(formatResultSummary('Title', null, 'https://example.com'), '');
+}
+
+{
+  const result = calculateCustomerRetention(WORKED_EXAMPLE.inputs);
+  assert.ok(result);
+  assert.equal(result!.retainedCustomers, WORKED_EXAMPLE.outputs.retainedCustomers);
+  assert.equal(result!.retentionRatePercent, WORKED_EXAMPLE.outputs.retentionRatePercent);
+  assert.equal(result!.attritionRatePercent, WORKED_EXAMPLE.outputs.attritionRatePercent);
+  assert.equal(result!.retentionDisplay, WORKED_EXAMPLE.outputs.retentionDisplay);
+  assert.equal(result!.attritionDisplay, WORKED_EXAMPLE.outputs.attritionDisplay);
 }
 
 console.log('customer-retention-rate calculation.test.ts: ok');

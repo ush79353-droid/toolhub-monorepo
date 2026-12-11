@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { validateAndCalculate } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('APFT scoring (DA Form 705)', () => {
   it('maps age to band and rejects out of range', () => {
@@ -78,3 +79,27 @@ describe('APFT scoring (DA Form 705)', () => {
     if (!bad.ok) assert.ok(bad.errors.ageYears);
   });
 });
+
+{
+  const example = calculateApft(WORKED_EXAMPLE.inputs);
+  assert.equal(example.total, WORKED_EXAMPLE.outputs.total);
+  assert.equal(
+    example.events.find((e) => e.key === 'pushUps')?.points,
+    WORKED_EXAMPLE.outputs.pushUpPoints,
+  );
+  assert.equal(
+    example.events.find((e) => e.key === 'sitUps')?.points,
+    WORKED_EXAMPLE.outputs.sitUpPoints,
+  );
+  assert.equal(
+    example.events.find((e) => e.key === 'run')?.points,
+    WORKED_EXAMPLE.outputs.runPoints,
+  );
+  assert.equal(example.passed, WORKED_EXAMPLE.outputs.passed);
+  assert.equal(
+    example.allEventsPassed,
+    WORKED_EXAMPLE.outputs.allEventsPassed,
+  );
+}
+
+console.log('apft/calculation.test.ts: ok');

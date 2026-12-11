@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
-import { computeGorlinAreaCm2, AORTIC_K, MITRAL_K } from './calculation';
+import { computeGorlinAreaCm2, AORTIC_K, MITRAL_K, toValveResult } from './calculation';
 import { createExampleInput } from './types';
 import { validateGorlinInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const ava = computeGorlinAreaCm2(5000, 75, 0.3, 40, AORTIC_K);
@@ -27,6 +28,22 @@ import { validateGorlinInput } from './validation';
   assert.ok(v.result?.aortic);
   assert.equal(Number(v.result.aortic.areaCm2.toFixed(2)), 0.79);
   assert.equal(v.result.mitral, null);
+}
+
+{
+  const example = computeGorlinAreaCm2(
+    WORKED_EXAMPLE.inputs.coMlPerMin,
+    WORKED_EXAMPLE.inputs.heartRateBpm,
+    WORKED_EXAMPLE.inputs.periodSecPerBeat,
+    WORKED_EXAMPLE.inputs.meanGradientMmHg,
+    WORKED_EXAMPLE.inputs.empiricK,
+  );
+  assert.ok(example != null);
+  assert.ok(Math.abs(example - WORKED_EXAMPLE.outputs.areaCm2) < 1e-6);
+  assert.equal(
+    toValveResult(example, 'cm2').formattedArea,
+    WORKED_EXAMPLE.outputs.formattedArea,
+  );
 }
 
 console.log('gorlin-formula calculation.test.ts: ok');

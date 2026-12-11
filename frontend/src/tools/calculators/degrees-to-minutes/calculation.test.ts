@@ -9,6 +9,7 @@ import {
   shareResultText,
 } from './calculation';
 import { parseOptionalNumber, validateDegreesToMinutes } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(ARCMINUTES_PER_DEGREE, 60);
 
@@ -64,5 +65,12 @@ assert.equal(parseOptionalNumber('1.'), null);
 assert.ok(!validateDegreesToMinutes({ source: 'degrees', value: null }).isValid);
 assert.ok(!validateDegreesToMinutes({ source: 'degrees', value: Number.NaN }).isValid);
 assert.ok(validateDegreesToMinutes({ source: 'arcminutes', value: -30 }).isValid);
+
+{
+  const result = calculateDegreesToMinutes(WORKED_EXAMPLE.inputs);
+  assert.equal(result.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(result.degrees, WORKED_EXAMPLE.outputs.degrees);
+  assert.equal(result.arcminutes, WORKED_EXAMPLE.outputs.arcminutes);
+}
 
 console.log('degrees-to-minutes calculation.test.ts: ok');

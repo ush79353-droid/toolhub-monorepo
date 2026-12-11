@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluateCompletingTheSquare } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-6) {
   assert.ok(
@@ -152,6 +153,25 @@ function approx(actual: number, expected: number, eps = 1e-6) {
   const e = evaluateCompletingTheSquare(createDefaultInput());
   assert.ok(e.result);
   assert.equal(e.result!.kind, 'two-real');
+}
+
+{
+  const r = buildCompletingTheSquareResult({
+    a: WORKED_EXAMPLE.inputs.a,
+    b: WORKED_EXAMPLE.inputs.b,
+    c: WORKED_EXAMPLE.inputs.c,
+    complexMode: WORKED_EXAMPLE.inputs.complexMode,
+    precision: WORKED_EXAMPLE.inputs.precision,
+  });
+  assert.equal(r.kind, WORKED_EXAMPLE.outputs.kind);
+  assert.equal(r.discriminant, WORKED_EXAMPLE.outputs.discriminant);
+  assert.ok(Math.abs(r.h - WORKED_EXAMPLE.outputs.h) < 1e-6);
+  assert.ok(Math.abs(r.k - WORKED_EXAMPLE.outputs.k) < 1e-6);
+  assert.equal(r.equation, WORKED_EXAMPLE.outputs.equation);
+  assert.equal(r.completedSquare, WORKED_EXAMPLE.outputs.completedSquare);
+  assert.equal(r.root1Exact, WORKED_EXAMPLE.outputs.root1Exact);
+  assert.equal(r.root1Approx, WORKED_EXAMPLE.outputs.root1Approx);
+  assert.equal(r.root2Approx, WORKED_EXAMPLE.outputs.root2Approx);
 }
 
 console.log('completing-the-square calculation.test.ts: all assertions passed');

@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { md5Hex } from './md5';
 import { HASH_EXAMPLES } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('normalize & validate', () => {
   it('TEST 8 — trim whitespace', () => {
@@ -115,3 +116,18 @@ describe('examples & generation', () => {
     assert.equal(md5Hex('hello'), '5d41402abc4b2a76b9719d911017c592');
   });
 });
+
+{
+  const example = classifyHashInput(WORKED_EXAMPLE.inputs.hash);
+  assert.ok(example);
+  assert.equal(example.format, WORKED_EXAMPLE.outputs.format);
+  assert.equal(example.hexValid, WORKED_EXAMPLE.outputs.hexValid);
+  assert.equal(example.charCount, WORKED_EXAMPLE.outputs.charCount);
+  assert.equal(example.byteLength, WORKED_EXAMPLE.outputs.byteLength);
+  assert.equal(example.bitLength, WORKED_EXAMPLE.outputs.bitLength);
+  assert.equal(example.statusLabel, WORKED_EXAMPLE.outputs.statusLabel);
+  assert.deepEqual(
+    example.candidates.map((c) => c.name),
+    [...WORKED_EXAMPLE.outputs.candidateNames],
+  );
+}

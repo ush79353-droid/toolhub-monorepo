@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createEmptyInput, createTimeEntry } from './types';
 import { evaluateAddTime } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('add-time', () => {
   it('1h + 2h = 3h', () => {
@@ -193,3 +194,16 @@ describe('add-time', () => {
     assert.ok(r.breakdown.length >= 3);
   });
 });
+
+{
+  const example = calculateTimeAddition(
+    WORKED_EXAMPLE.inputs.entries,
+    WORKED_EXAMPLE.inputs.resultFormat,
+    null,
+  );
+  assert.equal(example.totalSeconds, WORKED_EXAMPLE.outputs.totalSeconds);
+  assert.equal(example.hours, WORKED_EXAMPLE.outputs.hours);
+  assert.equal(example.minutes, WORKED_EXAMPLE.outputs.minutes);
+  assert.equal(example.seconds, WORKED_EXAMPLE.outputs.seconds);
+  assert.equal(example.formattedHms, WORKED_EXAMPLE.outputs.formattedHms);
+}

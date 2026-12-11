@@ -15,6 +15,7 @@ import {
 import { findSubstance } from './substances';
 import { WATER_DENSITY_G_PER_ML, WATER_DENSITY_KG_PER_M3 } from './types';
 import { parseOptionalNumber, validateGramsInMl } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 6): void {
   const eps = 10 ** -digits;
@@ -166,5 +167,16 @@ assert.ok(
     volumeUnit: 'mL',
   }).isValid,
 );
+
+{
+  const example = calculateGramsInMl(WORKED_EXAMPLE.inputs);
+  assert.equal(example.substanceName, WORKED_EXAMPLE.outputs.substanceName);
+  assert.equal(example.densityGPerMl, WORKED_EXAMPLE.outputs.densityGPerMl);
+  assert.equal(example.mass, WORKED_EXAMPLE.outputs.mass);
+  assert.equal(example.massG, WORKED_EXAMPLE.outputs.massG);
+  assert.equal(example.volume, WORKED_EXAMPLE.outputs.volume);
+  assert.equal(example.volumeMl, WORKED_EXAMPLE.outputs.volumeMl);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('grams-in-ml calculation.test.ts: ok');

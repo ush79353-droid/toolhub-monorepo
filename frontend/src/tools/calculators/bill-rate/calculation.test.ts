@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateBillRate } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Guide example: 1,040,000 / 2,080 × 4 → base 500 · bill 2,000
 {
@@ -63,6 +64,13 @@ import { calculateBillRate } from './calculation';
     }),
     null
   );
+}
+
+{
+  const example = calculateBillRate({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example.baseHourlyCost, WORKED_EXAMPLE.outputs.baseHourlyCost);
+  assert.equal(example.billRate, WORKED_EXAMPLE.outputs.billRate);
 }
 
 console.log('bill-rate calculation.test.ts: all assertions passed');

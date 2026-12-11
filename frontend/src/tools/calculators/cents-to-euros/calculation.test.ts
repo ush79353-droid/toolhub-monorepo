@@ -10,6 +10,7 @@ import {
   formatResultSummary,
   parseDecimalString,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertPlain(
   value: NonNullable<ReturnType<typeof parseDecimalString>>,
@@ -114,6 +115,20 @@ assert.equal(parseDecimalString('abc'), null);
   assert(summary.includes('Euros: €1.00'));
   assert(summary.includes('Conversion: 100 cents = €1.00'));
   assert.equal(formatResultSummary('T', null, ''), '');
+}
+
+{
+  const result = buildResultFromCents(parseDecimalString(WORKED_EXAMPLE.inputs.cents)!);
+  assert.equal(result.cents.sign, WORKED_EXAMPLE.outputs.cents.sign);
+  assert.equal(result.cents.digits, WORKED_EXAMPLE.outputs.cents.digits);
+  assert.equal(result.cents.exp, WORKED_EXAMPLE.outputs.cents.exp);
+  assert.equal(result.euros.sign, WORKED_EXAMPLE.outputs.euros.sign);
+  assert.equal(result.euros.digits, WORKED_EXAMPLE.outputs.euros.digits);
+  assert.equal(result.euros.exp, WORKED_EXAMPLE.outputs.euros.exp);
+  assert.equal(result.centsDisplay, WORKED_EXAMPLE.outputs.centsDisplay);
+  assert.equal(result.eurosDisplay, WORKED_EXAMPLE.outputs.eurosDisplay);
+  assert.equal(result.eurosFormatted, WORKED_EXAMPLE.outputs.eurosFormatted);
+  assert.equal(result.summaryLine, WORKED_EXAMPLE.outputs.summaryLine);
 }
 
 console.log('cents-to-euros calculation.test.ts: ok');

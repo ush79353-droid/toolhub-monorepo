@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { CM_PER_METER, DEFAULT_OTHER_UNIT } from './types';
 import { validateCmToM } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -74,5 +75,15 @@ assert.ok(validateCmToM({ source: 'cm', value: 0, otherUnit: 'in' }).isValid);
 assert.ok(!validateCmToM({ source: 'cm', value: -1, otherUnit: 'in' }).isValid);
 assert.ok(!validateCmToM({ source: 'cm', value: null, otherUnit: 'in' }).isValid);
 assert.ok(!validateCmToM({ source: 'm', value: Number.NaN, otherUnit: 'in' }).isValid);
+
+{
+  const worked = calculateCmToM(WORKED_EXAMPLE.inputs);
+  assert.equal(worked.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(worked.centimeters, WORKED_EXAMPLE.outputs.centimeters);
+  assert.equal(worked.meters, WORKED_EXAMPLE.outputs.meters);
+  assert.ok(Math.abs(worked.other - WORKED_EXAMPLE.outputs.other) < 1e-6);
+  assert.equal(worked.otherUnit, WORKED_EXAMPLE.outputs.otherUnit);
+  assert.equal(worked.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('cm-to-m calculation.test.ts: ok');

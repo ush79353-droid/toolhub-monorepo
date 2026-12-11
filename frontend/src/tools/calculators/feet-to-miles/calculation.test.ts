@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { FEET_PER_MILE } from './types';
 import { parseOptionalNumber, validateFeetToMiles } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -58,5 +59,13 @@ assert.equal(parseOptionalNumber(''), null);
 assert.ok(validateFeetToMiles({ source: 'feet', feet: -100, miles: null }).isValid);
 assert.ok(!validateFeetToMiles({ source: 'feet', feet: null, miles: null }).isValid);
 assert.ok(!validateFeetToMiles({ source: 'feet', feet: Number.NaN, miles: null }).isValid);
+
+{
+  const example = calculateFeetToMiles(WORKED_EXAMPLE.inputs);
+  assert.equal(example.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(example.feet, WORKED_EXAMPLE.outputs.feet);
+  assert.equal(example.miles, WORKED_EXAMPLE.outputs.miles);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('feet-to-miles calculation.test.ts: ok');

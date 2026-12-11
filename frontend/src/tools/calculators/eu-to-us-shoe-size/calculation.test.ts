@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateEuToUs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('eu-to-us-shoe-size', () => {
   it('EU 42 → US Men 9 / Women 10.5', () => {
@@ -81,6 +82,17 @@ describe('eu-to-us-shoe-size', () => {
     assert.equal(
       Object.prototype.hasOwnProperty.call(r.result?.adult ?? {}, 'kr'),
       false
+    );
+  });
+
+  it('worked example matches engine', () => {
+    assert.equal(
+      convertEUToUSMen(WORKED_EXAMPLE.inputs.eu),
+      WORKED_EXAMPLE.outputs.usMen
+    );
+    assert.equal(
+      convertEUToUSWomen(WORKED_EXAMPLE.inputs.eu),
+      WORKED_EXAMPLE.outputs.usWomen
     );
   });
 });

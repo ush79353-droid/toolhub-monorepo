@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import { calculateDogSizeQuiz, scoreQuizAnswers } from './calculation';
 import { DOG_SIZE_QUIZ_QUESTIONS } from './questions';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('dog-size-quiz', () => {
   it('scores null until all five answers are set', () => {
@@ -31,3 +32,9 @@ describe('dog-size-quiz', () => {
     assert.equal(DOG_SIZE_QUIZ_QUESTIONS[4]!.correctAnswer, 'A');
   });
 });
+
+const example = calculateDogSizeQuiz(WORKED_EXAMPLE.inputs);
+assert.equal(example.complete, WORKED_EXAMPLE.outputs.complete);
+assert.equal(example.score, WORKED_EXAMPLE.outputs.score);
+assert.equal(example.maxScore, WORKED_EXAMPLE.outputs.maxScore);
+assert.equal(example.formattedScore, WORKED_EXAMPLE.outputs.formattedScore);

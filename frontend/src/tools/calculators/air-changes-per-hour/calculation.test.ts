@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateAchInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('ACH formulas', () => {
   it('CFM form: 100 CFM, 200 ft², 8 ft → 3.75', () => {
@@ -69,3 +70,9 @@ describe('validation', () => {
     assert.equal(v.result!.ach, 6);
   });
 });
+
+const worked = calculateAirChangesPerHour(WORKED_EXAMPLE.inputs);
+assert.equal(worked.volumeCubicMeters, WORKED_EXAMPLE.outputs.volumeCubicMeters);
+assert.equal(worked.airflowM3PerHour, WORKED_EXAMPLE.outputs.airflowM3PerHour);
+assert.equal(worked.ach, WORKED_EXAMPLE.outputs.ach);
+assert.equal(worked.formattedAch, WORKED_EXAMPLE.outputs.formattedAch);

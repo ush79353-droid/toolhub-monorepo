@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateDateCalculator } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('date-calculator', () => {
   it('add/subtract days and months with clamp', () => {
@@ -89,5 +90,12 @@ describe('date-calculator', () => {
     });
     assert.ok(ok.result);
     assert.equal(ok.result!.resultingDateIso, '2027-01-31');
+  });
+
+  it('worked example', () => {
+    assert.equal(
+      addDays(WORKED_EXAMPLE.inputs.startDate, WORKED_EXAMPLE.inputs.days),
+      WORKED_EXAMPLE.outputs.resultingDateIso,
+    );
   });
 });

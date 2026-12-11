@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateAntipode } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('antipode-calculator', () => {
   it('40°, 30° → −40°, −150°', () => {
@@ -62,3 +63,46 @@ describe('antipode-calculator', () => {
     assert.equal(poles.antipodeLongitude, 0);
   });
 });
+
+{
+  const example = generateAntipodeResult(
+    WORKED_EXAMPLE.inputs.latitude,
+    WORKED_EXAMPLE.inputs.longitude,
+  );
+  assert.equal(example.latitude, WORKED_EXAMPLE.outputs.latitude);
+  assert.equal(example.longitude, WORKED_EXAMPLE.outputs.longitude);
+  assert.equal(
+    example.antipodeLatitude,
+    WORKED_EXAMPLE.outputs.antipodeLatitude,
+  );
+  assert.equal(
+    example.antipodeLongitude,
+    WORKED_EXAMPLE.outputs.antipodeLongitude,
+  );
+  assert.equal(
+    example.latitudeFormatted,
+    WORKED_EXAMPLE.outputs.latitudeFormatted,
+  );
+  assert.equal(
+    example.longitudeFormatted,
+    WORKED_EXAMPLE.outputs.longitudeFormatted,
+  );
+  assert.equal(
+    example.antipodeLatitudeFormatted,
+    WORKED_EXAMPLE.outputs.antipodeLatitudeFormatted,
+  );
+  assert.equal(
+    example.antipodeLongitudeFormatted,
+    WORKED_EXAMPLE.outputs.antipodeLongitudeFormatted,
+  );
+  assert.equal(
+    example.originalDirectional,
+    WORKED_EXAMPLE.outputs.originalDirectional,
+  );
+  assert.equal(
+    example.antipodeDirectional,
+    WORKED_EXAMPLE.outputs.antipodeDirectional,
+  );
+}
+
+console.log('antipode/calculation.test.ts: ok');

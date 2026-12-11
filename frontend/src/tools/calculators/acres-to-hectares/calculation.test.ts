@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { HECTARES_PER_ACRE } from './types';
 import { parseOptionalNumber, validateAcresToHectares } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -42,5 +43,16 @@ assert.ok(
   !validateAcresToHectares({ source: 'acres', acres: -1, hectares: null }).isValid,
 );
 assert.equal(HECTARES_PER_ACRE, 0.40468564224);
+
+{
+  const result = calculateAcresToHectares({
+    source: WORKED_EXAMPLE.inputs.source,
+    acres: WORKED_EXAMPLE.inputs.acres,
+    hectares: WORKED_EXAMPLE.inputs.hectares,
+  });
+  assert.equal(result.acres, WORKED_EXAMPLE.outputs.acres);
+  assert.ok(Math.abs(result.hectares - WORKED_EXAMPLE.outputs.hectares) < 1e-6);
+  assert.equal(result.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('acres-to-hectares calculation.test.ts: ok');

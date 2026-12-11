@@ -29,4 +29,18 @@ assert.equal(calculateChurnRate({ startingCustomers: 10, customersLost: 11 }), n
 }
 assert.equal(formatResultSummary('Churn Rate Calculator', null, ''), '');
 
+import { WORKED_EXAMPLE } from './worked-example';
+
+{
+  const example = calculateChurnRate({
+    startingCustomers: WORKED_EXAMPLE.inputs.startingCustomers,
+    customersLost: WORKED_EXAMPLE.inputs.customersLost,
+  });
+  assert.ok(example);
+  assert.equal(example.churnRatePercent, WORKED_EXAMPLE.outputs.churnRatePercent);
+  assert.equal(example.customerLifetimePeriods, WORKED_EXAMPLE.outputs.customerLifetimePeriods);
+  assert.equal(example.churnRateDisplay, WORKED_EXAMPLE.outputs.churnRateDisplay);
+  assert.equal(example.lifetimeDisplay, WORKED_EXAMPLE.outputs.lifetimeDisplay);
+}
+
 console.log('churn-rate calculation.test.ts: ok');

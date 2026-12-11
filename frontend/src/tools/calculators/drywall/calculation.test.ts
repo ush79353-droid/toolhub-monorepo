@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateDrywall } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('drywall', () => {
   it('walls + ceiling, 4x8 panels, 10% waste', () => {
@@ -57,3 +58,16 @@ describe('drywall', () => {
     assert.equal(r.panels, Math.ceil(34.12 / 3));
   });
 });
+
+{
+  const r = calculateDrywall(WORKED_EXAMPLE.inputs);
+  assert.equal(r.grossAreaM2, WORKED_EXAMPLE.outputs.grossAreaM2);
+  assert.equal(r.openingsAreaM2, WORKED_EXAMPLE.outputs.openingsAreaM2);
+  assert.equal(r.netAreaM2, WORKED_EXAMPLE.outputs.netAreaM2);
+  assert.equal(r.panelAreaM2, WORKED_EXAMPLE.outputs.panelAreaM2);
+  assert.equal(r.panels, WORKED_EXAMPLE.outputs.panels);
+  assert.equal(r.totalCost, WORKED_EXAMPLE.outputs.totalCost);
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}
+
+console.log('drywall calculation.test.ts: ok');

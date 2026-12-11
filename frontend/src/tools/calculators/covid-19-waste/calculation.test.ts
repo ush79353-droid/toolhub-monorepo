@@ -5,6 +5,7 @@ import {
 } from './calculation';
 import { createDefaultInput, PLASTIC_FOOTPRINT_HREF } from './types';
 import { validateCovid19WasteInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const href = getPlasticFootprintHref();
@@ -27,6 +28,15 @@ import { validateCovid19WasteInput } from './validation';
   assert.equal(
     validation.result.plasticFootprintHref,
     '/tools/plastic-footprint-calculator',
+  );
+}
+
+{
+  const summary = buildCovid19WasteNoticeSummary(WORKED_EXAMPLE.inputs.title);
+  assert.equal(summary, WORKED_EXAMPLE.outputs.summary);
+  assert.equal(
+    getPlasticFootprintHref(),
+    WORKED_EXAMPLE.outputs.plasticFootprintHref,
   );
 }
 

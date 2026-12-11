@@ -5,6 +5,7 @@ import {
   usesPerPersonPerDay,
 } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Home + moderate → 2 uses/day
 assert.equal(usesPerPersonPerDay('home', 'moderate'), 2);
@@ -48,6 +49,26 @@ assert.equal(usesPerPersonPerDay('home', 'moderate'), 2);
     { people: 1, days: null, availableMl: 60 },
   );
   assert.equal(r.durationDays, 10);
+}
+
+{
+  const r = calculateHandSanitizer(
+    {
+      ...createDefaultInput(),
+      mode: WORKED_EXAMPLE.inputs.mode,
+      outdoor: WORKED_EXAMPLE.inputs.outdoor,
+      usage: WORKED_EXAMPLE.inputs.usage,
+      bottleSize: WORKED_EXAMPLE.inputs.bottleSize,
+    },
+    {
+      people: WORKED_EXAMPLE.inputs.people,
+      days: WORKED_EXAMPLE.inputs.days,
+      availableMl: null,
+    },
+  );
+  assert.equal(r.usesPerPersonPerDay, WORKED_EXAMPLE.outputs.usesPerPersonPerDay);
+  assert.equal(r.needMl, WORKED_EXAMPLE.outputs.needMl);
+  assert.equal(r.bottlesNeeded, WORKED_EXAMPLE.outputs.bottlesNeeded);
 }
 
 console.log('hand-sanitizer-coronavirus calculation.test.ts: ok');

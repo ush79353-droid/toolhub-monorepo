@@ -20,6 +20,7 @@ import {
 } from './calculation';
 import { validateBedInputs } from './validation';
 import { createEmptyInput, WIDTH_TARGET_CM } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(a: number, b: number, eps = 1e-6) {
   assert.ok(Math.abs(a - b) <= eps, `expected ${b}, got ${a}`);
@@ -165,6 +166,20 @@ assert.ok(getBedSizesByRegion('australia').length >= 6);
   const ok = validateBedInputs(createEmptyInput());
   assert.equal(ok.isValid, true);
   assert.ok(ok.result?.recommended);
+}
+
+{
+  const worked = calculateBedRecommendation({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(worked);
+  nearly(worked.minimumLengthCm, WORKED_EXAMPLE.outputs.minimumLengthCm);
+  assert.ok(worked.recommended);
+  assert.equal(worked.recommended.id, WORKED_EXAMPLE.outputs.recommendedId);
+  assert.equal(worked.recommended.name, WORKED_EXAMPLE.outputs.recommendedName);
+  nearly(worked.recommended.widthCm, WORKED_EXAMPLE.outputs.recommendedWidthCm);
+  nearly(
+    worked.recommended.lengthCm,
+    WORKED_EXAMPLE.outputs.recommendedLengthCm,
+  );
 }
 
 console.log('bed-size calculation.test.ts: ok');

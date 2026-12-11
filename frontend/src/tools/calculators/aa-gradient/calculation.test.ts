@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
 import { validateAaGradientInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -62,5 +63,30 @@ const zeroAtm = validateAaGradientInput({
   atmPressure: 0,
 });
 assert(zeroAtm.result === null, 'reject zero Patm');
+
+{
+  const example = calculateAaGradient(WORKED_EXAMPLE.inputs);
+  assert(
+    Math.abs(example.aaGradientMmHg - WORKED_EXAMPLE.outputs.aaGradientMmHg) < 1e-6,
+    'worked aaGradientMmHg',
+  );
+  assert(
+    example.expectedForAgeMmHg != null &&
+      Math.abs(example.expectedForAgeMmHg - WORKED_EXAMPLE.outputs.expectedForAgeMmHg) < 1e-6,
+    'worked expectedForAgeMmHg',
+  );
+  assert(
+    Math.abs(example.pao2AlveolarMmHg - WORKED_EXAMPLE.outputs.pao2AlveolarMmHg) < 1e-6,
+    'worked pao2AlveolarMmHg',
+  );
+  assert(
+    example.formattedGradient === WORKED_EXAMPLE.outputs.formattedGradient,
+    'worked formattedGradient',
+  );
+  assert(
+    example.formattedExpected === WORKED_EXAMPLE.outputs.formattedExpected,
+    'worked formattedExpected',
+  );
+}
 
 console.log('aa-gradient calculation.test.ts: ok');

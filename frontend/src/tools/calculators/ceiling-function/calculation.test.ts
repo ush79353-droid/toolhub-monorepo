@@ -7,6 +7,7 @@ import {
   parseNumber,
 } from './calculation';
 import { evaluateCeiling } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('parseNumber', () => {
   it('rejects invalid and Infinity', () => {
@@ -59,5 +60,18 @@ describe('build / validation', () => {
   it('errors on invalid', () => {
     const e = evaluateCeiling({ x: 'nope' });
     assert.ok(e.errors.x);
+  });
+});
+
+describe('WORKED_EXAMPLE', () => {
+  it('matches buildCeilingResult', () => {
+    const r = buildCeilingResult(WORKED_EXAMPLE.inputs.x)!;
+    assert.ok(r);
+    assert.ok(Math.abs(r.x - WORKED_EXAMPLE.outputs.x) < 1e-6);
+    assert.equal(r.ceiling, WORKED_EXAMPLE.outputs.ceiling);
+    assert.equal(r.isInteger, WORKED_EXAMPLE.outputs.isInteger);
+    assert.equal(r.formattedX, WORKED_EXAMPLE.outputs.formattedX);
+    assert.equal(r.formattedCeiling, WORKED_EXAMPLE.outputs.formattedCeiling);
+    assert.equal(r.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
   });
 });

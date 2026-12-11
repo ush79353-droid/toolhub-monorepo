@@ -16,6 +16,7 @@ import {
 } from './calculation';
 import { createEmptyInput, createExampleInput, getBoatTypeCoefficient } from './types';
 import { validateBoatSpeedInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number | null | undefined, expected: number, tol = 0.05) {
   assert.ok(actual != null, `expected ${expected}, got null`);
@@ -154,3 +155,11 @@ describe('Boat Speed Calculator engine', () => {
     approx(r.speedMph, 106.066, 0.05);
   });
 });
+
+const workedSpeed = calculateBoatSpeed(
+  WORKED_EXAMPLE.inputs.horsepowerHp,
+  WORKED_EXAMPLE.inputs.displacementLb,
+  WORKED_EXAMPLE.inputs.crouchConstant,
+);
+assert.ok(workedSpeed != null);
+assert.ok(Math.abs(workedSpeed - WORKED_EXAMPLE.outputs.speedMph) < 1e-6);

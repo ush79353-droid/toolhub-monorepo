@@ -7,9 +7,11 @@ import {
   calculateRequiredRuns,
   convertOneInNToProbability,
   convertPercentageToProbability,
+  generateDropChanceResult,
 } from './calculation';
 import { evaluateDropChance } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, tol = 5e-5) {
   assert.ok(
@@ -76,3 +78,16 @@ describe('edges', () => {
     assert.ok(errors.runs);
   });
 });
+
+{
+  const r = generateDropChanceResult(WORKED_EXAMPLE.inputs);
+  assert.ok(
+    Math.abs(r.atLeastOneProbability - WORKED_EXAMPLE.outputs.atLeastOneProbability) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(r.noDropProbability - WORKED_EXAMPLE.outputs.noDropProbability) < 1e-6,
+  );
+  assert.equal(r.expectedDrops, WORKED_EXAMPLE.outputs.expectedDrops);
+  assert.equal(r.requiredRuns, WORKED_EXAMPLE.outputs.requiredRuns);
+  assert.equal(r.summaryText, WORKED_EXAMPLE.outputs.summaryText);
+}

@@ -5,6 +5,7 @@ import {
   regularHexagonArea,
   regularPentagonArea,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Carpet calculator', () => {
   it('rectangle 4×3 m at 500 PKR/m² → 12 m² / 6000', () => {
@@ -47,5 +48,15 @@ describe('Carpet calculator', () => {
   it('pentagon and hexagon match closed-form areas', () => {
     assert.ok(Math.abs(regularPentagonArea(1) - 1.720477) < 0.001);
     assert.ok(Math.abs(regularHexagonArea(1) - 2.598076) < 0.001);
+  });
+
+  it('worked example lock', () => {
+    const result = calculateCarpet({ ...WORKED_EXAMPLE.inputs });
+    assert.equal(result.areaM2, WORKED_EXAMPLE.outputs.areaM2);
+    assert.equal(result.areaDisplay, WORKED_EXAMPLE.outputs.areaDisplay);
+    assert.equal(result.areaUnit, WORKED_EXAMPLE.outputs.areaUnit);
+    assert.equal(result.pricePerM2, WORKED_EXAMPLE.outputs.pricePerM2);
+    assert.equal(result.cost, WORKED_EXAMPLE.outputs.cost);
+    assert.equal(result.interpretation, WORKED_EXAMPLE.outputs.interpretation);
   });
 });

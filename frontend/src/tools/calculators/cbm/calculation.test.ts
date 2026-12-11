@@ -12,6 +12,7 @@ import {
   convertWeightToKilograms,
   generateCbmResult,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('unit conversion', () => {
   it('converts length to meters', () => {
@@ -125,3 +126,58 @@ describe('shipment summary fixture', () => {
     assert.equal(r.overCapacity, false);
   });
 });
+
+{
+  const r = generateCbmResult(WORKED_EXAMPLE.inputs);
+  assert.ok(Math.abs(r.cbmPerBox - WORKED_EXAMPLE.outputs.cbmPerBox) < 1e-6);
+  assert.ok(Math.abs(r.totalCbm - WORKED_EXAMPLE.outputs.totalCbm) < 1e-6);
+  assert.ok(
+    Math.abs(r.totalWeightKg - WORKED_EXAMPLE.outputs.totalWeightKg) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(r.weightPerBoxKg - WORKED_EXAMPLE.outputs.weightPerBoxKg) < 1e-6,
+  );
+  assert.equal(r.totalPackages, WORKED_EXAMPLE.outputs.totalPackages);
+  assert.ok(
+    Math.abs((r.densityKgM3 ?? NaN) - WORKED_EXAMPLE.outputs.densityKgM3) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      (r.volumetricWeightKg ?? NaN) - WORKED_EXAMPLE.outputs.volumetricWeightKg,
+    ) < 1e-6,
+  );
+  assert.equal(
+    r.volumetricDivisor,
+    WORKED_EXAMPLE.outputs.volumetricDivisor,
+  );
+  assert.ok(
+    Math.abs(
+      r.chargeableWeightKg - WORKED_EXAMPLE.outputs.chargeableWeightKg,
+    ) < 1e-6,
+  );
+  assert.equal(r.chargeableBasis, WORKED_EXAMPLE.outputs.chargeableBasis);
+  assert.equal(r.shippingLabel, WORKED_EXAMPLE.outputs.shippingLabel);
+  assert.equal(r.containerLabel, WORKED_EXAMPLE.outputs.containerLabel);
+  assert.ok(
+    Math.abs(
+      r.containerCapacityM3 - WORKED_EXAMPLE.outputs.containerCapacityM3,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      r.totalContainerCapacityM3 -
+        WORKED_EXAMPLE.outputs.totalContainerCapacityM3,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      (r.utilizationPct ?? NaN) - WORKED_EXAMPLE.outputs.utilizationPct,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(r.remainingM3 - WORKED_EXAMPLE.outputs.remainingM3) < 1e-6,
+  );
+  assert.equal(r.overCapacity, WORKED_EXAMPLE.outputs.overCapacity);
+  assert.equal(r.summaryText, WORKED_EXAMPLE.outputs.summaryText);
+}

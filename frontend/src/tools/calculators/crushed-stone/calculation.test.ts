@@ -4,6 +4,7 @@ import {
   BULK_DENSITY_T_PER_M3,
   calculateCrushedStone,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('crushed-stone', () => {
   it('Omni 12×8 ft ×3 in @10% → ≈0.98 yd³ / 1.5 ton', () => {
@@ -22,5 +23,13 @@ describe('crushed-stone', () => {
     const usTons = (r.weightT * 1000) / 907.18474;
     assert.ok(Math.abs(usTons - 1.5) < 0.05);
     assert.ok(BULK_DENSITY_T_PER_M3 > 1.7);
+  });
+
+  it('worked example matches engine', () => {
+    const we = WORKED_EXAMPLE;
+    const r = calculateCrushedStone({ ...we.inputs });
+    assert.ok(Math.abs(r.volumeM3 - we.outputs.volumeM3) < 1e-6);
+    assert.ok(Math.abs(r.weightT - we.outputs.weightT) < 1e-6);
+    assert.equal(r.interpretation, we.outputs.interpretation);
   });
 });

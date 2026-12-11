@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateDpoInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null, expected: number, eps = 1e-9) {
   assert.ok(actual !== null, 'expected a number');
@@ -170,5 +171,44 @@ describe('validateDpoInput', () => {
     const { isValid, result } = validateDpoInput(createDefaultInput());
     assert.equal(isValid, false);
     assert.equal(result, null);
+  });
+});
+
+describe('worked example', () => {
+  it('locks WORKED_EXAMPLE to engine output', () => {
+    const averageAccountsPayable = calculateAverageAccountsPayable(
+      WORKED_EXAMPLE.inputs.beginningAccountsPayable,
+      WORKED_EXAMPLE.inputs.endingAccountsPayable
+    );
+    const purchases = calculatePurchases(
+      WORKED_EXAMPLE.inputs.costOfGoodsSold,
+      WORKED_EXAMPLE.inputs.endingInventory,
+      WORKED_EXAMPLE.inputs.beginningInventory
+    );
+    assert.equal(
+      averageAccountsPayable,
+      WORKED_EXAMPLE.outputs.averageAccountsPayable
+    );
+    assert.equal(purchases, WORKED_EXAMPLE.outputs.purchases);
+    const daysPayableOutstanding = calculateDaysPayableOutstanding(
+      averageAccountsPayable!,
+      purchases!,
+      WORKED_EXAMPLE.inputs.accountingPeriodDays
+    );
+    assert.ok(
+      Math.abs(
+        daysPayableOutstanding! -
+          WORKED_EXAMPLE.outputs.daysPayableOutstanding
+      ) < 1e-6
+    );
+    const turnover = calculatePayablesTurnover(
+      purchases!,
+      averageAccountsPayable!
+    );
+    assert.equal(turnover, WORKED_EXAMPLE.outputs.accountsPayableTurnover);
+    assert.equal(
+      formatDays(daysPayableOutstanding!),
+      WORKED_EXAMPLE.outputs.formattedDaysPayableOutstanding
+    );
   });
 });

@@ -20,6 +20,7 @@ import {
 } from './calculation';
 import { validateBlindMeasurements } from './validation';
 import { createBlankInput, createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(a: number, b: number, eps = 1e-9) {
   assert.ok(Math.abs(a - b) <= eps, `expected ${b}, got ${a}`);
@@ -181,6 +182,36 @@ nearly(calculateDiagonalDifference(70, 70.25), 0.25);
   overDeduct.deductionMode = 'manual';
   overDeduct.manualWidthDeduction = '100';
   assert.equal(validateBlindMeasurements(overDeduct).isValid, false);
+}
+
+{
+  const example = calculateBlindOrderingSize({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.ok(
+    Math.abs(example.measuredWidthIn - WORKED_EXAMPLE.outputs.measuredWidthIn) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.measuredHeightIn - WORKED_EXAMPLE.outputs.measuredHeightIn) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.averageWidthIn - WORKED_EXAMPLE.outputs.averageWidthIn) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.averageHeightIn - WORKED_EXAMPLE.outputs.averageHeightIn) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.widthVariationIn - WORKED_EXAMPLE.outputs.widthVariationIn) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.heightVariationIn - WORKED_EXAMPLE.outputs.heightVariationIn) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.orderingWidthIn - WORKED_EXAMPLE.outputs.orderingWidthIn) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.orderingHeightIn - WORKED_EXAMPLE.outputs.orderingHeightIn) < 1e-6,
+  );
+  assert.equal(example.manufacturedWidthIn, WORKED_EXAMPLE.outputs.manufacturedWidthIn);
 }
 
 console.log('blind-size calculation.test.ts: ok');

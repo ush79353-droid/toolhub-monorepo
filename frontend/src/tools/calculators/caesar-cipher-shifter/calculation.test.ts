@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateCaesarCipher } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('caesar-cipher-shifter', () => {
   it('mod handles negatives', () => {
@@ -115,3 +116,16 @@ describe('caesar-cipher-shifter', () => {
     assert.equal(blank.result!.output, '');
   });
 });
+
+{
+  const example = caesarTransform(
+    WORKED_EXAMPLE.inputs.message,
+    WORKED_EXAMPLE.inputs.alphabetId,
+    WORKED_EXAMPLE.inputs.shift,
+    WORKED_EXAMPLE.inputs.mode,
+  );
+  assert.equal(example.output, WORKED_EXAMPLE.outputs.output);
+  assert.equal(example.lettersShifted, WORKED_EXAMPLE.outputs.lettersShifted);
+  assert.equal(example.normalizedShift, WORKED_EXAMPLE.outputs.normalizedShift);
+  assert.equal(example.n, WORKED_EXAMPLE.outputs.n);
+}

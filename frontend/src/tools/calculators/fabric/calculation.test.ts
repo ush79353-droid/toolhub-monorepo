@@ -17,6 +17,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { validateFabricInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, tol = 0.02) {
   assert.ok(
@@ -137,3 +138,35 @@ describe('Fabric Calculator engine', () => {
     assert.ok(v.errors.fabricWidth);
   });
 });
+
+{
+  const example = calculateFabricResults({
+    fabricWidthMm: WORKED_EXAMPLE.inputs.fabricWidthMm,
+    pieceWidthMm: WORKED_EXAMPLE.inputs.pieceWidthMm,
+    pieceLengthMm: WORKED_EXAMPLE.inputs.pieceLengthMm,
+    numberOfPieces: WORKED_EXAMPLE.inputs.numberOfPieces,
+    allowRotation: WORKED_EXAMPLE.inputs.allowRotation,
+    cuttingGapMm: WORKED_EXAMPLE.inputs.cuttingGapMm,
+    edgeAllowanceMm: WORKED_EXAMPLE.inputs.edgeAllowanceMm,
+    shrinkagePercent: WORKED_EXAMPLE.inputs.shrinkagePercent,
+    extraFabricPercent: WORKED_EXAMPLE.inputs.extraFabricPercent,
+  });
+  assert.equal(example.usableFabricWidthMm, WORKED_EXAMPLE.outputs.usableFabricWidthMm);
+  assert.equal(example.piecesAcross, WORKED_EXAMPLE.outputs.piecesAcross);
+  assert.equal(example.rowsRequired, WORKED_EXAMPLE.outputs.rowsRequired);
+  assert.equal(example.piecesInLastRow, WORKED_EXAMPLE.outputs.piecesInLastRow);
+  assert.ok(
+    Math.abs(example.baseFabricLengthMm - WORKED_EXAMPLE.outputs.baseFabricLengthMm) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.adjustedFabricLengthMm - WORKED_EXAMPLE.outputs.adjustedFabricLengthMm,
+    ) < 1e-6,
+  );
+  assert.ok(Math.abs(example.fabricMeters - WORKED_EXAMPLE.outputs.fabricMeters) < 1e-6);
+  assert.ok(Math.abs(example.fabricYards - WORKED_EXAMPLE.outputs.fabricYards) < 1e-6);
+  assert.ok(
+    Math.abs(example.utilizationPercent - WORKED_EXAMPLE.outputs.utilizationPercent) < 1e-6,
+  );
+  assert.equal(example.isRotated, WORKED_EXAMPLE.outputs.isRotated);
+}

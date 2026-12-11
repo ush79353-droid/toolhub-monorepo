@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateAbsoluteEosinophilCountInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -90,6 +91,26 @@ function assert(cond: unknown, msg: string): asserts cond {
   });
   assert(r.absoluteCount === 0.4, 'calc path 8 @ 5%');
   assert(r.absoluteCountPerLiter === 0.4, 'per-liter equiv');
+}
+
+{
+  const example = calculateAbsoluteEosinophilCount(WORKED_EXAMPLE.inputs);
+  assert(
+    example.absoluteCount != null &&
+      Math.abs(example.absoluteCount - WORKED_EXAMPLE.outputs.absoluteCount) < 1e-6,
+    'worked absoluteCount',
+  );
+  assert(
+    example.absoluteCountPerLiter != null &&
+      Math.abs(
+        example.absoluteCountPerLiter - WORKED_EXAMPLE.outputs.absoluteCountPerLiter,
+      ) < 1e-6,
+    'worked absoluteCountPerLiter',
+  );
+  assert(
+    example.statusDetail === WORKED_EXAMPLE.outputs.statusDetail,
+    'worked statusDetail',
+  );
 }
 
 console.log('absolute-eosinophil-count calculation.test.ts: ok');

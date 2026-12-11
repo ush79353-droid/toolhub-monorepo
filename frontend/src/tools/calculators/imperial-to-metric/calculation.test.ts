@@ -8,6 +8,7 @@ import {
   shareResultText,
   usGallonsToLiters,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 9): void {
   const eps = 10 ** -digits;
@@ -52,6 +53,17 @@ assert.equal(convertImperialField(0, 'temperature', 'kelvin', 'celsius'), -273.1
     shareResultText(result, 'Imperial to Metric Conversion'),
     /Imperial to Metric Conversion/,
   );
+}
+
+{
+  const example = calculateImperial({
+    category: WORKED_EXAMPLE.inputs.category,
+    sourceKey: WORKED_EXAMPLE.inputs.sourceKey,
+    value: WORKED_EXAMPLE.inputs.value,
+  });
+  assert.ok(Math.abs(example.values.cm! - WORKED_EXAMPLE.outputs.cm) < 1e-6);
+  assert.ok(Math.abs(example.values.m! - WORKED_EXAMPLE.outputs.m) < 1e-6);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
 }
 
 console.log('imperial-to-metric calculation.test.ts: ok');

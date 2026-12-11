@@ -3,6 +3,7 @@
  */
 import { bandForScore, calculateCage, computeCageScore } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -45,6 +46,25 @@ function assert(cond: unknown, msg: string): asserts cond {
     eyeOpener: true,
   });
   assert(r.score === 4, 'max');
+}
+
+{
+  const example = calculateCage({
+    cutDown: WORKED_EXAMPLE.inputs.cutDown,
+    annoyed: WORKED_EXAMPLE.inputs.annoyed,
+    guilty: WORKED_EXAMPLE.inputs.guilty,
+    eyeOpener: WORKED_EXAMPLE.inputs.eyeOpener,
+  });
+  assert(example.score === WORKED_EXAMPLE.outputs.score, 'worked score');
+  assert(example.screenBand === WORKED_EXAMPLE.outputs.screenBand, 'worked band');
+  assert(
+    example.statusHeadline === WORKED_EXAMPLE.outputs.statusHeadline,
+    'worked headline',
+  );
+  assert(
+    example.statusDetail === WORKED_EXAMPLE.outputs.statusDetail,
+    'worked detail',
+  );
 }
 
 console.log('cage calculation.test.ts: ok');

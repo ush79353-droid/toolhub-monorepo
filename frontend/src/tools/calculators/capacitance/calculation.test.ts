@@ -7,6 +7,7 @@ import {
   formatPlain,
 } from './calculation';
 import { parseCapacitanceInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(convertCapacitance('1', 'F', 'mF'), '1000');
 assert.equal(convertCapacitance('1', 'F', 'uF'), '1000000');
@@ -47,5 +48,14 @@ assert.equal(parseCapacitanceInput('').blank, true);
 assert.ok(parseCapacitanceInput('-1').error);
 assert.ok(parseCapacitanceInput('abc').error);
 assert.equal(parseCapacitanceInput('5').value?.digits, '5');
+
+{
+  const display = convertCapacitance(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.fromUnit,
+    WORKED_EXAMPLE.inputs.toUnit
+  );
+  assert.equal(display, WORKED_EXAMPLE.outputs.display);
+}
 
 console.log('capacitance calculation.test.ts: ok');

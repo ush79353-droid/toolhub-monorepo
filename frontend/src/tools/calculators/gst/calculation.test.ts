@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateFromGross, calculateFromNet } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // From net · 10%
 {
@@ -30,5 +31,16 @@ assert.equal(calculateFromNet(-1, 10), null);
 assert.equal(calculateFromGross(100, -1), null);
 assert.equal(calculateFromNet(100, 1001), null);
 assert.equal(calculateFromGross(Number.NaN, 10), null);
+
+{
+  const example = calculateFromNet(
+    WORKED_EXAMPLE.inputs.netPrice,
+    WORKED_EXAMPLE.inputs.gstPercent,
+  );
+  assert.ok(example);
+  assert.equal(example.netPrice, WORKED_EXAMPLE.outputs.netPrice);
+  assert.equal(example.grossPrice, WORKED_EXAMPLE.outputs.grossPrice);
+  assert.equal(example.taxAmount, WORKED_EXAMPLE.outputs.taxAmount);
+}
 
 console.log('gst calculation.test.ts: all assertions passed');

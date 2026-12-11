@@ -5,6 +5,7 @@ import {
   nextDecemberFirst,
 } from './calculation';
 import { evaluateDaysUntilDecember } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('days-until-december calculation', () => {
   it('table fixtures for 2026', () => {
@@ -60,5 +61,16 @@ describe('days-until-december calculation', () => {
     assert.ok(empty.errors.fromDate);
     const ok = evaluateDaysUntilDecember({ fromDate: '2026-11-01' });
     assert.equal(ok.result?.totalDays, 30);
+  });
+
+  it('worked example matches engine', () => {
+    const worked = calculateDaysUntilDecember(WORKED_EXAMPLE.inputs.fromIso);
+    assert.equal(worked.totalDays, WORKED_EXAMPLE.outputs.totalDays);
+    assert.equal(worked.targetDateIso, WORKED_EXAMPLE.outputs.targetDateIso);
+    assert.equal(worked.targetYear, WORKED_EXAMPLE.outputs.targetYear);
+    assert.equal(worked.isToday, WORKED_EXAMPLE.outputs.isToday);
+    assert.equal(worked.fromLabel, WORKED_EXAMPLE.outputs.fromLabel);
+    assert.equal(worked.targetLabel, WORKED_EXAMPLE.outputs.targetLabel);
+    assert.equal(worked.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
   });
 });

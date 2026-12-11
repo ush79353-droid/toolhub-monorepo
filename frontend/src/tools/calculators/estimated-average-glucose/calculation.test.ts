@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateEstimatedAverageGlucoseInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const eag7 = eagMgDlFromA1c(7);
 assert.ok(Math.abs(eag7 - 154.2) < 0.01);
@@ -61,5 +62,18 @@ const bad = validateEstimatedAverageGlucoseInput({
   driver: 'a1c',
 });
 assert.equal(bad.isValid, false);
+
+{
+  const we = calculateEstimatedAverageGlucose(WORKED_EXAMPLE.inputs);
+  assert.ok(Math.abs(we.eagMgDl - WORKED_EXAMPLE.outputs.eagMgDl) < 1e-6);
+  assert.ok(Math.abs(we.eagDisplay - WORKED_EXAMPLE.outputs.eagDisplay) < 1e-6);
+  assert.equal(we.a1cPercent, WORKED_EXAMPLE.outputs.a1cPercent);
+  assert.equal(we.glucoseUnit, WORKED_EXAMPLE.outputs.glucoseUnit);
+  assert.equal(we.category, WORKED_EXAMPLE.outputs.category);
+  assert.equal(we.categoryLabel, WORKED_EXAMPLE.outputs.categoryLabel);
+  assert.equal(we.formattedA1c, WORKED_EXAMPLE.outputs.formattedA1c);
+  assert.equal(we.formattedEag, WORKED_EXAMPLE.outputs.formattedEag);
+  assert.equal(we.hasDiabetes, WORKED_EXAMPLE.outputs.hasDiabetes);
+}
 
 console.log('estimated-average-glucose calculation.test.ts: ok');

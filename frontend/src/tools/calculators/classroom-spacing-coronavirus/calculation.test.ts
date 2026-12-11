@@ -14,6 +14,7 @@ import {
   validatePositiveFinite,
 } from './calculation';
 import { evaluateClassroomSpacing } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(validatePositiveFinite(2), true);
 assert.equal(validatePositiveFinite(0), false);
@@ -137,6 +138,34 @@ assert.equal(countAlong(1, 2, 0), 0);
     gapFront: '1',
   });
   assert.ok(bad.errors.socialDistance);
+}
+
+{
+  const example = calculateMaximumClassroomCapacity({
+    mode: WORKED_EXAMPLE.inputs.mode,
+    length: WORKED_EXAMPLE.inputs.length,
+    width: WORKED_EXAMPLE.inputs.width,
+    deskLength: WORKED_EXAMPLE.inputs.deskLength,
+    deskWidth: WORKED_EXAMPLE.inputs.deskWidth,
+    gapFront: WORKED_EXAMPLE.inputs.gapFront,
+    gapSide: WORKED_EXAMPLE.inputs.gapSide,
+    socialDistance: WORKED_EXAMPLE.inputs.socialDistance,
+  });
+  assert.ok(example);
+  assert.equal(example!.areaM2, WORKED_EXAMPLE.outputs.areaM2);
+  assert.equal(example!.capacity, WORKED_EXAMPLE.outputs.capacity);
+  assert.equal(example!.rows, WORKED_EXAMPLE.outputs.rows);
+  assert.equal(example!.desksPerRowMax, WORKED_EXAMPLE.outputs.desksPerRowMax);
+  assert.ok(
+    Math.abs(example!.effectiveGapSide - WORKED_EXAMPLE.outputs.effectiveGapSide) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example!.effectiveGapFront - WORKED_EXAMPLE.outputs.effectiveGapFront,
+    ) < 1e-6,
+  );
+  assert.equal(example!.summaryText, WORKED_EXAMPLE.outputs.summaryText);
 }
 
 console.log(

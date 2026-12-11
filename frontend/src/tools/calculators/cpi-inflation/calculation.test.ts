@@ -12,6 +12,7 @@ import {
 } from './types';
 import { US_CPI_MAX_YEAR, getUsCpiForYear } from '../buying-power/us-cpi-u-annual';
 import { validateCpiInflationInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateCpiInflation', () => {
   it('illustrative 1000 · 220 → 260 · 10y', () => {
@@ -132,3 +133,36 @@ describe('validateCpiInflationInput', () => {
     assert.equal(v.isValid, false);
   });
 });
+
+{
+  const r = calculateCpiInflation(
+    WORKED_EXAMPLE.inputs.amount,
+    WORKED_EXAMPLE.inputs.baseCPI,
+    WORKED_EXAMPLE.inputs.targetCPI,
+    WORKED_EXAMPLE.inputs.baseYear,
+    WORKED_EXAMPLE.inputs.targetYear,
+  );
+  assert.ok(r);
+  assert.ok(
+    Math.abs(r.equivalentValue - WORKED_EXAMPLE.outputs.equivalentValue) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      r.cumulativeInflationPercent -
+        WORKED_EXAMPLE.outputs.cumulativeInflationPercent,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      (r.averageAnnualInflationPercent ?? NaN) -
+        WORKED_EXAMPLE.outputs.averageAnnualInflationPercent,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      r.purchasingPowerChangePercent -
+        WORKED_EXAMPLE.outputs.purchasingPowerChangePercent,
+    ) < 1e-6,
+  );
+  assert.equal(r.sameYear, WORKED_EXAMPLE.outputs.sameYear);
+}

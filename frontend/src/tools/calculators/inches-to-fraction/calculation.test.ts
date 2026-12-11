@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { DEFAULT_INCHES_TO_FRACTION_INPUT, MM_PER_INCH } from './types';
 import { validateInchesToFraction } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(gcd(10, 16), 2);
 assert.equal(gcd(3, 8), 1);
@@ -114,6 +115,16 @@ assert.equal(formatDecimal(1.375), '1.375');
   const bad = validateInchesToFraction('3/0');
   assert.equal(bad.isValid, false);
   assert.match(bad.errors.inches ?? '', /zero/i);
+}
+
+{
+  const actual = calculateInchesToFraction(WORKED_EXAMPLE.inputs);
+  assert.equal(actual.fractionLabel, WORKED_EXAMPLE.outputs.fractionLabel);
+  assert.equal(actual.whole, WORKED_EXAMPLE.outputs.whole);
+  assert.equal(actual.numerator, WORKED_EXAMPLE.outputs.numerator);
+  assert.equal(actual.denominator, WORKED_EXAMPLE.outputs.denominator);
+  assert.ok(Math.abs(actual.roundedInches - WORKED_EXAMPLE.outputs.roundedInches) < 1e-6);
+  assert.equal(actual.isApproximate, WORKED_EXAMPLE.outputs.isApproximate);
 }
 
 console.log('inches-to-fraction calculation.test.ts: ok');

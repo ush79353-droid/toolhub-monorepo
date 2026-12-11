@@ -5,9 +5,11 @@ import {
   calculateExpectedInflation,
   calculateNominalRate,
   calculateRealRate,
+  formatRatePercent,
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateFisherEffectInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateRealRate', () => {
   it('5% / 2% → ≈ 2.941176%', () => {
@@ -133,3 +135,20 @@ describe('validateFisherEffectInput', () => {
     assert.ok(Math.abs(v.result.expectedInflation - 2) < 1e-2);
   });
 });
+
+{
+  const r = calculateRealRate(
+    WORKED_EXAMPLE.inputs.nominalRate,
+    WORKED_EXAMPLE.inputs.expectedInflation,
+  );
+  assert.ok(r != null);
+  assert.ok(Math.abs(r - WORKED_EXAMPLE.outputs.realRate) < 1e-6);
+  assert.equal(
+    approximateRealRate(
+      WORKED_EXAMPLE.inputs.nominalRate,
+      WORKED_EXAMPLE.inputs.expectedInflation,
+    ),
+    WORKED_EXAMPLE.outputs.approximateValue,
+  );
+  assert.equal(formatRatePercent(r), WORKED_EXAMPLE.outputs.display);
+}

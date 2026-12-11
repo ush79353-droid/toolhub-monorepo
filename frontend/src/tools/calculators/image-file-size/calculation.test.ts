@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import {
   bitsPerPixelFromChannels,
   bitsToBytes,
+  buildImageFileSizeResult,
   bytesToUnit,
   pickDefaultSizeUnit,
   resolveBitsPerPixel,
@@ -18,6 +19,7 @@ import {
   evaluateImageFileSize,
   validateImageFileSizeInput,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-6) {
   assert.ok(
@@ -194,6 +196,21 @@ function approx(actual: number, expected: number, eps = 1e-6) {
   assert.equal(preset.result!.totalBytes, rgb.result!.totalBytes);
   assert.ok(!Number.isNaN(preset.result!.totalBits));
   assert.ok(Number.isFinite(preset.result!.mib));
+}
+
+{
+  const example = buildImageFileSizeResult(WORKED_EXAMPLE.inputs);
+  assert.equal(example.totalPixels, WORKED_EXAMPLE.outputs.totalPixels);
+  assert.equal(example.totalBits, WORKED_EXAMPLE.outputs.totalBits);
+  assert.equal(example.totalBytes, WORKED_EXAMPLE.outputs.totalBytes);
+  assert.ok(Math.abs(example.kib - WORKED_EXAMPLE.outputs.kib) < 1e-6);
+  assert.ok(Math.abs(example.mib - WORKED_EXAMPLE.outputs.mib) < 1e-6);
+  assert.ok(
+    Math.abs(example.primaryValue - WORKED_EXAMPLE.outputs.primaryValue) < 1e-6,
+  );
+  assert.equal(example.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+  assert.equal(example.colorModeLabel, WORKED_EXAMPLE.outputs.colorModeLabel);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
 }
 
 console.log('image-file-size calculation.test.ts: ok');

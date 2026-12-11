@@ -74,4 +74,15 @@ for (const [grade, lymphNodes, lvi] of combos) {
 // Unsupported score
 assert.equal(riskPercentForScore(999), null);
 
+import { WORKED_EXAMPLE } from './worked-example';
+
+// WORKED_EXAMPLE lock
+{
+  const r = calculateBreastCancerRecurrenceRisk({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(r);
+  assert.equal(r.score, WORKED_EXAMPLE.outputs.score);
+  assert.ok(Math.abs(r.riskPercent - WORKED_EXAMPLE.outputs.riskPercent) < 1e-6);
+  assert.equal(r.formattedRiskPercent, WORKED_EXAMPLE.outputs.formattedRiskPercent);
+}
+
 console.log('breast-cancer-recurrence-risk calculation.test.ts: ok');

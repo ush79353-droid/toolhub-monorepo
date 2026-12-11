@@ -2,12 +2,14 @@
  * Blood Donor — assert-based engine check.
  * Run: npx tsx src/tools/calculators/blood-donor/calculation.test.ts
  */
+import nodeAssert from 'node:assert/strict';
 import {
   calculateBloodDonor,
   compatibleBloodTypes,
   formatResultSummary,
 } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -77,6 +79,23 @@ function assert(cond: unknown, msg: string): asserts cond {
   );
   assert(summary.includes('O+'), 'summary includes blood type');
   assert(summary.startsWith('Blood Donor Calculator | Omega Calculators'), 'summary header');
+}
+
+{
+  const worked = calculateBloodDonor({
+    intent: WORKED_EXAMPLE.inputs.intent,
+    component: WORKED_EXAMPLE.inputs.component,
+    bloodType: WORKED_EXAMPLE.inputs.bloodType,
+  });
+  nodeAssert.deepEqual(
+    worked.compatibleTypes,
+    [...WORKED_EXAMPLE.outputs.compatibleTypes],
+  );
+  nodeAssert.equal(
+    worked.statusHeadline,
+    WORKED_EXAMPLE.outputs.statusHeadline,
+  );
+  nodeAssert.equal(worked.statusDetail, WORKED_EXAMPLE.outputs.statusDetail);
 }
 
 console.log('blood-donor calculation.test.ts: ok');

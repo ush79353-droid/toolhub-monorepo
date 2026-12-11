@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateFreshFrozenPlasmaDoseInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -178,6 +179,18 @@ function approx(a: number, b: number, eps = 1e-9): boolean {
     ) === '',
     'blank weight → empty summary',
   );
+}
+
+{
+  const example = calculateFreshFrozenPlasmaDose(WORKED_EXAMPLE.inputs);
+  assert(example.totalPlasmaDoseMl === WORKED_EXAMPLE.outputs.totalPlasmaDoseMl, 'we total');
+  assert(
+    Math.abs((example.equivalentUnits ?? NaN) - WORKED_EXAMPLE.outputs.equivalentUnits) < 1e-6,
+    'we units',
+  );
+  assert(example.weightKg === WORKED_EXAMPLE.outputs.weightKg, 'we weightKg');
+  assert(example.doseMlPerKg === WORKED_EXAMPLE.outputs.doseMlPerKg, 'we dose');
+  assert(example.unitVolumeMl === WORKED_EXAMPLE.outputs.unitVolumeMl, 'we volume');
 }
 
 console.log('fresh-frozen-plasma-dose calculation.test.ts: all assertions passed');

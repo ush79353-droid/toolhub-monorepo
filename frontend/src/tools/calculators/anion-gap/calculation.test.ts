@@ -1,6 +1,7 @@
 /**
  * Run: cd frontend && npx tsx src/tools/calculators/anion-gap/calculation.test.ts
  */
+import assert from 'node:assert/strict';
 import {
   albuminCorrectedAnionGap,
   anionGapWithK,
@@ -9,15 +10,12 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateAnionGapInput } from './validation';
-
-function assert(cond: unknown, msg: string): asserts cond {
-  if (!cond) throw new Error(msg);
-}
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
-  assert(anionGapWithoutK(140, 104, 24) === 12, 'ag');
-  assert(anionGapWithK(140, 0, 104, 24) === 12, 'agk0');
-  assert(anionGapWithK(140, 4, 104, 24) === 16, 'agk4');
+  assert.equal(anionGapWithoutK(140, 104, 24), 12);
+  assert.equal(anionGapWithK(140, 0, 104, 24), 12);
+  assert.equal(anionGapWithK(140, 4, 104, 24), 16);
 }
 
 {
@@ -29,9 +27,9 @@ function assert(cond: unknown, msg: string): asserts cond {
     potassiumText: '0',
     albuminText: '4',
   });
-  assert(r.anionGap === 12, 'main');
-  assert(r.correctedAnionGap === 12, `corr ${r.correctedAnionGap}`);
-  assert(r.formattedCorrected === '12.0', 'fmt');
+  assert.equal(r.anionGap, 12);
+  assert.equal(r.correctedAnionGap, 12);
+  assert.equal(r.formattedCorrected, '12.0');
 }
 
 {
@@ -43,9 +41,9 @@ function assert(cond: unknown, msg: string): asserts cond {
     potassiumText: '4',
     albuminText: '4',
   });
-  assert(r.anionGap === 12, 'main ignores K');
-  assert(r.anionGapWithK === 16, 'panel uses K');
-  assert(r.correctedAnionGap === 16, 'corr with K alb4');
+  assert.equal(r.anionGap, 12);
+  assert.equal(r.anionGapWithK, 16);
+  assert.equal(r.correctedAnionGap, 16);
 }
 
 {
@@ -57,19 +55,28 @@ function assert(cond: unknown, msg: string): asserts cond {
     potassiumText: '0',
     albuminText: '',
   });
-  assert(r.anionGap === 12, 'ag blank alb');
-  assert(r.correctedAnionGap == null, 'no corr');
-  assert(r.formattedCorrected === '', 'blank corr');
+  assert.equal(r.anionGap, 12);
+  assert.equal(r.correctedAnionGap, null);
+  assert.equal(r.formattedCorrected, '');
 }
 
 {
   // Hypoalbuminemia correction: AG 12, alb 2 → +5 → 17
-  assert(albuminCorrectedAnionGap(12, 2) === 17, 'figge');
+  assert.equal(albuminCorrectedAnionGap(12, 2), 17);
 }
 
 {
   const v = validateAnionGapInput(createDefaultInput());
-  assert(v.result != null && v.result.anionGap == null, 'blank');
+  assert.ok(v.result != null && v.result.anionGap == null);
+}
+
+{
+  const example = calculateAnionGap({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.anionGap, WORKED_EXAMPLE.outputs.anionGap);
+  assert.equal(example.anionGapWithK, WORKED_EXAMPLE.outputs.anionGapWithK);
+  assert.equal(example.correctedAnionGap, WORKED_EXAMPLE.outputs.correctedAnionGap);
+  assert.equal(example.formattedAnionGap, WORKED_EXAMPLE.outputs.formattedAnionGap);
+  assert.equal(example.formattedCorrected, WORKED_EXAMPLE.outputs.formattedCorrected);
 }
 
 console.log('anion-gap calculation.test.ts: ok');

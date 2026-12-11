@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateFinancialLeverageRatioInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null, expected: number, eps = 1e-9) {
   assert.ok(actual !== null, 'expected a number');
@@ -115,3 +116,35 @@ describe('validateFinancialLeverageRatioInput', () => {
     assert.equal(result, null);
   });
 });
+
+{
+  const totalAssets = calculateTotalAssets(
+    WORKED_EXAMPLE.inputs.currentAssets,
+    WORKED_EXAMPLE.inputs.nonCurrentAssets,
+  );
+  assert.equal(totalAssets, WORKED_EXAMPLE.outputs.totalAssets);
+  const leverage = calculateFinancialLeverage(
+    totalAssets!,
+    WORKED_EXAMPLE.inputs.totalEquity,
+  );
+  assert.ok(Math.abs(leverage! - WORKED_EXAMPLE.outputs.financialLeverage) < 1e-6);
+  const liabilities = calculateTotalLiabilities(
+    totalAssets!,
+    WORKED_EXAMPLE.inputs.totalEquity,
+  );
+  assert.equal(liabilities, WORKED_EXAMPLE.outputs.totalLiabilities);
+  const equityRatio = calculateEquityRatio(
+    WORKED_EXAMPLE.inputs.totalEquity,
+    totalAssets!,
+  );
+  assert.ok(
+    Math.abs(equityRatio! - WORKED_EXAMPLE.outputs.equityRatio) < 1e-6,
+  );
+  const lte = calculateLiabilitiesToEquity(
+    liabilities!,
+    WORKED_EXAMPLE.inputs.totalEquity,
+  );
+  assert.ok(
+    Math.abs(lte! - WORKED_EXAMPLE.outputs.liabilitiesToEquity) < 1e-6,
+  );
+}

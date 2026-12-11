@@ -21,6 +21,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
 import { validateHeadCircumferencePercentileInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -117,5 +118,35 @@ const lms24 = lookupWhoHcfaLms(24, 'boy');
 assert(nearly(lms24.M, WHO_HCFA_LMS_BOYS[24]!.M), 'interp exact month');
 
 assert(nearly(headCircToCm(10, 'in'), 25.4), 'in→cm');
+
+{
+  const worked = calculateHeadCircumferencePercentile(WORKED_EXAMPLE.inputs);
+  assert(worked.zScore === WORKED_EXAMPLE.outputs.zScore, 'worked z');
+  assert(
+    Math.abs(worked.percentile - WORKED_EXAMPLE.outputs.percentile) < 1e-6,
+    'worked percentile',
+  );
+  assert(
+    Math.abs(worked.medianHeadCm - WORKED_EXAMPLE.outputs.medianHeadCm) < 1e-6,
+    'worked median',
+  );
+  assert(worked.standard === WORKED_EXAMPLE.outputs.standard, 'worked standard');
+  assert(
+    worked.formattedHeadCm === WORKED_EXAMPLE.outputs.formattedHeadCm,
+    'worked fmt head',
+  );
+  assert(
+    worked.formattedZScore === WORKED_EXAMPLE.outputs.formattedZScore,
+    'worked fmt z',
+  );
+  assert(
+    worked.formattedPercentile === WORKED_EXAMPLE.outputs.formattedPercentile,
+    'worked fmt pct',
+  );
+  assert(
+    worked.formattedMedian === WORKED_EXAMPLE.outputs.formattedMedian,
+    'worked fmt median',
+  );
+}
 
 console.log('head-circumference-percentile calculation.test.ts: ok');

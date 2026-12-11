@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { createEmptyInput, DEFAULT_WORKING_DAYS } from './types';
 import { evaluateAddDays, resolveMode } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const workArgs = {
   workingDays: DEFAULT_WORKING_DAYS,
@@ -226,4 +227,22 @@ describe('add-days', () => {
     });
     assert.equal(neg.result?.endDate, '2024-01-01');
   });
+
 });
+
+{
+  const example = calculateAddDays({
+    amount: WORKED_EXAMPLE.inputs.amount,
+    unit: WORKED_EXAMPLE.inputs.unit,
+    fromDate: WORKED_EXAMPLE.inputs.fromDate,
+    toDate: '',
+    includeEndDate: WORKED_EXAMPLE.inputs.includeEndDate,
+    mode: WORKED_EXAMPLE.inputs.mode,
+    ...workArgs,
+  });
+  assert.equal(example.endDate, WORKED_EXAMPLE.outputs.endDate);
+  assert.equal(example.resultDate, WORKED_EXAMPLE.outputs.resultDate);
+  assert.equal(example.resultLong, WORKED_EXAMPLE.outputs.resultLong);
+  assert.equal(example.appliedDayOffset, WORKED_EXAMPLE.outputs.appliedDayOffset);
+  assert.equal(example.totalCalendarDays, WORKED_EXAMPLE.outputs.totalCalendarDays);
+}

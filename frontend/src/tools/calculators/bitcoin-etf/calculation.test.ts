@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateBitcoinEtf } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   // 10% expected, 0% expense, 0 other, 1 year, 1000 invest
@@ -60,6 +61,20 @@ import { calculateBitcoinEtf } from './calculation';
     }),
     null
   );
+}
+
+{
+  const example = calculateBitcoinEtf({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.ok(
+    Math.abs(example.effectiveReturnPercent - WORKED_EXAMPLE.outputs.effectiveReturnPercent) < 1e-6,
+  );
+  assert.ok(Math.abs(example.futureValue - WORKED_EXAMPLE.outputs.futureValue) < 1e-6);
+  assert.ok(Math.abs(example.totalCost - WORKED_EXAMPLE.outputs.totalCost) < 1e-6);
+  assert.equal(example.netInvested, WORKED_EXAMPLE.outputs.netInvested);
+  assert.equal(example.formattedEffectiveReturn, WORKED_EXAMPLE.outputs.formattedEffectiveReturn);
+  assert.equal(example.formattedFutureValue, WORKED_EXAMPLE.outputs.formattedFutureValue);
+  assert.equal(example.formattedTotalCost, WORKED_EXAMPLE.outputs.formattedTotalCost);
 }
 
 console.log('bitcoin-etf calculation.test ok');

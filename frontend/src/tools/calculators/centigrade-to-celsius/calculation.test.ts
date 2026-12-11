@@ -6,6 +6,7 @@ import {
   shareResultText,
 } from './calculation';
 import { validateCentigradeToCelsius } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(centigradeToCelsius(0), 0);
 assert.equal(centigradeToCelsius(25), 25);
@@ -64,5 +65,13 @@ assert.ok(
     celsius: null,
   }).isValid,
 );
+
+{
+  const result = calculateCentigradeToCelsius(WORKED_EXAMPLE.inputs);
+  assert.equal(result.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(result.centigrade, WORKED_EXAMPLE.outputs.centigrade);
+  assert.equal(result.celsius, WORKED_EXAMPLE.outputs.celsius);
+  assert.equal(result.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('centigrade-to-celsius calculation.test.ts: ok');

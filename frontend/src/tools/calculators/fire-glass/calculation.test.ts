@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateFireGlass } from './calculation';
 import { RECYCLED_DENSITY, REFLECTIVE_DENSITY } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('fire-glass', () => {
   it('reflective rectangular screenshot: 50×50×5 cm → ~18.2 kg', () => {
@@ -36,3 +37,13 @@ describe('fire-glass', () => {
     assert.equal(Math.round(r.weightKg * 10) / 10, 39);
   });
 });
+
+{
+  const r = calculateFireGlass(WORKED_EXAMPLE.inputs);
+  assert.ok(Math.abs(r.densityGPerCm3 - WORKED_EXAMPLE.outputs.densityGPerCm3) < 1e-6);
+  assert.equal(r.areaCm2, WORKED_EXAMPLE.outputs.areaCm2);
+  assert.equal(r.volumeCm3, WORKED_EXAMPLE.outputs.volumeCm3);
+  assert.ok(Math.abs(r.weightG - WORKED_EXAMPLE.outputs.weightG) < 1e-6);
+  assert.ok(Math.abs(r.weightKg - WORKED_EXAMPLE.outputs.weightKg) < 1e-6);
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}

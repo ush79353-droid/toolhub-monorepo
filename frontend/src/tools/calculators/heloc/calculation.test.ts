@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { validateHelocInput } from './validation';
 import { createDefaultInput, createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const TOL = 0.02;
 
@@ -137,5 +138,31 @@ describe('validateHelocInput', () => {
       repaymentTermYears: '0',
     });
     assert.ok(v.errors.repaymentTermYears);
+  });
+});
+
+describe('WORKED_EXAMPLE', () => {
+  it('locks SEO worked-example literals to the engine', () => {
+    const example = calculateHeloc({ ...WORKED_EXAMPLE.inputs });
+    assert.ok(example);
+    assert.equal(example!.initialPrincipal, WORKED_EXAMPLE.outputs.initialPrincipal);
+    assert.equal(example!.drawMonths, WORKED_EXAMPLE.outputs.drawMonths);
+    assert.equal(example!.repaymentMonths, WORKED_EXAMPLE.outputs.repaymentMonths);
+    assert.equal(example!.totalMonths, WORKED_EXAMPLE.outputs.totalMonths);
+    assert.equal(example!.initialDrawPayment, WORKED_EXAMPLE.outputs.initialDrawPayment);
+    assert.ok(
+      Math.abs(example!.initialRepaymentPayment - WORKED_EXAMPLE.outputs.initialRepaymentPayment) < 1e-6
+    );
+    assert.equal(example!.drawPeriodInterest, WORKED_EXAMPLE.outputs.drawPeriodInterest);
+    assert.ok(
+      Math.abs(example!.repaymentPeriodInterest - WORKED_EXAMPLE.outputs.repaymentPeriodInterest) < 1e-6
+    );
+    assert.ok(Math.abs(example!.totalInterest - WORKED_EXAMPLE.outputs.totalInterest) < 1e-6);
+    assert.equal(example!.upfrontFees, WORKED_EXAMPLE.outputs.upfrontFees);
+    assert.equal(example!.recurringFees, WORKED_EXAMPLE.outputs.recurringFees);
+    assert.equal(example!.totalFees, WORKED_EXAMPLE.outputs.totalFees);
+    assert.ok(Math.abs(example!.financingCost - WORKED_EXAMPLE.outputs.financingCost) < 1e-6);
+    assert.ok(Math.abs(example!.principalRepaid - WORKED_EXAMPLE.outputs.principalRepaid) < 1e-6);
+    assert.ok(Math.abs(example!.totalCashOutflow - WORKED_EXAMPLE.outputs.totalCashOutflow) < 1e-6);
   });
 });

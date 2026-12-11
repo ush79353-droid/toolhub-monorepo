@@ -13,6 +13,7 @@ import {
   type AccumulatedDepreciationInput,
 } from './types';
 import { validateAccumulatedDepreciation } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(patch: Partial<AccumulatedDepreciationInput> = {}): AccumulatedDepreciationInput {
   return { ...createDefaultAccumulatedDepreciationInput(), ...patch };
@@ -196,6 +197,19 @@ function base(patch: Partial<AccumulatedDepreciationInput> = {}): AccumulatedDep
   const result = calculateAccumulatedDepreciation(fresh);
   assert.equal(result.accumulatedDepreciation, 2933.33);
   assert.equal(result.netBookValue, 22066.67);
+}
+
+{
+  const result = calculateAccumulatedDepreciation(WORKED_EXAMPLE.inputs);
+  assert.equal(
+    result.accumulatedDepreciation,
+    WORKED_EXAMPLE.outputs.accumulatedDepreciation,
+  );
+  assert.equal(result.netBookValue, WORKED_EXAMPLE.outputs.netBookValue);
+  assert.equal(
+    result.depreciableAmount,
+    WORKED_EXAMPLE.outputs.depreciableAmount,
+  );
 }
 
 console.log('accumulated-depreciation calculation.test.ts: ok');

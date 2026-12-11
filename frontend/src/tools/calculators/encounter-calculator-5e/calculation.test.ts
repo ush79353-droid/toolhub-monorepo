@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput, createMonster, createPlayer } from './types';
 import { evaluateEncounter } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('encounter-calculator-5e', () => {
   it('mixed-level party thresholds', () => {
@@ -103,5 +104,27 @@ describe('encounter-calculator-5e', () => {
     });
     assert.ok(bad.errors.player0);
     assert.ok(bad.errors.monster0Qty);
+  });
+
+  it('WORKED_EXAMPLE locked to engine output', () => {
+    const r = calculateEncounter({
+      levels: [...WORKED_EXAMPLE.inputs.levels],
+      monsters: WORKED_EXAMPLE.inputs.monsters.map((m) => ({
+        cr: m.cr,
+        quantity: m.quantity,
+      })),
+    });
+    assert.equal(r.partySize, WORKED_EXAMPLE.outputs.partySize);
+    assert.equal(r.monsterCount, WORKED_EXAMPLE.outputs.monsterCount);
+    assert.equal(r.baseMonsterXp, WORKED_EXAMPLE.outputs.baseMonsterXp);
+    assert.equal(r.multiplier, WORKED_EXAMPLE.outputs.multiplier);
+    assert.equal(r.adjustedXp, WORKED_EXAMPLE.outputs.adjustedXp);
+    assert.equal(r.thresholds.easy, WORKED_EXAMPLE.outputs.thresholds.easy);
+    assert.equal(r.thresholds.medium, WORKED_EXAMPLE.outputs.thresholds.medium);
+    assert.equal(r.thresholds.hard, WORKED_EXAMPLE.outputs.thresholds.hard);
+    assert.equal(r.thresholds.deadly, WORKED_EXAMPLE.outputs.thresholds.deadly);
+    assert.equal(r.difficulty, WORKED_EXAMPLE.outputs.difficulty);
+    assert.equal(r.difficultyLabel, WORKED_EXAMPLE.outputs.difficultyLabel);
+    assert.equal(r.explanation, WORKED_EXAMPLE.outputs.explanation);
   });
 });

@@ -3,6 +3,7 @@
  * Run: npx tsx src/tools/calculators/gas-vs-electric-dryer/calculation.test.ts
  */
 
+import assertEqual from 'node:assert/strict';
 import {
   calculateAnnualLoads,
   calculateDryerComparison,
@@ -18,6 +19,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput, DAYS_PER_YEAR } from './types';
 import { evaluateDryer, validateDryerInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -145,5 +147,55 @@ assert(approx(convertGasEnergyToKWh(1, 'therm'), 100000 / 3412.141633, 1e-9), 'T
 
 // Test 18 — unit switch preserve via convert
 assert(approx(convertPowerToKW(convertPowerToKW(3, 'kW') * 1000, 'W'), 3), 'T18');
+
+{
+  const example = calculateDryerComparison({
+    ...createEmptyInput(),
+    cycleDuration: WORKED_EXAMPLE.inputs.cycleDuration,
+    cycleUnit: WORKED_EXAMPLE.inputs.cycleUnit,
+    loadsPerWeek: WORKED_EXAMPLE.inputs.loadsPerWeek,
+    electricPower: WORKED_EXAMPLE.inputs.electricPower,
+    electricPowerUnit: WORKED_EXAMPLE.inputs.electricPowerUnit,
+    electricityPrice: WORKED_EXAMPLE.inputs.electricityPrice,
+    gasElectricalPower: WORKED_EXAMPLE.inputs.gasElectricalPower,
+    gasThermalPower: WORKED_EXAMPLE.inputs.gasThermalPower,
+    gasPrice: WORKED_EXAMPLE.inputs.gasPrice,
+    gasPriceUnit: WORKED_EXAMPLE.inputs.gasPriceUnit,
+  })!;
+  assertEqual.ok(
+    Math.abs(example.cyclesPerYear - WORKED_EXAMPLE.outputs.cyclesPerYear) <
+      1e-6,
+  );
+  assertEqual.ok(
+    Math.abs(
+      example.electric.totalCostPerLoad -
+        WORKED_EXAMPLE.outputs.electricTotalCostPerLoad,
+    ) < 1e-6,
+  );
+  assertEqual.ok(
+    Math.abs(
+      example.gas.totalCostPerLoad - WORKED_EXAMPLE.outputs.gasTotalCostPerLoad,
+    ) < 1e-6,
+  );
+  assertEqual.ok(
+    Math.abs(
+      example.electric.annualCost - WORKED_EXAMPLE.outputs.electricAnnualCost,
+    ) < 1e-6,
+  );
+  assertEqual.ok(
+    Math.abs(example.gas.annualCost - WORKED_EXAMPLE.outputs.gasAnnualCost) <
+      1e-6,
+  );
+  assertEqual.ok(
+    Math.abs(
+      example.annualCostDifference -
+        WORKED_EXAMPLE.outputs.annualCostDifference,
+    ) < 1e-6,
+  );
+  assertEqual.equal(
+    example.cheaperDryer,
+    WORKED_EXAMPLE.outputs.cheaperDryer,
+  );
+}
 
 console.log('gas-vs-electric-dryer calculation.test.ts: ok');

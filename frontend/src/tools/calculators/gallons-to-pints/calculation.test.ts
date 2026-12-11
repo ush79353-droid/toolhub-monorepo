@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { calculateGalToPints, convertVolume, shareResultText } from './calculation';
 import { parseOptionalNumber, validateGalToPints } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -44,5 +45,14 @@ assert.equal(parseOptionalNumber(''), null);
 assert.ok(validateGalToPints({ source: 'usGal', value: 0 }).isValid);
 assert.ok(!validateGalToPints({ source: 'usGal', value: -1 }).isValid);
 assert.ok(!validateGalToPints({ source: 'usGal', value: null }).isValid);
+
+{
+  const example = calculateGalToPints({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.usGal, WORKED_EXAMPLE.outputs.usGal);
+  assert.ok(Math.abs(example.ukGal - WORKED_EXAMPLE.outputs.ukGal) < 1e-6);
+  assert.equal(example.usPt, WORKED_EXAMPLE.outputs.usPt);
+  assert.ok(Math.abs(example.ukPt - WORKED_EXAMPLE.outputs.ukPt) < 1e-6);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('gallons-to-pints calculation.test.ts: ok');

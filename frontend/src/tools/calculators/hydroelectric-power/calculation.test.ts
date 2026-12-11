@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateHydroelectricPower } from './calculation';
 import { createDefaultInput, GRAVITY, WATER_DENSITY } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateHydroelectricPower', () => {
   it('default dam: P=ηρgHQ matches independent fixture', () => {
@@ -29,5 +30,19 @@ describe('calculateHydroelectricPower', () => {
       headM: '10',
     });
     assert.equal(r.dischargeM3s, 10);
+  });
+
+  it('locks WORKED_EXAMPLE to the engine', () => {
+    const example = calculateHydroelectricPower(WORKED_EXAMPLE.inputs);
+    assert.equal(example.dischargeM3s, WORKED_EXAMPLE.outputs.dischargeM3s);
+    assert.ok(Math.abs(example.powerKw - WORKED_EXAMPLE.outputs.powerKw) < 1e-6);
+    assert.equal(
+      example.revenuePkrPerYear,
+      WORKED_EXAMPLE.outputs.revenuePkrPerYear,
+    );
+    assert.equal(
+      example.interpretation,
+      WORKED_EXAMPLE.outputs.interpretation,
+    );
   });
 });

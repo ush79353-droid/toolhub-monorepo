@@ -13,6 +13,7 @@ import {
   SQUARE_METERS_PER_ARE,
 } from './types';
 import { validateAcreToAre } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(SQUARE_METERS_PER_ACRE, 4046.8564224);
 assert.equal(SQUARE_METERS_PER_ARE, 100);
@@ -100,6 +101,17 @@ assert.ok(Math.abs(aresToAcres(40.468564224) - 1) < 1e-12);
   assert.match(sample, /Acres: 5 ac/);
   assert.match(sample, /Ares: 202\.34282112 a/);
   assert.match(sample, /https:\/\/example\.com\/tools\/acre-to-are$/);
+}
+
+{
+  const result = calculateAcreToAre({
+    source: WORKED_EXAMPLE.inputs.source,
+    acres: WORKED_EXAMPLE.inputs.acres,
+    ares: WORKED_EXAMPLE.inputs.ares,
+  });
+  assert.equal(result.acres, WORKED_EXAMPLE.outputs.acres);
+  assert.ok(Math.abs(result.ares - WORKED_EXAMPLE.outputs.ares) < 1e-6);
+  assert.equal(result.explanation, WORKED_EXAMPLE.outputs.explanation);
 }
 
 console.log('acre-to-are calculation.test.ts: ok');

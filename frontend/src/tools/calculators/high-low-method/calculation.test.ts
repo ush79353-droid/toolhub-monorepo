@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateHighLowMethod } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Reference: (30000-18000)/(1000-400)=20; FC=30000-20*1000=10000; TC=10000+20*700=24000
 {
@@ -69,6 +70,17 @@ import { validateHighLowMethod } from './validation';
   const summary = formatResultSummary('High-Low Method', input, r, '/tools/high-low-method');
   assert.ok(summary.includes('High-Low Method | Omega Calculators'));
   assert.ok(summary.includes('Variable cost per unit:'));
+}
+
+{
+  const worked = calculateHighLowMethod({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(worked);
+  assert.equal(worked!.variableCostPerUnit, WORKED_EXAMPLE.outputs.variableCostPerUnit);
+  assert.equal(worked!.totalFixedCost, WORKED_EXAMPLE.outputs.totalFixedCost);
+  assert.equal(worked!.totalCost, WORKED_EXAMPLE.outputs.totalCost);
+  assert.equal(worked!.variableDisplay, WORKED_EXAMPLE.outputs.variableDisplay);
+  assert.equal(worked!.fixedDisplay, WORKED_EXAMPLE.outputs.fixedDisplay);
+  assert.equal(worked!.totalDisplay, WORKED_EXAMPLE.outputs.totalDisplay);
 }
 
 console.log('high-low-method calculation.test.ts: ok');

@@ -70,4 +70,36 @@ assert(
 // Year rollover conception
 assert(conceptionFromDueDate('2027-01-01') === '2026-04-10', 'roll conception');
 
+import nodeAssert from 'node:assert/strict';
+import { WORKED_EXAMPLE } from './worked-example';
+
+{
+  const r = calculateConception(
+    {
+      dueDate: WORKED_EXAMPLE.inputs.dueDate,
+      lmpDate: WORKED_EXAMPLE.inputs.lmpDate,
+      cycleDays: WORKED_EXAMPLE.inputs.cycleDays,
+      lastEdited: WORKED_EXAMPLE.inputs.lastEdited,
+    },
+    WORKED_EXAMPLE.inputs.asOfDate,
+  );
+  nodeAssert.ok(r);
+  nodeAssert.equal(r.conceptionIso, WORKED_EXAMPLE.outputs.conceptionIso);
+  nodeAssert.equal(r.dueDateIso, WORKED_EXAMPLE.outputs.dueDateIso);
+  nodeAssert.equal(r.gestationalAgeDays, WORKED_EXAMPLE.outputs.gestationalAgeDays);
+  nodeAssert.equal(r.gestationalWeeks, WORKED_EXAMPLE.outputs.gestationalWeeks);
+  nodeAssert.equal(
+    r.gestationalDaysRemainder,
+    WORKED_EXAMPLE.outputs.gestationalDaysRemainder,
+  );
+  nodeAssert.equal(
+    r.formattedConception,
+    WORKED_EXAMPLE.outputs.formattedConception,
+  );
+  nodeAssert.equal(
+    r.formattedGestationalAge,
+    WORKED_EXAMPLE.outputs.formattedGestationalAge,
+  );
+}
+
 console.log('conception calculation.test.ts: ok');

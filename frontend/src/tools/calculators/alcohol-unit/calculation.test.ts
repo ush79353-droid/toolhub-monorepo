@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
 import { validateAlcoholUnitInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(ukUnitsFromDrink(500, 5, 1), 2.5);
 assert.equal(ukUnitsFromDrink(25, 40, 1), 1);
@@ -70,5 +71,18 @@ const customBad = validateAlcoholUnitInput({
   customAbvPercent: 5,
 });
 assert.equal(customBad.isValid, false);
+
+{
+  const worked = calculateAlcoholUnits(WORKED_EXAMPLE.inputs);
+  assert.ok(Math.abs(worked.ukUnits - WORKED_EXAMPLE.outputs.ukUnits) < 1e-6);
+  assert.equal(worked.ethanolGrams, WORKED_EXAMPLE.outputs.ethanolGrams);
+  assert.ok(
+    Math.abs(worked.displayUnits - WORKED_EXAMPLE.outputs.displayUnits) < 1e-6,
+  );
+  assert.equal(
+    worked.formattedDisplay,
+    WORKED_EXAMPLE.outputs.formattedDisplay,
+  );
+}
 
 console.log('alcohol-unit calculation.test.ts: ok');

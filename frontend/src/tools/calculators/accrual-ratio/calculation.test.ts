@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateAccrualRatioInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(calculateNetOperatingAssets(5_000_000, 2_000_000), 3_000_000);
 assert.equal(calculateNetOperatingAssets(5_800_000, 2_300_000), 3_500_000);
@@ -95,5 +96,17 @@ const switchMode = validateAccrualRatioInput({
   endingOperatingLiabilities: '2300000',
 });
 assert.equal(switchMode.result, null);
+
+{
+  const ratio = calculateBalanceSheetAccrualRatio(
+    WORKED_EXAMPLE.inputs.changeInNOA,
+    WORKED_EXAMPLE.inputs.averageNOA,
+  );
+  assert.ok(ratio !== null);
+  assert.ok(Math.abs(ratio! - WORKED_EXAMPLE.outputs.accrualRatio) < 1e-6);
+  assert.ok(
+    Math.abs(ratio! * 100 - WORKED_EXAMPLE.outputs.accrualRatioPercent) < 1e-6,
+  );
+}
 
 console.log('accrual-ratio/calculation.test.ts: all assertions passed');

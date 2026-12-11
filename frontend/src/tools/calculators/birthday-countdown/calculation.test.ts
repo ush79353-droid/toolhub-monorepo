@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createEmptyInput, toDatetimeLocalValue } from './types';
 import { evaluateBirthdayCountdown } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('birthday-countdown', () => {
   it('seven days exact', () => {
@@ -122,5 +123,22 @@ describe('birthday-countdown', () => {
     assert.ok(result);
     assert.equal(result!.days, 7);
     assert.equal(result!.isExpired, false);
+  });
+
+  it('worked example matches engine', () => {
+    const fromMs = parseLocalDateTime(WORKED_EXAMPLE.inputs.fromIsoLocal)!;
+    const toMs = parseLocalDateTime(WORKED_EXAMPLE.inputs.toIsoLocal)!;
+    const example = calculateRemainingTime(fromMs, toMs);
+    assert.equal(example.totalMilliseconds, WORKED_EXAMPLE.outputs.totalMilliseconds);
+    assert.equal(example.totalSeconds, WORKED_EXAMPLE.outputs.totalSeconds);
+    assert.ok(Math.abs(example.totalDays - WORKED_EXAMPLE.outputs.totalDays) < 1e-6);
+    assert.equal(example.days, WORKED_EXAMPLE.outputs.days);
+    assert.equal(example.hours, WORKED_EXAMPLE.outputs.hours);
+    assert.equal(example.minutes, WORKED_EXAMPLE.outputs.minutes);
+    assert.equal(example.seconds, WORKED_EXAMPLE.outputs.seconds);
+    assert.equal(example.isExpired, WORKED_EXAMPLE.outputs.isExpired);
+    assert.equal(example.isValid, WORKED_EXAMPLE.outputs.isValid);
+    assert.equal(example.formattedCountdown, WORKED_EXAMPLE.outputs.formattedCountdown);
+    assert.equal(example.statusMessage, WORKED_EXAMPLE.outputs.statusMessage);
   });
 });

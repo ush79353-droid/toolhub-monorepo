@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateHamming } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('parity count', () => {
   it('TEST 1 — 4 data bits → 3 parity → 7 total', () => {
@@ -102,5 +103,14 @@ describe('evaluateHamming', () => {
     });
     assert.equal(result, null);
     assert.ok(errors.dataBits);
+  });
+});
+
+describe('worked example', () => {
+  it('matches engine', () => {
+    assert.equal(
+      calculateParityBitCount(WORKED_EXAMPLE.inputs.dataBitCount),
+      WORKED_EXAMPLE.outputs.parityBitCount,
+    );
   });
 });

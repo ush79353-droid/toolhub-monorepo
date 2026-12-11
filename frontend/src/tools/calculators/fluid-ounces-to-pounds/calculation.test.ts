@@ -3,6 +3,7 @@ import {
   calculateFlOzToLb,
   densityToKgPerM3,
   fluidOuncesToPounds,
+  formatMeasure,
   fromM3,
   poundsToFluidOunces,
   shareResultText,
@@ -15,6 +16,7 @@ import {
   WATER_DENSITY_KG_PER_M3,
 } from './types';
 import { parseOptionalNumber, validateFlOzToLb } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 /** Absolute decimal-place closeness (brief table values are approximate). */
 function assertClose(actual: number, expected: number, digits = 5): void {
@@ -134,5 +136,13 @@ assert.ok(
     massUnit: 'lb',
   }).isValid,
 );
+
+{
+  const worked = calculateFlOzToLb({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(Math.abs(worked.mass - WORKED_EXAMPLE.outputs.mass) < 1e-6);
+  assert.ok(Math.abs(worked.massKg - WORKED_EXAMPLE.outputs.massKg) < 1e-6);
+  assert.ok(Math.abs(worked.volumeM3 - WORKED_EXAMPLE.outputs.volumeM3) < 1e-6);
+  assert.equal(formatMeasure(worked.mass), WORKED_EXAMPLE.outputs.formattedMass);
+}
 
 console.log('fluid-ounces-to-pounds calculation.test.ts: ok');

@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { validateHeadCircumference } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, tol = 0.02) {
   assert.ok(
@@ -119,3 +120,17 @@ describe('Hat Size Calculator engine', () => {
     assert.ok(v.errors.headCircumference);
   });
 });
+
+{
+  const example = calculateHatSizeResults(WORKED_EXAMPLE.inputs);
+  assert.equal(example.international, WORKED_EXAMPLE.outputs.international);
+  assert.equal(example.us, WORKED_EXAMPLE.outputs.us);
+  assert.equal(example.uk, WORKED_EXAMPLE.outputs.uk);
+  assert.equal(example.eu, WORKED_EXAMPLE.outputs.eu);
+  assert.ok(
+    Math.abs(example.headCircumferenceIn - WORKED_EXAMPLE.outputs.headCircumferenceIn) <
+      1e-6,
+  );
+  assert.equal(example.isBetweenSizes, WORKED_EXAMPLE.outputs.isBetweenSizes);
+  assert.equal(example.recommendation, WORKED_EXAMPLE.outputs.recommendation);
+}

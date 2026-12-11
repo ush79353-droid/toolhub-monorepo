@@ -1,6 +1,7 @@
 /**
  * Run: cd frontend && npx tsx src/tools/calculators/fena/calculation.test.ts
  */
+import nodeAssert from 'node:assert/strict';
 import {
   calculateFena,
   computeFenaPercent,
@@ -8,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateFenaInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -94,6 +96,17 @@ function assert(cond: unknown, msg: string): asserts cond {
 {
   const band = interpretFenaBand(0.5);
   assert(band.bandLabel === '<1%', 'interpret low');
+}
+
+{
+  const example = calculateFena(WORKED_EXAMPLE.inputs);
+  nodeAssert.equal(example.serumCreatinineMgDl, WORKED_EXAMPLE.outputs.serumCreatinineMgDl);
+  nodeAssert.equal(example.serumSodiumMmolL, WORKED_EXAMPLE.outputs.serumSodiumMmolL);
+  nodeAssert.equal(example.urineCreatinineMgDl, WORKED_EXAMPLE.outputs.urineCreatinineMgDl);
+  nodeAssert.equal(example.urineSodiumMmolL, WORKED_EXAMPLE.outputs.urineSodiumMmolL);
+  nodeAssert.equal(example.fenaPercent, WORKED_EXAMPLE.outputs.fenaPercent);
+  nodeAssert.equal(example.bandLabel, WORKED_EXAMPLE.outputs.bandLabel);
+  nodeAssert.equal(example.statusHeadline, WORKED_EXAMPLE.outputs.statusHeadline);
 }
 
 console.log('fena calculation.test.ts: ok');

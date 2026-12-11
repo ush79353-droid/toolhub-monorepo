@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { evaluateDroneMotor } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('weight & thrust math', () => {
   it('TEST 1 — total weight 500+150+50 = 700 g', () => {
@@ -98,3 +99,14 @@ describe('evaluateDroneMotor', () => {
     assert.equal(result?.totalWeightG, 700);
   });
 });
+
+{
+  const r = generateDroneMotorResult(WORKED_EXAMPLE.inputs);
+  assert.equal(r.totalWeightG, WORKED_EXAMPLE.outputs.totalWeightG);
+  assert.equal(r.totalThrustG, WORKED_EXAMPLE.outputs.totalThrustG);
+  assert.equal(r.thrustPerMotorG, WORKED_EXAMPLE.outputs.thrustPerMotorG);
+  assert.equal(r.displayTotalWeight, WORKED_EXAMPLE.outputs.displayTotalWeight);
+  assert.equal(r.displayTotalThrust, WORKED_EXAMPLE.outputs.displayTotalThrust);
+  assert.equal(r.displayThrustPerMotor, WORKED_EXAMPLE.outputs.displayThrustPerMotor);
+  assert.equal(r.displayRatio, WORKED_EXAMPLE.outputs.displayRatio);
+}

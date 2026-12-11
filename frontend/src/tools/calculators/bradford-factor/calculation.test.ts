@@ -18,4 +18,14 @@ assert.match(
   /^Bradford Factor Calculator \| Omega Calculators\n# of times absent \(S\): 4\nDays absent \(D\): 12\nBradford factor \(B\): 192\n/,
 );
 
+import { WORKED_EXAMPLE } from './worked-example';
+
+// WORKED_EXAMPLE lock
+{
+  const r = buildBradfordFactorResult({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(r);
+  assert.equal(r.bradfordFactor, WORKED_EXAMPLE.outputs.bradfordFactor);
+  assert.equal(r.factorDisplay, WORKED_EXAMPLE.outputs.factorDisplay);
+}
+
 console.log('bradford-factor calculation.test.ts: ok');

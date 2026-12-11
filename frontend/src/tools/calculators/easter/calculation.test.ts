@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateEaster } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('easter-calculator', () => {
   it('known Gregorian Easter Sundays', () => {
@@ -69,5 +70,13 @@ describe('easter-calculator', () => {
     assert.ok(evaluateEaster({ year: '1500' }).errors.year);
     const ok = evaluateEaster(createEmptyInput(2026));
     assert.equal(ok.result?.easter.iso, '2026-04-05');
+  });
+
+  it('worked example matches engine', () => {
+    const e = calculateEasterDate(WORKED_EXAMPLE.inputs.year);
+    assert.equal(e.year, WORKED_EXAMPLE.outputs.year);
+    assert.equal(e.month, WORKED_EXAMPLE.outputs.month);
+    assert.equal(e.day, WORKED_EXAMPLE.outputs.day);
+    assert.equal(e.iso, WORKED_EXAMPLE.outputs.iso);
   });
 });

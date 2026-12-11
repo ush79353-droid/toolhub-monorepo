@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { calculateFagerstrom, levelForScore } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Screenshot defaults → 0, very low
 {
@@ -81,6 +82,13 @@ assert.equal(levelForScore(8), 'very_high');
     calculateFagerstrom({ ...base, cigarettesPerDay: 'ge31' }).totalScore,
     3,
   );
+}
+
+{
+  const r = calculateFagerstrom({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(r.totalScore, WORKED_EXAMPLE.outputs.totalScore);
+  assert.equal(r.level, WORKED_EXAMPLE.outputs.level);
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
 }
 
 console.log('fagerstrom calculation.test.ts: ok');

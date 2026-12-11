@@ -9,6 +9,7 @@ import {
   lvotCrossSectionalAreaCm2,
   strokeVolumeMl,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const diameterCm = 2;
 const area = lvotCrossSectionalAreaCm2(diameterCm);
@@ -46,5 +47,42 @@ const withBsa = deriveOutputsFromNumbers({
 });
 assert.ok(withBsa.bsaM2 != null && withBsa.bsaM2 > 0);
 assert.ok(withBsa.cardiacIndexLPerMinM2 != null);
+
+{
+  const actual = deriveOutputsFromNumbers(WORKED_EXAMPLE.inputs);
+  assert.equal(actual.bsaM2, WORKED_EXAMPLE.outputs.bsaM2);
+  assert.ok(
+    Math.abs(
+      (actual.lvotAreaCm2 ?? NaN) - WORKED_EXAMPLE.outputs.lvotAreaCm2!,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      (actual.strokeVolumeMl ?? NaN) - WORKED_EXAMPLE.outputs.strokeVolumeMl!,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      (actual.cardiacOutputLPerMin ?? NaN) -
+        WORKED_EXAMPLE.outputs.cardiacOutputLPerMin!,
+    ) < 1e-6,
+  );
+  assert.equal(
+    actual.cardiacIndexLPerMinM2,
+    WORKED_EXAMPLE.outputs.cardiacIndexLPerMinM2,
+  );
+  assert.equal(actual.formattedBsa, WORKED_EXAMPLE.outputs.formattedBsa);
+  assert.equal(
+    actual.formattedLvotArea,
+    WORKED_EXAMPLE.outputs.formattedLvotArea,
+  );
+  assert.equal(
+    actual.formattedStrokeVolume,
+    WORKED_EXAMPLE.outputs.formattedStrokeVolume,
+  );
+  assert.equal(actual.formattedCo, WORKED_EXAMPLE.outputs.formattedCo);
+  assert.equal(actual.formattedCi, WORKED_EXAMPLE.outputs.formattedCi);
+  assert.equal(actual.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('doppler-echo-cardiac-output calculation.test.ts: ok');

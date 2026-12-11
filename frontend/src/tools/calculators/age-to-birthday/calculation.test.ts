@@ -5,6 +5,7 @@
 import assert from 'node:assert/strict';
 import {
   anniversaryInYear,
+  calculateAgeToBirthday,
   calculateAgeWithTime,
   calculateBirthdayFromAge,
   calculateExactAge,
@@ -22,6 +23,7 @@ import {
   resetAgeToBirthdayCalculator,
 } from './validation';
 import type { AgeToBirthdayInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(partial: Partial<AgeToBirthdayInput>): AgeToBirthdayInput {
   return {
@@ -192,6 +194,33 @@ function base(partial: Partial<AgeToBirthdayInput>): AgeToBirthdayInput {
   const reset = resetAgeToBirthdayCalculator('birthdayToAge');
   assert.equal(reset.dateOfBirth, '2000-01-15');
   assert.ok(reset.referenceDate);
+}
+
+// WORKED_EXAMPLE lock
+{
+  const r = calculateAgeToBirthday({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(r.mode, WORKED_EXAMPLE.outputs.mode);
+  assert.equal(r.dateOfBirthIso, WORKED_EXAMPLE.outputs.dateOfBirthIso);
+  assert.equal(r.dateOfBirthLabel, WORKED_EXAMPLE.outputs.dateOfBirthLabel);
+  assert.equal(r.dateOfBirthWeekday, WORKED_EXAMPLE.outputs.dateOfBirthWeekday);
+  assert.equal(r.referenceDateIso, WORKED_EXAMPLE.outputs.referenceDateIso);
+  assert.equal(r.referenceDateLabel, WORKED_EXAMPLE.outputs.referenceDateLabel);
+  assert.equal(r.age.years, WORKED_EXAMPLE.outputs.age.years);
+  assert.equal(r.age.months, WORKED_EXAMPLE.outputs.age.months);
+  assert.equal(r.age.days, WORKED_EXAMPLE.outputs.age.days);
+  assert.equal(r.age.hours, WORKED_EXAMPLE.outputs.age.hours);
+  assert.equal(r.age.minutes, WORKED_EXAMPLE.outputs.age.minutes);
+  assert.equal(r.ageLabel, WORKED_EXAMPLE.outputs.ageLabel);
+  assert.equal(r.totalDays, WORKED_EXAMPLE.outputs.totalDays);
+  assert.equal(r.totalWeeks, WORKED_EXAMPLE.outputs.totalWeeks);
+  assert.equal(r.weekRemainderDays, WORKED_EXAMPLE.outputs.weekRemainderDays);
+  assert.equal(r.totalMonths, WORKED_EXAMPLE.outputs.totalMonths);
+  assert.equal(r.nextBirthdayIso, WORKED_EXAMPLE.outputs.nextBirthdayIso);
+  assert.equal(r.nextBirthdayLabel, WORKED_EXAMPLE.outputs.nextBirthdayLabel);
+  assert.equal(r.nextBirthdayWeekday, WORKED_EXAMPLE.outputs.nextBirthdayWeekday);
+  assert.equal(r.daysUntilBirthday, WORKED_EXAMPLE.outputs.daysUntilBirthday);
+  assert.equal(r.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+  assert.equal(r.primaryValue, WORKED_EXAMPLE.outputs.primaryValue);
 }
 
 console.log('age-to-birthday calculation.test.ts: all assertions passed');

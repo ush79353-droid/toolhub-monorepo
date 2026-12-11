@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { hamsterMonthsToHumanYears } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('hamster-age', () => {
   it('Omni get_age piecewise (human years)', () => {
@@ -14,5 +15,12 @@ describe('hamster-age', () => {
 
   it('rejects above 36 months', () => {
     assert.throws(() => hamsterMonthsToHumanYears(37));
+  });
+
+  it('worked example matches engine', () => {
+    assert.equal(
+      hamsterMonthsToHumanYears(WORKED_EXAMPLE.inputs.hamsterAgeMonths),
+      WORKED_EXAMPLE.outputs.humanAgeYears,
+    );
   });
 });

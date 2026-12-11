@@ -19,6 +19,7 @@ import {
 } from './calculation';
 import { validateWoodStackInputs } from './validation';
 import { createBlankInput, createEmptyInput, createStack } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(a: number, b: number, eps = 1e-9) {
   assert.ok(Math.abs(a - b) <= eps, `expected ${b}, got ${a}`);
@@ -128,6 +129,22 @@ nearly(M3_PER_FT3 * 128, 3.624556363776);
   nearly(v.result!.fullCords, 0.75);
   nearly(v.result!.fullCordPercentage, 75);
   nearly(v.result!.woodCost!, 225);
+}
+
+{
+  const r = calculateCordWoodResults({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(r);
+  assert.equal(r.totalVolumeFt3, WORKED_EXAMPLE.outputs.totalVolumeFt3);
+  assert.ok(Math.abs(r.totalVolumeM3 - WORKED_EXAMPLE.outputs.totalVolumeM3) < 1e-6);
+  assert.equal(r.fullCords, WORKED_EXAMPLE.outputs.fullCords);
+  assert.equal(r.fullCordPercentage, WORKED_EXAMPLE.outputs.fullCordPercentage);
+  assert.equal(r.faceCords, WORKED_EXAMPLE.outputs.faceCords);
+  assert.equal(r.faceCordPercentage, WORKED_EXAMPLE.outputs.faceCordPercentage);
+  assert.ok(
+    Math.abs(
+      r.referenceFaceCordVolumeFt3 - WORKED_EXAMPLE.outputs.referenceFaceCordVolumeFt3,
+    ) < 1e-6,
+  );
 }
 
 console.log('cord-of-wood calculation.test.ts: ok');

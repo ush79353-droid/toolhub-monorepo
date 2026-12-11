@@ -14,6 +14,7 @@ import {
 } from './calculation';
 import { createEmptyInput, EXAMPLE_PATCH, LITERS_PER_US_GAL } from './types';
 import { evaluateBathVsShower } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('bath-vs-shower', () => {
   it('shower water: 9.5 L/min × 8 min = 76 L', () => {
@@ -105,3 +106,36 @@ describe('bath-vs-shower', () => {
     assert.equal(bad.result, null);
   });
 });
+
+{
+  const example = calculateBathVsShower(WORKED_EXAMPLE.inputs);
+  assert.equal(
+    example.showerPerUse.waterLiters,
+    WORKED_EXAMPLE.outputs.showerWaterLiters,
+  );
+  assert.equal(
+    example.bathPerUse.waterLiters,
+    WORKED_EXAMPLE.outputs.bathWaterLiters,
+  );
+  assert.equal(
+    example.waterDiffPerUseL,
+    WORKED_EXAMPLE.outputs.waterDiffPerUseL,
+  );
+  assert.equal(example.waterWinner, WORKED_EXAMPLE.outputs.waterWinner);
+  assert.ok(
+    Math.abs(
+      example.showerPerUse.totalCost - WORKED_EXAMPLE.outputs.showerTotalCost,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.bathPerUse.totalCost - WORKED_EXAMPLE.outputs.bathTotalCost,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.costDiffPerUse - WORKED_EXAMPLE.outputs.costDiffPerUse,
+    ) < 1e-6,
+  );
+  assert.equal(example.costWinner, WORKED_EXAMPLE.outputs.costWinner);
+}

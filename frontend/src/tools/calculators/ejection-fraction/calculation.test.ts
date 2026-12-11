@@ -1,11 +1,13 @@
 /**
  * Self-check: npx tsx calculation.test.ts
  */
+import strictAssert from 'node:assert/strict';
 import {
   ejectionFractionPercent,
   strokeVolumeFromCoHr,
   strokeVolumeFromEsv,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -26,5 +28,14 @@ assert(strokeVolumeFromEsv(120, 130) == null, 'ESV > EDV rejected');
 assert(strokeVolumeFromCoHr(5, 0) == null, 'HR 0 rejected');
 assert(ejectionFractionPercent(72, 0) == null, 'EDV 0 rejected');
 assert(ejectionFractionPercent(130, 120) == null, 'SV > EDV rejected');
+
+{
+  const ef = ejectionFractionPercent(
+    WORKED_EXAMPLE.inputs.strokeVolumeMl,
+    WORKED_EXAMPLE.inputs.edvMl,
+  );
+  strictAssert.ok(ef != null);
+  strictAssert.equal(ef, WORKED_EXAMPLE.outputs.ejectionFractionPercent);
+}
 
 console.log('ejection-fraction calculation.test.ts: ok');

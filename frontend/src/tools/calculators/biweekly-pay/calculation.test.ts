@@ -4,6 +4,7 @@ import {
   calculateBiweeklyPay,
   formatBiweeklyMoney,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Annual → / 26
 {
@@ -118,5 +119,11 @@ assert.equal(
 
 // Display formatter
 assert.equal(formatBiweeklyMoney(40000, 'PKR'), '40,000.00');
+
+{
+  const example = calculateBiweeklyPay({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example.biweekly, WORKED_EXAMPLE.outputs.biweekly);
+}
 
 console.log('biweekly-pay calculation.test.ts: all assertions passed');

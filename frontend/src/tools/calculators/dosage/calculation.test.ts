@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createEmptyInput, createExampleInput } from './types';
 import { validateDosageInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -52,5 +53,61 @@ assert(
   mcg?.liquidMl != null && Math.abs(mcg.liquidMl - 6) < 1e-10,
   `mcg liquid ${mcg?.liquidMl}`,
 );
+
+{
+  const worked = calculateDosage({ ...WORKED_EXAMPLE.inputs });
+  assert(worked != null, 'worked example');
+  assert(worked!.weightKg === WORKED_EXAMPLE.outputs.weightKg, 'weightKg');
+  assert(
+    worked!.dosagePerKg === WORKED_EXAMPLE.outputs.dosagePerKg,
+    'dosagePerKg',
+  );
+  assert(
+    worked!.dosageMassUnit === WORKED_EXAMPLE.outputs.dosageMassUnit,
+    'dosageMassUnit',
+  );
+  assert(
+    worked!.dosageBasis === WORKED_EXAMPLE.outputs.dosageBasis,
+    'dosageBasis',
+  );
+  assert(
+    worked!.dosesPerDay === WORKED_EXAMPLE.outputs.dosesPerDay,
+    'dosesPerDay',
+  );
+  assert(
+    worked!.frequencyLabel === WORKED_EXAMPLE.outputs.frequencyLabel,
+    'frequencyLabel',
+  );
+  assert(
+    worked!.dosePerAdmin === WORKED_EXAMPLE.outputs.dosePerAdmin,
+    'dosePerAdmin',
+  );
+  assert(
+    worked!.dosePerDay === WORKED_EXAMPLE.outputs.dosePerDay,
+    'dosePerDay',
+  );
+  assert(
+    worked!.formattedDosePerAdmin ===
+      WORKED_EXAMPLE.outputs.formattedDosePerAdmin,
+    'formattedDosePerAdmin',
+  );
+  assert(
+    worked!.formattedDosePerDay === WORKED_EXAMPLE.outputs.formattedDosePerDay,
+    'formattedDosePerDay',
+  );
+  assert(worked!.liquidMl === WORKED_EXAMPLE.outputs.liquidMl, 'liquidMl');
+  assert(
+    worked!.formattedLiquidMl === WORKED_EXAMPLE.outputs.formattedLiquidMl,
+    'formattedLiquidMl',
+  );
+  assert(
+    worked!.liquidNote === WORKED_EXAMPLE.outputs.liquidNote,
+    'liquidNote',
+  );
+  assert(
+    worked!.explanation === WORKED_EXAMPLE.outputs.explanation,
+    'explanation',
+  );
+}
 
 console.log('dosage calculation.test.ts: all asserts passed');

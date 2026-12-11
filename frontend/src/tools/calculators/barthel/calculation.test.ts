@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { validateBarthelInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Barthel Index scoring', () => {
   it('maximum independence fixture sums to 100 (screenshot)', () => {
@@ -88,3 +89,11 @@ describe('Barthel validation', () => {
     assert.equal(v.answeredCount, 0);
   });
 });
+
+{
+  const example = calculateBarthel({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example.total, WORKED_EXAMPLE.outputs.total);
+  assert.equal(example.band, WORKED_EXAMPLE.outputs.band);
+  assert.equal(example.bandLabel, WORKED_EXAMPLE.outputs.bandLabel);
+}

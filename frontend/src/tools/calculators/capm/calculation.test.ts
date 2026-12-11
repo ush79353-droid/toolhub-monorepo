@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateCapm } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Example: Rf 4%, Rm 12%, β 1.2 → asset premium 9.6%, R 13.6%
 {
@@ -60,5 +61,30 @@ assert.equal(
   }),
   null
 );
+
+{
+  const example = calculateCapm({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.ok(
+    Math.abs(
+      example.assetRiskPremiumPercent -
+        WORKED_EXAMPLE.outputs.assetRiskPremiumPercent,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.expectedReturnPercent -
+        WORKED_EXAMPLE.outputs.expectedReturnPercent,
+    ) < 1e-6,
+  );
+  assert.equal(
+    example.formattedAssetRiskPremium,
+    WORKED_EXAMPLE.outputs.formattedAssetRiskPremium,
+  );
+  assert.equal(
+    example.formattedExpectedReturn,
+    WORKED_EXAMPLE.outputs.formattedExpectedReturn,
+  );
+}
 
 console.log('capm calculation.test.ts: ok');

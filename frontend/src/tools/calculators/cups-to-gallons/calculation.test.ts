@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { LITERS_PER_CUP, LITERS_PER_GALLON, LITERS_PER_US_GALLON } from './types';
 import { parseOptionalNumber, validateCupsToGal } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, digits = 8): void {
   const eps = 10 ** -digits;
@@ -59,5 +60,13 @@ assert.ok(
     gallonUnit: 'usLiquid',
   }).isValid,
 );
+
+{
+  const result = calculateCupsToGal(WORKED_EXAMPLE.inputs);
+  assert.equal(result.cups, WORKED_EXAMPLE.outputs.cups);
+  assert.equal(result.gallons, WORKED_EXAMPLE.outputs.gallons);
+  assert.ok(Math.abs(result.liters - WORKED_EXAMPLE.outputs.liters) < 1e-6);
+  assert.equal(result.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('cups-to-gallons calculation.test.ts: ok');

@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { validateGoogleAdsense } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   assert.equal(calculateImpressions(10_000, 2), 20_000);
@@ -41,6 +42,23 @@ import { createDefaultInput } from './types';
   const v = validateGoogleAdsense(input);
   assert.equal(v.isValid, true);
   assert.equal(v.result?.revenue, 6000);
+}
+
+{
+  const example = buildGoogleAdsenseResult(
+    WORKED_EXAMPLE.inputs.pageviews,
+    WORKED_EXAMPLE.inputs.adsPerPage,
+    WORKED_EXAMPLE.inputs.ctrPercent,
+    WORKED_EXAMPLE.inputs.cpc,
+    WORKED_EXAMPLE.inputs.currency,
+  );
+  assert.equal(example.impressions, WORKED_EXAMPLE.outputs.impressions);
+  assert.equal(example.clicks, WORKED_EXAMPLE.outputs.clicks);
+  assert.equal(example.revenue, WORKED_EXAMPLE.outputs.revenue);
+  assert.equal(example.impressionsDisplay, WORKED_EXAMPLE.outputs.impressionsDisplay);
+  assert.equal(example.clicksDisplay, WORKED_EXAMPLE.outputs.clicksDisplay);
+  assert.equal(example.revenueDisplay, WORKED_EXAMPLE.outputs.revenueDisplay);
+  assert.equal(example.currency, WORKED_EXAMPLE.outputs.currency);
 }
 
 console.log('google-adsense calculation.test ok');

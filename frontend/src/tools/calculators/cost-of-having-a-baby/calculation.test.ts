@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput, EXPENSE_CATEGORIES } from './types';
 import { evaluateBabyCost } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const USD_RATES = { USD: 1, EUR: 0.9, GBP: 0.8 };
 
@@ -147,5 +148,27 @@ describe('cost-of-having-a-baby', () => {
     const ev = evaluateBabyCost(blank, USD_RATES, true);
     assert.ok(ev.result);
     assert.equal(ev.result!.grandTotal, 0);
+  });
+
+  it('worked example locked outputs', () => {
+    const input = createEmptyInput();
+    for (const [id, line] of Object.entries(WORKED_EXAMPLE.inputs.expenses)) {
+      input.expenses[id] = { amount: line.amount, currency: line.currency };
+    }
+    const { result, error } = calculateBabyCost({
+      childrenCount: WORKED_EXAMPLE.inputs.childrenCount,
+      expenses: input.expenses,
+      displayCurrency: WORKED_EXAMPLE.inputs.displayCurrency,
+      rates: WORKED_EXAMPLE.inputs.rates,
+      ratesAvailable: WORKED_EXAMPLE.inputs.ratesAvailable,
+    });
+    assert.equal(error, null);
+    assert.ok(result);
+    assert.equal(result!.nurseryTotal, WORKED_EXAMPLE.outputs.nurseryTotal);
+    assert.equal(result!.feedingTotal, WORKED_EXAMPLE.outputs.feedingTotal);
+    assert.equal(result!.bathTotal, WORKED_EXAMPLE.outputs.bathTotal);
+    assert.equal(result!.transportationTotal, WORKED_EXAMPLE.outputs.transportationTotal);
+    assert.equal(result!.otherTotal, WORKED_EXAMPLE.outputs.otherTotal);
+    assert.equal(result!.grandTotal, WORKED_EXAMPLE.outputs.grandTotal);
   });
 });

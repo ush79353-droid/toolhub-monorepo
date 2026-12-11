@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateHp5e } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('hp-calculator-5e', () => {
   it('average hit die table', () => {
@@ -122,3 +123,38 @@ describe('hp-calculator-5e', () => {
     assert.equal(result!.hitDiceSummary, '1d8 Artificer');
   });
 });
+
+{
+  const r = generateHpResult({
+    multiclass: WORKED_EXAMPLE.inputs.multiclass,
+    classId: WORKED_EXAMPLE.inputs.classId,
+    level: WORKED_EXAMPLE.inputs.level,
+    multiclassRows: [...WORKED_EXAMPLE.inputs.multiclassRows],
+    conMod: WORKED_EXAMPLE.inputs.conMod,
+    hillDwarf: WORKED_EXAMPLE.inputs.hillDwarf,
+    tough: WORKED_EXAMPLE.inputs.tough,
+    additionalHp: WORKED_EXAMPLE.inputs.additionalHp,
+    method: WORKED_EXAMPLE.inputs.method,
+    manualRolls: [...WORKED_EXAMPLE.inputs.manualRolls],
+  });
+  assert.equal(r.maxHp, WORKED_EXAMPLE.outputs.maxHp);
+  assert.equal(r.level, WORKED_EXAMPLE.outputs.level);
+  assert.equal(r.conMod, WORKED_EXAMPLE.outputs.conMod);
+  assert.equal(r.method, WORKED_EXAMPLE.outputs.method);
+  assert.equal(r.breakdown.firstLevelHp, WORKED_EXAMPLE.outputs.firstLevelHp);
+  assert.equal(r.breakdown.subsequentHp, WORKED_EXAMPLE.outputs.subsequentHp);
+  assert.equal(
+    r.breakdown.constitutionTotal,
+    WORKED_EXAMPLE.outputs.constitutionTotal,
+  );
+  assert.equal(
+    r.breakdown.hillDwarfTotal,
+    WORKED_EXAMPLE.outputs.hillDwarfTotal,
+  );
+  assert.equal(r.breakdown.toughTotal, WORKED_EXAMPLE.outputs.toughTotal);
+  assert.equal(
+    r.breakdown.additionalTotal,
+    WORKED_EXAMPLE.outputs.additionalTotal,
+  );
+  assert.equal(r.hitDiceSummary, WORKED_EXAMPLE.outputs.hitDiceSummary);
+}

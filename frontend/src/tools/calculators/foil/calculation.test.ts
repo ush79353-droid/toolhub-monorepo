@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluateFoil } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function linear(
   a: number,
@@ -78,6 +79,19 @@ linear(2, 3, 2, -3, '4x² − 9');
 {
   const r = multiplyGeneralBinomials('2x', 'x+1');
   assert.ok('error' in r);
+}
+
+{
+  const worked = multiplyLinearBinomials(
+    WORKED_EXAMPLE.inputs.a,
+    WORKED_EXAMPLE.inputs.b,
+    WORKED_EXAMPLE.inputs.c,
+    WORKED_EXAMPLE.inputs.d,
+  );
+  assert.equal(worked.expanded, WORKED_EXAMPLE.outputs.expanded);
+  assert.equal(worked.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
+  assert.equal(worked.productDisplay, WORKED_EXAMPLE.outputs.productDisplay);
+  assert.equal(worked.verified, WORKED_EXAMPLE.outputs.verified);
 }
 
 console.log('foil calculation.test.ts: all assertions passed');

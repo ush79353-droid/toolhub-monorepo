@@ -6,6 +6,7 @@ import {
   shareResultText,
 } from './calculation';
 import { validateCmToFtIn } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -72,5 +73,13 @@ assert.ok(
     inches: null,
   }).isValid,
 );
+
+{
+  const result = calculateCmToFtIn(WORKED_EXAMPLE.inputs);
+  assert.equal(result.centimeters, WORKED_EXAMPLE.outputs.centimeters);
+  assert.equal(result.feet, WORKED_EXAMPLE.outputs.feet);
+  assert.ok(Math.abs(result.inches - WORKED_EXAMPLE.outputs.inches) < 1e-6);
+  assert.equal(result.mixedLabel, WORKED_EXAMPLE.outputs.mixedLabel);
+}
 
 console.log('cm-to-ft-in calculation.test.ts: ok');

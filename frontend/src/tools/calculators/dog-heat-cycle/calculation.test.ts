@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateDogHeatCycle } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('dog-heat-cycle', () => {
   it('adds Omni day offsets from first day', () => {
@@ -31,3 +32,11 @@ describe('dog-heat-cycle', () => {
     );
   });
 });
+
+const worked = calculateDogHeatCycle(WORKED_EXAMPLE.inputs);
+assert.equal(worked.heatEndEarly, WORKED_EXAMPLE.outputs.heatEndEarly);
+assert.equal(worked.heatEndLate, WORKED_EXAMPLE.outputs.heatEndLate);
+assert.equal(worked.nextHeatEarly, WORKED_EXAMPLE.outputs.nextHeatEarly);
+assert.equal(worked.nextHeatLate, WORKED_EXAMPLE.outputs.nextHeatLate);
+assert.equal(worked.nextHeatCustom, WORKED_EXAMPLE.outputs.nextHeatCustom);
+assert.equal(worked.interpretation, WORKED_EXAMPLE.outputs.interpretation);

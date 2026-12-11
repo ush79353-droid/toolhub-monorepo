@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { validateFcffInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // NI: FCFF = NI + D&A + Interest×(1−T) − CapEx − ΔNWC
 {
@@ -259,6 +260,19 @@ import { createDefaultInput } from './types';
   // 100 USD → 28,000 PKR
   assert.equal(mixed.result.fcff, 28_000);
   assert.equal(mixed.result.currency, 'PKR');
+}
+
+{
+  const example = calculateFcff({
+    source: WORKED_EXAMPLE.inputs.source,
+    sourceValue: WORKED_EXAMPLE.inputs.sourceValue,
+    depreciation: WORKED_EXAMPLE.inputs.depreciation,
+    interest: WORKED_EXAMPLE.inputs.interest,
+    taxRate: WORKED_EXAMPLE.inputs.taxRate,
+    capex: WORKED_EXAMPLE.inputs.capex,
+    nwc: WORKED_EXAMPLE.inputs.nwc,
+  });
+  assert.equal(example, WORKED_EXAMPLE.outputs.fcff);
 }
 
 console.log('fcff calculation.test.ts: ok');

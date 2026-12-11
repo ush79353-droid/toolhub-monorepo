@@ -46,4 +46,34 @@ const partial = validateEasiInput({
 });
 assert.equal(partial.result, null);
 
+import { WORKED_EXAMPLE } from './worked-example';
+
+const worked = calculateEasi(WORKED_EXAMPLE.inputs);
+assert.equal(worked.total, WORKED_EXAMPLE.outputs.total);
+assert.equal(worked.formattedTotal, WORKED_EXAMPLE.outputs.formattedTotal);
+assert.ok(
+  Math.abs(
+    worked.regionContributions.headNeck -
+      WORKED_EXAMPLE.outputs.regionContributions.headNeck
+  ) < 1e-6
+);
+assert.ok(
+  Math.abs(
+    worked.regionContributions.trunk -
+      WORKED_EXAMPLE.outputs.regionContributions.trunk
+  ) < 1e-6
+);
+assert.ok(
+  Math.abs(
+    worked.regionContributions.upperLimbs -
+      WORKED_EXAMPLE.outputs.regionContributions.upperLimbs
+  ) < 1e-6
+);
+assert.ok(
+  Math.abs(
+    worked.regionContributions.lowerLimbs -
+      WORKED_EXAMPLE.outputs.regionContributions.lowerLimbs
+  ) < 1e-6
+);
+
 console.log('easi-score calculation.test.ts: ok');

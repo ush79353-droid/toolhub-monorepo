@@ -15,6 +15,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { validateCurtainPanelInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, tol = 0.02) {
   assert.ok(
@@ -113,3 +114,11 @@ describe('Curtain Panel Calculator engine', () => {
     assert.equal(v.result, null);
   });
 });
+
+{
+  const coverage = calculateCurtainCoverageWidth(
+    WORKED_EXAMPLE.inputs.rodWidthCm,
+    WORKED_EXAMPLE.inputs.fullnessRatio,
+  );
+  assert.equal(coverage, WORKED_EXAMPLE.outputs.coverageWidthCm);
+}

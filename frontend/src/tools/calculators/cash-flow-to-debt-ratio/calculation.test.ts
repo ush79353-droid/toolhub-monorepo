@@ -5,10 +5,12 @@ import assert from 'node:assert/strict';
 import {
   calculateCashFlowToDebtPercent,
   calculateDebtToCashFlowRatio,
+  formatRatioPercent,
   sumDebtComponents,
 } from './calculation';
 import { validateCashFlowToDebtRatioInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(calculateCashFlowToDebtPercent(50_000, 200_000), 25);
 assert.equal(calculateCashFlowToDebtPercent(-10_000, 100_000), -10);
@@ -61,5 +63,14 @@ const components = validateCashFlowToDebtRatioInput({
 assert.equal(components.isValid, true);
 assert.equal(components.result?.totalDebtNormalized, 100_000);
 assert.equal(components.result?.cashFlowToDebtPercent, 25);
+
+{
+  const percent = calculateCashFlowToDebtPercent(
+    WORKED_EXAMPLE.inputs.operatingCashFlow,
+    WORKED_EXAMPLE.inputs.totalDebt,
+  );
+  assert.equal(percent, WORKED_EXAMPLE.outputs.cashFlowToDebtPercent);
+  assert.equal(formatRatioPercent(percent!), WORKED_EXAMPLE.outputs.display);
+}
 
 console.log('cash-flow-to-debt-ratio calculation.test.ts: all assertions passed');

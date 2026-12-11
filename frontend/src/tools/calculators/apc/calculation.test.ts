@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { validateApcInput } from './validation';
 import { createDefaultInput, createExampleInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number, expected: number, eps = 1e-9) {
   assert.ok(
@@ -90,6 +91,41 @@ assert.match(getAPCInterpretation(0.8), /80\.00%/);
   assert.equal(example.isValid, true);
   assert.ok(example.result);
   nearly(example.result.apcRatio, 0.84);
+}
+
+{
+  const example = calculateAPC(
+    WORKED_EXAMPLE.inputs.totalConsumption,
+    WORKED_EXAMPLE.inputs.totalDisposableIncome,
+    WORKED_EXAMPLE.inputs.currency,
+  );
+  assert.ok(example);
+  assert.ok(
+    Math.abs(example.apcRatio - WORKED_EXAMPLE.outputs.apcRatio) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.apcPercentage - WORKED_EXAMPLE.outputs.apcPercentage) <
+      1e-6,
+  );
+  assert.equal(example.impliedSavings, WORKED_EXAMPLE.outputs.impliedSavings);
+  assert.ok(
+    Math.abs(
+      example.averagePropensityToSave -
+        WORKED_EXAMPLE.outputs.averagePropensityToSave,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.consumptionPercentage -
+        WORKED_EXAMPLE.outputs.consumptionPercentage,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.remainingIncomePercentage -
+        WORKED_EXAMPLE.outputs.remainingIncomePercentage,
+    ) < 1e-6,
+  );
 }
 
 console.log('apc/calculation.test.ts: all assertions passed');

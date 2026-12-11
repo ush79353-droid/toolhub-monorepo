@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateDayCountdown, isValidDate } from './calculation';
 import { evaluateDayCountdown } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('day-countdown calculation', () => {
   it('Sep 1 → Sep 20 2026 = 19 days remaining', () => {
@@ -78,5 +79,19 @@ describe('day-countdown calculation', () => {
       toDate: '2026-09-20',
     });
     assert.equal(ok.result?.absoluteDays, 19);
+  });
+
+  it('worked example matches engine', () => {
+    const worked = calculateDayCountdown(
+      WORKED_EXAMPLE.inputs.fromIso,
+      WORKED_EXAMPLE.inputs.toIso
+    );
+    assert.equal(worked.signedDays, WORKED_EXAMPLE.outputs.signedDays);
+    assert.equal(worked.absoluteDays, WORKED_EXAMPLE.outputs.absoluteDays);
+    assert.equal(worked.direction, WORKED_EXAMPLE.outputs.direction);
+    assert.equal(worked.fromLabel, WORKED_EXAMPLE.outputs.fromLabel);
+    assert.equal(worked.toLabel, WORKED_EXAMPLE.outputs.toLabel);
+    assert.equal(worked.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+    assert.equal(worked.directionLabel, WORKED_EXAMPLE.outputs.directionLabel);
   });
 });

@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateFishOilInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Fish Oil Calculator engine', () => {
   it('screenshot defaults leave both guidance panels empty', () => {
@@ -140,3 +141,21 @@ describe('Fish Oil Calculator engine', () => {
     assert.match(summary, /example\.com\/tools\/fish-oil-calculator$/);
   });
 });
+
+{
+  const r = calculateFishOil(WORKED_EXAMPLE.inputs);
+  assert.equal(r.statusHeadline, WORKED_EXAMPLE.outputs.statusHeadline);
+  assert.equal(r.statusDetail, WORKED_EXAMPLE.outputs.statusDetail);
+  assert.equal(
+    r.ageGuidance?.recommendedFishOilDosageLabel,
+    WORKED_EXAMPLE.outputs.ageRecommendedFishOilDosageLabel,
+  );
+  assert.equal(
+    r.specialGuidance?.fishOilDosageMg,
+    WORKED_EXAMPLE.outputs.specialFishOilDosageMg,
+  );
+  assert.equal(
+    r.specialGuidance?.dosageKind,
+    WORKED_EXAMPLE.outputs.specialDosageKind,
+  );
+}

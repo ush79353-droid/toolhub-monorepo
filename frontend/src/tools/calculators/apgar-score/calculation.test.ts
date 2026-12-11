@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateApgarScore } from './calculation';
 import { createDefaultInput } from './types';
 import { validateApgarScoreInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // All lowest → 0
 {
@@ -97,6 +98,12 @@ import { validateApgarScoreInput } from './validation';
     }).interpretation,
     /reassuring/i,
   );
+}
+
+{
+  const example = calculateApgarScore(WORKED_EXAMPLE.inputs);
+  assert.equal(example.total, WORKED_EXAMPLE.outputs.total);
+  assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
 }
 
 console.log('apgar-score calculation.test.ts: ok');

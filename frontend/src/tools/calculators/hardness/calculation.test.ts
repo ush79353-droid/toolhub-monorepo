@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { convertHardness, formatHardness, roundHardness, shareResultText } from './calculation';
 import { HARD_STEEL_ROWS, SOFT_STEEL_ROWS } from './reference-data';
 import { parseHardnessInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approxInt(actual: number | null, expected: number): void {
   assert.ok(actual != null, `expected ${expected}, got null`);
@@ -86,6 +87,18 @@ assert.equal(HARD_STEEL_ROWS.length, 11);
   assert.match(share, /Hardness Conversion Calculator/);
   assert.match(share, /40 HRC/);
   assert.match(share, /Non-austenitic steel/);
+}
+
+{
+  const r = convertHardness({
+    value: WORKED_EXAMPLE.inputs.value,
+    scale: WORKED_EXAMPLE.inputs.scale,
+    material: WORKED_EXAMPLE.inputs.material,
+  });
+  assert.equal(r.converted.HBW, WORKED_EXAMPLE.outputs.HBW);
+  assert.equal(r.converted.HRB, WORKED_EXAMPLE.outputs.HRB);
+  assert.equal(r.converted.HRC, WORKED_EXAMPLE.outputs.HRC);
+  assert.equal(r.converted.HV, WORKED_EXAMPLE.outputs.HV);
 }
 
 console.log('hardness calculation.test.ts: ok');

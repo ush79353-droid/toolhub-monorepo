@@ -97,4 +97,25 @@ import { createDefaultInput } from './types';
   });
 }
 
+import { WORKED_EXAMPLE } from './worked-example';
+
+// WORKED_EXAMPLE lock
+{
+  const r = calculateBreakEven(
+    WORKED_EXAMPLE.inputs.revenuePerUnit,
+    WORKED_EXAMPLE.inputs.costPerUnit,
+    WORKED_EXAMPLE.inputs.fixedCosts,
+    WORKED_EXAMPLE.inputs.currency,
+  );
+  assert.equal(r.contributionPerUnit, WORKED_EXAMPLE.outputs.contributionPerUnit);
+  assert.equal(r.marginPercent, WORKED_EXAMPLE.outputs.marginPercent);
+  assert.ok(Math.abs((r.markupPercent ?? 0) - WORKED_EXAMPLE.outputs.markupPercent) < 1e-6);
+  assert.equal(r.unitsToSell, WORKED_EXAMPLE.outputs.unitsToSell);
+  assert.equal(r.breakEvenRevenue, WORKED_EXAMPLE.outputs.breakEvenRevenue);
+  assert.equal(r.breakEvenDefined, WORKED_EXAMPLE.outputs.breakEvenDefined);
+  assert.equal(r.formattedMargin, WORKED_EXAMPLE.outputs.formattedMargin);
+  assert.equal(r.formattedMarkup, WORKED_EXAMPLE.outputs.formattedMarkup);
+  assert.equal(r.formattedUnits, WORKED_EXAMPLE.outputs.formattedUnits);
+}
+
 console.log('break-even calculation.test.ts: ok');

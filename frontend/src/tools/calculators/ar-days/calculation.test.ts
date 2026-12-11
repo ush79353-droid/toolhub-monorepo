@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { averageReceivable, calculateARDays, receivablesUsedForInputs } from './calculation';
 import { createDefaultARDaysInput, type ARDaysInput } from './types';
 import { validateARDays } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(patch: Partial<ARDaysInput> = {}): ARDaysInput {
   return {
@@ -168,6 +169,25 @@ function base(patch: Partial<ARDaysInput> = {}): ARDaysInput {
   ]);
   assert.equal('solveFor' in createDefaultARDaysInput(), false);
   assert.equal('arDays' in createDefaultARDaysInput(), false);
+}
+
+{
+  const example = calculateARDays(
+    base({
+      accountsReceivable: WORKED_EXAMPLE.inputs.accountsReceivable,
+      netCreditSales: WORKED_EXAMPLE.inputs.netCreditSales,
+      periodDays: WORKED_EXAMPLE.inputs.periodDays,
+      balanceMethod: WORKED_EXAMPLE.inputs.balanceMethod,
+    }),
+  );
+  assert.equal(example.defined, WORKED_EXAMPLE.outputs.defined);
+  assert.equal(example.arDays, WORKED_EXAMPLE.outputs.arDays);
+  assert.equal(
+    example.accountsReceivableUsed,
+    WORKED_EXAMPLE.outputs.accountsReceivableUsed,
+  );
+  assert.equal(example.netCreditSales, WORKED_EXAMPLE.outputs.netCreditSales);
+  assert.equal(example.periodDays, WORKED_EXAMPLE.outputs.periodDays);
 }
 
 console.log('ar days calculation.test ok');

@@ -6,6 +6,7 @@ import {
   validateBase64,
 } from './calculation';
 import { evaluateBase64 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Base64 encode/decode', () => {
   it('hello → aGVsbG8=', () => {
@@ -66,3 +67,6 @@ describe('evaluateBase64', () => {
     assert.equal(result?.output, 'aGVsbG8=');
   });
 });
+
+const worked = encodeBase64(WORKED_EXAMPLE.inputs.text);
+assert.equal(worked, WORKED_EXAMPLE.outputs.output);

@@ -5,6 +5,7 @@ import {
 } from './calculation';
 import { createDefaultInput, UNEMPLOYMENT_CALCULATOR_HREF } from './types';
 import { validateCaresActUnemploymentBenefitInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const href = getUnemploymentCalculatorHref();
@@ -30,6 +31,15 @@ import { validateCaresActUnemploymentBenefitInput } from './validation';
   assert.equal(
     validation.result.unemploymentCalculatorHref,
     '/tools/unemployment-calculator-unemployment-rate'
+  );
+}
+
+{
+  const summary = buildCaresActUnemploymentNoticeSummary(WORKED_EXAMPLE.inputs.title);
+  assert.equal(summary, WORKED_EXAMPLE.outputs.summary);
+  assert.equal(
+    getUnemploymentCalculatorHref(),
+    WORKED_EXAMPLE.outputs.unemploymentCalculatorHref,
   );
 }
 

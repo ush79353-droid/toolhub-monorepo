@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateBacteriaGrowth } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('bacteria-growth', () => {
   it('N0=100, Nt=200, t=5 h → r=ln(2)/5, Td=5', () => {
@@ -36,3 +37,11 @@ describe('bacteria-growth', () => {
     assert.equal(r.doublingHours, null);
   });
 });
+
+const worked = calculateBacteriaGrowth(WORKED_EXAMPLE.inputs);
+assert.equal(worked.n0, WORKED_EXAMPLE.outputs.n0);
+assert.equal(worked.nt, WORKED_EXAMPLE.outputs.nt);
+assert.equal(worked.timeHours, WORKED_EXAMPLE.outputs.timeHours);
+assert.ok(Math.abs(worked.growthRate - WORKED_EXAMPLE.outputs.growthRate) < 1e-6);
+assert.equal(worked.doublingHours, WORKED_EXAMPLE.outputs.doublingHours);
+assert.equal(worked.interpretation, WORKED_EXAMPLE.outputs.interpretation);

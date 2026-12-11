@@ -1,6 +1,7 @@
 /**
  * Run: npx tsx src/tools/calculators/blood-volume/calculation.test.ts
  */
+import nodeAssert from 'node:assert/strict';
 import {
   nadlerBloodVolumeMl,
   lemmensBernsteinBrodskyBloodVolumeMl,
@@ -9,6 +10,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateBloodVolumeInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -48,6 +50,34 @@ function assert(cond: unknown, msg: string): asserts cond {
 {
   const v = validateBloodVolumeInput(createDefaultInput());
   assert(v.result != null && v.result.nadlerMaleMl == null, 'blank');
+}
+
+{
+  const worked = calculateBloodVolume({
+    heightText: WORKED_EXAMPLE.inputs.heightText,
+    heightUnit: WORKED_EXAMPLE.inputs.heightUnit,
+    weightText: WORKED_EXAMPLE.inputs.weightText,
+    weightUnit: WORKED_EXAMPLE.inputs.weightUnit,
+  });
+  nodeAssert.ok(worked.nadlerFemaleMl != null && worked.nadlerMaleMl != null);
+  nodeAssert.ok(
+    Math.abs(worked.nadlerFemaleMl - WORKED_EXAMPLE.outputs.nadlerFemaleMl) <
+      1e-6,
+  );
+  nodeAssert.ok(
+    Math.abs(worked.nadlerMaleMl - WORKED_EXAMPLE.outputs.nadlerMaleMl) < 1e-6,
+  );
+  nodeAssert.ok(
+    Math.abs(worked.lbbFemaleMl! - WORKED_EXAMPLE.outputs.lbbFemaleMl) < 1e-6,
+  );
+  nodeAssert.ok(
+    Math.abs(worked.lbbMaleMl! - WORKED_EXAMPLE.outputs.lbbMaleMl) < 1e-6,
+  );
+  nodeAssert.equal(
+    worked.weightFemaleMl,
+    WORKED_EXAMPLE.outputs.weightFemaleMl,
+  );
+  nodeAssert.equal(worked.weightMaleMl, WORKED_EXAMPLE.outputs.weightMaleMl);
 }
 
 console.log('blood-volume calculation.test.ts: ok');

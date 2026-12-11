@@ -18,6 +18,7 @@ import {
   evaluateGdp,
   resetGdpCalculator,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function almost(a: number, b: number, eps = 1e-9) {
   assert.ok(Math.abs(a - b) <= eps, `${a} ≈ ${b}`);
@@ -157,6 +158,34 @@ function base(partial: Partial<GdpInput> = {}): GdpInput {
   assert.equal(createBlankInput().investmentMag, 'millions');
   assert.equal(createDefaultInput().exports, '');
   assert.equal(createExampleInput().consumption, '500');
+}
+
+{
+  const example = calculateGdpExpenditure({
+    currency: WORKED_EXAMPLE.inputs.currency as GdpInput['currency'],
+    consumption: WORKED_EXAMPLE.inputs.consumption,
+    consumptionMag: WORKED_EXAMPLE.inputs.consumptionMag,
+    investment: WORKED_EXAMPLE.inputs.investment,
+    investmentMag: WORKED_EXAMPLE.inputs.investmentMag,
+    government: WORKED_EXAMPLE.inputs.government,
+    governmentMag: WORKED_EXAMPLE.inputs.governmentMag,
+    exports: WORKED_EXAMPLE.inputs.exports,
+    exportsMag: WORKED_EXAMPLE.inputs.exportsMag,
+    imports: WORKED_EXAMPLE.inputs.imports,
+    importsMag: WORKED_EXAMPLE.inputs.importsMag,
+  });
+  assert.ok(
+    Math.abs(example.nxDisplay - WORKED_EXAMPLE.outputs.nxDisplay) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.gdpDisplay - WORKED_EXAMPLE.outputs.gdpDisplay) < 1e-6,
+  );
+  assert.equal(example.gdpBase, WORKED_EXAMPLE.outputs.gdpBase);
+  assert.equal(
+    example.displayMagnitude,
+    WORKED_EXAMPLE.outputs.displayMagnitude,
+  );
+  assert.equal(example.formattedGdp, WORKED_EXAMPLE.outputs.formattedGdp);
 }
 
 console.log('gdp calculation.test.ts: ok');

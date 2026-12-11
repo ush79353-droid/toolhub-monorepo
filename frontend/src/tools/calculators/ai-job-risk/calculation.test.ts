@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateAiJobRisk } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('ai-job-risk-calculator', () => {
   it('classifies exposure bands', () => {
@@ -133,3 +134,15 @@ describe('ai-job-risk-calculator', () => {
     assert.notEqual(a.overallScore, b.overallScore);
   });
 });
+
+const worked = calculateAiJobRisk({
+  occupation: WORKED_EXAMPLE.inputs.occupation,
+  industry: WORKED_EXAMPLE.inputs.industry,
+  responsibilities: [...WORKED_EXAMPLE.inputs.responsibilities],
+  otherResponsibility: WORKED_EXAMPLE.inputs.otherResponsibility,
+  workCharacteristic: WORKED_EXAMPLE.inputs.workCharacteristic,
+  aiUsage: WORKED_EXAMPLE.inputs.aiUsage,
+});
+assert.equal(worked.overallScore, WORKED_EXAMPLE.outputs.overallScore);
+assert.equal(worked.band, WORKED_EXAMPLE.outputs.band);
+assert.equal(worked.bandLabel, WORKED_EXAMPLE.outputs.bandLabel);

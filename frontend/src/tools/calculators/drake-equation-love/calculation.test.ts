@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateDrakeLove } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Worked example → 600
 {
@@ -166,6 +167,31 @@ assert.ok(
   const input = createEmptyInput();
   input.genderPrefs = [];
   assert.ok(evaluateDrakeLove(input).errors.genderPrefs);
+}
+
+{
+  const n = calculatePotentialPartners({
+    population: WORKED_EXAMPLE.inputs.population,
+    ageFraction: WORKED_EXAMPLE.inputs.ageFraction,
+    genderFraction: WORKED_EXAMPLE.inputs.genderFraction,
+    availabilityFraction: WORKED_EXAMPLE.inputs.availabilityFraction,
+    mutualInterestFraction: WORKED_EXAMPLE.inputs.mutualInterestFraction,
+    lifestyleFraction: WORKED_EXAMPLE.inputs.lifestyleFraction,
+    valuesFraction: WORKED_EXAMPLE.inputs.valuesFraction,
+    additionalFraction: WORKED_EXAMPLE.inputs.additionalFraction,
+  });
+  assert.equal(n, WORKED_EXAMPLE.outputs.estimatedPartners);
+  const r = calculateDrakeLove({
+    ...WORKED_EXAMPLE.inputs,
+    encounter: null,
+    scenarioB: null,
+  });
+  assert.ok(
+    Math.abs(
+      r.compatiblePctOfPopulation -
+        WORKED_EXAMPLE.outputs.compatiblePctOfPopulation
+    ) < 1e-6
+  );
 }
 
 console.log('drake-equation-love calculation.test.ts: ok');

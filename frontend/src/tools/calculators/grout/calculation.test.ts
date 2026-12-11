@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateGrout } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function round4(n: number): number {
   return Math.round(n * 1e4) / 1e4;
@@ -54,3 +55,28 @@ describe('grout', () => {
     );
   });
 });
+
+{
+  const example = calculateGrout({
+    lengthM: WORKED_EXAMPLE.inputs.lengthM,
+    widthM: WORKED_EXAMPLE.inputs.widthM,
+    tileLengthCm: WORKED_EXAMPLE.inputs.tileLengthCm,
+    tileWidthCm: WORKED_EXAMPLE.inputs.tileWidthCm,
+    gapWidthMm: WORKED_EXAMPLE.inputs.gapWidthMm,
+    gapDepthMm: WORKED_EXAMPLE.inputs.gapDepthMm,
+  });
+  assert.equal(example.areaM2, WORKED_EXAMPLE.outputs.areaM2);
+  assert.equal(example.tileAreaCm2, WORKED_EXAMPLE.outputs.tileAreaCm2);
+  assert.ok(Math.abs(example.ratioR - WORKED_EXAMPLE.outputs.ratioR) < 1e-6);
+  assert.ok(Math.abs(example.groutAreaM2 - WORKED_EXAMPLE.outputs.groutAreaM2) < 1e-6);
+  assert.ok(Math.abs(example.volumeCm3 - WORKED_EXAMPLE.outputs.volumeCm3) < 1e-6);
+  assert.equal(example.densityKgM3, WORKED_EXAMPLE.outputs.densityKgM3);
+  assert.equal(example.dryMaterialPct, WORKED_EXAMPLE.outputs.dryMaterialPct);
+  assert.ok(Math.abs(example.wetWeightKg - WORKED_EXAMPLE.outputs.wetWeightKg) < 1e-6);
+  assert.ok(Math.abs(example.dryWeightKg - WORKED_EXAMPLE.outputs.dryWeightKg) < 1e-6);
+  assert.equal(example.weightPerBagKg, WORKED_EXAMPLE.outputs.weightPerBagKg);
+  assert.equal(example.bagsNeeded, WORKED_EXAMPLE.outputs.bagsNeeded);
+  assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}
+
+console.log('grout/calculation.test.ts: ok');

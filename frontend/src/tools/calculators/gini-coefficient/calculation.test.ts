@@ -12,6 +12,7 @@ import {
   createIncomeExampleInput,
 } from './types';
 import { validateGiniInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Gini area formula', () => {
   it('1200/3800 → 0.24', () => {
@@ -84,3 +85,13 @@ describe('validateGiniInput', () => {
     assert.equal(v.result?.observationCount, 5);
   });
 });
+
+{
+  const g = calculateGiniCoefficient(
+    WORKED_EXAMPLE.inputs.areaA,
+    WORKED_EXAMPLE.inputs.areaB,
+  );
+  assert.ok(Math.abs(g - WORKED_EXAMPLE.outputs.giniCoefficient) < 1e-6);
+}
+
+console.log('gini-coefficient calculation.test.ts: ok');

@@ -7,9 +7,11 @@ import {
   convertFileSizeToBytes,
   convertSpeedToBitsPerSecond,
   formatBandwidth,
+  generateBandwidthResult,
 } from './calculation';
 import { evaluateBandwidth } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('formulas (SI decimal)', () => {
   it('100 MB at 100 Mbps → 8 s', () => {
@@ -63,3 +65,11 @@ describe('validation defaults', () => {
     assert.equal(result?.displayTime, '8 seconds');
   });
 });
+
+const worked = generateBandwidthResult(WORKED_EXAMPLE.inputs);
+assert.equal(worked.fileSizeBytes, WORKED_EXAMPLE.outputs.fileSizeBytes);
+assert.equal(worked.speedBitsPerSec, WORKED_EXAMPLE.outputs.speedBitsPerSec);
+assert.equal(worked.timeSeconds, WORKED_EXAMPLE.outputs.timeSeconds);
+assert.equal(worked.displayFileSize, WORKED_EXAMPLE.outputs.displayFileSize);
+assert.equal(worked.displaySpeed, WORKED_EXAMPLE.outputs.displaySpeed);
+assert.equal(worked.displayTime, WORKED_EXAMPLE.outputs.displayTime);

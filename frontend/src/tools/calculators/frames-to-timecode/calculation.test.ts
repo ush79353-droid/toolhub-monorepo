@@ -20,6 +20,7 @@ import {
   evaluateFramesToTimecode,
   validateFramesToTimecodeInput,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-6) {
   assert.ok(
@@ -144,6 +145,27 @@ function approx(actual: number, expected: number, eps = 1e-6) {
 {
   const tc = framesToDfComponents(3600, 60);
   assert.equal(formatTimecode(tc.hours, tc.minutes, tc.seconds, tc.frames), '00:01:00:04');
+}
+
+{
+  const example = buildFramesToTimecodeResult({
+    frames: WORKED_EXAMPLE.inputs.frames,
+    spec: resolveFrameRate(WORKED_EXAMPLE.inputs.rateId, null)!,
+    tcMode: WORKED_EXAMPLE.inputs.tcMode,
+  });
+  assert.equal(example.timecode, WORKED_EXAMPLE.outputs.timecode);
+  assert.equal(example.fps, WORKED_EXAMPLE.outputs.fps);
+  assert.equal(example.fpsLabel, WORKED_EXAMPLE.outputs.fpsLabel);
+  assert.equal(example.nominal, WORKED_EXAMPLE.outputs.nominal);
+  assert.equal(example.tcMode, WORKED_EXAMPLE.outputs.tcMode);
+  assert.ok(
+    Math.abs(example.durationSeconds - WORKED_EXAMPLE.outputs.durationSeconds) <
+      1e-6,
+  );
+  assert.equal(example.tcHours, WORKED_EXAMPLE.outputs.tcHours);
+  assert.equal(example.tcMinutes, WORKED_EXAMPLE.outputs.tcMinutes);
+  assert.equal(example.tcSeconds, WORKED_EXAMPLE.outputs.tcSeconds);
+  assert.equal(example.tcFrames, WORKED_EXAMPLE.outputs.tcFrames);
 }
 
 console.log('frames-to-timecode calculation.test.ts: ok');

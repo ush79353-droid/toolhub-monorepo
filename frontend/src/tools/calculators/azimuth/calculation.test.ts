@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { EARTH_RADIUS_KM, createEmptyInput } from './types';
 import { evaluateAzimuth } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const QUARTER = (EARTH_RADIUS_KM * Math.PI) / 2;
 
@@ -78,3 +79,15 @@ describe('azimuth-calculator', () => {
     assert.equal(ok.result!.azimuthDeg, 90);
   });
 });
+
+const example = generateAzimuthResult(
+  WORKED_EXAMPLE.inputs.startLatitude,
+  WORKED_EXAMPLE.inputs.startLongitude,
+  WORKED_EXAMPLE.inputs.endLatitude,
+  WORKED_EXAMPLE.inputs.endLongitude,
+);
+assert.ok(Math.abs(example.distanceKm - WORKED_EXAMPLE.outputs.distanceKm) < 1e-6);
+assert.equal(example.azimuthDeg, WORKED_EXAMPLE.outputs.azimuthDeg);
+assert.equal(example.status, WORKED_EXAMPLE.outputs.status);
+assert.equal(example.distanceFormatted, WORKED_EXAMPLE.outputs.distanceFormatted);
+assert.equal(example.azimuthFormatted, WORKED_EXAMPLE.outputs.azimuthFormatted);

@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { calculateBondPrice } from './calculation';
 import { validateBondPriceInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearlyEqual(a: number, b: number, eps = 1e-9): boolean {
   return Math.abs(a - b) <= eps;
@@ -139,6 +140,18 @@ function nearlyEqual(a: number, b: number, eps = 1e-9): boolean {
   assert.equal(v.isValid, true);
   assert.ok(v.result);
   assert.ok(nearlyEqual(v.result.bondPrice, 1000, 1e-6));
+}
+
+{
+  const worked = calculateBondPrice(WORKED_EXAMPLE.inputs);
+  assert.ok(worked);
+  assert.equal(worked.annualCoupon, WORKED_EXAMPLE.outputs.annualCoupon);
+  assert.equal(worked.couponPerPeriod, WORKED_EXAMPLE.outputs.couponPerPeriod);
+  assert.ok(
+    Math.abs(worked.bondPrice - WORKED_EXAMPLE.outputs.bondPrice) < 1e-6
+  );
+  assert.equal(worked.periodsPerYear, WORKED_EXAMPLE.outputs.periodsPerYear);
+  assert.equal(worked.totalPeriods, WORKED_EXAMPLE.outputs.totalPeriods);
 }
 
 console.log('bond-price calculation.test.ts: all assertions passed');

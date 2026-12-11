@@ -4,6 +4,7 @@
  */
 import {
   crlToMm,
+  formatGestationalAge,
   gestationalAgeDaysFromCrlMm,
   mmToCrlUnit,
   splitGestationalAge,
@@ -11,6 +12,7 @@ import {
   MIN_CRL_MM,
 } from './calculation';
 import { validateCrownRumpLengthInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -62,6 +64,19 @@ assert(gestationalAgeDaysFromCrlMm(MAX_CRL_MM) != null, 'at max');
   });
   assert(v.result?.crlMm === 20, '2 cm');
   assert(v.result?.gestationalAgeDays === 60, '2 cm → 60d');
+}
+
+{
+  const we = WORKED_EXAMPLE;
+  const days = gestationalAgeDaysFromCrlMm(we.inputs.crlMm);
+  assert(days === we.outputs.gestationalAgeDays, 'worked example days');
+  const split = splitGestationalAge(days!);
+  assert(split.weeks === we.outputs.weeks, 'worked example weeks');
+  assert(split.days === we.outputs.daysRemainder, 'worked example remainder');
+  assert(
+    formatGestationalAge(days!, 'weeksDays') === we.outputs.display,
+    'worked example display',
+  );
 }
 
 console.log('crown-rump-length calculation.test.ts: ok');

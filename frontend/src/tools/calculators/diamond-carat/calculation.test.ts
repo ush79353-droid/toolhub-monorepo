@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
+  calculateDiamondCarat,
   calculateFancyDiamondWeight,
   calculateRoundDiamondWeight,
   convertCaratsToGrams,
@@ -12,6 +13,7 @@ import {
   SHAPE_COEFFICIENT,
 } from './types';
 import { evaluateDiamondCarat } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('diamond-carat-calculator', () => {
   it('round 6.5 × 3.9 = 1.0051275 ct', () => {
@@ -81,4 +83,17 @@ describe('diamond-carat-calculator', () => {
     );
     assert.ok(evaluateDiamondCarat(createEmptyInput()).errors.depth);
   });
+
 });
+
+{
+  const worked = calculateDiamondCarat({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(Math.abs(worked.carats - WORKED_EXAMPLE.outputs.carats) < 1e-6);
+  assert.ok(Math.abs(worked.grams - WORKED_EXAMPLE.outputs.grams) < 1e-6);
+  assert.ok(Math.abs(worked.milligrams - WORKED_EXAMPLE.outputs.milligrams) < 1e-6);
+  assert.ok(Math.abs(worked.coefficient - WORKED_EXAMPLE.outputs.coefficient) < 1e-6);
+  assert.equal(worked.caratLabel, WORKED_EXAMPLE.outputs.caratLabel);
+  assert.equal(worked.gramLabel, WORKED_EXAMPLE.outputs.gramLabel);
+}
+
+console.log('diamond-carat calculation.test.ts: ok');

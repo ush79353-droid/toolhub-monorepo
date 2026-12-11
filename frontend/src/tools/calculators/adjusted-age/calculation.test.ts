@@ -6,6 +6,7 @@ import {
   gestationalAgeTotalDays,
 } from './calculation';
 import { addDaysToIsoDate } from '../edd/calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Prompt fixture: 32 weeks at birth, 12 weeks elapsed → 4 weeks corrected
 {
@@ -77,6 +78,28 @@ import { addDaysToIsoDate } from '../edd/calculation';
     dueDate: '',
   });
   assert.equal(r, null);
+}
+
+{
+  const example = calculateAdjustedAge({
+    currentDate: WORKED_EXAMPLE.inputs.currentDate,
+    birthDate: WORKED_EXAMPLE.inputs.birthDate,
+    method: WORKED_EXAMPLE.inputs.method,
+    gestationalWeeks: WORKED_EXAMPLE.inputs.gestationalWeeks,
+    gestationalDays: WORKED_EXAMPLE.inputs.gestationalDays,
+    dueDate: WORKED_EXAMPLE.inputs.dueDate,
+  });
+  assert.ok(example);
+  assert.equal(example!.chronologicalDays, WORKED_EXAMPLE.outputs.chronologicalDays);
+  assert.equal(example!.daysEarly, WORKED_EXAMPLE.outputs.daysEarly);
+  assert.equal(example!.adjustedDays, WORKED_EXAMPLE.outputs.adjustedDays);
+  assert.equal(example!.adjustedWeeks, WORKED_EXAMPLE.outputs.adjustedWeeks);
+  assert.equal(
+    example!.adjustedDaysRemainder,
+    WORKED_EXAMPLE.outputs.adjustedDaysRemainder,
+  );
+  assert.equal(example!.dueDateIso, WORKED_EXAMPLE.outputs.dueDateIso);
+  assert.equal(example!.formattedAdjusted, WORKED_EXAMPLE.outputs.formattedAdjusted);
 }
 
 console.log('adjusted-age calculation.test.ts: ok');

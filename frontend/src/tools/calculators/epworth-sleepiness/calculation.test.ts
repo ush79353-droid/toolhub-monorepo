@@ -7,6 +7,7 @@ import {
 import type { EpworthAnswer, EpworthInput } from './types';
 import { createDefaultInput } from './types';
 import { validateEpworthInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function fill(score: EpworthAnswer): EpworthInput {
   const base = createDefaultInput();
@@ -77,5 +78,13 @@ const complete = validateEpworthInput(fill('2'));
 assert.equal(complete.isValid, true);
 assert.equal(complete.result?.total, 16);
 assert.equal(complete.result?.bandId, 'severeExcessive');
+
+// Worked example lock (SEO)
+{
+  const r = calculateEpworth({ ...WORKED_EXAMPLE.inputs })!;
+  assert.equal(r.total, WORKED_EXAMPLE.outputs.total);
+  assert.equal(r.bandId, WORKED_EXAMPLE.outputs.bandId);
+  assert.equal(r.bandLabel, WORKED_EXAMPLE.outputs.bandLabel);
+}
 
 console.log('epworth-sleepiness calculation.test.ts: ok');

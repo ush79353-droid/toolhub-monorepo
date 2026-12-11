@@ -7,6 +7,7 @@ import {
   ivfBloodDaysAfterTransfer,
 } from './calculation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function run() {
   assert.equal(suggestOvulationIso('2026-01-01', 28), '2026-01-15');
@@ -57,6 +58,20 @@ function run() {
   assert(summary.startsWith('Blood Pregnancy Test | Omega Calculators'));
   assert(summary.includes('Natural — blood test date: 01/25/2026'));
   assert(summary.includes('Not medical advice'));
+
+  const worked = calculateBloodPregnancyHcg({
+    cycleLengthDaysText: WORKED_EXAMPLE.inputs.cycleLengthDaysText,
+    lastPeriodIso: WORKED_EXAMPLE.inputs.lastPeriodIso,
+    ovulationIso: WORKED_EXAMPLE.inputs.ovulationIso,
+    ovulationManual: WORKED_EXAMPLE.inputs.ovulationManual,
+    ivfTransferIso: WORKED_EXAMPLE.inputs.ivfTransferIso,
+    embryoAgeDays: WORKED_EXAMPLE.inputs.embryoAgeDays,
+    selectTestSensitivity: WORKED_EXAMPLE.inputs.selectTestSensitivity,
+    testSensitivityMiu: WORKED_EXAMPLE.inputs.testSensitivityMiu,
+  });
+  assert.equal(worked.ovulationIso, WORKED_EXAMPLE.outputs.ovulationIso);
+  assert.equal(worked.naturalBloodIso, WORKED_EXAMPLE.outputs.naturalBloodIso);
+  assert.equal(worked.naturalUrineIso, WORKED_EXAMPLE.outputs.naturalUrineIso);
 
   console.log('blood-pregnancy-hcg calculation.test.ts: ok');
 }

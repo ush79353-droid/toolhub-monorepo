@@ -140,4 +140,18 @@ assert.deepEqual(whsSelection(20), { useCount: 8, adjustment: 0 });
   assert.ok(bad.errors.handicapIndex);
 }
 
+import { WORKED_EXAMPLE } from './worked-example';
+
+{
+  const worked = buildCourseHandicapResult({
+    handicapIndex: WORKED_EXAMPLE.inputs.handicapIndex,
+    courseRating: WORKED_EXAMPLE.inputs.courseRating,
+    slopeRating: WORKED_EXAMPLE.inputs.slopeRating,
+    par: WORKED_EXAMPLE.inputs.par,
+  });
+  assert.equal(worked.courseHandicap, WORKED_EXAMPLE.outputs.courseHandicap);
+  assert.equal(worked.formula, WORKED_EXAMPLE.outputs.formula);
+  assert.equal(worked.summaryText, WORKED_EXAMPLE.outputs.summaryText);
+}
+
 console.log('golf-handicap calculation.test.ts: ok');

@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateBinaryToText } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('binary to text core', () => {
   it('TEST 1 — Hi', () => {
@@ -103,3 +104,14 @@ describe('binary to text core', () => {
     assert.deepEqual(n.bytes, ['01001000', '01101001']);
   });
 });
+
+{
+  const example = convertBinaryToText(
+    WORKED_EXAMPLE.inputs.binary,
+    WORKED_EXAMPLE.inputs.encoding,
+  );
+  assert.ok(!('error' in example));
+  assert.equal(example.text, WORKED_EXAMPLE.outputs.text);
+  assert.deepEqual(example.decimals, [...WORKED_EXAMPLE.outputs.decimals]);
+}
+

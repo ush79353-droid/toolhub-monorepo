@@ -16,6 +16,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput, LITERS_PER_US_GAL } from './types';
 import { evaluateAquarium } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 0.02) {
   assert.ok(
@@ -119,3 +120,17 @@ describe('aquarium-calculator', () => {
     assert.equal(z.result, null);
   });
 });
+
+{
+  const example = calculateAquarium({
+    ...createEmptyInput(),
+    shape: WORKED_EXAMPLE.inputs.shape,
+    length: WORKED_EXAMPLE.inputs.length,
+    width: WORKED_EXAMPLE.inputs.width,
+    height: WORKED_EXAMPLE.inputs.height,
+    lengthUnit: WORKED_EXAMPLE.inputs.lengthUnit,
+  });
+  assert.equal(example.volumeCm3, WORKED_EXAMPLE.outputs.volumeCm3);
+  assert.equal(example.volumeLiters, WORKED_EXAMPLE.outputs.volumeLiters);
+  assert.equal(example.displayLabel, WORKED_EXAMPLE.outputs.displayLabel);
+}

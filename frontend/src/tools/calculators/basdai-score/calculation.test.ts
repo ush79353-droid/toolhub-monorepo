@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateBasdai, calculateBasdaiFromInput } from './calculation';
 import { validateBasdaiInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const zero = calculateBasdai({
   q1: 0,
@@ -79,5 +80,11 @@ const full = validateBasdaiInput({
 });
 assert.equal(full.isValid, true);
 assert.equal(full.result?.formattedScore, '5.2');
+
+const example = calculateBasdai(WORKED_EXAMPLE.inputs);
+assert.equal(example.score, WORKED_EXAMPLE.outputs.score);
+assert.equal(example.band, WORKED_EXAMPLE.outputs.band);
+assert.equal(example.bandLabel, WORKED_EXAMPLE.outputs.bandLabel);
+assert.equal(example.formattedScore, WORKED_EXAMPLE.outputs.formattedScore);
 
 console.log('basdai-score calculation.test.ts: ok');

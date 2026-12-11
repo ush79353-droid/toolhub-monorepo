@@ -16,6 +16,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluateAspectRatio, validateAspectRatioInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-4) {
   assert.ok(
@@ -121,6 +122,20 @@ function approx(actual: number, expected: number, eps = 1e-4) {
 {
   const r = buildAspectRatioFromPixels(1920, 1080);
   assert.equal(r.closest?.label, '16:9');
+}
+
+{
+  const example = buildAspectRatioFromPixels(
+    WORKED_EXAMPLE.inputs.width,
+    WORKED_EXAMPLE.inputs.height,
+  );
+  assert.equal(example.arWidth, WORKED_EXAMPLE.outputs.arWidth);
+  assert.equal(example.arHeight, WORKED_EXAMPLE.outputs.arHeight);
+  assert.equal(example.ratioLabel, WORKED_EXAMPLE.outputs.ratioLabel);
+  assert.ok(
+    Math.abs(example.decimal - WORKED_EXAMPLE.outputs.decimal) < 1e-6,
+  );
+  assert.equal(example.orientation, WORKED_EXAMPLE.outputs.orientation);
 }
 
 console.log('aspect-ratio calculation.test.ts: ok');

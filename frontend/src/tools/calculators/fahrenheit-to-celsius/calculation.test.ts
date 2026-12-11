@@ -3,9 +3,11 @@ import {
   calculateFahrenheitToCelsius,
   celsiusToFahrenheit,
   fahrenheitToCelsius,
+  formatTemp,
   shareResultText,
 } from './calculation';
 import { validateFahrenheitToCelsius } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -75,5 +77,17 @@ assert.ok(
     celsius: -273.16,
   }).isValid,
 );
+
+{
+  const result = calculateFahrenheitToCelsius({
+    source: WORKED_EXAMPLE.inputs.source,
+    fahrenheit: WORKED_EXAMPLE.inputs.fahrenheit,
+    celsius: WORKED_EXAMPLE.inputs.celsius,
+  });
+  assert.equal(result.fahrenheit, WORKED_EXAMPLE.outputs.fahrenheit);
+  assert.ok(Math.abs(result.celsius - WORKED_EXAMPLE.outputs.celsius) < 1e-6);
+  assert.equal(result.explanation, WORKED_EXAMPLE.outputs.explanation);
+  assert.equal(formatTemp(result.celsius), WORKED_EXAMPLE.outputs.displayCelsius);
+}
 
 console.log('fahrenheit-to-celsius calculation.test.ts: ok');

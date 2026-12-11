@@ -7,6 +7,7 @@ import {
   formatDmsAngleLine,
 } from './calculation';
 import { parseDdDraft, parseDmsDraft } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-9): void {
   assert.ok(
@@ -141,6 +142,19 @@ for (const dd of [0, 0.5, 12.25, 47.3866666667, -12.5, 360, 720.5, -0.5, 90]) {
   assert.equal(result.dms.minutes, 23);
   assert.ok(formatDmsAngleLine(result.dms).includes('47°'));
   assert.ok(formatDdAngle(result.decimalDegrees).startsWith('47.3866'));
+}
+
+{
+  const result = calculateDegreesMinutesSeconds(WORKED_EXAMPLE.inputs);
+  assert.equal(result.dms.sign, WORKED_EXAMPLE.outputs.dms.sign);
+  assert.equal(result.dms.degrees, WORKED_EXAMPLE.outputs.dms.degrees);
+  assert.equal(result.dms.minutes, WORKED_EXAMPLE.outputs.dms.minutes);
+  assert.ok(Math.abs(result.dms.seconds - WORKED_EXAMPLE.outputs.dms.seconds) < 1e-6);
+  assert.ok(
+    Math.abs(result.decimalDegrees - WORKED_EXAMPLE.outputs.decimalDegrees) < 1e-6
+  );
+  assert.equal(result.dmsLine, WORKED_EXAMPLE.outputs.dmsLine);
+  assert.equal(result.ddLine, WORKED_EXAMPLE.outputs.ddLine);
 }
 
 console.log('degrees-minutes-seconds calculation.test.ts: ok');

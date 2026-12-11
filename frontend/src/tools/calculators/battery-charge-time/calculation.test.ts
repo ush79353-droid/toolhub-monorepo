@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { BATTERY_EFFICIENCY, createBlankInput, createEmptyInput } from './types';
 import { evaluateBatteryChargeTime } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('battery-charge-time-calculator', () => {
   it('unit conversions', () => {
@@ -120,3 +121,25 @@ describe('battery-charge-time-calculator', () => {
     assert.ok(badSoc.errors.stateOfCharge);
   });
 });
+
+{
+  const example = calculateBatteryChargeTime(WORKED_EXAMPLE.inputs);
+  assert.equal(
+    example.remainingCapacityAh,
+    WORKED_EXAMPLE.outputs.remainingCapacityAh,
+  );
+  assert.ok(
+    Math.abs(
+      example.chargingEfficiency - WORKED_EXAMPLE.outputs.chargingEfficiency,
+    ) < 1e-6,
+  );
+  assert.equal(
+    example.effectiveChargingCurrentA,
+    WORKED_EXAMPLE.outputs.effectiveChargingCurrentA,
+  );
+  assert.ok(
+    Math.abs(example.estimatedHours - WORKED_EXAMPLE.outputs.estimatedHours) <
+      1e-6,
+  );
+  assert.equal(example.formattedTime, WORKED_EXAMPLE.outputs.formattedTime);
+}

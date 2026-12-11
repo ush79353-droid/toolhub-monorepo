@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateAbiInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(parsePressureMmHg(''), null);
 assert.equal(parsePressureMmHg('120'), 120);
@@ -53,5 +54,15 @@ const invalid = validateAbiInput({
   leftFootMmHg: '',
 });
 assert.ok(invalid.errors.armMmHg);
+
+{
+  const example = calculateAbi(WORKED_EXAMPLE.inputs);
+  assert.ok(example.right);
+  assert.ok(example.left);
+  assert.ok(Math.abs(example.right.abi - WORKED_EXAMPLE.outputs.rightAbi) < 1e-6);
+  assert.equal(example.right.formattedAbi, WORKED_EXAMPLE.outputs.rightFormattedAbi);
+  assert.ok(Math.abs(example.left.abi - WORKED_EXAMPLE.outputs.leftAbi) < 1e-6);
+  assert.equal(example.left.formattedAbi, WORKED_EXAMPLE.outputs.leftFormattedAbi);
+}
 
 console.log('abi calculation.test.ts: ok');

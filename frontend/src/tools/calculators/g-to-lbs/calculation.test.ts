@@ -7,6 +7,7 @@ import {
   GRAMS_PER_POUND,
 } from './calculation';
 import { parseOptionalNumber, validateGToLbs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 8): void {
   const eps = 10 ** -digits;
@@ -63,5 +64,12 @@ assert.ok(
 assert.ok(
   !validateGToLbs({ source: 'grams', grams: -1, pounds: null }).isValid,
 );
+
+{
+  const example = calculateGToLbs({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.grams, WORKED_EXAMPLE.outputs.grams);
+  assert.ok(Math.abs(example.pounds - WORKED_EXAMPLE.outputs.pounds) < 1e-6);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('g-to-lbs calculation.test.ts: ok');

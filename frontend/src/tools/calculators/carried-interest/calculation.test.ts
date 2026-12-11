@@ -4,6 +4,7 @@ import {
   calculateFundReturnPercent,
   calculateHurdleProfit,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Reference example: 100k → 150k, 10y, 0% hurdle, 20% carry, no catch-up
 {
@@ -90,6 +91,28 @@ assert.equal(calculateFundReturnPercent(0, 100), null);
   });
   assert.ok(result);
   assert.equal(result.gpCarriedInterestAmount, 0);
+}
+
+{
+  const result = calculateCarriedInterest({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(result);
+  assert.equal(result.fundReturnPercent, WORKED_EXAMPLE.outputs.fundReturnPercent);
+  assert.equal(result.totalProfit, WORKED_EXAMPLE.outputs.totalProfit);
+  assert.equal(result.hurdleProfit, WORKED_EXAMPLE.outputs.hurdleProfit);
+  assert.equal(result.profitAboveHurdle, WORKED_EXAMPLE.outputs.profitAboveHurdle);
+  assert.equal(
+    result.gpCarriedInterestAmount,
+    WORKED_EXAMPLE.outputs.gpCarriedInterestAmount,
+  );
+  assert.equal(result.catchUpAmount, WORKED_EXAMPLE.outputs.catchUpAmount);
+  assert.equal(
+    result.residualCarryAmount,
+    WORKED_EXAMPLE.outputs.residualCarryAmount,
+  );
+  assert.equal(
+    result.formattedGpCarriedInterestAmount,
+    WORKED_EXAMPLE.outputs.formattedGpCarriedInterestAmount,
+  );
 }
 
 console.log('carried-interest/calculation.test.ts: ok');

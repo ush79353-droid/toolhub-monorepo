@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateCarryingCapacity } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateCarryingCapacity', () => {
   it('N=100, r=0.5, Cp=25 → K=200', () => {
@@ -23,5 +24,11 @@ describe('calculateCarryingCapacity', () => {
         }),
       /non-positive/i,
     );
+  });
+
+  it('worked example lock', () => {
+    const r = calculateCarryingCapacity({ ...WORKED_EXAMPLE.inputs });
+    assert.equal(r.carryingCapacityK, WORKED_EXAMPLE.outputs.carryingCapacityK);
+    assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
   });
 });

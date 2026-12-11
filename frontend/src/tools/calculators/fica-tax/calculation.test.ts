@@ -8,6 +8,7 @@ import {
 import { FICA_YEAR_PARAMS, additionalMedicareThreshold } from './fica-parameters';
 import { createDefaultInput, createExampleInput } from './types';
 import { validateFicaInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(roundTaxCents(10.004), 10);
 assert.equal(roundTaxCents(10.005), 10.01);
@@ -123,6 +124,45 @@ assert.equal(additionalMedicareThreshold('married-separate'), 125_000);
   const example = validateFicaInput(createExampleInput());
   assert.equal(example.isValid, true);
   assert.equal(example.result?.taxpayerTotal, 7_650);
+}
+
+{
+  const example = calculateFica({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(
+    example.employeeSocialSecurity,
+    WORKED_EXAMPLE.outputs.employeeSocialSecurity,
+  );
+  assert.equal(
+    example.employerSocialSecurity,
+    WORKED_EXAMPLE.outputs.employerSocialSecurity,
+  );
+  assert.equal(example.employeeMedicare, WORKED_EXAMPLE.outputs.employeeMedicare);
+  assert.equal(example.employerMedicare, WORKED_EXAMPLE.outputs.employerMedicare);
+  assert.equal(
+    example.additionalMedicare,
+    WORKED_EXAMPLE.outputs.additionalMedicare,
+  );
+  assert.equal(example.taxpayerTotal, WORKED_EXAMPLE.outputs.taxpayerTotal);
+  assert.equal(example.employerTotal, WORKED_EXAMPLE.outputs.employerTotal);
+  assert.equal(example.combinedTotal, WORKED_EXAMPLE.outputs.combinedTotal);
+  assert.ok(
+    Math.abs(
+      example.effectiveTaxpayerRate - WORKED_EXAMPLE.outputs.effectiveTaxpayerRate,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.effectiveCombinedRate - WORKED_EXAMPLE.outputs.effectiveCombinedRate,
+    ) < 1e-6,
+  );
+  assert.equal(
+    example.formattedTaxpayerTotal,
+    WORKED_EXAMPLE.outputs.formattedTaxpayerTotal,
+  );
+  assert.equal(
+    example.formattedCombinedTotal,
+    WORKED_EXAMPLE.outputs.formattedCombinedTotal,
+  );
 }
 
 console.log('fica-tax calculation.test.ts: all assertions passed');

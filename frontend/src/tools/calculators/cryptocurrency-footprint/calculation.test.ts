@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateCryptocurrencyFootprint } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateCryptocurrencyFootprint', () => {
   it('default BTC 2021 vs copper energy → ~4.39 kWh/$ and ~4.4:1', () => {
@@ -30,5 +31,21 @@ describe('calculateCryptocurrencyFootprint', () => {
         exchangePrice: '0',
       }),
     );
+  });
+
+  it('worked example matches engine', () => {
+    const we = WORKED_EXAMPLE;
+    const r = calculateCryptocurrencyFootprint({ ...we.inputs });
+    assert.equal(
+      r.energyCryptoKwhPerDollar,
+      we.outputs.energyCryptoKwhPerDollar,
+    );
+    assert.equal(
+      r.energyMetalKwhPerDollar,
+      we.outputs.energyMetalKwhPerDollar,
+    );
+    assert.equal(r.energyRatio, we.outputs.energyRatio);
+    assert.equal(r.householdHours, we.outputs.householdHours);
+    assert.equal(r.interpretation, we.outputs.interpretation);
   });
 });

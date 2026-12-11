@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { LITERS_PER_CUP, LITERS_PER_PINT } from './types';
 import { parseOptionalNumber, validateCupsToPints } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, digits = 8): void {
   const eps = 10 ** -digits;
@@ -62,5 +63,13 @@ assert.ok(
     pintUnit: 'usLiquid',
   }).isValid,
 );
+
+{
+  const result = calculateCupsToPints(WORKED_EXAMPLE.inputs);
+  assert.equal(result.cups, WORKED_EXAMPLE.outputs.cups);
+  assert.ok(Math.abs(result.pints - WORKED_EXAMPLE.outputs.pints) < 1e-6);
+  assert.ok(Math.abs(result.liters - WORKED_EXAMPLE.outputs.liters) < 1e-6);
+  assert.equal(result.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('cups-to-pints calculation.test.ts: ok');

@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateExpertVsFresher } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('expert-vs-fresher-hiring', () => {
   it('expert total = wages×tenure + hiring', () => {
@@ -102,3 +103,34 @@ describe('expert-vs-fresher-hiring', () => {
     assert.equal(r.absoluteDifference, 0);
   });
 });
+
+{
+  const example = generateHiringComparison({
+    currency: WORKED_EXAMPLE.inputs.currency,
+    expertWages: WORKED_EXAMPLE.inputs.expertWages,
+    expertHiring: WORKED_EXAMPLE.inputs.expertHiring,
+    expertTenure: WORKED_EXAMPLE.inputs.expertTenure,
+    fresherWages: WORKED_EXAMPLE.inputs.fresherWages,
+    fresherHiring: WORKED_EXAMPLE.inputs.fresherHiring,
+    fresherTraining: WORKED_EXAMPLE.inputs.fresherTraining,
+    fresherTrainingMonths: WORKED_EXAMPLE.inputs.fresherTrainingMonths,
+    fresherTenure: WORKED_EXAMPLE.inputs.fresherTenure,
+  });
+  assert.equal(example.expertTotal, WORKED_EXAMPLE.outputs.expertTotal);
+  assert.equal(example.fresherTotal, WORKED_EXAMPLE.outputs.fresherTotal);
+  assert.equal(
+    example.absoluteDifference,
+    WORKED_EXAMPLE.outputs.absoluteDifference,
+  );
+  assert.ok(
+    Math.abs(
+      (example.percentageDifference ?? NaN) -
+        WORKED_EXAMPLE.outputs.percentageDifference,
+    ) < 1e-6,
+  );
+  assert.equal(example.higherCost, WORKED_EXAMPLE.outputs.higherCost);
+  assert.equal(
+    example.comparisonMessage,
+    WORKED_EXAMPLE.outputs.comparisonMessage,
+  );
+}

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateFenceStain } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('fence-stain', () => {
   it('picket one side transparent: L×H / coverage', () => {
@@ -35,3 +36,11 @@ describe('fence-stain', () => {
     assert.equal(r.coats, 2);
   });
 });
+
+const worked = calculateFenceStain({ ...WORKED_EXAMPLE.inputs });
+assert.equal(worked.faceAreaM2, WORKED_EXAMPLE.outputs.faceAreaM2);
+assert.equal(worked.stainAreaM2, WORKED_EXAMPLE.outputs.stainAreaM2);
+assert.equal(worked.coats, WORKED_EXAMPLE.outputs.coats);
+assert.ok(Math.abs(worked.liters - WORKED_EXAMPLE.outputs.liters) < 1e-6);
+assert.equal(worked.totalCost, WORKED_EXAMPLE.outputs.totalCost);
+assert.equal(worked.interpretation, WORKED_EXAMPLE.outputs.interpretation);

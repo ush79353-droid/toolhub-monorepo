@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createExampleInput, type BlackFridayInput } from './types';
 import { validateBlackFridayInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(patch: Partial<BlackFridayInput> = {}): BlackFridayInput {
   return { ...createExampleInput(), ...patch };
@@ -130,4 +131,30 @@ describe('black friday calculator', () => {
     const d = getBlackFridayDate(2026);
     assert.equal(d.isoDate, '2026-11-27');
   });
+
+  it('worked example locks calculateBlackFridayDiscount', () => {
+    const example = calculateBlackFridayDiscount({ ...WORKED_EXAMPLE.inputs });
+    assert.ok(example);
+    assert.equal(example.originalPrice, WORKED_EXAMPLE.outputs.originalPrice);
+    assert.equal(example.discountPercentage, WORKED_EXAMPLE.outputs.discountPercentage);
+    assert.equal(example.discountAmount, WORKED_EXAMPLE.outputs.discountAmount);
+    assert.equal(example.discountedPrice, WORKED_EXAMPLE.outputs.discountedPrice);
+    assert.equal(example.salesTaxAmount, WORKED_EXAMPLE.outputs.salesTaxAmount);
+    assert.equal(example.finalPrice, WORKED_EXAMPLE.outputs.finalPrice);
+    assert.equal(example.savingsPercentage, WORKED_EXAMPLE.outputs.savingsPercentage);
+  });
 });
+
+{
+  const example = calculateBlackFridayDiscount({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example.originalPrice, WORKED_EXAMPLE.outputs.originalPrice);
+  assert.equal(example.discountPercentage, WORKED_EXAMPLE.outputs.discountPercentage);
+  assert.equal(example.discountAmount, WORKED_EXAMPLE.outputs.discountAmount);
+  assert.equal(example.discountedPrice, WORKED_EXAMPLE.outputs.discountedPrice);
+  assert.equal(example.salesTaxAmount, WORKED_EXAMPLE.outputs.salesTaxAmount);
+  assert.equal(example.finalPrice, WORKED_EXAMPLE.outputs.finalPrice);
+  assert.equal(example.savingsPercentage, WORKED_EXAMPLE.outputs.savingsPercentage);
+}
+
+console.log('black-friday/calculation.test.ts: ok');

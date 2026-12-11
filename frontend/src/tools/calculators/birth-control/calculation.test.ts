@@ -6,6 +6,7 @@ import {
   usageToPerDay,
 } from './calculation';
 import { CYCLE_DAYS, createDefaultInput, DAYS_PER_YEAR } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Screenshot fixture: Pill · 20 PKR / 28-day cycle · 1 year · no condoms → 260.89
 {
@@ -140,6 +141,16 @@ import { CYCLE_DAYS, createDefaultInput, DAYS_PER_YEAR } from './types';
   assert.ok(summary.startsWith('Birth Control Calculator | Omega Calculators'));
   assert.ok(summary.includes('You will spend: PKR 260.89'));
   assert.equal(formatResultSummary('Birth Control Calculator', input, null), '');
+}
+
+{
+  const example = calculateBirthControlCost({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.total, WORKED_EXAMPLE.outputs.total);
+  assert.equal(example.currency, WORKED_EXAMPLE.outputs.currency);
+  assert.equal(example.formattedTotal, WORKED_EXAMPLE.outputs.formattedTotal);
+  assert.ok(Math.abs(example.methodCost - WORKED_EXAMPLE.outputs.methodCost) < 1e-6);
+  assert.equal(example.condomCost, WORKED_EXAMPLE.outputs.condomCost);
+  assert.ok(Math.abs(example.horizonDays - WORKED_EXAMPLE.outputs.horizonDays) < 1e-6);
 }
 
 console.log('birth-control calculation.test.ts: ok');

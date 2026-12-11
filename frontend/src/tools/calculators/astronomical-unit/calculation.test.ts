@@ -21,6 +21,7 @@ import {
   SPEED_OF_LIGHT_MPS,
 } from './types';
 import { distanceValueState, parseOptionalNumber } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-9): void {
   const scale = Math.max(1, Math.abs(expected));
@@ -104,5 +105,22 @@ assert.equal(parseOptionalNumber('1e'), null);
 assert.equal(parseOptionalNumber('1e6'), 1e6);
 assert.equal(distanceValueState(-1), 'negative');
 assert.equal(distanceValueState(1), 'ok');
+
+{
+  const example = buildResult(
+    WORKED_EXAMPLE.inputs.meters,
+    [...WORKED_EXAMPLE.inputs.units],
+  );
+  for (let i = 0; i < WORKED_EXAMPLE.outputs.values.length; i++) {
+    assert.ok(
+      Math.abs(example.values[i]! - WORKED_EXAMPLE.outputs.values[i]!) < 1e-6,
+    );
+  }
+  assert.ok(
+    Math.abs(
+      example.lightTravelSeconds - WORKED_EXAMPLE.outputs.lightTravelSeconds,
+    ) < 1e-6,
+  );
+}
 
 console.log('astronomical-unit calculation.test.ts: ok');

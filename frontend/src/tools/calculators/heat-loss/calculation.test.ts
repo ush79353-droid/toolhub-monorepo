@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateHeatLoss } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('heat-loss', () => {
   it('Omni sample: 5×5×2.7 mediocre intermediate → 54 W/K, 2160 W', () => {
@@ -38,3 +39,23 @@ describe('heat-loss', () => {
     assert.equal(r.heatLossCoefficientWK, 79); // 54 + 25
   });
 });
+
+{
+  const example = calculateHeatLoss(WORKED_EXAMPLE.inputs);
+  assert.equal(
+    example.externalWallAreaM2,
+    WORKED_EXAMPLE.outputs.externalWallAreaM2,
+  );
+  assert.equal(
+    example.heatLossCoefficientWK,
+    WORKED_EXAMPLE.outputs.heatLossCoefficientWK,
+  );
+  assert.equal(example.deltaTC, WORKED_EXAMPLE.outputs.deltaTC);
+  assert.equal(example.powerW, WORKED_EXAMPLE.outputs.powerW);
+  assert.equal(
+    example.interpretation,
+    WORKED_EXAMPLE.outputs.interpretation,
+  );
+}
+
+console.log('heat-loss calculation.test.ts: ok');

@@ -14,6 +14,7 @@ import {
 import { FMF_BW_KNOTS } from './datasets';
 import { createExampleInput } from './types';
 import { validateBirthWeightPercentileInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, message: string): asserts cond {
   if (!cond) throw new Error(message);
@@ -84,5 +85,36 @@ const share = shareBirthWeightPercentileText(
 );
 assert(!share.includes('2360'), 'share omits clinical weight');
 assert(share.includes('birth-weight-percentile-calculator'), 'share has url');
+
+{
+  const example = calculateBirthWeightPercentile({ ...WORKED_EXAMPLE.inputs });
+  assert(example, 'worked example returns result');
+  assert(
+    example.gestationalDay === WORKED_EXAMPLE.outputs.gestationalDay,
+    'worked gestationalDay',
+  );
+  assert(example.bandKind === WORKED_EXAMPLE.outputs.bandKind, 'worked bandKind');
+  assert(
+    example.lowerPercentile === WORKED_EXAMPLE.outputs.lowerPercentile,
+    'worked lowerPercentile',
+  );
+  assert(
+    example.upperPercentile === WORKED_EXAMPLE.outputs.upperPercentile,
+    'worked upperPercentile',
+  );
+  assert(
+    example.exactPercentile === WORKED_EXAMPLE.outputs.exactPercentile,
+    'worked exactPercentile',
+  );
+  assert(example.headline === WORKED_EXAMPLE.outputs.headline, 'worked headline');
+  for (const key of [5, 10, 25, 50, 75, 95] as const) {
+    assert(
+      Math.abs(
+        example.thresholdsGrams[key] - WORKED_EXAMPLE.outputs.thresholdsGrams[key],
+      ) < 1e-6,
+      `worked threshold ${key}`,
+    );
+  }
+}
 
 console.log('birth-weight-percentile calculation.test.ts: ok');

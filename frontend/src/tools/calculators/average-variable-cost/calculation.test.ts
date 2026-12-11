@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateAverageVariableCostInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(calculateAverageVariableCost(60_000, 240), 250);
 assert.equal(calculateAverageVariableCost(15_000, 500), 30);
@@ -85,5 +86,11 @@ const faq = validateAverageVariableCostInput({
   totalOutput: '400',
 });
 assert.equal(faq.result?.averageVariableCost, 30);
+
+const example = calculateAverageVariableCost(
+  WORKED_EXAMPLE.inputs.variableCosts,
+  WORKED_EXAMPLE.inputs.totalOutput,
+);
+assert.equal(example, WORKED_EXAMPLE.outputs.averageVariableCost);
 
 console.log('average-variable-cost/calculation.test.ts: all assertions passed');

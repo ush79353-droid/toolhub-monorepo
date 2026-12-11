@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateChickenCoopSize, SPACE_FT2 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Chicken coop size', () => {
   it('Omni sample: 10 regular + 12 bantam on Run → 64 ft²', () => {
@@ -34,5 +35,15 @@ describe('Chicken coop size', () => {
         areaUnit: 'ft2',
       }),
     );
+  });
+
+  it('worked example matches engine', () => {
+    const r = calculateChickenCoopSize(WORKED_EXAMPLE.inputs);
+    assert.equal(r.areaFt2, WORKED_EXAMPLE.outputs.areaFt2);
+    assert.ok(Math.abs(r.areaM2 - WORKED_EXAMPLE.outputs.areaM2) < 1e-6);
+    assert.equal(r.displayArea, WORKED_EXAMPLE.outputs.displayArea);
+    assert.equal(r.areaUnit, WORKED_EXAMPLE.outputs.areaUnit);
+    assert.equal(r.regularRateFt2, WORKED_EXAMPLE.outputs.regularRateFt2);
+    assert.equal(r.bantamRateFt2, WORKED_EXAMPLE.outputs.bantamRateFt2);
   });
 });

@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateBedriddenInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -58,6 +59,19 @@ function assert(cond: unknown, msg: string): asserts cond {
     kneeHeightText: '999',
   });
   assert(r.heightCm === 170, 'unused knee ignored');
+}
+
+{
+  const worked = calculateBedridden({
+    ...createDefaultInput(),
+    heightStudy: WORKED_EXAMPLE.inputs.heightStudy,
+    semiSpanText: WORKED_EXAMPLE.inputs.semiSpanText,
+  });
+  assert(worked.heightCm === WORKED_EXAMPLE.outputs.heightCm, 'worked height');
+  assert(
+    worked.formattedHeight === WORKED_EXAMPLE.outputs.formattedHeight,
+    'worked formatted',
+  );
 }
 
 console.log('bedridden-patient-height calculation.test.ts: ok');

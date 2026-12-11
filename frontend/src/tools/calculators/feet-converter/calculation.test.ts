@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { convertFeet, formatLength, shareResultText, toMeters } from './calculation';
 import { parseLengthInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -37,5 +38,14 @@ assert.equal(parseLengthInput('').blank, true);
 assert.equal(parseLengthInput('-10').value, -10);
 assert.equal(parseLengthInput('1.5').value, 1.5);
 assert.throws(() => convertFeet(Number.NaN, 'ft', 'm'));
+
+{
+  const example = convertFeet(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.fromUnit,
+    WORKED_EXAMPLE.inputs.toUnit,
+  );
+  assert.ok(Math.abs(example - WORKED_EXAMPLE.outputs.result) < 1e-6);
+}
 
 console.log('feet-converter calculation.test.ts: ok');

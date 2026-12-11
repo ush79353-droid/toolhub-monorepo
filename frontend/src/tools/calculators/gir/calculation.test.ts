@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateGir } from './calculation';
 import { validateGirInput } from './validation';
 import { createDefaultInput, emptyStream } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // D10 @ 6 mL/hr, 2 kg → 5
 {
@@ -39,4 +40,14 @@ import { createDefaultInput, emptyStream } from './types';
   assert.equal(v.result.girMgPerKgPerMin, 5);
 }
 
+{
+  const r = calculateGir(
+    WORKED_EXAMPLE.inputs.weightKg,
+    [...WORKED_EXAMPLE.inputs.streams],
+  );
+  assert.equal(r.girMgPerKgPerMin, WORKED_EXAMPLE.outputs.girMgPerKgPerMin);
+  assert.equal(r.streamsUsed, WORKED_EXAMPLE.outputs.streamsUsed);
+}
+
 console.log('gir calculation.test.ts: ok');
+

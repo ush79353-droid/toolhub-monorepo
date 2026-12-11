@@ -3,6 +3,7 @@ import { addCalendarDays, diffCalendarDays, parseIsoDate, weekdayName } from './
 import { calculateBetween, calculateOffset, offsetForCount } from './calculation';
 import { createDefaultHundredDayInput } from './defaults';
 import { validateHundredDay } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(addCalendarDays('2026-01-01', 100), '2026-04-11');
 assert.equal(weekdayName('2026-04-11'), 'Saturday');
@@ -90,5 +91,13 @@ assert.equal(defaults.dayCount, 100);
 assert.equal(defaults.direction, 'after');
 assert.equal(defaults.includeStart, false);
 assert.equal(defaults.startDate, '2026-04-02');
+
+const example = calculateOffset(WORKED_EXAMPLE.inputs);
+assert.equal(example.mode, WORKED_EXAMPLE.outputs.mode);
+assert.equal(example.resultDate, WORKED_EXAMPLE.outputs.resultDate);
+assert.equal(example.longDate, WORKED_EXAMPLE.outputs.longDate);
+assert.equal(example.weekday, WORKED_EXAMPLE.outputs.weekday);
+assert.equal(example.appliedOffset, WORKED_EXAMPLE.outputs.appliedOffset);
+assert.equal(example.counting, WORKED_EXAMPLE.outputs.counting);
 
 console.log('100 day calculation.test ok');

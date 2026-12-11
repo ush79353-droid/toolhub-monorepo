@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { validateChildPughInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Child-Pugh scoring', () => {
   it('sums minimum 5 → class A and maximum 15 → class C', () => {
@@ -51,5 +52,15 @@ describe('Child-Pugh validation', () => {
     const v = validateChildPughInput(createDefaultInput());
     assert.equal(v.result, null);
     assert.deepEqual(v.errors, {});
+  });
+});
+
+describe('worked example', () => {
+  it('matches WORKED_EXAMPLE literals', () => {
+    const result = calculateChildPugh(WORKED_EXAMPLE.inputs);
+    assert.ok(result);
+    assert.equal(result!.total, WORKED_EXAMPLE.outputs.total);
+    assert.equal(result!.childClass, WORKED_EXAMPLE.outputs.childClass);
+    assert.equal(result!.disclaimer, WORKED_EXAMPLE.outputs.disclaimer);
   });
 });

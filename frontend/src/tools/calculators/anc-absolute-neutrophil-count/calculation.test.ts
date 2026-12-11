@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateAncAbsoluteNeutrophilCountInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -103,6 +104,21 @@ function assert(cond: unknown, msg: string): asserts cond {
   });
   assert(r.absoluteCount === 2.1, 'calc path 5 @ 40% segs + 2% bands');
   assert(r.absoluteCountPerLiter === 2.1, 'per-liter equiv');
+}
+
+{
+  const example = calculateAncAbsoluteNeutrophilCount({
+    wbcText: WORKED_EXAMPLE.inputs.wbcText,
+    segsPercentText: WORKED_EXAMPLE.inputs.segsPercentText,
+    bandsPercentText: WORKED_EXAMPLE.inputs.bandsPercentText,
+  });
+  assert(example.absoluteCount === WORKED_EXAMPLE.outputs.absoluteCount, 'we anc');
+  assert(
+    example.absoluteCountPerLiter === WORKED_EXAMPLE.outputs.absoluteCountPerLiter,
+    'we anc/L',
+  );
+  assert(formatAnc(example.absoluteCount) === WORKED_EXAMPLE.outputs.display, 'we display');
+  assert(example.statusDetail === WORKED_EXAMPLE.outputs.statusDetail, 'we detail');
 }
 
 console.log('anc-absolute-neutrophil-count calculation.test.ts: ok');

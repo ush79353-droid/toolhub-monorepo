@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createExampleInput, type EffectiveDurationInput } from './types';
 import { validateEffectiveDurationInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(
   patch: Partial<EffectiveDurationInput> = {},
@@ -103,3 +104,35 @@ describe('effective duration validation & scenario', () => {
     assert.match(v.errors.yearsToMaturity ?? '', /whole number/i);
   });
 });
+
+{
+  const r = calculateEffectiveDurationFromInput({
+    ...createExampleInput(),
+    ...WORKED_EXAMPLE.inputs,
+    basePrice: '',
+    priceYieldDown: '',
+    priceYieldUp: '',
+  });
+  assert.ok(r);
+  assert.equal(r.annualCoupon, WORKED_EXAMPLE.outputs.annualCoupon);
+  assert.equal(r.couponPerPeriod, WORKED_EXAMPLE.outputs.couponPerPeriod);
+  assert.ok(Math.abs(r.basePrice - WORKED_EXAMPLE.outputs.basePrice) < 1e-6);
+  assert.ok(
+    Math.abs(r.priceYieldDown - WORKED_EXAMPLE.outputs.priceYieldDown) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(r.priceYieldUp - WORKED_EXAMPLE.outputs.priceYieldUp) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(r.effectiveDuration - WORKED_EXAMPLE.outputs.effectiveDuration) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(r.effectiveConvexity - WORKED_EXAMPLE.outputs.effectiveConvexity) <
+      1e-6,
+  );
+  assert.equal(r.formattedDuration, WORKED_EXAMPLE.outputs.formattedDuration);
+  assert.equal(r.formattedBasePrice, WORKED_EXAMPLE.outputs.formattedBasePrice);
+  assert.equal(r.formattedPriceDown, WORKED_EXAMPLE.outputs.formattedPriceDown);
+  assert.equal(r.formattedPriceUp, WORKED_EXAMPLE.outputs.formattedPriceUp);
+}

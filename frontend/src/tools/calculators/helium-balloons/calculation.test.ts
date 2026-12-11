@@ -14,6 +14,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateHeliumBalloons } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Volumes
 {
@@ -165,5 +166,29 @@ assert.equal(HYDROGEN_DENSITY_REF, 0.085);
 }
 
 assert.ok(Number.isFinite(roundN(1.23456789, 4)));
+
+{
+  const example = calculateHeliumBalloon({
+    payloadMassKg: WORKED_EXAMPLE.inputs.payloadMassKg,
+    balloonVolumeM3: WORKED_EXAMPLE.inputs.balloonVolumeM3,
+    balloonEnvelopeMassKg: WORKED_EXAMPLE.inputs.balloonEnvelopeMassKg,
+    attachmentMassKg: WORKED_EXAMPLE.inputs.attachmentMassKg,
+    airDensityKgM3: WORKED_EXAMPLE.inputs.airDensityKgM3,
+    gasDensityKgM3: WORKED_EXAMPLE.inputs.gasDensityKgM3,
+    liftMarginFraction: WORKED_EXAMPLE.inputs.liftMarginFraction,
+  });
+  assert.ok(Math.abs(example.buoyantForceN - WORKED_EXAMPLE.outputs.buoyantForceN) < 1e-6);
+  assert.ok(Math.abs(example.gasMassKg - WORKED_EXAMPLE.outputs.gasMassKg) < 1e-6);
+  assert.ok(Math.abs(example.displacedAirMassKg - WORKED_EXAMPLE.outputs.displacedAirMassKg) < 1e-6);
+  assert.ok(Math.abs(example.grossLiftKg - WORKED_EXAMPLE.outputs.grossLiftKg) < 1e-6);
+  assert.equal(example.envelopePlusAttachmentKg, WORKED_EXAMPLE.outputs.envelopePlusAttachmentKg);
+  assert.ok(Math.abs(example.netLiftPerBalloonKg - WORKED_EXAMPLE.outputs.netLiftPerBalloonKg) < 1e-6);
+  assert.ok(Math.abs(example.effectiveLiftPerBalloonKg - WORKED_EXAMPLE.outputs.effectiveLiftPerBalloonKg) < 1e-6);
+  assert.equal(example.requiredBalloonCount, WORKED_EXAMPLE.outputs.requiredBalloonCount);
+  assert.ok(Math.abs(example.totalGasVolumeM3 - WORKED_EXAMPLE.outputs.totalGasVolumeM3) < 1e-6);
+  assert.ok(Math.abs(example.totalNetLiftKg - WORKED_EXAMPLE.outputs.totalNetLiftKg) < 1e-6);
+  assert.ok(Math.abs(example.excessLiftKg - WORKED_EXAMPLE.outputs.excessLiftKg) < 1e-6);
+  assert.equal(example.canLiftPayload, WORKED_EXAMPLE.outputs.canLiftPayload);
+}
 
 console.log('helium-balloons calculation.test.ts: ok');

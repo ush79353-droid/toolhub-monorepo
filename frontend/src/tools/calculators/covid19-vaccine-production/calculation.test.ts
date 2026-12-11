@@ -5,6 +5,7 @@ import {
 } from './calculation';
 import { ARCHIVE_NOTICE, createDefaultInput } from './types';
 import { validateCovid19VaccineProductionInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.match(ARCHIVE_NOTICE, /vaccinations have been manufactured/i);
 assert.match(
@@ -24,4 +25,12 @@ assert.equal(
   validateCovid19VaccineProductionInput(createDefaultInput()).result.archiveNotice,
   ARCHIVE_NOTICE,
 );
+{
+  const notice = buildCovid19VaccineProductionNoticeSummary(
+    WORKED_EXAMPLE.inputs.title,
+  );
+  assert.equal(notice, WORKED_EXAMPLE.outputs.notice);
+  assert.equal(ARCHIVE_NOTICE, WORKED_EXAMPLE.outputs.archiveNotice);
+}
+
 console.log('covid19-vaccine-production calculation.test.ts: ok');

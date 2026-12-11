@@ -8,6 +8,7 @@ import {
   shareResultText,
 } from './calculation';
 import { parseOptionalNumber, validateDegreesToRadians } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, digits = 12): void {
   const eps = 10 ** -digits;
@@ -65,5 +66,13 @@ assert.equal(parseOptionalNumber(''), null);
 assert.equal(parseOptionalNumber('-'), null);
 assert.ok(!validateDegreesToRadians({ source: 'degrees', value: null }).isValid);
 assert.ok(validateDegreesToRadians({ source: 'radians', value: -1 }).isValid);
+
+{
+  const result = calculateDegreesToRadians(WORKED_EXAMPLE.inputs);
+  assert.equal(result.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(result.degrees, WORKED_EXAMPLE.outputs.degrees);
+  assert.ok(Math.abs(result.radians - WORKED_EXAMPLE.outputs.radians) < 1e-6);
+  assert.equal(result.piLabel, WORKED_EXAMPLE.outputs.piLabel);
+}
 
 console.log('degrees-to-radians calculation.test.ts: ok');

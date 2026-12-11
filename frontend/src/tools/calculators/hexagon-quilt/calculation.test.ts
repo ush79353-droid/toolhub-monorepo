@@ -14,6 +14,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { validateQuiltInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, tol = 0.02) {
   assert.ok(
@@ -101,3 +102,7 @@ describe('Hexagon Quilt Calculator engine', () => {
     assert.ok(v.result && v.result.fullHexagons > 0);
   });
 });
+
+const workedArea = calculateHexagonArea(WORKED_EXAMPLE.inputs.sideCm);
+assert.ok(Math.abs(workedArea - WORKED_EXAMPLE.outputs.areaCm2) < 1e-6);
+console.log('hexagon-quilt/calculation.test.ts: ok');

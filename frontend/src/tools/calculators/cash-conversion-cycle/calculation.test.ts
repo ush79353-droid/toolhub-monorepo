@@ -8,10 +8,12 @@ import {
   calculateDaysPayableOutstanding,
   calculateDaysSalesOutstanding,
   calculateOperatingCycle,
+  formatDays,
   normalizeReportingPeriod,
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateCashConversionCycleInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null, expected: number, eps = 1e-9) {
   assert.ok(actual !== null);
@@ -153,5 +155,16 @@ const faq = validateCashConversionCycleInput({
   averageAccountsPayable: '45000',
 });
 assert.equal(faq.result?.cashConversionCycle, 35);
+
+{
+  const ccc = calculateCashConversionCycle(
+    WORKED_EXAMPLE.inputs.dio,
+    WORKED_EXAMPLE.inputs.dso,
+    WORKED_EXAMPLE.inputs.dpo,
+  );
+  assert.ok(ccc !== null);
+  assert.ok(Math.abs(ccc - WORKED_EXAMPLE.outputs.cashConversionCycle) < 1e-6);
+  assert.equal(formatDays(ccc), WORKED_EXAMPLE.outputs.display);
+}
 
 console.log('cash-conversion-cycle/calculation.test.ts: all assertions passed');

@@ -22,6 +22,8 @@ import {
   createTier,
 } from './types';
 import { evaluateElectricity, validateElectricityInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
+import nodeAssert from 'node:assert/strict';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -241,6 +243,19 @@ assert(approx(calculateEnergyFromCost(50, 0), NaN) || Number.isNaN(calculateEner
   assert(approx(r.energyKWh, 0.08), 'LED E');
   assert(approx(r.dailyCost, 2.4), 'LED daily');
   assert(approx(r.monthlyCost, 72), 'LED monthly');
+}
+
+{
+  const r = calculateElectricity({
+    ...createEmptyInput(),
+    ...WORKED_EXAMPLE.inputs,
+  })!;
+  nodeAssert.equal(r.powerWatts, WORKED_EXAMPLE.outputs.powerWatts);
+  nodeAssert.equal(r.usageHours, WORKED_EXAMPLE.outputs.usageHours);
+  nodeAssert.ok(Math.abs(r.energyKWh - WORKED_EXAMPLE.outputs.energyKWh) < 1e-6);
+  nodeAssert.equal(r.ratePerKWh, WORKED_EXAMPLE.outputs.ratePerKWh);
+  nodeAssert.ok(Math.abs(r.energyCost - WORKED_EXAMPLE.outputs.energyCost) < 1e-6);
+  nodeAssert.ok(Math.abs(r.totalBill - WORKED_EXAMPLE.outputs.totalBill) < 1e-6);
 }
 
 console.log('electricity-cost calculation.test.ts: ok');

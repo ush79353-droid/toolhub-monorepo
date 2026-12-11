@@ -6,6 +6,7 @@ import {
   rateToPerSquareMetre,
   rateToPerYear,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // 100 m² · 1,000 /m²/yr base · 200 /m²/yr opex · 6% of 2 years
 {
@@ -52,6 +53,14 @@ import {
     agentYears: 2,
   });
   assert.equal(calc, null);
+}
+
+{
+  const example = calculateCommercialLease(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example!.totalRatePerM2PerYear, WORKED_EXAMPLE.outputs.totalRatePerM2PerYear);
+  assert.equal(example!.annualRent, WORKED_EXAMPLE.outputs.annualRent);
+  assert.equal(example!.fee, WORKED_EXAMPLE.outputs.fee);
 }
 
 console.log('commercial-lease/calculation.test.ts: ok');

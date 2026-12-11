@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { AREA_UNIT_BY_ID, DEFAULT_FIELD_UNITS, DEFAULT_SQUARE_METERS } from './types';
 import { areaValueState, parseOptionalNumber } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-9): void {
   assert.ok(Math.abs(actual - expected) < eps, `expected ${expected}, got ${actual}`);
@@ -67,5 +68,15 @@ assert.equal(parseOptionalNumber('100'), 100);
 assert.equal(areaValueState(-1), 'negative');
 assert.equal(areaValueState(null), 'blank');
 assert.equal(areaValueState(Number.NaN), 'bad');
+
+{
+  const example = convertArea(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.from,
+    WORKED_EXAMPLE.inputs.to,
+  );
+  assert.ok(Math.abs(example - WORKED_EXAMPLE.outputs.converted) < 1e-6);
+  assert.equal(formatArea(example), WORKED_EXAMPLE.outputs.display);
+}
 
 console.log('area-converter calculation.test.ts: ok');

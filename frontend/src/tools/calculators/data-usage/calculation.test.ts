@@ -19,6 +19,7 @@ import {
 } from './calculation';
 import { validateDataUsageInputs } from './validation';
 import { createBlankInput, createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(a: number, b: number, eps = 1e-9) {
   assert.ok(Math.abs(a - b) <= eps, `expected ${b}, got ${a}`);
@@ -152,6 +153,15 @@ nearly(convertDataUnits(1, 'GiB', 'MiB'), 1024);
   nearly(ok.result!.downloadGB, 20);
   nearly(ok.result!.monthlyGB, 224.3);
   assert.equal(validateDataUsageInputs(createBlankInput()).isValid, false);
+}
+
+{
+  const worked = calculateVideoUsage(
+    WORKED_EXAMPLE.inputs.rateGbH,
+    WORKED_EXAMPLE.inputs.hoursPerDay,
+    WORKED_EXAMPLE.inputs.daysPerMonth,
+  );
+  assert.ok(Math.abs(worked - WORKED_EXAMPLE.outputs.monthlyGb) < 1e-6);
 }
 
 console.log('data-usage calculation.test.ts: ok');

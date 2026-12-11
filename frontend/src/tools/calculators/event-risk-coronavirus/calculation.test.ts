@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateEventRiskCoronavirus } from './calculation';
 import { validateEventRiskCoronavirusInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // 100 at 2% → 2 expected
 {
@@ -76,6 +77,30 @@ import { createDefaultInput } from './types';
     { attendance: 50, customPrevalenceFraction: null },
   );
   assert.equal(r.expectedInfected, 0.5);
+}
+
+{
+  const example = calculateEventRiskCoronavirus(
+    {
+      locationId: WORKED_EXAMPLE.inputs.locationId,
+      eventSizeRaw: String(WORKED_EXAMPLE.inputs.attendance),
+      customPrevalencePercentRaw: '',
+    },
+    {
+      attendance: WORKED_EXAMPLE.inputs.attendance,
+      customPrevalenceFraction: null,
+    },
+  );
+  assert.equal(example.status, WORKED_EXAMPLE.outputs.status);
+  assert.equal(example.expectedInfected, WORKED_EXAMPLE.outputs.expectedInfected);
+  assert.ok(
+    Math.abs(example.prevalenceFraction! - WORKED_EXAMPLE.outputs.prevalenceFraction) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.prevalencePercent! - WORKED_EXAMPLE.outputs.prevalencePercent) < 1e-6,
+  );
+  assert.equal(example.attendance, WORKED_EXAMPLE.outputs.attendance);
+  assert.equal(example.locationLabel, WORKED_EXAMPLE.outputs.locationLabel);
 }
 
 console.log('event-risk-coronavirus calculation.test.ts: ok');

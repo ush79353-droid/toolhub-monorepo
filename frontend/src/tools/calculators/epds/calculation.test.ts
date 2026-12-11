@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { validateEpdsInput } from './validation';
 import { createDefaultInput, type EpdsInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function allZeros(): EpdsInput {
   return {
@@ -131,3 +132,14 @@ describe('EPDS validation', () => {
     assert.equal(partial.answeredCount, 9);
   });
 });
+
+// Worked example lock (SEO) — top-level so plain `npx tsx` verifies it
+{
+  const r = calculateEpds({ ...WORKED_EXAMPLE.inputs })!;
+  assert.equal(r.total, WORKED_EXAMPLE.outputs.total);
+  assert.equal(r.formattedTotal, WORKED_EXAMPLE.outputs.formattedTotal);
+  assert.equal(r.riskBand, WORKED_EXAMPLE.outputs.riskBand);
+  assert.equal(r.selfHarmConcern, WORKED_EXAMPLE.outputs.selfHarmConcern);
+}
+
+console.log('epds calculation.test.ts: ok');

@@ -16,6 +16,7 @@ import {
 } from './calculation';
 import { createAssignmentRow, createDefaultInput } from './types';
 import { evaluateFinalGrade } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // TEST 1 — final grade 85 / 30 / 90 → 86.50
 {
@@ -160,6 +161,24 @@ import { evaluateFinalGrade } from './validation';
   assert.ok(partial.result!.weightNote);
   assert.ok(Math.abs(partial.result!.primaryValue - 56) < 1e-9);
   assert.equal(partial.result!.remainingWeight, 40);
+}
+
+{
+  const example = calculateFinalCourseGrade(
+    WORKED_EXAMPLE.inputs.currentGrade,
+    WORKED_EXAMPLE.inputs.examWeightPercent,
+    WORKED_EXAMPLE.inputs.examScore,
+  );
+  assert.ok(example != null);
+  assert.ok(Math.abs(example! - WORKED_EXAMPLE.outputs.finalGrade) < 1e-6);
+  assert.equal(
+    formatFinalGradeResult(example!),
+    WORKED_EXAMPLE.outputs.display,
+  );
+  assert.equal(
+    convertPercentageToLetterGrade(example!),
+    WORKED_EXAMPLE.outputs.letter,
+  );
 }
 
 console.log('final-grade calculation.test.ts: ok');

@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultAutoLoanInput, type AutoLoanInput } from './types';
 import { validateAutoLoanInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function makeInput(overrides: Partial<AutoLoanInput> = {}): AutoLoanInput {
   return {
@@ -398,6 +399,25 @@ function makeInput(overrides: Partial<AutoLoanInput> = {}): AutoLoanInput {
   assert.equal(compare60.totalInterest, 3999.23);
   assert.equal(compare72.estimatedMonthlyPayment, 414.32);
   assert.equal(compare72.totalInterest, 4831.23);
+}
+
+{
+  const example = calculateAutoLoan({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.amountFinanced, WORKED_EXAMPLE.outputs.amountFinanced);
+  assert.equal(
+    example.estimatedMonthlyPayment,
+    WORKED_EXAMPLE.outputs.estimatedMonthlyPayment
+  );
+  assert.equal(example.finalMonthlyPayment, WORKED_EXAMPLE.outputs.finalMonthlyPayment);
+  assert.equal(example.totalLoanPayments, WORKED_EXAMPLE.outputs.totalLoanPayments);
+  assert.equal(example.totalInterest, WORKED_EXAMPLE.outputs.totalInterest);
+  assert.equal(example.upfrontCosts, WORKED_EXAMPLE.outputs.upfrontCosts);
+  assert.equal(example.totalEstimatedCost, WORKED_EXAMPLE.outputs.totalEstimatedCost);
+  assert.equal(example.payoffDate, WORKED_EXAMPLE.outputs.payoffDate);
+  assert.equal(
+    example.monthlySchedule.length,
+    WORKED_EXAMPLE.outputs.monthlyScheduleLength
+  );
 }
 
 console.log('auto-loan calculation.test ok (15 test suites passed)');

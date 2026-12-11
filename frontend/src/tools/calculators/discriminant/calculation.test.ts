@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluateDiscriminant } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(calculateDiscriminant(1, -5, 6), 1);
 assert.equal(calculateDiscriminant(1, -4, 4), 0);
@@ -67,6 +68,15 @@ assert.equal(calculateDiscriminant(2, 4, 0), 16);
   });
   assert.equal(e.result, null);
   assert.ok(e.errors.a);
+}
+
+{
+  const discriminant = calculateDiscriminant(
+    WORKED_EXAMPLE.inputs.a,
+    WORKED_EXAMPLE.inputs.b,
+    WORKED_EXAMPLE.inputs.c
+  );
+  assert.equal(discriminant, WORKED_EXAMPLE.outputs.discriminant);
 }
 
 console.log('discriminant calculation.test.ts: all assertions passed');

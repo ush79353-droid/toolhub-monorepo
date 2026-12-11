@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateAnnualPay } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const result = calculateAnnualPay({
@@ -49,6 +50,14 @@ import { calculateAnnualPay } from './calculation';
     }),
     null
   );
+}
+
+{
+  const worked = calculateAnnualPay(WORKED_EXAMPLE.inputs);
+  assert.ok(worked);
+  assert.equal(worked.annualPay, WORKED_EXAMPLE.outputs.annualPay);
+  assert.equal(worked.netHourly, WORKED_EXAMPLE.outputs.netHourly);
+  assert.equal(worked.netAnnual, WORKED_EXAMPLE.outputs.netAnnual);
 }
 
 console.log('annual-pay calculation.test.ts: all assertions passed');

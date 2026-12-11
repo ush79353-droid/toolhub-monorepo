@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateArchInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('circular arch formulas', () => {
   it('semicircle: base 2, rise 1 → R=1, S=π', () => {
@@ -39,3 +40,31 @@ describe('validation', () => {
     assert.ok(Math.abs(r.arcLength - 100 * Math.PI) < 1e-6);
   });
 });
+
+{
+  const example = calculateArch(
+    WORKED_EXAMPLE.inputs.base,
+    WORKED_EXAMPLE.inputs.rise,
+    WORKED_EXAMPLE.inputs.lengthUnit,
+  );
+  assert.equal(example.radius, WORKED_EXAMPLE.outputs.radius);
+  assert.ok(
+    Math.abs(example.centralAngleRad - WORKED_EXAMPLE.outputs.centralAngleRad) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(example.centralAngleDeg - WORKED_EXAMPLE.outputs.centralAngleDeg) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(example.arcLength - WORKED_EXAMPLE.outputs.arcLength) < 1e-6,
+  );
+  assert.equal(
+    example.formattedRadius,
+    WORKED_EXAMPLE.outputs.formattedRadius,
+  );
+  assert.equal(
+    example.formattedArcLength,
+    WORKED_EXAMPLE.outputs.formattedArcLength,
+  );
+}

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateAnimalMortalityRate } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('animal-mortality-rate', () => {
   it('Omni FarmOne-style stock: 200 open, 0 born/sold, 182 close → 18 deaths / 9%', () => {
@@ -44,3 +45,23 @@ describe('animal-mortality-rate', () => {
     );
   });
 });
+
+{
+  const example = calculateAnimalMortalityRate({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.availableStock, WORKED_EXAMPLE.outputs.availableStock);
+  assert.equal(example.deaths, WORKED_EXAMPLE.outputs.deaths);
+  assert.ok(
+    Math.abs(example.mortalityRatePercent - WORKED_EXAMPLE.outputs.mortalityRatePercent) < 1e-6,
+  );
+  assert.ok(example.cumulativeMortality != null);
+  assert.ok(
+    Math.abs(example.cumulativeMortality! - WORKED_EXAMPLE.outputs.cumulativeMortality) < 1e-6,
+  );
+  assert.ok(example.caseMortalityPercent != null);
+  assert.ok(
+    Math.abs(example.caseMortalityPercent! - WORKED_EXAMPLE.outputs.caseMortalityPercent) < 1e-6,
+  );
+  assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}
+
+console.log('animal-mortality-rate calculation.test.ts: ok');

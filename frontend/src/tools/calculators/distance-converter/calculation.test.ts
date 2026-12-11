@@ -6,6 +6,7 @@ import {
   shareResultText,
 } from './calculation';
 import { parseOptionalNumber, validateDistance } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -60,5 +61,14 @@ assert.equal(parseOptionalNumber(''), null);
 assert.ok(!validateDistance({ source: 'm', value: null }).isValid);
 assert.ok(!validateDistance({ source: 'm', value: -1 }).isValid);
 assert.ok(validateDistance({ source: 'ft', value: 0 }).isValid);
+
+{
+  const result = convertDistance(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.from,
+    WORKED_EXAMPLE.inputs.to
+  );
+  assert.equal(result, WORKED_EXAMPLE.outputs.result);
+}
 
 console.log('distance-converter calculation.test.ts: ok');

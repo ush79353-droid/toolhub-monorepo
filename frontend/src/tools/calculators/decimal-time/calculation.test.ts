@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateDecimalTime } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('decimal-time-converter', () => {
   it('table fixtures (rounded display)', () => {
@@ -120,5 +121,18 @@ describe('decimal-time-converter', () => {
       calculateTotalSeconds({ hours: 3, minutes: 40, seconds: 0 }),
       13200
     );
+  });
+
+  it('matches WORKED_EXAMPLE literals', () => {
+    const { inputs, outputs } = WORKED_EXAMPLE;
+    const result = convertClockTimeToDecimal(inputs);
+    assert.equal(result.totalSeconds, outputs.totalSeconds);
+    assert.ok(Math.abs(result.decimalHours - outputs.decimalHours) < 1e-6);
+    assert.ok(Math.abs(result.decimalMinutes - outputs.decimalMinutes) < 1e-6);
+    assert.equal(result.decimalSeconds, outputs.decimalSeconds);
+    assert.equal(result.formattedHours, outputs.formattedHours);
+    assert.equal(result.formattedMinutes, outputs.formattedMinutes);
+    assert.equal(result.formattedSeconds, outputs.formattedSeconds);
+    assert.equal(result.primaryLabel, outputs.primaryLabel);
   });
 });

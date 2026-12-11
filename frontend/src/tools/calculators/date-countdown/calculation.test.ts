@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateDateCountdown } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function ms(iso: string): number {
   const v = parseLocalDateTime(iso);
@@ -106,5 +107,36 @@ describe('date-countdown', () => {
 
   it('reject invalid date', () => {
     assert.equal(parseLocalDateTime('2026-02-30T10:00:00'), null);
+  });
+
+  it('worked example', () => {
+    const worked = calculateDateDifference(
+      ms(WORKED_EXAMPLE.inputs.fromIsoLocal),
+      ms(WORKED_EXAMPLE.inputs.toIsoLocal),
+    );
+    assert.equal(
+      worked.totalMilliseconds,
+      WORKED_EXAMPLE.outputs.totalMilliseconds,
+    );
+    assert.ok(
+      Math.abs(worked.totalSeconds - WORKED_EXAMPLE.outputs.totalSeconds) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(worked.totalMinutes - WORKED_EXAMPLE.outputs.totalMinutes) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(worked.totalHours - WORKED_EXAMPLE.outputs.totalHours) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(worked.totalDays - WORKED_EXAMPLE.outputs.totalDays) < 1e-6,
+    );
+    assert.equal(worked.days, WORKED_EXAMPLE.outputs.days);
+    assert.equal(worked.hours, WORKED_EXAMPLE.outputs.hours);
+    assert.equal(worked.minutes, WORKED_EXAMPLE.outputs.minutes);
+    assert.equal(worked.seconds, WORKED_EXAMPLE.outputs.seconds);
+    assert.equal(
+      worked.formattedResult,
+      WORKED_EXAMPLE.outputs.formattedResult,
+    );
   });
 });

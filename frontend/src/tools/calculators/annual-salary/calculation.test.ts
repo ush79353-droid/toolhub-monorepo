@@ -5,6 +5,7 @@ import {
 } from './calculation';
 import { validateAnnualSalaryInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Basic: Annual = Hourly × Hours × Weeks; Net = × (1 − Tax/100)
 {
@@ -200,6 +201,14 @@ import { createDefaultInput } from './types';
   assert.equal(mixed.result.netHourly, 2_520);
   assert.equal(mixed.result.netAnnual, 5_241_600);
   assert.equal(mixed.result.annualSalaryCurrency, 'PKR');
+}
+
+{
+  const worked = calculateAnnualSalary(WORKED_EXAMPLE.inputs);
+  assert.ok(worked);
+  assert.equal(worked.annualSalary, WORKED_EXAMPLE.outputs.annualSalary);
+  assert.equal(worked.netHourly, WORKED_EXAMPLE.outputs.netHourly);
+  assert.equal(worked.netAnnual, WORKED_EXAMPLE.outputs.netAnnual);
 }
 
 console.log('annual-salary calculation.test.ts: ok');

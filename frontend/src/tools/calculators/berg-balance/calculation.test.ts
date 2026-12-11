@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateBerg, calculateBergFromInput } from './calculation';
 import { validateBergInput } from './validation';
 import { createDefaultInput, type BergInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(calculateBerg(Array(14).fill(0)).total, 0);
 assert.equal(calculateBerg(Array(14).fill(0)).band, 'high');
@@ -25,5 +26,12 @@ assert.equal(partial.result, null);
 assert.equal(partial.answeredCount, 1);
 
 assert.equal(validateBergInput(createDefaultInput()).result, null);
+
+{
+  const worked = calculateBerg([...WORKED_EXAMPLE.inputs.scores]);
+  assert.equal(worked.total, WORKED_EXAMPLE.outputs.total);
+  assert.equal(worked.band, WORKED_EXAMPLE.outputs.band);
+  assert.equal(worked.bandLabel, WORKED_EXAMPLE.outputs.bandLabel);
+}
 
 console.log('berg-balance calculation.test.ts: ok');

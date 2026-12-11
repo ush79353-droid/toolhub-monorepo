@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluateElimination } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function unique(
   a1: number,
@@ -132,6 +133,23 @@ function unique(
   });
   assert.equal(e.result, null);
   assert.equal(e.incomplete, true);
+}
+
+{
+  const r = buildEliminationResult(
+    WORKED_EXAMPLE.inputs.a1,
+    WORKED_EXAMPLE.inputs.b1,
+    WORKED_EXAMPLE.inputs.c1,
+    WORKED_EXAMPLE.inputs.a2,
+    WORKED_EXAMPLE.inputs.b2,
+    WORKED_EXAMPLE.inputs.c2,
+  );
+  assert.equal(r.kind, WORKED_EXAMPLE.outputs.kind);
+  assert.equal(r.x, WORKED_EXAMPLE.outputs.x);
+  assert.equal(r.y, WORKED_EXAMPLE.outputs.y);
+  assert.equal(r.formattedX, WORKED_EXAMPLE.outputs.formattedX);
+  assert.equal(r.formattedY, WORKED_EXAMPLE.outputs.formattedY);
+  assert.equal(r.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
 }
 
 console.log('elimination-method calculation.test.ts: all assertions passed');

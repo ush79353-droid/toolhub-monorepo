@@ -14,6 +14,7 @@ import {
   stripLeadingZeros,
 } from './calculation';
 import { parseBinaryInput, parseDecimalInput, parseHexInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(decimalToHexadecimal('0'), '0');
 assert.equal(decimalToHexadecimal('1'), '1');
@@ -134,5 +135,9 @@ const summary255 = formatResultSummary(
 assert.ok(summary255.startsWith('Hexadecimal Converter | Omega Calculators'));
 assert.ok(summary255.includes('Decimal number: 255'));
 assert.ok(summary255.includes('Hexadecimal: FF'));
+
+const worked = buildDecimalToHex(WORKED_EXAMPLE.inputs.decimal);
+assert.equal(worked.decimal, WORKED_EXAMPLE.outputs.decimal);
+assert.equal(worked.hexadecimal, WORKED_EXAMPLE.outputs.hexadecimal);
 
 console.log('hexadecimal calculation.test.ts: ok');

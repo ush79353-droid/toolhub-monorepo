@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateBabyFormulaInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Fixture: 2 months, 5 kg → 750 mL/day
 {
@@ -67,6 +68,16 @@ import { validateBabyFormulaInput } from './validation';
   });
   assert.ok(r);
   assert.equal(r!.dailyMl, 450);
+}
+
+{
+  const example = calculateBabyFormula(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example!.dailyMl, WORKED_EXAMPLE.outputs.dailyMl);
+  assert.equal(example!.rateLabel, WORKED_EXAMPLE.outputs.rateLabel);
+  assert.equal(example!.feedsLabel, WORKED_EXAMPLE.outputs.feedsLabel);
+  assert.ok(Math.abs(example!.feedsMid - WORKED_EXAMPLE.outputs.feedsMid) < 1e-6);
+  assert.ok(Math.abs(example!.perFeedMl! - WORKED_EXAMPLE.outputs.perFeedMl) < 1e-6);
 }
 
 console.log('baby-formula calculation.test.ts: ok');

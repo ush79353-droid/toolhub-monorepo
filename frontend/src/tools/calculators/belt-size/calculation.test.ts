@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { validateBeltSizeInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, tol = 0.02) {
   assert.ok(
@@ -125,5 +126,22 @@ describe('Belt Size Calculator engine', () => {
       measurementMethod: 'waist-circumference',
     });
     assert.equal(v.result, null);
+  });
+
+  it('worked example locks', () => {
+    const r = computeBeltSize({ ...WORKED_EXAMPLE.inputs });
+    assert.ok(r);
+    assert.ok(
+      Math.abs(
+        (r.recommendedBeltSizeInches as number) -
+          WORKED_EXAMPLE.outputs.recommendedBeltSizeInches,
+      ) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(
+        (r.recommendedBeltSizeCm as number) -
+          WORKED_EXAMPLE.outputs.recommendedBeltSizeCm,
+      ) < 1e-6,
+    );
   });
 });

@@ -18,6 +18,7 @@ import {
   ML_PER_US_QUART,
 } from './types';
 import { validateGallonsToPounds } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-9): void {
   assert.ok(
@@ -150,6 +151,15 @@ function assertClose(actual: number, expected: number, eps = 1e-9): void {
   assert.ok(summary.includes('Liquid: Water'));
   assert.ok(summary.includes('Volume: 1 US liquid gal'));
   assert.ok(summary.endsWith('https://example.com/tools/gallons-to-pounds'));
+}
+
+{
+  const example = calculateGallonsToPounds({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.densityGPerMl, WORKED_EXAMPLE.outputs.densityGPerMl);
+  assert.ok(Math.abs(example.volumeMl - WORKED_EXAMPLE.outputs.volumeMl) < 1e-6);
+  assert.ok(Math.abs(example.massG - WORKED_EXAMPLE.outputs.massG) < 1e-6);
+  assert.equal(example.volume, WORKED_EXAMPLE.outputs.volume);
+  assert.ok(Math.abs(example.mass - WORKED_EXAMPLE.outputs.mass) < 1e-6);
 }
 
 console.log('gallons-to-pounds calculation.test.ts: ok');

@@ -1,18 +1,16 @@
 /**
  * Run: cd frontend && npx tsx src/tools/calculators/bai/calculation.test.ts
  */
+import assert from 'node:assert/strict';
 import { calculateBai, calculateBaiPercent } from './calculation';
 import { createDefaultInput } from './types';
 import { validateBaiInput } from './validation';
-
-function assert(cond: unknown, msg: string): asserts cond {
-  if (!cond) throw new Error(msg);
-}
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const bai = calculateBaiPercent(100, 1.75);
   const expected = 100 / Math.pow(1.75, 1.5) - 18;
-  assert(Math.abs(bai - expected) < 1e-12, `bai ${bai}`);
+  assert.ok(Math.abs(bai - expected) < 1e-12, `bai ${bai}`);
 
   const r = calculateBai({
     heightText: '1.75',
@@ -20,8 +18,8 @@ function assert(cond: unknown, msg: string): asserts cond {
     hipText: '100',
     hipUnit: 'cm',
   });
-  assert(r.baiPercent != null && Math.abs(r.baiPercent - expected) < 1e-12, 'wired');
-  assert(r.formattedBai.length > 0, 'fmt');
+  assert.ok(r.baiPercent != null && Math.abs(r.baiPercent - expected) < 1e-12, 'wired');
+  assert.ok(r.formattedBai.length > 0, 'fmt');
 }
 
 {
@@ -38,7 +36,7 @@ function assert(cond: unknown, msg: string): asserts cond {
     hipText: '100',
     hipUnit: 'cm',
   });
-  assert(
+  assert.ok(
     a.baiPercent != null &&
       b.baiPercent != null &&
       Math.abs(a.baiPercent - b.baiPercent) < 1e-12,
@@ -53,12 +51,21 @@ function assert(cond: unknown, msg: string): asserts cond {
   } catch {
     threw = true;
   }
-  assert(threw, 'zero height');
+  assert.ok(threw, 'zero height');
 }
 
 {
   const v = validateBaiInput(createDefaultInput());
-  assert(v.result != null && v.result.baiPercent == null, 'blank');
+  assert.ok(v.result != null && v.result.baiPercent == null, 'blank');
+}
+
+{
+  const worked = calculateBai(WORKED_EXAMPLE.inputs);
+  assert.equal(worked.heightMeters, WORKED_EXAMPLE.outputs.heightMeters);
+  assert.equal(worked.hipCm, WORKED_EXAMPLE.outputs.hipCm);
+  assert.ok(worked.baiPercent != null);
+  assert.ok(Math.abs(worked.baiPercent - WORKED_EXAMPLE.outputs.baiPercent) < 1e-6);
+  assert.equal(worked.formattedBai, WORKED_EXAMPLE.outputs.formattedBai);
 }
 
 console.log('bai calculation.test.ts: ok');

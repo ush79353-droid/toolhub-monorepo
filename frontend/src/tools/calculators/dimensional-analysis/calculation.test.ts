@@ -15,6 +15,7 @@ import {
   multiplyDims,
   powerDims,
 } from './dimensions';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, rel = 1e-10): void {
   const scale = Math.max(1, Math.abs(expected));
@@ -121,5 +122,20 @@ approx(toKelvin(491.67, 'R'), 273.15, 1e-8);
 
 assert.ok(valuesApproximatelyEqual(1, 1 + 1e-12));
 assert.ok(!valuesApproximatelyEqual(1, 1.01));
+
+{
+  const quantity = getQuantity(WORKED_EXAMPLE.inputs.quantityId)!;
+  const example = convertWithinQuantity(
+    quantity,
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.fromId,
+    WORKED_EXAMPLE.inputs.toId,
+  );
+  assert.equal(example.ok, WORKED_EXAMPLE.outputs.ok);
+  if (example.ok) {
+    assert.equal(example.value, WORKED_EXAMPLE.outputs.value);
+    assert.equal(example.si, WORKED_EXAMPLE.outputs.si);
+  }
+}
 
 console.log('dimensional-analysis calculation.test.ts: ok');

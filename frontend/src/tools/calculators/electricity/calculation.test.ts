@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { evaluateElectricity } from './validation';
 import { createBlankInput, createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(a: number, b: number, eps = 1e-9) {
   assert.ok(Math.abs(a - b) <= eps, `${a} ≈ ${b}`);
@@ -169,6 +170,21 @@ function nearly(a: number, b: number, eps = 1e-9) {
   assert.ok(e.result);
   nearly(e.result!.totals.dailyKwh, 24.05);
   nearly(e.result!.items.length, 2);
+}
+
+{
+  const r = calculateElectricityCost({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(r.ratedPowerW, WORKED_EXAMPLE.outputs.ratedPowerW);
+  assert.equal(r.effectivePowerW, WORKED_EXAMPLE.outputs.effectivePowerW);
+  assert.equal(r.hoursPerDay, WORKED_EXAMPLE.outputs.hoursPerDay);
+  assert.equal(r.dailyKwh, WORKED_EXAMPLE.outputs.dailyKwh);
+  assert.equal(r.weeklyKwh, WORKED_EXAMPLE.outputs.weeklyKwh);
+  assert.equal(r.monthlyKwh, WORKED_EXAMPLE.outputs.monthlyKwh);
+  assert.equal(r.annualKwh, WORKED_EXAMPLE.outputs.annualKwh);
+  assert.ok(Math.abs(r.dailyCost - WORKED_EXAMPLE.outputs.dailyCost) < 1e-6);
+  assert.ok(Math.abs(r.weeklyCost - WORKED_EXAMPLE.outputs.weeklyCost) < 1e-6);
+  assert.equal(r.monthlyCost, WORKED_EXAMPLE.outputs.monthlyCost);
+  assert.equal(r.annualCost, WORKED_EXAMPLE.outputs.annualCost);
 }
 
 console.log('electricity calculation.test.ts: ok');

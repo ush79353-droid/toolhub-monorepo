@@ -7,6 +7,7 @@ import {
   convertSpeedToMph,
   convertTimeToSeconds,
   convertWeightToPounds,
+  formatHp,
 } from './calculation';
 import { evaluateEt, evaluateTrap } from './validation';
 import {
@@ -15,6 +16,7 @@ import {
   createDefaultEtInput,
   createDefaultTrapInput,
 } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(a: number, b: number, eps = 1e-6) {
   assert.ok(Math.abs(a - b) <= eps, `${a} ≈ ${b}`);
@@ -115,6 +117,22 @@ function nearly(a: number, b: number, eps = 1e-6) {
   });
   assert.equal(missingSpeed.result, null);
   assert.match(missingSpeed.errors.speed ?? '', /trap speed/i);
+}
+
+{
+  const hp = calculateHorsepowerFromET(
+    WORKED_EXAMPLE.inputs.weightLb,
+    WORKED_EXAMPLE.inputs.etSeconds,
+  );
+  assert.ok(Math.abs(hp - WORKED_EXAMPLE.outputs.horsepower) < 1e-6);
+  assert.equal(formatHp(hp), WORKED_EXAMPLE.outputs.display);
+  const r = calculateEtHorsepower({
+    weight: WORKED_EXAMPLE.inputs.weightLb,
+    weightUnit: 'lb',
+    et: WORKED_EXAMPLE.inputs.etSeconds,
+    timeUnit: 's',
+  });
+  assert.equal(r.summaryText, WORKED_EXAMPLE.outputs.summaryText);
 }
 
 console.log('engine-horsepower calculation.test.ts: ok');

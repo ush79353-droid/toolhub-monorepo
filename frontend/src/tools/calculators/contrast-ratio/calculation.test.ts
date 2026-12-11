@@ -5,6 +5,7 @@
 
 import assert from 'node:assert/strict';
 import {
+  buildContrastResult,
   contrastRatio,
   evaluateWcag,
   formatContrastRatio,
@@ -15,6 +16,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluateContrastRatio, validateContrastRatioInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-6) {
   assert.ok(
@@ -130,6 +132,22 @@ function approx(actual: number, expected: number, eps = 1e-6) {
   approx(result!.contrastRatio, 21);
   assert.equal(result!.passes.aaaNormal, true);
   assert.equal(result!.passes.aaUi, true);
+}
+
+{
+  const r = buildContrastResult({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(r.hex1, WORKED_EXAMPLE.outputs.hex1);
+  assert.equal(r.hex2, WORKED_EXAMPLE.outputs.hex2);
+  assert.equal(r.luminance1, WORKED_EXAMPLE.outputs.luminance1);
+  assert.equal(r.luminance2, WORKED_EXAMPLE.outputs.luminance2);
+  assert.equal(r.contrastRatio, WORKED_EXAMPLE.outputs.contrastRatio);
+  assert.equal(r.contrastLabel, WORKED_EXAMPLE.outputs.contrastLabel);
+  assert.equal(r.passes.aaNormal, WORKED_EXAMPLE.outputs.passes.aaNormal);
+  assert.equal(r.passes.aaaNormal, WORKED_EXAMPLE.outputs.passes.aaaNormal);
+  assert.equal(r.passes.aaLarge, WORKED_EXAMPLE.outputs.passes.aaLarge);
+  assert.equal(r.passes.aaaLarge, WORKED_EXAMPLE.outputs.passes.aaaLarge);
+  assert.equal(r.passes.aaUi, WORKED_EXAMPLE.outputs.passes.aaUi);
+  assert.equal(r.focusMessage, WORKED_EXAMPLE.outputs.focusMessage);
 }
 
 console.log('contrast-ratio calculation.test.ts: ok');

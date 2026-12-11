@@ -16,6 +16,7 @@ import {
   FRAILTY_DEFICIT_ITEMS,
 } from './types';
 import { validateFrailtyIndexInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Frailty index formula', () => {
   it('5/40 fixture → 0.125 and 12.5%', () => {
@@ -120,5 +121,35 @@ describe('Frailty validation', () => {
     const merged = mergeInputCounts(input);
     assert.equal(merged.present, 1);
     assert.equal(merged.measured, 2);
+  });
+});
+
+describe('worked example', () => {
+  it('locks WORKED_EXAMPLE to the engine', () => {
+    const example = calculateFrailtyIndex(
+      WORKED_EXAMPLE.inputs.present,
+      WORKED_EXAMPLE.inputs.measured,
+    );
+    assert.ok(example);
+    assert.ok(
+      Math.abs(example!.frailtyIndex - WORKED_EXAMPLE.outputs.frailtyIndex) <
+        1e-6,
+    );
+    assert.equal(
+      example!.formattedFrailtyIndex,
+      WORKED_EXAMPLE.outputs.formattedFrailtyIndex,
+    );
+    assert.equal(
+      example!.formattedPercent,
+      WORKED_EXAMPLE.outputs.formattedPercent,
+    );
+    assert.equal(
+      example!.deficitsPresent,
+      WORKED_EXAMPLE.outputs.deficitsPresent,
+    );
+    assert.equal(
+      example!.deficitsMeasured,
+      WORKED_EXAMPLE.outputs.deficitsMeasured,
+    );
   });
 });

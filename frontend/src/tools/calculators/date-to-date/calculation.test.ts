@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateDateToDate } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('date-to-date', () => {
   it('validates calendar dates', () => {
@@ -125,5 +126,28 @@ describe('date-to-date', () => {
     assert.ok(r.endWeekday.length > 0);
     assert.equal(r.startMonth, 'January');
     assert.equal(r.endMonth, 'July');
+  });
+
+  it('worked example', () => {
+    const duration = calculateCalendarDuration(
+      WORKED_EXAMPLE.inputs.startDate,
+      WORKED_EXAMPLE.inputs.endDate,
+    );
+    assert.equal(duration.years, WORKED_EXAMPLE.outputs.years);
+    assert.equal(duration.months, WORKED_EXAMPLE.outputs.months);
+    assert.equal(duration.days, WORKED_EXAMPLE.outputs.days);
+    assert.equal(
+      calculateExclusiveDays(
+        WORKED_EXAMPLE.inputs.startDate,
+        WORKED_EXAMPLE.inputs.endDate,
+      ),
+      WORKED_EXAMPLE.outputs.exclusiveDays,
+    );
+    const full = getDateToDateResult(
+      WORKED_EXAMPLE.inputs.startDate,
+      WORKED_EXAMPLE.inputs.endDate,
+      false,
+    );
+    assert.equal(full.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
   });
 });

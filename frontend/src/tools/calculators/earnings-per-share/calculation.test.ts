@@ -1,8 +1,13 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { calculateEps, formatEpsPerShare } from './calculation';
+import {
+  calculateEps,
+  formatEpsMoney,
+  formatEpsPerShare,
+} from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateEpsInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null | undefined, expected: number, eps = 1e-9) {
   assert.ok(actual != null, `expected ~${expected}, got ${actual}`);
@@ -165,3 +170,24 @@ describe('validateEpsInput', () => {
     assert.match(v.result!.warningMessage!, /exceed/i);
   });
 });
+
+{
+  const r = calculateEps(WORKED_EXAMPLE.inputs);
+  assert.ok(r);
+  assert.equal(
+    r.earningsAvailableToCommon,
+    WORKED_EXAMPLE.outputs.earningsAvailableToCommon,
+  );
+  assert.ok(
+    Math.abs(r.earningsPerShare - WORKED_EXAMPLE.outputs.earningsPerShare) <
+      1e-6,
+  );
+  assert.equal(
+    formatEpsMoney(r.earningsAvailableToCommon, 'USD'),
+    WORKED_EXAMPLE.outputs.formattedEarningsAvailable,
+  );
+  assert.equal(
+    formatEpsPerShare(r.earningsPerShare, 'USD'),
+    WORKED_EXAMPLE.outputs.formattedEps,
+  );
+}

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { guineaPigYearsToHuman } from './calculation';
+import { calculateGuineaPigAge, guineaPigYearsToHuman } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('guinea-pig-age', () => {
   it('Omni get_age piecewise', () => {
@@ -11,3 +12,10 @@ describe('guinea-pig-age', () => {
     assert.equal(guineaPigYearsToHuman(20), 60); // 20*2+20
   });
 });
+
+{
+  const example = calculateGuineaPigAge(WORKED_EXAMPLE.inputs);
+  assert.equal(example.pigAgeYears, WORKED_EXAMPLE.outputs.pigAgeYears);
+  assert.equal(example.humanAgeYears, WORKED_EXAMPLE.outputs.humanAgeYears);
+  assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}

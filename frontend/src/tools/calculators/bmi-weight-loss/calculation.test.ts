@@ -15,6 +15,7 @@ import {
   createExampleInput,
 } from './types';
 import { validateBmiWeightLossInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Fixture: 85 kg / 1.75 m → BMI ≈ 27.76, Prime ≈ 1.11
 {
@@ -103,6 +104,29 @@ import { validateBmiWeightLossInput } from './validation';
   assert.ok(derived.targetBmi != null);
   assert.equal(Number(derived.targetBmi!.toFixed(2)), 22);
   assert.equal(Number(derived.targetPrime!.toFixed(2)), 0.88);
+}
+
+{
+  const worked = calculateBmiWeightLoss({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(worked);
+  assert.ok(Math.abs(worked.bmi - WORKED_EXAMPLE.outputs.bmi) < 1e-6);
+  assert.ok(Math.abs(worked.bmiPrime - WORKED_EXAMPLE.outputs.bmiPrime) < 1e-6);
+  assert.equal(worked.formattedBmi, WORKED_EXAMPLE.outputs.formattedBmi);
+  assert.equal(worked.formattedBmiPrime, WORKED_EXAMPLE.outputs.formattedBmiPrime);
+  assert.equal(worked.category.id, WORKED_EXAMPLE.outputs.categoryId);
+  assert.equal(worked.targetBmi, WORKED_EXAMPLE.outputs.targetBmi);
+  assert.ok(Math.abs(worked.targetPrime - WORKED_EXAMPLE.outputs.targetPrime) < 1e-6);
+  assert.ok(
+    Math.abs((worked.targetWeightKg ?? NaN) - WORKED_EXAMPLE.outputs.targetWeightKg) < 1e-6,
+  );
+  assert.equal(worked.formattedTargetBmi, WORKED_EXAMPLE.outputs.formattedTargetBmi);
+  assert.equal(worked.formattedTargetPrime, WORKED_EXAMPLE.outputs.formattedTargetPrime);
+  assert.equal(worked.formattedTargetWeight, WORKED_EXAMPLE.outputs.formattedTargetWeight);
+  assert.ok(
+    Math.abs(worked.weightChangeKg - WORKED_EXAMPLE.outputs.weightChangeKg) < 1e-6,
+  );
+  assert.equal(worked.weightChangeKind, WORKED_EXAMPLE.outputs.weightChangeKind);
+  assert.equal(worked.formattedWeightChange, WORKED_EXAMPLE.outputs.formattedWeightChange);
 }
 
 console.log('bmi-weight-loss calculation.test.ts: ok');

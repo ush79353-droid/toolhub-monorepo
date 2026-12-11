@@ -4,6 +4,7 @@ import {
   calculateBeamDeflection,
   simplySupportedDeltaM,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Beam deflection', () => {
   it('Omni pine bench: 400 N midspan → ≈2.585 mm', () => {
@@ -55,3 +56,21 @@ describe('Beam deflection', () => {
     assert.ok(Math.abs(result.deltaMaxMm - expectedMm) < 1e-3);
   });
 });
+
+const worked = calculateBeamDeflection({
+  support: WORKED_EXAMPLE.inputs.support,
+  simplyLoad: WORKED_EXAMPLE.inputs.simplyLoad,
+  cantileverLoad: WORKED_EXAMPLE.inputs.cantileverLoad,
+  L_m: WORKED_EXAMPLE.inputs.L_m,
+  P_N: WORKED_EXAMPLE.inputs.P_N,
+  a_m: WORKED_EXAMPLE.inputs.a_m,
+  w_Npm: WORKED_EXAMPLE.inputs.w_Npm,
+  M_Nm: WORKED_EXAMPLE.inputs.M_Nm,
+  E_Pa: WORKED_EXAMPLE.inputs.E_Pa,
+  I_m4: WORKED_EXAMPLE.inputs.I_m4,
+  EI_Nm2: WORKED_EXAMPLE.inputs.EI_Nm2,
+});
+assert.ok(Math.abs(worked.deltaMaxM - WORKED_EXAMPLE.outputs.deltaMaxM) < 1e-6);
+assert.ok(Math.abs(worked.deltaMaxMm - WORKED_EXAMPLE.outputs.deltaMaxMm) < 1e-6);
+assert.equal(worked.eiNMm2, WORKED_EXAMPLE.outputs.eiNMm2);
+assert.equal(worked.caseLabel, WORKED_EXAMPLE.outputs.caseLabel);

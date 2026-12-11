@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput, createPost } from './types';
 import { evaluateEngagement } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('engagement-rate-calculator', () => {
   it('ER by reach 250/5000 = 5%', () => {
@@ -81,5 +82,17 @@ describe('engagement-rate-calculator', () => {
       denominator: '0',
     });
     assert.ok(bad.errors.denominator);
+  });
+
+  it('WORKED_EXAMPLE locked to engine output', () => {
+    const rate = calculateERByReach(
+      WORKED_EXAMPLE.inputs.engagements,
+      WORKED_EXAMPLE.inputs.reach,
+    );
+    assert.equal(rate, WORKED_EXAMPLE.outputs.ratePercent);
+    assert.equal(
+      formatEngagementPercentage(rate),
+      WORKED_EXAMPLE.outputs.display,
+    );
   });
 });

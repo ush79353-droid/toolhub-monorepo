@@ -17,6 +17,7 @@ import {
   applyPayGapEdit,
   evaluateGenderPayGap,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('gender-pay-gap-calculator', () => {
   it('male → female equivalent (17% of 60000)', () => {
@@ -133,4 +134,15 @@ describe('gender-pay-gap-calculator', () => {
     assert.ok(result);
     assert.ok(result!.equivalentSalary > 50000);
   });
+});
+
+it('worked example matches engine', () => {
+  const equivalentFemaleSalary = calculateEquivalentFemaleSalary(
+    WORKED_EXAMPLE.inputs.maleSalary,
+    WORKED_EXAMPLE.inputs.gapPercent
+  );
+  assert.equal(
+    equivalentFemaleSalary,
+    WORKED_EXAMPLE.outputs.equivalentFemaleSalary
+  );
 });

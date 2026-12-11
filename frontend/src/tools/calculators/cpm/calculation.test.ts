@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { solveCpm } from './calculation';
 import { createDefaultDraft } from './types';
 import { validateAndSolveCampaign } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Reference: cost 5,000 / impressions 100,000 → CPM 50
 {
@@ -64,6 +65,17 @@ import { validateAndSolveCampaign } from './validation';
     manual: { totalCost: true, impressions: true },
   });
   assert.equal(v.values.cpm, 50);
+}
+
+{
+  const res = solveCpm({
+    totalCost: WORKED_EXAMPLE.inputs.totalCost,
+    impressions: WORKED_EXAMPLE.inputs.impressions,
+  });
+  assert.equal(res.values.totalCost, WORKED_EXAMPLE.outputs.totalCost);
+  assert.equal(res.values.impressions, WORKED_EXAMPLE.outputs.impressions);
+  assert.equal(res.values.cpm, WORKED_EXAMPLE.outputs.cpm);
+  assert.equal(res.inconsistent, WORKED_EXAMPLE.outputs.inconsistent);
 }
 
 console.log('cpm calculation.test.ts: ok');

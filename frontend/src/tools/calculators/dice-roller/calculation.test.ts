@@ -25,6 +25,7 @@ import {
   validateCustomInput,
   validateStandardInput,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 /** Deterministic cycling Uint32 source for tests. */
 function seqSource(values: number[]): RandomU32Source {
@@ -138,6 +139,22 @@ assert.ok(validateCustomInput({ sides: '8', count: '0' }).count);
   const bad = evaluateStandardRoll({ count: '' });
   assert.equal(bad.result, null);
   assert.ok(bad.errors.count);
+}
+
+{
+  const actual = buildRollResult(
+    WORKED_EXAMPLE.inputs.sides,
+    [...WORKED_EXAMPLE.inputs.faces],
+    WORKED_EXAMPLE.inputs.rolledAt
+  );
+  assert.equal(actual.sides, WORKED_EXAMPLE.outputs.sides);
+  assert.equal(actual.count, WORKED_EXAMPLE.outputs.count);
+  assert.deepEqual(actual.faces, [...WORKED_EXAMPLE.outputs.faces]);
+  assert.equal(actual.total, WORKED_EXAMPLE.outputs.total);
+  assert.ok(Math.abs(actual.average - WORKED_EXAMPLE.outputs.average) < 1e-6);
+  assert.equal(actual.minPossible, WORKED_EXAMPLE.outputs.minPossible);
+  assert.equal(actual.maxPossible, WORKED_EXAMPLE.outputs.maxPossible);
+  assert.equal(actual.rolledAt, WORKED_EXAMPLE.outputs.rolledAt);
 }
 
 console.log('dice-roller calculation.test.ts: ok');

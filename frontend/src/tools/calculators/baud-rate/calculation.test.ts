@@ -5,9 +5,11 @@ import {
   calculateFSKBaudRate,
   calculateSimpleBaudRate,
   calculateSymbolFrequency,
+  generateBaudResult,
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateBaudRate } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('baud rate formulas', () => {
   it('simple: 9600/1 → 9600', () => {
@@ -46,3 +48,16 @@ describe('evaluateBaudRate defaults', () => {
     assert.equal(result?.primaryValue, 9600);
   });
 });
+
+const workedBaudBd = calculateSimpleBaudRate(
+  WORKED_EXAMPLE.inputs.bitRateBps,
+  WORKED_EXAMPLE.inputs.bitsPerSymbol,
+);
+assert.equal(workedBaudBd, WORKED_EXAMPLE.outputs.baudBd);
+const worked = generateBaudResult({
+  method: WORKED_EXAMPLE.inputs.method,
+  baudBd: workedBaudBd,
+  bitsPerSymbol: WORKED_EXAMPLE.inputs.bitsPerSymbol,
+});
+assert.equal(worked.primaryValue, WORKED_EXAMPLE.outputs.primaryValue);
+assert.equal(worked.displayPrimary, WORKED_EXAMPLE.outputs.displayPrimary);

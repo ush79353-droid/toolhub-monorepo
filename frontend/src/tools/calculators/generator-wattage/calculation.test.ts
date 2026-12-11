@@ -21,6 +21,7 @@ import {
   createEmptyInput,
 } from './types';
 import { evaluateGenerator, validateGeneratorInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -239,6 +240,16 @@ assert(
   assert(approx(r.maximumAdditionalSurgeWatts, 500), 'T18 extra');
   assert(approx(r.estimatedPeakStartingWatts, 1430), 'T18 peak');
   assert(approx(r.recommendedRunningWatts, 930 * 1.2), 'T18 rec');
+}
+
+{
+  const totalRunningWatts = calculateTotalRunningWatts(
+    WORKED_EXAMPLE.inputs.lines
+  );
+  assert(
+    totalRunningWatts === WORKED_EXAMPLE.outputs.totalRunningWatts,
+    'worked example totalRunningWatts'
+  );
 }
 
 console.log('generator-wattage calculation.test.ts: ok');

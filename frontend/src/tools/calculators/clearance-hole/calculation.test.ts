@@ -4,6 +4,7 @@ import {
   averageClearanceMm,
   calculateClearanceHole,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Clearance hole', () => {
   it('M3 Normal → 3.4 mm (ASME / screenshot)', () => {
@@ -50,3 +51,13 @@ describe('Clearance hole', () => {
     );
   });
 });
+
+{
+  const result = calculateClearanceHole(WORKED_EXAMPLE.inputs);
+  assert.equal(result.clearanceMm, WORKED_EXAMPLE.outputs.clearanceMm);
+  assert.equal(result.method, WORKED_EXAMPLE.outputs.method);
+  assert.equal(result.fitClass, WORKED_EXAMPLE.outputs.fitClass);
+  assert.equal(result.fastenerMm, WORKED_EXAMPLE.outputs.fastenerMm);
+  assert.equal(result.headMm, WORKED_EXAMPLE.outputs.headMm);
+  assert.equal(result.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}

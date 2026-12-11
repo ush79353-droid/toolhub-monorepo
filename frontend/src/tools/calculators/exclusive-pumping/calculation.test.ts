@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { validateExclusivePumpingInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Unknown intake: 4 kg, 1–3 mo band (150 mL/kg) → 600 mL; 8 feeds → 75 mL
 {
@@ -112,6 +113,29 @@ assert.ok(Math.abs(ML_PER_US_FL_OZ - 29.5735295625) < 1e-9);
   assert.deepEqual(v.errors, {});
   assert.ok(v.result);
   assert.equal(v.result.pumpingDays, null);
+}
+
+{
+  const example = calculateExclusivePumping(
+    { ...createDefaultInput(), ageBand: WORKED_EXAMPLE.inputs.ageBand },
+    {
+      weightKg: WORKED_EXAMPLE.inputs.weightKg,
+      feedings: WORKED_EXAMPLE.inputs.feedings,
+      pumpedFlOz: null,
+      consumedFlOz: null,
+      ageNowMos: null,
+      ageTargetMos: null,
+      stashFlOz: 0,
+    },
+  );
+  assert.equal(example.estimatedDailyMl, WORKED_EXAMPLE.outputs.estimatedDailyMl);
+  assert.equal(example.estimatedPerFeedMl, WORKED_EXAMPLE.outputs.estimatedPerFeedMl);
+  assert.ok(
+    Math.abs(example.estimatedDailyFlOz! - WORKED_EXAMPLE.outputs.estimatedDailyFlOz) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.estimatedPerFeedFlOz! - WORKED_EXAMPLE.outputs.estimatedPerFeedFlOz) < 1e-6,
+  );
 }
 
 console.log('exclusive-pumping calculation.test.ts: ok');

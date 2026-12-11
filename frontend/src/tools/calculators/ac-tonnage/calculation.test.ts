@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateAcTonnageInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('ENERGY STAR base chart', () => {
   it('200 sq ft → 6,000 BTU/h', () => {
@@ -119,3 +120,12 @@ describe('calculateAcTonnage + validation', () => {
     assert.equal(v.result!.formattedTons, '0.97');
   });
 });
+
+{
+  const r = calculateAcTonnage(WORKED_EXAMPLE.inputs);
+  assert.equal(r.coolingBtuPerHour, WORKED_EXAMPLE.outputs.coolingBtuPerHour);
+  assert.ok(
+    Math.abs(r.tonnageTons - WORKED_EXAMPLE.outputs.tonnageTons) < 1e-6,
+  );
+  assert.equal(r.formattedTons, WORKED_EXAMPLE.outputs.formattedTons);
+}

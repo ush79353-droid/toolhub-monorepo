@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateHourlyToSalaryWithOvertimeInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const weekly = toWeeklyHours(40, 'hours', 'week');
@@ -68,5 +69,18 @@ assert.equal(
   }),
   null
 );
+
+{
+  const example = calculateHourlyToSalaryWithOvertime(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example.hourlyOvertimeRate, WORKED_EXAMPLE.outputs.hourlyOvertimeRate);
+  assert.ok(
+    Math.abs(example.monthlyRegularPay - WORKED_EXAMPLE.outputs.monthlyRegularPay) < 1e-6
+  );
+  assert.equal(example.monthlyOvertimePay, WORKED_EXAMPLE.outputs.monthlyOvertimePay);
+  assert.ok(
+    Math.abs(example.monthlyTotalPay - WORKED_EXAMPLE.outputs.monthlyTotalPay) < 1e-6
+  );
+}
 
 console.log('hourly-to-salary-with-overtime calculation.self-check: ok');

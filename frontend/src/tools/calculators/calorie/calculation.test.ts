@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import type { CalorieInput } from './types';
 import { validateCalorieInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Lisa fixture (Omni maintenance): F · 25 · 168 cm · 62 kg · PAL 1.4
 const lisaBmr = mifflinStJeorBmrKcal(62, 168, 25, 'female');
@@ -53,6 +54,17 @@ for (const id of [
 ] as const) {
   const r = calculateCalorieFromInput({ ...lisa, activityId: id });
   assert.ok(r && Number.isFinite(r.tdeeKcal) && r.tdeeKcal > 0);
+}
+
+{
+  const we = WORKED_EXAMPLE;
+  const actual = calculateCalorieFromInput(we.inputs);
+  assert.ok(actual);
+  assert.ok(Math.abs(actual.bmrKcal - we.outputs.bmrKcal) < 1e-6);
+  assert.ok(Math.abs(actual.tdeeKcal - we.outputs.tdeeKcal) < 1e-6);
+  assert.ok(Math.abs(actual.pal - we.outputs.pal) < 1e-6);
+  assert.equal(actual.formattedBmr, we.outputs.formattedBmr);
+  assert.equal(actual.formattedTdee, we.outputs.formattedTdee);
 }
 
 console.log('calorie calculation.test.ts: ok');

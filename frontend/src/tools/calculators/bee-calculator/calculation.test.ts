@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateBeeCalculatorInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -89,6 +90,27 @@ function assert(cond: unknown, msg: string): asserts cond {
 {
   const v = validateBeeCalculatorInput(createDefaultInput());
   assert(v.result != null && v.result.beeKcalPerDay == null, 'blank');
+}
+
+{
+  const worked = calculateBeeCalculator({
+    ...createDefaultInput(),
+    ...WORKED_EXAMPLE.inputs,
+  });
+  assert(
+    worked.beeKcalPerDay != null &&
+      Math.abs(worked.beeKcalPerDay - WORKED_EXAMPLE.outputs.beeKcalPerDay) <
+        1e-6,
+    'worked bee',
+  );
+  assert(
+    worked.teeKcalPerDay != null &&
+      Math.abs(worked.teeKcalPerDay - WORKED_EXAMPLE.outputs.teeKcalPerDay) <
+        1e-6,
+    'worked tee',
+  );
+  assert(worked.beeDisplay === WORKED_EXAMPLE.outputs.beeDisplay, 'worked bee display');
+  assert(worked.teeDisplay === WORKED_EXAMPLE.outputs.teeDisplay, 'worked tee display');
 }
 
 console.log('bee-calculator calculation.test.ts: ok');

@@ -5,6 +5,7 @@ import {
   calculateCatPregnancy,
   formatUsDate,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('cat-pregnancy', () => {
   it('mating 2024-01-01 → due 2024-03-04 (+63)', () => {
@@ -23,3 +24,13 @@ describe('cat-pregnancy', () => {
     assert.throws(() => calculateCatPregnancy('2024-02-30'));
   });
 });
+
+{
+  const r = calculateCatPregnancy(WORKED_EXAMPLE.inputs.matingDateIso);
+  assert.equal(r.dueDateIso, WORKED_EXAMPLE.outputs.dueDateIso);
+  assert.equal(r.earliestIso, WORKED_EXAMPLE.outputs.earliestIso);
+  assert.equal(r.latestIso, WORKED_EXAMPLE.outputs.latestIso);
+  assert.equal(r.dueDateLabel, WORKED_EXAMPLE.outputs.dueDateLabel);
+  assert.equal(r.rangeLabel, WORKED_EXAMPLE.outputs.rangeLabel);
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}

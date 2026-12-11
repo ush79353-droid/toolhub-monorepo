@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { validateBimsInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('BIMS scoring (MDS 3.0)', () => {
   it('maximum intact fixture → 15', () => {
@@ -86,3 +87,16 @@ describe('BIMS validation', () => {
     assert.equal(v.errors.form, undefined);
   });
 });
+
+{
+  const example = calculateBims({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example.total, WORKED_EXAMPLE.outputs.total);
+  assert.equal(example.totalDisplay, WORKED_EXAMPLE.outputs.totalDisplay);
+  assert.equal(example.band, WORKED_EXAMPLE.outputs.band);
+  assert.equal(example.bandLabel, WORKED_EXAMPLE.outputs.bandLabel);
+  assert.equal(
+    example.interpretationSentence,
+    WORKED_EXAMPLE.outputs.interpretationSentence,
+  );
+}

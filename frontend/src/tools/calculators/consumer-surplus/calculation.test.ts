@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateConsumerSurplusInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(calculateConsumerSurplus(150, 100), 50);
 assert.equal(calculateConsumerSurplus(100, 100), 0);
@@ -98,5 +99,13 @@ const savings = validateConsumerSurplusInput({
   willingPrice: '200',
 });
 assert.equal(savings.result?.savingsPercentage, 25);
+
+{
+  const consumerSurplus = calculateConsumerSurplus(
+    WORKED_EXAMPLE.inputs.willingPrice,
+    WORKED_EXAMPLE.inputs.actualPrice,
+  );
+  assert.equal(consumerSurplus, WORKED_EXAMPLE.outputs.consumerSurplus);
+}
 
 console.log('consumer-surplus/calculation.test.ts: all assertions passed');

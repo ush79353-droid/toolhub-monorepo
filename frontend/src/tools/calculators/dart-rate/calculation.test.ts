@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
 import { validateDartRateInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 6): void {
   const eps = 10 ** -digits;
@@ -133,6 +134,17 @@ assert.equal(calculateDartRate(2.5 as unknown as number, 200_000), null);
   });
   assert.equal(reverseHours.isValid, true);
   assert.equal(reverseHours.result!.hoursWorked, 400_000);
+}
+
+{
+  const r = calculateDartRate(
+    WORKED_EXAMPLE.inputs.incidents,
+    WORKED_EXAMPLE.inputs.hoursWorked,
+  );
+  assert.ok(r);
+  assert.equal(r!.dartRate, WORKED_EXAMPLE.outputs.dartRate);
+  assert.equal(formatDartRate(r!.dartRate), WORKED_EXAMPLE.outputs.formattedDartRate);
+  assert.equal(r!.normalizationFactor, WORKED_EXAMPLE.outputs.normalizationFactor);
 }
 
 console.log('dart-rate calculation.test.ts: ok');

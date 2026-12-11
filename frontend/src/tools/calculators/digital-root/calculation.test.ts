@@ -9,6 +9,7 @@ import {
   parseInteger,
 } from './calculation';
 import { evaluateDigitalRoot } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('parseInteger', () => {
   it('accepts integers and strips commas', () => {
@@ -141,3 +142,17 @@ describe('evaluateDigitalRoot', () => {
     assert.equal(e.result?.digitalRoot, 5);
   });
 });
+
+{
+  const parsed = parseInteger(WORKED_EXAMPLE.inputs.n);
+  assert.equal(parsed.ok, true);
+  if (parsed.ok) {
+    const actual = buildDigitalRootResult(parsed);
+    assert.equal(actual.formattedInput, WORKED_EXAMPLE.outputs.formattedInput);
+    assert.equal(actual.digitalRoot, WORKED_EXAMPLE.outputs.digitalRoot);
+    assert.equal(actual.moduloRoot, WORKED_EXAMPLE.outputs.moduloRoot);
+    assert.equal(actual.methodsAgree, WORKED_EXAMPLE.outputs.methodsAgree);
+    assert.equal(actual.stepCount, WORKED_EXAMPLE.outputs.stepCount);
+    assert.equal(actual.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
+  }
+}

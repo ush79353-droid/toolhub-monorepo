@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createEmptyInput, createExampleFourCylinder } from './types';
 import { validateFuelInjectorInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Fuel Injector Calculator engine', () => {
   it('400 hp · 0.50 · 8 · 80% → 31.25 lb/hr', () => {
@@ -98,5 +99,46 @@ describe('Fuel Injector Calculator engine', () => {
     const input = createEmptyInput();
     input.fuelDensity = '0';
     assert.ok(validateFuelInjectorInputs(input).errors.fuelDensity);
+  });
+
+  it('worked example matches engine', () => {
+    const r = calculateFuelInjectorFromInput({ ...WORKED_EXAMPLE.inputs })!;
+    assert.ok(r);
+    assert.equal(r.horsepowerUsed, WORKED_EXAMPLE.outputs.horsepowerUsed);
+    assert.equal(r.horsepowerSource, WORKED_EXAMPLE.outputs.horsepowerSource);
+    assert.ok(Math.abs(r.bsfcUsed - WORKED_EXAMPLE.outputs.bsfcUsed) < 1e-6);
+    assert.equal(r.injectorCount, WORKED_EXAMPLE.outputs.injectorCount);
+    assert.ok(
+      Math.abs(r.dutyCycleDecimal - WORKED_EXAMPLE.outputs.dutyCycleDecimal) <
+        1e-6,
+    );
+    assert.equal(
+      r.totalFuelMassFlowLbPerHour,
+      WORKED_EXAMPLE.outputs.totalFuelMassFlowLbPerHour,
+    );
+    assert.ok(
+      Math.abs(
+        r.requiredFlowLbPerHour - WORKED_EXAMPLE.outputs.requiredFlowLbPerHour,
+      ) < 1e-6,
+    );
+    assert.equal(
+      r.requiredFlowDisplay,
+      WORKED_EXAMPLE.outputs.requiredFlowDisplay,
+    );
+    assert.ok(
+      Math.abs(
+        (r.requiredFlowCcPerMinute ?? 0) -
+          WORKED_EXAMPLE.outputs.requiredFlowCcPerMinute,
+      ) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(r.densityUsed - WORKED_EXAMPLE.outputs.densityUsed) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(
+        (r.pressureAdjustedFlowLbPerHour ?? 0) -
+          WORKED_EXAMPLE.outputs.pressureAdjustedFlowLbPerHour,
+      ) < 1e-6,
+    );
   });
 });

@@ -64,3 +64,16 @@ describe('christmas-countdown-calculator', () => {
     assert.equal(ok.result?.totalDays, 21);
   });
 });
+
+import { WORKED_EXAMPLE } from './worked-example';
+
+{
+  const r = calculateDaysUntilChristmas(WORKED_EXAMPLE.inputs.fromDate);
+  assert.equal(r.totalDays, WORKED_EXAMPLE.outputs.totalDays);
+  assert.equal(r.targetDateIso, WORKED_EXAMPLE.outputs.targetDateIso);
+  assert.equal(r.targetYear, WORKED_EXAMPLE.outputs.targetYear);
+  assert.equal(r.fromLabel, WORKED_EXAMPLE.outputs.fromLabel);
+  assert.equal(r.targetLabel, WORKED_EXAMPLE.outputs.targetLabel);
+  assert.equal(r.weekdayLabel, WORKED_EXAMPLE.outputs.weekdayLabel);
+  assert.equal(r.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+}

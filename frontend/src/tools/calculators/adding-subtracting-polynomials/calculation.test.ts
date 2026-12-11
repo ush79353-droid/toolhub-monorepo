@@ -6,12 +6,14 @@
 import assert from 'node:assert/strict';
 import {
   addPolynomials,
+  buildPolynomialResult,
   formatPolynomial,
   getPolynomialDegree,
   subtractPolynomials,
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluateAddingSubtractingPolynomials } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(formatPolynomial(addPolynomials([4, 3, 2], [2, 5, 1])), '3x² + 8x + 6');
 assert.equal(
@@ -130,6 +132,18 @@ assert.equal(getPolynomialDegree([1, 2, 3]), 2);
   const e = evaluateAddingSubtractingPolynomials(input);
   assert.equal(e.result, null);
   assert.ok(e.errors.coeffsP);
+}
+
+{
+  const example = buildPolynomialResult({
+    operation: WORKED_EXAMPLE.inputs.operation,
+    coeffsP: WORKED_EXAMPLE.inputs.coeffsP,
+    coeffsQ: WORKED_EXAMPLE.inputs.coeffsQ,
+  });
+  assert.deepEqual(example.coeffs, [...WORKED_EXAMPLE.outputs.coeffs]);
+  assert.equal(example.degree, WORKED_EXAMPLE.outputs.degree);
+  assert.equal(example.formatted, WORKED_EXAMPLE.outputs.formatted);
+  assert.equal(example.expression, WORKED_EXAMPLE.outputs.expression);
 }
 
 console.log(

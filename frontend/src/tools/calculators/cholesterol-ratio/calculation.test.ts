@@ -6,6 +6,7 @@ import {
   formatRatio,
   trigToMgDl,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Cholesterol ratios', () => {
   it('FAQ fixture: TC 274 / HDL 61 → 4.49', () => {
@@ -82,3 +83,18 @@ describe('Cholesterol ratios', () => {
     );
   });
 });
+
+{
+  const result = calculateCholesterolRatio(WORKED_EXAMPLE.inputs);
+  assert.ok(result);
+  assert.ok(Math.abs(result.tcHdl - WORKED_EXAMPLE.outputs.tcHdl) < 1e-6);
+  assert.ok(Math.abs(result.tgHdl - WORKED_EXAMPLE.outputs.tgHdl) < 1e-6);
+  assert.ok(Math.abs(result.ldlHdl - WORKED_EXAMPLE.outputs.ldlHdl) < 1e-6);
+  assert.equal(result.formattedTcHdl, WORKED_EXAMPLE.outputs.formattedTcHdl);
+  assert.equal(result.formattedTgHdl, WORKED_EXAMPLE.outputs.formattedTgHdl);
+  assert.equal(result.formattedLdlHdl, WORKED_EXAMPLE.outputs.formattedLdlHdl);
+  assert.equal(result.tcHdlBand, WORKED_EXAMPLE.outputs.tcHdlBand);
+  assert.equal(result.tgHdlBand, WORKED_EXAMPLE.outputs.tgHdlBand);
+  assert.equal(result.ldlHdlBand, WORKED_EXAMPLE.outputs.ldlHdlBand);
+  assert.equal(result.tgHdlConvention, WORKED_EXAMPLE.outputs.tgHdlConvention);
+}

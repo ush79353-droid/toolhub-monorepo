@@ -14,6 +14,7 @@ import {
   WATER_DENSITY_KG_PER_M3,
 } from './types';
 import { parseOptionalNumber, validateCubicMeterToTon } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, digits = 8): void {
   const eps = 10 ** -digits;
@@ -89,5 +90,14 @@ assert.ok(
     tonUnit: 'metricTonne',
   }).isValid,
 );
+
+{
+  const result = calculateCubicMeterToTon(WORKED_EXAMPLE.inputs);
+  assert.equal(result.densityKgPerM3, WORKED_EXAMPLE.outputs.densityKgPerM3);
+  assert.equal(result.volumeM3, WORKED_EXAMPLE.outputs.volumeM3);
+  assert.equal(result.massTons, WORKED_EXAMPLE.outputs.massTons);
+  assert.equal(result.massKg, WORKED_EXAMPLE.outputs.massKg);
+  assert.equal(result.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('cubic-meter-to-ton calculation.test.ts: ok');
