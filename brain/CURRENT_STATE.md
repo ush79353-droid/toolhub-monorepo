@@ -1,4 +1,8 @@
-﻿> **2026-12-11 ADR-029 Copy/Share standard:** New calculators must ship `formatResultSummary` + identical `copyText`/`shareText` (never URL-only body). Locked in `.cursor/rules/calculator-copy-share-standards.mdc`, `.agents/rules/calculator-copy-share-standards.md`, playbook checklist, `CALCULATOR_STANDARDS.md`.
+﻿> **2026-12-11 Worked-example rollout prepared (not started):** `worked-example-rollout/tracker.json` lists 2264 calculator folders (2251 pending, 1 done = annualized-return, 12 vaccine-queue skipped). `STANDARD.md` requires engine-executed numbers plus a passing `calculation.test.ts`. Run the waves on the other laptop. SEO source already appends `worked-example.ts` when the file exists.
+
+> **2026-12-11 Worked-example pilot:** `annualized-return/worked-example.ts` (100 → 150 over 3 years = 14.471424%). SEO `readCalculatorSource` appends that file when present. Prompt tells the model to use those figures. One tool only — not a catalog standard yet.
+
+> **2026-12-11 ADR-029 Copy/Share standard:** New calculators must ship `formatResultSummary` + identical `copyText`/`shareText` (never URL-only body). Locked in `.cursor/rules/calculator-copy-share-standards.mdc`, `.agents/rules/calculator-copy-share-standards.md`, playbook checklist, `CALCULATOR_STANDARDS.md`.
 
 > **2026-12-11 Google Tag Manager:** Root layout loads GTM container `GTM-NVXLXR67` (`NEXT_PUBLIC_GTM_ID` override). Privacy policy §3 updated. Configure GA4/ads tags inside the GTM UI — not in app code.
 

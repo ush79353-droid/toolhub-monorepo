@@ -1,4 +1,12 @@
-﻿## 2026-12-11 — ADR-029 Copy result / Share result standards
+﻿## 2026-12-11 — Worked-example rollout tracker (not executed)
+
+`worked-example-rollout/` holds `tracker.json` (2264 folders: 2251 pending, annualized-return done, 12 vaccine-queue folders skipped), `STANDARD.md` (literal `WORKED_EXAMPLE`, numbers copied from an engine run, test must pass), and `README.md` (6×8 subagent waves for the other laptop). No further examples were generated here.
+
+## 2026-12-11 — Worked-example pilot (annualized return)
+
+`frontend/src/tools/calculators/annualized-return/worked-example.ts` stores one engine-checked example (beginning 100, ending 150, 3 years → 14.471424%). `calculation.test.ts` asserts the engine matches those figures. `readCalculatorSource` appends `worked-example.ts` when the file exists, and the SEO prompt requires the article to use those numbers. Pilot only — not rolled out to other tools.
+
+## 2026-12-11 — ADR-029 Copy result / Share result standards
 
 Locked professional multi-line Copy/Share for every new calculator: pure `formatResultSummary`, same string on `copyText` and `shareText`, no URL-only body. Added `.cursor/rules/calculator-copy-share-standards.mdc` + `.agents/rules/calculator-copy-share-standards.md`; updated `CALCULATOR_STANDARDS.md`, New Tool playbook checklist, `AGENTS.md`, and calculator-standards rules. Supersedes the old “medical = URL-only” ActionsBar note.
 

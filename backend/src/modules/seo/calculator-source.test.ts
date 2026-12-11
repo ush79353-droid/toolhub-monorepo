@@ -56,6 +56,13 @@ test('turns a literal guide table into markdown', () => {
   assert.match(markdown, /\| M \| 131–139 mm \|/);
 });
 
+test('includes the annualized-return verified worked example', () => {
+  const source = readCalculatorSource('AnnualizedReturnCalculator');
+  assert.match(source, /verified worked example/);
+  assert.match(source, /beginningValue: 100/);
+  assert.match(source, /14\.471424/);
+});
+
 test('shares sunglasses chart data with the SEO source', () => {
   const source = readCalculatorSource('SunglassesSizeCalculator');
   assert.match(source, /reference tables and charts/);

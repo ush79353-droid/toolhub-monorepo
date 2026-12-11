@@ -120,15 +120,21 @@ export function readCalculatorSource(componentKey: string): string {
     if (body) parts.push(`// ${file}\n${body}`);
   }
   const reference = referenceMaterial(dir);
+  const worked = read('worked-example.ts').trim();
+  const workedBlock = worked
+    ? `// verified worked example — use these inputs and outputs exactly; do not invent other figures\n${worked.slice(0, 2500)}`
+    : '';
+  const referenceBlock = reference ? `// reference tables and charts\n${reference.slice(0, 4000)}` : '';
+  const tail = [workedBlock, referenceBlock].filter(Boolean).join('\n\n');
   const core = parts.join('\n\n');
-  if (!reference) {
+  if (!tail) {
     if (core.length <= SOURCE_CAP) return core;
     return `${core.slice(0, SOURCE_CAP)}\n\n// source truncated`;
   }
-  const reserved = Math.min(reference.length, 4000);
+  const reserved = Math.min(tail.length, 6500);
   const room = Math.max(0, SOURCE_CAP - reserved - 40);
   const coreCut = core.length <= room ? core : `${core.slice(0, room)}\n\n// source truncated`;
-  return `${coreCut}\n\n// reference tables and charts\n${reference.slice(0, 4000)}`;
+  return `${coreCut}\n\n${tail}`;
 }
 
 function cellText(html: string): string {
