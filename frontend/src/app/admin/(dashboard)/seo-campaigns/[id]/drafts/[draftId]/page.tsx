@@ -25,8 +25,8 @@ import {
 
 const ACTIVE = new Set(['queued', 'researching', 'serp', 'generating', 'validating']);
 
-function withoutArticleFaqs(content: SeoContent): SeoContent {
-  if (!content.articleMarkdown?.trim()) return content;
+function withoutArticleFaqs(content: SeoContent | null): SeoContent | null {
+  if (!content?.articleMarkdown?.trim()) return content;
   return { ...content, articleMarkdown: stripArticleFaqSection(content.articleMarkdown) };
 }
 
