@@ -121,7 +121,7 @@ export async function Footer() {
                       {category.iconUrl ? (
                         <img
                           src={category.iconUrl}
-                          alt=""
+                          alt={`${category.name} icon`}
                           className="h-4 w-4 shrink-0 object-contain"
                         />
                       ) : (

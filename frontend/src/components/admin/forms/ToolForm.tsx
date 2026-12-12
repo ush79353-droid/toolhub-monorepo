@@ -318,7 +318,7 @@ export function ToolForm({ mode, tool, placement }: ToolFormProps) {
       <FormSection className="w-full" title="Icon" description="Optional image from the media library. This is not a built-in icon.">
         <div className="flex items-center gap-4">
           <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-xl border border-border bg-muted/40">
-            {iconUrl ? <img src={iconUrl} alt="" className="h-full w-full object-contain" /> : <ImageIcon className="h-6 w-6 text-muted-foreground" />}
+            {iconUrl ? <img src={iconUrl} alt={name.trim() ? `${name.trim()} icon` : 'Tool icon'} className="h-full w-full object-contain" /> : <ImageIcon className="h-6 w-6 text-muted-foreground" />}
           </div>
           <div className="flex flex-wrap gap-2">
             <Button

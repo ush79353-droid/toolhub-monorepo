@@ -24,7 +24,7 @@ export function CatalogCategoryCard({
       >
         <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-primary/10 bg-muted">
           {iconUrl ? (
-            <img src={iconUrl} alt="" className="h-7 w-7 object-contain" />
+            <img src={iconUrl} alt={`${name} icon`} className="h-7 w-7 object-contain" />
           ) : (
             <span className="h-7 w-7 rounded-md bg-secondary" aria-hidden="true" />
           )}
@@ -48,7 +48,7 @@ export function CatalogCategoryCard({
       />
       <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-xl border border-primary/10 bg-muted">
         {iconUrl ? (
-          <img src={iconUrl} alt="" className="h-7 w-7 object-contain" />
+          <img src={iconUrl} alt={`${name} icon`} className="h-7 w-7 object-contain" />
         ) : (
           <span className="h-7 w-7 rounded-md bg-secondary" aria-hidden="true" />
         )}

@@ -59,7 +59,7 @@ export function CatalogPageHero({
           ) : null}
           {iconUrl ? (
             <span className="mt-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-primary/10 bg-white shadow-sm">
-              <img src={iconUrl} alt="" className="h-8 w-8 object-contain" />
+              <img src={iconUrl} alt={`${title} icon`} className="h-8 w-8 object-contain" />
             </span>
           ) : null}
           <h1 className="mt-5 font-display text-[2.15rem] font-semibold leading-[1.12] tracking-tight text-accent sm:text-5xl sm:leading-[1.1]">

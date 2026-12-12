@@ -1,4 +1,8 @@
-﻿## 2026-12-12 — Verified formula is separate from the article
+﻿## 2026-12-12 — Image alt text on category and tool icons
+
+Public category icons (footer, mobile nav, category cards, category hero), popular-tool icons, contributor photos, and admin image previews now use a name-based `alt` instead of an empty one. Logos already said "Omega Calculators".
+
+## 2026-12-12 — Verified formula is separate from the article
 
 SEO drafts store the equation in `verifiedFormula` and symbol meanings in `verifiedFormulaNote`. `## Verified method` stays prose. New drafts are rejected when TeX such as `\frac` remains in `articleMarkdown`. The tool page renders that field with KaTeX. Published guides that still have TeX inside the heading are split when the page renders, so existing tools do not need a hand rewrite.
 

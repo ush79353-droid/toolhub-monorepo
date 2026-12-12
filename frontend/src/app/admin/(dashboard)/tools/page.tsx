@@ -209,7 +209,7 @@ export default function AdminToolsPage() {
                     <div className="flex items-center gap-2.5">
                       <div className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg bg-secondary">
                         {tool.iconUrl ? (
-                          <img src={tool.iconUrl} alt="" className="h-full w-full object-contain" />
+                          <img src={tool.iconUrl} alt={`${tool.name} icon`} className="h-full w-full object-contain" />
                         ) : (
                           <ImageIcon className="h-3.5 w-3.5 text-primary" />
                         )}

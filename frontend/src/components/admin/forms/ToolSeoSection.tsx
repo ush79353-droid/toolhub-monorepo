@@ -264,7 +264,7 @@ export function ToolSeoSection({
               Social preview
             </div>
             <div className="aspect-[1.91/1] bg-muted">
-              <img src={ogImage} alt="" className="h-full w-full object-cover" />
+              <img src={ogImage} alt={value.ogImageAlt.trim() || ogTitle} className="h-full w-full object-cover" />
             </div>
             <div className="space-y-1 p-3">
               <p className="text-sm font-medium text-accent">{ogTitle}</p>
@@ -318,7 +318,7 @@ function ImagePickerRow({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="flex h-16 w-28 items-center justify-center overflow-hidden rounded-lg border border-border bg-muted/40">
           {url ? (
-            <img src={url} alt="" className="h-full w-full object-cover" />
+            <img src={url} alt={`${label} preview`} className="h-full w-full object-cover" />
           ) : (
             <ImageIcon className="h-5 w-5 text-muted-foreground" />
           )}

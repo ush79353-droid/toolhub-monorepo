@@ -1,4 +1,6 @@
-﻿> **2026-12-12 Verified formula field:** SEO drafts keep the equation in `verifiedFormula` (KaTeX on the tool page). `## Verified method` is prose. Old published TeX inside that heading is split at render time.
+﻿> **2026-12-12 Image alt text:** Footer and other public category/tool icons use a name-based `alt` (for example `Finance icon`). Contributor photos use the person's name.
+
+> **2026-12-12 Verified formula field:** SEO drafts keep the equation in `verifiedFormula` (KaTeX on the tool page). `## Verified method` is prose. Old published TeX inside that heading is split at render time.
 
 > **2026-12-12 `/tools` pagination canonical:** `/tools?page=2` (and higher) self-canonicalizes; page 1 stays `/tools`. Was always `/tools` before.
 

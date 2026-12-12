@@ -96,7 +96,7 @@ export function CatalogToolCard({
             }`}
           >
             {iconUrl ? (
-              <img src={iconUrl} alt="" className="h-6 w-6 object-contain" />
+              <img src={iconUrl} alt={`${name} icon`} className="h-6 w-6 object-contain" />
             ) : Icon ? (
               <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             ) : null}

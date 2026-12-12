@@ -1,3 +1,4 @@
+- [x] **Image alt text:** public category/tool icons and contributor photos use a name-based `alt` (2026-12-12).
 - [x] **Verified formula field:** `verifiedFormula` + KaTeX under Verified method; TeX blocked in article markdown; old guides split at render (2026-12-12).
 - [x] **Worked-example rollout (catalog):** 2248 done, 4 blocked, 12 vaccine-queue factories skipped; tracker pending exhausted (2026-12-12).
 - [x] **SEO prompt meta and required sections:** formula, 3 FAQs, benefit meta title, specific meta description.

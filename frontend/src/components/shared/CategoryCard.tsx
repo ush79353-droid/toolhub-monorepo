@@ -29,7 +29,7 @@ export function CategoryCard({ category, className = '' }: CategoryCardProps) {
             className={`flex h-11 w-11 items-center justify-center rounded-xl bg-muted text-primary transition-colors ${category.iconUrl ? '' : 'group-hover:bg-primary group-hover:text-white'}`}
           >
             {category.iconUrl ? (
-              <img src={category.iconUrl} alt="" className="h-5 w-5" />
+              <img src={category.iconUrl} alt={`${category.name} icon`} className="h-5 w-5" />
             ) : (
               <CategoryIcon name={category.icon} className="h-5 w-5" />
             )}

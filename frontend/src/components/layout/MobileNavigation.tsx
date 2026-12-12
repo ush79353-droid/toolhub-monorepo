@@ -83,7 +83,7 @@ export function MobileNavigation({
                       onClick={closeMenu}
                       className="flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-xs font-medium text-foreground hover:border-primary/50 hover:bg-muted"
                     >
-                      {cat.iconUrl ? <img src={cat.iconUrl} alt="" className="h-3.5 w-3.5 shrink-0" /> : null}
+                      {cat.iconUrl ? <img src={cat.iconUrl} alt={`${cat.name} icon`} className="h-3.5 w-3.5 shrink-0" /> : null}
                       <span className="min-w-0">{cat.name}</span>
                     </Link>
                   ))}

@@ -28,7 +28,7 @@ export function AuthSplit({ panelTitle, panelText, title, description, children 
             href="/"
             className="relative z-10 inline-flex w-fit items-center gap-2 rounded-full bg-white/85 px-3 py-1.5 shadow-sm backdrop-blur"
           >
-            <img src="/images/logo/icon-with-bg.png" alt="" className="h-6 w-6 rounded-md" />
+            <img src="/images/logo/icon-with-bg.png" alt="Omega Calculators" className="h-6 w-6 rounded-md" />
             <span className="text-sm font-semibold text-accent">Omega Calculators</span>
           </Link>
 
