@@ -2,7 +2,7 @@
 
 ## 1. Overview
 
-The frontend is an independent Next.js 15 App Router application (`omega-calculators-frontend`) using React 19, TypeScript (strict mode), Tailwind CSS 3.4, and `server-only` server actions to communicate with the Express backend. Local `npm run dev` uses Turbopack (`next dev --turbopack -p 3000`) so a tool page compiles that calculator instead of the whole registry. `npm run build` stays on the default production compiler.
+The frontend is an independent Next.js 15 App Router application (`omega-calculators-frontend`) using React 19, TypeScript (strict mode), Tailwind CSS 3.4, and `server-only` server actions to communicate with the Express backend. Local `npm run dev` uses Turbopack (`next dev --turbopack -p 3000`) so a tool page compiles that calculator instead of the whole registry. `npm run build` compiles only — full-catalog `tsc` / ESLint are skipped during build (`ignoreBuildErrors` / `ignoreDuringBuilds`) because server deploys are pull+build without CI; use `npm run type-check` or `npm run build:check` when a full type pass is needed.
 
 - **Entry Root Layout:** `frontend/src/app/layout.tsx` (sets default metadata `<title>` template `%s | Omega Calculators`, favicon/apple icon `/images/logo/icon-with-bg.png`, base body classes `bg-background font-sans text-foreground`). Loads Google Tag Manager via `components/analytics/GoogleTagManager.tsx` (`NEXT_PUBLIC_GTM_ID`, default `GTM-NVXLXR67`) with dataLayer/gtag bootstrap + noscript iframe.
 - **PWA Manifest:** `frontend/src/app/manifest.json` + icons in `frontend/public/`.

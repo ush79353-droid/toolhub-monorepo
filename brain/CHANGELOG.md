@@ -2,6 +2,10 @@
 
 Catalog-wide verified `worked-example.ts` rollout finished via `worked-example-rollout/` waves. Tracker: **2248** done, **4** blocked (notice-only / null-output engines), **12** skipped (vaccine-queue country factories), **0** pending. Numbers come from engine dumps; each done tool locks `WORKED_EXAMPLE` in `calculation.test.ts`. No SEO pipeline/prompt changes.
 
+## 2026-12-12 — Faster server `npm run build`
+
+`next.config.ts` sets `typescript.ignoreBuildErrors` and `eslint.ignoreDuringBuilds` so server pull+build is not blocked by full-catalog tsc/eslint (~24k files). Optional: `npm run type-check` or `npm run build:check`. Incremental tsc cache: `.next/cache/tsconfig.tsbuildinfo`.
+
 ## 2026-12-12 — SEO draft page type error
 
 `withoutArticleFaqs` accepts a missing draft (`SeoContent | null`). Frontend `tsconfig` excludes `*.test.ts` so `next build` type-checks the app, not the Node calculator tests.

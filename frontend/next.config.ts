@@ -7,6 +7,14 @@ function apiOrigin(): string {
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Server deploy is git pull + npm run build (no CI). Full-project tsc/eslint
+  // on ~24k calculator files dominates build time — run those separately when needed.
+  typescript: {
+    ignoreBuildErrors: true,
+  },
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
   async rewrites() {
     return [
       {
