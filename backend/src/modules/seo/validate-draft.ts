@@ -312,8 +312,8 @@ export function validateDraft(input: ValidateDraftInput): DraftValidation {
   if (content.metaTitle.trim().length === 0 || content.metaTitle.length > 70) {
     block(issues, 'title_length', 'Meta title must be 1–70 characters.');
   }
-  if (!hasBrandSuffix(content.metaTitle)) {
-    flag(issues, 'title_brand', `Meta title should end with "${BRAND_SUFFIX}".`);
+  if (!hasBrandSuffix(content.metaTitle) && `${content.metaTitle.trim()}${BRAND_SUFFIX}`.length <= 70) {
+    flag(issues, 'title_brand', `Meta title should end with "${BRAND_SUFFIX}" when that still fits in 70 characters.`);
   }
   checkArticleMarkdown(issues, content.articleMarkdown);
   if (/\\[a-zA-Z]+/.test(content.articleMarkdown)) {

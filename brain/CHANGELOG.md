@@ -1,4 +1,8 @@
-﻿## 2026-12-12 — Image alt text on category and tool icons
+﻿## 2026-12-12 — Meta title brand suffix only when it fits
+
+The SEO prompt appends ` | Omega Calculators` only when the full meta title is still at most 70 characters. If the suffix would exceed 70, it is omitted instead of being cut mid-word. Generation uses the same rule when clipping a too-long title. The brand warning stays only when the suffix would still fit.
+
+## 2026-12-12 — Image alt text on category and tool icons
 
 Public category icons (footer, mobile nav, category cards, category hero), popular-tool icons, contributor photos, and admin image previews now use a name-based `alt` instead of an empty one. Logos already said "Omega Calculators".
 

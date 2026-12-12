@@ -125,6 +125,14 @@ test('allows a short FAQ list and a proposed topic without a slug', () => {
   assert.equal(report.issues.some((issue) => issue.code === 'faq_count' || issue.code === 'link_count'), false);
 });
 
+test('does not warn when the brand suffix would exceed 70 characters', () => {
+  const report = check({
+    metaTitle: 'BMI Calculator for Teens with Healthy Weight Results',
+  });
+  assert.equal(report.ok, true);
+  assert.equal(report.issues.some((issue) => issue.code === 'title_brand'), false);
+});
+
 test('warns when a meta title omits the brand suffix', () => {
   const report = check({ metaTitle: 'Auto Loan Calculator' });
   assert.equal(report.ok, true);

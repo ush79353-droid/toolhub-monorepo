@@ -4,11 +4,26 @@ import {
   SECTION_PARAGRAPH_MAX,
   clipSeoRaw,
   clipStringList,
+  fitMetaTitle,
   seoContentSchema,
   stripArticleFaqSection,
   toPublicGuide,
 } from './content';
 import { separateVerifiedFormula } from './verified-formula';
+
+test('drops the brand suffix when the title would pass 70 characters', () => {
+  const over =
+    'BMI Calculator for Teens with Healthy Weight Results | Omega Calculators';
+  assert.ok(over.length > 70);
+  assert.equal(
+    fitMetaTitle(over),
+    'BMI Calculator for Teens with Healthy Weight Results'
+  );
+  assert.equal(
+    fitMetaTitle('Loan Calculator with Payment | Omega Calculators'),
+    'Loan Calculator with Payment | Omega Calculators'
+  );
+});
 
 test('clipStringList merges overflow paragraphs into the last slot', () => {
   const paragraphs = Array.from({ length: 18 }, (_, index) => `P${index + 1}`);

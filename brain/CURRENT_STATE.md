@@ -1,4 +1,6 @@
-﻿> **2026-12-12 Image alt text:** Footer and other public category/tool icons use a name-based `alt` (for example `Finance icon`). Contributor photos use the person's name.
+﻿> **2026-12-12 Meta title brand:** ` | Omega Calculators` is added only when the full title is still ≤ 70 characters. Longer titles omit the suffix instead of cutting it.
+
+> **2026-12-12 Image alt text:** Footer and other public category/tool icons use a name-based `alt` (for example `Finance icon`). Contributor photos use the person's name.
 
 > **2026-12-12 Verified formula field:** SEO drafts keep the equation in `verifiedFormula` (KaTeX on the tool page). `## Verified method` is prose. Old published TeX inside that heading is split at render time.
 

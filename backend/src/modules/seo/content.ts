@@ -114,8 +114,26 @@ export function safeSectionId(id: string, index: number): string {
   return cleaned || `section-${index + 1}`;
 }
 
+const BRAND_SUFFIX = ' | Omega Calculators';
+
 function clipString(value: unknown, max: number): unknown {
   return typeof value === 'string' ? value.trim().slice(0, max) : value;
+}
+
+/** Keep the brand suffix only when the whole title fits. Never slice through it. */
+export function fitMetaTitle(value: string, max = 70): string {
+  const title = value.trim();
+  if (title.length <= max) return title;
+  const brandAt = title.search(/\s*[|\uFF5C\u2502\u2223]\s*Omega Calculators\s*$/i);
+  if (brandAt > 0) {
+    const without = title.slice(0, brandAt).trim();
+    if (without.length > 0) return without.length <= max ? without : without.slice(0, max).trim();
+  }
+  if (title.endsWith(BRAND_SUFFIX) && title.length > max) {
+    const without = title.slice(0, -BRAND_SUFFIX.length).trim();
+    if (without.length > 0) return without.length <= max ? without : without.slice(0, max).trim();
+  }
+  return title.slice(0, max).trim();
 }
 
 /**
@@ -201,7 +219,7 @@ export function clipSeoRaw(value: unknown): unknown {
     : row.sources;
   const clipped: Record<string, unknown> = {
     ...row,
-    metaTitle: clipString(row.metaTitle, 70),
+    metaTitle: typeof row.metaTitle === 'string' ? fitMetaTitle(row.metaTitle) : row.metaTitle,
     metaDescription: clipString(row.metaDescription, 160),
     keywords: clipString(row.keywords, 200),
     primaryKeyword: clipString(row.primaryKeyword, 120),
