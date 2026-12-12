@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { FAQAccordion } from '@/components/shared/FAQAccordion';
 import { inlineNodes, RichCopy } from '@/components/tools/inline-text';
 import { MarkdownPreview } from '@/components/tools/MarkdownPreview';
+import { stripArticleFaqSection } from '@/components/tools/markdown-blocks';
 import type { PublicPublishedGuide } from '@/server/catalog/tools';
 
 export function PublishedGuideArticle({
@@ -14,14 +15,17 @@ export function PublishedGuideArticle({
   categoryHref: string;
   categoryName: string;
 }) {
+  const article = guide.articleMarkdown?.trim()
+    ? stripArticleFaqSection(guide.articleMarkdown)
+    : '';
   return (
     <div className="divide-y divide-border">
-        {guide.articleMarkdown?.trim() ? (
+        {article ? (
           <article className="py-7 first:pt-0">
-            <MarkdownPreview markdown={guide.articleMarkdown} />
+            <MarkdownPreview markdown={article} />
           </article>
         ) : null}
-        {!guide.articleMarkdown?.trim()
+        {!article
           ? guide.sections.map((section) => (
           <article key={section.id} id={section.id} className="scroll-mt-24 py-7 first:pt-0">
             <h2 className="text-[21px] font-semibold leading-snug tracking-tight text-accent sm:text-2xl">

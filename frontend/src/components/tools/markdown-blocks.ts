@@ -125,3 +125,21 @@ export function markdownHeadingToc(source: string): { id: string; label: string 
     .filter((block): block is MdHeading => block.type === 'heading' && block.level === 2)
     .map((block) => ({ id: block.id, label: block.text }));
 }
+
+const FAQ_SECTION = /^#{2,3}\s+(faqs?|frequently asked questions)\s*$/i;
+
+/** The page FAQ block is separate. Drop a duplicate FAQ section from article markdown. */
+export function stripArticleFaqSection(markdown: string): string {
+  const lines = markdown.split(/\r?\n/);
+  const start = lines.findIndex((line) => FAQ_SECTION.test(line.trim()));
+  if (start < 0) return markdown.trim();
+  let end = lines.length;
+  for (let index = start + 1; index < lines.length; index += 1) {
+    const line = lines[index]?.trim() ?? '';
+    if (/^##\s+/.test(line) && !line.startsWith('###') && !FAQ_SECTION.test(line)) {
+      end = index;
+      break;
+    }
+  }
+  return [...lines.slice(0, start), ...lines.slice(end)].join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}

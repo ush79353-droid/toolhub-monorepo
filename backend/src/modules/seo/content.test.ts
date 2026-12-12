@@ -5,6 +5,7 @@ import {
   clipSeoRaw,
   clipStringList,
   seoContentSchema,
+  stripArticleFaqSection,
 } from './content';
 
 test('clipStringList merges overflow paragraphs into the last slot', () => {
@@ -125,4 +126,24 @@ test('legacy drafts without markdown fields still parse', () => {
   assert.equal(parsed.articleMarkdown, '');
   assert.equal(parsed.links[0]?.proposed, false);
   assert.equal(parsed.sections[0]?.markdown, '');
+});
+
+test('drops an FAQ section from article markdown and keeps the faqs array', () => {
+  const markdown = stripArticleFaqSection(`## Worked example
+
+A $25,000 car.
+
+## FAQs
+
+1. What is an EMI?
+
+A fixed payment.
+
+## Related notes
+
+Still here.
+`);
+  assert.match(markdown, /Worked example/);
+  assert.match(markdown, /Related notes/);
+  assert.doesNotMatch(markdown, /What is an EMI/);
 });

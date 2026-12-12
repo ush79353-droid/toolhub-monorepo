@@ -211,8 +211,29 @@ export function clipSeoRaw(value: unknown): unknown {
     if (typeof row[key] === 'string') clipped[key] = (row[key] as string).trim().slice(0, max);
     else delete clipped[key];
   }
+  if (typeof clipped.articleMarkdown === 'string') {
+    clipped.articleMarkdown = stripArticleFaqSection(clipped.articleMarkdown);
+  }
   if (!Array.isArray(row.sources)) delete clipped.sources;
   return clipped;
+}
+
+const FAQ_SECTION = /^#{2,3}\s+(faqs?|frequently asked questions)\s*$/i;
+
+/** FAQs render from the faqs array. Drop a duplicate FAQ section from the article. */
+export function stripArticleFaqSection(markdown: string): string {
+  const lines = markdown.split(/\r?\n/);
+  const start = lines.findIndex((line) => FAQ_SECTION.test(line.trim()));
+  if (start < 0) return markdown.trim();
+  let end = lines.length;
+  for (let index = start + 1; index < lines.length; index += 1) {
+    const line = lines[index]?.trim() ?? '';
+    if (/^##\s+/.test(line) && !line.startsWith('###') && !FAQ_SECTION.test(line)) {
+      end = index;
+      break;
+    }
+  }
+  return [...lines.slice(0, start), ...lines.slice(end)].join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }
 
 export function alignDraftContent(

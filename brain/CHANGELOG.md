@@ -2,6 +2,10 @@
 
 Catalog-wide verified `worked-example.ts` rollout finished via `worked-example-rollout/` waves. Tracker: **2248** done, **4** blocked (notice-only / null-output engines), **12** skipped (vaccine-queue country factories), **0** pending. Numbers come from engine dumps; each done tool locks `WORKED_EXAMPLE` in `calculation.test.ts`. No SEO pipeline/prompt changes.
 
+## 2026-12-12 — SEO article no longer repeats FAQs
+
+Generated `articleMarkdown` must not include an FAQ section. `stripArticleFaqSection` removes `## FAQs` / `## FAQ` / `## Frequently asked questions` when a draft is saved and when the public guide and admin preview render, so questions stay in the separate FAQ list.
+
 ## 2026-12-12 — SEO meta title brand suffix is a warning
 
 `title_brand` no longer blocks publish. A title that does not end with ` | Omega Calculators` is a flag (shown as Warning). A normal suffix, including a lookalike pipe or trailing space, is accepted.

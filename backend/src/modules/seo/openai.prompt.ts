@@ -70,6 +70,7 @@ Other level-2 headings, only when they help:
 - Size chart, only when the supplied material is a size chart
 - Reference table, only when the supplied material is a reference table
 
+Do not put FAQs in articleMarkdown. No \`## FAQs\`, \`## FAQ\`, or \`## Frequently asked questions\` heading, and no question-and-answer block in the article. Questions belong only in the faqs array. The page renders that array under its own FAQ heading.
 If the source has no size chart, omit that heading and do not mention a size chart. If the source has no reference table, omit that heading and do not mention a reference table. Do not leave the heading in place with "N/A", "none", or "not applicable".
 
 Never use the heading "Size chart or reference table", and never combine those two names in one heading. Name the heading from what the rows show:
@@ -147,7 +148,7 @@ Return only the JSON object.
 - metaTitle is at most 70 characters and ends with the exact suffix " | Omega Calculators". Before that suffix, write the tool name, then a benefit of a few words that names an output calculatorSource actually returns. Shape: "{Tool name} with {output} | Omega Calculators". Example: "Loan Calculator with Amortization Schedule | Omega Calculators". Count the characters. If the line is over 70, shorten the benefit first, then the tool name. Never drop the suffix. Do not use an em dash or a hyphen in front of Omega Calculators. Rejected: "Loan Calculator | Omega Calculators", "Get started now | Omega Calculators", "Best Free Loan Calculator | Omega Calculators".
 - metaDescription is at most 160 characters. Say which inputs the form takes and which result the visitor gets, using an output name from calculatorSource. A reader who sees only this sentence must know the number or unit the tool returns. Rejected: "Get started now", "Calculate it easily", "Free online calculator", "Learn more", "Click to calculate", and any sentence that could describe a different tool. Accepted shape: "Enter loan amount, rate, and term. See the monthly payment, total interest, and amortization schedule."
 - keywords is a comma-separated string max 200 characters.
-- faqs: at least 3 questions a visitor would ask about this tool's result. Each answer adds a fact the body did not already state. Do not return an empty list. Do not pad answers to a word count.
+- faqs: at least 3 questions a visitor would ask about this tool's result. Each answer adds a fact the body did not already state. Do not return an empty list. Do not pad answers to a word count. Do not repeat these questions inside articleMarkdown.
 - links: copy supplied slug and anchor exactly and set proposed to false. If a useful related topic has no supplied URL, set proposed to true, leave slug empty, and put the topic in anchor. Never invent a slug. Use an empty links array when nothing is relevant.
 - searchIntent, keywordMap, topicalNote, and editorialNote are for the editor, not for the public article.
 - editorialNote lists assumptions, missing tool details, and facts the owner should confirm. If the brief is thin, say what is missing. Do not invent it.

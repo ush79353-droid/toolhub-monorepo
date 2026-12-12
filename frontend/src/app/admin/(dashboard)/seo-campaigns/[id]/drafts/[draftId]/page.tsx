@@ -7,6 +7,7 @@ import { AdminPageHeader } from '@/components/admin/layout/AdminPageHeader';
 import { StatusBadge } from '@/components/admin/shared/StatusBadge';
 import { RichCopy, inlineNodes } from '@/components/tools/inline-text';
 import { MarkdownPreview } from '@/components/tools/MarkdownPreview';
+import { stripArticleFaqSection } from '@/components/tools/markdown-blocks';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -23,6 +24,11 @@ import {
 } from '@/server/seo/campaign-actions';
 
 const ACTIVE = new Set(['queued', 'researching', 'serp', 'generating', 'validating']);
+
+function withoutArticleFaqs(content: SeoContent): SeoContent {
+  if (!content.articleMarkdown?.trim()) return content;
+  return { ...content, articleMarkdown: stripArticleFaqSection(content.articleMarkdown) };
+}
 
 export default function SeoDraftReviewPage() {
   const params = useParams<{ id: string; draftId: string }>();
@@ -41,7 +47,7 @@ export default function SeoDraftReviewPage() {
       return;
     }
     setDraft(result.data);
-    if (!dirtyRef.current) setForm(result.data.content);
+    if (!dirtyRef.current) setForm(withoutArticleFaqs(result.data.content));
   }, [params.draftId]);
 
   React.useEffect(() => {
@@ -73,7 +79,7 @@ export default function SeoDraftReviewPage() {
     dirtyRef.current = false;
     setDirty(false);
     setDraft(result.data);
-    setForm(result.data.content);
+    setForm(withoutArticleFaqs(result.data.content));
   }
 
   const content = form;

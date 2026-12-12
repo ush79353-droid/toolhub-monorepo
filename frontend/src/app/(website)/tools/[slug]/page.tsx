@@ -12,7 +12,7 @@ import { CalculatorEmbedDialog } from '@/components/tools/CalculatorEmbedDialog'
 import { FAQAccordion } from '@/components/shared/FAQAccordion';
 import { PublishedGuideArticle } from '@/components/tools/PublishedGuideArticle';
 import { stripInlineMarks } from '@/components/tools/inline-text';
-import { markdownHeadingToc } from '@/components/tools/markdown-blocks';
+import { markdownHeadingToc, stripArticleFaqSection } from '@/components/tools/markdown-blocks';
 import { isToolEmbedEligible } from '@/lib/embed/tool-embed';
 
 import { siteConfig } from '@/config/site';
@@ -762,12 +762,15 @@ export default async function ToolDetailPage({ params }: ToolDetailPageProps) {
     : null;
 
   const publishedGuide = dbTool.publishedGuide;
+  const publishedArticle = publishedGuide?.articleMarkdown
+    ? stripArticleFaqSection(publishedGuide.articleMarkdown)
+    : '';
   const GuideArticleComponent = pageDetail.GuideArticle;
   const visibleFaqs = publishedGuide ? publishedGuide.faqs : pageDetail.faqs;
   const tocItems = publishedGuide
     ? [
-        ...(publishedGuide.articleMarkdown?.trim()
-          ? markdownHeadingToc(publishedGuide.articleMarkdown)
+        ...(publishedArticle
+          ? markdownHeadingToc(publishedArticle)
           : publishedGuide.sections.map((section) => ({ id: section.id, label: section.title }))),
         ...(publishedGuide.faqs.length > 0 ? [{ id: 'published-faq', label: 'FAQ' }] : []),
         { id: 'published-related', label: 'Related calculators' },
