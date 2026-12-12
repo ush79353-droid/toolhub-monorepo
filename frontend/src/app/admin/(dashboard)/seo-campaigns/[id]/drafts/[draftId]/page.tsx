@@ -8,6 +8,7 @@ import { StatusBadge } from '@/components/admin/shared/StatusBadge';
 import { RichCopy, inlineNodes } from '@/components/tools/inline-text';
 import { MarkdownPreview } from '@/components/tools/MarkdownPreview';
 import { stripArticleFaqSection } from '@/components/tools/markdown-blocks';
+import { separateVerifiedFormula } from '@/components/tools/verified-formula';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -214,6 +215,24 @@ export default function SeoDraftReviewPage() {
           {content.articleMarkdown?.trim() ? (
             <div className="space-y-2">
               <label className="block text-xs font-medium text-accent">
+                Verified formula
+                <Textarea
+                  className="mt-1 min-h-16 font-mono text-xs"
+                  value={content.verifiedFormula ?? ''}
+                  onChange={(event) => edit({ ...content, verifiedFormula: event.target.value })}
+                  placeholder="Formula or factor only. TeX is allowed here, not in the article."
+                />
+              </label>
+              <label className="block text-xs font-medium text-accent">
+                Formula note
+                <Textarea
+                  className="mt-1 min-h-16 text-xs"
+                  value={content.verifiedFormulaNote ?? ''}
+                  onChange={(event) => edit({ ...content, verifiedFormulaNote: event.target.value })}
+                  placeholder="M = payment, P = principal"
+                />
+              </label>
+              <label className="block text-xs font-medium text-accent">
                 Page markdown
                 <Textarea
                   className="mt-1 min-h-64 font-mono text-xs"
@@ -222,7 +241,16 @@ export default function SeoDraftReviewPage() {
                 />
               </label>
               <div className="rounded-xl border border-border bg-muted/30 p-4">
-                <MarkdownPreview markdown={content.articleMarkdown} />
+                {(() => {
+                  const preview = separateVerifiedFormula(
+                    content.articleMarkdown,
+                    content.verifiedFormula ?? '',
+                    content.verifiedFormulaNote ?? ''
+                  );
+                  return (
+                    <MarkdownPreview markdown={preview.markdown} formula={preview.formula} formulaNote={preview.note} />
+                  );
+                })()}
               </div>
             </div>
           ) : null}

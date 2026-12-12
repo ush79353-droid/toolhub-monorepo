@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { FormulaBlock } from '@/components/tools/FormulaBlock';
 import { inlineNodes } from '@/components/tools/inline-text';
 import { parseMarkdownBlocks, type MdBlock } from '@/components/tools/markdown-blocks';
 
@@ -97,13 +98,42 @@ function Block({ block, index }: { block: MdBlock; index: number }) {
   return <p className="text-[15px] leading-[1.75] text-foreground/85 sm:text-base">{richInline(block.text, String(index))}</p>;
 }
 
-export function MarkdownPreview({ markdown, className = '' }: { markdown: string; className?: string }) {
+function isVerifiedMethod(block: MdBlock): boolean {
+  return block.type === 'heading' && block.level === 2 && block.text.trim().toLowerCase() === 'verified method';
+}
+
+export function MarkdownPreview({
+  markdown,
+  className = '',
+  formula = '',
+  formulaNote = '',
+}: {
+  markdown: string;
+  className?: string;
+  formula?: string;
+  formulaNote?: string;
+}) {
   const blocks = parseMarkdownBlocks(markdown);
+  let formulaAfter = -1;
+  for (let index = 0; index < blocks.length; index += 1) {
+    if (!isVerifiedMethod(blocks[index]!)) continue;
+    formulaAfter = index;
+    for (let next = index + 1; next < blocks.length; next += 1) {
+      const block = blocks[next]!;
+      if (block.type === 'heading' && block.level === 2) break;
+      formulaAfter = next;
+    }
+    break;
+  }
   return (
     <div className={`space-y-4 ${className}`}>
       {blocks.map((block, index) => (
-        <Block key={`${block.type}-${index}`} block={block} index={index} />
+        <React.Fragment key={`${block.type}-${index}`}>
+          <Block block={block} index={index} />
+          {index === formulaAfter && formula.trim() ? <FormulaBlock formula={formula} note={formulaNote} /> : null}
+        </React.Fragment>
       ))}
+      {formulaAfter < 0 && formula.trim() ? <FormulaBlock formula={formula} note={formulaNote} /> : null}
     </div>
   );
 }

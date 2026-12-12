@@ -280,7 +280,7 @@ export async function runContentValidation(draftId: string): Promise<void> {
           issues: blocks,
           previousMarkdown: parsed.data.articleMarkdown,
           editorNote:
-            'Fix every blocking check. A line that starts with ** is rejected. Put the section title on its own line as ## Heading, then a blank line, then the sentence. In one section use only numbered steps or only bullets. If Calculation results has one data row, delete that heading and that table and write the result as a sentence.',
+            'Fix every blocking check. A line that starts with ** is rejected. Put the section title on its own line as ## Heading, then a blank line, then the sentence. In one section use only numbered steps or only bullets. If Calculation results has one data row, delete that heading and that table and write the result as a sentence. Put the formula only in verifiedFormula, not as TeX inside articleMarkdown.',
         }),
       });
       draft.callCounts.openai += repaired.calls;

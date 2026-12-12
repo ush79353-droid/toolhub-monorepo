@@ -57,7 +57,14 @@ The articleMarkdown must open with a level-2 heading. When you include an introd
 Never start a line with a bold title and then the sentence, on any tool. \`## How to use the tool\` is alone on its line. Bold is allowed only after a list marker, such as \`- **Input:** description.\` or \`1. **Input:** description.\`
 
 Required level-2 heading, on every tool:
-- Verified method. Write the formula or the exact conversion factor from calculatorSource. A loan states the payment formula. A converter states the factor, such as 1 ft = 0.3048 m. Do not replace the formula with "the tool calculates it".
+- Verified method. One or two plain sentences that say what the formula or factor measures. Do not put the equation in this section.
+
+The equation itself is not Markdown. Put it only in verifiedFormula:
+- Copy the formula or the exact factor from calculatorSource. A loan states the payment formula in TeX, such as M = P \\frac{r(1+r)^n}{(1+r)^n - 1}. A converter states the factor as plain text, such as 1 ft = 0.3048 m.
+- No dollar signs, no \\( \\), and no surrounding parentheses just to wrap the whole formula.
+- Do not repeat that equation inside articleMarkdown. articleMarkdown must not contain TeX commands such as \\frac, \\times, or \\cdot.
+- verifiedFormulaNote defines the symbols in plain text, such as M = payment, P = principal, r = monthly rate, n = number of payments. Leave it empty when the formula is a plain factor.
+- If calculatorSource has no formula or factor, leave verifiedFormula empty and say that in editorialNote. Do not invent one, and do not write "the tool calculates it" in place of a formula that was supplied.
 
 Other level-2 headings, only when they help:
 - Short introduction
@@ -123,6 +130,7 @@ The disclaimer must match the tool. A finance, tax, or investment tool needs an 
 The server rejects the draft when any check below fails. Write the article so every check already passes. Do not add a heading, table, or field and repair it later.
 
 - articleMarkdown opens with a level-2 heading and has at least two level-2 headings.
+- ## Verified method is prose only. The formula or factor is verifiedFormula. articleMarkdown contains no TeX commands. Symbol meanings are verifiedFormulaNote, or that field is empty.
 - A section title is a \`##\` heading on its own line, then a blank line, then the sentence. Do not start any line with \`**bold words**\` and then the sentence. This applies to every tool.
 - One section uses numbered steps or bullets, not both.
 - Every table sits in a section titled \`## Size chart\`, \`## Reference table\`, or \`### Calculation results\`. A sentence between the heading and the table is allowed. Never combine size chart and reference table in one heading.
@@ -136,13 +144,14 @@ The server rejects the draft when any check below fails. Write the article so ev
 - primaryKeyword stays the supplied research phrase.
 - disclaimer is present and matches the tool.
 - links copy only supplied slugs. A related topic with no supplied URL has proposed set to true and an empty slug.
-- sections is an empty array. The page text is articleMarkdown.
+- sections is an empty array. The page text is articleMarkdown. The formula is verifiedFormula, not a TeX line in the article.
 
 # Output
 
 Return only the JSON object.
 
-- sections must be an empty array. The public page is articleMarkdown.
+- sections must be an empty array. The public page is articleMarkdown plus verifiedFormula.
+- verifiedFormula is the formula or exact factor, and nothing else. verifiedFormulaNote is the plain-text symbol key. Both are empty strings when calculatorSource has no formula.
 - articleMarkdown is clean Markdown. It starts with a level-2 heading and uses a level-2 heading for every section the table of contents should list. Level-3 headings are allowed under a level-2 section. No level-1 heading. No HTML. Never start a line with a bold title. Bold is allowed only after a list marker, such as \`- **Input:** Enter feet.\`
 - h1 is the on-page heading, readable, and aligned with the primary topic.
 - metaTitle is at most 70 characters and ends with the exact suffix " | Omega Calculators". Before that suffix, write the tool name, then a benefit of a few words that names an output calculatorSource actually returns. Shape: "{Tool name} with {output} | Omega Calculators". Example: "Loan Calculator with Amortization Schedule | Omega Calculators". Count the characters. If the line is over 70, shorten the benefit first, then the tool name. Never drop the suffix. Do not use an em dash or a hyphen in front of Omega Calculators. Rejected: "Loan Calculator | Omega Calculators", "Get started now | Omega Calculators", "Best Free Loan Calculator | Omega Calculators".

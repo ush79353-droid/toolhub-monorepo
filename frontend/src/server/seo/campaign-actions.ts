@@ -16,6 +16,8 @@ export interface SeoContent {
   topicalNote: string;
   editorialNote: string;
   articleMarkdown: string;
+  verifiedFormula?: string;
+  verifiedFormulaNote?: string;
   disclaimer: string;
   sections: Array<{
     id: string;

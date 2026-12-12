@@ -6,7 +6,9 @@ import {
   clipStringList,
   seoContentSchema,
   stripArticleFaqSection,
+  toPublicGuide,
 } from './content';
+import { separateVerifiedFormula } from './verified-formula';
 
 test('clipStringList merges overflow paragraphs into the last slot', () => {
   const paragraphs = Array.from({ length: 18 }, (_, index) => `P${index + 1}`);
@@ -124,6 +126,8 @@ test('legacy drafts without markdown fields still parse', () => {
   };
   const parsed = seoContentSchema.parse(legacy);
   assert.equal(parsed.articleMarkdown, '');
+  assert.equal(parsed.verifiedFormula, '');
+  assert.equal(parsed.verifiedFormulaNote, '');
   assert.equal(parsed.links[0]?.proposed, false);
   assert.equal(parsed.sections[0]?.markdown, '');
 });
@@ -146,4 +150,46 @@ Still here.
   assert.match(markdown, /Worked example/);
   assert.match(markdown, /Related notes/);
   assert.doesNotMatch(markdown, /What is an EMI/);
+});
+
+test('lifts a TeX payment formula out of Verified method', () => {
+  const article = [
+    '## Short introduction',
+    '',
+    'Estimate the payment.',
+    '',
+    '## Verified method',
+    '',
+    'The loan payment calculations use the following formulas:',
+    '',
+    '- **Monthly Payment (Amortizing Loans):** ( M = P \\frac{r(1 + r)^n}{(1 + r)^n - 1} )',
+    '',
+    'where: ( M ) = total monthly payment ( P ) = principal',
+    '',
+    '## How to use the tool',
+    '',
+    'Enter the amount.',
+  ].join('\n');
+  const split = separateVerifiedFormula(article);
+  assert.equal(split.formula, 'M = P \\frac{r(1 + r)^n}{(1 + r)^n - 1}');
+  assert.match(split.note, /total monthly payment/);
+  assert.doesNotMatch(split.markdown, /\\frac/);
+  assert.match(split.markdown, /Monthly Payment/);
+  assert.match(split.markdown, /How to use the tool/);
+
+  const clipped = clipSeoRaw({
+    metaTitle: 'Loan Calculator with Payment | Omega Calculators',
+    metaDescription: 'Enter amount, rate, and term. See the monthly payment.',
+    keywords: 'loan calculator',
+    primaryKeyword: 'loan calculator',
+    disclaimer: 'Educational only.',
+    articleMarkdown: article,
+    faqs: [],
+    links: [],
+  });
+  const parsed = seoContentSchema.parse(clipped);
+  assert.equal(parsed.verifiedFormula, split.formula);
+  const guide = toPublicGuide(parsed);
+  assert.equal(guide.verifiedFormula, split.formula);
+  assert.doesNotMatch(guide.articleMarkdown, /\\frac/);
 });

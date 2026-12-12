@@ -1,4 +1,8 @@
-﻿## 2026-12-12 — Worked-example rollout complete
+﻿## 2026-12-12 — Verified formula is separate from the article
+
+SEO drafts store the equation in `verifiedFormula` and symbol meanings in `verifiedFormulaNote`. `## Verified method` stays prose. New drafts are rejected when TeX such as `\frac` remains in `articleMarkdown`. The tool page renders that field with KaTeX. Published guides that still have TeX inside the heading are split when the page renders, so existing tools do not need a hand rewrite.
+
+## 2026-12-12 — Worked-example rollout complete
 
 Catalog-wide verified `worked-example.ts` rollout finished via `worked-example-rollout/` waves. Tracker: **2248** done, **4** blocked (notice-only / null-output engines), **12** skipped (vaccine-queue country factories), **0** pending. Numbers come from engine dumps; each done tool locks `WORKED_EXAMPLE` in `calculation.test.ts`. No SEO pipeline/prompt changes.
 

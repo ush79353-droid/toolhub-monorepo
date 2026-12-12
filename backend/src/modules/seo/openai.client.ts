@@ -25,6 +25,8 @@ const DRAFT_SCHEMA: Record<string, unknown> = {
     'topicalNote',
     'editorialNote',
     'articleMarkdown',
+    'verifiedFormula',
+    'verifiedFormulaNote',
     'sections',
     'faqs',
     'links',
@@ -42,6 +44,8 @@ const DRAFT_SCHEMA: Record<string, unknown> = {
     topicalNote: { type: 'string' },
     editorialNote: { type: 'string' },
     articleMarkdown: { type: 'string' },
+    verifiedFormula: { type: 'string' },
+    verifiedFormulaNote: { type: 'string' },
     disclaimer: { type: 'string' },
     sections: {
       type: 'array',
@@ -150,7 +154,7 @@ export async function draftSeoContent(input: {
           })),
           serpTitles: input.serpItems.map((item) => ({ position: item.position, title: item.title })),
           links: input.suggestedLinks.map((link) => ({ slug: link.slug, anchor: link.anchor })),
-        })}\n\nWrite for this tool only. Do not target a word count. Return sections as an empty array. Put the public page in articleMarkdown, including a Markdown table only for charts present in calculatorSource. Required heading: ## Verified method with the formula or exact factor from calculatorSource. Return at least 3 faqs about this tool's result in the faqs array only. Do not write ## FAQs or any FAQ questions inside articleMarkdown. metaTitle: tool name, then a real output, then " | Omega Calculators", at most 70 characters. "Loan Calculator | Omega Calculators" is rejected. metaDescription: at most 160 characters, naming the inputs and the specific output. "Get started now" is rejected. SECTION TITLES: never start a line with **. That line is rejected. Write ## Heading as the only text on its line, then a blank line, then the sentence. Bold is allowed only after "- " or "1. ". These system-prompt rules apply to this tool and to every calculator type. Show a Calculation results table only when it has more than one data row. One data row means delete that heading and that table, and write the result as a sentence. In one section use only numbered steps or only bullets. A section title is a ## heading on its own line, never a bold title glued to the sentence.${
+        })}\n\nWrite for this tool only. Do not target a word count. Return sections as an empty array. Put the public page in articleMarkdown, including a Markdown table only for charts present in calculatorSource. Required heading: ## Verified method as plain sentences. Put the formula or exact factor only in verifiedFormula (TeX with no $ delimiters, or a plain factor such as 1 ft = 0.3048 m). Put symbol meanings in verifiedFormulaNote. Do not write TeX inside articleMarkdown. Return at least 3 faqs about this tool's result in the faqs array only. Do not write ## FAQs or any FAQ questions inside articleMarkdown. metaTitle: tool name, then a real output, then " | Omega Calculators", at most 70 characters. "Loan Calculator | Omega Calculators" is rejected. metaDescription: at most 160 characters, naming the inputs and the specific output. "Get started now" is rejected. SECTION TITLES: never start a line with **. That line is rejected. Write ## Heading as the only text on its line, then a blank line, then the sentence. Bold is allowed only after "- " or "1. ". These system-prompt rules apply to this tool and to every calculator type. Show a Calculation results table only when it has more than one data row. One data row means delete that heading and that table, and write the result as a sentence. In one section use only numbered steps or only bullets. A section title is a ## heading on its own line, never a bold title glued to the sentence.${
           input.revisionBrief?.trim()
             ? `\n\n${input.revisionBrief.trim()}\n\nRewrite the page so every blocking check above already passes.`
             : ''

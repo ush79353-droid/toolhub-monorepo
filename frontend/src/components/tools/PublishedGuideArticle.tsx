@@ -1,9 +1,11 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { FAQAccordion } from '@/components/shared/FAQAccordion';
+import { FormulaBlock } from '@/components/tools/FormulaBlock';
 import { inlineNodes, RichCopy } from '@/components/tools/inline-text';
 import { MarkdownPreview } from '@/components/tools/MarkdownPreview';
 import { stripArticleFaqSection } from '@/components/tools/markdown-blocks';
+import { separateVerifiedFormula } from '@/components/tools/verified-formula';
 import type { PublicPublishedGuide } from '@/server/catalog/tools';
 
 export function PublishedGuideArticle({
@@ -18,11 +20,12 @@ export function PublishedGuideArticle({
   const article = guide.articleMarkdown?.trim()
     ? stripArticleFaqSection(guide.articleMarkdown)
     : '';
+  const formula = separateVerifiedFormula(article, guide.verifiedFormula ?? '', guide.verifiedFormulaNote ?? '');
   return (
     <div className="divide-y divide-border">
         {article ? (
           <article className="py-7 first:pt-0">
-            <MarkdownPreview markdown={article} />
+            <MarkdownPreview markdown={formula.markdown} formula={formula.formula} formulaNote={formula.note} />
           </article>
         ) : null}
         {!article
@@ -37,13 +40,8 @@ export function PublishedGuideArticle({
               ))}
             </div>
             {section.formula ? (
-              <div className="mt-5 overflow-x-auto rounded-xl border border-border bg-brand-softTeal/55 px-4 py-3.5 sm:px-5">
-                <p className="font-mono text-xs font-medium text-accent sm:text-sm">{section.formula}</p>
-                {section.formulaNote ? (
-                  <p className="mt-2 text-xs font-normal leading-relaxed text-muted-foreground sm:text-[13px]">
-                    {inlineNodes(section.formulaNote, `${section.id}-formula`)}
-                  </p>
-                ) : null}
+              <div className="mt-5">
+                <FormulaBlock formula={section.formula} note={section.formulaNote} />
               </div>
             ) : null}
             {section.bullets.length > 0 ? (

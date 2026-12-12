@@ -92,6 +92,8 @@ export interface PublicPublishedGuide {
   primaryKeyword: string;
   h1?: string;
   articleMarkdown?: string;
+  verifiedFormula?: string;
+  verifiedFormulaNote?: string;
   disclaimer: string;
   sections: PublicPublishedGuideSection[];
   faqs: { question: string; answer: string }[];

@@ -1,4 +1,6 @@
-﻿> **2026-12-12 `/tools` pagination canonical:** `/tools?page=2` (and higher) self-canonicalizes; page 1 stays `/tools`. Was always `/tools` before.
+﻿> **2026-12-12 Verified formula field:** SEO drafts keep the equation in `verifiedFormula` (KaTeX on the tool page). `## Verified method` is prose. Old published TeX inside that heading is split at render time.
+
+> **2026-12-12 `/tools` pagination canonical:** `/tools?page=2` (and higher) self-canonicalizes; page 1 stays `/tools`. Was always `/tools` before.
 
 > **2026-12-12 Server build skips full tsc/eslint:** `next.config` ignores TypeScript and ESLint during `npm run build` so pull+build on the server stays fast. Optional `npm run type-check` / `npm run build:check`.
 

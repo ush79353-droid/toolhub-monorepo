@@ -20,6 +20,8 @@ function content(overrides: Partial<SeoContent> = {}): SeoContent {
     topicalNote: '',
     editorialNote: '',
     articleMarkdown: '',
+    verifiedFormula: '',
+    verifiedFormulaNote: '',
     disclaimer: 'This calculator is educational and is not financial, tax, or investment advice.',
     sections: [
       { id: 'what-this-covers', title: 'What this covers', paragraphs: [words(40)], bullets: [], formula: '', formulaNote: '', markdown: '' },
@@ -331,6 +333,25 @@ test('accepts a reference table with two data rows', () => {
     ].join('\n'),
   });
   assert.equal(report.ok, true);
+});
+
+test('blocks TeX left inside the article', () => {
+  const report = check({
+    articleMarkdown: '## Verified method\n\nM = P \\frac{r}{1}.\n\n## How to use\n\nEnter the price.',
+    verifiedFormula: '',
+  });
+  assert.equal(report.ok, false);
+  assert.ok(report.issues.some((issue) => issue.code === 'formula_in_article'));
+});
+
+test('flags a formula stored in verifiedFormula', () => {
+  const report = check({
+    articleMarkdown: '## Verified method\n\nThe payment uses the standard formula.\n\n## How to use\n\nEnter the price.',
+    verifiedFormula: 'M = P \\frac{r(1+r)^n}{(1+r)^n-1}',
+    verifiedFormulaNote: 'M = payment, P = principal.',
+  });
+  assert.equal(report.ok, true);
+  assert.ok(report.issues.some((issue) => issue.code === 'formula_unverified'));
 });
 
 test('accepts a grammatical primary-keyword variation', () => {

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { separateVerifiedFormula } from './verified-formula';
 
 export const FINANCE_CATEGORY_SLUG = 'finance-business';
 export const CAMPAIGN_MAX_TOOLS = 50;
@@ -47,6 +48,8 @@ export const seoContentSchema = z.object({
   topicalNote: z.string().trim().max(2000).default(''),
   editorialNote: z.string().trim().max(2500).default(''),
   articleMarkdown: z.string().trim().max(20000).default(''),
+  verifiedFormula: z.string().trim().max(2000).default(''),
+  verifiedFormulaNote: z.string().trim().max(800).default(''),
   sections: z.array(sectionSchema).max(12).default([]),
   faqs: z
     .array(
@@ -71,6 +74,8 @@ export interface PublicPublishedGuide {
   primaryKeyword: string;
   h1: string;
   articleMarkdown: string;
+  verifiedFormula: string;
+  verifiedFormulaNote: string;
   disclaimer: string;
   sections: SeoContent['sections'];
   faqs: SeoContent['faqs'];
@@ -79,13 +84,20 @@ export interface PublicPublishedGuide {
 }
 
 export function toPublicGuide(content: SeoContent): PublicPublishedGuide {
+  const formula = separateVerifiedFormula(
+    content.articleMarkdown,
+    content.verifiedFormula,
+    content.verifiedFormulaNote
+  );
   return {
     metaTitle: content.metaTitle,
     metaDescription: content.metaDescription,
     keywords: content.keywords,
     primaryKeyword: content.primaryKeyword,
     h1: content.h1,
-    articleMarkdown: content.articleMarkdown,
+    articleMarkdown: formula.markdown,
+    verifiedFormula: formula.formula,
+    verifiedFormulaNote: formula.note,
     disclaimer: content.disclaimer,
     sections: content.sections,
     faqs: content.faqs,
@@ -206,13 +218,22 @@ export function clipSeoRaw(value: unknown): unknown {
     ['topicalNote', 2000],
     ['editorialNote', 2500],
     ['articleMarkdown', 20000],
+    ['verifiedFormula', 2000],
+    ['verifiedFormulaNote', 800],
   ];
   for (const [key, max] of optionalText) {
     if (typeof row[key] === 'string') clipped[key] = (row[key] as string).trim().slice(0, max);
     else delete clipped[key];
   }
   if (typeof clipped.articleMarkdown === 'string') {
-    clipped.articleMarkdown = stripArticleFaqSection(clipped.articleMarkdown);
+    const split = separateVerifiedFormula(
+      stripArticleFaqSection(clipped.articleMarkdown),
+      typeof clipped.verifiedFormula === 'string' ? clipped.verifiedFormula : '',
+      typeof clipped.verifiedFormulaNote === 'string' ? clipped.verifiedFormulaNote : ''
+    );
+    clipped.articleMarkdown = split.markdown;
+    clipped.verifiedFormula = split.formula.slice(0, 2000);
+    clipped.verifiedFormulaNote = split.note.slice(0, 800);
   }
   if (!Array.isArray(row.sources)) delete clipped.sources;
   return clipped;
@@ -244,8 +265,16 @@ export function alignDraftContent(
   const match = allowedKeywords.find(
     (keyword) => keyword.toLowerCase() === content.primaryKeyword.toLowerCase()
   );
+  const formula = separateVerifiedFormula(
+    content.articleMarkdown,
+    content.verifiedFormula,
+    content.verifiedFormulaNote
+  );
   return {
     ...content,
+    articleMarkdown: formula.markdown,
+    verifiedFormula: formula.formula,
+    verifiedFormulaNote: formula.note,
     primaryKeyword: match ?? content.primaryKeyword,
     sections: content.sections.map((section, index) => ({
       ...section,
@@ -260,11 +289,16 @@ export function alignDraftContent(
 }
 
 export function countDraftWords(
-  content: Pick<SeoContent, 'sections' | 'faqs' | 'disclaimer' | 'articleMarkdown'>
+  content: Pick<
+    SeoContent,
+    'sections' | 'faqs' | 'disclaimer' | 'articleMarkdown' | 'verifiedFormula' | 'verifiedFormulaNote'
+  >
 ): number {
   const parts = [
     content.disclaimer,
     content.articleMarkdown ?? '',
+    content.verifiedFormula ?? '',
+    content.verifiedFormulaNote ?? '',
     ...content.sections.flatMap((section) => [
       section.title,
       section.markdown ?? '',

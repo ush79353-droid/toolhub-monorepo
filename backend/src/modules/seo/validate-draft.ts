@@ -316,6 +316,13 @@ export function validateDraft(input: ValidateDraftInput): DraftValidation {
     flag(issues, 'title_brand', `Meta title should end with "${BRAND_SUFFIX}".`);
   }
   checkArticleMarkdown(issues, content.articleMarkdown);
+  if (/\\[a-zA-Z]+/.test(content.articleMarkdown)) {
+    block(
+      issues,
+      'formula_in_article',
+      'Put the formula in verifiedFormula. The article must not contain TeX commands such as \\frac.'
+    );
+  }
   if (content.metaDescription.trim().length === 0 || content.metaDescription.length > 160) {
     block(issues, 'description_length', 'Meta description must be 1–160 characters.');
   }
@@ -352,7 +359,10 @@ export function validateDraft(input: ValidateDraftInput): DraftValidation {
     block(issues, 'duplicate_primary', 'Another draft in this campaign already uses this primary keyword.');
   }
 
-  if (content.sections.some((section) => section.formula.trim().length > 0)) {
+  if (
+    content.verifiedFormula.trim().length > 0 ||
+    content.sections.some((section) => section.formula.trim().length > 0)
+  ) {
     issues.push({
       code: 'formula_unverified',
       message: 'A formula is present. Confirm it against the calculator before publishing.',
