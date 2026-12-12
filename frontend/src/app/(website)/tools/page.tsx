@@ -7,15 +7,10 @@ import { CatalogToolCard } from '@/components/catalog/CatalogToolCard';
 import { DirectoryCategoryMenu } from '@/components/tools/DirectoryCategoryMenu';
 import { getPublicTools } from '@/server/catalog/tools';
 import { pageSocialMetadata } from '@/lib/seo/page-social';
+import { toolsCanonicalPath } from './tools-canonical';
 
 const title = 'All Online Tools | Complete Utilities Directory';
 const description = 'Search and filter the active tools on Omega Calculators.';
-
-export const metadata: Metadata = {
-  title,
-  description,
-  ...pageSocialMetadata({ title, description, path: '/tools' }),
-};
 
 interface ToolsPageProps {
   searchParams: Promise<{ q?: string; category?: string; page?: string }>;
@@ -28,6 +23,17 @@ function toolsHref(query: { q?: string; category?: string; page?: number }): str
   if (query.page && query.page > 1) params.set('page', String(query.page));
   const search = params.toString();
   return search ? `/tools?${search}` : '/tools';
+}
+
+export async function generateMetadata({ searchParams }: ToolsPageProps): Promise<Metadata> {
+  const params = await searchParams;
+  const page = Math.max(1, Math.trunc(Number(params.page)) || 1);
+  const path = toolsCanonicalPath(page);
+  return {
+    title,
+    description,
+    ...pageSocialMetadata({ title, description, path }),
+  };
 }
 
 function pageItems(current: number, total: number): Array<number | 'gap'> {

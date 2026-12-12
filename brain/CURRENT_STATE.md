@@ -1,4 +1,6 @@
-﻿> **2026-12-12 Server build skips full tsc/eslint:** `next.config` ignores TypeScript and ESLint during `npm run build` so pull+build on the server stays fast. Optional `npm run type-check` / `npm run build:check`.
+﻿> **2026-12-12 `/tools` pagination canonical:** `/tools?page=2` (and higher) self-canonicalizes; page 1 stays `/tools`. Was always `/tools` before.
+
+> **2026-12-12 Server build skips full tsc/eslint:** `next.config` ignores TypeScript and ESLint during `npm run build` so pull+build on the server stays fast. Optional `npm run type-check` / `npm run build:check`.
 
 > **2026-12-12 Worked-example rollout complete:** `worked-example-rollout/tracker.json` — done **2248**, blocked **4** (`etg`, `student-loan-forgiveness`, `student-loan-repayment-covid`, `vaccine-queue-archive`), skipped **12** (country vaccine-queue factories without local `calculation.ts`), pending **0**. Each `done` tool has dump-locked `worked-example.ts` + `WORKED_EXAMPLE` asserts; SEO still appends the file when present.
 

@@ -2,6 +2,10 @@
 
 Catalog-wide verified `worked-example.ts` rollout finished via `worked-example-rollout/` waves. Tracker: **2248** done, **4** blocked (notice-only / null-output engines), **12** skipped (vaccine-queue country factories), **0** pending. Numbers come from engine dumps; each done tool locks `WORKED_EXAMPLE` in `calculation.test.ts`. No SEO pipeline/prompt changes.
 
+## 2026-12-12 — `/tools?page=N` self-canonical
+
+Tools directory metadata uses `generateMetadata`. Page 1 stays canonical `/tools`; page 2+ uses `/tools?page=N` for `alternates.canonical` and `og:url` (no longer always `/tools`).
+
 ## 2026-12-12 — Faster server `npm run build`
 
 `next.config.ts` sets `typescript.ignoreBuildErrors` and `eslint.ignoreDuringBuilds` so server pull+build is not blocked by full-catalog tsc/eslint (~24k files). Optional: `npm run type-check` or `npm run build:check`. Incremental tsc cache: `.next/cache/tsconfig.tsbuildinfo`.

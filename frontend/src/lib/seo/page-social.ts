@@ -1,13 +1,19 @@
 import type { Metadata } from 'next';
 import { siteConfig } from '@/config/site';
 
-/** Site path only. metadataBase turns it into an absolute og:url. */
+/** Site path (and optional query). metadataBase turns it into an absolute og:url. */
 export function normalizePagePath(path: string): string {
   const trimmed = path.trim();
   if (!trimmed || trimmed === '/') return '/';
   const withSlash = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
-  const noTrail = withSlash.replace(/\/+$/, '');
-  return noTrail || '/';
+  const queryIndex = withSlash.indexOf('?');
+  if (queryIndex === -1) {
+    const noTrail = withSlash.replace(/\/+$/, '');
+    return noTrail || '/';
+  }
+  const pathname = withSlash.slice(0, queryIndex).replace(/\/+$/, '') || '/';
+  const query = withSlash.slice(queryIndex);
+  return `${pathname}${query}`;
 }
 
 /**
