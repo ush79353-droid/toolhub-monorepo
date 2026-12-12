@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateSleepCycle } from './calculation';
 import { createDefaultInput } from './types';
 import { validateSleepCycleInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Wake 06:45 → bedtime suggestions for 5×90+15 = 23:00
 const fromWake = calculateSleepCycle({
@@ -31,5 +32,19 @@ const ok = validateSleepCycleInput({
   clockTime: '06:45',
 });
 assert.equal(ok.isValid, true);
+
+{
+  const r = calculateSleepCycle({ ...WORKED_EXAMPLE.inputs });
+  const primary = r.suggestions.find(
+    (s) => s.cycles === WORKED_EXAMPLE.outputs.primaryCycles,
+  );
+  assert.ok(primary, 'worked example primary');
+  assert.equal(primary.timeLabel, WORKED_EXAMPLE.outputs.primaryTimeLabel);
+  assert.equal(primary.sleepMinutes, WORKED_EXAMPLE.outputs.primarySleepMinutes);
+  assert.deepEqual(
+    r.suggestions.map((s) => s.timeLabel),
+    [...WORKED_EXAMPLE.outputs.suggestionTimeLabels],
+  );
+}
 
 console.log('sleep-cycle calculation.test.ts: ok');

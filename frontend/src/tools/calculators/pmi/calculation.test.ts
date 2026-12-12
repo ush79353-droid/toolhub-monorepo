@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validatePmiInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Test 1: Mortgage amount
 assert.equal(calculateMortgageAmount(400_000, 40_000), 360_000);
@@ -198,6 +199,31 @@ assert.equal(evaluatePmiApplicability(79.9), 'generallyNotRequired');
   assert.equal(v.result!.annualPmi, 1_800);
   assert.equal(v.result!.monthlyPmi, 150);
   assert.equal(v.result!.applicability, 'mayBeRequired');
+}
+
+{
+  const mortgage = calculateMortgageAmount(
+    WORKED_EXAMPLE.inputs.homePrice,
+    WORKED_EXAMPLE.inputs.downPaymentAmount,
+  );
+  assert.ok(mortgage != null);
+  assert.equal(mortgage, WORKED_EXAMPLE.outputs.mortgageAmount);
+  const ltv = calculateLoanToValueRatio(mortgage, WORKED_EXAMPLE.inputs.homePrice);
+  assert.ok(ltv != null);
+  assert.equal(ltv, WORKED_EXAMPLE.outputs.loanToValueRatio);
+  const annual = calculateAnnualPmi(
+    mortgage,
+    WORKED_EXAMPLE.inputs.annualPmiRatePercent,
+  );
+  assert.ok(annual != null);
+  assert.equal(annual, WORKED_EXAMPLE.outputs.annualPmi);
+  const monthly = calculateMonthlyPmi(annual);
+  assert.ok(monthly != null);
+  assert.equal(monthly, WORKED_EXAMPLE.outputs.monthlyPmi);
+  assert.equal(
+    evaluatePmiApplicability(ltv),
+    WORKED_EXAMPLE.outputs.applicability,
+  );
 }
 
 console.log('pmi/calculation.test.ts: all assertions passed');

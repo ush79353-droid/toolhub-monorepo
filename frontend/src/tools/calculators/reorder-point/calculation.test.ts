@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { evaluateReorderPoint } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('fixture (4+3+6)×10 → 130', () => {
   it('exact 130 items', () => {
@@ -73,3 +74,15 @@ describe('rounding and edges', () => {
     assert.ok(errors.unitSalesPerDay);
   });
 });
+
+{
+  const r = generateReorderPointResult(WORKED_EXAMPLE.inputs);
+  assert.equal(r.totalCoverageDays, WORKED_EXAMPLE.outputs.totalCoverageDays);
+  assert.equal(r.basicStockUnits, WORKED_EXAMPLE.outputs.basicStockUnits);
+  assert.equal(r.safetyStockUnits, WORKED_EXAMPLE.outputs.safetyStockUnits);
+  assert.equal(r.leadTimeDemand, WORKED_EXAMPLE.outputs.leadTimeDemand);
+  assert.equal(r.reorderPointExact, WORKED_EXAMPLE.outputs.reorderPointExact);
+  assert.equal(r.reorderPointItems, WORKED_EXAMPLE.outputs.reorderPointItems);
+  assert.equal(r.summaryText, WORKED_EXAMPLE.outputs.summaryText);
+}
+

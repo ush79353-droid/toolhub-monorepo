@@ -7,6 +7,7 @@ import {
   toUnits,
 } from './calculation';
 import { parseQuantityInput, unitsFromQuantity } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-10): void {
   assert.ok(
@@ -79,5 +80,15 @@ assert.ok(unitsFromQuantity(1, 'dozen').ok);
 
 assert.equal(formatQuantity(12), '12');
 assert.equal(formatQuantity(1728), '1,728');
+
+{
+  const units = toUnits(WORKED_EXAMPLE.inputs.value, WORKED_EXAMPLE.inputs.unit);
+  assert.equal(units, WORKED_EXAMPLE.outputs.units);
+  const a = allFromUnits(units);
+  assert.equal(a.unit, WORKED_EXAMPLE.outputs.unit);
+  assert.ok(Math.abs(a.pair - WORKED_EXAMPLE.outputs.pair) < 1e-6);
+  assert.ok(Math.abs(a.dozen - WORKED_EXAMPLE.outputs.dozen) < 1e-6);
+  assert.ok(Math.abs(a.score - WORKED_EXAMPLE.outputs.score) < 1e-6);
+}
 
 console.log('quantity calculation.test.ts: ok');

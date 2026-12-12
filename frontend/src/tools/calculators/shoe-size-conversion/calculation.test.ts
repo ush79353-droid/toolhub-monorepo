@@ -14,6 +14,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { validateShoeSizeInputs, withCategory } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -165,6 +166,17 @@ assert(approx(convertLengthToMm(1, 'in'), MM_PER_INCH), '1 in');
 {
   const c = findChildBySystem('foot-cm', 17)!;
   assert(c.entry.footLengthMm === 170, 'child 17 cm');
+}
+
+{
+  const example = convertShoeSize({ ...WORKED_EXAMPLE.inputs });
+  assert(example != null && example.adult != null, 'worked example');
+  assert(example!.footLengthMm === WORKED_EXAMPLE.outputs.footLengthMm, 'foot mm');
+  assert(example!.adult!.usMen === WORKED_EXAMPLE.outputs.usMen, 'us men');
+  assert(example!.adult!.usWomen === WORKED_EXAMPLE.outputs.usWomen, 'us women');
+  assert(example!.adult!.uk === WORKED_EXAMPLE.outputs.uk, 'uk');
+  assert(example!.adult!.eu === WORKED_EXAMPLE.outputs.eu, 'eu');
+  assert(example!.adult!.jpCm === WORKED_EXAMPLE.outputs.jpCm, 'jp');
 }
 
 console.log('shoe-size-conversion calculation.test.ts: ok');

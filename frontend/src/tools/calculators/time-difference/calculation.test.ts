@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateTimeDifference } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('time-difference-calculator', () => {
   it('absolute screenshot fixture 5:30:45 vs 2:15:20', () => {
@@ -199,3 +200,22 @@ describe('time-difference-calculator', () => {
     assert.equal(secondsToResult(0).formatted.includes('00 hrs'), true);
   });
 });
+
+{
+  const r = calculateTimeDifference(
+    WORKED_EXAMPLE.inputs.time1,
+    WORKED_EXAMPLE.inputs.time2,
+  );
+  assert.equal(r.totalSeconds, WORKED_EXAMPLE.outputs.totalSeconds);
+  assert.equal(r.absSeconds, WORKED_EXAMPLE.outputs.absSeconds);
+  assert.equal(r.days, WORKED_EXAMPLE.outputs.days);
+  assert.equal(r.hours, WORKED_EXAMPLE.outputs.hours);
+  assert.equal(r.minutes, WORKED_EXAMPLE.outputs.minutes);
+  assert.equal(r.seconds, WORKED_EXAMPLE.outputs.seconds);
+  assert.equal(r.isNegative, WORKED_EXAMPLE.outputs.isNegative);
+  assert.equal(r.formatted, WORKED_EXAMPLE.outputs.formatted);
+  assert.equal(r.formattedCompact, WORKED_EXAMPLE.outputs.formattedCompact);
+  assert.equal(r.readable, WORKED_EXAMPLE.outputs.readable);
+}
+
+console.log('time-difference calculation.test.ts: ok');

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateSpindleSpacing } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('spindle-spacing', () => {
   it('matches Omni 75 cm / 2 cm / 10 cm sample', () => {
@@ -25,5 +26,17 @@ describe('spindle-spacing', () => {
     });
     assert.equal(r.spindleCount, 15);
     assert.ok(Math.abs(r.evenSpacingCm! - 155 / 16) < 1e-9);
+  });
+
+  it('locks WORKED_EXAMPLE', () => {
+    const r = calculateSpindleSpacing({ ...WORKED_EXAMPLE.inputs });
+    assert.equal(r.spindleCount, WORKED_EXAMPLE.outputs.spindleCount);
+    assert.equal(r.unitLengthCm, WORKED_EXAMPLE.outputs.unitLengthCm);
+    assert.equal(r.evenSpacingCm, WORKED_EXAMPLE.outputs.evenSpacingCm);
+    assert.equal(
+      r.centeredEndSpacingCm,
+      WORKED_EXAMPLE.outputs.centeredEndSpacingCm,
+    );
+    assert.equal(r.centeredGapCm, WORKED_EXAMPLE.outputs.centeredGapCm);
   });
 });

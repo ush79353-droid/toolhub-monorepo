@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
+  calculatePulsePerMileFromInput,
   calculatePulsesPerMile,
   calculatePulsesPerMileCombined,
   calculateSensorFrequencyHz,
@@ -10,6 +11,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { validatePulsePerMileInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const approx = (actual: number, expected: number, tol = 0.6) => {
   assert.ok(
@@ -133,5 +135,37 @@ describe('Pulse per Mile Calculator engine', () => {
 
   it('sensor frequency 40000 PPM at 60 mph → 666.67 Hz', () => {
     approx(calculateSensorFrequencyHz(40_000, 60), 666.6666667, 1e-6);
+  });
+
+  it('worked example matches engine', () => {
+    const example = calculatePulsePerMileFromInput(
+      {
+        ...createEmptyInput(),
+        axleRatio: String(WORKED_EXAMPLE.inputs.axleRatio),
+        reluctorTeeth: String(WORKED_EXAMPLE.inputs.reluctorTeeth),
+        tireDiameter: String(WORKED_EXAMPLE.inputs.tireDiameterInches),
+        tireDiameterUnit: 'in',
+        showSensorFrequency: false,
+      },
+      {
+        axleRatio: WORKED_EXAMPLE.inputs.axleRatio,
+        reluctorTeeth: WORKED_EXAMPLE.inputs.reluctorTeeth,
+        tireDiameter: WORKED_EXAMPLE.inputs.tireDiameterInches,
+        vehicleSpeed: null,
+      },
+    );
+    assert.ok(
+      Math.abs(
+        example.wheelRotationsPerMile -
+          WORKED_EXAMPLE.outputs.wheelRotationsPerMile,
+      ) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(
+        example.pulsesPerMile - WORKED_EXAMPLE.outputs.pulsesPerMile,
+      ) < 1e-6,
+    );
+    assert.equal(example.wrmDisplay, WORKED_EXAMPLE.outputs.wrmDisplay);
+    assert.equal(example.ppmDisplay, WORKED_EXAMPLE.outputs.ppmDisplay);
   });
 });

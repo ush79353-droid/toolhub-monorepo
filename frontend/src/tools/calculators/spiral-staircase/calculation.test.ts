@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateSpiralStaircase } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('spiral-staircase', () => {
   it('FAQ: 144 in rise / 9.5 in max → 16 steps', () => {
@@ -55,6 +56,26 @@ describe('spiral-staircase', () => {
     assert.equal(
       r.headroomClearanceCm,
       Math.round(20 * Math.floor(360 / r.treadAngleDeg) * 1e4) / 1e4,
+    );
+  });
+
+  it('locks WORKED_EXAMPLE', () => {
+    const r = calculateSpiralStaircase({ ...WORKED_EXAMPLE.inputs });
+    assert.equal(r.steps, WORKED_EXAMPLE.outputs.steps);
+    assert.equal(r.treads, WORKED_EXAMPLE.outputs.treads);
+    assert.ok(
+      Math.abs(r.actualRiserCm - WORKED_EXAMPLE.outputs.actualRiserCm) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(r.treadAngleDeg - WORKED_EXAMPLE.outputs.treadAngleDeg) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(r.treadLengthCm - WORKED_EXAMPLE.outputs.treadLengthCm) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(
+        r.headroomClearanceCm - WORKED_EXAMPLE.outputs.headroomClearanceCm,
+      ) < 1e-6,
     );
   });
 });

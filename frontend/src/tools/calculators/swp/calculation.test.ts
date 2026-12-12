@@ -7,6 +7,7 @@ import {
   nominalPeriodRate,
   screenshotDefaultInitialInvestment,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -54,5 +55,25 @@ const zero = calculateSwp({
   endBalance: 0,
 });
 assert(zero != null && Math.abs(zero!.openingBalance - 10_000) < 0.01, 'zero r');
+
+const example = calculateSwp(WORKED_EXAMPLE.inputs);
+assert(example != null, 'worked example');
+assert(
+  Math.abs(example!.openingBalance - WORKED_EXAMPLE.outputs.openingBalance) < 1e-6,
+  'worked opening'
+);
+assert(
+  Math.abs(example!.totalReturn - WORKED_EXAMPLE.outputs.totalReturn) < 1e-6,
+  'worked return'
+);
+assert(example!.numberOfWithdrawals === WORKED_EXAMPLE.outputs.numberOfWithdrawals, 'worked n');
+assert(
+  example!.lastWithdrawalDate === WORKED_EXAMPLE.outputs.lastWithdrawalDate,
+  'worked last date'
+);
+assert(
+  example!.formattedOpening === WORKED_EXAMPLE.outputs.formattedOpening,
+  'worked formatted opening'
+);
 
 console.log('swp calculation.test.ts: ok');

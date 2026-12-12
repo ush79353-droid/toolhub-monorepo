@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateRule2836Input } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null, expected: number, eps = 1e-9) {
   assert.ok(actual !== null, 'expected a number');
@@ -153,3 +154,22 @@ describe('validateRule2836Input', () => {
     assert.equal(validateRule2836Input(createDefaultInput()).result, null);
   });
 });
+
+{
+  const front = calculateFrontEndRatio(
+    WORKED_EXAMPLE.inputs.housingCosts,
+    WORKED_EXAMPLE.inputs.monthlyIncome,
+  );
+  const total = calculateTotalMonthlyDebt(
+    WORKED_EXAMPLE.inputs.housingCosts,
+    WORKED_EXAMPLE.inputs.otherDebts,
+  );
+  const back = calculateBackEndRatio(
+    total!,
+    WORKED_EXAMPLE.inputs.monthlyIncome,
+  );
+  assert.ok(front !== null && total !== null && back !== null);
+  assert.ok(Math.abs(front! - WORKED_EXAMPLE.outputs.frontEndRatio) < 1e-6);
+  assert.ok(Math.abs(total! - WORKED_EXAMPLE.outputs.totalMonthlyDebt) < 1e-6);
+  assert.ok(Math.abs(back! - WORKED_EXAMPLE.outputs.backEndRatio) < 1e-6);
+}

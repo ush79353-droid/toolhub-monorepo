@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
 import { validatePeakFlowInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -54,5 +55,33 @@ assert(
     null,
   'age too young',
 );
+
+{
+  const example = calculatePeakFlow(WORKED_EXAMPLE.inputs);
+  assert(
+    Math.abs(example.estimatedPefLs - WORKED_EXAMPLE.outputs.estimatedPefLs) < 1e-6,
+    'worked estimatedPefLs',
+  );
+  assert(
+    Math.abs(
+      (example.percentOfEstimated as number) -
+        WORKED_EXAMPLE.outputs.percentOfEstimated,
+    ) < 1e-6,
+    'worked percentOfEstimated',
+  );
+  assert(
+    example.formattedEstimated === WORKED_EXAMPLE.outputs.formattedEstimated,
+    'worked formattedEstimated',
+  );
+  assert(
+    example.formattedPercentEstimated ===
+      WORKED_EXAMPLE.outputs.formattedPercentEstimated,
+    'worked formattedPercentEstimated',
+  );
+  assert(
+    example.equationLabel === WORKED_EXAMPLE.outputs.equationLabel,
+    'worked equationLabel',
+  );
+}
 
 console.log('peak-flow calculation.test.ts: ok');

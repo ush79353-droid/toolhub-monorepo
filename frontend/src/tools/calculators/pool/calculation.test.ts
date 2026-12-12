@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculatePool } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('pool', () => {
   it('rectangle 15.24×3.66 m depths 1.219–1.829 → Omni ~22442 US gal', () => {
@@ -39,6 +40,15 @@ describe('pool', () => {
         depth1M: 0,
         depth2M: 1,
       }),
+    );
+  });
+
+  it('worked example matches engine', () => {
+    const example = calculatePool(WORKED_EXAMPLE.inputs);
+    assert.ok(Math.abs(example.areaM2 - WORKED_EXAMPLE.outputs.areaM2) < 1e-6);
+    assert.equal(example.avgDepthM, WORKED_EXAMPLE.outputs.avgDepthM);
+    assert.ok(
+      Math.abs(example.volumeL - WORKED_EXAMPLE.outputs.volumeL) < 1e-6,
     );
   });
 });

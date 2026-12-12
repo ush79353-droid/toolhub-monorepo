@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createDefaultInput, getProduct } from './types';
 import { validateTylenolDosageInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -68,6 +69,13 @@ assert(
   assert(r.mismatchMessage == null, 'cold flu match');
   assert(r.ingredientsLine.includes('Dextromethorphan'), 'cold combo actives');
   assert(r.comboWarning.toLowerCase().includes('acetaminophen'), 'APAP warn');
+}
+
+{
+  const worked = calculateTylenolDosage(WORKED_EXAMPLE.inputs);
+  assert(worked.doseLine === WORKED_EXAMPLE.outputs.doseLine, 'worked doseLine');
+  assert(worked.maxLine === WORKED_EXAMPLE.outputs.maxLine, 'worked maxLine');
+  assert(worked.mismatchMessage === WORKED_EXAMPLE.outputs.mismatchMessage, 'worked mismatch');
 }
 
 console.log('tylenol-dosage calculation.test.ts: ok');

@@ -15,6 +15,7 @@ import {
   type SubscriptionEntry,
 } from './types';
 import { validateSubscriptionWasteInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(condition: boolean, message: string): void {
   if (!condition) throw new Error(message);
@@ -84,5 +85,46 @@ assert(
   shareSubscriptionWasteText(result).includes('Subscription Waste Calculator'),
   'share',
 );
+
+{
+  const blank = createBlankInput(WORKED_EXAMPLE.inputs.currency);
+  const entries = { ...blank.entries };
+  for (const row of WORKED_EXAMPLE.inputs.entries) {
+    entries[row.categoryId] = [
+      ...(entries[row.categoryId] ?? []),
+      {
+        id: createEntryId(),
+        serviceKey: row.serviceKey,
+        customName: '',
+        amount: String(row.amount),
+        billingFrequency: row.billingFrequency,
+        selectedForCancellation: false,
+      },
+    ];
+  }
+  const example = calculateSubscriptionWasteResult({
+    ...blank,
+    currency: WORKED_EXAMPLE.inputs.currency,
+    entries,
+  });
+  assert(
+    example.totalMonthlySpending === WORKED_EXAMPLE.outputs.totalMonthlySpending,
+    'worked example monthly'
+  );
+  assert(
+    example.totalAnnualSpending === WORKED_EXAMPLE.outputs.totalAnnualSpending,
+    'worked example annual'
+  );
+  assert(
+    example.potentialMonthlySavings ===
+      WORKED_EXAMPLE.outputs.potentialMonthlySavings,
+    'worked example potential monthly'
+  );
+  assert(
+    example.potentialAnnualSavings ===
+      WORKED_EXAMPLE.outputs.potentialAnnualSavings,
+    'worked example potential annual'
+  );
+}
 
 console.log('subscription-waste calculation.test.ts: all asserts passed');

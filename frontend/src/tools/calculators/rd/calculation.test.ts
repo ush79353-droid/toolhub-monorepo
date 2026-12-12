@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { createExampleInput } from './types';
 import { validateRdInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('RD term conversion', () => {
   it('converts years and months to months', () => {
@@ -71,4 +72,36 @@ describe('RD quarterly compounding formula', () => {
     assert.ok(same.result);
     assert.equal(same.result.totalDeposits, 300_000);
   });
+
+  it('worked example matches engine', () => {
+    const example = calculateRecurringDeposit(WORKED_EXAMPLE.inputs);
+    assert.ok(example);
+    assert.equal(example.months, WORKED_EXAMPLE.outputs.months);
+    assert.equal(example.quarters, WORKED_EXAMPLE.outputs.quarters);
+    assert.equal(example.totalDeposits, WORKED_EXAMPLE.outputs.totalDeposits);
+    assert.ok(
+      Math.abs(example.maturityAmount - WORKED_EXAMPLE.outputs.maturityAmount) <
+        1e-6,
+    );
+    assert.ok(
+      Math.abs(example.totalInterest - WORKED_EXAMPLE.outputs.totalInterest) <
+        1e-6,
+    );
+  });
 });
+
+{
+  const example = calculateRecurringDeposit(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example.months, WORKED_EXAMPLE.outputs.months);
+  assert.equal(example.quarters, WORKED_EXAMPLE.outputs.quarters);
+  assert.equal(example.totalDeposits, WORKED_EXAMPLE.outputs.totalDeposits);
+  assert.ok(
+    Math.abs(example.maturityAmount - WORKED_EXAMPLE.outputs.maturityAmount) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(example.totalInterest - WORKED_EXAMPLE.outputs.totalInterest) <
+      1e-6,
+  );
+}

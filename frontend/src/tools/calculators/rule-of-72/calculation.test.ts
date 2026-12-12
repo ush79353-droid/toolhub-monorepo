@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createExampleInput, type RuleOf72Input } from './types';
 import { validateRuleOf72Input } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(patch: Partial<RuleOf72Input> = {}): RuleOf72Input {
   return { ...createExampleInput(), ...patch };
@@ -58,3 +59,27 @@ describe('Rule of 72', () => {
     assert.equal(validation.isValid, false);
   });
 });
+
+{
+  const example = calculateRuleOf72({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example.increasePercent, WORKED_EXAMPLE.outputs.increasePercent);
+  assert.equal(example.doublingTime, WORKED_EXAMPLE.outputs.doublingTime);
+  assert.ok(
+    Math.abs(
+      example.exactDoublingTime! - WORKED_EXAMPLE.outputs.exactDoublingTime,
+    ) < 1e-6,
+  );
+  assert.equal(
+    example.formattedIncrease,
+    WORKED_EXAMPLE.outputs.formattedIncrease,
+  );
+  assert.equal(
+    example.formattedDoublingTime,
+    WORKED_EXAMPLE.outputs.formattedDoublingTime,
+  );
+  assert.equal(
+    example.formattedExactDoublingTime,
+    WORKED_EXAMPLE.outputs.formattedExactDoublingTime,
+  );
+}

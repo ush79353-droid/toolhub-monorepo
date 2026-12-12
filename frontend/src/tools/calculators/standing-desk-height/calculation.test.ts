@@ -9,6 +9,7 @@ import {
   computeSittingDeskCm,
   computeStandingCalories,
   computeStandingDeskCm,
+  computeStandingDeskHeight,
   estimateStandingElbowCm,
   heightToCm,
   inchesToCm,
@@ -19,6 +20,7 @@ import {
   evaluateStandingDeskHeight,
   validateStandingDeskHeightInputs,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.ok(Math.abs(cmToInches(254) - 100) < 1e-9);
 assert.ok(Math.abs(inchesToCm(100) - 254) < 1e-9);
@@ -125,6 +127,42 @@ assert.equal(
   assert.ok(result);
   assert.equal(result!.standingDeskCm, 107.1);
   assert.ok(Number.isFinite(result!.standingDeskCm));
+}
+
+{
+  const example = computeStandingDeskHeight(WORKED_EXAMPLE.inputs);
+  assert.ok(
+    Math.abs(example.standingDeskCm - WORKED_EXAMPLE.outputs.standingDeskCm) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.standingDeskIn - WORKED_EXAMPLE.outputs.standingDeskIn) < 1e-6,
+  );
+  assert.equal(
+    example.standingFeetInches.feet,
+    WORKED_EXAMPLE.outputs.standingFeetInches.feet,
+  );
+  assert.ok(
+    Math.abs(
+      example.standingFeetInches.inches -
+        WORKED_EXAMPLE.outputs.standingFeetInches.inches,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.standingRangeLowCm - WORKED_EXAMPLE.outputs.standingRangeLowCm,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.standingRangeHighCm - WORKED_EXAMPLE.outputs.standingRangeHighCm,
+    ) < 1e-6,
+  );
+  assert.equal(example.standingMethod, WORKED_EXAMPLE.outputs.standingMethod);
+  assert.equal(
+    example.standingIsEstimate,
+    WORKED_EXAMPLE.outputs.standingIsEstimate,
+  );
+  assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
 }
 
 console.log('standing-desk-height calculation.test.ts: ok');

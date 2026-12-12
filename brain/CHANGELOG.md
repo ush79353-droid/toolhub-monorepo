@@ -1,4 +1,8 @@
-﻿## 2026-12-11 — Frontend type-check: copy/share scope fixes
+﻿## 2026-12-12 — Worked-example rollout complete
+
+Catalog-wide verified `worked-example.ts` rollout finished via `worked-example-rollout/` waves. Tracker: **2248** done, **4** blocked (notice-only / null-output engines), **12** skipped (vaccine-queue country factories), **0** pending. Numbers come from engine dumps; each done tool locks `WORKED_EXAMPLE` in `calculation.test.ts`. No SEO pipeline/prompt changes.
+
+## 2026-12-11 — Frontend type-check: copy/share scope fixes
 
 31 calculator hosts failed `tsc` because Copy/Share used `summary` or `payload` declared inside a callback, or a result type was missing. Those strings are now computed in the component body, and the five unrelated type errors (compound-interest null result, length/weight result types, VA dependents, Zulu hour cycle) are fixed. `npm run type-check` passes.
 

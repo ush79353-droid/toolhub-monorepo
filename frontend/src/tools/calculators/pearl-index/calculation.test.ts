@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validatePearlIndexInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -54,6 +55,17 @@ assert(durationToMonths(6, 'months') === 6, '6mo');
     pregnanciesText: '2',
   });
   assert(r.pearlIndex === 2, '1 year path');
+}
+
+{
+  const example = pearlIndexEqualFollowUp(
+    WORKED_EXAMPLE.inputs.women,
+    WORKED_EXAMPLE.inputs.durationMonths,
+    WORKED_EXAMPLE.inputs.pregnancies,
+  );
+  assert(example.pearlIndex === WORKED_EXAMPLE.outputs.pearlIndex, 'worked pearlIndex');
+  assert(example.womanYears === WORKED_EXAMPLE.outputs.womanYears, 'worked womanYears');
+  assert(example.womanMonths === WORKED_EXAMPLE.outputs.womanMonths, 'worked womanMonths');
 }
 
 console.log('pearl-index calculation.test.ts: ok');

@@ -1,6 +1,17 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateSquareYard } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
+
+{
+  const result = calculateSquareYard({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(result.areaYd2, WORKED_EXAMPLE.outputs.areaYd2);
+  assert.equal(result.perimeterYd, WORKED_EXAMPLE.outputs.perimeterYd);
+  assert.equal(result.totalCost, WORKED_EXAMPLE.outputs.totalCost);
+  assert.equal(result.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+  assert.equal(result.sourceNote, WORKED_EXAMPLE.outputs.sourceNote);
+  assert.equal(result.disclaimer, WORKED_EXAMPLE.outputs.disclaimer);
+}
 
 describe('square-yard', () => {
   it('matches Omni 18×12 ft rectangle → 24 yd² and 20 yd perimeter', () => {
@@ -39,3 +50,5 @@ describe('square-yard', () => {
     assert.equal(r.perimeterYd, 12);
   });
 });
+
+console.log('square-yard calculation.test.ts: ok');

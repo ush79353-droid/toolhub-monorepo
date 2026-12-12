@@ -10,6 +10,7 @@ import {
   createExampleInput,
 } from './types';
 import { validateTramadolDosageInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   assert.equal(educationalMaxMg('adult', 'chronic', false), 300);
@@ -60,6 +61,17 @@ import { validateTramadolDosageInput } from './validation';
   const v = validateTramadolDosageInput(createDefaultInput());
   assert.equal(v.isValid, true);
   assert.deepEqual(createEmptyInput(), createDefaultInput());
+}
+
+{
+  const r = calculateTramadolDosage({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(r.status, WORKED_EXAMPLE.outputs.status);
+  assert.equal(r.educationalMaxMg, WORKED_EXAMPLE.outputs.educationalMaxMg);
+  assert.equal(r.dailyMg, WORKED_EXAMPLE.outputs.dailyMg);
+  assert.equal(r.tablets, WORKED_EXAMPLE.outputs.tablets);
+  assert.equal(r.formattedDailyMg, WORKED_EXAMPLE.outputs.formattedDailyMg);
+  assert.equal(r.formattedTablets, WORKED_EXAMPLE.outputs.formattedTablets);
+  assert.equal(r.maxNote, WORKED_EXAMPLE.outputs.maxNote);
 }
 
 console.log('tramadol-dosage calculation.test.ts: ok');

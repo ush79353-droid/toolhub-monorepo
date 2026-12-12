@@ -17,6 +17,7 @@ import {
   evaluateSemesterGrade,
   resetSemesterCalculator,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // TEST 1 — empty input
 {
@@ -161,6 +162,19 @@ import {
   assert.ok(summary.includes('86.00'));
   assert.ok(summary.includes('Semester'));
   assert.ok(summary.includes('https://example.com/tools/semester-grade-calculator'));
+}
+
+{
+  const example = calculateWeightedSemesterGrade(
+    WORKED_EXAMPLE.inputs.q1,
+    WORKED_EXAMPLE.inputs.w1,
+    WORKED_EXAMPLE.inputs.q2,
+    WORKED_EXAMPLE.inputs.w2,
+    WORKED_EXAMPLE.inputs.finalExam,
+    WORKED_EXAMPLE.inputs.w3,
+  );
+  assert.ok(example != null);
+  assert.ok(Math.abs(example! - WORKED_EXAMPLE.outputs.semesterGrade) < 1e-6);
 }
 
 console.log('semester-grade calculation.test.ts: all tests passed');

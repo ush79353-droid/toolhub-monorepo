@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { validatePitchDiameterInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('pitch-diameter', () => {
   it('uses d2 = d - 3*sqrt(3)*P/8', () => {
@@ -118,3 +119,43 @@ describe('pitch-diameter', () => {
     );
   });
 });
+
+{
+  const example = calculatePitchDiameter(WORKED_EXAMPLE.inputs);
+  assert.ok(
+    Math.abs(
+      example.basicPitchDiameterMm - WORKED_EXAMPLE.outputs.basicPitchDiameterMm,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.threadHeightMm - WORKED_EXAMPLE.outputs.threadHeightMm) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.basicMinorDiameterMm - WORKED_EXAMPLE.outputs.basicMinorDiameterMm,
+    ) < 1e-6,
+  );
+  assert.ok(example.external);
+  assert.ok(
+    Math.abs(example.external!.maxMm - WORKED_EXAMPLE.outputs.externalMaxMm) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(example.external!.minMm - WORKED_EXAMPLE.outputs.externalMinMm) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.external!.deviationMm - WORKED_EXAMPLE.outputs.externalDeviationMm,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.external!.toleranceMm - WORKED_EXAMPLE.outputs.externalToleranceMm,
+    ) < 1e-6,
+  );
+  assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}
+
+console.log('pitch-diameter/calculation.test.ts: ok');

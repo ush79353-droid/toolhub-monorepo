@@ -5,10 +5,12 @@ import {
   calculateSandMassLb,
   calculateSandbagCount,
   calculateSandboxVolumeIn3,
+  generateSandboxResult,
   lengthToInches,
 } from './calculation';
 import { createEmptyInput, DEFAULT_DENSITY_LB_PER_IN3 } from './types';
 import { evaluateSandbox } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('sandbox-calculator', () => {
   it('round volume π r² h', () => {
@@ -96,3 +98,15 @@ describe('sandbox-calculator', () => {
     assert.equal(bad.result, null);
   });
 });
+
+const example = generateSandboxResult({ ...WORKED_EXAMPLE.inputs });
+assert.ok(Math.abs(example.depthInches - WORKED_EXAMPLE.outputs.depthInches) < 1e-6);
+assert.equal(example.depthDisplay, WORKED_EXAMPLE.outputs.depthDisplay);
+assert.ok(Math.abs(example.baseAreaIn2 - WORKED_EXAMPLE.outputs.baseAreaIn2) < 1e-6);
+assert.ok(Math.abs(example.volumeIn3 - WORKED_EXAMPLE.outputs.volumeIn3) < 1e-6);
+assert.equal(example.volumeDisplay, WORKED_EXAMPLE.outputs.volumeDisplay);
+assert.ok(Math.abs(example.sandMassLb - WORKED_EXAMPLE.outputs.sandMassLb) < 1e-6);
+assert.equal(example.sandMassDisplay, WORKED_EXAMPLE.outputs.sandMassDisplay);
+assert.equal(example.bagsNeeded, WORKED_EXAMPLE.outputs.bagsNeeded);
+
+console.log('sandbox calculation.test.ts: worked example locked');

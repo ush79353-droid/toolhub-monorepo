@@ -19,6 +19,7 @@ import {
   createEmptyInput,
 } from './types';
 import { evaluateReadingSpeed } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('reading-speed-calculator', () => {
   it('daily minutes conversion', () => {
@@ -121,4 +122,67 @@ describe('reading-speed-calculator', () => {
     });
     assert.ok(zeroBook.errors.averageBookLength);
   });
+
+  it('worked example matches engine', () => {
+    const example = calculateReadingSpeed(WORKED_EXAMPLE.inputs);
+    assert.ok(
+      Math.abs(
+        example.readingSpeedPerMinute -
+          WORKED_EXAMPLE.outputs.readingSpeedPerMinute,
+      ) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(
+        example.readingSpeedDisplay -
+          WORKED_EXAMPLE.outputs.readingSpeedDisplay,
+      ) < 1e-6,
+    );
+    assert.equal(
+      example.amountReadPerDay,
+      WORKED_EXAMPLE.outputs.amountReadPerDay,
+    );
+    assert.ok(
+      Math.abs(example.booksPerYear - WORKED_EXAMPLE.outputs.booksPerYear) <
+        1e-6,
+    );
+    assert.equal(
+      example.formattedReadingSpeed,
+      WORKED_EXAMPLE.outputs.formattedReadingSpeed,
+    );
+    assert.equal(
+      example.formattedBooksPerYear,
+      WORKED_EXAMPLE.outputs.formattedBooksPerYear,
+    );
+  });
 });
+
+{
+  const example = calculateReadingSpeed(WORKED_EXAMPLE.inputs);
+  assert.ok(
+    Math.abs(
+      example.readingSpeedPerMinute -
+        WORKED_EXAMPLE.outputs.readingSpeedPerMinute,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.readingSpeedDisplay - WORKED_EXAMPLE.outputs.readingSpeedDisplay,
+    ) < 1e-6,
+  );
+  assert.equal(
+    example.amountReadPerDay,
+    WORKED_EXAMPLE.outputs.amountReadPerDay,
+  );
+  assert.ok(
+    Math.abs(example.booksPerYear - WORKED_EXAMPLE.outputs.booksPerYear) <
+      1e-6,
+  );
+  assert.equal(
+    example.formattedReadingSpeed,
+    WORKED_EXAMPLE.outputs.formattedReadingSpeed,
+  );
+  assert.equal(
+    example.formattedBooksPerYear,
+    WORKED_EXAMPLE.outputs.formattedBooksPerYear,
+  );
+}

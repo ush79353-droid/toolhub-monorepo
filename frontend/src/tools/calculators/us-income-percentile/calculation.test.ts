@@ -18,6 +18,7 @@ import {
   hasIncomePercentileChanges,
 } from './types';
 import { validateUsIncomePercentileInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(condition: boolean, message: string): void {
   if (!condition) throw new Error(message);
@@ -123,5 +124,13 @@ const share = shareIncomePercentileText(household120!);
 assert(share.includes('2024') && share.includes('household'), 'share text');
 assert(hasIncomePercentileChanges({ incomeType: 'household', annualIncome: '1' }), 'dirty');
 assert(!hasIncomePercentileChanges(defaults), 'clean default');
+
+{
+  const worked = calculateIncomePercentile({ ...WORKED_EXAMPLE.inputs });
+  assert(worked?.rangeStatus === WORKED_EXAMPLE.outputs.rangeStatus, 'worked status');
+  assert(worked?.percentile === WORKED_EXAMPLE.outputs.percentile, 'worked percentile');
+  assert(worked?.percentageBelow === WORKED_EXAMPLE.outputs.percentageBelow, 'worked below');
+  assert(worked?.percentageAbove === WORKED_EXAMPLE.outputs.percentageAbove, 'worked above');
+}
 
 console.log('us-income-percentile calculation.test.ts: all asserts passed');

@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { evaluateUploadTime } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('mathematical fixtures', () => {
   it('40 MB / 2 MB/s → 20 s', () => {
@@ -92,5 +93,15 @@ describe('unit preserve + defaults', () => {
     });
     assert.deepEqual(a, b);
     assert.equal(a.timeSeconds, 1638.4);
+  });
+});
+
+describe('WORKED_EXAMPLE', () => {
+  it('matches verified literals', () => {
+    const worked = generateUploadTimeResult({ ...WORKED_EXAMPLE.inputs });
+    assert.equal(worked.timeSeconds, WORKED_EXAMPLE.outputs.timeSeconds);
+    assert.equal(worked.displayTime, WORKED_EXAMPLE.outputs.displayTime);
+    assert.equal(worked.displaySeconds, WORKED_EXAMPLE.outputs.displaySeconds);
+    assert.equal(worked.summaryText, WORKED_EXAMPLE.outputs.summaryText);
   });
 });

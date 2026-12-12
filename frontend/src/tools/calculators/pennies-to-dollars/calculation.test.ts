@@ -6,6 +6,7 @@ import {
   shareResultText,
 } from './calculation';
 import { parseDollarsInput, parsePenniesInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const cases: Array<[bigint, string]> = [
   [1n, '0.01'],
@@ -48,6 +49,17 @@ assert.ok(parseDollarsInput('1.234').error);
   assert.match(share, /Pennies: 250/);
   assert.match(share, /Dollars: \$2\.50/);
   assert.match(share, /250 ÷ 100 = 2\.50/);
+}
+
+{
+  assert.equal(
+    formatDollarsDisplay(WORKED_EXAMPLE.inputs.pennies),
+    WORKED_EXAMPLE.outputs.dollarsDisplay,
+  );
+  assert.equal(
+    formatDollarsCurrency(WORKED_EXAMPLE.inputs.pennies),
+    WORKED_EXAMPLE.outputs.dollarsCurrency,
+  );
 }
 
 console.log('pennies-to-dollars calculation.test.ts: ok');

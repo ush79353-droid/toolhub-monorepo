@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
 import { validateStrokeVolumeInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -77,6 +78,39 @@ assert(approx(weightToKg(176.369809747901, 'lb'), 80, 1e-6), 'lb → kg');
   );
   assert(approx(ml.strokeVolumeMl!, liters.strokeVolumeMl!), 'SV unit display-only');
   assert(liters.formattedSv === '0.05', `SV in L got ${liters.formattedSv}`);
+}
+
+{
+  const example = calculateStrokeVolume(createExampleInput(), {
+    coLMin: WORKED_EXAMPLE.inputs.coLMin,
+    hrBpm: WORKED_EXAMPLE.inputs.hrBpm,
+    heightCm: WORKED_EXAMPLE.inputs.heightCm,
+    weightKg: WORKED_EXAMPLE.inputs.weightKg,
+  });
+  assert(
+    example.strokeVolumeMl != null &&
+      Math.abs(example.strokeVolumeMl - WORKED_EXAMPLE.outputs.strokeVolumeMl) < 1e-6,
+    'worked example SV'
+  );
+  assert(
+    example.bsaM2 != null &&
+      Math.abs(example.bsaM2 - WORKED_EXAMPLE.outputs.bsaM2) < 1e-6,
+    'worked example BSA'
+  );
+  assert(
+    example.cardiacIndex != null &&
+      Math.abs(example.cardiacIndex - WORKED_EXAMPLE.outputs.cardiacIndex) < 1e-6,
+    'worked example CI'
+  );
+  assert(
+    example.strokeVolumeIndex != null &&
+      Math.abs(example.strokeVolumeIndex - WORKED_EXAMPLE.outputs.strokeVolumeIndex) < 1e-6,
+    'worked example SVI'
+  );
+  assert(example.formattedSv === WORKED_EXAMPLE.outputs.formattedSv, 'worked example formattedSv');
+  assert(example.formattedBsa === WORKED_EXAMPLE.outputs.formattedBsa, 'worked example formattedBsa');
+  assert(example.formattedCi === WORKED_EXAMPLE.outputs.formattedCi, 'worked example formattedCi');
+  assert(example.formattedSvi === WORKED_EXAMPLE.outputs.formattedSvi, 'worked example formattedSvi');
 }
 
 console.log('stroke-volume calculation.test.ts: ok');

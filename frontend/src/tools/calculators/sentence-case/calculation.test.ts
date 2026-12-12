@@ -4,10 +4,12 @@ import {
   capitalizeEverySentence,
   capitalizeFirstLetterOnly,
   convertToSentenceCase,
+  generateSentenceCaseResult,
   isAbbreviationPeriod,
 } from './calculation';
 import { evaluateSentenceCase } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('sentence case converter', () => {
   it('TEST 1 — basic sentence case', () => {
@@ -112,4 +114,22 @@ describe('sentence case converter', () => {
       "He's working on monday"
     );
   });
+
+  it('worked example locked to engine', () => {
+    const example = generateSentenceCaseResult(
+      WORKED_EXAMPLE.inputs.text,
+      WORKED_EXAMPLE.inputs.capitalizeEverySentenceMode,
+    );
+    assert.equal(example.output, WORKED_EXAMPLE.outputs.output);
+    assert.equal(example.modeLabel, WORKED_EXAMPLE.outputs.modeLabel);
+  });
 });
+
+{
+  const example = generateSentenceCaseResult(
+    WORKED_EXAMPLE.inputs.text,
+    WORKED_EXAMPLE.inputs.capitalizeEverySentenceMode,
+  );
+  assert.equal(example.output, WORKED_EXAMPLE.outputs.output);
+  assert.equal(example.modeLabel, WORKED_EXAMPLE.outputs.modeLabel);
+}

@@ -4,6 +4,7 @@ import {
   calculateStairCarpet,
   exposedNosingPerimeterCm,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('stair-carpet', () => {
   it('matches Omni rounded-nosing 4-step example ≈ 273.57 cm length', () => {
@@ -49,5 +50,16 @@ describe('stair-carpet', () => {
     });
     assert.equal(r.carpetLengthCm, 110);
     assert.equal(r.carpetAreaM2, 1.1);
+  });
+
+  it('locks WORKED_EXAMPLE to calculateStairCarpet', () => {
+    const r = calculateStairCarpet(WORKED_EXAMPLE.inputs);
+    assert.ok(Math.abs(r.carpetLengthCm - WORKED_EXAMPLE.outputs.carpetLengthCm) < 1e-6);
+    assert.equal(r.carpetWidthCm, WORKED_EXAMPLE.outputs.carpetWidthCm);
+    assert.ok(Math.abs(r.carpetAreaM2 - WORKED_EXAMPLE.outputs.carpetAreaM2) < 1e-6);
+    assert.equal(r.totalCost, WORKED_EXAMPLE.outputs.totalCost);
+    assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+    assert.equal(r.sourceNote, WORKED_EXAMPLE.outputs.sourceNote);
+    assert.equal(r.disclaimer, WORKED_EXAMPLE.outputs.disclaimer);
   });
 });

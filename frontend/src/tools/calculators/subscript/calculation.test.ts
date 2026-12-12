@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import {
   convertToSubscript,
   convertToSuperscript,
+  generateSubscriptResult,
 } from './calculation';
 import {
   SUBSCRIPT_DIGITS,
@@ -11,6 +12,7 @@ import {
 } from './mappings';
 import { evaluateSubscript } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('subscript generator', () => {
   it('TEST 1 — H2O', () => {
@@ -80,5 +82,14 @@ describe('subscript generator', () => {
     for (const row of SUPERSCRIPT_DIGITS) {
       assert.equal(convertToSuperscript(row.regular), row.mapped);
     }
+  });
+
+  it('worked example', () => {
+    const r = generateSubscriptResult(
+      WORKED_EXAMPLE.inputs.subscriptText,
+      WORKED_EXAMPLE.inputs.superscriptText
+    );
+    assert.equal(r.subscript, WORKED_EXAMPLE.outputs.subscript);
+    assert.equal(r.superscript, WORKED_EXAMPLE.outputs.superscript);
   });
 });

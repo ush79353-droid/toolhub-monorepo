@@ -18,6 +18,7 @@ import {
   type VitaminInput,
 } from './types';
 import { validateVitaminInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(`FAIL: ${msg}`);
@@ -252,6 +253,32 @@ assert(formatAmount(1.7) === '1.7', 'format 1.7');
 {
   const ok = validateVitaminInput(vitAMale(25));
   assert(ok.result?.recommendationAmount === 900, 'valid A male 25');
+}
+
+{
+  const r = calculateVitamin(WORKED_EXAMPLE.inputs);
+  assert(
+    r.recommendationAmount === WORKED_EXAMPLE.outputs.recommendationAmount,
+    'worked recommendationAmount',
+  );
+  assert(
+    r.recommendationDisplay === WORKED_EXAMPLE.outputs.recommendationDisplay,
+    'worked recommendationDisplay',
+  );
+  assert(r.ulAmount === WORKED_EXAMPLE.outputs.ulAmount, 'worked ulAmount');
+  assert(r.ulDisplay === WORKED_EXAMPLE.outputs.ulDisplay, 'worked ulDisplay');
+  assert(
+    r.populationLabel === WORKED_EXAMPLE.outputs.populationLabel,
+    'worked populationLabel',
+  );
+  assert(
+    r.recommendationKind === WORKED_EXAMPLE.outputs.recommendationKind,
+    'worked recommendationKind',
+  );
+  assert(
+    r.statusHeadline === WORKED_EXAMPLE.outputs.statusHeadline,
+    'worked statusHeadline',
+  );
 }
 
 console.log('vitamin calculation.test.ts: ok');

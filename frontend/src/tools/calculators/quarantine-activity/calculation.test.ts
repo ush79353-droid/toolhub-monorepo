@@ -2,6 +2,7 @@
  * Quarantine Activity Calculator — assert-based engine check.
  * Run: npx tsx src/tools/calculators/quarantine-activity/calculation.test.ts
  */
+import assert from 'node:assert/strict';
 import {
   calculateQuarantineActivity,
   caloriesFromMet,
@@ -12,10 +13,7 @@ import {
 import { validateQuarantineActivityInput } from './validation';
 import { createDefaultInput, emptySlot } from './types';
 import { activityById } from './activities';
-
-function assert(cond: unknown, msg: string): asserts cond {
-  if (!cond) throw new Error(msg);
-}
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Omni PAL map: home office + basic + light = 1+1+1 → 1.5
 assert(palFromLevels(1, 1, 1) === 1.5, 'default PAL 1.5');
@@ -106,6 +104,30 @@ assert(timeToMinutes(30, 'min') === 30, 'min');
   });
   assert(v.errors.ageYearsText, 'age too young');
   assert(v.result == null, 'errors block result');
+}
+
+{
+  const input = {
+    ...createDefaultInput(),
+    sex: WORKED_EXAMPLE.inputs.sex,
+    ageYearsText: WORKED_EXAMPLE.inputs.ageYearsText,
+    heightText: WORKED_EXAMPLE.inputs.heightText,
+    heightUnit: WORKED_EXAMPLE.inputs.heightUnit,
+    weightText: WORKED_EXAMPLE.inputs.weightText,
+    weightUnit: WORKED_EXAMPLE.inputs.weightUnit,
+    work: WORKED_EXAMPLE.inputs.work,
+    home: WORKED_EXAMPLE.inputs.home,
+    exercise: WORKED_EXAMPLE.inputs.exercise,
+  };
+  const r = calculateQuarantineActivity(input);
+  assert.equal(r.palDisplay, WORKED_EXAMPLE.outputs.palDisplay);
+  assert.equal(r.maintenanceDisplay, WORKED_EXAMPLE.outputs.maintenanceDisplay);
+  assert.ok(Math.abs(r.pal! - WORKED_EXAMPLE.outputs.pal) < 1e-6);
+  assert.ok(
+    Math.abs(
+      r.maintenanceKcalPerDay! - WORKED_EXAMPLE.outputs.maintenanceKcalPerDay,
+    ) < 1e-6,
+  );
 }
 
 console.log('quarantine-activity calculation.test.ts: ok');

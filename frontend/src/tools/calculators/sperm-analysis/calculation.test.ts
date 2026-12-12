@@ -3,6 +3,7 @@
  * Run: npx tsx src/tools/calculators/sperm-analysis/calculation.test.ts
  */
 
+import assert from 'node:assert/strict';
 import {
   computeSpermCounts,
   concentrationToMlnPerMl,
@@ -11,13 +12,10 @@ import {
 } from './calculation';
 import { validateSpermAnalysisInput } from './validation';
 import { createDefaultInput } from './types';
-
-function assert(cond: boolean, msg: string) {
-  if (!cond) throw new Error(msg);
-}
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(a: number, b: number, eps = 1e-9) {
-  assert(Math.abs(a - b) <= eps, `expected ${b}, got ${a}`);
+  assert.ok(Math.abs(a - b) <= eps, `expected ${b}, got ${a}`);
 }
 
 // Prompt fixture: 3 mL × 20 million/mL = 60 million
@@ -30,7 +28,7 @@ function approx(a: number, b: number, eps = 1e-9) {
     null,
   );
   approx(totalSpermMillion, 60);
-  assert(functionalSpermMillion === null, 'functional needs percentages');
+  assert.equal(functionalSpermMillion, null);
 }
 
 // Product functional estimate (Omni-style independence assumption)
@@ -43,7 +41,7 @@ function approx(a: number, b: number, eps = 1e-9) {
     4,
   );
   approx(totalSpermMillion, 150);
-  assert(functionalSpermMillion !== null, 'functional expected');
+  assert.ok(functionalSpermMillion !== null, 'functional expected');
   approx(functionalSpermMillion!, 2.52);
 }
 
@@ -69,7 +67,7 @@ function approx(a: number, b: number, eps = 1e-9) {
     concentrationText: '20',
     morphologyText: '101',
   });
-  assert(Boolean(bad.errors.morphologyText), 'morphology >100 rejected');
+  assert.ok(Boolean(bad.errors.morphologyText), 'morphology >100 rejected');
 }
 
 // Missing optional percentages → total only
@@ -80,9 +78,24 @@ function approx(a: number, b: number, eps = 1e-9) {
     concentrationText: '20',
     motilityText: '50',
   });
-  assert(v.result !== null, 'result expected');
+  assert.ok(v.result !== null, 'result expected');
   approx(v.result!.totalSpermMillion!, 60);
-  assert(v.result!.functionalSpermMillion === null, 'partial % → no functional');
+  assert.equal(v.result!.functionalSpermMillion, null);
+}
+
+{
+  const example = computeSpermCounts(
+    WORKED_EXAMPLE.inputs.volumeMl,
+    WORKED_EXAMPLE.inputs.concentrationMlnPerMl,
+    WORKED_EXAMPLE.inputs.motilityPct,
+    WORKED_EXAMPLE.inputs.vitalityPct,
+    WORKED_EXAMPLE.inputs.morphologyPct,
+  );
+  assert.equal(example.totalSpermMillion, WORKED_EXAMPLE.outputs.totalSpermMillion);
+  assert.ok(example.functionalSpermMillion !== null);
+  assert.ok(
+    Math.abs(example.functionalSpermMillion! - WORKED_EXAMPLE.outputs.functionalSpermMillion) < 1e-6,
+  );
 }
 
 console.log('sperm-analysis calculation.test.ts: ok');

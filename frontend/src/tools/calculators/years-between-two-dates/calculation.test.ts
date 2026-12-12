@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { AVERAGE_GREGORIAN_YEAR_DAYS, createEmptyInput } from './types';
 import { evaluateYearsBetweenTwoDates } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('years-between-two-dates-calculator', () => {
   it('reference: Jul 1 2022 → Jan 1 2025 = 915 days ≈ 2.5051 yrs', () => {
@@ -141,5 +142,28 @@ describe('years-between-two-dates-calculator', () => {
 
   it('AVERAGE_GREGORIAN_YEAR_DAYS is 365.25', () => {
     assert.equal(AVERAGE_GREGORIAN_YEAR_DAYS, 365.25);
+  });
+
+  it('locks WORKED_EXAMPLE to the engine', () => {
+    const example = calculateYearsBetweenTwoDates(
+      WORKED_EXAMPLE.inputs.fromDateIso,
+      WORKED_EXAMPLE.inputs.toDateIso,
+      WORKED_EXAMPLE.inputs.includeEndDate,
+    );
+    assert.equal(example.totalDays, WORKED_EXAMPLE.outputs.totalDays);
+    assert.ok(
+      Math.abs(example.decimalYears - WORKED_EXAMPLE.outputs.decimalYears) <
+        1e-6,
+    );
+    assert.equal(
+      formatDecimalYears(example.decimalYears),
+      WORKED_EXAMPLE.outputs.decimalYearsDisplay,
+    );
+    assert.equal(example.completedYears, WORKED_EXAMPLE.outputs.completedYears);
+    assert.equal(
+      example.completedMonths,
+      WORKED_EXAMPLE.outputs.completedMonths,
+    );
+    assert.equal(example.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
   });
 });

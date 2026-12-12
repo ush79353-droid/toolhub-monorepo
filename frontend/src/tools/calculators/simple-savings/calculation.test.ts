@@ -5,6 +5,7 @@ import {
   nominalToApy,
   simulateSavings,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // APY ↔ nominal
 {
@@ -138,6 +139,46 @@ import {
     }),
     null
   );
+}
+
+{
+  const example = calculateSimpleSavings({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.ok(
+    Math.abs(example!.apyPercent - WORKED_EXAMPLE.outputs.apyPercent) < 1e-6
+  );
+  assert.ok(
+    Math.abs(
+      example!.nominalRatePercent - WORKED_EXAMPLE.outputs.nominalRatePercent
+    ) < 1e-6
+  );
+  assert.ok(
+    Math.abs(example!.finalBalance - WORKED_EXAMPLE.outputs.finalBalance) <
+      1e-6
+  );
+  assert.ok(
+    Math.abs(
+      example!.totalAdditionalDeposits -
+        WORKED_EXAMPLE.outputs.totalAdditionalDeposits
+    ) < 1e-6
+  );
+  assert.ok(
+    Math.abs(example!.totalPrincipal - WORKED_EXAMPLE.outputs.totalPrincipal) <
+      1e-6
+  );
+  assert.ok(
+    Math.abs(example!.totalInterest - WORKED_EXAMPLE.outputs.totalInterest) <
+      1e-6
+  );
+  assert.equal(
+    example!.realFinalBalance,
+    WORKED_EXAMPLE.outputs.realFinalBalance
+  );
+  assert.equal(
+    example!.inflationPercent,
+    WORKED_EXAMPLE.outputs.inflationPercent
+  );
+  assert.equal(example!.years, WORKED_EXAMPLE.outputs.years);
 }
 
 console.log('simple-savings calculation.test.ts: all assertions passed');

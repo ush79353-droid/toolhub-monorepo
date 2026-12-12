@@ -9,6 +9,7 @@ import {
   createGdpExampleInput,
   type VelocityOfMoneyInput,
 } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(overrides: Partial<VelocityOfMoneyInput> = {}): VelocityOfMoneyInput {
   return { ...createExampleInput(), ...overrides };
@@ -160,6 +161,32 @@ describe('calculateVelocityOfMoney', () => {
     assert.equal(
       calculateVelocityOfMoney(base({ moneySupply: '0' })),
       null
+    );
+  });
+
+  it('WORKED_EXAMPLE locked to engine', () => {
+    const example = calculateVelocityOfMoney({
+      ...createExampleInput(),
+      ...WORKED_EXAMPLE.inputs,
+    });
+    assert.ok(example);
+    assert.equal(example.velocity, WORKED_EXAMPLE.outputs.velocity);
+    assert.equal(
+      example.moneySupplyBase,
+      WORKED_EXAMPLE.outputs.moneySupplyBase,
+    );
+    assert.equal(example.numeratorBase, WORKED_EXAMPLE.outputs.numeratorBase);
+    assert.equal(
+      example.formattedVelocity,
+      WORKED_EXAMPLE.outputs.formattedVelocity,
+    );
+    assert.equal(
+      example.formattedMoneySupply,
+      WORKED_EXAMPLE.outputs.formattedMoneySupply,
+    );
+    assert.equal(
+      example.formattedNumerator,
+      WORKED_EXAMPLE.outputs.formattedNumerator,
     );
   });
 });

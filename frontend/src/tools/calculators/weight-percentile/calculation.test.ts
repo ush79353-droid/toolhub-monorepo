@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
 import { validateWeightPercentileInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -83,5 +84,30 @@ assert(
   nearly(kg.result!.percentile, lb.result!.percentile, 0.05),
   'kg/lb parity',
 );
+
+{
+  const worked = calculateWeightPercentile({ ...WORKED_EXAMPLE.inputs });
+  assert(nearly(worked.zScore, WORKED_EXAMPLE.outputs.zScore), 'worked z');
+  assert(
+    nearly(worked.percentile, WORKED_EXAMPLE.outputs.percentile),
+    'worked pct',
+  );
+  assert(
+    nearly(worked.medianWeightKg, WORKED_EXAMPLE.outputs.medianWeightKg),
+    'worked median',
+  );
+  assert(
+    worked.formattedWeightKg === WORKED_EXAMPLE.outputs.formattedWeightKg,
+    'fmt kg',
+  );
+  assert(
+    worked.formattedZScore === WORKED_EXAMPLE.outputs.formattedZScore,
+    'fmt z',
+  );
+  assert(
+    worked.formattedPercentile === WORKED_EXAMPLE.outputs.formattedPercentile,
+    'fmt pct',
+  );
+}
 
 console.log('weight-percentile calculation.test.ts: ok');

@@ -10,6 +10,7 @@ import {
   syncSourceDraft,
 } from './calculation';
 import { createDefaultInput, SOURCE_OPTIONS } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 import { validateVitaminA } from './validation';
 
 function assertClose(actual: number, expected: number, eps = 1e-10): void {
@@ -136,6 +137,27 @@ function assertClose(actual: number, expected: number, eps = 1e-10): void {
   const ok = validateVitaminA(createDefaultInput());
   assert.equal(ok.isValid, true);
   assert.ok(ok.result);
+}
+
+{
+  const input = {
+    ...createDefaultInput(),
+    sex: WORKED_EXAMPLE.inputs.sex,
+    ageBand: WORKED_EXAMPLE.inputs.ageBand,
+    sources: {
+      ...createDefaultInput().sources,
+      retinol: WORKED_EXAMPLE.inputs.retinol,
+    },
+  };
+  const r = calculateVitaminA(input);
+  assert.equal(r.rdaMcgRae, WORKED_EXAMPLE.outputs.rdaMcgRae);
+  assert.equal(r.rdaKind, WORKED_EXAMPLE.outputs.rdaKind);
+  assert.equal(r.totalRaeMcg, WORKED_EXAMPLE.outputs.totalRaeMcg);
+  assert.ok(
+    r.vsRdaPercent != null &&
+      Math.abs(r.vsRdaPercent - WORKED_EXAMPLE.outputs.vsRdaPercent) < 1e-6,
+  );
+  assert.equal(r.statusHeadline, WORKED_EXAMPLE.outputs.statusHeadline);
 }
 
 console.log('vitamin-a calculation.test.ts: ok');

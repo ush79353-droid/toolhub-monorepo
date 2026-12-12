@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { validatePeriodInput } from './validation';
 import { createExampleInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -75,6 +76,23 @@ assert(cycleStartIso('2026-12-20', 28, 1) === '2027-01-17', 'year boundary');
     'summary header',
   );
   assert(formatResultSummary('Period Calculator', input, null) === '', 'null result');
+}
+
+{
+  const example = calculatePeriodForecast(
+    WORKED_EXAMPLE.inputs.lastPeriodIso,
+    WORKED_EXAMPLE.inputs.cycleDays,
+    WORKED_EXAMPLE.inputs.periodDays,
+  );
+  assert(example.nextPeriods[0]!.startIso === WORKED_EXAMPLE.outputs.nextPeriodStartIso, 'WE next start');
+  assert(example.nextPeriods[0]!.endIso === WORKED_EXAMPLE.outputs.nextPeriodEndIso, 'WE next end');
+  assert(example.primaryOvulationIso === WORKED_EXAMPLE.outputs.primaryOvulationIso, 'WE ov');
+  assert(example.primaryFertileStartIso === WORKED_EXAMPLE.outputs.primaryFertileStartIso, 'WE fert start');
+  assert(example.primaryFertileEndIso === WORKED_EXAMPLE.outputs.primaryFertileEndIso, 'WE fert end');
+  assert(
+    example.formattedPrimaryOvulation === WORKED_EXAMPLE.outputs.formattedPrimaryOvulation,
+    'WE formatted ov',
+  );
 }
 
 console.log('period calculation.test.ts: ok');

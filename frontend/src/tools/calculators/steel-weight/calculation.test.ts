@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateSteelWeight } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('steel-weight', () => {
   it('Omni FAQ: 12 mm × 12 m at 7850 → ~10.654 kg', () => {
@@ -26,3 +27,15 @@ describe('steel-weight', () => {
     assert.ok(Math.abs(r.totalWeightKg - 54.308) < 0.05);
   });
 });
+
+{
+  const example = calculateSteelWeight({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.densityKgM3, WORKED_EXAMPLE.outputs.densityKgM3);
+  assert.ok(Math.abs(example.areaMm2 - WORKED_EXAMPLE.outputs.areaMm2) < 1e-6);
+  assert.ok(Math.abs(example.volumeMm3 - WORKED_EXAMPLE.outputs.volumeMm3) < 1e-6);
+  assert.ok(Math.abs(example.weightPerPieceKg - WORKED_EXAMPLE.outputs.weightPerPieceKg) < 1e-6);
+  assert.ok(Math.abs(example.totalWeightKg - WORKED_EXAMPLE.outputs.totalWeightKg) < 1e-6);
+  assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}
+
+console.log('calculation.test.ts: ok');

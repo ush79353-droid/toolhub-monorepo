@@ -11,6 +11,7 @@ import {
   setSymmetricDifference,
   setUnion,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('normalizeElement / parseSet', () => {
   it('normalizes 2 and 2.0 as the same element', () => {
@@ -145,5 +146,19 @@ describe('buildUnionIntersectionResult', () => {
     assert.ok(!('error' in built));
     if ('error' in built) return;
     assert.deepEqual(built.resultElements, ['4', '5', '6']);
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const built = buildUnionIntersectionResult(
+      WORKED_EXAMPLE.inputs.operation,
+      [WORKED_EXAMPLE.inputs.setA, WORKED_EXAMPLE.inputs.setB],
+      null,
+    );
+    assert.ok(!('error' in built));
+    if ('error' in built) return;
+    assert.equal(built.formattedResult, WORKED_EXAMPLE.outputs.formattedResult);
+    assert.equal(built.resultCardinality, WORKED_EXAMPLE.outputs.resultCardinality);
+    assert.deepEqual(built.intersectionAB, WORKED_EXAMPLE.outputs.intersectionAB);
+    assert.equal(built.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
   });
 });

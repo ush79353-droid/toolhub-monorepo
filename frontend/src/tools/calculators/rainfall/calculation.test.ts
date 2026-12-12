@@ -7,9 +7,11 @@ import {
   convertDepthToMeters,
   convertLengthToMeters,
   convertVolumeFromCubicMeters,
+  generateRainfallResult,
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateRainfall } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('rainfall-calculator', () => {
   it('1 mm over 1 m² = 1 L', () => {
@@ -87,3 +89,11 @@ describe('rainfall-calculator', () => {
     assert.ok(bad.errors.length);
   });
 });
+
+{
+  const example = generateRainfallResult({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(Math.abs(example.volumeM3 - WORKED_EXAMPLE.outputs.volumeM3) < 1e-6);
+  assert.equal(example.areaFormatted, WORKED_EXAMPLE.outputs.areaFormatted);
+  assert.equal(example.depthFormatted, WORKED_EXAMPLE.outputs.depthFormatted);
+  assert.equal(example.volumeFormatted, WORKED_EXAMPLE.outputs.volumeFormatted);
+}

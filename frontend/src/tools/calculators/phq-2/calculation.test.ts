@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { validatePhq2Input } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('PHQ-2 scoring', () => {
   it('sums both items 0–3 → total 0–6', () => {
@@ -86,3 +87,12 @@ describe('PHQ-2 scoring', () => {
     assert.ok(partial.errors.form);
   });
 });
+
+{
+  const example = calculatePhq2(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example.total, WORKED_EXAMPLE.outputs.total);
+  assert.equal(example.formattedTotal, WORKED_EXAMPLE.outputs.formattedTotal);
+  assert.equal(example.screenPositive, WORKED_EXAMPLE.outputs.screenPositive);
+  assert.equal(example.screenLabel, WORKED_EXAMPLE.outputs.screenLabel);
+}

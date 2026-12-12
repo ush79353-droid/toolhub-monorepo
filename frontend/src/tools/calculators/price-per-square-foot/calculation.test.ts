@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validatePricePerSqftInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Test 1: Basic PPSF
 assert.equal(calculatePricePerArea(500_000, 2_500), 200);
@@ -202,3 +203,11 @@ assert.equal(calculatePercentagePriceDifference(100, 0), null);
 }
 
 console.log('price-per-square-foot/calculation.test.ts: all assertions passed');
+
+{
+  const pricePerArea = calculatePricePerArea(
+    WORKED_EXAMPLE.inputs.price,
+    WORKED_EXAMPLE.inputs.area,
+  );
+  assert.equal(pricePerArea, WORKED_EXAMPLE.outputs.pricePerArea);
+}

@@ -6,6 +6,7 @@
 import assert from 'node:assert/strict';
 import {
   assessDoorway,
+  calculateSofaSize,
   calculateUsableSeatWidth,
   coveragePercent,
   estimateSeatingCapacity,
@@ -19,6 +20,7 @@ import {
 } from './calculation';
 import { validateSofaSizeInputs } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Test 1 — Seat width
 assert.equal(calculateUsableSeatWidth(220, 15, 15), 190);
@@ -127,5 +129,60 @@ assert.equal(20 - 2, 18);
 
 // Capacity floor
 assert.equal(estimateSeatingCapacity(190, 60), 3);
+
+{
+  const example = calculateSofaSize({
+    unit: WORKED_EXAMPLE.inputs.unit,
+    sofaType: WORKED_EXAMPLE.inputs.sofaType,
+    config: WORKED_EXAMPLE.inputs.config,
+    overallWidthM: WORKED_EXAMPLE.inputs.overallWidthM,
+    overallDepthM: WORKED_EXAMPLE.inputs.overallDepthM,
+    overallHeightM: WORKED_EXAMPLE.inputs.overallHeightM,
+    seatHeightM: WORKED_EXAMPLE.inputs.seatHeightM,
+    seatDepthM: WORKED_EXAMPLE.inputs.seatDepthM,
+    armLeftM: WORKED_EXAMPLE.inputs.armLeftM,
+    armRightM: WORKED_EXAMPLE.inputs.armRightM,
+    seats: WORKED_EXAMPLE.inputs.seats,
+    personWidthM: WORKED_EXAMPLE.inputs.personWidthM,
+    isLShape: WORKED_EXAMPLE.inputs.isLShape,
+    moduleAM: { w: 0, d: 0 },
+    moduleBM: { w: 0, d: 0 },
+    overlapM: { w: 0, d: 0 },
+    room: {
+      lengthM: WORKED_EXAMPLE.inputs.roomLengthM,
+      widthM: WORKED_EXAMPLE.inputs.roomWidthM,
+      heightM: WORKED_EXAMPLE.inputs.roomHeightM,
+      wallClearanceM: WORKED_EXAMPLE.inputs.wallClearanceM,
+      otherFurnitureM2: WORKED_EXAMPLE.inputs.otherFurnitureM2,
+    },
+    delivery: null,
+  });
+  const b = example.breakdown;
+  assert.ok(
+    Math.abs(b.usableSeatWidthM - WORKED_EXAMPLE.outputs.usableSeatWidthM) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(b.seatPerPersonM - WORKED_EXAMPLE.outputs.seatPerPersonM) < 1e-6,
+  );
+  assert.equal(b.estimatedSeats, WORKED_EXAMPLE.outputs.estimatedSeats);
+  assert.ok(
+    Math.abs(b.footprintM2 - WORKED_EXAMPLE.outputs.footprintM2) < 1e-6,
+  );
+  assert.equal(b.roomAreaM2, WORKED_EXAMPLE.outputs.roomAreaM2);
+  assert.ok(
+    Math.abs(
+      (b.coveragePercent ?? NaN) - WORKED_EXAMPLE.outputs.coveragePercent,
+    ) < 1e-6,
+  );
+  assert.ok(b.roomFit);
+  assert.equal(b.roomFit.best, WORKED_EXAMPLE.outputs.roomFitBest);
+  assert.ok(
+    Math.abs(b.roomFit.clearanceA - WORKED_EXAMPLE.outputs.clearanceA) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(b.roomFit.clearanceB - WORKED_EXAMPLE.outputs.clearanceB) < 1e-6,
+  );
+}
 
 console.log('sofa-size calculation.test.ts: ok');

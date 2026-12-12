@@ -6,6 +6,7 @@ import {
   calculateStandardPriceChangePercent,
   calculateStandardQuantityChangePercent,
   classifySupplyElasticity,
+  formatElasticity,
 } from './calculation';
 import {
   createDefaultInput,
@@ -13,6 +14,7 @@ import {
   createExampleInput,
 } from './types';
 import { validatePriceElasticityOfSupplyInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('pes math', () => {
   it('unit elastic standard', () => {
@@ -100,3 +102,33 @@ describe('validatePriceElasticityOfSupplyInput', () => {
     assert.equal(v.isValid, false);
   });
 });
+
+{
+  const pes = calculateStandardPES(
+    WORKED_EXAMPLE.inputs.price1,
+    WORKED_EXAMPLE.inputs.price2,
+    WORKED_EXAMPLE.inputs.quantity1,
+    WORKED_EXAMPLE.inputs.quantity2,
+  );
+  assert.ok(pes !== null);
+  assert.equal(pes, WORKED_EXAMPLE.outputs.pes);
+  assert.equal(formatElasticity(pes!), WORKED_EXAMPLE.outputs.display);
+  assert.equal(
+    classifySupplyElasticity(pes!),
+    WORKED_EXAMPLE.outputs.classification,
+  );
+  assert.equal(
+    calculateStandardPriceChangePercent(
+      WORKED_EXAMPLE.inputs.price1,
+      WORKED_EXAMPLE.inputs.price2,
+    ),
+    WORKED_EXAMPLE.outputs.percentPrice,
+  );
+  assert.equal(
+    calculateStandardQuantityChangePercent(
+      WORKED_EXAMPLE.inputs.quantity1,
+      WORKED_EXAMPLE.inputs.quantity2,
+    ),
+    WORKED_EXAMPLE.outputs.percentQuantity,
+  );
+}

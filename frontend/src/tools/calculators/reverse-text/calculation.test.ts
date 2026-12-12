@@ -17,6 +17,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateReverseText } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(reverseGraphemes('Calculator'), 'rotaluclaC');
 assert.equal(reverseGraphemes('Hello World'), 'dlroW olleH');
@@ -104,6 +105,11 @@ assert.equal(reverseGraphemes('café'), 'éfac');
     showPalindrome: true,
   });
   assert.equal(result!.palindrome, 'palindrome');
+}
+
+{
+  const worked = reverseGraphemes(WORKED_EXAMPLE.inputs.text);
+  assert.equal(worked, WORKED_EXAMPLE.outputs.reversed);
 }
 
 console.log('reverse-text calculation.test.ts: ok');

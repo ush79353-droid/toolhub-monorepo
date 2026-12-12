@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateProfit } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Example: 100/1 cost · 150/1 price · qty 10 · 10% discount
 {
@@ -81,6 +82,23 @@ import { calculateProfit } from './calculation';
     }),
     null
   );
+}
+
+{
+  const example = calculateProfit({
+    cost: WORKED_EXAMPLE.inputs.cost,
+    costPer: WORKED_EXAMPLE.inputs.costPer,
+    price: WORKED_EXAMPLE.inputs.price,
+    pricePer: WORKED_EXAMPLE.inputs.pricePer,
+    quantity: WORKED_EXAMPLE.inputs.quantity,
+    discountPercent: WORKED_EXAMPLE.inputs.discountPercent,
+  });
+  assert.ok(example);
+  assert.equal(example.unitCost, WORKED_EXAMPLE.outputs.unitCost);
+  assert.equal(example.unitPrice, WORKED_EXAMPLE.outputs.unitPrice);
+  assert.equal(example.totalCost, WORKED_EXAMPLE.outputs.totalCost);
+  assert.equal(example.revenue, WORKED_EXAMPLE.outputs.revenue);
+  assert.equal(example.totalProfit, WORKED_EXAMPLE.outputs.totalProfit);
 }
 
 console.log('profit calculation.test.ts: all assertions passed');

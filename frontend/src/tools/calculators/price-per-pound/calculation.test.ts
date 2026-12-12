@@ -17,6 +17,7 @@ import {
   LB_PER_OZ,
 } from './types';
 import { evaluatePricePerPound } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('price-per-pound-calculator', () => {
   it('price per pound fixtures', () => {
@@ -147,3 +148,33 @@ describe('price-per-pound-calculator', () => {
     );
   });
 });
+
+{
+  const a = calculateOption(
+    WORKED_EXAMPLE.inputs.optionA.weight,
+    WORKED_EXAMPLE.inputs.optionA.weightUnit,
+    WORKED_EXAMPLE.inputs.optionA.cost,
+    WORKED_EXAMPLE.inputs.optionA.currency,
+  );
+  const b = calculateOption(
+    WORKED_EXAMPLE.inputs.optionB.weight,
+    WORKED_EXAMPLE.inputs.optionB.weightUnit,
+    WORKED_EXAMPLE.inputs.optionB.cost,
+    WORKED_EXAMPLE.inputs.optionB.currency,
+  );
+  assert.ok(a && b);
+  assert.equal(a!.pricePerPound, WORKED_EXAMPLE.outputs.pricePerPoundA);
+  assert.equal(b!.pricePerPound, WORKED_EXAMPLE.outputs.pricePerPoundB);
+  const built = buildPricePerPoundResult(a!, b!);
+  assert.ok(!('error' in built));
+  if (!('error' in built)) {
+    assert.equal(built.cheaperOption, WORKED_EXAMPLE.outputs.cheaperOption);
+    assert.equal(built.savingsPerPound, WORKED_EXAMPLE.outputs.savingsPerPound);
+    assert.ok(built.savingsPercentage != null);
+    assert.ok(
+      Math.abs(
+        built.savingsPercentage! - WORKED_EXAMPLE.outputs.savingsPercentage,
+      ) < 1e-6,
+    );
+  }
+}

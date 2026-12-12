@@ -2,17 +2,22 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import {
+  calculateAnnualToothpasteConsumption,
   calculateDailyToothpasteConsumption,
+  calculateMonthlyToothpasteConsumption,
   calculateToothpasteCostPerBrushing,
   calculateToothpasteTubeDurability,
   calculateToothpasteTubesRequired,
   calculateToothpasteWastageSavings,
   calculateUsableToothpaste,
+  calculateWastedToothpaste,
+  calculateWeeklyToothpasteConsumption,
   convertToothpasteCapacityToMl,
   convertToothpastePortionToMl,
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateToothpaste } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('toothpaste', () => {
   it('capacity conversions', () => {
@@ -102,3 +107,45 @@ describe('toothpaste', () => {
     assert.ok(evaluateToothpaste(d).errors.wastagePercent);
   });
 });
+
+{
+  const i = WORKED_EXAMPLE.inputs;
+  const usable = calculateUsableToothpaste(i.capacityMl, i.wastagePercent);
+  const wasted = calculateWastedToothpaste(i.capacityMl, i.wastagePercent);
+  const daily = calculateDailyToothpasteConsumption(
+    i.portionMl,
+    i.brushesPerPerson,
+    i.people
+  );
+  const weekly = calculateWeeklyToothpasteConsumption(daily);
+  const monthly = calculateMonthlyToothpasteConsumption(daily);
+  const yearly = calculateAnnualToothpasteConsumption(daily);
+  const period = daily * i.periodDays;
+  const durability = calculateToothpasteTubeDurability(usable, daily)!;
+  assert.equal(usable, WORKED_EXAMPLE.outputs.usableCapacityMl);
+  assert.equal(wasted, WORKED_EXAMPLE.outputs.wastedCapacityMl);
+  assert.equal(daily, WORKED_EXAMPLE.outputs.dailyConsumptionMl);
+  assert.equal(weekly, WORKED_EXAMPLE.outputs.weeklyConsumptionMl);
+  assert.equal(monthly, WORKED_EXAMPLE.outputs.monthlyConsumptionMl);
+  assert.equal(yearly, WORKED_EXAMPLE.outputs.yearlyConsumptionMl);
+  assert.equal(period, WORKED_EXAMPLE.outputs.periodConsumptionMl);
+  assert.ok(Math.abs(durability - WORKED_EXAMPLE.outputs.tubeDurabilityDays) < 1e-6);
+  assert.ok(
+    Math.abs(durability / 7 - WORKED_EXAMPLE.outputs.tubeDurabilityWeeks) < 1e-6
+  );
+  assert.ok(
+    Math.abs(durability / 30 - WORKED_EXAMPLE.outputs.tubeDurabilityMonths) < 1e-6
+  );
+  assert.equal(
+    calculateToothpasteTubesRequired(period, usable),
+    WORKED_EXAMPLE.outputs.tubesRequiredPeriod
+  );
+  assert.equal(
+    calculateToothpasteTubesRequired(monthly, usable),
+    WORKED_EXAMPLE.outputs.monthlyTubesRequired
+  );
+  assert.equal(
+    calculateToothpasteTubesRequired(yearly, usable),
+    WORKED_EXAMPLE.outputs.yearlyTubesRequired
+  );
+}

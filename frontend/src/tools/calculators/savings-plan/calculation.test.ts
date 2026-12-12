@@ -8,6 +8,7 @@ import {
   startingDepositFromTarget,
   totalFromDepositSeries,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(condition: boolean, message: string): void {
   if (!condition) throw new Error(message);
@@ -106,5 +107,44 @@ assert(
   approxEqual(totalFromDepositSeries(3, 100, -10), 300 - 30),
   'decreasing series 100+90+80 = 270'
 );
+
+{
+  const actual = computeSavingsPlan(WORKED_EXAMPLE.inputs);
+  assert(actual.ok, 'worked example should succeed');
+  if (actual.ok) {
+    assert(actual.mode === WORKED_EXAMPLE.outputs.mode, 'worked mode');
+    assert(actual.frequency === WORKED_EXAMPLE.outputs.frequency, 'worked frequency');
+    assert(actual.periods === WORKED_EXAMPLE.outputs.periods, 'worked periods');
+    assert(
+      Math.abs(actual.startingDeposit - WORKED_EXAMPLE.outputs.startingDeposit) < 1e-6,
+      'worked startingDeposit'
+    );
+    assert(
+      Math.abs(actual.increasePerPeriod - WORKED_EXAMPLE.outputs.increasePerPeriod) < 1e-6,
+      'worked increasePerPeriod'
+    );
+    assert(
+      Math.abs(actual.finalBalance - WORKED_EXAMPLE.outputs.finalBalance) < 1e-6,
+      'worked finalBalance'
+    );
+    assert(
+      Math.abs(actual.totalDeposited - WORKED_EXAMPLE.outputs.totalDeposited) < 1e-6,
+      'worked totalDeposited'
+    );
+    assert(actual.currency === WORKED_EXAMPLE.outputs.currency, 'worked currency');
+    assert(
+      actual.periodUnitSingular === WORKED_EXAMPLE.outputs.periodUnitSingular,
+      'worked periodUnitSingular'
+    );
+    assert(
+      actual.periodUnitPlural === WORKED_EXAMPLE.outputs.periodUnitPlural,
+      'worked periodUnitPlural'
+    );
+    assert(
+      actual.balancesLabel === WORKED_EXAMPLE.outputs.balancesLabel,
+      'worked balancesLabel'
+    );
+  }
+}
 
 console.log('savings-plan calculation.test.ts: all asserts passed');

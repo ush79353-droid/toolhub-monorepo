@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { validateWheelHorsepowerInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, tol = 1e-6) {
   assert.ok(
@@ -107,5 +108,29 @@ describe('Wheel Horsepower Calculator engine', () => {
       engineHorsepower: '',
     });
     assert.equal(v.result, null);
+  });
+
+  it('locks WORKED_EXAMPLE to computeWheelHorsepower', () => {
+    const r = computeWheelHorsepower({
+      ...WORKED_EXAMPLE.inputs,
+      wheelPower: null,
+      overallEfficiencyPercent: WORKED_EXAMPLE.inputs.overallEfficiencyPercent,
+      gearboxPercent: null,
+      propellerPercent: null,
+      differentialPercent: null,
+      driveshaftPercent: null,
+    });
+    assert.equal(r.engineHorsepowerHp, WORKED_EXAMPLE.outputs.engineHorsepowerHp);
+    assert.equal(r.wheelHorsepowerHp, WORKED_EXAMPLE.outputs.wheelHorsepowerHp);
+    assert.equal(
+      r.overallEfficiencyPercent,
+      WORKED_EXAMPLE.outputs.overallEfficiencyPercent,
+    );
+    assert.equal(
+      r.drivetrainLossHorsepower,
+      WORKED_EXAMPLE.outputs.drivetrainLossHorsepower,
+    );
+    assert.equal(r.engineDisplay, WORKED_EXAMPLE.outputs.engineDisplay);
+    assert.equal(r.wheelDisplay, WORKED_EXAMPLE.outputs.wheelDisplay);
   });
 });

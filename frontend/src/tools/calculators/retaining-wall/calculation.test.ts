@@ -4,6 +4,7 @@ import {
   GRAVEL_DENSITY_KG_M3,
   calculateRetainingWall,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('retaining-wall', () => {
   it('matches Omni no-cap 3 m × 9 m with 25×38 cm blocks', () => {
@@ -52,3 +53,29 @@ describe('retaining-wall', () => {
 function round2(n: number): number {
   return Math.round(n * 100) / 100;
 }
+
+{
+  const example = calculateRetainingWall({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.rows, WORKED_EXAMPLE.outputs.rows);
+  assert.equal(example.columns, WORKED_EXAMPLE.outputs.columns);
+  assert.equal(example.wallBlocks, WORKED_EXAMPLE.outputs.wallBlocks);
+  assert.equal(example.capBlocks, WORKED_EXAMPLE.outputs.capBlocks);
+  assert.ok(
+    Math.abs(example.backfillVolumeM3 - WORKED_EXAMPLE.outputs.backfillVolumeM3) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.backfillWeightKg - WORKED_EXAMPLE.outputs.backfillWeightKg,
+    ) < 1e-6,
+  );
+  assert.equal(
+    example.wallBlocksCostPkr,
+    WORKED_EXAMPLE.outputs.wallBlocksCostPkr,
+  );
+  assert.equal(example.capBlocksCostPkr, WORKED_EXAMPLE.outputs.capBlocksCostPkr);
+  assert.equal(example.gravelCostPkr, WORKED_EXAMPLE.outputs.gravelCostPkr);
+  assert.equal(example.totalCostPkr, WORKED_EXAMPLE.outputs.totalCostPkr);
+}
+
+console.log('retaining-wall calculation.test.ts: ok');

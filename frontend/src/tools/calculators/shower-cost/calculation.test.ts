@@ -4,6 +4,7 @@ import {
   calculateCostPerShower,
   calculateDailyHouseholdWater,
   calculatePurchasedEnergyKwh,
+  calculateShowerCost,
   calculateThermalEnergyKwh,
   calculateWaterPerShower,
   calculateWaterSavings,
@@ -14,6 +15,7 @@ import {
 } from './calculation';
 import { createEmptyInput, EXAMPLE_PATCH, LITERS_PER_US_GAL } from './types';
 import { evaluateShowerCost } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('shower-cost', () => {
   it('8 L/min × 10 min = 80 L', () => {
@@ -118,5 +120,42 @@ describe('shower-cost', () => {
     assert.ok(result);
     assert.ok((result.waterSavedPerShowerLiters ?? 0) > 0);
     assert.equal(result.alternativeUsesMore, false);
+  });
+
+  it('worked example matches engine', () => {
+    const example = calculateShowerCost({ ...WORKED_EXAMPLE.inputs });
+    assert.equal(
+      example.waterPerShowerLiters,
+      WORKED_EXAMPLE.outputs.waterPerShowerLiters
+    );
+    assert.equal(
+      example.dailyWaterLiters,
+      WORKED_EXAMPLE.outputs.dailyWaterLiters
+    );
+    assert.ok(
+      Math.abs(
+        example.annualWaterLiters - WORKED_EXAMPLE.outputs.annualWaterLiters
+      ) < 1e-6
+    );
+    assert.ok(
+      Math.abs(
+        example.heatingEnergyKWh - WORKED_EXAMPLE.outputs.heatingEnergyKWh
+      ) < 1e-6
+    );
+    assert.ok(
+      Math.abs(
+        example.totalCostPerShower - WORKED_EXAMPLE.outputs.totalCostPerShower
+      ) < 1e-6
+    );
+    assert.ok(
+      Math.abs(
+        example.dailyHouseholdCost - WORKED_EXAMPLE.outputs.dailyHouseholdCost
+      ) < 1e-6
+    );
+    assert.ok(
+      Math.abs(
+        example.annualHouseholdCost - WORKED_EXAMPLE.outputs.annualHouseholdCost
+      ) < 1e-6
+    );
   });
 });

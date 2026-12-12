@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateWallSquareFootage } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('wall-square-footage', () => {
   it('4×5 m rectangle × 2.5 m height, no openings → 45 m²', () => {
@@ -30,5 +31,14 @@ describe('wall-square-footage', () => {
     });
     // P=16; gross=40; openings=1.95+2.22=4.17; net=35.83
     assert.ok(Math.abs(r.wallFootageM2 - 35.83) < 1e-6);
+  });
+
+  it('locks WORKED_EXAMPLE to calculation.ts', () => {
+    const worked = calculateWallSquareFootage({ ...WORKED_EXAMPLE.inputs });
+    assert.equal(worked.perimeterM, WORKED_EXAMPLE.outputs.perimeterM);
+    assert.equal(worked.grossAreaM2, WORKED_EXAMPLE.outputs.grossAreaM2);
+    assert.equal(worked.openingsAreaM2, WORKED_EXAMPLE.outputs.openingsAreaM2);
+    assert.equal(worked.wallFootageM2, WORKED_EXAMPLE.outputs.wallFootageM2);
+    assert.equal(worked.interpretation, WORKED_EXAMPLE.outputs.interpretation);
   });
 });

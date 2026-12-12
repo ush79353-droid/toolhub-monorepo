@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateProteinInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -181,6 +182,30 @@ assert(ACSM_SPORT_BANDS.athletic.maxGPerKg === 2.0, 'athletic max');
     caloriesText: '0',
   });
   assert(v.errors.caloriesText != null, 'calories must be positive');
+}
+
+{
+  const example = calculateProtein({ ...WORKED_EXAMPLE.inputs });
+  assert(example.totalKcalPerDay === WORKED_EXAMPLE.outputs.totalKcalPerDay, 'worked kcal');
+  assert(example.tdeeSource === WORKED_EXAMPLE.outputs.tdeeSource, 'worked source');
+  const row10 = example.amdrRows.find((x) => x.sharePercent === 10);
+  const row20 = example.amdrRows.find((x) => x.sharePercent === 20);
+  const row35 = example.amdrRows.find((x) => x.sharePercent === 35);
+  assert(row10 != null, 'worked 10%');
+  assert(row20 != null, 'worked 20%');
+  assert(row35 != null, 'worked 35%');
+  assert(
+    Math.abs(row10.proteinGramsPerDay - WORKED_EXAMPLE.outputs.proteinAt10PercentG) < 1e-6,
+    'worked 10% g',
+  );
+  assert(
+    Math.abs(row20.proteinGramsPerDay - WORKED_EXAMPLE.outputs.proteinAt20PercentG) < 1e-6,
+    'worked 20% g',
+  );
+  assert(
+    Math.abs(row35.proteinGramsPerDay - WORKED_EXAMPLE.outputs.proteinAt35PercentG) < 1e-6,
+    'worked 35% g',
+  );
 }
 
 console.log('protein calculation.test.ts: ok');

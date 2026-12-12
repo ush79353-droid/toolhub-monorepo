@@ -13,6 +13,24 @@ import {
   solveLinearUnknown,
 } from './calculation';
 import { evaluateSquareOfBinomial } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
+
+{
+  const result = expandSimple(
+    WORKED_EXAMPLE.inputs.a,
+    WORKED_EXAMPLE.inputs.b,
+    WORKED_EXAMPLE.inputs.form,
+  );
+  assert.equal(result.mode, WORKED_EXAMPLE.outputs.mode);
+  assert.equal(result.form, WORKED_EXAMPLE.outputs.form);
+  assert.equal(result.original, WORKED_EXAMPLE.outputs.original);
+  assert.equal(result.expanded, WORKED_EXAMPLE.outputs.expanded);
+  assert.equal(result.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
+  assert.equal(result.a2, WORKED_EXAMPLE.outputs.a2);
+  assert.equal(result.middle, WORKED_EXAMPLE.outputs.middle);
+  assert.equal(result.b2, WORKED_EXAMPLE.outputs.b2);
+  assert.equal(result.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 describe('square of a binomial', () => {
   it('Test 1 — (3+2)² = 25', () => {
@@ -137,3 +155,5 @@ describe('square of a binomial', () => {
     assert.equal(e.result!.expanded, '4x² + 12x + 9');
   });
 });
+
+console.log('square-of-a-binomial calculation.test.ts: ok');

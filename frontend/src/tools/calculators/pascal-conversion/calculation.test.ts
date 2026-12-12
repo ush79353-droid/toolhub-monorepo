@@ -12,6 +12,7 @@ import {
   shareResultText,
 } from './calculation';
 import { parsePressureInput, pascalsFromField } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -64,5 +65,30 @@ assert.ok(parsePressureInput('abc').value === null);
 assert.match(shareResultText(101_325), /Pascal Conversion/);
 assert.match(shareResultText(101_325), /1 atm/);
 assert.ok(formatPressure(convertPressure(1, 'Pa', 'psi')).startsWith('0.000145'));
+
+{
+  const { value, from } = WORKED_EXAMPLE.inputs;
+  assert.equal(
+    convertPressure(value, from, 'atm'),
+    WORKED_EXAMPLE.outputs.atm,
+  );
+  assert.ok(
+    Math.abs(convertPressure(value, from, 'bar') - WORKED_EXAMPLE.outputs.bar) <
+      1e-6,
+  );
+  assert.equal(
+    convertPressure(value, from, 'Torr'),
+    WORKED_EXAMPLE.outputs.Torr,
+  );
+  assert.ok(
+    Math.abs(convertPressure(value, from, 'kPa') - WORKED_EXAMPLE.outputs.kPa) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      convertPressure(value, from, 'psi') - WORKED_EXAMPLE.outputs.psi,
+    ) < 1e-6,
+  );
+}
 
 console.log('pascal-conversion calculation.test.ts: ok');

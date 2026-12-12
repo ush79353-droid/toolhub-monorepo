@@ -14,6 +14,7 @@ import {
   SQUARE_METERS_PER_KM2,
 } from './types';
 import { validateSquareKilometersToAcres } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-9): void {
   assert.ok(Math.abs(actual - expected) < eps, `expected ${expected}, got ${actual}`);
@@ -112,6 +113,22 @@ for (const km2 of km2Cases) {
     acres: null,
   });
   assert.equal(zeroOk.isValid, true);
+}
+
+{
+  const result = calculateSquareKilometersToAcres(WORKED_EXAMPLE.inputs);
+  assert.equal(result.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(result.squareKilometers, WORKED_EXAMPLE.outputs.squareKilometers);
+  assert.ok(Math.abs(result.acres - WORKED_EXAMPLE.outputs.acres) < 1e-6);
+  assert.equal(result.squareMeters, WORKED_EXAMPLE.outputs.squareMeters);
+  assert.equal(result.otherUnits.length, WORKED_EXAMPLE.outputs.otherUnits.length);
+  for (let i = 0; i < WORKED_EXAMPLE.outputs.otherUnits.length; i += 1) {
+    const actual = result.otherUnits[i]!;
+    const expected = WORKED_EXAMPLE.outputs.otherUnits[i]!;
+    assert.equal(actual.unit, expected.unit);
+    assert.equal(actual.label, expected.label);
+    assert.ok(Math.abs(actual.value - expected.value) < 1e-6);
+  }
 }
 
 console.log('square-kilometers-to-acres calculation.test.ts: ok');

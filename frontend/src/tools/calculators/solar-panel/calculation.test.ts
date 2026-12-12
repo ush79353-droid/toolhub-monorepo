@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateSolarPanel } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateSolarPanel', () => {
   it('Omni equation with 3650 kWh, 5 sun-hours, 90/85', () => {
@@ -21,3 +22,19 @@ describe('calculateSolarPanel', () => {
     assert.equal(r.roofFits, true);
   });
 });
+
+{
+  const example = calculateSolarPanel(WORKED_EXAMPLE.inputs);
+  assert.ok(
+    Math.abs(example.arraySizeKw - WORKED_EXAMPLE.outputs.arraySizeKw) < 1e-6,
+  );
+  assert.equal(example.panelsNeeded, WORKED_EXAMPLE.outputs.panelsNeeded);
+  assert.ok(
+    Math.abs(example.requiredAreaM2 - WORKED_EXAMPLE.outputs.requiredAreaM2) <
+      1e-6,
+  );
+  assert.equal(example.roofFits, WORKED_EXAMPLE.outputs.roofFits);
+  assert.equal(example.solarHoursUsed, WORKED_EXAMPLE.outputs.solarHoursUsed);
+}
+
+console.log('solar-panel calculation.test.ts: ok');

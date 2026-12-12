@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { parseTimeInput } from './validation';
 import { DAY, MONTH, WEEK, YEAR } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(convertTime(60, 'seconds', 'minutes'), 1);
 assert.equal(convertTime(3600, 'seconds', 'hours'), 1);
@@ -85,5 +86,18 @@ assert.equal(parseTimeInput('0').value?.digits, '0');
 }
 
 assert.throws(() => convertString('abc', 'hours', 'minutes'));
+
+{
+  const actual = convertTime(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.from,
+    WORKED_EXAMPLE.inputs.to,
+  );
+  assert.equal(actual, WORKED_EXAMPLE.outputs.result);
+  assert.equal(
+    convertString(String(WORKED_EXAMPLE.inputs.value), WORKED_EXAMPLE.inputs.from, WORKED_EXAMPLE.inputs.to),
+    WORKED_EXAMPLE.outputs.display,
+  );
+}
 
 console.log('time-unit calculation.test.ts: ok');

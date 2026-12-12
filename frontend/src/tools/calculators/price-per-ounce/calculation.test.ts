@@ -16,6 +16,7 @@ import {
   OZ_PER_LB,
 } from './types';
 import { evaluatePricePerOunce } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('price-per-ounce-calculator', () => {
   it('price per ounce fixtures', () => {
@@ -140,3 +141,33 @@ describe('price-per-ounce-calculator', () => {
     assert.equal(calculatePricePerOunce(5, 50, 'oz'), 0.1);
   });
 });
+
+{
+  const a = calculateOption(
+    WORKED_EXAMPLE.inputs.optionA.weight,
+    WORKED_EXAMPLE.inputs.optionA.weightUnit,
+    WORKED_EXAMPLE.inputs.optionA.cost,
+    WORKED_EXAMPLE.inputs.optionA.currency,
+  );
+  const b = calculateOption(
+    WORKED_EXAMPLE.inputs.optionB.weight,
+    WORKED_EXAMPLE.inputs.optionB.weightUnit,
+    WORKED_EXAMPLE.inputs.optionB.cost,
+    WORKED_EXAMPLE.inputs.optionB.currency,
+  );
+  assert.ok(a && b);
+  assert.equal(a!.pricePerOunce, WORKED_EXAMPLE.outputs.pricePerOunceA);
+  assert.equal(b!.pricePerOunce, WORKED_EXAMPLE.outputs.pricePerOunceB);
+  const built = buildPricePerOunceResult(a!, b!);
+  assert.ok(!('error' in built));
+  if (!('error' in built)) {
+    assert.equal(built.cheaperOption, WORKED_EXAMPLE.outputs.cheaperOption);
+    assert.equal(built.savingsPerOunce, WORKED_EXAMPLE.outputs.savingsPerOunce);
+    assert.ok(built.savingsPercentage != null);
+    assert.ok(
+      Math.abs(
+        built.savingsPercentage! - WORKED_EXAMPLE.outputs.savingsPercentage,
+      ) < 1e-6,
+    );
+  }
+}

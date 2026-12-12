@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluatePricePerRound } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('price-per-round-calculator', () => {
   it('price per round fixtures', () => {
@@ -105,3 +106,31 @@ describe('price-per-round-calculator', () => {
     assert.equal(calculatePricePerRound(15, 2.5), 6);
   });
 });
+
+{
+  const a = calculateOption(
+    WORKED_EXAMPLE.inputs.optionA.rounds,
+    WORKED_EXAMPLE.inputs.optionA.cost,
+    WORKED_EXAMPLE.inputs.optionA.currency,
+  );
+  const b = calculateOption(
+    WORKED_EXAMPLE.inputs.optionB.rounds,
+    WORKED_EXAMPLE.inputs.optionB.cost,
+    WORKED_EXAMPLE.inputs.optionB.currency,
+  );
+  assert.ok(a && b);
+  assert.equal(a!.pricePerRound, WORKED_EXAMPLE.outputs.pricePerRoundA);
+  assert.equal(b!.pricePerRound, WORKED_EXAMPLE.outputs.pricePerRoundB);
+  const built = buildPricePerRoundResult(a!, b!);
+  assert.ok(!('error' in built));
+  if (!('error' in built)) {
+    assert.equal(built.cheaperOption, WORKED_EXAMPLE.outputs.cheaperOption);
+    assert.equal(built.savingsPerRound, WORKED_EXAMPLE.outputs.savingsPerRound);
+    assert.ok(built.savingsPercentage != null);
+    assert.ok(
+      Math.abs(
+        built.savingsPercentage! - WORKED_EXAMPLE.outputs.savingsPercentage,
+      ) < 1e-6,
+    );
+  }
+}

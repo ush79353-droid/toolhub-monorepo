@@ -8,6 +8,7 @@ import {
   applySaltPurity,
   calculateCircularVolumeLiters,
   calculateExactBags,
+  calculatePoolSalt,
   calculateRectangularVolumeLiters,
   calculateReplacementFraction,
   calculateSaltNeededKg,
@@ -18,6 +19,7 @@ import {
 } from './calculation';
 import { validatePoolSaltInputs } from './validation';
 import { createEmptyInput, L_PER_US_GAL } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Test 1 — Basic salt requirement
 assert.equal(calculateSaltNeededKg(10000, 1000, 3200), 22);
@@ -78,6 +80,29 @@ assert.equal(calculateRectangularVolumeLiters(10, 5, 2, 'm'), 100000);
   const v = calculateCircularVolumeLiters(4, 2, 'm');
   assert.ok(Math.abs(v - 25132.7412287) < 0.01);
   assert.equal(roundN(v, 2), 25132.74);
+}
+
+{
+  const example = calculatePoolSalt(WORKED_EXAMPLE.inputs);
+  assert.equal(example.breakdown.pureSaltKg, WORKED_EXAMPLE.outputs.pureSaltKg);
+  assert.equal(
+    example.breakdown.productSaltKg,
+    WORKED_EXAMPLE.outputs.productSaltKg,
+  );
+  assert.ok(
+    Math.abs(example.breakdown.saltPounds - WORKED_EXAMPLE.outputs.saltPounds) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(example.breakdown.exactBags - WORKED_EXAMPLE.outputs.exactBags) <
+      1e-6,
+  );
+  assert.equal(
+    example.breakdown.wholeBagsToPurchase,
+    WORKED_EXAMPLE.outputs.wholeBagsToPurchase,
+  );
+  assert.equal(example.breakdown.status, WORKED_EXAMPLE.outputs.status);
+  assert.equal(example.breakdown.deltaPpm, WORKED_EXAMPLE.outputs.deltaPpm);
 }
 
 console.log('pool-salt calculation.test.ts: ok');

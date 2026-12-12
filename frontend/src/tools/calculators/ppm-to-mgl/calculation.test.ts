@@ -8,6 +8,7 @@ import {
   shareResultText,
 } from './calculation';
 import { parsePositive, parsePpm } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, rel = 1e-12): void {
   const scale = Math.max(1, Math.abs(expected));
@@ -73,6 +74,14 @@ assert.equal(parsePositive('58.44', 'Molar mass').value, 58.44);
   assert.match(share, /PPM to mg\/L Converter/);
   assert.match(share, /100 ppm/);
   assert.match(share, /100 mg\/L/);
+}
+
+{
+  const example = ppmToMgL(
+    WORKED_EXAMPLE.inputs.ppm,
+    WORKED_EXAMPLE.inputs.densityKgM3,
+  );
+  assert.equal(example, WORKED_EXAMPLE.outputs.mgL);
 }
 
 console.log('ppm-to-mgl calculation.test.ts: ok');

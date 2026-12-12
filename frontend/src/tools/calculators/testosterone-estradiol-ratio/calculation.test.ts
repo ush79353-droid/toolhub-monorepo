@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateTe2Input } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(parseConcentration(''), null);
 assert.equal(parseConcentration('500'), 500);
@@ -138,5 +139,12 @@ assert.equal(
   '',
   'empty when no result',
 );
+
+{
+  const example = calculateTe2Ratio(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.ok(Math.abs(example.ratio - WORKED_EXAMPLE.outputs.ratio) < 1e-6);
+  assert.equal(example.formattedRatio, WORKED_EXAMPLE.outputs.formattedRatio);
+}
 
 console.log('testosterone-estradiol-ratio calculation.test.ts: ok');

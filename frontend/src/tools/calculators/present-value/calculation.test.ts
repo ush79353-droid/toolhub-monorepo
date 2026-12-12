@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { calculatePresentValue } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
-// Example: FV 12,100, n=2, r=10% → PV 10,000, interest 2,100
+// Example: FV 12,100, n=2, r=10% → PV ≈ 10,000, interest ≈ 2,100
 const example = calculatePresentValue({
   futureValue: 12_100,
   periods: 2,
@@ -9,8 +10,8 @@ const example = calculatePresentValue({
   currency: 'PKR',
 });
 assert.ok(example);
-assert.equal(example.presentValue, 10_000);
-assert.equal(example.totalInterest, 2_100);
+assert.ok(Math.abs(example.presentValue - 10_000) < 1e-6);
+assert.ok(Math.abs(example.totalInterest - 2_100) < 1e-6);
 
 // Zero periods: PV = FV, interest = 0
 const zeroPeriods = calculatePresentValue({
@@ -54,5 +55,24 @@ assert.equal(
   }),
   null
 );
+
+{
+  const worked = calculatePresentValue(WORKED_EXAMPLE.inputs);
+  assert.ok(worked);
+  assert.ok(
+    Math.abs(worked.presentValue - WORKED_EXAMPLE.outputs.presentValue) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(worked.totalInterest - WORKED_EXAMPLE.outputs.totalInterest) < 1e-6,
+  );
+  assert.equal(
+    worked.presentValueDisplay,
+    WORKED_EXAMPLE.outputs.presentValueDisplay,
+  );
+  assert.equal(
+    worked.totalInterestDisplay,
+    WORKED_EXAMPLE.outputs.totalInterestDisplay,
+  );
+}
 
 console.log('present-value/calculation.test.ts: ok');

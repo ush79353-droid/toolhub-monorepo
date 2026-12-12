@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { validateReceivablesTurnoverInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const TOL = 1e-9;
 
@@ -134,3 +135,24 @@ describe('validateReceivablesTurnoverInput', () => {
     );
   });
 });
+
+{
+  const averageAccountsReceivable = calculateAverageAccountsReceivable(
+    WORKED_EXAMPLE.inputs.openingAR,
+    WORKED_EXAMPLE.inputs.closingAR
+  );
+  assert.equal(
+    averageAccountsReceivable,
+    WORKED_EXAMPLE.outputs.averageAccountsReceivable
+  );
+  const receivablesTurnoverRatio = calculateReceivablesTurnoverRatio(
+    WORKED_EXAMPLE.inputs.netCreditSales,
+    averageAccountsReceivable!
+  );
+  assert.ok(
+    Math.abs(
+      receivablesTurnoverRatio! -
+        WORKED_EXAMPLE.outputs.receivablesTurnoverRatio
+    ) < 1e-6
+  );
+}

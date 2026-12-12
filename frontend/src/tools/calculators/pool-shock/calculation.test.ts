@@ -10,11 +10,13 @@ import {
   calculateCombinedChlorine,
   calculateGranularProductMassG,
   calculateLiquidProductVolumeL,
+  calculatePoolShock,
   convertVolumeToLiters,
   roundN,
 } from './calculation';
 import { validatePoolShockInputs } from './validation';
 import { createEmptyInput, L_PER_US_GAL } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Test 1 — Combined chlorine
 assert.equal(calculateCombinedChlorine(3, 1), 2);
@@ -79,6 +81,31 @@ assert.equal(calculateBreakpointDemandPpm(1, 10), 10);
   const liters = convertVolumeToLiters(1000, 'gal-us');
   assert.equal(liters, 1000 * L_PER_US_GAL);
   assert.equal(roundN(liters, 2), 3785.41);
+}
+
+{
+  const example = calculatePoolShock(WORKED_EXAMPLE.inputs);
+  assert.equal(example.breakdown.cacPpm, WORKED_EXAMPLE.outputs.cacPpm);
+  assert.equal(
+    example.breakdown.availableChlorineG,
+    WORKED_EXAMPLE.outputs.availableChlorineG,
+  );
+  assert.ok(
+    Math.abs(
+      (example.breakdown.productMassG ?? NaN) -
+        WORKED_EXAMPLE.outputs.productMassG,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      (example.breakdown.productMassKg ?? NaN) -
+        WORKED_EXAMPLE.outputs.productMassKg,
+    ) < 1e-6,
+  );
+  assert.equal(
+    example.breakdown.chlorineIncreasePpm,
+    WORKED_EXAMPLE.outputs.chlorineIncreasePpm,
+  );
 }
 
 console.log('pool-shock calculation.test.ts: ok');

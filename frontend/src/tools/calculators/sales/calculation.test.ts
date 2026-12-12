@@ -4,6 +4,7 @@ import {
   convertBetweenPeriods,
   periodToMonthlyFactor,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example.ts';
 
 // 100 × 25 / mo → gross 2,500 / mo → annual 30,000; no deductions → net = gross
 {
@@ -71,5 +72,18 @@ assert.equal(
   }),
   null
 );
+
+{
+  const r = calculateSales(WORKED_EXAMPLE.inputs);
+  assert.ok(r);
+  assert.equal(r.quantityPeriod, WORKED_EXAMPLE.outputs.quantityPeriod);
+  assert.equal(r.grossInPeriod, WORKED_EXAMPLE.outputs.grossInPeriod);
+  assert.equal(r.deductionsInPeriod, WORKED_EXAMPLE.outputs.deductionsInPeriod);
+  assert.equal(r.netInPeriod, WORKED_EXAMPLE.outputs.netInPeriod);
+  assert.equal(r.monthlyGross, WORKED_EXAMPLE.outputs.monthlyGross);
+  assert.equal(r.annualGross, WORKED_EXAMPLE.outputs.annualGross);
+  assert.equal(r.monthlyNet, WORKED_EXAMPLE.outputs.monthlyNet);
+  assert.equal(r.annualNet, WORKED_EXAMPLE.outputs.annualNet);
+}
 
 console.log('sales calculation.test.ts: ok');

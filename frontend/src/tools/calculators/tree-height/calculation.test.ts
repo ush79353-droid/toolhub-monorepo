@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateTreeHeight } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateTreeHeight', () => {
   it('below: d=10, β=45°, α=45° → h = 10+10 = 20', () => {
@@ -62,3 +63,15 @@ describe('calculateTreeHeight', () => {
     );
   });
 });
+
+{
+  const r = calculateTreeHeight({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(Math.abs(r.heightM - WORKED_EXAMPLE.outputs.heightM) < 1e-6);
+  assert.ok(
+    Math.abs((r.eyeLevelM ?? NaN) - (WORKED_EXAMPLE.outputs.eyeLevelM ?? NaN)) <
+      1e-6,
+  );
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}
+
+console.log('tree-height calculation.test.ts: ok');

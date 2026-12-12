@@ -17,6 +17,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { validateTieLengthInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -247,6 +248,18 @@ function approx(a: number, b: number, eps = 1e-6): boolean {
   const c = convertLength(b, 'mm', 'cm');
   assert(approx(c, start, 1e-9), 'no drift');
   assert(approx(convertLengthToMm(1, 'in'), MM_PER_INCH), 'inch');
+}
+
+{
+  const example = estimateTieLength(WORKED_EXAMPLE.inputs);
+  assert(example.estimateMethod === WORKED_EXAMPLE.outputs.estimateMethod, 'method');
+  assert(example.category === WORKED_EXAMPLE.outputs.category, 'category');
+  assert(example.recommendedMinMm === WORKED_EXAMPLE.outputs.recommendedMinMm, 'min');
+  assert(example.recommendedMaxMm === WORKED_EXAMPLE.outputs.recommendedMaxMm, 'max');
+  assert(example.neckMm === WORKED_EXAMPLE.outputs.neckMm, 'neck');
+  assert(example.knotAllowanceMm === WORKED_EXAMPLE.outputs.knotAllowanceMm, 'knot');
+  assert(example.standardCompatible === WORKED_EXAMPLE.outputs.standardCompatible, 'compat');
+  assert(example.explanation === WORKED_EXAMPLE.outputs.explanation, 'explanation');
 }
 
 console.log('tie-length calculation.test.ts: ok');

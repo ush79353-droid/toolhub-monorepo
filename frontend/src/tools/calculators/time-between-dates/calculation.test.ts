@@ -16,6 +16,7 @@ import {
   DEFAULT_WORKING_DAYS,
 } from './types';
 import { evaluateTimeBetweenDates } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('time-between-dates', () => {
   it('basic exclusive table', () => {
@@ -220,3 +221,32 @@ describe('time-between-dates', () => {
     assert.equal(same.result?.primaryLabel, '0 days');
   });
 });
+
+{
+  const r = calculateTimeBetweenDates(
+    WORKED_EXAMPLE.inputs.fromIso,
+    WORKED_EXAMPLE.inputs.toIso,
+    WORKED_EXAMPLE.inputs.includeEndDate,
+    WORKED_EXAMPLE.inputs.unit,
+    WORKED_EXAMPLE.inputs.workingUnit,
+    WORKED_EXAMPLE.inputs.workingDays,
+    WORKED_EXAMPLE.inputs.excludeWeekends,
+    WORKED_EXAMPLE.inputs.excludeHolidays,
+    WORKED_EXAMPLE.inputs.holidays,
+    WORKED_EXAMPLE.inputs.customExcludedDates,
+  );
+  assert.equal(r.totalDays, WORKED_EXAMPLE.outputs.totalDays);
+  assert.equal(r.exclusiveDays, WORKED_EXAMPLE.outputs.exclusiveDays);
+  assert.equal(r.inclusiveDays, WORKED_EXAMPLE.outputs.inclusiveDays);
+  assert.equal(r.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+  assert.equal(r.totalHours, WORKED_EXAMPLE.outputs.totalHours);
+  assert.equal(r.totalMinutes, WORKED_EXAMPLE.outputs.totalMinutes);
+  assert.equal(r.totalSeconds, WORKED_EXAMPLE.outputs.totalSeconds);
+  assert.equal(r.workingDaysCount, WORKED_EXAMPLE.outputs.workingDaysCount);
+  assert.equal(
+    r.workingResultLabel,
+    WORKED_EXAMPLE.outputs.workingResultLabel,
+  );
+}
+
+console.log('time-between-dates calculation.test.ts: ok');

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateWarsawMethod } from './calculation';
 import { createDefaultInput } from './types';
 import { validateWarsawMethodInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // 20 g fat + 30 g protein = 180+120=300 kcal; CE=30; FPU=3; IC=10 → 3 U; over 5 h
 const r = calculateWarsawMethod({
@@ -50,5 +51,16 @@ const ok = validateWarsawMethodInput({
 });
 assert.equal(ok.isValid, true);
 assert.equal(ok.result!.insulinUnits, 3);
+
+{
+  const example = calculateWarsawMethod(WORKED_EXAMPLE.inputs);
+  assert.equal(example.fatCalories, WORKED_EXAMPLE.outputs.fatCalories);
+  assert.equal(example.proteinCalories, WORKED_EXAMPLE.outputs.proteinCalories);
+  assert.equal(example.totalCalories, WORKED_EXAMPLE.outputs.totalCalories);
+  assert.equal(example.carbEquivalentGrams, WORKED_EXAMPLE.outputs.carbEquivalentGrams);
+  assert.equal(example.fpu, WORKED_EXAMPLE.outputs.fpu);
+  assert.equal(example.insulinUnits, WORKED_EXAMPLE.outputs.insulinUnits);
+  assert.equal(example.extendedBolusLabel, WORKED_EXAMPLE.outputs.extendedBolusLabel);
+}
 
 console.log('warsaw-method calculation.test.ts: ok');

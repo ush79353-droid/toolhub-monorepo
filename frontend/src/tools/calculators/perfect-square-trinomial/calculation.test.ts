@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluatePerfectSquareTrinomial } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(formatTrinomial(1, 4, 4), 'x² + 4x + 4');
 assert.equal(formatTrinomial(1, -6, 9), 'x² − 6x + 9');
@@ -93,6 +94,19 @@ assert.equal(formatBinomialSquare(2, 0), '(2x)²');
   const e = evaluatePerfectSquareTrinomial({ a: 'abc', b: '1', c: '1' });
   assert.equal(e.result, null);
   assert.ok(e.errors.a);
+}
+
+{
+  const example = analyzePerfectSquare(
+    WORKED_EXAMPLE.inputs.a,
+    WORKED_EXAMPLE.inputs.b,
+    WORKED_EXAMPLE.inputs.c,
+  );
+  assert.equal(example.isPerfect, WORKED_EXAMPLE.outputs.isPerfect);
+  assert.equal(example.discriminant, WORKED_EXAMPLE.outputs.discriminant);
+  assert.equal(example.polynomial, WORKED_EXAMPLE.outputs.polynomial);
+  assert.equal(example.factored, WORKED_EXAMPLE.outputs.factored);
+  assert.equal(example.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
 }
 
 console.log('perfect-square-trinomial calculation.test.ts: all assertions passed');

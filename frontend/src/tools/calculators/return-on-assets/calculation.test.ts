@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateReturnOnAssetsInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateROA', () => {
   it('150000 / 1000000 → 15%', () => {
@@ -101,3 +102,15 @@ describe('validateReturnOnAssetsInput', () => {
     assert.ok(v.errors.totalAssets);
   });
 });
+
+{
+  const worked = calculateROA(
+    WORKED_EXAMPLE.inputs.netIncome,
+    WORKED_EXAMPLE.inputs.totalAssets,
+  );
+  assert.ok(worked);
+  assert.equal(worked.roaPercentage, WORKED_EXAMPLE.outputs.roaPercentage);
+  assert.ok(
+    Math.abs(worked.profitPerAssetUnit - WORKED_EXAMPLE.outputs.profitPerAssetUnit) < 1e-6,
+  );
+}

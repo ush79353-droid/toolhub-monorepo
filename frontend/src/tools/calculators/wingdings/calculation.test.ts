@@ -3,12 +3,14 @@ import { describe, it } from 'node:test';
 import {
   convertTextToWingdings,
   convertWingdingsToText,
+  generateWingdingsResult,
   mappingReferenceRows,
   textCharToWingdings,
 } from './calculation';
 import { WINGDINGS_BYTE_TO_UNICODE } from './mappings';
 import { evaluateWingdings } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Wingdings forward/reverse', () => {
   it('TEST 1 — HELLO uses verified mappings', () => {
@@ -66,5 +68,14 @@ describe('Wingdings forward/reverse', () => {
       assert.equal(mapped.supported, true);
       assert.equal(mapped.output.codePointAt(0), u);
     }
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const worked = generateWingdingsResult(
+      WORKED_EXAMPLE.inputs.text,
+      WORKED_EXAMPLE.inputs.mode,
+    );
+    assert.equal(worked.output, WORKED_EXAMPLE.outputs.output);
+    assert.equal(worked.unsupportedCount, WORKED_EXAMPLE.outputs.unsupportedCount);
   });
 });

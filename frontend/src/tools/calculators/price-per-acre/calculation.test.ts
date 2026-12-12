@@ -17,6 +17,7 @@ import {
   SQ_YD_PER_ACRE,
 } from './types';
 import { evaluatePricePerAcre } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('price-per-acre-calculator', () => {
   it('price per acre fixtures', () => {
@@ -144,3 +145,38 @@ describe('price-per-acre-calculator', () => {
     assert.equal(79 * 11500, 908500);
   });
 });
+
+{
+  const a = calculateOption(
+    WORKED_EXAMPLE.inputs.optionA.area,
+    WORKED_EXAMPLE.inputs.optionA.areaUnit,
+    WORKED_EXAMPLE.inputs.optionA.cost,
+    WORKED_EXAMPLE.inputs.optionA.currency,
+  );
+  const b = calculateOption(
+    WORKED_EXAMPLE.inputs.optionB.area,
+    WORKED_EXAMPLE.inputs.optionB.areaUnit,
+    WORKED_EXAMPLE.inputs.optionB.cost,
+    WORKED_EXAMPLE.inputs.optionB.currency,
+  );
+  assert.ok(a && b);
+  assert.ok(
+    Math.abs(a!.pricePerAcre - WORKED_EXAMPLE.outputs.pricePerAcreA) < 1e-6,
+  );
+  assert.equal(b!.pricePerAcre, WORKED_EXAMPLE.outputs.pricePerAcreB);
+  const built = buildPricePerAcreResult(a!, b!);
+  assert.ok(!('error' in built));
+  if (!('error' in built)) {
+    assert.equal(built.cheaperOption, WORKED_EXAMPLE.outputs.cheaperOption);
+    assert.ok(
+      Math.abs(built.savingsPerAcre - WORKED_EXAMPLE.outputs.savingsPerAcre) <
+        1e-6,
+    );
+    assert.ok(built.savingsPercentage != null);
+    assert.ok(
+      Math.abs(
+        built.savingsPercentage! - WORKED_EXAMPLE.outputs.savingsPercentage,
+      ) < 1e-6,
+    );
+  }
+}

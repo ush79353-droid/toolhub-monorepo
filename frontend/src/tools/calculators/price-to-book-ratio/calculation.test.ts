@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validatePriceToBookInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculatePriceToBook', () => {
   it('standard example → P/B 2.00', () => {
@@ -157,3 +158,11 @@ describe('validatePriceToBookInput', () => {
     assert.equal(v.result, null);
   });
 });
+
+{
+  const r = calculatePriceToBook(WORKED_EXAMPLE.inputs);
+  assert.ok(r);
+  assert.equal(r!.commonBookEquity, WORKED_EXAMPLE.outputs.commonBookEquity);
+  assert.equal(r!.bookValuePerShare, WORKED_EXAMPLE.outputs.bookValuePerShare);
+  assert.equal(r!.priceToBookRatio, WORKED_EXAMPLE.outputs.priceToBookRatio);
+}

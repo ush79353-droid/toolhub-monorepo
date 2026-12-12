@@ -30,6 +30,7 @@ import {
   toggleActivity,
   toggleInterest,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function baseComplete(
   overrides: Partial<VolunteerEngagementInput> = {},
@@ -288,6 +289,13 @@ function INTEREST_SCORED_ALL() {
     }),
     100,
   );
+}
+
+{
+  const r = buildVolunteerEngagementResult(WORKED_EXAMPLE.inputs)!;
+  assert.equal(r.score, WORKED_EXAMPLE.outputs.score);
+  assert.equal(r.profileId, WORKED_EXAMPLE.outputs.profileId);
+  assert.equal(r.profileTitle, WORKED_EXAMPLE.outputs.profileTitle);
 }
 
 console.log('volunteer-engagement calculation.test.ts: all tests passed');

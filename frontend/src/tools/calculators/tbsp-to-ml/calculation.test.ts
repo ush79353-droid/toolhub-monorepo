@@ -13,6 +13,7 @@ import {
   valueFromMilliliters,
 } from './calculation';
 import { DEFAULT_UNITS } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -51,5 +52,23 @@ assert.match(shareResultText(result), /US tbsp/);
 assertClose(valueFromMilliliters(ML_PER_US_TBSP, 'usTbsp'), 1);
 assertClose(valueFromMilliliters(30, 'metricTbsp'), 2);
 assertClose(valueFromMilliliters(40, 'auTbsp'), 2);
+
+{
+  const ml = tablespoonsToMl(
+    WORKED_EXAMPLE.inputs.tablespoons,
+    WORKED_EXAMPLE.inputs.standard,
+  );
+  assert.ok(Math.abs(ml - WORKED_EXAMPLE.outputs.milliliters) < 1e-6);
+  const worked = buildResult(ml, DEFAULT_UNITS);
+  assert.ok(
+    Math.abs(worked.values.tablespoons - WORKED_EXAMPLE.outputs.values.tablespoons) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(worked.values.milliliters - WORKED_EXAMPLE.outputs.values.milliliters) <
+      1e-6,
+  );
+  assert.equal(worked.values.other, WORKED_EXAMPLE.outputs.values.other);
+}
 
 console.log('tbsp-to-ml calculation.test.ts: ok');

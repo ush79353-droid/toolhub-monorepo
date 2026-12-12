@@ -4,6 +4,7 @@
  */
 
 import {
+  buildTimeLapseResult,
   bytesToStorage,
   captureIntervalSeconds,
   fromSeconds,
@@ -14,6 +15,7 @@ import {
 } from './calculation';
 import { applyTimeLapseEdit, evaluateTimeLapse } from './validation';
 import { BYTES_PER_MB, createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -112,6 +114,22 @@ assert(photoCount(300, 30) === 9000, '9000 photos');
 {
   assert(photoCount(10.1, 24) === Math.ceil(10.1 * 24), 'ceil photos');
   assert(Number.isInteger(photoCount(30, 24)), 'integer photos');
+}
+
+{
+  const worked = buildTimeLapseResult({ ...WORKED_EXAMPLE.inputs });
+  assert(worked.photoCount === WORKED_EXAMPLE.outputs.photoCount, 'worked photos');
+  assert(
+    Math.abs(worked.captureIntervalSeconds - WORKED_EXAMPLE.outputs.captureIntervalSeconds) < 1e-6,
+    'worked interval',
+  );
+  assert(worked.memoryBytes === WORKED_EXAMPLE.outputs.memoryBytes, 'worked memoryBytes');
+  assert(worked.memoryMb === WORKED_EXAMPLE.outputs.memoryMb, 'worked memoryMb');
+  assert(
+    Math.abs(worked.memoryGb - WORKED_EXAMPLE.outputs.memoryGb) < 1e-6,
+    'worked memoryGb',
+  );
+  assert(worked.summaryText === WORKED_EXAMPLE.outputs.summaryText, 'worked summary');
 }
 
 console.log('time-lapse calculation.test.ts: all fixtures passed');

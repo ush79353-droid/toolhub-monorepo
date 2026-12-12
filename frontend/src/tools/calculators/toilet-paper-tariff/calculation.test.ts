@@ -19,6 +19,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateToiletPaperTariff } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('toilet-paper-tariff', () => {
   it('usage presets normalize to sheets', () => {
@@ -140,5 +141,47 @@ describe('toilet-paper-tariff', () => {
     const b = createEmptyInput();
     b.sheetsPerRoll = '0';
     assert.ok(evaluateToiletPaperTariff(b).errors.sheetsPerRoll);
+  });
+
+  it('worked example locks SEO literals', () => {
+    const input = createEmptyInput();
+    input.mode = WORKED_EXAMPLE.inputs.mode;
+    input.people = WORKED_EXAMPLE.inputs.people;
+    input.usageLevel = WORKED_EXAMPLE.inputs.usageLevel;
+    input.customUsageKind = WORKED_EXAMPLE.inputs.customUsageKind;
+    input.customSheetsPerPersonPerDay = WORKED_EXAMPLE.inputs.customSheetsPerPersonPerDay;
+    input.daysToCalculate = WORKED_EXAMPLE.inputs.daysToCalculate;
+    input.sheetsPerRoll = WORKED_EXAMPLE.inputs.sheetsPerRoll;
+    input.rollsPerPack = WORKED_EXAMPLE.inputs.rollsPerPack;
+    input.includeTariff = WORKED_EXAMPLE.inputs.includeTariff;
+    input.baselinePricePerPack = WORKED_EXAMPLE.inputs.baselinePricePerPack;
+    input.customsValuePerPack = WORKED_EXAMPLE.inputs.customsValuePerPack;
+    input.tariffRatePercent = WORKED_EXAMPLE.inputs.tariffRatePercent;
+    input.tariffPassThroughPercent = WORKED_EXAMPLE.inputs.tariffPassThroughPercent;
+    const { result } = evaluateToiletPaperTariff(input);
+    assert.ok(result);
+    assert.equal(result.rollsRequired, WORKED_EXAMPLE.outputs.rollsRequired);
+    assert.equal(result.packsRequired, WORKED_EXAMPLE.outputs.packsRequired);
+    assert.ok(
+      Math.abs((result.tariffAmountPerPack ?? 0) - WORKED_EXAMPLE.outputs.tariffAmountPerPack) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(
+        (result.estimatedConsumerIncreasePerPack ?? 0) -
+          WORKED_EXAMPLE.outputs.estimatedConsumerIncreasePerPack,
+      ) < 1e-6,
+    );
+    assert.ok(
+      Math.abs((result.adjustedPricePerPack ?? 0) - WORKED_EXAMPLE.outputs.adjustedPricePerPack) < 1e-6,
+    );
+    assert.equal(result.totalCostBeforeTariff, WORKED_EXAMPLE.outputs.totalCostBeforeTariff);
+    assert.ok(
+      Math.abs((result.totalCostAfterTariff ?? 0) - WORKED_EXAMPLE.outputs.totalCostAfterTariff) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(
+        (result.additionalHouseholdCost ?? 0) - WORKED_EXAMPLE.outputs.additionalHouseholdCost,
+      ) < 1e-6,
+    );
   });
 });

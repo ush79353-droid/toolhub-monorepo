@@ -17,6 +17,7 @@ import {
   UNPAID_ACTIVITIES,
 } from './types';
 import { validateUnpaidWorkInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(condition: boolean, message: string): void {
   if (!condition) throw new Error(message);
@@ -136,5 +137,29 @@ assert(!hasUnpaidWorkChanges(createBlankInput()), 'blank unchanged');
 const share = shareUnpaidWorkText(result);
 assert(share.includes('Weekly replacement value'), 'share weekly');
 assert(share.includes('Meal preparation'), 'share activity');
+
+const worked = validateUnpaidWorkInput(createExampleInput()).result!;
+assert(
+  worked.totalWeeklyHours === WORKED_EXAMPLE.outputs.totalWeeklyHours,
+  'WORKED_EXAMPLE totalWeeklyHours',
+);
+assert(
+  worked.weeklyReplacementCost === WORKED_EXAMPLE.outputs.weeklyReplacementCost,
+  'WORKED_EXAMPLE weeklyReplacementCost',
+);
+assert(
+  worked.monthlyReplacementCost === WORKED_EXAMPLE.outputs.monthlyReplacementCost,
+  'WORKED_EXAMPLE monthlyReplacementCost',
+);
+assert(
+  worked.annualReplacementCost === WORKED_EXAMPLE.outputs.annualReplacementCost,
+  'WORKED_EXAMPLE annualReplacementCost',
+);
+assert(
+  Math.abs(
+    worked.averageOutsourcingRate - WORKED_EXAMPLE.outputs.averageOutsourcingRate,
+  ) < 1e-6,
+  'WORKED_EXAMPLE averageOutsourcingRate',
+);
 
 console.log('unpaid-work calculation.test.ts: all asserts passed');

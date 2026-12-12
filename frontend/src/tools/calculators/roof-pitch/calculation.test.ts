@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateRoofPitch } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('roof-pitch', () => {
   it('Omni example: rise 1.5 m, run 6 m → 3:12 / 25% / ~14°', () => {
@@ -22,3 +23,14 @@ describe('roof-pitch', () => {
     assert.ok(Math.abs(r.pitchDeg - 45) < 1e-6);
   });
 });
+
+{
+  const r = calculateRoofPitch(WORKED_EXAMPLE.inputs);
+  assert.ok(Math.abs(r.riseM - WORKED_EXAMPLE.outputs.riseM) < 1e-6);
+  assert.ok(Math.abs(r.runM - WORKED_EXAMPLE.outputs.runM) < 1e-6);
+  assert.ok(Math.abs(r.rafterM - WORKED_EXAMPLE.outputs.rafterM) < 1e-6);
+  assert.ok(Math.abs(r.pitchDeg - WORKED_EXAMPLE.outputs.pitchDeg) < 1e-6);
+  assert.ok(Math.abs(r.pitchPct - WORKED_EXAMPLE.outputs.pitchPct) < 1e-6);
+  assert.ok(Math.abs(r.pitchX12 - WORKED_EXAMPLE.outputs.pitchX12) < 1e-6);
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}

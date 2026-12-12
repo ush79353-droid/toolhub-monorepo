@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import { calculateRampSlope } from './calculation';
 import { validateRampSlopeInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('ramp-slope', () => {
   it('matches 1.2 m rise at 1:12 geometry', () => {
@@ -44,3 +45,17 @@ describe('ramp-slope', () => {
     assert.equal(ok.result?.runM, 14.4);
   });
 });
+
+{
+  const example = calculateRampSlope({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.ratioLabel, WORKED_EXAMPLE.outputs.ratioLabel);
+  assert.ok(Math.abs(example.angleDeg - WORKED_EXAMPLE.outputs.angleDeg) < 1e-6);
+  assert.ok(
+    Math.abs(example.gradePercent - WORKED_EXAMPLE.outputs.gradePercent) < 1e-6,
+  );
+  assert.ok(Math.abs(example.runM - WORKED_EXAMPLE.outputs.runM) < 1e-6);
+  assert.ok(
+    Math.abs(example.rampLengthM - WORKED_EXAMPLE.outputs.rampLengthM) < 1e-6,
+  );
+  assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}

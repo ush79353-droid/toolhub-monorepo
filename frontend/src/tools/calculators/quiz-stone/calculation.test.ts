@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import { calculateQuizResult, scoreQuizAnswers } from './calculation';
 import { QUIZ_QUESTIONS } from './questions';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('quiz-stone', () => {
   it('scores null until all five answers are set', () => {
@@ -33,3 +34,11 @@ describe('quiz-stone', () => {
     assert.equal(QUIZ_QUESTIONS[4]!.correctAnswer, 'A'); // bridges
   });
 });
+
+{
+  const example = calculateQuizResult({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.complete, WORKED_EXAMPLE.outputs.complete);
+  assert.equal(example.score, WORKED_EXAMPLE.outputs.score);
+  assert.equal(example.maxScore, WORKED_EXAMPLE.outputs.maxScore);
+  assert.equal(example.formattedScore, WORKED_EXAMPLE.outputs.formattedScore);
+}

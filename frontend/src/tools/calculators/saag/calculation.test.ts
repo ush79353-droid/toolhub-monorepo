@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateSaagInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('SAAG formula', () => {
   it('serum 3.5 − ascites 2.0 = 1.5 high', () => {
@@ -53,3 +54,18 @@ describe('SAAG validation', () => {
     assert.equal(v.result!.band, 'low');
   });
 });
+
+{
+  const example = calculateSaag(
+    WORKED_EXAMPLE.inputs.serum,
+    WORKED_EXAMPLE.inputs.ascitic,
+    WORKED_EXAMPLE.inputs.unit,
+  );
+  assert.ok(example);
+  assert.ok(
+    Math.abs(example.saagGPerDl - WORKED_EXAMPLE.outputs.saagGPerDl) < 1e-6,
+  );
+  assert.equal(example.formattedSaag, WORKED_EXAMPLE.outputs.formattedSaag);
+  assert.equal(example.band, WORKED_EXAMPLE.outputs.band);
+  assert.equal(example.bandLabel, WORKED_EXAMPLE.outputs.bandLabel);
+}

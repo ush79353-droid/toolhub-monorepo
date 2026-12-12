@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateProteinConcentration } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('protein concentration', () => {
   it('IgG defaults A=1 → 0.714286 mg/mL', () => {
@@ -24,6 +25,18 @@ describe('protein concentration', () => {
         ...createDefaultInput(),
         pathlengthCm: '0',
       }),
+    );
+  });
+
+  it('WORKED_EXAMPLE lock', () => {
+    const example = calculateProteinConcentration({ ...WORKED_EXAMPLE.inputs });
+    assert.equal(
+      example.concentrationMgPerMl,
+      WORKED_EXAMPLE.outputs.concentrationMgPerMl,
+    );
+    assert.equal(
+      example.molarConcentrationUM,
+      WORKED_EXAMPLE.outputs.molarConcentrationUM,
     );
   });
 });

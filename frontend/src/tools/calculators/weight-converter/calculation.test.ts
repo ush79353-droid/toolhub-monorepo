@@ -21,6 +21,7 @@ import {
   MASS_UNIT_BY_ID,
 } from './types';
 import { massValueState, parseOptionalNumber } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-9): void {
   assert.ok(Math.abs(actual - expected) < eps, `expected ${expected}, got ${actual}`);
@@ -130,5 +131,14 @@ assert.equal(massValueState(-1), 'negative');
 assert.equal(massValueState(0), 'ok');
 assert.equal(massValueState(null), 'blank');
 assert.equal(massValueState(Number.NaN), 'bad');
+
+{
+  const kg = toKilograms(WORKED_EXAMPLE.inputs.pounds, 'lb');
+  const r = buildResult(kg, [...DEFAULT_FIELD_UNITS]);
+  assertClose(r.kilograms, WORKED_EXAMPLE.outputs.kilograms);
+  assertClose(r.values[4]!, WORKED_EXAMPLE.outputs.pounds);
+  assertClose(r.values[1]!, WORKED_EXAMPLE.outputs.grams);
+  assertClose(r.values[3]!, WORKED_EXAMPLE.outputs.ounces);
+}
 
 console.log('weight-converter calculation.test.ts: ok');

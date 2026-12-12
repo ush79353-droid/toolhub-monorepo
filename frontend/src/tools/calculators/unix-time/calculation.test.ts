@@ -4,12 +4,14 @@ import {
   dateToUnixSeconds,
   formatFixedOffset,
   formatUtcDate,
+  formatUtcDisplay,
   formatUtcTime,
   parseUtcDateTime,
   unixMillisecondsToDate,
   unixSecondsToDate,
 } from './calculation';
 import { parseUnixInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(unixSecondsToDate(0).toISOString(), '1970-01-01T00:00:00.000Z');
 assert.equal(unixSecondsToDate(86400).toISOString(), '1970-01-02T00:00:00.000Z');
@@ -49,6 +51,14 @@ assert.equal(
 {
   const bad = parseUnixInput('abc', 'seconds');
   assert.equal(bad.ok, false);
+}
+
+{
+  const d = unixSecondsToDate(WORKED_EXAMPLE.inputs.unixSeconds);
+  assert.equal(formatUtcDate(d), WORKED_EXAMPLE.outputs.utcDate);
+  assert.equal(formatUtcTime(d), WORKED_EXAMPLE.outputs.utcTime);
+  assert.equal(formatUtcDisplay(d), WORKED_EXAMPLE.outputs.utcDisplay);
+  assert.equal(d.toISOString(), WORKED_EXAMPLE.outputs.iso);
 }
 
 console.log('unix-time calculation.test.ts: ok');

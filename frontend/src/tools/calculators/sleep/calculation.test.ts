@@ -23,6 +23,7 @@ import {
   evaluateLength,
   validateSettingsDraft,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const settings = createDefaultSettings();
 
@@ -188,6 +189,27 @@ function bed10pm(partial: Partial<CycleInput> = {}): CycleInput {
     maxCycles: 6,
   });
   assert.equal(again.result?.suggestions.find((s) => s.cycles === 4)?.timeLabel12, '11:40 PM');
+}
+
+{
+  const r = calculateCycle(
+    {
+      ...createDefaultCycleInput(),
+      mode: WORKED_EXAMPLE.inputs.mode,
+      clock: { ...WORKED_EXAMPLE.inputs.clock },
+    },
+    { ...WORKED_EXAMPLE.inputs.settings },
+  );
+  const primary = r.suggestions.find(
+    (s) => s.cycles === WORKED_EXAMPLE.outputs.primaryCycles,
+  );
+  assert.ok(primary, 'worked example primary');
+  assert.equal(primary.timeLabel12, WORKED_EXAMPLE.outputs.primaryTimeLabel12);
+  assert.equal(primary.sleepLabel, WORKED_EXAMPLE.outputs.primarySleepLabel);
+  assert.deepEqual(
+    r.suggestions.map((s) => s.timeLabel12),
+    [...WORKED_EXAMPLE.outputs.suggestionTimeLabels12],
+  );
 }
 
 console.log('sleep calculation.test.ts: ok');

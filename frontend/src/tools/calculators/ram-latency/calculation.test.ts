@@ -11,6 +11,7 @@ import {
 import { createBlankInput, createEmptyInput } from './types';
 import { toDataRateMTs } from './units';
 import { evaluateRamLatency } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('ram latency', () => {
   it('TEST 1 — DDR4-3200 CL16 → 10 ns', () => {
@@ -110,3 +111,16 @@ describe('ram latency', () => {
     );
   });
 });
+
+{
+  const example = convertRamLatency({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(!('error' in example));
+  if (!('error' in example)) {
+    assert.equal(example.dataRateMTs, WORKED_EXAMPLE.outputs.dataRateMTs);
+    assert.equal(example.clockMhz, WORKED_EXAMPLE.outputs.clockMhz);
+    assert.ok(Math.abs(example.tckNs - WORKED_EXAMPLE.outputs.tckNs) < 1e-6);
+    assert.equal(example.casLatencyCycles, WORKED_EXAMPLE.outputs.casLatencyCycles);
+    assert.equal(example.casLatencyNs, WORKED_EXAMPLE.outputs.casLatencyNs);
+    assert.equal(example.bandwidthMBps, WORKED_EXAMPLE.outputs.bandwidthMBps);
+  }
+}

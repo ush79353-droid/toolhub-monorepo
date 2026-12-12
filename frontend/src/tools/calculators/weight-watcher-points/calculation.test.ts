@@ -16,6 +16,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateWeightWatcherPointsInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -133,5 +134,19 @@ assert(parseNumber('') === null, 'empty');
 assert(parseNumber('1,000') === 1000, 'comma');
 assert(parseNumber('NaN') === null, 'nan');
 assert(parseNumber('Infinity') === null, 'inf');
+
+{
+  const input = createDefaultInput();
+  input.caloriesText = WORKED_EXAMPLE.inputs.caloriesText;
+  input.sugarText = WORKED_EXAMPLE.inputs.sugarText;
+  input.proteinText = WORKED_EXAMPLE.inputs.proteinText;
+  input.saturatedFatText = WORKED_EXAMPLE.inputs.saturatedFatText;
+  const r = calculateWeightWatcherPoints(input);
+  assert(
+    r.rawPoints != null && approx(r.rawPoints, WORKED_EXAMPLE.outputs.rawPoints, 1e-6),
+    'worked raw',
+  );
+  assert(r.smartPoints === WORKED_EXAMPLE.outputs.smartPoints, 'worked smart');
+}
 
 console.log('weight-watcher-points calculation.test.ts: ok');

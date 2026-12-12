@@ -26,6 +26,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateRentalPropertyInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const EPS = 0.02;
 
@@ -228,4 +229,138 @@ describe('rental-property calculation', () => {
   });
 });
 
+{
+  const w = WORKED_EXAMPLE;
+  const downPayment = calculateDownPaymentAmount(
+    w.inputs.purchasePrice,
+    w.inputs.downPaymentPercent
+  );
+  assert.equal(downPayment, w.outputs.downPayment);
+  const loanAmount = calculateMortgageAmount(
+    w.inputs.purchasePrice,
+    downPayment!
+  );
+  assert.equal(loanAmount, w.outputs.loanAmount);
+  const monthlyMortgagePayment = calculateMonthlyMortgagePayment(
+    loanAmount!,
+    w.inputs.interestRatePercent,
+    w.inputs.loanTermMonths
+  );
+  assert.ok(monthlyMortgagePayment !== null);
+  assert.ok(
+    Math.abs(
+      monthlyMortgagePayment! - w.outputs.monthlyMortgagePayment
+    ) < 1e-6
+  );
+  const annualGrossRent = toAnnualIncome(w.inputs.monthlyRent, 'monthly');
+  assert.equal(annualGrossRent, w.outputs.annualGrossRent);
+  const vacancyLoss = calculateVacancyLoss(
+    annualGrossRent!,
+    w.inputs.vacancyRatePercent
+  );
+  assert.equal(vacancyLoss, w.outputs.vacancyLoss);
+  const effectiveRentalIncome = annualGrossRent! - vacancyLoss!;
+  assert.equal(effectiveRentalIncome, w.outputs.effectiveRentalIncome);
+  const managementFee = calculateManagementFee(
+    effectiveRentalIncome,
+    w.inputs.managementFeePercent
+  );
+  assert.equal(managementFee, w.outputs.managementFee);
+  const annualOperatingExpenses = calculateAnnualOperatingExpenses({
+    propertyTax: w.inputs.propertyTax,
+    insurance: w.inputs.insurance,
+    maintenance: w.inputs.maintenance,
+    hoa: w.inputs.hoa,
+    other: w.inputs.other,
+    managementFee: managementFee!,
+  });
+  assert.equal(annualOperatingExpenses, w.outputs.annualOperatingExpenses);
+  const noi = calculateNetOperatingIncome(
+    effectiveRentalIncome,
+    annualOperatingExpenses!
+  );
+  assert.equal(noi, w.outputs.noi);
+  const annualDebtService = calculateAnnualDebtService(
+    monthlyMortgagePayment!
+  );
+  assert.ok(annualDebtService !== null);
+  assert.ok(
+    Math.abs(annualDebtService! - w.outputs.annualDebtService) < 1e-6
+  );
+  const annualCashFlow = calculateAnnualCashFlow(noi!, annualDebtService!);
+  assert.ok(annualCashFlow !== null);
+  assert.ok(Math.abs(annualCashFlow! - w.outputs.annualCashFlow) < 1e-6);
+  const capRatePercent = calculateCapRate(noi!, w.inputs.purchasePrice);
+  assert.ok(capRatePercent !== null);
+  assert.ok(Math.abs(capRatePercent! - w.outputs.capRatePercent) < 1e-6);
+  const cashOnCashReturnPercent = calculateCashOnCashReturn(
+    annualCashFlow!,
+    downPayment!
+  );
+  assert.ok(cashOnCashReturnPercent !== null);
+  assert.ok(
+    Math.abs(
+      cashOnCashReturnPercent! - w.outputs.cashOnCashReturnPercent
+    ) < 1e-6
+  );
+  const sellingPrice = calculateProjectedSellingPrice(
+    w.inputs.purchasePrice,
+    w.inputs.appreciationPercent,
+    w.inputs.holdingYears
+  );
+  assert.ok(sellingPrice !== null);
+  assert.ok(Math.abs(sellingPrice! - w.outputs.sellingPrice) < 1e-6);
+  const outstandingLoanBalance = calculateOutstandingLoanBalance(
+    loanAmount!,
+    w.inputs.interestRatePercent,
+    w.inputs.loanTermMonths,
+    w.inputs.holdingYears * 12
+  );
+  assert.ok(outstandingLoanBalance !== null);
+  assert.ok(
+    Math.abs(
+      outstandingLoanBalance! - w.outputs.outstandingLoanBalance
+    ) < 1e-6
+  );
+  const netSaleProceeds = calculateNetSaleProceeds(
+    sellingPrice!,
+    0,
+    outstandingLoanBalance!
+  );
+  assert.ok(netSaleProceeds !== null);
+  assert.ok(Math.abs(netSaleProceeds! - w.outputs.netSaleProceeds) < 1e-6);
+  const initialCashInvestment = calculateInitialCashInvestment(
+    downPayment!,
+    0,
+    0,
+    0
+  );
+  assert.equal(initialCashInvestment, 60000);
+  const cumulativeOperatingCashFlow = calculateHoldingPeriodCashFlow(
+    effectiveRentalIncome,
+    annualOperatingExpenses!,
+    monthlyMortgagePayment!,
+    w.inputs.loanTermMonths,
+    w.inputs.holdingYears * 12
+  );
+  assert.ok(cumulativeOperatingCashFlow !== null);
+  assert.ok(
+    Math.abs(
+      cumulativeOperatingCashFlow! - w.outputs.cumulativeOperatingCashFlow
+    ) < 1e-6
+  );
+  const totalInvestmentProfit =
+    cumulativeOperatingCashFlow! + netSaleProceeds! - initialCashInvestment!;
+  assert.ok(
+    Math.abs(totalInvestmentProfit - w.outputs.totalInvestmentProfit) < 1e-6
+  );
+  const totalRoiPercent = calculateTotalInvestmentRoi(
+    totalInvestmentProfit,
+    initialCashInvestment!
+  );
+  assert.ok(totalRoiPercent !== null);
+  assert.ok(Math.abs(totalRoiPercent! - w.outputs.totalRoiPercent) < 1e-6);
+}
+
 console.log('rental-property/calculation.test.ts: assertions completed');
+

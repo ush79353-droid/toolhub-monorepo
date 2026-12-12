@@ -9,6 +9,7 @@ import {
   generateWhiteChristmasResult,
 } from './calculation';
 import { resolveStationCounts, stationById } from './catalog';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('white-christmas probability', () => {
   it('computes (qualifying/valid)×100', () => {
@@ -96,5 +97,36 @@ describe('custom qualification', () => {
       thresholdCm: 2.54,
     });
     assert.equal(q.status, 'insufficient');
+  });
+});
+
+describe('WORKED_EXAMPLE', () => {
+  it('locks Minneapolis historical counts and probability', () => {
+    const r = generateWhiteChristmasResult({
+      mode: WORKED_EXAMPLE.inputs.mode,
+      stationId: WORKED_EXAMPLE.inputs.stationId,
+      useCustomCounts: false,
+      customLocationLabel: '',
+      customQualifying: 0,
+      customValid: 0,
+      customPeriodLabel: '',
+      thresholdCm: WORKED_EXAMPLE.inputs.thresholdCm,
+      thresholdUnit: WORKED_EXAMPLE.inputs.thresholdUnit,
+      snowDepthCm: null,
+      freshSnowfallCm: null,
+      coverage: 'full',
+      temperatureC: null,
+      observationDate: '',
+    });
+    const h = r.historical!;
+    assert.equal(h.qualifyingYears, WORKED_EXAMPLE.outputs.qualifyingYears);
+    assert.equal(h.validYears, WORKED_EXAMPLE.outputs.validYears);
+    assert.equal(h.locationLabel, WORKED_EXAMPLE.outputs.locationLabel);
+    assert.equal(h.thresholdLabel, WORKED_EXAMPLE.outputs.thresholdLabel);
+    assert.ok(
+      Math.abs(
+        h.probabilityPercent - WORKED_EXAMPLE.outputs.probabilityPercent,
+      ) < 1e-6,
+    );
   });
 });

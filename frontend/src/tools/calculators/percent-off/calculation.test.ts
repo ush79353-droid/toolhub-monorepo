@@ -17,6 +17,7 @@ import {
   type PercentOffInput,
 } from './types';
 import { validatePercentOffInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number | null | undefined, expected: number, tol = 1e-6) {
   assert.ok(actual != null, `expected ${expected}, got null`);
@@ -160,3 +161,18 @@ describe('Percent Off Calculator engine', () => {
     assert.equal(createExampleInput().discountPercent, '25');
   });
 });
+
+{
+  const example = calculatePercentOff({
+    originalPrice: WORKED_EXAMPLE.inputs.originalPrice,
+    discountPercent: WORKED_EXAMPLE.inputs.discountPercent,
+  });
+  assert.ok(example);
+  assert.equal(example!.firstDiscountAmount, WORKED_EXAMPLE.outputs.firstDiscountAmount);
+  assert.equal(example!.totalSavings, WORKED_EXAMPLE.outputs.totalSavings);
+  assert.equal(example!.discountedPrice, WORKED_EXAMPLE.outputs.discountedPrice);
+  assert.equal(
+    example!.effectiveDiscountPercent,
+    WORKED_EXAMPLE.outputs.effectiveDiscountPercent,
+  );
+}

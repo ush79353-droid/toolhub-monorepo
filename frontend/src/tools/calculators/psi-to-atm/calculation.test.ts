@@ -6,10 +6,12 @@ import {
   PSI_PER_ATM,
   atmToPsi,
   calculatePsiToAtm,
+  formatPressure,
   psiToAtm,
   shareResultText,
 } from './calculation';
 import { validatePsiToAtm } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -55,5 +57,19 @@ assert.ok(validatePsiToAtm({ source: 'psi', psi: 0, atm: null }).isValid);
 assert.ok(validatePsiToAtm({ source: 'psi', psi: -5, atm: null }).isValid);
 assert.ok(!validatePsiToAtm({ source: 'psi', psi: Number.NaN, atm: null }).isValid);
 assert.ok(!validatePsiToAtm({ source: 'atm', psi: null, atm: null }).isValid);
+
+{
+  const example = calculatePsiToAtm({
+    source: WORKED_EXAMPLE.inputs.source,
+    psi: WORKED_EXAMPLE.inputs.psi,
+    atm: WORKED_EXAMPLE.inputs.atm,
+  });
+  assert.equal(example.psi, WORKED_EXAMPLE.outputs.psi);
+  assert.ok(Math.abs(example.atm - WORKED_EXAMPLE.outputs.atm) < 1e-6);
+  assert.equal(
+    formatPressure(example.atm),
+    WORKED_EXAMPLE.outputs.formattedAtm,
+  );
+}
 
 console.log('psi-to-atm calculation.test.ts: ok');

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculatePassiveHouseSavings } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculatePassiveHouseSavings', () => {
   it('Omni defaults: 120 m², gas 100 PKR/m³, constr 50000 PKR/m²', () => {
@@ -46,5 +47,29 @@ describe('calculatePassiveHouseSavings', () => {
       passiveEnergyPerM2: 15,
     });
     assert.equal(r.passive.breakEvenYears, null);
+  });
+
+  it('worked example locks Omni defaults', () => {
+    const example = calculatePassiveHouseSavings(WORKED_EXAMPLE.inputs);
+    assert.equal(
+      example.regular.heatingCostPkrPerYear,
+      WORKED_EXAMPLE.outputs.regularHeatingCostPkrPerYear,
+    );
+    assert.equal(
+      example.passive.heatingCostPkrPerYear,
+      WORKED_EXAMPLE.outputs.passiveHeatingCostPkrPerYear,
+    );
+    assert.equal(
+      example.passive.annualSavingsPkr,
+      WORKED_EXAMPLE.outputs.passiveAnnualSavingsPkr,
+    );
+    assert.equal(
+      example.passive.buildingCostPkr,
+      WORKED_EXAMPLE.outputs.passiveBuildingCostPkr,
+    );
+    assert.equal(
+      example.passive.breakEvenYears,
+      WORKED_EXAMPLE.outputs.passiveBreakEvenYears,
+    );
   });
 });

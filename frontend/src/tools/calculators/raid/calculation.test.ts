@@ -4,6 +4,7 @@ import { calculateUsableCapacity, convertRaid } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { storageToBytes, bytesToStorage } from './units';
 import { evaluateRaid } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const TB2 = storageToBytes(2, 'TB');
 
@@ -98,3 +99,15 @@ describe('raid calculator', () => {
     assert.equal(r.efficiencyPct, 75);
   });
 });
+
+{
+  const worked = calculateUsableCapacity(
+    WORKED_EXAMPLE.inputs.level,
+    WORKED_EXAMPLE.inputs.disks,
+    WORKED_EXAMPLE.inputs.diskCapacityBytes,
+  );
+  assert.equal(worked.usableBytes, WORKED_EXAMPLE.outputs.usableBytes);
+  assert.equal(worked.redundantBytes, WORKED_EXAMPLE.outputs.redundantBytes);
+  assert.ok(Math.abs(worked.efficiencyPct - WORKED_EXAMPLE.outputs.efficiencyPct) < 1e-6);
+  assert.equal(worked.guaranteedFailures, WORKED_EXAMPLE.outputs.guaranteedFailures);
+}

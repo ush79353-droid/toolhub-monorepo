@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validatePokemonGoWeightLossInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('ShapeSense flat walking calories', () => {
   it('independent fixture: 5 km/h · 70 kg · 1 h', () => {
@@ -50,5 +51,24 @@ describe('validation', () => {
     });
     assert.equal(v.result, null);
     assert.ok(v.errors.speed);
+  });
+});
+
+describe('worked example', () => {
+  it('literals match engine', () => {
+    const r = calculatePokemonGoWeightLoss({
+      weight: String(WORKED_EXAMPLE.inputs.weightKg),
+      weightUnit: 'kg',
+      eggTypeKm: WORKED_EXAMPLE.inputs.eggTypeKm,
+      eggCount: String(WORKED_EXAMPLE.inputs.eggCount),
+      speed: String(WORKED_EXAMPLE.inputs.speedKmh),
+      speedUnit: 'km/h',
+    })!;
+    assert.equal(r.distanceKm, WORKED_EXAMPLE.outputs.distanceKm);
+    assert.equal(r.timeHours, WORKED_EXAMPLE.outputs.timeHours);
+    assert.ok(Math.abs(r.calories - WORKED_EXAMPLE.outputs.calories) < 1e-6);
+    assert.ok(
+      Math.abs(r.weightLostKg - WORKED_EXAMPLE.outputs.weightLostKg) < 1e-6,
+    );
   });
 });

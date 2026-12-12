@@ -11,6 +11,7 @@ import {
   solveDeposit,
   solveLumpsum,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Screenshot: 1,000 · 10% · 10y · monthly · PMT 0 → 2,707.04
 {
@@ -125,7 +126,8 @@ import {
 
 // Invalid: division / negative base rejected
 {
-  assert.equal(periodicRate(-2, 'monthly', 12), null);
+  // monthly: base = 1 + r/m ≤ 0 when r ≤ -12
+  assert.equal(periodicRate(-12, 'monthly', 12), null);
   assert.equal(
     futureValueCombined({
       pv: 100,
@@ -135,6 +137,37 @@ import {
       timing: 'end',
     }),
     null
+  );
+}
+
+{
+  const example = calculateSipLumpsum(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example.openingBalance, WORKED_EXAMPLE.outputs.openingBalance);
+  assert.ok(
+    Math.abs(example.finalBalance - WORKED_EXAMPLE.outputs.finalBalance) < 1e-6,
+  );
+  assert.equal(example.realFinalBalance, WORKED_EXAMPLE.outputs.realFinalBalance);
+  assert.equal(example.periodicDeposit, WORKED_EXAMPLE.outputs.periodicDeposit);
+  assert.equal(example.totalDeposits, WORKED_EXAMPLE.outputs.totalDeposits);
+  assert.ok(
+    Math.abs(example.totalReturn - WORKED_EXAMPLE.outputs.totalReturn) < 1e-6,
+  );
+  assert.equal(
+    example.annualReturnPercent,
+    WORKED_EXAMPLE.outputs.annualReturnPercent,
+  );
+  assert.equal(example.termYears, WORKED_EXAMPLE.outputs.termYears);
+  assert.equal(example.depositPeriods, WORKED_EXAMPLE.outputs.depositPeriods);
+  assert.equal(example.compoundPeriods, WORKED_EXAMPLE.outputs.compoundPeriods);
+  assert.equal(
+    example.numberOfTransactions,
+    WORKED_EXAMPLE.outputs.numberOfTransactions,
+  );
+  assert.equal(example.inflationPercent, WORKED_EXAMPLE.outputs.inflationPercent);
+  assert.equal(
+    example.endDate.toISOString().slice(0, 10),
+    WORKED_EXAMPLE.outputs.endDateIso,
   );
 }
 

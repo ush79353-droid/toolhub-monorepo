@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { createExampleInput } from './types';
 import { validateSemiMonthlyPayInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(SEMI_MONTHLY_PERIODS_PER_YEAR, 24);
 
@@ -94,6 +95,22 @@ assert.equal(formatSemiMonthlyMoney(43333.3333, 'PKR'), '43,333.33');
   assert.equal(sameFx.isValid, true);
   assert.equal(sameFx.result?.semiMonthlyCanonical, 1_040_000 / 24);
   assert.equal(Number(sameFx.result!.semiMonthly.toFixed(2)), 43333.33);
+}
+
+{
+  const example = calculateSemiMonthlyPay({
+    sourceField: WORKED_EXAMPLE.inputs.sourceField,
+    sourceAmount: WORKED_EXAMPLE.inputs.sourceAmount,
+    hoursPerWeek: WORKED_EXAMPLE.inputs.hoursPerWeek,
+    daysPerWeek: WORKED_EXAMPLE.inputs.daysPerWeek,
+  });
+  assert.ok(example);
+  assert.equal(example.hourly, WORKED_EXAMPLE.outputs.hourly);
+  assert.equal(example.daily, WORKED_EXAMPLE.outputs.daily);
+  assert.equal(example.weekly, WORKED_EXAMPLE.outputs.weekly);
+  assert.ok(Math.abs(example.monthly - WORKED_EXAMPLE.outputs.monthly) < 1e-6);
+  assert.equal(example.yearly, WORKED_EXAMPLE.outputs.yearly);
+  assert.ok(Math.abs(example.semiMonthly - WORKED_EXAMPLE.outputs.semiMonthly) < 1e-6);
 }
 
 console.log('semi-monthly-pay calculation.test.ts: all assertions passed');

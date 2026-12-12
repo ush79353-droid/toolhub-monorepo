@@ -10,6 +10,7 @@ import {
   calculateLengthMeters,
   calculateOuterMeters,
   calculateThicknessMeters,
+  crossSectionAreaM2,
   diameterToMeters,
   lengthToMeters,
   metersToDiameter,
@@ -19,6 +20,7 @@ import {
 } from './calculation';
 import { validateRollLengthInputs } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const TOL = 1e-4;
 
@@ -119,6 +121,21 @@ const TOL = 1e-4;
   const L = calculateLengthMeters(D, 0.05, T);
   const d = calculateInnerMeters(D, T, L);
   assert.ok(Math.abs(d - 0.05) < TOL);
+}
+
+{
+  const outerM = diameterToMeters(WORKED_EXAMPLE.inputs.outerDiameterCm, 'cm');
+  const innerM = diameterToMeters(WORKED_EXAMPLE.inputs.innerDiameterCm, 'cm');
+  const thicknessM = thicknessToMeters(WORKED_EXAMPLE.inputs.thicknessMm, 'mm');
+  const lengthM = calculateLengthMeters(outerM, innerM, thicknessM);
+  const turns = approximateTurns(outerM, innerM, thicknessM);
+  const area = crossSectionAreaM2(outerM, innerM);
+  assert.ok(Math.abs(outerM - WORKED_EXAMPLE.outputs.outerM) < 1e-6);
+  assert.ok(Math.abs(innerM - WORKED_EXAMPLE.outputs.innerM) < 1e-6);
+  assert.ok(Math.abs(thicknessM - WORKED_EXAMPLE.outputs.thicknessM) < 1e-6);
+  assert.ok(Math.abs(lengthM - WORKED_EXAMPLE.outputs.lengthM) < 1e-6);
+  assert.ok(Math.abs(turns - WORKED_EXAMPLE.outputs.approxTurns) < 1e-6);
+  assert.ok(Math.abs(area - WORKED_EXAMPLE.outputs.crossSectionAreaM2) < 1e-6);
 }
 
 console.log('roll-length calculation.test.ts: ok');

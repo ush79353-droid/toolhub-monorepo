@@ -13,6 +13,7 @@ import {
   SQUARE_YARDS_PER_ACRE,
 } from './types';
 import { validateYardsToAcres } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-12): void {
   assert.ok(Math.abs(actual - expected) < eps, `expected ${expected}, got ${actual}`);
@@ -103,6 +104,15 @@ assertClose(squareYardsToAcres(10_000), 10_000 / 4840);
   });
   assert.equal(neg.isValid, false);
   assert.ok(neg.errors.squareYards);
+}
+
+{
+  const example = calculateYardsToAcres(WORKED_EXAMPLE.inputs);
+  assert.equal(example.squareYards, WORKED_EXAMPLE.outputs.squareYards);
+  assert.equal(example.acres, WORKED_EXAMPLE.outputs.acres);
+  assert.ok(
+    Math.abs(example.squareMeters - WORKED_EXAMPLE.outputs.squareMeters) < 1e-6,
+  );
 }
 
 console.log('yards-to-acres calculation.test.ts: ok');

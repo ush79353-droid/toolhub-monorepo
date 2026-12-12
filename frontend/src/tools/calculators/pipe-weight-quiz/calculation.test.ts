@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { QUIZ_QUESTIONS, scoreQuiz } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('pipe-weight-quiz', () => {
   it('scores 7/7 for all correct answers', () => {
@@ -24,3 +25,13 @@ describe('pipe-weight-quiz', () => {
     assert.equal(QUIZ_QUESTIONS[5].correct, 'PVC');
   });
 });
+
+{
+  const example = scoreQuiz([...WORKED_EXAMPLE.inputs.answers]);
+  assert.equal(example.score, WORKED_EXAMPLE.outputs.score);
+  assert.equal(example.total, WORKED_EXAMPLE.outputs.total);
+  assert.equal(example.allAnswered, WORKED_EXAMPLE.outputs.allAnswered);
+  assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}
+
+console.log('pipe-weight-quiz/calculation.test.ts: ok');

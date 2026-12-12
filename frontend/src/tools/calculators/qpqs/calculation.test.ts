@@ -2,6 +2,7 @@ import {
   calculateDirectQpQs,
   calculateEchoQpQs,
   calculateFickQpQs,
+  calculateQpQs,
 } from './calculation';
 import {
   createDirectExampleInput,
@@ -10,6 +11,7 @@ import {
   createFickExampleInput,
 } from './types';
 import { validateQpQsInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -44,5 +46,17 @@ assert(
 
 const zeroQs = { ...createDirectExampleInput(), qsFlow: 0 };
 assert(validateQpQsInput(zeroQs).result === null, 'zero Qs');
+
+{
+  const example = calculateQpQs({
+    ...createEmptyInput(),
+    ...WORKED_EXAMPLE.inputs,
+  });
+  assert(example.qpQsRatio === WORKED_EXAMPLE.outputs.qpQsRatio, 'worked qpQsRatio');
+  assert(
+    example.formattedRatio === WORKED_EXAMPLE.outputs.formattedRatio,
+    'worked formattedRatio',
+  );
+}
 
 console.log('qpqs calculation.test.ts: ok');

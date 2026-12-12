@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateSavingsInterestRate, futureValueAtRate } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Screenshot example: goal 100k, P=0, 30y, monthly/monthly, PMT=100, end
 const example = calculateSavingsInterestRate({
@@ -68,5 +69,21 @@ assert.equal(
   }),
   null
 );
+
+{
+  const actual = calculateSavingsInterestRate(WORKED_EXAMPLE.inputs);
+  assert.ok(actual);
+  assert.ok(
+    Math.abs(actual.requiredRatePercent - WORKED_EXAMPLE.outputs.requiredRatePercent) < 1e-6
+  );
+  assert.equal(actual.totalDeposited, WORKED_EXAMPLE.outputs.totalDeposited);
+  assert.ok(Math.abs(actual.finalBalance - WORKED_EXAMPLE.outputs.finalBalance) < 1e-6);
+  assert.equal(actual.years, WORKED_EXAMPLE.outputs.years);
+  assert.equal(actual.alreadyReachableAtZero, WORKED_EXAMPLE.outputs.alreadyReachableAtZero);
+  assert.equal(actual.explanation, WORKED_EXAMPLE.outputs.explanation);
+  assert.equal(actual.formattedRequiredRate, WORKED_EXAMPLE.outputs.formattedRequiredRate);
+  assert.equal(actual.formattedTotalDeposited, WORKED_EXAMPLE.outputs.formattedTotalDeposited);
+  assert.equal(actual.formattedFinalBalance, WORKED_EXAMPLE.outputs.formattedFinalBalance);
+}
 
 console.log('savings-interest-rate/calculation.test.ts: ok');

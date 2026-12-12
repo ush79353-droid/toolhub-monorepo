@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
 import { validateWellsPeInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -163,6 +164,14 @@ assert(heartRateExceeds100(99) === false, 'HR 99 no');
   assert(v.isValid && v.result?.score === 3, 'example 3');
   assert(v.result!.twoLevel === 'unlikely', 'example unlikely');
   assert(v.result!.threeLevel === 'intermediate', 'example int');
+}
+
+{
+  const worked = calculateWellsPe(WORKED_EXAMPLE.inputs);
+  assert(worked.score === WORKED_EXAMPLE.outputs.score, 'worked score');
+  assert(worked.formattedScore === WORKED_EXAMPLE.outputs.formattedScore, 'worked fmt');
+  assert(worked.twoLevel === WORKED_EXAMPLE.outputs.twoLevel, 'worked two-level');
+  assert(worked.threeLevel === WORKED_EXAMPLE.outputs.threeLevel, 'worked three-level');
 }
 
 console.log('wells-pe calculation.test.ts: ok');

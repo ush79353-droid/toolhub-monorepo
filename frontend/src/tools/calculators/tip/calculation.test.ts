@@ -22,6 +22,7 @@ import {
   resetShared,
   resetStandard,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function almost(a: number, b: number, eps = 1e-9) {
   assert.ok(Math.abs(a - b) <= eps, `${a} ≈ ${b}`);
@@ -138,6 +139,19 @@ function shared(partial: Partial<SharedTipInput> = {}): SharedTipInput {
   almost(split.each * 3 + split.last, split.roundedTotal, 0.02);
   const r = calculateSharedBill(shared({ people: '4' }));
   almost(r.sharesSum, r.totalBill);
+}
+
+{
+  const r = calculateStandardTip({
+    ...createDefaultStandard(),
+    price: WORKED_EXAMPLE.inputs.price,
+    tipPercent: WORKED_EXAMPLE.inputs.tipPercent,
+    currency: WORKED_EXAMPLE.inputs.currency,
+  });
+  assert.ok(Math.abs(r.tipAmount - WORKED_EXAMPLE.outputs.tipAmount) < 1e-6);
+  assert.ok(Math.abs(r.total - WORKED_EXAMPLE.outputs.total) < 1e-6);
+  assert.equal(r.tipFormatted, WORKED_EXAMPLE.outputs.tipFormatted);
+  assert.equal(r.totalFormatted, WORKED_EXAMPLE.outputs.totalFormatted);
 }
 
 console.log('tip calculation.test.ts: ok');

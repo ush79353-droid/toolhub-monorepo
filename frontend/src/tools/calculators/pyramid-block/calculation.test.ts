@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { evaluatePyramidBlock } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('total blocks', () => {
   const cases: Array<[number, number, number]> = [
@@ -86,3 +87,21 @@ describe('validation', () => {
     assert.ok('error' in r);
   });
 });
+
+{
+  const example = generatePyramidResult({
+    baseSide: WORKED_EXAMPLE.inputs.baseSide,
+    height: WORKED_EXAMPLE.inputs.height,
+    nthTier: WORKED_EXAMPLE.inputs.nthTier,
+    inventory: WORKED_EXAMPLE.inputs.inventory,
+  });
+  assert.ok(!('error' in example));
+  if (!('error' in example)) {
+    assert.equal(example.totalBlocks, WORKED_EXAMPLE.outputs.totalBlocks);
+    assert.equal(example.nthSide, WORKED_EXAMPLE.outputs.nthSide);
+    assert.equal(example.nthBlocks, WORKED_EXAMPLE.outputs.nthBlocks);
+    assert.equal(example.summaryText, WORKED_EXAMPLE.outputs.summaryText);
+  }
+}
+
+console.log('pyramid-block calculation.test.ts: ok');

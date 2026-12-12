@@ -10,6 +10,7 @@ import {
   toNegativeSquared,
   toSquared,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(toCircled('abc'), 'ⓐⓑⓒ');
 assert.equal(toCircled('hello'), 'ⓗⓔⓛⓛⓞ');
@@ -60,5 +61,16 @@ assert.equal(reverseGraphemes(''), '');
 assert.equal(toCircled('@'), '@');
 assert.equal(toMonospaced('!'), '!');
 assert.equal(toSquared('!'), '!');
+
+{
+  const r = convertUnicodeText(WORKED_EXAMPLE.inputs.text);
+  assert.equal(r.circled, WORKED_EXAMPLE.outputs.circled);
+  assert.equal(r.negativeCircled, WORKED_EXAMPLE.outputs.negativeCircled);
+  assert.equal(r.squared, WORKED_EXAMPLE.outputs.squared);
+  assert.equal(r.negativeSquared, WORKED_EXAMPLE.outputs.negativeSquared);
+  assert.equal(r.inverted, WORKED_EXAMPLE.outputs.inverted);
+  assert.equal(r.invertedReversed, WORKED_EXAMPLE.outputs.invertedReversed);
+  assert.equal(r.monospaced, WORKED_EXAMPLE.outputs.monospaced);
+}
 
 console.log('unicode-text calculation.test.ts: ok');

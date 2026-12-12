@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluatePictureFrame } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('picture-frame', () => {
   it('8×10 in with 2 in mat and 0.75 moulding', () => {
@@ -154,3 +155,15 @@ describe('picture-frame', () => {
     assert.equal(result!.outerWidth, 13.5);
   });
 });
+
+{
+  const example = calculatePictureFrame(WORKED_EXAMPLE.inputs);
+  assert.equal(example.openingWidth, WORKED_EXAMPLE.outputs.openingWidth);
+  assert.equal(example.openingHeight, WORKED_EXAMPLE.outputs.openingHeight);
+  assert.equal(example.matOuterWidth, WORKED_EXAMPLE.outputs.matOuterWidth);
+  assert.equal(example.matOuterHeight, WORKED_EXAMPLE.outputs.matOuterHeight);
+  assert.equal(example.outerWidth, WORKED_EXAMPLE.outputs.outerWidth);
+  assert.equal(example.outerHeight, WORKED_EXAMPLE.outputs.outerHeight);
+  assert.equal(example.perimeter, WORKED_EXAMPLE.outputs.perimeter);
+  assert.equal(example.pictureArea, WORKED_EXAMPLE.outputs.pictureArea);
+}

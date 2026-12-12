@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { validateTurboSizeInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, tol = 1e-6) {
   assert.ok(
@@ -101,5 +102,16 @@ describe('Turbo Size Calculator engine', () => {
       desiredPower: '',
     });
     assert.equal(v.result, null);
+  });
+
+  it('WORKED_EXAMPLE verified scenario', () => {
+    const r = computeTurboSize(WORKED_EXAMPLE.inputs, null);
+    assert.equal(r.requiredAirflowLbMin, WORKED_EXAMPLE.outputs.requiredAirflowLbMin);
+    assert.ok(
+      Math.abs(r.requiredAirflowKgMin - WORKED_EXAMPLE.outputs.requiredAirflowKgMin) < 1e-6,
+    );
+    assert.equal(r.horsepowerPerLiter, WORKED_EXAMPLE.outputs.horsepowerPerLiter);
+    assert.equal(r.requiredAirflowDisplay, WORKED_EXAMPLE.outputs.requiredAirflowDisplay);
+    assert.equal(r.powerDensityDisplay, WORKED_EXAMPLE.outputs.powerDensityDisplay);
   });
 });

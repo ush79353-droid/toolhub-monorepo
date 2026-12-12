@@ -19,6 +19,7 @@ import {
   ML_PER_US_PINT,
 } from './types';
 import { validateQuartsToPounds } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-9): void {
   assert.ok(
@@ -132,6 +133,14 @@ function assertClose(actual: number, expected: number, eps = 1e-9): void {
   assert.ok(summary.includes('Conversion:'));
   assert.ok(summary.endsWith('https://example.com/tools/quarts-to-pounds'));
   assert.equal(formatResultSummary('Quarts to Pounds', DEFAULT_QUARTS_TO_POUNDS_INPUT, null, ''), '');
+}
+
+{
+  const worked = calculateQuartsToPounds({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(Math.abs(worked.volumeMl - WORKED_EXAMPLE.outputs.volumeMl) < 1e-6);
+  assert.ok(Math.abs(worked.massG - WORKED_EXAMPLE.outputs.massG) < 1e-6);
+  assert.ok(Math.abs(worked.mass - WORKED_EXAMPLE.outputs.mass) < 1e-6);
+  assert.equal(worked.massUnit, WORKED_EXAMPLE.outputs.massUnit);
 }
 
 console.log('quarts-to-pounds calculation.test.ts: ok');

@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluatePert } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('pert-calculator', () => {
   it('TE and SD for 5/6/9 days', () => {
@@ -95,3 +96,24 @@ describe('pert-calculator', () => {
     assert.throws(() => calculateZScore(7, 6, 0));
   });
 });
+
+{
+  const example = generatePertResult({
+    optimisticHours: toHours(WORKED_EXAMPLE.inputs.optimisticDays, 'days'),
+    mostProbableHours: toHours(WORKED_EXAMPLE.inputs.mostProbableDays, 'days'),
+    pessimisticHours: toHours(WORKED_EXAMPLE.inputs.pessimisticDays, 'days'),
+    desiredHours: toHours(WORKED_EXAMPLE.inputs.desiredDays, 'days'),
+    displayUnit: WORKED_EXAMPLE.inputs.displayUnit,
+  });
+  assert.ok(Math.abs(example.teDisplay - WORKED_EXAMPLE.outputs.teDisplay) < 1e-6);
+  assert.ok(Math.abs(example.sdDisplay - WORKED_EXAMPLE.outputs.sdDisplay) < 1e-6);
+  assert.equal(example.teLabel, WORKED_EXAMPLE.outputs.teLabel);
+  assert.equal(example.sdLabel, WORKED_EXAMPLE.outputs.sdLabel);
+  assert.ok(example.zScore != null);
+  assert.ok(Math.abs(example.zScore - WORKED_EXAMPLE.outputs.zScore) < 1e-6);
+  assert.ok(example.probability != null);
+  assert.ok(Math.abs(example.probability - WORKED_EXAMPLE.outputs.probability) < 1e-6);
+  assert.equal(example.probabilityLabel, WORKED_EXAMPLE.outputs.probabilityLabel);
+}
+
+console.log('pert calculation.test.ts: worked-example ok');

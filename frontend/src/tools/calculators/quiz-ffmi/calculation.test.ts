@@ -2,6 +2,7 @@
  * Assert self-check for Quiz FFMI scoring + sequential unlock.
  * Run: npx tsx src/tools/calculators/quiz-ffmi/calculation.test.ts
  */
+import nodeAssert from 'node:assert/strict';
 import {
   calculateQuizResult,
   fatFreeMassKg,
@@ -17,6 +18,7 @@ import {
 import { QUIZ_MAX_SCORE, QUIZ_QUESTIONS } from './questions';
 import { createDefaultInput, type QuizAnswers } from './types';
 import { validateQuizFfmiInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(condition: boolean, message: string): void {
   if (!condition) {
@@ -135,5 +137,17 @@ assert(
   ) === '',
   'incomplete quiz summary empty',
 );
+
+{
+  const example = calculateQuizResult({ ...WORKED_EXAMPLE.inputs });
+  nodeAssert.equal(example.complete, WORKED_EXAMPLE.outputs.complete);
+  nodeAssert.equal(example.score, WORKED_EXAMPLE.outputs.score);
+  nodeAssert.equal(example.maxScore, WORKED_EXAMPLE.outputs.maxScore);
+  nodeAssert.equal(example.formattedScore, WORKED_EXAMPLE.outputs.formattedScore);
+  nodeAssert.equal(
+    example.unlockedThrough,
+    WORKED_EXAMPLE.outputs.unlockedThrough,
+  );
+}
 
 console.log('quiz-ffmi calculation.test.ts: all assertions passed');

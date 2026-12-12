@@ -8,6 +8,7 @@ import {
   isExactRoot,
 } from './calculation';
 import { evaluateRationalZeros } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('rational zeros — Rational Root Theorem', () => {
   it('Test 1 — three integer roots x³−6x²+11x−6', () => {
@@ -119,4 +120,28 @@ describe('rational zeros — Rational Root Theorem', () => {
     assert.ok(e.result);
     assert.deepEqual(e.result!.actualRoots, ['1', '2', '3']);
   });
+
+  it('worked example matches engine', () => {
+    const example = buildRationalZerosResult(
+      WORKED_EXAMPLE.inputs.coeffsAsc,
+      WORKED_EXAMPLE.inputs.showSynthetic,
+    );
+    assert.equal(example.formattedP, WORKED_EXAMPLE.outputs.formattedP);
+    assert.deepEqual(example.actualRoots, [...WORKED_EXAMPLE.outputs.actualRoots]);
+    assert.deepEqual(example.actualValues, [...WORKED_EXAMPLE.outputs.actualValues]);
+    assert.equal(example.factoredForm, WORKED_EXAMPLE.outputs.factoredForm);
+    assert.equal(example.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
+  });
 });
+
+{
+  const example = buildRationalZerosResult(
+    WORKED_EXAMPLE.inputs.coeffsAsc,
+    WORKED_EXAMPLE.inputs.showSynthetic,
+  );
+  assert.equal(example.formattedP, WORKED_EXAMPLE.outputs.formattedP);
+  assert.deepEqual(example.actualRoots, [...WORKED_EXAMPLE.outputs.actualRoots]);
+  assert.deepEqual(example.actualValues, [...WORKED_EXAMPLE.outputs.actualValues]);
+  assert.equal(example.factoredForm, WORKED_EXAMPLE.outputs.factoredForm);
+  assert.equal(example.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
+}

@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import {
   convertToSubscript,
   convertToSuperscript,
+  generateSuperscriptResult,
 } from './calculation';
 import { evaluateSuperscript } from './validation';
 import { createEmptyInput } from './types';
@@ -10,6 +11,7 @@ import {
   SUPERSCRIPT_DIGITS,
   SUPERSCRIPT_SMALL,
 } from '../subscript/mappings';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('superscript generator', () => {
   it('TEST 1 — x2', () => {
@@ -81,5 +83,15 @@ describe('superscript generator', () => {
     for (const row of SUPERSCRIPT_SMALL) {
       assert.equal(convertToSuperscript(row.regular), row.mapped);
     }
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const r = generateSuperscriptResult(
+      WORKED_EXAMPLE.inputs.superscriptText,
+      WORKED_EXAMPLE.inputs.subscriptText,
+    );
+    assert.equal(r.superscript, WORKED_EXAMPLE.outputs.superscript);
+    assert.equal(r.subscript, WORKED_EXAMPLE.outputs.subscript);
+    assert.equal(r.summaryText, WORKED_EXAMPLE.outputs.summaryText);
   });
 });

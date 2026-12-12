@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateWarfarinDosingInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -289,6 +290,17 @@ assert(roundMg(35.555) === 35.56, 'round mg');
   });
   assert(Object.keys(v.errors).length === 0, 'valid no errors');
   assert(v.result?.kind === 'in_range', '2.2 in range');
+}
+
+{
+  const r = calculateWarfarinDosing({
+    ...createDefaultInput(),
+    ...WORKED_EXAMPLE.inputs,
+  });
+  assert(r.kind === WORKED_EXAMPLE.outputs.kind, 'worked kind');
+  assert(r.inr === WORKED_EXAMPLE.outputs.inr, 'worked inr');
+  assert(r.weeklyDoseMg === WORKED_EXAMPLE.outputs.weeklyDoseMg, 'worked weekly');
+  assert(r.statusHeadline === WORKED_EXAMPLE.outputs.statusHeadline, 'worked headline');
 }
 
 console.log('warfarin-dosing calculation.test.ts: ok');

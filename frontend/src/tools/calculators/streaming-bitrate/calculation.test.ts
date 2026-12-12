@@ -15,6 +15,7 @@ import {
 } from './calculation';
 import { evaluateStreamingBitrate } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('unit conversion', () => {
   it('8 Mbps → 8000 Kbps', () => {
@@ -133,5 +134,42 @@ describe('defaults + reference table', () => {
       safetyFactor: 1.5,
     });
     assert.deepEqual(a, b);
+  });
+
+  it('WORKED_EXAMPLE locked to engine', () => {
+    const out = generateStreamingResult(WORKED_EXAMPLE.inputs);
+    assert.equal(out.totalBitrateKbps, WORKED_EXAMPLE.outputs.totalBitrateKbps);
+    assert.equal(out.overheadKbps, WORKED_EXAMPLE.outputs.overheadKbps);
+    assert.equal(
+      out.requiredUploadKbps,
+      WORKED_EXAMPLE.outputs.requiredUploadKbps
+    );
+    assert.equal(
+      out.recommendedUploadKbps,
+      WORKED_EXAMPLE.outputs.recommendedUploadKbps
+    );
+    assert.equal(
+      out.uploadHeadroomKbps,
+      WORKED_EXAMPLE.outputs.uploadHeadroomKbps
+    );
+    assert.ok(
+      Math.abs(
+        out.bandwidthUsagePercent! -
+          WORKED_EXAMPLE.outputs.bandwidthUsagePercent
+      ) < 1e-6
+    );
+    assert.equal(out.suitability, WORKED_EXAMPLE.outputs.suitability);
+    assert.equal(
+      out.suitabilityLabel,
+      WORKED_EXAMPLE.outputs.suitabilityLabel
+    );
+    assert.equal(
+      out.displayRequiredUpload,
+      WORKED_EXAMPLE.outputs.displayRequiredUpload
+    );
+    assert.equal(
+      out.displayRecommendedUpload,
+      WORKED_EXAMPLE.outputs.displayRecommendedUpload
+    );
   });
 });

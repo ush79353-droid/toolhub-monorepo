@@ -11,6 +11,7 @@ import { POWERBALL_ANNUITY_GROWTH, POWERBALL_PAYMENT_COUNT } from './types';
 import { validatePowerballInput } from './validation';
 import { createBlankInput, createDefaultInput } from './types';
 import { generateGrossAnnuityPayments } from '../mega-millions-payout/calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('powerball lump sum', () => {
   it('applies 52% to $281M', () => {
@@ -124,5 +125,84 @@ describe('validation', () => {
       lumpSumPercent: '120',
     });
     assert.equal(bad.isValid, false);
+  });
+});
+
+describe('worked example', () => {
+  it('literals match engine', () => {
+    const result = calculatePowerballPayout({ ...WORKED_EXAMPLE.inputs });
+    assert.ok(result);
+    assert.equal(result!.taxYear, WORKED_EXAMPLE.outputs.taxYear);
+    assert.equal(
+      result!.advertisedJackpot,
+      WORKED_EXAMPLE.outputs.advertisedJackpot,
+    );
+    assert.equal(
+      result!.lumpSumPercent,
+      WORKED_EXAMPLE.outputs.lumpSumPercent,
+    );
+    assert.equal(result!.stateName, WORKED_EXAMPLE.outputs.stateName);
+    assert.equal(
+      result!.annuityGrowthPercent,
+      WORKED_EXAMPLE.outputs.annuityGrowthPercent,
+    );
+    assert.equal(
+      result!.lumpSum.grossPayout,
+      WORKED_EXAMPLE.outputs.lumpSumGross,
+    );
+    assert.equal(
+      result!.lumpSum.federalWithholding,
+      WORKED_EXAMPLE.outputs.lumpSumFederalWithholding,
+    );
+    assert.ok(
+      Math.abs(
+        result!.lumpSum.federalTax - WORKED_EXAMPLE.outputs.lumpSumFederalTax,
+      ) < 1e-6,
+    );
+    assert.equal(
+      result!.lumpSum.stateTax,
+      WORKED_EXAMPLE.outputs.lumpSumStateTax,
+    );
+    assert.ok(
+      Math.abs(
+        result!.lumpSum.totalTax - WORKED_EXAMPLE.outputs.lumpSumTotalTax,
+      ) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(result!.lumpSum.netPayout - WORKED_EXAMPLE.outputs.lumpSumNet) <
+        1e-6,
+    );
+    assert.equal(
+      result!.annuity.grossPayout,
+      WORKED_EXAMPLE.outputs.annuityGross,
+    );
+    assert.ok(
+      Math.abs(
+        result!.annuity.federalTax - WORKED_EXAMPLE.outputs.annuityFederalTax,
+      ) < 1e-6,
+    );
+    assert.equal(
+      result!.annuity.stateTax,
+      WORKED_EXAMPLE.outputs.annuityStateTax,
+    );
+    assert.ok(
+      Math.abs(result!.annuity.netPayout - WORKED_EXAMPLE.outputs.annuityNet) <
+        1e-6,
+    );
+    assert.ok(
+      Math.abs(
+        result!.annuityFirstPayment -
+          WORKED_EXAMPLE.outputs.annuityFirstPayment,
+      ) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(
+        result!.annuityLastPayment - WORKED_EXAMPLE.outputs.annuityLastPayment,
+      ) < 1e-6,
+    );
+    assert.equal(
+      result!.annualPayments.length,
+      WORKED_EXAMPLE.outputs.annualPaymentsLength,
+    );
   });
 });

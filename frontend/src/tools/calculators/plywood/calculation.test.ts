@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import { calculatePlywood } from './calculation';
 import { validatePlywoodInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('plywood', () => {
   it('ceil sheets for 8×3 m with 130×20 cm sheets and 10% waste', () => {
@@ -56,3 +57,12 @@ describe('plywood', () => {
     assert.ok(bad.errors.wastePercent);
   });
 });
+
+{
+  const example = calculatePlywood({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.sheetAreaM2, WORKED_EXAMPLE.outputs.sheetAreaM2);
+  assert.equal(example.sheets, WORKED_EXAMPLE.outputs.sheets);
+  assert.equal(example.purchasedAreaM2, WORKED_EXAMPLE.outputs.purchasedAreaM2);
+  assert.equal(example.costWholeSheets, WORKED_EXAMPLE.outputs.costWholeSheets);
+  assert.equal(example.costAreaBased, WORKED_EXAMPLE.outputs.costAreaBased);
+}

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateStoneWeight } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('stone-weight', () => {
   it('granite 50×50×5 cm → 33.125 kg / 0.033125 t', () => {
@@ -32,5 +33,21 @@ describe('stone-weight', () => {
     assert.ok(Math.abs(r.volumeM3 - area * 0.1) < 1e-6);
     assert.ok(Math.abs(r.totalWeightKg - area * 0.1 * 2500 * 2) < 1e-3);
     assert.ok(r.totalCost != null);
+  });
+
+  it('WORKED_EXAMPLE locked to engine', () => {
+    const out = calculateStoneWeight(WORKED_EXAMPLE.inputs);
+    assert.equal(out.areaM2, WORKED_EXAMPLE.outputs.areaM2);
+    assert.ok(Math.abs(out.volumeM3 - WORKED_EXAMPLE.outputs.volumeM3) < 1e-6);
+    assert.equal(out.densityKgM3, WORKED_EXAMPLE.outputs.densityKgM3);
+    assert.ok(Math.abs(out.weightKg - WORKED_EXAMPLE.outputs.weightKg) < 1e-6);
+    assert.ok(
+      Math.abs(out.totalWeightKg - WORKED_EXAMPLE.outputs.totalWeightKg) < 1e-6
+    );
+    assert.ok(
+      Math.abs(out.totalWeightT - WORKED_EXAMPLE.outputs.totalWeightT) < 1e-6
+    );
+    assert.equal(out.totalCost, WORKED_EXAMPLE.outputs.totalCost);
+    assert.equal(out.interpretation, WORKED_EXAMPLE.outputs.interpretation);
   });
 });

@@ -14,6 +14,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { validateWinchSizeInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, tol = 1e-2) {
   assert.ok(
@@ -105,5 +106,28 @@ describe('Winch Size Calculator engine', () => {
 
   it('lb weight converts to kg', () => {
     approx(convertWeightToKg(4409.245, 'lb'), 2000, 0.01);
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const worked = computeWinchSize({ ...WORKED_EXAMPLE.inputs });
+    assert.ok(
+      Math.abs(worked.totalPullingForceN - WORKED_EXAMPLE.outputs.totalPullingForceN) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(worked.adjustedPullingForceN - WORKED_EXAMPLE.outputs.adjustedPullingForceN) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(worked.adjustedInResultUnit - WORKED_EXAMPLE.outputs.adjustedInResultUnit) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(
+        (worked.guidelineWinchRatingLbf ?? 0) - WORKED_EXAMPLE.outputs.guidelineWinchRatingLbf,
+      ) < 1e-6,
+    );
+    assert.equal(worked.recommendedTierLbf, WORKED_EXAMPLE.outputs.recommendedTierLbf);
+    assert.equal(worked.exceedsListedTiers, WORKED_EXAMPLE.outputs.exceedsListedTiers);
+    assert.equal(worked.adjustedDisplay, WORKED_EXAMPLE.outputs.adjustedDisplay);
+    assert.equal(worked.guidelineDisplay, WORKED_EXAMPLE.outputs.guidelineDisplay);
+    assert.equal(worked.tierDisplay, WORKED_EXAMPLE.outputs.tierDisplay);
   });
 });

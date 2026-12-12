@@ -21,6 +21,7 @@ import {
   type SnapScoreInput,
   type SnapScoreItemScore,
 } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function fillFields(
   fields: readonly string[],
@@ -233,5 +234,41 @@ describe('validateSnapScoreInput', () => {
     const v = validateSnapScoreInput(fullInput(0));
     assert.ok(v.result);
     assert.equal(v.isValid, true);
+  });
+});
+describe('worked example', () => {
+  it('locks WORKED_EXAMPLE to the engine', () => {
+    const r = calculateSnapScore({ ...WORKED_EXAMPLE.inputs });
+    assert.ok(r);
+    assert.equal(r.inattention.total, WORKED_EXAMPLE.outputs.inattentionTotal);
+    assert.equal(r.inattention.severityBand, WORKED_EXAMPLE.outputs.inattentionSeverityBand);
+    assert.equal(r.hyperactivity.total, WORKED_EXAMPLE.outputs.hyperactivityTotal);
+    assert.equal(
+      r.hyperactivity.severityBand,
+      WORKED_EXAMPLE.outputs.hyperactivitySeverityBand,
+    );
+    assert.equal(r.opposition.total, WORKED_EXAMPLE.outputs.oppositionTotal);
+    assert.equal(r.opposition.severityBand, WORKED_EXAMPLE.outputs.oppositionSeverityBand);
+    assert.equal(r.combinedAdhd.total, WORKED_EXAMPLE.outputs.combinedAdhdTotal);
+    assert.equal(
+      r.combinedAdhd.severityBand,
+      WORKED_EXAMPLE.outputs.combinedAdhdSeverityBand,
+    );
+    assert.equal(
+      r.combinedAdhd.formattedTotal,
+      WORKED_EXAMPLE.outputs.combinedAdhdFormattedTotal,
+    );
+    assert.equal(
+      r.screen.inattentionCountMeetsThreshold,
+      WORKED_EXAMPLE.outputs.inattentionCountMeetsThreshold,
+    );
+    assert.equal(
+      r.screen.hyperactivityCountMeetsThreshold,
+      WORKED_EXAMPLE.outputs.hyperactivityCountMeetsThreshold,
+    );
+    assert.equal(
+      r.screen.oddCountMeetsThreshold,
+      WORKED_EXAMPLE.outputs.oddCountMeetsThreshold,
+    );
   });
 });

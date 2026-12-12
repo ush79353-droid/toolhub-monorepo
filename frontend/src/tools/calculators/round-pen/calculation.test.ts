@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateRoundPen } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('round-pen', () => {
   it('Omni FAQ: 60 ft Ø with 12 ft panels → 16', () => {
@@ -28,3 +29,16 @@ describe('round-pen', () => {
     assert.equal(r.panelCount, Math.ceil((Math.PI * 10) / 2 - 1e-12));
   });
 });
+
+{
+  const r = calculateRoundPen(WORKED_EXAMPLE.inputs);
+  assert.ok(Math.abs(r.diameterM - WORKED_EXAMPLE.outputs.diameterM) < 1e-6);
+  assert.ok(
+    Math.abs(r.circumferenceM - WORKED_EXAMPLE.outputs.circumferenceM) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(r.panelLengthM - WORKED_EXAMPLE.outputs.panelLengthM) < 1e-6,
+  );
+  assert.equal(r.panelCount, WORKED_EXAMPLE.outputs.panelCount);
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}

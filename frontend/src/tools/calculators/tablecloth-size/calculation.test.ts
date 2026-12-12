@@ -18,6 +18,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { validateTableclothInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -114,6 +115,17 @@ assert(approx(convertLengthToMm(1, 'in'), MM_PER_INCH), '1 in');
   assert(v.result != null, 'defaults');
   assert(approx(v.result!.finishedLengthMm! / MM_PER_CM, 220), '220 cm');
   assert(approx(v.result!.finishedWidthMm! / MM_PER_CM, 130), '130 cm');
+}
+
+{
+  const example = calculateRectangularTablecloth(
+    WORKED_EXAMPLE.inputs.lengthMm,
+    WORKED_EXAMPLE.inputs.widthMm,
+    WORKED_EXAMPLE.inputs.dropMm,
+  );
+  assert(approx(example.lengthMm, WORKED_EXAMPLE.outputs.lengthMm), 'worked L');
+  assert(approx(example.widthMm, WORKED_EXAMPLE.outputs.widthMm), 'worked W');
+  assert(approx(example.areaMm2, WORKED_EXAMPLE.outputs.areaMm2), 'worked area');
 }
 
 console.log('tablecloth-size calculation.test.ts: ok');

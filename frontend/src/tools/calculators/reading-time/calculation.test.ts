@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { READER_PPM, createBlankInput, createEmptyInput } from './types';
 import { evaluateReadingTime } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('reading-time-calculator', () => {
   it('presets slow / average / quick', () => {
@@ -138,4 +139,58 @@ describe('reading-time-calculator', () => {
     });
     assert.ok(zeroDaily.errors.dailyReadingHours);
   });
+
+  it('worked example matches engine', () => {
+    const example = calculateReadingTime(WORKED_EXAMPLE.inputs);
+    assert.equal(
+      example.totalReadingMinutes,
+      WORKED_EXAMPLE.outputs.totalReadingMinutes,
+    );
+    assert.equal(
+      example.totalReadingHours,
+      WORKED_EXAMPLE.outputs.totalReadingHours,
+    );
+    assert.equal(
+      example.formattedReadingTime,
+      WORKED_EXAMPLE.outputs.formattedReadingTime,
+    );
+    assert.equal(example.completeDays, WORKED_EXAMPLE.outputs.completeDays);
+    assert.ok(
+      Math.abs(
+        example.estimatedReadingDays -
+          WORKED_EXAMPLE.outputs.estimatedReadingDays,
+      ) < 1e-6,
+    );
+    assert.equal(
+      example.formattedReadingDuration,
+      WORKED_EXAMPLE.outputs.formattedReadingDuration,
+    );
+  });
 });
+
+{
+  const example = calculateReadingTime(WORKED_EXAMPLE.inputs);
+  assert.equal(
+    example.totalReadingMinutes,
+    WORKED_EXAMPLE.outputs.totalReadingMinutes,
+  );
+  assert.equal(
+    example.totalReadingHours,
+    WORKED_EXAMPLE.outputs.totalReadingHours,
+  );
+  assert.equal(
+    example.formattedReadingTime,
+    WORKED_EXAMPLE.outputs.formattedReadingTime,
+  );
+  assert.equal(example.completeDays, WORKED_EXAMPLE.outputs.completeDays);
+  assert.ok(
+    Math.abs(
+      example.estimatedReadingDays -
+        WORKED_EXAMPLE.outputs.estimatedReadingDays,
+    ) < 1e-6,
+  );
+  assert.equal(
+    example.formattedReadingDuration,
+    WORKED_EXAMPLE.outputs.formattedReadingDuration,
+  );
+}

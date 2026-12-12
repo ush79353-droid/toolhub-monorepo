@@ -1,4 +1,5 @@
 import { calculateRoas, formatResultSummary } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -25,5 +26,26 @@ const summary = formatResultSummary('ROAS Calculator', example, 'https://example
 assert(summary.includes('ROAS Calculator | Omega Calculators'), 'summary title');
 assert(summary.includes('400%'), 'summary roas');
 assert(summary.endsWith('https://example.com/tools/roas-calculator'), 'summary url');
+
+{
+  const r = calculateRoas(
+    WORKED_EXAMPLE.inputs.adSpend,
+    WORKED_EXAMPLE.inputs.adRevenue,
+    WORKED_EXAMPLE.inputs.currency,
+  );
+  assert(r, 'worked example result');
+  assert(Math.abs(r.roasPercent - WORKED_EXAMPLE.outputs.roasPercent) < 1e-6, 'worked roasPercent');
+  assert(Math.abs(r.roasRatio - WORKED_EXAMPLE.outputs.roasRatio) < 1e-6, 'worked roasRatio');
+  assert(
+    Math.abs(r.adOnlyRoiPercent - WORKED_EXAMPLE.outputs.adOnlyRoiPercent) < 1e-6,
+    'worked adOnlyRoiPercent',
+  );
+  assert(r.formattedRoasPercent === WORKED_EXAMPLE.outputs.formattedRoasPercent, 'worked formattedRoasPercent');
+  assert(r.formattedRoasRatio === WORKED_EXAMPLE.outputs.formattedRoasRatio, 'worked formattedRoasRatio');
+  assert(
+    r.formattedAdOnlyRoiPercent === WORKED_EXAMPLE.outputs.formattedAdOnlyRoiPercent,
+    'worked formattedAdOnlyRoiPercent',
+  );
+}
 
 console.log('roas calculation.test.ts: ok');

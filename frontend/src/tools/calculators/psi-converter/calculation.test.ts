@@ -7,8 +7,10 @@ import {
   convertPressure,
   formatPressure,
   shareResultText,
+  toPascals,
 } from './calculation';
 import { parsePressureInput, pascalsFromField } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -42,5 +44,34 @@ assert.ok(parsePressureInput('abc').value === null);
 assert.match(shareResultText(PASCALS_PER_PSI), /PSI Converter/);
 assert.match(shareResultText(PASCALS_PER_PSI), /1 psi/);
 assert.ok(formatPressure(convertPressure(1, 'psi', 'bar')).startsWith('0.0689'));
+
+{
+  const pascals = toPascals(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.from,
+  );
+  assert.ok(Math.abs(pascals - WORKED_EXAMPLE.outputs.pascals) < 1e-6);
+  const bar = convertPressure(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.from,
+    'bar',
+  );
+  const atm = convertPressure(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.from,
+    'atm',
+  );
+  const kPa = convertPressure(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.from,
+    'kPa',
+  );
+  assert.ok(Math.abs(bar - WORKED_EXAMPLE.outputs.bar) < 1e-6);
+  assert.ok(Math.abs(atm - WORKED_EXAMPLE.outputs.atm) < 1e-6);
+  assert.ok(Math.abs(kPa - WORKED_EXAMPLE.outputs.kPa) < 1e-6);
+  assert.equal(formatPressure(bar), WORKED_EXAMPLE.outputs.formattedBar);
+  assert.equal(formatPressure(atm), WORKED_EXAMPLE.outputs.formattedAtm);
+  assert.equal(formatPressure(kPa), WORKED_EXAMPLE.outputs.formattedKPa);
+}
 
 console.log('psi-converter calculation.test.ts: ok');

@@ -5,6 +5,7 @@ import {
   G,
   SNOW_DENSITIES_KG_M3,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('snow-load', () => {
   it('very wet 10 cm on flat 10×10 → load from ρg', () => {
@@ -58,5 +59,19 @@ describe('snow-load', () => {
       srKpa: 0.2,
     });
     assert.ok(Math.abs(pitched.roofAreaM2 - flat.roofAreaM2 * Math.SQRT2) < 1e-6);
+  });
+
+  it('worked example', () => {
+    const r = calculateSnowLoad({ ...WORKED_EXAMPLE.inputs });
+    assert.equal(r.pitchDeg, WORKED_EXAMPLE.outputs.pitchDeg);
+    assert.ok(Math.abs(r.roofAreaM2 - WORKED_EXAMPLE.outputs.roofAreaM2) < 1e-6);
+    assert.equal(r.densityKgM3, WORKED_EXAMPLE.outputs.densityKgM3);
+    assert.ok(Math.abs(r.snowLoadKpa - WORKED_EXAMPLE.outputs.snowLoadKpa) < 1e-6);
+    assert.ok(Math.abs(r.totalSnowWeightKg - WORKED_EXAMPLE.outputs.totalSnowWeightKg) < 1e-6);
+    assert.ok(Math.abs(r.maxLoadKpa - WORKED_EXAMPLE.outputs.maxLoadKpa) < 1e-6);
+    assert.ok(Math.abs(r.maxCoverCm - WORKED_EXAMPLE.outputs.maxCoverCm) < 1e-6);
+    assert.ok(Math.abs(r.maxWeightKg - WORKED_EXAMPLE.outputs.maxWeightKg) < 1e-6);
+    assert.equal(r.shouldShovel, WORKED_EXAMPLE.outputs.shouldShovel);
+    assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
   });
 });

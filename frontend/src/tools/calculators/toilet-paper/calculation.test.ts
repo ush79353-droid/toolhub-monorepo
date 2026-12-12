@@ -20,6 +20,7 @@ import {
 } from './calculation';
 import { evaluateToiletPaper } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('toilet-paper', () => {
   it('average preset ≈ 13.333 sheets/person/day (2×200/30)', () => {
@@ -202,5 +203,25 @@ describe('toilet-paper', () => {
     const { result, errors } = evaluateToiletPaper(input);
     assert.equal(result, null);
     assert.ok(errors.daysToCalculate);
+  });
+
+  it('worked example locks SEO literals', () => {
+    const input = createEmptyInput();
+    input.mode = WORKED_EXAMPLE.inputs.mode;
+    input.people = WORKED_EXAMPLE.inputs.people;
+    input.usageLevel = WORKED_EXAMPLE.inputs.usageLevel;
+    input.daysToCalculate = WORKED_EXAMPLE.inputs.daysToCalculate;
+    input.sheetsPerRoll = WORKED_EXAMPLE.inputs.sheetsPerRoll;
+    input.rollsPerPack = WORKED_EXAMPLE.inputs.rollsPerPack;
+    const { result } = evaluateToiletPaper(input);
+    assert.ok(result);
+    assert.ok(
+      Math.abs(result.sheetsPerPersonPerDay - WORKED_EXAMPLE.outputs.sheetsPerPersonPerDay) < 1e-6,
+    );
+    assert.ok(
+      Math.abs((result.estimatedSheetsRequired ?? 0) - WORKED_EXAMPLE.outputs.estimatedSheetsRequired) < 1e-6,
+    );
+    assert.equal(result.rollsRequired, WORKED_EXAMPLE.outputs.rollsRequired);
+    assert.equal(result.packsRequired, WORKED_EXAMPLE.outputs.packsRequired);
   });
 });

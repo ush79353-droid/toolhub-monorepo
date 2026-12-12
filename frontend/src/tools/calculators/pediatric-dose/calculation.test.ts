@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validatePediatricDoseInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Pediatric dose formulas', () => {
   it('mg/kg/day Omni-style: 10 mg/kg/day · 10 kg · bid · 120 mg/5 mL → ≈2.083 mL/dose', () => {
@@ -112,3 +113,30 @@ describe('Pediatric dose validation', () => {
     assert.ok(v.errors.doseAmount);
   });
 });
+
+{
+  const example = calculatePediatricDose({
+    doseMg: WORKED_EXAMPLE.inputs.doseMg,
+    basis: WORKED_EXAMPLE.inputs.basis,
+    weightKg: WORKED_EXAMPLE.inputs.weightKg,
+    frequency: WORKED_EXAMPLE.inputs.frequency,
+    concentrationMgPerMl: WORKED_EXAMPLE.inputs.concentrationMgPerMl,
+    doseMassUnit: WORKED_EXAMPLE.inputs.doseMassUnit,
+  });
+  assert.ok(example);
+  assert.ok(
+    Math.abs(example.mlPerDose - WORKED_EXAMPLE.outputs.mlPerDose) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.mlPerDay - WORKED_EXAMPLE.outputs.mlPerDay) < 1e-6,
+  );
+  assert.equal(
+    example.formattedMlPerDose,
+    WORKED_EXAMPLE.outputs.formattedMlPerDose,
+  );
+  assert.equal(
+    example.formattedMlPerDay,
+    WORKED_EXAMPLE.outputs.formattedMlPerDay,
+  );
+  assert.equal(example.dosesPerDay, WORKED_EXAMPLE.outputs.dosesPerDay);
+}

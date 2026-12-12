@@ -4,6 +4,7 @@ import {
   calculateWindTurbineProfit,
   dailyKwhFromWind,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateWindTurbineProfit', () => {
   it('profit = kWh/day × tariff − cost', () => {
@@ -24,5 +25,11 @@ describe('calculateWindTurbineProfit', () => {
     });
     const powerW = 0.5 * 1.225 * 38.5 * 11 ** 3 * 0.3;
     assert.ok(Math.abs(kwh - (powerW * 24) / 1000) < 1e-6);
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const worked = calculateWindTurbineProfit({ ...WORKED_EXAMPLE.inputs });
+    assert.equal(worked.generatedPowerKwhPerDay, WORKED_EXAMPLE.outputs.generatedPowerKwhPerDay);
+    assert.equal(worked.profitPkrPerDay, WORKED_EXAMPLE.outputs.profitPkrPerDay);
   });
 });

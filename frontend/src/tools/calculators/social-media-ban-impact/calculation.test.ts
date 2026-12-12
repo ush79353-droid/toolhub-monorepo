@@ -20,6 +20,7 @@ import {
   evaluateSocialMediaBanImpact,
   validateSocialMediaBanImpactInputs,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(weeklyHours(3, 7), 21);
 assert.equal(annualHoursFromWeeklyPattern(2, 7), 730);
@@ -119,6 +120,27 @@ assert.equal(hypotheticalTimeValue(328.5, 15), 4927.5);
   });
   assert.ok(result);
   assert.equal(result!.recoverableAnnualHours, 657);
+}
+
+{
+  const r = computeImpact({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(r.annualHours, WORKED_EXAMPLE.outputs.annualHours);
+  assert.equal(
+    r.recoverableAnnualHours,
+    WORKED_EXAMPLE.outputs.recoverableAnnualHours,
+  );
+  assert.ok(
+    Math.abs(r.equivalentDays - WORKED_EXAMPLE.outputs.equivalentDays) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(r.equivalentWorkdays - WORKED_EXAMPLE.outputs.equivalentWorkdays) <
+      1e-6,
+  );
+  assert.equal(r.valuedHours, WORKED_EXAMPLE.outputs.valuedHours);
+  assert.equal(
+    r.hypotheticalTimeValue,
+    WORKED_EXAMPLE.outputs.hypotheticalTimeValue,
+  );
 }
 
 console.log('social-media-ban-impact calculation.test.ts: ok');

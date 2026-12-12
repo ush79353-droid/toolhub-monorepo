@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateBmi, calculateStopBang, classifyStopBangRisk } from './calculation';
 import { createDefaultInput } from './types';
 import { validateStopBangInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // All zero (female, no flags, BMI 22)
 const zero = calculateStopBang({
@@ -74,5 +75,20 @@ const v = validateStopBangInput(maleOnly);
 assert.equal(v.isValid, true);
 assert.equal(v.result!.score, 1);
 assert.equal(v.result!.itemPoints.gender, 1);
+
+// WORKED_EXAMPLE locked to engine
+{
+  const out = calculateStopBang(WORKED_EXAMPLE.inputs);
+  assert.equal(out.score, WORKED_EXAMPLE.outputs.score);
+  assert.equal(out.bmi, WORKED_EXAMPLE.outputs.bmi);
+  assert.equal(out.bmiOver35, WORKED_EXAMPLE.outputs.bmiOver35);
+  assert.equal(out.isMale, WORKED_EXAMPLE.outputs.isMale);
+  assert.equal(out.risk, WORKED_EXAMPLE.outputs.risk);
+  assert.equal(out.riskLabel, WORKED_EXAMPLE.outputs.riskLabel);
+  assert.equal(
+    out.alternativeHighRisk,
+    WORKED_EXAMPLE.outputs.alternativeHighRisk
+  );
+}
 
 console.log('stop-bang calculation.test.ts: ok');

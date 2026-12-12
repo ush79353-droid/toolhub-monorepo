@@ -8,6 +8,7 @@ import {
   shareResultText,
 } from './calculation';
 import { parseDollarsInput, parseQuartersInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const cases: Array<[bigint, string]> = [
   [0n, '0.00'],
@@ -77,6 +78,16 @@ assert.ok(parseDollarsInput('-1').error);
   const share = shareResultText(breakdownFromCents(110n));
   assert.match(share, /4\.4 quarters/);
   assert.match(share, /Whole quarters: 4/);
+}
+
+{
+  const cents = quartersToCents(BigInt(WORKED_EXAMPLE.inputs.quarters));
+  assert.equal(Number(cents), WORKED_EXAMPLE.outputs.cents);
+  assert.equal(formatDollarsDisplay(cents), WORKED_EXAMPLE.outputs.dollarsDisplay);
+  assert.equal(formatDollarsCurrency(cents), WORKED_EXAMPLE.outputs.dollarsCurrency);
+  const b = breakdownFromCents(cents);
+  assert.equal(b.exact, WORKED_EXAMPLE.outputs.exact);
+  assert.equal(b.quartersDisplay, WORKED_EXAMPLE.outputs.quartersDisplay);
 }
 
 console.log('quarters-to-dollars calculation.test.ts: ok');

@@ -13,6 +13,7 @@ import {
   semitonesBetweenHz,
 } from './calculation';
 import { evaluateSemitone, validateSemitoneInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-9) {
   assert.ok(
@@ -112,6 +113,21 @@ const c432to440 = 1200 * Math.log2(440 / 432);
   const ok = evaluateSemitone({ frequency1: '432', frequency2: '440' });
   assert.ok(ok.result);
   assert.equal(ok.result!.direction, 'up');
+}
+
+{
+  const example = calculateSemitone({
+    frequency1: WORKED_EXAMPLE.inputs.frequency1,
+    frequency2: WORKED_EXAMPLE.inputs.frequency2,
+  });
+  assert.equal(example.frequency1Hz, WORKED_EXAMPLE.outputs.frequency1Hz);
+  assert.equal(example.frequency2Hz, WORKED_EXAMPLE.outputs.frequency2Hz);
+  assert.ok(Math.abs(example.ratio - WORKED_EXAMPLE.outputs.ratio) < 1e-6);
+  assert.ok(Math.abs(example.semitones - WORKED_EXAMPLE.outputs.semitones) < 1e-6);
+  assert.ok(Math.abs(example.cents - WORKED_EXAMPLE.outputs.cents) < 1e-6);
+  assert.equal(example.semitonesLabel, WORKED_EXAMPLE.outputs.semitonesLabel);
+  assert.equal(example.centsLabel, WORKED_EXAMPLE.outputs.centsLabel);
+  assert.equal(example.direction, WORKED_EXAMPLE.outputs.direction);
 }
 
 console.log('semitone calculation.test.ts: ok');

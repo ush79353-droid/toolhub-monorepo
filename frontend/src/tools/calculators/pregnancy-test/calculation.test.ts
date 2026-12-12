@@ -9,6 +9,7 @@ import {
   sharePregnancyTestText,
 } from './calculation';
 import { validatePregnancyTestInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -36,5 +37,25 @@ const share = sharePregnancyTestText(
 );
 assert(!share.includes('2026-01-01'), 'share omits LMP');
 assert(share.includes('pregnancy-test-calculator'), 'slug');
+
+{
+  const worked = calculatePregnancyTest({
+    ...createEmptyInput(),
+    ...WORKED_EXAMPLE.inputs,
+  });
+  assert(worked != null, 'worked example');
+  assert(
+    worked!.ovulationIso === WORKED_EXAMPLE.outputs.ovulationIso,
+    'worked ovulation',
+  );
+  assert(
+    worked!.naturalBloodIso === WORKED_EXAMPLE.outputs.naturalBloodIso,
+    'worked blood',
+  );
+  assert(
+    worked!.naturalUrineIso === WORKED_EXAMPLE.outputs.naturalUrineIso,
+    'worked urine',
+  );
+}
 
 console.log('pregnancy-test calculation.test.ts: ok');

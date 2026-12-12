@@ -10,6 +10,7 @@ import {
   formatResultSummary,
 } from './calculation';
 import { parseTimeField } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function utc(iso: string): Date {
   const d = new Date(iso);
@@ -189,6 +190,24 @@ assert.equal(isDaylightSaving(utc('2026-07-15T12:00:00Z'), 'America/Phoenix'), f
   assert.match(share, /12:00Z UTC = 07:00/);
   assert.match(share, /Daylight saving time: Inactive/);
   assert.equal(formatResultSummary('Zulu Time Converter', null), '');
+}
+
+{
+  const example = convertFromZulu(
+    WORKED_EXAMPLE.inputs.date,
+    WORKED_EXAMPLE.inputs.time,
+    WORKED_EXAMPLE.inputs.iana,
+  );
+  assert.equal(example.zuluTime, WORKED_EXAMPLE.outputs.zuluTime);
+  assert.equal(example.localTime, WORKED_EXAMPLE.outputs.localTime);
+  assert.equal(example.localDate, WORKED_EXAMPLE.outputs.localDate);
+  assert.equal(example.localTime12, WORKED_EXAMPLE.outputs.localTime12);
+  assert.equal(example.offsetMinutes, WORKED_EXAMPLE.outputs.offsetMinutes);
+  assert.equal(example.offsetLabel, WORKED_EXAMPLE.outputs.offsetLabel);
+  assert.equal(example.abbreviation, WORKED_EXAMPLE.outputs.abbreviation);
+  assert.equal(example.dstActive, WORKED_EXAMPLE.outputs.dstActive);
+  assert.equal(example.status, WORKED_EXAMPLE.outputs.status);
+  assert.equal(example.dayDelta, WORKED_EXAMPLE.outputs.dayDelta);
 }
 
 console.log('zulu-time calculation.test.ts: ok');

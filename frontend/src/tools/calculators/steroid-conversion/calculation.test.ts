@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateSteroidConversionInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -140,6 +141,42 @@ function approx(a: number, b: number, eps = 1e-9): boolean {
     threw = true;
   }
   assert(threw, 'negative dose throws');
+}
+
+{
+  const example = calculateSteroidConversion({
+    doses: {
+      ...createDefaultInput().doses,
+      [WORKED_EXAMPLE.inputs.sourceId]: String(WORKED_EXAMPLE.inputs.sourceMg),
+    },
+  });
+  assert(example.activeSourceId === WORKED_EXAMPLE.outputs.activeSourceId, 'worked active');
+  assert(
+    approx(example.convertedDoses.hydrocortisone!, WORKED_EXAMPLE.outputs.hydrocortisone),
+    'worked HC',
+  );
+  assert(approx(example.convertedDoses.cortisone!, WORKED_EXAMPLE.outputs.cortisone), 'worked cortisone');
+  assert(approx(example.convertedDoses.prednisone!, WORKED_EXAMPLE.outputs.prednisone), 'worked prednisone');
+  assert(
+    approx(example.convertedDoses.prednisolone!, WORKED_EXAMPLE.outputs.prednisolone),
+    'worked prednisolone',
+  );
+  assert(
+    approx(example.convertedDoses.triamcinolone!, WORKED_EXAMPLE.outputs.triamcinolone),
+    'worked TAC',
+  );
+  assert(
+    approx(example.convertedDoses.methylprednisolone!, WORKED_EXAMPLE.outputs.methylprednisolone),
+    'worked MP',
+  );
+  assert(
+    approx(example.convertedDoses.dexamethasone!, WORKED_EXAMPLE.outputs.dexamethasone),
+    'worked dex',
+  );
+  assert(
+    approx(example.convertedDoses.betamethasone!, WORKED_EXAMPLE.outputs.betamethasone),
+    'worked beta',
+  );
 }
 
 console.log('steroid-conversion calculation.test.ts: ok');

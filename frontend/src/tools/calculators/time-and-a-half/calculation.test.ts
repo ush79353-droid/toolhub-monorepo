@@ -7,6 +7,7 @@ import type { CurrencyRatesSnapshot } from '@/tools/shared/currency-rates';
 import { calculateTimeAndAHalf } from './calculation';
 import { createDefaultInput } from './types';
 import { validateTimeAndAHalfInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const ratesOk: CurrencyRatesSnapshot = {
   available: true,
@@ -82,6 +83,19 @@ const ratesOk: CurrencyRatesSnapshot = {
 {
   const blank = validateTimeAndAHalfInput(createDefaultInput(), ratesOk);
   assert.equal(blank.isValid, false);
+}
+
+{
+  const out = calculateTimeAndAHalf({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(out);
+  assert.equal(out.timeAndHalfRate, WORKED_EXAMPLE.outputs.timeAndHalfRate);
+  assert.equal(out.doubleTimeRate, WORKED_EXAMPLE.outputs.doubleTimeRate);
+  assert.equal(out.tripleTimeRate, WORKED_EXAMPLE.outputs.tripleTimeRate);
+  assert.equal(out.standardPay, WORKED_EXAMPLE.outputs.standardPay);
+  assert.equal(out.timeAndHalfPay, WORKED_EXAMPLE.outputs.timeAndHalfPay);
+  assert.equal(out.doubleTimePay, WORKED_EXAMPLE.outputs.doubleTimePay);
+  assert.equal(out.tripleTimePay, WORKED_EXAMPLE.outputs.tripleTimePay);
+  assert.equal(out.totalPay, WORKED_EXAMPLE.outputs.totalPay);
 }
 
 console.log('time-and-a-half calculation.test.ts: all assertions passed');

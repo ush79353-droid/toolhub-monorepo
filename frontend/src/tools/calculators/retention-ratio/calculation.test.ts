@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateRetentionRatioInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateRetentionRatio', () => {
   it('1,000,000 / 350,000 → 65%', () => {
@@ -92,3 +93,23 @@ describe('validateRetentionRatioInput', () => {
     assert.ok(v.result!.unavailableReason);
   });
 });
+
+{
+  const example = calculateRetentionRatio(
+    WORKED_EXAMPLE.inputs.netIncome,
+    WORKED_EXAMPLE.inputs.dividendsPaid,
+  )!;
+  assert.equal(example.retainedEarnings, WORKED_EXAMPLE.outputs.retainedEarnings);
+  assert.equal(
+    example.retentionRatioPercent,
+    WORKED_EXAMPLE.outputs.retentionRatioPercent,
+  );
+  assert.ok(
+    Math.abs(
+      example.dividendPayoutRatio! - WORKED_EXAMPLE.outputs.dividendPayoutRatio,
+    ) < 1e-6,
+  );
+  assert.equal(example.status, WORKED_EXAMPLE.outputs.status);
+}
+
+console.log('retention-ratio calculation.test.ts: ok');

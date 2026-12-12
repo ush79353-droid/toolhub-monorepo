@@ -4,6 +4,7 @@ import {
   growingAnnuityFactor,
   periodicRateFromCompounding,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Screenshot defaults: 1,000,000 PKR, ages 32→65, 4% monthly, monthly end, no growth/inflation
 const screenshot = calculateSavingsGoal({
@@ -136,5 +137,57 @@ const factor = growingAnnuityFactor({
   timing: 'end',
 });
 assert.equal(factor, 12);
+
+{
+  const example = calculateSavingsGoal({
+    goalAmount: WORKED_EXAMPLE.inputs.goalAmount,
+    startingSavings: WORKED_EXAMPLE.inputs.startingSavings,
+    years: WORKED_EXAMPLE.inputs.years,
+    annualRate: WORKED_EXAMPLE.inputs.annualRate,
+    compoundPeriodsPerYear: WORKED_EXAMPLE.inputs.compoundPeriodsPerYear,
+    contribPeriodsPerYear: WORKED_EXAMPLE.inputs.contribPeriodsPerYear,
+    inflationRate: WORKED_EXAMPLE.inputs.inflationRate,
+    periodicGrowth: WORKED_EXAMPLE.inputs.periodicGrowth,
+    timing: WORKED_EXAMPLE.inputs.timing,
+    currency: WORKED_EXAMPLE.inputs.currency,
+    contributionFrequency: WORKED_EXAMPLE.inputs.contributionFrequency,
+  });
+  assert.ok(example);
+  assert.ok(
+    Math.abs(
+      example.requiredContribution - WORKED_EXAMPLE.outputs.requiredContribution,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.totalContributions - WORKED_EXAMPLE.outputs.totalContributions,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.totalReturn - WORKED_EXAMPLE.outputs.totalReturn) < 1e-6,
+  );
+  assert.equal(example.nominalTarget, WORKED_EXAMPLE.outputs.nominalTarget);
+  assert.ok(
+    Math.abs(
+      example.startingFutureValue - WORKED_EXAMPLE.outputs.startingFutureValue,
+    ) < 1e-6,
+  );
+  assert.equal(example.years, WORKED_EXAMPLE.outputs.years);
+  assert.equal(example.periods, WORKED_EXAMPLE.outputs.periods);
+  assert.equal(example.alreadyFunded, WORKED_EXAMPLE.outputs.alreadyFunded);
+  assert.equal(
+    example.formattedRequiredContribution,
+    WORKED_EXAMPLE.outputs.formattedRequiredContribution,
+  );
+  assert.equal(
+    example.formattedTotalContributions,
+    WORKED_EXAMPLE.outputs.formattedTotalContributions,
+  );
+  assert.equal(
+    example.formattedTotalReturn,
+    WORKED_EXAMPLE.outputs.formattedTotalReturn,
+  );
+  assert.equal(example.summary, WORKED_EXAMPLE.outputs.summary);
+}
 
 console.log('savings-goal calculation.test.ts: all assertions passed');

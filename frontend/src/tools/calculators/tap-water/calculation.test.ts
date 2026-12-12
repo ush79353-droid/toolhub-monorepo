@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateTapWater } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateTapWater', () => {
   it('2 L/day, 1 person, 50 PKR/m³, 500 mL @ 40 PKR', () => {
@@ -19,3 +20,12 @@ describe('calculateTapWater', () => {
     assert.ok(r.bottledMoreExpensivePct != null && r.bottledMoreExpensivePct > 1000);
   });
 });
+
+const example = calculateTapWater(WORKED_EXAMPLE.inputs);
+assert.equal(example.tapCostPerYearPkr, WORKED_EXAMPLE.outputs.tapCostPerYearPkr);
+assert.equal(example.bottledCostPerYearPkr, WORKED_EXAMPLE.outputs.bottledCostPerYearPkr);
+assert.equal(
+  example.bottledMoreExpensivePct,
+  WORKED_EXAMPLE.outputs.bottledMoreExpensivePct,
+);
+assert.equal(example.savings5y, WORKED_EXAMPLE.outputs.savings5y);

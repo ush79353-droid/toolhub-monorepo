@@ -4,6 +4,7 @@
  */
 import { calculateTakeHomePayUk, taxOnTaxableIncome } from './calculation';
 import { personalAllowanceForIncome } from './tax-parameters';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -31,5 +32,24 @@ assert(
 
 const scotTax = taxOnTaxableIncome(20_000, 'scotland', '2026-27');
 assert(scotTax > 0 && scotTax < 20_000 * 0.21, `scot ${scotTax}`);
+
+const example = calculateTakeHomePayUk(WORKED_EXAMPLE.inputs);
+assert(example != null, 'worked example');
+assert(
+  Math.abs(example!.incomeTax - WORKED_EXAMPLE.outputs.incomeTax) < 1e-6,
+  'worked tax'
+);
+assert(
+  Math.abs(example!.class1Ni - WORKED_EXAMPLE.outputs.class1Ni) < 1e-6,
+  'worked ni'
+);
+assert(
+  Math.abs(example!.takeHomePay - WORKED_EXAMPLE.outputs.takeHomePay) < 1e-6,
+  'worked net'
+);
+assert(
+  example!.formattedTakeHome === WORKED_EXAMPLE.outputs.formattedTakeHome,
+  'worked formatted'
+);
 
 console.log('take-home-pay-uk calculation.test.ts: ok');

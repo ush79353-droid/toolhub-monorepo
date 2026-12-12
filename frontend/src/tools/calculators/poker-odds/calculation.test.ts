@@ -17,6 +17,7 @@ import {
 } from './hand-eval';
 import { evaluatePokerOdds } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('poker-odds cards', () => {
   it('builds a unique 52-card deck', () => {
@@ -298,5 +299,31 @@ describe('poker-odds probability engine', () => {
     assert.ok(d.errors.form || d.errors.hero);
 
     assert.ok(estimateOutcomeCount(45, 0, [2]) === 990);
+  });
+
+  it('worked example literals match engine', () => {
+    const result = calculatePokerOdds({
+      hero: [...WORKED_EXAMPLE.inputs.hero],
+      board: [...WORKED_EXAMPLE.inputs.board],
+      opponentCount: WORKED_EXAMPLE.inputs.opponentCount,
+      setOpponentCards: WORKED_EXAMPLE.inputs.setOpponentCards,
+      opponentHoles: [],
+      exactThreshold: WORKED_EXAMPLE.inputs.exactThreshold,
+    });
+    assert.equal(result.method, WORKED_EXAMPLE.outputs.method);
+    assert.equal(result.trials, WORKED_EXAMPLE.outputs.trials);
+    assert.equal(result.approximate, WORKED_EXAMPLE.outputs.approximate);
+    assert.ok(
+      Math.abs(result.winPercent - WORKED_EXAMPLE.outputs.winPercent) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(result.tiePercent - WORKED_EXAMPLE.outputs.tiePercent) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(result.losePercent - WORKED_EXAMPLE.outputs.losePercent) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(result.equityPercent - WORKED_EXAMPLE.outputs.equityPercent) < 1e-6,
+    );
   });
 });

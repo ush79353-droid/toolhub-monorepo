@@ -29,6 +29,7 @@ import {
 import { calculateTwelveVolt } from './calculation';
 import { createDefaultTwelveVoltInput } from './types';
 import { validateTwelveVolt } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, epsilon = 1e-9): void {
   assert.ok(Math.abs(actual - expected) <= epsilon, `${actual} !== ${expected}`);
@@ -152,5 +153,17 @@ assert.equal(validateTwelveVolt({ ...defaults, material: 'iron' } as unknown as 
 const reset = createDefaultTwelveVoltInput();
 assert.deepEqual(reset, defaults);
 assert.deepEqual(calculateTwelveVolt(reset).minimumAreaMm2, result.minimumAreaMm2);
+
+{
+  const worked = calculateTwelveVolt(WORKED_EXAMPLE.inputs);
+  close(worked.maxDropVolts, WORKED_EXAMPLE.outputs.maxDropVolts);
+  close(worked.minimumAreaMm2, WORKED_EXAMPLE.outputs.minimumAreaMm2, 1e-6);
+  close(worked.minimumLoopResistanceOhm, WORKED_EXAMPLE.outputs.minimumLoopResistanceOhm);
+  close(worked.minimumPowerLossWatts, WORKED_EXAMPLE.outputs.minimumPowerLossWatts, 1e-6);
+  assert.equal(worked.metric?.label, WORKED_EXAMPLE.outputs.metricLabel);
+  assert.equal(worked.awg?.awg, WORKED_EXAMPLE.outputs.awg);
+  close(worked.metric!.dropVolts, WORKED_EXAMPLE.outputs.metricDropVolts, 1e-6);
+  close(worked.metric!.loadVolts, WORKED_EXAMPLE.outputs.metricLoadVolts, 1e-6);
+}
 
 console.log('12 volt wire calculation.test ok');

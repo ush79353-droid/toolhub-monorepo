@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateVegetableYield } from './calculation';
 import { FT_TO_M, IN_TO_CM } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateVegetableYield', () => {
   it('Artichoke 10 ft → 5 kg; width 6 ft for 1 row', () => {
@@ -42,3 +43,20 @@ describe('calculateVegetableYield', () => {
     assert.equal(r.expectedYieldKg, 66);
   });
 });
+
+{
+  const example = calculateVegetableYield({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.expectedYieldKg, WORKED_EXAMPLE.outputs.expectedYieldKg);
+  assert.ok(
+    Math.abs(example.requiredLengthM - WORKED_EXAMPLE.outputs.requiredLengthM) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(example.requiredWidthM - WORKED_EXAMPLE.outputs.requiredWidthM) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(example.requiredAreaM2 - WORKED_EXAMPLE.outputs.requiredAreaM2) <
+      1e-6,
+  );
+}

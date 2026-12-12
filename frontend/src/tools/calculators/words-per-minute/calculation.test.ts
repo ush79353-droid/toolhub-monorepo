@@ -14,6 +14,7 @@ import {
 } from './calculation';
 import { createEmptyInput, SPEAKING_PRESETS, READING_PRESETS } from './types';
 import { evaluateWordsPerMinute } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Presets
 assert.equal(SPEAKING_PRESETS.slow, 100);
@@ -167,6 +168,24 @@ assert.equal(countWordsInText('  one   two  '), 2);
   const { result, errors } = evaluateWordsPerMinute(input);
   assert.ok(errors.customSpeakingWpm);
   assert.equal(result, null);
+}
+
+{
+  const result = calculateWordsPerMinute(WORKED_EXAMPLE.inputs);
+  assert.equal(result.speakingFormatted, WORKED_EXAMPLE.outputs.speakingFormatted);
+  assert.equal(result.readingFormatted, WORKED_EXAMPLE.outputs.readingFormatted);
+  assert.ok(
+    Math.abs(
+      (result.speakingSeconds ?? 0) - WORKED_EXAMPLE.outputs.speakingSeconds
+    ) < 1e-6
+  );
+  assert.equal(result.readingSeconds, WORKED_EXAMPLE.outputs.readingSeconds);
+  assert.ok(
+    Math.abs(
+      (result.timeDifferenceSeconds ?? 0) -
+        WORKED_EXAMPLE.outputs.timeDifferenceSeconds
+    ) < 1e-6
+  );
 }
 
 console.log('words-per-minute calculation.test.ts: ok');

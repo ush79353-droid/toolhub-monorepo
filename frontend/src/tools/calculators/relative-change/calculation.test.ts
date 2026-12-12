@@ -5,12 +5,14 @@
 
 import assert from 'node:assert/strict';
 import {
+  buildRelativeChangeResult,
   calculateRelativeChange,
   calculateRelativeChangePercentage,
   determineChangeDirection,
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluateRelativeChange } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number | null, expected: number, eps = 1e-4) {
   assert.ok(actual != null, `expected ${expected}, got null`);
@@ -54,6 +56,24 @@ assert.equal(determineChangeDirection(0), 'none');
   const e = evaluateRelativeChange(input);
   assert.equal(e.result, null);
   assert.ok(e.errors.initial);
+}
+
+{
+  const example = buildRelativeChangeResult({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.ok(
+    Math.abs(example.relativeChange - WORKED_EXAMPLE.outputs.relativeChange) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.relativeChangePercent - WORKED_EXAMPLE.outputs.relativeChangePercent,
+    ) < 1e-6,
+  );
+  assert.equal(example.absoluteDifference, WORKED_EXAMPLE.outputs.absoluteDifference);
+  assert.equal(example.direction, WORKED_EXAMPLE.outputs.direction);
+  assert.equal(example.formattedRelative, WORKED_EXAMPLE.outputs.formattedRelative);
+  assert.equal(example.formattedPercent, WORKED_EXAMPLE.outputs.formattedPercent);
+  assert.equal(example.formattedAbsolute, WORKED_EXAMPLE.outputs.formattedAbsolute);
 }
 
 console.log('relative-change calculation.test.ts: all assertions passed');

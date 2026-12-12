@@ -20,6 +20,7 @@ import {
   type EquivalenceInput,
 } from './types';
 import { validateAddition, validateEquivalence } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-10): void {
   assert.ok(
@@ -209,6 +210,24 @@ function base(overrides: Partial<EquivalenceInput> = {}): EquivalenceInput {
     formatResultSummary('T', null, null, null, null, ''),
     '',
   );
+}
+
+{
+  const example = calculateEquivalence({
+    source: WORKED_EXAMPLE.inputs.source,
+    pounds: WORKED_EXAMPLE.inputs.pounds,
+    ounces: WORKED_EXAMPLE.inputs.ounces,
+    mixedPounds: WORKED_EXAMPLE.inputs.mixedPounds,
+    mixedOunces: WORKED_EXAMPLE.inputs.mixedOunces,
+    metric: WORKED_EXAMPLE.inputs.metric,
+    metricUnit: WORKED_EXAMPLE.inputs.metricUnit,
+    stones: WORKED_EXAMPLE.inputs.stones,
+  });
+  assertClose(example.totalOunces, WORKED_EXAMPLE.outputs.totalOunces);
+  assertClose(example.decimalPounds, WORKED_EXAMPLE.outputs.decimalPounds);
+  assert.equal(example.mixed.pounds, WORKED_EXAMPLE.outputs.mixedPounds);
+  assertClose(example.mixed.ounces, WORKED_EXAMPLE.outputs.mixedOunces);
+  assertClose(example.grams, WORKED_EXAMPLE.outputs.grams);
 }
 
 console.log('pounds-and-ounces calculation.test.ts: ok');

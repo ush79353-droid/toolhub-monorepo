@@ -13,6 +13,7 @@ import {
 import { SKYWALKER_SAGA_IDS } from './catalog';
 import { createEmptyInput } from './types';
 import { evaluateStarWarsMarathon } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 console.log('star-wars-marathon calculation.test.ts: ok');
 
@@ -165,5 +166,40 @@ assert.equal(
 }
 
 assert.equal(formatMinutes(400), '6h 40m');
+
+{
+  const example = calculateStarWarsMarathon(WORKED_EXAMPLE.inputs);
+  assert.deepEqual(example.orderedIds, [...WORKED_EXAMPLE.outputs.orderedIds]);
+  assert.equal(example.contentMinutes, WORKED_EXAMPLE.outputs.contentMinutes);
+  assert.equal(example.breakMinutes, WORKED_EXAMPLE.outputs.breakMinutes);
+  assert.equal(example.sleepMinutes, WORKED_EXAMPLE.outputs.sleepMinutes);
+  assert.equal(example.elapsedMinutes, WORKED_EXAMPLE.outputs.elapsedMinutes);
+  assert.equal(
+    example.selectedMovieCount,
+    WORKED_EXAMPLE.outputs.selectedMovieCount,
+  );
+  assert.equal(
+    example.requiredViewingDays,
+    WORKED_EXAMPLE.outputs.requiredViewingDays,
+  );
+  assert.equal(example.completionDate, WORKED_EXAMPLE.outputs.completionDate);
+  assert.equal(
+    example.completionDateTime,
+    WORKED_EXAMPLE.outputs.completionDateTime,
+  );
+  assert.equal(
+    example.dailyWatchMinutes,
+    WORKED_EXAMPLE.outputs.dailyWatchMinutes,
+  );
+  assert.equal(example.progressPercent, WORKED_EXAMPLE.outputs.progressPercent);
+  assert.equal(
+    example.completedMinutes,
+    WORKED_EXAMPLE.outputs.completedMinutes,
+  );
+  assert.equal(
+    example.remainingMinutes,
+    WORKED_EXAMPLE.outputs.remainingMinutes,
+  );
+}
 
 console.log('star-wars-marathon tests passed');

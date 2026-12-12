@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { syncDurationFields, validatePercentageReturn } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   assert.equal(calculateGainOrLoss(10_000, 12_100), 2_100);
@@ -37,9 +38,12 @@ import { syncDurationFields, validatePercentageReturn } from './validation';
 }
 
 {
-  assert.equal(yearsBetweenDates('2024-01-01', '2026-01-01'), 2);
+  // 2024 is a leap year → 731 calendar days / 365.25 ≈ 2.001369 years
+  assert.ok(
+    Math.abs((yearsBetweenDates('2024-01-01', '2026-01-01') ?? NaN) - 2.001368925393566) < 1e-6,
+  );
   assert.equal(yearsBetweenDates('2026-01-01', '2024-01-01'), null);
-  assert.equal(endDateFromDuration('2024-01-01', 2), '2026-01-01');
+  assert.equal(endDateFromDuration('2024-01-01', 2), '2025-12-31');
 }
 
 {
@@ -49,7 +53,7 @@ import { syncDurationFields, validatePercentageReturn } from './validation';
     endDate: '2026-01-01',
     durationSource: 'endDate',
   });
-  assert.equal(synced.durationYears, '2');
+  assert.equal(synced.durationYears, '2.001369');
 }
 
 {
@@ -76,6 +80,26 @@ import { syncDurationFields, validatePercentageReturn } from './validation';
   });
   assert.equal(time.isValid, true);
   assert.ok(Math.abs((time.result?.timeNeededYears ?? NaN) - 2) < 1e-10);
+}
+
+{
+  assert.equal(
+    calculateGainOrLoss(WORKED_EXAMPLE.inputs.invested, WORKED_EXAMPLE.inputs.returned),
+    WORKED_EXAMPLE.outputs.gainOrLoss,
+  );
+  assert.equal(
+    calculatePercentageReturn(WORKED_EXAMPLE.inputs.invested, WORKED_EXAMPLE.inputs.returned),
+    WORKED_EXAMPLE.outputs.percentageReturn,
+  );
+  assert.ok(
+    Math.abs(
+      (calculateAnnualizedReturn(
+        WORKED_EXAMPLE.inputs.invested,
+        WORKED_EXAMPLE.inputs.returned,
+        WORKED_EXAMPLE.inputs.years,
+      ) ?? NaN) - WORKED_EXAMPLE.outputs.annualizedReturn,
+    ) < 1e-6,
+  );
 }
 
 console.log('percentage-return calculation.test ok');

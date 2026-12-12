@@ -16,6 +16,7 @@ import {
 } from './calculation';
 import { MEAN_SIDEREAL_DAY_SECONDS, createEmptyInput } from './types';
 import { evaluateSiderealTime } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('sidereal-time-calculator', () => {
   it('Julian Date at J2000.0 noon UTC', () => {
@@ -162,5 +163,28 @@ describe('sidereal-time-calculator', () => {
     const ev = evaluateSiderealTime(createEmptyInput('2000-01-01'));
     assert.ok(ev.result);
     assert.equal(ev.result?.mode, 'local-mean');
+  });
+
+  it('worked example matches engine', () => {
+    const example = calculateSiderealTime({ ...WORKED_EXAMPLE.inputs });
+    assert.equal(example.julianDate, WORKED_EXAMPLE.outputs.julianDate);
+    assert.equal(
+      example.julianCenturies,
+      WORKED_EXAMPLE.outputs.julianCenturies
+    );
+    assert.ok(
+      Math.abs(example.gmstHours - WORKED_EXAMPLE.outputs.gmstHours) < 1e-6
+    );
+    assert.ok(
+      Math.abs(example.gastHours - WORKED_EXAMPLE.outputs.gastHours) < 1e-6
+    );
+    assert.ok(
+      Math.abs(example.primaryHours - WORKED_EXAMPLE.outputs.primaryHours) <
+        1e-6
+    );
+    assert.equal(
+      example.siderealTimeFormatted,
+      WORKED_EXAMPLE.outputs.siderealTimeFormatted
+    );
   });
 });

@@ -6,6 +6,7 @@ import {
   workdaysPerYear,
 } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Defaults: 15 min × 3 breaks, 5 days/week, 10 holidays → 250 workdays
 {
@@ -42,6 +43,33 @@ import { createDefaultInput } from './types';
   assert.equal(blank.dailyLaborCost, null);
   assert.equal(blank.weeklyCigaretteCost, null);
   assert.equal(blank.dailySmokingMinutes, 45);
+}
+
+{
+  const r = buildSmokersCtcResult({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(r.dailySmokingMinutes, WORKED_EXAMPLE.outputs.dailySmokingMinutes);
+  assert.equal(r.weeklySmokingMinutes, WORKED_EXAMPLE.outputs.weeklySmokingMinutes);
+  assert.ok(Math.abs(r.monthlySmokingMinutes - WORKED_EXAMPLE.outputs.monthlySmokingMinutes) < 1e-6);
+  assert.equal(r.yearlySmokingMinutes, WORKED_EXAMPLE.outputs.yearlySmokingMinutes);
+  assert.ok(r.dailyLaborCost !== null);
+  assert.ok(Math.abs(r.dailyLaborCost! - WORKED_EXAMPLE.outputs.dailyLaborCost) < 1e-6);
+  assert.ok(r.weeklyLaborCost !== null);
+  assert.ok(Math.abs(r.weeklyLaborCost! - WORKED_EXAMPLE.outputs.weeklyLaborCost) < 1e-6);
+  assert.ok(r.monthlyLaborCost !== null);
+  assert.ok(Math.abs(r.monthlyLaborCost! - WORKED_EXAMPLE.outputs.monthlyLaborCost) < 1e-6);
+  assert.ok(r.yearlyLaborCost !== null);
+  assert.ok(Math.abs(r.yearlyLaborCost! - WORKED_EXAMPLE.outputs.yearlyLaborCost) < 1e-6);
+  assert.ok(r.weeklyCigaretteCost !== null);
+  assert.ok(Math.abs(r.weeklyCigaretteCost! - WORKED_EXAMPLE.outputs.weeklyCigaretteCost) < 1e-6);
+  assert.ok(r.yearlyCigaretteCost !== null);
+  assert.ok(Math.abs(r.yearlyCigaretteCost! - WORKED_EXAMPLE.outputs.yearlyCigaretteCost) < 1e-6);
+  assert.ok(r.lifeExpectancyDays !== null);
+  assert.ok(Math.abs(r.lifeExpectancyDays! - WORKED_EXAMPLE.outputs.lifeExpectancyDays) < 1e-6);
+  assert.equal(r.workdaysPerYear, WORKED_EXAMPLE.outputs.workdaysPerYear);
+  assert.equal(r.hourlyWage, WORKED_EXAMPLE.outputs.hourlyWage);
+  assert.equal(r.dailySmokingDisplay, WORKED_EXAMPLE.outputs.dailySmokingDisplay);
+  assert.equal(r.yearlyLaborDisplay, WORKED_EXAMPLE.outputs.yearlyLaborDisplay);
+  assert.equal(r.lifeExpectancyDisplay, WORKED_EXAMPLE.outputs.lifeExpectancyDisplay);
 }
 
 console.log('smokers-ctc calculation.test.ts: ok');

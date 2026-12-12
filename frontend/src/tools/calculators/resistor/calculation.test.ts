@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createDefaultColorInput } from './types';
 import { evaluateColorCode, evaluateParallel, evaluateSeries } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // TEST 1 — Brown Black Red Gold → 1 kΩ ±5%
 {
@@ -141,6 +142,25 @@ assert.equal(formatOhms(1_000_000), '1 MΩ');
   assert.ok(Math.abs(p.result!.totalOhms - 5.454545) < 1e-4);
   const s = evaluateSeries({ valuesText: '10\n20\n30' });
   assert.equal(s.result?.totalOhms, 60);
+}
+
+{
+  const example = calculateResistorColorCode({
+    ...createDefaultColorInput(),
+    ...WORKED_EXAMPLE.inputs,
+  });
+  assert.equal(example.resistanceOhms, WORKED_EXAMPLE.outputs.resistanceOhms);
+  assert.equal(
+    example.resistanceFormatted,
+    WORKED_EXAMPLE.outputs.resistanceFormatted,
+  );
+  assert.equal(example.tolerancePercent, WORKED_EXAMPLE.outputs.tolerancePercent);
+  assert.equal(example.toleranceLabel, WORKED_EXAMPLE.outputs.toleranceLabel);
+  assert.equal(example.minOhms, WORKED_EXAMPLE.outputs.minOhms);
+  assert.equal(example.maxOhms, WORKED_EXAMPLE.outputs.maxOhms);
+  assert.equal(example.minFormatted, WORKED_EXAMPLE.outputs.minFormatted);
+  assert.equal(example.maxFormatted, WORKED_EXAMPLE.outputs.maxFormatted);
+  assert.equal(example.bandSummary, WORKED_EXAMPLE.outputs.bandSummary);
 }
 
 console.log('resistor calculation.test.ts: ok');

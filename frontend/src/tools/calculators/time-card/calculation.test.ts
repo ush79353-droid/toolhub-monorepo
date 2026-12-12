@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { createDefaultShift, createEmptyInput, WORK_DAYS } from './types';
 import { evaluateTimeCard } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function day(
   key: (typeof WORK_DAYS)[number],
@@ -398,6 +399,18 @@ assert.equal(decimalHoursToMinutes(7.3), 438); // 7.3h = 7h 18m
   const { errors, result } = evaluateTimeCard(input);
   assert.ok(errors.hourlyRate);
   assert.equal(result?.totalGrossPay ?? null, null);
+}
+
+{
+  const r = calculateTimeCard({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(r.totalPaidMinutes, WORKED_EXAMPLE.outputs.totalPaidMinutes);
+  assert.equal(r.regularMinutes, WORKED_EXAMPLE.outputs.regularMinutes);
+  assert.equal(r.overtimeMinutes, WORKED_EXAMPLE.outputs.overtimeMinutes);
+  assert.equal(r.regularPay, WORKED_EXAMPLE.outputs.regularPay);
+  assert.equal(r.overtimePay, WORKED_EXAMPLE.outputs.overtimePay);
+  assert.equal(r.totalGrossPay, WORKED_EXAMPLE.outputs.totalGrossPay);
+  assert.equal(r.totalBreakMinutes, WORKED_EXAMPLE.outputs.totalBreakMinutes);
+  assert.equal(r.totalGrossMinutes, WORKED_EXAMPLE.outputs.totalGrossMinutes);
 }
 
 console.log('time-card calculation.test.ts: ok');

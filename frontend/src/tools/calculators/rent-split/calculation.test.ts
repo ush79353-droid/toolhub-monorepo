@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateRentSplit, formatRentSplitMoney } from './calculation';
 import { validateRentSplitInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Equal split: 30,000 / 3 people → 10,000 each; two bedrooms 1+2 people.
 {
@@ -52,6 +53,20 @@ import { createDefaultInput } from './types';
   assert.ok(ok.result);
   assert.equal(ok.result.perPersonRent, 3000);
   assert.equal(ok.result.bedrooms[2]?.formattedShare, '3,000.00');
+}
+
+{
+  const example = calculateRentSplit({
+    totalRent: WORKED_EXAMPLE.inputs.totalRent,
+    peoplePerBedroom: WORKED_EXAMPLE.inputs.peoplePerBedroom,
+  });
+  assert.ok(example);
+  assert.equal(example.totalPeople, WORKED_EXAMPLE.outputs.totalPeople);
+  assert.equal(example.perPersonRent, WORKED_EXAMPLE.outputs.perPersonRent);
+  assert.equal(example.bedroomShares.length, WORKED_EXAMPLE.outputs.bedroomShares.length);
+  for (let i = 0; i < WORKED_EXAMPLE.outputs.bedroomShares.length; i += 1) {
+    assert.equal(example.bedroomShares[i], WORKED_EXAMPLE.outputs.bedroomShares[i]);
+  }
 }
 
 console.log('rent-split calculation.test.ts: ok');

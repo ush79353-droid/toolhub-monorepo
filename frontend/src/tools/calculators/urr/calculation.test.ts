@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateUrrInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -81,6 +82,12 @@ function assert(cond: unknown, msg: string): asserts cond {
     threw = true;
   }
   assert(threw, 'zero pre throws');
+}
+
+{
+  const worked = calculateUrr({ ...WORKED_EXAMPLE.inputs });
+  assert(worked.urrPercent === WORKED_EXAMPLE.outputs.urrPercent, 'worked urr');
+  assert(worked.formattedUrr === WORKED_EXAMPLE.outputs.formattedUrr, 'worked fmt');
 }
 
 console.log('urr calculation.test.ts: ok');

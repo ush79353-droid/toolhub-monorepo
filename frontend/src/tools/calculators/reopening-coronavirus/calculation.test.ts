@@ -6,9 +6,11 @@ import {
 import {
   ARCHIVE_NOTICE,
   RELATED_SIR_HREF,
+  RELATED_SIR_LABEL,
   createDefaultInput,
 } from './types';
 import { validateReopeningCoronavirusInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.match(ARCHIVE_NOTICE, /no longer available/i);
 assert.match(ARCHIVE_NOTICE, /fully reopened/i);
@@ -50,4 +52,15 @@ const v = validateReopeningCoronavirusInput(createDefaultInput());
 assert.equal(v.result.archiveNotice, ARCHIVE_NOTICE);
 assert.equal(v.result.relatedSirHref, RELATED_SIR_HREF);
 
+{
+  const summary = buildReopeningCoronavirusNoticeSummary(
+    WORKED_EXAMPLE.inputs.toolTitle,
+  );
+  assert.equal(summary, WORKED_EXAMPLE.outputs.summary);
+  assert.equal(ARCHIVE_NOTICE, WORKED_EXAMPLE.outputs.archiveNotice);
+  assert.equal(RELATED_SIR_HREF, WORKED_EXAMPLE.outputs.relatedSirHref);
+  assert.equal(RELATED_SIR_LABEL, WORKED_EXAMPLE.outputs.relatedSirLabel);
+}
+
 console.log('reopening-coronavirus calculation.test.ts: ok');
+

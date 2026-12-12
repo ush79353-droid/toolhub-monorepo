@@ -5,6 +5,7 @@ import {
   triglyceridesToMgPerDl,
 } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(sodiumChangeFromTriglyceridesMgPerDl(5000), 10);
 assert.equal(triglyceridesToMgPerDl(1, 'mmol/L'), 88.57);
@@ -48,6 +49,25 @@ assert.equal(triglyceridesToMgPerDl(1, 'mmol/L'), 88.57);
   };
   const result = calculateSodiumChange(input);
   assert.equal(result.sodiumChange, null);
+}
+
+{
+  const result = calculateSodiumChange({
+    ...createDefaultInput(),
+    ...WORKED_EXAMPLE.inputs,
+  });
+  assert.equal(result.measuredSodium, WORKED_EXAMPLE.outputs.measuredSodium);
+  assert.equal(
+    result.triglyceridesMgPerDl,
+    WORKED_EXAMPLE.outputs.triglyceridesMgPerDl,
+  );
+  assert.equal(result.sodiumChange, WORKED_EXAMPLE.outputs.sodiumChange);
+  assert.equal(result.correctedSodium, WORKED_EXAMPLE.outputs.correctedSodium);
+  assert.equal(result.formattedChange, WORKED_EXAMPLE.outputs.formattedChange);
+  assert.equal(
+    result.formattedCorrected,
+    WORKED_EXAMPLE.outputs.formattedCorrected,
+  );
 }
 
 console.log('sodium-change-hypertriglyceridemia calculation.test.ts: ok');

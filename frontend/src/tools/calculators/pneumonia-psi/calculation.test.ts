@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validatePsiInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -55,5 +56,18 @@ const sodiumOnly = calculatePsi({
   sodiumUnder130: true,
 });
 assert(sodiumOnly.totalPoints === 65, 'sodium 130 threshold');
+
+{
+  const example = calculatePsi({
+    ...base,
+    sex: WORKED_EXAMPLE.inputs.sex,
+    ageText: String(WORKED_EXAMPLE.inputs.ageYears),
+    neoplasm: WORKED_EXAMPLE.inputs.neoplasm,
+  });
+  assert(example.totalPoints === WORKED_EXAMPLE.outputs.totalPoints, 'WE points');
+  assert(example.riskClass === WORKED_EXAMPLE.outputs.riskClass, 'WE class');
+  assert(example.classIPathway === WORKED_EXAMPLE.outputs.classIPathway, 'WE classI');
+  assert(example.formattedPoints === WORKED_EXAMPLE.outputs.formattedPoints, 'WE fmt');
+}
 
 console.log('pneumonia-psi calculation.test.ts: ok');

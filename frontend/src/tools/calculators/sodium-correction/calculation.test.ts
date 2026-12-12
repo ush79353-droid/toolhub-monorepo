@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateSodiumCorrectionInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -93,6 +94,28 @@ function assert(cond: unknown, msg: string): asserts cond {
     showOlderVersion: false,
   });
   assert(v.result?.correctedHillier == null, 'cleared glucose');
+}
+
+{
+  const r = calculateSodiumCorrection({ ...WORKED_EXAMPLE.inputs });
+  assert(r.sodiumMeqL === WORKED_EXAMPLE.outputs.sodiumMeqL, 'na');
+  assert(r.glucoseMgDl === WORKED_EXAMPLE.outputs.glucoseMgDl, 'glu');
+  assert(
+    Math.abs(
+      (r.correctedHillier ?? NaN) - WORKED_EXAMPLE.outputs.correctedHillier,
+    ) < 1e-6,
+    'hillier',
+  );
+  assert(
+    Math.abs((r.correctedKatz ?? NaN) - WORKED_EXAMPLE.outputs.correctedKatz) <
+      1e-6,
+    'katz',
+  );
+  assert(
+    r.formattedHillier === WORKED_EXAMPLE.outputs.formattedHillier,
+    'fmt H',
+  );
+  assert(r.formattedKatz === WORKED_EXAMPLE.outputs.formattedKatz, 'fmt K');
 }
 
 console.log('sodium-correction calculation.test.ts: ok');

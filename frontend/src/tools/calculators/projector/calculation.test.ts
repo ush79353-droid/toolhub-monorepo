@@ -27,6 +27,7 @@ import {
 import { CM_PER_INCH, FEET_PER_METER, FL_TO_CD_M2, INCHES_PER_FOOT } from './types';
 import { applyProjectorEdit, evaluateProjector } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -160,6 +161,38 @@ function approx(actual: number, expected: number, tol: number, label: string): v
     }),
   );
   assert(badAngle.result == null, 'invalid angle rejected');
+}
+
+// WORKED_EXAMPLE lock
+{
+  const example = evaluateProjector({ ...WORKED_EXAMPLE.inputs });
+  assert(example.result != null, 'worked example evaluates');
+  const r = example.result!;
+  assert(r.diagonalIn === WORKED_EXAMPLE.outputs.diagonalIn, 'worked diagonal');
+  assert(
+    Math.abs(r.widthIn - WORKED_EXAMPLE.outputs.widthIn) < 1e-6,
+    'worked width',
+  );
+  assert(
+    Math.abs(r.heightIn - WORKED_EXAMPLE.outputs.heightIn) < 1e-6,
+    'worked height',
+  );
+  assert(
+    Math.abs(r.idealDistanceIn - WORKED_EXAMPLE.outputs.idealDistanceIn) < 1e-6,
+    'worked ideal distance',
+  );
+  assert(
+    Math.abs(r.screenFl - WORKED_EXAMPLE.outputs.screenFl) < 1e-6,
+    'worked screenFl',
+  );
+  assert(
+    Math.abs(r.throwRatio - WORKED_EXAMPLE.outputs.throwRatio) < 1e-6,
+    'worked throwRatio',
+  );
+  assert(
+    Math.abs(r.throwDistanceIn - WORKED_EXAMPLE.outputs.throwDistanceIn) < 1e-6,
+    'worked throwDistance',
+  );
 }
 
 console.log('projector calculation.test.ts: all fixtures passed');

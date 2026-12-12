@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluatePowerSet } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const p = parseSet('1, 2, 3');
@@ -103,6 +104,19 @@ assert.equal(calculatePowerSetSize(10), 1024);
   const e = evaluatePowerSet({ elements: 'a, b, c' });
   assert.ok(e.result);
   assert.equal(e.result!.powerSetSize, 8);
+}
+
+{
+  const example = buildPowerSetResult([...WORKED_EXAMPLE.inputs.elements]);
+  assert.equal(example.cardinality, WORKED_EXAMPLE.outputs.cardinality);
+  assert.equal(example.powerSetSize, WORKED_EXAMPLE.outputs.powerSetSize);
+  assert.equal(example.formattedSet, WORKED_EXAMPLE.outputs.formattedSet);
+  assert.equal(
+    example.formattedPowerSet,
+    WORKED_EXAMPLE.outputs.formattedPowerSet,
+  );
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+  assert.equal(example.verified, WORKED_EXAMPLE.outputs.verified);
 }
 
 console.log('power-set calculation.test.ts: all assertions passed');

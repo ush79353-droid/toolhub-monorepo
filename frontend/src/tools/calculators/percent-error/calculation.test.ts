@@ -5,6 +5,7 @@
 
 import assert from 'node:assert/strict';
 import {
+  buildPercentErrorResult,
   calculateAbsoluteError,
   calculatePercentError,
   calculateRelativeError,
@@ -12,6 +13,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluatePercentError } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number | null, expected: number, eps = 1e-4) {
   assert.ok(actual != null, `expected ${expected}, got null`);
@@ -51,6 +53,27 @@ approx(calculatePercentError(-100, -95), 5);
   const e = evaluatePercentError(input);
   assert.equal(e.result, null);
   assert.ok(e.errors.trueValue);
+}
+
+{
+  const example = buildPercentErrorResult({
+    trueValue: WORKED_EXAMPLE.inputs.trueValue,
+    observedValue: WORKED_EXAMPLE.inputs.observedValue,
+    precision: WORKED_EXAMPLE.inputs.precision,
+  });
+  assert.ok(example);
+  assert.ok(
+    Math.abs(example!.percentError - WORKED_EXAMPLE.outputs.percentError) < 1e-6,
+  );
+  assert.equal(example!.absoluteError, WORKED_EXAMPLE.outputs.absoluteError);
+  assert.ok(
+    Math.abs(example!.relativeError - WORKED_EXAMPLE.outputs.relativeError) <
+      1e-6,
+  );
+  assert.equal(
+    example!.formattedPrimary,
+    WORKED_EXAMPLE.outputs.formattedPrimary,
+  );
 }
 
 console.log('percent-error calculation.test.ts: all assertions passed');

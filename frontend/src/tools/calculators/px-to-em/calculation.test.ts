@@ -7,6 +7,7 @@ import {
   toPixels,
 } from './calculation';
 import { parseBaseInput, parseSizeInput, pixelsFromUnit } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-10): void {
   assert.ok(
@@ -84,6 +85,17 @@ assert.ok(parseBaseInput('-4').error);
   assert.match(share, /1\.5 em/);
   assert.match(share, /18 pt/);
   assert.match(share, /150 %/);
+}
+
+{
+  const example = allFromPixels(
+    WORKED_EXAMPLE.inputs.px,
+    WORKED_EXAMPLE.inputs.basePx,
+  );
+  assert.equal(example.px, WORKED_EXAMPLE.outputs.px);
+  assert.ok(Math.abs(example.em - WORKED_EXAMPLE.outputs.em) < 1e-6);
+  assert.ok(Math.abs(example.pt - WORKED_EXAMPLE.outputs.pt) < 1e-6);
+  assert.ok(Math.abs(example.percent - WORKED_EXAMPLE.outputs.percent) < 1e-6);
 }
 
 console.log('px-to-em calculation.test.ts: ok');

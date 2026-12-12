@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { calculateSobriety, totalDaysBetween } from './calculation';
 import { validateSobrietyInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(
   calculateSobriety({
@@ -71,5 +72,14 @@ assert.equal(
 
 // DST: UTC date-only totals ignore local clock shifts
 assert.equal(totalDaysBetween('2026-03-07', '2026-03-09'), 2);
+
+{
+  const r = calculateSobriety({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(r);
+  assert.equal(r.years, WORKED_EXAMPLE.outputs.years);
+  assert.equal(r.months, WORKED_EXAMPLE.outputs.months);
+  assert.equal(r.days, WORKED_EXAMPLE.outputs.days);
+  assert.equal(r.totalDays, WORKED_EXAMPLE.outputs.totalDays);
+}
 
 console.log('sobriety calculation.test.ts: ok');

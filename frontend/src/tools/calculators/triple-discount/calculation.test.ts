@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { validateTripleDiscountInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approxEqual(actual: number, expected: number, eps = 1e-9) {
   assert.ok(
@@ -232,6 +233,24 @@ function approxEqual(actual: number, expected: number, eps = 1e-9) {
   approxEqual(mixed.result.priceDifference, 75_880);
   assert.equal(mixed.result.finalPriceCurrency, 'PKR');
   assert.equal(mixed.result.priceDifferenceCurrency, 'PKR');
+}
+
+{
+  const worked = calculateTripleDiscount({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(worked);
+  assert.ok(
+    Math.abs(worked.finalPrice - WORKED_EXAMPLE.outputs.finalPrice) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(worked.priceDifference - WORKED_EXAMPLE.outputs.priceDifference) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      worked.effectiveDiscountPercent -
+        WORKED_EXAMPLE.outputs.effectiveDiscountPercent,
+    ) < 1e-6,
+  );
 }
 
 console.log('triple-discount calculation.test.ts: ok');

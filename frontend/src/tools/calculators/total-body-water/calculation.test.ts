@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateTotalBodyWaterInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -84,6 +85,42 @@ function assert(cond: unknown, msg: string): asserts cond {
 {
   const v = validateTotalBodyWaterInput(createDefaultInput());
   assert(v.result != null && v.result.tbwLiters == null, 'blank');
+}
+
+{
+  const example = calculateTotalBodyWater({
+    ...createDefaultInput(),
+    ...WORKED_EXAMPLE.inputs,
+  });
+  assert(
+    example.tbwLiters != null &&
+      Math.abs(example.tbwLiters - WORKED_EXAMPLE.outputs.tbwLiters) < 1e-6,
+    'worked tbwLiters',
+  );
+  assert(
+    example.tbwKg != null &&
+      Math.abs(example.tbwKg - WORKED_EXAMPLE.outputs.tbwKg) < 1e-6,
+    'worked tbwKg',
+  );
+  assert(
+    example.percentBodyWeight != null &&
+      Math.abs(
+        example.percentBodyWeight - WORKED_EXAMPLE.outputs.percentBodyWeight,
+      ) < 1e-6,
+    'worked percent',
+  );
+  assert(
+    example.formattedVolume === WORKED_EXAMPLE.outputs.formattedVolume,
+    'worked formattedVolume',
+  );
+  assert(
+    example.formattedMass === WORKED_EXAMPLE.outputs.formattedMass,
+    'worked formattedMass',
+  );
+  assert(
+    example.formattedPercent === WORKED_EXAMPLE.outputs.formattedPercent,
+    'worked formattedPercent',
+  );
 }
 
 console.log('total-body-water calculation.test.ts: ok');

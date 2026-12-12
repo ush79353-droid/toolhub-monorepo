@@ -5,6 +5,7 @@ import {
   calculateTruePosition,
   featureSizeLimits,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('true-position', () => {
   it('PV = 2√(dx²+dy²)', () => {
@@ -52,5 +53,31 @@ describe('true-position', () => {
     assert.equal(r.mmcSizeMm, 0.502);
     assert.equal(r.bonusToleranceMm, 0.006);
     assert.equal(r.totalToleranceMm, 0.034);
+  });
+
+  it('worked example locks SEO literals', () => {
+    const example = calculateTruePosition(WORKED_EXAMPLE.inputs);
+    assert.equal(example.offsetBMm, WORKED_EXAMPLE.outputs.offsetBMm);
+    assert.equal(example.offsetCMm, WORKED_EXAMPLE.outputs.offsetCMm);
+    assert.ok(
+      Math.abs(
+        example.positionVariationMm - WORKED_EXAMPLE.outputs.positionVariationMm
+      ) < 1e-6
+    );
+    assert.equal(
+      example.drawingToleranceMm,
+      WORKED_EXAMPLE.outputs.drawingToleranceMm
+    );
+    assert.equal(example.mmcSizeMm, WORKED_EXAMPLE.outputs.mmcSizeMm);
+    assert.equal(example.lmcSizeMm, WORKED_EXAMPLE.outputs.lmcSizeMm);
+    assert.equal(example.bonusToleranceMm, WORKED_EXAMPLE.outputs.bonusToleranceMm);
+    assert.equal(example.totalToleranceMm, WORKED_EXAMPLE.outputs.totalToleranceMm);
+    assert.ok(
+      Math.abs(
+        example.toleranceExcessMm - WORKED_EXAMPLE.outputs.toleranceExcessMm
+      ) < 1e-6
+    );
+    assert.equal(example.passes, WORKED_EXAMPLE.outputs.passes);
+    assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
   });
 });

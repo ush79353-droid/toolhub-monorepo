@@ -9,6 +9,7 @@ import {
   createDefaultInput,
 } from './types';
 import { validateSocialDistancingCoronavirusInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.match(ARCHIVE_NOTICE, /no longer available/i);
 assert.match(ARCHIVE_NOTICE, /pandemic are over/i);
@@ -52,5 +53,17 @@ assert.match(
 const v = validateSocialDistancingCoronavirusInput(createDefaultInput());
 assert.equal(v.result.archiveNotice, ARCHIVE_NOTICE);
 assert.equal(v.result.relatedSirHref, RELATED_SIR_HREF);
+
+
+{
+  const we = validateSocialDistancingCoronavirusInput({
+    ...WORKED_EXAMPLE.inputs,
+  });
+  assert.equal(we.result.archiveNotice, WORKED_EXAMPLE.outputs.archiveNotice);
+  assert.equal(we.result.relatedSirHref, WORKED_EXAMPLE.outputs.relatedSirHref);
+  assert.equal(we.result.relatedSirLabel, WORKED_EXAMPLE.outputs.relatedSirLabel);
+  assert.equal(WORKED_EXAMPLE.outputs.archiveNotice, ARCHIVE_NOTICE);
+  assert.equal(WORKED_EXAMPLE.outputs.relatedSirHref, RELATED_SIR_HREF);
+}
 
 console.log('social-distancing-coronavirus calculation.test.ts: ok');

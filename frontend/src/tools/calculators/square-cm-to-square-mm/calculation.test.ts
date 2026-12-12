@@ -7,6 +7,7 @@ import {
   squareMmToSquareCm,
 } from './calculation';
 import { parseOptionalNumber, validateSquareCmToSquareMm } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -57,5 +58,12 @@ assert.equal(parseOptionalNumber(''), null);
 assert.ok(validateSquareCmToSquareMm({ source: 'squareCentimeters', value: 0 }).isValid);
 assert.ok(!validateSquareCmToSquareMm({ source: 'squareMillimeters', value: -1 }).isValid);
 assert.ok(!validateSquareCmToSquareMm({ source: 'squareCentimeters', value: null }).isValid);
+
+{
+  const example = calculateSquareCmToSquareMm({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.squareCentimeters, WORKED_EXAMPLE.outputs.squareCentimeters);
+  assert.equal(example.squareMillimeters, WORKED_EXAMPLE.outputs.squareMillimeters);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('square-cm-to-square-mm calculation.test.ts: ok');

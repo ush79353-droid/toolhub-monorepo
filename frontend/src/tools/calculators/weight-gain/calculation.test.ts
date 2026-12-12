@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import type { WeightGainInput } from './types';
 import { validateWeightGainInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Omni example: F · 28 · 170 cm · 60 kg · light → maintenance ≈ 1906
 const bmr = mifflinStJeorBmrKcal(60, 170, 28, 'female');
@@ -62,6 +63,30 @@ assert.equal(blank.isValid, false);
 
 const ok = validateWeightGainInput(withGoal);
 assert.equal(ok.isValid, true);
+
+{
+  const worked = calculateWeightGain(WORKED_EXAMPLE.inputs);
+  assert.ok(worked);
+  assert.ok(
+    Math.abs(worked!.maintenanceKcal - WORKED_EXAMPLE.outputs.maintenanceKcal) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      worked!.gainCaloriesKcal! - WORKED_EXAMPLE.outputs.gainCaloriesKcal,
+    ) < 1e-6,
+  );
+  assert.equal(worked!.surplusKcal, WORKED_EXAMPLE.outputs.surplusKcal);
+  assert.equal(worked!.weeksToGoal, WORKED_EXAMPLE.outputs.weeksToGoal);
+  assert.equal(
+    worked!.formattedMaintenance,
+    WORKED_EXAMPLE.outputs.formattedMaintenance,
+  );
+  assert.equal(
+    worked!.formattedGainCalories,
+    WORKED_EXAMPLE.outputs.formattedGainCalories,
+  );
+}
 
 console.log('weight-gain calculation.test.ts: ok');
 

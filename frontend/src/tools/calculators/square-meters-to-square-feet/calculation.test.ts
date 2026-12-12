@@ -8,6 +8,7 @@ import {
   SQUARE_FEET_PER_SQUARE_METER,
   SQUARE_METERS_PER_SQUARE_FOOT,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const tol = 10 ** -digits;
@@ -59,4 +60,18 @@ assert.throws(() => squareFeetToSquareMeters(Number.NaN), /finite/i);
 }
 
 assert.equal(formatArea(0), '0');
+
+{
+  const result = calculateSquareMetersToSquareFeet({
+    source: WORKED_EXAMPLE.inputs.source,
+    value: WORKED_EXAMPLE.inputs.value,
+    otherUnit: WORKED_EXAMPLE.inputs.otherUnit,
+  });
+  assert.equal(result.squareMeters, WORKED_EXAMPLE.outputs.squareMeters);
+  assert.ok(Math.abs(result.squareFeet - WORKED_EXAMPLE.outputs.squareFeet) < 1e-6);
+  assert.equal(result.otherValue, WORKED_EXAMPLE.outputs.otherValue);
+  assert.equal(result.otherUnit, WORKED_EXAMPLE.outputs.otherUnit);
+  assert.equal(result.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
+
 console.log('square-meters-to-square-feet calculation.test.ts: ok');

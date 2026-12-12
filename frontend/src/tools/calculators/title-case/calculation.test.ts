@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { evaluateTitleCase } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const RUNNING = 'working to walk with data in the modern world';
 
@@ -107,5 +108,18 @@ describe('evaluate / empty', () => {
     assert.equal(r.output, 'HELLO WORLD');
     assert.equal(r.wordCount, 2);
     assert.ok(r.charCount >= 11);
+  });
+
+  it('worked example locks SEO literals', () => {
+    const r = generateTitleCaseResult(
+      WORKED_EXAMPLE.inputs.text,
+      WORKED_EXAMPLE.inputs.caseType,
+      WORKED_EXAMPLE.inputs.titleStyle,
+    );
+    assert.equal(r.output, WORKED_EXAMPLE.outputs.output);
+    assert.equal(r.caseTypeLabel, WORKED_EXAMPLE.outputs.caseTypeLabel);
+    assert.equal(r.titleStyleLabel, WORKED_EXAMPLE.outputs.titleStyleLabel);
+    assert.equal(r.charCount, WORKED_EXAMPLE.outputs.charCount);
+    assert.equal(r.wordCount, WORKED_EXAMPLE.outputs.wordCount);
   });
 });

@@ -5,10 +5,12 @@ import {
   calculateInflationGap,
   calculateOutputGap,
   calculateTaylorRuleRate,
+  formatRate,
   toBaseUnits,
 } from './calculation';
 import { createExampleInput } from './types';
 import { validateTaylorRuleInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Taylor Rule calculation', () => {
   it('inflation gap: 4 − 2 = 2', () => {
@@ -91,3 +93,26 @@ describe('Taylor Rule calculation', () => {
     assert.equal(v.result, null);
   });
 });
+
+{
+  const inflationGap = calculateInflationGap(
+    WORKED_EXAMPLE.inputs.currentInflation,
+    WORKED_EXAMPLE.inputs.targetInflation,
+  );
+  const outputGap = calculateOutputGap(
+    WORKED_EXAMPLE.inputs.actualGdp,
+    WORKED_EXAMPLE.inputs.potentialGdp,
+  );
+  assert.equal(inflationGap, WORKED_EXAMPLE.outputs.inflationGap);
+  assert.equal(outputGap, WORKED_EXAMPLE.outputs.outputGap);
+  const rate = calculateTaylorRuleRate(
+    WORKED_EXAMPLE.inputs.neutralRealRate,
+    WORKED_EXAMPLE.inputs.currentInflation,
+    inflationGap!,
+    outputGap!,
+    WORKED_EXAMPLE.inputs.inflationCoefficient,
+    WORKED_EXAMPLE.inputs.outputCoefficient,
+  );
+  assert.equal(rate, WORKED_EXAMPLE.outputs.rate);
+  assert.equal(formatRate(rate!), WORKED_EXAMPLE.outputs.formattedRate);
+}

@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validatePgE2Input } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(parseConcentration(''), null);
 assert.equal(parseConcentration('10'), 10);
@@ -97,5 +98,12 @@ const invalidE = validatePgE2Input({
 });
 assert.ok(invalidE.errors.estradiol);
 assert.equal(invalidE.result, null);
+
+{
+  const example = calculatePgE2Ratio({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example.ratio, WORKED_EXAMPLE.outputs.ratio);
+  assert.equal(example.formattedRatio, WORKED_EXAMPLE.outputs.formattedRatio);
+}
 
 console.log('progesterone-to-estrogen-ratio calculation.test.ts: ok');

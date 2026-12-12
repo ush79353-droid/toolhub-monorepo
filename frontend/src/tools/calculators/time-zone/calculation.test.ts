@@ -23,6 +23,7 @@ import {
   getTimeZoneLabel,
   isIanaSupported,
 } from './zones';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(partial: Partial<TimeZoneInput>): TimeZoneInput {
   return {
@@ -231,6 +232,19 @@ function base(partial: Partial<TimeZoneInput>): TimeZoneInput {
   assert.equal(isDaylightSaving(summer, 'America/New_York'), true);
   assert.ok(formatDiffLabel(330).includes('5 hour'));
   assert.equal(formatDiffLabel(0).includes('same offset'), true);
+}
+
+{
+  const worked = convertTimeZone({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(worked.status, WORKED_EXAMPLE.outputs.status);
+  assert.equal(worked.sourceOffset, WORKED_EXAMPLE.outputs.sourceOffset);
+  assert.equal(worked.convertedOffset, WORKED_EXAMPLE.outputs.convertedOffset);
+  assert.equal(worked.convertedDate, WORKED_EXAMPLE.outputs.convertedDate);
+  assert.equal(worked.convertedTime, WORKED_EXAMPLE.outputs.convertedTime);
+  assert.equal(worked.convertedTime12, WORKED_EXAMPLE.outputs.convertedTime12);
+  assert.equal(worked.dayDelta, WORKED_EXAMPLE.outputs.dayDelta);
+  assert.equal(worked.offsetDiffMinutes, WORKED_EXAMPLE.outputs.offsetDiffMinutes);
+  assert.equal(worked.primaryValue, WORKED_EXAMPLE.outputs.primaryValue);
 }
 
 console.log('time-zone calculation.test.ts: ok');

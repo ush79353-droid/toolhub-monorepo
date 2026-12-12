@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
 import { validateTidalVolumeInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(heightToCm(1.67, 'm'), 167);
 assert.ok(Math.abs(heightToCm(65.748, 'in') - 167) < 0.05);
@@ -39,5 +40,18 @@ const invalid = validateTidalVolumeInput({
 });
 assert.ok(invalid.errors.height);
 assert.equal(invalid.result, null);
+
+{
+  const example = calculateTidalVolume(WORKED_EXAMPLE.inputs);
+  assert.equal(example.heightCm, WORKED_EXAMPLE.outputs.heightCm);
+  assert.ok(Math.abs((example.ibwKg ?? NaN) - WORKED_EXAMPLE.outputs.ibwKg) < 1e-6);
+  assert.ok(Math.abs((example.vtMinMl ?? NaN) - WORKED_EXAMPLE.outputs.vtMinMl) < 1e-6);
+  assert.ok(Math.abs((example.vtMaxMl ?? NaN) - WORKED_EXAMPLE.outputs.vtMaxMl) < 1e-6);
+  assert.equal(example.ettDepthCm, WORKED_EXAMPLE.outputs.ettDepthCm);
+  assert.equal(example.formattedIbw, WORKED_EXAMPLE.outputs.formattedIbw);
+  assert.equal(example.formattedVtMin, WORKED_EXAMPLE.outputs.formattedVtMin);
+  assert.equal(example.formattedVtMax, WORKED_EXAMPLE.outputs.formattedVtMax);
+  assert.equal(example.formattedEttDepth, WORKED_EXAMPLE.outputs.formattedEttDepth);
+}
 
 console.log('tidal-volume calculation.test.ts: ok');

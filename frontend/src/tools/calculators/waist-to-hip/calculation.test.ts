@@ -9,6 +9,7 @@ import {
   formatRatioDisplay,
   toCm,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 import { createDefaultInput } from './types';
 import { validateWhrInput } from './validation';
 
@@ -50,5 +51,17 @@ const bad = validateWhrInput({
   hipText: '0',
 });
 assert(bad.result === null, 'hip 0 blocks');
+
+{
+  const worked = calculateWhr({ ...WORKED_EXAMPLE.inputs });
+  assert(worked.ratio != null, 'worked ratio');
+  assert(worked.waistCm === WORKED_EXAMPLE.outputs.waistCm, 'waistCm');
+  assert(worked.hipCm === WORKED_EXAMPLE.outputs.hipCm, 'hipCm');
+  assert(worked.ratio === WORKED_EXAMPLE.outputs.ratio, 'ratio');
+  assert(
+    worked.formattedRatio === WORKED_EXAMPLE.outputs.formattedRatio,
+    'formattedRatio',
+  );
+}
 
 console.log('waist-to-hip calculation.test.ts: ok');

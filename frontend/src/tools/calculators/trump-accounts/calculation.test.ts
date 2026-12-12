@@ -18,6 +18,7 @@ import {
   hasTrumpAccountsChanges,
 } from './types';
 import { validateTrumpAccountsInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(condition: boolean, message: string): void {
   if (!condition) throw new Error(message);
@@ -217,5 +218,46 @@ const share = shareTrumpAccountsText(sample!);
 assert(share.includes('Trump Accounts Calculator'), 'share title');
 assert(share.includes('Final projected balance'), 'share final');
 assert(share.includes('Inflation-adjusted'), 'share inflation line');
+
+const example = calculateTrumpAccounts(WORKED_EXAMPLE.inputs);
+assert(example !== null, 'worked example result');
+assert(
+  example!.investmentYears === WORKED_EXAMPLE.outputs.investmentYears,
+  'worked example years',
+);
+assert(
+  example!.annualReturnPercent === WORKED_EXAMPLE.outputs.annualReturnPercent,
+  'worked example return %',
+);
+assert(
+  example!.futureValueOfStartingBalance ===
+    WORKED_EXAMPLE.outputs.futureValueOfStartingBalance,
+  'worked example FV start',
+);
+assert(
+  example!.futureValueOfContributions ===
+    WORKED_EXAMPLE.outputs.futureValueOfContributions,
+  'worked example FV contrib',
+);
+assert(
+  example!.totalContributions === WORKED_EXAMPLE.outputs.totalContributions,
+  'worked example total contrib',
+);
+assert(
+  approx(example!.investmentGrowth, WORKED_EXAMPLE.outputs.investmentGrowth),
+  'worked example growth',
+);
+assert(
+  approx(example!.finalBalance, WORKED_EXAMPLE.outputs.finalBalance),
+  'worked example final',
+);
+assert(
+  example!.inflationAdjustedBalance !== null &&
+    approx(
+      example!.inflationAdjustedBalance,
+      WORKED_EXAMPLE.outputs.inflationAdjustedBalance,
+    ),
+  'worked example inflation-adjusted',
+);
 
 console.log('trump-accounts calculation.test.ts: all asserts passed');

@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { createEmptyInput, createExampleInput } from './types';
 import { validateQtcInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -106,5 +107,15 @@ function assert(cond: unknown, msg: string): asserts cond {
 }
 
 assert(heartRateFromRrSec(0.5) === 120, '0.5s → 120 bpm');
+
+{
+  const example = calculateQtc(WORKED_EXAMPLE.inputs);
+  assert(example != null, 'worked example result');
+  assert(example.bazettMs === WORKED_EXAMPLE.outputs.bazettMs, 'worked bazettMs');
+  assert(
+    example.formattedBazett === WORKED_EXAMPLE.outputs.formattedBazett,
+    'worked formattedBazett',
+  );
+}
 
 console.log('qtc calculation.test.ts: ok');

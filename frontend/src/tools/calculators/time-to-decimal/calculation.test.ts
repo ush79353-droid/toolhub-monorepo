@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateTimeToDecimal } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('time-to-decimal-calculator', () => {
   it('zero time', () => {
@@ -95,3 +96,15 @@ describe('time-to-decimal-calculator', () => {
     assert.ok(decimal.errors.hours);
   });
 });
+
+{
+  const worked = convertTimeToDecimal({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(Math.abs(worked.decimalHours - WORKED_EXAMPLE.outputs.decimalHours) < 1e-6);
+  assert.ok(Math.abs(worked.decimalMinutes - WORKED_EXAMPLE.outputs.decimalMinutes) < 1e-6);
+  assert.equal(worked.decimalSeconds, WORKED_EXAMPLE.outputs.decimalSeconds);
+  assert.equal(worked.totalSeconds, WORKED_EXAMPLE.outputs.totalSeconds);
+  assert.equal(worked.formattedHours, WORKED_EXAMPLE.outputs.formattedHours);
+  assert.equal(worked.formattedMinutes, WORKED_EXAMPLE.outputs.formattedMinutes);
+  assert.equal(worked.formattedSeconds, WORKED_EXAMPLE.outputs.formattedSeconds);
+  assert.equal(worked.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+}

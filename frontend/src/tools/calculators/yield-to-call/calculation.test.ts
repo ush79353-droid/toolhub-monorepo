@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createExampleInput, type YieldToCallInput } from './types';
 import { validateYieldToCallInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(patch: Partial<YieldToCallInput> = {}): YieldToCallInput {
   return { ...createExampleInput(), ...patch };
@@ -117,5 +118,23 @@ describe('yield to call', () => {
     });
     assert.equal(v.isValid, false);
     assert.equal(v.result, null);
+  });
+
+  it('locks WORKED_EXAMPLE to the engine', () => {
+    const example = calculateYTC(WORKED_EXAMPLE.inputs);
+    assert.ok(example);
+    assert.ok(
+      Math.abs(
+        example.yieldToCallPercent - WORKED_EXAMPLE.outputs.yieldToCallPercent,
+      ) < 1e-6,
+    );
+    assert.equal(
+      example.yearsUntilCall,
+      WORKED_EXAMPLE.outputs.yearsUntilCall,
+    );
+    assert.equal(
+      formatPercent(example.yieldToCallPercent),
+      WORKED_EXAMPLE.outputs.formattedYtc,
+    );
   });
 });

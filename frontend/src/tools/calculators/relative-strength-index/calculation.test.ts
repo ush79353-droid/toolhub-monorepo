@@ -12,6 +12,7 @@ import {
   createExampleInput,
 } from './types';
 import { validateRelativeStrengthIndexInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('rsiFromAverages', () => {
   it('1.6 / 0.4 → RS 4 · RSI 80', () => {
@@ -205,3 +206,13 @@ describe('validateRelativeStrengthIndexInput', () => {
     assert.equal(v.result?.status, 'insufficient-data');
   });
 });
+
+{
+  const example = calculateRSI({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.status, WORKED_EXAMPLE.outputs.status);
+  assert.equal(example.rsi, WORKED_EXAMPLE.outputs.rsi);
+  assert.equal(example.averageGain, WORKED_EXAMPLE.outputs.averageGain);
+  assert.equal(example.averageLoss, WORKED_EXAMPLE.outputs.averageLoss);
+  assert.equal(example.relativeStrength, WORKED_EXAMPLE.outputs.relativeStrength);
+  assert.equal(formatRsi(example.rsi!), WORKED_EXAMPLE.outputs.formatted);
+}

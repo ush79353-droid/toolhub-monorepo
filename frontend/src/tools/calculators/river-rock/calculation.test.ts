@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateRiverRock } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('river-rock', () => {
   it('applies 5% waste then density 1425', () => {
@@ -31,3 +32,15 @@ describe('river-rock', () => {
     assert.equal(r.costBasis, 'm3');
   });
 });
+
+{
+  const r = calculateRiverRock({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(r.densityKgM3, WORKED_EXAMPLE.outputs.densityKgM3);
+  assert.equal(r.areaM2, WORKED_EXAMPLE.outputs.areaM2);
+  assert.ok(Math.abs(r.rawVolumeM3 - WORKED_EXAMPLE.outputs.rawVolumeM3) < 1e-6);
+  assert.ok(Math.abs(r.volumeM3 - WORKED_EXAMPLE.outputs.volumeM3) < 1e-6);
+  assert.ok(Math.abs(r.weightKg - WORKED_EXAMPLE.outputs.weightKg) < 1e-6);
+  assert.ok(Math.abs(r.weightT - WORKED_EXAMPLE.outputs.weightT) < 1e-6);
+  assert.equal(r.totalCostPkr, WORKED_EXAMPLE.outputs.totalCostPkr);
+  assert.equal(r.costBasis, WORKED_EXAMPLE.outputs.costBasis);
+}

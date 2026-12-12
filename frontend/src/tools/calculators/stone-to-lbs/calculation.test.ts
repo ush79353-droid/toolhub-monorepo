@@ -11,6 +11,7 @@ import {
   stoneToLbs,
   KG_PER_STONE,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const tol = 10 ** -digits;
@@ -65,4 +66,15 @@ assert.throws(() => stoneToLbs(-1), /negative/i);
 }
 
 assert.equal(formatMass(0), '0');
+
+// WORKED_EXAMPLE locked to engine
+{
+  const out = calculateStoneToLbs(WORKED_EXAMPLE.inputs);
+  assert.equal(out.st, WORKED_EXAMPLE.outputs.st);
+  assert.equal(out.lb, WORKED_EXAMPLE.outputs.lb);
+  assert.ok(Math.abs(out.otherValue - WORKED_EXAMPLE.outputs.otherValue) < 1e-6);
+  assert.equal(out.otherUnit, WORKED_EXAMPLE.outputs.otherUnit);
+  assert.equal(out.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
+
 console.log('stone-to-lbs calculation.test.ts: ok');

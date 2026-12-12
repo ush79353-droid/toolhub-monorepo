@@ -7,6 +7,7 @@ import {
   squareMilesToSquareKilometers,
   SQUARE_KILOMETERS_PER_SQUARE_MILE,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const tol = 10 ** -digits;
@@ -57,4 +58,20 @@ assert.throws(() => squareKilometersToSquareMiles(Number.NaN), /finite/i);
 }
 
 assert.equal(formatArea(0), '0');
+
+{
+  const result = calculateSquareMilesToSquareKm({
+    source: WORKED_EXAMPLE.inputs.source,
+    value: WORKED_EXAMPLE.inputs.value,
+    otherUnit: WORKED_EXAMPLE.inputs.otherUnit,
+  });
+  assert.equal(result.squareMiles, WORKED_EXAMPLE.outputs.squareMiles);
+  assert.ok(
+    Math.abs(result.squareKilometers - WORKED_EXAMPLE.outputs.squareKilometers) < 1e-6,
+  );
+  assert.ok(Math.abs(result.otherValue - WORKED_EXAMPLE.outputs.otherValue) < 1e-6);
+  assert.equal(result.otherUnit, WORKED_EXAMPLE.outputs.otherUnit);
+  assert.equal(result.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
+
 console.log('square-miles-to-square-km calculation.test.ts: ok');

@@ -15,6 +15,7 @@ import {
   createExampleInput,
 } from './types';
 import { validatePppInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('ppp math', () => {
   it('PPP salary 100000', () => {
@@ -111,4 +112,10 @@ describe('validatePppInput', () => {
       Math.abs(bilateralMarketFromUsdLegs(0.8, 1.35)! - 1.35 / 0.8) < 1e-10
     );
   });
+
 });
+
+{
+  const example = calculatePPPSalary({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example, WORKED_EXAMPLE.outputs.pppAdjustedSalary);
+}

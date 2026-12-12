@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateRmrInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -116,6 +117,22 @@ function assert(cond: unknown, msg: string): asserts cond {
   assert(
     Math.abs((r.rmrKcalPerDay ?? 0) - shared * TEF_FACTOR) < 1e-9,
     'shares DRI HB helper × TEF',
+  );
+}
+
+{
+  const r = calculateRmr({
+    ...createDefaultInput(),
+    ...WORKED_EXAMPLE.inputs,
+  });
+  assert(r.rmrKcalPerDay != null, 'worked example result');
+  assert(
+    Math.abs(r.rmrKcalPerDay - WORKED_EXAMPLE.outputs.rmrKcalPerDay) < 1e-6,
+    'worked example rmrKcalPerDay',
+  );
+  assert(
+    r.rmrDisplay === WORKED_EXAMPLE.outputs.rmrDisplay,
+    'worked example rmrDisplay',
   );
 }
 

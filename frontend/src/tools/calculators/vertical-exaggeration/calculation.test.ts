@@ -13,6 +13,7 @@ import {
   evaluateVerticalExaggeration,
 } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -145,6 +146,23 @@ function approx(
   );
   assert(a.result != null && b.result != null, 'both');
   assert(a.result!.ve === b.result!.ve, 'same VE');
+}
+
+{
+  const vs = parseMapScale(WORKED_EXAMPLE.inputs.verticalScale)!;
+  const hs = parseMapScale(WORKED_EXAMPLE.inputs.horizontalScale)!;
+  const worked = evaluateVerticalExaggeration({
+    ...createDefaultInput(),
+    verticalScale: WORKED_EXAMPLE.inputs.verticalScale,
+    horizontalScale: WORKED_EXAMPLE.inputs.horizontalScale,
+  }).result!;
+  assert(worked.ve === WORKED_EXAMPLE.outputs.ve, 'worked ve');
+  assert(worked.veLabel === WORKED_EXAMPLE.outputs.veLabel, 'worked label');
+  assert(worked.kind === WORKED_EXAMPLE.outputs.kind, 'worked kind');
+  assert(
+    verticalExaggeration(vs.value, hs.value) === WORKED_EXAMPLE.outputs.ve,
+    'engine path',
+  );
 }
 
 console.log('vertical-exaggeration calculation.test.ts: all fixtures passed');

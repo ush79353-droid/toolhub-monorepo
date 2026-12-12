@@ -2,10 +2,12 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
   convertToSmallCaps,
+  generateSmallCapsResult,
   getSmallCapsCharacter,
 } from './calculation';
 import { evaluateSmallCaps } from './validation';
 import { SMALL_CAPS_ALPHABET, createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('small caps generator', () => {
   it('TEST 1 — lowercase', () => {
@@ -93,5 +95,14 @@ describe('small caps generator', () => {
 
   it('FAQ — Hello world', () => {
     assert.equal(convertToSmallCaps('Hello world'), 'ʜᴇʟʟᴏ ᴡᴏʀʟᴅ');
+  });
+
+  it('worked example', () => {
+    const r = generateSmallCapsResult(WORKED_EXAMPLE.inputs.text);
+    assert.equal(r.output, WORKED_EXAMPLE.outputs.output);
+    assert.equal(
+      convertToSmallCaps(WORKED_EXAMPLE.inputs.text),
+      WORKED_EXAMPLE.outputs.output,
+    );
   });
 });

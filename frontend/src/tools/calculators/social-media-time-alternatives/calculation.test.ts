@@ -18,6 +18,7 @@ import {
 } from './calculation';
 import { createEmptyInput, EXAMPLE_PATCH } from './types';
 import { evaluateSocialMediaTimeAlternatives } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('social-media-time-alternatives', () => {
   it('duration conversions', () => {
@@ -193,5 +194,19 @@ describe('social-media-time-alternatives', () => {
     assert.equal(blank.result, null);
   });
 });
+
+{
+  const r = calculateSocialMediaTimeAlternatives({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(r.totalMinutes, WORKED_EXAMPLE.outputs.totalMinutes);
+  assert.equal(r.totalHours, WORKED_EXAMPLE.outputs.totalHours);
+  assert.equal(r.reclaimedMinutes, WORKED_EXAMPLE.outputs.reclaimedMinutes);
+  assert.equal(r.reclaimedHours, WORKED_EXAMPLE.outputs.reclaimedHours);
+  assert.equal(r.readingMinutes, WORKED_EXAMPLE.outputs.readingMinutes);
+  assert.equal(r.readingHours, WORKED_EXAMPLE.outputs.readingHours);
+  assert.equal(r.readingPages, WORKED_EXAMPLE.outputs.readingPages);
+  assert.ok(
+    Math.abs(r.readingBooks - WORKED_EXAMPLE.outputs.readingBooks) < 1e-6,
+  );
+}
 
 console.log('social-media-time-alternatives calculation.test.ts: ok');

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateRoofTruss } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('roof-truss', () => {
   it('Omni FAQ: 40 ft roof @ 24 in OC → 21 trusses', () => {
@@ -39,3 +40,12 @@ describe('roof-truss', () => {
     assert.equal(r.rafterLengthM, 5);
   });
 });
+
+{
+  const r = calculateRoofTruss(WORKED_EXAMPLE.inputs);
+  assert.equal(r.trussCount, WORKED_EXAMPLE.outputs.trussCount);
+  assert.equal(r.materialCost, WORKED_EXAMPLE.outputs.materialCost);
+  assert.equal(r.installCost, WORKED_EXAMPLE.outputs.installCost);
+  assert.equal(r.totalCost, WORKED_EXAMPLE.outputs.totalCost);
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}

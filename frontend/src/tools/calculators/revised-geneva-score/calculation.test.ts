@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
 import { validateRevisedGenevaInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -106,6 +107,33 @@ assert(heartRatePoints('ge95') === 5, 'hr5');
   // 1+2+2+3+5+3+4+2 = 22
   assert(computeRevisedGenevaScore(max) === 22, 'max 22');
   assert(threeLevelForScore(22) === 'high', 'max high');
+}
+
+{
+  const actual = calculateRevisedGeneva({
+    ageOver65: WORKED_EXAMPLE.inputs.ageOver65,
+    surgeryOrFractureLastMonth: WORKED_EXAMPLE.inputs.surgeryOrFractureLastMonth,
+    activeMalignancy: WORKED_EXAMPLE.inputs.activeMalignancy,
+    priorDvtOrPe: WORKED_EXAMPLE.inputs.priorDvtOrPe,
+    heartRateBand: WORKED_EXAMPLE.inputs.heartRateBand,
+    unilateralLowerLimbPain: WORKED_EXAMPLE.inputs.unilateralLowerLimbPain,
+    deepVenousPainAndUnilateralEdema:
+      WORKED_EXAMPLE.inputs.deepVenousPainAndUnilateralEdema,
+    hemoptysis: WORKED_EXAMPLE.inputs.hemoptysis,
+  });
+  assert(actual.score === WORKED_EXAMPLE.outputs.score, 'WORKED_EXAMPLE score');
+  assert(
+    actual.formattedScore === WORKED_EXAMPLE.outputs.formattedScore,
+    'WORKED_EXAMPLE formattedScore',
+  );
+  assert(
+    actual.twoLevel === WORKED_EXAMPLE.outputs.twoLevel,
+    'WORKED_EXAMPLE twoLevel',
+  );
+  assert(
+    actual.threeLevel === WORKED_EXAMPLE.outputs.threeLevel,
+    'WORKED_EXAMPLE threeLevel',
+  );
 }
 
 console.log('revised-geneva-score calculation.test.ts: ok');

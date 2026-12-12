@@ -6,6 +6,7 @@ import {
   spacingFromDensity,
 } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('plant spacing', () => {
   it('FAQ: 3×2 m square, 50 cm spacing → 35 plants', () => {
@@ -86,3 +87,18 @@ describe('plant spacing', () => {
     );
   });
 });
+
+{
+  const example = calculatePlantSpacing({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.areaM2, WORKED_EXAMPLE.outputs.areaM2);
+  assert.equal(example.densityPerM2, WORKED_EXAMPLE.outputs.densityPerM2);
+  assert.equal(example.rows, WORKED_EXAMPLE.outputs.rows);
+  assert.equal(example.plantsPerRow, WORKED_EXAMPLE.outputs.plantsPerRow);
+  assert.equal(example.evenRowPlants, WORKED_EXAMPLE.outputs.evenRowPlants);
+  assert.equal(example.totalPlants, WORKED_EXAMPLE.outputs.totalPlants);
+  assert.equal(
+    example.triangleRowSpacingM,
+    WORKED_EXAMPLE.outputs.triangleRowSpacingM,
+  );
+  assert.equal(example.plantingCost, WORKED_EXAMPLE.outputs.plantingCost);
+}

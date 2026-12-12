@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateSip } from './calculation';
 import { validateSipInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const out = calculateSip({
@@ -78,6 +79,19 @@ import { createDefaultInput } from './types';
   assert.equal(mixed.result.totalInvestmentCanonical, 120);
   assert.equal(mixed.result.totalInvestment, 33_600);
   assert.equal(mixed.result.maturityAmount, 33_600);
+}
+
+{
+  const example = calculateSip(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example.totalInvestment, WORKED_EXAMPLE.outputs.totalInvestment);
+  assert.ok(
+    Math.abs(example.maturityAmount - WORKED_EXAMPLE.outputs.maturityAmount) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.multiplicationFactor - WORKED_EXAMPLE.outputs.multiplicationFactor) <
+      1e-6,
+  );
 }
 
 console.log('sip calculation.test.ts: ok');

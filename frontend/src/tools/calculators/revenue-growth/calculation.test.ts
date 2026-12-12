@@ -5,6 +5,7 @@ import {
 } from './calculation';
 import { validateRevenueGrowthInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approxEqual(actual: number, expected: number, eps = 1e-6): void {
   assert.ok(
@@ -61,6 +62,17 @@ function approxEqual(actual: number, expected: number, eps = 1e-6): void {
   assert.equal(v.isValid, true);
   assert.ok(v.result);
   approxEqual(v.result.growthRatePercent!, 10, 1e-3);
+}
+
+{
+  const worked = calculateTotalRevenueGrowth(
+    WORKED_EXAMPLE.inputs.initialRevenue,
+    WORKED_EXAMPLE.inputs.finalRevenue,
+  );
+  assert.ok(worked !== null);
+  assert.ok(
+    Math.abs(worked - WORKED_EXAMPLE.outputs.totalGrowthPercent) < 1e-6,
+  );
 }
 
 console.log('revenue-growth calculation.test.ts: ok');

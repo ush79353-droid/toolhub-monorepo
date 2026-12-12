@@ -4,6 +4,7 @@ import {
   DEFAULT_DENSITY_KG_M3,
   calculatePipeVolume,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('pipe volume', () => {
   it('Omni FAQ 15 cm × 6 m water → ≈106.03 L, ≈105.71 kg', () => {
@@ -23,3 +24,14 @@ describe('pipe volume', () => {
     );
   });
 });
+
+{
+  const example = calculatePipeVolume(WORKED_EXAMPLE.inputs);
+  assert.ok(Math.abs(example.volumeL - WORKED_EXAMPLE.outputs.volumeL) < 1e-6);
+  assert.ok(Math.abs(example.volumeM3 - WORKED_EXAMPLE.outputs.volumeM3) < 1e-6);
+  assert.equal(example.densityKgM3, WORKED_EXAMPLE.outputs.densityKgM3);
+  assert.ok(Math.abs(example.massKg - WORKED_EXAMPLE.outputs.massKg) < 1e-6);
+  assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}
+
+console.log('pipe-volume/calculation.test.ts: ok');

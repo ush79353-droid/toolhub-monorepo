@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateSustainableGrowthRateInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateRetentionRatio', () => {
   it('2M − 1M → 50%', () => {
@@ -160,5 +161,38 @@ describe('validateSustainableGrowthRateInput', () => {
     assert.equal(v.isValid, true);
     assert.equal(v.result!.equityBase, 10_000_000);
     assert.equal(v.result!.sustainableGrowthRatePercent, 10);
+  });
+});
+
+describe('WORKED_EXAMPLE', () => {
+  it('matches engine', () => {
+    const ret = calculateRetentionRatio(
+      WORKED_EXAMPLE.inputs.netIncome,
+      WORKED_EXAMPLE.inputs.dividendsPaid,
+    )!;
+    assert.equal(ret.retainedEarnings, WORKED_EXAMPLE.outputs.retainedEarnings);
+    assert.ok(
+      Math.abs(
+        ret.retentionRatioPercent - WORKED_EXAMPLE.outputs.retentionRatioPercent,
+      ) < 1e-6,
+    );
+    const roe = calculateRoe(
+      WORKED_EXAMPLE.inputs.netIncome,
+      WORKED_EXAMPLE.inputs.shareholdersEquity,
+    )!;
+    assert.ok(
+      Math.abs(roe - WORKED_EXAMPLE.outputs.returnOnEquityPercent) < 1e-6,
+    );
+    const sgr = calculateSustainableGrowthRate(
+      roe,
+      ret.retentionRatioPercent,
+    )!;
+    assert.ok(
+      Math.abs(sgr - WORKED_EXAMPLE.outputs.sustainableGrowthRatePercent) < 1e-6,
+    );
+    assert.equal(
+      formatSgrPercent(sgr),
+      WORKED_EXAMPLE.outputs.formattedSgr,
+    );
   });
 });

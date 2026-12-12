@@ -16,6 +16,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluatePercentageChange } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(a: number | null, b: number, tol = 0.01) {
   assert.ok(a != null);
@@ -88,5 +89,29 @@ assert.equal(calculateFinalAfterChange(100, 100, 'decrease'), null);
 
 // Negative original still computes when non-zero
 assert.equal(calculatePercentageChange(-50, -25), -50);
+
+{
+  const example = calculatePercentageChange(
+    WORKED_EXAMPLE.inputs.original,
+    WORKED_EXAMPLE.inputs.next,
+  );
+  assert.equal(example, WORKED_EXAMPLE.outputs.percentageChange);
+  assert.equal(
+    calculateAbsoluteChange(
+      WORKED_EXAMPLE.inputs.original,
+      WORKED_EXAMPLE.inputs.next,
+    ),
+    WORKED_EXAMPLE.outputs.absoluteChange,
+  );
+  const built = buildPercentageChangeResult({
+    mode: 'change',
+    a: WORKED_EXAMPLE.inputs.original,
+    b: WORKED_EXAMPLE.inputs.next,
+    direction: 'increase',
+    precision: 2,
+  });
+  assert.ok(built);
+  assert.equal(built!.formattedPrimary, WORKED_EXAMPLE.outputs.formattedPrimary);
+}
 
 console.log('percentage-change calculation.test.ts: all assertions passed');

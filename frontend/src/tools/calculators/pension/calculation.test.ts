@@ -4,6 +4,7 @@ import {
   formatBreakEvenAge,
   monthlyRateFromAnnualPercent,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const rm = monthlyRateFromAnnualPercent(5);
 assert.ok(Math.abs(rm - (Math.pow(1.05, 1 / 12) - 1)) < 1e-12);
@@ -60,5 +61,29 @@ assert.ok(Math.abs(zeroR!.breakEvenAge! - 62) < 0.05);
 
 assert.equal(formatBreakEvenAge(null), 'No depletion in horizon');
 assert.match(formatBreakEvenAge(80.1667), /Age 80/);
+
+{
+  const example = calculatePensionComparison({
+    retirementAge: WORKED_EXAMPLE.inputs.retirementAge,
+    lumpSum: WORKED_EXAMPLE.inputs.lumpSum,
+    annualReturnPercent: WORKED_EXAMPLE.inputs.annualReturnPercent,
+    monthlyPension: WORKED_EXAMPLE.inputs.monthlyPension,
+    colaPercent: WORKED_EXAMPLE.inputs.colaPercent,
+  });
+  assert.ok(example);
+  assert.ok(example!.breakEvenAge != null);
+  assert.ok(
+    Math.abs(example!.breakEvenAge! - WORKED_EXAMPLE.outputs.breakEvenAge) < 1e-6,
+  );
+  assert.ok(example!.yearsToDepletion != null);
+  assert.ok(
+    Math.abs(example!.yearsToDepletion! - WORKED_EXAMPLE.outputs.yearsToDepletion) <
+      1e-6,
+  );
+  assert.equal(
+    formatBreakEvenAge(example!.breakEvenAge),
+    WORKED_EXAMPLE.outputs.breakEvenLabel,
+  );
+}
 
 console.log('pension calculation.test.ts: ok');

@@ -24,6 +24,7 @@ import {
   normalizeLengthToMeters,
 } from './units';
 import { clearShape, evaluateShape, resetShape } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function almost(a: number, b: number, eps = 1e-9): void {
   assert.ok(
@@ -127,6 +128,14 @@ almost(calculateTotalArea(600, 2), 1200);
 
   const sector = buildShapeResult('sector', createDefaultFields('sector'));
   almost(sector.areaM2, (Math.PI * 900) / 4, 1e-9);
+}
+
+{
+  const areaM2 = calculateRectangleArea(
+    WORKED_EXAMPLE.inputs.lengthM,
+    WORKED_EXAMPLE.inputs.widthM,
+  );
+  assert.equal(areaM2, WORKED_EXAMPLE.outputs.areaM2);
 }
 
 console.log('square-footage calculation.test.ts: all assertions passed');

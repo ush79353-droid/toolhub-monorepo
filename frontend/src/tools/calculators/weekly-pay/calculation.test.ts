@@ -6,6 +6,7 @@ import {
   createMonthlyExampleInput,
 } from './types';
 import { validateWeeklyPayInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 6): void {
   const eps = 10 ** -digits;
@@ -160,5 +161,18 @@ assert.equal(
 }
 
 assert.equal(formatPayMoney(1000, 'USD'), '1,000.00');
+
+{
+  const r = calculateWeeklyPay(
+    WORKED_EXAMPLE.inputs.source,
+    WORKED_EXAMPLE.inputs.amount,
+    WORKED_EXAMPLE.inputs.schedule,
+  );
+  assert.ok(r);
+  assert.equal(r.weekly, WORKED_EXAMPLE.outputs.weekly);
+  assert.equal(r.monthly, WORKED_EXAMPLE.outputs.monthly);
+  assert.equal(r.annual, WORKED_EXAMPLE.outputs.annual);
+  assert.equal(r.hoursPerWeek, WORKED_EXAMPLE.outputs.hoursPerWeek);
+}
 
 console.log('weekly-pay calculation.test.ts: ok');

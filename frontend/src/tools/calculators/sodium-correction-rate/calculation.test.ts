@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateSodiumCorrectionRateInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -76,6 +77,28 @@ function approx(a: number, b: number, eps = 0.05): boolean {
 {
   const v = validateSodiumCorrectionRateInput(createDefaultInput());
   assert(v.result !== null && v.result.showAdvanced === false, 'default blank');
+}
+
+{
+  const r = calculateSodiumCorrectionRate({ ...WORKED_EXAMPLE.inputs });
+  assert(r.tbwL === WORKED_EXAMPLE.outputs.tbwL, 'tbw');
+  assert(
+    r.changePerLiter !== null &&
+      Math.abs(r.changePerLiter - WORKED_EXAMPLE.outputs.changePerLiter) < 1e-6,
+    'delta',
+  );
+  assert(
+    r.flowMlPerHr !== null &&
+      Math.abs(r.flowMlPerHr - WORKED_EXAMPLE.outputs.flowMlPerHr) < 1e-6,
+    'flow',
+  );
+  assert(r.formattedTbw === WORKED_EXAMPLE.outputs.formattedTbw, 'fmt tbw');
+  assert(
+    r.formattedChangePerLiter ===
+      WORKED_EXAMPLE.outputs.formattedChangePerLiter,
+    'fmt delta',
+  );
+  assert(r.formattedFlow === WORKED_EXAMPLE.outputs.formattedFlow, 'fmt flow');
 }
 
 console.log('sodium-correction-rate calculation.test.ts: ok');

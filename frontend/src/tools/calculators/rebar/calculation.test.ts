@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateRebar } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('rebar', () => {
   it('matches Omni example 6×4 m → 125.68 m and 21 pieces', () => {
@@ -37,3 +38,18 @@ describe('rebar', () => {
     );
   });
 });
+
+{
+  const actual = calculateRebar({
+    ...WORKED_EXAMPLE.inputs,
+    priceEachPkr: WORKED_EXAMPLE.inputs.priceEachPkr,
+  });
+  assert.ok(Math.abs(actual.gridLengthM - WORKED_EXAMPLE.outputs.gridLengthM) < 1e-6);
+  assert.ok(Math.abs(actual.gridWidthM - WORKED_EXAMPLE.outputs.gridWidthM) < 1e-6);
+  assert.equal(actual.barsAlongLength, WORKED_EXAMPLE.outputs.barsAlongLength);
+  assert.equal(actual.barsAlongWidth, WORKED_EXAMPLE.outputs.barsAlongWidth);
+  assert.ok(Math.abs(actual.totalLengthM - WORKED_EXAMPLE.outputs.totalLengthM) < 1e-6);
+  assert.equal(actual.pieces, WORKED_EXAMPLE.outputs.pieces);
+  assert.equal(actual.priceEachPkr, WORKED_EXAMPLE.outputs.priceEachPkr);
+  assert.equal(actual.totalCostPkr, WORKED_EXAMPLE.outputs.totalCostPkr);
+}

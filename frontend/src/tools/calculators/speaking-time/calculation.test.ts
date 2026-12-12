@@ -17,6 +17,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateSpeakingTime, validateSpeakingTimeInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(wordsToSeconds(1400, 140), 600);
 assert.equal(wordsToSeconds(350, 140), 150);
@@ -104,6 +105,16 @@ assert.ok(analyzeSpeechText('café résumé').wordCount >= 2);
   });
   assert.ok(result);
   assert.equal(result!.baseDurationSeconds, 600);
+}
+
+{
+  const r = computeSpeakingTime({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(r.baseDurationSeconds, WORKED_EXAMPLE.outputs.baseDurationSeconds);
+  assert.equal(r.adjustedDurationSeconds, WORKED_EXAMPLE.outputs.adjustedDurationSeconds);
+  assert.ok(Math.abs(r.durationMinutes - WORKED_EXAMPLE.outputs.durationMinutes) < 1e-6);
+  assert.equal(r.formattedBase, WORKED_EXAMPLE.outputs.formattedBase);
+  assert.equal(r.formattedAdjusted, WORKED_EXAMPLE.outputs.formattedAdjusted);
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
 }
 
 console.log('speaking-time calculation.test.ts: ok');

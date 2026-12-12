@@ -5,6 +5,7 @@ import {
 } from './calculation';
 import { validateUnleveredFreeCashFlowInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Basic: NOPAT = EBIT×(1−ETR/100); UFCF = NOPAT + DA − CapEx − ΔWC
 {
@@ -238,6 +239,13 @@ import { createDefaultInput } from './types';
   assert.equal(mixed.result.nopat, 21_000);
   assert.equal(mixed.result.ufcf, 16_800);
   assert.equal(mixed.result.currency, 'PKR');
+}
+
+{
+  const out = calculateUnleveredFreeCashFlow(WORKED_EXAMPLE.inputs);
+  assert.ok(out);
+  assert.equal(out!.nopat, WORKED_EXAMPLE.outputs.nopat);
+  assert.equal(out!.ufcf, WORKED_EXAMPLE.outputs.ufcf);
 }
 
 console.log('unlevered-free-cash-flow calculation.test.ts: ok');

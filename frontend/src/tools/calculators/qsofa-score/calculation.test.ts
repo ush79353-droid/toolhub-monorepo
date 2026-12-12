@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateQsofaScore } from './calculation';
 import { validateQsofaScoreInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(
   calculateQsofaScore({ gcsAltered: false, rrHigh: false, sbpLow: false })
@@ -53,5 +54,13 @@ assert.equal(
   }).result?.score,
   2,
 );
+
+{
+  const example = calculateQsofaScore(WORKED_EXAMPLE.inputs);
+  assert.equal(example.score, WORKED_EXAMPLE.outputs.score);
+  assert.equal(example.gcsPoints, WORKED_EXAMPLE.outputs.gcsPoints);
+  assert.equal(example.rrPoints, WORKED_EXAMPLE.outputs.rrPoints);
+  assert.equal(example.sbpPoints, WORKED_EXAMPLE.outputs.sbpPoints);
+}
 
 console.log('qsofa-score calculation.test.ts: ok');

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateRaisedBedSoil } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('raised bed soil', () => {
   it('2m × 1m × 30cm × 1 bed → 0.6 m³', () => {
@@ -34,3 +35,12 @@ describe('raised bed soil', () => {
     assert.equal(r.compostM3, 0.3);
   });
 });
+
+{
+  const example = calculateRaisedBedSoil({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(Math.abs(example.volumeM3 - WORKED_EXAMPLE.outputs.volumeM3) < 1e-6);
+  assert.equal(example.topsoilM3, WORKED_EXAMPLE.outputs.topsoilM3);
+  assert.equal(example.compostM3, WORKED_EXAMPLE.outputs.compostM3);
+  assert.equal(example.othersM3, WORKED_EXAMPLE.outputs.othersM3);
+  assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}

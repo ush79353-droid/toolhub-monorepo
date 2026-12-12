@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateWhatToOfferInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(calculateOfferAmount(300_000, 20_000, 10_000, 30_000), 240_000);
 assert.equal(calculateOfferAmount(250_000, 0, 10_000, 15_000), 225_000);
@@ -91,5 +92,29 @@ const zeroOffer = validateWhatToOfferInput({
 });
 assert.equal(zeroOffer.result?.rawOfferAmount, 0);
 assert.equal(zeroOffer.result?.status, 'zeroOffer');
+
+{
+  const { fairMarketValue, renovationCost, discountAmount, desiredProfit } =
+    WORKED_EXAMPLE.inputs;
+  const raw = calculateOfferAmount(
+    fairMarketValue,
+    renovationCost,
+    discountAmount,
+    desiredProfit,
+  )!;
+  assert.equal(raw, WORKED_EXAMPLE.outputs.rawOfferAmount);
+  assert.equal(
+    calculateTotalOfferDeductions(renovationCost, discountAmount, desiredProfit),
+    WORKED_EXAMPLE.outputs.totalDeductions,
+  );
+  assert.equal(
+    calculateOfferToValueRatio(raw, fairMarketValue),
+    WORKED_EXAMPLE.outputs.offerToValuePercentage,
+  );
+  assert.equal(
+    validateOfferScenario(raw).status,
+    WORKED_EXAMPLE.outputs.status,
+  );
+}
 
 console.log('what-to-offer-on-a-house/calculation.test.ts: all assertions passed');

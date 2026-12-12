@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateTotalAssetTurnoverInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null, expected: number, eps = 1e-9) {
   assert.ok(actual !== null, 'expected a number');
@@ -170,3 +171,15 @@ describe('validateTotalAssetTurnoverInput', () => {
     assert.equal(validateTotalAssetTurnoverInput(createDefaultInput()).result, null);
   });
 });
+
+{
+  const avg = calculateAverageAssets(
+    WORKED_EXAMPLE.inputs.beginningAssets,
+    WORKED_EXAMPLE.inputs.endingAssets
+  );
+  assert.ok(avg !== null);
+  assert.ok(Math.abs(avg! - WORKED_EXAMPLE.outputs.averageAssets) < 1e-6);
+  const tat = calculateTotalAssetTurnover(WORKED_EXAMPLE.inputs.revenue, avg!);
+  assert.ok(tat !== null);
+  assert.ok(Math.abs(tat! - WORKED_EXAMPLE.outputs.totalAssetTurnover) < 1e-6);
+}

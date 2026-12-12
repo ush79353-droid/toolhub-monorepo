@@ -7,6 +7,7 @@ import {
   shareResultText,
   stoneToKg,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const tol = 10 ** -digits;
@@ -55,4 +56,14 @@ assert.throws(() => kgToStone(Number.NaN), /finite/i);
 }
 
 assert.equal(formatMass(0), '0');
+
+// WORKED_EXAMPLE locked to engine
+{
+  const out = calculateStoneToKg(WORKED_EXAMPLE.inputs);
+  assert.equal(out.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(out.st, WORKED_EXAMPLE.outputs.st);
+  assert.ok(Math.abs(out.kg - WORKED_EXAMPLE.outputs.kg) < 1e-6);
+  assert.equal(out.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
+
 console.log('stone-to-kg calculation.test.ts: ok');

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateYearlyWage } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Prompt example path: 500 × 40 × 52 · 12% tax
 {
@@ -53,6 +54,14 @@ import { calculateYearlyWage } from './calculation';
     }),
     null
   );
+}
+
+{
+  const example = calculateYearlyWage(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example.yearlyWage, WORKED_EXAMPLE.outputs.yearlyWage);
+  assert.equal(example.netHourly, WORKED_EXAMPLE.outputs.netHourly);
+  assert.equal(example.netYearly, WORKED_EXAMPLE.outputs.netYearly);
 }
 
 console.log('yearly-wage calculation.test.ts: all assertions passed');

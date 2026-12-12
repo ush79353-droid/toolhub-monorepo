@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { solvePrePostMoney } from './calculation';
 import { createDefaultDraft } from './types';
 import { validateAndSolve } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Reference: inv 2M, equity 20% → post 10M, pre 8M
 {
@@ -39,6 +40,12 @@ import { validateAndSolve } from './validation';
 {
   const blank = validateAndSolve(createDefaultDraft());
   assert.deepEqual(blank.values, {});
+}
+
+{
+  const example = solvePrePostMoney({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.values.postMoney, WORKED_EXAMPLE.outputs.postMoney);
+  assert.equal(example.values.preMoney, WORKED_EXAMPLE.outputs.preMoney);
 }
 
 console.log('pre-and-post-money-valuation calculation.test.ts: ok');

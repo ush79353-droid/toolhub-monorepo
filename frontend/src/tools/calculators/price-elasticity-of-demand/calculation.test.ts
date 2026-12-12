@@ -6,9 +6,11 @@ import {
   calculateRevenueIncreasePercent,
   classifyPed,
   classificationLabel,
+  formatElasticity,
 } from './calculation';
 import { validatePriceElasticityOfDemandInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const TOL = 1e-4;
 
@@ -158,3 +160,32 @@ describe('validatePriceElasticityOfDemandInput', () => {
     assert.equal(v.result?.revenueIncreasePercent, 0);
   });
 });
+
+{
+  const ped = calculateMidpointElasticity(
+    WORKED_EXAMPLE.inputs.initialPrice,
+    WORKED_EXAMPLE.inputs.initialQuantity,
+    WORKED_EXAMPLE.inputs.finalPrice,
+    WORKED_EXAMPLE.inputs.finalQuantity,
+  );
+  assert.ok(ped !== null);
+  assert.ok(
+    Math.abs(ped! - WORKED_EXAMPLE.outputs.priceElasticity) < 1e-6,
+  );
+  assert.equal(formatElasticity(ped!), WORKED_EXAMPLE.outputs.display);
+  assert.equal(classifyPed(ped!), WORKED_EXAMPLE.outputs.classification);
+  const initialRevenue = calculateRevenue(
+    WORKED_EXAMPLE.inputs.initialPrice,
+    WORKED_EXAMPLE.inputs.initialQuantity,
+  );
+  const finalRevenue = calculateRevenue(
+    WORKED_EXAMPLE.inputs.finalPrice,
+    WORKED_EXAMPLE.inputs.finalQuantity,
+  );
+  assert.equal(initialRevenue, WORKED_EXAMPLE.outputs.initialRevenue);
+  assert.equal(finalRevenue, WORKED_EXAMPLE.outputs.finalRevenue);
+  assert.equal(
+    calculateRevenueIncreasePercent(initialRevenue!, finalRevenue!),
+    WORKED_EXAMPLE.outputs.revenueIncreasePercent,
+  );
+}

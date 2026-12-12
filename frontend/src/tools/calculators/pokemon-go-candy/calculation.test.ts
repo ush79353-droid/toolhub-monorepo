@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { evaluatePokemonGoCandy } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('evolutions and XP', () => {
   const cases: Array<[number, number, boolean, number, number, number]> = [
@@ -55,5 +56,18 @@ describe('validation', () => {
     input.candyRequired = '0';
     input.candyAvailable = '12';
     assert.ok(evaluatePokemonGoCandy(input).errors.candyRequired);
+  });
+
+  it('worked example literals match engine', () => {
+    const r = calculatePokemonCandyResults(
+      WORKED_EXAMPLE.inputs.candyRequired,
+      WORKED_EXAMPLE.inputs.candyAvailable,
+      WORKED_EXAMPLE.inputs.luckyEgg,
+    );
+    assert.equal(r.evolutions, WORKED_EXAMPLE.outputs.evolutions);
+    assert.equal(r.candyConsumed, WORKED_EXAMPLE.outputs.candyConsumed);
+    assert.equal(r.remainingCandy, WORKED_EXAMPLE.outputs.remainingCandy);
+    assert.equal(r.xpPerEvolution, WORKED_EXAMPLE.outputs.xpPerEvolution);
+    assert.equal(r.totalXp, WORKED_EXAMPLE.outputs.totalXp);
   });
 });

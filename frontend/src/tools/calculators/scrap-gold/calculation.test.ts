@@ -17,6 +17,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
 import { validateScrapGoldInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(condition: boolean, message: string): void {
   if (!condition) throw new Error(message);
@@ -115,5 +116,28 @@ assert(
   shareScrapGoldText(example.result!).includes('Scrap Gold Calculator'),
   'share text',
 );
+
+{
+  const actual = calculateScrapGoldResults(WORKED_EXAMPLE.inputs);
+  assert(actual !== null, 'worked example should succeed');
+  assert(
+    Math.abs(actual!.pureGoldWeightInGrams - WORKED_EXAMPLE.outputs.pureGoldWeightInGrams) <
+      1e-6,
+    'worked pureGoldWeightInGrams'
+  );
+  assert(
+    Math.abs(actual!.pureGoldWeight - WORKED_EXAMPLE.outputs.pureGoldWeight) < 1e-6,
+    'worked pureGoldWeight'
+  );
+  assert(
+    Math.abs(actual!.pricePerGram - WORKED_EXAMPLE.outputs.pricePerGram) < 1e-6,
+    'worked pricePerGram'
+  );
+  assert(
+    Math.abs(actual!.totalValue - WORKED_EXAMPLE.outputs.totalValue) < 1e-6,
+    'worked totalValue'
+  );
+  assert(actual!.summaryText === WORKED_EXAMPLE.outputs.summaryText, 'worked summaryText');
+}
 
 console.log('scrap-gold calculation.test.ts: all asserts passed');

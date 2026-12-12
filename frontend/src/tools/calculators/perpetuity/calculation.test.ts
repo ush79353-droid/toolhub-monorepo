@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculatePerpetuity } from './calculation';
 import { createDefaultInput } from './types';
 import { validatePerpetuityInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const noGrowth = calculatePerpetuity({
@@ -81,6 +82,16 @@ import { validatePerpetuityInput } from './validation';
   });
   assert.equal(blank.isValid, false);
   assert.equal(blank.result, null);
+}
+
+{
+  const example = calculatePerpetuity({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example.presentValue, WORKED_EXAMPLE.outputs.presentValue);
+  assert.equal(
+    example.formattedPresentValue,
+    WORKED_EXAMPLE.outputs.formattedPresentValue,
+  );
 }
 
 console.log('perpetuity calculation.test ok');

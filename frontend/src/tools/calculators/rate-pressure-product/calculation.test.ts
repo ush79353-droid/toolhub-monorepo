@@ -2,6 +2,7 @@
  * Rate Pressure Product — assert-based engine check.
  * Run: npx tsx src/tools/calculators/rate-pressure-product/calculation.test.ts
  */
+import assertEqual from 'node:assert/strict';
 import {
   calculateRatePressureProduct,
   formatProduct,
@@ -9,6 +10,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateRatePressureProductInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -69,6 +71,13 @@ function assert(cond: unknown, msg: string): asserts cond {
     systolicBpText: '160',
   });
   assert(r.product === 24000, 'calc path');
+}
+
+{
+  const example = calculateRatePressureProduct({ ...WORKED_EXAMPLE.inputs });
+  assertEqual.equal(example.product, WORKED_EXAMPLE.outputs.product);
+  assertEqual.equal(example.statusHeadline, WORKED_EXAMPLE.outputs.statusHeadline);
+  assertEqual.equal(example.statusDetail, WORKED_EXAMPLE.outputs.statusDetail);
 }
 
 console.log('rate-pressure-product calculation.test.ts: ok');

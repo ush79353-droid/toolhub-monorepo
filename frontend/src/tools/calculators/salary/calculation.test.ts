@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { calculateSalary } from './calculation';
 import { createDefaultInput } from './types';
 import { validateSalaryInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example.ts';
 
 {
   const r = calculateSalary({
@@ -157,6 +158,18 @@ assert.equal(
   });
   assert.equal(negHolidays.isValid, false);
   assert.ok(negHolidays.errors.holidaysPerYear);
+}
+
+{
+  const r = calculateSalary(WORKED_EXAMPLE.inputs);
+  assert.ok(r);
+  assert.equal(r.hourly, WORKED_EXAMPLE.outputs.hourly);
+  assert.equal(r.daily, WORKED_EXAMPLE.outputs.daily);
+  assert.equal(r.weekly, WORKED_EXAMPLE.outputs.weekly);
+  assert.equal(r.annual, WORKED_EXAMPLE.outputs.annual);
+  assert.equal(r.hoursPerWeek, WORKED_EXAMPLE.outputs.hoursPerWeek);
+  assert.equal(r.annualScheduledDays, WORKED_EXAMPLE.outputs.annualScheduledDays);
+  assert.ok(Math.abs(r.monthly - WORKED_EXAMPLE.outputs.monthly) < 1e-6);
 }
 
 console.log('salary calculation.test.ts: all assertions passed');

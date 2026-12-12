@@ -3,6 +3,7 @@
  */
 import { calculatePregnancyWeightGain } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -44,5 +45,30 @@ assert(
     singleton.maxGainKg === 16,
   'singleton band',
 );
+
+{
+  const worked = calculatePregnancyWeightGain({
+    ...createDefaultInput(),
+    ...WORKED_EXAMPLE.inputs,
+  });
+  assert(worked != null, 'worked example');
+  assert(
+    Math.abs(worked!.bmi - WORKED_EXAMPLE.outputs.bmi) < 1e-6,
+    'worked bmi',
+  );
+  assert(worked!.formattedBmi === WORKED_EXAMPLE.outputs.formattedBmi, 'worked formattedBmi');
+  assert(worked!.minGainKg === WORKED_EXAMPLE.outputs.minGainKg, 'worked minGainKg');
+  assert(worked!.maxGainKg === WORKED_EXAMPLE.outputs.maxGainKg, 'worked maxGainKg');
+  assert(worked!.minWeightKg === WORKED_EXAMPLE.outputs.minWeightKg, 'worked minWeightKg');
+  assert(worked!.maxWeightKg === WORKED_EXAMPLE.outputs.maxWeightKg, 'worked maxWeightKg');
+  assert(
+    worked!.formattedMinGain === WORKED_EXAMPLE.outputs.formattedMinGain,
+    'worked formattedMinGain',
+  );
+  assert(
+    worked!.formattedMaxGain === WORKED_EXAMPLE.outputs.formattedMaxGain,
+    'worked formattedMaxGain',
+  );
+}
 
 console.log('twin-pregnancy-weight-gain calculation.test.ts: ok');

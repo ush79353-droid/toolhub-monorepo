@@ -17,6 +17,7 @@ import {
   volumeToMm3,
 } from './calculation';
 import { evaluateSpeakerBox, validateSpeakerBoxInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-9) {
   assert.ok(
@@ -168,6 +169,21 @@ function approx(actual: number, expected: number, eps = 1e-9) {
   assert.ok(ok.result);
   assert.equal(ok.result!.internalMm.h, 264);
   assert.equal(ok.result!.panels.length, 3);
+}
+
+{
+  const r = calculateSpeakerBox({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(r.internalMm.h, WORKED_EXAMPLE.outputs.internalMm.h);
+  assert.equal(r.internalMm.w, WORKED_EXAMPLE.outputs.internalMm.w);
+  assert.equal(r.internalMm.d, WORKED_EXAMPLE.outputs.internalMm.d);
+  assert.equal(r.grossVolumeMm3, WORKED_EXAMPLE.outputs.grossVolumeMm3);
+  assert.equal(r.grossVolumeLabel, WORKED_EXAMPLE.outputs.grossVolumeLabel);
+  assert.equal(r.driverMm3, WORKED_EXAMPLE.outputs.driverMm3);
+  assert.equal(r.portMm3, WORKED_EXAMPLE.outputs.portMm3);
+  assert.equal(r.bracingMm3, WORKED_EXAMPLE.outputs.bracingMm3);
+  assert.equal(r.netVolumeMm3, WORKED_EXAMPLE.outputs.netVolumeMm3);
+  assert.equal(r.netVolumeLabel, WORKED_EXAMPLE.outputs.netVolumeLabel);
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
 }
 
 console.log('speaker-box calculation.test.ts: ok');

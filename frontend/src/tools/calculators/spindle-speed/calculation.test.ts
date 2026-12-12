@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { validateSpindleSpeedInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('spindle-speed', () => {
   it('computes N_s = 1000*V/(pi*D)', () => {
@@ -39,5 +40,16 @@ describe('spindle-speed', () => {
     assert.equal(ok.isValid, true);
     assert.ok(ok.result);
     assert.ok(Number(ok.derived.spindleRpm) > 300);
+  });
+
+  it('locks WORKED_EXAMPLE', () => {
+    const r = calculateSpindleSpeed({ ...WORKED_EXAMPLE.inputs });
+    assert.ok(
+      Math.abs(r.spindleRpm - WORKED_EXAMPLE.outputs.spindleRpm) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(r.feedRateMPerMin - WORKED_EXAMPLE.outputs.feedRateMPerMin) <
+        1e-6,
+    );
   });
 });

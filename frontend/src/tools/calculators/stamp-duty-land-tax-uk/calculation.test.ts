@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { validateStampDutyLandTaxUkInput } from './validation';
 import { createExampleInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, tol = 0.005) {
   assert.ok(
@@ -146,5 +147,26 @@ function approx(actual: number, expected: number, tol = 0.005) {
 }
 
 assert.equal(formatGbp(roundGbp(10_000.004)), '10,000.00');
+
+{
+  const example = calculateStampDutyLandTaxUk(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.ok(Math.abs(example!.stampDuty - WORKED_EXAMPLE.outputs.stampDuty) < 1e-6);
+  assert.equal(example!.formattedStampDuty, WORKED_EXAMPLE.outputs.formattedStampDuty);
+  assert.equal(
+    example!.formattedPropertyPrice,
+    WORKED_EXAMPLE.outputs.formattedPropertyPrice,
+  );
+  assert.equal(
+    example!.usedFirstTimeBuyerRelief,
+    WORKED_EXAMPLE.outputs.usedFirstTimeBuyerRelief,
+  );
+  assert.equal(example!.usedHigherRates, WORKED_EXAMPLE.outputs.usedHigherRates);
+  assert.equal(
+    example!.nonResidentSurchargeApplied,
+    WORKED_EXAMPLE.outputs.nonResidentSurchargeApplied,
+  );
+  assert.equal(example!.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}
 
 console.log('stamp-duty-land-tax-uk calculation.test.ts: ok');

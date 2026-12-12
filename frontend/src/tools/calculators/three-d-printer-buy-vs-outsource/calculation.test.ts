@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateThreeDPrinter, roundMoney } from './calculation';
 import { DEFAULT_THREE_D_PRINTER_INPUT, type ThreeDPrinterInput } from './types';
 import { validateThreeDPrinterInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function test(description: string, fn: () => void): void {
   try {
@@ -308,3 +309,17 @@ test('fractional hours and cents stay finite', () => {
 });
 
 console.log('All 3D Printer Buy vs Outsource tests passed.');
+
+{
+  const example = calculateThreeDPrinter(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example.totalParts, WORKED_EXAMPLE.outputs.totalParts);
+  assert.ok(Math.abs(example.totalInHouseCost - WORKED_EXAMPLE.outputs.totalInHouseCost) < 1e-6);
+  assert.equal(example.totalOutsourcingCost, WORKED_EXAMPLE.outputs.totalOutsourcingCost);
+  assert.ok(Math.abs(example.netSavings - WORKED_EXAMPLE.outputs.netSavings) < 1e-6);
+  assert.ok(Math.abs((example.inHouseCostPerPart ?? NaN) - WORKED_EXAMPLE.outputs.inHouseCostPerPart) < 1e-6);
+  assert.equal(example.outsourceCostPerPart, WORKED_EXAMPLE.outputs.outsourceCostPerPart);
+  assert.ok(Math.abs((example.breakEvenMonths ?? NaN) - WORKED_EXAMPLE.outputs.breakEvenMonths) < 1e-6);
+  assert.ok(Math.abs((example.breakEvenParts ?? NaN) - WORKED_EXAMPLE.outputs.breakEvenParts) < 1e-6);
+  assert.equal(example.recommendation, WORKED_EXAMPLE.outputs.recommendation);
+}

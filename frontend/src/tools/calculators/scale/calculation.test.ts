@@ -9,6 +9,7 @@ import {
   toBase,
 } from './calculation';
 import { parseScaleInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-10): void {
   assert.ok(
@@ -197,6 +198,26 @@ assert.throws(() => realFromScaledMeasurement(1, -1, 'length'));
 {
   const ok = parseScaleInput('1:100');
   assertClose(ok.value!, 0.01);
+}
+
+{
+  const actual = calculateScale(WORKED_EXAMPLE.inputs);
+  assert.ok(Math.abs(actual.scaleFactor - WORKED_EXAMPLE.outputs.scaleFactor) < 1e-6);
+  assert.equal(actual.scaleRatio, WORKED_EXAMPLE.outputs.scaleRatio);
+  assert.equal(actual.scaleKind, WORKED_EXAMPLE.outputs.scaleKind);
+  assert.equal(actual.exponent, WORKED_EXAMPLE.outputs.exponent);
+  assert.ok(
+    Math.abs(actual.measurementMultiplier - WORKED_EXAMPLE.outputs.measurementMultiplier) <
+      1e-6
+  );
+  assert.ok(Math.abs(actual.scaledValue - WORKED_EXAMPLE.outputs.scaledValue) < 1e-6);
+  assert.ok(Math.abs(actual.realValue - WORKED_EXAMPLE.outputs.realValue) < 1e-6);
+  assert.equal(actual.scaledUnit, WORKED_EXAMPLE.outputs.scaledUnit);
+  assert.equal(actual.realUnit, WORKED_EXAMPLE.outputs.realUnit);
+  assert.ok(
+    Math.abs(actual.calculatedDisplay - WORKED_EXAMPLE.outputs.calculatedDisplay) < 1e-6
+  );
+  assert.equal(actual.calculatedUnit, WORKED_EXAMPLE.outputs.calculatedUnit);
 }
 
 console.log('scale calculation.test.ts: ok');

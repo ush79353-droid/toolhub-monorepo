@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateSnowman } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   // Unit sphere diameter 2 → r=1 → V=4/3 π
@@ -127,6 +128,34 @@ import { evaluateSnowman } from './validation';
   });
   assert.ok(bad.errors.driveValue);
   assert.equal(bad.result, null);
+}
+
+{
+  const r = generateSnowmanResult({
+    ...WORKED_EXAMPLE.inputs,
+    ratioParts: [...WORKED_EXAMPLE.inputs.ratioParts],
+  });
+  assert.ok(Math.abs(r.heightM - WORKED_EXAMPLE.outputs.heightM) < 1e-6);
+  assert.equal(r.diametersM.length, WORKED_EXAMPLE.outputs.diametersM.length);
+  for (let i = 0; i < r.diametersM.length; i++) {
+    assert.ok(
+      Math.abs(r.diametersM[i]! - WORKED_EXAMPLE.outputs.diametersM[i]!) < 1e-6,
+    );
+  }
+  assert.ok(Math.abs(r.totalVolumeM3 - WORKED_EXAMPLE.outputs.totalVolumeM3) < 1e-6);
+  assert.ok(Math.abs(r.totalMassKg - WORKED_EXAMPLE.outputs.totalMassKg) < 1e-6);
+  assert.equal(r.availableVolumeM3, WORKED_EXAMPLE.outputs.availableVolumeM3);
+  assert.ok(
+    Math.abs(r.requiredVolumeM3 - WORKED_EXAMPLE.outputs.requiredVolumeM3) < 1e-6,
+  );
+  assert.equal(r.snowEnough, WORKED_EXAMPLE.outputs.snowEnough);
+  assert.ok(
+    Math.abs(r.leftoverVolumeM3 - WORKED_EXAMPLE.outputs.leftoverVolumeM3) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(r.largestMassKg - WORKED_EXAMPLE.outputs.largestMassKg) < 1e-6,
+  );
+  assert.equal(r.survivalBand, WORKED_EXAMPLE.outputs.survivalBand);
 }
 
 console.log('snowman calculation.test.ts: ok');

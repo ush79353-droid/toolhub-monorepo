@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateSealant } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('sealant', () => {
   it('matches Omni 12 m × 5×10 mm with 5% waste', () => {
@@ -28,5 +29,17 @@ describe('sealant', () => {
     });
     assert.equal(r.packages, 3);
     assert.equal(r.totalCostPkr, 300);
+  });
+
+  it('locks WORKED_EXAMPLE', () => {
+    const actual = calculateSealant(WORKED_EXAMPLE.inputs);
+    assert.equal(actual.volumeMl, WORKED_EXAMPLE.outputs.volumeMl);
+    assert.ok(
+      Math.abs(actual.actualVolumeMl - WORKED_EXAMPLE.outputs.actualVolumeMl) <
+        1e-6,
+    );
+    assert.equal(actual.packages, WORKED_EXAMPLE.outputs.packages);
+    assert.equal(actual.totalCostPkr, WORKED_EXAMPLE.outputs.totalCostPkr);
+    assert.equal(actual.interpretation, WORKED_EXAMPLE.outputs.interpretation);
   });
 });

@@ -4,6 +4,7 @@ import { calculatePunchForce } from './calculation';
 import { MATERIAL_SHEAR_MPA } from './types';
 import { validatePunchForceInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('punch-force', () => {
   it('defaults Al6061-O shear to 82.7 MPa', () => {
@@ -43,5 +44,12 @@ describe('punch-force', () => {
     assert.equal(ok.isValid, true);
     assert.equal(ok.result?.shearMpa, 331);
     assert.equal(ok.result?.forceN, 6620);
+  });
+
+  it('worked example matches engine', () => {
+    const example = calculatePunchForce(WORKED_EXAMPLE.inputs);
+    assert.equal(example.forceN, WORKED_EXAMPLE.outputs.forceN);
+    assert.equal(example.forceKN, WORKED_EXAMPLE.outputs.forceKN);
+    assert.equal(example.shearedAreaMm2, WORKED_EXAMPLE.outputs.shearedAreaMm2);
   });
 });

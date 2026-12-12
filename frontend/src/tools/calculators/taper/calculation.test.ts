@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateTaper } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('taper', () => {
   it('computes T and half-angle from diameters and length', () => {
@@ -29,3 +30,11 @@ describe('taper', () => {
     assert.ok(Math.abs(r.taperLengthMm - 50) < 1e-6);
   });
 });
+
+const worked = calculateTaper({ ...WORKED_EXAMPLE.inputs });
+assert.equal(worked.majorDiameterMm, WORKED_EXAMPLE.outputs.majorDiameterMm);
+assert.equal(worked.minorDiameterMm, WORKED_EXAMPLE.outputs.minorDiameterMm);
+assert.equal(worked.taperLengthMm, WORKED_EXAMPLE.outputs.taperLengthMm);
+assert.equal(worked.taperRatio, WORKED_EXAMPLE.outputs.taperRatio);
+assert.ok(Math.abs(worked.halfAngleDeg - WORKED_EXAMPLE.outputs.halfAngleDeg) < 1e-6);
+assert.equal(worked.interpretation, WORKED_EXAMPLE.outputs.interpretation);

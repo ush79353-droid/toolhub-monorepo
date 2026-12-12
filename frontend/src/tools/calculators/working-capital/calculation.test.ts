@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateWorkingCapitalInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null, expected: number, eps = 1e-9) {
   assert.ok(actual !== null, 'expected a number');
@@ -137,5 +138,24 @@ describe('validateWorkingCapitalInput', () => {
     });
     assert.equal(result, null);
     assert.ok(errors.currentAssets);
+  });
+});
+
+describe('WORKED_EXAMPLE', () => {
+  it('matches engine', () => {
+    nearly(
+      calculateWorkingCapital(
+        WORKED_EXAMPLE.inputs.currentAssets,
+        WORKED_EXAMPLE.inputs.currentLiabilities
+      ),
+      WORKED_EXAMPLE.outputs.workingCapital
+    );
+    nearly(
+      calculateWorkingCapitalRatio(
+        WORKED_EXAMPLE.inputs.currentAssets,
+        WORKED_EXAMPLE.inputs.currentLiabilities
+      ),
+      WORKED_EXAMPLE.outputs.workingCapitalRatio
+    );
   });
 });

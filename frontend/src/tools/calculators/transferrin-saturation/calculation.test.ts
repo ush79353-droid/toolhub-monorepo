@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateTransferrinSaturationInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -78,6 +79,31 @@ function assert(cond: unknown, msg: string): asserts cond {
 {
   const v = validateTransferrinSaturationInput(createDefaultInput());
   assert(v.result != null && v.result.tsat1 == null, 'blank');
+}
+
+{
+  const r = calculateTransferrinSaturation({ ...WORKED_EXAMPLE.inputs });
+  assert(
+    Math.abs((r.tsat1 ?? NaN) - WORKED_EXAMPLE.outputs.tsat1) < 1e-6,
+    'worked tsat1',
+  );
+  assert(
+    r.formattedTsat1 === WORKED_EXAMPLE.outputs.formattedTsat1,
+    'worked formattedTsat1',
+  );
+  assert(r.tsat2 === WORKED_EXAMPLE.outputs.tsat2, 'worked tsat2');
+  assert(
+    r.formattedTsat2 === WORKED_EXAMPLE.outputs.formattedTsat2,
+    'worked formattedTsat2',
+  );
+  assert(
+    r.statusHeadline === WORKED_EXAMPLE.outputs.statusHeadline,
+    'worked headline',
+  );
+  assert(
+    r.statusDetail === WORKED_EXAMPLE.outputs.statusDetail,
+    'worked detail',
+  );
 }
 
 console.log('transferrin-saturation calculation.test.ts: ok');

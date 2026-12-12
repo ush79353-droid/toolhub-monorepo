@@ -15,6 +15,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateVitaminDInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Vitamin D Calculator engine', () => {
   it('screenshot defaults leave DRI and serum empty', () => {
@@ -179,6 +180,35 @@ describe('Vitamin D Calculator engine', () => {
     assert.match(summary, /Serum status:/);
     assert.match(summary, /Not medical advice/);
     assert.match(summary, /https:\/\/example\.com\/tools\/vitamin-d-calculator$/);
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const result = calculateVitaminD({
+      ...createDefaultInput(),
+      ...WORKED_EXAMPLE.inputs,
+    });
+    assert.equal(result.ageYears, WORKED_EXAMPLE.outputs.ageYears);
+    assert.ok(result.dri);
+    assert.equal(result.dri!.mcgPerDay, WORKED_EXAMPLE.outputs.driMcgPerDay);
+    assert.equal(result.dri!.iuPerDay, WORKED_EXAMPLE.outputs.driIuPerDay);
+    assert.equal(
+      result.dri!.lifeStageLabel,
+      WORKED_EXAMPLE.outputs.lifeStageLabel,
+    );
+    assert.ok(result.serum);
+    assert.equal(
+      result.serum!.valueNgPerMl,
+      WORKED_EXAMPLE.outputs.serumNgPerMl,
+    );
+    assert.equal(
+      result.serum!.valueNmolPerL,
+      WORKED_EXAMPLE.outputs.serumNmolPerL,
+    );
+    assert.equal(result.serum!.band, WORKED_EXAMPLE.outputs.serumBand);
+    assert.equal(
+      result.serum!.bandLabel,
+      WORKED_EXAMPLE.outputs.serumBandLabel,
+    );
   });
 
   it('never invents a treatment dose field from serum alone', () => {

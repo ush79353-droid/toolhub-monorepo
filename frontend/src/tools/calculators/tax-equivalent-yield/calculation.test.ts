@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createExampleInput, type TaxEquivalentYieldInput } from './types';
 import { validateTaxEquivalentYieldInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(
   patch: Partial<TaxEquivalentYieldInput> = {},
@@ -132,3 +133,19 @@ describe('tax equivalent yield', () => {
     assert.ok(Math.abs(r.comparison.differencePp - 0.75) < 1e-12);
   });
 });
+
+{
+  const calc = calculateTaxEquivalentYield({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(calc);
+  assert.ok(
+    Math.abs(
+      calc.taxableEquivalentYieldPercent -
+        WORKED_EXAMPLE.outputs.taxableEquivalentYieldPercent,
+    ) < 1e-6,
+  );
+  assert.equal(calc.taxRetentionFactor, WORKED_EXAMPLE.outputs.taxRetentionFactor);
+  assert.equal(
+    formatPercentDisplay(calc.taxableEquivalentYieldPercent),
+    WORKED_EXAMPLE.outputs.formattedTey,
+  );
+}

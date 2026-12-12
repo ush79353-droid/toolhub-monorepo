@@ -24,6 +24,7 @@ import {
   evaluatePteScore,
   resetPTECalculator,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // TEST 1 — empty input
 {
@@ -159,6 +160,21 @@ import {
   assert.ok(summary.includes('B2'));
   assert.ok(summary.includes('https://example.com/tools/pte'));
   assert.ok(result!.summaryText.includes('Upper Intermediate'));
+}
+
+{
+  const example = buildPteScoreResult(WORKED_EXAMPLE.inputs.score);
+  assert.ok(example);
+  assert.equal(example.score, WORKED_EXAMPLE.outputs.score);
+  assert.equal(example.scoreDisplay, WORKED_EXAMPLE.outputs.scoreDisplay);
+  assert.equal(example.proficiencyLabel, WORKED_EXAMPLE.outputs.proficiencyLabel);
+  assert.equal(example.cefrLevel, WORKED_EXAMPLE.outputs.cefrLevel);
+  assert.equal(example.ieltsBand, WORKED_EXAMPLE.outputs.ieltsBand);
+  assert.equal(example.ieltsDisplay, WORKED_EXAMPLE.outputs.ieltsDisplay);
+  assert.equal(example.toeflMin, WORKED_EXAMPLE.outputs.toeflMin);
+  assert.equal(example.toeflMax, WORKED_EXAMPLE.outputs.toeflMax);
+  assert.equal(example.toeflDisplay, WORKED_EXAMPLE.outputs.toeflDisplay);
+  assert.equal(example.summaryText, WORKED_EXAMPLE.outputs.summaryText);
 }
 
 console.log('pte-score calculation.test.ts: all tests passed');

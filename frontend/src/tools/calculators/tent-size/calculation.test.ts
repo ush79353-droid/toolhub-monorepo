@@ -16,6 +16,7 @@ import {
 } from './calculation';
 import { createEmptyInput, EXAMPLE_PATCH } from './types';
 import { evaluateTentSize } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('tent-size', () => {
   it('guest area by seating defaults', () => {
@@ -121,5 +122,19 @@ describe('tent-size', () => {
     assert.ok(frac.errors.guests);
   });
 });
+
+{
+  const example = calculateTentSize(WORKED_EXAMPLE.inputs);
+  assert.equal(example.guestAreaSqFt, WORKED_EXAMPLE.outputs.guestAreaSqFt);
+  assert.equal(example.serviceAreaSqFt, WORKED_EXAMPLE.outputs.serviceAreaSqFt);
+  assert.equal(example.totalRequiredSqFt, WORKED_EXAMPLE.outputs.totalRequiredSqFt);
+  assert.ok(
+    Math.abs(example.totalRequiredSqM - WORKED_EXAMPLE.outputs.totalRequiredSqM) < 1e-6,
+  );
+  assert.ok(example.recommended);
+  assert.equal(example.recommended.label, WORKED_EXAMPLE.outputs.recommendedLabel);
+  assert.equal(example.recommended.areaSqFt, WORKED_EXAMPLE.outputs.recommendedAreaSqFt);
+  assert.equal(example.recommended.unusedSqFt, WORKED_EXAMPLE.outputs.unusedSqFt);
+}
 
 console.log('tent-size calculation.test.ts: ok');

@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluatePercentageDifference } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number | null, expected: number, eps = 1e-6) {
   assert.ok(actual != null, `expected ${expected}, got null`);
@@ -63,5 +64,37 @@ assert.equal(calculateAverageMagnitude(-10, 10), 10);
 }
 
 assert.equal(formatFixed(22.222222, 4), '22.2222');
+
+{
+  const example = calculatePercentageDifference(
+    WORKED_EXAMPLE.inputs.first,
+    WORKED_EXAMPLE.inputs.second,
+  );
+  assert.ok(example != null);
+  assert.ok(
+    Math.abs(example! - WORKED_EXAMPLE.outputs.percentageDifference) < 1e-6,
+  );
+  assert.equal(
+    calculateAbsoluteDifference(
+      WORKED_EXAMPLE.inputs.first,
+      WORKED_EXAMPLE.inputs.second,
+    ),
+    WORKED_EXAMPLE.outputs.absoluteDifference,
+  );
+  assert.equal(
+    calculateAverageMagnitude(
+      WORKED_EXAMPLE.inputs.first,
+      WORKED_EXAMPLE.inputs.second,
+    ),
+    WORKED_EXAMPLE.outputs.averageMagnitude,
+  );
+  const built = buildPercentageDifferenceResult({
+    a: WORKED_EXAMPLE.inputs.first,
+    b: WORKED_EXAMPLE.inputs.second,
+    precision: 2,
+  });
+  assert.ok(built);
+  assert.equal(built!.formattedPrimary, WORKED_EXAMPLE.outputs.formattedPrimary);
+}
 
 console.log('percentage-difference calculation.test.ts: all assertions passed');

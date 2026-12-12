@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluateQuadraticFormula } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(calculateDiscriminant(1, -5, 6), 1);
 assert.equal(calculateDiscriminant(1, -4, 4), 0);
@@ -161,6 +162,16 @@ assert.equal(calculateDiscriminant(2, 5, -3), 49);
   const exact = formatExactRoots(1, -1, 5);
   // (1±√5)/2 for φ equation x²-x-1=0 has D=5
   assert.ok(exact.x1.includes('√5') || exact.x1.includes('sqrt'));
+}
+
+{
+  const example = buildQuadraticResult(WORKED_EXAMPLE.inputs);
+  assert.equal(example.nature, WORKED_EXAMPLE.outputs.nature);
+  assert.equal(example.root1Exact, WORKED_EXAMPLE.outputs.root1Exact);
+  assert.equal(example.root2Exact, WORKED_EXAMPLE.outputs.root2Exact);
+  assert.equal(example.discriminant, WORKED_EXAMPLE.outputs.discriminant);
+  assert.equal(example.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
+  assert.equal(example.equation, WORKED_EXAMPLE.outputs.equation);
 }
 
 console.log('quadratic-formula calculation.test.ts: all assertions passed');

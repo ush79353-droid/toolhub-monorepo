@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateRoundPoolVolume } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('round-pool-volume', () => {
   it('Omni FAQ: 24 ft round × 4 ft → ~13540 US gal', () => {
@@ -38,3 +39,12 @@ describe('round-pool-volume', () => {
     assert.ok(Math.abs(r.volumeL - expected) < 1e-3);
   });
 });
+
+{
+  const r = calculateRoundPoolVolume(WORKED_EXAMPLE.inputs);
+  assert.equal(r.poolType, WORKED_EXAMPLE.outputs.poolType);
+  assert.equal(r.shape, WORKED_EXAMPLE.outputs.shape);
+  assert.ok(Math.abs(r.volumeL - WORKED_EXAMPLE.outputs.volumeL) < 1e-6);
+  assert.equal(r.waterCost, WORKED_EXAMPLE.outputs.waterCost);
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}

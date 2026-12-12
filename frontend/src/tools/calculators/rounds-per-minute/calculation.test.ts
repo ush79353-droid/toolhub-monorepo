@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateRpm } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('rounds-per-minute-calculator', () => {
   it('90 rounds / 1 minute = 90 RPM', () => {
@@ -64,3 +65,11 @@ describe('rounds-per-minute-calculator', () => {
     assert.equal(formatRPMResult(5.12345), '5.1235');
   });
 });
+
+{
+  const r = generateRpmResult(WORKED_EXAMPLE.inputs);
+  assert.equal(r.timeSeconds, WORKED_EXAMPLE.outputs.timeSeconds);
+  assert.equal(r.rpm, WORKED_EXAMPLE.outputs.rpm);
+  assert.equal(r.rpmDisplay, WORKED_EXAMPLE.outputs.rpmDisplay);
+  assert.equal(r.timeUnitLabel, WORKED_EXAMPLE.outputs.timeUnitLabel);
+}

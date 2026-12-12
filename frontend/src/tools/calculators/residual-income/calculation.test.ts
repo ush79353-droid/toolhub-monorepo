@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateResidualIncomeInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateEquityCharge', () => {
   it('800000 × 10% → 80000', () => {
@@ -101,3 +102,20 @@ describe('validateResidualIncomeInput', () => {
     assert.ok(v.errors.equityCapital);
   });
 });
+
+{
+  const equityCharge = calculateEquityCharge(
+    WORKED_EXAMPLE.inputs.equityCapital,
+    WORKED_EXAMPLE.inputs.costOfEquityPercent
+  );
+  assert.equal(equityCharge, WORKED_EXAMPLE.outputs.equityCharge);
+  const residualIncome = calculateResidualIncome(
+    WORKED_EXAMPLE.inputs.netOperatingIncome,
+    equityCharge!
+  );
+  assert.equal(residualIncome, WORKED_EXAMPLE.outputs.residualIncome);
+  assert.equal(
+    interpretResidualIncome(residualIncome!),
+    WORKED_EXAMPLE.outputs.interpretation
+  );
+}

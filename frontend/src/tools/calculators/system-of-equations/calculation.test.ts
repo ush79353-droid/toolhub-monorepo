@@ -12,6 +12,7 @@ import {
   solveGaussian,
 } from './calculation';
 import { evaluateSystemOfEquations } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('system of equations', () => {
   it('Test 1 — x+y=10, x−y=2 → (6,4)', () => {
@@ -102,3 +103,21 @@ describe('system of equations', () => {
     assert.ok(nearZero((e.result!.values[0] ?? 0) - 3.2));
   });
 });
+
+const example = solve2x2(
+  WORKED_EXAMPLE.inputs.a1,
+  WORKED_EXAMPLE.inputs.b1,
+  WORKED_EXAMPLE.inputs.c1,
+  WORKED_EXAMPLE.inputs.a2,
+  WORKED_EXAMPLE.inputs.b2,
+  WORKED_EXAMPLE.inputs.c2,
+  WORKED_EXAMPLE.inputs.methodRequested,
+  WORKED_EXAMPLE.inputs.precision,
+);
+assert.equal(example.kind, WORKED_EXAMPLE.outputs.kind);
+assert.ok(nearZero((example.values[0] ?? 0) - WORKED_EXAMPLE.outputs.values[0]));
+assert.ok(nearZero((example.values[1] ?? 0) - WORKED_EXAMPLE.outputs.values[1]));
+assert.equal(example.formattedValues[0], WORKED_EXAMPLE.outputs.formattedValues[0]);
+assert.equal(example.formattedValues[1], WORKED_EXAMPLE.outputs.formattedValues[1]);
+assert.equal(example.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
+assert.equal(example.methodUsed, WORKED_EXAMPLE.outputs.methodUsed);

@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createExampleInput } from './types';
 import { validatePsaDoublingTimeInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('psa-doubling-time', () => {
   it('2→4 over 90 days → DT 90 days', () => {
@@ -41,3 +42,25 @@ describe('psa-doubling-time', () => {
     assert.match(errors.form ?? '', /after the older/i);
   });
 });
+
+{
+  const example = calculatePsaKinetics(
+    WORKED_EXAMPLE.inputs.olderPsa,
+    WORKED_EXAMPLE.inputs.newerPsa,
+    WORKED_EXAMPLE.inputs.elapsedDays,
+  );
+  assert.ok(example);
+  assert.equal(
+    example!.doublingTimeDays,
+    WORKED_EXAMPLE.outputs.doublingTimeDays,
+  );
+  assert.equal(example!.trend, WORKED_EXAMPLE.outputs.trend);
+  assert.equal(
+    formatNumber(
+      daysToDoublingUnit(example!.doublingTimeDays!, 'days'),
+    ),
+    WORKED_EXAMPLE.outputs.formattedDoublingTime,
+  );
+}
+
+console.log('psa-doubling-time calculation.test.ts: ok');

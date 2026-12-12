@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { DAYS_PER_YEAR, createEmptyInput, EXAMPLE_PATCH } from './types';
 import { evaluateQuarantineSilverLining } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 console.log('quarantine-silver-lining calculation.test.ts: ok');
 
@@ -144,6 +145,24 @@ assert.ok(Math.abs(toLPer100Km(10, 'kmL') - 10) < 1e-9);
   });
   assert.ok(errors.benefits);
   assert.equal(result, null);
+}
+
+{
+  const worked = calculateQuarantineSilverLining({
+    ...WORKED_EXAMPLE.inputs,
+    selectedBenefits: [...WORKED_EXAMPLE.inputs.selectedBenefits],
+  });
+  assert.equal(worked.avoidedCommuteDays, WORKED_EXAMPLE.outputs.avoidedCommuteDays);
+  assert.equal(worked.savedHours, WORKED_EXAMPLE.outputs.savedHours);
+  assert.equal(worked.avoidedDistanceKm, WORKED_EXAMPLE.outputs.avoidedDistanceKm);
+  assert.equal(
+    worked.estimatedCO2AvoidedKg,
+    WORKED_EXAMPLE.outputs.estimatedCO2AvoidedKg,
+  );
+  assert.equal(
+    worked.netFinancialSavings,
+    WORKED_EXAMPLE.outputs.netFinancialSavings,
+  );
 }
 
 console.log('quarantine-silver-lining tests passed');

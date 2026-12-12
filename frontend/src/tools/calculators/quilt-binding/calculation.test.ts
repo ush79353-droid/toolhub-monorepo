@@ -3,6 +3,7 @@
  * Run: npx tsx src/tools/calculators/quilt-binding/calculation.test.ts
  */
 
+import nodeAssert from 'node:assert/strict';
 import {
   YARD_TO_INCH,
   calculateAssembledStripLength,
@@ -10,6 +11,7 @@ import {
   calculateBiasTheoreticalSquare,
   calculateBindingLength,
   calculateFabricPurchaseQuantity,
+  calculateQuiltBinding,
   calculateQuiltPerimeter,
   calculateStraightFabricLength,
   calculateStraightStripCount,
@@ -17,6 +19,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { validateBindingInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -91,6 +94,33 @@ assert(approx(calculateBiasTheoreticalSquare(730), Math.sqrt(730), 1e-9), '√73
 {
   const v = validateBindingInputs(createEmptyInput());
   assert(v.result != null && Number.isFinite(v.result.fabricYardageYd), 'defaults');
+}
+
+{
+  const example = calculateQuiltBinding({ ...WORKED_EXAMPLE.inputs });
+  nodeAssert.equal(example.numberOfStrips, WORKED_EXAMPLE.outputs.numberOfStrips);
+  nodeAssert.ok(
+    Math.abs(example.perimeterIn - WORKED_EXAMPLE.outputs.perimeterIn) < 1e-6,
+  );
+  nodeAssert.ok(
+    Math.abs(
+      example.requiredBindingLengthIn - WORKED_EXAMPLE.outputs.requiredBindingLengthIn,
+    ) < 1e-6,
+  );
+  nodeAssert.ok(
+    Math.abs(example.assembledLengthIn! - WORKED_EXAMPLE.outputs.assembledLengthIn) <
+      1e-6,
+  );
+  nodeAssert.ok(
+    Math.abs(example.fabricLengthIn - WORKED_EXAMPLE.outputs.fabricLengthIn) < 1e-6,
+  );
+  nodeAssert.ok(
+    Math.abs(example.fabricYardageYd - WORKED_EXAMPLE.outputs.fabricYardageYd) < 1e-6,
+  );
+  nodeAssert.ok(
+    Math.abs(example.purchaseYardageYd - WORKED_EXAMPLE.outputs.purchaseYardageYd) <
+      1e-6,
+  );
 }
 
 console.log('quilt-binding calculation.test.ts: ok');

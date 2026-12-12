@@ -2,11 +2,13 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
   calculateMissingHeight,
+  calculateScreenRatioFromDimensions,
   findClosestStandard,
   simplifyAspectRatio,
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateScreenRatio } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('screen-ratio-calculator', () => {
   it('1920×1080 → 16:9', () => {
@@ -82,5 +84,26 @@ describe('screen-ratio-calculator', () => {
       }).errors.width
     );
     assert.ok(evaluateScreenRatio(createEmptyInput()).errors.width);
+  });
+
+  it('locks WORKED_EXAMPLE', () => {
+    const actual = calculateScreenRatioFromDimensions(WORKED_EXAMPLE.inputs);
+    assert.equal(actual.simplifiedRatioLabel, WORKED_EXAMPLE.outputs.simplifiedRatioLabel);
+    assert.ok(
+      Math.abs(actual.decimalRatio - WORKED_EXAMPLE.outputs.decimalRatio) < 1e-6
+    );
+    assert.equal(actual.decimalRatioLabel, WORKED_EXAMPLE.outputs.decimalRatioLabel);
+    assert.equal(actual.width, WORKED_EXAMPLE.outputs.width);
+    assert.equal(actual.height, WORKED_EXAMPLE.outputs.height);
+    assert.equal(actual.matchesSelected, WORKED_EXAMPLE.outputs.matchesSelected);
+    assert.equal(
+      actual.closestStandardLabel,
+      WORKED_EXAMPLE.outputs.closestStandardLabel
+    );
+    assert.equal(actual.closestExact, WORKED_EXAMPLE.outputs.closestExact);
+    assert.equal(actual.classification, WORKED_EXAMPLE.outputs.classification);
+    assert.equal(actual.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+    assert.equal(actual.modelNote, WORKED_EXAMPLE.outputs.modelNote);
+    assert.equal(actual.disclaimer, WORKED_EXAMPLE.outputs.disclaimer);
   });
 });

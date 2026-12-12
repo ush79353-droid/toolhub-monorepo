@@ -3,6 +3,7 @@
  * Run: npx tsx src/tools/calculators/quilt/calculation.test.ts
  */
 
+import nodeAssert from 'node:assert/strict';
 import {
   CM_PER_YD,
   calculateFabricArea,
@@ -16,6 +17,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { validateQuiltInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -133,6 +135,30 @@ assert(approx(convertLengthToCm(10, 'in'), 25.4), '10 in');
 {
   const v = validateQuiltInputs(createEmptyInput());
   assert(v.result != null, 'defaults');
+}
+
+{
+  const example = calculateQuiltResults({ ...WORKED_EXAMPLE.inputs });
+  nodeAssert.equal(example.panelCount, WORKED_EXAMPLE.outputs.panelCount);
+  nodeAssert.equal(example.selectedLayout, WORKED_EXAMPLE.outputs.selectedLayout);
+  nodeAssert.ok(
+    Math.abs(example.requiredWidthCm - WORKED_EXAMPLE.outputs.requiredWidthCm) < 1e-6,
+  );
+  nodeAssert.ok(
+    Math.abs(example.requiredLengthCm - WORKED_EXAMPLE.outputs.requiredLengthCm) < 1e-6,
+  );
+  nodeAssert.ok(
+    Math.abs(example.totalFabricLengthCm - WORKED_EXAMPLE.outputs.totalFabricLengthCm) < 1e-6,
+  );
+  nodeAssert.ok(
+    Math.abs(example.fabricYardageYd - WORKED_EXAMPLE.outputs.fabricYardageYd) < 1e-6,
+  );
+  nodeAssert.ok(
+    Math.abs(example.fabricMeters - WORKED_EXAMPLE.outputs.fabricMeters) < 1e-6,
+  );
+  nodeAssert.ok(
+    Math.abs(example.purchaseLengthCm - WORKED_EXAMPLE.outputs.purchaseLengthCm) < 1e-6,
+  );
 }
 
 console.log('quilt calculation.test.ts: ok');

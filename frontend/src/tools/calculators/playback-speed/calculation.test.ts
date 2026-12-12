@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluatePlaybackSpeed } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('playback-speed-calculator', () => {
   it('60 min @ 1× → 60 min, no save', () => {
@@ -163,4 +164,13 @@ describe('playback-speed-calculator', () => {
     assert.ok(evaluatePlaybackSpeed(createEmptyInput()).errors.duration);
   });
 });
+
+{
+  const example = calculatePlaybackSpeed({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.newSeconds, WORKED_EXAMPLE.outputs.newSeconds);
+  assert.equal(example.deltaSeconds, WORKED_EXAMPLE.outputs.deltaSeconds);
+  assert.equal(example.formattedNew, WORKED_EXAMPLE.outputs.formattedNew);
+  assert.equal(example.formattedDelta, WORKED_EXAMPLE.outputs.formattedDelta);
+  assert.equal(example.deltaKind, WORKED_EXAMPLE.outputs.deltaKind);
+}
 

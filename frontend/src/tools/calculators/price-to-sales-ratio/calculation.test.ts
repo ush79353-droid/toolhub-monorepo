@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { calculatePriceToSales } from './calculation';
 import { createDefaultInput } from './types';
 import { validatePriceToSalesInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const r = calculatePriceToSales({
@@ -124,6 +125,21 @@ assert.equal(
   assert.equal(zeroPrice.isValid, true);
   assert.ok(zeroPrice.result);
   assert.equal(zeroPrice.result.priceToSalesRatio, 0);
+}
+
+{
+  const example = calculatePriceToSales({
+    sales: WORKED_EXAMPLE.inputs.sales,
+    sharesOutstanding: WORKED_EXAMPLE.inputs.sharesOutstanding,
+    pricePerShare: WORKED_EXAMPLE.inputs.pricePerShare,
+  });
+  assert.ok(example);
+  assert.equal(example.salesPerShare, WORKED_EXAMPLE.outputs.salesPerShare);
+  assert.equal(
+    example.priceToSalesRatio,
+    WORKED_EXAMPLE.outputs.priceToSalesRatio,
+  );
+  assert.equal(example.ratioUndefined, WORKED_EXAMPLE.outputs.ratioUndefined);
 }
 
 console.log('price-to-sales-ratio calculation.self-check: ok');

@@ -11,6 +11,7 @@ import {
 import { scenarioById } from './types';
 import { evaluateVampireApocalypse } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(a: number, b: number, tol = 1e-9) {
   assert.ok(Math.abs(a - b) <= tol, `expected ${a} ≈ ${b}`);
@@ -177,6 +178,20 @@ function approx(a: number, b: number, tol = 1e-9) {
     scenarioById('slow-expansion').params
   );
   assert.deepEqual(identicalA, identicalB);
+}
+
+{
+  const worked = evaluateVampireApocalypse(
+    createEmptyInput(WORKED_EXAMPLE.inputs.scenarioId),
+  );
+  assert.ok(worked.result);
+  const r = worked.result!;
+  assert.equal(r.initialH, WORKED_EXAMPLE.outputs.initialH);
+  assert.equal(r.initialV, WORKED_EXAMPLE.outputs.initialV);
+  approx(r.finalH, WORKED_EXAMPLE.outputs.finalH);
+  approx(r.finalV, WORKED_EXAMPLE.outputs.finalV);
+  approx(r.crossoverYear!, WORKED_EXAMPLE.outputs.crossoverYear!);
+  approx(r.peakVYear!, WORKED_EXAMPLE.outputs.peakVYear!);
 }
 
 console.log('vampire-apocalypse calculation.test.ts: ok');

@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createExampleInput, type QuickRatioInput } from './types';
 import { validateQuickRatioInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(patch: Partial<QuickRatioInput> = {}): QuickRatioInput {
   return { ...createExampleInput(), ...patch };
@@ -122,3 +123,16 @@ describe('quick ratio forward', () => {
     );
   });
 });
+
+{
+  const worked = calculateQuickRatio({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(worked);
+  assert.equal(worked.quickAssets, WORKED_EXAMPLE.outputs.quickAssets);
+  assert.equal(
+    worked.currentLiabilities,
+    WORKED_EXAMPLE.outputs.currentLiabilities,
+  );
+  assert.ok(Math.abs(worked.quickRatio - WORKED_EXAMPLE.outputs.quickRatio) < 1e-6);
+}
+
+console.log('quick-ratio calculation.test.ts: ok');

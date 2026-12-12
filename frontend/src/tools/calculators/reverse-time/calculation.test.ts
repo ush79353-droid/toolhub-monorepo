@@ -14,6 +14,7 @@ import {
   evaluateReverseTime,
   validateReverseTimeInput,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('reverse-time-calculator', () => {
   it('reciprocal of 1, 2, 5, 10', () => {
@@ -141,3 +142,17 @@ describe('reverse-time-calculator', () => {
     assert.ok(Math.abs(r.secondsPerOccurrence * r.frequencyHz - 1) < 1e-9);
   });
 });
+
+{
+  const actual = calculateReverseTime(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.unit
+  );
+  assert.ok(Math.abs(actual.intervalValue - WORKED_EXAMPLE.outputs.intervalValue) < 1e-6);
+  assert.equal(actual.intervalUnit, WORKED_EXAMPLE.outputs.intervalUnit);
+  assert.ok(
+    Math.abs(actual.secondsPerOccurrence - WORKED_EXAMPLE.outputs.secondsPerOccurrence) < 1e-6
+  );
+  assert.ok(Math.abs(actual.frequencyHz - WORKED_EXAMPLE.outputs.frequencyHz) < 1e-6);
+  assert.equal(actual.primaryLine, WORKED_EXAMPLE.outputs.primaryLine);
+}

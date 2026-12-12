@@ -19,6 +19,7 @@ import {
   thicknessToMillimeters,
 } from './units';
 import { evaluatePcbTraceWidth } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('pcb trace width', () => {
   it('TEST 1 — external width', () => {
@@ -188,3 +189,19 @@ describe('pcb trace width', () => {
     assert.ok((e.result?.widthMil ?? 0) > 0);
   });
 });
+
+{
+  const example = convertPcbTraceWidth(WORKED_EXAMPLE.inputs);
+  assert.ok(!('error' in example));
+  assert.equal(example.currentA, WORKED_EXAMPLE.outputs.currentA);
+  assert.ok(Math.abs(example.widthMil - WORKED_EXAMPLE.outputs.widthMil) < 1e-6);
+  assert.ok(Math.abs(example.widthMm - WORKED_EXAMPLE.outputs.widthMm) < 1e-6);
+  assert.ok(Math.abs(example.areaMil2 - WORKED_EXAMPLE.outputs.areaMil2) < 1e-6);
+  assert.ok(Math.abs(example.areaMm2 - WORKED_EXAMPLE.outputs.areaMm2) < 1e-6);
+  assert.ok(Math.abs(example.thicknessMm - WORKED_EXAMPLE.outputs.thicknessMm) < 1e-6);
+  assert.equal(example.operatingTempC, WORKED_EXAMPLE.outputs.operatingTempC);
+  assert.equal(example.deltaTC, WORKED_EXAMPLE.outputs.deltaTC);
+  assert.equal(example.k, WORKED_EXAMPLE.outputs.k);
+}
+
+console.log('pcb-trace-width/calculation.test.ts: ok');

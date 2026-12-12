@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluatePortraitAspectRatio } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('portrait-aspect-ratio-calculator', () => {
   it('9:16 width 1080 → height 1920', () => {
@@ -91,3 +92,20 @@ describe('portrait-aspect-ratio-calculator', () => {
     );
   });
 });
+
+{
+  const example = calculatePortraitAspectRatio({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.width, WORKED_EXAMPLE.outputs.width);
+  assert.equal(example.height, WORKED_EXAMPLE.outputs.height);
+  assert.equal(example.ratioLabel, WORKED_EXAMPLE.outputs.ratioLabel);
+  assert.equal(
+    example.simplifiedRatioLabel,
+    WORKED_EXAMPLE.outputs.simplifiedRatioLabel
+  );
+  assert.ok(
+    Math.abs(example.decimalRatio - WORKED_EXAMPLE.outputs.decimalRatio) < 1e-6
+  );
+  assert.equal(example.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+}
+
+console.log('portrait-aspect-ratio/calculation.test.ts: ok');

@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { validateTrafficDensityInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, tol = 1e-9) {
   assert.ok(
@@ -135,3 +136,41 @@ describe('Traffic Density Calculator engine', () => {
     assert.equal(v.result, null);
   });
 });
+
+{
+  const r = computeFromObservations({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(
+    Math.abs(
+      (r.trafficFlowVehiclesPerHour ?? NaN) -
+        WORKED_EXAMPLE.outputs.trafficFlowVehiclesPerHour,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      (r.trafficDensityVehiclesPerKm ?? NaN) -
+        WORKED_EXAMPLE.outputs.trafficDensityVehiclesPerKm,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      (r.averageSpeedKmPerHour ?? NaN) -
+        WORKED_EXAMPLE.outputs.averageSpeedKmPerHour,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      (r.headwaySeconds ?? NaN) - WORKED_EXAMPLE.outputs.headwaySeconds,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs((r.spacingMeters ?? NaN) - WORKED_EXAMPLE.outputs.spacingMeters) <
+      1e-6,
+  );
+  assert.equal(r.flowDisplay, WORKED_EXAMPLE.outputs.flowDisplay);
+  assert.equal(r.densityDisplay, WORKED_EXAMPLE.outputs.densityDisplay);
+  assert.equal(r.speedDisplay, WORKED_EXAMPLE.outputs.speedDisplay);
+  assert.equal(r.headwayDisplay, WORKED_EXAMPLE.outputs.headwayDisplay);
+  assert.equal(r.spacingDisplay, WORKED_EXAMPLE.outputs.spacingDisplay);
+}
+
+console.log('traffic-density calculation.test.ts: ok');

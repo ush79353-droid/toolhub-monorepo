@@ -3,6 +3,7 @@ import { parseRationalInput } from './parse';
 import { Rational, matricesEqual, type Matrix } from './rational';
 import { validateRrefInput } from './validation';
 import { createDefaultRrefInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function M(rows: string[][]): Matrix {
   return rows.map((row) =>
@@ -269,5 +270,30 @@ suite('20. matricesEqual helper', () => {
   const c = M([['1', '1']]);
   if (!matricesEqual(a, b) || matricesEqual(a, c)) throw new Error('equal');
 });
+
+{
+  const r = calculateRref(WORKED_EXAMPLE.inputs);
+  assertEqualMatrix(r.original, [...WORKED_EXAMPLE.outputs.original]);
+  assertEqualMatrix(r.rref, [...WORKED_EXAMPLE.outputs.rref]);
+  if (r.rank !== WORKED_EXAMPLE.outputs.rank) {
+    throw new Error(`worked rank ${r.rank}`);
+  }
+  if (
+    r.pivotColumns.join(',') !== WORKED_EXAMPLE.outputs.pivotColumns.join(',')
+  ) {
+    throw new Error(`worked pivots ${r.pivotColumns}`);
+  }
+  if (
+    r.freeColumns.join(',') !== WORKED_EXAMPLE.outputs.freeColumns.join(',')
+  ) {
+    throw new Error(`worked free ${r.freeColumns}`);
+  }
+  if (r.nullity !== WORKED_EXAMPLE.outputs.nullity) {
+    throw new Error(`worked nullity ${r.nullity}`);
+  }
+  if (r.augmentedAnalysis.kind !== WORKED_EXAMPLE.outputs.augmentedAnalysis.kind) {
+    throw new Error(`worked analysis ${r.augmentedAnalysis.kind}`);
+  }
+}
 
 console.log('rref calculation.test ok (20 test suites passed)');

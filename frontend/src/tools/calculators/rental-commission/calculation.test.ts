@@ -4,6 +4,7 @@ import {
   calculateRentalCommission,
   monthlyFromAnnual,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   assert.equal(annualFromMonthly(10_000), 120_000);
@@ -64,4 +65,15 @@ import {
   assert.equal(r.customAmount, annual * 0.125);
 }
 
+{
+  const example = calculateRentalCommission(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example.halfMonth, WORKED_EXAMPLE.outputs.halfMonth);
+  assert.equal(example.oneMonth, WORKED_EXAMPLE.outputs.oneMonth);
+  assert.equal(example.oneHalfMonth, WORKED_EXAMPLE.outputs.oneHalfMonth);
+  assert.equal(example.customAmount, WORKED_EXAMPLE.outputs.customAmount);
+}
+
 console.log('rental-commission/calculation.test.ts: ok');
+
+

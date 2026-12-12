@@ -17,6 +17,7 @@ import {
 } from './calculation';
 import { applyTvSizeEdit, evaluateTvSize } from './validation';
 import { ACUITY_ARCMIN_DEG, createDefaultInput, RESOLUTION_PRESETS } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -178,6 +179,20 @@ function approx(
   approx(ev.result!.heightM * 100, 56.0, 0.2, 'ex H');
   approx(ev.result!.optimalDistanceM, 1.86, 0.02, 'ex Dopt');
   approx(ev.result!.ppi, 48.9, 0.1, 'ex PPI');
+}
+
+// WORKED_EXAMPLE — SEO locked scenario
+{
+  const ev = evaluateTvSize(WORKED_EXAMPLE.inputs);
+  assert(ev.result != null, 'worked example result');
+  const r = ev.result!;
+  assert(r.diagonalIn === WORKED_EXAMPLE.outputs.diagonalIn, 'worked diagonalIn');
+  approx(r.widthM, WORKED_EXAMPLE.outputs.widthM, 1e-6, 'worked widthM');
+  approx(r.heightM, WORKED_EXAMPLE.outputs.heightM, 1e-6, 'worked heightM');
+  approx(r.optimalDistanceM, WORKED_EXAMPLE.outputs.optimalDistanceM, 1e-6, 'worked Dopt');
+  approx(r.minimalDistanceM, WORKED_EXAMPLE.outputs.minimalDistanceM, 1e-6, 'worked Dmin');
+  approx(r.ppi, WORKED_EXAMPLE.outputs.ppi, 1e-6, 'worked PPI');
+  assert(r.summaryText === WORKED_EXAMPLE.outputs.summaryText, 'worked summaryText');
 }
 
 console.log('tv-size calculation.test.ts: all fixtures passed');

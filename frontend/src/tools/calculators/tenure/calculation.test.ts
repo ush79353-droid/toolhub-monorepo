@@ -6,6 +6,7 @@ import {
   formatYmdDuration,
 } from './calculation';
 import type { TenureDraft } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(calculateAverageTenure(100, 650, 'years')?.display, '6.5');
 assert.equal(calculateAverageTenure(0, 650, 'years'), null);
@@ -47,5 +48,16 @@ assert.equal(
   formatResultSummary('Tenure Calculator', avgDraft, { average: null, specific: null }),
   '',
 );
+
+{
+  const example = calculateAverageTenure(
+    WORKED_EXAMPLE.inputs.employeeCount,
+    WORKED_EXAMPLE.inputs.combinedDuration,
+    WORKED_EXAMPLE.inputs.unit,
+  );
+  assert.ok(example);
+  assert.ok(Math.abs(example.averageYears - WORKED_EXAMPLE.outputs.averageYears) < 1e-6);
+  assert.equal(example.display, WORKED_EXAMPLE.outputs.display);
+}
 
 console.log('tenure/calculation.test.ts: ok');

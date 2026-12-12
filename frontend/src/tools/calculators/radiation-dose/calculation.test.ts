@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateRadiationDoseInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Radiation dose annual sum', () => {
   it('default natural baseline → 287 mrem/year', () => {
@@ -65,3 +66,13 @@ describe('Radiation dose validation', () => {
     assert.ok(v.errors.cosmicMrem);
   });
 });
+
+{
+  const worked = calculateRadiationDose({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(worked);
+  assert.equal(worked!.totalMrem, WORKED_EXAMPLE.outputs.totalMrem);
+  assert.ok(Math.abs(worked!.totalMsv - WORKED_EXAMPLE.outputs.totalMsv) < 1e-6);
+  assert.equal(worked!.formattedTotalMrem, WORKED_EXAMPLE.outputs.formattedTotalMrem);
+  assert.equal(worked!.formattedTotalMsv, WORKED_EXAMPLE.outputs.formattedTotalMsv);
+  assert.equal(worked!.vsUsAverage, WORKED_EXAMPLE.outputs.vsUsAverage);
+}

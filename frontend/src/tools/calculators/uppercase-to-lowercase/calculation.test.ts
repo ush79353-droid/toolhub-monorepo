@@ -7,6 +7,7 @@ import {
   shareResultText,
   textStats,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(convertToLowercase('HELLO WORLD'), 'hello world');
 assert.equal(convertToLowercase('ThIs Is A TeSt'), 'this is a test');
@@ -45,5 +46,14 @@ assert.deepEqual(textStats('Hi there'), { characters: 8, words: 2, lines: 1 });
 
 assert.match(shareResultText('HELLO', 'hello'), /hello/);
 assert.ok(shareResultText('x'.repeat(2000), 'y'.repeat(2000)).includes('truncated'));
+
+assert.equal(
+  convertToLowercase(WORKED_EXAMPLE.inputs.text),
+  WORKED_EXAMPLE.outputs.lowercase,
+);
+const workedStats = textStats(WORKED_EXAMPLE.inputs.text);
+assert.equal(workedStats.characters, WORKED_EXAMPLE.outputs.characters);
+assert.equal(workedStats.words, WORKED_EXAMPLE.outputs.words);
+assert.equal(workedStats.lines, WORKED_EXAMPLE.outputs.lines);
 
 console.log('uppercase-to-lowercase calculation.test.ts: ok');

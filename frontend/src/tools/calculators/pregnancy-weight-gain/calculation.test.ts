@@ -17,6 +17,7 @@ import {
 } from './calculation';
 import { createEmptyInput, createExampleInput } from './types';
 import { validatePregnancyWeightGainInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -119,5 +120,39 @@ assert(twin37?.minGainKg === 17, 'twin 37 min');
 // Empty invalid
 const empty = validatePregnancyWeightGainInput(createEmptyInput());
 assert(!empty.isValid && empty.result == null, 'empty invalid');
+
+{
+  const worked = calculatePregnancyWeightGain({
+    ...createEmptyInput(),
+    ...WORKED_EXAMPLE.inputs,
+  });
+  assert(worked != null, 'worked example');
+  assert(
+    Math.abs(worked!.bmi - WORKED_EXAMPLE.outputs.bmi) < 1e-6,
+    'worked bmi',
+  );
+  assert(worked!.formattedBmi === WORKED_EXAMPLE.outputs.formattedBmi, 'worked formattedBmi');
+  assert(worked!.bmiCategory === WORKED_EXAMPLE.outputs.bmiCategory, 'worked category');
+  assert(worked!.minGainKg === WORKED_EXAMPLE.outputs.minGainKg, 'worked minGain');
+  assert(worked!.maxGainKg === WORKED_EXAMPLE.outputs.maxGainKg, 'worked maxGain');
+  assert(worked!.minWeightKg === WORKED_EXAMPLE.outputs.minWeightKg, 'worked minWeight');
+  assert(worked!.maxWeightKg === WORKED_EXAMPLE.outputs.maxWeightKg, 'worked maxWeight');
+  assert(
+    worked!.formattedMinGain === WORKED_EXAMPLE.outputs.formattedMinGain,
+    'worked formattedMinGain',
+  );
+  assert(
+    worked!.formattedMaxGain === WORKED_EXAMPLE.outputs.formattedMaxGain,
+    'worked formattedMaxGain',
+  );
+  assert(
+    worked!.formattedMinWeight === WORKED_EXAMPLE.outputs.formattedMinWeight,
+    'worked formattedMinWeight',
+  );
+  assert(
+    worked!.formattedMaxWeight === WORKED_EXAMPLE.outputs.formattedMaxWeight,
+    'worked formattedMaxWeight',
+  );
+}
 
 console.log('pregnancy-weight-gain calculation.test.ts: ok');

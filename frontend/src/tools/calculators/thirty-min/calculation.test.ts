@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createEmptyInput, resizeEntries } from './types';
 import { evaluateThirtyMin } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('thirty-min', () => {
   it('30 min + 30 min = 1 hour', () => {
@@ -103,5 +104,22 @@ describe('thirty-min', () => {
     ]);
     assert.equal(r.totalSeconds, 60);
     assert.equal(r.formattedResult, '1 minute');
+  });
+
+  it('locks WORKED_EXAMPLE to calculateThirtyMinResult', () => {
+    const worked = calculateThirtyMinResult(WORKED_EXAMPLE.inputs.entries);
+    assert.equal(worked.totalSeconds, WORKED_EXAMPLE.outputs.totalSeconds);
+    assert.equal(worked.totalMinutes, WORKED_EXAMPLE.outputs.totalMinutes);
+    assert.equal(worked.totalHours, WORKED_EXAMPLE.outputs.totalHours);
+    assert.equal(worked.days, WORKED_EXAMPLE.outputs.days);
+    assert.equal(worked.hours, WORKED_EXAMPLE.outputs.hours);
+    assert.equal(worked.minutes, WORKED_EXAMPLE.outputs.minutes);
+    assert.equal(worked.seconds, WORKED_EXAMPLE.outputs.seconds);
+    assert.equal(
+      worked.formattedResult,
+      WORKED_EXAMPLE.outputs.formattedResult
+    );
+    assert.equal(worked.entriesCount, WORKED_EXAMPLE.outputs.entriesCount);
+    assert.deepEqual(worked.entryLabels, [...WORKED_EXAMPLE.outputs.entryLabels]);
   });
 });

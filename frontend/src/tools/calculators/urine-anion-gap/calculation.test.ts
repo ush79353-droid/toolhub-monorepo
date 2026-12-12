@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateUrineAnionGapInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -60,6 +61,12 @@ function assert(cond: unknown, msg: string): asserts cond {
     chlorideText: '80',
   });
   assert(v.errors.sodiumText != null, 'invalid Na');
+}
+
+{
+  const worked = calculateUrineAnionGap(WORKED_EXAMPLE.inputs);
+  assert(worked.urineAnionGap === WORKED_EXAMPLE.outputs.urineAnionGap, 'WORKED_EXAMPLE gap');
+  assert(worked.formattedGap === WORKED_EXAMPLE.outputs.formattedGap, 'WORKED_EXAMPLE fmt');
 }
 
 console.log('urine-anion-gap calculation.test.ts: ok');

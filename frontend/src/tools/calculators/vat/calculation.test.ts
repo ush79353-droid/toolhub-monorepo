@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateVatInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const added = addVat(100, 20);
@@ -114,6 +115,46 @@ assert.equal(addVat(100, Number.NaN), null);
 {
   const negRate = validateVatInput({ ...createDefaultInput(), vatRate: '-100' });
   assert.equal(negRate.isValid, false);
+}
+
+{
+  const worked = validateVatInput({
+    ...createDefaultInput(),
+    ...WORKED_EXAMPLE.inputs,
+  });
+  assert.equal(worked.isValid, true);
+  assert.ok(worked.result);
+  assert.equal(worked.result!.netPrice, WORKED_EXAMPLE.outputs.netPrice);
+  assert.equal(worked.result!.vatAmount, WORKED_EXAMPLE.outputs.vatAmount);
+  assert.equal(worked.result!.grossPrice, WORKED_EXAMPLE.outputs.grossPrice);
+  assert.equal(
+    worked.result!.formattedGrossPrice,
+    WORKED_EXAMPLE.outputs.formattedGrossPrice,
+  );
+}
+
+{
+  const worked = calculateVatFromNet(
+    WORKED_EXAMPLE.inputs.netPrice,
+    WORKED_EXAMPLE.inputs.vatRatePercent,
+    WORKED_EXAMPLE.inputs.currency,
+  );
+  assert.ok(worked);
+  assert.equal(worked!.netPrice, WORKED_EXAMPLE.outputs.netPrice);
+  assert.equal(worked!.vatAmount, WORKED_EXAMPLE.outputs.vatAmount);
+  assert.equal(worked!.grossPrice, WORKED_EXAMPLE.outputs.grossPrice);
+  assert.equal(
+    worked!.formattedNetPrice,
+    WORKED_EXAMPLE.outputs.formattedNetPrice,
+  );
+  assert.equal(
+    worked!.formattedVatAmount,
+    WORKED_EXAMPLE.outputs.formattedVatAmount,
+  );
+  assert.equal(
+    worked!.formattedGrossPrice,
+    WORKED_EXAMPLE.outputs.formattedGrossPrice,
+  );
 }
 
 console.log('vat calculation.test.ts: ok');

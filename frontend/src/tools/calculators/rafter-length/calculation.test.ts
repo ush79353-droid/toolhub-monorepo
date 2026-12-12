@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateRafterLength } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('rafter-length', () => {
   it('3-4-5 rise/run → 5 m rafter', () => {
@@ -36,3 +37,16 @@ describe('rafter-length', () => {
     assert.equal(r.totalCost, 1100);
   });
 });
+
+{
+  const worked = calculateRafterLength({
+    goal: WORKED_EXAMPLE.inputs.goal,
+    basis: WORKED_EXAMPLE.inputs.basis,
+    riseM: WORKED_EXAMPLE.inputs.riseM,
+    runM: WORKED_EXAMPLE.inputs.runM,
+  });
+  assert.ok(Math.abs(worked.riseM! - WORKED_EXAMPLE.outputs.riseM) < 1e-6);
+  assert.ok(Math.abs(worked.runM! - WORKED_EXAMPLE.outputs.runM) < 1e-6);
+  assert.ok(Math.abs(worked.pitchRatio! - WORKED_EXAMPLE.outputs.pitchRatio) < 1e-6);
+  assert.ok(Math.abs(worked.rafterLengthM! - WORKED_EXAMPLE.outputs.rafterLengthM) < 1e-6);
+}

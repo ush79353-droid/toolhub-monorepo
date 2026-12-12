@@ -15,6 +15,7 @@ import {
 } from './calculation';
 import { validatePhilippinesIncomeTaxInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approxEqual(actual: number, expected: number, eps = 1e-9) {
   assert.ok(
@@ -190,6 +191,25 @@ function approxEqual(actual: number, expected: number, eps = 1e-9) {
   });
   assert.equal(neg.isValid, false);
   assert.ok(neg.errors.monthlyIncome);
+}
+
+{
+  const example = calculatePhilippinesIncomeTax(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example.sss, WORKED_EXAMPLE.outputs.sss);
+  assert.equal(example.philHealth, WORKED_EXAMPLE.outputs.philHealth);
+  assert.equal(example.pagIbig, WORKED_EXAMPLE.outputs.pagIbig);
+  assert.equal(example.totalContributions, WORKED_EXAMPLE.outputs.totalContributions);
+  assert.equal(example.taxableIncome, WORKED_EXAMPLE.outputs.taxableIncome);
+  assert.ok(
+    Math.abs(example.withholdingTax - WORKED_EXAMPLE.outputs.withholdingTax) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.netPayAfterDeductions - WORKED_EXAMPLE.outputs.netPayAfterDeductions,
+    ) < 1e-6,
+  );
+  assert.equal(example.taxYearLabel, WORKED_EXAMPLE.outputs.taxYearLabel);
 }
 
 console.log('philippines-income-tax calculation.test.ts: all assertions passed');

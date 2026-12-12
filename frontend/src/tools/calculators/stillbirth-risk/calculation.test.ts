@@ -5,6 +5,7 @@
 import {
   COEFFICIENTS,
   INTERCEPT,
+  calculateStillbirthRisk,
   computeLogit,
   deriveBmi,
   interceptOnlyProbabilityPercent,
@@ -12,6 +13,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { validateStillbirthRiskInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -97,6 +99,31 @@ const refPredictors = {
   const multi = computeLogit(refPredictors);
   const nulli = computeLogit({ ...refPredictors, nulliparous: true });
   assert(nulli > multi, 'nulliparity increases logit');
+}
+
+{
+  const example = calculateStillbirthRisk(
+    { ...WORKED_EXAMPLE.inputs },
+    {
+      art: false,
+      sle: false,
+      aps: false,
+      alcoholDuringPregnancy: false,
+      ethnicity: '',
+    },
+  );
+  assert(
+    Math.abs(example.probabilityPercent - WORKED_EXAMPLE.outputs.probabilityPercent) < 1e-6,
+    'worked probability',
+  );
+  assert(example.formattedProbability === WORKED_EXAMPLE.outputs.formattedProbability, 'worked fmt %');
+  assert(example.oneInN === WORKED_EXAMPLE.outputs.oneInN, 'worked oneInN');
+  assert(example.formattedOneInN === WORKED_EXAMPLE.outputs.formattedOneInN, 'worked oneInN fmt');
+  assert(Math.abs(example.logit - WORKED_EXAMPLE.outputs.logit) < 1e-6, 'worked logit');
+  assert(example.formattedLogit === WORKED_EXAMPLE.outputs.formattedLogit, 'worked logit fmt');
+  assert(example.bmi === WORKED_EXAMPLE.outputs.bmi, 'worked bmi');
+  assert(example.formattedBmi === WORKED_EXAMPLE.outputs.formattedBmi, 'worked bmi fmt');
+  assert(example.bmiCategoryLabel === WORKED_EXAMPLE.outputs.bmiCategoryLabel, 'worked bmi band');
 }
 
 console.log('stillbirth-risk calculation ok');

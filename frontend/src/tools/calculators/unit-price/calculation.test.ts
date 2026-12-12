@@ -16,6 +16,7 @@ import {
 } from './calculation';
 import { evaluateUnitPrice, validateUnitPriceInputs } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Test 1 — Basic unit price 750 / 1.5 kg = 500
 assert.equal(unitPrice(750, 1.5), 500);
@@ -144,5 +145,23 @@ assert.equal(toBase(1, 'kg', 'weight'), toBase(1000, 'g', 'weight'));
 
 // Reference 100 g
 assert.equal(priceAtReference(240, 0.6, 0.1), 40);
+
+{
+  const { result } = evaluateUnitPrice(createEmptyInput());
+  assert.ok(result);
+  assert.equal(result!.cheaper, WORKED_EXAMPLE.outputs.cheaper);
+  assert.ok(
+    Math.abs(result!.optionA.pricePerReference - WORKED_EXAMPLE.outputs.pricePerReferenceA) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(result!.optionB.pricePerReference - WORKED_EXAMPLE.outputs.pricePerReferenceB) <
+      1e-6,
+  );
+  assert.equal(result!.absoluteDiff, WORKED_EXAMPLE.outputs.absoluteDiff);
+  assert.ok(
+    Math.abs(result!.percentSavings - WORKED_EXAMPLE.outputs.percentSavings) < 1e-6,
+  );
+}
 
 console.log('unit-price calculation.test.ts: ok');

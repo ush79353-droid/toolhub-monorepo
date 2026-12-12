@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { validateStockInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Worked example: 100 shares · buy 50 @ 1% · sell 60 @ 1%
 {
@@ -179,6 +180,22 @@ import { createDefaultInput } from './types';
   const validated = validateStockInput(input);
   assert.equal(validated.isValid, false);
   assert.ok(validated.errors.sellingCommissionPercent);
+}
+
+{
+  const example = calculateStockTrade({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example.grossPurchaseCost, WORKED_EXAMPLE.outputs.grossPurchaseCost);
+  assert.equal(example.buyingCommissionAmount, WORKED_EXAMPLE.outputs.buyingCommissionAmount);
+  assert.equal(example.netBuyingCost, WORKED_EXAMPLE.outputs.netBuyingCost);
+  assert.equal(example.grossSaleProceeds, WORKED_EXAMPLE.outputs.grossSaleProceeds);
+  assert.equal(example.sellingCommissionAmount, WORKED_EXAMPLE.outputs.sellingCommissionAmount);
+  assert.equal(example.netSellingProceeds, WORKED_EXAMPLE.outputs.netSellingProceeds);
+  assert.equal(example.profit, WORKED_EXAMPLE.outputs.profit);
+  assert.ok(Math.abs(example.roiPercent - WORKED_EXAMPLE.outputs.roiPercent) < 1e-6);
+  assert.ok(
+    Math.abs(example.breakEvenSellingPrice - WORKED_EXAMPLE.outputs.breakEvenSellingPrice) < 1e-6,
+  );
 }
 
 console.log('stock calculation tests passed');

@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { evaluateRustDecay } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('remaining time', () => {
   const cases: Array<[string, number, number, string]> = [
@@ -52,3 +53,28 @@ describe('validation', () => {
     assert.ok(evaluateRustDecay(input).errors.health);
   });
 });
+
+{
+  const example = calculateDecayEstimate(
+    WORKED_EXAMPLE.inputs.materialId,
+    WORKED_EXAMPLE.inputs.healthPercent,
+  );
+  assert.equal(example.materialLabel, WORKED_EXAMPLE.outputs.materialLabel);
+  assert.ok(
+    Math.abs(example.fullDecayHours - WORKED_EXAMPLE.outputs.fullDecayHours) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(example.remainingHours - WORKED_EXAMPLE.outputs.remainingHours) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.remainingSeconds - WORKED_EXAMPLE.outputs.remainingSeconds,
+    ) < 1e-6,
+  );
+  assert.equal(
+    example.formattedDuration,
+    WORKED_EXAMPLE.outputs.formattedDuration,
+  );
+}

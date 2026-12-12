@@ -8,6 +8,7 @@ import {
   teaspoonsToGrams,
 } from './calculation';
 import { GRANULATED_SUGAR_KG_PER_M3, requireType } from './ingredients';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -52,5 +53,17 @@ assert.equal(result.ingredientName, 'Granulated sugar');
 assert.match(shareResultText(result), /tsp to grams Converter/);
 assert.match(shareResultText(result), /845/);
 assert.match(shareResultText(result), /Granulated sugar/);
+
+{
+  const example = calculateTspToGrams(WORKED_EXAMPLE.inputs);
+  assert.equal(example.ingredientName, WORKED_EXAMPLE.outputs.ingredientName);
+  assert.equal(example.densityGPerMl, WORKED_EXAMPLE.outputs.densityGPerMl);
+  assert.equal(example.teaspoons, WORKED_EXAMPLE.outputs.teaspoons);
+  assert.ok(
+    Math.abs(example.volumeMl - WORKED_EXAMPLE.outputs.volumeMl) < 1e-6,
+  );
+  assert.ok(Math.abs(example.grams - WORKED_EXAMPLE.outputs.grams) < 1e-6);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('tsp-to-grams calculation.test.ts: ok');

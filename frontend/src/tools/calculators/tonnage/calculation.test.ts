@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateTonnage } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('tonnage', () => {
   it('10 m × 5 m × 10 cm aggregate base → 11.213 t', () => {
@@ -30,3 +31,13 @@ describe('tonnage', () => {
     assert.equal(r.totalCost, 440);
   });
 });
+
+const example = calculateTonnage({ ...WORKED_EXAMPLE.inputs });
+assert.equal(example.areaM2, WORKED_EXAMPLE.outputs.areaM2);
+assert.ok(Math.abs(example.volumeM3 - WORKED_EXAMPLE.outputs.volumeM3) < 1e-6);
+assert.ok(Math.abs(example.densityKgM3 - WORKED_EXAMPLE.outputs.densityKgM3) < 1e-6);
+assert.ok(Math.abs(example.massKg - WORKED_EXAMPLE.outputs.massKg) < 1e-6);
+assert.ok(Math.abs(example.tonnageT - WORKED_EXAMPLE.outputs.tonnageT) < 1e-6);
+assert.ok(Math.abs(example.tonnageWithWasteT - WORKED_EXAMPLE.outputs.tonnageWithWasteT) < 1e-6);
+assert.equal(example.totalCost, WORKED_EXAMPLE.outputs.totalCost);
+assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);

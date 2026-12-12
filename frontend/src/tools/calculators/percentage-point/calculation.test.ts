@@ -5,6 +5,7 @@
 
 import assert from 'node:assert/strict';
 import {
+  buildPercentagePointResult,
   calculateAbsolutePercentagePointDifference,
   calculatePercentageFromValues,
   calculatePercentagePointDifference,
@@ -15,6 +16,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluatePercentagePoint } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(calculatePercentagePointDifference(20, 25), 5);
 assert.equal(calculatePercentagePointDifference(5, 7), 2);
@@ -74,6 +76,21 @@ assert.equal(calculatePercentageFromValues(5, 0), null);
   assert.ok(e.result);
   assert.equal(e.result!.primary, 5);
   assert.equal(e.result!.relativeChange, null);
+}
+
+{
+  const example = buildPercentagePointResult({
+    mode: WORKED_EXAMPLE.inputs.mode,
+    precision: WORKED_EXAMPLE.inputs.precision,
+    p1: WORKED_EXAMPLE.inputs.p1,
+    p2: WORKED_EXAMPLE.inputs.p2,
+  });
+  assert.ok(example);
+  assert.equal(example.primary, WORKED_EXAMPLE.outputs.primary);
+  assert.equal(example.formattedPrimary, WORKED_EXAMPLE.outputs.formattedPrimary);
+  assert.equal(example.relativeChange, WORKED_EXAMPLE.outputs.relativeChange);
+  assert.equal(example.formattedRelative, WORKED_EXAMPLE.outputs.formattedRelative);
+  assert.equal(example.basisPoints, WORKED_EXAMPLE.outputs.basisPoints);
 }
 
 console.log('percentage-point calculation.test.ts: all assertions passed');

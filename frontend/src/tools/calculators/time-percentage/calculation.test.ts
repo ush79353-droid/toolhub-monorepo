@@ -5,11 +5,13 @@
 
 import assert from 'node:assert/strict';
 import {
+  buildTimePercentageResult,
   calculateTimePercentage,
   convertTimeToSeconds,
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluateTimePercentage } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number | null, expected: number, eps = 1e-4) {
   assert.ok(actual != null, `expected ${expected}, got null`);
@@ -59,6 +61,16 @@ assert.equal(convertTimeToSeconds(1, 'years'), 365 * 86_400);
   const e = evaluateTimePercentage(input);
   assert.equal(e.result, null);
   assert.ok(e.errors.secondAmount);
+}
+
+{
+  const worked = buildTimePercentageResult({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(worked);
+  assert.equal(worked!.percentage, WORKED_EXAMPLE.outputs.percentage);
+  assert.equal(worked!.firstSeconds, WORKED_EXAMPLE.outputs.firstSeconds);
+  assert.equal(worked!.secondSeconds, WORKED_EXAMPLE.outputs.secondSeconds);
+  assert.equal(worked!.formattedPrimary, WORKED_EXAMPLE.outputs.formattedPrimary);
+  assert.equal(worked!.explanation, WORKED_EXAMPLE.outputs.explanation);
 }
 
 console.log('time-percentage calculation.test.ts: all assertions passed');

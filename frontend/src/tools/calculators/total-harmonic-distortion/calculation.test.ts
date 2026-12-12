@@ -4,10 +4,12 @@ import {
   attenuationDbToThdPercent,
   formatDb,
   formatThdPercent,
+  generateThdResult,
   thdPercentToAttenuationDb,
 } from './calculation';
 import { evaluateThd } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-10) {
   assert.ok(
@@ -125,3 +127,24 @@ describe('evaluateThd two-way + validation', () => {
     approx(result!.attenuationDb!, -100);
   });
 });
+
+{
+  const attenuationDb = thdPercentToAttenuationDb(
+    WORKED_EXAMPLE.inputs.thdPercent
+  );
+  assert.ok(
+    Math.abs(attenuationDb - WORKED_EXAMPLE.outputs.attenuationDb) < 1e-6
+  );
+  assert.equal(formatDb(attenuationDb), WORKED_EXAMPLE.outputs.formatDb);
+  assert.equal(
+    formatThdPercent(WORKED_EXAMPLE.inputs.thdPercent),
+    WORKED_EXAMPLE.outputs.formatThdPercent
+  );
+  const result = generateThdResult({
+    attenuationDb,
+    thdPercent: WORKED_EXAMPLE.inputs.thdPercent,
+    zeroDistortion: false,
+  });
+  assert.equal(result.statusLabel, WORKED_EXAMPLE.outputs.statusLabel);
+  assert.equal(result.summaryText, WORKED_EXAMPLE.outputs.summaryText);
+}

@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateTimeOfDeathInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('algor mortis cooling rate', () => {
   it('uses 1.5 °F/hr below freezing ambient', () => {
@@ -69,3 +70,15 @@ describe('validation', () => {
     assert.equal(validateTimeOfDeathInput(createDefaultInput()).result, null);
   });
 });
+
+{
+  const worked = calculateTimeOfDeath({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(worked);
+  assert.ok(Math.abs(worked!.centralTime - WORKED_EXAMPLE.outputs.centralTime) < 1e-6);
+  assert.ok(Math.abs(worked!.minTime - WORKED_EXAMPLE.outputs.minTime) < 1e-6);
+  assert.ok(Math.abs(worked!.maxTime - WORKED_EXAMPLE.outputs.maxTime) < 1e-6);
+  assert.equal(worked!.formattedCentral, WORKED_EXAMPLE.outputs.formattedCentral);
+  assert.equal(worked!.formattedMin, WORKED_EXAMPLE.outputs.formattedMin);
+  assert.equal(worked!.formattedMax, WORKED_EXAMPLE.outputs.formattedMax);
+  assert.equal(worked!.coolingRateFPerHr, WORKED_EXAMPLE.outputs.coolingRateFPerHr);
+}

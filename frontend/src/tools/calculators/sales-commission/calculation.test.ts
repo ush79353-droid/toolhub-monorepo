@@ -5,6 +5,7 @@ import {
 } from './calculation';
 import { createDefaultSalesCommissionInput, type SalesCommissionInput } from './types';
 import { validateSalesCommission } from './validation';
+import { WORKED_EXAMPLE } from './worked-example.ts';
 
 function base(patch: Partial<SalesCommissionInput> = {}): SalesCommissionInput {
   return { ...createDefaultSalesCommissionInput(), ...patch };
@@ -65,6 +66,33 @@ function base(patch: Partial<SalesCommissionInput> = {}): SalesCommissionInput {
     false
   );
   assert.equal(validateSalesCommission(base()).isValid, true);
+}
+
+{
+  const result = calculateSalesCommission(WORKED_EXAMPLE.inputs);
+  assert.equal(result.defined, WORKED_EXAMPLE.outputs.defined);
+  assert.equal(result.grossProfit, WORKED_EXAMPLE.outputs.grossProfit);
+  assert.equal(result.discount, WORKED_EXAMPLE.outputs.discount);
+  assert.equal(result.salesThreshold, WORKED_EXAMPLE.outputs.salesThreshold);
+  assert.equal(result.commissionBaseAmount, WORKED_EXAMPLE.outputs.commissionBaseAmount);
+  assert.equal(result.commission, WORKED_EXAMPLE.outputs.commission);
+  assert.equal(result.totalLaborCost, WORKED_EXAMPLE.outputs.totalLaborCost);
+  assert.equal(result.operationalCost, WORKED_EXAMPLE.outputs.operationalCost);
+  assert.equal(result.operationalProfit, WORKED_EXAMPLE.outputs.operationalProfit);
+  assert.equal(result.grossSalesMargin, WORKED_EXAMPLE.outputs.grossSalesMargin);
+  assert.ok(
+    Math.abs(
+      (result.operationalMarginPercent ?? NaN) -
+        WORKED_EXAMPLE.outputs.operationalMarginPercent
+    ) < 1e-6
+  );
+  assert.equal(result.grossMarginRatePercent, WORKED_EXAMPLE.outputs.grossMarginRatePercent);
+  assert.ok(
+    Math.abs(
+      (result.laborCostToSalesPercent ?? NaN) -
+        WORKED_EXAMPLE.outputs.laborCostToSalesPercent
+    ) < 1e-6
+  );
 }
 
 console.log('sales-commission calculation.test.ts: ok');

@@ -17,6 +17,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { validatePleatedSkirtInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -108,6 +109,31 @@ assert(approx(calculateAdjustedPleatWidth(72, 12), 6), "P' = 6");
   const v = validatePleatedSkirtInputs(createEmptyInput());
   assert(v.result != null, 'defaults ok');
   assert(Number.isFinite(v.result!.skirtFabricWidthCm), 'finite width');
+}
+
+{
+  const example = calculatePleatedSkirtResults({ ...WORKED_EXAMPLE.inputs });
+  assert(example.numberOfPleats === WORKED_EXAMPLE.outputs.numberOfPleats, 'worked N');
+  assert(
+    approx(example.flatPleatedWidthCm, WORKED_EXAMPLE.outputs.flatPleatedWidthCm),
+    'worked flat',
+  );
+  assert(
+    approx(example.skirtFabricLengthCm, WORKED_EXAMPLE.outputs.skirtFabricLengthCm),
+    'worked skirt L',
+  );
+  assert(
+    approx(example.skirtFabricWidthCm, WORKED_EXAMPLE.outputs.skirtFabricWidthCm),
+    'worked skirt W',
+  );
+  assert(
+    approx(example.waistbandFabricLengthCm, WORKED_EXAMPLE.outputs.waistbandFabricLengthCm),
+    'worked WB L',
+  );
+  assert(
+    approx(example.waistbandFabricWidthCm, WORKED_EXAMPLE.outputs.waistbandFabricWidthCm),
+    'worked WB W',
+  );
 }
 
 console.log('pleated-skirt calculation.test.ts: ok');

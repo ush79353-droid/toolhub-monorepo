@@ -18,6 +18,7 @@ import {
   evaluateVideoFileSizeByFormat,
 } from './validation';
 import { BYTES_PER_MIB, createDefaultInput, FORMAT_PROFILES } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -145,6 +146,34 @@ assert(frameCount(30, 60) === 1800, '1800 frames');
   assert(ev.result != null, 'default');
   assert(ev.result!.summaryText.startsWith('Est.'), 'est label');
   assert(ev.result!.mb > 0 && ev.result!.mib > 0, 'decimal+binary');
+}
+
+{
+  const worked = evaluateVideoFileSizeByFormat({
+    ...createDefaultInput(),
+    formatId: WORKED_EXAMPLE.inputs.formatId,
+    hours: WORKED_EXAMPLE.inputs.hours,
+    minutes: WORKED_EXAMPLE.inputs.minutes,
+    seconds: WORKED_EXAMPLE.inputs.seconds,
+    fpsPreset: WORKED_EXAMPLE.inputs.fpsPreset,
+  }).result!;
+  assert(
+    worked.durationSeconds === WORKED_EXAMPLE.outputs.durationSeconds,
+    'worked duration',
+  );
+  assert(worked.fps === WORKED_EXAMPLE.outputs.fps, 'worked fps');
+  assert(
+    worked.estimatedBytes === WORKED_EXAMPLE.outputs.estimatedBytes,
+    'worked bytes',
+  );
+  assert(
+    Math.abs(worked.mb - WORKED_EXAMPLE.outputs.mb) < 1e-6,
+    'worked mb',
+  );
+  assert(
+    worked.summaryText === WORKED_EXAMPLE.outputs.summaryText,
+    'worked summary',
+  );
 }
 
 console.log(

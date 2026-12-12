@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validatePricePerSqmInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Test 1: Basic price per m²
 assert.equal(calculatePricePerArea(500_000, 250), 2_000);
@@ -171,3 +172,11 @@ assert.equal(
 }
 
 console.log('price-per-square-meter/calculation.test.ts: all assertions passed');
+
+{
+  const pricePerArea = calculatePricePerArea(
+    WORKED_EXAMPLE.inputs.price,
+    WORKED_EXAMPLE.inputs.area,
+  );
+  assert.equal(pricePerArea, WORKED_EXAMPLE.outputs.pricePerArea);
+}

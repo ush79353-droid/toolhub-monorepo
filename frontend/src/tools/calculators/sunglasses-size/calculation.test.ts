@@ -16,6 +16,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { validateSunglassesInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -147,5 +148,41 @@ assert(calculateEstimatedFrameWidth(52, 18, 10) === 132, 'F=132');
 
 // cm display
 assert(approx(convertMmToLength(140, 'cm'), 14), '140→14 cm');
+
+// WORKED_EXAMPLE matches engine
+{
+  const r = calculateSunglassesSize({ ...WORKED_EXAMPLE.inputs });
+  assert(r != null, 'worked example result');
+  assert(
+    r!.nominalLensBridgeMm === WORKED_EXAMPLE.outputs.nominalLensBridgeMm,
+    'nominal',
+  );
+  assert(
+    r!.recommendedSize === WORKED_EXAMPLE.outputs.recommendedSize,
+    'size',
+  );
+  assert(
+    r!.recommendedRangeMm?.min === WORKED_EXAMPLE.outputs.recommendedRangeMm.min &&
+      r!.recommendedRangeMm?.max === WORKED_EXAMPLE.outputs.recommendedRangeMm.max,
+    'range',
+  );
+  assert(
+    r!.lensWidthSuggestion === WORKED_EXAMPLE.outputs.lensWidthSuggestion,
+    'lens suggestion',
+  );
+  assert(
+    r!.bridgeSuggestion === WORKED_EXAMPLE.outputs.bridgeSuggestion,
+    'bridge suggestion',
+  );
+  assert(
+    r!.templeSuggestion === WORKED_EXAMPLE.outputs.templeSuggestion,
+    'temple suggestion',
+  );
+  assert(
+    JSON.stringify(r!.frameStyles) ===
+      JSON.stringify([...WORKED_EXAMPLE.outputs.frameStyles]),
+    'styles',
+  );
+}
 
 console.log('sunglasses-size calculation.test.ts: ok');

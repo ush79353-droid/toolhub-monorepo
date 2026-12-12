@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {
   convertSpeed,
+  formatSpeed,
   fromMetersPerSecondPace,
   paceSecondsToSpeed,
   paceToMetersPerSecond,
@@ -9,6 +10,7 @@ import {
   toMetersPerSecond,
 } from './calculation';
 import { mpsFromField, parseSpeedInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, digits = 5): void {
   const eps = 10 ** -digits;
@@ -50,5 +52,17 @@ assert.ok(mpsFromField(60, 'mph').ok);
 
 assert.match(shareResultText(toMetersPerSecond(60, 'mph')), /mph/);
 assert.match(shareResultText(toMetersPerSecond(12, 'kmh')), /min\/km/);
+
+{
+  const kmh = convertSpeed(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.from,
+    WORKED_EXAMPLE.inputs.to,
+  );
+  const mps = toMetersPerSecond(WORKED_EXAMPLE.inputs.value, WORKED_EXAMPLE.inputs.from);
+  assert.ok(Math.abs(kmh - WORKED_EXAMPLE.outputs.kmh) < 1e-6);
+  assert.ok(Math.abs(mps - WORKED_EXAMPLE.outputs.mps) < 1e-6);
+  assert.equal(formatSpeed(kmh), WORKED_EXAMPLE.outputs.display);
+}
 
 console.log('speed calculation.test.ts: ok');

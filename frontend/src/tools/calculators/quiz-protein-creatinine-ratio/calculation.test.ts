@@ -2,6 +2,7 @@
  * Assert self-check for Quiz Protein Creatinine Ratio scoring.
  * Run: npx tsx src/tools/calculators/quiz-protein-creatinine-ratio/calculation.test.ts
  */
+import nodeAssert from 'node:assert/strict';
 import {
   calculateQuizResult,
   formatResultSummary,
@@ -12,6 +13,7 @@ import {
 import { QUIZ_MAX_SCORE, QUIZ_QUESTIONS } from './questions';
 import { createDefaultInput, type QuizAnswers } from './types';
 import { validateQuizProteinCreatinineRatioInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(condition: boolean, message: string): void {
   if (!condition) {
@@ -129,5 +131,13 @@ const summary = formatResultSummary(
 assert(summary.startsWith('Quiz Protein Creatinine Ratio | Omega Calculators'), 'summary title');
 assert(summary.includes('Result: Score 5/5'), 'summary score');
 assert(summary.includes('Not medical advice'), 'summary disclaimer');
+
+{
+  const example = calculateQuizResult({ ...WORKED_EXAMPLE.inputs });
+  nodeAssert.equal(example.complete, WORKED_EXAMPLE.outputs.complete);
+  nodeAssert.equal(example.score, WORKED_EXAMPLE.outputs.score);
+  nodeAssert.equal(example.maxScore, WORKED_EXAMPLE.outputs.maxScore);
+  nodeAssert.equal(example.formattedScore, WORKED_EXAMPLE.outputs.formattedScore);
+}
 
 console.log('quiz-protein-creatinine-ratio calculation.test.ts: ok');

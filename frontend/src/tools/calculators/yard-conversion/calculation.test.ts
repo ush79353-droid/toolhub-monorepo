@@ -12,6 +12,7 @@ import {
   yardsToMiles,
 } from './calculation';
 import { metersFromField, parseLengthInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -64,5 +65,12 @@ assert.equal(metersFromField(-1, 'yd').ok, false);
 
 assert.match(shareResultText(yardsToMeters(10)), /Yard Conversion/);
 assert.ok(formatLength(yardsToMeters(1)) === '0.9144');
+
+{
+  const { yards } = WORKED_EXAMPLE.inputs;
+  assert.equal(yardsToMeters(yards), WORKED_EXAMPLE.outputs.meters);
+  assert.equal(yardsToFeet(yards), WORKED_EXAMPLE.outputs.feet);
+  assert.equal(yardsToInches(yards), WORKED_EXAMPLE.outputs.inches);
+}
 
 console.log('yard-conversion calculation.test.ts: ok');

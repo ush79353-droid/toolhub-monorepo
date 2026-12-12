@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateVerticalCurve, elevationAt } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('vertical-curve', () => {
   it('PVI and EVC for BVC=100, g1=2%, g2=-2%, L=200', () => {
@@ -30,6 +31,18 @@ describe('vertical-curve', () => {
         g2Percent: 1,
         lengthM: 0,
       }),
+    );
+  });
+
+  it('WORKED_EXAMPLE locked to engine', () => {
+    const example = calculateVerticalCurve({ ...WORKED_EXAMPLE.inputs });
+    assert.equal(
+      example.elevationPviM,
+      WORKED_EXAMPLE.outputs.elevationPviM,
+    );
+    assert.equal(
+      example.elevationEvcM,
+      WORKED_EXAMPLE.outputs.elevationEvcM,
     );
   });
 });

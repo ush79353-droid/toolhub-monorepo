@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateTreeAge, CM_PER_INCH } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateTreeAge', () => {
   it('American elm: 1 inch DBH → age 4', () => {
@@ -57,3 +58,20 @@ describe('calculateTreeAge', () => {
     );
   });
 });
+
+{
+  const r = calculateTreeAge({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(r.speciesName, WORKED_EXAMPLE.outputs.speciesName);
+  assert.equal(r.growthFactor, WORKED_EXAMPLE.outputs.growthFactor);
+  assert.ok(
+    Math.abs(r.circumferenceCm - WORKED_EXAMPLE.outputs.circumferenceCm) < 1e-6,
+  );
+  assert.ok(Math.abs(r.diameterCm - WORKED_EXAMPLE.outputs.diameterCm) < 1e-6);
+  assert.ok(
+    Math.abs(r.diameterInches - WORKED_EXAMPLE.outputs.diameterInches) < 1e-6,
+  );
+  assert.equal(r.ageYears, WORKED_EXAMPLE.outputs.ageYears);
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}
+
+console.log('tree-age calculation.test.ts: ok');

@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateVacationCountdown } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function ms(
   y: number,
@@ -108,5 +109,18 @@ describe('vacation-countdown', () => {
     assert.equal(full.result?.days, 2);
     assert.equal(full.result?.hours, 2);
     assert.equal(full.result?.minutes, 30);
+  });
+
+  it('WORKED_EXAMPLE', () => {
+    const from = parseLocalDateTime(WORKED_EXAMPLE.inputs.fromIsoLocal);
+    const to = parseLocalDateTime(WORKED_EXAMPLE.inputs.toIsoLocal);
+    assert.ok(from != null && to != null);
+    const r = calculateVacationCountdown(from!, to!);
+    assert.equal(r.days, WORKED_EXAMPLE.outputs.days);
+    assert.equal(r.hours, WORKED_EXAMPLE.outputs.hours);
+    assert.equal(r.minutes, WORKED_EXAMPLE.outputs.minutes);
+    assert.equal(r.seconds, WORKED_EXAMPLE.outputs.seconds);
+    assert.ok(Math.abs(r.totalHours - WORKED_EXAMPLE.outputs.totalHours) < 1e-6);
+    assert.equal(r.formattedResult, WORKED_EXAMPLE.outputs.formattedResult);
   });
 });

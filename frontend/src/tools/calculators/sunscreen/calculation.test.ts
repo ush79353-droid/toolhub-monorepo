@@ -5,6 +5,7 @@ import {
   calculateBodySurfaceArea,
   calculateExposedBodyArea,
   calculateRequiredPackages,
+  calculateSunscreen,
   calculateSunscreenPerApplication,
   convertSunscreenMassToVolume,
   toCm,
@@ -12,6 +13,7 @@ import {
 } from './calculation';
 import { createEmptyInput, EXAMPLE_PATCH } from './types';
 import { evaluateSunscreen } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('sunscreen', () => {
   it('Mosteller BSA ≈ 1.82 m² for 170 cm / 70 kg', () => {
@@ -104,5 +106,23 @@ describe('sunscreen', () => {
     assert.ok(
       Math.abs(family.totalSunscreenGrams - solo.totalSunscreenGrams * 4) < 1e-6
     );
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const r = calculateSunscreen({ ...WORKED_EXAMPLE.inputs });
+    assert.ok(
+      Math.abs(r.bodySurfaceAreaM2 - WORKED_EXAMPLE.outputs.bodySurfaceAreaM2) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(
+        r.sunscreenPerApplicationGrams -
+          WORKED_EXAMPLE.outputs.sunscreenPerApplicationGrams,
+      ) < 1e-6,
+    );
+    assert.equal(r.applicationsPerDay, WORKED_EXAMPLE.outputs.applicationsPerDay);
+    assert.ok(
+      Math.abs(r.totalSunscreenMl - WORKED_EXAMPLE.outputs.totalSunscreenMl) < 1e-6,
+    );
+    assert.equal(r.packagesNeeded, WORKED_EXAMPLE.outputs.packagesNeeded);
   });
 });

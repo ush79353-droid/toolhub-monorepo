@@ -14,6 +14,7 @@ import {
   applyServiceOrDeliveryChange,
   evaluatePizzaTip,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('pizza-tip-calculator', () => {
   it('Good / no delivery / 1000 / 2 people → tip 150, total 1150, 575 each', () => {
@@ -92,3 +93,15 @@ describe('pizza-tip-calculator', () => {
     assert.equal(r.tipPerPerson, null);
   });
 });
+
+{
+  const example = generatePizzaTipResult({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(
+    example.recommendedPercent,
+    WORKED_EXAMPLE.outputs.recommendedPercent,
+  );
+  assert.equal(example.tipAmount, WORKED_EXAMPLE.outputs.tipAmount);
+  assert.equal(example.total, WORKED_EXAMPLE.outputs.total);
+  assert.equal(example.costPerPerson, WORKED_EXAMPLE.outputs.costPerPerson);
+  assert.equal(example.tipPerPerson, WORKED_EXAMPLE.outputs.tipPerPerson);
+}

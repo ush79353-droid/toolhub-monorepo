@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validatePortfolioBetaInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculatePortfolioBeta', () => {
   it('three-stock example → 1.14', () => {
@@ -131,3 +132,15 @@ describe('validatePortfolioBetaInput', () => {
     assert.ok(v.result!.weightMessage);
   });
 });
+
+{
+  const example = calculatePortfolioBeta([...WORKED_EXAMPLE.inputs.stocks]);
+  assert.ok(example);
+  assert.equal(example.totalWeightPercent, WORKED_EXAMPLE.outputs.totalWeightPercent);
+  assert.equal(example.isFullyAllocated, WORKED_EXAMPLE.outputs.isFullyAllocated);
+  assert.ok(
+    Math.abs((example.portfolioBeta ?? NaN) - WORKED_EXAMPLE.outputs.portfolioBeta) < 1e-6
+  );
+}
+
+console.log('portfolio-beta/calculation.test.ts: ok');

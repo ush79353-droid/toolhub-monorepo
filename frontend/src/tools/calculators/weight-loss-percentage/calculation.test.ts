@@ -4,6 +4,7 @@
 import { calculateWeightLoss } from './calculation';
 import { createDefaultInput } from './types';
 import { validateWlpInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -56,6 +57,19 @@ function assert(cond: unknown, msg: string): asserts cond {
 {
   const v = validateWlpInput(createDefaultInput());
   assert(v.result != null && v.result.percent == null, 'blank');
+}
+
+{
+  const r = calculateWeightLoss(WORKED_EXAMPLE.inputs);
+  assert(r.lossKg != null && Math.abs(r.lossKg - WORKED_EXAMPLE.outputs.lossKg) < 1e-6);
+  assert(
+    r.percent != null && Math.abs(r.percent - WORKED_EXAMPLE.outputs.percent) < 1e-6,
+  );
+  assert(r.formattedLoss === WORKED_EXAMPLE.outputs.formattedLoss, 'fmt loss');
+  assert(
+    r.formattedPercent === WORKED_EXAMPLE.outputs.formattedPercent,
+    'fmt pct',
+  );
 }
 
 console.log('weight-loss-percentage calculation.test.ts: ok');

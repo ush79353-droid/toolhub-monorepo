@@ -11,6 +11,7 @@ import {
 import { AVERAGE_SONG_SECONDS, getStreamingServiceRate } from './platforms';
 import { createEmptyInput } from './types';
 import { evaluateStreamingRoyalties } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('streaming-royalties-calculator', () => {
   it('converts days to hours and minutes', () => {
@@ -65,5 +66,25 @@ describe('streaming-royalties-calculator', () => {
       { USD: 1 }
     );
     assert.equal(bad.result, null);
+  });
+
+  it('WORKED_EXAMPLE locked to engine', () => {
+    const out = generateStreamingRoyaltiesResult(WORKED_EXAMPLE.inputs);
+    assert.equal(out.listeningHours, WORKED_EXAMPLE.outputs.listeningHours);
+    assert.equal(out.listeningMinutes, WORKED_EXAMPLE.outputs.listeningMinutes);
+    assert.ok(
+      Math.abs(
+        out.estimatedStreams - WORKED_EXAMPLE.outputs.estimatedStreams
+      ) < 1e-6
+    );
+    assert.equal(out.usdPerStream, WORKED_EXAMPLE.outputs.usdPerStream);
+    assert.ok(
+      Math.abs(out.royaltiesUsd - WORKED_EXAMPLE.outputs.royaltiesUsd) < 1e-6
+    );
+    assert.equal(out.royaltiesDisplay, WORKED_EXAMPLE.outputs.royaltiesDisplay);
+    assert.equal(
+      out.royaltiesFormatted,
+      WORKED_EXAMPLE.outputs.royaltiesFormatted
+    );
   });
 });

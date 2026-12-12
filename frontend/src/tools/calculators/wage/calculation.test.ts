@@ -4,6 +4,7 @@
  */
 import assert from 'node:assert/strict';
 import { calculateWagePeriods } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 import { createDefaultInput } from './types';
 import { validateWageCalculatorInput } from './validation';
 
@@ -108,6 +109,20 @@ import { validateWageCalculatorInput } from './validation';
   assert.ok(v.result);
   assert.equal(v.result.weeklyCanonical, 20_000);
   assert.equal(v.result.annualCanonical, 1_040_000);
+}
+
+{
+  const worked = calculateWagePeriods({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(worked);
+  assert.equal(worked.annualHours, WORKED_EXAMPLE.outputs.annualHours);
+  assert.equal(worked.hourly, WORKED_EXAMPLE.outputs.hourly);
+  assert.ok(Math.abs(worked.perSecond - WORKED_EXAMPLE.outputs.perSecond) < 1e-6);
+  assert.ok(Math.abs(worked.perMinute - WORKED_EXAMPLE.outputs.perMinute) < 1e-6);
+  assert.equal(worked.daily, WORKED_EXAMPLE.outputs.daily);
+  assert.equal(worked.weekly, WORKED_EXAMPLE.outputs.weekly);
+  assert.equal(worked.biweekly, WORKED_EXAMPLE.outputs.biweekly);
+  assert.ok(Math.abs(worked.monthly - WORKED_EXAMPLE.outputs.monthly) < 1e-6);
+  assert.equal(worked.annual, WORKED_EXAMPLE.outputs.annual);
 }
 
 console.log('wage calculation.self-check: ok');

@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateWhatGradeWasIInYear } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('what-grade-was-i-in-year-calculator', () => {
   it('K 2016 → 2016 Kindergarten', () => {
@@ -139,6 +140,14 @@ describe('what-grade-was-i-in-year-calculator', () => {
     assert.ok(g);
     assert.equal(g!.label, '9th Grade');
     assert.equal(classOfGradeInYear(2029, 2028)?.label, '12th Grade');
+  });
+
+  it('locks WORKED_EXAMPLE to calculateWhatGradeWasIInYear', () => {
+    const r = calculateWhatGradeWasIInYear(WORKED_EXAMPLE.inputs);
+    assert.equal(r.yearsElapsed, WORKED_EXAMPLE.outputs.yearsElapsed);
+    assert.equal(r.gradeLabel, WORKED_EXAMPLE.outputs.gradeLabel);
+    assert.equal(r.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+    assert.equal(r.status, WORKED_EXAMPLE.outputs.status);
   });
 });
 

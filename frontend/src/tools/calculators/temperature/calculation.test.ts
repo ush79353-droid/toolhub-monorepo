@@ -2,10 +2,12 @@ import assert from 'node:assert/strict';
 import {
   allFromUnit,
   convertTemperature,
+  formatTemp,
   shareResultText,
   temperatureScales,
 } from './calculation';
 import { kelvinFromUnit, parseTempInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, digits = 5): void {
   const eps = 10 ** -digits;
@@ -64,6 +66,20 @@ assert.equal(parseTempInput('-40').value, -40);
   close(a.fahrenheit, 32);
   close(a.kelvin, 273.15);
   assert.match(shareResultText(a), /273\.15/);
+}
+
+{
+  const a = allFromUnit(WORKED_EXAMPLE.inputs.value, WORKED_EXAMPLE.inputs.from);
+  assert.equal(a.celsius, WORKED_EXAMPLE.outputs.celsius);
+  assert.equal(a.fahrenheit, WORKED_EXAMPLE.outputs.fahrenheit);
+  assert.ok(Math.abs(a.kelvin - WORKED_EXAMPLE.outputs.kelvin) < 1e-6);
+  assert.ok(Math.abs(a.rankine - WORKED_EXAMPLE.outputs.rankine) < 1e-6);
+  assert.equal(a.reaumur, WORKED_EXAMPLE.outputs.reaumur);
+  assert.ok(Math.abs(a.romer - WORKED_EXAMPLE.outputs.romer) < 1e-6);
+  assert.equal(a.delisle, WORKED_EXAMPLE.outputs.delisle);
+  assert.equal(a.newton, WORKED_EXAMPLE.outputs.newton);
+  assert.equal(formatTemp(a.fahrenheit), WORKED_EXAMPLE.outputs.displayFahrenheit);
+  assert.equal(formatTemp(a.kelvin), WORKED_EXAMPLE.outputs.displayKelvin);
 }
 
 console.log('temperature calculation.test.ts: ok');

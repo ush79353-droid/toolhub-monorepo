@@ -15,6 +15,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { validateTireSizeInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, tol = 0.05) {
   assert.ok(
@@ -136,5 +137,24 @@ describe('Tire Size Calculator engine', () => {
 
   it('invalid tire code parse', () => {
     assert.equal(parseTireCode('not-a-tire'), null);
+  });
+
+  it('worked example locks SEO literals', () => {
+    const d = calculateTireDimensions(
+      WORKED_EXAMPLE.inputs.width,
+      WORKED_EXAMPLE.inputs.widthUnit,
+      WORKED_EXAMPLE.inputs.aspectRatio,
+      WORKED_EXAMPLE.inputs.construction,
+      WORKED_EXAMPLE.inputs.rimDiameter,
+      WORKED_EXAMPLE.inputs.rimUnit,
+    );
+    assert.equal(d.tireCode, WORKED_EXAMPLE.outputs.tireCode);
+    assert.ok(Math.abs(d.sidewallHeightMm - WORKED_EXAMPLE.outputs.sidewallHeightMm) < 1e-6);
+    assert.ok(Math.abs(d.rimDiameterMm - WORKED_EXAMPLE.outputs.rimDiameterMm) < 1e-6);
+    assert.ok(Math.abs(d.overallDiameterMm - WORKED_EXAMPLE.outputs.overallDiameterMm) < 1e-6);
+    assert.ok(Math.abs(d.overallDiameterIn - WORKED_EXAMPLE.outputs.overallDiameterIn) < 1e-6);
+    assert.ok(Math.abs(d.circumferenceMm - WORKED_EXAMPLE.outputs.circumferenceMm) < 1e-6);
+    assert.ok(Math.abs(d.revolutionsPerKm - WORKED_EXAMPLE.outputs.revolutionsPerKm) < 1e-6);
+    assert.ok(Math.abs(d.revolutionsPerMile - WORKED_EXAMPLE.outputs.revolutionsPerMile) < 1e-6);
   });
 });

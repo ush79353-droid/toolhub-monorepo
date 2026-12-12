@@ -5,6 +5,7 @@ import {
   calculatePartiallyAmortizedLoan,
   durationToMonths,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   assert.equal(durationToMonths(20, 0), 240);
@@ -13,7 +14,7 @@ import {
 }
 
 {
-  const r = 0.06 / 100 / 12;
+  const r = 0.06 / 12;
   const m = calculateMonthlyPayment(100_000, r, 240);
   assert.ok(m !== null);
   assert.ok(Math.abs(m! - 716.4310584781728) < 1e-9);
@@ -81,6 +82,25 @@ import {
     paymentMonths: 0,
   });
   assert.equal(over, null);
+}
+
+{
+  const example = calculatePartiallyAmortizedLoan(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example.amortMonthsTotal, WORKED_EXAMPLE.outputs.amortMonthsTotal);
+  assert.equal(
+    example.paymentMonthsTotal,
+    WORKED_EXAMPLE.outputs.paymentMonthsTotal,
+  );
+  assert.ok(
+    Math.abs(example.monthlyPayment - WORKED_EXAMPLE.outputs.monthlyPayment) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(example.totalPaid - WORKED_EXAMPLE.outputs.totalPaid) < 1e-6,
+  );
+  assert.ok(Math.abs(example.balloon - WORKED_EXAMPLE.outputs.balloon) < 1e-6);
+  assert.ok(Math.abs(example.total - WORKED_EXAMPLE.outputs.total) < 1e-6);
 }
 
 console.log('partially-amortized-loan/calculation.test.ts: ok');

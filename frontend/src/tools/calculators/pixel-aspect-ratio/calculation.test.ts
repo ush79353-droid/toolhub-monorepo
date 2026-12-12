@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluatePixelAspectRatio } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('pixel-aspect-ratio-calculator', () => {
   it('1920×1080 → 16:9', () => {
@@ -151,3 +152,19 @@ describe('pixel-aspect-ratio-calculator', () => {
     assert.ok(errors.customRatioWidth);
   });
 });
+
+{
+  const example = calculatePixelAspectRatio({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.widthPx, WORKED_EXAMPLE.outputs.widthPx);
+  assert.equal(example.heightPx, WORKED_EXAMPLE.outputs.heightPx);
+  assert.equal(
+    example.simplifiedRatioLabel,
+    WORKED_EXAMPLE.outputs.simplifiedRatioLabel,
+  );
+  assert.ok(
+    Math.abs(example.decimalRatio - WORKED_EXAMPLE.outputs.decimalRatio) < 1e-6,
+  );
+  assert.equal(example.matchesSelected, WORKED_EXAMPLE.outputs.matchesSelected);
+  assert.equal(example.wasRounded, WORKED_EXAMPLE.outputs.wasRounded);
+  assert.equal(example.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+}

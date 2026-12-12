@@ -4,6 +4,7 @@ import {
   suggestOvulationIso,
 } from './calculation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function run() {
   assert.equal(suggestOvulationIso('2026-01-01', 28), '2026-01-15');
@@ -42,6 +43,12 @@ function run() {
   });
   assert.equal(earlyIvfOnly.naturalUrineIso, '2026-01-29');
   assert.equal(earlyIvfOnly.ivfUrineIso, '2026-03-11');
+
+  const worked = calculateUrineHomePregnancyTest(WORKED_EXAMPLE.inputs);
+  assert.equal(worked.ovulationIso, WORKED_EXAMPLE.outputs.ovulationIso);
+  assert.equal(worked.naturalBloodIso, WORKED_EXAMPLE.outputs.naturalBloodIso);
+  assert.equal(worked.naturalUrineIso, WORKED_EXAMPLE.outputs.naturalUrineIso);
+  assert.equal(worked.cycleLengthDays, WORKED_EXAMPLE.outputs.cycleLengthDays);
 
   console.log('urine-home-pregnancy-test calculation.test.ts: ok');
 }

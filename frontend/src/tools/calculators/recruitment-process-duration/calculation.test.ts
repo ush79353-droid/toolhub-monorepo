@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateRecruitment } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(a: number, b: number, eps = 1e-9) {
   assert.ok(Math.abs(a - b) <= eps, `expected ${b}, got ${a}`);
@@ -116,3 +117,43 @@ describe('recruitment-process-duration-calculator', () => {
     assert.ok(r.errors.cvTime);
   });
 });
+
+{
+  const actual = calculateRecruitment({
+    screeningOpen: true,
+    interviewOpen: true,
+    offerOpen: true,
+    totalsOpen: true,
+    ...WORKED_EXAMPLE.inputs,
+    rounds: WORKED_EXAMPLE.inputs.rounds.map((r) => ({ ...r })),
+  });
+  assert.ok(
+    Math.abs(actual.screeningHours - WORKED_EXAMPLE.outputs.screeningHours) <
+      1e-6
+  );
+  assert.ok(
+    Math.abs(actual.interviewHours - WORKED_EXAMPLE.outputs.interviewHours) <
+      1e-6
+  );
+  assert.ok(
+    Math.abs(actual.offerHours - WORKED_EXAMPLE.outputs.offerHours) < 1e-6
+  );
+  assert.ok(
+    Math.abs(
+      actual.totalRecruitmentHours -
+        WORKED_EXAMPLE.outputs.totalRecruitmentHours
+    ) < 1e-6
+  );
+  assert.ok(
+    Math.abs(
+      actual.combinedHoursPerPerson -
+        WORKED_EXAMPLE.outputs.combinedHoursPerPerson
+    ) < 1e-6
+  );
+  assert.equal(
+    actual.totalApplicantsScreened,
+    WORKED_EXAMPLE.outputs.totalApplicantsScreened
+  );
+  assert.equal(actual.totalInterviews, WORKED_EXAMPLE.outputs.totalInterviews);
+  assert.equal(actual.offerCandidates, WORKED_EXAMPLE.outputs.offerCandidates);
+}

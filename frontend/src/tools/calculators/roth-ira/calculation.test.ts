@@ -7,6 +7,7 @@ import {
   futureValueAnnualContributions,
 } from './calculation';
 import { eligibleRothContributionUsd, ROTH_BASE_LIMIT_USD } from './roth-limits';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -51,5 +52,46 @@ assert(
   Math.abs(shot!.balanceAtRetirement - 605_232.6818307939) < 0.01,
   `balance ${shot!.balanceAtRetirement}`
 );
+
+{
+  const r = calculateRothIra(WORKED_EXAMPLE.inputs);
+  assert(r != null, 'worked example');
+  assert(r!.ruleYear === WORKED_EXAMPLE.outputs.ruleYear, 'ruleYear');
+  assert(
+    r!.contributionYears === WORKED_EXAMPLE.outputs.contributionYears,
+    'years',
+  );
+  assert(
+    r!.maxContribution === WORKED_EXAMPLE.outputs.maxContribution,
+    'max',
+  );
+  assert(
+    r!.eligibleContribution === WORKED_EXAMPLE.outputs.eligibleContribution,
+    'eligible',
+  );
+  assert(
+    Math.abs(r!.eligibleAfterTax - WORKED_EXAMPLE.outputs.eligibleAfterTax) <
+      1e-6,
+    'after-tax',
+  );
+  assert(
+    r!.phaseOutPercent === WORKED_EXAMPLE.outputs.phaseOutPercent,
+    'phase-out',
+  );
+  assert(
+    Math.abs(
+      r!.balanceAtRetirement - WORKED_EXAMPLE.outputs.balanceAtRetirement,
+    ) < 1e-6,
+    'balance',
+  );
+  assert(
+    r!.formattedEligible === WORKED_EXAMPLE.outputs.formattedEligible,
+    'fmt eligible',
+  );
+  assert(
+    r!.formattedBalance === WORKED_EXAMPLE.outputs.formattedBalance,
+    'fmt balance',
+  );
+}
 
 console.log('roth-ira calculation.test.ts: ok');

@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { evaluateStair } from './validation';
 import { createBlankInput, createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(a: number, b: number, eps = 1e-6) {
   assert.ok(Math.abs(a - b) <= eps, `${a} ≈ ${b}`);
@@ -142,6 +143,28 @@ function nearly(a: number, b: number, eps = 1e-6) {
   const e = evaluateStair(createDefaultInput());
   assert.ok(e.result);
   assert.equal(e.result!.panel, 'basic');
+}
+
+{
+  const example = calculateComprehensiveStair(WORKED_EXAMPLE.inputs);
+  assert.equal(example.panel, WORKED_EXAMPLE.outputs.panel);
+  assert.equal(example.riserCount, WORKED_EXAMPLE.outputs.riserCount);
+  assert.equal(example.treadCount, WORKED_EXAMPLE.outputs.treadCount);
+  assert.ok(
+    Math.abs(example.individualRiseMm - WORKED_EXAMPLE.outputs.individualRiseMm) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.individualRunMm - WORKED_EXAMPLE.outputs.individualRunMm) < 1e-6,
+  );
+  assert.equal(example.totalRiseMm, WORKED_EXAMPLE.outputs.totalRiseMm);
+  assert.equal(example.totalRunMm, WORKED_EXAMPLE.outputs.totalRunMm);
+  assert.ok(
+    Math.abs(example.stringerLengthMm - WORKED_EXAMPLE.outputs.stringerLengthMm) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.angleDegrees - WORKED_EXAMPLE.outputs.angleDegrees) < 1e-6,
+  );
+  assert.equal(example.summaryText, WORKED_EXAMPLE.outputs.summaryText);
 }
 
 console.log('stair calculation.test.ts: ok');

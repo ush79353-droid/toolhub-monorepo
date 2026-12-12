@@ -9,6 +9,7 @@ import {
   shareResultText,
 } from './calculation';
 import { parseOptionalNumber, validateSecondsToHours } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 8): void {
   const eps = 10 ** -digits;
@@ -115,5 +116,16 @@ assert.ok(
     hmsSeconds: null,
   }).isValid,
 );
+
+{
+  const actual = calculateSecondsToHours(WORKED_EXAMPLE.inputs);
+  assert.equal(actual.seconds, WORKED_EXAMPLE.outputs.seconds);
+  assert.ok(Math.abs(actual.hours - WORKED_EXAMPLE.outputs.hours) < 1e-6);
+  assert.equal(actual.combined.hours, WORKED_EXAMPLE.outputs.combined.hours);
+  assert.equal(actual.combined.minutes, WORKED_EXAMPLE.outputs.combined.minutes);
+  assert.equal(actual.combined.seconds, WORKED_EXAMPLE.outputs.combined.seconds);
+  assert.equal(actual.combined.label, WORKED_EXAMPLE.outputs.combined.label);
+  assert.equal(actual.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('seconds-to-hours calculation.test.ts: ok');

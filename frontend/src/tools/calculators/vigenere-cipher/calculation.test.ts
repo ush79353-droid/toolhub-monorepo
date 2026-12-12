@@ -2,9 +2,11 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
   buildVigenereSquare,
+  generateVigenereResult,
   normalizeKey,
   vigenereTransform,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 import { evaluateVigenere } from './validation';
 import { createEmptyInput } from './types';
 
@@ -126,5 +128,16 @@ describe('validation + square', () => {
     assert.equal(square[0]![25], 'Z');
     assert.equal(square[1]![0], 'B');
     assert.equal(square[7]![10], 'R'); // H row + K col = R
+  });
+});
+
+describe('WORKED_EXAMPLE', () => {
+  it('matches engine output', () => {
+    const { text, key, mode } = WORKED_EXAMPLE.inputs;
+    const r = generateVigenereResult(text, normalizeKey(key), mode);
+    assert.equal(r.output, WORKED_EXAMPLE.outputs.output);
+    assert.equal(r.mode, WORKED_EXAMPLE.outputs.mode);
+    assert.equal(r.keyNormalized, WORKED_EXAMPLE.outputs.keyNormalized);
+    assert.equal(r.lettersTransformed, WORKED_EXAMPLE.outputs.lettersTransformed);
   });
 });

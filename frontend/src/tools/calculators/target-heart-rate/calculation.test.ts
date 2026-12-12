@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateTargetHeartRateInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Karvonen formula', () => {
   it('maxHR = 220 − age', () => {
@@ -45,3 +46,18 @@ describe('validation', () => {
     assert.ok(v.errors.intensityPercent);
   });
 });
+
+const worked = calculateTargetHeartRate({ ...WORKED_EXAMPLE.inputs });
+assert.ok(worked);
+assert.equal(worked.ageYears, WORKED_EXAMPLE.outputs.ageYears);
+assert.equal(worked.restingBpm, WORKED_EXAMPLE.outputs.restingBpm);
+assert.equal(worked.maxHr, WORKED_EXAMPLE.outputs.maxHr);
+assert.equal(worked.reserve, WORKED_EXAMPLE.outputs.reserve);
+assert.ok(
+  Math.abs(worked.intensityFraction - WORKED_EXAMPLE.outputs.intensityFraction) < 1e-6,
+);
+assert.equal(worked.targetBpm, WORKED_EXAMPLE.outputs.targetBpm);
+assert.equal(worked.targetBpmRounded, WORKED_EXAMPLE.outputs.targetBpmRounded);
+assert.equal(worked.zoneLabel, WORKED_EXAMPLE.outputs.zoneLabel);
+assert.equal(worked.zoneRangeLabel, WORKED_EXAMPLE.outputs.zoneRangeLabel);
+assert.equal(worked.interpretation, WORKED_EXAMPLE.outputs.interpretation);

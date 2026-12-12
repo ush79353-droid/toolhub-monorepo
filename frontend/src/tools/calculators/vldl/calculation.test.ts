@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateVldlInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('VLDL formulas', () => {
   it('Friedewald TG 125 → 25 mg/dL', () => {
@@ -32,6 +33,20 @@ describe('VLDL formulas', () => {
     })!;
     assert.equal(r.friedewaldCaution, true);
     assert.equal(r.wilsonCaution, false);
+  });
+});
+
+describe('WORKED_EXAMPLE', () => {
+  it('matches engine', () => {
+    const r = calculateVldl(WORKED_EXAMPLE.inputs)!;
+    assert.equal(r.friedewaldMgDl, WORKED_EXAMPLE.outputs.friedewaldMgDl);
+    assert.equal(r.friedewaldDisplay, WORKED_EXAMPLE.outputs.friedewaldDisplay);
+    assert.equal(r.wilsonMgDl, WORKED_EXAMPLE.outputs.wilsonMgDl);
+    assert.equal(r.wilsonDisplay, WORKED_EXAMPLE.outputs.wilsonDisplay);
+    assert.equal(
+      r.inNormalRangeFriedewald,
+      WORKED_EXAMPLE.outputs.inNormalRangeFriedewald,
+    );
   });
 });
 

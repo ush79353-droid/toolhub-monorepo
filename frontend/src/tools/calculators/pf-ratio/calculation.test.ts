@@ -1,6 +1,7 @@
 import { calculatePfRatio, fromMmHg, toFraction, toMmHg } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
 import { validatePfRatioInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -37,5 +38,18 @@ const ambient = calculatePfRatio({
   resultUnit: 'mmHg',
 });
 assert(Math.abs(ambient.ratioMmHg - 100 / 0.21) < 1e-9, 'ambient P/F');
+
+{
+  const example = calculatePfRatio(WORKED_EXAMPLE.inputs);
+  assert(Math.abs(example.ratioMmHg - WORKED_EXAMPLE.outputs.ratioMmHg) < 1e-6, 'worked ratioMmHg');
+  assert(
+    Math.abs(example.ratioDisplay - WORKED_EXAMPLE.outputs.ratioDisplay) < 1e-6,
+    'worked ratioDisplay',
+  );
+  assert(
+    example.formattedRatio === WORKED_EXAMPLE.outputs.formattedRatio,
+    'worked formattedRatio',
+  );
+}
 
 console.log('pf-ratio calculation.test.ts: ok');

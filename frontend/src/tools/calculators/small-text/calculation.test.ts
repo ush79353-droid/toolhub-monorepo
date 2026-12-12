@@ -16,6 +16,8 @@ import {
 } from './mappings';
 import { evaluateSmallText } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
+
 
 describe('small text generator', () => {
   it('TEST 1 — small capitals', () => {
@@ -98,5 +100,12 @@ describe('small text generator', () => {
     assert.equal(convertToSuperscript('q'), 'q');
     assert.equal(convertToSuperscript('C'), 'C');
     assert.equal(convertToSubscript('b'), 'b');
+  });
+
+  it('worked example', () => {
+    const r = convertAllStyles(WORKED_EXAMPLE.inputs.text);
+    assert.equal(r.smallCaps, WORKED_EXAMPLE.outputs.smallCaps);
+    assert.equal(r.superscript, WORKED_EXAMPLE.outputs.superscript);
+    assert.equal(r.subscript, WORKED_EXAMPLE.outputs.subscript);
   });
 });

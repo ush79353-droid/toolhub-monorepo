@@ -4,6 +4,7 @@ import {
   calculatePageViews,
   calculateRevenue,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(calculatePageViews(10_000, 2.5), 25_000);
 assert.equal(calculateRevenue(25_000, 200), 5_000);
@@ -25,5 +26,18 @@ assert.equal(incomplete.pageViews, null);
 assert.equal(incomplete.revenue, null);
 assert.equal(incomplete.pageViewsDisplay, '');
 assert.equal(incomplete.revenueDisplay, '');
+
+{
+  const example = buildWebsiteAdRevenueResult(
+    WORKED_EXAMPLE.inputs.visits,
+    WORKED_EXAMPLE.inputs.pageViewsPerVisit,
+    WORKED_EXAMPLE.inputs.pageRpm,
+    WORKED_EXAMPLE.inputs.currency,
+  );
+  assert.equal(example.pageViews, WORKED_EXAMPLE.outputs.pageViews);
+  assert.equal(example.revenue, WORKED_EXAMPLE.outputs.revenue);
+  assert.equal(example.pageViewsDisplay, WORKED_EXAMPLE.outputs.pageViewsDisplay);
+  assert.equal(example.revenueDisplay, WORKED_EXAMPLE.outputs.revenueDisplay);
+}
 
 console.log('website-ad-revenue/calculation.test.ts: ok');

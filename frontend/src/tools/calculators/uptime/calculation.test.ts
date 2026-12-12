@@ -17,6 +17,7 @@ import {
 } from './calculation';
 import { evaluateUptime } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('period constants', () => {
   it('matches standardized lengths', () => {
@@ -121,5 +122,33 @@ describe('validation defaults', () => {
       displayMode: 'downtime',
     });
     assert.deepEqual(a, b);
+  });
+});
+
+describe('WORKED_EXAMPLE', () => {
+  it('matches verified literals', () => {
+    const worked = generateUptimeResult({ ...WORKED_EXAMPLE.inputs });
+    assert.equal(worked.uptimePercent, WORKED_EXAMPLE.inputs.uptimePercent);
+    assert.equal(worked.downtimePercent, WORKED_EXAMPLE.outputs.downtimePercent);
+    assert.equal(
+      worked.daily.downtimeSeconds,
+      WORKED_EXAMPLE.outputs.dailyDowntimeSeconds,
+    );
+    assert.equal(
+      worked.daily.displayCombined,
+      WORKED_EXAMPLE.outputs.dailyDisplayCombined,
+    );
+    assert.equal(
+      worked.weekly.downtimeSeconds,
+      WORKED_EXAMPLE.outputs.weeklyDowntimeSeconds,
+    );
+    assert.equal(
+      worked.monthly.downtimeSeconds,
+      WORKED_EXAMPLE.outputs.monthlyDowntimeSeconds,
+    );
+    assert.equal(
+      worked.yearly.downtimeSeconds,
+      WORKED_EXAMPLE.outputs.yearlyDowntimeSeconds,
+    );
   });
 });

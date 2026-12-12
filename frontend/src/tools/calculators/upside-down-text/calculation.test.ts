@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
+  calculateUpsideDownText,
   convertUpsideDownText,
   countCharacters,
   countWords,
@@ -12,6 +13,7 @@ import {
 import { createEmptyInput, EXAMPLE_TEXT } from './types';
 import { UPSIDE_DOWN_MAP } from './unicode-mappings';
 import { evaluateUpsideDownText } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('upside-down-text', () => {
   it('maps lowercase letters from the table', () => {
@@ -93,5 +95,20 @@ describe('upside-down-text', () => {
     });
     assert.ok(bad.errors.text);
     assert.ok(bad.result?.truncatedRejected);
+  });
+});
+
+describe('WORKED_EXAMPLE', () => {
+  it('matches verified literals', () => {
+    const worked = calculateUpsideDownText({
+      text: WORKED_EXAMPLE.inputs.text,
+      mode: WORKED_EXAMPLE.inputs.mode,
+    });
+    assert.equal(worked.transformedText, WORKED_EXAMPLE.outputs.transformedText);
+    assert.equal(worked.wordCount, WORKED_EXAMPLE.outputs.wordCount);
+    assert.equal(
+      worked.unsupportedCharacterCount,
+      WORKED_EXAMPLE.outputs.unsupportedCharacterCount,
+    );
   });
 });

@@ -11,6 +11,7 @@ import {
   TORR_PER_ATMOSPHERE,
 } from './types';
 import { validateTorrToAtm } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-12): void {
   assert.ok(
@@ -74,6 +75,14 @@ assert.equal(atmospheresToTorr(10), 7600);
 
   const signed = validateTorrToAtm({ source: 'Torr', torr: -10, atm: null });
   assert.equal(signed.isValid, true);
+}
+
+{
+  const example = calculateTorrToAtm({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(example.torr, WORKED_EXAMPLE.outputs.torr);
+  assert.equal(example.atm, WORKED_EXAMPLE.outputs.atm);
+  assert.ok(Math.abs(example.pascals - WORKED_EXAMPLE.outputs.pascals) < 1e-6);
 }
 
 console.log('torr-to-atm calculation.test.ts: ok');

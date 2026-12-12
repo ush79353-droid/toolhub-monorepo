@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput, MAX_HOLIDAYS } from './types';
 import { evaluateWorkingDays } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('working-days', () => {
   it('Aug 2022 exclude weekends inclusive = 23', () => {
@@ -117,5 +118,32 @@ describe('working-days', () => {
     });
     assert.equal(ok.result?.businessDays, 23);
     assert.equal(MAX_HOLIDAYS, 50);
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const result = calculateWorkingDays(
+      WORKED_EXAMPLE.inputs.startIso,
+      WORKED_EXAMPLE.inputs.endIso,
+      WORKED_EXAMPLE.inputs.includeEndDate,
+      WORKED_EXAMPLE.inputs.mode,
+      [...WORKED_EXAMPLE.inputs.holidays]
+    );
+    assert.equal(
+      result.totalCalendarDays,
+      WORKED_EXAMPLE.outputs.totalCalendarDays
+    );
+    assert.equal(result.businessDays, WORKED_EXAMPLE.outputs.businessDays);
+    assert.equal(result.saturdayCount, WORKED_EXAMPLE.outputs.saturdayCount);
+    assert.equal(result.sundayCount, WORKED_EXAMPLE.outputs.sundayCount);
+    assert.equal(result.weekendDays, WORKED_EXAMPLE.outputs.weekendDays);
+    assert.equal(result.holidayCount, WORKED_EXAMPLE.outputs.holidayCount);
+    assert.equal(result.excludedDays, WORKED_EXAMPLE.outputs.excludedDays);
+    assert.equal(
+      result.startDateLabel,
+      WORKED_EXAMPLE.outputs.startDateLabel
+    );
+    assert.equal(result.endDateLabel, WORKED_EXAMPLE.outputs.endDateLabel);
+    assert.equal(result.modeLabel, WORKED_EXAMPLE.outputs.modeLabel);
+    assert.equal(result.rangeLabel, WORKED_EXAMPLE.outputs.rangeLabel);
   });
 });

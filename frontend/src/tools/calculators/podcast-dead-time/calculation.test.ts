@@ -14,6 +14,7 @@ import {
 } from './calculation';
 import { DAYS_PER_YEAR, createEmptyInput } from './types';
 import { evaluatePodcastDeadTime } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 console.log('podcast-dead-time calculation.test.ts: ok');
 
@@ -103,6 +104,26 @@ assert.equal(formatMinutesReadable(630), '10 hours 30 minutes');
   });
   assert.ok(errors.episodeLength);
   assert.equal(result, null);
+}
+
+{
+  const example = calculatePodcastDeadTime({
+    travelingMinutes: WORKED_EXAMPLE.inputs.travelingMinutes,
+    householdChoresMinutes: WORKED_EXAMPLE.inputs.householdChoresMinutes,
+    exerciseMinutes: WORKED_EXAMPLE.inputs.exerciseMinutes,
+    otherMinutes: WORKED_EXAMPLE.inputs.otherMinutes,
+    customMinutes: [],
+    listeningDaysPerWeek: WORKED_EXAMPLE.inputs.listeningDaysPerWeek,
+    episodeLengthMinutes: WORKED_EXAMPLE.inputs.episodeLengthMinutes,
+    listeningEfficiency: WORKED_EXAMPLE.inputs.listeningEfficiency,
+    playbackSpeed: WORKED_EXAMPLE.inputs.playbackSpeed,
+  });
+  assert.equal(example.availableMinutesPerDay, WORKED_EXAMPLE.outputs.availableMinutesPerDay);
+  assert.equal(example.effectiveListeningMinutesPerDay, WORKED_EXAMPLE.outputs.effectiveListeningMinutesPerDay);
+  assert.equal(example.weeklyListeningMinutes, WORKED_EXAMPLE.outputs.weeklyListeningMinutes);
+  assert.equal(example.weeklyContentMinutes, WORKED_EXAMPLE.outputs.weeklyContentMinutes);
+  assert.equal(example.weeklyEpisodeEquivalents, WORKED_EXAMPLE.outputs.weeklyEpisodeEquivalents);
+  assert.equal(example.weeklyCompleteEpisodes, WORKED_EXAMPLE.outputs.weeklyCompleteEpisodes);
 }
 
 console.log('podcast-dead-time tests passed');

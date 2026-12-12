@@ -9,6 +9,7 @@ import {
   US_TABLESPOON_ML,
 } from './calculation';
 import { DEFAULT_INGREDIENT_ID, findIngredient } from './ingredients';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const tol = 10 ** -digits;
@@ -66,4 +67,15 @@ assert.ok(Number.isNaN(gramsToTablespoons(10, 0)));
 }
 
 assert.equal(formatKitchen(0), '0');
+
+{
+  const worked = calculateTbspToGrams({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(worked.ingredientName, WORKED_EXAMPLE.outputs.ingredientName);
+  assert.equal(worked.densityGPerMl, WORKED_EXAMPLE.outputs.densityGPerMl);
+  assert.equal(worked.tablespoons, WORKED_EXAMPLE.outputs.tablespoons);
+  assert.ok(Math.abs(worked.grams - WORKED_EXAMPLE.outputs.grams) < 1e-6);
+  assert.ok(Math.abs(worked.gramsPerTbsp - WORKED_EXAMPLE.outputs.gramsPerTbsp) < 1e-6);
+  assert.equal(worked.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
+
 console.log('tbsp-to-grams calculation.test.ts: ok');

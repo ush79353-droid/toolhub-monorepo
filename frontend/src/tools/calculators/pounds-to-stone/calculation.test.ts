@@ -10,6 +10,7 @@ import {
   shareResultText,
 } from './calculation';
 import { validatePoundsToStone } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(POUNDS_PER_STONE, 14);
 
@@ -77,5 +78,14 @@ assert.ok(!validatePoundsToStone({ source: 'pounds', pounds: -1, stone: null }).
 assert.ok(!validatePoundsToStone({ source: 'stone', pounds: null, stone: Number.NaN }).isValid);
 
 assert.equal(formatMass(poundsToStone(1)), '0.07142857142857');
+
+{
+  const example = calculatePoundsToStone({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.pounds, WORKED_EXAMPLE.outputs.pounds);
+  assert.ok(Math.abs(example.stone - WORKED_EXAMPLE.outputs.stone) < 1e-6);
+  assert.equal(example.wholeStones, WORKED_EXAMPLE.outputs.wholeStones);
+  assert.equal(example.remainingPounds, WORKED_EXAMPLE.outputs.remainingPounds);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('pounds-to-stone calculation.test.ts: ok');

@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { validateRivetSizeInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('rivet-size', () => {
   it('selects 3/16 for D_min 4.5 mm (t_max 1.5)', () => {
@@ -53,3 +54,16 @@ describe('rivet-size', () => {
     assert.equal(ok.result?.selected.holeMaxMm, 4.9149);
   });
 });
+
+{
+  const r = calculateRivetSize({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(Math.abs(r.minDiameterMm - WORKED_EXAMPLE.outputs.minDiameterMm) < 1e-6);
+  assert.equal(r.selected.label, WORKED_EXAMPLE.outputs.selectedLabel);
+  assert.ok(Math.abs(r.selected.diameterMm - WORKED_EXAMPLE.outputs.selectedDiameterMm) < 1e-6);
+  assert.ok(Math.abs(r.selected.holeMinMm - WORKED_EXAMPLE.outputs.holeMinMm) < 1e-6);
+  assert.ok(Math.abs(r.selected.holeMaxMm - WORKED_EXAMPLE.outputs.holeMaxMm) < 1e-6);
+  assert.ok(Math.abs(r.allowanceMm - WORKED_EXAMPLE.outputs.allowanceMm) < 1e-6);
+  assert.ok(Math.abs(r.clampingThicknessMm - WORKED_EXAMPLE.outputs.clampingThicknessMm) < 1e-6);
+  assert.ok(Math.abs(r.shankLengthMm - WORKED_EXAMPLE.outputs.shankLengthMm) < 1e-6);
+  assert.ok(Math.abs(r.multiplierC - WORKED_EXAMPLE.outputs.multiplierC) < 1e-6);
+}

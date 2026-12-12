@@ -11,6 +11,7 @@ import {
   weeksToYears,
   yearsToWeeks,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -54,5 +55,13 @@ assertClose(result.years, 0.9583, 4);
 assert.equal(result.days, 350);
 assert.match(shareResultText(result), /Weeks to Years Converter/);
 assert.match(shareResultText(result), /365\.2425/);
+
+{
+  const r = calculateWeeksToYears(WORKED_EXAMPLE.inputs);
+  assert.equal(r.weeks, WORKED_EXAMPLE.outputs.weeks);
+  assert.ok(Math.abs(r.years - WORKED_EXAMPLE.outputs.years) < 1e-6);
+  assert.equal(r.days, WORKED_EXAMPLE.outputs.days);
+  assert.equal(r.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('weeks-to-years calculation.test.ts: ok');

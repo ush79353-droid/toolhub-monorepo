@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateWaccInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateWacc', () => {
   it('700k/500k · 15%/8%/20% → ≈ 11.4167%', () => {
@@ -55,6 +56,33 @@ describe('interpretWacc', () => {
     assert.match(interpretWacc(11.42), /blended required return/i);
     assert.match(interpretWacc(0), /0\.00%/);
     assert.match(interpretWacc(-1), /negative/i);
+  });
+});
+
+describe('WORKED_EXAMPLE', () => {
+  it('matches engine', () => {
+    const {
+      costOfEquity,
+      equity,
+      costOfDebt,
+      debt,
+      taxRate,
+    } = WORKED_EXAMPLE.inputs;
+    const r = calculateWacc(costOfEquity, equity, costOfDebt, debt, taxRate)!;
+    assert.equal(r.totalCapital, WORKED_EXAMPLE.outputs.totalCapital);
+    assert.ok(
+      Math.abs(r.equityWeight - WORKED_EXAMPLE.outputs.equityWeight) < 1e-9,
+    );
+    assert.ok(Math.abs(r.debtWeight - WORKED_EXAMPLE.outputs.debtWeight) < 1e-9);
+    assert.ok(
+      Math.abs(r.afterTaxCostOfDebt - WORKED_EXAMPLE.outputs.afterTaxCostOfDebt) <
+        1e-9,
+    );
+    assert.ok(Math.abs(r.wacc - WORKED_EXAMPLE.outputs.wacc) < 1e-9);
+    assert.equal(
+      formatWaccPercent(r.wacc * 100),
+      WORKED_EXAMPLE.outputs.formattedWacc,
+    );
   });
 });
 

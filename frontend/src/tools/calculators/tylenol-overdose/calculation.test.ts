@@ -21,6 +21,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateTylenolOverdoseInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -263,6 +264,17 @@ function approx(a: number, b: number, eps = 1e-9): boolean {
   assert(summary.includes('Your level: 150 µg/mL'), 'level line');
   assert(summary.includes('Not medical advice'), 'disclaimer');
   assert(summary.includes('https://example.com/tools/tylenol-overdose'), 'url');
+}
+
+{
+  const worked = calculateTylenolOverdose(WORKED_EXAMPLE.inputs);
+  assert(worked.pathway === WORKED_EXAMPLE.outputs.pathway, 'worked pathway');
+  assert(worked.serumLevelUgPerMl === WORKED_EXAMPLE.outputs.serumLevelUgPerMl, 'worked serum');
+  assert(worked.treatmentLineUgPerMl === WORKED_EXAMPLE.outputs.treatmentLineUgPerMl, 'worked treatment');
+  assert(worked.probableLineUgPerMl === WORKED_EXAMPLE.outputs.probableLineUgPerMl, 'worked probable');
+  assert(worked.aboveTreatmentLine === WORKED_EXAMPLE.outputs.aboveTreatmentLine, 'worked aboveTreatment');
+  assert(worked.aboveProbableLine === WORKED_EXAMPLE.outputs.aboveProbableLine, 'worked aboveProbable');
+  assert(worked.statusHeadline === WORKED_EXAMPLE.outputs.statusHeadline, 'worked headline');
 }
 
 console.log('tylenol-overdose calculation.test.ts: ok');

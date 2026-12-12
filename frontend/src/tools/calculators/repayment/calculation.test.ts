@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateRepaymentInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null | undefined, expected: number, eps = 1e-2) {
   assert.ok(actual != null, `expected ~${expected}, got ${actual}`);
@@ -134,3 +135,46 @@ describe('validateRepaymentInput', () => {
     );
   });
 });
+
+{
+  const i = WORKED_EXAMPLE.inputs.annualRatePercent / 100 / 12;
+  assert.ok(Math.abs(i - WORKED_EXAMPLE.outputs.periodicRate) < 1e-6);
+  const payment = calculateFixedTermPayment(
+    WORKED_EXAMPLE.inputs.principal,
+    i,
+    WORKED_EXAMPLE.inputs.periods
+  );
+  assert.ok(payment !== null);
+  assert.ok(Math.abs(payment! - WORKED_EXAMPLE.outputs.payment) < 1e-6);
+  const built = generateAmortizationSchedule(
+    WORKED_EXAMPLE.inputs.principal,
+    i,
+    payment!,
+    WORKED_EXAMPLE.inputs.periods
+  );
+  assert.ok(built);
+  assert.equal(
+    built.numberOfPayments,
+    WORKED_EXAMPLE.outputs.numberOfPayments
+  );
+  assert.ok(
+    Math.abs(built.totalRepayment - WORKED_EXAMPLE.outputs.totalRepayment) <
+      1e-6
+  );
+  assert.ok(
+    Math.abs(built.totalInterest - WORKED_EXAMPLE.outputs.totalInterest) <
+      1e-6
+  );
+  assert.equal(
+    formatRepMoney(payment!, 'PKR'),
+    WORKED_EXAMPLE.outputs.paymentDisplay
+  );
+  assert.equal(
+    formatRepMoney(built.totalRepayment, 'PKR'),
+    WORKED_EXAMPLE.outputs.totalRepaymentDisplay
+  );
+  assert.equal(
+    formatRepMoney(built.totalInterest, 'PKR'),
+    WORKED_EXAMPLE.outputs.totalInterestDisplay
+  );
+}

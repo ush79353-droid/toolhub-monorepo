@@ -10,6 +10,7 @@ import {
   zonedClockToInstant,
 } from './calculation';
 import { ZONE_BY_ID } from './zones';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function utc(iso: string): Date {
   const d = new Date(iso);
@@ -129,6 +130,37 @@ assert.equal(
   const result = zonedClockToInstant(clock, ZONE_BY_ID.karachi);
   const instant = pickInstant(result, 'earlier')!;
   assert.equal(instantInZone(instant, ZONE_BY_ID.london).time, '12:00');
+}
+
+{
+  const clock = parseDateTime(
+    WORKED_EXAMPLE.inputs.date,
+    WORKED_EXAMPLE.inputs.time,
+  );
+  assert.ok(clock);
+  const result = zonedClockToInstant(
+    clock,
+    ZONE_BY_ID[WORKED_EXAMPLE.inputs.fromZoneId],
+  );
+  assert.equal(result.status, WORKED_EXAMPLE.outputs.status);
+  const instant = pickInstant(result, WORKED_EXAMPLE.inputs.disambiguation)!;
+  const view = instantInZone(
+    instant,
+    ZONE_BY_ID[WORKED_EXAMPLE.inputs.toZoneId],
+  );
+  assert.equal(view.date, WORKED_EXAMPLE.outputs.date);
+  assert.equal(view.time, WORKED_EXAMPLE.outputs.time);
+  assert.equal(view.time12, WORKED_EXAMPLE.outputs.time12);
+  assert.equal(view.offsetMinutes, WORKED_EXAMPLE.outputs.offsetMinutes);
+  assert.equal(
+    formatOffsetLabel(view.offsetMinutes),
+    WORKED_EXAMPLE.outputs.offsetLabel,
+  );
+  assert.equal(view.iana, WORKED_EXAMPLE.outputs.iana);
+  assert.equal(
+    formatDisplayTime(view, 'h12'),
+    WORKED_EXAMPLE.outputs.display12,
+  );
 }
 
 console.log('time-zones calculation.test.ts: ok');

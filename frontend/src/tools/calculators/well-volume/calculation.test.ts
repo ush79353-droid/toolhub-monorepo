@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createEmptyInput, LITERS_PER_M3, US_GALLONS_PER_M3 } from './types';
 import { evaluateWellVolume } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('well-volume', () => {
   it('length conversions', () => {
@@ -85,5 +86,14 @@ describe('well-volume', () => {
     assert.deepEqual(errors, {});
     assert.ok(result);
     assert.equal(result!.waterColumnHeightMeters, 20);
+  });
+
+  it('locks WORKED_EXAMPLE to calculateWellVolume', () => {
+    const r = calculateWellVolume(WORKED_EXAMPLE.inputs);
+    assert.equal(r.waterColumnHeightMeters, WORKED_EXAMPLE.outputs.waterColumnHeightMeters);
+    assert.equal(r.wellWaterVolumeM3, WORKED_EXAMPLE.outputs.wellWaterVolumeM3);
+    assert.equal(r.threeWellVolumesM3, WORKED_EXAMPLE.outputs.threeWellVolumesM3);
+    assert.equal(r.wellWaterVolumeDisplay, WORKED_EXAMPLE.outputs.wellWaterVolumeDisplay);
+    assert.equal(r.liters, WORKED_EXAMPLE.outputs.liters);
   });
 });

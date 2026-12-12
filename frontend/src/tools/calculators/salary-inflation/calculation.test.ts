@@ -10,6 +10,7 @@ import {
   EXAMPLE_PURCHASING_POWER_LOSS,
 } from './types';
 import { validateSalaryInflationInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example.ts';
 
 {
   const r = calculateSalaryInflation({
@@ -127,6 +128,13 @@ assert.equal(
   });
   assert.equal(negRef.isValid, false);
   assert.ok(negRef.errors.referenceSalary);
+}
+
+{
+  const r = calculateSalaryInflation(WORKED_EXAMPLE.inputs);
+  assert.ok(r);
+  assert.equal(r.adjustedSalary, WORKED_EXAMPLE.outputs.adjustedSalary);
+  assert.equal(r.gainLoss, WORKED_EXAMPLE.outputs.gainLoss);
 }
 
 console.log('salary-inflation calculation.test.ts: all assertions passed');

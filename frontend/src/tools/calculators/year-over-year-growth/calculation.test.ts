@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateYearOverYearGrowth } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const r = calculateYearOverYearGrowth({
@@ -45,6 +46,15 @@ import { calculateYearOverYearGrowth } from './calculation';
     calculateYearOverYearGrowth({ initialYearValue: 0, finalYearValue: 100 }),
     null
   );
+}
+
+{
+  const example = calculateYearOverYearGrowth(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example.yoyGrowthPercent, WORKED_EXAMPLE.outputs.yoyGrowthPercent);
+  assert.equal(example.formattedYoyGrowth, WORKED_EXAMPLE.outputs.formattedYoyGrowth);
+  assert.equal(example.cagrPercent, WORKED_EXAMPLE.outputs.cagrPercent);
+  assert.equal(example.formattedCagr, WORKED_EXAMPLE.outputs.formattedCagr);
 }
 
 console.log('year-over-year-growth calculation.test.ts: ok');

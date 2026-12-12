@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
 import { validateTrirInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 6): void {
   const eps = 10 ** -digits;
@@ -129,6 +130,18 @@ assert.equal(classifyTrirBand(8.01), 'high');
   assert.equal(reverse.isValid, true);
   assertClose(reverse.result!.injuries, 10);
   assert.equal(reverse.result!.injuriesEstimated, true);
+}
+
+{
+  const worked = calculateTRIR(
+    WORKED_EXAMPLE.inputs.injuries,
+    WORKED_EXAMPLE.inputs.hoursWorked,
+  );
+  assert.ok(worked);
+  assert.ok(Math.abs(worked.trir - WORKED_EXAMPLE.outputs.trir) < 1e-6);
+  assert.equal(worked.band, WORKED_EXAMPLE.outputs.band);
+  assert.equal(formatTrir(worked.trir), WORKED_EXAMPLE.outputs.formattedTrir);
+  assert.equal(worked.interpretation, WORKED_EXAMPLE.outputs.interpretation);
 }
 
 console.log('trir calculation.test.ts: all assertions passed');

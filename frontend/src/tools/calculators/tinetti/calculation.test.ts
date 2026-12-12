@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateTinettiInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Tinetti POMA totals', () => {
   it('screenshot fixture → 10 + 10 = 20 moderate', () => {
@@ -43,3 +44,13 @@ describe('validation', () => {
     assert.equal(validateTinettiInput(createDefaultInput()).result, null);
   });
 });
+
+{
+  const r = calculateTinetti(WORKED_EXAMPLE.inputs);
+  assert.ok(r);
+  assert.equal(r!.balanceTotal, WORKED_EXAMPLE.outputs.balanceTotal);
+  assert.equal(r!.gaitTotal, WORKED_EXAMPLE.outputs.gaitTotal);
+  assert.equal(r!.total, WORKED_EXAMPLE.outputs.total);
+  assert.equal(r!.riskBand, WORKED_EXAMPLE.outputs.riskBand);
+  assert.equal(r!.riskLabel, WORKED_EXAMPLE.outputs.riskLabel);
+}

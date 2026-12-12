@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import {
   calculateDistance,
   calculateSpeed,
+  calculateSpeedFromInput,
   calculateTime,
   convertDistance,
   convertSpeed,
@@ -16,6 +17,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { validateSpeedInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const approx = (actual: number, expected: number, tol = 1e-9) => {
   assert.ok(
@@ -188,3 +190,20 @@ describe('Speed Calculator engine', () => {
     assert.match(v.result!.interpretation, /time/i);
   });
 });
+
+{
+  const r = calculateSpeedFromInput(
+    { ...WORKED_EXAMPLE.inputs, segments: [...WORKED_EXAMPLE.inputs.segments] },
+    { ...WORKED_EXAMPLE.parsed },
+  );
+  assert.equal(r.distanceMeters, WORKED_EXAMPLE.outputs.distanceMeters);
+  assert.equal(r.timeSeconds, WORKED_EXAMPLE.outputs.timeSeconds);
+  assert.ok(Math.abs(r.speedMps! - WORKED_EXAMPLE.outputs.speedMps) < 1e-6);
+  assert.equal(r.distanceValue, WORKED_EXAMPLE.outputs.distanceValue);
+  assert.equal(r.timeValue, WORKED_EXAMPLE.outputs.timeValue);
+  assert.equal(r.speedValue, WORKED_EXAMPLE.outputs.speedValue);
+  assert.equal(r.distanceDisplay, WORKED_EXAMPLE.outputs.distanceDisplay);
+  assert.equal(r.timeDisplay, WORKED_EXAMPLE.outputs.timeDisplay);
+  assert.equal(r.speedDisplay, WORKED_EXAMPLE.outputs.speedDisplay);
+  assert.equal(r.formulaSteps[0], WORKED_EXAMPLE.outputs.formulaSteps[0]);
+}

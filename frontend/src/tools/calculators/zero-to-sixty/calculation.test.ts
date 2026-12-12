@@ -3,6 +3,7 @@ import { calculateZeroToSixty } from './calculation';
 import { DEFAULT_ZERO_TO_SIXTY_INPUT, type ZeroToSixtyInput } from './types';
 import { convertPower, convertWeight } from './units';
 import { validateZeroToSixtyInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function test(description: string, fn: () => void): void {
   try {
@@ -324,4 +325,20 @@ test('25. Steep hill exceeding traction prevents launch', () => {
   assert.strictEqual(steepHill.reachable, false);
 });
 
-console.log('All 25 ZeroToSixtyCalculator unit tests passed successfully!');
+test('26. Verified worked example matches engine output', () => {
+  const result = calculateZeroToSixty(WORKED_EXAMPLE.inputs);
+  assert.strictEqual(result.reachable, true);
+  if (result.reachable) {
+    assert.strictEqual(result.timeTo60Mph, WORKED_EXAMPLE.outputs.timeTo60Mph);
+    assert.strictEqual(result.timeTo100Kmh, WORKED_EXAMPLE.outputs.timeTo100Kmh);
+    assert.strictEqual(result.distanceTo60MphFeet, WORKED_EXAMPLE.outputs.distanceTo60MphFeet);
+    assert.strictEqual(result.distanceTo100KmhFeet, WORKED_EXAMPLE.outputs.distanceTo100KmhFeet);
+    assert.strictEqual(result.wheelHorsepower, WORKED_EXAMPLE.outputs.wheelHorsepower);
+    assert.strictEqual(result.powerToWeightHpPerTon, WORKED_EXAMPLE.outputs.powerToWeightHpPerTon);
+    assert.strictEqual(result.powerToWeightLbPerHp, WORKED_EXAMPLE.outputs.powerToWeightLbPerHp);
+    assert.strictEqual(result.averageAcceleration60MphG, WORKED_EXAMPLE.outputs.averageAcceleration60MphG);
+    assert.strictEqual(result.peakAccelerationG, WORKED_EXAMPLE.outputs.peakAccelerationG);
+  }
+});
+
+console.log('All 26 ZeroToSixtyCalculator unit tests passed successfully!');

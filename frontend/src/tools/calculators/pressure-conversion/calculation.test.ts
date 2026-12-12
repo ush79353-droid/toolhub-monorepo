@@ -16,6 +16,7 @@ import {
   PASCALS_PER_TORR,
 } from './types';
 import { pressureValueState } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-9): void {
   assert.ok(
@@ -67,5 +68,24 @@ assert.equal(pressureValueState(0), 'ok');
 assert.equal(pressureValueState(-1), 'ok');
 assert.equal(pressureValueState(Number.NaN), 'bad');
 assert.equal(formatPressure(0), '0');
+
+{
+  const pascals = toPascals(WORKED_EXAMPLE.inputs.value, WORKED_EXAMPLE.inputs.from);
+  const worked = buildResult(pascals, [...WORKED_EXAMPLE.inputs.units]);
+  assert.equal(worked.pascals, WORKED_EXAMPLE.outputs.pascals);
+  for (let i = 0; i < 4; i++) {
+    assert.ok(
+      Math.abs(worked.values[i]! - WORKED_EXAMPLE.outputs.values[i]!) < 1e-6,
+    );
+    assert.equal(
+      formatPressure(worked.values[i]!),
+      WORKED_EXAMPLE.outputs.formatted[i],
+    );
+  }
+  assert.equal(
+    worked.otherUnits.find((u) => u.id === 'kPa')!.value,
+    WORKED_EXAMPLE.outputs.kPa,
+  );
+}
 
 console.log('pressure-conversion calculation.test.ts: ok');

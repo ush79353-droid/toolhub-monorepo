@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateWaterIntakeInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -44,6 +45,18 @@ function assert(cond: unknown, msg: string): asserts cond {
 {
   const v = validateWaterIntakeInput(createDefaultInput());
   assert(v.result != null && v.result.totalLiters === 3.7, 'default');
+}
+
+{
+  const r = calculateWaterIntake(WORKED_EXAMPLE.inputs);
+  assert(r.totalLiters === WORKED_EXAMPLE.outputs.totalLiters, 'worked total');
+  assert(r.beverageLiters === WORKED_EXAMPLE.outputs.beverageLiters, 'worked bev L');
+  assert(r.beverageCups === WORKED_EXAMPLE.outputs.beverageCups, 'worked cups');
+  assert(r.formattedTotal === WORKED_EXAMPLE.outputs.formattedTotal, 'worked fmt total');
+  assert(
+    r.formattedBeverages === WORKED_EXAMPLE.outputs.formattedBeverages,
+    'worked fmt bev',
+  );
 }
 
 console.log('water-intake calculation.test.ts: ok');

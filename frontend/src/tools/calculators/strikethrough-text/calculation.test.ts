@@ -4,9 +4,11 @@ import {
   applyCombiningOverlay,
   convertToCensoredText,
   convertToStrikethrough,
+  generateStrikethroughResult,
 } from './calculation';
 import { evaluateStrikethrough } from './validation';
 import { LONG_STROKE, createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('strikethrough text generator', () => {
   it('TEST 1 — basic strikethrough', () => {
@@ -73,5 +75,13 @@ describe('strikethrough text generator', () => {
     assert.equal(errors.form, undefined);
     assert.equal(convertToStrikethrough(''), '');
     assert.equal(convertToCensoredText(''), '');
+  });
+
+  it('worked example', () => {
+    const r = generateStrikethroughResult(WORKED_EXAMPLE.inputs.text);
+    assert.equal(r.strikethrough, WORKED_EXAMPLE.outputs.strikethrough);
+    assert.equal(r.shortStroke, WORKED_EXAMPLE.outputs.shortStroke);
+    assert.equal(r.solidus, WORKED_EXAMPLE.outputs.solidus);
+    assert.equal(r.censored, WORKED_EXAMPLE.outputs.censored);
   });
 });

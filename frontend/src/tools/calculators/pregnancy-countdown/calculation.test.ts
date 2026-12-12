@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluatePregnancyCountdown } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('pregnancy-countdown-calculator', () => {
   it('LMP + 280 fixtures', () => {
@@ -113,4 +114,36 @@ describe('pregnancy-countdown-calculator', () => {
     assert.equal(r.dueDateIso, '2024-09-01');
     assert.equal(r.eddComputedFromLmp, false);
   });
+
 });
+
+{
+  const example = calculatePregnancyCountdown(
+    WORKED_EXAMPLE.inputs.lmpIso,
+    WORKED_EXAMPLE.inputs.dueIso,
+    WORKED_EXAMPLE.inputs.asOfIso,
+  );
+  assert.equal(example.mode, WORKED_EXAMPLE.outputs.mode);
+  assert.equal(example.dueDateIso, WORKED_EXAMPLE.outputs.dueDateIso);
+  assert.equal(example.elapsedDays, WORKED_EXAMPLE.outputs.elapsedDays);
+  assert.equal(example.completedWeeks, WORKED_EXAMPLE.outputs.completedWeeks);
+  assert.equal(
+    example.remainingDaysInWeek,
+    WORKED_EXAMPLE.outputs.remainingDaysInWeek,
+  );
+  assert.equal(
+    example.gestationalLabel,
+    WORKED_EXAMPLE.outputs.gestationalLabel,
+  );
+  assert.equal(example.daysRemaining, WORKED_EXAMPLE.outputs.daysRemaining);
+  assert.equal(example.status, WORKED_EXAMPLE.outputs.status);
+  assert.equal(example.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+  assert.ok(
+    Math.abs(example.progressPercent - WORKED_EXAMPLE.outputs.progressPercent) <
+      1e-6,
+  );
+  assert.equal(
+    example.eddComputedFromLmp,
+    WORKED_EXAMPLE.outputs.eddComputedFromLmp,
+  );
+}

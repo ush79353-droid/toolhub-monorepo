@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { calculateSir, simulateSir } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Conservation & nonnegativity with infection
 {
@@ -40,6 +41,25 @@ import { createDefaultInput } from './types';
   });
   assert.equal(r.r0, 2.8);
   assert.ok(r.peakInfected > 0);
+}
+
+{
+  const example = calculateSir(
+    { ...createDefaultInput(), disease: WORKED_EXAMPLE.inputs.disease },
+    {
+      N: WORKED_EXAMPLE.inputs.N,
+      S: WORKED_EXAMPLE.inputs.S,
+      I: WORKED_EXAMPLE.inputs.I,
+      R: WORKED_EXAMPLE.inputs.R,
+      days: WORKED_EXAMPLE.inputs.days,
+    },
+  );
+  assert.equal(example.beta, WORKED_EXAMPLE.outputs.beta);
+  assert.equal(example.gamma, WORKED_EXAMPLE.outputs.gamma);
+  assert.equal(example.r0, WORKED_EXAMPLE.outputs.r0);
+  assert.equal(example.diseaseLabel, WORKED_EXAMPLE.outputs.diseaseLabel);
+  assert.equal(example.peakInfected, WORKED_EXAMPLE.outputs.peakInfected);
+  assert.equal(example.peakDay, WORKED_EXAMPLE.outputs.peakDay);
 }
 
 console.log('sir-model calculation.test.ts: ok');

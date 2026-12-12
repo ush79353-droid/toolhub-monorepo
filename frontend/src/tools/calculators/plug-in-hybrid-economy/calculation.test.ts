@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculatePlugInHybridEconomy } from './calculation';
 import { KM_PER_MI, l100ToMpg, mpgToL100 } from './presets';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculatePlugInHybridEconomy', () => {
   it('Prius-like: all short trips → full electric share', () => {
@@ -47,3 +48,12 @@ describe('calculatePlugInHybridEconomy', () => {
     assert.ok(Math.abs(l100ToMpg(r.yourL100) - r.yourMpg) < 0.2);
   });
 });
+
+{
+  const example = calculatePlugInHybridEconomy({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.batteryKmPerMonth, WORKED_EXAMPLE.outputs.batteryKmPerMonth);
+  assert.equal(example.gasKmPerMonth, WORKED_EXAMPLE.outputs.gasKmPerMonth);
+  assert.equal(example.yourL100, WORKED_EXAMPLE.outputs.yourL100);
+  assert.equal(example.phevMonthlyCostPkr, WORKED_EXAMPLE.outputs.phevMonthlyCostPkr);
+  assert.equal(example.monthlySavingsPkr, WORKED_EXAMPLE.outputs.monthlySavingsPkr);
+}

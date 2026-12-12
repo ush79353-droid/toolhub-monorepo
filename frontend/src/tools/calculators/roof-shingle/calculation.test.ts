@@ -5,6 +5,7 @@ import {
   pitchMultiplierFromX12,
   SQ_M_PER_SQUARE,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('roof-shingle', () => {
   it('2:12 multiplier is ~1.0138', () => {
@@ -39,3 +40,14 @@ describe('roof-shingle', () => {
     );
   });
 });
+
+{
+  const r = calculateRoofShingle(WORKED_EXAMPLE.inputs);
+  assert.ok(Math.abs(r.footprintM2 - WORKED_EXAMPLE.outputs.footprintM2) < 1e-6);
+  assert.ok(Math.abs(r.multiplier - WORKED_EXAMPLE.outputs.multiplier) < 1e-6);
+  assert.ok(Math.abs(r.roofAreaM2 - WORKED_EXAMPLE.outputs.roofAreaM2) < 1e-6);
+  assert.ok(Math.abs(r.roofSquares - WORKED_EXAMPLE.outputs.roofSquares) < 1e-6);
+  assert.equal(r.bundles, WORKED_EXAMPLE.outputs.bundles);
+  assert.equal(r.shingles, WORKED_EXAMPLE.outputs.shingles);
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}

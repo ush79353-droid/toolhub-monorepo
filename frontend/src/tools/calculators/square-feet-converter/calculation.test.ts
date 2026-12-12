@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { convertArea, formatArea, shareResultText, calculateSquareFeetConverter } from './calculation';
 import { DEFAULT_TARGET_UNIT } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const tol = 10 ** -digits;
@@ -68,6 +69,16 @@ assert.match(formatArea(9.290304), /9\.290304/);
   assert.match(text, /Square Feet Converter/);
   assert.match(text, /100 ft² = 9\.290304 m²/);
   assert.match(text, /square-feet-converter/);
+}
+
+{
+  const example = calculateSquareFeetConverter({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.squareFeet, WORKED_EXAMPLE.outputs.squareFeet);
+  assert.ok(
+    Math.abs(example.converted - WORKED_EXAMPLE.outputs.converted) < 1e-6,
+  );
+  assert.equal(example.targetUnit, WORKED_EXAMPLE.outputs.targetUnit);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
 }
 
 console.log('square-feet-converter calculation.test.ts: ok');

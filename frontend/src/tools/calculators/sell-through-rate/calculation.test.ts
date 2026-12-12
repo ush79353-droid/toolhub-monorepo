@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { calculateSellThroughRate } from './calculation';
 import { validateSellThroughRateInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const res = calculateSellThroughRate(150, 200);
@@ -31,6 +32,16 @@ import { validateSellThroughRateInput } from './validation';
   const v = validateSellThroughRateInput({ unitsSold: '', unitsReceived: '10' });
   assert.equal(v.isValid, false);
   assert.equal(Object.keys(v.errors).length, 0);
+}
+
+{
+  const example = calculateSellThroughRate(
+    WORKED_EXAMPLE.inputs.unitsSold,
+    WORKED_EXAMPLE.inputs.unitsReceived,
+  );
+  assert.ok(example);
+  assert.equal(example.sellThroughRatePercent, WORKED_EXAMPLE.outputs.sellThroughRatePercent);
+  assert.equal(example.formattedRate, WORKED_EXAMPLE.outputs.formattedRate);
 }
 
 console.log('sell-through-rate calculation.test ok');

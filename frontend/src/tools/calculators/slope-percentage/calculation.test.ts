@@ -11,6 +11,7 @@ import {
   calculateSlopeAngleDegrees,
   calculateSlopePercentage,
   calculateSlopePercentageFromAngle,
+  formatFixed,
   formatSlopeRatio,
   fromMeters,
   pickSlopePath,
@@ -18,6 +19,7 @@ import {
 } from './calculation';
 import { createBlankInput, createDefaultInput } from './types';
 import { evaluateSlopePercentage } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number | null, expected: number, eps = 0.02) {
   assert.ok(actual != null, `expected ${expected}, got null`);
@@ -193,6 +195,35 @@ assert.equal(
   assert.ok(e.result);
   approx(e.result!.slopePercent, -25);
   approx(e.result!.angleDeg, -14.04);
+}
+
+{
+  const pct = calculateSlopePercentage(
+    WORKED_EXAMPLE.inputs.rise,
+    WORKED_EXAMPLE.inputs.run,
+  );
+  const angle = calculateSlopeAngleDegrees(
+    WORKED_EXAMPLE.inputs.rise,
+    WORKED_EXAMPLE.inputs.run,
+  );
+  assert.ok(pct != null && angle != null, 'worked example result');
+  assert.equal(pct, WORKED_EXAMPLE.outputs.slopePercent);
+  assert.ok(
+    Math.abs(angle - WORKED_EXAMPLE.outputs.angleDeg) < 1e-6,
+    'worked example angleDeg',
+  );
+  assert.equal(
+    formatSlopeRatio(WORKED_EXAMPLE.inputs.rise, WORKED_EXAMPLE.inputs.run),
+    WORKED_EXAMPLE.outputs.slopeRatio,
+  );
+  assert.equal(
+    formatFixed(pct, 2),
+    WORKED_EXAMPLE.outputs.formattedPercent,
+  );
+  assert.equal(
+    formatFixed(angle, 2),
+    WORKED_EXAMPLE.outputs.formattedAngle,
+  );
 }
 
 console.log('slope-percentage calculation.test.ts: all assertions passed');

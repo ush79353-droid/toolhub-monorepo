@@ -17,6 +17,7 @@ import {
   type DisabilityCondition,
 } from './types';
 import { validateVaDisabilityInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(condition: boolean, message: string): void {
   if (!condition) throw new Error(message);
@@ -125,5 +126,20 @@ const share = formatResultSummary(
 );
 assert(share.includes('Combined rating: 70%') && share.includes('2026'), 'share text');
 assert(formatResultSummary('VA Disability Calculator', defaults, null) === '', 'null result → empty');
+
+{
+  const worked = calculateVaDisability({ ...WORKED_EXAMPLE.inputs });
+  assert(
+    worked?.combinedBeforeRounding === WORKED_EXAMPLE.outputs.combinedBeforeRounding,
+    'worked before round',
+  );
+  assert(worked?.combinedRating === WORKED_EXAMPLE.outputs.combinedRating, 'worked rating');
+  assert(
+    Math.abs(
+      (worked?.monthlyCompensation ?? 0) - WORKED_EXAMPLE.outputs.monthlyCompensation,
+    ) < 1e-6,
+    'worked monthly',
+  );
+}
 
 console.log('va-disability calculation.test.ts: all asserts passed');

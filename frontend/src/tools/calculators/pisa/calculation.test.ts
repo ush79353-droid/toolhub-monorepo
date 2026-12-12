@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createExampleInput, createEmptyInput } from './types';
 import { validatePisaInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Hemisphere 180°
 {
@@ -77,6 +78,33 @@ import { validatePisaInput } from './validation';
   assert.equal(v.isValid, true);
   assert.ok(v.result?.pisaCm2 != null);
   assert.ok(Math.abs(v.result!.pisaCm2! - 2 * Math.PI) < 1e-6);
+}
+
+{
+  const pisaCm2 = angleCorrectedPisaCm2(
+    WORKED_EXAMPLE.inputs.radiusCm,
+    WORKED_EXAMPLE.inputs.alphaDeg,
+  );
+  assert.ok(pisaCm2 != null);
+  assert.ok(Math.abs(pisaCm2! - WORKED_EXAMPLE.outputs.pisaCm2) < 1e-6);
+  const vfrMlPerS = volumeFlowRateMlPerS(
+    pisaCm2!,
+    WORKED_EXAMPLE.inputs.vrCmPerS,
+  );
+  assert.ok(vfrMlPerS != null);
+  assert.ok(Math.abs(vfrMlPerS! - WORKED_EXAMPLE.outputs.vfrMlPerS) < 1e-6);
+  const orificeCm2 = orificeAreaCm2(
+    vfrMlPerS!,
+    WORKED_EXAMPLE.inputs.vmaxCmPerS,
+  );
+  assert.ok(orificeCm2 != null);
+  assert.ok(Math.abs(orificeCm2! - WORKED_EXAMPLE.outputs.orificeCm2) < 1e-6);
+  assert.ok(
+    Math.abs(orificeCm2! * 100 - WORKED_EXAMPLE.outputs.eroaMm2) < 1e-6,
+  );
+  const rvolMl = regurgitantVolumeMl(orificeCm2!, WORKED_EXAMPLE.inputs.vtiCm);
+  assert.ok(rvolMl != null);
+  assert.ok(Math.abs(rvolMl! - WORKED_EXAMPLE.outputs.rvolMl) < 1e-6);
 }
 
 console.log('pisa calculation.test.ts: ok');

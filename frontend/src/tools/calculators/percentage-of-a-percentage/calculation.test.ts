@@ -5,6 +5,7 @@
 
 import assert from 'node:assert/strict';
 import {
+  buildPercentageOfPercentageResult,
   calculatePercentageOfPercentage,
   calculatePercentageOfValue,
   calculateSuccessiveDecreases,
@@ -13,6 +14,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluatePercentageOfPercentage } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(calculatePercentageOfPercentage(40, 90), 36);
 assert.equal(calculatePercentageOfPercentage(30, 80), 24);
@@ -66,6 +68,22 @@ assert.equal(calculateSuccessiveDecreases(100, 10, 20), 72);
   const e = evaluatePercentageOfPercentage(input);
   assert.ok(e.result);
   assert.equal(e.result!.formattedPrimary, '132.00');
+}
+
+{
+  const example = calculatePercentageOfPercentage(
+    WORKED_EXAMPLE.inputs.p1,
+    WORKED_EXAMPLE.inputs.p2,
+  );
+  assert.equal(example, WORKED_EXAMPLE.outputs.result);
+  const built = buildPercentageOfPercentageResult({
+    mode: 'of-percentage',
+    p1: WORKED_EXAMPLE.inputs.p1,
+    p2: WORKED_EXAMPLE.inputs.p2,
+    precision: 2,
+  });
+  assert.ok(built);
+  assert.equal(built!.formattedPrimary, WORKED_EXAMPLE.outputs.formattedPrimary);
 }
 
 console.log(

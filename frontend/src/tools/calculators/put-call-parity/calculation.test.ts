@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createExampleInput } from './types';
 import { validatePutCallParityInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('put-call parity core', () => {
   it('solves put from C=10, PV=95, S=100 → P=5', () => {
@@ -91,5 +92,18 @@ describe('put-call parity validation', () => {
       null,
     );
     assert.equal(tooMany.isValid, false);
+  });
+
+  it('worked example matches engine', () => {
+    const example = solvePutCallParity(
+      {
+        call: WORKED_EXAMPLE.inputs.call,
+        put: WORKED_EXAMPLE.inputs.put,
+        pvStrike: WORKED_EXAMPLE.inputs.pvStrike,
+        spot: WORKED_EXAMPLE.inputs.spot,
+      },
+      WORKED_EXAMPLE.inputs.solveTarget,
+    );
+    assert.equal(example, WORKED_EXAMPLE.outputs.put);
   });
 });

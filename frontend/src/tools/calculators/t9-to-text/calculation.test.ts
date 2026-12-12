@@ -13,6 +13,7 @@ import { lookupT9Sequence } from './dictionary';
 import { multiTapLetter } from './mappings';
 import { evaluateT9ToText } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('textToT9', () => {
   it('HELLO → 43556', () => {
@@ -114,3 +115,8 @@ describe('evaluate / empty / invalid', () => {
     assert.equal(wordToT9Sequence('MORNING'), '6676464');
   });
 });
+
+const example = convertT9ToText(WORKED_EXAMPLE.inputs.t9Input);
+assert.equal(example.output, WORKED_EXAMPLE.outputs.output);
+assert.equal(example.tokens[0]?.kind, WORKED_EXAMPLE.outputs.tokenKind);
+assert.equal(example.tokens[0]?.value, WORKED_EXAMPLE.outputs.tokenValue);

@@ -8,6 +8,7 @@ import {
   shareResultText,
 } from './calculation';
 import { validatePoundsToOunces } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(OUNCES_PER_POUND, 16);
 
@@ -58,5 +59,12 @@ assert.ok(!validatePoundsToOunces({ source: 'ounces', pounds: null, ounces: Numb
 
 assert.equal(formatMass(poundsToOunces(1)), '16');
 assert.equal(formatMass(ouncesToPounds(1)), '0.0625');
+
+{
+  const example = calculatePoundsToOunces({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.pounds, WORKED_EXAMPLE.outputs.pounds);
+  assert.equal(example.ounces, WORKED_EXAMPLE.outputs.ounces);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('pounds-to-ounces calculation.test.ts: ok');

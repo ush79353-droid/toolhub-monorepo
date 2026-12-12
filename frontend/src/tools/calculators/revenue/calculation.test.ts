@@ -3,6 +3,7 @@
  */
 import assert from 'node:assert/strict';
 import { calculateRevenue } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const revenue = calculateRevenue({
   solveFor: 'totalRevenue',
@@ -60,5 +61,14 @@ const zeroOk = calculateRevenue({
 });
 assert.ok(zeroOk);
 assert.equal(zeroOk.totalRevenue, 0);
+
+{
+  const worked = calculateRevenue({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(worked);
+  assert.equal(worked.solvedField, WORKED_EXAMPLE.outputs.solvedField);
+  assert.equal(worked.price, WORKED_EXAMPLE.outputs.price);
+  assert.equal(worked.quantity, WORKED_EXAMPLE.outputs.quantity);
+  assert.equal(worked.totalRevenue, WORKED_EXAMPLE.outputs.totalRevenue);
+}
 
 console.log('revenue calculation.test.ts: all assertions passed');

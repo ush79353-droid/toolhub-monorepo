@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { evaluateTaktTime } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('simple fixture 3h / 500 → 21.6 s/unit', () => {
   it('exact 21.6', () => {
@@ -68,3 +69,12 @@ describe('validation', () => {
     assert.equal(convertTimeToSeconds(1, 'days'), 86400);
   });
 });
+
+const exampleAvail = convertTimeToSeconds(WORKED_EXAMPLE.inputs.availableHours, 'hours');
+assert.equal(exampleAvail, WORKED_EXAMPLE.outputs.availableSeconds);
+const exampleTakt = calculateSimpleTaktTime(exampleAvail, WORKED_EXAMPLE.inputs.demand)!;
+assert.ok(Math.abs(exampleTakt - WORKED_EXAMPLE.outputs.taktSecondsPerUnit) < 1e-6);
+const exampleDisplay = formatTaktDisplay(exampleTakt);
+assert.equal(exampleDisplay.value, WORKED_EXAMPLE.outputs.displayValue);
+assert.equal(exampleDisplay.unit, WORKED_EXAMPLE.outputs.displayUnit);
+assert.equal(exampleDisplay.label, WORKED_EXAMPLE.outputs.displayLabel);

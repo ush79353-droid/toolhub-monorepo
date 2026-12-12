@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validatePregnancyInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Due-date mode sample Mar 21, 2027 → LMP-equivalent −280
 {
@@ -76,6 +77,34 @@ import { validatePregnancyInput } from './validation';
   const v = validatePregnancyInput(createDefaultInput());
   assert.equal(v.isValid, true);
   assert.ok(v.result);
+}
+
+{
+  const example = calculatePregnancy({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example!.dueDateIso, WORKED_EXAMPLE.outputs.dueDateIso);
+  assert.equal(example!.lmpEquivalentIso, WORKED_EXAMPLE.outputs.lmpEquivalentIso);
+  assert.equal(
+    example!.conceptionApproxIso,
+    WORKED_EXAMPLE.outputs.conceptionApproxIso,
+  );
+  assert.equal(
+    example!.gestationalAgeDays,
+    WORKED_EXAMPLE.outputs.gestationalAgeDays,
+  );
+  assert.equal(example!.gestationalWeeks, WORKED_EXAMPLE.outputs.gestationalWeeks);
+  assert.equal(
+    example!.gestationalDaysRemainder,
+    WORKED_EXAMPLE.outputs.gestationalDaysRemainder,
+  );
+  assert.equal(
+    example!.formattedDueDate,
+    WORKED_EXAMPLE.outputs.formattedDueDate,
+  );
+  assert.equal(
+    example!.gestationalLabel,
+    WORKED_EXAMPLE.outputs.gestationalLabel,
+  );
 }
 
 console.log('pregnancy calculation.test.ts: ok');

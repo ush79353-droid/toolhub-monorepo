@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { validateWheelOffsetInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, tol = 1e-9) {
   assert.ok(
@@ -151,5 +152,13 @@ describe('Wheel Offset Calculator engine', () => {
   it('blank → no result', () => {
     const v = validateWheelOffsetInputs(createBlankInput());
     assert.equal(v.result, null);
+  });
+
+  it('locks WORKED_EXAMPLE to computeWheelOffset', () => {
+    const r = computeWheelOffset(WORKED_EXAMPLE.inputs);
+    approx(r.clearanceChangeMm, WORKED_EXAMPLE.outputs.clearanceChangeMm, 1e-6);
+    approx(r.positionChangeMm, WORKED_EXAMPLE.outputs.positionChangeMm, 1e-6);
+    assert.equal(r.clearanceDisplay, WORKED_EXAMPLE.outputs.clearanceDisplay);
+    assert.equal(r.positionDisplay, WORKED_EXAMPLE.outputs.positionDisplay);
   });
 });

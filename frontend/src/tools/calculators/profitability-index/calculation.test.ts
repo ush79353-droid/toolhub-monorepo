@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateProfitabilityIndex } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   assert.equal(calculateProfitabilityIndex(100_000, 120_000), 1.2);
@@ -32,6 +33,16 @@ import { validateProfitabilityIndex } from './validation';
   });
   assert.equal(ok.isValid, true);
   assert.equal(ok.result?.pi, 1.2);
+}
+
+{
+  const example = calculateProfitabilityIndex(
+    WORKED_EXAMPLE.inputs.initialInvestment,
+    WORKED_EXAMPLE.inputs.pvFutureCashFlow,
+  );
+  assert.ok(example !== null);
+  assert.ok(Math.abs(example - WORKED_EXAMPLE.outputs.pi) < 1e-6);
+  assert.equal(formatPi(example), WORKED_EXAMPLE.outputs.display);
 }
 
 console.log('profitability-index calculation.test.ts: ok');

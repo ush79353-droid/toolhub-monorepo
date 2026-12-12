@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateProteinCreatinineRatioInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -51,6 +52,24 @@ function assert(cond: unknown, msg: string): asserts cond {
     creatinineUnit: 'mg_dl',
   });
   assert(v.errors.creatinineText, 'zero creatinine field error');
+}
+
+{
+  const example = calculateProteinCreatinineRatio(WORKED_EXAMPLE.inputs);
+  assert(example.upcrGg === WORKED_EXAMPLE.outputs.upcrGg, 'worked upcrGg');
+  assert(example.upcrMgG === WORKED_EXAMPLE.outputs.upcrMgG, 'worked upcrMgG');
+  assert(
+    example.formattedGg === WORKED_EXAMPLE.outputs.formattedGg,
+    'worked formattedGg',
+  );
+  assert(
+    example.proteinMgDl === WORKED_EXAMPLE.outputs.proteinMgDl,
+    'worked proteinMgDl',
+  );
+  assert(
+    example.creatinineMgDl === WORKED_EXAMPLE.outputs.creatinineMgDl,
+    'worked creatinineMgDl',
+  );
 }
 
 console.log('protein-creatinine-ratio calculation.test.ts: ok');

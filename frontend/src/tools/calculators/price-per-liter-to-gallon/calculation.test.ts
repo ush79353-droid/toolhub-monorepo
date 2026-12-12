@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { LITERS_PER_GALLON } from './types';
 import { parseOptionalNumber, validatePricePerLiterToGallon } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -84,5 +85,23 @@ assert.ok(
     currency: 'USD',
   }).isValid,
 );
+
+{
+  const example = calculatePricePerLiterToGallon({
+    source: WORKED_EXAMPLE.inputs.source,
+    pricePerLiter: WORKED_EXAMPLE.inputs.pricePerLiter,
+    pricePerGallon: null,
+    gallonSystem: WORKED_EXAMPLE.inputs.gallonSystem,
+    currency: WORKED_EXAMPLE.inputs.currency,
+  });
+  assert.ok(
+    Math.abs(example.pricePerGallon - WORKED_EXAMPLE.outputs.pricePerGallon) <
+      1e-6,
+  );
+  assert.equal(
+    example.litersPerGallon,
+    WORKED_EXAMPLE.outputs.litersPerGallon,
+  );
+}
 
 console.log('price-per-liter-to-gallon calculation.test.ts: ok');

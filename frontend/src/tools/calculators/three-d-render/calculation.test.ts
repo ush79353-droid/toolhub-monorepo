@@ -18,6 +18,7 @@ import {
 } from './calculation';
 import { createDefaultInput, toDatetimeLocalValue } from './types';
 import { evaluateThreeDRender, validateThreeDRenderInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-9) {
   assert.ok(
@@ -155,6 +156,28 @@ function approx(actual: number, expected: number, eps = 1e-9) {
 // Workload helper
 {
   approx(calculateWorkloadSeconds(600, 1000), 600_000);
+}
+
+{
+  const timePerFrameSeconds = timeToSeconds(
+    WORKED_EXAMPLE.inputs.timePerFrameMinutes,
+    'minutes',
+  );
+  assert.equal(timePerFrameSeconds, WORKED_EXAMPLE.outputs.timePerFrameSeconds);
+  const totalRenderSeconds = calculateTotalRenderSeconds(
+    timePerFrameSeconds,
+    WORKED_EXAMPLE.inputs.frames,
+    WORKED_EXAMPLE.inputs.machines,
+  );
+  assert.equal(totalRenderSeconds, WORKED_EXAMPLE.outputs.totalRenderSeconds);
+  assert.equal(
+    secondsToUnit(totalRenderSeconds, 'minutes'),
+    WORKED_EXAMPLE.outputs.totalRenderMinutes,
+  );
+  assert.equal(
+    formatHumanDuration(totalRenderSeconds),
+    WORKED_EXAMPLE.outputs.humanDuration,
+  );
 }
 
 console.log('three-d-render calculation.test.ts: ok');

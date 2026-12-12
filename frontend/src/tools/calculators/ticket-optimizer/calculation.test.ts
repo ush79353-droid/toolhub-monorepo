@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { validateTicketOptimizerInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Ticket Optimizer engine', () => {
   it('10 singles × 2.50 → 25.00', () => {
@@ -215,3 +216,14 @@ describe('Ticket Optimizer engine', () => {
     assert.equal(r.minimumCost, 56);
   });
 });
+
+{
+  const example = computeTicketOptimizer(WORKED_EXAMPLE.inputs);
+  assert.equal(example.totalTrips, WORKED_EXAMPLE.outputs.totalTrips);
+  assert.equal(example.minimumCost, WORKED_EXAMPLE.outputs.minimumCost);
+  assert.equal(example.individualTicketCost, WORKED_EXAMPLE.outputs.individualTicketCost);
+  assert.equal(
+    example.recommendations.find((x) => x.ticketType === 'single')?.quantity,
+    WORKED_EXAMPLE.outputs.singleTicketQuantity,
+  );
+}

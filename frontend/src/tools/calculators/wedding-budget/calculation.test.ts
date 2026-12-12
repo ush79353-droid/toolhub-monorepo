@@ -6,6 +6,7 @@ import type { CurrencyRatesSnapshot } from '@/tools/shared/currency-rates';
 import { calculateWeddingBudget, sectionTotal } from './calculation';
 import { createDefaultInput } from './types';
 import { validateWeddingBudgetInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(sectionTotal([10, 20, 30]), 60);
 assert.equal(sectionTotal([-1]), null);
@@ -106,5 +107,14 @@ assert.equal(mixedResult.result.calcCurrency, 'PKR');
 assert.equal(mixedResult.result.brideGroomTotal, 28_000);
 assert.equal(mixedResult.result.totalWeddingCost, 28_000);
 assert.equal(mixedResult.result.budgetBalance, 72_000);
+
+{
+  const example = calculateWeddingBudget(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example.totalWeddingCost, WORKED_EXAMPLE.outputs.totalWeddingCost);
+  assert.equal(example.costPerGuest, WORKED_EXAMPLE.outputs.costPerGuest);
+  assert.equal(example.budgetBalance, WORKED_EXAMPLE.outputs.budgetBalance);
+  assert.equal(example.balanceStatus, WORKED_EXAMPLE.outputs.balanceStatus);
+}
 
 console.log('wedding-budget calculation.test.ts: all assertions passed');

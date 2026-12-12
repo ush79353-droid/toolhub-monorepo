@@ -17,6 +17,7 @@ import {
   type PomisInput,
 } from './types';
 import { validatePomisInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number | null | undefined, expected: number, tol = 0.01) {
   assert.ok(actual != null, `expected ${expected}, got null`);
@@ -166,5 +167,22 @@ describe('POMIS Calculator engine', () => {
       investmentAmount: String(DEFAULT_POMIS_SCHEME.individualInvestmentLimit),
     });
     assert.equal(v.isValid, true);
+  });
+
+  it('worked example matches engine', () => {
+    const example = calculatePomisFromInput(WORKED_EXAMPLE.inputs);
+    assert.ok(example);
+    assert.equal(example.monthlyIncome, WORKED_EXAMPLE.outputs.monthlyIncome);
+    assert.equal(example.annualIncome, WORKED_EXAMPLE.outputs.annualIncome);
+    assert.equal(example.totalInterest, WORKED_EXAMPLE.outputs.totalInterest);
+    assert.equal(
+      example.totalCashReceived,
+      WORKED_EXAMPLE.outputs.totalCashReceived,
+    );
+    assert.equal(
+      example.investmentTermYears,
+      WORKED_EXAMPLE.outputs.investmentTermYears,
+    );
+    assert.equal(example.maturityDate, WORKED_EXAMPLE.outputs.maturityDate);
   });
 });

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateRateOfReturn, rateWithoutCashFlows } from './calculation';
 import { createDefaultInput } from './types';
 import { validateRateOfReturnInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const closed = rateWithoutCashFlows(1000, 5000, 10, 12);
@@ -61,7 +62,7 @@ import { validateRateOfReturnInput } from './validation';
 }
 
 {
-  // PV grows with monthly deposits; solve should find a positive rate below the no-PMT case.
+  // Contributions (1000 + 50×120) exceed FV 5000 → solved rate is negative, below no-PMT case.
   const withDeposit = calculateRateOfReturn(
     1000,
     5000,
@@ -75,7 +76,7 @@ import { validateRateOfReturnInput } from './validation';
   );
   assert.ok(withDeposit);
   assert.ok(withDeposit.annualRatePercent < 16.203);
-  assert.ok(withDeposit.annualRatePercent > 0);
+  assert.ok(withDeposit.annualRatePercent < 0);
   assert.ok(Number.isFinite(withDeposit.annualRatePercent));
 }
 
@@ -112,6 +113,31 @@ import { validateRateOfReturnInput } from './validation';
   });
   assert.equal(bad.isValid, false);
   assert.ok(bad.errors.initialInvestment);
+}
+
+{
+  const example = calculateRateOfReturn(
+    WORKED_EXAMPLE.inputs.initialInvestment,
+    WORKED_EXAMPLE.inputs.finalAmount,
+    WORKED_EXAMPLE.inputs.term,
+    WORKED_EXAMPLE.inputs.termUnit,
+    WORKED_EXAMPLE.inputs.compounding,
+    WORKED_EXAMPLE.inputs.periodicCashFlow,
+    WORKED_EXAMPLE.inputs.cashFlowFrequency,
+    WORKED_EXAMPLE.inputs.paymentTiming,
+    WORKED_EXAMPLE.inputs.currency,
+  );
+  assert.ok(example);
+  assert.equal(example!.termYears, WORKED_EXAMPLE.outputs.termYears);
+  assert.equal(
+    example!.compoundingPeriodsPerYear,
+    WORKED_EXAMPLE.outputs.compoundingPeriodsPerYear,
+  );
+  assert.ok(
+    Math.abs(example!.annualRatePercent - WORKED_EXAMPLE.outputs.annualRatePercent) <
+      1e-6,
+  );
+  assert.equal(example!.formattedRate, WORKED_EXAMPLE.outputs.formattedRate);
 }
 
 console.log('rate-of-return calculation.test ok');

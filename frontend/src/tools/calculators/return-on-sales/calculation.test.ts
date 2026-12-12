@@ -5,6 +5,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateReturnOnSalesInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const r = calculateReturnOnSales({ operatingProfit: 25_000, netSales: 100_000 });
@@ -112,6 +113,12 @@ import { validateReturnOnSalesInput } from './validation';
   );
   assert.equal(blocked.isValid, false);
   assert.ok(blocked.errors.form);
+}
+
+{
+  const worked = calculateReturnOnSales({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(worked);
+  assert.equal(worked.rosPercent, WORKED_EXAMPLE.outputs.rosPercent);
 }
 
 console.log('return-on-sales calculation.test.ts: all assertions passed');

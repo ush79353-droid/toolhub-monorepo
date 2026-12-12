@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateStimulusCheck } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Single, full payment at threshold
 {
@@ -118,6 +119,17 @@ import { calculateStimulusCheck } from './calculation';
     }),
     null
   );
+}
+
+{
+  const example = calculateStimulusCheck({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example.paymentUsd, WORKED_EXAMPLE.outputs.paymentUsd);
+  assert.equal(example.baseAmount, WORKED_EXAMPLE.outputs.baseAmount);
+  assert.equal(example.childAmount, WORKED_EXAMPLE.outputs.childAmount);
+  assert.equal(example.phaseoutReduction, WORKED_EXAMPLE.outputs.phaseoutReduction);
+  assert.equal(example.phaseoutThreshold, WORKED_EXAMPLE.outputs.phaseoutThreshold);
+  assert.equal(example.ineligibleNoFiling, WORKED_EXAMPLE.outputs.ineligibleNoFiling);
 }
 
 console.log('stimulus-check/calculation.test.ts: ok');

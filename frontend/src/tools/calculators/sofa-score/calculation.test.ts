@@ -8,6 +8,7 @@ import {
   pointsFor,
 } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const normal = calculateSofaScore(createDefaultInput());
 assert.ok(normal);
@@ -41,5 +42,17 @@ assert.equal(pointsFor('respiratory', 'lt200_support'), 3);
 assert.equal(pointsFor('renal', 'cr_3_5_4_9_or_uop'), 3);
 
 assert.equal(calculateSofaScore({ ...createDefaultInput(), respiratory: '' }), null);
+
+{
+  const example = calculateSofaScore(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example.respiratory, WORKED_EXAMPLE.outputs.respiratory);
+  assert.equal(example.coagulation, WORKED_EXAMPLE.outputs.coagulation);
+  assert.equal(example.liver, WORKED_EXAMPLE.outputs.liver);
+  assert.equal(example.cardiovascular, WORKED_EXAMPLE.outputs.cardiovascular);
+  assert.equal(example.cns, WORKED_EXAMPLE.outputs.cns);
+  assert.equal(example.renal, WORKED_EXAMPLE.outputs.renal);
+  assert.equal(example.total, WORKED_EXAMPLE.outputs.total);
+}
 
 console.log('sofa-score calculation.test.ts: ok');

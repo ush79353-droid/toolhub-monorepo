@@ -17,6 +17,8 @@ import {
 } from './calculation';
 import { createEmptyInput, EXAMPLE_PATCH, TV_BASELINE_MET } from './types';
 import { evaluateTVAlternatives } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('tv-alternatives', () => {
   it('weekly / yearly TV and reclaim stop mode', () => {
@@ -176,6 +178,19 @@ describe('tv-alternatives', () => {
     assert.ok(r.exploreCycling);
     assert.equal(r.exploreCycling!.hoursPerWeek, 21);
     assert.equal(r.exploreReadingBooksYear, 218.4);
+  });
+
+  it('WORKED_EXAMPLE verified scenario', () => {
+    const { result } = evaluateTVAlternatives({
+      ...createEmptyInput(),
+      ...WORKED_EXAMPLE.inputs,
+    });
+    assert.ok(result);
+    assert.equal(result!.weeklyTVHours, WORKED_EXAMPLE.outputs.weeklyTVHours);
+    assert.equal(result!.reclaimedWeeklyHours, WORKED_EXAMPLE.outputs.reclaimedWeeklyHours);
+    assert.equal(result!.reclaimedYearlyHours, WORKED_EXAMPLE.outputs.reclaimedYearlyHours);
+    assert.equal(result!.reclaimedFullDays, WORKED_EXAMPLE.outputs.reclaimedFullDays);
+    assert.equal(result!.booksPerYear, WORKED_EXAMPLE.outputs.booksPerYear);
   });
 });
 

@@ -2,6 +2,7 @@
  * Run: cd frontend && npx tsx src/tools/calculators/waist-to-height/calculation.test.ts
  */
 import { calculateWhtr, calculateWhtrRatio } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 import { createDefaultInput } from './types';
 import { validateWhtrInput } from './validation';
 
@@ -47,6 +48,21 @@ function assert(cond: unknown, msg: string): asserts cond {
 {
   const v = validateWhtrInput(createDefaultInput());
   assert(v.result != null && v.result.ratio == null, 'blank');
+}
+
+{
+  const worked = calculateWhtr({ ...WORKED_EXAMPLE.inputs });
+  assert(worked.ratio != null, 'worked ratio');
+  assert(worked.waistCm === WORKED_EXAMPLE.outputs.waistCm, 'waistCm');
+  assert(worked.heightCm === WORKED_EXAMPLE.outputs.heightCm, 'heightCm');
+  assert(
+    Math.abs(worked.ratio - WORKED_EXAMPLE.outputs.ratio) < 1e-6,
+    'ratio',
+  );
+  assert(
+    worked.formattedRatio === WORKED_EXAMPLE.outputs.formattedRatio,
+    'formattedRatio',
+  );
 }
 
 console.log('waist-to-height calculation.test.ts: ok');

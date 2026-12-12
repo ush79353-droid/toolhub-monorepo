@@ -4,6 +4,7 @@
  */
 
 import {
+  buildTimecodeToFramesResult,
   fpsValue,
   ndfToFrames,
   resolveFrameRate,
@@ -16,6 +17,7 @@ import {
   evaluateTimecodeToFrames,
 } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -162,6 +164,40 @@ function approx(
   assert(
     hour60.result!.summaryText.includes('216000'),
     'summary has raw frame count',
+  );
+}
+
+{
+  const spec = resolveFrameRate(WORKED_EXAMPLE.inputs.rateId, null)!;
+  const worked = buildTimecodeToFramesResult({
+    hours: WORKED_EXAMPLE.inputs.hours,
+    minutes: WORKED_EXAMPLE.inputs.minutes,
+    seconds: WORKED_EXAMPLE.inputs.seconds,
+    tcFrames: WORKED_EXAMPLE.inputs.tcFrames,
+    spec,
+    tcMode: WORKED_EXAMPLE.inputs.tcMode,
+  });
+  assert(worked != null, 'worked example result');
+  assert(worked!.timecode === WORKED_EXAMPLE.outputs.timecode, 'timecode');
+  assert(worked!.totalFrames === WORKED_EXAMPLE.outputs.totalFrames, 'frames');
+  assert(worked!.frameIndex === WORKED_EXAMPLE.outputs.frameIndex, 'index');
+  assert(worked!.fps === WORKED_EXAMPLE.outputs.fps, 'fps');
+  assert(worked!.fpsLabel === WORKED_EXAMPLE.outputs.fpsLabel, 'fpsLabel');
+  assert(worked!.nominal === WORKED_EXAMPLE.outputs.nominal, 'nominal');
+  assert(worked!.tcMode === WORKED_EXAMPLE.outputs.tcMode, 'mode');
+  assert(
+    worked!.elapsedSecondsNominal === WORKED_EXAMPLE.outputs.elapsedSecondsNominal,
+    'elapsed',
+  );
+  approx(
+    worked!.durationSecondsExact,
+    WORKED_EXAMPLE.outputs.durationSecondsExact,
+    1e-6,
+    'duration',
+  );
+  assert(
+    worked!.summaryText === WORKED_EXAMPLE.outputs.summaryText,
+    'summary',
   );
 }
 

@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { validatePediatricBloodVolumeInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(AGE_GROUP_FACTORS.premature.mlPerKg, 100);
 assert.equal(AGE_GROUP_FACTORS.infant_lt_3mo.mlPerKg, 85);
@@ -36,5 +37,15 @@ const switched = validatePediatricBloodVolumeInput({
   ageGroup: 'adolescent_male',
 });
 assert.equal(switched.result?.volumeMl, 700);
+
+{
+  const example = calculatePediatricBloodVolume(
+    WORKED_EXAMPLE.inputs.weightKg,
+    WORKED_EXAMPLE.inputs.ageGroup,
+  );
+  assert.equal(example.volumeMl, WORKED_EXAMPLE.outputs.volumeMl);
+  assert.equal(example.mlPerKg, WORKED_EXAMPLE.outputs.mlPerKg);
+  assert.equal(example.ageGroupLabel, WORKED_EXAMPLE.outputs.ageGroupLabel);
+}
 
 console.log('pediatric-blood-volume calculation.test.ts: ok');

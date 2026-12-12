@@ -13,6 +13,7 @@ import {
   MM_PER_INCH,
 } from './types';
 import { validatePixelsToInches } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const at96: readonly [number, number][] = [
   [0, 0],
@@ -206,6 +207,18 @@ for (const [pixels, inches] of at300) {
   assert.equal(
     calculatePixelsToInches({ source: 'pixels', inches: null, pixels: 0, ppi: 96 }).inches,
     0
+  );
+}
+
+{
+  const example = calculatePixelsToInches({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.inches, WORKED_EXAMPLE.outputs.inches);
+  assert.equal(example.pixels, WORKED_EXAMPLE.outputs.pixels);
+  assert.equal(example.ppi, WORKED_EXAMPLE.outputs.ppi);
+  assert.equal(example.otherUnits[0].value, WORKED_EXAMPLE.outputs.mm);
+  assert.equal(example.otherUnits[1].value, WORKED_EXAMPLE.outputs.cm);
+  assert.ok(
+    Math.abs(example.otherUnits[2].value - WORKED_EXAMPLE.outputs.ft) < 1e-6,
   );
 }
 

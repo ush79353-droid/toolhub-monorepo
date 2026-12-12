@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateTreeSpacing } from './calculation';
 import { FT_TO_M } from './species';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateTreeSpacing', () => {
   it('30 m × 30 m at 10 m → floor(3)×floor(3) = 9', () => {
@@ -37,3 +38,14 @@ describe('calculateTreeSpacing', () => {
     );
   });
 });
+
+{
+  const worked = calculateTreeSpacing({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(worked.areaM2, WORKED_EXAMPLE.outputs.areaM2);
+  assert.ok(
+    Math.abs(worked.areaAcres - WORKED_EXAMPLE.outputs.areaAcres) < 1e-6,
+  );
+  assert.equal(worked.spacingM, WORKED_EXAMPLE.outputs.spacingM);
+  assert.equal(worked.treePopulation, WORKED_EXAMPLE.outputs.treePopulation);
+  assert.equal(worked.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}

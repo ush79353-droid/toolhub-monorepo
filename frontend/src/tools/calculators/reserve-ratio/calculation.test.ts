@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createExampleInput } from './types';
 import { validateReserveRatioInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Reserve Ratio calculation', () => {
   it('basic: 100/1000 → 10% and unreserved 900', () => {
@@ -98,3 +99,23 @@ describe('Reserve Ratio calculation', () => {
     assert.equal(v.result!.excessStatus, 'surplus');
   });
 });
+
+{
+  const reserveRatioPercent = calculateReserveRatio(
+    WORKED_EXAMPLE.inputs.reserves,
+    WORKED_EXAMPLE.inputs.deposits
+  );
+  assert.equal(
+    reserveRatioPercent,
+    WORKED_EXAMPLE.outputs.reserveRatioPercent
+  );
+  const unreservedFunds = calculateSimplifiedUnreservedFunds(
+    WORKED_EXAMPLE.inputs.deposits,
+    WORKED_EXAMPLE.inputs.reserves
+  );
+  assert.equal(unreservedFunds, WORKED_EXAMPLE.outputs.unreservedFunds);
+  const moneyMultiplier = calculateSimpleMoneyMultiplier(
+    WORKED_EXAMPLE.outputs.reserveRatioPercent
+  );
+  assert.equal(moneyMultiplier, WORKED_EXAMPLE.outputs.moneyMultiplier);
+}

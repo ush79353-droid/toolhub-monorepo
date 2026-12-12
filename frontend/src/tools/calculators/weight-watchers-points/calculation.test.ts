@@ -16,6 +16,7 @@ import {
 } from './calculation';
 import { createDefaultInput, type WeightWatchersPointsInput } from './types';
 import { validateWeightWatchersPointsInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(`FAIL: ${msg}`);
@@ -121,6 +122,18 @@ assert(approx(fromGrams(0.5, 'mg'), 500), '0.5 g → 500 mg');
   });
   assert(Object.keys(v.errors).length === 0, 'valid input');
   assert(v.result?.smartPoints === 5, 'valid → 5');
+}
+
+{
+  const r = calculateWeightWatchersPoints({
+    ...createDefaultInput(),
+    ...WORKED_EXAMPLE.inputs,
+  });
+  assert(
+    r.rawPoints != null && approx(r.rawPoints, WORKED_EXAMPLE.outputs.rawPoints),
+    'worked raw',
+  );
+  assert(r.smartPoints === WORKED_EXAMPLE.outputs.smartPoints, 'worked smart');
 }
 
 console.log('All weight-watchers-points calculation tests passed.');

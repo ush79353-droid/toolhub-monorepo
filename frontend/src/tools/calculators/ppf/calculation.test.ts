@@ -19,6 +19,7 @@ import {
   type PpfInput,
 } from './types';
 import { validatePpfInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number | null | undefined, expected: number, tol = 1) {
   assert.ok(actual != null, `expected ${expected}, got null`);
@@ -235,5 +236,33 @@ describe('PPF Calculator engine', () => {
   it('scheme max constant matches config', () => {
     assert.equal(DEFAULT_PPF_SCHEME.maximumAnnualDeposit, 150000);
     assert.equal(DEFAULT_PPF_SCHEME.minimumAnnualDeposit, 500);
+  });
+
+  it('worked example literals match engine', () => {
+    const result = calculatePpfFromInput({
+      ...WORKED_EXAMPLE.inputs,
+      customDeposits: [],
+    });
+    assert.ok(result);
+    assert.equal(result!.maturityDate, WORKED_EXAMPLE.outputs.maturityDate);
+    assert.ok(
+      Math.abs(result!.maturityValue - WORKED_EXAMPLE.outputs.maturityValue) <
+        1e-6,
+    );
+    assert.ok(
+      Math.abs(
+        result!.totalInvestment - WORKED_EXAMPLE.outputs.totalInvestment,
+      ) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(result!.totalInterest - WORKED_EXAMPLE.outputs.totalInterest) <
+        1e-6,
+    );
+    assert.ok(
+      Math.abs(
+        result!.inflationAdjustedValue -
+          WORKED_EXAMPLE.outputs.inflationAdjustedValue,
+      ) < 1e-6,
+    );
   });
 });

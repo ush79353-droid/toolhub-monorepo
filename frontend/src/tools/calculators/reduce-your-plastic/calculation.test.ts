@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateReduceYourPlastic } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateReduceYourPlastic', () => {
   it('no items enabled → null', () => {
@@ -20,3 +21,23 @@ describe('calculateReduceYourPlastic', () => {
     assert.equal(r.afterKgPerYear, 0);
   });
 });
+
+{
+  const input = createDefaultInput();
+  input.petBottles = { ...WORKED_EXAMPLE.inputs.petBottles };
+  const actual = calculateReduceYourPlastic(input);
+  assert.ok(actual);
+  assert.ok(
+    Math.abs(actual.beforeKgPerYear - WORKED_EXAMPLE.outputs.beforeKgPerYear) <
+      1e-6
+  );
+  assert.equal(actual.afterKgPerYear, WORKED_EXAMPLE.outputs.afterKgPerYear);
+  assert.ok(
+    Math.abs(actual.savedKgPerYear - WORKED_EXAMPLE.outputs.savedKgPerYear) <
+      1e-6
+  );
+  assert.ok(
+    Math.abs(actual.savedLifetimeKg - WORKED_EXAMPLE.outputs.savedLifetimeKg) <
+      1e-6
+  );
+}

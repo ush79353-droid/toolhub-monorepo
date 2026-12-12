@@ -14,6 +14,7 @@ import {
 import { createBlankInput, createEmptyInput } from './types';
 import { toOhms } from './units';
 import { evaluatePiAttenuator } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('pi attenuator', () => {
   it('TEST 1 — equal 20 dB / 50 Ω · R1=R3', () => {
@@ -135,3 +136,14 @@ describe('pi attenuator', () => {
     assert.ok(e.result?.outputMatchOk);
   });
 });
+
+{
+  const pad = calculateEqualImpedancePi(
+    WORKED_EXAMPLE.inputs.z0,
+    WORKED_EXAMPLE.inputs.attenuationDb,
+  );
+  assert.ok(Math.abs(pad.r1 - WORKED_EXAMPLE.outputs.r1) < 1e-6);
+  assert.ok(Math.abs(pad.r2 - WORKED_EXAMPLE.outputs.r2) < 1e-6);
+  assert.ok(Math.abs(pad.r3 - WORKED_EXAMPLE.outputs.r3) < 1e-6);
+  assert.equal(pad.k, WORKED_EXAMPLE.outputs.k);
+}

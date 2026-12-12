@@ -8,6 +8,7 @@ import {
   LB_PER_KG,
   calculateCoupleBlanketWeight,
   calculateSingleBlanketWeight,
+  calculateWeightedBlanket,
   convertKgToLb,
   convertLbToKg,
   convertWeight,
@@ -16,6 +17,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { validateWeightedBlanketInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -164,6 +166,31 @@ function approx(a: number, b: number, eps = 1e-9): boolean {
   const sizes = getCommercialSizes();
   assert(sizes.length === 8, '8 sizes');
   assert(approx(sizes[0]!.weightKg, 5 * KG_PER_LB), '5lb');
+}
+
+{
+  const r = calculateWeightedBlanket({
+    mode: WORKED_EXAMPLE.inputs.mode,
+    person1Kg: WORKED_EXAMPLE.inputs.person1Kg,
+    person2Kg: null,
+    preferencePercent: WORKED_EXAMPLE.inputs.preferencePercent,
+  });
+  assert(
+    approx(r.estimatedBlanketWeightKg, WORKED_EXAMPLE.outputs.estimatedBlanketWeightKg),
+    'worked kg',
+  );
+  assert(
+    approx(
+      r.estimatedBlanketWeightLb,
+      WORKED_EXAMPLE.outputs.estimatedBlanketWeightLb,
+    ),
+    'worked lb',
+  );
+  assert(
+    r.closest?.weightLb === WORKED_EXAMPLE.outputs.closestCommercialLb,
+    'worked closest',
+  );
+  assert(approx(r.individual1Kg, WORKED_EXAMPLE.outputs.individual1Kg), 'worked ind');
 }
 
 console.log('weighted-blanket calculation.test.ts: ok');

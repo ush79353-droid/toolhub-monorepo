@@ -10,6 +10,7 @@ import {
   pregnancyLengthToDays,
 } from './calculation';
 import { createExampleInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -63,6 +64,45 @@ function assert(cond: unknown, msg: string): asserts cond {
   });
   assert(r != null && r.conceptionDateIso === '2022-11-08', 'from intercourse');
   assert(r!.dueDateIso === '2023-08-01', 'due from intercourse');
+}
+
+{
+  const worked = calculateReverseDueDateFromInput({ ...WORKED_EXAMPLE.inputs });
+  assert(worked != null, 'worked example');
+  assert(
+    worked!.dueDateIso === WORKED_EXAMPLE.outputs.dueDateIso,
+    'dueDateIso',
+  );
+  assert(
+    worked!.conceptionDateIso === WORKED_EXAMPLE.outputs.conceptionDateIso,
+    'conceptionDateIso',
+  );
+  assert(
+    worked!.intercourseStartIso === WORKED_EXAMPLE.outputs.intercourseStartIso,
+    'intercourseStartIso',
+  );
+  assert(
+    worked!.pregnancyLengthDays === WORKED_EXAMPLE.outputs.pregnancyLengthDays,
+    'pregnancyLengthDays',
+  );
+  assert(
+    worked!.conceptionOffsetDays === WORKED_EXAMPLE.outputs.conceptionOffsetDays,
+    'conceptionOffsetDays',
+  );
+  assert(
+    worked!.formattedDueDate === WORKED_EXAMPLE.outputs.formattedDueDate,
+    'formattedDueDate',
+  );
+  assert(
+    worked!.formattedConceptionDate ===
+      WORKED_EXAMPLE.outputs.formattedConceptionDate,
+    'formattedConceptionDate',
+  );
+  assert(
+    worked!.formattedIntercourseStart ===
+      WORKED_EXAMPLE.outputs.formattedIntercourseStart,
+    'formattedIntercourseStart',
+  );
 }
 
 console.log('reverse-due-date calculation.test.ts: ok');

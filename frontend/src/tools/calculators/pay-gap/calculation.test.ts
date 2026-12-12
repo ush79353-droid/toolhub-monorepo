@@ -9,6 +9,7 @@ import {
 import { createEmptyInput } from './types';
 import { US_HISTORICAL_PAY_GAP } from './us-history';
 import { evaluatePayGap } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('pay-gap-calculator', () => {
   it('60k / 51k → 15% gap and $9,000 difference', () => {
@@ -60,3 +61,13 @@ describe('pay-gap-calculator', () => {
     assert.equal(y1960!.gapPercent, 39.3);
   });
 });
+
+const worked = generatePayGapResult({ ...WORKED_EXAMPLE.inputs });
+assert.equal(worked.payGapPercent, WORKED_EXAMPLE.outputs.payGapPercent);
+assert.equal(
+  worked.absoluteDifference,
+  WORKED_EXAMPLE.outputs.absoluteDifference,
+);
+assert.equal(worked.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+
+console.log('pay-gap/calculation.test.ts: ok');

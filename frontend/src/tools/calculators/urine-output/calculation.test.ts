@@ -11,6 +11,7 @@ import {
   weightToKg,
 } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -74,5 +75,13 @@ const missing = calculateUrineOutput({
   urineText: '',
 });
 assert(missing.rateMlKgHr === null, 'missing urine → no rate');
+
+{
+  const worked = calculateUrineOutput(WORKED_EXAMPLE.inputs);
+  assert(worked.rateMlKgHr === WORKED_EXAMPLE.outputs.rateMlKgHr, 'WORKED_EXAMPLE rate');
+  assert(worked.urineMl === WORKED_EXAMPLE.outputs.urineMl, 'WORKED_EXAMPLE urineMl');
+  assert(worked.weightKg === WORKED_EXAMPLE.outputs.weightKg, 'WORKED_EXAMPLE weightKg');
+  assert(worked.timeHours === WORKED_EXAMPLE.outputs.timeHours, 'WORKED_EXAMPLE timeHours');
+}
 
 console.log('urine-output calculation.test.ts: ok');

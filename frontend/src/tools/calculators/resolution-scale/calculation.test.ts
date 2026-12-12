@@ -22,6 +22,7 @@ import {
   evaluateResolutionScale,
 } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -192,6 +193,82 @@ function approx(
     }),
   );
   assert(badFactor.result == null, 'zero factor rejected');
+}
+
+{
+  const example = buildResolutionScaleResult({ ...WORKED_EXAMPLE.inputs });
+  assert(
+    example.scaledWidth === WORKED_EXAMPLE.outputs.scaledWidth,
+    'worked scaledWidth',
+  );
+  assert(
+    example.scaledHeight === WORKED_EXAMPLE.outputs.scaledHeight,
+    'worked scaledHeight',
+  );
+  approx(
+    example.horizontalFactor,
+    WORKED_EXAMPLE.outputs.horizontalFactor,
+    1e-6,
+    'worked horizontalFactor',
+  );
+  approx(
+    example.verticalFactor,
+    WORKED_EXAMPLE.outputs.verticalFactor,
+    1e-6,
+    'worked verticalFactor',
+  );
+  assert(
+    example.horizontalPercent === WORKED_EXAMPLE.outputs.horizontalPercent,
+    'worked horizontalPercent',
+  );
+  assert(
+    example.verticalPercent === WORKED_EXAMPLE.outputs.verticalPercent,
+    'worked verticalPercent',
+  );
+  approx(
+    example.overallFactor,
+    WORKED_EXAMPLE.outputs.overallFactor,
+    1e-6,
+    'worked overallFactor',
+  );
+  assert(
+    example.originalAspectLabel === WORKED_EXAMPLE.outputs.originalAspectLabel,
+    'worked originalAspectLabel',
+  );
+  assert(
+    example.scaledAspectLabel === WORKED_EXAMPLE.outputs.scaledAspectLabel,
+    'worked scaledAspectLabel',
+  );
+  assert(
+    example.aspectPreserved === WORKED_EXAMPLE.outputs.aspectPreserved,
+    'worked aspectPreserved',
+  );
+  assert(
+    example.originalPixels === WORKED_EXAMPLE.outputs.originalPixels,
+    'worked originalPixels',
+  );
+  assert(
+    example.scaledPixels === WORKED_EXAMPLE.outputs.scaledPixels,
+    'worked scaledPixels',
+  );
+  assert(
+    example.pixelPercentChange === WORKED_EXAMPLE.outputs.pixelPercentChange,
+    'worked pixelPercentChange',
+  );
+  approx(
+    example.areaRatio,
+    WORKED_EXAMPLE.outputs.areaRatio,
+    1e-6,
+    'worked areaRatio',
+  );
+  assert(
+    example.direction === WORKED_EXAMPLE.outputs.direction,
+    'worked direction',
+  );
+  assert(
+    example.uniformity === WORKED_EXAMPLE.outputs.uniformity,
+    'worked uniformity',
+  );
 }
 
 console.log('resolution-scale calculation.test.ts: all fixtures passed');

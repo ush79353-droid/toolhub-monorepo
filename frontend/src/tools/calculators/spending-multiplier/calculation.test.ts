@@ -9,9 +9,11 @@ import {
   calculateRequiredSpendingChange,
   calculateSpendingMultiplierFromMPC,
   calculateSpendingMultiplierFromMPS,
+  formatMultiplier,
 } from './calculation';
 import { createExampleInput } from './types';
 import { validateSpendingMultiplierInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Spending Multiplier calculation', () => {
   it('multiplier from MPC 0.6 → MPS 0.4, k 2.5', () => {
@@ -128,3 +130,18 @@ describe('Spending Multiplier calculation', () => {
     assert.equal(v.result!.requiredSpendingBase, 2500);
   });
 });
+
+{
+  const mps = calculateMPS(WORKED_EXAMPLE.inputs.mpc);
+  const k = calculateSpendingMultiplierFromMPC(WORKED_EXAMPLE.inputs.mpc);
+  assert.ok(mps != null && k != null);
+  assert.ok(Math.abs(mps - WORKED_EXAMPLE.outputs.mps) < 1e-6);
+  assert.ok(Math.abs(k - WORKED_EXAMPLE.outputs.multiplier) < 1e-6);
+  const dy = calculateOutputChange(
+    WORKED_EXAMPLE.inputs.autonomousSpendingChange,
+    k,
+  );
+  assert.ok(dy != null);
+  assert.ok(Math.abs(dy - WORKED_EXAMPLE.outputs.outputChange) < 1e-6);
+  assert.equal(formatMultiplier(k), WORKED_EXAMPLE.outputs.formattedMultiplier);
+}

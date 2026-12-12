@@ -8,6 +8,7 @@ import {
   squareFeetToAcres,
   SQUARE_FEET_PER_ACRE,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const tol = 10 ** -digits;
@@ -71,4 +72,16 @@ assert.throws(() => acresToSquareFeet(Number.NaN), /finite/i);
 }
 
 assert.equal(formatArea(0), '0');
+
+{
+  const example = calculateSquareFeetToAcres({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.squareFeet, WORKED_EXAMPLE.outputs.squareFeet);
+  assert.equal(example.acres, WORKED_EXAMPLE.outputs.acres);
+  assert.ok(
+    Math.abs(example.otherValue - WORKED_EXAMPLE.outputs.otherValue) < 1e-6,
+  );
+  assert.equal(example.otherUnit, WORKED_EXAMPLE.outputs.otherUnit);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
+
 console.log('square-feet-to-acres calculation.test.ts: ok');

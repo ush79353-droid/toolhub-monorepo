@@ -7,6 +7,7 @@ import {
   squareInchesToSquareFeet,
   SQUARE_INCHES_PER_SQUARE_FOOT,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const tol = 10 ** -digits;
@@ -56,4 +57,16 @@ assert.throws(() => squareFeetToSquareInches(Number.NaN), /finite/i);
 }
 
 assert.equal(formatArea(0), '0');
+
+{
+  const result = calculateSquareInchToSquareFoot({
+    source: WORKED_EXAMPLE.inputs.source,
+    value: WORKED_EXAMPLE.inputs.value,
+  });
+  assert.equal(result.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(result.squareInches, WORKED_EXAMPLE.outputs.squareInches);
+  assert.equal(result.squareFeet, WORKED_EXAMPLE.outputs.squareFeet);
+  assert.equal(result.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
+
 console.log('square-inch-to-square-foot calculation.test.ts: ok');

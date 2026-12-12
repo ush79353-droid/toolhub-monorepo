@@ -5,6 +5,7 @@
 
 import assert from 'node:assert/strict';
 import {
+  buildPixelsToPrintResult,
   inchesToCm,
   inchesToMm,
   inchesToPixels,
@@ -21,6 +22,7 @@ import {
   validatePixelsToPrintInput,
 } from './validation';
 import { simplifyAspectRatio } from '@/tools/calculators/aspect-ratio/calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-4) {
   assert.ok(
@@ -121,6 +123,22 @@ function approx(actual: number, expected: number, eps = 1e-4) {
   approx(Number(input.printWidth), 20, 1e-6);
   assert.ok(Number.isFinite(Number(input.printHeight)));
   assert.ok(!Number.isNaN(Number(input.printWidth)));
+}
+
+{
+  const example = buildPixelsToPrintResult({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.printWidthIn, WORKED_EXAMPLE.outputs.printWidthIn);
+  assert.ok(
+    Math.abs(example.printHeightIn - WORKED_EXAMPLE.outputs.printHeightIn) < 1e-6,
+  );
+  assert.equal(example.printWidthCm, WORKED_EXAMPLE.outputs.printWidthCm);
+  assert.ok(
+    Math.abs(example.printHeightCm - WORKED_EXAMPLE.outputs.printHeightCm) < 1e-6,
+  );
+  assert.equal(example.totalPixels, WORKED_EXAMPLE.outputs.totalPixels);
+  assert.equal(example.megapixels, WORKED_EXAMPLE.outputs.megapixels);
+  assert.equal(example.aspectRatioLabel, WORKED_EXAMPLE.outputs.aspectRatioLabel);
+  assert.equal(example.qualityBand, WORKED_EXAMPLE.outputs.qualityBand);
 }
 
 console.log('pixels-to-print-size calculation.test.ts: ok');

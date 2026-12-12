@@ -17,6 +17,7 @@ import {
 } from './calculation';
 import { DEFAULT_END_CORRECTION, PORT_LENGTH_CONSTANT } from './types';
 import { evaluatePortLength, validatePortLengthInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-9) {
   assert.ok(
@@ -160,6 +161,19 @@ const base = {
   });
   assert.ok(ok.result);
   assert.equal(ok.result!.lengthLabel, '31.15 cm');
+}
+
+{
+  const example = calculatePortLength(WORKED_EXAMPLE.inputs);
+  assert.ok(
+    Math.abs(example.lengthCm - WORKED_EXAMPLE.outputs.lengthCm) < 1e-6,
+  );
+  assert.equal(example.lengthLabel, WORKED_EXAMPLE.outputs.lengthLabel);
+  assert.equal(example.portCount, WORKED_EXAMPLE.outputs.portCount);
+  assert.equal(example.diameterCm, WORKED_EXAMPLE.outputs.diameterCm);
+  assert.equal(example.volumeL, WORKED_EXAMPLE.outputs.volumeL);
+  assert.equal(example.tuningHz, WORKED_EXAMPLE.outputs.tuningHz);
+  assert.equal(example.endCorrection, WORKED_EXAMPLE.outputs.endCorrection);
 }
 
 console.log('port-length calculation.test.ts: ok');

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculatePetSitterRates } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('pet sitter rates', () => {
   it('2000 PKR / (4h × 5d) = 100 PKR/h', () => {
@@ -22,3 +23,11 @@ describe('pet sitter rates', () => {
     );
   });
 });
+
+{
+  const example = calculatePetSitterRates({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.petSittingRate, WORKED_EXAMPLE.outputs.petSittingRate);
+  assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}
+
+console.log('pet-sitter-rates calculation.test.ts: worked-example ok');

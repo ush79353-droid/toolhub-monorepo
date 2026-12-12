@@ -23,6 +23,7 @@ import {
   evaluateTestGrade,
   resetTestGradeCalculator,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const bands = createDefaultLetterBands();
 
@@ -171,6 +172,19 @@ const bands = createDefaultLetterBands();
       .letterGrade,
     'A',
   );
+}
+
+{
+  const example = buildTestGradeResult({
+    total: WORKED_EXAMPLE.inputs.total,
+    wrong: WORKED_EXAMPLE.inputs.wrong,
+    letterBands: WORKED_EXAMPLE.inputs.letterBands,
+  });
+  assert.ok(example);
+  assert.equal(example.correct, WORKED_EXAMPLE.outputs.correct);
+  assert.ok(Math.abs(example.percentage - WORKED_EXAMPLE.outputs.percentage) < 1e-6);
+  assert.equal(example.percentageDisplay, WORKED_EXAMPLE.outputs.percentageDisplay);
+  assert.equal(example.letterGrade, WORKED_EXAMPLE.outputs.letterGrade);
 }
 
 console.log('test-grade calculation.test.ts: all tests passed');

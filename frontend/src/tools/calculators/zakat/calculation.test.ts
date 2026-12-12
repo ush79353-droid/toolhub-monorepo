@@ -11,6 +11,7 @@ import {
 } from './types';
 import { validateZakatInput } from './validation';
 import { ZAKAT_FAQS, ZAKAT_TOC_ITEMS } from './content';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const rates = { USD: 1, PKR: 280, GBP: 0.78, EUR: 0.92, AED: 3.6725, SAR: 3.75 };
 
@@ -180,5 +181,18 @@ assert.match(share, /2026-11-19/);
 assert.equal(ZAKAT_TOC_ITEMS.length, 7);
 assert.equal(ZAKAT_FAQS.length, 7);
 assert.ok(ZAKAT_TOC_ITEMS.some((item) => item.id === 'zakat-calculation-example'));
+
+{
+  const { rates, ...input } = WORKED_EXAMPLE.inputs;
+  const example = calculateZakat(input, rates);
+  assert.ok(example);
+  assert.equal(example!.totalAssets, WORKED_EXAMPLE.outputs.totalAssets);
+  assert.equal(example!.totalLiabilities, WORKED_EXAMPLE.outputs.totalLiabilities);
+  assert.equal(example!.netZakatableWealth, WORKED_EXAMPLE.outputs.netZakatableWealth);
+  assert.equal(example!.nisabThreshold, WORKED_EXAMPLE.outputs.nisabThreshold);
+  assert.equal(example!.meetsNisab, WORKED_EXAMPLE.outputs.meetsNisab);
+  assert.equal(example!.zakatPayable, WORKED_EXAMPLE.outputs.zakatPayable);
+  assert.equal(example!.zakatRate, WORKED_EXAMPLE.outputs.zakatRate);
+}
 
 console.log('zakat calculation.test.ts: all asserts passed');

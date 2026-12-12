@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateTimeCalculator } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('time-calculator', () => {
   it('add two durations (screenshot example)', () => {
@@ -163,3 +164,17 @@ describe('time-calculator', () => {
     assert.ok(ev.errors.a1m);
   });
 });
+
+{
+  const r = addTime([...WORKED_EXAMPLE.inputs.times]);
+  assert.equal(r.totalSeconds, WORKED_EXAMPLE.outputs.totalSeconds);
+  assert.equal(r.days, WORKED_EXAMPLE.outputs.days);
+  assert.equal(r.hours, WORKED_EXAMPLE.outputs.hours);
+  assert.equal(r.minutes, WORKED_EXAMPLE.outputs.minutes);
+  assert.equal(r.seconds, WORKED_EXAMPLE.outputs.seconds);
+  assert.equal(r.isNegative, WORKED_EXAMPLE.outputs.isNegative);
+  assert.equal(r.formatted, WORKED_EXAMPLE.outputs.formatted);
+  assert.equal(r.formattedCompact, WORKED_EXAMPLE.outputs.formattedCompact);
+}
+
+console.log('time calculation.test.ts: ok');

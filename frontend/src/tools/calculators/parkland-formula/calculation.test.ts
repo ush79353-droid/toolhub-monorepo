@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateParklandInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -63,5 +64,21 @@ const bad = validateParklandInput({
   weightText: '0',
 });
 assert(bad.result === null, 'weight 0 blocks');
+
+{
+  const example = calculateParkland(WORKED_EXAMPLE.inputs);
+  assert(example.tbsaPercent === WORKED_EXAMPLE.outputs.tbsaPercent, 'worked tbsa');
+  assert(example.totalMl24h === WORKED_EXAMPLE.outputs.totalMl24h, 'worked total');
+  assert(example.first8Ml === WORKED_EXAMPLE.outputs.first8Ml, 'worked first8');
+  assert(example.next16Ml === WORKED_EXAMPLE.outputs.next16Ml, 'worked next16');
+  assert(
+    example.first8MlPerHour === WORKED_EXAMPLE.outputs.first8MlPerHour,
+    'worked first8 rate',
+  );
+  assert(
+    example.next16MlPerHour === WORKED_EXAMPLE.outputs.next16MlPerHour,
+    'worked next16 rate',
+  );
+}
 
 console.log('parkland-formula calculation.test.ts: ok');

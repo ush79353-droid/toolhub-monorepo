@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateTpaStrokeInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -126,6 +127,39 @@ function approx(a: number, b: number, eps = 1e-9): boolean {
   assert(
     formatResultSummary('tPA', createDefaultInput(), calculateTpaStroke(createDefaultInput())) === '',
     'empty when unscored',
+  );
+}
+
+{
+  const example = calculateTpaStroke({ ...WORKED_EXAMPLE.inputs });
+  assert(
+    example.weightKg != null &&
+      Math.abs(example.weightKg - WORKED_EXAMPLE.outputs.weightKg) < 1e-6,
+    'worked weightKg',
+  );
+  assert(
+    example.totalDoseMg != null &&
+      Math.abs(example.totalDoseMg - WORKED_EXAMPLE.outputs.totalDoseMg) < 1e-6,
+    'worked totalDoseMg',
+  );
+  assert(
+    example.bolusMg != null &&
+      Math.abs(example.bolusMg - WORKED_EXAMPLE.outputs.bolusMg) < 1e-6,
+    'worked bolusMg',
+  );
+  assert(
+    example.infusionMg != null &&
+      Math.abs(example.infusionMg - WORKED_EXAMPLE.outputs.infusionMg) < 1e-6,
+    'worked infusionMg',
+  );
+  assert(example.cappedAtMax === WORKED_EXAMPLE.outputs.cappedAtMax, 'worked capped');
+  assert(
+    example.statusHeadline === WORKED_EXAMPLE.outputs.statusHeadline,
+    'worked headline',
+  );
+  assert(
+    example.statusDetail === WORKED_EXAMPLE.outputs.statusDetail,
+    'worked detail',
   );
 }
 

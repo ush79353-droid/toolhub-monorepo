@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput, type TiradsInput } from './types';
 import { validateTiradsInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function filled(partial: Partial<TiradsInput> = {}): TiradsInput {
   return {
@@ -93,3 +94,13 @@ describe('TI-RADS validation', () => {
     assert.equal(v.result!.level, 'TR4');
   });
 });
+
+{
+  const example = calculateTirads(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example.totalPoints, WORKED_EXAMPLE.outputs.totalPoints);
+  assert.equal(example.level, WORKED_EXAMPLE.outputs.level);
+  assert.equal(example.levelLabel, WORKED_EXAMPLE.outputs.levelLabel);
+  assert.equal(example.malignancyRisk, WORKED_EXAMPLE.outputs.malignancyRisk);
+  assert.equal(example.recommendation, WORKED_EXAMPLE.outputs.recommendation);
+}

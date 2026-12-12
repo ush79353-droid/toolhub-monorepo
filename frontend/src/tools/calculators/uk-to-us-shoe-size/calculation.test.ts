@@ -14,6 +14,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateUkToUs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('uk-to-us-shoe-size', () => {
   it('UK 8.5 → US Men 9 / Women 10.5 / EU 42', () => {
@@ -83,6 +84,17 @@ describe('uk-to-us-shoe-size', () => {
       sourceValue: '99',
     });
     assert.equal(huge.result, null);
+  });
+
+  it('WORKED_EXAMPLE locks SEO scenario', () => {
+    const r = evaluateUkToUs(WORKED_EXAMPLE.inputs).result;
+    assert.ok(r);
+    assert.equal(r.footLengthMm, WORKED_EXAMPLE.outputs.footLengthMm);
+    assert.equal(r.adult!.usMen, WORKED_EXAMPLE.outputs.usMen);
+    assert.equal(r.adult!.usWomen, WORKED_EXAMPLE.outputs.usWomen);
+    assert.equal(r.adult!.uk, WORKED_EXAMPLE.outputs.uk);
+    assert.equal(r.adult!.eu, WORKED_EXAMPLE.outputs.eu);
+    assert.equal(r.adult!.jpCm, WORKED_EXAMPLE.outputs.jpCm);
   });
 
   it('US women → UK round-trip', () => {

@@ -9,6 +9,7 @@ import {
   type TwelveHourShiftPayInput,
 } from './types';
 import { validateTwelveHourShiftPay } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function test(description: string, fn: () => void): void {
   try {
@@ -146,6 +147,21 @@ test('formatted money keeps two fraction digits and never prints NaN', () => {
   assert.equal(formatted.includes('Infinity'), false);
   const pkr = formatShiftPay(6160, 'PKR');
   assert.match(pkr, /6,160\.00/);
+});
+
+test('WORKED_EXAMPLE locks SEO scenario', () => {
+  const result = calculateTwelveHourShiftPay({
+    ...DEFAULT_TWELVE_HOUR_SHIFT_PAY_INPUT,
+    ...WORKED_EXAMPLE.inputs,
+  });
+  assert.ok(result);
+  assert.equal(result.regularHours, WORKED_EXAMPLE.outputs.regularHours);
+  assert.equal(result.overtimeHours, WORKED_EXAMPLE.outputs.overtimeHours);
+  assert.equal(result.payPerDay, WORKED_EXAMPLE.outputs.payPerDay);
+  assert.equal(result.averageHourlyPay, WORKED_EXAMPLE.outputs.averageHourlyPay);
+  assert.equal(result.payPerWeek, WORKED_EXAMPLE.outputs.payPerWeek);
+  assert.equal(result.payPerMonth, WORKED_EXAMPLE.outputs.payPerMonth);
+  assert.equal(result.payPerYear, WORKED_EXAMPLE.outputs.payPerYear);
 });
 
 console.log('12-Hour Shift Pay Calculator unit tests passed.');

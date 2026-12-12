@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateTreynorRatio } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const example = calculateTreynorRatio({
   beginningValue: 10_000,
@@ -40,5 +41,27 @@ const negative = calculateTreynorRatio({
 });
 assert.ok(negative);
 assert.ok(negative.treynorRatioPercent < 0);
+
+{
+  const worked = calculateTreynorRatio({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(worked);
+  assert.equal(
+    worked.portfolioReturnPercent,
+    WORKED_EXAMPLE.outputs.portfolioReturnPercent,
+  );
+  assert.ok(
+    Math.abs(
+      worked.treynorRatioPercent - WORKED_EXAMPLE.outputs.treynorRatioPercent,
+    ) < 1e-6,
+  );
+  assert.equal(
+    worked.formattedPortfolioReturn,
+    WORKED_EXAMPLE.outputs.formattedPortfolioReturn,
+  );
+  assert.equal(
+    worked.formattedTreynorRatio,
+    WORKED_EXAMPLE.outputs.formattedTreynorRatio,
+  );
+}
 
 console.log('treynor-ratio calculation.test.ts: ok');

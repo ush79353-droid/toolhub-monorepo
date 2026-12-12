@@ -7,6 +7,7 @@ import {
   shareResultText,
 } from './calculation';
 import { validatePoundsToLbs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(poundsToLbs(0), 0);
 assert.equal(poundsToLbs(0.5), 0.5);
@@ -50,5 +51,12 @@ assert.ok(!validatePoundsToLbs({ source: 'pounds', pounds: null, lbs: null }).is
 
 assert.equal(formatMass(12.5), '12.5');
 assert.equal(formatMass(0), '0');
+
+{
+  const example = calculatePoundsToLbs({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.pounds, WORKED_EXAMPLE.outputs.pounds);
+  assert.equal(example.lbs, WORKED_EXAMPLE.outputs.lbs);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('pounds-to-lbs calculation.test.ts: ok');

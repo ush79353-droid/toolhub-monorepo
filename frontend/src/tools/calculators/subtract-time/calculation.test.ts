@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateSubtractTime } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('subtract-time-calculator', () => {
   it('equal durations → zero', () => {
@@ -151,5 +152,20 @@ describe('subtract-time-calculator', () => {
       t1Hours: '1.5',
     });
     assert.ok(ev.errors.t1Hours);
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const r = subtractTime(
+      WORKED_EXAMPLE.inputs.time1,
+      WORKED_EXAMPLE.inputs.time2,
+    );
+    assert.equal(r.totalSeconds, WORKED_EXAMPLE.outputs.totalSeconds);
+    assert.equal(r.hours, WORKED_EXAMPLE.outputs.hours);
+    assert.equal(r.minutes, WORKED_EXAMPLE.outputs.minutes);
+    assert.equal(r.seconds, WORKED_EXAMPLE.outputs.seconds);
+    assert.equal(r.isNegative, WORKED_EXAMPLE.outputs.isNegative);
+    assert.equal(r.formatted, WORKED_EXAMPLE.outputs.formatted);
+    assert.equal(r.formattedCompact, WORKED_EXAMPLE.outputs.formattedCompact);
+    assert.equal(r.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
   });
 });

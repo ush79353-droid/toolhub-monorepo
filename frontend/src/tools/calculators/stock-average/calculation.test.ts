@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { validateStockAverageInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approxEqual(actual: number, expected: number, eps = 1e-9) {
   assert.ok(
@@ -199,6 +200,22 @@ function approxEqual(actual: number, expected: number, eps = 1e-9) {
   approxEqual(mixed.result.profitLossCanonical!, 40);
   approxEqual(mixed.result.returnPercent!, 20);
   assert.equal(mixed.result.resultCurrency, 'USD');
+}
+
+// WORKED_EXAMPLE locked to engine
+{
+  const out = calculateStockAverage(WORKED_EXAMPLE.inputs);
+  assert.ok(out);
+  assert.equal(out.totalShares, WORKED_EXAMPLE.outputs.totalShares);
+  assert.equal(out.totalCost, WORKED_EXAMPLE.outputs.totalCost);
+  assert.ok(
+    Math.abs(out.averagePrice - WORKED_EXAMPLE.outputs.averagePrice) < 1e-6
+  );
+  assert.equal(out.marketValue, WORKED_EXAMPLE.outputs.marketValue);
+  assert.equal(out.profitLoss, WORKED_EXAMPLE.outputs.profitLoss);
+  assert.ok(
+    Math.abs(out.returnPercent! - WORKED_EXAMPLE.outputs.returnPercent) < 1e-6
+  );
 }
 
 console.log('stock-average calculation.test.ts: ok');

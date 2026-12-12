@@ -7,6 +7,7 @@ import {
   packYears,
 } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Healthy Omni defaults → SCORE 0
 {
@@ -80,5 +81,19 @@ assert.equal(outsideWorkScore('under2h', 'none', 'none'), 1);
 assert.equal(outsideWorkScore('under2h', 'under2h', 'none'), 2);
 assert.equal(outsideWorkScore('under2h', 'under2h', 'under2h'), 2);
 assert.equal(outsideWorkScore('over2h', 'over2h', 'none'), 3);
+
+{
+  const r = calculateVision2020(WORKED_EXAMPLE.inputs);
+  assert.equal(r.score, WORKED_EXAMPLE.outputs.score);
+  assert.equal(r.dietScore, WORKED_EXAMPLE.outputs.dietScore);
+  assert.equal(r.activityScore, WORKED_EXAMPLE.outputs.activityScore);
+  assert.equal(r.packYears, WORKED_EXAMPLE.outputs.packYears);
+  assert.equal(r.lowDiet, WORKED_EXAMPLE.outputs.lowDiet);
+  assert.equal(r.sedentary, WORKED_EXAMPLE.outputs.sedentary);
+  assert.equal(r.heavySmoker, WORKED_EXAMPLE.outputs.heavySmoker);
+  assert.equal(r.heavyAlcohol, WORKED_EXAMPLE.outputs.heavyAlcohol);
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+  assert.equal(r.scoreLabel, WORKED_EXAMPLE.outputs.scoreLabel);
+}
 
 console.log('vision-2020 calculation.test.ts: ok');

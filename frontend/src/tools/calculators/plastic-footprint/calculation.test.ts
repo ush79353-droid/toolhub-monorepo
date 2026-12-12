@@ -5,6 +5,7 @@ import {
   LIFETIME_YEARS,
   calculatePlasticFootprint,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculatePlasticFootprint', () => {
   it('all zeros → zero footprint', () => {
@@ -79,3 +80,12 @@ describe('calculatePlasticFootprint', () => {
     assert.equal(r.kgPerYear, 2.5);
   });
 });
+
+{
+  const example = calculatePlasticFootprint({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.kgPerYear, WORKED_EXAMPLE.outputs.kgPerYear);
+  assert.equal(example.lbPerYear, WORKED_EXAMPLE.outputs.lbPerYear);
+  assert.ok(
+    Math.abs(example.lifetimeKg - WORKED_EXAMPLE.outputs.lifetimeKg) < 1e-6,
+  );
+}

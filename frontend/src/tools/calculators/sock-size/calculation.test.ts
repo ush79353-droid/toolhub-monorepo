@@ -15,6 +15,7 @@ import {
   withCategory,
   withGender,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -171,6 +172,26 @@ assert(approx(convertLengthToMm(10, 'in'), 254), '10 in');
     sourceValue: 10,
   });
   assert(r != null && r.recommendedSock.length > 0, 'child sock');
+}
+
+{
+  const r = calculateSockSize({ ...WORKED_EXAMPLE.inputs });
+  assert(r != null, 'worked example');
+  assert(
+    r!.recommendedSock === WORKED_EXAMPLE.outputs.recommendedSock,
+    'sock',
+  );
+  assert(r!.generalSize === WORKED_EXAMPLE.outputs.generalSize, 'general');
+  assert(
+    approx(r!.footLengthMm, WORKED_EXAMPLE.outputs.footLengthMm),
+    'foot mm',
+  );
+  assert(r!.usShoe === WORKED_EXAMPLE.outputs.usShoe, 'us');
+  assert(r!.ukShoe === WORKED_EXAMPLE.outputs.ukShoe, 'uk');
+  assert(
+    approx(r!.euShoe!, WORKED_EXAMPLE.outputs.euShoe),
+    'eu',
+  );
 }
 
 console.log('sock-size calculation.test.ts: ok');

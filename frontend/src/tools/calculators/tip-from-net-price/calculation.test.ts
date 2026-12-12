@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateTipFromNet } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('tip-from-net-price-calculator', () => {
   it('net $50 tax 20% tip 15% → gross 60 tip 7.50 total 67.50', () => {
@@ -89,3 +90,13 @@ describe('tip-from-net-price-calculator', () => {
     assert.equal(bad.result, null);
   });
 });
+
+{
+  const r = generateTipFromNetResult(WORKED_EXAMPLE.inputs);
+  assert.ok(Math.abs(r.grossPrice - WORKED_EXAMPLE.outputs.grossPrice) < 1e-6);
+  assert.ok(Math.abs(r.tipAmount - WORKED_EXAMPLE.outputs.tipAmount) < 1e-6);
+  assert.ok(Math.abs(r.total - WORKED_EXAMPLE.outputs.total) < 1e-6);
+  assert.equal(r.grossFormatted, WORKED_EXAMPLE.outputs.grossFormatted);
+  assert.equal(r.tipFormatted, WORKED_EXAMPLE.outputs.tipFormatted);
+  assert.equal(r.totalFormatted, WORKED_EXAMPLE.outputs.totalFormatted);
+}

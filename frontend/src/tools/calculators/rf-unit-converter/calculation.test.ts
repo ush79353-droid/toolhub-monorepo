@@ -12,6 +12,7 @@ import {
 import { createBlankInput, createEmptyInput } from './types';
 import { impedanceToOhms, voltageToRms } from './units';
 import { evaluateRfUnit } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('rf unit converter', () => {
   it('TEST 1 — 1 Vrms · 50 Ω', () => {
@@ -97,3 +98,27 @@ describe('rf unit converter', () => {
     );
   });
 });
+
+{
+  const actual = convertRfUnit({
+    ...createEmptyInput(),
+    impedance: WORKED_EXAMPLE.inputs.impedance,
+    impedanceUnit: WORKED_EXAMPLE.inputs.impedanceUnit,
+    voltage: WORKED_EXAMPLE.inputs.voltage,
+    voltageUnit: WORKED_EXAMPLE.inputs.voltageUnit,
+  });
+  assert.ok(!('error' in actual));
+  if ('error' in actual) throw new Error(actual.error);
+  assert.equal(actual.zOhm, WORKED_EXAMPLE.outputs.zOhm);
+  assert.equal(actual.vRms, WORKED_EXAMPLE.outputs.vRms);
+  assert.ok(Math.abs(actual.powerW - WORKED_EXAMPLE.outputs.powerW) < 1e-6);
+  assert.ok(Math.abs(actual.currentA - WORKED_EXAMPLE.outputs.currentA) < 1e-6);
+  assert.ok(
+    actual.dbm != null &&
+      Math.abs(actual.dbm - WORKED_EXAMPLE.outputs.dbm) < 1e-6
+  );
+  assert.ok(
+    actual.dbw != null &&
+      Math.abs(actual.dbw - WORKED_EXAMPLE.outputs.dbw) < 1e-6
+  );
+}

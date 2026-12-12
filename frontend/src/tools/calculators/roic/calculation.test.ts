@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateRoicInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateNopat', () => {
   it('500000 × (1 − 0.25) → 375000', () => {
@@ -138,3 +139,23 @@ describe('validateRoicInput', () => {
     assert.equal(v.result!.hasNegativeEbit, true);
   });
 });
+
+{
+  const nopat = calculateNopat(
+    WORKED_EXAMPLE.inputs.ebit,
+    WORKED_EXAMPLE.inputs.taxRatePercent
+  );
+  const capital = calculateInvestedCapital(
+    WORKED_EXAMPLE.inputs.equity,
+    WORKED_EXAMPLE.inputs.debt
+  );
+  assert.equal(nopat, WORKED_EXAMPLE.outputs.nopat);
+  assert.equal(capital, WORKED_EXAMPLE.outputs.investedCapital);
+  const r = calculateRoic(nopat!, capital!);
+  assert.ok(r);
+  assert.ok(Math.abs(r.roicPercentage - WORKED_EXAMPLE.outputs.roicPercentage) < 1e-6);
+  assert.ok(
+    Math.abs(r.returnPerCapitalUnit - WORKED_EXAMPLE.outputs.returnPerCapitalUnit) <
+      1e-6
+  );
+}

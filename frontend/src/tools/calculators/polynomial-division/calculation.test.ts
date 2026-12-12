@@ -14,6 +14,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluatePolynomialDivision } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertParse(expr: string, expectedAsc: number[]) {
   const p = parsePolynomial(expr);
@@ -143,6 +144,14 @@ assertParse('4x^2-9', [-9, 0, 4]);
   });
   assert.equal(e.result, null);
   assert.ok(e.errors.dividend);
+}
+
+{
+  const example = buildDivisionResult(WORKED_EXAMPLE.inputs);
+  assert.equal(example.quotientFormatted, WORKED_EXAMPLE.outputs.quotientFormatted);
+  assert.equal(example.remainderFormatted, WORKED_EXAMPLE.outputs.remainderFormatted);
+  assert.equal(example.exact, WORKED_EXAMPLE.outputs.exact);
+  assert.equal(example.expression, WORKED_EXAMPLE.outputs.expression);
 }
 
 console.log('polynomial-division calculation.test.ts: all assertions passed');

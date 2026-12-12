@@ -8,6 +8,7 @@ import {
   fullRetirementAgeForBirthYear,
   piaMultiplierForClaimAge,
 } from './ssa-rules';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // FRA table
 assert.deepEqual(fullRetirementAgeForBirthYear(1970), {
@@ -73,5 +74,33 @@ assert.ok(highR!.idealClaimAge <= 67);
 
 const rm = monthlyRateFromAnnualPercent(5);
 assert.ok(Math.abs(rm - (Math.pow(1.05, 1 / 12) - 1)) < 1e-12);
+
+{
+  const r = calculateSocialSecurity({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(r);
+  assert.equal(r!.fra.years, WORKED_EXAMPLE.outputs.fraYears);
+  assert.equal(r!.fra.months, WORKED_EXAMPLE.outputs.fraMonths);
+  assert.equal(r!.fraLabel, WORKED_EXAMPLE.outputs.fraLabel);
+  assert.equal(r!.idealClaimAge, WORKED_EXAMPLE.outputs.idealClaimAge);
+  assert.ok(
+    Math.abs(
+      r!.idealScenario.startingMonthlyBenefit -
+        WORKED_EXAMPLE.outputs.startingMonthlyBenefit,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      r!.idealScenario.investedTerminalValue -
+        WORKED_EXAMPLE.outputs.investedTerminalValue,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      r!.idealScenario.cumulativeNominal -
+        WORKED_EXAMPLE.outputs.cumulativeNominal,
+    ) < 1e-6,
+  );
+  assert.equal(r!.idealScenario.monthsPaid, WORKED_EXAMPLE.outputs.monthsPaid);
+}
 
 console.log('social-security calculation.test.ts: ok');

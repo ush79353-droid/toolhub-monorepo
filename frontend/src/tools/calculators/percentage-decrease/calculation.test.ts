@@ -14,6 +14,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluatePercentageDecrease } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(calculatePercentageDecrease(100, 90), 10);
 assert.equal(calculatePercentageDecrease(100, 80), 20);
@@ -70,6 +71,33 @@ assert.equal(calculateFinalValueAfterDecrease(100, 100), null);
   const e = evaluatePercentageDecrease(input);
   assert.equal(e.result, null);
   assert.ok(e.errors.a);
+}
+
+{
+  const example = calculatePercentageDecrease(
+    WORKED_EXAMPLE.inputs.initial,
+    WORKED_EXAMPLE.inputs.final,
+  );
+  assert.equal(example, WORKED_EXAMPLE.outputs.percentageDecrease);
+  assert.equal(
+    calculateAbsoluteDecrease(
+      WORKED_EXAMPLE.inputs.initial,
+      WORKED_EXAMPLE.inputs.final,
+    ),
+    WORKED_EXAMPLE.outputs.absoluteDecrease,
+  );
+  assert.equal(
+    calculateRemainingPercentage(example!),
+    WORKED_EXAMPLE.outputs.remainingPercentage,
+  );
+  const built = buildPercentageDecreaseResult({
+    mode: 'decrease',
+    a: WORKED_EXAMPLE.inputs.initial,
+    b: WORKED_EXAMPLE.inputs.final,
+    precision: 2,
+  });
+  assert.ok(built);
+  assert.equal(built!.formattedPrimary, WORKED_EXAMPLE.outputs.formattedPrimary);
 }
 
 console.log('percentage-decrease calculation.test.ts: all assertions passed');

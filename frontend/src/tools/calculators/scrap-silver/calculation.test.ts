@@ -17,6 +17,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
 import { validateScrapSilverInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(condition: boolean, message: string): void {
   if (!condition) throw new Error(message);
@@ -103,5 +104,27 @@ assert(
   shareScrapSilverText(validated.result!).includes('Scrap Silver Calculator'),
   'share',
 );
+
+{
+  const actual = calculateScrapSilverResults(WORKED_EXAMPLE.inputs);
+  assert(actual !== null, 'worked example should succeed');
+  assert(
+    Math.abs(
+      actual!.pureSilverWeightInGrams - WORKED_EXAMPLE.outputs.pureSilverWeightInGrams
+    ) < 1e-6,
+    'worked pureSilverWeightInGrams'
+  );
+  assert(
+    Math.abs(actual!.silverValue - WORKED_EXAMPLE.outputs.silverValue) < 1e-6,
+    'worked silverValue'
+  );
+  assert(
+    Math.abs(
+      actual!.estimatedSellingValue - WORKED_EXAMPLE.outputs.estimatedSellingValue
+    ) < 1e-6,
+    'worked estimatedSellingValue'
+  );
+  assert(actual!.summaryText === WORKED_EXAMPLE.outputs.summaryText, 'worked summaryText');
+}
 
 console.log('scrap-silver calculation.test.ts: all asserts passed');

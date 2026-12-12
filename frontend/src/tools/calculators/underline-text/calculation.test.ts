@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
   applyCombiningUnderline,
+  calculateUnderlineText,
   countCharacters,
   countWords,
   generateContinuousUnderline,
@@ -16,6 +17,7 @@ import {
 } from './calculation';
 import { createEmptyInput, EXAMPLE_TEXT, UNDERLINE_MARKS } from './types';
 import { evaluateUnderlineText } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const LOW = UNDERLINE_MARKS.lowLine;
 const DBL = UNDERLINE_MARKS.doubleLowLine;
@@ -126,5 +128,15 @@ describe('underline-text', () => {
   it('applyCombiningUnderline respects space flag', () => {
     assert.equal(applyCombiningUnderline('a b', LOW, true), `a${LOW} ${LOW}b${LOW}`);
     assert.equal(applyCombiningUnderline('a b', LOW, false), `a${LOW} b${LOW}`);
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const r = calculateUnderlineText(WORKED_EXAMPLE.inputs);
+    assert.equal(r.characterCount, WORKED_EXAMPLE.outputs.characterCount);
+    assert.equal(r.wordCount, WORKED_EXAMPLE.outputs.wordCount);
+    const cont = r.variants.find((v) => v.id === 'continuous');
+    const sep = r.variants.find((v) => v.id === 'separated');
+    assert.equal(cont!.output, WORKED_EXAMPLE.outputs.continuous);
+    assert.equal(sep!.output, WORKED_EXAMPLE.outputs.separated);
   });
 });

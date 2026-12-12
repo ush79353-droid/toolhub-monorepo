@@ -18,6 +18,7 @@ import {
   secondsToTime,
 } from './units';
 import { evaluatePropagationDelay } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('propagation delay', () => {
   it('TEST 1 — basic 100 m · VF=1', () => {
@@ -135,5 +136,17 @@ describe('propagation delay', () => {
     const e = evaluatePropagationDelay(createEmptyInput());
     assert.equal(Object.keys(e.errors).length, 0);
     assert.ok(e.result != null);
+  });
+
+  it('WORKED_EXAMPLE lock', () => {
+    const example = convertPropagationDelay({ ...WORKED_EXAMPLE.inputs });
+    assert.ok(!('error' in example));
+    if ('error' in example) return;
+    assert.equal(example.distanceM, WORKED_EXAMPLE.outputs.distanceM);
+    assert.equal(example.velocityFactor, WORKED_EXAMPLE.outputs.velocityFactor);
+    assert.equal(example.speedMps, WORKED_EXAMPLE.outputs.speedMps);
+    assert.ok(
+      Math.abs(example.delayS - WORKED_EXAMPLE.outputs.delayS) < 1e-6
+    );
   });
 });

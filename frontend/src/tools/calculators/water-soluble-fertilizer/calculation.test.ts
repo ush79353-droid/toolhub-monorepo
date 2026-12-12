@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateWaterSolubleFertilizer } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateWaterSolubleFertilizer', () => {
   it('20-20-20 NPK elemental sum ≈ 45.33%', () => {
@@ -34,5 +35,15 @@ describe('calculateWaterSolubleFertilizer', () => {
     });
     assert.equal(r.elementalSum, 110);
     assert.equal(r.impossibleComposition, true);
+  });
+
+  it('locks WORKED_EXAMPLE', () => {
+    const r = calculateWaterSolubleFertilizer({
+      ...createDefaultInput(),
+      ...WORKED_EXAMPLE.inputs,
+    });
+    assert.equal(r.fertilizerRateMgPerL, WORKED_EXAMPLE.outputs.fertilizerRateMgPerL);
+    assert.equal(r.fertilizerWeightG, WORKED_EXAMPLE.outputs.fertilizerWeightG);
+    assert.equal(r.elementalSum, WORKED_EXAMPLE.outputs.elementalSum);
   });
 });

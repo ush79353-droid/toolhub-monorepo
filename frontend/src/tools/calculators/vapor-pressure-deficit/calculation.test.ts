@@ -5,6 +5,7 @@ import {
   saturationVaporPressureKPa,
 } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateVaporPressureDeficit', () => {
   it('Tetens es(20°C) ≈ 2.3388 kPa', () => {
@@ -48,3 +49,16 @@ describe('calculateVaporPressureDeficit', () => {
     );
   });
 });
+
+{
+  const worked = calculateVaporPressureDeficit({
+    ...createDefaultInput(),
+    ...WORKED_EXAMPLE.inputs,
+  });
+  assert.ok(
+    Math.abs(worked.vpdKPa - WORKED_EXAMPLE.outputs.vpdKPa) < 1e-6,
+    'vpdKPa',
+  );
+  assert.equal(worked.label, WORKED_EXAMPLE.outputs.label);
+  assert.equal(worked.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}

@@ -4,6 +4,7 @@
  */
 import assert from 'node:assert/strict';
 import { calculateRateOfPay } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-9): void {
   assert.ok(
@@ -115,5 +116,17 @@ assert.equal(
   }),
   null
 );
+
+{
+  const example = calculateRateOfPay({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example!.annualHours, WORKED_EXAMPLE.outputs.annualHours);
+  assert.equal(example!.hourly, WORKED_EXAMPLE.outputs.hourly);
+  assert.equal(example!.daily, WORKED_EXAMPLE.outputs.daily);
+  assert.equal(example!.weekly, WORKED_EXAMPLE.outputs.weekly);
+  assert.equal(example!.biweekly, WORKED_EXAMPLE.outputs.biweekly);
+  assert.ok(Math.abs(example!.monthly - WORKED_EXAMPLE.outputs.monthly) < 1e-6);
+  assert.equal(example!.annual, WORKED_EXAMPLE.outputs.annual);
+}
 
 console.log('rate-of-pay calculation.test.ts: all assertions passed');

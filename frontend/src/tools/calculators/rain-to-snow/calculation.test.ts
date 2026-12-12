@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateRainToSnow } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('rain-to-snow-calculator', () => {
   it('20 mm × 10:1 → 200 mm = 20 cm', () => {
@@ -81,3 +82,19 @@ describe('rain-to-snow-calculator', () => {
     assert.equal(r.snowFormatted, '20 cm');
   });
 });
+
+{
+  const worked = generateRainToSnowResult({
+    precip: WORKED_EXAMPLE.inputs.precip,
+    precipUnit: WORKED_EXAMPLE.inputs.precipUnit,
+    ratio: WORKED_EXAMPLE.inputs.ratio,
+    snowUnit: WORKED_EXAMPLE.inputs.snowUnit,
+  });
+  assert.equal(worked.precipMm, WORKED_EXAMPLE.outputs.precipMm);
+  assert.equal(worked.ratio, WORKED_EXAMPLE.outputs.ratio);
+  assert.equal(worked.snowMm, WORKED_EXAMPLE.outputs.snowMm);
+  assert.ok(Math.abs(worked.snowInUnit - WORKED_EXAMPLE.outputs.snowInUnit) < 1e-6);
+  assert.equal(worked.precipFormatted, WORKED_EXAMPLE.outputs.precipFormatted);
+  assert.equal(worked.snowFormatted, WORKED_EXAMPLE.outputs.snowFormatted);
+  assert.equal(worked.ratioFormatted, WORKED_EXAMPLE.outputs.ratioFormatted);
+}

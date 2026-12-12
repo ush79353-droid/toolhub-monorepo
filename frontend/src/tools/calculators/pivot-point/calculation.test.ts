@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import { calculatePivotPoints, formatPivotPrice } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validatePivotPointInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculatePivotPoints classic', () => {
   it('H110 L90 C100 → PP100 R1–R3 / S1–S3', () => {
@@ -245,3 +246,17 @@ describe('validatePivotPointInput', () => {
     assert.ok(v.errors.open);
   });
 });
+
+{
+  const example = calculatePivotPoints({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example!.pivot, WORKED_EXAMPLE.outputs.pivot);
+  assert.equal(example!.r1, WORKED_EXAMPLE.outputs.r1);
+  assert.equal(example!.r2, WORKED_EXAMPLE.outputs.r2);
+  assert.equal(example!.r3, WORKED_EXAMPLE.outputs.r3);
+  assert.equal(example!.r4, WORKED_EXAMPLE.outputs.r4);
+  assert.equal(example!.s1, WORKED_EXAMPLE.outputs.s1);
+  assert.equal(example!.s2, WORKED_EXAMPLE.outputs.s2);
+  assert.equal(example!.s3, WORKED_EXAMPLE.outputs.s3);
+  assert.equal(example!.s4, WORKED_EXAMPLE.outputs.s4);
+}

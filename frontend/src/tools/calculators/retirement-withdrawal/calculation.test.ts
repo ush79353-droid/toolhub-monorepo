@@ -8,6 +8,7 @@ import {
   periodRateFromAnnual,
   screenshotDefaultWithdrawal,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -91,5 +92,49 @@ assert(
   Math.abs(duration!.yearsInRetirement - 20) < 0.15,
   `duration years ${duration!.yearsInRetirement}`
 );
+
+{
+  const example = calculateRetirementWithdrawal({ ...WORKED_EXAMPLE.inputs });
+  assert(example != null, 'worked example result');
+  assert(
+    example!.yearsToRetirement === WORKED_EXAMPLE.outputs.yearsToRetirement,
+    'worked yearsToRetirement',
+  );
+  assert(
+    example!.yearsInRetirement === WORKED_EXAMPLE.outputs.yearsInRetirement,
+    'worked yearsInRetirement',
+  );
+  assert(
+    Math.abs(
+      example!.withdrawalAmount - WORKED_EXAMPLE.outputs.withdrawalAmount,
+    ) < 1e-6,
+    'worked withdrawalAmount',
+  );
+  assert(
+    example!.totalPeriods === WORKED_EXAMPLE.outputs.totalPeriods,
+    'worked totalPeriods',
+  );
+  assert(
+    Math.abs(example!.periodRate - WORKED_EXAMPLE.outputs.periodRate) < 1e-6,
+    'worked periodRate',
+  );
+  assert(
+    example!.neverDepletes === WORKED_EXAMPLE.outputs.neverDepletes,
+    'worked neverDepletes',
+  );
+  assert(
+    example!.depletedExactly === WORKED_EXAMPLE.outputs.depletedExactly,
+    'worked depletedExactly',
+  );
+  assert(
+    example!.formattedWithdrawal === WORKED_EXAMPLE.outputs.formattedWithdrawal,
+    'worked formattedWithdrawal',
+  );
+  assert(
+    example!.yearlyBalances[0]!.calendarYear ===
+      WORKED_EXAMPLE.outputs.firstCalendarYear,
+    'worked firstCalendarYear',
+  );
+}
 
 console.log('retirement-withdrawal calculation.test.ts: ok');

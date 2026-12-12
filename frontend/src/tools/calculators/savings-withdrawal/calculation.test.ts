@@ -5,6 +5,7 @@ import {
   formatSavingsWithdrawalMoney,
   parseIsoDate,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Screenshot defaults: 100,000 @ 2%, withdraw 500/mo from 2026-11-18
 {
@@ -85,5 +86,34 @@ assert.deepEqual(addCalendarMonths({ y: 2026, m: 11, d: 18 }, 243), {
   m: 2,
   d: 18,
 });
+
+{
+  const actual = calculateSavingsWithdrawal(WORKED_EXAMPLE.inputs);
+  assert.ok(actual);
+  assert.equal(actual.years, WORKED_EXAMPLE.outputs.years);
+  assert.equal(actual.months, WORKED_EXAMPLE.outputs.months);
+  assert.equal(actual.withdrawalCount, WORKED_EXAMPLE.outputs.withdrawalCount);
+  assert.ok(
+    Math.abs(actual.monthlyWithdrawal - WORKED_EXAMPLE.outputs.monthlyWithdrawal) < 1e-6
+  );
+  assert.ok(
+    Math.abs(actual.totalWithdrawal - WORKED_EXAMPLE.outputs.totalWithdrawal) < 1e-6
+  );
+  assert.ok(
+    Math.abs(actual.interestEarned - WORKED_EXAMPLE.outputs.interestEarned) < 1e-6
+  );
+  assert.ok(
+    Math.abs(
+      actual.balanceAtFirstWithdrawal - WORKED_EXAMPLE.outputs.balanceAtFirstWithdrawal
+    ) < 1e-6
+  );
+  assert.equal(
+    actual.balanceAfterLastWithdrawal,
+    WORKED_EXAMPLE.outputs.balanceAfterLastWithdrawal
+  );
+  assert.deepEqual(actual.lastWithdrawalDate, WORKED_EXAMPLE.outputs.lastWithdrawalDate);
+  assert.equal(actual.neverDepletes, WORKED_EXAMPLE.outputs.neverDepletes);
+  assert.equal(actual.timelineSummary, WORKED_EXAMPLE.outputs.timelineSummary);
+}
 
 console.log('savings-withdrawal calculation.test.ts: all assertions passed');

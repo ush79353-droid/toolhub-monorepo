@@ -6,6 +6,7 @@ import {
   resultSentence,
 } from './calculation';
 import { parseWeirdInput, validateConversion } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, digits = 6): void {
   const eps = 10 ** -digits;
@@ -50,5 +51,12 @@ assert.match(
 );
 
 assert.ok(formatWeird(10416.67).includes('10,416'));
+
+{
+  const { value, regularId, weirdId, category } = WORKED_EXAMPLE.inputs;
+  const result = convertToWeirdUnits(value, regularId, weirdId, category);
+  close(result, WORKED_EXAMPLE.outputs.result);
+  assert.equal(formatWeird(result), WORKED_EXAMPLE.outputs.formatted);
+}
 
 console.log('weird-units calculation.test.ts: ok');

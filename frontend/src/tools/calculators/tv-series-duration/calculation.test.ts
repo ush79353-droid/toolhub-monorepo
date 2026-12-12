@@ -19,6 +19,7 @@ import {
   EXAMPLE_SKIP_PATCH,
 } from './types';
 import { evaluateTVSeriesDuration } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('tv-series-duration', () => {
   it('converts seconds and hours to minutes', () => {
@@ -245,5 +246,40 @@ describe('tv-series-duration', () => {
       false
     );
     assert.equal(eff, 48);
+  });
+
+  it('WORKED_EXAMPLE verified scenario', () => {
+    const r = calculateTVSeriesDuration({
+      calculationMode: 'average',
+      episodeMinutes: WORKED_EXAMPLE.inputs.episodeMinutes,
+      episodesPerSeason: WORKED_EXAMPLE.inputs.episodesPerSeason,
+      seasons: WORKED_EXAMPLE.inputs.seasons,
+      seasonRows: [],
+      skipMode: 'subtract-from-full',
+      introMinutes: 0,
+      creditsMinutes: 0,
+      recapMinutes: 0,
+      skipIntro: false,
+      skipCredits: false,
+      skipRecap: false,
+      completedEpisodes: 0,
+      currentEpisodeMinutesWatched: 0,
+      scheduleMode: 'episodes-per-day',
+      episodesPerDay: WORKED_EXAMPLE.inputs.episodesPerDay,
+      hoursPerDay: 2,
+      episodesPerWeek: 7,
+      hoursPerWeek: 7,
+      sessionsPerWeek: 4,
+      episodesPerSession: 3,
+      breakMinutesPerSession: 10,
+      startDate: WORKED_EXAMPLE.inputs.startDate,
+      weekdays: [true, true, true, true, true, true, true],
+      displayUnit: 'hours',
+    });
+    assert.equal(r.totalEpisodes, WORKED_EXAMPLE.outputs.totalEpisodes);
+    assert.equal(r.totalMinutesRaw, WORKED_EXAMPLE.outputs.totalMinutesRaw);
+    assert.ok(Math.abs(r.totalHours - WORKED_EXAMPLE.outputs.totalHours) < 1e-6);
+    assert.equal(r.formattedRuntime, WORKED_EXAMPLE.outputs.formattedRuntime);
+    assert.equal(r.requiredViewingDays, WORKED_EXAMPLE.outputs.requiredViewingDays);
   });
 });

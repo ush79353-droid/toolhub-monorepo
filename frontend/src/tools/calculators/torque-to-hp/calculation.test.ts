@@ -18,6 +18,7 @@ import {
   WATTS_PER_METRIC_HP,
 } from './types';
 import { validateTorqueToHp } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-9): void {
   assert.ok(
@@ -118,6 +119,29 @@ assertClose(toNewtonMeters(1, 'ftlbf'), NEWTON_METERS_PER_FOOT_POUND);
     power: 10,
   });
   assert.equal(zeroSpeedPower.isValid, false);
+}
+
+{
+  const example = calculateTorqueToHp({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(Math.abs(example.torqueNm - WORKED_EXAMPLE.outputs.torqueNm) < 1e-6);
+  assert.ok(
+    Math.abs(example.angularSpeedRadS - WORKED_EXAMPLE.outputs.angularSpeedRadS) < 1e-6
+  );
+  assert.ok(Math.abs(example.powerW - WORKED_EXAMPLE.outputs.powerW) < 1e-6);
+  assert.ok(Math.abs(example.horsepower - WORKED_EXAMPLE.outputs.horsepower) < 1e-6);
+  assert.ok(
+    Math.abs(example.torqueDisplay - WORKED_EXAMPLE.outputs.torqueDisplay) < 1e-6
+  );
+  assert.ok(
+    Math.abs(example.speedDisplay - WORKED_EXAMPLE.outputs.speedDisplay) < 1e-6
+  );
+  assert.ok(
+    Math.abs(example.powerDisplay - WORKED_EXAMPLE.outputs.powerDisplay) < 1e-6
+  );
+  assert.ok(
+    Math.abs(example.horsepowerDisplay - WORKED_EXAMPLE.outputs.horsepowerDisplay) <
+      1e-6
+  );
 }
 
 console.log('torque-to-hp calculation.test.ts: ok');

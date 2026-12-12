@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateTimeUntil } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 /** Build local ms for a civil wall time (matches datetime-local parsing). */
 function ms(
@@ -123,5 +124,37 @@ describe('time-until', () => {
     assert.equal(full.result?.days, 2);
     assert.equal(full.result?.hours, 2);
     assert.equal(full.result?.minutes, 30);
+  });
+
+  it('worked example', () => {
+    const fromMs = parseLocalDateTime(WORKED_EXAMPLE.inputs.fromIsoLocal);
+    const toMs = parseLocalDateTime(WORKED_EXAMPLE.inputs.toIsoLocal);
+    assert.ok(fromMs != null);
+    assert.ok(toMs != null);
+    const worked = calculateTimeUntil(fromMs!, toMs!);
+    assert.equal(
+      worked.totalMilliseconds,
+      WORKED_EXAMPLE.outputs.totalMilliseconds,
+    );
+    assert.ok(
+      Math.abs(worked.totalSeconds - WORKED_EXAMPLE.outputs.totalSeconds) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(worked.totalMinutes - WORKED_EXAMPLE.outputs.totalMinutes) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(worked.totalHours - WORKED_EXAMPLE.outputs.totalHours) < 1e-6,
+    );
+    assert.ok(
+      Math.abs(worked.totalDays - WORKED_EXAMPLE.outputs.totalDays) < 1e-6,
+    );
+    assert.equal(worked.days, WORKED_EXAMPLE.outputs.days);
+    assert.equal(worked.hours, WORKED_EXAMPLE.outputs.hours);
+    assert.equal(worked.minutes, WORKED_EXAMPLE.outputs.minutes);
+    assert.equal(worked.seconds, WORKED_EXAMPLE.outputs.seconds);
+    assert.equal(
+      worked.formattedResult,
+      WORKED_EXAMPLE.outputs.formattedResult,
+    );
   });
 });

@@ -17,6 +17,7 @@ import {
   type TimiUanstemiInput,
 } from './types';
 import { validateTimiUanstemiInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const FACTOR_KEYS: readonly TimiFactorKey[] = [
   'ageGe65',
@@ -104,6 +105,27 @@ for (const key of FACTOR_KEYS) {
   const r = calculateTimiUanstemi(createDefaultInput());
   assert.ok(r.endpointLines.length === 3);
   assert.match(r.riskSummary, /5%/);
+}
+
+// WORKED_EXAMPLE locked to engine
+{
+  const r = calculateTimiUanstemi(WORKED_EXAMPLE.inputs);
+  assert.equal(r.score, WORKED_EXAMPLE.outputs.score);
+  assert.equal(r.formattedScore, WORKED_EXAMPLE.outputs.formattedScore);
+  assert.ok(
+    Math.abs(
+      (r.publishedEventRatePercent ?? NaN) -
+        WORKED_EXAMPLE.outputs.publishedEventRatePercent,
+    ) < 1e-6,
+  );
+  assert.equal(
+    r.displayEventRatePercent,
+    WORKED_EXAMPLE.outputs.displayEventRatePercent,
+  );
+  assert.equal(
+    r.formattedDisplayEventRate,
+    WORKED_EXAMPLE.outputs.formattedDisplayEventRate,
+  );
 }
 
 console.log('timi-uanstemi calculation.test.ts: ok');

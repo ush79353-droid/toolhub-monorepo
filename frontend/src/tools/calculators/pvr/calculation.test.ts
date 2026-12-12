@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createEmptyInput, createExampleInput } from './types';
 import { validatePvrInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -106,6 +107,23 @@ assert(formatResistance(4.5) === '4.5', '1dp format');
 {
   const v = validatePvrInput({ ...createExampleInput(), mpapText: 'NaN' });
   assert(!v.isValid && v.errors.mpapText, 'NaN mPAP');
+}
+
+{
+  const example = calculatePvr(WORKED_EXAMPLE.inputs);
+  assert(example.woodUnits === WORKED_EXAMPLE.outputs.woodUnits, 'worked wood');
+  assert(
+    example.dynesSecCm5 === WORKED_EXAMPLE.outputs.dynesSecCm5,
+    'worked dynes',
+  );
+  assert(
+    example.formattedWood === WORKED_EXAMPLE.outputs.formattedWood,
+    'worked wood display',
+  );
+  assert(
+    example.formattedDynes === WORKED_EXAMPLE.outputs.formattedDynes,
+    'worked dynes display',
+  );
 }
 
 console.log('pvr calculation.test.ts: ok');

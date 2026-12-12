@@ -15,6 +15,7 @@ import {
   type SatScoreInput,
 } from './types';
 import { evaluateSatScore, validateSatScoreInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const p = computePracticeRaw({
@@ -134,6 +135,41 @@ assert.equal(isValidOfficialSection(-10), false);
   const { result } = evaluateSatScore(input);
   assert.ok(result);
   assert.equal(result!.official!.total, 1350);
+}
+
+{
+  const example = computePracticeRaw({
+    rwM1: WORKED_EXAMPLE.inputs.rwM1,
+    rwM2: WORKED_EXAMPLE.inputs.rwM2,
+    mathM1: WORKED_EXAMPLE.inputs.mathM1,
+    mathM2: WORKED_EXAMPLE.inputs.mathM2,
+    rwRoute: WORKED_EXAMPLE.inputs.rwRoute,
+    mathRoute: WORKED_EXAMPLE.inputs.mathRoute,
+  });
+  assert.equal(
+    example.readingWritingCorrect,
+    WORKED_EXAMPLE.outputs.readingWritingCorrect,
+  );
+  assert.equal(example.mathCorrect, WORKED_EXAMPLE.outputs.mathCorrect);
+  assert.equal(example.totalCorrect, WORKED_EXAMPLE.outputs.totalCorrect);
+  assert.ok(
+    Math.abs(
+      example.readingWritingAccuracy -
+        WORKED_EXAMPLE.outputs.readingWritingAccuracy,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.mathAccuracy - WORKED_EXAMPLE.outputs.mathAccuracy) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.overallAccuracy - WORKED_EXAMPLE.outputs.overallAccuracy,
+    ) < 1e-6,
+  );
+  assert.equal(
+    example.estimateAvailable,
+    WORKED_EXAMPLE.outputs.estimateAvailable,
+  );
 }
 
 console.log('sat-score calculation.test.ts: ok');

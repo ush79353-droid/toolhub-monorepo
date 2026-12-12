@@ -12,6 +12,7 @@ import {
   type RandomBitSource,
 } from './calculation';
 import { MAX_HISTORY } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 import { validateQuestion } from './validation';
 
 describe('yes-or-no', () => {
@@ -105,5 +106,28 @@ describe('yes-or-no', () => {
   it('live crypto source returns YES or NO', () => {
     const a = generateYesOrNo();
     assert.ok(a === 'YES' || a === 'NO');
+  });
+
+  it('locks WORKED_EXAMPLE to the engine', () => {
+    const answer = generateYesOrNo(
+      () => WORKED_EXAMPLE.inputs.bit as 0 | 1,
+    );
+    assert.equal(answer, WORKED_EXAMPLE.outputs.answer);
+    const state = appendDecision(
+      emptyResult(),
+      WORKED_EXAMPLE.inputs.question,
+      answer,
+    );
+    assert.equal(state.stats.total, WORKED_EXAMPLE.outputs.stats.total);
+    assert.equal(state.stats.yesCount, WORKED_EXAMPLE.outputs.stats.yesCount);
+    assert.equal(state.stats.noCount, WORKED_EXAMPLE.outputs.stats.noCount);
+    assert.equal(
+      state.stats.yesPercentage,
+      WORKED_EXAMPLE.outputs.stats.yesPercentage,
+    );
+    assert.equal(
+      state.stats.noPercentage,
+      WORKED_EXAMPLE.outputs.stats.noPercentage,
+    );
   });
 });

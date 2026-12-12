@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
 import { validateUnemploymentInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 6): void {
   const eps = 10 ** -digits;
@@ -172,6 +173,25 @@ assert.equal(
   assert.equal(mixed.isValid, true);
   assertClose(mixed.result!.laborForcePeople, 2_000_000);
   assertClose(mixed.result!.unemploymentRatePercent!, 25);
+}
+
+{
+  const v = validateUnemploymentInput(WORKED_EXAMPLE.inputs);
+  assert.equal(v.isValid, true);
+  const r = v.result!;
+  assert.equal(r.employedPeople, WORKED_EXAMPLE.outputs.employedPeople);
+  assert.equal(r.unemployedPeople, WORKED_EXAMPLE.outputs.unemployedPeople);
+  assert.equal(r.laborForcePeople, WORKED_EXAMPLE.outputs.laborForcePeople);
+  assertClose(r.unemploymentRatePercent!, WORKED_EXAMPLE.outputs.unemploymentRatePercent);
+  assert.equal(
+    r.formattedUnemploymentRate,
+    WORKED_EXAMPLE.outputs.formattedUnemploymentRate,
+  );
+  assertClose(r.participationRatePercent!, WORKED_EXAMPLE.outputs.participationRatePercent);
+  assert.equal(
+    r.formattedParticipationRate,
+    WORKED_EXAMPLE.outputs.formattedParticipationRate,
+  );
 }
 
 console.log('unemployment calculation.test.ts: all assertions passed');

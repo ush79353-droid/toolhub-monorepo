@@ -13,6 +13,7 @@ import {
   resizeEntries,
 } from './types';
 import { evaluateTimeAdder, validateTimeEntry } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function entry(h: number, m: number, s: number) {
   return { hours: h, minutes: m, seconds: s };
@@ -153,3 +154,15 @@ describe('time-adder', () => {
     assert.equal(evaluateTimeAdder(cleared).result?.totalSeconds, 0);
   });
 });
+
+{
+  const r = calculateTotalTime([...WORKED_EXAMPLE.inputs.entries]);
+  assert.equal(r.totalSeconds, WORKED_EXAMPLE.outputs.totalSeconds);
+  assert.equal(r.hours, WORKED_EXAMPLE.outputs.hours);
+  assert.equal(r.minutes, WORKED_EXAMPLE.outputs.minutes);
+  assert.equal(r.seconds, WORKED_EXAMPLE.outputs.seconds);
+  assert.equal(r.formattedResult, WORKED_EXAMPLE.outputs.formattedResult);
+  assert.equal(r.formattedCompact, WORKED_EXAMPLE.outputs.formattedCompact);
+}
+
+console.log('time-adder calculation.test.ts: ok');

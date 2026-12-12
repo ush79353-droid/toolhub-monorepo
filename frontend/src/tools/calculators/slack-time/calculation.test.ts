@@ -8,11 +8,13 @@ import {
   calendarDayDiff,
   computeDateSlack,
   computeDurationSlack,
+  formatSlackValue,
   isValidIsoDate,
   signedWorkingDayDiff,
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateSlackTime, validateSlackTimeInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(
   computeDateSlack({
@@ -118,6 +120,13 @@ assert.equal(
     assert.equal(result.slackDays, 13);
     assert.equal(result.status, 'positive');
   }
+}
+
+{
+  const r = computeDateSlack({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(r.slackDays, WORKED_EXAMPLE.outputs.slackDays);
+  assert.equal(r.status, WORKED_EXAMPLE.outputs.status);
+  assert.equal(formatSlackValue(r), WORKED_EXAMPLE.outputs.formatted);
 }
 
 console.log('slack-time calculation.test.ts: ok');

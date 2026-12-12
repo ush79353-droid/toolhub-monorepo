@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateWeekCalculator } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('week-calculator', () => {
   it('same day → 0', () => {
@@ -141,5 +142,14 @@ describe('week-calculator', () => {
     });
     assert.equal(reverse.result, null);
     assert.ok(reverse.errors.form || reverse.errors.endingDate);
+  });
+
+  it('WORKED_EXAMPLE', () => {
+    const r = calculateWeeksBetweenDates(WORKED_EXAMPLE.inputs);
+    assert.equal(r.totalDays, WORKED_EXAMPLE.outputs.totalDays);
+    assert.equal(r.completeWeeks, WORKED_EXAMPLE.outputs.completeWeeks);
+    assert.equal(r.remainingDays, WORKED_EXAMPLE.outputs.remainingDays);
+    assert.equal(r.formattedResult, WORKED_EXAMPLE.outputs.formattedResult);
+    assert.equal(r.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
   });
 });

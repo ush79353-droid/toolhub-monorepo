@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateSunbathing } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('sunbathing-calculator', () => {
   it('UVI 2 → E = 0.05 W/m²', () => {
@@ -86,5 +87,21 @@ describe('sunbathing-calculator', () => {
     });
     assert.ok(spf0.errors.customSpf);
     assert.equal(spf0.result, null);
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const r = generateSunbathingResult({ ...WORKED_EXAMPLE.inputs });
+    assert.ok(
+      Math.abs(r.erythemalIrradianceWm2 - WORKED_EXAMPLE.outputs.erythemalIrradianceWm2) < 1e-6,
+    );
+    assert.equal(r.doseJm2, WORKED_EXAMPLE.outputs.doseJm2);
+    assert.ok(Math.abs((r.sed ?? 0) - WORKED_EXAMPLE.outputs.sed) < 1e-6);
+    assert.equal(r.riskCategory, WORKED_EXAMPLE.outputs.riskCategory);
+    assert.equal(r.altitudeAppliedToUvi, WORKED_EXAMPLE.outputs.altitudeAppliedToUvi);
+    assert.ok(
+      Math.abs(
+        (r.altitudeRelativeFactor ?? 0) - WORKED_EXAMPLE.outputs.altitudeRelativeFactor,
+      ) < 1e-6,
+    );
   });
 });

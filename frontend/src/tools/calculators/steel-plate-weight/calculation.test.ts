@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateSteelPlateWeight } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('steel-plate-weight', () => {
   it('Omni FAQ: five 20 cm mild squares × 1 cm → 15.74 kg', () => {
@@ -29,3 +30,16 @@ describe('steel-plate-weight', () => {
     assert.ok(Math.abs(r.totalWeightKg - 78.4) < 1e-3);
   });
 });
+
+{
+  const example = calculateSteelPlateWeight({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.densityKgM3, WORKED_EXAMPLE.outputs.densityKgM3);
+  assert.equal(example.areaCm2, WORKED_EXAMPLE.outputs.areaCm2);
+  assert.equal(example.volumeCm3, WORKED_EXAMPLE.outputs.volumeCm3);
+  assert.ok(Math.abs(example.volumeM3 - WORKED_EXAMPLE.outputs.volumeM3) < 1e-6);
+  assert.ok(Math.abs(example.weightPerPieceKg - WORKED_EXAMPLE.outputs.weightPerPieceKg) < 1e-6);
+  assert.ok(Math.abs(example.totalWeightKg - WORKED_EXAMPLE.outputs.totalWeightKg) < 1e-6);
+  assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}
+
+console.log('calculation.test.ts: ok');

@@ -14,6 +14,7 @@ import {
 } from './calculation';
 import { evaluateTimeSpentOnEmail, validateTimeSpentOnEmailInputs } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(a: number, b: number, eps = 1e-6): void {
   assert.ok(Math.abs(a - b) <= eps, `${a} ≉ ${b}`);
@@ -188,5 +189,19 @@ nearly(fromMinutes(1, 'seconds'), 60);
 
 // Extra: savingsFromMode hours weekly
 nearly(savingsFromMode(150, 5, 'hoursWeekly', 2.5), 30);
+
+{
+  const worked = computeTimeSpentOnEmail({ ...WORKED_EXAMPLE.inputs });
+  nearly(worked.dailyMinutes, WORKED_EXAMPLE.outputs.dailyMinutes);
+  nearly(worked.dailyHours, WORKED_EXAMPLE.outputs.dailyHours);
+  nearly(worked.weeklyHours, WORKED_EXAMPLE.outputs.weeklyHours);
+  nearly(worked.annualHours, WORKED_EXAMPLE.outputs.annualHours);
+  nearly(worked.equivalentWorkdays, WORKED_EXAMPLE.outputs.equivalentWorkdays);
+  nearly(worked.workdayPercent, WORKED_EXAMPLE.outputs.workdayPercent);
+  nearly(worked.savingsDailyMinutes, WORKED_EXAMPLE.outputs.savingsDailyMinutes);
+  nearly(worked.savingsAnnualHours, WORKED_EXAMPLE.outputs.savingsAnnualHours);
+  nearly(worked.annualEmailValue!, WORKED_EXAMPLE.outputs.annualEmailValue);
+  assert.equal(worked.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('time-spent-on-email calculation.test.ts: ok');

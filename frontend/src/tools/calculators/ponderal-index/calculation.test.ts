@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validatePonderalInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -69,6 +70,31 @@ function assert(cond: unknown, msg: string): asserts cond {
 {
   const v = validatePonderalInput(createDefaultInput());
   assert(v.result != null && v.result.index == null, 'blank');
+}
+
+{
+  const example = calculatePonderal(WORKED_EXAMPLE.inputs);
+  assert(example.index != null, 'worked example index');
+  assert(
+    Math.abs(example.index! - WORKED_EXAMPLE.outputs.index) < 1e-6,
+    'worked example index value',
+  );
+  assert(
+    example.formattedIndex === WORKED_EXAMPLE.outputs.formattedIndex,
+    'worked example formattedIndex',
+  );
+  assert(
+    example.unitLabel === WORKED_EXAMPLE.outputs.unitLabel,
+    'worked example unitLabel',
+  );
+  assert(
+    example.heightMeters === WORKED_EXAMPLE.outputs.heightMeters,
+    'worked example heightMeters',
+  );
+  assert(
+    example.weightKg === WORKED_EXAMPLE.outputs.weightKg,
+    'worked example weightKg',
+  );
 }
 
 console.log('ponderal-index calculation.test.ts: ok');

@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { validateSapsIiInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(agePoints(35), 0);
 assert.equal(agePoints(45), 7);
@@ -48,5 +49,28 @@ assert.ok(m0 >= 0 && m0 < 5);
 
 assert.equal(createDefaultInput().admission, 'scheduled');
 assert.equal(validateSapsIiInput(createDefaultInput()).result, null);
+
+const example = calculateSapsIi({
+  age: WORKED_EXAMPLE.inputs.age,
+  hr: WORKED_EXAMPLE.inputs.hr,
+  sbp: WORKED_EXAMPLE.inputs.sbp,
+  tempC: WORKED_EXAMPLE.inputs.tempC,
+  gcs: WORKED_EXAMPLE.inputs.gcs,
+  ventilated: WORKED_EXAMPLE.inputs.ventilated,
+  pao2Fio2: WORKED_EXAMPLE.inputs.pao2Fio2,
+  urineMlDay: WORKED_EXAMPLE.inputs.urineMlDay,
+  ureaMmol: WORKED_EXAMPLE.inputs.ureaMmol,
+  sodium: WORKED_EXAMPLE.inputs.sodium,
+  potassium: WORKED_EXAMPLE.inputs.potassium,
+  bicarbonate: WORKED_EXAMPLE.inputs.bicarbonate,
+  bilirubinMgDl: WORKED_EXAMPLE.inputs.bilirubinMgDl,
+  wbc: WORKED_EXAMPLE.inputs.wbc,
+  chronic: WORKED_EXAMPLE.inputs.chronic,
+  admission: WORKED_EXAMPLE.inputs.admission,
+});
+assert.equal(example.totalScore, WORKED_EXAMPLE.outputs.totalScore);
+assert.ok(
+  Math.abs(example.mortalityPercent - WORKED_EXAMPLE.outputs.mortalityPercent) < 1e-6,
+);
 
 console.log('saps-ii calculation.test.ts: ok');

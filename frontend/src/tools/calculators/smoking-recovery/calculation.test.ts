@@ -17,6 +17,7 @@ import {
   TOOTH_LOSS_LOWER_YEARS,
 } from './calculation';
 import type { SmokingRecoveryInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const screenshotQuit = '2026-11-26';
 
@@ -75,5 +76,26 @@ const leap = calculateSmokingRecovery({
 assert.ok(leap);
 assert.equal(leap.anxietyPeakIso, '2024-03-01');
 assert.equal(addDaysToIsoDate('2024-02-28', 1), '2024-02-29');
+
+{
+  const we = calculateSmokingRecovery({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(we);
+  assert.equal(we.packYears, WORKED_EXAMPLE.outputs.packYears);
+  assert.ok(we.lifeGain);
+  assert.equal(we.lifeGain.totalYears, WORKED_EXAMPLE.outputs.lifeGainTotalYears);
+  assert.ok(
+    Math.abs((we.countryLifeExpectancy ?? 0) - WORKED_EXAMPLE.outputs.countryLifeExpectancy) < 1e-6,
+  );
+  assert.equal(we.heartRateDropIso, WORKED_EXAMPLE.outputs.heartRateDropIso);
+  assert.equal(we.anxietyPeakIso, WORKED_EXAMPLE.outputs.anxietyPeakIso);
+  assert.equal(we.symptomsDiminishIso, WORKED_EXAMPLE.outputs.symptomsDiminishIso);
+  assert.equal(we.symptomsDisappearIso, WORKED_EXAMPLE.outputs.symptomsDisappearIso);
+  assert.equal(we.lungCancerHalfYear, WORKED_EXAMPLE.outputs.lungCancerHalfYear);
+  assert.equal(we.heartDiseaseYear, WORKED_EXAMPLE.outputs.heartDiseaseYear);
+  assert.equal(we.pancreaticCancerYear, WORKED_EXAMPLE.outputs.pancreaticCancerYear);
+  assert.equal(we.diabetesRiskYear, WORKED_EXAMPLE.outputs.diabetesRiskYear);
+  assert.equal(we.toothLossLowerYear, WORKED_EXAMPLE.outputs.toothLossLowerYear);
+  assert.equal(we.toothLossDropsYear, WORKED_EXAMPLE.outputs.toothLossDropsYear);
+}
 
 console.log('smoking-recovery calculation.test.ts: ok');

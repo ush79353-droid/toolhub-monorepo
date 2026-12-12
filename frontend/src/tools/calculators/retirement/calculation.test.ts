@@ -6,6 +6,7 @@ import {
   futureValueOrdinaryAnnuity,
   periodToAnnual,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(periodToAnnual(500, 'month'), 6000);
 assert.equal(periodToAnnual(6000, 'year'), 6000);
@@ -85,5 +86,53 @@ assert.equal(noHorizon!.yearsInRetirement, 0);
 
 // Insufficient funds flag
 assert.equal(example!.insufficientFunds, example!.moneyLeftAnnual < 0);
+
+{
+  const worked = calculateRetirement({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(worked);
+  assert.equal(
+    worked!.yearsToRetirement,
+    WORKED_EXAMPLE.outputs.yearsToRetirement,
+  );
+  assert.ok(
+    Math.abs(
+      worked!.yearsInRetirement - WORKED_EXAMPLE.outputs.yearsInRetirement,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      worked!.totalSavingsAtRetirement -
+        WORKED_EXAMPLE.outputs.totalSavingsAtRetirement,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      worked!.incomeFromSavingsAnnual -
+        WORKED_EXAMPLE.outputs.incomeFromSavingsAnnual,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      worked!.totalRetirementIncomeAnnual -
+        WORKED_EXAMPLE.outputs.totalRetirementIncomeAnnual,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      worked!.budgetCoveragePercent -
+        WORKED_EXAMPLE.outputs.budgetCoveragePercent,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      worked!.moneyLeftAnnual - WORKED_EXAMPLE.outputs.moneyLeftAnnual,
+    ) < 1e-6,
+  );
+  assert.equal(worked!.alreadyRetired, WORKED_EXAMPLE.outputs.alreadyRetired);
+  assert.equal(
+    worked!.insufficientFunds,
+    WORKED_EXAMPLE.outputs.insufficientFunds,
+  );
+}
 
 console.log('retirement calculation.test.ts: ok');

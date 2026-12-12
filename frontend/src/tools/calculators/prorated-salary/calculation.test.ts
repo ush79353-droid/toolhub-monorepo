@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateProratedSalaryInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   // January 2025 has 31 days; leap Feb 2024 has 29; Feb 2025 has 28.
@@ -116,6 +117,28 @@ import { validateProratedSalaryInput } from './validation';
   const v = validateProratedSalaryInput(input, null);
   assert.equal(v.isValid, false);
   assert.ok(v.errors.daysOff);
+}
+
+{
+  const example = calculateProratedSalary({
+    ...WORKED_EXAMPLE.inputs,
+    daysOff: [...WORKED_EXAMPLE.inputs.daysOff],
+  });
+  assert.ok(example);
+  assert.equal(
+    example.calendarDaysInMonth,
+    WORKED_EXAMPLE.outputs.calendarDaysInMonth,
+  );
+  assert.equal(
+    example.scheduledWorkingDays,
+    WORKED_EXAMPLE.outputs.scheduledWorkingDays,
+  );
+  assert.equal(example.payableDays, WORKED_EXAMPLE.outputs.payableDays);
+  assert.equal(example.monthlySalary, WORKED_EXAMPLE.outputs.monthlySalary);
+  assert.ok(
+    Math.abs(example.proratedSalary - WORKED_EXAMPLE.outputs.proratedSalary) <
+      1e-6,
+  );
 }
 
 console.log('prorated-salary calculation.test.ts: all assertions passed');

@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateTimeToHours } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('time-to-hours', () => {
   it('basic conversion table', () => {
@@ -73,3 +74,14 @@ describe('time-to-hours', () => {
     assert.equal(formatDecimalHours(steps.decimalHours), '2.7583');
   });
 });
+
+{
+  const worked = calculateTimeToHours({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(worked.totalSeconds, WORKED_EXAMPLE.outputs.totalSeconds);
+  assert.ok(Math.abs(worked.totalMinutes - WORKED_EXAMPLE.outputs.totalMinutes) < 1e-6);
+  assert.ok(Math.abs(worked.decimalHours - WORKED_EXAMPLE.outputs.decimalHours) < 1e-6);
+  assert.equal(worked.formattedHours, WORKED_EXAMPLE.outputs.formattedHours);
+  assert.ok(Math.abs(worked.minutesAsHours - WORKED_EXAMPLE.outputs.minutesAsHours) < 1e-6);
+  assert.ok(Math.abs(worked.secondsAsHours - WORKED_EXAMPLE.outputs.secondsAsHours) < 1e-6);
+  assert.equal(worked.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+}

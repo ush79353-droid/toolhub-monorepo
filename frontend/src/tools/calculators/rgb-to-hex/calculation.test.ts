@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { hexToRgb, rgbToHex } from './calculation';
 import { parseHexField, parseRgbFields } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(rgbToHex(255, 0, 0), '#FF0000');
 assert.equal(rgbToHex(0, 255, 0), '#00FF00');
@@ -45,6 +46,15 @@ assert.throws(() => hexToRgb('#FF000080')); // alpha not supported here
 {
   const bad = parseHexField('#xyz');
   assert.equal(bad.ok, false);
+}
+
+{
+  const actual = rgbToHex(
+    WORKED_EXAMPLE.inputs.red,
+    WORKED_EXAMPLE.inputs.green,
+    WORKED_EXAMPLE.inputs.blue,
+  );
+  assert.equal(actual, WORKED_EXAMPLE.outputs.hex);
 }
 
 console.log('rgb-to-hex calculation.test.ts: ok');

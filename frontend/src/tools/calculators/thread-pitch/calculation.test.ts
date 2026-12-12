@@ -4,6 +4,7 @@ import {
   calculateFromLengthAndThreads,
   calculateFromTpiOnly,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('thread-pitch', () => {
   it('Omni FAQ: 2 in × 48 threads → P=1/24 in', () => {
@@ -21,3 +22,13 @@ describe('thread-pitch', () => {
     assert.throws(() => calculateFromLengthAndThreads(0, 10));
   });
 });
+
+const example = calculateFromLengthAndThreads(
+  WORKED_EXAMPLE.inputs.lengthIn,
+  WORKED_EXAMPLE.inputs.threads,
+);
+assert.equal(example.lengthIn, WORKED_EXAMPLE.outputs.lengthIn);
+assert.equal(example.threads, WORKED_EXAMPLE.outputs.threads);
+assert.equal(example.tpi, WORKED_EXAMPLE.outputs.tpi);
+assert.ok(Math.abs(example.pitchIn - WORKED_EXAMPLE.outputs.pitchIn) < 1e-6);
+assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);

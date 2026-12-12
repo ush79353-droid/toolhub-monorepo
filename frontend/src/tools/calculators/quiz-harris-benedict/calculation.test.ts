@@ -2,6 +2,7 @@
  * Assert self-check for Quiz Harris–Benedict scoring + shared BEE/HB helpers.
  * Run: npx tsx src/tools/calculators/quiz-harris-benedict/calculation.test.ts
  */
+import nodeAssert from 'node:assert/strict';
 import { ACTIVITY_FACTORS } from '../bee-calculator/calculation';
 import {
   calculateQuizResult,
@@ -15,6 +16,7 @@ import {
 import { QUIZ_MAX_SCORE, QUIZ_QUESTIONS } from './questions';
 import { createDefaultInput, type QuizAnswers } from './types';
 import { validateQuizHarrisBenedictInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(condition: boolean, message: string): void {
   if (!condition) {
@@ -111,5 +113,13 @@ assert(
   formatResultSummary('Quiz', incompleteResult) === '',
   'empty summary when incomplete',
 );
+
+{
+  const example = calculateQuizResult({ ...WORKED_EXAMPLE.inputs });
+  nodeAssert.equal(example.complete, WORKED_EXAMPLE.outputs.complete);
+  nodeAssert.equal(example.score, WORKED_EXAMPLE.outputs.score);
+  nodeAssert.equal(example.maxScore, WORKED_EXAMPLE.outputs.maxScore);
+  nodeAssert.equal(example.formattedScore, WORKED_EXAMPLE.outputs.formattedScore);
+}
 
 console.log('quiz-harris-benedict calculation.test.ts: all assertions passed');

@@ -4,11 +4,13 @@
 
 import assert from 'node:assert/strict';
 import {
+  calculateWeight,
   convertWeight,
   formatWeightResult,
   getConversionFactor,
   swapWeightUnits,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 import {
   KG_PER_OUNCE,
   KG_PER_POUND,
@@ -138,6 +140,14 @@ function almostEqual(a: number, b: number, eps = 1e-12): void {
   almostEqual(getConversionFactor('lb'), KG_PER_POUND);
   almostEqual(getConversionFactor('shortTon'), KG_PER_POUND * 2000);
   almostEqual(getConversionFactor('longTon'), KG_PER_POUND * 2240);
+}
+
+{
+  const r = calculateWeight(WORKED_EXAMPLE.inputs);
+  assert.ok(Math.abs(r.outputValue - WORKED_EXAMPLE.outputs.outputValue) < 1e-6);
+  assert.equal(r.outputFormatted, WORKED_EXAMPLE.outputs.outputFormatted);
+  assert.equal(r.primaryValue, WORKED_EXAMPLE.outputs.primaryValue);
+  assert.ok(Math.abs(r.kilograms - WORKED_EXAMPLE.outputs.kilograms) < 1e-6);
 }
 
 console.log('weight-calculator calculation.test.ts: all assertions passed');

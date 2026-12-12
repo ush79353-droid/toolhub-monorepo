@@ -15,6 +15,7 @@ import {
   evaluateVideoFrameSize,
 } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -141,6 +142,29 @@ assert(totalFrames(24, 60) === 1440, '1440 frames');
   assert(ev.result != null, 'default');
   assert(ev.result!.frameBytes === 6_220_800, 'default frame');
   assert(ev.result!.totalBytes === 8_957_952_000, 'default 1 min');
+}
+
+{
+  const worked = evaluateVideoFrameSize({
+    ...createDefaultInput(),
+    ...WORKED_EXAMPLE.inputs,
+  }).result!;
+  assert(
+    worked.frameBytes === WORKED_EXAMPLE.outputs.frameBytes,
+    'worked frame bytes',
+  );
+  assert(
+    worked.totalBytes === WORKED_EXAMPLE.outputs.totalBytes,
+    'worked total bytes',
+  );
+  assert(
+    worked.frameDisplay === WORKED_EXAMPLE.outputs.frameDisplay,
+    'worked frame display',
+  );
+  assert(
+    worked.totalDisplay === WORKED_EXAMPLE.outputs.totalDisplay,
+    'worked total display',
+  );
 }
 
 console.log('video-frame-size calculation.test.ts: all fixtures passed');

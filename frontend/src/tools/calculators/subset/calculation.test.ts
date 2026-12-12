@@ -17,6 +17,7 @@ import {
   setsEqual,
 } from './calculation';
 import { evaluateSubset } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('subset calculator', () => {
   it('Test 1 — three-element set: 8 subsets, 7 proper', () => {
@@ -115,5 +116,21 @@ describe('subset calculator', () => {
     });
     assert.ok(e.result);
     assert.equal(e.result!.primaryResult, '16');
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const r = buildSubsetResult(
+      WORKED_EXAMPLE.inputs.mode,
+      [...WORKED_EXAMPLE.inputs.elementsA],
+      WORKED_EXAMPLE.inputs.elementsB,
+    );
+    assert.equal(r.n, WORKED_EXAMPLE.outputs.n);
+    assert.equal(r.subsetCount, WORKED_EXAMPLE.outputs.subsetCount);
+    assert.equal(r.properCount, WORKED_EXAMPLE.outputs.properCount);
+    assert.equal(r.listed, WORKED_EXAMPLE.outputs.listed);
+    assert.equal(r.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
+    assert.equal(r.formattedA, WORKED_EXAMPLE.outputs.formattedA);
+    assert.equal(r.explanation, WORKED_EXAMPLE.outputs.explanation);
+    assert.deepEqual(r.subsets, [...WORKED_EXAMPLE.outputs.subsets]);
   });
 });

@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { validateStockSplitInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approxEqual(actual: number, expected: number, eps = 1e-9) {
   assert.ok(
@@ -285,6 +286,24 @@ function approxEqual(actual: number, expected: number, eps = 1e-9) {
   approxEqual(mixed.result.portfolioValueAfter, 1_400_000);
   assert.equal(mixed.result.sharePriceAfterCurrency, 'PKR');
   assert.equal(mixed.result.portfolioValueCurrency, 'PKR');
+}
+
+// WORKED_EXAMPLE locked to engine
+{
+  const out = calculateStockSplit(WORKED_EXAMPLE.inputs);
+  assert.ok(out);
+  assert.equal(out.sharesAfter, WORKED_EXAMPLE.outputs.sharesAfter);
+  assert.equal(out.sharePriceAfter, WORKED_EXAMPLE.outputs.sharePriceAfter);
+  assert.equal(
+    out.portfolioValueBefore,
+    WORKED_EXAMPLE.outputs.portfolioValueBefore
+  );
+  assert.equal(
+    out.portfolioValueAfter,
+    WORKED_EXAMPLE.outputs.portfolioValueAfter
+  );
+  assert.equal(out.isForwardSplit, WORKED_EXAMPLE.outputs.isForwardSplit);
+  assert.equal(out.isReverseSplit, WORKED_EXAMPLE.outputs.isReverseSplit);
 }
 
 console.log('stock-split calculation.test.ts: ok');

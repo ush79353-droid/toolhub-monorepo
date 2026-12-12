@@ -1,4 +1,5 @@
 import { calculateValueAtRisk, inverseNormalCdf, zForTailPercent, Z_5 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(condition: boolean, message: string): void {
   if (!condition) throw new Error(message);
@@ -38,6 +39,23 @@ function approx(actual: number, expected: number, tol = 0.02): boolean {
     currency: 'PKR',
   });
   assert(zeroVol !== null && zeroVol.varAmount === 0, 'zero vol → zero VaR');
+}
+
+{
+  const worked = calculateValueAtRisk(WORKED_EXAMPLE.inputs);
+  assert(worked !== null, 'WORKED_EXAMPLE should solve');
+  assert(
+    Math.abs(worked!.varAmount - WORKED_EXAMPLE.outputs.varAmount) < 1e-6,
+    `varAmount ${worked!.varAmount}`,
+  );
+  assert(
+    Math.abs(worked!.zScore - WORKED_EXAMPLE.outputs.zScore) < 1e-6,
+    `zScore ${worked!.zScore}`,
+  );
+  assert(
+    worked!.formattedVar === WORKED_EXAMPLE.outputs.formattedVar,
+    `formattedVar ${worked!.formattedVar}`,
+  );
 }
 
 console.log('value-at-risk calculation.test.ts: ok');

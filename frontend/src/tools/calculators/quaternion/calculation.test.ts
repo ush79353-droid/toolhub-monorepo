@@ -20,6 +20,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluateQuaternion } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const r = addQuaternions(
@@ -106,6 +107,18 @@ assert.equal(
   });
   assert.equal(e.result, null);
   assert.ok(e.errors.form);
+}
+
+{
+  const worked = addQuaternions(
+    { ...WORKED_EXAMPLE.inputs.q1 },
+    { ...WORKED_EXAMPLE.inputs.q2 },
+  );
+  assert.equal(worked.a, WORKED_EXAMPLE.outputs.a);
+  assert.equal(worked.b, WORKED_EXAMPLE.outputs.b);
+  assert.equal(worked.c, WORKED_EXAMPLE.outputs.c);
+  assert.equal(worked.d, WORKED_EXAMPLE.outputs.d);
+  assert.equal(formatQuaternion(worked), WORKED_EXAMPLE.outputs.formatted);
 }
 
 console.log('quaternion calculation.test.ts: all assertions passed');

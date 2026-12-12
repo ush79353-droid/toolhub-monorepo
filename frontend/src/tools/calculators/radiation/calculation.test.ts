@@ -9,6 +9,7 @@ import {
   toSievert,
 } from './calculation';
 import { grayFromUnit, parseDoseInput, sievertFromUnit } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-10): void {
   assert.ok(
@@ -66,6 +67,13 @@ assert.ok(sievertFromUnit(50, 'milliSievert').ok);
   assert.match(share, /250 mGy/);
   assert.match(share, /50,000 µSv|50000 µSv/);
   assert.match(share, /not universally interchangeable/);
+}
+
+{
+  const worked = allFromGray(toGray(WORKED_EXAMPLE.inputs.value, WORKED_EXAMPLE.inputs.unit));
+  assert.ok(Math.abs(worked.gray - WORKED_EXAMPLE.outputs.gray) < 1e-6);
+  assert.ok(Math.abs(worked.milliGray - WORKED_EXAMPLE.outputs.milliGray) < 1e-6);
+  assert.ok(Math.abs(worked.rad - WORKED_EXAMPLE.outputs.rad) < 1e-6);
 }
 
 console.log('radiation calculation.test.ts: ok');

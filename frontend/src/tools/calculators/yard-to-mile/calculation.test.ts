@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { YARDS_PER_MILE } from './types';
 import { parseOptionalNumber, validateYardToMile } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -53,5 +54,13 @@ assert.equal(parseOptionalNumber(''), null);
 assert.ok(!validateYardToMile({ source: 'yards', yards: -1, miles: null }).isValid);
 assert.ok(!validateYardToMile({ source: 'yards', yards: null, miles: null }).isValid);
 assert.ok(validateYardToMile({ source: 'yards', yards: 1760, miles: null }).isValid);
+
+{
+  const example = calculateYardToMile(WORKED_EXAMPLE.inputs);
+  assert.equal(example.source, WORKED_EXAMPLE.outputs.source);
+  assert.equal(example.yards, WORKED_EXAMPLE.outputs.yards);
+  assert.equal(example.miles, WORKED_EXAMPLE.outputs.miles);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('yard-to-mile calculation.test.ts: ok');

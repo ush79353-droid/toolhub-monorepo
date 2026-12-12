@@ -17,6 +17,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
 import { validateSilverMeltInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(condition: boolean, message: string): void {
   if (!condition) throw new Error(message);
@@ -119,5 +120,41 @@ assert(
   shareSilverMeltText(validated.result!).includes('Silver Melt Calculator'),
   'share',
 );
+
+{
+  const worked = calculateSilverMeltResults({ ...WORKED_EXAMPLE.inputs });
+  assert(worked !== null, 'worked example result');
+  assert(
+    Math.abs(worked!.weightInGrams - WORKED_EXAMPLE.outputs.weightInGrams) <
+      1e-6,
+    'worked weightInGrams',
+  );
+  assert(
+    Math.abs(
+      worked!.pureSilverWeightInGrams -
+        WORKED_EXAMPLE.outputs.pureSilverWeightInGrams,
+    ) < 1e-6,
+    'worked pureSilverWeightInGrams',
+  );
+  assert(
+    Math.abs(
+      worked!.pureSilverWeight - WORKED_EXAMPLE.outputs.pureSilverWeight,
+    ) < 1e-6,
+    'worked pureSilverWeight',
+  );
+  assert(
+    Math.abs(worked!.pricePerGram - WORKED_EXAMPLE.outputs.pricePerGram) <
+      1e-6,
+    'worked pricePerGram',
+  );
+  assert(
+    worked!.silverMeltValue === WORKED_EXAMPLE.outputs.silverMeltValue,
+    'worked silverMeltValue',
+  );
+  assert(
+    worked!.summaryText === WORKED_EXAMPLE.outputs.summaryText,
+    'worked summaryText',
+  );
+}
 
 console.log('silver-melt calculation.test.ts: all asserts passed');

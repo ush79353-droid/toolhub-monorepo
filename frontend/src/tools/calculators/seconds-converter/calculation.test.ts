@@ -9,6 +9,7 @@ import {
   shareResultText,
 } from './calculation';
 import { parseOptionalNumber, validateSecondsConverter } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -104,5 +105,22 @@ assert.ok(
     hmsSeconds: null,
   }).isValid,
 );
+
+{
+  const actual = calculateSecondsConverter(WORKED_EXAMPLE.inputs);
+  assert.equal(actual.seconds, WORKED_EXAMPLE.outputs.seconds);
+  assert.equal(actual.milliseconds, WORKED_EXAMPLE.outputs.milliseconds);
+  assert.ok(Math.abs(actual.years - WORKED_EXAMPLE.outputs.years) < 1e-6);
+  assert.ok(Math.abs(actual.months - WORKED_EXAMPLE.outputs.months) < 1e-6);
+  assert.ok(Math.abs(actual.weeks - WORKED_EXAMPLE.outputs.weeks) < 1e-6);
+  assert.ok(Math.abs(actual.days - WORKED_EXAMPLE.outputs.days) < 1e-6);
+  assert.equal(actual.hours, WORKED_EXAMPLE.outputs.hours);
+  assert.equal(actual.minutes, WORKED_EXAMPLE.outputs.minutes);
+  assert.equal(actual.combined.hours, WORKED_EXAMPLE.outputs.combined.hours);
+  assert.equal(actual.combined.minutes, WORKED_EXAMPLE.outputs.combined.minutes);
+  assert.equal(actual.combined.seconds, WORKED_EXAMPLE.outputs.combined.seconds);
+  assert.equal(actual.combined.label, WORKED_EXAMPLE.outputs.combined.label);
+  assert.equal(actual.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('seconds-converter calculation.test.ts: ok');

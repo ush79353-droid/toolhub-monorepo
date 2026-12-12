@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { calculateThreeXRent, equalSharePercents, roundMoney, splitMoney } from './calculation';
 import { DEFAULT_THREE_X_RENT_INPUT, type ThreeXRentInput } from './types';
 import { parseOptionalNumber, validateThreeXRent } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function test(description: string, fn: () => void): void {
   try {
@@ -222,3 +223,11 @@ test('equal percent helpers and cent splits sum to the original total', () => {
 });
 
 console.log('3x Rent Calculator unit tests finished.');
+
+{
+  const example = calculateThreeXRent(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.ok(Math.abs(example.rentToIncomePercent - WORKED_EXAMPLE.outputs.rentToIncomePercent) < 1e-6);
+  assert.equal(example.requiredMonthlyIncome, WORKED_EXAMPLE.outputs.requiredMonthlyIncome);
+  assert.equal(example.requiredAnnualIncome, WORKED_EXAMPLE.outputs.requiredAnnualIncome);
+}

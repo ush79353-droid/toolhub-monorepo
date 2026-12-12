@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput, G_PER, ML_PER } from './types';
 import { evaluatePricePerUnit } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('price-per-unit-calculator', () => {
   it('weight fixtures', () => {
@@ -120,3 +121,41 @@ describe('price-per-unit-calculator', () => {
     assert.equal(area.pricePerUnit, 2);
   });
 });
+
+{
+  const a = calculateOption(
+    WORKED_EXAMPLE.inputs.optionA.quantity,
+    WORKED_EXAMPLE.inputs.optionA.unit,
+    WORKED_EXAMPLE.inputs.optionA.cost,
+    WORKED_EXAMPLE.inputs.optionA.currency,
+    WORKED_EXAMPLE.kind,
+  );
+  const b = calculateOption(
+    WORKED_EXAMPLE.inputs.optionB.quantity,
+    WORKED_EXAMPLE.inputs.optionB.unit,
+    WORKED_EXAMPLE.inputs.optionB.cost,
+    WORKED_EXAMPLE.inputs.optionB.currency,
+    WORKED_EXAMPLE.kind,
+  );
+  assert.ok(a && b);
+  assert.ok(
+    Math.abs(a!.pricePerUnit - WORKED_EXAMPLE.outputs.pricePerUnitA) < 1e-6,
+  );
+  assert.equal(b!.pricePerUnit, WORKED_EXAMPLE.outputs.pricePerUnitB);
+  const built = buildPricePerUnitResult(a!, b!, WORKED_EXAMPLE.kind);
+  assert.ok(!('error' in built));
+  if (!('error' in built)) {
+    assert.equal(built.cheaperOption, WORKED_EXAMPLE.outputs.cheaperOption);
+    assert.ok(
+      Math.abs(
+        built.savingsPerBase - WORKED_EXAMPLE.outputs.savingsPerBase,
+      ) < 1e-6,
+    );
+    assert.ok(built.savingsPercentage != null);
+    assert.ok(
+      Math.abs(
+        built.savingsPercentage! - WORKED_EXAMPLE.outputs.savingsPercentage,
+      ) < 1e-6,
+    );
+  }
+}

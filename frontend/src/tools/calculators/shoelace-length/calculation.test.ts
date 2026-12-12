@@ -19,6 +19,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { validateShoelaceInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -129,6 +130,30 @@ assert(approx(900 / MM_PER_INCH, 35.433, 0.01), '~35.43 in');
   const v = validateShoelaceInputs(createEmptyInput());
   assert(v.result != null, 'defaults valid');
   assert(v.result!.recommendedStandardCm === 90, 'default → 90 cm lace');
+}
+
+{
+  const example = calculateShoelaceLength({ ...WORKED_EXAMPLE.inputs });
+  assert(
+    approx(example.lacingPathMm, WORKED_EXAMPLE.outputs.lacingPathMm),
+    'worked path',
+  );
+  assert(
+    approx(example.totalLengthMm, WORKED_EXAMPLE.outputs.totalLengthMm),
+    'worked total',
+  );
+  assert(
+    approx(example.diagonalMm, WORKED_EXAMPLE.outputs.diagonalMm),
+    'worked diagonal',
+  );
+  assert(
+    example.recommendedStandardCm === WORKED_EXAMPLE.outputs.recommendedStandardCm,
+    'worked recommend cm',
+  );
+  assert(
+    example.recommendedStandardMm === WORKED_EXAMPLE.outputs.recommendedStandardMm,
+    'worked recommend mm',
+  );
 }
 
 console.log('shoelace-length calculation.test.ts: ok');

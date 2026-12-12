@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateWageToSalary, formatWageMoney } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Hourly source — guide example
 {
@@ -98,5 +99,15 @@ assert.equal(
 );
 
 assert.equal(formatWageMoney(86_666.66666666667, 'PKR'), '86,666.67');
+
+{
+  const worked = calculateWageToSalary({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(worked);
+  assert.equal(worked.hourly, WORKED_EXAMPLE.outputs.hourly);
+  assert.equal(worked.daily, WORKED_EXAMPLE.outputs.daily);
+  assert.equal(worked.weekly, WORKED_EXAMPLE.outputs.weekly);
+  assert.ok(Math.abs(worked.monthly - WORKED_EXAMPLE.outputs.monthly) < 1e-6);
+  assert.equal(worked.yearly, WORKED_EXAMPLE.outputs.yearly);
+}
 
 console.log('calculation.test.ts: ok');

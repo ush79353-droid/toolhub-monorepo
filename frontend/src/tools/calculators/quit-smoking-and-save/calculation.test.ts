@@ -10,6 +10,7 @@ import {
   calculateDailyCost,
   calculateMoneySaved,
   calculatePacksPerDay,
+  calculateQuitSmoking,
   calculateWeeklyCost,
   futureValueAnnuity,
   periodRateFromAnnual,
@@ -17,6 +18,7 @@ import {
 } from './calculation';
 import { validateQuitSmokingInputs } from './validation';
 import { createEmptyInput, DAYS_PER_AVG_YEAR } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Test 1 — One pack per day
 {
@@ -81,6 +83,20 @@ assert.equal(2000 / 20, 100);
 {
   assert.equal(calculateDailyCost(0, 20, 10), 0);
   assert.equal(calculateMoneySaved(0, 100), 0);
+}
+
+{
+  const example = calculateQuitSmoking({ ...WORKED_EXAMPLE.inputs });
+  const b = example.breakdown;
+  assert.equal(b.packsPerDay, WORKED_EXAMPLE.outputs.packsPerDay);
+  assert.equal(b.cigarettesAvoided, WORKED_EXAMPLE.outputs.cigarettesAvoided);
+  assert.equal(b.packsAvoided, WORKED_EXAMPLE.outputs.packsAvoided);
+  assert.ok(Math.abs(b.dailyCost - WORKED_EXAMPLE.outputs.dailyCost) < 1e-6);
+  assert.ok(Math.abs(b.weeklyCost - WORKED_EXAMPLE.outputs.weeklyCost) < 1e-6);
+  assert.ok(Math.abs(b.monthlyCost - WORKED_EXAMPLE.outputs.monthlyCost) < 1e-6);
+  assert.ok(Math.abs(b.annualCost - WORKED_EXAMPLE.outputs.annualCost) < 1e-6);
+  assert.ok(Math.abs(b.moneySaved - WORKED_EXAMPLE.outputs.moneySaved) < 1e-6);
+  assert.ok(Math.abs(b.endingBalance - WORKED_EXAMPLE.outputs.endingBalance) < 1e-6);
 }
 
 console.log('quit-smoking-and-save calculation.test.ts: ok');

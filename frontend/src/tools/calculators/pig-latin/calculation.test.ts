@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {
+  calculatePigLatin,
   findConsonantCluster,
   restoreCapitalization,
   translateTextToPigLatin,
@@ -7,6 +8,7 @@ import {
 } from './calculation';
 import { EXAMPLE_SENTENCE } from './types';
 import { evaluatePigLatin } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 console.log('pig-latin calculation.test.ts: ok');
 
@@ -130,6 +132,12 @@ assert.equal(restoreCapitalization('HELLO', 'ellohay', true), 'ELLOHAY');
   const b = translateTextToPigLatin('Banana', opts);
   assert.equal(a, b);
   assert.equal(a, 'Ananabay');
+}
+
+{
+  const example = calculatePigLatin(WORKED_EXAMPLE.inputs);
+  assert.equal(example.translatedText, WORKED_EXAMPLE.outputs.translatedText);
+  assert.equal(example.stats.wordCount, WORKED_EXAMPLE.outputs.wordCount);
 }
 
 console.log('pig-latin tests passed');

@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { evaluatePrintingCost } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('filament geometry (ABS fixture)', () => {
   it('1.75 mm × 100 cm @ 1.05 ≈ 2.52555 g', () => {
@@ -84,3 +85,28 @@ describe('validation modes', () => {
     assert.equal(result!.finalPrice, 10);
   });
 });
+
+{
+  const materialCost = calculateMaterialCost(
+    WORKED_EXAMPLE.inputs.weightKg,
+    WORKED_EXAMPLE.inputs.pricePerKg,
+  );
+  const printingTimeHours = calculatePrintingTimeHours(
+    WORKED_EXAMPLE.inputs.printHours,
+    WORKED_EXAMPLE.inputs.printMinutes,
+  );
+  const laborCost = calculateLaborCost(
+    printingTimeHours,
+    WORKED_EXAMPLE.inputs.costPerHour,
+  );
+  const baseCost = calculateBaseCost(materialCost, laborCost);
+  const finalPrice = calculateFinalPrice(
+    baseCost,
+    WORKED_EXAMPLE.inputs.markupPercent,
+  );
+  assert.equal(materialCost, WORKED_EXAMPLE.outputs.materialCost);
+  assert.equal(printingTimeHours, WORKED_EXAMPLE.outputs.printingTimeHours);
+  assert.equal(laborCost, WORKED_EXAMPLE.outputs.laborCost);
+  assert.equal(baseCost, WORKED_EXAMPLE.outputs.baseCost);
+  assert.equal(finalPrice, WORKED_EXAMPLE.outputs.finalPrice);
+}

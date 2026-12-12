@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createExampleInput } from './types';
 import { validateRealGdpInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('Real GDP calculation', () => {
   it('standard: 25000 / 125 × 100 = 20000', () => {
@@ -82,3 +83,11 @@ describe('Real GDP calculation', () => {
     assert.equal(calculateRealGDP(100, 80.5) != null, true);
   });
 });
+
+{
+  const actual = calculateRealGDP(
+    WORKED_EXAMPLE.inputs.nominalGDP,
+    WORKED_EXAMPLE.inputs.gdpDeflator
+  );
+  assert.equal(actual, WORKED_EXAMPLE.outputs.realGDP);
+}

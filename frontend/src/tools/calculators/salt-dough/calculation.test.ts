@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateSaltDough } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('salt-dough-calculator', () => {
   it('classic 200 g flour → 200 salt / 125 water', () => {
@@ -81,3 +82,20 @@ describe('salt-dough-calculator', () => {
     assert.match(bad.errors.flour ?? '', /greater than zero/);
   });
 });
+
+const example = generateSaltDoughResult({
+  recipeId: WORKED_EXAMPLE.inputs.recipeId,
+  editedAmount: WORKED_EXAMPLE.inputs.editedAmount,
+  lastEdited: WORKED_EXAMPLE.inputs.lastEdited,
+  flourUnit: WORKED_EXAMPLE.inputs.flourUnit,
+  saltUnit: WORKED_EXAMPLE.inputs.saltUnit,
+  waterUnit: WORKED_EXAMPLE.inputs.waterUnit,
+});
+assert.ok(Math.abs(example.flour - WORKED_EXAMPLE.outputs.flour) < 1e-6);
+assert.ok(Math.abs(example.salt - WORKED_EXAMPLE.outputs.salt) < 1e-6);
+assert.ok(Math.abs(example.water - WORKED_EXAMPLE.outputs.water) < 1e-6);
+assert.equal(example.flourDisplay, WORKED_EXAMPLE.outputs.flourDisplay);
+assert.equal(example.saltDisplay, WORKED_EXAMPLE.outputs.saltDisplay);
+assert.equal(example.waterDisplay, WORKED_EXAMPLE.outputs.waterDisplay);
+
+console.log('salt-dough calculation.test.ts: worked example locked');

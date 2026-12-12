@@ -2,6 +2,7 @@
  * Assert self-check for Sabbatical Calculator.
  * Run: npx tsx src/tools/calculators/sabbatical/calculation.test.ts
  */
+import assertEqual from 'node:assert/strict';
 import {
   calculateAccumulatedSavings,
   calculateAffordableMonths,
@@ -19,6 +20,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateSabbaticalInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(condition: boolean, message: string): void {
   if (!condition) throw new Error(message);
@@ -127,5 +129,55 @@ const zeroIncome = calculateSabbaticalResults({
 assert(zeroIncome !== null, 'zero income allowed');
 assert(zeroIncome!.totalAvailableFund === 10000, 'only current savings');
 assert(zeroIncome!.monthlySavings === 0, 'zero monthly savings');
+
+{
+  const example = calculateSabbaticalResults({ ...WORKED_EXAMPLE.inputs });
+  assert(example !== null, 'worked example result');
+  assertEqual.equal(example!.desiredMonths, WORKED_EXAMPLE.outputs.desiredMonths);
+  assert(
+    Math.abs(
+      example!.accumulatedSavings - WORKED_EXAMPLE.outputs.accumulatedSavings,
+    ) < 1e-6,
+    'worked accumulated',
+  );
+  assert(
+    Math.abs(
+      example!.totalAvailableFund - WORKED_EXAMPLE.outputs.totalAvailableFund,
+    ) < 1e-6,
+    'worked available',
+  );
+  assert(
+    Math.abs(example!.requiredFund - WORKED_EXAMPLE.outputs.requiredFund) <
+      1e-6,
+    'worked required',
+  );
+  assert(
+    Math.abs(
+      example!.emergencyBuffer - WORKED_EXAMPLE.outputs.emergencyBuffer,
+    ) < 1e-6,
+    'worked buffer',
+  );
+  assert(
+    Math.abs(example!.totalRequired - WORKED_EXAMPLE.outputs.totalRequired) <
+      1e-6,
+    'worked total required',
+  );
+  assert(
+    Math.abs(
+      example!.affordableMonths! - WORKED_EXAMPLE.outputs.affordableMonths,
+    ) < 1e-6,
+    'worked affordable months',
+  );
+  assert(
+    Math.abs(example!.savingsSurplus - WORKED_EXAMPLE.outputs.savingsSurplus) <
+      1e-6,
+    'worked surplus',
+  );
+  assertEqual.equal(example!.isAffordable, WORKED_EXAMPLE.outputs.isAffordable);
+  assertEqual.equal(
+    example!.statusMessage,
+    WORKED_EXAMPLE.outputs.statusMessage,
+  );
+}
 
 console.log('sabbatical calculation.test.ts: all asserts passed');

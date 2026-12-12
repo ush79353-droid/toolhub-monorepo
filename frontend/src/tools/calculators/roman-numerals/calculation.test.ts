@@ -8,6 +8,7 @@ import {
   romanToArabic,
 } from './calculation';
 import { parseRomanInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(arabicToRoman(1), 'I');
 assert.equal(arabicToRoman(4), 'IV');
@@ -85,6 +86,19 @@ for (let n = 1; n <= 3999; n++) {
   const roman = arabicToRoman(n);
   assert.equal(romanToArabic(roman), n, `round-trip failed for ${n} → ${roman}`);
   assert.ok(isValidRomanNumeral(roman), `invalid roman for ${n}: ${roman}`);
+}
+
+{
+  const r = calculateRoman(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.direction
+  );
+  assert.equal(r.direction, WORKED_EXAMPLE.outputs.direction);
+  assert.equal(r.input, WORKED_EXAMPLE.outputs.input);
+  assert.equal(r.output, WORKED_EXAMPLE.outputs.output);
+  assert.equal(r.arabic, WORKED_EXAMPLE.outputs.arabic);
+  assert.equal(r.roman, WORKED_EXAMPLE.outputs.roman);
+  assert.equal(r.formula, WORKED_EXAMPLE.outputs.formula);
 }
 
 console.log('roman-numerals calculation.test.ts: ok');

@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateWindChill } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('wind-chill-calculator', () => {
   it('Celsius formula: −10 °C, 30 km/h', () => {
@@ -85,5 +86,18 @@ describe('wind-chill-calculator', () => {
     });
     assert.ok(badWind.errors.customWind);
     assert.equal(badWind.result, null);
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const worked = generateWindChillResult({ ...WORKED_EXAMPLE.inputs });
+    assert.equal(worked.applicable, WORKED_EXAMPLE.outputs.applicable);
+    assert.equal(worked.airTempFormatted, WORKED_EXAMPLE.outputs.airTempFormatted);
+    assert.equal(worked.windFormatted, WORKED_EXAMPLE.outputs.windFormatted);
+    assert.ok(
+      Math.abs((worked.windChill as number) - WORKED_EXAMPLE.outputs.windChill) < 1e-6,
+    );
+    assert.equal(worked.windChillFormatted, WORKED_EXAMPLE.outputs.windChillFormatted);
+    assert.ok(Math.abs(worked.difference! - WORKED_EXAMPLE.outputs.difference) < 1e-6);
+    assert.equal(worked.differenceFormatted, WORKED_EXAMPLE.outputs.differenceFormatted);
   });
 });

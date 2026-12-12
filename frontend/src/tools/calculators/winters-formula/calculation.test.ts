@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateWintersFormulaInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -56,6 +57,16 @@ function assert(cond: unknown, msg: string): asserts cond {
     showRangeLimits: false,
   });
   assert(v.errors.bicarbonateText != null, 'zero');
+}
+
+{
+  const worked = calculateWintersFormula({ ...WORKED_EXAMPLE.inputs });
+  assert(worked.expectedDisplay === WORKED_EXAMPLE.outputs.expectedDisplay, 'worked expected');
+  assert(worked.lowerDisplay === WORKED_EXAMPLE.outputs.lowerDisplay, 'worked lower');
+  assert(worked.upperDisplay === WORKED_EXAMPLE.outputs.upperDisplay, 'worked upper');
+  assert(worked.formattedExpected === WORKED_EXAMPLE.outputs.formattedExpected, 'worked fmt exp');
+  assert(worked.formattedLower === WORKED_EXAMPLE.outputs.formattedLower, 'worked fmt lo');
+  assert(worked.formattedUpper === WORKED_EXAMPLE.outputs.formattedUpper, 'worked fmt hi');
 }
 
 console.log('winters-formula calculation.test.ts: ok');

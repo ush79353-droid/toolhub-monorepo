@@ -1,4 +1,6 @@
-﻿> **2026-12-11 Worked-example rollout prepared (not started):** `worked-example-rollout/tracker.json` lists 2264 calculator folders (2251 pending, 1 done = annualized-return, 12 vaccine-queue skipped). `STANDARD.md` requires engine-executed numbers plus a passing `calculation.test.ts`. Run the waves on the other laptop. SEO source already appends `worked-example.ts` when the file exists.
+﻿> **2026-12-12 Worked-example rollout complete:** `worked-example-rollout/tracker.json` — done **2248**, blocked **4** (`etg`, `student-loan-forgiveness`, `student-loan-repayment-covid`, `vaccine-queue-archive`), skipped **12** (country vaccine-queue factories without local `calculation.ts`), pending **0**. Each `done` tool has dump-locked `worked-example.ts` + `WORKED_EXAMPLE` asserts; SEO still appends the file when present.
+
+> **2026-12-11 Worked-example rollout prepared (not started):** `worked-example-rollout/tracker.json` lists 2264 calculator folders (2251 pending, 1 done = annualized-return, 12 vaccine-queue skipped). `STANDARD.md` requires engine-executed numbers plus a passing `calculation.test.ts`. Run the waves on the other laptop. SEO source already appends `worked-example.ts` when the file exists.
 
 > **2026-12-11 Worked-example pilot:** `annualized-return/worked-example.ts` (100 → 150 over 3 years = 14.471424%). SEO `readCalculatorSource` appends that file when present. Prompt tells the model to use those figures. One tool only — not a catalog standard yet.
 

@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import { calculateSiding } from './calculation';
 import { validateSidingInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('siding', () => {
   it('computes wall net area with default door size and 5% waste', () => {
@@ -42,5 +43,18 @@ describe('siding', () => {
     assert.equal(g.grossAreaM2, 20);
     assert.equal(g.sidingNeededM2, 20);
     assert.equal(validateSidingInput(createDefaultInput()).isValid, false);
+  });
+
+  it('worked example matches engine', () => {
+    const example = calculateSiding({ ...WORKED_EXAMPLE.inputs });
+    assert.equal(example.grossAreaM2, WORKED_EXAMPLE.outputs.grossAreaM2);
+    assert.equal(example.doorAreaM2, WORKED_EXAMPLE.outputs.doorAreaM2);
+    assert.equal(example.windowAreaM2, WORKED_EXAMPLE.outputs.windowAreaM2);
+    assert.equal(example.netAreaM2, WORKED_EXAMPLE.outputs.netAreaM2);
+    assert.ok(
+      Math.abs(example.sidingNeededM2 - WORKED_EXAMPLE.outputs.sidingNeededM2) <
+        1e-6
+    );
+    assert.equal(example.totalPrice, WORKED_EXAMPLE.outputs.totalPrice);
   });
 });

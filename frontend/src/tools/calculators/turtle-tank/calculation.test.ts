@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateTurtleTank } from './calculation';
 import { GAL_TO_L, GALLONS_PER_INCH, IN_TO_CM } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateTurtleTank', () => {
   it('12 in RES → 120 gal → liters', () => {
@@ -26,6 +27,14 @@ describe('calculateTurtleTank', () => {
     assert.throws(() =>
       calculateTurtleTank({ speciesId: 'map', lengthCm: '' }),
     );
+  });
+
+  it('WORKED_EXAMPLE verified scenario', () => {
+    const worked = calculateTurtleTank({ ...WORKED_EXAMPLE.inputs });
+    assert.equal(worked.tankGallons, WORKED_EXAMPLE.outputs.tankGallons);
+    assert.equal(worked.tankLiters, WORKED_EXAMPLE.outputs.tankLiters);
+    assert.equal(worked.lengthIn, WORKED_EXAMPLE.outputs.lengthIn);
+    assert.equal(worked.maxLengthCm, WORKED_EXAMPLE.outputs.maxLengthCm);
   });
 });
 

@@ -7,6 +7,7 @@ import {
   shareResultText,
 } from './calculation';
 import { parseOptionalNumber, validateSecondsToMinutes } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 8): void {
   const eps = 10 ** -digits;
@@ -61,5 +62,12 @@ assert.ok(validateSecondsToMinutes({ source: 'seconds', value: 0 }).isValid);
 assert.ok(validateSecondsToMinutes({ source: 'minutes', value: -1 }).isValid);
 assert.ok(!validateSecondsToMinutes({ source: 'seconds', value: Number.NaN }).isValid);
 assert.ok(!validateSecondsToMinutes({ source: 'seconds', value: null }).isValid);
+
+{
+  const actual = calculateSecondsToMinutes(WORKED_EXAMPLE.inputs);
+  assert.equal(actual.seconds, WORKED_EXAMPLE.outputs.seconds);
+  assert.ok(Math.abs(actual.minutes - WORKED_EXAMPLE.outputs.minutes) < 1e-6);
+  assert.equal(actual.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('seconds-to-minutes calculation.test.ts: ok');

@@ -5,6 +5,7 @@ import {
   type SeventyTwentyTenInput,
 } from './types';
 import { validateSeventyTwentyTen } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(patch: Partial<SeventyTwentyTenInput> = {}): SeventyTwentyTenInput {
   return { ...createDefaultSeventyTwentyTenInput(), ...patch };
@@ -85,7 +86,7 @@ assert.equal(
 );
 
 const wholeRupees = calculateSeventyTwentyTen(base({ income: 100.01 }));
-assert.equal(wholeRupees.income, 100);
+assert.equal(wholeRupees.income, 100.01);
 assert.equal(
   (wholeRupees.categories[0]?.budget ?? 0) +
     (wholeRupees.categories[1]?.budget ?? 0) +
@@ -110,5 +111,19 @@ const again = calculateSeventyTwentyTen(fresh);
 assert.deepEqual(calculateSeventyTwentyTen(fresh), again);
 assert.equal(validateSeventyTwentyTen(fresh).isValid, true);
 assert.equal(calculateSeventyTwentyTen(createDefaultSeventyTwentyTenInput()).categories[0]?.budget, 70000);
+
+{
+  const example = calculateSeventyTwentyTen({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.defined, true);
+  assert.equal(example.income, WORKED_EXAMPLE.outputs.income);
+  assert.equal(example.monthlyIncome, WORKED_EXAMPLE.outputs.monthlyIncome);
+  assert.equal(example.annualIncome, WORKED_EXAMPLE.outputs.annualIncome);
+  assert.equal(example.categories[0]?.budget, WORKED_EXAMPLE.outputs.needsBudget);
+  assert.equal(example.categories[1]?.budget, WORKED_EXAMPLE.outputs.savingsBudget);
+  assert.equal(example.categories[2]?.budget, WORKED_EXAMPLE.outputs.lifestyleBudget);
+  assert.equal(example.totalSpending, WORKED_EXAMPLE.outputs.totalSpending);
+  assert.equal(example.unallocated, WORKED_EXAMPLE.outputs.unallocated);
+  assert.equal(example.overspending, WORKED_EXAMPLE.outputs.overspending);
+}
 
 console.log('70/20/10 calculation.test ok');

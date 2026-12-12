@@ -5,6 +5,7 @@ import {
 } from './calculation';
 import { validatePediatricBloodTransfusionVolumeInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const synth = calculatePediatricBloodTransfusionVolume({
   weightKg: 10,
@@ -37,5 +38,18 @@ const ok = validatePediatricBloodTransfusionVolumeInput({
   hematocritPctRaw: '60',
 });
 assert.equal(ok.result?.volumeMl, 50);
+
+{
+  const example = calculatePediatricBloodTransfusionVolume({
+    weightKg: WORKED_EXAMPLE.inputs.weightKg,
+    hbIncrementGdL: WORKED_EXAMPLE.inputs.hbIncrementGdL,
+    hematocritPercent: WORKED_EXAMPLE.inputs.hematocritPercent,
+  });
+  assert.equal(example.volumeMl, WORKED_EXAMPLE.outputs.volumeMl);
+  assert.equal(
+    example.hematocritFraction,
+    WORKED_EXAMPLE.outputs.hematocritFraction,
+  );
+}
 
 console.log('pediatric-blood-transfusion-volume calculation.test.ts: ok');

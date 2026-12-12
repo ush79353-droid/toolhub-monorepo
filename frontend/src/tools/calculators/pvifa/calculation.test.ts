@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculatePvifa, formatPvifa } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const r = calculatePvifa({ interestRatePercent: 5, periods: 10 });
@@ -35,6 +36,15 @@ import { calculatePvifa, formatPvifa } from './calculation';
 
 {
   assert.equal(formatPvifa(7.7217349292).startsWith('7.7217'), true);
+}
+
+{
+  const example = calculatePvifa(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.ok(
+    Math.abs(example.pvifa - WORKED_EXAMPLE.outputs.pvifa) < 1e-6,
+  );
+  assert.equal(example.formattedPvifa, WORKED_EXAMPLE.outputs.formattedPvifa);
 }
 
 console.log('pvifa calculation.test.ts: ok');

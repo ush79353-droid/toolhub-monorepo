@@ -6,6 +6,7 @@ import {
   shareResultText,
   SQUARE_METERS_PER_SQUARE_YARD,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const tol = 10 ** -digits;
@@ -48,4 +49,15 @@ assertClose(convertArea(50, 'm2', 'yd2'), 50 / 0.83612736, 8);
 }
 
 assert.equal(formatArea(0), '0');
+
+{
+  const example = convertArea(
+    WORKED_EXAMPLE.inputs.value,
+    WORKED_EXAMPLE.inputs.from,
+    WORKED_EXAMPLE.inputs.to,
+  );
+  assert.ok(Math.abs(example - WORKED_EXAMPLE.outputs.converted) < 1e-6);
+  assert.equal(formatArea(example), WORKED_EXAMPLE.outputs.display);
+}
+
 console.log('square-yard-converter calculation.test.ts: ok');

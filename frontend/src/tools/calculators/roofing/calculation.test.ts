@@ -23,6 +23,7 @@ import {
   evaluateMaterial,
   resetArea,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function almost(a: number, b: number, eps = 1e-6) {
   assert.ok(Math.abs(a - b) <= eps, `${a} ≈ ${b}`);
@@ -233,6 +234,22 @@ function almost(a: number, b: number, eps = 1e-6) {
     1e-9,
   );
   assert.equal(r.eavesApplied, true);
+}
+
+{
+  const r = calculateArea(WORKED_EXAMPLE.inputs);
+  assert.equal(r.baseAreaM2, WORKED_EXAMPLE.outputs.baseAreaM2);
+  assert.equal(r.pitchRise, WORKED_EXAMPLE.outputs.pitchRise);
+  assert.equal(r.pitchLabel, WORKED_EXAMPLE.outputs.pitchLabel);
+  assert.ok(Math.abs(r.angleDeg - WORKED_EXAMPLE.outputs.angleDeg) < 1e-6);
+  assert.ok(Math.abs(r.slopeFactor - WORKED_EXAMPLE.outputs.slopeFactor) < 1e-6);
+  assert.equal(r.eavesApplied, WORKED_EXAMPLE.outputs.eavesApplied);
+  assert.ok(Math.abs(r.roofAreaM2 - WORKED_EXAMPLE.outputs.roofAreaM2) < 1e-6);
+  assert.ok(
+    Math.abs(r.roofAreaDisplay - WORKED_EXAMPLE.outputs.roofAreaDisplay) < 1e-6,
+  );
+  assert.equal(r.cost, WORKED_EXAMPLE.outputs.cost);
+  assert.equal(r.primaryValue, WORKED_EXAMPLE.outputs.primaryValue);
 }
 
 console.log('roofing calculation.test.ts: ok');

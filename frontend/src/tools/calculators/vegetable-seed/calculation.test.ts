@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateVegetableSeed } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateVegetableSeed', () => {
   it('100 cm row, 25.4 cm spacing, 2 rows → floor(3)×2 = 6', () => {
@@ -29,3 +30,12 @@ describe('calculateVegetableSeed', () => {
     );
   });
 });
+
+{
+  const example = calculateVegetableSeed({
+    ...createDefaultInput(),
+    ...WORKED_EXAMPLE.inputs,
+  });
+  assert.equal(example.seedCount, WORKED_EXAMPLE.outputs.seedCount);
+  assert.equal(example.seedlingCount, WORKED_EXAMPLE.outputs.seedlingCount);
+}

@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validatePlasmaOsmolalityInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -74,6 +75,22 @@ function assert(cond: unknown, msg: string): asserts cond {
 {
   const v = validatePlasmaOsmolalityInput(createDefaultInput());
   assert(v.result != null && v.result.osmolality == null, 'blank');
+}
+
+{
+  const example = calculatePlasmaOsmolality({
+    ...createDefaultInput(),
+    ...WORKED_EXAMPLE.inputs,
+  });
+  assert(example.osmolality != null, 'worked example osmolality');
+  assert(
+    Math.abs(example.osmolality - WORKED_EXAMPLE.outputs.osmolality) < 1e-6,
+    'worked example osmolality value',
+  );
+  assert(
+    example.formattedOsmolality === WORKED_EXAMPLE.outputs.formattedOsmolality,
+    'worked example formatted',
+  );
 }
 
 console.log('plasma-osmolality calculation.test.ts: ok');

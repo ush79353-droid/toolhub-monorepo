@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { calculateParkingRatio, convertAreaString } from './calculation';
 import { validateParkingRatioInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const res = calculateParkingRatio(5_000, 25, 'm2');
@@ -38,6 +39,18 @@ import { validateParkingRatioInput } from './validation';
   });
   assert.equal(v.isValid, false);
   assert.equal(Object.keys(v.errors).length, 0);
+}
+
+{
+  const example = calculateParkingRatio(
+    WORKED_EXAMPLE.inputs.rentableArea,
+    WORKED_EXAMPLE.inputs.parkingSpots,
+    WORKED_EXAMPLE.inputs.areaUnit,
+  );
+  assert.ok(example);
+  assert.equal(example.ratioPerThousand, WORKED_EXAMPLE.outputs.ratioPerThousand);
+  assert.equal(example.formattedRatio, WORKED_EXAMPLE.outputs.formattedRatio);
+  assert.equal(example.areaUnit, WORKED_EXAMPLE.outputs.areaUnit);
 }
 
 console.log('parking-ratio calculation.test ok');

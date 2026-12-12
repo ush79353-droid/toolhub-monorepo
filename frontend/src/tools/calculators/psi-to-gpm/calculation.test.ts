@@ -5,6 +5,7 @@ import {
   calculatePipeArea,
   calculatePsiToGpm,
   diameterFromArea,
+  formatFlowNumber,
   fromMeters,
   m3sToUsGpm,
   psiToPascal,
@@ -17,6 +18,7 @@ import {
   STANDARD_ATM_PSI,
 } from './types';
 import { validatePsiToGpm } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-9): void {
   assert.ok(
@@ -92,6 +94,30 @@ assertClose(fromMeters(0.02, 'cm'), 2);
     outletPsi: STANDARD_ATM_PSI,
   });
   assert.equal(zeroDelta.flowUsGpm, 0);
+}
+
+{
+  const example = calculatePsiToGpm({
+    inletPsi: WORKED_EXAMPLE.inputs.inletPsi,
+    outletPsi: WORKED_EXAMPLE.inputs.outletPsi,
+    diameterM: WORKED_EXAMPLE.inputs.diameterM,
+    areaM2: null,
+    geometrySource: WORKED_EXAMPLE.inputs.geometrySource,
+    densityKgM3: WORKED_EXAMPLE.inputs.densityKgM3,
+    dischargeCoefficient: WORKED_EXAMPLE.inputs.dischargeCoefficient,
+    pressureReference: WORKED_EXAMPLE.inputs.pressureReference,
+  });
+  assert.ok(Math.abs(example.deltaPPa - WORKED_EXAMPLE.outputs.deltaPPa) < 1e-6);
+  assert.ok(
+    Math.abs(example.flowUsGpm - WORKED_EXAMPLE.outputs.flowUsGpm) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.velocityMs - WORKED_EXAMPLE.outputs.velocityMs) < 1e-6,
+  );
+  assert.equal(
+    formatFlowNumber(example.flowUsGpm),
+    WORKED_EXAMPLE.outputs.formattedFlowUsGpm,
+  );
 }
 
 console.log('psi-to-gpm calculation.test.ts: ok');

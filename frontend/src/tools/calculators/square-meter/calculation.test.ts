@@ -4,6 +4,15 @@ import {
   calculateSquareMeter,
   regularOctagonArea,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
+
+{
+  const result = calculateSquareMeter({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(result.areaM2, WORKED_EXAMPLE.outputs.areaM2);
+  assert.equal(result.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+  assert.equal(result.sourceNote, WORKED_EXAMPLE.outputs.sourceNote);
+  assert.equal(result.disclaimer, WORKED_EXAMPLE.outputs.disclaimer);
+}
 
 describe('square-meter', () => {
   it('FAQ: 5 m × 2 m rectangle → 10 m²', () => {
@@ -33,3 +42,5 @@ describe('square-meter', () => {
     assert.equal(t.areaM2, 6);
   });
 });
+
+console.log('square-meter calculation.test.ts: ok');

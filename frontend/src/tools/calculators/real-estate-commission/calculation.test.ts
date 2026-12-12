@@ -5,6 +5,7 @@ import {
 } from './calculation';
 import { validateRealEstateCommissionInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Basic: Commission = Price × Rate / 100; Owner = Price − Commission
 {
@@ -165,6 +166,16 @@ import { createDefaultInput } from './types';
   assert.equal(mixed.result.ownerReceives, 266_000);
   assert.equal(mixed.result.commissionAmountCurrency, 'PKR');
   assert.equal(mixed.result.ownerReceivesCurrency, 'PKR');
+}
+
+{
+  const example = calculateRealEstateCommission(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(
+    example.commissionAmount,
+    WORKED_EXAMPLE.outputs.commissionAmount,
+  );
+  assert.equal(example.ownerReceives, WORKED_EXAMPLE.outputs.ownerReceives);
 }
 
 console.log('real-estate-commission calculation.test.ts: ok');

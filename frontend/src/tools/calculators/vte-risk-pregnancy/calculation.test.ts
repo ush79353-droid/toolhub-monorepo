@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { validateVteRiskPregnancyInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const bmi = calculateBmi(1.7, 90);
@@ -63,6 +64,15 @@ import { createDefaultInput } from './types';
   const v = validateVteRiskPregnancyInput(input);
   assert.equal(v.isValid, false);
   assert.ok(v.errors.heightValue);
+}
+
+{
+  const input = createDefaultInput();
+  input.situation = WORKED_EXAMPLE.inputs.situation;
+  Object.assign(input.preExisting, WORKED_EXAMPLE.inputs.preExisting);
+  const r = calculateVteRiskScore(input, null);
+  assert.equal(r.totalScore, WORKED_EXAMPLE.outputs.totalScore);
+  assert.equal(r.obesityPoints, WORKED_EXAMPLE.outputs.obesityPoints);
 }
 
 console.log('vte-risk-pregnancy calculation.test.ts: ok');

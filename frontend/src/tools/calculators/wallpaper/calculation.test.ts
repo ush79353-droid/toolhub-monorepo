@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateWallpaper } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('wallpaper', () => {
   it('matches Omni FAQ: 28 m² / 6×1.5 m → 4 rolls', () => {
@@ -56,5 +57,18 @@ describe('wallpaper', () => {
     assert.equal(r.netAreaM2, 42.12);
     assert.equal(r.adjustedHeightM, 2.56);
     assert.equal(r.rolls, 9);
+  });
+
+  it('locks WORKED_EXAMPLE to calculation.ts', () => {
+    const worked = calculateWallpaper({ ...WORKED_EXAMPLE.inputs });
+    assert.equal(worked.grossAreaM2, WORKED_EXAMPLE.outputs.grossAreaM2);
+    assert.equal(worked.doorsAreaM2, WORKED_EXAMPLE.outputs.doorsAreaM2);
+    assert.equal(worked.windowsAreaM2, WORKED_EXAMPLE.outputs.windowsAreaM2);
+    assert.equal(worked.netAreaM2, WORKED_EXAMPLE.outputs.netAreaM2);
+    assert.equal(worked.adjustedHeightM, WORKED_EXAMPLE.outputs.adjustedHeightM);
+    assert.equal(worked.adjustedRoomAreaM2, WORKED_EXAMPLE.outputs.adjustedRoomAreaM2);
+    assert.equal(worked.rolls, WORKED_EXAMPLE.outputs.rolls);
+    assert.equal(worked.totalCost, WORKED_EXAMPLE.outputs.totalCost);
+    assert.equal(worked.interpretation, WORKED_EXAMPLE.outputs.interpretation);
   });
 });

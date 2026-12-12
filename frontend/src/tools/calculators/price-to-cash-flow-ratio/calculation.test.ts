@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { calculatePriceToCashFlow } from './calculation';
 import { createDefaultInput } from './types';
 import { validatePriceToCashFlowInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const r = calculatePriceToCashFlow({
@@ -119,3 +120,14 @@ assert.equal(
 }
 
 console.log('price-to-cash-flow-ratio calculation.self-check: ok');
+
+{
+  const r = calculatePriceToCashFlow(WORKED_EXAMPLE.inputs);
+  assert.ok(r);
+  assert.equal(r!.cashFlowPerShare, WORKED_EXAMPLE.outputs.cashFlowPerShare);
+  assert.equal(
+    r!.priceToCashFlowRatio,
+    WORKED_EXAMPLE.outputs.priceToCashFlowRatio,
+  );
+  assert.equal(r!.ratioUndefined, WORKED_EXAMPLE.outputs.ratioUndefined);
+}

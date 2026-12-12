@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateProteinMolecularWeight } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('protein molecular weight', () => {
   it('default Ala → 89.09 u / 0.089 kDa', () => {
@@ -27,3 +28,18 @@ describe('protein molecular weight', () => {
     );
   });
 });
+
+{
+  const example = calculateProteinMolecularWeight({
+    residues: [...WORKED_EXAMPLE.inputs.residues],
+  });
+  assert.equal(example.massDa, WORKED_EXAMPLE.outputs.massDa);
+  assert.equal(example.massKDa, WORKED_EXAMPLE.outputs.massKDa);
+  assert.equal(
+    example.sequenceSymbols,
+    WORKED_EXAMPLE.outputs.sequenceSymbols,
+  );
+  assert.equal(example.residueCount, WORKED_EXAMPLE.outputs.residueCount);
+}
+
+console.log('protein-molecular-weight calculation.test.ts: ok');

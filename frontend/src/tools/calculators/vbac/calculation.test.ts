@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createEmptyInput, createExampleInput } from './types';
 import { validateVbacInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -87,6 +88,28 @@ for (const row of TABLE3_FIXTURES) {
     }
   );
   assertClose(r.probabilityPercent, 95.6);
+}
+
+{
+  const worked = validateVbacInput({
+    ...createEmptyInput(),
+    ...WORKED_EXAMPLE.inputs,
+  });
+  assert(worked.isValid && worked.result != null, 'WORKED_EXAMPLE valid');
+  assertClose(
+    worked.result!.probabilityPercent,
+    WORKED_EXAMPLE.outputs.probabilityPercent,
+    1e-6,
+  );
+  assert(
+    worked.result!.formattedProbability ===
+      WORKED_EXAMPLE.outputs.formattedProbability,
+    'formattedProbability',
+  );
+  assert(
+    worked.result!.formattedBmi === WORKED_EXAMPLE.outputs.formattedBmi,
+    'formattedBmi',
+  );
 }
 
 console.log('vbac calculation ok');

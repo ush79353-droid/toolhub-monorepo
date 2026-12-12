@@ -14,6 +14,7 @@ import {
 } from './calculation';
 import { evaluateVocalRange, validateVocalRangeInput } from './validation';
 import { DEFAULT_VOICE_TYPES } from './voice-types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(a: number, b: number, eps = 1e-9) {
   assert.ok(Math.abs(a - b) <= eps, `expected ${b}, got ${a}`);
@@ -143,6 +144,19 @@ function approx(a: number, b: number, eps = 1e-9) {
   });
   assert.ok(ok.result);
   assert.equal(ok.result!.rangeDisplay, 'C3 – C5');
+}
+
+// WORKED_EXAMPLE lock
+{
+  const r = calculateVocalRange(WORKED_EXAMPLE.inputs);
+  assert.equal(r.lowMidi, WORKED_EXAMPLE.outputs.lowMidi);
+  assert.equal(r.highMidi, WORKED_EXAMPLE.outputs.highMidi);
+  assert.equal(r.semitones, WORKED_EXAMPLE.outputs.semitones);
+  assert.equal(r.rangeDisplay, WORKED_EXAMPLE.outputs.rangeDisplay);
+  assert.equal(r.intervalLabel, WORKED_EXAMPLE.outputs.intervalLabel);
+  assert.ok(r.bestMatch);
+  assert.equal(r.bestMatch!.name, WORKED_EXAMPLE.outputs.bestMatchName);
+  assert.equal(r.bestMatch!.coverage, WORKED_EXAMPLE.outputs.bestMatchCoverage);
 }
 
 console.log('vocal-range calculation.test.ts: ok');

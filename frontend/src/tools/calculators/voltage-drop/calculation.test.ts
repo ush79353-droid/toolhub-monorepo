@@ -21,6 +21,7 @@ import {
   evaluateVoltageDrop,
   resetVoltageDropCalculator,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function almost(a: number, b: number, eps = 1e-9): void {
   assert.ok(
@@ -185,6 +186,20 @@ function base(partial: Partial<VoltageDropInput> = {}): VoltageDropInput {
   assert.ok(r.voltageDropV > 0);
   assert.ok(r.receivingVoltage < r.sourceVoltage);
   almost(toOhmPerMeter(1, 'ohm_1000ft') * 304.8, 1);
+}
+
+// WORKED_EXAMPLE lock
+{
+  const r = calculateVoltageDrop(WORKED_EXAMPLE.inputs);
+  almost(r.voltageDropV, WORKED_EXAMPLE.outputs.voltageDropV, 1e-9);
+  almost(
+    r.voltageDropPercent,
+    WORKED_EXAMPLE.outputs.voltageDropPercent,
+    1e-9,
+  );
+  assert.equal(r.sourceVoltage, WORKED_EXAMPLE.outputs.sourceVoltage);
+  almost(r.receivingVoltage, WORKED_EXAMPLE.outputs.receivingVoltage, 1e-9);
+  assert.equal(r.primaryValue, WORKED_EXAMPLE.outputs.primaryValue);
 }
 
 console.log('voltage-drop calculation.test.ts: all assertions passed');

@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { validateSalaryToHourlyInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example.ts';
 
 // Annual 1,040,000 · 40h → hourly 500; weekly 20,000; biweekly 40,000; daily 4,000
 {
@@ -120,6 +121,18 @@ assert.equal(formatWageMoney(0, 'PKR'), '0.00');
   });
   assert.equal(neg.isValid, false);
   assert.ok(neg.errors.annualSalary);
+}
+
+{
+  const out = calculateWageFromSource(WORKED_EXAMPLE.inputs);
+  assert.ok(out);
+  assert.equal(out.annualHours, WORKED_EXAMPLE.outputs.annualHours);
+  assert.equal(out.hourly, WORKED_EXAMPLE.outputs.hourly);
+  assert.equal(out.daily, WORKED_EXAMPLE.outputs.daily);
+  assert.equal(out.weekly, WORKED_EXAMPLE.outputs.weekly);
+  assert.equal(out.biweekly, WORKED_EXAMPLE.outputs.biweekly);
+  assert.equal(out.annual, WORKED_EXAMPLE.outputs.annual);
+  assert.ok(Math.abs(out.monthly - WORKED_EXAMPLE.outputs.monthly) < 1e-6);
 }
 
 console.log('salary-to-hourly calculation.test.ts: all assertions passed');

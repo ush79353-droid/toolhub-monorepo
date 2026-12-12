@@ -17,6 +17,7 @@ import {
 import { ASCII_LOWER, ASCII_UPPER } from './content';
 import { evaluateTextToHex } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function hexOf(text: string, enc: Parameters<typeof convertTextToHex>[1] = 'utf-8') {
   const r = convertTextToHex(text, enc, 'space', '');
@@ -110,5 +111,34 @@ assert.equal(ASCII_UPPER[0]!.hex, '41');
 assert.equal(ASCII_UPPER[25]!.hex, '5A');
 assert.equal(ASCII_LOWER[0]!.hex, '61');
 assert.equal(ASCII_LOWER[25]!.hex, '7A');
+
+{
+  const worked = convertTextToHex(
+    WORKED_EXAMPLE.inputs.text,
+    WORKED_EXAMPLE.inputs.encoding,
+    WORKED_EXAMPLE.inputs.separatorPreset,
+    WORKED_EXAMPLE.inputs.customSeparator,
+  );
+  assert.equal(worked.ok, true);
+  if (!worked.ok) throw new Error('worked example failed');
+  assert.equal(worked.result.hex, WORKED_EXAMPLE.outputs.hex);
+  assert.deepEqual(worked.result.bytes, [...WORKED_EXAMPLE.outputs.bytes]);
+  assert.equal(worked.result.byteCount, WORKED_EXAMPLE.outputs.byteCount);
+  assert.equal(
+    worked.result.characterCount,
+    WORKED_EXAMPLE.outputs.characterCount,
+  );
+  assert.equal(
+    worked.result.codePointCount,
+    WORKED_EXAMPLE.outputs.codePointCount,
+  );
+  assert.equal(worked.result.encoding, WORKED_EXAMPLE.outputs.encoding);
+  assert.equal(
+    worked.result.separatorLabel,
+    WORKED_EXAMPLE.outputs.separatorLabel,
+  );
+  assert.equal(worked.result.empty, WORKED_EXAMPLE.outputs.empty);
+  assert.equal(worked.result.summaryText, WORKED_EXAMPLE.outputs.summaryText);
+}
 
 console.log('text-to-hexadecimal calculation.test.ts: ok');

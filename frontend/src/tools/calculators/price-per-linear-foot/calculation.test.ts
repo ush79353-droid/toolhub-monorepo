@@ -14,6 +14,7 @@ import {
   FEET_PER_METER,
 } from './types';
 import { evaluatePricePerLinearFoot } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('price-per-linear-foot-calculator', () => {
   it('price per linear foot fixtures', () => {
@@ -134,3 +135,31 @@ describe('price-per-linear-foot-calculator', () => {
     assert.equal(roundN(calculatePricePerLinearFoot(100, 20, 'ft'), 2), 5);
   });
 });
+
+{
+  const a = calculateOption(
+    WORKED_EXAMPLE.inputs.optionA.length,
+    WORKED_EXAMPLE.inputs.optionA.lengthUnit,
+    WORKED_EXAMPLE.inputs.optionA.cost,
+    WORKED_EXAMPLE.inputs.optionA.currency,
+  );
+  const b = calculateOption(
+    WORKED_EXAMPLE.inputs.optionB.length,
+    WORKED_EXAMPLE.inputs.optionB.lengthUnit,
+    WORKED_EXAMPLE.inputs.optionB.cost,
+    WORKED_EXAMPLE.inputs.optionB.currency,
+  );
+  assert.ok(a && b);
+  assert.equal(a!.pricePerLinearFoot, WORKED_EXAMPLE.outputs.pricePerLinearFootA);
+  assert.equal(b!.pricePerLinearFoot, WORKED_EXAMPLE.outputs.pricePerLinearFootB);
+  const built = buildPricePerLinearFootResult(a!, b!);
+  assert.ok(!('error' in built));
+  if (!('error' in built)) {
+    assert.equal(built.cheaperOption, WORKED_EXAMPLE.outputs.cheaperOption);
+    assert.equal(built.savingsPerFoot, WORKED_EXAMPLE.outputs.savingsPerFoot);
+    assert.equal(
+      built.savingsPercentage,
+      WORKED_EXAMPLE.outputs.savingsPercentage,
+    );
+  }
+}

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateSecondStimulus900Billion } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Single, full payment at threshold
 {
@@ -85,6 +86,26 @@ import { calculateSecondStimulus900Billion } from './calculation';
   });
   assert.equal(r?.paymentUsd, 0);
   assert.equal(r?.ineligibleNoFiling, true);
+}
+
+{
+  const actual = calculateSecondStimulus900Billion(WORKED_EXAMPLE.inputs);
+  assert.ok(actual);
+  assert.equal(actual.paymentUsd, WORKED_EXAMPLE.outputs.paymentUsd);
+  assert.equal(actual.baseAmount, WORKED_EXAMPLE.outputs.baseAmount);
+  assert.equal(actual.childAmount, WORKED_EXAMPLE.outputs.childAmount);
+  assert.equal(
+    actual.phaseoutReduction,
+    WORKED_EXAMPLE.outputs.phaseoutReduction,
+  );
+  assert.equal(
+    actual.phaseoutThreshold,
+    WORKED_EXAMPLE.outputs.phaseoutThreshold,
+  );
+  assert.equal(
+    actual.ineligibleNoFiling,
+    WORKED_EXAMPLE.outputs.ineligibleNoFiling,
+  );
 }
 
 console.log('second-stimulus-900-billion/calculation.test.ts: ok');

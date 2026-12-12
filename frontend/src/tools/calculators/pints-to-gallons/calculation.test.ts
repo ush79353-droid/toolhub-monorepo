@@ -6,6 +6,7 @@ import {
   VOLUME_UNITS_ML,
 } from './calculation';
 import { parseOptionalNumber, validatePintsToGallons } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -63,5 +64,14 @@ assert.equal(parseOptionalNumber(''), null);
 assert.ok(validatePintsToGallons({ source: 'usPt', value: 0 }).isValid);
 assert.ok(!validatePintsToGallons({ source: 'usPt', value: -1 }).isValid);
 assert.ok(!validatePintsToGallons({ source: 'usPt', value: null }).isValid);
+
+{
+  const example = calculatePintsToGallons(WORKED_EXAMPLE.inputs);
+  assert.ok(Math.abs(example.usPt - WORKED_EXAMPLE.outputs.usPt) < 1e-6);
+  assert.ok(Math.abs(example.ukPt - WORKED_EXAMPLE.outputs.ukPt) < 1e-6);
+  assert.ok(Math.abs(example.usGal - WORKED_EXAMPLE.outputs.usGal) < 1e-6);
+  assert.ok(Math.abs(example.ukGal - WORKED_EXAMPLE.outputs.ukGal) < 1e-6);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('pints-to-gallons calculation.test.ts: ok');

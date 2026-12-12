@@ -12,6 +12,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { validateWindsockInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, tol = 0.02) {
   assert.ok(
@@ -118,5 +119,17 @@ describe('Windsock Calculator engine', () => {
   it('blank → no result', () => {
     const v = validateWindsockInputs(createBlankInput());
     assert.equal(v.result, null);
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const worked = computeWindsockFromSegments(WORKED_EXAMPLE.inputs.segments);
+    assert.equal(worked.windSpeedKnots, WORKED_EXAMPLE.outputs.windSpeedKnots);
+    assert.ok(Math.abs(worked.windSpeedMph - WORKED_EXAMPLE.outputs.windSpeedMph) < 1e-6);
+    assert.ok(Math.abs(worked.windSpeedKmh - WORKED_EXAMPLE.outputs.windSpeedKmh) < 1e-6);
+    assert.ok(Math.abs(worked.windSpeedMs - WORKED_EXAMPLE.outputs.windSpeedMs) < 1e-6);
+    assert.equal(worked.estimatedSegments, WORKED_EXAMPLE.outputs.estimatedSegments);
+    assert.equal(worked.knotsDisplay, WORKED_EXAMPLE.outputs.knotsDisplay);
+    assert.equal(worked.mphDisplay, WORKED_EXAMPLE.outputs.mphDisplay);
+    assert.equal(worked.kmhDisplay, WORKED_EXAMPLE.outputs.kmhDisplay);
   });
 });

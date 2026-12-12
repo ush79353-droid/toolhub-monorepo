@@ -10,6 +10,7 @@ import {
 import { bonusesFromRace } from './races';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluatePointBuy } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('point-buy-5e', () => {
   it('official cost table', () => {
@@ -113,5 +114,26 @@ describe('point-buy-5e', () => {
     const bad = evaluatePointBuy(input);
     assert.equal(bad.result, null);
     assert.ok(bad.errors.str);
+  });
+
+  it('worked example literals match engine', () => {
+    const r = generatePointBuyResult({
+      budget: WORKED_EXAMPLE.inputs.budget,
+      minScore: WORKED_EXAMPLE.inputs.minScore,
+      maxScore: WORKED_EXAMPLE.inputs.maxScore,
+      scores: { ...WORKED_EXAMPLE.inputs.scores },
+      bonuses: bonusesFromRace(WORKED_EXAMPLE.inputs.raceId),
+      raceId: WORKED_EXAMPLE.inputs.raceId,
+    });
+    assert.equal(r.pointsSpent, WORKED_EXAMPLE.outputs.pointsSpent);
+    assert.equal(r.remaining, WORKED_EXAMPLE.outputs.remaining);
+    assert.equal(r.overBudget, WORKED_EXAMPLE.outputs.overBudget);
+    const byId = Object.fromEntries(r.rows.map((row) => [row.id, row.total]));
+    assert.equal(byId.str, WORKED_EXAMPLE.outputs.finals.str);
+    assert.equal(byId.dex, WORKED_EXAMPLE.outputs.finals.dex);
+    assert.equal(byId.con, WORKED_EXAMPLE.outputs.finals.con);
+    assert.equal(byId.int, WORKED_EXAMPLE.outputs.finals.int);
+    assert.equal(byId.wis, WORKED_EXAMPLE.outputs.finals.wis);
+    assert.equal(byId.cha, WORKED_EXAMPLE.outputs.finals.cha);
   });
 });

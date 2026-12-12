@@ -8,6 +8,7 @@ import {
   shareResultText,
 } from './calculation';
 import { parseOptionalNumber, parsePiExpression, validateRadiansToDegrees } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -69,5 +70,22 @@ assert.equal(parseOptionalNumber(''), null);
 assert.ok(formatAngleValue(Math.PI).length > 0);
 assert.ok(validateRadiansToDegrees({ source: 'radians', value: -1 }).isValid);
 assert.ok(!validateRadiansToDegrees({ source: 'radians', value: null }).isValid);
+
+{
+  const worked = calculateRadiansToDegrees({
+    source: WORKED_EXAMPLE.inputs.source,
+    value: WORKED_EXAMPLE.inputs.value,
+  });
+  assert.ok(Math.abs(worked.degrees - WORKED_EXAMPLE.outputs.degrees) < 1e-6);
+  assert.ok(Math.abs(worked.radians - WORKED_EXAMPLE.outputs.radians) < 1e-6);
+  assert.equal(worked.piLabel, WORKED_EXAMPLE.outputs.piLabel);
+  assert.ok(Math.abs(worked.extras.gradians - WORKED_EXAMPLE.outputs.extras.gradians) < 1e-6);
+  assert.ok(Math.abs(worked.extras.turns - WORKED_EXAMPLE.outputs.extras.turns) < 1e-6);
+  assert.ok(Math.abs(worked.extras.arcminutes - WORKED_EXAMPLE.outputs.extras.arcminutes) < 1e-6);
+  assert.ok(Math.abs(worked.extras.arcseconds - WORKED_EXAMPLE.outputs.extras.arcseconds) < 1e-6);
+  assert.ok(
+    Math.abs(worked.extras.milliradians - WORKED_EXAMPLE.outputs.extras.milliradians) < 1e-6,
+  );
+}
 
 console.log('radians-to-degrees calculation.test.ts: ok');

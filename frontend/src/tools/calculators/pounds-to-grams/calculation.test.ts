@@ -8,6 +8,7 @@ import {
   shareResultText,
 } from './calculation';
 import { validatePoundsToGrams } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 8): void {
   const eps = 10 ** -digits;
@@ -50,5 +51,12 @@ assert.ok(!validatePoundsToGrams({ source: 'pounds', pounds: -1, grams: null }).
 assert.ok(!validatePoundsToGrams({ source: 'grams', pounds: null, grams: Number.NaN }).isValid);
 
 assert.equal(formatMass(poundsToGrams(1)), '453.59237');
+
+{
+  const example = calculatePoundsToGrams({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.pounds, WORKED_EXAMPLE.outputs.pounds);
+  assert.ok(Math.abs(example.grams - WORKED_EXAMPLE.outputs.grams) < 1e-6);
+  assert.equal(example.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('pounds-to-grams calculation.test.ts: ok');

@@ -13,6 +13,7 @@ import {
   parseNumber,
 } from './calculation';
 import { evaluateSubstitution } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function unique(
   a1: number,
@@ -120,5 +121,26 @@ describe('substitution method', () => {
     const r = unique(1, 1, 10, 1, -1, 2);
     assert.ok(r.verification?.includes('Verification'));
     assert.ok(r.steps.length >= 7);
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const r = buildSubstitutionResult(
+      WORKED_EXAMPLE.inputs.a1,
+      WORKED_EXAMPLE.inputs.b1,
+      WORKED_EXAMPLE.inputs.c1,
+      WORKED_EXAMPLE.inputs.a2,
+      WORKED_EXAMPLE.inputs.b2,
+      WORKED_EXAMPLE.inputs.c2,
+      WORKED_EXAMPLE.inputs.precision,
+    );
+    assert.equal(r.kind, WORKED_EXAMPLE.outputs.kind);
+    assert.ok(Math.abs((r.x ?? 0) - WORKED_EXAMPLE.outputs.x) < 1e-6);
+    assert.ok(Math.abs((r.y ?? 0) - WORKED_EXAMPLE.outputs.y) < 1e-6);
+    assert.equal(r.formattedX, WORKED_EXAMPLE.outputs.formattedX);
+    assert.equal(r.formattedY, WORKED_EXAMPLE.outputs.formattedY);
+    assert.equal(r.primaryResult, WORKED_EXAMPLE.outputs.primaryResult);
+    assert.equal(r.eq1, WORKED_EXAMPLE.outputs.eq1);
+    assert.equal(r.eq2, WORKED_EXAMPLE.outputs.eq2);
+    assert.equal(r.explanation, WORKED_EXAMPLE.outputs.explanation);
   });
 });

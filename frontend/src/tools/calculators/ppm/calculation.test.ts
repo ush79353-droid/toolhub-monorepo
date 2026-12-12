@@ -8,6 +8,7 @@ import {
   toRatio,
 } from './calculation';
 import { parsePpmInput, ratioFromUnit } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, rel = 1e-12): void {
   const scale = Math.max(1, Math.abs(expected));
@@ -92,6 +93,18 @@ approx(Number(formatPpm(0.000001).replace(/,/g, '')), 0.000001);
   assert.match(share, /500/);
   assert.match(share, /Results:/);
   assert.match(share, /Percent: 0\.05%/);
+}
+
+{
+  const example = allFromRatio(
+    toRatio(WORKED_EXAMPLE.inputs.value, WORKED_EXAMPLE.inputs.unit),
+  );
+  assert.ok(Math.abs(example.number - WORKED_EXAMPLE.outputs.number) < 1e-6);
+  assert.ok(Math.abs(example.percent - WORKED_EXAMPLE.outputs.percent) < 1e-6);
+  assert.ok(Math.abs(example.permille - WORKED_EXAMPLE.outputs.permille) < 1e-6);
+  assert.ok(Math.abs(example.ppm - WORKED_EXAMPLE.outputs.ppm) < 1e-6);
+  assert.ok(Math.abs(example.ppb - WORKED_EXAMPLE.outputs.ppb) < 1e-6);
+  assert.ok(Math.abs(example.ppt - WORKED_EXAMPLE.outputs.ppt) < 1e-6);
 }
 
 console.log('ppm calculation.test.ts: ok');

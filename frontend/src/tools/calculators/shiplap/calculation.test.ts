@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import { calculateShiplap } from './calculation';
 import { validateShiplapInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('shiplap', () => {
   it('matches Omni FAQ 80 ft² with 8 in × 5 ft boards → 24', () => {
@@ -49,5 +50,17 @@ describe('shiplap', () => {
     });
     assert.equal(ok.isValid, true);
     assert.equal(ok.result?.boards, 22);
+  });
+
+  it('worked example lock', () => {
+    const example = calculateShiplap({ ...WORKED_EXAMPLE.inputs });
+    assert.equal(example.projectAreaM2, WORKED_EXAMPLE.outputs.projectAreaM2);
+    assert.ok(Math.abs(example.boardAreaM2 - WORKED_EXAMPLE.outputs.boardAreaM2) < 1e-6);
+    assert.ok(Math.abs(example.boardsPerM2 - WORKED_EXAMPLE.outputs.boardsPerM2) < 1e-6);
+    assert.equal(example.boards, WORKED_EXAMPLE.outputs.boards);
+    assert.equal(example.materialCost, WORKED_EXAMPLE.outputs.materialCost);
+    assert.equal(example.installCost, WORKED_EXAMPLE.outputs.installCost);
+    assert.equal(example.totalCost, WORKED_EXAMPLE.outputs.totalCost);
+    assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
   });
 });

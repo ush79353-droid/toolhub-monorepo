@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validatePriceToEarningsInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculatePeRatio', () => {
   it('120 / 10 → 12', () => {
@@ -111,3 +112,12 @@ describe('validatePriceToEarningsInput', () => {
     assert.ok(v.result!.peUnavailableReason);
   });
 });
+
+{
+  const example = calculatePeRatio(
+    WORKED_EXAMPLE.inputs.pricePerShare,
+    WORKED_EXAMPLE.inputs.earningsPerShare,
+  );
+  assert.equal(example.status, WORKED_EXAMPLE.outputs.status);
+  assert.equal(example.peRatio, WORKED_EXAMPLE.outputs.peRatio);
+}

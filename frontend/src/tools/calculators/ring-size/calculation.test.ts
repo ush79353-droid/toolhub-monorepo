@@ -15,6 +15,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { validateRingMeasurement } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -91,6 +92,28 @@ assert(approx(convertLengthToMm(1, 'in'), MM_PER_INCH), '25.4 mm');
 {
   const v = validateRingMeasurement(createEmptyInput());
   assert(v.result != null, 'defaults');
+}
+
+{
+  const actual = calculateFromKnownSize(
+    WORKED_EXAMPLE.inputs.system,
+    WORKED_EXAMPLE.inputs.size,
+  );
+  assert(actual != null, 'WORKED_EXAMPLE result');
+  assert(
+    Math.abs(actual!.insideDiameterMm - WORKED_EXAMPLE.outputs.insideDiameterMm) < 1e-6,
+    'WE diameter',
+  );
+  assert(
+    Math.abs(
+      actual!.insideCircumferenceMm - WORKED_EXAMPLE.outputs.insideCircumferenceMm,
+    ) < 1e-6,
+    'WE circ',
+  );
+  assert(actual!.usCanada === WORKED_EXAMPLE.outputs.usCanada, 'WE us');
+  assert(actual!.ukAustralia === WORKED_EXAMPLE.outputs.ukAustralia, 'WE uk');
+  assert(actual!.europeanISO === WORKED_EXAMPLE.outputs.europeanISO, 'WE eu');
+  assert(actual!.japanese === WORKED_EXAMPLE.outputs.japanese, 'WE jp');
 }
 
 console.log('ring-size calculation.test.ts: ok');

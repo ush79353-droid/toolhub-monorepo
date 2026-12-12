@@ -13,6 +13,7 @@ import {
   type UkCoinWeightInput,
 } from './types';
 import { validateUkCoinWeightInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(patch: Partial<UkCoinWeightInput> = {}): UkCoinWeightInput {
   return { ...createExampleInput(), ...patch };
@@ -74,6 +75,16 @@ describe('uk coin weight', () => {
     const v = validateUkCoinWeightInput(createEmptyInput());
     assert.equal(v.isValid, false);
     assert.equal(v.result, null);
+  });
+
+  it('WORKED_EXAMPLE locks SEO scenario', () => {
+    const r = calculateUkCoinWeightFromInput(WORKED_EXAMPLE.inputs);
+    assert.ok(r);
+    assert.equal(r.totalGrams, WORKED_EXAMPLE.outputs.totalGrams);
+    assert.equal(r.totalKilograms, WORKED_EXAMPLE.outputs.totalKilograms);
+    assert.equal(r.totalCoins, WORKED_EXAMPLE.outputs.totalCoins);
+    assert.equal(r.formattedDisplayWeight, WORKED_EXAMPLE.outputs.formattedDisplayWeight);
+    assert.equal(r.formattedFaceValue, WORKED_EXAMPLE.outputs.formattedFaceValue);
   });
 
   it('Test 8: £2 mass 12 g × 10 = 120 g', () => {

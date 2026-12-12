@@ -12,6 +12,7 @@ import {
   type TimiStemiInput,
 } from './types';
 import { validateTimiStemiInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function allFactors(ageBand: TimiStemiInput['ageBand']): TimiStemiInput {
   return {
@@ -124,6 +125,53 @@ function allFactors(ageBand: TimiStemiInput['ageBand']): TimiStemiInput {
   const v = validateTimiStemiInput(createExampleInput());
   assert.equal(v.isValid, true);
   assert.equal(v.result?.totalScore, 0);
+}
+
+{
+  const worked = calculateTimiStemiScore({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(worked.totalScore, WORKED_EXAMPLE.outputs.totalScore);
+  assert.equal(worked.formattedScore, WORKED_EXAMPLE.outputs.formattedScore);
+  assert.ok(
+    Math.abs(
+      worked.mortality30DayPercent - WORKED_EXAMPLE.outputs.mortality30DayPercent,
+    ) < 1e-6,
+  );
+  assert.equal(
+    worked.formattedMortality,
+    WORKED_EXAMPLE.outputs.formattedMortality,
+  );
+  assert.equal(
+    worked.breakdown.agePoints,
+    WORKED_EXAMPLE.outputs.breakdown.agePoints,
+  );
+  assert.equal(
+    worked.breakdown.historyPoints,
+    WORKED_EXAMPLE.outputs.breakdown.historyPoints,
+  );
+  assert.equal(
+    worked.breakdown.heartRatePoints,
+    WORKED_EXAMPLE.outputs.breakdown.heartRatePoints,
+  );
+  assert.equal(
+    worked.breakdown.sbpPoints,
+    WORKED_EXAMPLE.outputs.breakdown.sbpPoints,
+  );
+  assert.equal(
+    worked.breakdown.delayPoints,
+    WORKED_EXAMPLE.outputs.breakdown.delayPoints,
+  );
+  assert.equal(
+    worked.breakdown.weightPoints,
+    WORKED_EXAMPLE.outputs.breakdown.weightPoints,
+  );
+  assert.equal(
+    worked.breakdown.killipPoints,
+    WORKED_EXAMPLE.outputs.breakdown.killipPoints,
+  );
+  assert.equal(
+    worked.breakdown.anteriorOrLbbbPoints,
+    WORKED_EXAMPLE.outputs.breakdown.anteriorOrLbbbPoints,
+  );
 }
 
 console.log('timi-stemi calculation.test.ts: ok');

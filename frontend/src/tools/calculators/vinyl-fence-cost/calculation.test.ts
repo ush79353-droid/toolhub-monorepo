@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateVinylFenceCost } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('vinyl-fence-cost', () => {
   it('Omni FAQ currency-agnostic sum 30/116/29', () => {
@@ -26,5 +27,17 @@ describe('vinyl-fence-cost', () => {
     // 20×30 + 18×116 + 12×29 = 3036 in any currency unit
     const total = 20 * 30 + 18 * 116 + 12 * 29;
     assert.equal(total, 3036);
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const r = calculateVinylFenceCost(WORKED_EXAMPLE.inputs);
+    assert.equal(r.totalCost, WORKED_EXAMPLE.outputs.totalCost);
+    assert.equal(r.costColumns, WORKED_EXAMPLE.outputs.costColumns);
+    assert.equal(r.costPanels, WORKED_EXAMPLE.outputs.costPanels);
+    assert.equal(r.costTieBeams, WORKED_EXAMPLE.outputs.costTieBeams);
+    assert.equal(r.columns, WORKED_EXAMPLE.outputs.columns);
+    assert.equal(r.panels, WORKED_EXAMPLE.outputs.panels);
+    assert.equal(r.tieBeams, WORKED_EXAMPLE.outputs.tieBeams);
+    assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
   });
 });

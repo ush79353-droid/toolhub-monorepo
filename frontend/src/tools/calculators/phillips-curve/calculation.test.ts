@@ -12,6 +12,7 @@ import {
   createExampleInput,
 } from './types';
 import { validatePhillipsCurveInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('phillips math', () => {
   it('traditional wage growth 3.5%', () => {
@@ -161,3 +162,12 @@ describe('validatePhillipsCurveInput', () => {
     assert.equal(v.isValid, false);
   });
 });
+
+{
+  const wageGrowth = calculateTraditionalPhillipsCurve(
+    WORKED_EXAMPLE.inputs.trendWageGrowth,
+    WORKED_EXAMPLE.inputs.unemploymentChange,
+    WORKED_EXAMPLE.inputs.sensitivity,
+  );
+  assert.equal(wageGrowth, WORKED_EXAMPLE.outputs.wageGrowth);
+}

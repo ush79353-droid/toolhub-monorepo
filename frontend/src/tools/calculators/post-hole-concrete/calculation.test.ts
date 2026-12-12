@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculatePostHoleConcrete } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('post-hole-concrete', () => {
   it('Omni FAQ: 4×4 in post, 12×12 hole, 3 ft → 0.09877 yd³', () => {
@@ -44,3 +45,25 @@ describe('post-hole-concrete', () => {
     );
   });
 });
+
+{
+  const example = calculatePostHoleConcrete({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(
+    Math.abs(example.postVolumeM3 - WORKED_EXAMPLE.outputs.postVolumeM3) < 1e-6
+  );
+  assert.ok(
+    Math.abs(example.holeVolumeM3 - WORKED_EXAMPLE.outputs.holeVolumeM3) < 1e-6
+  );
+  assert.ok(
+    Math.abs(
+      example.concretePerPostM3 - WORKED_EXAMPLE.outputs.concretePerPostM3
+    ) < 1e-6
+  );
+  assert.ok(
+    Math.abs(example.concreteTotalM3 - WORKED_EXAMPLE.outputs.concreteTotalM3) <
+      1e-6
+  );
+  assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}
+
+console.log('post-hole-concrete/calculation.test.ts: ok');

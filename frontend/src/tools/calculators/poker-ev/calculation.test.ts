@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluatePokerEv } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('poker-ev-calculator', () => {
   it('60%/500 vs 40%/200 → EV 220 positive', () => {
@@ -50,5 +51,19 @@ describe('poker-ev-calculator', () => {
 
     const blank = evaluatePokerEv(createBlankInput());
     assert.equal(blank.result, null);
+  });
+
+  it('worked example literals match engine', () => {
+    const r = generatePokerEvResult({
+      winChancePercent: WORKED_EXAMPLE.inputs.winChancePercent,
+      winProfit: WORKED_EXAMPLE.inputs.winProfit,
+      loseChancePercent: WORKED_EXAMPLE.inputs.loseChancePercent,
+      loseAmount: WORKED_EXAMPLE.inputs.loseAmount,
+      currency: 'PKR',
+    });
+    assert.equal(r.winContribution, WORKED_EXAMPLE.outputs.winContribution);
+    assert.equal(r.loseContribution, WORKED_EXAMPLE.outputs.loseContribution);
+    assert.equal(r.expectedValue, WORKED_EXAMPLE.outputs.expectedValue);
+    assert.equal(r.status, WORKED_EXAMPLE.outputs.status);
   });
 });

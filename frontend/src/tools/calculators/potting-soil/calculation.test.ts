@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculatePottingSoil } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('potting soil', () => {
   it('rectangular 40×20×15 cm ×1 → 12 L', () => {
@@ -56,3 +57,12 @@ describe('potting soil', () => {
     assert.equal(three.volumeL, one.volumeL * 3);
   });
 });
+
+{
+  const example = calculatePottingSoil({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.volumeCm3, WORKED_EXAMPLE.outputs.volumeCm3);
+  assert.equal(example.volumeL, WORKED_EXAMPLE.outputs.volumeL);
+  assert.equal(example.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}
+
+console.log('potting-soil/calculation.test.ts: ok');

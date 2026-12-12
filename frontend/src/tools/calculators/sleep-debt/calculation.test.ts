@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput, WEEKDAYS } from './types';
 import { validateSleepDebtInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Desired 7.5 × 7 = 52.5; all seven days = 7.5 → debt 0
 const fullWeek = Object.fromEntries(WEEKDAYS.map((d) => [d, 7.5])) as Record<
@@ -77,5 +78,21 @@ const h = validateSleepDebtInput(helperOnly);
 assert.equal(h.isValid, true);
 assert.equal(h.result!.helperHours, 8);
 assert.equal(h.result!.hasWeeklyData, false);
+
+{
+  const r = calculateSleepDebt({
+    dayHours: { ...WORKED_EXAMPLE.inputs.dayHours },
+    desiredHoursPerNight: WORKED_EXAMPLE.inputs.desiredHoursPerNight,
+    helperHours: WORKED_EXAMPLE.inputs.helperHours,
+  });
+  assert.equal(r.averageHoursPerDay, WORKED_EXAMPLE.outputs.averageHoursPerDay);
+  assert.equal(r.weeklyActualHours, WORKED_EXAMPLE.outputs.weeklyActualHours);
+  assert.equal(
+    r.weeklyRequiredHours,
+    WORKED_EXAMPLE.outputs.weeklyRequiredHours,
+  );
+  assert.equal(r.sleepDebtHours, WORKED_EXAMPLE.outputs.sleepDebtHours);
+  assert.equal(r.isSurplus, WORKED_EXAMPLE.outputs.isSurplus);
+}
 
 console.log('sleep-debt calculation.test.ts: ok');

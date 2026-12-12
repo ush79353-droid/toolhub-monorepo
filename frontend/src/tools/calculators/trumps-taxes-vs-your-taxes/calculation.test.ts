@@ -15,6 +15,7 @@ import {
 } from './calculation';
 import { createDefaultInput, type ComparisonLineResult } from './types';
 import { validateTrumpsTaxesInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(DEFAULT_USER_TAX_USD, 3202);
 assert.equal(DEFAULT_TRUMP_TAX_USD, 750);
@@ -120,6 +121,49 @@ assert.equal(itemQuantity(100, -5), 0);
   assert.equal(reset.trumpTax, '750.00');
   const again = validateTrumpsTaxesInput(reset);
   assert.equal(again.isValid, true);
+}
+
+{
+  const prices: Record<string, number> = {};
+  for (const item of COMPARISON_ITEMS) {
+    prices[item.id] = item.defaultUnitPriceUsd;
+  }
+  const example = calculateTrumpsTaxesComparison(
+    WORKED_EXAMPLE.inputs.userTax,
+    WORKED_EXAMPLE.inputs.trumpTax,
+    prices,
+  );
+  assert.ok(example);
+  assert.ok(
+    Math.abs(example!.taxRatio - WORKED_EXAMPLE.outputs.taxRatio) < 1e-6,
+  );
+  assert.equal(example!.taxDifference, WORKED_EXAMPLE.outputs.taxDifference);
+  assert.ok(
+    Math.abs(
+      example!.percentageDifference - WORKED_EXAMPLE.outputs.percentageDifference,
+    ) < 1e-6,
+  );
+  assert.equal(
+    example!.availableForComparisons,
+    WORKED_EXAMPLE.outputs.availableForComparisons,
+  );
+  assert.equal(
+    example!.formattedUserTax,
+    WORKED_EXAMPLE.outputs.formattedUserTax,
+  );
+  assert.equal(
+    example!.formattedTrumpTax,
+    WORKED_EXAMPLE.outputs.formattedTrumpTax,
+  );
+  assert.equal(
+    example!.formattedDifference,
+    WORKED_EXAMPLE.outputs.formattedDifference,
+  );
+  assert.equal(
+    example!.formattedPercentageDifference,
+    WORKED_EXAMPLE.outputs.formattedPercentageDifference,
+  );
+  assert.equal(example!.formattedRatio, WORKED_EXAMPLE.outputs.formattedRatio);
 }
 
 console.log('trumps-taxes-vs-your-taxes calculation.test.ts: ok');

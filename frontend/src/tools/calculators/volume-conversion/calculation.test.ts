@@ -12,6 +12,7 @@ import {
   LITERS_PER_US_DRY_GALLON,
   LITERS_PER_US_LIQUID_GALLON,
 } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-10): void {
   assert.ok(
@@ -93,6 +94,17 @@ function assertClose(actual: number, expected: number, eps = 1e-10): void {
   const liters = toLiters(1, 'usLiquidGal');
   const imp = fromLiters(liters, 'imperialGal');
   assertClose(toLiters(imp, 'imperialGal'), liters);
+}
+
+{
+  const r = buildResult(WORKED_EXAMPLE.inputs.liters, [
+    ...WORKED_EXAMPLE.inputs.units,
+  ]);
+  assertClose(r.liters, WORKED_EXAMPLE.outputs.liters);
+  assertClose(r.values[0]!, WORKED_EXAMPLE.outputs.mL);
+  assertClose(r.values[2]!, WORKED_EXAMPLE.outputs.usLiquidGal);
+  assertClose(r.values[3]!, WORKED_EXAMPLE.outputs.usQt);
+  assertClose(r.values[6]!, WORKED_EXAMPLE.outputs.usFlOz);
 }
 
 console.log('volume-conversion calculation.test.ts: ok');

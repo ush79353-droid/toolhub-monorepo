@@ -6,6 +6,7 @@
 import { shutterStops } from '@/tools/calculators/exposure/calculation';
 import {
   apertureFromEv,
+  buildShutterSpeedResult,
   ev100,
   isoFromEv,
   nearestStandardShutter,
@@ -17,6 +18,7 @@ import {
   evaluateShutterSpeed,
 } from './validation';
 import { createDefaultInput, LIGHTING_PRESETS } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -167,6 +169,52 @@ function approx(
     }),
   );
   assert(badT.result == null, 'zero shutter rejected');
+}
+
+{
+  const shutterSeconds = shutterFromEv(
+    WORKED_EXAMPLE.inputs.aperture,
+    WORKED_EXAMPLE.inputs.iso,
+    WORKED_EXAMPLE.inputs.sceneEv100 - WORKED_EXAMPLE.inputs.compensationEv,
+  );
+  const example = buildShutterSpeedResult({
+    ...WORKED_EXAMPLE.inputs,
+    shutterSeconds,
+  });
+  assert(
+    Math.abs(example.shutterSeconds - WORKED_EXAMPLE.outputs.shutterSeconds) <
+      1e-6,
+    'worked shutterSeconds',
+  );
+  assert(
+    Math.abs(example.shutterMs - WORKED_EXAMPLE.outputs.shutterMs) < 1e-6,
+    'worked shutterMs',
+  );
+  assert(
+    example.shutterLabel === WORKED_EXAMPLE.outputs.shutterLabel,
+    'worked shutterLabel',
+  );
+  assert(
+    Math.abs(
+      example.nearestStandardSeconds -
+        WORKED_EXAMPLE.outputs.nearestStandardSeconds,
+    ) < 1e-6,
+    'worked nearestStandardSeconds',
+  );
+  assert(
+    example.nearestStandardLabel ===
+      WORKED_EXAMPLE.outputs.nearestStandardLabel,
+    'worked nearestStandardLabel',
+  );
+  assert(
+    Math.abs(example.effectiveEv100 - WORKED_EXAMPLE.outputs.effectiveEv100) <
+      1e-6,
+    'worked effectiveEv100',
+  );
+  assert(
+    Math.abs(example.cameraEv100 - WORKED_EXAMPLE.outputs.cameraEv100) < 1e-6,
+    'worked cameraEv100',
+  );
 }
 
 console.log('shutter-speed calculation.test.ts: all fixtures passed');

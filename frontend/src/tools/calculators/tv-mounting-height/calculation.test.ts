@@ -20,7 +20,9 @@ import {
   applyTvMountingHeightEdit,
   evaluateTvMountingHeight,
 } from './validation';
-import { createDefaultInput } from './types';
+import { createDefaultInput, type TvMountingHeightInput } from './types';
+import assertStrict from 'node:assert/strict';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -179,6 +181,41 @@ function approx(
   );
   assert(bigger.result != null, '65 in');
   assert(bigger.result!.distanceM > ev.result!.distanceM, 'larger D');
+}
+
+// TEST 11 — WORKED_EXAMPLE
+{
+  const input: TvMountingHeightInput = {
+    ...createDefaultInput(),
+    screenSize: WORKED_EXAMPLE.inputs.screenSize,
+    screenUnit: WORKED_EXAMPLE.inputs.screenUnit,
+    watchingHeight: WORKED_EXAMPLE.inputs.watchingHeight,
+    watchingUnit: WORKED_EXAMPLE.inputs.watchingUnit,
+    viewingAngleDeg: WORKED_EXAMPLE.inputs.viewingAngleDeg,
+    tiltAngleDeg: WORKED_EXAMPLE.inputs.tiltAngleDeg,
+    distanceMode: WORKED_EXAMPLE.inputs.distanceMode,
+  };
+  const worked = evaluateTvMountingHeight(input);
+  assert(worked.result != null, 'WORKED_EXAMPLE evaluates');
+  approx(
+    worked.result!.distanceM,
+    WORKED_EXAMPLE.outputs.distanceM,
+    1e-6,
+    'WORKED_EXAMPLE distanceM',
+  );
+  approx(
+    worked.result!.tvCenterM,
+    WORKED_EXAMPLE.outputs.tvCenterM,
+    1e-6,
+    'WORKED_EXAMPLE tvCenterM',
+  );
+  approx(
+    worked.result!.tvBottomM,
+    WORKED_EXAMPLE.outputs.tvBottomM,
+    1e-6,
+    'WORKED_EXAMPLE tvBottomM',
+  );
+  assertStrict.equal(worked.result!.summaryText, WORKED_EXAMPLE.outputs.summaryText);
 }
 
 console.log('tv-mounting-height calculation.test.ts: all fixtures passed');

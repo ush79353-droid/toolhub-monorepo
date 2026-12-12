@@ -10,6 +10,7 @@ import {
 import { addDaysToIsoDate } from '../edd/calculation';
 import { createExampleInput } from './types';
 import { validatePrescriptionRefillInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -124,6 +125,32 @@ assert(
 {
   const v = validatePrescriptionRefillInput(createExampleInput());
   assert(v.isValid && v.result?.daysSupplied === 30, 'validate example');
+}
+
+{
+  const worked = calculatePrescriptionRefill(WORKED_EXAMPLE.inputs);
+  assert(worked != null, 'worked example');
+  assert(worked!.daysSupplied === WORKED_EXAMPLE.outputs.daysSupplied, 'worked days');
+  assert(
+    worked!.lastCoveredIso === WORKED_EXAMPLE.outputs.lastCoveredIso,
+    'worked last covered',
+  );
+  assert(
+    worked!.nextSupplyIso === WORKED_EXAMPLE.outputs.nextSupplyIso,
+    'worked next supply',
+  );
+  assert(
+    worked!.formattedFill === WORKED_EXAMPLE.outputs.formattedFill,
+    'worked formattedFill',
+  );
+  assert(
+    worked!.formattedLastCovered === WORKED_EXAMPLE.outputs.formattedLastCovered,
+    'worked formattedLastCovered',
+  );
+  assert(
+    worked!.formattedNextSupply === WORKED_EXAMPLE.outputs.formattedNextSupply,
+    'worked formattedNextSupply',
+  );
 }
 
 console.log('prescription-refill calculation.test.ts: ok');

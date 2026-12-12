@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createExampleInput } from './types';
 import { validateRemoteVsOnLocationInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 6): void {
   const eps = 10 ** -digits;
@@ -246,6 +247,43 @@ assert.equal(
     'PKR',
   );
   assert.match(formatted.formattedTotalRemoteCost, /800[,]?000\.00/);
+}
+
+{
+  const example = calculateRemoteVsOnLocation(
+    WORKED_EXAMPLE.inputs.comparisonPeriodMonths,
+    WORKED_EXAMPLE.inputs.periodValue,
+    WORKED_EXAMPLE.inputs.periodUnit,
+    WORKED_EXAMPLE.inputs.remote,
+    WORKED_EXAMPLE.inputs.onLocation,
+  );
+  assert.ok(example);
+  assert.equal(example.comparisonPeriodMonths, WORKED_EXAMPLE.outputs.comparisonPeriodMonths);
+  assert.equal(example.periodLabel, WORKED_EXAMPLE.outputs.periodLabel);
+  assert.equal(example.remoteOneTimeCost, WORKED_EXAMPLE.outputs.remoteOneTimeCost);
+  assert.equal(example.remoteRecurringCost, WORKED_EXAMPLE.outputs.remoteRecurringCost);
+  assert.equal(example.totalRemoteCost, WORKED_EXAMPLE.outputs.totalRemoteCost);
+  assert.equal(example.remoteCostPerEmployee, WORKED_EXAMPLE.outputs.remoteCostPerEmployee);
+  assert.equal(example.onLocationOneTimeCost, WORKED_EXAMPLE.outputs.onLocationOneTimeCost);
+  assert.equal(example.onLocationRecurringCost, WORKED_EXAMPLE.outputs.onLocationRecurringCost);
+  assert.equal(example.totalOnLocationCost, WORKED_EXAMPLE.outputs.totalOnLocationCost);
+  assert.equal(
+    example.onLocationCostPerEmployee,
+    WORKED_EXAMPLE.outputs.onLocationCostPerEmployee,
+  );
+  assert.equal(example.costDifference, WORKED_EXAMPLE.outputs.costDifference);
+  assert.ok(
+    Math.abs(
+      example.remoteSavingsPercentage! - WORKED_EXAMPLE.outputs.remoteSavingsPercentage,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.onLocationSavingsPercentage! -
+        WORKED_EXAMPLE.outputs.onLocationSavingsPercentage,
+    ) < 1e-6,
+  );
+  assert.equal(example.cheaperOption, WORKED_EXAMPLE.outputs.cheaperOption);
 }
 
 console.log('remote-vs-on-location-workers calculation.test.ts: all assertions passed');

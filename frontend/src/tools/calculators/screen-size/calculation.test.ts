@@ -6,6 +6,7 @@
 import { simplifyAspectRatio } from '@/tools/calculators/aspect-ratio/calculation';
 import {
   arcLength,
+  buildScreenSizeResult,
   centralAngleRad,
   chordLength,
   inchesToCm,
@@ -18,9 +19,16 @@ import {
 } from './calculation';
 import { applyScreenSizeEdit, evaluateScreenSize } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
-function assert(cond: boolean, msg: string): void {
-  if (!cond) throw new Error(msg);
+function assert(cond: boolean, msg?: string): void {
+  if (!cond) throw new Error(msg ?? 'assertion failed');
+}
+
+function assertEqual(actual: unknown, expected: unknown): void {
+  if (actual !== expected) {
+    throw new Error(`expected ${String(expected)}, got ${String(actual)}`);
+  }
 }
 
 function approx(
@@ -168,6 +176,40 @@ function approx(
     }),
   );
   assert(badSide.result == null, 'width > diagonal rejected');
+}
+
+// WORKED_EXAMPLE lock
+{
+  const widthIn = screenWidthFromDiagonal(
+    WORKED_EXAMPLE.inputs.diagonalIn,
+    WORKED_EXAMPLE.inputs.aspectA,
+    WORKED_EXAMPLE.inputs.aspectB,
+  );
+  const heightIn = screenHeightFromDiagonal(
+    WORKED_EXAMPLE.inputs.diagonalIn,
+    WORKED_EXAMPLE.inputs.aspectA,
+    WORKED_EXAMPLE.inputs.aspectB,
+  );
+  const actual = buildScreenSizeResult({
+    aspectA: WORKED_EXAMPLE.inputs.aspectA,
+    aspectB: WORKED_EXAMPLE.inputs.aspectB,
+    aspectLabel: WORKED_EXAMPLE.inputs.aspectLabel,
+    aspectUse: WORKED_EXAMPLE.inputs.aspectUse,
+    screenType: WORKED_EXAMPLE.inputs.screenType,
+    mode: WORKED_EXAMPLE.inputs.mode,
+    diagonalIn: WORKED_EXAMPLE.inputs.diagonalIn,
+    widthIn,
+    heightIn,
+    curvatureRadiusMm: null,
+  });
+  assert(Math.abs(actual.widthIn - WORKED_EXAMPLE.outputs.widthIn) < 1e-6);
+  assert(Math.abs(actual.heightIn - WORKED_EXAMPLE.outputs.heightIn) < 1e-6);
+  assert(Math.abs(actual.areaIn2 - WORKED_EXAMPLE.outputs.areaIn2) < 1e-6);
+  assert(Math.abs(actual.diagonalCm - WORKED_EXAMPLE.outputs.diagonalCm) < 1e-6);
+  assert(Math.abs(actual.widthCm - WORKED_EXAMPLE.outputs.widthCm) < 1e-6);
+  assert(Math.abs(actual.heightCm - WORKED_EXAMPLE.outputs.heightCm) < 1e-6);
+  assert(Math.abs(actual.areaCm2 - WORKED_EXAMPLE.outputs.areaCm2) < 1e-6);
+  assertEqual(actual.summaryText, WORKED_EXAMPLE.outputs.summaryText);
 }
 
 console.log('screen-size calculation.test.ts: all fixtures passed');

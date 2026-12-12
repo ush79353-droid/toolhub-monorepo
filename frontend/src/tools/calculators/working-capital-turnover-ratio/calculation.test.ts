@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateWorkingCapitalTurnoverRatioInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null, expected: number, eps = 1e-9) {
   assert.ok(actual !== null, 'expected a number');
@@ -125,6 +126,40 @@ describe('validateWorkingCapitalTurnoverRatioInput', () => {
     assert.equal(
       validateWorkingCapitalTurnoverRatioInput(createDefaultInput()).result,
       null
+    );
+  });
+});
+
+describe('WORKED_EXAMPLE', () => {
+  it('matches engine', () => {
+    const { inputs, outputs } = WORKED_EXAMPLE;
+    nearly(
+      calculateAverageBalance(
+        inputs.openingCurrentAssets,
+        inputs.closingCurrentAssets
+      ),
+      outputs.averageCurrentAssets
+    );
+    nearly(
+      calculateAverageBalance(
+        inputs.openingCurrentLiabilities,
+        inputs.closingCurrentLiabilities
+      ),
+      outputs.averageCurrentLiabilities
+    );
+    nearly(
+      calculateAverageWorkingCapitalFromAverages(
+        outputs.averageCurrentAssets,
+        outputs.averageCurrentLiabilities
+      ),
+      outputs.averageWorkingCapital
+    );
+    nearly(
+      calculateWorkingCapitalTurnover(
+        inputs.revenue,
+        outputs.averageWorkingCapital
+      ),
+      outputs.workingCapitalTurnover
     );
   });
 });

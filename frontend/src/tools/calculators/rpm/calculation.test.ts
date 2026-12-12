@@ -15,6 +15,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { validateRpmInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const approx = (actual: number, expected: number, tol = 0.05) => {
   assert.ok(
@@ -153,3 +154,60 @@ describe('RPM Calculator engine', () => {
     assert.equal(v.result, null);
   });
 });
+
+{
+  const r = validateRpmInputs({ ...WORKED_EXAMPLE.inputs }).result;
+  assert.ok(r);
+  assert.equal(r!.engineRPM, WORKED_EXAMPLE.outputs.engineRPM);
+  assert.equal(r!.drivetrainRatio, WORKED_EXAMPLE.outputs.drivetrainRatio);
+  assert.ok(Math.abs(r!.wheelRPM! - WORKED_EXAMPLE.outputs.wheelRPM) < 1e-6);
+  assert.ok(
+    Math.abs(
+      r!.tireDiameterMeters! - WORKED_EXAMPLE.outputs.tireDiameterMeters,
+    ) < 1e-6,
+  );
+  assert.equal(
+    r!.tireDiameterDisplay,
+    WORKED_EXAMPLE.outputs.tireDiameterDisplay,
+  );
+  assert.ok(
+    Math.abs(r!.vehicleSpeedMps! - WORKED_EXAMPLE.outputs.vehicleSpeedMps) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      r!.vehicleSpeedDisplay! - WORKED_EXAMPLE.outputs.vehicleSpeedDisplay,
+    ) < 1e-6,
+  );
+  assert.equal(r!.engineRPMDisplay, WORKED_EXAMPLE.outputs.engineRPMDisplay);
+  assert.equal(
+    r!.drivetrainRatioDisplay,
+    WORKED_EXAMPLE.outputs.drivetrainRatioDisplay,
+  );
+  assert.equal(r!.wheelRPMDisplay, WORKED_EXAMPLE.outputs.wheelRPMDisplay);
+  assert.equal(
+    r!.tireDiameterFormatted,
+    WORKED_EXAMPLE.outputs.tireDiameterFormatted,
+  );
+  assert.equal(
+    r!.vehicleSpeedFormatted,
+    WORKED_EXAMPLE.outputs.vehicleSpeedFormatted,
+  );
+  assert.ok(
+    Math.abs(r!.circumferenceIn! - WORKED_EXAMPLE.outputs.circumferenceIn) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(r!.circumferenceM! - WORKED_EXAMPLE.outputs.circumferenceM) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      r!.wheelRotationsPerMile! -
+        WORKED_EXAMPLE.outputs.wheelRotationsPerMile,
+    ) < 1e-6,
+  );
+  assert.equal(r!.engineRps, WORKED_EXAMPLE.outputs.engineRps);
+  assert.equal(r!.insufficient, WORKED_EXAMPLE.outputs.insufficient);
+  assert.equal(r!.inconsistent, WORKED_EXAMPLE.outputs.inconsistent);
+}

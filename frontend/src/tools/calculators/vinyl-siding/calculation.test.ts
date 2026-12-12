@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateVinylSiding } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('vinyl-siding', () => {
   it('plain 3×10 m wall, 365×25 cm panels, 10% waste', () => {
@@ -51,5 +52,17 @@ describe('vinyl-siding', () => {
     assert.ok(r.openingsAreaM2 > 0);
     assert.ok(r.netAreaM2 < r.grossAreaM2);
     assert.ok(r.pieces >= 1);
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const r = calculateVinylSiding(WORKED_EXAMPLE.inputs);
+    assert.equal(r.pieces, WORKED_EXAMPLE.outputs.pieces);
+    assert.equal(r.netAreaM2, WORKED_EXAMPLE.outputs.netAreaM2);
+    assert.equal(r.totalCost, WORKED_EXAMPLE.outputs.totalCost);
+    assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+    assert.ok(
+      Math.abs(r.areaWithWasteM2 - WORKED_EXAMPLE.outputs.areaWithWasteM2) < 1e-6,
+    );
+    assert.ok(Math.abs(r.vinylCost - WORKED_EXAMPLE.outputs.vinylCost) < 1e-6);
   });
 });

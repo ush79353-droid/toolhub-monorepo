@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createEmptyInput, DEFAULT_WORKING_DAYS } from './types';
 import { evaluateThirtyDay } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const workArgs = {
   workingDays: DEFAULT_WORKING_DAYS,
@@ -156,5 +157,52 @@ describe('thirty-day', () => {
     const { result, errors } = evaluateThirtyDay(input);
     assert.deepEqual(errors, {});
     assert.equal(result!.endDate, '2023-03-31');
+  });
+
+  it('locks WORKED_EXAMPLE to calculateThirtyDay', () => {
+    const worked = calculateThirtyDay({
+      amount: WORKED_EXAMPLE.inputs.amount,
+      unit: WORKED_EXAMPLE.inputs.unit,
+      fromDate: WORKED_EXAMPLE.inputs.fromDate,
+      toDate: WORKED_EXAMPLE.inputs.toDate,
+      includeEndDate: WORKED_EXAMPLE.inputs.includeEndDate,
+      lastEdited: WORKED_EXAMPLE.inputs.lastEdited,
+      workingDays: [...WORKED_EXAMPLE.inputs.workingDays],
+      excludeWeekends: WORKED_EXAMPLE.inputs.excludeWeekends,
+      excludeHolidays: WORKED_EXAMPLE.inputs.excludeHolidays,
+      holidays: [...WORKED_EXAMPLE.inputs.holidays],
+      customExcludedDates: [...WORKED_EXAMPLE.inputs.customExcludedDates],
+    });
+    assert.equal(worked.startDate, WORKED_EXAMPLE.outputs.startDate);
+    assert.equal(worked.endDate, WORKED_EXAMPLE.outputs.endDate);
+    assert.equal(worked.amount, WORKED_EXAMPLE.outputs.amount);
+    assert.equal(worked.unit, WORKED_EXAMPLE.outputs.unit);
+    assert.equal(worked.includeEndDate, WORKED_EXAMPLE.outputs.includeEndDate);
+    assert.equal(
+      worked.calculationMode,
+      WORKED_EXAMPLE.outputs.calculationMode
+    );
+    assert.equal(worked.resultDate, WORKED_EXAMPLE.outputs.resultDate);
+    assert.equal(worked.resultLong, WORKED_EXAMPLE.outputs.resultLong);
+    assert.equal(
+      worked.appliedDayOffset,
+      WORKED_EXAMPLE.outputs.appliedDayOffset
+    );
+    assert.equal(worked.exclusiveDays, WORKED_EXAMPLE.outputs.exclusiveDays);
+    assert.equal(worked.inclusiveDays, WORKED_EXAMPLE.outputs.inclusiveDays);
+    assert.equal(
+      worked.totalCalendarDays,
+      WORKED_EXAMPLE.outputs.totalCalendarDays
+    );
+    assert.equal(
+      worked.workingDaysCount,
+      WORKED_EXAMPLE.outputs.workingDaysCount
+    );
+    assert.equal(worked.weekendDays, WORKED_EXAMPLE.outputs.weekendDays);
+    assert.equal(worked.holidayDays, WORKED_EXAMPLE.outputs.holidayDays);
+    assert.equal(
+      worked.customExcludedDays,
+      WORKED_EXAMPLE.outputs.customExcludedDays
+    );
   });
 });

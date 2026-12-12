@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateSodiumDeficitInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -70,6 +71,27 @@ function assert(cond: unknown, msg: string): asserts cond {
     sodiumText: '125',
   });
   assert(v.errors.weightText != null, 'zero weight');
+}
+
+{
+  const r = calculateSodiumDeficit(WORKED_EXAMPLE.inputs);
+  assert(r.tbwFraction === WORKED_EXAMPLE.outputs.tbwFraction, 'we fraction');
+  assert(r.weightKg === WORKED_EXAMPLE.outputs.weightKg, 'we weightKg');
+  assert(
+    Math.abs((r.tbwL ?? NaN) - WORKED_EXAMPLE.outputs.tbwL) < 1e-6,
+    'we tbwL',
+  );
+  assert(r.sodiumMeqL === WORKED_EXAMPLE.outputs.sodiumMeqL, 'we serum');
+  assert(r.desiredMeqL === WORKED_EXAMPLE.outputs.desiredMeqL, 'we desired');
+  assert(
+    Math.abs((r.deficitMmol ?? NaN) - WORKED_EXAMPLE.outputs.deficitMmol) <
+      1e-6,
+    'we deficit',
+  );
+  assert(
+    r.formattedDeficit === WORKED_EXAMPLE.outputs.formattedDeficit,
+    'we fmt',
+  );
 }
 
 console.log('sodium-deficit calculation.test.ts: ok');

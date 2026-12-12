@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { validateProductivityInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const TOL = 1e-9;
 
@@ -151,3 +152,22 @@ describe('validateProductivityInput', () => {
     assert.equal(validateProductivityInput(createDefaultInput()).result, null);
   });
 });
+
+{
+  const revenuePerEmployee = calculateRevenuePerEmployee(
+    WORKED_EXAMPLE.inputs.revenue,
+    WORKED_EXAMPLE.inputs.employees,
+  );
+  const revenuePerWorkingHour = calculateRevenuePerWorkingHour(
+    WORKED_EXAMPLE.inputs.revenue,
+    WORKED_EXAMPLE.inputs.workingHours,
+  );
+  assert.equal(
+    revenuePerEmployee,
+    WORKED_EXAMPLE.outputs.revenuePerEmployee,
+  );
+  assert.equal(
+    revenuePerWorkingHour,
+    WORKED_EXAMPLE.outputs.revenuePerWorkingHour,
+  );
+}

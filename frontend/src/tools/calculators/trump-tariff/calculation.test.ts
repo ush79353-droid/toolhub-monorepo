@@ -16,6 +16,7 @@ import {
   createExampleInput,
   type TrumpTariffInput,
 } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(overrides: Partial<TrumpTariffInput> = {}): TrumpTariffInput {
   return {
@@ -165,5 +166,38 @@ describe('calculateTrumpTariff', () => {
     assert.ok(r);
     assert.ok(r.consumerPriceIncrease != null);
     assert.ok(r.newRetailPrice != null);
+  });
+
+  it('worked example locks SEO literals', () => {
+    const example = calculateTrumpTariff(WORKED_EXAMPLE.inputs);
+    assert.ok(example);
+    assert.equal(
+      example.totalCustomsValue,
+      WORKED_EXAMPLE.outputs.totalCustomsValue
+    );
+    assert.equal(example.baseDuty, WORKED_EXAMPLE.outputs.baseDuty);
+    assert.equal(example.additionalDuty, WORKED_EXAMPLE.outputs.additionalDuty);
+    assert.equal(example.totalTariff, WORKED_EXAMPLE.outputs.totalTariff);
+    assert.equal(
+      example.combinedTariffRate,
+      WORKED_EXAMPLE.outputs.combinedTariffRate
+    );
+    assert.equal(
+      example.tariffInclusiveValue,
+      WORKED_EXAMPLE.outputs.tariffInclusiveValue
+    );
+    assert.equal(
+      example.estimatedLandedCost,
+      WORKED_EXAMPLE.outputs.estimatedLandedCost
+    );
+    assert.equal(
+      example.landedCostPerUnit,
+      WORKED_EXAMPLE.outputs.landedCostPerUnit
+    );
+    assert.equal(
+      example.consumerPriceIncrease,
+      WORKED_EXAMPLE.outputs.consumerPriceIncrease
+    );
+    assert.equal(example.newRetailPrice, WORKED_EXAMPLE.outputs.newRetailPrice);
   });
 });

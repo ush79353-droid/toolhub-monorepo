@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateUnleveredBetaInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateEffectiveTaxRate', () => {
   it('(100k − 80k) / 100k → 0.20', () => {
@@ -138,5 +139,28 @@ describe('validateUnleveredBetaInput', () => {
       manualTaxRate: '120',
     });
     assert.equal(v.isValid, false);
+  });
+});
+
+describe('WORKED_EXAMPLE', () => {
+  it('matches validateUnleveredBetaInput', () => {
+    const v = validateUnleveredBetaInput({
+      ...createDefaultInput(),
+      taxRateMode: WORKED_EXAMPLE.inputs.taxRateMode,
+      netIncome: WORKED_EXAMPLE.inputs.netIncome,
+      preTaxIncome: WORKED_EXAMPLE.inputs.preTaxIncome,
+      totalDebt: WORKED_EXAMPLE.inputs.totalDebt,
+      shareholdersEquity: WORKED_EXAMPLE.inputs.shareholdersEquity,
+      leveredBeta: WORKED_EXAMPLE.inputs.leveredBeta,
+    });
+    assert.equal(v.isValid, true);
+    const r = v.result!;
+    assert.equal(r.leveredBeta, WORKED_EXAMPLE.outputs.leveredBeta);
+    assert.ok(
+      Math.abs(r.unleveredBeta - WORKED_EXAMPLE.outputs.unleveredBeta) < 1e-6,
+    );
+    assert.equal(r.formattedUnleveredBeta, WORKED_EXAMPLE.outputs.formattedUnleveredBeta);
+    assert.equal(r.formattedTaxRate, WORKED_EXAMPLE.outputs.formattedTaxRate);
+    assert.equal(r.formattedDebtToEquity, WORKED_EXAMPLE.outputs.formattedDebtToEquity);
   });
 });

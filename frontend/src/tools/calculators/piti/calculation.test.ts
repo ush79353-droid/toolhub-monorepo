@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validatePitiInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(actual: number | null | undefined, expected: number, eps = 1e-2) {
   assert.ok(actual != null, `expected ~${expected}, got ${actual}`);
@@ -195,3 +196,40 @@ describe('validatePitiInput', () => {
     assert.equal(v.result!.totalTermMonths, 126);
   });
 });
+
+{
+  const example = calculatePITI({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.equal(example!.totalTermMonths, WORKED_EXAMPLE.outputs.totalTermMonths);
+  assert.ok(
+    Math.abs(example!.monthlyInterestRate - WORKED_EXAMPLE.outputs.monthlyInterestRate) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example!.monthlyPrincipalAndInterest -
+        WORKED_EXAMPLE.outputs.monthlyPrincipalAndInterest,
+    ) < 1e-6,
+  );
+  assert.equal(example!.monthlyPropertyTax, WORKED_EXAMPLE.outputs.monthlyPropertyTax);
+  assert.equal(
+    example!.monthlyHomeownersInsurance,
+    WORKED_EXAMPLE.outputs.monthlyHomeownersInsurance,
+  );
+  assert.ok(
+    Math.abs(example!.monthlyPITI - WORKED_EXAMPLE.outputs.monthlyPITI) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example!.annualPITI - WORKED_EXAMPLE.outputs.annualPITI) < 1e-6,
+  );
+  assert.equal(example!.monthlyEscrow, WORKED_EXAMPLE.outputs.monthlyEscrow);
+  assert.ok(
+    Math.abs(
+      example!.totalMortgagePayments - WORKED_EXAMPLE.outputs.totalMortgagePayments,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example!.totalMortgageInterest - WORKED_EXAMPLE.outputs.totalMortgageInterest,
+    ) < 1e-6,
+  );
+}

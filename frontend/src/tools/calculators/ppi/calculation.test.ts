@@ -8,6 +8,7 @@ import { simplifyAspectRatio } from '@/tools/calculators/aspect-ratio/calculatio
 import {
   CM_PER_INCH,
   axesMatch,
+  buildPpiFromDimsResult,
   horizontalPpi,
   megapixels,
   pixelsPerCmFromPpi,
@@ -21,6 +22,7 @@ import {
   evaluatePpi,
   validatePpiInput,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function approx(actual: number, expected: number, eps = 1e-4) {
   assert.ok(
@@ -127,6 +129,21 @@ function approx(actual: number, expected: number, eps = 1e-4) {
   approx(screen.result!.screenPpi!, Math.hypot(1920, 1080) / 24, 1e-6);
   assert.ok(Number.isFinite(screen.result!.screenPpi!));
   assert.ok(!Number.isNaN(screen.result!.screenPpi!));
+}
+
+{
+  const example = buildPpiFromDimsResult({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.ppiX, WORKED_EXAMPLE.outputs.ppiX);
+  assert.equal(example.ppiY, WORKED_EXAMPLE.outputs.ppiY);
+  assert.equal(example.effectivePpi, WORKED_EXAMPLE.outputs.effectivePpi);
+  assert.equal(example.axesMatch, WORKED_EXAMPLE.outputs.axesMatch);
+  assert.equal(example.totalPixels, WORKED_EXAMPLE.outputs.totalPixels);
+  assert.equal(example.megapixels, WORKED_EXAMPLE.outputs.megapixels);
+  assert.equal(example.aspectRatioLabel, WORKED_EXAMPLE.outputs.aspectRatioLabel);
+  assert.ok(
+    Math.abs(example.pixelsPerCm! - WORKED_EXAMPLE.outputs.pixelsPerCm) < 1e-6,
+  );
+  assert.equal(example.densityBand, WORKED_EXAMPLE.outputs.densityBand);
 }
 
 console.log('ppi calculation.test.ts: ok');

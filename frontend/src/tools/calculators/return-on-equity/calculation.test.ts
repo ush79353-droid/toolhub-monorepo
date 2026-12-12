@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput, createEmptyInput } from './types';
 import { validateReturnOnEquityInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateROE', () => {
   it('35000 / 450000 → ≈ 7.777…%', () => {
@@ -105,3 +106,20 @@ describe('validateReturnOnEquityInput', () => {
     assert.ok(v.result!.warningMessage);
   });
 });
+
+{
+  const worked = calculateROE(
+    WORKED_EXAMPLE.inputs.netProfit,
+    WORKED_EXAMPLE.inputs.shareholdersEquity,
+  );
+  assert.ok(worked);
+  assert.ok(
+    Math.abs(worked.roePercentage - WORKED_EXAMPLE.outputs.roePercentage) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      worked.returnPerEquityUnit - WORKED_EXAMPLE.outputs.returnPerEquityUnit,
+    ) < 1e-6,
+  );
+  assert.equal(worked.hasNegativeEquity, WORKED_EXAMPLE.outputs.hasNegativeEquity);
+}

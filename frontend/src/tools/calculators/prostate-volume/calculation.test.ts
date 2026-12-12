@@ -5,10 +5,12 @@ import {
   ELLIPSOID_K,
   bulletVolumeMl,
   ellipsoidVolumeMl,
+  formatVolume,
   psaDensity,
 } from './calculation';
 import { createEmptyInput } from './types';
 import { validateProstateVolumeInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('prostate-volume', () => {
   it('4×3×5 cm ellipsoid → ≈31.42 mL', () => {
@@ -47,5 +49,15 @@ describe('prostate-volume', () => {
 
   it('PSA density = PSA / volume', () => {
     assert.equal(psaDensity(4, 40), 0.1);
+  });
+
+  it('WORKED_EXAMPLE lock', () => {
+    const ml = ellipsoidVolumeMl(
+      WORKED_EXAMPLE.inputs.lengthCm,
+      WORKED_EXAMPLE.inputs.heightCm,
+      WORKED_EXAMPLE.inputs.widthCm,
+    );
+    assert.ok(Math.abs(ml - WORKED_EXAMPLE.outputs.volumeMl) < 1e-6);
+    assert.equal(formatVolume(ml, 'ml'), WORKED_EXAMPLE.outputs.formatted);
   });
 });

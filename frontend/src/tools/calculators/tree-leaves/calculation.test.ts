@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateTreeLeaves } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateTreeLeaves', () => {
   it('equal plate and canopy diameters → leaves = LAI · plate leaves', () => {
@@ -43,3 +44,13 @@ describe('calculateTreeLeaves', () => {
     );
   });
 });
+
+{
+  const worked = calculateTreeLeaves({
+    ...createDefaultInput(),
+    ...WORKED_EXAMPLE.inputs,
+  });
+  assert.equal(worked.lai, WORKED_EXAMPLE.outputs.lai);
+  assert.equal(worked.leavesOnTree, WORKED_EXAMPLE.outputs.leavesOnTree);
+  assert.equal(worked.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}

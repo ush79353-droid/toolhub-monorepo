@@ -8,6 +8,7 @@ import {
   yearsToDecades,
 } from './calculation';
 import { parseYearsDecadesInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(yearsToDecades(10), 1);
 assert.equal(yearsToDecades(20), 2);
@@ -71,5 +72,16 @@ assert.equal(parseYearsDecadesInput('0').value?.digits, '0');
 }
 
 assert.throws(() => convertString('abc', 'years', 'decades'));
+
+{
+  assert.equal(
+    convertString(
+      WORKED_EXAMPLE.inputs.value,
+      WORKED_EXAMPLE.inputs.from,
+      WORKED_EXAMPLE.inputs.to,
+    ),
+    WORKED_EXAMPLE.outputs.decades,
+  );
+}
 
 console.log('years-to-decades calculation.test.ts: ok');

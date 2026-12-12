@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { validateTeslaChargingInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const approx = (actual: number, expected: number, tol = 0.02) => {
   assert.ok(
@@ -94,3 +95,13 @@ describe('Tesla Charging Cost Calculator engine', () => {
     assert.ok(v.errors.targetBatteryPercent);
   });
 });
+
+{
+  const cost = calculateFullChargeCost(
+    WORKED_EXAMPLE.inputs.batteryKWh,
+    WORKED_EXAMPLE.inputs.pricePerKWh,
+  );
+  assert.equal(cost, WORKED_EXAMPLE.outputs.fullChargeCost);
+}
+
+console.log('tesla-charging-cost/calculation.test.ts: ok');

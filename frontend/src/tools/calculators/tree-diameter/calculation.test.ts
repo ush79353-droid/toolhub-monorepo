@@ -5,6 +5,7 @@ import {
   diameterUnderBarkFromCircumference,
 } from './calculation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('calculateTreeDiameter', () => {
   it('default circumference 3 cm → diameter ≈ 0.9549', () => {
@@ -37,3 +38,23 @@ describe('calculateTreeDiameter', () => {
     assert.equal(diameterUnderBarkFromCircumference(0, 1), 0);
   });
 });
+
+{
+  const r = calculateTreeDiameter({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(Math.abs(r.diameterCm - WORKED_EXAMPLE.outputs.diameterCm) < 1e-6);
+  assert.equal(
+    r.diameterUnderBarkCm,
+    WORKED_EXAMPLE.outputs.diameterUnderBarkCm,
+  );
+  assert.ok(
+    Math.abs(r.multiDiameterCm - WORKED_EXAMPLE.outputs.multiDiameterCm) <
+      1e-6,
+  );
+  assert.equal(
+    r.multiDiameterUnderBarkCm,
+    WORKED_EXAMPLE.outputs.multiDiameterUnderBarkCm,
+  );
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}
+
+console.log('tree-diameter calculation.test.ts: ok');

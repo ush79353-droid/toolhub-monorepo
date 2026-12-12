@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { evaluateTile } from './validation';
 import { createBlankInput, createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function nearly(a: number, b: number, eps = 1e-9) {
   assert.ok(Math.abs(a - b) <= eps, `${a} ≈ ${b}`);
@@ -186,6 +187,17 @@ function nearly(a: number, b: number, eps = 1e-9) {
   });
   assert.equal(e.result, null);
   assert.ok(e.errors.form);
+}
+
+{
+  const r = calculateTileRequirements({ ...WORKED_EXAMPLE.inputs });
+  nearly(r.surfaceAreaM2, WORKED_EXAMPLE.outputs.surfaceAreaM2);
+  nearly(r.effectiveLengthMm, WORKED_EXAMPLE.outputs.effectiveLengthMm);
+  nearly(r.effectiveWidthMm, WORKED_EXAMPLE.outputs.effectiveWidthMm);
+  nearly(r.effectiveAreaM2, WORKED_EXAMPLE.outputs.effectiveAreaM2);
+  assert.equal(r.baseTiles, WORKED_EXAMPLE.outputs.baseTiles);
+  assert.equal(r.finalTiles, WORKED_EXAMPLE.outputs.finalTiles);
+  assert.equal(r.summaryText, WORKED_EXAMPLE.outputs.summaryText);
 }
 
 console.log('tile calculation.test.ts: ok');

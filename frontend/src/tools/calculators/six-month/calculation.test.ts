@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createEmptyInput, DEFAULT_WORKING_DAYS } from './types';
 import { evaluateSixMonth, resolveMode } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const workArgs = {
   workingDays: DEFAULT_WORKING_DAYS,
@@ -135,5 +136,43 @@ describe('six-month', () => {
     });
     assert.equal(result, null);
     assert.ok(errors.amount);
+  });
+
+  it('locks WORKED_EXAMPLE', () => {
+    const example = calculateSixMonth({
+      amount: WORKED_EXAMPLE.inputs.amount,
+      unit: WORKED_EXAMPLE.inputs.unit,
+      fromDate: WORKED_EXAMPLE.inputs.fromDate,
+      toDate: WORKED_EXAMPLE.inputs.toDate,
+      includeEndDate: WORKED_EXAMPLE.inputs.includeEndDate,
+      mode: WORKED_EXAMPLE.inputs.mode,
+      workingDays: DEFAULT_WORKING_DAYS,
+      excludeWeekends: WORKED_EXAMPLE.inputs.excludeWeekends,
+      excludeHolidays: WORKED_EXAMPLE.inputs.excludeHolidays,
+      holidays: [],
+      customExcludedDates: [],
+    });
+    assert.equal(example.startDate, WORKED_EXAMPLE.outputs.startDate);
+    assert.equal(example.endDate, WORKED_EXAMPLE.outputs.endDate);
+    assert.equal(example.resultDate, WORKED_EXAMPLE.outputs.resultDate);
+    assert.equal(example.resultLong, WORKED_EXAMPLE.outputs.resultLong);
+    assert.equal(example.resultHeadline, WORKED_EXAMPLE.outputs.resultHeadline);
+    assert.equal(example.calculationMode, WORKED_EXAMPLE.outputs.calculationMode);
+    assert.equal(example.calendarMonths, WORKED_EXAMPLE.outputs.calendarMonths);
+    assert.equal(example.remainingDays, WORKED_EXAMPLE.outputs.remainingDays);
+    assert.equal(example.totalCalendarDays, WORKED_EXAMPLE.outputs.totalCalendarDays);
+    assert.equal(example.exclusiveDays, WORKED_EXAMPLE.outputs.exclusiveDays);
+    assert.equal(example.inclusiveDays, WORKED_EXAMPLE.outputs.inclusiveDays);
+    assert.equal(example.workingDaysCount, WORKED_EXAMPLE.outputs.workingDaysCount);
+    assert.equal(example.weekendDays, WORKED_EXAMPLE.outputs.weekendDays);
+    assert.equal(example.holidayDays, WORKED_EXAMPLE.outputs.holidayDays);
+    assert.equal(
+      example.customExcludedDays,
+      WORKED_EXAMPLE.outputs.customExcludedDays,
+    );
+    assert.equal(
+      example.matchesSelectedDuration,
+      WORKED_EXAMPLE.outputs.matchesSelectedDuration,
+    );
   });
 });

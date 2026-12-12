@@ -6,11 +6,13 @@ import {
   PASCALS_PER_PSI,
   PSI_PER_INH2O,
   calculatePsiToInchesOfWater,
+  formatPressure,
   inH2OToPsi,
   psiToInH2O,
   shareResultText,
 } from './calculation';
 import { validatePsiToInchesOfWater } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -78,5 +80,19 @@ assert.ok(
 assert.ok(
   !validatePsiToInchesOfWater({ source: 'inH2O', psi: null, inH2O: null }).isValid,
 );
+
+{
+  const example = calculatePsiToInchesOfWater({
+    source: WORKED_EXAMPLE.inputs.source,
+    psi: WORKED_EXAMPLE.inputs.psi,
+    inH2O: WORKED_EXAMPLE.inputs.inH2O,
+  });
+  assert.equal(example.psi, WORKED_EXAMPLE.outputs.psi);
+  assert.ok(Math.abs(example.inH2O - WORKED_EXAMPLE.outputs.inH2O) < 1e-6);
+  assert.equal(
+    formatPressure(example.inH2O),
+    WORKED_EXAMPLE.outputs.formattedInH2O,
+  );
+}
 
 console.log('psi-to-inches-of-water calculation.test.ts: ok');

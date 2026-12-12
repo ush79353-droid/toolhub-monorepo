@@ -15,6 +15,7 @@ import {
 } from './calculation';
 import { createDefaultInput, getSaltTypeOption } from './types';
 import { validateSodiumInSaltInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -138,5 +139,34 @@ assert(
   teaspoonsFromSaltGrams(6, 'iodized_table_fine') === 1,
   '6 g table = 1 tsp',
 );
+
+{
+  const weInput = createDefaultInput();
+  weInput.source = WORKED_EXAMPLE.inputs.source;
+  weInput.saltAmountText = WORKED_EXAMPLE.inputs.saltAmountText;
+  weInput.saltUnit = WORKED_EXAMPLE.inputs.saltUnit;
+  weInput.saltType = WORKED_EXAMPLE.inputs.saltType;
+  const we = calculateSodiumInSalt(weInput);
+  assert(
+    we.saltGrams != null &&
+      Math.abs(we.saltGrams - WORKED_EXAMPLE.outputs.saltGrams) < 1e-6,
+    'we saltGrams',
+  );
+  assert(
+    we.saltTeaspoons != null &&
+      Math.abs(we.saltTeaspoons - WORKED_EXAMPLE.outputs.saltTeaspoons) < 1e-6,
+    'we saltTeaspoons',
+  );
+  assert(
+    we.sodiumMg != null &&
+      Math.abs(we.sodiumMg - WORKED_EXAMPLE.outputs.sodiumMg) < 1e-6,
+    'we sodiumMg',
+  );
+  assert(
+    we.pureNaClGrams != null &&
+      Math.abs(we.pureNaClGrams - WORKED_EXAMPLE.outputs.pureNaClGrams) < 1e-6,
+    'we pureNaClGrams',
+  );
+}
 
 console.log('All sodium-in-salt calculation tests passed.');

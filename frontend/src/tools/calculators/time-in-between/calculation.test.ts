@@ -20,6 +20,7 @@ import {
   resetClock,
   resetElapsed,
 } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // TEST 1
 {
@@ -194,6 +195,20 @@ import {
     endSeconds: '0',
   });
   assert.equal(bad.result, null);
+}
+
+{
+  const worked = calculateElapsedDuration(
+    WORKED_EXAMPLE.inputs.start,
+    WORKED_EXAMPLE.inputs.end,
+  );
+  assert.equal(worked.totalSeconds, WORKED_EXAMPLE.outputs.totalSeconds);
+  assert.equal(worked.hours, WORKED_EXAMPLE.outputs.hours);
+  assert.equal(worked.minutes, WORKED_EXAMPLE.outputs.minutes);
+  assert.equal(worked.seconds, WORKED_EXAMPLE.outputs.seconds);
+  assert.equal(worked.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);
+  assert.equal(worked.formatted, WORKED_EXAMPLE.outputs.formatted);
+  assert.equal(worked.copyText, WORKED_EXAMPLE.outputs.copyText);
 }
 
 console.log('time-in-between calculation.test.ts: ok');

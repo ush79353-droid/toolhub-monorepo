@@ -10,6 +10,7 @@ import {
 } from './calculation';
 import { createEmptyInput, DAYS_PER_MONTH, DAYS_PER_YEAR } from './types';
 import { evaluateTikTokTimeAlternatives } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('tiktok-time-alternatives', () => {
   it('3×25 min daily → 75 min/day', () => {
@@ -98,3 +99,54 @@ describe('tiktok-time-alternatives', () => {
     assert.equal(calculateAlternativeVideos(60, 20), 3);
   });
 });
+
+{
+  const r = calculateTikTokTimeAlternatives({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(r.dailyMinutes, WORKED_EXAMPLE.outputs.dailyMinutes);
+  assert.equal(r.weeklyMinutes, WORKED_EXAMPLE.outputs.weeklyMinutes);
+  assert.ok(
+    Math.abs(r.monthlyMinutes - WORKED_EXAMPLE.outputs.monthlyMinutes) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(r.yearlyMinutes - WORKED_EXAMPLE.outputs.yearlyMinutes) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(r.yearlyHours - WORKED_EXAMPLE.outputs.yearlyHours) < 1e-6,
+  );
+  assert.equal(r.dailyLabel, WORKED_EXAMPLE.outputs.dailyLabel);
+  assert.equal(r.weeklyLabel, WORKED_EXAMPLE.outputs.weeklyLabel);
+  assert.equal(r.monthlyLabel, WORKED_EXAMPLE.outputs.monthlyLabel);
+  assert.equal(r.yearlyLabel, WORKED_EXAMPLE.outputs.yearlyLabel);
+  assert.equal(
+    r.languageBenchmarkHours,
+    WORKED_EXAMPLE.outputs.languageBenchmarkHours,
+  );
+  assert.ok(
+    Math.abs(
+      r.languageStudyHoursYear - WORKED_EXAMPLE.outputs.languageStudyHoursYear,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      r.languageProgressPercent - WORKED_EXAMPLE.outputs.languageProgressPercent,
+    ) < 1e-6,
+  );
+  assert.equal(r.caloriesDaily, WORKED_EXAMPLE.outputs.caloriesDaily);
+  assert.equal(r.caloriesYearly, WORKED_EXAMPLE.outputs.caloriesYearly);
+  assert.ok(
+    Math.abs(r.illustrativeKgYear - WORKED_EXAMPLE.outputs.illustrativeKgYear) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(r.videosDaily - WORKED_EXAMPLE.outputs.videosDaily) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(r.podcastsDaily - WORKED_EXAMPLE.outputs.podcastsDaily) < 1e-6,
+  );
+  assert.equal(r.readingPagesDaily, WORKED_EXAMPLE.outputs.readingPagesDaily);
+  assert.ok(
+    Math.abs(r.booksPerYear - WORKED_EXAMPLE.outputs.booksPerYear) < 1e-6,
+  );
+}
+
+console.log('tiktok-time-alternatives calculation.test.ts: ok');

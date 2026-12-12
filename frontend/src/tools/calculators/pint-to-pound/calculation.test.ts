@@ -18,6 +18,7 @@ import {
   type PintToPoundInput,
 } from './types';
 import { validatePintToPound } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, eps = 1e-8): void {
   assert.ok(
@@ -177,6 +178,18 @@ function base(overrides: Partial<PintToPoundInput> = {}): PintToPoundInput {
   assertClose(def.mass, ML_PER_US_LIQUID_PINT / GRAMS_PER_POUND, 1e-8);
   assert.equal(def.otherVolumeUnits.length > 0, true);
   assert.equal(def.otherMassUnits.length > 0, true);
+}
+
+{
+  const example = calculatePintToPound(WORKED_EXAMPLE.inputs);
+  assert.equal(example.ingredientName, WORKED_EXAMPLE.outputs.ingredientName);
+  assert.equal(example.massUnit, WORKED_EXAMPLE.outputs.massUnit);
+  assert.equal(example.volumeUnit, WORKED_EXAMPLE.outputs.volumeUnit);
+  assertClose(example.mass, WORKED_EXAMPLE.outputs.mass, 1e-6);
+  assertClose(example.volume, WORKED_EXAMPLE.outputs.volume, 1e-6);
+  assertClose(example.massG, WORKED_EXAMPLE.outputs.massG, 1e-6);
+  assertClose(example.volumeMl, WORKED_EXAMPLE.outputs.volumeMl, 1e-6);
+  assertClose(example.densityGPerMl, WORKED_EXAMPLE.outputs.densityGPerMl, 1e-6);
 }
 
 console.log('pint-to-pound calculation.test.ts: ok');

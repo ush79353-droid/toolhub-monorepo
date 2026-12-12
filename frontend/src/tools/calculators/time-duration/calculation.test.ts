@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateTimeDuration } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('time-duration-calculator', () => {
   it('elapsed screenshot fixture 09:15:20 → 17:45:50 = 08:30:30', () => {
@@ -165,3 +166,18 @@ describe('time-duration-calculator', () => {
     assert.ok(ev.errors.cStartH);
   });
 });
+
+const worked = calculateElapsedDuration(
+  WORKED_EXAMPLE.inputs.start,
+  WORKED_EXAMPLE.inputs.end
+);
+assert.equal(worked.totalSeconds, WORKED_EXAMPLE.outputs.totalSeconds);
+assert.equal(worked.absSeconds, WORKED_EXAMPLE.outputs.absSeconds);
+assert.equal(worked.hours, WORKED_EXAMPLE.outputs.hours);
+assert.equal(worked.minutes, WORKED_EXAMPLE.outputs.minutes);
+assert.equal(worked.seconds, WORKED_EXAMPLE.outputs.seconds);
+assert.equal(worked.days, WORKED_EXAMPLE.outputs.days);
+assert.equal(worked.isNegative, WORKED_EXAMPLE.outputs.isNegative);
+assert.equal(worked.formatted, WORKED_EXAMPLE.outputs.formatted);
+assert.equal(worked.readable, WORKED_EXAMPLE.outputs.readable);
+assert.equal(worked.primaryLabel, WORKED_EXAMPLE.outputs.primaryLabel);

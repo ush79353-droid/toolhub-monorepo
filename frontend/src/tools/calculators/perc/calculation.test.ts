@@ -17,6 +17,7 @@ import {
   createScreenshotExampleInput,
 } from './types';
 import { validatePercInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -89,5 +90,27 @@ assert(
 }
 
 assert(validatePercInput(createScreenshotExampleInput()).result.formattedPositiveCount === '0', 'fmt 0');
+
+{
+  const r = calculatePerc({
+    lowPretestProbabilityConfirmed:
+      WORKED_EXAMPLE.inputs.lowPretestProbabilityConfirmed,
+    allCriteriaAssessed: WORKED_EXAMPLE.inputs.allCriteriaAssessed,
+    criteria: { ...WORKED_EXAMPLE.inputs.criteria },
+  });
+  assert(r.positiveCount === WORKED_EXAMPLE.outputs.positiveCount, 'we count');
+  assert(
+    r.formattedPositiveCount === WORKED_EXAMPLE.outputs.formattedPositiveCount,
+    'we fmt',
+  );
+  assert(
+    r.interpretationKind === WORKED_EXAMPLE.outputs.interpretationKind,
+    'we kind',
+  );
+  assert(
+    r.interpretation === WORKED_EXAMPLE.outputs.interpretation,
+    'we interpretation',
+  );
+}
 
 console.log('perc calculation.test.ts: ok');

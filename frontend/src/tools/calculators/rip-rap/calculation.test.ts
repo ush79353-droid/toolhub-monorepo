@@ -5,6 +5,7 @@ import {
   calculateRipRapVolume,
   calculateVelocityFromD50,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('rip-rap', () => {
   it('matches Omni Isbash sample D50 ≈ 9.442 cm', () => {
@@ -45,3 +46,13 @@ describe('rip-rap', () => {
     assert.equal(r.weightKg, 3696);
   });
 });
+
+{
+  const actual = calculateD50M({
+    velocityMs: WORKED_EXAMPLE.inputs.velocityMs,
+    g: WORKED_EXAMPLE.inputs.g,
+    c: WORKED_EXAMPLE.inputs.c,
+    specificGravity: WORKED_EXAMPLE.inputs.specificGravity,
+  });
+  assert.ok(Math.abs(actual - WORKED_EXAMPLE.outputs.d50M) < 1e-6);
+}

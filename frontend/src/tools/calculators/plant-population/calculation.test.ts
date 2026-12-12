@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculatePlantPopulation, M2_PER_ACRE } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('plant population', () => {
   it('100m × 100m, 50cm × 75cm, 0 walkway, 1/stand', () => {
@@ -32,3 +33,14 @@ describe('plant population', () => {
     );
   });
 });
+
+{
+  const example = calculatePlantPopulation({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.fieldAreaM2, WORKED_EXAMPLE.outputs.fieldAreaM2);
+  assert.equal(example.fieldAreaHa, WORKED_EXAMPLE.outputs.fieldAreaHa);
+  assert.equal(example.plantPopulation, WORKED_EXAMPLE.outputs.plantPopulation);
+  assert.equal(
+    example.plantPopulationPerAcre,
+    WORKED_EXAMPLE.outputs.plantPopulationPerAcre,
+  );
+}

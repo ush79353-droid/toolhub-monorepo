@@ -7,6 +7,7 @@ import {
   shareResultText,
 } from './calculation';
 import { parseOptionalNumber, validateSecondsToDays } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 8): void {
   const eps = 10 ** -digits;
@@ -59,5 +60,12 @@ assert.ok(validateSecondsToDays({ source: 'seconds', value: 0 }).isValid);
 assert.ok(validateSecondsToDays({ source: 'seconds', value: -86_400 }).isValid);
 assert.ok(!validateSecondsToDays({ source: 'days', value: Number.NaN }).isValid);
 assert.ok(!validateSecondsToDays({ source: 'seconds', value: null }).isValid);
+
+{
+  const actual = calculateSecondsToDays(WORKED_EXAMPLE.inputs);
+  assert.equal(actual.seconds, WORKED_EXAMPLE.outputs.seconds);
+  assert.equal(actual.days, WORKED_EXAMPLE.outputs.days);
+  assert.equal(actual.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('seconds-to-days calculation.test.ts: ok');

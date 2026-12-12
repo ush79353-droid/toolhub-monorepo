@@ -9,6 +9,7 @@ import {
   EXAMPLE_NEW_BED,
   EXAMPLE_NEW_DRESS,
 } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Basic: Discount = Price × Rate / 100; After = Price − Amount; Save = Amount
 {
@@ -185,6 +186,13 @@ import {
   assert.equal(mixed.result.priceAfter, 252_000);
   assert.equal(mixed.result.priceAfterCurrency, 'PKR');
   assert.equal(mixed.result.youSaveCurrency, 'PKR');
+}
+
+{
+  const example = calculatePercentageDiscount(WORKED_EXAMPLE.inputs);
+  assert.ok(example);
+  assert.equal(example.discountAmount, WORKED_EXAMPLE.outputs.discountAmount);
+  assert.equal(example.priceAfter, WORKED_EXAMPLE.outputs.priceAfter);
 }
 
 console.log('percentage-discount calculation.test.ts: ok');

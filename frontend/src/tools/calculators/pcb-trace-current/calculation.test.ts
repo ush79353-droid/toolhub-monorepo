@@ -16,6 +16,7 @@ import {
 import { createBlankInput, createEmptyInput } from './types';
 import { dimToMillimeters, millimetersToMils } from './units';
 import { evaluatePcbTraceCurrent } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('pcb trace current', () => {
   it('TEST 1/2 — internal vs external (same geometry)', () => {
@@ -133,3 +134,18 @@ describe('pcb trace current', () => {
     assert.equal(dimToMillimeters(1000, 'um'), 1);
   });
 });
+
+{
+  const example = convertPcbTraceCurrent(WORKED_EXAMPLE.inputs);
+  assert.ok(!('error' in example));
+  assert.ok(Math.abs(example.maxCurrentA - WORKED_EXAMPLE.outputs.maxCurrentA) < 1e-6);
+  assert.ok(Math.abs(example.areaMm2 - WORKED_EXAMPLE.outputs.areaMm2) < 1e-6);
+  assert.ok(Math.abs(example.areaMil2 - WORKED_EXAMPLE.outputs.areaMil2) < 1e-6);
+  assert.equal(example.operatingTempC, WORKED_EXAMPLE.outputs.operatingTempC);
+  assert.ok(
+    Math.abs(example.currentDensityAPerMm2 - WORKED_EXAMPLE.outputs.currentDensityAPerMm2) < 1e-6,
+  );
+  assert.equal(example.k, WORKED_EXAMPLE.outputs.k);
+}
+
+console.log('pcb-trace-current/calculation.test.ts: ok');

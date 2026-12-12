@@ -14,6 +14,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { evaluatePercentageIncrease } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 assert.equal(calculatePercentageIncrease(100, 150), 50);
 assert.equal(calculatePercentageIncrease(100, 120), 20);
@@ -64,6 +65,23 @@ assert.equal(calculatePercentageChange(100, 80), -20);
   const e = evaluatePercentageIncrease(input);
   assert.equal(e.result, null);
   assert.ok(e.errors.a);
+}
+
+{
+  const example = calculatePercentageIncrease(
+    WORKED_EXAMPLE.inputs.initial,
+    WORKED_EXAMPLE.inputs.final,
+  );
+  assert.equal(example, WORKED_EXAMPLE.outputs.percentageIncrease);
+  const built = buildPercentageIncreaseResult({
+    mode: 'increase',
+    a: WORKED_EXAMPLE.inputs.initial,
+    b: WORKED_EXAMPLE.inputs.final,
+    precision: 2,
+  });
+  assert.ok(built);
+  assert.equal(built!.absoluteIncrease, WORKED_EXAMPLE.outputs.absoluteIncrease);
+  assert.equal(built!.formattedPrimary, WORKED_EXAMPLE.outputs.formattedPrimary);
 }
 
 console.log('percentage-increase calculation.test.ts: all assertions passed');

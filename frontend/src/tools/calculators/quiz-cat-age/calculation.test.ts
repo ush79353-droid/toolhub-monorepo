@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { QUIZ_QUESTIONS } from './questions';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('quiz-cat-age', () => {
   it('incomplete quiz has null score', () => {
@@ -28,3 +29,11 @@ describe('quiz-cat-age', () => {
     assert.equal(q2?.correctAnswer, 'B');
   });
 });
+
+{
+  const example = calculateQuizResult({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.complete, WORKED_EXAMPLE.outputs.complete);
+  assert.equal(example.score, WORKED_EXAMPLE.outputs.score);
+  assert.equal(example.maxScore, WORKED_EXAMPLE.outputs.maxScore);
+  assert.equal(example.formattedScore, WORKED_EXAMPLE.outputs.formattedScore);
+}

@@ -5,6 +5,7 @@ import {
 } from './calculation';
 import { validatePrivateSavingsInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Basic identity: Sp = Y − T − C
 {
@@ -164,6 +165,15 @@ import { createDefaultInput } from './types';
   });
   assert.equal(base.result?.privateSavings, withFlag.result?.privateSavings);
   assert.equal(base.result?.privateSavings, 5);
+}
+
+{
+  const example = calculatePrivateSavings({
+    totalIncome: WORKED_EXAMPLE.inputs.totalIncome,
+    taxes: WORKED_EXAMPLE.inputs.taxes,
+    consumption: WORKED_EXAMPLE.inputs.consumption,
+  });
+  assert.equal(example, WORKED_EXAMPLE.outputs.privateSavings);
 }
 
 console.log('private-savings calculation.test.ts: ok');

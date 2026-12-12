@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculatePond } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('pond', () => {
   it('rectangle 4×3×0.6 m with 0.5 m overlap', () => {
@@ -39,6 +40,17 @@ describe('pond', () => {
         depthM: 1,
         overlapM: -0.1,
       }),
+    );
+  });
+
+  it('worked example matches engine', () => {
+    const example = calculatePond(WORKED_EXAMPLE.inputs);
+    assert.equal(example.pondAreaM2, WORKED_EXAMPLE.outputs.pondAreaM2);
+    assert.equal(example.volumeL, WORKED_EXAMPLE.outputs.volumeL);
+    assert.equal(example.linerLengthM, WORKED_EXAMPLE.outputs.linerLengthM);
+    assert.equal(example.linerWidthM, WORKED_EXAMPLE.outputs.linerWidthM);
+    assert.ok(
+      Math.abs(example.linerAreaM2 - WORKED_EXAMPLE.outputs.linerAreaM2) < 1e-6,
     );
   });
 });

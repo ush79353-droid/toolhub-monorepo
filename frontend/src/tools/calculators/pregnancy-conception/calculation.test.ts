@@ -7,6 +7,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validatePregnancyConceptionInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): void {
   if (!cond) throw new Error(msg);
@@ -62,6 +63,30 @@ assert(CONCEPTION_TO_DUE_DAYS === 266, '266');
     dueDate: '',
   });
   assert(!v.isValid && v.errors.dueDate, 'blank due');
+}
+
+{
+  const example = calculatePregnancyConception({
+    ...createDefaultInput(),
+    ...WORKED_EXAMPLE.inputs,
+  })!;
+  assert(example.dueDateIso === WORKED_EXAMPLE.outputs.dueDateIso, 'we due');
+  assert(
+    example.conceptionIso === WORKED_EXAMPLE.outputs.conceptionIso,
+    'we conc',
+  );
+  assert(
+    example.intercourseFromIso === WORKED_EXAMPLE.outputs.intercourseFromIso,
+    'we from',
+  );
+  assert(
+    example.intercourseToIso === WORKED_EXAMPLE.outputs.intercourseToIso,
+    'we to',
+  );
+  assert(
+    example.formattedConception === WORKED_EXAMPLE.outputs.formattedConception,
+    'we formatted',
+  );
 }
 
 console.log('pregnancy-conception calculation.test.ts: ok');

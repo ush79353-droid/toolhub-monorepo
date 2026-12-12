@@ -14,6 +14,7 @@ import {
 } from './calculation';
 import { createEmptyInput } from './types';
 import { evaluateTrickOrTreat } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   assert.equal(calculateCandyRequirement(100, 2), 200);
@@ -82,6 +83,27 @@ import { evaluateTrickOrTreat } from './validation';
     visitors: '-1',
   });
   assert.ok(bad.errors.visitors);
+}
+
+{
+  const need = generateNeedResult({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(need.basePieces, WORKED_EXAMPLE.outputs.basePieces);
+  assert.equal(need.reservePieces, WORKED_EXAMPLE.outputs.reservePieces);
+  assert.equal(need.finalPieces, WORKED_EXAMPLE.outputs.finalPieces);
+  assert.equal(need.requiredPacks, WORKED_EXAMPLE.outputs.requiredPacks);
+  assert.equal(need.purchasedPieces, WORKED_EXAMPLE.outputs.purchasedPieces);
+  assert.equal(need.remainingPieces, WORKED_EXAMPLE.outputs.remainingPieces);
+  assert.equal(need.totalPurchaseCost, WORKED_EXAMPLE.outputs.totalPurchaseCost);
+  assert.ok(
+    Math.abs(need.costPerVisitor! - WORKED_EXAMPLE.outputs.costPerVisitor) <
+      1e-6,
+  );
+  const r = generateTrickOrTreatResult({
+    mode: 'need',
+    need,
+    container: null,
+  });
+  assert.equal(r.summaryText, WORKED_EXAMPLE.outputs.summaryText);
 }
 
 console.log('trick-or-treat calculation.test.ts: ok');

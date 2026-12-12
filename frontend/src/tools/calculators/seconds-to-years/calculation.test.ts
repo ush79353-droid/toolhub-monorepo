@@ -12,6 +12,7 @@ import {
   yearsToSeconds,
 } from './calculation';
 import { parseOptionalNumber, validateSecondsToYears } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 8): void {
   const eps = 10 ** -digits;
@@ -112,5 +113,21 @@ assert.ok(
     hmsSeconds: null,
   }).isValid,
 );
+
+{
+  const actual = calculateSecondsToYears(WORKED_EXAMPLE.inputs);
+  assert.equal(actual.seconds, WORKED_EXAMPLE.outputs.seconds);
+  assert.equal(actual.years, WORKED_EXAMPLE.outputs.years);
+  assert.ok(Math.abs(actual.months - WORKED_EXAMPLE.outputs.months) < 1e-6);
+  assert.ok(Math.abs(actual.weeks - WORKED_EXAMPLE.outputs.weeks) < 1e-6);
+  assert.ok(Math.abs(actual.days - WORKED_EXAMPLE.outputs.days) < 1e-6);
+  assert.ok(Math.abs(actual.hours - WORKED_EXAMPLE.outputs.hours) < 1e-6);
+  assert.ok(Math.abs(actual.minutes - WORKED_EXAMPLE.outputs.minutes) < 1e-6);
+  assert.equal(actual.combined.hours, WORKED_EXAMPLE.outputs.combined.hours);
+  assert.equal(actual.combined.minutes, WORKED_EXAMPLE.outputs.combined.minutes);
+  assert.equal(actual.combined.seconds, WORKED_EXAMPLE.outputs.combined.seconds);
+  assert.equal(actual.combined.label, WORKED_EXAMPLE.outputs.combined.label);
+  assert.equal(actual.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('seconds-to-years calculation.test.ts: ok');

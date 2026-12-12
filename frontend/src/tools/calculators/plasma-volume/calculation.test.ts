@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validatePlasmaVolumeInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -51,6 +52,28 @@ function assert(cond: unknown, msg: string): asserts cond {
 {
   const v = validatePlasmaVolumeInput(createDefaultInput());
   assert(v.result != null && v.result.femaleWeightOnlyMl == null, 'blank');
+}
+
+{
+  const example = calculatePlasmaVolume({
+    ...createDefaultInput(),
+    weightText: WORKED_EXAMPLE.inputs.weightText,
+    weightUnit: WORKED_EXAMPLE.inputs.weightUnit,
+    hematocritText: WORKED_EXAMPLE.inputs.hematocritText,
+    volumeUnit: WORKED_EXAMPLE.inputs.volumeUnit,
+  });
+  assert(example.femaleWeightOnlyMl != null, 'worked F');
+  assert(example.maleWeightOnlyMl != null, 'worked M');
+  assert(
+    Math.abs(example.femaleWeightOnlyMl - WORKED_EXAMPLE.outputs.femaleWeightOnlyMl) < 1e-6,
+    'worked F ml',
+  );
+  assert(
+    Math.abs(example.maleWeightOnlyMl - WORKED_EXAMPLE.outputs.maleWeightOnlyMl) < 1e-6,
+    'worked M ml',
+  );
+  assert(example.formattedFemale === WORKED_EXAMPLE.outputs.formattedFemale, 'worked F fmt');
+  assert(example.formattedMale === WORKED_EXAMPLE.outputs.formattedMale, 'worked M fmt');
 }
 
 console.log('plasma-volume calculation.test.ts: ok');

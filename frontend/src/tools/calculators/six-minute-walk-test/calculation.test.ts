@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {
+  calculateSixMinuteWalkTest,
   convertHeight,
   convertWeight,
   percentOfExpected,
@@ -7,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateSixMinuteWalkTestInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const maleArgs = {
   sex: 'male' as const,
@@ -102,5 +104,40 @@ const femaleSwitch = validateSixMinuteWalkTestInput({
 });
 assert.equal(femaleSwitch.isValid, true);
 assert.equal(femaleSwitch.result?.percentOfExpected, 0);
+
+{
+  const example = calculateSixMinuteWalkTest(
+    {
+      sex: WORKED_EXAMPLE.inputs.sex,
+      ageYears: String(WORKED_EXAMPLE.inputs.ageYears),
+      heightValue: String(WORKED_EXAMPLE.inputs.heightCm),
+      heightUnit: 'cm',
+      weightValue: String(WORKED_EXAMPLE.inputs.weightKg),
+      weightUnit: 'kg',
+      predictedUnit: WORKED_EXAMPLE.inputs.predictedUnit,
+      observedDistance: String(WORKED_EXAMPLE.inputs.observedMeters),
+      observedUnit: 'm',
+      comparisonOpen: true,
+    },
+    WORKED_EXAMPLE.inputs.ageYears,
+    WORKED_EXAMPLE.inputs.heightCm,
+    WORKED_EXAMPLE.inputs.weightKg,
+    WORKED_EXAMPLE.inputs.observedMeters,
+  );
+  assert.ok(
+    Math.abs(example.predictedMeters! - WORKED_EXAMPLE.outputs.predictedMeters) <
+      1e-6,
+  );
+  assert.equal(example.predictedDisplay, WORKED_EXAMPLE.outputs.predictedDisplay);
+  assert.equal(example.predictedUnit, WORKED_EXAMPLE.outputs.predictedUnit);
+  assert.equal(example.observedMeters, WORKED_EXAMPLE.outputs.observedMeters);
+  assert.equal(
+    example.percentOfExpected,
+    WORKED_EXAMPLE.outputs.percentOfExpected,
+  );
+  assert.equal(example.percentDisplay, WORKED_EXAMPLE.outputs.percentDisplay);
+  assert.equal(example.domainOk, WORKED_EXAMPLE.outputs.domainOk);
+  assert.equal(example.domainMessage, WORKED_EXAMPLE.outputs.domainMessage);
+}
 
 console.log('six-minute-walk-test calculation.test.ts: ok');

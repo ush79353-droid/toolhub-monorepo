@@ -8,6 +8,7 @@ import {
   initializePopulationCompartments,
   simulateZombieOutbreak,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('compartment init', () => {
   it('does not double-count infected and immune', () => {
@@ -135,5 +136,31 @@ describe('simulation', () => {
     assert.ok(result.finalZombies > 50);
     assert.ok(result.finalHumans < 100_000);
     assert.ok(result.totalConversions > 0);
+  });
+});
+
+describe('worked example', () => {
+  it('matches verified classic outbreak scenario', () => {
+    const { scenarioId, initialHumans, initialZombies, ...ui } = WORKED_EXAMPLE.inputs;
+    const params = buildParamsFromUi(ui);
+    const result = generateZombieResult({
+      scenarioId,
+      params,
+      initialHumans,
+      initialZombies,
+    });
+    assert.ok(Math.abs(result.finalHumans - WORKED_EXAMPLE.outputs.finalHumans) < 1e-6);
+    assert.ok(Math.abs(result.finalZombies - WORKED_EXAMPLE.outputs.finalZombies) < 1e-3);
+    assert.ok(
+      Math.abs(result.humanPctRemaining - WORKED_EXAMPLE.outputs.humanPctRemaining) < 1e-12,
+    );
+    assert.ok(Math.abs(result.finalRatio! - WORKED_EXAMPLE.outputs.finalRatio) < 1e-3);
+    assert.equal(result.status, WORKED_EXAMPLE.outputs.status);
+    assert.equal(result.statusLabel, WORKED_EXAMPLE.outputs.statusLabel);
+    assert.ok(Math.abs(result.totalInfections - WORKED_EXAMPLE.outputs.totalInfections) < 1e-3);
+    assert.ok(Math.abs(result.totalConversions - WORKED_EXAMPLE.outputs.totalConversions) < 1e-3);
+    assert.ok(Math.abs(result.peakZombies - WORKED_EXAMPLE.outputs.peakZombies) < 1e-3);
+    assert.equal(result.peakZombieDay, WORKED_EXAMPLE.outputs.peakZombieDay);
+    assert.equal(result.conservationOk, WORKED_EXAMPLE.outputs.conservationOk);
   });
 });

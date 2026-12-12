@@ -9,6 +9,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateSerumOsmolalityInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -65,6 +66,33 @@ function assert(cond: unknown, msg: string): asserts cond {
 {
   const v = validateSerumOsmolalityInput(createDefaultInput());
   assert(v.result != null && v.result.osmolality == null, 'blank');
+}
+
+{
+  const osm = calculatedSerumOsmolality(
+    WORKED_EXAMPLE.inputs.sodiumMeqL,
+    WORKED_EXAMPLE.inputs.bunMgDl,
+    WORKED_EXAMPLE.inputs.glucoseMgDl,
+    WORKED_EXAMPLE.inputs.ethanolMgDl,
+  );
+  assert(Math.abs(osm - WORKED_EXAMPLE.outputs.osmolality) < 1e-6, 'worked osm');
+  const r = calculateSerumOsmolality({
+    ...createDefaultInput(),
+    sodiumText: String(WORKED_EXAMPLE.inputs.sodiumMeqL),
+    bunText: String(WORKED_EXAMPLE.inputs.bunMgDl),
+    glucoseText: String(WORKED_EXAMPLE.inputs.glucoseMgDl),
+    ethanolText: String(WORKED_EXAMPLE.inputs.ethanolMgDl),
+    ethanolUnit: 'mg_dl',
+  });
+  assert(
+    r.osmolality != null &&
+      Math.abs(r.osmolality - WORKED_EXAMPLE.outputs.osmolality) < 1e-6,
+    'worked wired',
+  );
+  assert(
+    r.formattedOsmolality === WORKED_EXAMPLE.outputs.formattedOsmolality,
+    'worked fmt',
+  );
 }
 
 console.log('serum-osmolality calculation.test.ts: ok');

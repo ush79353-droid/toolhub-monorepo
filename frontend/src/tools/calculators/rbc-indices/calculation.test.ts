@@ -1,6 +1,7 @@
 /**
  * Run: cd frontend && npx tsx src/tools/calculators/rbc-indices/calculation.test.ts
  */
+import assert from 'node:assert/strict';
 import {
   calculateRbcIndices,
   meanCorpuscularHemoglobin,
@@ -9,20 +10,21 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateRbcIndicesInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
-function assert(cond: unknown, msg: string): asserts cond {
+function assertOk(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
 }
 
 {
   // Prompt fixture: Hb 15 / Hct 45 / RBC 5 → 30 / 33.33 / 90
-  assert(meanCorpuscularHemoglobin(15, 5) === 30, 'mch');
-  assert(
+  assertOk(meanCorpuscularHemoglobin(15, 5) === 30, 'mch');
+  assertOk(
     Math.abs(meanCorpuscularHemoglobinConcentration(15, 45) - 33.3333333333) <
       1e-9,
     'mchc raw',
   );
-  assert(meanCorpuscularVolume(45, 5) === 90, 'mcv');
+  assertOk(meanCorpuscularVolume(45, 5) === 90, 'mcv');
 
   const r = calculateRbcIndices({
     sex: 'female',
@@ -30,18 +32,18 @@ function assert(cond: unknown, msg: string): asserts cond {
     hematocritText: '45',
     rbcText: '5',
   });
-  assert(r.mchPg === 30, `mch ${r.mchPg}`);
-  assert(r.mchcGDl === 33.33, `mchc ${r.mchcGDl}`);
-  assert(r.mcvFl === 90, `mcv ${r.mcvFl}`);
-  assert(r.formattedMch === '30', r.formattedMch);
-  assert(r.formattedMchc === '33.33', r.formattedMchc);
-  assert(r.formattedMcv === '90', r.formattedMcv);
+  assertOk(r.mchPg === 30, `mch ${r.mchPg}`);
+  assertOk(r.mchcGDl === 33.33, `mchc ${r.mchcGDl}`);
+  assertOk(r.mcvFl === 90, `mcv ${r.mcvFl}`);
+  assertOk(r.formattedMch === '30', r.formattedMch);
+  assertOk(r.formattedMchc === '33.33', r.formattedMchc);
+  assertOk(r.formattedMcv === '90', r.formattedMcv);
 }
 
 {
   const v = validateRbcIndicesInput(createDefaultInput());
-  assert(v.result != null && v.result.mchPg == null, 'blank');
-  assert(createDefaultInput().sex === 'female', 'female default');
+  assertOk(v.result != null && v.result.mchPg == null, 'blank');
+  assertOk(createDefaultInput().sex === 'female', 'female default');
 }
 
 {
@@ -51,7 +53,7 @@ function assert(cond: unknown, msg: string): asserts cond {
     hematocritText: '45',
     rbcText: '5',
   });
-  assert(v.errors.hemoglobinText != null, 'zero hb');
+  assertOk(v.errors.hemoglobinText != null, 'zero hb');
 }
 
 {
@@ -61,7 +63,17 @@ function assert(cond: unknown, msg: string): asserts cond {
     hematocritText: '45',
     rbcText: '0',
   });
-  assert(v.errors.rbcText != null, 'zero rbc');
+  assertOk(v.errors.rbcText != null, 'zero rbc');
+}
+
+{
+  const example = calculateRbcIndices(WORKED_EXAMPLE.inputs);
+  assert.equal(example.mchPg, WORKED_EXAMPLE.outputs.mchPg);
+  assert.ok(Math.abs((example.mchcGDl ?? NaN) - WORKED_EXAMPLE.outputs.mchcGDl) < 1e-6);
+  assert.equal(example.mcvFl, WORKED_EXAMPLE.outputs.mcvFl);
+  assert.equal(example.formattedMch, WORKED_EXAMPLE.outputs.formattedMch);
+  assert.equal(example.formattedMchc, WORKED_EXAMPLE.outputs.formattedMchc);
+  assert.equal(example.formattedMcv, WORKED_EXAMPLE.outputs.formattedMcv);
 }
 
 console.log('rbc-indices calculation.test.ts: ok');

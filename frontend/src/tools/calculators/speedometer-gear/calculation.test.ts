@@ -2,12 +2,14 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
   calculateDrivenGearTeeth,
+  calculateSpeedometerGearFromInput,
   calculateTireRevolutionsPerMile,
   convertTireDiameter,
   roundDrivenGearTeeth,
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { validateSpeedometerGearInputs } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const approx = (actual: number, expected: number, tol = 0.02) => {
   assert.ok(
@@ -100,3 +102,38 @@ describe('Speedometer Gear Calculator engine', () => {
     approx(v.result!.tireRevolutionsPerMile, 700, 1e-9);
   });
 });
+
+{
+  const r = calculateSpeedometerGearFromInput(
+    { ...WORKED_EXAMPLE.inputs },
+    { ...WORKED_EXAMPLE.parsed },
+  );
+  assert.ok(
+    Math.abs(r.tireRevolutionsPerMile - WORKED_EXAMPLE.outputs.tireRevolutionsPerMile) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(r.speedometerGearRatio - WORKED_EXAMPLE.outputs.speedometerGearRatio) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      r.theoreticalDrivenGearTeeth - WORKED_EXAMPLE.outputs.theoreticalDrivenGearTeeth,
+    ) < 1e-6,
+  );
+  assert.equal(
+    r.recommendedDrivenGearTeeth,
+    WORKED_EXAMPLE.outputs.recommendedDrivenGearTeeth,
+  );
+  assert.ok(
+    Math.abs(
+      r.gearToothDeviationPercent - WORKED_EXAMPLE.outputs.gearToothDeviationPercent,
+    ) < 1e-6,
+  );
+  assert.equal(
+    r.tireRevolutionsPerMileDisplay,
+    WORKED_EXAMPLE.outputs.tireRevolutionsPerMileDisplay,
+  );
+  assert.equal(
+    r.recommendedTeethDisplay,
+    WORKED_EXAMPLE.outputs.recommendedTeethDisplay,
+  );
+}

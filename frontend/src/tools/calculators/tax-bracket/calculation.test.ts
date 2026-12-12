@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateTaxBracket } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // TY 2024 Single · $0 income
 {
@@ -78,6 +79,17 @@ import { calculateTaxBracket } from './calculation';
     deductions: 0,
   })!;
   assert.equal(qss.estimatedTax, joint.estimatedTax);
+}
+
+{
+  const worked = calculateTaxBracket({ ...WORKED_EXAMPLE.inputs })!;
+  assert.equal(worked.taxableIncome, WORKED_EXAMPLE.outputs.taxableIncome);
+  assert.ok(Math.abs(worked.estimatedTax - WORKED_EXAMPLE.outputs.estimatedTax) < 1e-6);
+  assert.equal(worked.marginalRate, WORKED_EXAMPLE.outputs.marginalRate);
+  assert.ok(Math.abs((worked.effectiveRate ?? NaN) - WORKED_EXAMPLE.outputs.effectiveRate) < 1e-6);
+  assert.equal(worked.formattedEstimatedTax, WORKED_EXAMPLE.outputs.formattedEstimatedTax);
+  assert.equal(worked.formattedMarginalRate, WORKED_EXAMPLE.outputs.formattedMarginalRate);
+  assert.equal(worked.formattedEffectiveRate, WORKED_EXAMPLE.outputs.formattedEffectiveRate);
 }
 
 console.log('tax-bracket calculation.test.ts: all assertions passed');

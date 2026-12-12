@@ -10,6 +10,7 @@ import {
   calculateMonthlyCost,
   calculatePercentageSavings,
   calculatePeriodsPerYear,
+  calculateProductCost,
   calculateTotalCost,
   calculateUnitCost,
   countReusablePurchases,
@@ -19,6 +20,7 @@ import {
 } from './calculation';
 import { validatePeriodProductsInputs } from './validation';
 import { createEmptyInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // Test 1 — Tampon cost per period
 {
@@ -94,5 +96,17 @@ assert.equal(countReusablePurchases(5, 3), 2);
 
 // Periods per year fixture
 assert.equal(roundN(calculatePeriodsPerYear(28), 2), 13.04);
+
+{
+  const example = calculateProductCost({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(example.unitCost, WORKED_EXAMPLE.outputs.unitCost);
+  assert.equal(example.costPerPeriod, WORKED_EXAMPLE.outputs.costPerPeriod);
+  assert.ok(
+    Math.abs(example.periodsPerYear - WORKED_EXAMPLE.outputs.periodsPerYear) < 1e-6,
+  );
+  assert.equal(example.monthlyCost, WORKED_EXAMPLE.outputs.monthlyCost);
+  assert.equal(example.annualCost, WORKED_EXAMPLE.outputs.annualCost);
+  assert.equal(example.horizonCost, WORKED_EXAMPLE.outputs.horizonCost);
+}
 
 console.log('period-products-cost calculation.test.ts: ok');

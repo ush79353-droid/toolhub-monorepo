@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { calculateSimpleInterest, normalizeTerm } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 {
   const term = normalizeTerm(1, 14);
@@ -62,6 +63,25 @@ import { calculateSimpleInterest, normalizeTerm } from './calculation';
     null
   );
   assert.equal(normalizeTerm(1, -1), null);
+}
+
+{
+  const example = calculateSimpleInterest({ ...WORKED_EXAMPLE.inputs });
+  assert.ok(example);
+  assert.ok(
+    Math.abs(example!.termYearsExact - WORKED_EXAMPLE.outputs.termYearsExact) <
+      1e-6
+  );
+  assert.equal(example!.totalInterest, WORKED_EXAMPLE.outputs.totalInterest);
+  assert.equal(example!.finalBalance, WORKED_EXAMPLE.outputs.finalBalance);
+  assert.equal(
+    example!.formattedTotalInterest,
+    WORKED_EXAMPLE.outputs.formattedTotalInterest
+  );
+  assert.equal(
+    example!.formattedFinalBalance,
+    WORKED_EXAMPLE.outputs.formattedFinalBalance
+  );
 }
 
 console.log('simple-interest calculation.test.ts: ok');

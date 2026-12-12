@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createDefaultInput } from './types';
 import { validateVenousBloodPhInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);
@@ -63,6 +64,22 @@ function assert(cond: unknown, msg: string): asserts cond {
 {
   const v = validateVenousBloodPhInput(createDefaultInput());
   assert(v.result != null && v.result.ph == null, 'blank');
+}
+
+{
+  const worked = calculateVenousBloodPh({
+    ...createDefaultInput(),
+    ...WORKED_EXAMPLE.inputs,
+  });
+  assert(worked.ph != null, 'worked ph');
+  assert(
+    Math.abs(worked.ph - WORKED_EXAMPLE.outputs.ph) < 1e-6,
+    'worked ph value',
+  );
+  assert(
+    worked.formattedPh === WORKED_EXAMPLE.outputs.formattedPh,
+    'worked formatted ph',
+  );
 }
 
 console.log('venous-blood-ph calculation.test.ts: ok');

@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { validateRetainedEarningsInput } from './validation';
 import { createDefaultInput } from './types';
+import { WORKED_EXAMPLE } from './worked-example';
 
 const TOL = 1e-9;
 
@@ -158,3 +159,33 @@ describe('validateRetainedEarningsInput', () => {
     assert.equal(validateRetainedEarningsInput(createDefaultInput()).result, null);
   });
 });
+
+{
+  const dividends = calculateDividendsDistributed(
+    WORKED_EXAMPLE.inputs.earnings,
+    WORKED_EXAMPLE.inputs.dividendPayoutRatio,
+  );
+  const retainedEarnings = calculateRetainedEarnings(
+    WORKED_EXAMPLE.inputs.earnings,
+    dividends!,
+  );
+  const retainedEarningsPerShare = calculateRetainedEarningsPerShare(
+    retainedEarnings!,
+    WORKED_EXAMPLE.inputs.sharesOutstanding,
+  );
+  const retentionRatioPercent = calculateRetentionRatioPercent(
+    WORKED_EXAMPLE.inputs.dividendPayoutRatio,
+  );
+  assert.equal(dividends, WORKED_EXAMPLE.outputs.dividendsDistributed);
+  assert.equal(retainedEarnings, WORKED_EXAMPLE.outputs.retainedEarnings);
+  assert.equal(
+    retainedEarningsPerShare,
+    WORKED_EXAMPLE.outputs.retainedEarningsPerShare,
+  );
+  assert.equal(
+    retentionRatioPercent,
+    WORKED_EXAMPLE.outputs.retentionRatioPercent,
+  );
+}
+
+console.log('retained-earnings calculation.test.ts: ok');

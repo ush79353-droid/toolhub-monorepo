@@ -11,6 +11,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateParityBit } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('parity bit', () => {
   it('TEST 1 — even, even ones', () => {
@@ -84,5 +85,22 @@ describe('parity bit', () => {
   it('convertParityBit verify odd valid', () => {
     const r = convertParityBit('verify', 'odd', '10110011');
     assert.equal(r.verifyValid, true);
+  });
+
+  it('worked example locks generate even for 1011001', () => {
+    const example = convertParityBit(
+      WORKED_EXAMPLE.inputs.mode,
+      WORKED_EXAMPLE.inputs.parity,
+      WORKED_EXAMPLE.inputs.binary,
+    );
+    assert.equal(example.onesCount, WORKED_EXAMPLE.outputs.onesCount);
+    assert.equal(example.parityBit, WORKED_EXAMPLE.outputs.parityBit);
+    assert.equal(example.onesWithParity, WORKED_EXAMPLE.outputs.onesWithParity);
+    assert.equal(
+      example.protectedMessage,
+      WORKED_EXAMPLE.outputs.protectedMessage,
+    );
+    assert.equal(example.verifyValid, WORKED_EXAMPLE.outputs.verifyValid);
+    assert.equal(example.verifyStatus, WORKED_EXAMPLE.outputs.verifyStatus);
   });
 });

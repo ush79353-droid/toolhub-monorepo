@@ -14,6 +14,7 @@ import {
 } from './types';
 import { dimToMillimeters, lengthToMeters } from './units';
 import { evaluatePcbTraceResistance } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('pcb trace resistance', () => {
   it('TEST 1 — base resistance matches SI', () => {
@@ -161,3 +162,21 @@ describe('pcb trace resistance', () => {
     assert.equal(lengthToMeters(10, 'cm'), 0.1);
   });
 });
+
+{
+  const example = convertPcbTraceResistance(WORKED_EXAMPLE.inputs);
+  assert.ok(!('error' in example));
+  assert.ok(Math.abs(example.resistanceOhm - WORKED_EXAMPLE.outputs.resistanceOhm) < 1e-6);
+  assert.ok(
+    Math.abs(example.resistanceAtRefOhm - WORKED_EXAMPLE.outputs.resistanceAtRefOhm) < 1e-6,
+  );
+  assert.ok(Math.abs(example.rhoT - WORKED_EXAMPLE.outputs.rhoT) < 1e-18);
+  assert.ok(Math.abs(example.areaMm2 - WORKED_EXAMPLE.outputs.areaMm2) < 1e-6);
+  assert.equal(example.evalTempC, WORKED_EXAMPLE.outputs.evalTempC);
+  assert.ok(
+    Math.abs(example.resistancePerMeter - WORKED_EXAMPLE.outputs.resistancePerMeter) < 1e-6,
+  );
+  assert.ok(Math.abs(example.conductanceS - WORKED_EXAMPLE.outputs.conductanceS) < 1e-6);
+}
+
+console.log('pcb-trace-resistance/calculation.test.ts: ok');

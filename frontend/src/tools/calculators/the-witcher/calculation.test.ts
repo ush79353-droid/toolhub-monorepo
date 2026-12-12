@@ -21,6 +21,7 @@ import {
   WITCHER_BOOKS,
 } from './types';
 import { evaluateWitcher } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('the-witcher', () => {
   it('book dataset has nine core titles', () => {
@@ -138,6 +139,71 @@ describe('the-witcher', () => {
       startDate: 'not-a-date',
     });
     assert.ok(badDate.errors.startDate);
+  });
+
+  it('locks WORKED_EXAMPLE to calculateWitcher', () => {
+    const worked = calculateWitcher({
+      startDate: WORKED_EXAMPLE.inputs.startDate,
+      minutesPerPage: WORKED_EXAMPLE.inputs.minutesPerPage,
+      dailyReadingMinutes: WORKED_EXAMPLE.inputs.dailyReadingMinutes,
+      orderedIds: [...WORKED_EXAMPLE.inputs.orderedIds],
+      bookPages: { ...WORKED_EXAMPLE.inputs.bookPages },
+      completedBookIds: [...WORKED_EXAMPLE.inputs.completedBookIds],
+      currentBookPagesRead: WORKED_EXAMPLE.inputs.currentBookPagesRead,
+      readingWeekdays: [...WORKED_EXAMPLE.inputs.readingWeekdays],
+      breakDays: WORKED_EXAMPLE.inputs.breakDays,
+    });
+    assert.equal(worked.totalBooks, WORKED_EXAMPLE.outputs.totalBooks);
+    assert.equal(worked.completedBooks, WORKED_EXAMPLE.outputs.completedBooks);
+    assert.equal(worked.remainingBooks, WORKED_EXAMPLE.outputs.remainingBooks);
+    assert.equal(worked.totalPages, WORKED_EXAMPLE.outputs.totalPages);
+    assert.equal(worked.completedPages, WORKED_EXAMPLE.outputs.completedPages);
+    assert.equal(worked.remainingPages, WORKED_EXAMPLE.outputs.remainingPages);
+    assert.equal(worked.minutesPerPage, WORKED_EXAMPLE.outputs.minutesPerPage);
+    assert.equal(
+      worked.dailyReadingMinutes,
+      WORKED_EXAMPLE.outputs.dailyReadingMinutes
+    );
+    assert.equal(
+      worked.totalReadingMinutes,
+      WORKED_EXAMPLE.outputs.totalReadingMinutes
+    );
+    assert.equal(
+      worked.remainingReadingMinutes,
+      WORKED_EXAMPLE.outputs.remainingReadingMinutes
+    );
+    assert.ok(
+      Math.abs(
+        worked.totalReadingHours - WORKED_EXAMPLE.outputs.totalReadingHours
+      ) < 1e-6
+    );
+    assert.equal(
+      worked.estimatedReadingDays,
+      WORKED_EXAMPLE.outputs.estimatedReadingDays
+    );
+    assert.equal(
+      worked.estimatedFinishDate,
+      WORKED_EXAMPLE.outputs.estimatedFinishDate
+    );
+    assert.equal(
+      worked.progressPercentage,
+      WORKED_EXAMPLE.outputs.progressPercentage
+    );
+    assert.equal(worked.startDate, WORKED_EXAMPLE.outputs.startDate);
+    assert.equal(worked.schedule.length, WORKED_EXAMPLE.outputs.schedule.length);
+    for (let i = 0; i < WORKED_EXAMPLE.outputs.schedule.length; i += 1) {
+      const expected = WORKED_EXAMPLE.outputs.schedule[i]!;
+      const actual = worked.schedule[i]!;
+      assert.equal(actual.id, expected.id);
+      assert.equal(actual.title, expected.title);
+      assert.equal(actual.pages, expected.pages);
+      assert.equal(actual.remainingPages, expected.remainingPages);
+      assert.equal(actual.readingMinutes, expected.readingMinutes);
+      assert.equal(actual.estimatedDays, expected.estimatedDays);
+      assert.equal(actual.completionDate, expected.completionDate);
+      assert.equal(actual.orderIndex, expected.orderIndex);
+      assert.equal(actual.completed, expected.completed);
+    }
   });
 });
 

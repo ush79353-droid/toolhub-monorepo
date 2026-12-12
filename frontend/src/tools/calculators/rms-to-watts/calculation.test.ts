@@ -11,6 +11,7 @@ import {
   vRmsFromPeak,
 } from './calculation';
 import { parseNonNegative, parsePositiveResistance, parsePowerFactor } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function close(actual: number, expected: number, digits = 5): void {
   const eps = 10 ** -digits;
@@ -46,5 +47,10 @@ assert.equal(parsePowerFactor('0.8').value, 0.8);
 
 assert.match(shareWaveformText(100, rmsToPeak(100)), /sinusoidal power waveform/);
 assert.match(shareWaveformText(100, rmsToPeak(100)), /Not a universal amplifier/);
+
+{
+  const peak = rmsToPeak(WORKED_EXAMPLE.inputs.rms);
+  assert.ok(Math.abs(peak - WORKED_EXAMPLE.outputs.peak) < 1e-6);
+}
 
 console.log('rms-to-watts calculation.test.ts: ok');

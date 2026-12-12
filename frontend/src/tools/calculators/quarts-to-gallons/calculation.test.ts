@@ -9,6 +9,7 @@ import {
   shareResultText,
 } from './calculation';
 import { parseOptionalNumber, validateQuartsToGallons } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function assertClose(actual: number, expected: number, digits = 10): void {
   const eps = 10 ** -digits;
@@ -81,5 +82,16 @@ assert.ok(
     quartUnit: 'usQt',
   }).isValid,
 );
+
+{
+  const worked = calculateQuartsToGallons({ ...WORKED_EXAMPLE.inputs });
+  assert.equal(worked.quarts, WORKED_EXAMPLE.outputs.quarts);
+  assert.ok(Math.abs(worked.gallons - WORKED_EXAMPLE.outputs.gallons) < 1e-6);
+  assert.ok(Math.abs(worked.liters - WORKED_EXAMPLE.outputs.liters) < 1e-6);
+  assert.ok(Math.abs(worked.extras.usCup - WORKED_EXAMPLE.outputs.usCup) < 1e-6);
+  assert.ok(Math.abs(worked.extras.usPt - WORKED_EXAMPLE.outputs.usPt) < 1e-6);
+  assert.ok(Math.abs(worked.extras.usFlOz - WORKED_EXAMPLE.outputs.usFlOz) < 1e-6);
+  assert.equal(worked.explanation, WORKED_EXAMPLE.outputs.explanation);
+}
 
 console.log('quarts-to-gallons calculation.test.ts: ok');

@@ -6,6 +6,7 @@ import {
 } from './calculation';
 import { createEmptyInput, EXAMPLES } from './types';
 import { evaluateSixtyDay, resolveMode } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('sixty-day', () => {
   it('exclusive 60 from 2025-07-01 → 2025-08-30', () => {
@@ -152,5 +153,23 @@ describe('sixty-day', () => {
     const { result, errors } = evaluateSixtyDay(input);
     assert.equal(result, null);
     assert.ok(errors.amount);
+  });
+
+  it('locks WORKED_EXAMPLE', () => {
+    const example = calculateSixtyDay(WORKED_EXAMPLE.inputs);
+    assert.equal(example.startDate, WORKED_EXAMPLE.outputs.startDate);
+    assert.equal(example.endDate, WORKED_EXAMPLE.outputs.endDate);
+    assert.equal(example.resultDate, WORKED_EXAMPLE.outputs.resultDate);
+    assert.equal(example.resultLong, WORKED_EXAMPLE.outputs.resultLong);
+    assert.equal(example.resultHeadline, WORKED_EXAMPLE.outputs.resultHeadline);
+    assert.equal(example.calculationMode, WORKED_EXAMPLE.outputs.calculationMode);
+    assert.equal(example.appliedDayOffset, WORKED_EXAMPLE.outputs.appliedDayOffset);
+    assert.equal(example.exclusiveDays, WORKED_EXAMPLE.outputs.exclusiveDays);
+    assert.equal(example.inclusiveDays, WORKED_EXAMPLE.outputs.inclusiveDays);
+    assert.equal(example.totalCalendarDays, WORKED_EXAMPLE.outputs.totalCalendarDays);
+    assert.equal(
+      example.matchesSelectedDuration,
+      WORKED_EXAMPLE.outputs.matchesSelectedDuration,
+    );
   });
 });

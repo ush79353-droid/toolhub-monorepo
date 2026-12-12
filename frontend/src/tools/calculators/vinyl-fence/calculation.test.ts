@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { calculateVinylFence } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 describe('vinyl-fence', () => {
   it('10 m × 2 m with 2 m × 0.5 m panels and 0.1 m columns', () => {
@@ -31,5 +32,16 @@ describe('vinyl-fence', () => {
     assert.equal(r.layers, 3);
     assert.equal(r.columns, 4);
     assert.equal(r.panels, 9);
+  });
+
+  it('WORKED_EXAMPLE matches engine', () => {
+    const r = calculateVinylFence(WORKED_EXAMPLE.inputs);
+    assert.equal(r.spans, WORKED_EXAMPLE.outputs.spans);
+    assert.equal(r.layers, WORKED_EXAMPLE.outputs.layers);
+    assert.equal(r.columns, WORKED_EXAMPLE.outputs.columns);
+    assert.equal(r.panels, WORKED_EXAMPLE.outputs.panels);
+    assert.equal(r.tieBeams, WORKED_EXAMPLE.outputs.tieBeams);
+    assert.equal(r.spanLengthM, WORKED_EXAMPLE.outputs.spanLengthM);
+    assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
   });
 });

@@ -13,6 +13,7 @@ import {
 } from './calculation';
 import { createBlankInput, createEmptyInput } from './types';
 import { evaluateRetirementCountdown } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function ms(iso: string): number {
   const v = parseLocalDateTime(iso);
@@ -189,3 +190,36 @@ describe('retirement-countdown', () => {
     assert.ok(parseLocalDateTime('2024-02-29T00:00:00') != null);
   });
 });
+
+{
+  const example = calculateRetirementCountdown(
+    ms(WORKED_EXAMPLE.inputs.fromIso),
+    ms(WORKED_EXAMPLE.inputs.toIso),
+  );
+  assert.equal(example.isValid, WORKED_EXAMPLE.outputs.isValid);
+  assert.equal(example.isPast, WORKED_EXAMPLE.outputs.isPast);
+  assert.equal(example.isZero, WORKED_EXAMPLE.outputs.isZero);
+  assert.equal(
+    example.totalMilliseconds,
+    WORKED_EXAMPLE.outputs.totalMilliseconds,
+  );
+  assert.equal(example.totalDays, WORKED_EXAMPLE.outputs.totalDays);
+  assert.equal(example.days, WORKED_EXAMPLE.outputs.days);
+  assert.equal(example.years, WORKED_EXAMPLE.outputs.years);
+  assert.equal(example.months, WORKED_EXAMPLE.outputs.months);
+  assert.equal(example.calendarDays, WORKED_EXAMPLE.outputs.calendarDays);
+  assert.equal(example.hours, WORKED_EXAMPLE.outputs.hours);
+  assert.equal(example.minutes, WORKED_EXAMPLE.outputs.minutes);
+  assert.equal(example.seconds, WORKED_EXAMPLE.outputs.seconds);
+  assert.equal(example.weeks, WORKED_EXAMPLE.outputs.weeks);
+  assert.equal(
+    example.remainingDaysAfterWeeks,
+    WORKED_EXAMPLE.outputs.remainingDaysAfterWeeks,
+  );
+  assert.equal(
+    example.formattedResult,
+    WORKED_EXAMPLE.outputs.formattedResult,
+  );
+}
+
+console.log('retirement-countdown calculation.test.ts: ok');

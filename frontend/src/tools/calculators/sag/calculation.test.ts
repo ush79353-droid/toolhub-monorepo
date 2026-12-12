@@ -6,6 +6,7 @@ import {
   radiusFromDSag,
   sagFromRD,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example.ts';
 
 describe('sag', () => {
   it('matches Omni R=10 D=13 → sag ≈ 2.4007', () => {
@@ -27,3 +28,15 @@ describe('sag', () => {
     assert.throws(() => sagFromRD(5, 11));
   });
 });
+
+{
+  const r = calculateSag({
+    radiusM: WORKED_EXAMPLE.inputs.radiusM,
+    diameterM: WORKED_EXAMPLE.inputs.diameterM,
+    sagM: WORKED_EXAMPLE.inputs.sagM,
+  });
+  assert.equal(r.radiusM, WORKED_EXAMPLE.outputs.radiusM);
+  assert.equal(r.diameterM, WORKED_EXAMPLE.outputs.diameterM);
+  assert.ok(Math.abs(r.sagM - WORKED_EXAMPLE.outputs.sagM) < 1e-6);
+  assert.equal(r.interpretation, WORKED_EXAMPLE.outputs.interpretation);
+}

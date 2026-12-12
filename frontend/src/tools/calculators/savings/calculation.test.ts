@@ -5,6 +5,7 @@ import {
   nominalToApy,
   simulateSavings,
 } from './calculation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 // APY ↔ nominal
 {
@@ -143,6 +144,53 @@ import {
     }),
     null
   );
+}
+
+{
+  const example = calculateSavings({
+    knownRate: WORKED_EXAMPLE.inputs.knownRate,
+    ratePercent: WORKED_EXAMPLE.inputs.ratePercent,
+    initialSavings: WORKED_EXAMPLE.inputs.initialSavings,
+    termYears: WORKED_EXAMPLE.inputs.termYears,
+    termMonths: WORKED_EXAMPLE.inputs.termMonths,
+    compounding: WORKED_EXAMPLE.inputs.compounding,
+    depositAmount: WORKED_EXAMPLE.inputs.depositAmount,
+    depositFrequency: WORKED_EXAMPLE.inputs.depositFrequency,
+    depositTiming: WORKED_EXAMPLE.inputs.depositTiming,
+    adjustInflation: WORKED_EXAMPLE.inputs.adjustInflation,
+    inflationPercent: WORKED_EXAMPLE.inputs.inflationPercent,
+    depositGrowthPercent: WORKED_EXAMPLE.inputs.depositGrowthPercent,
+    resultCurrency: WORKED_EXAMPLE.inputs.resultCurrency,
+  });
+  assert.ok(example);
+  assert.ok(
+    Math.abs(example.apyPercent - WORKED_EXAMPLE.outputs.apyPercent) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.nominalRatePercent - WORKED_EXAMPLE.outputs.nominalRatePercent,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.finalBalance - WORKED_EXAMPLE.outputs.finalBalance) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(
+      example.totalAdditionalDeposits -
+        WORKED_EXAMPLE.outputs.totalAdditionalDeposits,
+    ) < 1e-6,
+  );
+  assert.ok(
+    Math.abs(example.totalPrincipal - WORKED_EXAMPLE.outputs.totalPrincipal) <
+      1e-6,
+  );
+  assert.ok(
+    Math.abs(example.totalInterest - WORKED_EXAMPLE.outputs.totalInterest) <
+      1e-6,
+  );
+  assert.equal(example.realFinalBalance, WORKED_EXAMPLE.outputs.realFinalBalance);
+  assert.equal(example.inflationPercent, WORKED_EXAMPLE.outputs.inflationPercent);
+  assert.equal(example.years, WORKED_EXAMPLE.outputs.years);
 }
 
 console.log('savings calculation.test.ts: all assertions passed');

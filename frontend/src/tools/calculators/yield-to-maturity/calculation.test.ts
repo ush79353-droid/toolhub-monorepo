@@ -8,6 +8,7 @@ import {
 } from './calculation';
 import { createExampleInput, type YieldToMaturityInput } from './types';
 import { validateYieldToMaturityInput } from './validation';
+import { WORKED_EXAMPLE } from './worked-example';
 
 function base(
   patch: Partial<YieldToMaturityInput> = {},
@@ -136,5 +137,29 @@ describe('yield to maturity', () => {
     });
     assert.ok(calc);
     assert.ok(calc.yieldToMaturityPercent < 0);
+  });
+
+  it('locks WORKED_EXAMPLE to the engine', () => {
+    const example = calculateYTM(WORKED_EXAMPLE.inputs);
+    assert.ok(example);
+    assert.ok(
+      Math.abs(
+        example.yieldToMaturityPercent -
+          WORKED_EXAMPLE.outputs.yieldToMaturityPercent,
+      ) < 1e-6,
+    );
+    assert.equal(
+      example.numberOfPeriods,
+      WORKED_EXAMPLE.outputs.numberOfPeriods,
+    );
+    assert.equal(example.couponPayment, WORKED_EXAMPLE.outputs.couponPayment);
+    assert.equal(
+      example.annualCouponIncome,
+      WORKED_EXAMPLE.outputs.annualCouponIncome,
+    );
+    assert.equal(
+      formatPercent(example.yieldToMaturityPercent),
+      WORKED_EXAMPLE.outputs.formattedYtm,
+    );
   });
 });
