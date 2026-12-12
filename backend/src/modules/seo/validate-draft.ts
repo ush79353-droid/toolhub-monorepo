@@ -58,6 +58,19 @@ function block(issues: DraftIssue[], code: string, message: string) {
   issues.push({ code, message, severity: 'block' });
 }
 
+function flag(issues: DraftIssue[], code: string, message: string) {
+  issues.push({ code, message, severity: 'flag' });
+}
+
+/** Accept a normal or lookalike pipe and trailing space so a real brand suffix is not flagged. */
+function hasBrandSuffix(title: string): boolean {
+  const normalized = title
+    .replace(/\u00a0/g, ' ')
+    .replace(/[\uFF5C\u2502\u2223]/g, '|')
+    .trimEnd();
+  return normalized.endsWith(BRAND_SUFFIX);
+}
+
 function level2Headings(markdown: string): string[] {
   return markdown
     .split(/\r?\n/)
@@ -299,8 +312,8 @@ export function validateDraft(input: ValidateDraftInput): DraftValidation {
   if (content.metaTitle.trim().length === 0 || content.metaTitle.length > 70) {
     block(issues, 'title_length', 'Meta title must be 1–70 characters.');
   }
-  if (!content.metaTitle.endsWith(BRAND_SUFFIX)) {
-    block(issues, 'title_brand', `Meta title must end with "${BRAND_SUFFIX}".`);
+  if (!hasBrandSuffix(content.metaTitle)) {
+    flag(issues, 'title_brand', `Meta title should end with "${BRAND_SUFFIX}".`);
   }
   checkArticleMarkdown(issues, content.articleMarkdown);
   if (content.metaDescription.trim().length === 0 || content.metaDescription.length > 160) {

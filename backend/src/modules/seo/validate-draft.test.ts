@@ -123,10 +123,11 @@ test('allows a short FAQ list and a proposed topic without a slug', () => {
   assert.equal(report.issues.some((issue) => issue.code === 'faq_count' || issue.code === 'link_count'), false);
 });
 
-test('rejects a meta title that omits the brand suffix', () => {
+test('warns when a meta title omits the brand suffix', () => {
   const report = check({ metaTitle: 'Auto Loan Calculator' });
-  assert.equal(report.ok, false);
-  assert.ok(report.issues.some((issue) => issue.code === 'title_brand'));
+  assert.equal(report.ok, true);
+  const issue = report.issues.find((item) => item.code === 'title_brand');
+  assert.equal(issue?.severity, 'flag');
 });
 
 test('rejects an article that does not open with a level-2 heading', () => {

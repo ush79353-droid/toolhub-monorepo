@@ -2,6 +2,10 @@
 
 Catalog-wide verified `worked-example.ts` rollout finished via `worked-example-rollout/` waves. Tracker: **2248** done, **4** blocked (notice-only / null-output engines), **12** skipped (vaccine-queue country factories), **0** pending. Numbers come from engine dumps; each done tool locks `WORKED_EXAMPLE` in `calculation.test.ts`. No SEO pipeline/prompt changes.
 
+## 2026-12-12 — SEO meta title brand suffix is a warning
+
+`title_brand` no longer blocks publish. A title that does not end with ` | Omega Calculators` is a flag (shown as Warning). A normal suffix, including a lookalike pipe or trailing space, is accepted.
+
 ## 2026-12-12 — Worked-example rollout verified; tracker removed
 
 Catalog check: 2248 `worked-example.ts` files (each referenced from `calculation.test.ts`); 4 blocked tools intentionally have no file; 12 vaccine-queue factories skipped. Sample engine tests passed (annualized-return, a1c-hemoglobin, attrition-rate, zero-to-sixty, zakat, bmi-kids, investment). SEO calculator-source test still includes the verified example block. Deleted `worked-example-rollout/` (tracker + STANDARD + README).
